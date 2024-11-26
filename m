@@ -1,606 +1,1046 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] vimPlugins: add missing dependencies
-Date: Tue, 26 Nov 2024 14:51:15 +0000
-Message-ID: <359307.patch.83ebb5d0316e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] vimPlugins: cleanup with self
+Date: Tue, 26 Nov 2024 14:51:16 +0000
+Message-ID: <359307.patch.567a36cf623e@nixpkgs.nixlore.dev>
 In-Reply-To: <359307@nixpkgs.nixlore.dev>
 References: <359307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359307/commits/83ebb5d0316ec0845abfa93af7027a39a92d4d25
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359307/commits/567a36cf623e5b66fddaad3481dff72146e0e94d
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../editors/vim/plugins/overrides.nix         | 313 +++++++++++++++++-
- 1 file changed, 298 insertions(+), 15 deletions(-)
+ .../editors/vim/plugins/overrides.nix         | 310 ++++++++----------
+ 1 file changed, 132 insertions(+), 178 deletions(-)
 
 diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index 60cd41c1d673..07ce96414cc2 100644
+index 07ce96414cc2..a8d88b9d20ad 100644
 --- a/pkgs/applications/editors/vim/plugins/overrides.nix
 +++ b/pkgs/applications/editors/vim/plugins/overrides.nix
+@@ -159,12 +159,12 @@ in
+   };
+ 
+   animation-nvim = super.animation-nvim.overrideAttrs {
+-    dependencies = with self; [ middleclass ];
++    dependencies = [ self.middleclass ];
+     nvimRequireCheck = "animation";
+   };
+ 
+   autosave-nvim = super.autosave-nvim.overrideAttrs {
+-    dependencies = with super; [ plenary-nvim ];
++    dependencies = [ self.plenary-nvim ];
+     nvimRequireCheck = "autosave";
+   };
+ 
 @@ -244,7 +244,7 @@ in
    };
  
    base46 = super.base46.overrideAttrs {
--    dependencies = with self; [ nvchad ];
-+    dependencies = with self; [ nvchad-ui ];
+-    dependencies = with self; [ nvchad-ui ];
++    dependencies = [ self.nvchad-ui ];
    };
  
    # The GitHub repository returns 404, which breaks the update script
-@@ -292,7 +292,10 @@ in
+@@ -263,7 +263,7 @@ in
+   blink-cmp = callPackage ./blink-cmp { };
+ 
+   bluloco-nvim = super.bluloco-nvim.overrideAttrs {
+-    dependencies = with self; [ lush-nvim ];
++    dependencies = [ self.lush-nvim ];
    };
  
-   cheatsheet-nvim = super.cheatsheet-nvim.overrideAttrs {
--    dependencies = with self; [ telescope-nvim ];
-+    dependencies = with self; [
-+      telescope-nvim
-+      plenary-nvim
-+    ];
+   chadtree = super.chadtree.overrideAttrs {
+@@ -332,86 +332,60 @@ in
    };
  
-   clang_complete = super.clang_complete.overrideAttrs {
-@@ -616,6 +619,10 @@ in
-       };
+   cmake-tools-nvim = super.cmake-tools-nvim.overrideAttrs {
+-    dependencies = with self; [ plenary-nvim ];
++    dependencies = [ self.plenary-nvim ];
+     nvimRequireCheck = "cmake-tools";
+   };
+ 
+   cmp-ai = super.cmp-ai.overrideAttrs {
+-    dependencies = with self; [
+-      plenary-nvim
+-    ];
++    dependencies = [ self.plenary-nvim ];
+   };
+ 
+   cmp-clippy = super.cmp-clippy.overrideAttrs {
+-    dependencies = with self; [
+-      plenary-nvim
+-    ];
++    dependencies = [ self.plenary-nvim ];
+   };
+ 
+   cmp-conjure = super.cmp-conjure.overrideAttrs {
+-    dependencies = with self; [
+-      conjure
+-    ];
++    dependencies = [ self.conjure ];
+   };
+ 
+   cmp-copilot = super.cmp-copilot.overrideAttrs {
+-    dependencies = with self; [
+-      copilot-vim
+-    ];
++    dependencies = [ self.copilot-vim ];
+   };
+ 
+   cmp-dap = super.cmp-dap.overrideAttrs {
+-    dependencies = with self; [
+-      nvim-dap
+-    ];
++    dependencies = [ self.nvim-dap ];
+   };
+ 
+   cmp-fuzzy-buffer = super.cmp-fuzzy-buffer.overrideAttrs {
+-    dependencies = with self; [
+-      fuzzy-nvim
+-    ];
++    dependencies = [ self.fuzzy-nvim ];
+   };
+ 
+   cmp-fuzzy-path = super.cmp-fuzzy-path.overrideAttrs {
+-    dependencies = with self; [
+-      fuzzy-nvim
+-    ];
++    dependencies = [ self.fuzzy-nvim ];
+   };
+ 
+   cmp-git = super.cmp-git.overrideAttrs {
+-    dependencies = with self; [
+-      plenary-nvim
+-    ];
++    dependencies = [ self.plenary-nvim ];
+   };
+ 
+   cmp_luasnip = super.cmp_luasnip.overrideAttrs {
+-    dependencies = with self; [
+-      luasnip
+-    ];
++    dependencies = [ self.luasnip ];
+   };
+ 
+   cmp-neosnippet = super.cmp-neosnippet.overrideAttrs {
+-    dependencies = with self; [
+-      neosnippet-vim
+-    ];
++    dependencies = [ self.neosnippet-vim ];
+   };
+ 
+   cmp-npm = super.cmp-npm.overrideAttrs {
+-    dependencies = with self; [
+-      plenary-nvim
+-    ];
++    dependencies = [ self.plenary-nvim ];
+   };
+ 
+   cmp-pandoc-nvim = super.cmp-pandoc-nvim.overrideAttrs {
+-    dependencies = with self; [
+-      plenary-nvim
+-    ];
++    dependencies = [ self.plenary-nvim ];
+   };
+ 
+   cmp-snippy = super.cmp-snippy.overrideAttrs {
+-    dependencies = with self; [
+-      nvim-snippy
+-    ];
++    dependencies = [ self.nvim-snippy ];
+   };
+ 
+   cmp-tabnine = super.cmp-tabnine.overrideAttrs {
+@@ -424,27 +398,19 @@ in
+   };
+ 
+   cmp-tmux = super.cmp-tmux.overrideAttrs {
+-    dependencies = [
+-      tmux
+-    ];
++    dependencies = [ tmux ];
+   };
+ 
+   cmp-vim-lsp = super.cmp-vim-lsp.overrideAttrs {
+-    dependencies = with self; [
+-      vim-lsp
+-    ];
++    dependencies = [ self.vim-lsp ];
+   };
+ 
+   cmp-vimwiki-tags = super.cmp-vimwiki-tags.overrideAttrs {
+-    dependencies = with self; [
+-      vimwiki
+-    ];
++    dependencies = [ self.vimwiki ];
+   };
+ 
+   cmp-zsh = super.cmp-zsh.overrideAttrs {
+-    dependencies = [
+-      zsh
+-    ];
++    dependencies = [ zsh ];
+   };
+ 
+   coc-clangd = buildVimPlugin {
+@@ -475,7 +441,7 @@ in
+   };
+ 
+   codecompanion-nvim = super.codecompanion-nvim.overrideAttrs {
+-    dependencies = with self; [ plenary-nvim ];
++    dependencies = [ self.plenary-nvim ];
+     nvimRequireCheck = "codecompanion";
+   };
+ 
+@@ -518,9 +484,7 @@ in
+ 
+     in
+     super.codeium-nvim.overrideAttrs {
+-      dependencies = with self; [
+-        plenary-nvim
+-      ];
++      dependencies = [ self.plenary-nvim ];
+       buildPhase = ''
+         cat << EOF > lua/codeium/installation_defaults.lua
+         return {
+@@ -620,7 +584,7 @@ in
      };
  
-+  codewindow-nvim = super.codewindow-nvim.overrideAttrs {
-+    dependencies = with self; [ nvim-treesitter ];
-+  };
-+
+   codewindow-nvim = super.codewindow-nvim.overrideAttrs {
+-    dependencies = with self; [ nvim-treesitter ];
++    dependencies = [ self.nvim-treesitter ];
+   };
+ 
    command-t = super.command-t.overrideAttrs {
-     nativeBuildInputs = [
-       getconf
-@@ -677,6 +684,12 @@ in
-     nvimRequireCheck = "CopilotChat";
+@@ -646,7 +610,7 @@ in
    };
  
-+  copilot-cmp = super.copilot-cmp.overrideAttrs {
-+    dependencies = with self; [
-+      copilot-lua
-+    ];
-+  };
-+
+   compiler-explorer-nvim = super.compiler-explorer-nvim.overrideAttrs {
+-    dependencies = with self; [ plenary-nvim ];
++    dependencies = [ self.plenary-nvim ];
+     nvimRequireCheck = "compiler-explorer";
+   };
+ 
+@@ -656,12 +620,12 @@ in
+   };
+ 
+   completion-buffers = super.completion-buffers.overrideAttrs {
+-    dependencies = with self; [ completion-nvim ];
++    dependencies = [ self.completion-nvim ];
+     nvimRequireCheck = "completion_buffers";
+   };
+ 
+   completion-tabnine = super.completion-tabnine.overrideAttrs {
+-    dependencies = with self; [ completion-nvim ];
++    dependencies = [ self.completion-nvim ];
+     buildInputs = [ tabnine ];
+     postFixup = ''
+       mkdir -p $target/binaries
+@@ -685,9 +649,7 @@ in
+   };
+ 
+   copilot-cmp = super.copilot-cmp.overrideAttrs {
+-    dependencies = with self; [
+-      copilot-lua
+-    ];
++    dependencies = [ self.copilot-lua ];
+   };
+ 
    copilot-lualine = super.copilot-lualine.overrideAttrs {
-     dependencies = with self; [
-       copilot-lua
-@@ -816,6 +829,12 @@ in
-     '';
+@@ -774,8 +736,8 @@ in
+     };
+ 
+   cornelis = super.cornelis.overrideAttrs {
+-    dependencies = with self; [ vim-textobj-user ];
+-    opt = with self; [ vim-which-key ];
++    dependencies = [ self.vim-textobj-user ];
++    opt = [ self.vim-which-key ];
+     # Unconditionally use the cornelis binary provided by the top-level package:
+     patches = [ ./patches/cornelis/0001-Unconditionally-use-global-binary.patch ];
+     postInstall = ''
+@@ -800,7 +762,7 @@ in
    };
  
-+  darkearth-nvim = super.darkearth-nvim.overrideAttrs {
-+    dependencies = with self; [
-+      lush-nvim
-+    ];
-+  };
-+
-   ddc-filter-matcher_head = super.ddc-filter-matcher_head.overrideAttrs {
-     dependencies = with self; [ ddc-vim ];
+   crates-nvim = super.crates-nvim.overrideAttrs {
+-    dependencies = with self; [ plenary-nvim ];
++    dependencies = [ self.plenary-nvim ];
+     nvimRequireCheck = "crates";
    };
-@@ -905,6 +924,10 @@ in
-       '';
+ 
+@@ -830,30 +792,28 @@ in
+   };
+ 
+   darkearth-nvim = super.darkearth-nvim.overrideAttrs {
+-    dependencies = with self; [
+-      lush-nvim
+-    ];
++    dependencies = [ self.lush-nvim ];
+   };
+ 
+   ddc-filter-matcher_head = super.ddc-filter-matcher_head.overrideAttrs {
+-    dependencies = with self; [ ddc-vim ];
++    dependencies = [ self.ddc-vim ];
+   };
+ 
+   ddc-source-lsp = super.ddc-source-lsp.overrideAttrs {
+-    dependencies = with self; [ ddc-vim ];
++    dependencies = [ self.ddc-vim ];
+     nvimRequireCheck = "ddc_source_lsp";
+   };
+ 
+   ddc-vim = super.ddc-vim.overrideAttrs {
+-    dependencies = with self; [ denops-vim ];
++    dependencies = [ self.denops-vim ];
+   };
+ 
+   ddc-filter-sorter_rank = super.ddc-filter-sorter_rank.overrideAttrs {
+-    dependencies = with self; [ ddc-vim ];
++    dependencies = [ self.ddc-vim ];
+   };
+ 
+   ddc-ui-native = super.ddc-ui-native.overrideAttrs {
+-    dependencies = with self; [ ddc-vim ];
++    dependencies = [ self.ddc-vim ];
+   };
+ 
+   ddc-ui-pum = super.ddc-ui-pum.overrideAttrs {
+@@ -864,7 +824,7 @@ in
+   };
+ 
+   defx-nvim = super.defx-nvim.overrideAttrs {
+-    dependencies = with self; [ nvim-yarp ];
++    dependencies = [ self.nvim-yarp ];
+   };
+ 
+   denops-vim = super.denops-vim.overrideAttrs {
+@@ -892,7 +852,7 @@ in
+   };
+ 
+   deoplete-khard = super.deoplete-khard.overrideAttrs {
+-    dependencies = with self; [ deoplete-nvim ];
++    dependencies = [ self.deoplete-nvim ];
+     passthru.python3Dependencies = ps: [ (ps.toPythonModule khard) ];
+     meta = {
+       description = "Address-completion for khard via deoplete";
+@@ -903,12 +863,12 @@ in
+   };
+ 
+   diagram-nvim = super.diagram-nvim.overrideAttrs {
+-    dependencies = with self; [ image-nvim ];
++    dependencies = [ self.image-nvim ];
+     nvimRequireCheck = "diagram";
+   };
+ 
+   diffview-nvim = super.diffview-nvim.overrideAttrs {
+-    dependencies = with self; [ plenary-nvim ];
++    dependencies = [ self.plenary-nvim ];
+ 
+     doInstallCheck = true;
+     nvimRequireCheck = "diffview";
+@@ -925,11 +885,11 @@ in
    });
  
-+  efmls-configs-nvim = super.efmls-configs-nvim.overrideAttrs {
-+    dependencies = with self; [ nvim-lspconfig ];
-+  };
-+
+   efmls-configs-nvim = super.efmls-configs-nvim.overrideAttrs {
+-    dependencies = with self; [ nvim-lspconfig ];
++    dependencies = [ self.nvim-lspconfig ];
+   };
+ 
    elixir-tools-nvim = super.elixir-tools-nvim.overrideAttrs {
-     dependencies = with self; [ plenary-nvim ];
+-    dependencies = with self; [ plenary-nvim ];
++    dependencies = [ self.plenary-nvim ];
      fixupPhase = ''
-@@ -931,6 +954,10 @@ in
+       patchShebangs $(find $out/bin/ -type f -not -name credo-language-server)
+     '';
+@@ -937,7 +897,7 @@ in
+   };
+ 
+   executor-nvim = super.executor-nvim.overrideAttrs {
+-    dependencies = with self; [ nui-nvim ];
++    dependencies = [ self.nui-nvim ];
+     nvimRequireCheck = "executor";
+   };
+ 
+@@ -950,12 +910,12 @@ in
+   };
+ 
+   flit-nvim = super.flit-nvim.overrideAttrs {
+-    dependencies = with self; [ leap-nvim ];
++    dependencies = [ self.leap-nvim ];
      nvimRequireCheck = "flit";
    };
  
-+  flutter-tools-nvim = super.flutter-tools-nvim.overrideAttrs {
-+    dependencies = with self; [ plenary-nvim ];
-+  };
-+
-   follow-md-links-nvim = super.follow-md-links-nvim.overrideAttrs {
-     dependencies = [ self.nvim-treesitter ];
+   flutter-tools-nvim = super.flutter-tools-nvim.overrideAttrs {
+-    dependencies = with self; [ plenary-nvim ];
++    dependencies = [ self.plenary-nvim ];
    };
-@@ -1002,6 +1029,10 @@ in
-     };
+ 
+   follow-md-links-nvim = super.follow-md-links-nvim.overrideAttrs {
+@@ -1002,7 +962,7 @@ in
+     });
+ 
+   fuzzy-nvim = super.fuzzy-nvim.overrideAttrs {
+-    dependencies = with self; [ telescope-fzf-native-nvim ];
++    dependencies = [ self.telescope-fzf-native-nvim ];
+     nvimRequireCheck = "fuzzy_nvim";
+   };
+ 
+@@ -1022,7 +982,7 @@ in
+       jq
+       gawk
+     ];
+-    dependencies = with self; [ fzf-vim ];
++    dependencies = [ self.fzf-vim ];
+     passthru = oa.passthru // {
+ 
+       initLua = "vim.g.hoogle_fzf_cache_file = vim.fn.stdpath('cache')..'/hoogle_cache.json";
+@@ -1030,7 +990,7 @@ in
    });
  
-+  fzf-lsp-nvim = super.fzf-lsp-nvim.overrideAttrs {
-+    dependencies = with self; [ plenary-nvim ];
-+  };
-+
+   fzf-lsp-nvim = super.fzf-lsp-nvim.overrideAttrs {
+-    dependencies = with self; [ plenary-nvim ];
++    dependencies = [ self.plenary-nvim ];
+   };
+ 
    fzf-lua = super.fzf-lua.overrideAttrs {
-     propagatedBuildInputs = [ fzf ];
-     # FIXME: address already in use
-@@ -1042,8 +1073,11 @@ in
+@@ -1040,7 +1000,7 @@ in
+   };
+ 
+   fzf-vim = super.fzf-vim.overrideAttrs {
+-    dependencies = with self; [ fzfWrapper ];
++    dependencies = [ self.fzfWrapper ];
+   };
+ 
+   # Mainly used as a dependency for fzf-vim. Wraps the fzf program as a vim
+@@ -1059,17 +1019,17 @@ in
+   };
+ 
+   gitlinker-nvim = super.gitlinker-nvim.overrideAttrs {
+-    dependencies = with self; [ plenary-nvim ];
++    dependencies = [ self.plenary-nvim ];
+     nvimRequireCheck = "gitlinker";
+   };
+ 
+   gitsigns-nvim = super.gitsigns-nvim.overrideAttrs {
+-    dependencies = with self; [ plenary-nvim ];
++    dependencies = [ self.plenary-nvim ];
+     nvimRequireCheck = "gitsigns";
+   };
+ 
+   git-worktree-nvim = super.git-worktree-nvim.overrideAttrs {
+-    dependencies = with super; [ plenary-nvim ];
++    dependencies = [ self.plenary-nvim ];
      nvimRequireCheck = "git-worktree";
    };
  
-+  guard-collection = super.guard-collection.overrideAttrs {
-+    dependencies = [ self.guard-nvim ];
-+  };
-+
-   guard-nvim = super.guard-nvim.overrideAttrs {
--    dependencies = with self; [ guard-collection ];
-     nvimRequireCheck = "guard";
+@@ -1092,12 +1052,12 @@ in
    };
  
-@@ -1213,6 +1247,11 @@ in
-       '';
-     };
+   harpoon = super.harpoon.overrideAttrs {
+-    dependencies = with self; [ plenary-nvim ];
++    dependencies = [ self.plenary-nvim ];
+     nvimRequireCheck = "harpoon";
+   };
  
-+  LazyVim = super.LazyVim.overrideAttrs {
-+    # Any other dependency is optional
-+    dependencies = with self; [ lazy-nvim ];
-+  };
-+
+   harpoon2 = super.harpoon2.overrideAttrs {
+-    dependencies = with self; [ plenary-nvim ];
++    dependencies = [ self.plenary-nvim ];
+     nvimRequireCheck = "harpoon";
+   };
+ 
+@@ -1107,7 +1067,7 @@ in
+   };
+ 
+   haskell-scope-highlighting-nvim = super.haskell-scope-highlighting-nvim.overrideAttrs {
+-    dependencies = with self; [ nvim-treesitter ];
++    dependencies = [ self.nvim-treesitter ];
+     nvimRequireCheck = "haskell-scope-highlighting";
+   };
+ 
+@@ -1134,7 +1094,7 @@ in
+   };
+ 
+   hunk-nvim = super.hunk-nvim.overrideAttrs {
+-    dependencies = with self; [ nui-nvim ];
++    dependencies = [ self.nui-nvim ];
+     nvimRequireCheck = "hunk";
+   };
+ 
+@@ -1189,7 +1149,7 @@ in
+   };
+ 
+   jellybeans-nvim = super.jellybeans-nvim.overrideAttrs {
+-    dependencies = with self; [ lush-nvim ];
++    dependencies = [ self.lush-nvim ];
+   };
+ 
+   jupytext-nvim = super.jupytext-nvim.overrideAttrs {
+@@ -1249,11 +1209,11 @@ in
+ 
+   LazyVim = super.LazyVim.overrideAttrs {
+     # Any other dependency is optional
+-    dependencies = with self; [ lazy-nvim ];
++    dependencies = [ self.lazy-nvim ];
+   };
+ 
    lazy-lsp-nvim = super.lazy-lsp-nvim.overrideAttrs {
-     dependencies = with self; [ nvim-lspconfig ];
+-    dependencies = with self; [ nvim-lspconfig ];
++    dependencies = [ self.nvim-lspconfig ];
      nvimRequireCheck = "lazy-lsp";
-@@ -1263,6 +1302,10 @@ in
-     nvimRequireCheck = "leetcode";
    };
  
-+  legendary-nvim = super.legendary-nvim.overrideAttrs {
-+    dependencies = with self; [ sqlite-lua ];
-+  };
-+
+@@ -1303,7 +1263,7 @@ in
+   };
+ 
+   legendary-nvim = super.legendary-nvim.overrideAttrs {
+-    dependencies = with self; [ sqlite-lua ];
++    dependencies = [ self.sqlite-lua ];
+   };
+ 
    lens-vim = super.lens-vim.overrideAttrs {
-     # remove duplicate g:lens#animate in doc/lens.txt
-     # https://github.com/NixOS/nixpkgs/pull/105810#issuecomment-740007985
-@@ -1288,6 +1331,35 @@ in
+@@ -1319,7 +1279,7 @@ in
+   };
+ 
+   lf-vim = super.lf-vim.overrideAttrs {
+-    dependencies = with self; [ vim-floaterm ];
++    dependencies = [ self.vim-floaterm ];
+   };
+ 
+   lightline-bufferline = super.lightline-bufferline.overrideAttrs {
+@@ -1327,7 +1287,7 @@ in
+   };
+ 
+   lir-nvim = super.lir-nvim.overrideAttrs {
+-    dependencies = with self; [ plenary-nvim ];
++    dependencies = [ self.plenary-nvim ];
      nvimRequireCheck = "lir";
    };
  
-+  lispdocs-nvim = super.lispdocs-nvim.overrideAttrs {
-+    dependencies = with self; [
-+      conjure
-+      sqlite-lua
-+      telescope-nvim
-+      plenary-nvim
-+    ];
-+  };
-+
-+  litee-calltree-nvim = super.litee-calltree-nvim.overrideAttrs {
-+    dependencies = with self; [ litee-nvim ];
-+  };
-+
-+  litee-filetree-nvim = super.litee-filetree-nvim.overrideAttrs {
-+    dependencies = with self; [ litee-nvim ];
-+  };
-+
-+  litee-symboltree-nvim = super.litee-symboltree-nvim.overrideAttrs {
-+    dependencies = with self; [ litee-nvim ];
-+  };
-+
-+  lspcontainers-nvim = super.lspcontainers-nvim.overrideAttrs {
-+    dependencies = with self; [ nvim-lspconfig ];
-+  };
-+
-+  lsp_extensions-nvim = super.lsp_extensions-nvim.overrideAttrs {
-+    dependencies = with self; [ plenary-nvim ];
-+  };
-+
-   lsp-progress-nvim = neovimUtils.buildNeovimPlugin {
-     luaAttr = luaPackages.lsp-progress-nvim;
-     nvimRequireCheck = "lsp-progress";
-@@ -1400,6 +1472,10 @@ in
-     nvimRequireCheck = "middleclass";
+@@ -1341,23 +1301,23 @@ in
    };
  
-+  mind-nvim = super.mind-nvim.overrideAttrs {
-+    dependencies = with self; [ plenary-nvim ];
-+  };
-+
-   minimap-vim = super.minimap-vim.overrideAttrs {
-     preFixup = ''
-       substituteInPlace $out/plugin/minimap.vim \
-@@ -1424,6 +1500,12 @@ in
-     meta.homepage = "https://github.com/jose-elias-alvarez/minsnip.nvim/";
+   litee-calltree-nvim = super.litee-calltree-nvim.overrideAttrs {
+-    dependencies = with self; [ litee-nvim ];
++    dependencies = [ self.litee-nvim ];
    };
  
-+  mkdnflow-nvim = super.mkdnflow-nvim.overrideAttrs {
-+    dependencies = with self; [
-+      plenary-nvim
-+    ];
-+  };
-+
-   moveline-nvim =
-     let
-       version = "2024-07-25";
-@@ -1467,6 +1549,10 @@ in
-     nvimRequireCheck = "multicursors";
+   litee-filetree-nvim = super.litee-filetree-nvim.overrideAttrs {
+-    dependencies = with self; [ litee-nvim ];
++    dependencies = [ self.litee-nvim ];
    };
  
-+  muren-nvim = super.muren-nvim.overrideAttrs {
-+    dependencies = with self; [ plenary-nvim ];
-+  };
-+
-   ncm2 = super.ncm2.overrideAttrs {
-     dependencies = with self; [ nvim-yarp ];
-     nvimRequireCheck = "ncm2";
-@@ -1515,6 +1601,15 @@ in
-     nvimRequireCheck = "neorg";
+   litee-symboltree-nvim = super.litee-symboltree-nvim.overrideAttrs {
+-    dependencies = with self; [ litee-nvim ];
++    dependencies = [ self.litee-nvim ];
    };
  
-+  neorg-telescope = super.neorg-telescope.overrideAttrs {
-+    buildInputs = [ luaPackages.lua-utils-nvim ];
-+    dependencies = with self; [
-+      neorg
-+      plenary-nvim
-+      telescope-nvim
-+    ];
-+  };
-+
-   neotest = super.neotest.overrideAttrs {
-     dependencies = with self; [
-       nvim-nio
-@@ -1523,14 +1618,77 @@ in
-     nvimRequirecheck = "neotest";
+   lspcontainers-nvim = super.lspcontainers-nvim.overrideAttrs {
+-    dependencies = with self; [ nvim-lspconfig ];
++    dependencies = [ self.nvim-lspconfig ];
    };
  
--  neotest-gradle = super.neotest-gradle.overrideAttrs {
+   lsp_extensions-nvim = super.lsp_extensions-nvim.overrideAttrs {
 -    dependencies = with self; [ plenary-nvim ];
--    nvimRequirecheck = "neotest-gradle";
-+  neotest-bash = super.neotest-bash.overrideAttrs {
-+    dependencies = with self; [
-+      neotest
-+      plenary-nvim
-+    ];
-+  };
-+
-+  neotest-dart = super.neotest-dart.overrideAttrs {
-+    dependencies = with self; [
-+      neotest
-+      nvim-nio
-+      plenary-nvim
-+    ];
-+  };
-+
-+  neotest-deno = super.neotest-deno.overrideAttrs {
-+    dependencies = with self; [
-+      neotest
-+      nvim-nio
-+      plenary-nvim
-+    ];
-+  };
-+
-+  neotest-dotnet = super.neotest-dotnet.overrideAttrs {
-+    dependencies = with self; [
-+      neotest
-+      nvim-nio
-+      plenary-nvim
-+    ];
-+  };
-+
-+  neotest-elixir = super.neotest-elixir.overrideAttrs {
-+    dependencies = with self; [
-+      neotest
-+      nvim-nio
-+      plenary-nvim
-+    ];
-+  };
-+
-+  neotest-foundry = super.neotest-foundry.overrideAttrs {
-+    dependencies = with self; [
-+      neotest
-+      nvim-nio
-+      plenary-nvim
-+    ];
-+  };
-+
-+  neotest-go = super.neotest-go.overrideAttrs {
-+    dependencies = with self; [
-+      neotest
-+      nvim-nio
-+      plenary-nvim
-+    ];
++    dependencies = [ self.plenary-nvim ];
    };
  
-   neotest-golang = super.neotest-golang.overrideAttrs {
--    dependencies = [ self.nvim-dap-go ];
--    nvimRequirecheck = "neotest-golang";
-+    dependencies = with self; [
-+      neotest
-+      nvim-nio
-+      nvim-dap-go
-+      nvim-treesitter
-+      plenary-nvim
-+    ];
-+  };
-+
-+  neotest-gradle = super.neotest-gradle.overrideAttrs {
-+    dependencies = with self; [
-+      neotest
-+      nvim-nio
-+      plenary-nvim
-+    ];
+   lsp-progress-nvim = neovimUtils.buildNeovimPlugin {
+@@ -1371,7 +1331,7 @@ in
    };
  
-   neotest-gtest = super.neotest-gtest.overrideAttrs {
-@@ -1542,6 +1700,13 @@ in
-     nvimRequirecheck = "neotest-gtest";
+   lualine-lsp-progress = super.lualine-lsp-progress.overrideAttrs {
+-    dependencies = with self; [ lualine-nvim ];
++    dependencies = [ self.lualine-nvim ];
    };
  
-+  neotest-haskell = super.neotest-haskell.overrideAttrs {
-+    dependencies = with self; [
-+      neotest
-+      plenary-nvim
-+    ];
-+  };
-+
-   neotest-java = super.neotest-java.overrideAttrs {
-     dependencies = with self; [
-       neotest
-@@ -1568,9 +1733,21 @@ in
-     nvimRequirecheck = "neotest-pest";
+   luasnip = super.luasnip.overrideAttrs {
+@@ -1380,7 +1340,7 @@ in
    };
  
-+  neotest-phpunit = super.neotest-phpunit.overrideAttrs {
-+    dependencies = with self; [
-+      neotest
-+      plenary-nvim
-+      nvim-nio
-+    ];
-+  };
-+
-   neotest-playwright = super.neotest-playwright.overrideAttrs {
--    dependencies = [ self.telescope-nvim ];
--    nvimRequirecheck = "neotest-playwright";
-+    dependencies = with self; [
-+      neotest
-+      nvim-nio
-+      plenary-nvim
-+      telescope-nvim
-+    ];
+   luasnip-latex-snippets-nvim = super.luasnip-latex-snippets-nvim.overrideAttrs {
+-    dependencies = with self; [ luasnip ];
++    dependencies = [ self.luasnip ];
    };
  
-   neotest-plenary = super.neotest-plenary.overrideAttrs {
-@@ -1591,10 +1768,26 @@ in
-     nvimRequirecheck = "neotest-python";
+   lz-n = neovimUtils.buildNeovimPlugin {
+@@ -1457,7 +1417,7 @@ in
    };
  
-+  neotest-rspec = super.neotest-rspec.overrideAttrs {
-+    dependencies = with self; [
-+      neotest
-+      plenary-nvim
-+    ];
-+  };
-+
-+  neotest-rust = super.neotest-rust.overrideAttrs {
-+    dependencies = with self; [
-+      neotest
-+      nvim-nio
-+      plenary-nvim
-+    ];
-+  };
-+
-   neotest-scala = super.neotest-scala.overrideAttrs {
-     dependencies = with self; [
-       neotest
-       nvim-nio
-+      plenary-nvim
-     ];
-     nvimRequirecheck = "neotest-scala";
-   };
-@@ -1632,6 +1825,10 @@ in
-     nvimRequireCheck = "neuron";
+   mason-tool-installer-nvim = super.mason-tool-installer-nvim.overrideAttrs {
+-    dependencies = with self; [ mason-nvim ];
++    dependencies = [ self.mason-nvim ];
+     nvimRequireCheck = "mason-tool-installer";
    };
  
-+  nlsp-settings-nvim = super.nlsp-settings-nvim.overrideAttrs {
-+    dependencies = with self; [ nvim-lspconfig ];
-+  };
-+
+@@ -1473,7 +1433,7 @@ in
+   };
+ 
+   mind-nvim = super.mind-nvim.overrideAttrs {
+-    dependencies = with self; [ plenary-nvim ];
++    dependencies = [ self.plenary-nvim ];
+   };
+ 
+   minimap-vim = super.minimap-vim.overrideAttrs {
+@@ -1501,9 +1461,7 @@ in
+   };
+ 
+   mkdnflow-nvim = super.mkdnflow-nvim.overrideAttrs {
+-    dependencies = with self; [
+-      plenary-nvim
+-    ];
++    dependencies = [ self.plenary-nvim ];
+   };
+ 
+   moveline-nvim =
+@@ -1550,11 +1508,11 @@ in
+   };
+ 
+   muren-nvim = super.muren-nvim.overrideAttrs {
+-    dependencies = with self; [ plenary-nvim ];
++    dependencies = [ self.plenary-nvim ];
+   };
+ 
+   ncm2 = super.ncm2.overrideAttrs {
+-    dependencies = with self; [ nvim-yarp ];
++    dependencies = [ self.nvim-yarp ];
+     nvimRequireCheck = "ncm2";
+   };
+ 
+@@ -1567,30 +1525,30 @@ in
+   };
+ 
+   ncm2-neoinclude = super.ncm2-neoinclude.overrideAttrs {
+-    dependencies = with self; [ neoinclude-vim ];
++    dependencies = [ self.neoinclude-vim ];
+   };
+ 
+   ncm2-neosnippet = super.ncm2-neosnippet.overrideAttrs {
+-    dependencies = with self; [ neosnippet-vim ];
++    dependencies = [ self.neosnippet-vim ];
+   };
+ 
+   ncm2-syntax = super.ncm2-syntax.overrideAttrs {
+-    dependencies = with self; [ neco-syntax ];
++    dependencies = [ self.neco-syntax ];
+   };
+ 
+   ncm2-ultisnips = super.ncm2-ultisnips.overrideAttrs {
+-    dependencies = with self; [ ultisnips ];
++    dependencies = [ self.ultisnips ];
+   };
+ 
+   neoconf-nvim = super.neoconf-nvim.overrideAttrs {
+-    dependencies = with self; [ nvim-lspconfig ];
++    dependencies = [ self.nvim-lspconfig ];
+ 
+     doInstallCheck = true;
+     nvimRequireCheck = "neoconf";
+   };
+ 
+   neogit = super.neogit.overrideAttrs {
+-    dependencies = with self; [ plenary-nvim ];
++    dependencies = [ self.plenary-nvim ];
+     nvimRequireCheck = "neogit";
+   };
+ 
+@@ -1826,7 +1784,7 @@ in
+   };
+ 
+   nlsp-settings-nvim = super.nlsp-settings-nvim.overrideAttrs {
+-    dependencies = with self; [ nvim-lspconfig ];
++    dependencies = [ self.nvim-lspconfig ];
+   };
+ 
    noctis-nvim = super.noctis-nvim.overrideAttrs {
-     dependencies = [ self.lush-nvim ];
+@@ -1834,7 +1792,7 @@ in
    };
-@@ -1661,6 +1858,23 @@ in
+ 
+   noice-nvim = super.noice-nvim.overrideAttrs {
+-    dependencies = with self; [ nui-nvim ];
++    dependencies = [ self.nui-nvim ];
+     nvimRequirecheck = "noice";
+   };
+ 
+@@ -1854,7 +1812,7 @@ in
+   };
+ 
+   null-ls-nvim = super.null-ls-nvim.overrideAttrs {
+-    dependencies = with self; [ plenary-nvim ];
++    dependencies = [ self.plenary-nvim ];
      nvimRequireCheck = "null-ls";
    };
  
-+  nvchad = super.nvchad.overrideAttrs {
-+    # You've signed up for a distro, providing dependencies.
-+    dependencies = with self; [
-+      gitsigns-nvim
-+      luasnip
-+      mason-nvim
-+      nvim-cmp
-+      nvim-lspconfig
-+      telescope-nvim
-+      nvim-treesitter
-+    ];
-+  };
-+
-+  nvchad-ui = super.nvchad-ui.overrideAttrs {
-+    dependencies = with self; [ nvzone-volt ];
-+  };
-+
-   nvim-biscuits = super.nvim-biscuits.overrideAttrs {
-     dependencies = with self; [
-       nvim-treesitter
-@@ -1668,11 +1882,19 @@ in
-     ];
+@@ -1872,7 +1830,7 @@ in
    };
  
-+  nvim-cokeline = super.nvim-cokeline.overrideAttrs {
-+    dependencies = with self; [ plenary-nvim ];
-+  };
-+
+   nvchad-ui = super.nvchad-ui.overrideAttrs {
+-    dependencies = with self; [ nvzone-volt ];
++    dependencies = [ self.nvzone-volt ];
+   };
+ 
+   nvim-biscuits = super.nvim-biscuits.overrideAttrs {
+@@ -1883,25 +1841,25 @@ in
+   };
+ 
+   nvim-cokeline = super.nvim-cokeline.overrideAttrs {
+-    dependencies = with self; [ plenary-nvim ];
++    dependencies = [ self.plenary-nvim ];
+   };
+ 
    nvim-coverage = super.nvim-coverage.overrideAttrs {
-     dependencies = with self; [ plenary-nvim ];
+-    dependencies = with self; [ plenary-nvim ];
++    dependencies = [ self.plenary-nvim ];
      nvimRequireCheck = "coverage";
    };
  
-+  nvim-fzf-commands = super.nvim-fzf-commands.overrideAttrs {
-+    dependencies = with self; [ nvim-fzf ];
-+  };
-+
+   nvim-fzf-commands = super.nvim-fzf-commands.overrideAttrs {
+-    dependencies = with self; [ nvim-fzf ];
++    dependencies = [ self.nvim-fzf ];
+   };
+ 
    nvim-dap-python = super.nvim-dap-python.overrideAttrs {
-     dependencies = with self; [ nvim-dap ];
+-    dependencies = with self; [ nvim-dap ];
++    dependencies = [ self.nvim-dap ];
      nvimRequireCheck = "dap-python";
-@@ -1683,6 +1905,10 @@ in
+   };
+ 
+   nvim-dap-rego = super.nvim-dap-rego.overrideAttrs {
+-    dependencies = with self; [ nvim-dap ];
++    dependencies = [ self.nvim-dap ];
      nvimRequireCheck = "dap-rego";
    };
  
-+  nvim-dap-rr = super.nvim-dap-rr.overrideAttrs {
-+    dependencies = [ self.nvim-dap ];
-+  };
-+
-   nvim-dap-ui = super.nvim-dap-ui.overrideAttrs {
-     dependencies = with self; [
-       nvim-dap
-@@ -1693,9 +1919,12 @@ in
-     nvimRequireCheck = "dapui";
+@@ -1920,11 +1878,11 @@ in
    };
  
--  nvim-dap-rr = super.nvim-dap-rr.overrideAttrs {
--    dependencies = [ self.nvim-dap ];
--    nvimRequireCheck = "nvim-dap-rr";
-+  nvim-dap-virtual-text = super.nvim-dap-virtual-text.overrideAttrs {
-+    dependencies = with self; [ nvim-dap ];
-+  };
-+
-+  nvim-FeMaco-lua = super.nvim-FeMaco-lua.overrideAttrs {
-+    dependencies = with self; [ nvim-treesitter ];
+   nvim-dap-virtual-text = super.nvim-dap-virtual-text.overrideAttrs {
+-    dependencies = with self; [ nvim-dap ];
++    dependencies = [ self.nvim-dap ];
+   };
+ 
+   nvim-FeMaco-lua = super.nvim-FeMaco-lua.overrideAttrs {
+-    dependencies = with self; [ nvim-treesitter ];
++    dependencies = [ self.nvim-treesitter ];
    };
  
    nvim-genghis = super.nvim-genghis.overrideAttrs {
-@@ -1784,6 +2013,14 @@ in
-     nvimRequireCheck = "nvim-navic";
+@@ -1935,9 +1893,7 @@ in
    };
  
-+  nvim-paredit = super.nvim-paredit.overrideAttrs {
-+    dependencies = with self; [ nvim-treesitter ];
-+  };
-+
-+  nvim-rip-substitute = super.nvim-rip-substitute.overrideAttrs {
-+    buildInputs = [ ripgrep ];
-+  };
-+
-   nvim-spectre = super.nvim-spectre.overrideAttrs (
-     old:
-     let
-@@ -1947,6 +2184,10 @@ in
-     nvimRequireCheck = "overseer";
+   nvim-gps = super.nvim-gps.overrideAttrs {
+-    dependencies = with self; [
+-      nvim-treesitter
+-    ];
++    dependencies = [ self.nvim-treesitter ];
    };
  
-+  package-info-nvim = super.package-info-nvim.overrideAttrs {
-+    dependencies = [ self.nui-nvim ];
-+  };
-+
-   inherit parinfer-rust;
- 
-   parpar-nvim = super.parpar-nvim.overrideAttrs {
-@@ -1988,6 +2229,10 @@ in
-     nvimRequireCheck = "plenary";
+   nvim-lsp-file-operations = super.nvim-lsp-file-operations.overrideAttrs {
+@@ -1946,12 +1902,12 @@ in
    };
  
-+  popup-nvim = super.popup-nvim.overrideAttrs {
-+    dependencies = with self; [ plenary-nvim ];
-+  };
-+
+   nvim-lsputils = super.nvim-lsputils.overrideAttrs {
+-    dependencies = with self; [ popfix ];
++    dependencies = [ self.popfix ];
+     nvimRequireCheck = "lsputil.codeAction";
+   };
+ 
+   nvim-metals = super.nvim-metals.overrideAttrs {
+-    dependencies = with self; [ plenary-nvim ];
++    dependencies = [ self.plenary-nvim ];
+     dontBuild = true;
+     nvimRequireCheck = "metals";
+   };
+@@ -2042,7 +1998,7 @@ in
+       };
+     in
+     {
+-      dependencies = with self; [ plenary-nvim ];
++      dependencies = [ self.plenary-nvim ];
+       postInstall = ''
+         ln -s ${spectre_oxi}/lib/libspectre_oxi.* $out/lua/spectre_oxi.so
+       '';
+@@ -2097,20 +2053,20 @@ in
+   };
+ 
+   nvim-ufo = super.nvim-ufo.overrideAttrs {
+-    dependencies = with self; [ promise-async ];
++    dependencies = [ self.promise-async ];
+     nvimRequireCheck = "ufo";
+   };
+ 
+   nvzone-menu = super.nvzone-menu.overrideAttrs {
+-    dependencies = with self; [ nvzone-volt ];
++    dependencies = [ self.nvzone-volt ];
+   };
+ 
+   nvzone-minty = super.nvzone-minty.overrideAttrs {
+-    dependencies = with self; [ nvzone-volt ];
++    dependencies = [ self.nvzone-volt ];
+   };
+ 
+   obsidian-nvim = super.obsidian-nvim.overrideAttrs {
+-    dependencies = with self; [ plenary-nvim ];
++    dependencies = [ self.plenary-nvim ];
+     nvimRequireCheck = "obsidian";
+   };
+ 
+@@ -2230,7 +2186,7 @@ in
+   };
+ 
+   popup-nvim = super.popup-nvim.overrideAttrs {
+-    dependencies = with self; [ plenary-nvim ];
++    dependencies = [ self.plenary-nvim ];
+   };
+ 
    Preview-nvim = super.Preview-nvim.overrideAttrs {
-     patches = [
-       (substituteAll {
-@@ -1997,6 +2242,10 @@ in
-     ];
+@@ -2247,7 +2203,7 @@ in
    };
  
-+  qmk-nvim = super.qmk-nvim.overrideAttrs {
-+    dependencies = [ self.plenary-nvim ];
-+  };
-+
    range-highlight-nvim = super.range-highlight-nvim.overrideAttrs {
-     dependencies = with self; [ cmd-parser-nvim ];
+-    dependencies = with self; [ cmd-parser-nvim ];
++    dependencies = [ self.cmd-parser-nvim ];
      nvimRequireCheck = "range-highlight";
-@@ -2029,6 +2278,10 @@ in
-     nvimRequireCheck = "refactoring";
    };
  
-+  renamer-nvim = super.renamer-nvim.overrideAttrs {
-+    dependencies = [ self.plenary-nvim ];
-+  };
-+
-   # needs  "http" and "json" treesitter grammars too
-   rest-nvim = super.rest-nvim.overrideAttrs {
-     dependencies = with self; [
-@@ -2066,10 +2319,22 @@ in
-     nvimRequireCheck = "rustaceanvim";
+@@ -2305,7 +2261,7 @@ in
    };
  
-+  rust-tools-nvim = super.rust-tools-nvim.overrideAttrs {
+   roslyn-nvim = super.roslyn-nvim.overrideAttrs {
+-    dependencies = with self; [ nvim-lspconfig ];
 +    dependencies = [ self.nvim-lspconfig ];
-+  };
-+
-+  samodostal-image-nvim = super.samodostal-image-nvim.overrideAttrs {
-+    dependencies = [ self.plenary-nvim ];
-+  };
-+
-   scretch-nvim = super.scretch-nvim.overrideAttrs {
-     nvimRequireCheck = "scretch";
+     nvimRequireCheck = "roslyn";
    };
  
-+  searchbox-nvim = super.searchbox-nvim.overrideAttrs {
-+    dependencies = [ self.nui-nvim ];
-+  };
-+
-   sg-nvim = super.sg-nvim.overrideAttrs (
-     old:
-     let
-@@ -2122,8 +2387,9 @@ in
+@@ -2366,7 +2322,7 @@ in
+       };
+     in
+     {
+-      dependencies = with self; [ plenary-nvim ];
++      dependencies = [ self.plenary-nvim ];
+       postInstall = ''
+         mkdir -p $out/target/debug
+         ln -s ${sg-nvim-rust}/{bin,lib}/* $out/target/debug
+@@ -2482,7 +2438,7 @@ in
+   );
  
-   smart-open-nvim = super.smart-open-nvim.overrideAttrs {
-     dependencies = with self; [
--      telescope-nvim
-+      plenary-nvim
-       sqlite-lua
-+      telescope-nvim
-     ];
+   ssr = super.ssr-nvim.overrideAttrs {
+-    dependencies = with self; [ nvim-treesitter ];
++    dependencies = [ self.nvim-treesitter ];
+     nvimRequireCheck = "ssr";
    };
  
-@@ -2352,6 +2618,7 @@ in
-     dependencies = with self; [
-       sqlite-lua
-       telescope-nvim
-+      plenary-nvim
-     ];
+@@ -2561,7 +2517,7 @@ in
+     };
+ 
+   syntax-tree-surfer = super.syntax-tree-surfer.overrideAttrs {
+-    dependencies = with self; [ nvim-treesitter ];
++    dependencies = [ self.nvim-treesitter ];
+     meta.maintainers = with lib.maintainers; [ callumio ];
+     nvimRequireCheck = "syntax-tree-surfer";
+   };
+@@ -2623,7 +2579,7 @@ in
    };
  
-@@ -2406,6 +2673,13 @@ in
-     ];
-   };
- 
-+  telescope-live-grep-args-nvim = super.telescope-live-grep-args-nvim.overrideAttrs {
-+    dependencies = with self; [
-+      plenary-nvim
-+      telescope-nvim
-+    ];
-+  };
-+
-   telescope-lsp-handlers-nvim = super.telescope-lsp-handlers-nvim.overrideAttrs {
-     dependencies = with self; [
-       plenary-nvim
-@@ -2452,7 +2726,10 @@ in
-   };
- 
-   telescope-undo-nvim = super.telescope-undo-nvim.overrideAttrs {
+   telescope-fzf-native-nvim = super.telescope-fzf-native-nvim.overrideAttrs {
 -    dependencies = with self; [ telescope-nvim ];
-+    dependencies = with self; [
-+      plenary-nvim
-+      telescope-nvim
-+    ];
++    dependencies = [ self.telescope-nvim ];
+     buildPhase = "make";
+     meta.platforms = lib.platforms.all;
+   };
+@@ -2636,7 +2592,7 @@ in
    };
  
-   telescope-vim-bookmarks-nvim = super.telescope-vim-bookmarks-nvim.overrideAttrs {
-@@ -2469,6 +2746,12 @@ in
-     ];
+   telescope-fzy-native-nvim = super.telescope-fzy-native-nvim.overrideAttrs (old: {
+-    dependencies = with self; [ telescope-nvim ];
++    dependencies = [ self.telescope-nvim ];
+     preFixup =
+       let
+         fzy-lua-native-path = "deps/fzy-lua-native";
+@@ -2696,11 +2652,11 @@ in
    };
  
-+  telescope-zf-native-nvim = super.telescope-zf-native-nvim.overrideAttrs {
-+    dependencies = with self; [
-+      telescope-nvim
-+    ];
-+  };
-+
+   telescope-project-nvim = super.telescope-project-nvim.overrideAttrs {
+-    dependencies = with self; [ plenary-nvim ];
++    dependencies = [ self.plenary-nvim ];
+   };
+ 
+   telescope-nvim = super.telescope-nvim.overrideAttrs {
+-    dependencies = with self; [ plenary-nvim ];
++    dependencies = [ self.plenary-nvim ];
+   };
+ 
+   telescope-smart-history-nvim = super.telescope-smart-history-nvim.overrideAttrs {
+@@ -2711,11 +2667,11 @@ in
+   };
+ 
+   telescope-symbols-nvim = super.telescope-symbols-nvim.overrideAttrs {
+-    dependencies = with self; [ telescope-nvim ];
++    dependencies = [ self.telescope-nvim ];
+   };
+ 
+   telescope-ui-select-nvim = super.telescope-ui-select-nvim.overrideAttrs {
+-    dependencies = with self; [ telescope-nvim ];
++    dependencies = [ self.telescope-nvim ];
+   };
+ 
+   telescope-ultisnips-nvim = super.telescope-ultisnips-nvim.overrideAttrs {
+@@ -2747,9 +2703,7 @@ in
+   };
+ 
+   telescope-zf-native-nvim = super.telescope-zf-native-nvim.overrideAttrs {
+-    dependencies = with self; [
+-      telescope-nvim
+-    ];
++    dependencies = with self; [ telescope-nvim ];
+   };
+ 
    quarto-nvim = super.quarto-nvim.overrideAttrs {
-     dependencies = with self; [
-       nvim-lspconfig
+@@ -2797,7 +2751,7 @@ in
+   };
+ 
+   tssorter-nvim = super.tssorter-nvim.overrideAttrs {
+-    dependencies = with self; [ nvim-treesitter ];
++    dependencies = [ self.nvim-treesitter ];
+     nvimRequireCheck = "tssorter";
+   };
+ 
+@@ -2870,19 +2824,19 @@ in
+   };
+ 
+   vim-addon-async = super.vim-addon-async.overrideAttrs {
+-    dependencies = with self; [ vim-addon-signs ];
++    dependencies = [ self.vim-addon-signs ];
+   };
+ 
+   vim-addon-background-cmd = super.vim-addon-background-cmd.overrideAttrs {
+-    dependencies = with self; [ vim-addon-mw-utils ];
++    dependencies = [ self.vim-addon-mw-utils ];
+   };
+ 
+   vim-addon-completion = super.vim-addon-completion.overrideAttrs {
+-    dependencies = with self; [ tlib_vim ];
++    dependencies = [ self.tlib_vim ];
+   };
+ 
+   vim-addon-goto-thing-at-cursor = super.vim-addon-goto-thing-at-cursor.overrideAttrs {
+-    dependencies = with self; [ tlib_vim ];
++    dependencies = [ self.tlib_vim ];
+   };
+ 
+   vim-addon-manager = super.vim-addon-manager.overrideAttrs {
+@@ -2946,7 +2900,7 @@ in
+   };
+ 
+   vim-bazel = super.vim-bazel.overrideAttrs {
+-    dependencies = with self; [ vim-maktaba ];
++    dependencies = [ self.vim-maktaba ];
+   };
+ 
+   vim-beancount = super.vim-beancount.overrideAttrs {
+@@ -2956,7 +2910,7 @@ in
+   vim-clap = callPackage ./vim-clap { };
+ 
+   vim-codefmt = super.vim-codefmt.overrideAttrs {
+-    dependencies = with self; [ vim-maktaba ];
++    dependencies = [ self.vim-maktaba ];
+   };
+ 
+   # Due to case-sensitivety issues, the hash differs on Darwin systems, see:
+@@ -2986,7 +2940,7 @@ in
+   };
+ 
+   vim-easytags = super.vim-easytags.overrideAttrs {
+-    dependencies = with self; [ vim-misc ];
++    dependencies = [ self.vim-misc ];
+     patches = [
+       (fetchpatch {
+         # https://github.com/xolox/vim-easytags/pull/170 fix version detection for universal-ctags
+@@ -3033,7 +2987,7 @@ in
+     };
+ 
+   vim-gist = super.vim-gist.overrideAttrs {
+-    dependencies = with self; [ webapi-vim ];
++    dependencies = [ self.webapi-vim ];
+   };
+ 
+   vim-grammarous = super.vim-grammarous.overrideAttrs {
+@@ -3099,7 +3053,7 @@ in
+   };
+ 
+   vim-pluto = super.vim-pluto.overrideAttrs {
+-    dependencies = with self; [ denops-vim ];
++    dependencies = [ self.denops-vim ];
+   };
+ 
+   # The GitHub repository returns 404, which breaks the update script
+@@ -3127,7 +3081,7 @@ in
+   };
+ 
+   vim-speeddating = super.vim-speeddating.overrideAttrs {
+-    dependencies = with self; [ vim-repeat ];
++    dependencies = [ self.vim-repeat ];
+   };
+ 
+   vim-stylish-haskell = super.vim-stylish-haskell.overrideAttrs (old: {
+@@ -3141,7 +3095,7 @@ in
+   });
+ 
+   vim-surround = super.vim-surround.overrideAttrs {
+-    dependencies = with self; [ vim-repeat ];
++    dependencies = [ self.vim-repeat ];
+   };
+ 
+   vim-tabby = super.vim-tabby.overrideAttrs {
+@@ -3149,12 +3103,12 @@ in
+   };
+ 
+   vim-textobj-entire = super.vim-textobj-entire.overrideAttrs {
+-    dependencies = with self; [ vim-textobj-user ];
++    dependencies = [ self.vim-textobj-user ];
+     meta.maintainers = with lib.maintainers; [ farlion ];
+   };
+ 
+   vim-unimpaired = super.vim-unimpaired.overrideAttrs {
+-    dependencies = with self; [ vim-repeat ];
++    dependencies = [ self.vim-repeat ];
+   };
+ 
+   vim-wakatime = super.vim-wakatime.overrideAttrs {
+@@ -3191,7 +3145,7 @@ in
+     pname = "vim2nix";
+     version = "1.0";
+     src = ./vim2nix;
+-    dependencies = with self; [ vim-addon-manager ];
++    dependencies = [ self.vim-addon-manager ];
+   };
+ 
+   vimacs = super.vimacs.overrideAttrs {
+@@ -3244,7 +3198,7 @@ in
+   };
+ 
+   vimshell-vim = super.vimshell-vim.overrideAttrs {
+-    dependencies = with self; [ vimproc-vim ];
++    dependencies = [ self.vimproc-vim ];
+   };
+ 
+   vim-zettel = super.vim-zettel.overrideAttrs {
+@@ -3263,7 +3217,7 @@ in
+   };
+ 
+   wtf-nvim = super.wtf-nvim.overrideAttrs {
+-    dependencies = with self; [ nui-nvim ];
++    dependencies = [ self.nui-nvim ];
+     nvimRequireCheck = "wtf";
+   };
+ 
+@@ -3272,7 +3226,7 @@ in
+   };
+ 
+   yazi-nvim = super.yazi-nvim.overrideAttrs {
+-    dependencies = with self; [ plenary-nvim ];
++    dependencies = [ self.plenary-nvim ];
+     nvimRequireCheck = "yazi";
+   };
+ 

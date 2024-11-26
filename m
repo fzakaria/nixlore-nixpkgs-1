@@ -1,42 +1,27 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "darinkishore" <darinkishore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] opensc: 0.25.1 -> 0.26.0
-Date: Tue, 26 Nov 2024 18:42:11 +0000
-Message-ID: <355910.r2462424500@nixpkgs.nixlore.dev>
-In-Reply-To: <355910@nixpkgs.nixlore.dev>
-References: <355910@nixpkgs.nixlore.dev>
+Subject: Re: Hyprland: Default Invalid Session Entry
+Date: Tue, 26 Nov 2024 19:27:58 +0000
+Message-ID: <355912.c2501756871@nixpkgs.nixlore.dev>
+In-Reply-To: <355912@nixpkgs.nixlore.dev>
+References: <355912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355910#pullrequestreview-2462424500
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355912#issuecomment-2501756871
+X-GitHub-Login: darinkishore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good, looks like one driver was disabled which might not be suitable for a backport to stable. Could we maybe revert https://github.com/OpenSC/OpenSC/pull/3152?
+for anyone else experiencing this issue:
 
-## `nixpkgs-review` result
+programs.hyprland.withUWSM  = true;
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+and in home manager, make sure you disable systemd
+wayland.windowManager.hyprland.systemd.enable = false;
 
-Command: `nixpkgs-review pr 355910`
 
----
-### `x86_64-linux`
+my hyprland launched, but was super buggy, graphics were broken, and all sorts of other errors.
 
-  :white_check_mark: 15 packages built:
+setting these two things fixed it.
 
-- chrome-token-signing
-- hw-probe
-- libdigidocpp
-- libdigidocpp.bin
-- libdigidocpp.dev
-- libdigidocpp.lib
-- opensc
-- pkcs11-provider
-- qdigidoc
-- rng-tools
-- step-kms-plugin
-- tpm2-pkcs11
-- tpm2-pkcs11.bin
-- tpm2-pkcs11.dev
-- vmware-horizon-client
+hope it saves somebody an hour or two.

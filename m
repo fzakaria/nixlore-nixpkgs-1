@@ -1,15 +1,17 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] horizon-eda: fix build
-Date: Tue, 26 Nov 2024 14:25:20 +0000
-Message-ID: <358910.c2500941354@nixpkgs.nixlore.dev>
-In-Reply-To: <358910@nixpkgs.nixlore.dev>
-References: <358910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nginx: fix compatibility with zlib-ng
+Date: Tue, 26 Nov 2024 14:27:43 +0000
+Message-ID: <358812.r2461703646@nixpkgs.nixlore.dev>
+In-Reply-To: <358812@nixpkgs.nixlore.dev>
+References: <358812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358910#issuecomment-2500941354
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358812#pullrequestreview-2461703646
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jue89 Done.
+Approved.
+
+Reviewed-by: ulrikstrid <ulrikstrid@users.noreply.github.com>

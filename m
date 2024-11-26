@@ -1,27 +1,17 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zen-browser: init at 1.0.1-a.22
-Date: Tue, 26 Nov 2024 04:32:29 +0000
-Message-ID: <347222.rc1857754717@nixpkgs.nixlore.dev>
-In-Reply-To: <347222.patch.f946c505ed28@nixpkgs.nixlore.dev>
-References: <347222@nixpkgs.nixlore.dev> <347222.patch.f946c505ed28@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos-rebuild: init build-image subcommand
+Date: Tue, 26 Nov 2024 11:55:03 +0000
+Message-ID: <347275.c2500505352@nixpkgs.nixlore.dev>
+In-Reply-To: <347275@nixpkgs.nixlore.dev>
+References: <347275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347222#discussion_r1857754717
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347275#issuecomment-2500505352
+X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ze/zen-browser-unwrapped/package.nix b/pkgs/by-name/ze/zen-browser-unwrapped/package.nix
-> @@ -0,0 +1,436 @@
-> [...]
-> +      matthewpi
-> +      titaniumtown
-> +    ];
-> +    platforms = [
-> +      "aarch64-linux"
-> +      "x86_64-linux"
-> +    ];
-> +  };
+Added changelog entry and a short section in the manual.
 
-Make this `platforms.firefox`.
+~But seemingly broke efi-image_eltorito.drv in the process. At it, but please don't merge atm.~ -> I believe that wasn't me, but https://github.com/NixOS/nixpkgs/pull/156754

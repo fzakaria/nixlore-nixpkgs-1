@@ -1,15 +1,17 @@
-From: "cooparo" <cooparo@users.noreply.github.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.python-bitcoinlib: rename from bitcoinlib
-Date: Tue, 26 Nov 2024 16:27:34 +0000
-Message-ID: <358492.c2501330492@nixpkgs.nixlore.dev>
-In-Reply-To: <358492@nixpkgs.nixlore.dev>
-References: <358492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs: fix flaky test
+Date: Tue, 26 Nov 2024 16:37:32 +0000
+Message-ID: <358227.r2462100697@nixpkgs.nixlore.dev>
+In-Reply-To: <358227@nixpkgs.nixlore.dev>
+References: <358227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358492#issuecomment-2501330492
-X-GitHub-Login: cooparo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358227#pullrequestreview-2462100697
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, should be good (hope it's the last time I say it)
+Approved.
+
+Reviewed-by: aduh95 <aduh95@users.noreply.github.com>

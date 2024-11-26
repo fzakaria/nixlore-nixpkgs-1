@@ -1,43 +1,29 @@
-From: "Thatoo" <Thatoo@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_virt-manager_4.1.0_=E2=86=92_5.0.0?=
-Date: Tue, 26 Nov 2024 22:00:03 +0000
-Message-ID: <359433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.ml-collections: 0.1.1 -> 1.0.0
+Date: Tue, 26 Nov 2024 22:00:13 +0000
+Message-ID: <359265.c2502021507@nixpkgs.nixlore.dev>
+In-Reply-To: <359265@nixpkgs.nixlore.dev>
+References: <359265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/359433
-X-GitHub-Login: Thatoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359265#issuecomment-2502021507
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Package Information
+## `nixpkgs-review` result
 
-- Package name: virt-manager
-- Latest released version: 5.0.0
-- Current version on the unstable channel: 4.1.0
-- Current version on the stable/release channel: 4.1.0
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-## Checklist
-
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-## Notify maintainers
-
-@qknight
-@offlinehacker
-@fpletz
-@globin
+Command: `nixpkgs-review pr 359265`
 
 ---
+### `x86_64-linux`
 
-Note for maintainers: Please tag this issue in your PR.
+  :white_check_mark: 4 packages built:
 
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/359433
+- python311Packages.ml-collections
+- python311Packages.ml-collections.dist
+- python312Packages.ml-collections
+- python312Packages.ml-collections.dist

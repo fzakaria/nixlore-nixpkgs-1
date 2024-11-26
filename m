@@ -1,108 +1,46 @@
 From: "phaer" <hello@phaer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/16] virtualisation/digital-ocean: use system.build.image
-Date: Tue, 26 Nov 2024 16:46:02 +0000
-Message-ID: <359339.patch.77fce1dc584c@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/16] virtualisation/azure-image: use system.build.image
+Date: Tue, 26 Nov 2024 16:46:03 +0000
+Message-ID: <359339.patch.f3563c996e07@nixpkgs.nixlore.dev>
 In-Reply-To: <359339@nixpkgs.nixlore.dev>
 References: <359339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359339/commits/77fce1dc584c4ea42f182bb3f45b3f40f283e18f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359339/commits/f3563c996e070676a180a0c7f2d35e96fbc472c4
 X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../virtualisation/digital-ocean-image.nix    | 70 ++++++++++++-------
- 1 file changed, 46 insertions(+), 24 deletions(-)
+ nixos/modules/virtualisation/azure-image.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/virtualisation/digital-ocean-image.nix b/nixos/modules/virtualisation/digital-ocean-image.nix
-index b6ef01516e34..3d9fe52bb0db 100644
---- a/nixos/modules/virtualisation/digital-ocean-image.nix
-+++ b/nixos/modules/virtualisation/digital-ocean-image.nix
-@@ -14,6 +14,7 @@ in
+diff --git a/nixos/modules/virtualisation/azure-image.nix b/nixos/modules/virtualisation/azure-image.nix
+index 76d8a3bb365b..53021e635b07 100644
+--- a/nixos/modules/virtualisation/azure-image.nix
++++ b/nixos/modules/virtualisation/azure-image.nix
+@@ -13,6 +13,7 @@ in
    imports = [
-     ./digital-ocean-config.nix
+     ./azure-common.nix
      ./disk-size-option.nix
 +    ../image/file-options.nix
      (lib.mkRenamedOptionModuleWith {
        sinceRelease = 2411;
        from = [
-@@ -57,32 +58,53 @@ in
+@@ -61,10 +62,14 @@ in
    };
  
-   #### implementation
--  config = {
--    system.build.digitalOceanImage = import ../../lib/make-disk-image.nix {
--      name = "digital-ocean-image";
-+  config =
-+    let
-       format = "qcow2";
--      postVM =
--        let
--          compress =
--            {
--              "gzip" = "${pkgs.gzip}/bin/gzip";
--              "bzip2" = "${pkgs.bzip2}/bin/bzip2";
--            }
--            .${cfg.compressionMethod};
--        in
--        ''
--          ${compress} $diskImage
--        '';
--      configFile =
--        if cfg.configFile == null then
--          config.virtualisation.digitalOcean.defaultConfigFile
--        else
--          cfg.configFile;
--      inherit (config.virtualisation) diskSize;
--      inherit config lib pkgs;
--    };
-+    in
-+    {
-+      image.extension = lib.concatStringsSep "." [
-+        format
-+        (
-+          {
-+            "gzip" = "gz";
-+            "bzip2" = "bz2";
-+          }
-+          .${cfg.compressionMethod}
-+        )
-+      ];
-+      system.nixos.tags = [ "digital-ocean" ];
-+      system.build.image = config.system.build.digitalOceanImage;
-+      system.build.digitalOceanImage = import ../../lib/make-disk-image.nix {
-+        name = "digital-ocean-image";
-+        inherit (config.image) baseName;
-+        inherit (config.virtualisation) diskSize;
-+        inherit
-+          config
-+          lib
-+          pkgs
-+          format
-+          ;
-+        postVM =
-+          let
-+            compress =
-+              {
-+                "gzip" = "${pkgs.gzip}/bin/gzip";
-+                "bzip2" = "${pkgs.bzip2}/bin/bzip2";
-+              }
-+              .${cfg.compressionMethod};
-+          in
-+          ''
-+            ${compress} $diskImage
-+          '';
-+        configFile =
-+          if cfg.configFile == null then
-+            config.virtualisation.digitalOcean.defaultConfigFile
-+          else
-+            cfg.configFile;
-+      };
- 
--  };
-+    };
- 
-   meta.maintainers = with maintainers; [
-     arianvp
+   config = {
++    image.extension = "vhd";
++    system.nixos.tags = [ "azure" ];
++    system.build.image = config.system.build.azureImage;
+     system.build.azureImage = import ../../lib/make-disk-image.nix {
+       name = "azure-image";
++      inherit (config.image) baseName;
+       postVM = ''
+-        ${pkgs.vmTools.qemu}/bin/qemu-img convert -f raw -o subformat=fixed,force_size -O vpc $diskImage $out/disk.vhd
++        ${pkgs.vmTools.qemu}/bin/qemu-img convert -f raw -o subformat=fixed,force_size -O vpc $diskImage $out/${config.image.fileName}
+         rm $diskImage
+       '';
+       configFile = ./azure-config-user.nix;

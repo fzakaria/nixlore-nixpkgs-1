@@ -1,40 +1,38 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] firefox-esr-128-unwrapped: 128.4.0esr -> 128.5.0esr
-Date: Tue, 26 Nov 2024 16:14:31 +0000
-Message-ID: <359324.patch.3fa8e947c850@nixpkgs.nixlore.dev>
-In-Reply-To: <359324@nixpkgs.nixlore.dev>
-References: <359324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netbox: 4.1.3 -> 4.1.7
+Date: Tue, 26 Nov 2024 16:16:43 +0000
+Message-ID: <359270.c2501285828@nixpkgs.nixlore.dev>
+In-Reply-To: <359270@nixpkgs.nixlore.dev>
+References: <359270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359324/commits/3fa8e947c85009113bac296ca825d473e338632d
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359270#issuecomment-2501285828
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.mozilla.org/en-US/firefox/128.5.0/releasenotes/
-https://www.mozilla.org/en-US/security/advisories/mfsa2024-64/
+## `nixpkgs-review` result
 
-Fixes: CVE-2024-11691, CVE-2024-11692, CVE-2024-11694, CVE-2024-11695,
-       CVE-2024-11696, CVE-2024-11697, CVE-2024-11698, CVE-2024-11699
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 359270`
+
 ---
- .../networking/browsers/firefox/packages/firefox-esr-128.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/applications/networking/browsers/firefox/packages/firefox-esr-128.nix b/pkgs/applications/networking/browsers/firefox/packages/firefox-esr-128.nix
-index f6528930ff8f..4f9d1cf01c5c 100644
---- a/pkgs/applications/networking/browsers/firefox/packages/firefox-esr-128.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages/firefox-esr-128.nix
-@@ -9,10 +9,10 @@
- 
- buildMozillaMach rec {
-   pname = "firefox";
--  version = "128.4.0esr";
-+  version = "128.5.0esr";
-   src = fetchurl {
-     url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
--    sha512 = "e720b1f993926d73f5a5727648f753176ac2fd093fb0b71393946bbc5919ce5fc7b88b82960bd1aa427b5663c7f659828dc6702485fc0c1e7a6961571c67faa3";
-+    sha512 = "ff20f18f92c5e9cd1d9eaf7c38cec61bcab2dca8dd2817519b712bc1f760b5c6e290212acf3289152764e5130e01626950b7ecd9327b2c587b24a246591afd67";
-   };
- 
-   meta = {
+  :white_check_mark: 13 packages built:
+
+- netbox
+- python311Packages.netbox-bgp
+- python311Packages.netbox-bgp.dist
+- python311Packages.netbox-documents
+- python311Packages.netbox-documents.dist
+- python311Packages.netbox-reorder-rack
+- python311Packages.netbox-reorder-rack.dist
+- python312Packages.netbox-bgp
+- python312Packages.netbox-bgp.dist
+- python312Packages.netbox-documents
+- python312Packages.netbox-documents.dist
+- python312Packages.netbox-reorder-rack
+- python312Packages.netbox-reorder-rack.dist

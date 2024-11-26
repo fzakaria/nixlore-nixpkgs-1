@@ -1,29 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.hcs-utils: fix build
-Date: Tue, 26 Nov 2024 13:41:42 +0000
-Message-ID: <359237.c2500835891@nixpkgs.nixlore.dev>
-In-Reply-To: <359237@nixpkgs.nixlore.dev>
-References: <359237@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] linuxPackages.nvidiaPackages.production: 550.127.05 -> 550.135
+Date: Tue, 26 Nov 2024 13:41:45 +0000
+Message-ID: <359290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359237#issuecomment-2500835891
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359290
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-24.11`, triggered by a label in #358567.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 359237`
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python311Packages.hcs-utils
-- python311Packages.hcs-utils.dist
-- python312Packages.hcs-utils
-- python312Packages.hcs-utils.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/359290
+base-commit: 98f4971aa21355f16ea2f13c591159a110b8ca41

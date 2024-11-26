@@ -1,16 +1,15 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix cross-compilation for fwupd
-Date: Tue, 26 Nov 2024 09:32:12 +0000
-Message-ID: <351182.c2500109097@nixpkgs.nixlore.dev>
-In-Reply-To: <351182@nixpkgs.nixlore.dev>
-References: <351182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rime-ls: init at 0.4.0
+Date: Tue, 26 Nov 2024 09:57:56 +0000
+Message-ID: <351508.merged.1732615076@nixpkgs.nixlore.dev>
+In-Reply-To: <351508@nixpkgs.nixlore.dev>
+References: <351508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351182#issuecomment-2500109097
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351508
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI qt5 discover is broken on master and unmaintained, so that's fine.
-We should probably mark it as broken.
+Merged into master as a833a6d94a8e6224e8e6c09ed3d47860665f67ee.

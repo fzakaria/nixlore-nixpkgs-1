@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python312Packages.mypy-boto3-directconnect: 1.35.0 -> 1.35.69
-Date: Tue, 26 Nov 2024 11:54:19 +0000
-Message-ID: <359258.patch.5818ad941f93@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python312Packages.mypy-boto3-networkmanager: 1.35.0 -> 1.35.69
+Date: Tue, 26 Nov 2024 11:54:20 +0000
+Message-ID: <359258.patch.ef1f077b34ce@nixpkgs.nixlore.dev>
 In-Reply-To: <359258@nixpkgs.nixlore.dev>
 References: <359258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359258/commits/5818ad941f938ab050fba0a0d9f47e50691ed381
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359258/commits/ef1f077b34cec0caac6a359c53bf3fe5d280c440
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index d3f3c16ffd36..62e7cfc2a9a5 100644
+index 62e7cfc2a9a5..0701e49639cd 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -402,8 +402,8 @@ rec {
-       "sha256-KOvVP0ttOXBxmDF05GPRNvr2fKUc6+qJz3Pw53oAI+o=";
+@@ -954,8 +954,8 @@ rec {
+       "sha256-i4h13QqDO65bSTlxdt5hN6iXag578jc3Mv7bOHBZkpQ=";
  
-   mypy-boto3-directconnect =
--    buildMypyBoto3Package "directconnect" "1.35.0"
--      "sha256-HCSark4bQG673j5KZ1ZULwNiOBk/cichkGwuH1XNAPk=";
-+    buildMypyBoto3Package "directconnect" "1.35.69"
-+      "sha256-GD1z4qFr5lhUUM74z3hC9iRFfJUpQkGEEyA/dq3G/1c=";
+   mypy-boto3-networkmanager =
+-    buildMypyBoto3Package "networkmanager" "1.35.0"
+-      "sha256-z1YOK7DoyTEWnaWJ8x8VKZNETw/7jPXBjmN4ZX7m5E0=";
++    buildMypyBoto3Package "networkmanager" "1.35.69"
++      "sha256-zTWtchusIiyp5CLz2kEeKrLVueg5Par92sufw0EM5mM=";
  
-   mypy-boto3-discovery =
-     buildMypyBoto3Package "discovery" "1.35.66"
+   mypy-boto3-nimble =
+     buildMypyBoto3Package "nimble" "1.35.0"

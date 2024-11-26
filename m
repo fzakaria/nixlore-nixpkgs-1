@@ -1,19 +1,15 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/user-groups: add a toggle for user account creation
-Date: Tue, 26 Nov 2024 14:49:38 +0000
-Message-ID: <358646.c2501015418@nixpkgs.nixlore.dev>
-In-Reply-To: <358646@nixpkgs.nixlore.dev>
-References: <358646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord: bump all versions
+Date: Tue, 26 Nov 2024 14:57:01 +0000
+Message-ID: <358730.c2501036031@nixpkgs.nixlore.dev>
+In-Reply-To: <358730@nixpkgs.nixlore.dev>
+References: <358730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358646#issuecomment-2501015418
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358730#issuecomment-2501036031
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I did not, I do not use userborn and nor do I have an understanding of it.
-
-Currently implementing tests for system users (which can also be disabled by this system), might take a look afterwards.
-
-Edit: judging by the module, userborn will also try to access `user.name` and fail. A similar filterAttrs trick might work here.
+The latest stable build for linux is now `0.0.76`.

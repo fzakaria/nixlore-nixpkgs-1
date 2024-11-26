@@ -1,96 +1,20 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fwupd: 2.0.1 -> 2.0.2
-Date: Tue, 26 Nov 2024 13:59:58 +0000
-Message-ID: <359279.c2500878766@nixpkgs.nixlore.dev>
-In-Reply-To: <359279@nixpkgs.nixlore.dev>
-References: <359279@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] llama-cpp: 3887 -> 4154
+Date: Tue, 26 Nov 2024 14:01:38 +0000
+Message-ID: <359296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359279#issuecomment-2500878766
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359296
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-24.11`, triggered by a label in #358908.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 359279`
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- libsForQt5.discover
-
-  :white_check_mark: 26 packages built:
-
-- fwupd
-- fwupd.debug
-- fwupd.dev
-- fwupd.devdoc
-- fwupd.installedTests
-- fwupd.lib
-- fwupd.man
-- gnome-firmware
-- gnome-software
-- kdePackages.discover
-- kdePackages.discover.debug
-- kdePackages.discover.dev
-- kdePackages.discover.devtools
-- libsForQt5.kinfocenter
-- pantheon.elementary-greeter
-- pantheon.elementary-onboarding
-- pantheon.elementary-settings-daemon
-- pantheon.switchboard-plug-about
-- pantheon.switchboard-plug-pantheon-shell
-- pantheon.switchboard-plug-power
-- pantheon.switchboard-plug-security-privacy
-- pantheon.switchboard-with-plugs
-- pantheon.wingpanel-applications-menu
-- pantheon.wingpanel-indicator-power
-- pantheon.wingpanel-quick-settings
-- pantheon.wingpanel-with-indicators
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
 ---
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- libsForQt5.discover
-
-  :white_check_mark: 25 packages built:
-
-- fwupd
-- fwupd.debug
-- fwupd.dev
-- fwupd.devdoc
-- fwupd.installedTests
-- fwupd.lib
-- fwupd.man
-- gnome-firmware
-- kdePackages.discover
-- kdePackages.discover.debug
-- kdePackages.discover.dev
-- kdePackages.discover.devtools
-- libsForQt5.kinfocenter
-- pantheon.elementary-greeter
-- pantheon.elementary-onboarding
-- pantheon.elementary-settings-daemon
-- pantheon.switchboard-plug-about
-- pantheon.switchboard-plug-pantheon-shell
-- pantheon.switchboard-plug-power
-- pantheon.switchboard-plug-security-privacy
-- pantheon.switchboard-with-plugs
-- pantheon.wingpanel-applications-menu
-- pantheon.wingpanel-indicator-power
-- pantheon.wingpanel-quick-settings
-- pantheon.wingpanel-with-indicators
-
----
-### `x86_64-darwin`
-
----
-### `aarch64-darwin`
+GitHub: https://github.com/NixOS/nixpkgs/pull/359296
+base-commit: 98f4971aa21355f16ea2f13c591159a110b8ca41

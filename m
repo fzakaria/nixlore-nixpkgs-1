@@ -1,17 +1,22 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-run-bin: 1.7.3 -> 1.7.4
-Date: Tue, 26 Nov 2024 07:53:46 +0000
-Message-ID: <359166.r2460669116@nixpkgs.nixlore.dev>
-In-Reply-To: <359166@nixpkgs.nixlore.dev>
-References: <359166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kraft: 0.8.6 -> 0.9.4, add cloudripper as maintainer
+Date: Tue, 26 Nov 2024 07:59:06 +0000
+Message-ID: <359088.rc1857989533@nixpkgs.nixlore.dev>
+In-Reply-To: <359088.patch.f9afd9e5f3b7@nixpkgs.nixlore.dev>
+References: <359088@nixpkgs.nixlore.dev> <359088.patch.f9afd9e5f3b7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359166#pullrequestreview-2460669116
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359088#discussion_r1857989533
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/kr/kraft/package.nix b/pkgs/by-name/kr/kraft/package.nix
+> @@ -1,21 +1,31 @@
+> -{ lib
+> +{ pkgs
 
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+```suggestion
+{
+```

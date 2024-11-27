@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "hraban" <hraban@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kraft: 0.8.6 -> 0.9.4, add cloudripper as maintainer
-Date: Wed, 27 Nov 2024 14:58:45 +0000
-Message-ID: <359088.merged.1732719525@nixpkgs.nixlore.dev>
-In-Reply-To: <359088@nixpkgs.nixlore.dev>
-References: <359088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sbcl: Disable failing doCheck on aarch64-darwin
+Date: Wed, 27 Nov 2024 15:08:00 +0000
+Message-ID: <359214.c2504114750@nixpkgs.nixlore.dev>
+In-Reply-To: <359214@nixpkgs.nixlore.dev>
+References: <359214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359088
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359214#issuecomment-2504114750
+X-GitHub-Login: hraban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 64edd99db0e71161886690ebcf23055725db3c38.
+According to https://superuser.com/questions/82123/mac-whats-cfusertextencoding-for it's a environment variable that gets injected into processes by mac if a file `~/.CFUserTextEncoding` exists. The envvar has the format `<userid in hex>:0:0;` hence the 0x15F = 351. I'm surprised we haven't run into this anywhere else...

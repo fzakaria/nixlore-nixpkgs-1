@@ -1,23 +1,24 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "j0hax" <j0hax@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.noisereduce: init at 3.0.2
-Date: Wed, 27 Nov 2024 07:31:48 +0000
-Message-ID: <359500.r2464082595@nixpkgs.nixlore.dev>
-In-Reply-To: <359500@nixpkgs.nixlore.dev>
-References: <359500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages_latest.broadcom_sta: add patch to compile on Kernel 6.12
+Date: Wed, 27 Nov 2024 07:31:53 +0000
+Message-ID: <359484.rc1860073236@nixpkgs.nixlore.dev>
+In-Reply-To: <359484.rc1859993736@nixpkgs.nixlore.dev>
+References: <359484@nixpkgs.nixlore.dev> <359484.rc1859993736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359500#pullrequestreview-2464082595
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359484#discussion_r1860073236
+X-GitHub-Login: j0hax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream also has [tests](https://github.com/timsainb/noisereduce/blob/v3.0.2/test_reduction.py). If they are not part of the PyPI releases, please consider to switch to the source from GitHub as the releases are [tagged](https://github.com/timsainb/noisereduce/tags).
+> diff --git a/pkgs/os-specific/linux/broadcom-sta/default.nix b/pkgs/os-specific/linux/broadcom-sta/default.nix
+> @@ -66,7 +76,9 @@ stdenv.mkDerivation {
+>  
+>    nativeBuildInputs = kernel.moduleBuildDependencies;
+>  
+> -  patches = map (patch: "${rpmFusionPatches}/${patch}") patchset;
+> +  patches = map (patch: "${rpmFusionPatches}/${patch}") patchset ++ [
+> +    "${manjaro-patches}/017-linux612.patch"
 
-`torch` is an [extra](https://github.com/timsainb/noisereduce/blob/v3.0.2/setup.py#L26) requirement.
-
-```
-  optional-dependencies = {
-    PyTorch = [ torch ];
-  };
-```
+Good idea. I also changed the URL from Manjaro's repository to a primary source (a Gist posted by the patch author).

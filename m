@@ -1,15 +1,15 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] factorio: 2.0.20 -> 2.0.21
-Date: Wed, 27 Nov 2024 13:30:53 +0000
-Message-ID: <359022.closed.1732714253@nixpkgs.nixlore.dev>
-In-Reply-To: <359022@nixpkgs.nixlore.dev>
-References: <359022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nginx: fix compatibility with zlib-ng
+Date: Wed, 27 Nov 2024 13:34:02 +0000
+Message-ID: <358812.c2503892859@nixpkgs.nixlore.dev>
+In-Reply-To: <358812@nixpkgs.nixlore.dev>
+References: <358812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359022
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358812#issuecomment-2503892859
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+ofborg stuck again. :crying_cat_face:

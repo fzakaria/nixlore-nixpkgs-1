@@ -1,15 +1,15 @@
-From: "hassankhan" <hassankhan@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: libSDL3
-Date: Mon, 25 Nov 2024 02:27:40 +0000
-Message-ID: <324694.c2496546976@nixpkgs.nixlore.dev>
-In-Reply-To: <324694@nixpkgs.nixlore.dev>
-References: <324694@nixpkgs.nixlore.dev>
+Subject: Re: py3status: Module vpn_status could not be loaded (cannot import name GLib, introspection typelib not found)
+Date: Wed, 27 Nov 2024 17:31:20 +0000
+Message-ID: <324796.c2504429643@nixpkgs.nixlore.dev>
+In-Reply-To: <324796@nixpkgs.nixlore.dev>
+References: <324796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324694#issuecomment-2496546976
-X-GitHub-Login: hassankhan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324796#issuecomment-2504429643
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would be nice if the [additional SDL libraries](https://wiki.libsdl.org/SDL3/Libraries) also were packaged too.
+https://github.com/NixOS/nixpkgs/pull/359630

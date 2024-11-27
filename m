@@ -1,13 +1,13 @@
-From: "D4ndellion" <D4ndellion@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/taler: init module
-Date: Wed, 27 Nov 2024 14:06:29 +0000
-Message-ID: <332699.rc1860724796@nixpkgs.nixlore.dev>
+Date: Wed, 27 Nov 2024 14:19:57 +0000
+Message-ID: <332699.rc1860752365@nixpkgs.nixlore.dev>
 In-Reply-To: <332699.rc1848777340@nixpkgs.nixlore.dev>
 References: <332699@nixpkgs.nixlore.dev> <332699.rc1848777340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332699#discussion_r1860724796
-X-GitHub-Login: D4ndellion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332699#discussion_r1860752365
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,13 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    environment.systemPackages = [ cfg.package ];
 
-`propagatedBuildInputs` won't patch the scripts in `$out/bin`, which include
+I see. Well, the module doesn't really depend on this to work, so I think it would be better if we fix this in the packages themselves, instead.
 
-* `taler-config` (uses gnunet-config)
-* `taler-terms-generator` (uses taler-config)
-* `taler-exchange-dbconfig` (uses taler-config)
-* `taler-auditor-dbconfig`(uses taler-config)
-* `taler-exchange-helper-measure-test-form` (uses taler-config)
-* `taler-unified-setup.sh` (uses taler-config)
-
-I dont know if the `dbconfig` ones are important, and the `taler-terms-generator` is blocked on https://github.com/NixOS/nixpkgs/pull/357535 anyways. (though I would consider that one kind of important)
+**Edit:** Opened a PR for this in https://github.com/NixOS/nixpkgs/pull/359602

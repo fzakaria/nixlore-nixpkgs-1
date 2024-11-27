@@ -1,15 +1,17 @@
-From: "wrbbz" <wrbbz@users.noreply.github.com>
+From: "Intuinewin" <Intuinewin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulumi-bin: 3.138.0 -> 3.141.0
-Date: Wed, 27 Nov 2024 11:31:50 +0000
-Message-ID: <358725.closed.1732707110@nixpkgs.nixlore.dev>
-In-Reply-To: <358725@nixpkgs.nixlore.dev>
-References: <358725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rectangle: 0.84 -> 0.85
+Date: Wed, 27 Nov 2024 11:39:57 +0000
+Message-ID: <358674.r2464776370@nixpkgs.nixlore.dev>
+In-Reply-To: <358674@nixpkgs.nixlore.dev>
+References: <358674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358725
-X-GitHub-Login: wrbbz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358674#pullrequestreview-2464776370
+X-GitHub-Login: Intuinewin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: Intuinewin <Intuinewin@users.noreply.github.com>

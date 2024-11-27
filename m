@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] htmldoc: 1.9.18 -> 1.9.19
-Date: Tue, 26 Nov 2024 22:33:42 +0000
-Message-ID: <358039.c2502069918@nixpkgs.nixlore.dev>
-In-Reply-To: <358039@nixpkgs.nixlore.dev>
-References: <358039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freebsd: Add support for aarch64
+Date: Wed, 27 Nov 2024 01:39:38 +0000
+Message-ID: <358053.merged.1732671578@nixpkgs.nixlore.dev>
+In-Reply-To: <358053@nixpkgs.nixlore.dev>
+References: <358053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358039#issuecomment-2502069918
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358053
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #359446
+Merged into master as 07f8638828759644300c7b331f964cfbca517879.

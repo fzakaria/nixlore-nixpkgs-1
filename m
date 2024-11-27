@@ -1,15 +1,18 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "valdur55" <valdur55@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: pixman (`armv7l` cross)
-Date: Wed, 27 Nov 2024 18:41:58 +0000
-Message-ID: <359616.c2504571121@nixpkgs.nixlore.dev>
-In-Reply-To: <359616@nixpkgs.nixlore.dev>
-References: <359616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.py3status: Fix typelib
+Date: Wed, 27 Nov 2024 18:45:30 +0000
+Message-ID: <359630.c2504576212@nixpkgs.nixlore.dev>
+In-Reply-To: <359630@nixpkgs.nixlore.dev>
+References: <359630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/359616#issuecomment-2504571121
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359630#issuecomment-2504576212
+X-GitHub-Login: valdur55
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Before doing more digging do you have a chance to check if new `pixman` release just fixes it? https://github.com/NixOS/nixpkgs/pull/353959
+Just out of curiosity looked whole list of depenencies and found out that pydbus can be removed from list, because at py3status 3.60 we stopped using pydbus.
+Found it in two lists: 
+https://github.com/NixOS/nixpkgs/blob/47e0d37b8ad949319ff261d750baed7d4b500971/pkgs/development/python-modules/py3status/default.nix#L16
+and https://github.com/NixOS/nixpkgs/blob/47e0d37b8ad949319ff261d750baed7d4b500971/pkgs/development/python-modules/py3status/default.nix#L43

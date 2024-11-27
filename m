@@ -1,21 +1,19 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "bkp5190" <bkp5190@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Internal compiler error (Segmentation fault) in GCC when building z3, qtwebengine
-Date: Wed, 27 Nov 2024 14:44:45 +0000
-Message-ID: <355935.c2504059028@nixpkgs.nixlore.dev>
-In-Reply-To: <355935@nixpkgs.nixlore.dev>
-References: <355935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitlab-runner: 17.2.0 -> 17.6.0
+Date: Wed, 27 Nov 2024 14:47:30 +0000
+Message-ID: <356040.c2504065675@nixpkgs.nixlore.dev>
+In-Reply-To: <356040@nixpkgs.nixlore.dev>
+References: <356040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355935#issuecomment-2504059028
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356040#issuecomment-2504065675
+X-GitHub-Login: bkp5190
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[posting here the same thing as in matrix]
+> Thank you for your contribution!
+> 
+> In #359329 we update to 17.6.1, then we can also continue here. Can you please update this PR to 17.6.0 and then we should be able to merge this then :)
 
-If the crashes are non-deterministic it might be hardware failure. I'd suggest running memtest just in case.
-
-For example `cp_gimplify_expr()` is a conversion from C++ frontend representation to GIMPLE. Those should crash all the time if they go wrong. Other crashes are in other subsystems, like `unify_nodes()` or `compute_fn_summary()`. Them all being `SIGSEGV`s is suspicious (usually `gcc` internal asserts and produces slightly more meaning ful errors).
-
-Thus I would explore hardware stability angle.
+17.6.0 or 17.6.1?

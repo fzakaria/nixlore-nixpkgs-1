@@ -1,31 +1,48 @@
-From: "Juanjo Presa" <juanjop@gmail.com>
+From: "itsvic-dev" <itsvic-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/os-release: make default_hostname distroId
-Date: Wed, 27 Nov 2024 12:57:53 +0000
-Message-ID: <359571.patch.5a6ea278da9a@nixpkgs.nixlore.dev>
-In-Reply-To: <359571@nixpkgs.nixlore.dev>
-References: <359571@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nodemon: fix package meta
+Date: Wed, 27 Nov 2024 12:59:39 +0000
+Message-ID: <359572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359571/commits/5a6ea278da9a822471410a0e0f7a743527adc39a
-X-GitHub-Login: oneingan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359572
+X-GitHub-Login: itsvic-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/misc/version.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Corrected the package metadata, which also fixes both `lib.getExe` and `nix run` with the nodemon package.
+Closes #359570.
 
-diff --git a/nixos/modules/misc/version.nix b/nixos/modules/misc/version.nix
-index f77261b162a6..9e9d5f9de4e7 100644
---- a/nixos/modules/misc/version.nix
-+++ b/nixos/modules/misc/version.nix
-@@ -41,7 +41,7 @@ let
-       IMAGE_VERSION = optionalString (config.system.image.version != null) config.system.image.version;
-       VARIANT = optionalString (cfg.variantName != null) cfg.variantName;
-       VARIANT_ID = optionalString (cfg.variant_id != null) cfg.variant_id;
--      DEFAULT_HOSTNAME = config.networking.fqdnOrHostName;
-+      DEFAULT_HOSTNAME = config.system.nixos.distroId;
-       SUPPORT_END = "2025-06-30";
-     };
- 
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/359572
+base-commit: 3426d4110f34261cc3015c361d76fd4880fb5ff1

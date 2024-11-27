@@ -1,22 +1,27 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "GetPsyched" <GetPsyched@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos-render-docs-redirects: init
-Date: Wed, 27 Nov 2024 09:33:12 +0000
-Message-ID: <357383.rc1860313935@nixpkgs.nixlore.dev>
-In-Reply-To: <357383.patch.ae8024214522@nixpkgs.nixlore.dev>
-References: <357383@nixpkgs.nixlore.dev> <357383.patch.ae8024214522@nixpkgs.nixlore.dev>
+Date: Wed, 27 Nov 2024 09:36:30 +0000
+Message-ID: <357383.rc1860319791@nixpkgs.nixlore.dev>
+In-Reply-To: <357383.rc1860284909@nixpkgs.nixlore.dev>
+References: <357383@nixpkgs.nixlore.dev> <357383.rc1860284909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357383#discussion_r1860313935
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357383#discussion_r1860319791
+X-GitHub-Login: GetPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nixos-render-docs-redirects/package.nix b/pkgs/by-name/ni/nixos-render-docs-redirects/package.nix
-> @@ -0,0 +1,31 @@
-> +{
-> +  lib,
-> +  python3,
-> +  redirectsFile ? ./.,
+> diff --git a/pkgs/by-name/ni/nixos-render-docs-redirects/src/nixos_render_docs_redirects/__init__.py b/pkgs/by-name/ni/nixos-render-docs-redirects/src/nixos_render_docs_redirects/__init__.py
+> @@ -0,0 +1,134 @@
+> [...]
+> +    # Insert the new identifier in alphabetical order
+> +    new_redirects = list(redirects.items())
+> +    insertion_index = 0
+> +    for i, (key, _) in enumerate(new_redirects):
+> +        if identifier > key:
+> +            insertion_index = i + 1
+> +        else:
+> +            break
 
-It appears more sensible to me to make that either mandatory or fully optional, because right now the default will just not do the right thing. As it stands, there is no way to know how to use it except reading the code, but when misued it should at least throw an error message that gives a hint at where the intervention must happen (at the moment the error would come from within the script, and that's not helpful because that's not where you'd have to fix it).
+The equality test do take order into account. Comparing normal `dict` objects don't, but I've converted the `dict`s into a list of tuples, which do assert the order of elements.

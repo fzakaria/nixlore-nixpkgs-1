@@ -1,20 +1,17 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "karstx" <karstx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Need to export NIX_XDG_DESKTOP_PORTAL_DIR to user systemd environment under sway too
-Date: Wed, 27 Nov 2024 21:05:31 +0000
-Message-ID: <357464.c2504768097@nixpkgs.nixlore.dev>
-In-Reply-To: <357464@nixpkgs.nixlore.dev>
-References: <357464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] q2pro: 3510 -> 0-unstable-2025-01-02
+Date: Wed, 27 Nov 2024 22:54:31 +0000
+Message-ID: <357496.c2504946713@nixpkgs.nixlore.dev>
+In-Reply-To: <357496@nixpkgs.nixlore.dev>
+References: <357496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357464#issuecomment-2504768097
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357496#issuecomment-2504946713
+X-GitHub-Login: karstx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe the issue lies in how sway gets started. In my case, sway get's started like this (home-manager bash module, no SDDM involved):
-```
-home-manager.users.${USERNAME}.programs.bash.profileExtra = ''
-  [ "$(tty)" = "/dev/tty1" ] && exec systemd-cat --identifier=sway ${pkgs.sway}/bin/sway
-'';
-```
+> The app icon currently appears broken on darwin, but that will be fixed separately with #358247
+
+Rebased changes have this fixed now

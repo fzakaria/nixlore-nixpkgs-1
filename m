@@ -1,30 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "vedantmgoyal9" <vedantmgoyal9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.noisereduce: init at 3.0.2
-Date: Wed, 27 Nov 2024 07:25:40 +0000
-Message-ID: <359500.rc1860065990@nixpkgs.nixlore.dev>
-In-Reply-To: <359500.patch.df963f8a07eb@nixpkgs.nixlore.dev>
-References: <359500@nixpkgs.nixlore.dev> <359500.patch.df963f8a07eb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aliae: 0.22.2 -> 0.23.0
+Date: Wed, 27 Nov 2024 07:30:16 +0000
+Message-ID: <359289.r2464105287@nixpkgs.nixlore.dev>
+In-Reply-To: <359289@nixpkgs.nixlore.dev>
+References: <359289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359500#discussion_r1860065990
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359289#pullrequestreview-2464105287
+X-GitHub-Login: vedantmgoyal9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/noisereduce/default.nix b/pkgs/development/python-modules/noisereduce/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +
-> +  build-system = [
-> +    numpy
-> +    scipy
-> +    librosa
-> +    tqdm
-> +  ];
-> +
+Approved.
 
-```suggestion
-  pythonImportsCheck = [ "noisereduce" ];
-
-```
+Reviewed-by: vedantmgoyal9 <vedantmgoyal9@users.noreply.github.com>

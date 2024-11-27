@@ -1,15 +1,15 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opentofu: patch plugins to use opentofu plugin registry
-Date: Wed, 27 Nov 2024 21:20:47 +0000
-Message-ID: <358522.c2504786642@nixpkgs.nixlore.dev>
-In-Reply-To: <358522@nixpkgs.nixlore.dev>
-References: <358522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lnav: 0.12.2 -> 0.12.3
+Date: Wed, 27 Nov 2024 21:36:54 +0000
+Message-ID: <358117.c2504806296@nixpkgs.nixlore.dev>
+In-Reply-To: <358117@nixpkgs.nixlore.dev>
+References: <358117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358522#issuecomment-2504786642
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358117#issuecomment-2504806296
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aanderse thanks! i rebased it now ✌️
+This is the actual culprit: https://github.com/NixOS/nixpkgs/pull/357675

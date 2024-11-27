@@ -1,27 +1,25 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_sile:_0.15.6_=E2=86=92_0.15.7?=
-Date: Wed, 27 Nov 2024 21:41:27 +0000
-Message-ID: <359303.rc1861272428@nixpkgs.nixlore.dev>
-In-Reply-To: <359303.patch.9be80e3867ea@nixpkgs.nixlore.dev>
-References: <359303@nixpkgs.nixlore.dev> <359303.patch.9be80e3867ea@nixpkgs.nixlore.dev>
+Subject: Re: Tracking: Outdated {neo}vimPlugins
+Date: Wed, 27 Nov 2024 21:42:30 +0000
+Message-ID: <359498.c2504815926@nixpkgs.nixlore.dev>
+In-Reply-To: <359498@nixpkgs.nixlore.dev>
+References: <359498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359303#discussion_r1861272428
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/359498#issuecomment-2504815926
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/si/sile/package.nix b/pkgs/by-name/si/sile/package.nix
-> @@ -115,6 +115,9 @@ stdenv.mkDerivation (finalAttrs: {
->        ps:
->        with ps;
->        [
-> +        # used for module detection, also recommended at runtime for 3rd party module installation
-> +        luarocks
+> I hope, that when I will rewrite pluginupdate.py, I could check whether a repository is archived and throw a warning.
 
-Hmm I'm not sure about this... The idea is to enable the user to add additional lua modules? If yes, they I'd recommend a completely new approach, that fits the Nix culture:
+I wonder if you would need an API key for that. See https://github.com/NixOS/nixpkgs/pull/90257  for previous attempts. IIRC, the choice was made to not require the usage of an github token. 
 
-Create 2 packages: `sile` and `sile.passthru.unwrapped`. The later won't be functional outside a `LUA_{,C}PATH` environment that includes at least the packages listed below. The former will wrap the `sile` binary of the later, such that the top-level attribute will be functional out of the box ("batteries included"), and the later will be used by advanced users who know how to define their environment such that it will include the lua dependencies etc. (see https://direnv.net/ for example).
+Now I would like to have the licence and even better the plugin description. One hackish way to do that would be to add another overlay "metadata.nix". This way you can regenerate only generated.nix or if you have a token both generated.nix and metadata.nix. In terms of eval it's still a perf hit.
 
-What do you think of the idea?
+Back to this MR, if only we had cache hits statistics that would make the job a lot easier ! I myself have a minimalistic approach regarding nix vim plugins: I install only fondamental or complex plugins via nix and install small simple ones via https://github.com/nvim-neorocks/rocks.nvim. I find installing vim plugins via nix a bit too complex for most plugins which are simple and developed dynamically.
+I am sympathetic to the idea of removing some plugins but that feels like a huge task since we dont know which ones are used. Worst case we could revert a removal.
+One idea I fancy but no one seems interested to maintain is maybe to provide an exhaustive nix-community/vim-plugins overlay (or even in the neovim-nightly repo) and keep in nixpkgs only popular plugins with > X stars (X ~ 10 ?).
+
+To sum up, I will follow the decision of the other maintainers :)

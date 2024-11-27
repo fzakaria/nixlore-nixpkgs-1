@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.ms-python.python: Add aarch64-linux support
-Date: Wed, 27 Nov 2024 21:56:50 +0000
-Message-ID: <358779.merged.1732744610@nixpkgs.nixlore.dev>
-In-Reply-To: <358779@nixpkgs.nixlore.dev>
-References: <358779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.mitmproxy: 11.0.0 -> 11.0.1
+Date: Wed, 27 Nov 2024 21:58:46 +0000
+Message-ID: <358996.merged.1732744726@nixpkgs.nixlore.dev>
+In-Reply-To: <358996@nixpkgs.nixlore.dev>
+References: <358996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358779
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358996
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0da9e4ec6b56915dd49271ca32571a92654bb21f.
+Merged into master as 649af92bce3dd46135d7a8a51401ecc61b667a03.

@@ -1,172 +1,167 @@
 From: "eljamm" <fedi.jamoussi@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] taler-exchange: add missing script dependencies
-Date: Wed, 27 Nov 2024 15:43:20 +0000
-Message-ID: <359602.patch.563402a32691@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] taler-exchange: add passthru.tests
+Date: Wed, 27 Nov 2024 15:43:21 +0000
+Message-ID: <359602.patch.2cc0985f29da@nixpkgs.nixlore.dev>
 In-Reply-To: <359602@nixpkgs.nixlore.dev>
 References: <359602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359602/commits/563402a326912fcd59c470c7af0eb48184a50dcf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359602/commits/2cc0985f29da8ea7e1d9154bb1c037030a0ed295
 X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ta/taler-exchange/package.nix | 104 +++++++++++++++++++--
- 1 file changed, 96 insertions(+), 8 deletions(-)
+ pkgs/by-name/ta/taler-exchange/package.nix    |  2 +
+ pkgs/by-name/ta/taler-exchange/sphinx.nix     | 58 +++++++++++++++++
+ .../ta/taler-exchange/test-scripts.nix        | 62 +++++++++++++++++++
+ 3 files changed, 122 insertions(+)
+ create mode 100644 pkgs/by-name/ta/taler-exchange/sphinx.nix
+ create mode 100644 pkgs/by-name/ta/taler-exchange/test-scripts.nix
 
 diff --git a/pkgs/by-name/ta/taler-exchange/package.nix b/pkgs/by-name/ta/taler-exchange/package.nix
-index 31c347b9e8c2..365fd3ca4b3e 100644
+index 365fd3ca4b3e..a06255951bf6 100644
 --- a/pkgs/by-name/ta/taler-exchange/package.nix
 +++ b/pkgs/by-name/ta/taler-exchange/package.nix
-@@ -2,24 +2,39 @@
-   lib,
-   stdenv,
-   fetchgit,
--  curl,
-+
-+  # build
-+  autoreconfHook,
-+  makeWrapper,
-+  pkg-config,
-+
-+  # runtime
-+  gettext,
-   gnunet,
-   jansson,
-+  jq,
-   libgcrypt,
-   libmicrohttpd,
-   libsodium,
-   libunistring,
--  pkg-config,
-   postgresql,
--  autoreconfHook,
-   python3,
-   recutils,
--  wget,
--  jq,
--  gettext,
-   texinfo,
--}:
-+  which,
-+
-+  ghostscript_headless,
-+  gnumake,
-+  groff,
-+  pandoc,
-+  sphinx,
-+  texliveSmall,
- 
-+  # check
-+  curl,
-+  wget,
-+  callPackage,
-+}:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "taler-exchange";
-   version = "0.13.0";
-@@ -35,6 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   nativeBuildInputs = [
-     autoreconfHook
-+    makeWrapper
-     pkg-config
-   ];
- 
-@@ -49,7 +65,7 @@ stdenv.mkDerivation (finalAttrs: {
-     gettext
-     texinfo # Fix 'makeinfo' is missing on your system.
-     libunistring
--    python3.pkgs.jinja2
-+    (python3.withPackages (p: with p; [ jinja2 ]))
-     # jq is necessary for some tests and is checked by configure script
-     jq
-   ];
-@@ -90,6 +106,72 @@ stdenv.mkDerivation (finalAttrs: {
-     popd
-   '';
- 
-+  postPatch = ''
-+    # Can only `return` from a function or sourced script
-+    for file in taler-exchange-kyc-oauth2-{challenger,nda}.sh; do
-+      substituteInPlace src/kyclogic/$file \
-+        --replace-fail "return 1" "exit 1"
-+    done
-+  '';
-+
-+  postFixup = ''
-+    # Wrap scripts with necessary runtime dependencies
-+    for file in \
-+      taler-config \
-+      taler-exchange-helper-measure-test-{form,oauth} \
-+      taler-exchange-helper-converter-oauth2-test-full_name \
-+      taler-exchange-kyc-aml-pep-trigger.sh \
-+      taler-exchange-kyc-kycaid-converter.sh \
-+      taler-exchange-kyc-oauth2-{challenger,nda,test-converter}.sh \
-+      taler-exchange-kyc-persona-converter.sh \
-+      ; do
-+        wrapProgram $out/bin/$file \
-+          --prefix PATH : ${
-+            lib.makeBinPath [
-+              gnunet
-+              jq
-+              wget
-+              which
-+            ]
-+          }
-+    done
-+
-+    # Put scripts with big dependency closures in separate outputs
-+    mkdir -p {$auditor,$terms}/bin
-+
-+    mv $out/bin/taler-auditor $auditor/bin/taler-auditor
-+    mv $out/bin/taler-terms-generator $terms/bin/taler-terms-generator
-+
-+    wrapProgram $terms/bin/taler-terms-generator \
-+      --prefix PATH : ${
-+        lib.makeBinPath [
-+          ghostscript_headless
-+          gnumake
-+          groff
-+          pandoc
-+          sphinx
-+          which
-+          # FIXME:
-+          # https://github.com/NixOS/nixpkgs/pull/357535
-+          # sphinx-markdown-builder
-+          (placeholder "out")
-+        ]
-+      }
-+
-+    wrapProgram $auditor/bin/taler-auditor \
-+      --prefix PATH : ${
-+        lib.makeBinPath [
-+          texliveSmall
-+          (placeholder "out")
-+        ]
-+      }
-+
-+    # This script imperatively sets up Taler components for testing, which not
-+    # only needs a considerable amount of dependencies, but is also better
-+    # handled by Taler's NixOS module.
-+    rm $out/bin/taler-unified-setup.sh
-+  '';
-+
-   enableParallelBuilding = true;
- 
-   doInstallCheck = true;
-@@ -101,6 +183,12 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -183,6 +183,8 @@ stdenv.mkDerivation (finalAttrs: {
  
    checkTarget = "check";
  
-+  outputs = [
-+    "out"
-+    "auditor"
-+    "terms"
++  passthru.tests.scripts = callPackage ./test-scripts.nix { };
++
+   outputs = [
+     "out"
+     "auditor"
+diff --git a/pkgs/by-name/ta/taler-exchange/sphinx.nix b/pkgs/by-name/ta/taler-exchange/sphinx.nix
+new file mode 100644
+index 000000000000..e779b7bfcf19
+--- /dev/null
++++ b/pkgs/by-name/ta/taler-exchange/sphinx.nix
+@@ -0,0 +1,58 @@
++{
++  lib,
++  python3,
++  fetchFromGitHub,
++}:
++
++python3.pkgs.buildPythonApplication rec {
++  pname = "sphinx-markdown-builder";
++  version = "0.6.7";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "liran-funaro";
++    repo = "sphinx-markdown-builder";
++    rev = version;
++    hash = "sha256-hrXuLfICiWVmC1HUypfhbW92YRmqzFY8nHVEWhTAJ6c=";
++  };
++
++  build-system = with python3.pkgs; [
++    setuptools
++    wheel
 +  ];
 +
-   meta = {
-     description = ''
-       Taler is an electronic payment system providing the ability to pay
++  dependencies = with python3.pkgs; [
++    docutils
++    sphinx
++    tabulate
++  ];
++
++  optional-dependencies = with python3.pkgs; {
++    dev = [
++      black
++      bumpver
++      coveralls
++      flake8
++      isort
++      pip-tools
++      pylint
++      pytest
++      pytest-cov
++      sphinx
++      sphinxcontrib-httpdomain
++      sphinxcontrib-plantuml
++    ];
++  };
++
++  pythonImportsCheck = [
++    "sphinx_markdown_builder"
++  ];
++
++  meta = {
++    description = "A Sphinx extension to add markdown generation support";
++    homepage = "https://github.com/liran-funaro/sphinx-markdown-builder";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ ];
++    mainProgram = "sphinx-markdown-builder";
++  };
++}
+diff --git a/pkgs/by-name/ta/taler-exchange/test-scripts.nix b/pkgs/by-name/ta/taler-exchange/test-scripts.nix
+new file mode 100644
+index 000000000000..9474c72f3109
+--- /dev/null
++++ b/pkgs/by-name/ta/taler-exchange/test-scripts.nix
+@@ -0,0 +1,62 @@
++{
++  runCommand,
++  taler-exchange,
++
++  callPackage,
++}:
++runCommand "taler-exchange-test-scripts"
++  {
++    inherit (taler-exchange) src;
++    nativeBuildInputs = [
++      taler-exchange
++      taler-exchange.terms
++      # FIX: remove after https://github.com/NixOS/nixpkgs/pull/357535
++      (callPackage ./sphinx.nix { })
++    ];
++  }
++  ''
++    # NOTE:
++    # - taler-exchange-kyc-persona-converter.sh: works, but requires internet for downloading image
++    # - taler-exchange-kyc-kycaid-converter: untested, requires Authentication token
++    # - taler-audit: untested, requires exchange setup
++
++    set -ex
++
++    HOME="$(mktemp -d)"
++    export TALER_HOME="$HOME/.config"
++    export TALER_CONF="$TALER_HOME/taler.conf"
++
++    export TERMS_DIR="$TALER_HOME/terms"
++    export LOCALEDIR="$TALER_HOME/locale"
++
++    mkdir -p "$TERMS_DIR" "$LOCALEDIR"
++    install \
++      -D "$src/contrib/locale/de/LC_MESSAGES/exchange-tos-v0.po" \
++      -t "$LOCALEDIR/de/LC_MESSAGES"
++
++    touch "$TALER_CONF"
++    taler-config -c "$TALER_CONF" -s taler -o currency -V KUDOS
++    taler-config -c "$TALER_CONF" -s PATHS -o LOCALEDIR -V "$LOCALEDIR"
++    taler-config -c "$TALER_CONF" -s exchange -o TERMS_DIR -V "$TERMS_DIR"
++
++    taler-terms-generator \
++      -L "$LOCALEDIR" \
++      -o "$TERMS_DIR" \
++      -i "$src/contrib/exchange-tos-v0.rst"
++
++    for script in taler-exchange-helper-measure-test-{form,oauth}; do
++        echo '{"attributes": {"full_name":"", "birthdate":""}}' | $script
++    done
++
++    for script in taler-exchange-kyc-oauth2-{nda,test-converter}.sh; do
++        echo '{"status":"success", "data":{"id":"","last_name":"","first_name":"","phone":""}}' | $script
++    done
++
++    echo '{"full_name":"", "birthdate":""}' | taler-exchange-helper-converter-oauth2-test-full_name
++    echo '{"pep":false}' | taler-exchange-kyc-aml-pep-trigger.sh
++    echo '{"id":"", "address":"", "address_type":"email","address_expiration":""}' | taler-exchange-kyc-oauth2-challenger.sh
++    echo '{"included": [{"type":"verification/government-id", "attributes":{"status":"passed", "front-photo-url":""}}]}' | taler-exchange-kyc-persona-converter.sh
++
++    mkdir $out
++    echo success > $out/${taler-exchange.version}
++  ''

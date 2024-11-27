@@ -1,34 +1,27 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reposilitePlugins: init at 3.5.19
-Date: Wed, 27 Nov 2024 11:00:36 +0000
-Message-ID: <355505.r2464691220@nixpkgs.nixlore.dev>
-In-Reply-To: <355505@nixpkgs.nixlore.dev>
-References: <355505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] python312Packages.weasyprint: 62.3 -> 63.0
+Date: Wed, 27 Nov 2024 11:11:02 +0000
+Message-ID: <355224.rc1860470914@nixpkgs.nixlore.dev>
+In-Reply-To: <355224.rc1856348765@nixpkgs.nixlore.dev>
+References: <355224@nixpkgs.nixlore.dev> <355224.rc1856348765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355505#pullrequestreview-2464691220
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355224#discussion_r1860470914
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/tinyhtml5/default.nix b/pkgs/development/python-modules/tinyhtml5/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +  };
+> +
+> +  build-system = [ flit-core ];
+> +  dependencies = [ webencodings ];
+> +  nativeCheckInputs = [ pytestCheckHook ];
+> +
+> +  meta = with lib; {
+> +    description = "A tiny HTML5 parser";
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 355505`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- reposilitePlugins.checksum
-- reposilitePlugins.groovy
-- reposilitePlugins.migration
-- reposilitePlugins.prometheus
-- reposilitePlugins.swagger
-
-Reviewed-by: getchoo <getchoo@users.noreply.github.com>
+That is written in the contributing guide and we had several treewide PRs already fixing this, so it is not out of my nitpicking.

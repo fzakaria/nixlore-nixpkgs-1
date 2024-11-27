@@ -1,17 +1,20 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] apacheKafka: init 3.9.0, 3.8.1; drop 3.6
-Date: Wed, 27 Nov 2024 13:41:00 +0000
-Message-ID: <359557.r2465062417@nixpkgs.nixlore.dev>
-In-Reply-To: <359557@nixpkgs.nixlore.dev>
-References: <359557@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-24.05] openldap: 2.6.8 -> 2.6.9
+Date: Wed, 27 Nov 2024 13:41:17 +0000
+Message-ID: <359580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359557#pullrequestreview-2465062417
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359580
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `staging-24.05`, triggered by a label in #359486.
 
-Reviewed-by: srhb <srhb@users.noreply.github.com>
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/359580
+base-commit: 3e54780a59af4ce7fe712c3faab930c9eeba80c5

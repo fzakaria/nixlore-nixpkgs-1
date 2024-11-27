@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] jetbrains.clion: 2024.2.3 -> 2024.3
-Date: Wed, 27 Nov 2024 10:50:16 +0000
-Message-ID: <357916.c2503551781@nixpkgs.nixlore.dev>
-In-Reply-To: <357916@nixpkgs.nixlore.dev>
-References: <357916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] limine: 8.0.14 -> 8.4.0
+Date: Wed, 27 Nov 2024 12:27:10 +0000
+Message-ID: <358033.c2503749000@nixpkgs.nixlore.dev>
+In-Reply-To: <358033@nixpkgs.nixlore.dev>
+References: <358033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357916#issuecomment-2503551781
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358033#issuecomment-2503749000
+X-GitHub-Login: surfaceflinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-24.11 with exitcode 1
+this builds, we need to get rid of explicit llvmPackages_18 since llvmPackages now points to 19

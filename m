@@ -1,17 +1,17 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nginx: fix compatibility with zlib-ng
-Date: Wed, 27 Nov 2024 06:52:28 +0000
-Message-ID: <358812.r2464042577@nixpkgs.nixlore.dev>
-In-Reply-To: <358812@nixpkgs.nixlore.dev>
-References: <358812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jsonwatch: 0.6.0 -> 0.7.0
+Date: Wed, 27 Nov 2024 06:55:35 +0000
+Message-ID: <358872.r2464047183@nixpkgs.nixlore.dev>
+In-Reply-To: <358872@nixpkgs.nixlore.dev>
+References: <358872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358812#pullrequestreview-2464042577
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358872#pullrequestreview-2464047183
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: ulrikstrid <ulrikstrid@users.noreply.github.com>
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

@@ -1,15 +1,15 @@
 From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] hdf4: 4.2.15 -> 4.3.0
-Date: Wed, 27 Nov 2024 08:18:32 +0000
-Message-ID: <359524.c2503210711@nixpkgs.nixlore.dev>
+Date: Wed, 27 Nov 2024 08:18:35 +0000
+Message-ID: <359524.closed.1732695515@nixpkgs.nixlore.dev>
 In-Reply-To: <359524@nixpkgs.nixlore.dev>
 References: <359524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359524#issuecomment-2503210711
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359524
 X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:see_no_evil:
+Closed without merging.

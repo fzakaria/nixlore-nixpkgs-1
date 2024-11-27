@@ -1,15 +1,36 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.iteration-utilities: 0.12.1 -> 0.13.0
-Date: Wed, 27 Nov 2024 14:23:56 +0000
-Message-ID: <359119.merged.1732717436@nixpkgs.nixlore.dev>
-In-Reply-To: <359119@nixpkgs.nixlore.dev>
-References: <359119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] fetch{rpm,deb}: init
+Date: Wed, 27 Nov 2024 14:25:09 +0000
+Message-ID: <359152.c2504013821@nixpkgs.nixlore.dev>
+In-Reply-To: <359152@nixpkgs.nixlore.dev>
+References: <359152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359119
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359152#issuecomment-2504013821
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4b0a9f7f03fd91b5f1357199868eb506a7f4581b.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 359152`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 11 packages built:
+
+- bitwig-studio (bitwig-studio5)
+- bitwig-studio3
+- bitwig-studio4
+- epson-201106w
+- epson-201401w
+- mfc465cncupswrapper
+- mfc465cnlpr
+- mfc5890cncupswrapper
+- mfc5890cnlpr
+- mfc9140cdncupswrapper
+- mfc9140cdnlpr

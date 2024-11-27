@@ -1,17 +1,15 @@
-From: "mjoerg" <mjoerg@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] audiobookshelf: 2.17.1 -> 2.17.2
-Date: Wed, 27 Nov 2024 21:25:07 +0000
-Message-ID: <359250.c2504791912@nixpkgs.nixlore.dev>
-In-Reply-To: <359250@nixpkgs.nixlore.dev>
-References: <359250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steam: fix fhsenv version
+Date: Wed, 27 Nov 2024 21:25:32 +0000
+Message-ID: <359399.c2504792387@nixpkgs.nixlore.dev>
+In-Reply-To: <359399@nixpkgs.nixlore.dev>
+References: <359399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359250#issuecomment-2504791912
-X-GitHub-Login: mjoerg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359399#issuecomment-2504792387
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @mjoerg would you be willing to backport 2.17.x to 24.11? Seems like we should get it to latest.
-
-Good point, done in #359674
+@Pandapip1 in this MR, I am in favor of closing it.

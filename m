@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gh-copilot: add auto-updating
-Date: Wed, 20 Nov 2024 20:43:12 +0000
-Message-ID: <310681.c2489506985@nixpkgs.nixlore.dev>
-In-Reply-To: <310681@nixpkgs.nixlore.dev>
-References: <310681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/neovim: use full path in EDITOR environment variable
+Date: Wed, 27 Nov 2024 21:08:02 +0000
+Message-ID: <310982.c2504771517@nixpkgs.nixlore.dev>
+In-Reply-To: <310982@nixpkgs.nixlore.dev>
+References: <310982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310681#issuecomment-2489506985
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310982#issuecomment-2504771517
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #357659
+as per @Atemu's comment, I will reduce the noise and let you consolidate all changes in a single PR, for instance https://github.com/NixOS/nixpkgs/pull/311114

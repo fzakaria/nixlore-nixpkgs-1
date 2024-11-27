@@ -1,15 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vivaldi: use coreutils from nixpkgs
-Date: Wed, 27 Nov 2024 13:25:48 +0000
-Message-ID: <357003.c2503875463@nixpkgs.nixlore.dev>
-In-Reply-To: <357003@nixpkgs.nixlore.dev>
-References: <357003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pyfa: 2.60.2 -> 2.61.0
+Date: Wed, 27 Nov 2024 13:55:10 +0000
+Message-ID: <356622.c2503941308@nixpkgs.nixlore.dev>
+In-Reply-To: <356622@nixpkgs.nixlore.dev>
+References: <356622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357003#issuecomment-2503875463
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356622#issuecomment-2503941308
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-24.11 with exitcode 1
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2132

@@ -1,15 +1,33 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] heroic: fix fhsenv version
-Date: Wed, 27 Nov 2024 08:14:51 +0000
-Message-ID: <359407.merged.1732695291@nixpkgs.nixlore.dev>
-In-Reply-To: <359407@nixpkgs.nixlore.dev>
-References: <359407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.django-colorful: refactor
+Date: Wed, 27 Nov 2024 08:15:54 +0000
+Message-ID: <359519.c2503205688@nixpkgs.nixlore.dev>
+In-Reply-To: <359519@nixpkgs.nixlore.dev>
+References: <359519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359407
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359519#issuecomment-2503205688
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d176104afd5b162d9b5ab6702f3084a4d0c7102b.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 359519`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python311Packages.django-colorful
+- python311Packages.django-colorful.dist
+- python311Packages.django-raster
+- python311Packages.django-raster.dist
+- python312Packages.django-colorful
+- python312Packages.django-colorful.dist
+- python312Packages.django-raster
+- python312Packages.django-raster.dist

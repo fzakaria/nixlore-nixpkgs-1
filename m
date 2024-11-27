@@ -1,15 +1,17 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "NetaliDev" <NetaliDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reposilitePlugins: init at 3.5.19
-Date: Tue, 26 Nov 2024 22:02:51 +0000
-Message-ID: <355505.r2462742839@nixpkgs.nixlore.dev>
-In-Reply-To: <355505@nixpkgs.nixlore.dev>
-References: <355505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zammad: 6.3.1 -> 6.4.0
+Date: Wed, 27 Nov 2024 08:37:32 +0000
+Message-ID: <355199.r2464305623@nixpkgs.nixlore.dev>
+In-Reply-To: <355199@nixpkgs.nixlore.dev>
+References: <355199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355505#pullrequestreview-2462742839
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355199#pullrequestreview-2464305623
+X-GitHub-Login: NetaliDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+Reviewed-by: NetaliDev <NetaliDev@users.noreply.github.com>

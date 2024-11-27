@@ -1,36 +1,15 @@
-From: "4r7if3x" <4r7if3x@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: Foundry
-Date: Wed, 27 Nov 2024 23:17:37 +0000
-Message-ID: <359701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.minio: 2.5.1 -> 3.2.1
+Date: Wed, 27 Nov 2024 23:21:31 +0000
+Message-ID: <359672.merged.1732749691@nixpkgs.nixlore.dev>
+In-Reply-To: <359672@nixpkgs.nixlore.dev>
+References: <359672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/359701
-X-GitHub-Login: 4r7if3x
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359672
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Project description
-
-Foundry is a blazing fast, portable and modular toolkit for Ethereum application development written in Rust. It's basically is a smart contract development toolchain that manages your dependencies, compiles your project, runs tests, deploys, and lets you interact with the chain from the command-line and via Solidity scripts.
-
-## Metadata
-
-* homepage URL: https://getfoundry.sh
-* source URL: https://github.com/foundry-rs/foundry
-* license: Apache-2.0, MIT
-* platforms: linux, darwin
-
----
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/359701
+Merged into master as 817e1ed8f409c53fd08e173b8a5027d1fcbde598.

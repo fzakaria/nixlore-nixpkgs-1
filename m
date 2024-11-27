@@ -1,19 +1,15 @@
-From: "zspher" <zspher@users.noreply.github.com>
+From: "Lyndeno" <Lyndeno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Lightly-boehs qt6 update reqest
-Date: Tue, 26 Nov 2024 20:11:01 +0000
-Message-ID: <301785.c2501827399@nixpkgs.nixlore.dev>
-In-Reply-To: <301785@nixpkgs.nixlore.dev>
-References: <301785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/fileSystems: add enable option
+Date: Wed, 27 Nov 2024 17:59:45 +0000
+Message-ID: <301915.c2504501346@nixpkgs.nixlore.dev>
+In-Reply-To: <301915@nixpkgs.nixlore.dev>
+References: <301915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/301785#issuecomment-2501827399
-X-GitHub-Login: zspher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301915#issuecomment-2504501346
+X-GitHub-Login: Lyndeno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-lightly boehs seems to be [unmaintained](https://github.com/boehs/Lightly#unmaintained)
-
-the boehs points to ff. forks
-- https://github.com/Bali10050/Lightly ⭐ 108
-- https://github.com/xuzhao9/Lightly ⭐ 20
+Any blockers for this?

@@ -1,15 +1,21 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "twhitehead" <twhitehead@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gf: unstable-2023-08-09 -> 0-unstable-2024-08-21; include extensions and add plugin support
-Date: Wed, 27 Nov 2024 19:08:16 +0000
-Message-ID: <357435.c2504609297@nixpkgs.nixlore.dev>
-In-Reply-To: <357435@nixpkgs.nixlore.dev>
-References: <357435@nixpkgs.nixlore.dev>
+Subject: Re: Need to export NIX_XDG_DESKTOP_PORTAL_DIR to user systemd environment under sway too
+Date: Wed, 27 Nov 2024 20:21:46 +0000
+Message-ID: <357464.c2504712806@nixpkgs.nixlore.dev>
+In-Reply-To: <357464@nixpkgs.nixlore.dev>
+References: <357464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357435#issuecomment-2504609297
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357464#issuecomment-2504712806
+X-GitHub-Login: twhitehead
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@decromo can you update commit message and PR title to match version in the commit
+@teutat3s it is odd that you see `NIX_XDG_DESKTOP_PORTAL_DIR` in your user systemd environment while I do not.
+
+Grepping the `nixpkgs/nixos` it seems this is set via `environment.sessionVariables` by [`portal.nix`](https://github.com/NixOS/nixpkgs/blob/nixos-24.05/nixos/modules/config/xdg/portal.nix#L159).
+
+Looks like these get set via `/etc/pam/environment`, and I see `pam_env.so` is included before `pam_systemd.so`, so I am guessing user systemd should be inheriting any variables set this way.
+
+Hummm, wonder how it was possible I wasn't seeing `NIX_XDG_DESKTOP_PORTAL_DIR` set... :thinking:

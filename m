@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arcticons-sans: 0.580 -> 0.590
-Date: Wed, 27 Nov 2024 13:44:21 +0000
-Message-ID: <359474.merged.1732715061@nixpkgs.nixlore.dev>
-In-Reply-To: <359474@nixpkgs.nixlore.dev>
-References: <359474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] argocd-autopilot: 0.4.17 -> 0.4.18
+Date: Wed, 27 Nov 2024 13:44:54 +0000
+Message-ID: <359470.r2465071754@nixpkgs.nixlore.dev>
+In-Reply-To: <359470@nixpkgs.nixlore.dev>
+References: <359470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359474
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359470#pullrequestreview-2465071754
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0cd0bea8188a0ca7985bc2f04a423cf64575c07b.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

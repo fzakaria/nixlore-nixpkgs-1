@@ -1,13 +1,13 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] treewide/nixos: remove `with lib;` part 3
-Date: Wed, 27 Nov 2024 23:16:51 +0000
-Message-ID: <335623.rc1861336073@nixpkgs.nixlore.dev>
-In-Reply-To: <335623.patch.9540ed87477e@nixpkgs.nixlore.dev>
-References: <335623@nixpkgs.nixlore.dev> <335623.patch.9540ed87477e@nixpkgs.nixlore.dev>
+Date: Wed, 27 Nov 2024 23:47:35 +0000
+Message-ID: <335623.rc1861350766@nixpkgs.nixlore.dev>
+In-Reply-To: <335623.rc1861336073@nixpkgs.nixlore.dev>
+References: <335623@nixpkgs.nixlore.dev> <335623.rc1861336073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335623#discussion_r1861336073
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335623#discussion_r1861350766
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,6 @@ Content-Transfer-Encoding: 8bit
 >        https://github.com/NixOS/nixpkgs/issues/240591 for more information
 > -    '' // mkOption { default = true; };
 
-this isn't expected, right, @Stunkymonkey?
+you are totally right, might be i did something wrong while rebasing.
+
+I reverted all my changes and rerun the script.

@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] diesel-cli: 2.2.4 -> 2.2.5
-Date: Wed, 27 Nov 2024 21:59:32 +0000
-Message-ID: <359347.merged.1732744772@nixpkgs.nixlore.dev>
-In-Reply-To: <359347@nixpkgs.nixlore.dev>
-References: <359347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] golangci-lint: 1.62.0 -> 1.62.2
+Date: Wed, 27 Nov 2024 22:00:05 +0000
+Message-ID: <359278.merged.1732744805@nixpkgs.nixlore.dev>
+In-Reply-To: <359278@nixpkgs.nixlore.dev>
+References: <359278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359347
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359278
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 816c0171b12fb85062d4a5925b7365663f3052c7.
+Merged into master as 6d6744357fdf542aab28d9d98808f7fa9453ef57.

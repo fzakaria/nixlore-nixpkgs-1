@@ -1,15 +1,19 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] R: patchelf libraries missing libR.so
-Date: Wed, 27 Nov 2024 05:59:34 +0000
-Message-ID: <354819.merged.1732687174@nixpkgs.nixlore.dev>
-In-Reply-To: <354819@nixpkgs.nixlore.dev>
-References: <354819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libgnt: 2.14.3 -> 2.14.4-dev
+Date: Wed, 27 Nov 2024 07:27:01 +0000
+Message-ID: <355043.r2464100202@nixpkgs.nixlore.dev>
+In-Reply-To: <355043@nixpkgs.nixlore.dev>
+References: <355043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354819
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355043#pullrequestreview-2464100202
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0c59695ccc5d8452a4d4c3a3318422efd282918f.
+Approved.
+
+- [x] ofborg happy
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

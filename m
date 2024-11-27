@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cvise: use current llvm-18, not pinned llvm-14
-Date: Tue, 26 Nov 2024 22:42:25 +0000
-Message-ID: <351224.c2502086735@nixpkgs.nixlore.dev>
-In-Reply-To: <351224@nixpkgs.nixlore.dev>
-References: <351224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix cross-compilation for fwupd
+Date: Wed, 27 Nov 2024 04:09:47 +0000
+Message-ID: <351182.merged.1732680587@nixpkgs.nixlore.dev>
+In-Reply-To: <351182@nixpkgs.nixlore.dev>
+References: <351182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351224#issuecomment-2502086735
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351182
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4881
+Merged into master as 27dbbeec4f904960751678f949b22cf5aa3791d9.

@@ -1,29 +1,17 @@
-From: "thillux" <thillux@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sp800-90b-entropyassessment: 1.1.6 -> 1.1.8
-Date: Wed, 27 Nov 2024 13:36:55 +0000
-Message-ID: <359576.c2503899188@nixpkgs.nixlore.dev>
-In-Reply-To: <359576@nixpkgs.nixlore.dev>
-References: <359576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] apacheKafka: init 3.9.0, 3.8.1; drop 3.6
+Date: Wed, 27 Nov 2024 13:41:00 +0000
+Message-ID: <359557.r2465062417@nixpkgs.nixlore.dev>
+In-Reply-To: <359557@nixpkgs.nixlore.dev>
+References: <359557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359576#issuecomment-2503899188
-X-GitHub-Login: thillux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359557#pullrequestreview-2465062417
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 359576`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- andi
-- flips
-- libdivsufsort
-- sp800-90b-entropyassessment
+Reviewed-by: srhb <srhb@users.noreply.github.com>

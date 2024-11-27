@@ -1,46 +1,50 @@
-From: "Yuriy Taraday" <yuriy.taraday@tweag.io>
+From: "sernl" <sernl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/acme: Set /var/lib/acme permissions to 755
-Date: Wed, 27 Nov 2024 13:55:45 +0000
-Message-ID: <359585.patch.f5134b3d4ef5@nixpkgs.nixlore.dev>
-In-Reply-To: <359585@nixpkgs.nixlore.dev>
-References: <359585@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] filen-cli: init at 0.0.19
+Date: Wed, 27 Nov 2024 13:57:09 +0000
+Message-ID: <359586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359585/commits/f5134b3d4ef5c8c57e9eee469b95597a00478bb7
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359586
+X-GitHub-Login: sernl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was being created with the default home permissions of 700, and then
-set to 755 at runtime by something either some script or systemd as
-part of service startup.
+Adding [filen](https://filen.io/) command-line support  `filen-cli` on NixOS. Have done tests on local machines regarding:
+- local derivations
+- fork of the repo with imported package with the `$NIXPKGS` export
+- related to #213628
 
-It worked fine without sysusers, but when it's enabed with:
+## Things done
 
-    systemd.sysusers.enable = true;
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-systemd-tmpfiles is resetting permissions on each activation, which
-breaks, for example, nginx reload, because it cannot load certificates
-anymore, because it doesn't have any access to `/var/lib/acme`.
-
-Fix this by setting `homeMode = "755";` explicitely so that it's set to
-the final value from the beginning.
-
-(cherry picked from commit 64a6e8292aa39a664743d20b520173320dcea6bc)
 ---
- nixos/modules/security/acme/default.nix | 1 +
- 1 file changed, 1 insertion(+)
 
-diff --git a/nixos/modules/security/acme/default.nix b/nixos/modules/security/acme/default.nix
-index 83581d02840e..40a420d76d25 100644
---- a/nixos/modules/security/acme/default.nix
-+++ b/nixos/modules/security/acme/default.nix
-@@ -969,6 +969,7 @@ in {
- 
-       users.users.acme = {
-         home = "/var/lib/acme";
-+        homeMode = "755";
-         group = "acme";
-         isSystemUser = true;
-       };
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/359586
+base-commit: c93e66162c3eba55cd4e81c51f49e8de71ddc569

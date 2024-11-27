@@ -1,15 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vimPlugins.{spacevim,SpaceVim}: point to spacevim; spacevim: 1.8.0 -> 2.3.0
-Date: Wed, 27 Nov 2024 21:07:35 +0000
-Message-ID: <359304.merged.1732741655@nixpkgs.nixlore.dev>
-In-Reply-To: <359304@nixpkgs.nixlore.dev>
-References: <359304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paperlib: fix darwin build
+Date: Wed, 27 Nov 2024 21:14:18 +0000
+Message-ID: <359118.merged.1732742058@nixpkgs.nixlore.dev>
+In-Reply-To: <359118@nixpkgs.nixlore.dev>
+References: <359118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359304
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359118
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4e927186d759f08cd34b30f5f975e793b5df1d61.
+Merged into master as 920193c24af01165c79e50f874902d67053592bc.

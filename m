@@ -1,32 +1,27 @@
-From: "Pablo Ovelleiro Corral" <mail@pablo.tools>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dropbox: add version and pname
-Date: Wed, 27 Nov 2024 21:45:26 +0000
-Message-ID: <359678.patch.b50564b9387d@nixpkgs.nixlore.dev>
-In-Reply-To: <359678@nixpkgs.nixlore.dev>
-References: <359678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] c2000-cgt: init at 22.6.1.LTS
+Date: Wed, 27 Nov 2024 21:45:36 +0000
+Message-ID: <359673.rc1861275339@nixpkgs.nixlore.dev>
+In-Reply-To: <359673.patch.b1a3374533d2@nixpkgs.nixlore.dev>
+References: <359673@nixpkgs.nixlore.dev> <359673.patch.b1a3374533d2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359678/commits/b50564b9387d507d0d28f9fbd1378e1f4f86e52c
-X-GitHub-Login: pinpox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359673#discussion_r1861275339
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/dropbox/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/c2/c2000-cgt/package.nix b/pkgs/by-name/c2/c2000-cgt/package.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +  package = stdenvNoCC.mkDerivation rec {
+> +    pname = "cgt_c2000";
+> +    version = "22.6.1.LTS";
+> +
+> +    filename = "ti_${pname}_${version}_linux-x64_installer.bin";
+> +
+> +    src = builtins.fetchurl {
+> +      url = "https://dr-download.ti.com/software-development/ide-configuration-compiler-or-debugger/MD-xqxJ05PLfM/${version}/${filename}";
 
-diff --git a/pkgs/applications/networking/dropbox/default.nix b/pkgs/applications/networking/dropbox/default.nix
-index 158f41abe207..58f55f0b9c15 100644
---- a/pkgs/applications/networking/dropbox/default.nix
-+++ b/pkgs/applications/networking/dropbox/default.nix
-@@ -29,7 +29,8 @@ let
- in
- 
- buildFHSEnv {
--  name = "dropbox";
-+  inherit version;
-+  pname = "dropbox";
- 
-   # The dropbox-cli command `dropbox start` starts the dropbox daemon in a
-   # separate session, and wants the daemon to outlive the launcher.  Enabling
+Is the `MD-xqxJ05PLfM` part invariant of the version?

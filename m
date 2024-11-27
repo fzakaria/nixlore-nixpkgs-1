@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] samba: resurrect cross compilation patch
-Date: Wed, 27 Nov 2024 04:08:59 +0000
-Message-ID: <357988.c2502681549@nixpkgs.nixlore.dev>
-In-Reply-To: <357988@nixpkgs.nixlore.dev>
-References: <357988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: add mainProgram attribute to lisp compilers
+Date: Wed, 27 Nov 2024 04:21:42 +0000
+Message-ID: <358036.merged.1732681302@nixpkgs.nixlore.dev>
+In-Reply-To: <358036@nixpkgs.nixlore.dev>
+References: <358036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357988#issuecomment-2502681549
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358036
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #359487
+Merged into master as a41b6f0e2416a0d1b63df2e4624180b33b491310.

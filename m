@@ -1,54 +1,64 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] python312Packages.mhcflurry: fix tests
-Date: Wed, 27 Nov 2024 14:23:53 +0000
-Message-ID: <359590.patch.36fa40cdc1cd@nixpkgs.nixlore.dev>
-In-Reply-To: <359590@nixpkgs.nixlore.dev>
-References: <359590@nixpkgs.nixlore.dev>
+Subject: Build failure: `llvmPackages_12.compiler-rt` (darwin)
+Date: Wed, 27 Nov 2024 14:29:07 +0000
+Message-ID: <359591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359590/commits/36fa40cdc1cd18a0ac65e4089a9d255266b32bae
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/359591
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/mhcflurry/default.nix | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+## Steps To Reproduce
 
-diff --git a/pkgs/development/python-modules/mhcflurry/default.nix b/pkgs/development/python-modules/mhcflurry/default.nix
-index e27c94704edc..3cd0331e7fb3 100644
---- a/pkgs/development/python-modules/mhcflurry/default.nix
-+++ b/pkgs/development/python-modules/mhcflurry/default.nix
-@@ -2,6 +2,7 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  fetchpatch,
- 
-   # dependencies
-   appdirs,
-@@ -30,6 +31,15 @@ buildPythonPackage rec {
-     hash = "sha256-dxCGCPnk1IFKg8ZVqMJsojQL0KlNirKlHJoaaOYIzMU=";
-   };
- 
-+  patches = [
-+    # TODO: this has been merged in master and will thus be included in the next release.
-+    (fetchpatch {
-+      name = "migrate-from-nose-to-pytest";
-+      url = "https://github.com/openvax/mhcflurry/commit/8e9f35381a476362ca41cb71eb0a90f6573fe4b3.patch";
-+      hash = "sha256-PyyxGrjE3OZR8dKHEQBQGiRG9A8kcz/e14PRyrVvqrE=";
-+    })
-+  ];
-+
-   # keras and tensorflow are not in the official setup.py requirements but are required for the CLI utilities to run.
-   dependencies = [
-     appdirs
-@@ -94,7 +104,5 @@ buildPythonPackage rec {
-     changelog = "https://github.com/openvax/mhcflurry/releases/tag/v${version}";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ samuela ];
--    # Requires a recent version of tensorflow
--    broken = lib.versionOlder tensorflow.version "2.15.0";
-   };
- }
+Steps to reproduce the behavior:
+
+1. `nix build .#llvmPackages_12.compiler-rt --system aarch64-darwin` (or `x86_64-linux`)
+
+on `master` ([f79630208453](https://github.com/NixOS/nixpkgs/commit/f79630208453fd557a8c32b62a7e2c7e9fb34636))
+
+## Build log
+
+Build Log
+```
+lib/builtins/CMakeFiles/clang_rt.builtins_arm64_osx.dir/outline_atomic_helpers.dir/outline_atomic_ldset4_4.S.o
+[ 20%] Building ASM object lib/builtins/CMakeFiles/clang_rt.builtins_arm64_osx.dir/outline_atomic_helpers.dir/outline_atomic_ldset8_1.S.o
+[ 20%] Building ASM object lib/builtins/CMakeFiles/clang_rt.builtins_arm64_osx.dir/outline_atomic_helpers.dir/outline_atomic_ldset8_2.S.o
+[ 20%] Building ASM object lib/builtins/CMakeFiles/clang_rt.builtins_arm64_osx.dir/outline_atomic_helpers.dir/outline_atomic_ldset8_3.S.o
+[ 20%] Building ASM object lib/builtins/CMakeFiles/clang_rt.builtins_arm64_osx.dir/outline_atomic_helpers.dir/outline_atomic_swp1_2.S.o
+[ 20%] Building ASM object lib/builtins/CMakeFiles/clang_rt.builtins_arm64_osx.dir/outline_atomic_helpers.dir/outline_atomic_ldset8_4.S.o
+[ 20%] Building ASM object lib/builtins/CMakeFiles/clang_rt.builtins_arm64_osx.dir/outline_atomic_helpers.dir/outline_atomic_ldclr2_1.S.o
+[ 21%] Linking C static library libclang_rt.builtins_arm64_osx.a
+Error running link command: no such file or directorymake[2]: *** [lib/builtins/CMakeFiles/clang_rt.builtins_arm64_osx.dir/build.make:4382: lib/builtins/libclang_rt.builtins_arm64_osx.a] Error 2
+make[1]: *** [CMakeFiles/Makefile2:1147: lib/builtins/CMakeFiles/clang_rt.builtins_arm64_osx.dir/all] Error 2
+make: *** [Makefile:136: all] Error 2
+```
+## Additional context
+
+Building on the darwin-build-box nix-community builder.
+
+## Metadata
+
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 23.6.0, macOS 14.7.1`
+ - multi-user?: `yes`
+ - sandbox: `relaxed`
+ - version: `nix-env (Nix) 2.24.10`
+ - nixpkgs: `/nix/store/zsxayhwqsrhxyzs7qy7d8q671455gyzr-source`
+
+## Notify maintainers
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/359591

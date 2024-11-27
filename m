@@ -1,17 +1,30 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] valgrind: 3.23.0 -> 3.24.0
-Date: Tue, 26 Nov 2024 22:42:27 +0000
-Message-ID: <353064.c2502086767@nixpkgs.nixlore.dev>
-In-Reply-To: <353064@nixpkgs.nixlore.dev>
-References: <353064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.weheat: 2024.09.23 -> 2024.11.2
+Date: Wed, 27 Nov 2024 07:15:23 +0000
+Message-ID: <353369.c2503086101@nixpkgs.nixlore.dev>
+In-Reply-To: <353369@nixpkgs.nixlore.dev>
+References: <353369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353064#issuecomment-2502086767
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353369#issuecomment-2503086101
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+## `nixpkgs-review` result
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4881
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 353369`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- home-assistant-component-tests.weheat
+- python311Packages.weheat
+- python311Packages.weheat.dist
+- python312Packages.weheat
+- python312Packages.weheat.dist

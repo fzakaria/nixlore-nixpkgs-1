@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] mihomo-party: 1.4.5 -> 1.5.12
-Date: Wed, 27 Nov 2024 00:41:31 +0000
-Message-ID: <354854.c2502351394@nixpkgs.nixlore.dev>
-In-Reply-To: <354854@nixpkgs.nixlore.dev>
-References: <354854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] R: patchelf libraries missing libR.so
+Date: Wed, 27 Nov 2024 05:59:34 +0000
+Message-ID: <354819.merged.1732687174@nixpkgs.nixlore.dev>
+In-Reply-To: <354819@nixpkgs.nixlore.dev>
+References: <354819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354854#issuecomment-2502351394
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354819
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4882
+Merged into master as 0c59695ccc5d8452a4d4c3a3318422efd282918f.

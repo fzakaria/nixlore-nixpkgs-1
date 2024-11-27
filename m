@@ -1,47 +1,74 @@
-From: "al3xtjames" <al3xtjames@users.noreply.github.com>
+From: "Alex James" <git@alextjam.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tiny-cuda-nn: fix a couple of build issues
-Date: Wed, 27 Nov 2024 20:33:34 +0000
-Message-ID: <359664@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tiny-cuda-nn: fix a couple of build issues
+Date: Wed, 27 Nov 2024 20:33:35 +0000
+Message-ID: <359664.patch.4f6eafbb37cb@nixpkgs.nixlore.dev>
+In-Reply-To: <359664@nixpkgs.nixlore.dev>
+References: <359664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359664
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359664/commits/4f6eafbb37cb0434f9cf310d96509f04ba4f634b
 X-GitHub-Login: al3xtjames
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The CUDA architecture detection code in tiny-cuda-nn's Torch bindings [convert CUDA capabilities to `int`s](https://github.com/NVlabs/tiny-cuda-nn/blob/c91138bcd4c6877c8d5e60e483c0581aafc70cce/bindings/torch/setup.py#L44w), which [breaks with 9.0a](https://gist.github.com/al3xtjames/522306c51e6fdc32977a1ec971454ae3#file-tiny-cuda-nn-1-6-drv-log). Filter 9.0a from the CUDA capabilities passed to `TCNN_CUDA_ARCHITECTURES`. Also patch the Torch bindings to replace the hardcoded `-std=c++14` argument to nvcc with `-std=c++17` for CUDA 11+ to fix the build.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The CUDA architecture detection code in tiny-cuda-nn's Torch bindings
+convert CUDA capabilities to `int`s, which breaks with 9.0a. Filter
+9.0a from the CUDA capabilities passed to TCNN_CUDA_ARCHITECTURES. Also
+patch the Torch bindings to replace the hardcoded `-std=c++14` argument
+to nvcc with `-std=c++17` for CUDA 11+ to fix the build.
 ---
+ pkgs/by-name/ti/tiny-cuda-nn/package.nix | 19 +++++++++++++++++--
+ 1 file changed, 17 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/359664
-base-commit: f7882744e7285929889471e8515b9189e619809c
+diff --git a/pkgs/by-name/ti/tiny-cuda-nn/package.nix b/pkgs/by-name/ti/tiny-cuda-nn/package.nix
+index ada84ef50767..74a76d2b9c90 100644
+--- a/pkgs/by-name/ti/tiny-cuda-nn/package.nix
++++ b/pkgs/by-name/ti/tiny-cuda-nn/package.nix
+@@ -11,7 +11,7 @@
+   which,
+ }: let
+   inherit (lib) lists strings;
+-  inherit (cudaPackages) backendStdenv flags;
++  inherit (cudaPackages) backendStdenv cudaVersion flags;
+ 
+   cuda-common-redist = with cudaPackages; [
+     (lib.getDev cuda_cudart) # cuda_runtime.h
+@@ -36,6 +36,14 @@
+     name = "cuda-redist";
+     paths = cuda-common-redist;
+   };
++
++  unsupportedCudaCapabilities = [
++    "9.0a"
++  ];
++
++  cudaCapabilities = lists.subtractLists unsupportedCudaCapabilities flags.cudaCapabilities;
++
++  cudaArchitecturesString = strings.concatMapStringsSep ";" flags.dropDot cudaCapabilities;
+ in
+   stdenv.mkDerivation (finalAttrs: {
+     pname = "tiny-cuda-nn";
+@@ -52,6 +60,13 @@ in
+       hash = "sha256-qW6Fk2GB71fvZSsfu+mykabSxEKvaikZ/pQQZUycOy0=";
+     };
+ 
++    # Remove this once a release is made with
++    # https://github.com/NVlabs/tiny-cuda-nn/commit/78a14fe8c292a69f54e6d0d47a09f52b777127e1
++    postPatch = lib.optionals (strings.versionAtLeast cudaVersion "11.0") ''
++      substituteInPlace bindings/torch/setup.py --replace-fail \
++        "-std=c++14" "-std=c++17"
++    '';
++
+     nativeBuildInputs =
+       [
+         cmake
+@@ -89,7 +104,7 @@ in
+     doCheck = false;
+ 
+     preConfigure = ''
+-      export TCNN_CUDA_ARCHITECTURES="${flags.cmakeCudaArchitecturesString}"
++      export TCNN_CUDA_ARCHITECTURES="${cudaArchitecturesString}"
+       export CUDA_HOME="${cuda-native-redist}"
+       export LIBRARY_PATH="${cuda-native-redist}/lib/stubs:$LIBRARY_PATH"
+       export CC="${backendStdenv.cc}/bin/cc"

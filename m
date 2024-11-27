@@ -1,15 +1,17 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bfg-repo-cleaner: 1.13.0 -> 1.14.0
-Date: Wed, 27 Nov 2024 00:32:52 +0000
-Message-ID: <357490.c2502342742@nixpkgs.nixlore.dev>
-In-Reply-To: <357490@nixpkgs.nixlore.dev>
-References: <357490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] singular: 4.3.2p16 -> 4.4.0p6
+Date: Wed, 27 Nov 2024 05:58:17 +0000
+Message-ID: <357545.c2502949637@nixpkgs.nixlore.dev>
+In-Reply-To: <357545@nixpkgs.nixlore.dev>
+References: <357545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357490#issuecomment-2502342742
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357545#issuecomment-2502949637
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you!
+@ofborg build sage
+
+Let's check it is not transient…

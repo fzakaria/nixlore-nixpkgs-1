@@ -1,15 +1,17 @@
-From: "NovaViper" <NovaViper@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_digikam:_8.4.0_=E2=86=92_8.5.0?=
-Date: Wed, 27 Nov 2024 21:39:02 +0000
-Message-ID: <358934.c2504808493@nixpkgs.nixlore.dev>
-In-Reply-To: <358934@nixpkgs.nixlore.dev>
-References: <358934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] `nixVersions.{git,nix_2_25_meson}`: init
+Date: Wed, 27 Nov 2024 21:43:35 +0000
+Message-ID: <359030.c2504819294@nixpkgs.nixlore.dev>
+In-Reply-To: <359030@nixpkgs.nixlore.dev>
+References: <359030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358934#issuecomment-2504808493
-X-GitHub-Login: NovaViper
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359030#issuecomment-2504819294
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@samueltardieu  Hey can we also include my PR, #356596 in this PR? Currently digikam is broken with `cudaSupport` enabled globally via `nixpkgs.config.cudaSupport`; installing it with cuda support enabled makes its build fail with `Specify CUDA_TOOLKIT_ROOT_DIR` (see PR's related #356525). The changes in the PR addresses the issue
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/2024-11-27-nix-team-meeting-minutes-198/56691/1

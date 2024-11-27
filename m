@@ -1,35 +1,15 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: gswatcher
-Date: Wed, 27 Nov 2024 15:59:20 +0000
-Message-ID: <359606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] wlvncc: unstable-2023-01-05 -> unstable-2024-11-24
+Date: Wed, 27 Nov 2024 16:02:17 +0000
+Message-ID: <359599.c2504247613@nixpkgs.nixlore.dev>
+In-Reply-To: <359599@nixpkgs.nixlore.dev>
+References: <359599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/359606
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359599#issuecomment-2504247613
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Project description
-
-Game Server Watcher is a simple application that helps you to monitor the state of your favorite game servers and control remotely the servers of your own. It also has a buddy list and can notify you if a buddy joins any of servers.
-## Metadata
-
-* homepage URL: https://github.com/lxndr/gswatcher
-* source URL: https://github.com/lxndr/gswatcher
-* license: APL3
-* platforms: linux
-
----
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/359606
+@ofborg build wlvncc

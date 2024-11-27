@@ -1,13 +1,13 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "GetPsyched" <GetPsyched@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos-render-docs-redirects: init
-Date: Wed, 27 Nov 2024 13:43:48 +0000
-Message-ID: <357383.rc1860689247@nixpkgs.nixlore.dev>
-In-Reply-To: <357383.patch.ae8024214522@nixpkgs.nixlore.dev>
-References: <357383@nixpkgs.nixlore.dev> <357383.patch.ae8024214522@nixpkgs.nixlore.dev>
+Date: Wed, 27 Nov 2024 14:06:38 +0000
+Message-ID: <357383.rc1860725048@nixpkgs.nixlore.dev>
+In-Reply-To: <357383.rc1860689247@nixpkgs.nixlore.dev>
+References: <357383@nixpkgs.nixlore.dev> <357383.rc1860689247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357383#discussion_r1860689247
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357383#discussion_r1860725048
+X-GitHub-Login: GetPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    Note that you need to run `nix-shell doc` or `nix-shell nixos/doc/manual` to be able to run this command.
 
-We could be slightly more clever (and concise) here by injecting the source location as a parameter as well, but this is not a blocker.
+On what command to run? I tried that before before when we were just pointing to the file paths, the path that the NRD receives is a nix store path, unless we trim it down it'll be quite verbose

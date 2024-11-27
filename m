@@ -1,39 +1,18 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Ben9986" <Ben9986@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] vapoursynth: fix darwin build
-Date: Wed, 27 Nov 2024 22:16:06 +0000
-Message-ID: <359263.c2504887887@nixpkgs.nixlore.dev>
-In-Reply-To: <359263@nixpkgs.nixlore.dev>
-References: <359263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] convfont: 1.0 -> 1.2
+Date: Wed, 27 Nov 2024 22:32:23 +0000
+Message-ID: <359462.c2504914467@nixpkgs.nixlore.dev>
+In-Reply-To: <359462@nixpkgs.nixlore.dev>
+References: <359462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359263#issuecomment-2504887887
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359462#issuecomment-2504914467
+X-GitHub-Login: Ben9986
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+If there is no upstream license it should be set to unfree. [link](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#meta-attributes)
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 359263`
-
----
-### `aarch64-darwin`
-
-  :x: 3 packages failed to build:
-
-- vapoursynth-editor
-- vapoursynth-nnedi3
-- vapoursynth-znedi3
-
-  :white_check_mark: 8 packages built:
-
-- av1an
-- av1an-unwrapped
-- python311Packages.vapoursynth
-- python311Packages.vapoursynth.dist
-- python312Packages.vapoursynth
-- python312Packages.vapoursynth.dist
-- vapoursynth
-- vapoursynth-mvtools
+> `meta.license` must be set and match the upstream license.
+> If there is no upstream license, meta.license should default to lib.licenses.unfree

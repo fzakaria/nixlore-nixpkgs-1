@@ -1,24 +1,19 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] treewide: pin Gradle 8 where deprecation warning present in build log
-Date: Wed, 27 Nov 2024 12:40:41 +0000
-Message-ID: <359177.rc1860591926@nixpkgs.nixlore.dev>
-In-Reply-To: <359177.patch.b433620b611e@nixpkgs.nixlore.dev>
-References: <359177@nixpkgs.nixlore.dev> <359177.patch.b433620b611e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] enableAllTerminfo: re-add unbroken contour
+Date: Wed, 27 Nov 2024 12:56:33 +0000
+Message-ID: <359542.c2503812083@nixpkgs.nixlore.dev>
+In-Reply-To: <359542@nixpkgs.nixlore.dev>
+References: <359542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359177#discussion_r1860591926
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359542#issuecomment-2503812083
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/shattered-pixel-dungeon/generic.nix b/pkgs/games/shattered-pixel-dungeon/generic.nix
-> @@ -55,6 +55,9 @@ let
->  
->    depsPath' = if depsPath != null then depsPath else ./. + "/${pname}/deps.json";
->  
-> +  # "Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0."
-> +  gradle = gradle_8;
-> +
+> Maybe, currently this discrepancy breaks the test for enableAllTerminfo
 
-Does it apply to all shattered-pixel-dungeon variants?
+`nixos/tests/all-terminfo.nix`? seems to work fine for me...
+
+...but would be worth adding this as a passthru test of contour...

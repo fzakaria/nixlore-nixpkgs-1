@@ -1,18 +1,26 @@
 From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] orca-slicer: fix webkit2gtk
-Date: Wed, 27 Nov 2024 14:52:47 +0000
-Message-ID: <358948.c2504078100@nixpkgs.nixlore.dev>
-In-Reply-To: <358948@nixpkgs.nixlore.dev>
-References: <358948@nixpkgs.nixlore.dev>
+Date: Wed, 27 Nov 2024 14:57:36 +0000
+Message-ID: <358948.rc1860814285@nixpkgs.nixlore.dev>
+In-Reply-To: <358948.rc1860475824@nixpkgs.nixlore.dev>
+References: <358948@nixpkgs.nixlore.dev> <358948.rc1860475824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358948#issuecomment-2504078100
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358948#discussion_r1860814285
 X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I feel like we should separate this package from bambu-studio in the future. Overrides get difficult to maintain the more the projects diverge.
+> diff --git a/pkgs/by-name/or/orca-slicer/package.nix b/pkgs/by-name/or/orca-slicer/package.nix
+> @@ -15,6 +17,18 @@ bambu-studio.overrideAttrs (
+>        hash = "sha256-h+cHWhrp894KEbb3ic2N4fNTn13WlOSYoMsaof0RvRI=";
+>      };
+>  
+> +    nativeBuildInputs = (previousAttrs.nativeBuildInputs or [ ]) ++ [
+> +      pkg-config
+> +    ];
+> +
+> +    buildInputs = (previousAttrs.buildInputs or [ ]) ++ [
 
-Yes I think it should be separated.
-I can do it if necessary but i other PR or dedicated commit ?.
+Have try to apply your suggestion but that not help.

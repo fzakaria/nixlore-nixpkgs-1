@@ -1,47 +1,172 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "eljamm" <fedi.jamoussi@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] taler-exchange: add missing script dependencies
-Date: Wed, 27 Nov 2024 15:43:19 +0000
-Message-ID: <359602@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] taler-exchange: add missing script dependencies
+Date: Wed, 27 Nov 2024 15:43:20 +0000
+Message-ID: <359602.patch.563402a32691@nixpkgs.nixlore.dev>
+In-Reply-To: <359602@nixpkgs.nixlore.dev>
+References: <359602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359602
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359602/commits/563402a326912fcd59c470c7af0eb48184a50dcf
 X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some `taler-exchange` scripts need `gnunet` in their `PATH` to work, like `taler-config`.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ta/taler-exchange/package.nix | 104 +++++++++++++++++++--
+ 1 file changed, 96 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/359602
-base-commit: 0ca9593b2dc19b437d13feca7b3e2a58ec144bb3
+diff --git a/pkgs/by-name/ta/taler-exchange/package.nix b/pkgs/by-name/ta/taler-exchange/package.nix
+index 31c347b9e8c2..365fd3ca4b3e 100644
+--- a/pkgs/by-name/ta/taler-exchange/package.nix
++++ b/pkgs/by-name/ta/taler-exchange/package.nix
+@@ -2,24 +2,39 @@
+   lib,
+   stdenv,
+   fetchgit,
+-  curl,
++
++  # build
++  autoreconfHook,
++  makeWrapper,
++  pkg-config,
++
++  # runtime
++  gettext,
+   gnunet,
+   jansson,
++  jq,
+   libgcrypt,
+   libmicrohttpd,
+   libsodium,
+   libunistring,
+-  pkg-config,
+   postgresql,
+-  autoreconfHook,
+   python3,
+   recutils,
+-  wget,
+-  jq,
+-  gettext,
+   texinfo,
+-}:
++  which,
++
++  ghostscript_headless,
++  gnumake,
++  groff,
++  pandoc,
++  sphinx,
++  texliveSmall,
+ 
++  # check
++  curl,
++  wget,
++  callPackage,
++}:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "taler-exchange";
+   version = "0.13.0";
+@@ -35,6 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   nativeBuildInputs = [
+     autoreconfHook
++    makeWrapper
+     pkg-config
+   ];
+ 
+@@ -49,7 +65,7 @@ stdenv.mkDerivation (finalAttrs: {
+     gettext
+     texinfo # Fix 'makeinfo' is missing on your system.
+     libunistring
+-    python3.pkgs.jinja2
++    (python3.withPackages (p: with p; [ jinja2 ]))
+     # jq is necessary for some tests and is checked by configure script
+     jq
+   ];
+@@ -90,6 +106,72 @@ stdenv.mkDerivation (finalAttrs: {
+     popd
+   '';
+ 
++  postPatch = ''
++    # Can only `return` from a function or sourced script
++    for file in taler-exchange-kyc-oauth2-{challenger,nda}.sh; do
++      substituteInPlace src/kyclogic/$file \
++        --replace-fail "return 1" "exit 1"
++    done
++  '';
++
++  postFixup = ''
++    # Wrap scripts with necessary runtime dependencies
++    for file in \
++      taler-config \
++      taler-exchange-helper-measure-test-{form,oauth} \
++      taler-exchange-helper-converter-oauth2-test-full_name \
++      taler-exchange-kyc-aml-pep-trigger.sh \
++      taler-exchange-kyc-kycaid-converter.sh \
++      taler-exchange-kyc-oauth2-{challenger,nda,test-converter}.sh \
++      taler-exchange-kyc-persona-converter.sh \
++      ; do
++        wrapProgram $out/bin/$file \
++          --prefix PATH : ${
++            lib.makeBinPath [
++              gnunet
++              jq
++              wget
++              which
++            ]
++          }
++    done
++
++    # Put scripts with big dependency closures in separate outputs
++    mkdir -p {$auditor,$terms}/bin
++
++    mv $out/bin/taler-auditor $auditor/bin/taler-auditor
++    mv $out/bin/taler-terms-generator $terms/bin/taler-terms-generator
++
++    wrapProgram $terms/bin/taler-terms-generator \
++      --prefix PATH : ${
++        lib.makeBinPath [
++          ghostscript_headless
++          gnumake
++          groff
++          pandoc
++          sphinx
++          which
++          # FIXME:
++          # https://github.com/NixOS/nixpkgs/pull/357535
++          # sphinx-markdown-builder
++          (placeholder "out")
++        ]
++      }
++
++    wrapProgram $auditor/bin/taler-auditor \
++      --prefix PATH : ${
++        lib.makeBinPath [
++          texliveSmall
++          (placeholder "out")
++        ]
++      }
++
++    # This script imperatively sets up Taler components for testing, which not
++    # only needs a considerable amount of dependencies, but is also better
++    # handled by Taler's NixOS module.
++    rm $out/bin/taler-unified-setup.sh
++  '';
++
+   enableParallelBuilding = true;
+ 
+   doInstallCheck = true;
+@@ -101,6 +183,12 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   checkTarget = "check";
+ 
++  outputs = [
++    "out"
++    "auditor"
++    "terms"
++  ];
++
+   meta = {
+     description = ''
+       Taler is an electronic payment system providing the ability to pay

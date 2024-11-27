@@ -1,23 +1,15 @@
-From: "SpidFightFR" <SpidFightFR@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_clolcat_1.1_=E2=86=92_lolcat-c_1.5?=
-Date: Tue, 26 Nov 2024 22:06:21 +0000
-Message-ID: <333577.c2502030065@nixpkgs.nixlore.dev>
-In-Reply-To: <333577@nixpkgs.nixlore.dev>
-References: <333577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.codecompanion.nvim: init at 2024-10-09
+Date: Wed, 27 Nov 2024 21:01:31 +0000
+Message-ID: <334011.c2504763104@nixpkgs.nixlore.dev>
+In-Reply-To: <334011@nixpkgs.nixlore.dev>
+References: <334011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333577#issuecomment-2502030065
-X-GitHub-Login: SpidFightFR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334011#issuecomment-2504763104
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is the issue with fastfetch present in `clolcat`, or just oldest versions of `lolcat-c`?
-
-Hey i'm really sorry but i totally missed that question.
-
-I hope you're doing great.
-
-Indeed this bug occurred in clolcat and older versions of lolcat-c but it got fixed in v1.5.
-
-This is why i was interested in the package in the first place.
+merged in https://github.com/NixOS/nixpkgs/pull/358913

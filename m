@@ -1,17 +1,17 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs: fix flaky test
-Date: Wed, 27 Nov 2024 11:38:05 +0000
-Message-ID: <358227.r2464772607@nixpkgs.nixlore.dev>
-In-Reply-To: <358227@nixpkgs.nixlore.dev>
-References: <358227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mautrix-telegram: use ffmpeg-headless instead of ffmpeg-full
+Date: Wed, 27 Nov 2024 11:58:18 +0000
+Message-ID: <358225.r2464814417@nixpkgs.nixlore.dev>
+In-Reply-To: <358225@nixpkgs.nixlore.dev>
+References: <358225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358227#pullrequestreview-2464772607
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358225#pullrequestreview-2464814417
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: aduh95 <aduh95@users.noreply.github.com>
+Reviewed-by: PedroHLC <PedroHLC@users.noreply.github.com>

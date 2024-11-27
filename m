@@ -1,27 +1,16 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cwtch-ui: init at 1.15.0
-Date: Sun, 24 Nov 2024 13:39:17 +0000
-Message-ID: <320396.rc1855452894@nixpkgs.nixlore.dev>
-In-Reply-To: <320396.rc1853639995@nixpkgs.nixlore.dev>
-References: <320396@nixpkgs.nixlore.dev> <320396.rc1853639995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_12.compiler-rt: fix symlink conflict on darwin
+Date: Wed, 27 Nov 2024 14:33:05 +0000
+Message-ID: <320106.c2504032028@nixpkgs.nixlore.dev>
+In-Reply-To: <320106@nixpkgs.nixlore.dev>
+References: <320106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320396#discussion_r1855452894
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320106#issuecomment-2504032028
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cw/cwtch/package.nix b/pkgs/by-name/cw/cwtch/package.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +      --replace-fail '$(shell git log -1 --format=%cd --date=format:%G-%m-%d-%H-%M)' 1980-01-01-00-00
-> +  '';
-> +
-> +  buildPhase = ''
-> +    runHook preBuild
-> +    make linux
-> +    runHook postBuild
-> +  '';
-
-Yes, `buildGoModule` doesn't support disabling go build phase.
+Tried applying the patch on `master` (https://github.com/NixOS/nixpkgs/commit/f79630208453fd557a8c32b62a7e2c7e9fb34636) and it can no longer be applied.
+Also, the build now fails with a new error: https://github.com/NixOS/nixpkgs/issues/359591.

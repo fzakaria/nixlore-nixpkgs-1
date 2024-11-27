@@ -1,55 +1,47 @@
-From: "cswimr" <seaswimmerthefsh@gmail.com>
+From: "bgamari" <bgamari@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] starship: add xonsh shell configuration
-Date: Wed, 27 Nov 2024 16:38:24 +0000
-Message-ID: <359614.patch.bb4ba2ab1c91@nixpkgs.nixlore.dev>
-In-Reply-To: <359614@nixpkgs.nixlore.dev>
-References: <359614@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] graphia: 4.2 -> 5.1
+Date: Wed, 27 Nov 2024 16:38:57 +0000
+Message-ID: <359615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359614/commits/bb4ba2ab1c9135561db8b5db202ce0d288f100bf
-X-GitHub-Login: cswimr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359615
+X-GitHub-Login: bgamari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-2505.section.md |  2 ++
- nixos/modules/programs/starship.nix               | 12 ++++++++++++
- 2 files changed, 14 insertions(+)
+Unfortunately I am currently unable to test with GPU support due to #343806 but software rasterization works.
 
-diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
-index bfc3ad7dde6a..23854e6fc2a1 100644
---- a/nixos/doc/manual/release-notes/rl-2505.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2505.section.md
-@@ -542,6 +542,8 @@
- 
- - `bind.cacheNetworks` now only controls access for recursive queries, where it previously controlled access for all queries.
- 
-+- The [Starship](https://starship.rs) module now automatically loads the starship prompt when using [`xonsh`](https://xon.sh).
-+
- - [`services.mongodb.enableAuth`](#opt-services.mongodb.enableAuth) now uses the newer [mongosh](https://github.com/mongodb-js/mongosh) shell instead of the legacy shell to configure the initial superuser. You can configure the mongosh package to use through the [`services.mongodb.mongoshPackage`](#opt-services.mongodb.mongoshPackage) option.
- 
- - There is a new set of NixOS test tools for testing virtual Wi-Fi networks in many different topologies. See the {option}`services.vwifi` module, {option}`services.kismet` NixOS test, and [manual](https://nixos.org/manual/nixpkgs/unstable/#sec-nixos-test-wifi) for documentation and examples.
-diff --git a/nixos/modules/programs/starship.nix b/nixos/modules/programs/starship.nix
-index 044054c5452f..e606f776ab81 100644
---- a/nixos/modules/programs/starship.nix
-+++ b/nixos/modules/programs/starship.nix
-@@ -158,6 +158,18 @@ in
-         eval "$(${cfg.package}/bin/starship init zsh)"
-       fi
-     '';
-+
-+    # use `config` instead of `${initOption}` because `programs.xonsh` doesn't have `shellInit` or `promptInit`
-+    programs.xonsh.config = ''
-+      if $TERM != "dumb":
-+        # don't set STARSHIP_CONFIG automatically if there's a user-specified
-+        # config file.  starship appears to use a hardcoded config location
-+        # rather than one inside an XDG folder:
-+        # https://github.com/starship/starship/blob/686bda1706e5b409129e6694639477a0f8a3f01b/src/configure.rs#L651
-+        if not `$HOME/.config/starship.toml`:
-+          $STARSHIP_CONFIG = ('${settingsFile}')
-+        execx($(${cfg.package}/bin/starship init xonsh))
-+    '';
-   };
- 
-   meta.maintainers = pkgs.starship.meta.maintainers;
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/359615
+base-commit: 19f40a308c81a9adb2963c15d71ad534f595ac6d

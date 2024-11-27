@@ -1,252 +1,47 @@
-From: "Pablo Ovelleiro Corral" <mail@pablo.tools>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] factorio-mods: drop
-Date: Wed, 27 Nov 2024 22:47:57 +0000
-Message-ID: <359695.patch.cc114432567f@nixpkgs.nixlore.dev>
-In-Reply-To: <359695@nixpkgs.nixlore.dev>
-References: <359695@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] protobuf_29: init at 29.0
+Date: Wed, 27 Nov 2024 22:58:49 +0000
+Message-ID: <359696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359695/commits/cc114432567f90ffe149430047b7425f5855fa4b
-X-GitHub-Login: pinpox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359696
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fa/factorio/mods.nix | 213 ------------------------------
- pkgs/top-level/all-packages.nix   |   2 -
- 2 files changed, 215 deletions(-)
- delete mode 100644 pkgs/by-name/fa/factorio/mods.nix
+## Things done
 
-diff --git a/pkgs/by-name/fa/factorio/mods.nix b/pkgs/by-name/fa/factorio/mods.nix
-deleted file mode 100644
-index 9a06453ccce8..000000000000
---- a/pkgs/by-name/fa/factorio/mods.nix
-+++ /dev/null
-@@ -1,213 +0,0 @@
--# This file is here for demo purposes only, populated with a small sampling of
--# mods. It will eventually be replaced by a nixos-channel that will provide
--# derivations for most or all of the mods tracked through the official mod
--# manager site.
--{ lib, fetchurl
--, factorio-utils
--, allRecommendedMods ? true
--, allOptionalMods ? false
--}:
--
--let
--  modDrv = factorio-utils.modDrv { inherit allRecommendedMods allOptionalMods; };
--in
--rec {
--
--  bobassembly = modDrv {
--    src = fetchurl {
--      urls = [
--        "https://f.xor.us/factorio-mods/bobassembly_0.13.0.zip"
--      ];
--      sha256 = "0c0m7sb45r37g882x0aq8mc82yhfh9j9h8g018d4s5pf93vzr6d1";
--    };
--    deps = [ boblibrary ];
--    optionalDeps = [ bobconfig ];
--    recommendedDeps = [ bobplates ];
--  };
--
--  bobconfig = modDrv {
--    src = fetchurl {
--      urls = [
--        "https://f.xor.us/factorio-mods/bobconfig_0.13.1.zip"
--      ];
--      sha256 = "0z4kmggm1slbr3qiy5xahc9nhdffllp21n9nv5gh1zbzv72sb1rp";
--    };
--  };
--
--  bobelectronics = modDrv {
--    src = fetchurl {
--      urls = [
--        "https://f.xor.us/factorio-mods/bobelectronics_0.13.1.zip"
--      ];
--      sha256 = "16sn5w33s0ckiwqxx7b2pcsqmhxbxjm2w4h4vd99hwpvdpjyav52";
--    };
--    deps = [ boblibrary ];
--    optionalDeps = [ bobconfig ];
--    recommendedDeps = [ bobplates ];
--  };
--
--  bobenemies = modDrv {
--    src = fetchurl {
--      urls = [
--        "https://f.xor.us/factorio-mods/bobenemies_0.13.1.zip"
--      ];
--      sha256 = "1wnb5wsvh9aa3i9mj17f36ybbd13qima3iwshw60i6xkzzqfk44d";
--    };
--    optionalDeps = [ bobconfig ];
--  };
--
--  bobgreenhouse = modDrv {
--    src = fetchurl {
--      urls = [
--        "https://f.xor.us/factorio-mods/bobgreenhouse_0.13.2.zip"
--      ];
--      sha256 = "1ql26875dvz2lqln289jg1w6yjzsd0x0pqmd570jffwi5m320rrw";
--    };
--    deps = [ boblibrary ];
--    optionalDeps = [ bobconfig ];
--    recommendedDeps = [ bobplates ];
--  };
--
--  bobinserters = modDrv {
--    src = fetchurl {
--      urls = [
--        "https://f.xor.us/factorio-mods/bobinserters_0.13.3.zip"
--      ];
--      sha256 = "0nys9zhaw0v3w2xzrhawr8g2hcxkzdmyqd4s8xm5bnbrgrq86g9z";
--    };
--    deps = [ boblibrary ];
--    optionalDeps = [ bobconfig ];
--    recommendedDeps = [ ];
--  };
--
--  boblibrary = modDrv {
--    src = fetchurl {
--      urls = [
--        "https://f.xor.us/factorio-mods/boblibrary_0.13.1.zip"
--      ];
--      sha256 = "04fybs626lzxf0p21jl8kakh2mddah7l9m57srk7a87jw5bj1zx8";
--    };
--  };
--
--  boblogistics = modDrv {
--    src = fetchurl {
--      urls = [
--        "https://f.xor.us/factorio-mods/boblogistics_0.13.7.zip"
--      ];
--      sha256 = "0c91zmyxwsmyv6vm6gp498vb7flqlcyzkbp9s5q1651hpyd378hx";
--    };
--    deps = [ boblibrary ];
--    optionalDeps = [ bobconfig ];
--    recommendedDeps = [ bobplates ];
--  };
--
--  bobmining = modDrv {
--    src = fetchurl {
--      urls = [
--        "https://f.xor.us/factorio-mods/bobmining_0.13.1.zip"
--      ];
--      sha256 = "1l7k3v4aizihppgi802fr5b8zbnq2h05c2bbsk5hds239qgxy80m";
--    };
--    deps = [ boblibrary ];
--    optionalDeps = [ bobconfig bobores bobplates ];
--  };
--
--  bobmodules = modDrv {
--    src = fetchurl {
--      urls = [
--        "https://f.xor.us/factorio-mods/bobmodules_0.13.0.zip"
--      ];
--      sha256 = "0ggd2gc4s5sbld7gyncbzdgq8gc00mvxjcfv7i2dchcrdzrlr556";
--    };
--    deps = [ boblibrary ];
--    optionalDeps = [ bobconfig ];
--    recommendedDeps = [ bobplates bobassembly bobelectronics ];
--  };
--
--  bobores = modDrv {
--    src = fetchurl {
--      urls = [
--        "https://f.xor.us/factorio-mods/bobores_0.13.1.zip"
--      ];
--      sha256 = "1rri70655kj77sdr3zgp56whmcl0gfjmw90jm7lj1jp8l1pdfzb9";
--    };
--    deps = [ boblibrary ];
--    optionalDeps = [ bobconfig ];
--  };
--
--  bobplates = modDrv {
--    src = fetchurl {
--      urls = [
--        "https://f.xor.us/factorio-mods/bobplates_0.13.2.zip"
--      ];
--      sha256 = "0iczpa26hflj17k84p4n6wz0pwhbbrfk86dgac4bfz28kqg58nj1";
--    };
--    deps = [ boblibrary ];
--    optionalDeps = [ bobconfig bobenemies ];
--    recommendedDeps = [ bobores bobtech ];
--  };
--
--  bobpower = modDrv {
--    src = fetchurl {
--      urls = [
--        "https://f.xor.us/factorio-mods/bobpower_0.13.1.zip"
--      ];
--      sha256 = "18sblnlvprrm2vzlczlki09yj9lr4y64808zrwmcasf7470skar3";
--    };
--    deps = [ boblibrary ];
--    optionalDeps = [ bobconfig ];
--    recommendedDeps = [ bobplates ];
--  };
--
--  bobrevamp = modDrv {
--    src = fetchurl {
--      urls = [
--        "https://f.xor.us/factorio-mods/bobrevamp_0.13.0.zip"
--      ];
--      sha256 = "0rkyf61clh8fjg72z9i7r4skvdzgd49ky6s0486xxljhbil4nxb7";
--    };
--    deps = [ boblibrary ];
--  };
--
--  bobtech = modDrv {
--    src = fetchurl {
--      urls = [
--        "https://f.xor.us/factorio-mods/bobtech_0.13.0.zip"
--      ];
--      sha256 = "0arc9kilxzdpapn3gh5h8269ssgsjxib4ny0qissq2sg95gxlsn0";
--    };
--    deps = [ boblibrary ];
--    optionalDeps = [ bobenemies ];
--  };
--
--  bobtechsave = modDrv {
--    src = fetchurl {
--      urls = [
--        "https://f.xor.us/factorio-mods/bobtechsave_0.13.0.zip"
--      ];
--      sha256 = "1vlv4sgdfd9ldjm8y79n95ms5k6x2i7khjc422lp9080m03v1hcl";
--    };
--  };
--
--  bobwarfare = modDrv {
--    src = fetchurl {
--      urls = [
--        "https://f.xor.us/factorio-mods/bobwarfare_0.13.4.zip"
--      ];
--      sha256 = "07wzn16i4r0qjm41wfyl17rrhry2vrph08a0kq8w5iy6qcbqqfd3";
--    };
--    deps = [ boblibrary ];
--    optionalDeps = [ boblibrary bobplates ];
--    recommendedDeps = [ bobtech ];
--  };
--
--  clock = modDrv {
--    src = fetchurl {
--      urls = [
--        "https://f.xor.us/factorio-mods/clock_0.13.0.zip"
--      ];
--      sha256 = "0nflywbj6p2kz2w9wff78vskzljrzaf32ib56k3z456d9y8mlxfd";
--    };
--  };
--
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ba466268e083..0454a52f8fd4 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -34274,8 +34274,6 @@ with pkgs;
- 
-   factorio-space-age-experimental = factorio.override { releaseType = "expansion"; experimental = true; };
- 
--  factorio-mods = callPackage ../by-name/fa/factorio/mods.nix { };
--
-   factorio-utils = callPackage ../by-name/fa/factorio/utils.nix { };
- 
-   fairymax = callPackage ../games/fairymax { };
+https://github.com/protocolbuffers/protobuf/releases/tag/v29.0
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/359696
+base-commit: 45dab5318859f24b7ccebfbdba48829779518448

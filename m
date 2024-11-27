@@ -1,47 +1,76 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "wxt" <3264117476@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.django-rest-registration: fix build
-Date: Wed, 27 Nov 2024 12:30:26 +0000
-Message-ID: <359565@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.django-rest-registration: fix build
+Date: Wed, 27 Nov 2024 12:30:27 +0000
+Message-ID: <359565.patch.0419cb537e6e@nixpkgs.nixlore.dev>
+In-Reply-To: <359565@nixpkgs.nixlore.dev>
+References: <359565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359565
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359565/commits/0419cb537e6e60c40463a8664a8becec3bd7444d
 X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ZHF: https://github.com/NixOS/nixpkgs/issues/352882
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../django-rest-registration/default.nix        | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/359565
-base-commit: a4dd838b660170591c6a4c415a326e3f4456b8bb
+diff --git a/pkgs/development/python-modules/django-rest-registration/default.nix b/pkgs/development/python-modules/django-rest-registration/default.nix
+index b62c60d70372..2644da1d606f 100644
+--- a/pkgs/development/python-modules/django-rest-registration/default.nix
++++ b/pkgs/development/python-modules/django-rest-registration/default.nix
+@@ -7,23 +7,27 @@
+   pytest-django,
+   pytestCheckHook,
+   pythonOlder,
++  jwt,
++  setuptools,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "django-rest-registration";
+   version = "0.9.0";
+-  format = "setuptools";
++  pyproject = true;
++
++  build-system = [ setuptools ];
+ 
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchFromGitHub {
+     owner = "apragacz";
+-    repo = pname;
++    repo = "django-rest-registration";
+     rev = "refs/tags/v${version}";
+     hash = "sha256-EaS1qN7GpfPPeSLwwQdVWSRO2dv0DG5LD7vnXckz4Bg=";
+   };
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     django
+     djangorestframework
+   ];
+@@ -31,6 +35,7 @@ buildPythonPackage rec {
+   nativeCheckInputs = [
+     pytestCheckHook
+     pytest-django
++    jwt
+   ];
+ 
+   pythonImportsCheck = [ "rest_registration" ];
+@@ -42,11 +47,11 @@ buildPythonPackage rec {
+     "test_coreapi_autoschema_success"
+   ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "User-related REST API based on the awesome Django REST Framework";
+     homepage = "https://github.com/apragacz/django-rest-registration/";
+     changelog = "https://github.com/apragacz/django-rest-registration/releases/tag/${version}";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ sephi ];
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ sephi ];
+   };
+ }

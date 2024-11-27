@@ -1,15 +1,36 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "keirlawson" <keirlawson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] eyedropper: 1.0.0 -> 2.0.1
-Date: Wed, 27 Nov 2024 14:54:08 +0000
-Message-ID: <359593.merged.1732719248@nixpkgs.nixlore.dev>
-In-Reply-To: <359593@nixpkgs.nixlore.dev>
-References: <359593@nixpkgs.nixlore.dev>
+Subject: Package request: kines
+Date: Wed, 27 Nov 2024 14:59:12 +0000
+Message-ID: <359597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359593
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/359597
+X-GitHub-Login: keirlawson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as f0fbc84ad2072de534b2981f0221ec7f6e239dd3.
+## Project description
+
+Friendly Command Line Interface for [Amazon Kinesis Data Streams](https://aws.amazon.com/kinesis/data-streams/)
+
+## Metadata
+
+* homepage URL: https://github.com/dinsaw/kines
+* source URL: https://github.com/dinsaw/kines
+* license: mit
+* platforms: linux
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/359597

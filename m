@@ -1,88 +1,88 @@
 From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] treewide: remove dead code (shadowed GOOS and GOARCH specification)
-Date: Wed, 27 Nov 2024 18:26:32 +0000
-Message-ID: <359641.patch.9e13482d9fa5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] buildGoModule: pass environment variables with the env attribute
+Date: Wed, 27 Nov 2024 18:26:33 +0000
+Message-ID: <359641.patch.44876c60042b@nixpkgs.nixlore.dev>
 In-Reply-To: <359641@nixpkgs.nixlore.dev>
 References: <359641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359641/commits/9e13482d9fa5556bd233221ac451fd7b9d8b61b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359641/commits/44876c60042bfb0be160a3104b53a3fe7bfc3969
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-buildGoModule internally shadow the GOOS and GOARCH specification as its
-arguments.
+This help Go modules support __structuredAttrs = true.
 
-Beside, GOOS and GOARCH inheritance from buildGoModule.go is broken,
-since buildGoModule.go doesn't exist.
+This commit doesn't touch GOFLAGS, which will be handled in subequent
+changes.
 ---
- pkgs/by-name/ho/homebox/package.nix                    | 1 -
- pkgs/servers/monitoring/zabbix/agent2.nix              | 2 --
- pkgs/servers/tracing/honeycomb/honeymarker/default.nix | 1 -
- pkgs/servers/tracing/honeycomb/honeytail/default.nix   | 1 -
- pkgs/servers/tracing/honeycomb/honeyvent/default.nix   | 1 -
- 5 files changed, 6 deletions(-)
+ pkgs/build-support/go/module.nix | 34 ++++++++++++++++++++++++--------
+ 1 file changed, 26 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/by-name/ho/homebox/package.nix b/pkgs/by-name/ho/homebox/package.nix
-index 3cfdf1b20f29..96b96e32298b 100644
---- a/pkgs/by-name/ho/homebox/package.nix
-+++ b/pkgs/by-name/ho/homebox/package.nix
-@@ -62,7 +62,6 @@ buildGo123Module {
-   ];
+diff --git a/pkgs/build-support/go/module.nix b/pkgs/build-support/go/module.nix
+index d0766faeaaf6..392f82209aff 100644
+--- a/pkgs/build-support/go/module.nix
++++ b/pkgs/build-support/go/module.nix
+@@ -59,11 +59,12 @@
+ }@args':
  
-   CGO_ENABLED = 0;
--  GOOS = "linux";
-   doCheck = false;
- 
-   ldflags = [
-diff --git a/pkgs/servers/monitoring/zabbix/agent2.nix b/pkgs/servers/monitoring/zabbix/agent2.nix
-index c577f9709c0e..0d9fda84b234 100644
---- a/pkgs/servers/monitoring/zabbix/agent2.nix
-+++ b/pkgs/servers/monitoring/zabbix/agent2.nix
-@@ -41,8 +41,6 @@ import ./versions.nix (
-       zlib
-     ];
- 
--    inherit (buildGoModule.go) GOOS GOARCH;
+ let
+-  args = removeAttrs args' [ "overrideModAttrs" ];
 -
-     # need to provide GO* env variables & patch for reproducibility
-     postPatch = ''
-       substituteInPlace src/go/Makefile.am \
-diff --git a/pkgs/servers/tracing/honeycomb/honeymarker/default.nix b/pkgs/servers/tracing/honeycomb/honeymarker/default.nix
-index a615567005e5..f916716c3eb5 100644
---- a/pkgs/servers/tracing/honeycomb/honeymarker/default.nix
-+++ b/pkgs/servers/tracing/honeycomb/honeymarker/default.nix
-@@ -16,7 +16,6 @@ import ./versions.nix (
-       rev = "v${version}";
-       hash = sha256;
-     };
--    inherit (buildGoModule.go) GOOS GOARCH;
+-  GO111MODULE = "on";
+-  GOTOOLCHAIN = "local";
+-
++  args = removeAttrs args' [
++    "overrideModAttrs"
++    # Compatibility layer to the directly-specified CGO_ENABLED.
++    # TODO(@ShamrockLee): Remove after Nixpkgs 25.05 branch-off
++    "CGO_ENABLED"
++  ];
+ in
+ (stdenv.mkDerivation (finalAttrs:
+   args
+@@ -77,8 +78,6 @@ in
+     nativeBuildInputs = (finalAttrs.nativeBuildInputs or [ ]) ++ [ go git cacert ];
  
-     meta = with lib; {
-       description = "provides a simple CRUD interface for dealing with per-dataset markers on honeycomb.io";
-diff --git a/pkgs/servers/tracing/honeycomb/honeytail/default.nix b/pkgs/servers/tracing/honeycomb/honeytail/default.nix
-index ecc6306bdce7..cebed31d7213 100644
---- a/pkgs/servers/tracing/honeycomb/honeytail/default.nix
-+++ b/pkgs/servers/tracing/honeycomb/honeytail/default.nix
-@@ -16,7 +16,6 @@ import ./versions.nix (
-       rev = "v${version}";
-       hash = sha256;
-     };
--    inherit (buildGoModule.go) GOOS GOARCH;
+     inherit (finalAttrs) src modRoot;
+-    inherit (go) GOOS GOARCH;
+-    inherit GO111MODULE GOTOOLCHAIN;
  
-     meta = with lib; {
-       description = "agent for ingesting log file data into honeycomb.io and making it available for exploration";
-diff --git a/pkgs/servers/tracing/honeycomb/honeyvent/default.nix b/pkgs/servers/tracing/honeycomb/honeyvent/default.nix
-index 036795d5fb79..7f083e5c377f 100644
---- a/pkgs/servers/tracing/honeycomb/honeyvent/default.nix
-+++ b/pkgs/servers/tracing/honeycomb/honeyvent/default.nix
-@@ -16,7 +16,6 @@ import ./versions.nix (
-       rev = "v${version}";
-       hash = sha256;
-     };
--    inherit (buildGoModule.go) GOOS GOARCH;
+     # The following inheritance behavior is not trivial to expect, and some may
+     # argue it's not ideal. Changing it may break vendor hashes in Nixpkgs and
+@@ -169,14 +168,33 @@ in
  
-     meta = with lib; {
-       description = "CLI for sending individual events to honeycomb.io";
+     nativeBuildInputs = [ go ] ++ nativeBuildInputs;
+ 
++  env = args.env or { } // {
+     inherit (go) GOOS GOARCH;
+ 
++    GO111MODULE = "on";
++    GOTOOLCHAIN = "local";
++
++    CGO_ENABLED = args.env.CGO_ENABLED or (
++      if args'?CGO_ENABLED then
++        # Compatibility layer to the CGO_ENABLED attribute not specified as env.CGO_ENABLED
++        # TODO(@ShamrockLee): Remove and convert to
++        # CGO_ENABLED = args.env.CGO_ENABLED or go.CGO_ENABLED
++        # after the Nixpkgs 25.05 branch-off.
++        lib.warn
++          "${finalAttrs.finalPackage.meta.position}: buildGoModule: specify CGO_ENABLED with env.CGO_ENABLED instead."
++          args'.CGO_ENABLED
++      else
++        go.CGO_ENABLED
++    );
++  };
++
+     GOFLAGS = GOFLAGS
+       ++ lib.warnIf (lib.any (lib.hasPrefix "-mod=") GOFLAGS) "use `proxyVendor` to control Go module/vendor behavior instead of setting `-mod=` in GOFLAGS"
+         (lib.optional (!finalAttrs.proxyVendor) "-mod=vendor")
+       ++ lib.warnIf (builtins.elem "-trimpath" GOFLAGS) "`-trimpath` is added by default to GOFLAGS by buildGoModule when allowGoReference isn't set to true"
+         (lib.optional (!allowGoReference) "-trimpath");
+-    inherit CGO_ENABLED enableParallelBuilding GO111MODULE GOTOOLCHAIN;
++
++  inherit enableParallelBuilding;
+ 
+     # If not set to an explicit value, set the buildid empty for reproducibility.
+     ldflags = ldflags ++ lib.optional (!lib.any (lib.hasPrefix "-buildid=") ldflags) "-buildid=";

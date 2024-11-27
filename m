@@ -1,17 +1,51 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] formats.libconfig: add support for dashes
-Date: Wed, 27 Nov 2024 11:49:12 +0000
-Message-ID: <359308.r2464795906@nixpkgs.nixlore.dev>
-In-Reply-To: <359308@nixpkgs.nixlore.dev>
-References: <359308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dvc: 3.56.0 -> 3.57.0
+Date: Wed, 27 Nov 2024 11:52:27 +0000
+Message-ID: <359295.c2503679548@nixpkgs.nixlore.dev>
+In-Reply-To: <359295@nixpkgs.nixlore.dev>
+References: <359295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359308#pullrequestreview-2464795906
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359295#issuecomment-2503679548
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: h7x4 <h7x4@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 359295`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 26 packages built:
+
+- dvc (python312Packages.dvc)
+- dvc-with-remotes
+- dvc-with-remotes.dist
+- dvc.dist (python312Packages.dvc.dist)
+- python311Packages.dvc
+- python311Packages.dvc-gdrive
+- python311Packages.dvc-gdrive.dist
+- python311Packages.dvc-hdfs
+- python311Packages.dvc-hdfs.dist
+- python311Packages.dvc.dist
+- python311Packages.dvclive
+- python311Packages.dvclive.dist
+- python311Packages.mmcv
+- python311Packages.mmcv.dist
+- python311Packages.mmengine
+- python311Packages.mmengine.dist
+- python312Packages.dvc-gdrive
+- python312Packages.dvc-gdrive.dist
+- python312Packages.dvc-hdfs
+- python312Packages.dvc-hdfs.dist
+- python312Packages.dvclive
+- python312Packages.dvclive.dist
+- python312Packages.mmcv
+- python312Packages.mmcv.dist
+- python312Packages.mmengine
+- python312Packages.mmengine.dist

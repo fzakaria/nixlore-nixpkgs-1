@@ -1,45 +1,93 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.iocsearcher: 1.0.0 -> 2.4.3-unstable-2024-10-08
-Date: Wed, 27 Nov 2024 10:30:39 +0000
-Message-ID: <359545@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.iocsearcher: 1.0.0 -> 2.4.3-unstable-2024-10-08
+Date: Wed, 27 Nov 2024 10:30:40 +0000
+Message-ID: <359545.patch.2a334fbfa3f7@nixpkgs.nixlore.dev>
+In-Reply-To: <359545@nixpkgs.nixlore.dev>
+References: <359545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359545
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359545/commits/2a334fbfa3f7b7ebdccd1eb0a0bbb104d7651233
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/iocsearcher/default.nix    | 23 +++++++++++--------
+ 1 file changed, 13 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/359545
-base-commit: 6b88838224de5b86f449e9d01755eae4efe4a1e4
+diff --git a/pkgs/development/python-modules/iocsearcher/default.nix b/pkgs/development/python-modules/iocsearcher/default.nix
+index 26d3939d1772..7e4c1105f923 100644
+--- a/pkgs/development/python-modules/iocsearcher/default.nix
++++ b/pkgs/development/python-modules/iocsearcher/default.nix
+@@ -1,27 +1,28 @@
+ {
+   lib,
+-  beautifulsoup4,
+-  buildPythonPackage,
+-  fetchFromGitHub,
+   base58,
++  beautifulsoup4,
+   bech32,
++  buildPythonPackage,
+   cashaddress,
+   cbor,
++  docx2python,
+   eth-hash,
++  fetchFromGitHub,
+   intervaltree,
+   langdetect,
+   lxml,
+   pdfminer-six,
+   phonenumbers,
+   python-magic,
+-  readabilipy,
+   pythonOlder,
++  readabilipy,
+   setuptools,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "iocsearcher";
+-  version = "1.0.0";
++  version = "2.4.3-unstable-2024-10-08";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.7";
+@@ -29,18 +30,20 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "malicialab";
+     repo = "iocsearcher";
+-    rev = "5f7b87761f2195eb358006f3492f0beac7ecc4b0";
+-    hash = "sha256-SYh0+JEZa95iBznNzXut/9Vwof6VFeSlt0/g+XmMPC0=";
++    # https://github.com/malicialab/iocsearcher/issues/6
++    rev = "be29cb4090284155b49a358e7fe2d24371b6a981";
++    hash = "sha256-LMpFK1Z1KaKUCm/X9Sh+Gp9GNKrGWp7N4UjAOVkhmSU=";
+   };
+ 
+-  nativeBuildInputs = [ setuptools ];
++  build-system = [ setuptools ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     base58
+     beautifulsoup4
+     bech32
+     cashaddress
+     cbor
++    docx2python
+     eth-hash
+     intervaltree
+     langdetect
+@@ -58,10 +61,10 @@ buildPythonPackage rec {
+ 
+   meta = with lib; {
+     description = "Library and command line tool for extracting indicators of compromise (IOCs)";
+-    mainProgram = "iocsearcher";
+     homepage = "https://github.com/malicialab/iocsearcher";
+     changelog = "https://github.com/malicialab/iocsearcher/releases/tag/v${version}";
+     license = licenses.mit;
+     maintainers = with maintainers; [ fab ];
++    mainProgram = "iocsearcher";
+   };
+ }

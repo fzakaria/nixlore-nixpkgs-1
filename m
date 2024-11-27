@@ -1,29 +1,15 @@
-From: "hakan-demirli" <hakan-demirli@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.noisereduce: init at 3.0.2
-Date: Wed, 27 Nov 2024 13:24:30 +0000
-Message-ID: <359500.c2503872609@nixpkgs.nixlore.dev>
-In-Reply-To: <359500@nixpkgs.nixlore.dev>
-References: <359500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-24.11] firefox-unwrapped: 132.0.2 -> 133.0
+Date: Wed, 27 Nov 2024 13:26:05 +0000
+Message-ID: <359469.c2503876072@nixpkgs.nixlore.dev>
+In-Reply-To: <359469@nixpkgs.nixlore.dev>
+References: <359469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359500#issuecomment-2503872609
-X-GitHub-Login: hakan-demirli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359469#issuecomment-2503876072
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 359500`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python311Packages.noisereduce
-- python311Packages.noisereduce.dist
-- python312Packages.noisereduce
-- python312Packages.noisereduce.dist
+Tested the source builds on aarch64-linux and x86_64-linux.

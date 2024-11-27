@@ -1,34 +1,51 @@
-From: "charB66" <nix.disparate221@passinbox.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] exegol: add charB66 as maintainer
-Date: Wed, 27 Nov 2024 20:37:22 +0000
-Message-ID: <359667.patch.d40bf1f00bef@nixpkgs.nixlore.dev>
-In-Reply-To: <359667@nixpkgs.nixlore.dev>
-References: <359667@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/22] Declare attrpaths using attrset nesting
+Date: Wed, 27 Nov 2024 20:55:29 +0000
+Message-ID: <359668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359667/commits/d40bf1f00bef8c07db4768ed576d14ca8dd075c2
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359668
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0a1effab9e6caa99b520b2f60c1a5870a09beb45)
----
- pkgs/by-name/ex/exegol/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+This provides a simple method of declaring attrpaths using attrset syntax rather than lists of trings. This is intended to be a less unwieldy alternative that also formats better due to not requiring lists with many elements.
 
-diff --git a/pkgs/by-name/ex/exegol/package.nix b/pkgs/by-name/ex/exegol/package.nix
-index 5bc9c2a4abb2..f2ff02334168 100644
---- a/pkgs/by-name/ex/exegol/package.nix
-+++ b/pkgs/by-name/ex/exegol/package.nix
-@@ -43,6 +43,9 @@ python3.pkgs.buildPythonApplication rec {
-     changelog = "https://github.com/ThePorgs/Exegol/releases/tag/${version}";
-     license = licenses.gpl3Only;
-     mainProgram = "exegol";
--    maintainers = with maintainers; [ _0b11stan ];
-+    maintainers = with maintainers; [
-+      _0b11stan
-+      charB66
-+    ];
-   };
- }
+I'll squash and add proper commit messages later.
+
+I've done a bit of testing and it seems to work alright.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/359668
+base-commit: 98dece1bf5f69dbe87f236cb1caf5952fa4da2f3

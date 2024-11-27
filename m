@@ -1,66 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] pretix: 2024.10.0 -> 2024.11.0
-Date: Wed, 27 Nov 2024 17:51:58 +0000
-Message-ID: <359636.patch.cbc54468f239@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] pretix.plugins.pages: 1.6.2 -> 1.6.3
+Date: Wed, 27 Nov 2024 17:51:59 +0000
+Message-ID: <359636.patch.91372ed9895e@nixpkgs.nixlore.dev>
 In-Reply-To: <359636@nixpkgs.nixlore.dev>
 References: <359636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359636/commits/cbc54468f239a29af9af2e810d4f7ac438a0cf2d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359636/commits/91372ed9895e511dfc5be6e6d37b7190dfbae0ed
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://pretix.eu/about/en/blog/20241127-release-2024-11/
-https://github.com/pretix/pretix/compare/refs/tags/v2024.10.0...v2024.11.0
+https://github.com/pretix/pretix-pages/compare/v1.6.2...v1.6.3
 ---
- pkgs/by-name/pr/pretix/package.nix | 16 +++-------------
- 1 file changed, 3 insertions(+), 13 deletions(-)
+ pkgs/by-name/pr/pretix/plugins/pages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/pr/pretix/package.nix b/pkgs/by-name/pr/pretix/package.nix
-index ddbbe8781a4e..8f77670f467f 100644
---- a/pkgs/by-name/pr/pretix/package.nix
-+++ b/pkgs/by-name/pr/pretix/package.nix
-@@ -13,16 +13,6 @@ let
-   python = python3.override {
-     self = python;
-     packageOverrides = self: super: {
--      bleach = super.bleach.overridePythonAttrs (oldAttrs: rec {
--        version = "5.0.1";
--
--        src = fetchPypi {
--          pname = "bleach";
--          inherit version;
--          hash = "sha256-DQMlXEfrm9Lyaqm7fyEHcy5+j+GVyi9kcJ/POwpKCFw=";
--        };
--      });
--
-       django = super.django_4;
+diff --git a/pkgs/by-name/pr/pretix/plugins/pages.nix b/pkgs/by-name/pr/pretix/plugins/pages.nix
+index 97e409679385..020436d8f43c 100644
+--- a/pkgs/by-name/pr/pretix/plugins/pages.nix
++++ b/pkgs/by-name/pr/pretix/plugins/pages.nix
+@@ -7,14 +7,14 @@
  
-       django-oauth-toolkit = super.django-oauth-toolkit.overridePythonAttrs (oldAttrs: {
-@@ -51,13 +41,13 @@ let
-   };
- 
-   pname = "pretix";
--  version = "2024.10.0";
-+  version = "2024.11.0";
+ buildPythonPackage rec {
+   pname = "pretix-pages";
+-  version = "1.6.2";
++  version = "1.6.3";
+   pyproject = true;
  
    src = fetchFromGitHub {
      owner = "pretix";
-     repo = "pretix";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-MCiCr00N7894DjckAw3vpxdiNtlgzqivlbSY4A/327E=";
-+    hash = "sha256-vmk7oW9foXkZdt3XOLJDbPldX2TruJOgd8mmi5tGqNw=";
+     repo = "pretix-pages";
+     rev = "v${version}";
+-    hash = "sha256-0pTFGCgtt/JGviTLsZFwgx93TD8ArLwZGfWoSYv5XuY=";
++    hash = "sha256-ZM38zHlFB5013PvoJwm7YC5/wHg2GZWmrhvreXuqNc8=";
    };
  
-   npmDeps = buildNpmPackage {
-@@ -65,7 +55,7 @@ let
-     inherit version src;
- 
-     sourceRoot = "${src.name}/src/pretix/static/npm_dir";
--    npmDepsHash = "sha256-PPcA6TBsU/gGk4wII+w7VZOm65nS7qGjZ/UoQs31s9M=";
-+    npmDepsHash = "sha256-4PrOrI2cykkuzob+DMeAu/GF5OMCho40G3BjCwVW/tE=";
- 
-     dontBuild = true;
- 
+   build-system = [

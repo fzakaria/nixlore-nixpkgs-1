@@ -1,16 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] microsoft-edge: 130.0.2849.46 -> 131.0.2903.70
-Date: Wed, 27 Nov 2024 17:31:22 +0000
-Message-ID: <359364.c2504429703@nixpkgs.nixlore.dev>
-In-Reply-To: <359364@nixpkgs.nixlore.dev>
-References: <359364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/23] nixos-rebuild-ng: implement `--target-host`
+Date: Wed, 27 Nov 2024 17:54:31 +0000
+Message-ID: <359097.c2504482111@nixpkgs.nixlore.dev>
+In-Reply-To: <359097@nixpkgs.nixlore.dev>
+References: <359097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359364#issuecomment-2504429703
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359097#issuecomment-2504482111
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #359631
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 359097`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- nixos-rebuild-ng
+- nixos-rebuild-ng.dist

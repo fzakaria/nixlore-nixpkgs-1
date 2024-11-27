@@ -1,49 +1,142 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] _7z2hashcat: renamed from '7z2hashcat'
-Date: Wed, 27 Nov 2024 08:08:48 +0000
-Message-ID: <359525@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] _7z2hashcat: renamed from '7z2hashcat'
+Date: Wed, 27 Nov 2024 08:08:49 +0000
+Message-ID: <359525.patch.e906b8b4a8cd@nixpkgs.nixlore.dev>
+In-Reply-To: <359525@nixpkgs.nixlore.dev>
+References: <359525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359525
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359525/commits/e906b8b4a8cd3aae7ad32e6686832fb0a1575a25
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The problem was raised in https://github.com/NixOS/nixpkgs-vet/issues/107 https://github.com/NixOS/nixpkgs-vet/pull/122
-
-ref https://github.com/NixOS/nixpkgs/pull/356347
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/7z/7z2hashcat/package.nix  | 48 -------------------------
+ pkgs/by-name/_7/_7z2hashcat/package.nix | 48 +++++++++++++++++++++++++
+ pkgs/top-level/aliases.nix              |  1 +
+ 3 files changed, 49 insertions(+), 48 deletions(-)
+ delete mode 100644 pkgs/by-name/7z/7z2hashcat/package.nix
+ create mode 100644 pkgs/by-name/_7/_7z2hashcat/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/359525
-base-commit: 82961f880e8b448aa8b3db68f0a15bfa6b29c0e9
+diff --git a/pkgs/by-name/7z/7z2hashcat/package.nix b/pkgs/by-name/7z/7z2hashcat/package.nix
+deleted file mode 100644
+index 7e9bfd670850..000000000000
+--- a/pkgs/by-name/7z/7z2hashcat/package.nix
++++ /dev/null
+@@ -1,48 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  perl,
+-  perlPackages,
+-  makeWrapper,
+-}:
+-
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "7z2hashcat";
+-  version = "2.0";
+-
+-  src = fetchFromGitHub {
+-    owner = "philsmd";
+-    repo = "7z2hashcat";
+-    rev = finalAttrs.version;
+-    hash = "sha256-BmpO2VLcuUtQaN4qmLm0YQEfK5iE+2hw4k6uBbwcFS4=";
+-  };
+-
+-  nativeBuildInputs = [
+-    makeWrapper
+-  ];
+-
+-  buildInputs = [
+-    perl
+-  ];
+-
+-  installPhase = ''
+-    runHook preInstall
+-
+-    install -D 7z2hashcat.pl $out/bin/7z2hashcat
+-    wrapProgram $out/bin/7z2hashcat \
+-      --set PERL5LIB "${perlPackages.makePerlPath [ perlPackages.CompressRawLzma ]}" \
+-
+-    runHook postInstall
+-  '';
+-
+-  meta = {
+-    changelog = "https://github.com/philsmd/7z2hashcat/releases/tag/${finalAttrs.version}";
+-    description = "Extract hashcat hashes from password-protected .7z archives (and .sfx files)";
+-    homepage = "https://github.com/philsmd/7z2hashcat";
+-    license = lib.licenses.publicDomain;
+-    mainProgram = "7z2hashcat";
+-    maintainers = with lib.maintainers; [ emilytrau ];
+-    platforms = lib.platforms.unix;
+-  };
+-})
+diff --git a/pkgs/by-name/_7/_7z2hashcat/package.nix b/pkgs/by-name/_7/_7z2hashcat/package.nix
+new file mode 100644
+index 000000000000..7e9bfd670850
+--- /dev/null
++++ b/pkgs/by-name/_7/_7z2hashcat/package.nix
+@@ -0,0 +1,48 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  perl,
++  perlPackages,
++  makeWrapper,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "7z2hashcat";
++  version = "2.0";
++
++  src = fetchFromGitHub {
++    owner = "philsmd";
++    repo = "7z2hashcat";
++    rev = finalAttrs.version;
++    hash = "sha256-BmpO2VLcuUtQaN4qmLm0YQEfK5iE+2hw4k6uBbwcFS4=";
++  };
++
++  nativeBuildInputs = [
++    makeWrapper
++  ];
++
++  buildInputs = [
++    perl
++  ];
++
++  installPhase = ''
++    runHook preInstall
++
++    install -D 7z2hashcat.pl $out/bin/7z2hashcat
++    wrapProgram $out/bin/7z2hashcat \
++      --set PERL5LIB "${perlPackages.makePerlPath [ perlPackages.CompressRawLzma ]}" \
++
++    runHook postInstall
++  '';
++
++  meta = {
++    changelog = "https://github.com/philsmd/7z2hashcat/releases/tag/${finalAttrs.version}";
++    description = "Extract hashcat hashes from password-protected .7z archives (and .sfx files)";
++    homepage = "https://github.com/philsmd/7z2hashcat";
++    license = lib.licenses.publicDomain;
++    mainProgram = "7z2hashcat";
++    maintainers = with lib.maintainers; [ emilytrau ];
++    platforms = lib.platforms.unix;
++  };
++})
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 56a4fcbcd822..e4ff2d475eeb 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -62,6 +62,7 @@ mapAliases {
+ 
+   ### _ ###
+   _1password = lib.warn "_1password has been renamed to _1password-cli to better follow upstream name usage" _1password-cli; # Added 2024-10-24
++  "7z2hashcat" = throw "'7z2hashcat' has been renamed to '_7z2hashcat' as the former isn't a valid variable name."; # Added 2024-11-27
+ 
+   ### A ###
+ 

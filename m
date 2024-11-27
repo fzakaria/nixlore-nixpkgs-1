@@ -1,17 +1,29 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-dbusmock: backport test fix for bluez 5.79
-Date: Wed, 27 Nov 2024 08:43:16 +0000
-Message-ID: <359455.r2464318221@nixpkgs.nixlore.dev>
-In-Reply-To: <359455@nixpkgs.nixlore.dev>
-References: <359455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] breakpad: 2023.01.27 -> 2023.06.01
+Date: Wed, 27 Nov 2024 08:43:27 +0000
+Message-ID: <359529.c2503259697@nixpkgs.nixlore.dev>
+In-Reply-To: <359529@nixpkgs.nixlore.dev>
+References: <359529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359455#pullrequestreview-2464318221
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359529#issuecomment-2503259697
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 359529`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- breakpad
+- openmvs
+- protonmail-bridge-gui
+- sentry-native

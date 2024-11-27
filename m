@@ -1,15 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "vedantmgoyal9" <vedantmgoyal9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] abracadabra: 2.7.0 -> 2.7.1
-Date: Wed, 27 Nov 2024 09:16:06 +0000
-Message-ID: <359261.merged.1732698966@nixpkgs.nixlore.dev>
-In-Reply-To: <359261@nixpkgs.nixlore.dev>
-References: <359261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aliae: 0.22.2 -> 0.23.0
+Date: Wed, 27 Nov 2024 09:17:28 +0000
+Message-ID: <359289.c2503336675@nixpkgs.nixlore.dev>
+In-Reply-To: <359289@nixpkgs.nixlore.dev>
+References: <359289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359261
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359289#issuecomment-2503336675
+X-GitHub-Login: vedantmgoyal9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as f1f029e5cb5ff2d181552406a5d0a51177f5599d.
+@NixOS/nixpkgs-merge-bot merge

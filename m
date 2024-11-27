@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] angular-language-server: remove overjealous templating
-Date: Wed, 27 Nov 2024 14:15:27 +0000
-Message-ID: <354195.c2503990556@nixpkgs.nixlore.dev>
-In-Reply-To: <354195@nixpkgs.nixlore.dev>
-References: <354195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixVersions.nix_2_19: drop
+Date: Wed, 27 Nov 2024 21:03:02 +0000
+Message-ID: <354148.merged.1732741382@nixpkgs.nixlore.dev>
+In-Reply-To: <354148@nixpkgs.nixlore.dev>
+References: <354148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354195#issuecomment-2503990556
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354148
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #359589
+Merged into master as 8b173e8bb24f93cee1ca695ba4b47ae017f389ec.

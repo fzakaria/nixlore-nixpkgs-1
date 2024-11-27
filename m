@@ -1,160 +1,57 @@
-From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] adminer-pematon: init at 4.12
-Date: Wed, 27 Nov 2024 18:22:06 +0000
-Message-ID: <359640.patch.d48f9063d004@nixpkgs.nixlore.dev>
-In-Reply-To: <359640@nixpkgs.nixlore.dev>
-References: <359640@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/9] buildGoModule: Use the `env` attribute to pass environment variables
+Date: Wed, 27 Nov 2024 18:26:31 +0000
+Message-ID: <359641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359640/commits/d48f9063d0041b66e839316a554bbc1aeccdec92
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359641
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is an active fork of adminer by pematon. Seems to be in rapid development.
-The index.php is required for plugins to work, and the upstream provides an example, but not a ".php" file.
-We need to modify it for NixOS use anyway.
+Pass all environment variables with `env` and instruct users to do so in the Nixpkgs Reference Manual.
 
-Co-authored-by: Pol Dellaiera <pol.dellaiera@protonmail.com>
-Signed-off-by: John Titor <50095635+JohnRTitor@users.noreply.github.com>
-(cherry picked from commit 33f90436f53627299d550fc1df4a71742d6d5ca1)
+This is part of the efforts to allow `buildGoModule` to take `__structuredAttrs = true`. This change would only rebuild the documentation ~and is easy to merge~ (it turns out to be a tree-wide fix, but fortunately, reviewers can reproduce the tree-wide changes by string substitution). Other significant/mass-rebuilding changes are split away to make reviewing smoother.
+
+One may notice that the added code's indentation differs from the surrounding code. That is because the original code is out-of-formatting and indented too much.
+
+These changes should rebuild no packages other than the documentation.
+
+Cc:
+@doronbehar @kalbasit @zowoq (people who might be interested in `buildGoModule`)
+@emilazy @wolfgangwalther (people who might be interested in `__structuredAttrs`)
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/by-name/ad/adminer-pematon/index.php   | 45 +++++++++++++
- pkgs/by-name/ad/adminer-pematon/package.nix | 75 +++++++++++++++++++++
- 2 files changed, 120 insertions(+)
- create mode 100644 pkgs/by-name/ad/adminer-pematon/index.php
- create mode 100644 pkgs/by-name/ad/adminer-pematon/package.nix
 
-diff --git a/pkgs/by-name/ad/adminer-pematon/index.php b/pkgs/by-name/ad/adminer-pematon/index.php
-new file mode 100644
-index 000000000000..ea45735f92fc
---- /dev/null
-+++ b/pkgs/by-name/ad/adminer-pematon/index.php
-@@ -0,0 +1,45 @@
-+<?php
-+
-+declare(strict_types=1);
-+
-+namespace nixos {
-+    use AdminerPlugin;
-+
-+    use function sprintf;
-+
-+    function adminer_object(): object
-+    {
-+        require_once __DIR__ . '/plugins/plugin.php';
-+
-+        if (!file_exists(__DIR__ . '/plugins.json')) {
-+            return new AdminerPlugin();
-+        }
-+
-+        $plugins = array_map(
-+            static function (string $name): ?object {
-+                $plugin = sprintf('%s/plugins/%s.php', __DIR__, $name);
-+
-+                if (!is_readable($plugin)) {
-+                    return null;
-+                }
-+
-+                require $plugin;
-+
-+                preg_match_all('/(\w+)/', $name, $matches);
-+
-+                return new sprintf('Adminer%s', implode('', array_map('ucfirst', $matches[1])));
-+            },
-+            json_decode(file_get_contents(sprintf('%s/plugins.json', __DIR__), true))
-+        );
-+
-+        return new AdminerPlugin(array_filter($plugins));
-+    }
-+}
-+
-+namespace {
-+	function adminer_object() {
-+		return \nixos\adminer_object();
-+	}
-+
-+	require(__DIR__ . '/adminer.php');
-+}
-diff --git a/pkgs/by-name/ad/adminer-pematon/package.nix b/pkgs/by-name/ad/adminer-pematon/package.nix
-new file mode 100644
-index 000000000000..cc9936831ce2
---- /dev/null
-+++ b/pkgs/by-name/ad/adminer-pematon/package.nix
-@@ -0,0 +1,75 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchFromGitHub,
-+  php,
-+  writeText,
-+  nix-update-script,
-+  theme ? null,
-+  plugins ? [ ],
-+}:
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "adminer-pematon";
-+  version = "4.12";
-+
-+  src = fetchFromGitHub {
-+    owner = "pematon";
-+    repo = "adminer";
-+    rev = "refs/tags/v${finalAttrs.version}";
-+    hash = "sha256-ExCHEsZ+VFmrom3632/1OOjb3zbZgiaZJDapBkBGUnQ=";
-+  };
-+
-+  nativeBuildInputs = [
-+    php
-+  ];
-+
-+  buildPhase = ''
-+    runHook preBuild
-+
-+    php compile.php
-+
-+    runHook postBuild
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir $out
-+    cp temp/adminer-${finalAttrs.version}.php $out/adminer.php
-+    cp ${./index.php} $out/index.php
-+
-+    ${lib.optionalString (theme != null) ''
-+      cp designs/${theme}/adminer.css $out/adminer.css
-+    ''}
-+
-+    # Copy base plugin
-+    mkdir -p $out/plugins
-+    cp plugins/plugin.php $out/plugins/plugin.php
-+
-+    ${lib.optionalString (plugins != [ ]) ''
-+      cp plugins/*.php $out/plugins/
-+      cp ${writeText "$out/plugins.json" ''
-+        ${toString (builtins.toJSON plugins)}
-+      ''} $out/plugins.json
-+    ''}
-+
-+    runHook postInstall
-+  '';
-+
-+  passthru = {
-+    updateScript = nix-update-script { };
-+  };
-+
-+  meta = {
-+    description = "Database management in a single PHP file (Pematon fork)";
-+    homepage = "https://github.com/pematon/adminer";
-+    license = with lib.licenses; [
-+      asl20
-+      gpl2Only
-+    ];
-+    maintainers = with lib.maintainers; [
-+      johnrtitor
-+    ];
-+    platforms = lib.platforms.all;
-+  };
-+})
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/359641
+base-commit: 2718b24d904ce592c6323ac49398734b01fc6778

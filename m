@@ -1,15 +1,15 @@
 From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] audiobookshelf: 2.17.1 -> 2.17.2
-Date: Wed, 27 Nov 2024 19:01:24 +0000
-Message-ID: <359250.merged.1732734084@nixpkgs.nixlore.dev>
+Date: Wed, 27 Nov 2024 19:01:53 +0000
+Message-ID: <359250.c2504600063@nixpkgs.nixlore.dev>
 In-Reply-To: <359250@nixpkgs.nixlore.dev>
 References: <359250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359250
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359250#issuecomment-2504600063
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8b94fcb97560382420baf368b00714397bc084cd.
+@mjoerg would you be willing to backport 2.17.x to 24.11? Seems like we should get it to latest.

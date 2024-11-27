@@ -1,15 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] neovim-require-check-hook: auto discover modules to require
-Date: Wed, 27 Nov 2024 01:21:53 +0000
-Message-ID: <352277.c2502411523@nixpkgs.nixlore.dev>
-In-Reply-To: <352277@nixpkgs.nixlore.dev>
-References: <352277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python312Packages.monai-label: init at 0.8.4
+Date: Wed, 27 Nov 2024 03:03:26 +0000
+Message-ID: <352534.c2502592996@nixpkgs.nixlore.dev>
+In-Reply-To: <352534@nixpkgs.nixlore.dev>
+References: <352534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352277#issuecomment-2502411523
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352534#issuecomment-2502592996
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alright, realized nativeCheckInputs didn't get passed in to the nvimRequireCheck so I added them to the rtp for the nvim command to test the plugin. Moved the `nvim-web-devicons` and `nvim-cmp` dependencies to be just nativeCheckInputs so we can still verify plugins but not bundle those dependencies for people who might want to supply alternative plugins.
+Lifted the Python 3.11 upper bound due to setuptools API changes.

@@ -1,99 +1,81 @@
 From: "Atemu" <git@atemu.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/22] lib/modules: allow use of path operation specification in doRename
-Date: Wed, 27 Nov 2024 20:55:36 +0000
-Message-ID: <359668.patch.de9ca094279a@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/22] simplify
+Date: Wed, 27 Nov 2024 20:55:37 +0000
+Message-ID: <359668.patch.ebbdb2e148fa@nixpkgs.nixlore.dev>
 In-Reply-To: <359668@nixpkgs.nixlore.dev>
 References: <359668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359668/commits/de9ca094279ae04b3b1cec537e1169bfb1040ff0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359668/commits/ebbdb2e148fa98380d7db1e90c3aa2003fc7f953
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/modules.nix | 42 ++++++++++++++++++++++++++++--------------
- 1 file changed, 28 insertions(+), 14 deletions(-)
+ lib/attrsets.nix | 36 +++++++++++++++---------------------
+ 1 file changed, 15 insertions(+), 21 deletions(-)
 
-diff --git a/lib/modules.nix b/lib/modules.nix
-index 4c7717fa6b02..2e3b672e3597 100644
---- a/lib/modules.nix
-+++ b/lib/modules.nix
-@@ -20,6 +20,7 @@ let
-     head
-     id
-     imap1
-+    hasAttr
-     isAttrs
-     isBool
-     isFunction
-@@ -1267,13 +1268,13 @@ let
-     Return a module that help declares an option that has been renamed.
-     When a value is defined for the old option, it is forwarded to the `to` option.
-    */
--  doRename = {
--    # A specification for from and to
--    spec,
-+  doRename = args@{
-+    # An attribute path operation specification for the "from" and "to" operations
-+    spec ? { },
-     # List of strings representing the attribute path of the old option.
--    from, # TODO extract from spec
-+    from ? null,
-     # List of strings representing the attribute path of the new option.
--    to,
-+    to ? null,
-     # Boolean, whether the old option is to be included in documentation.
-     visible,
-     # Whether to warn when a value is defined for the old option.
-@@ -1339,15 +1340,28 @@ let
-   }:
-     { config, options, ... }:
+diff --git a/lib/attrsets.nix b/lib/attrsets.nix
+index 76b6ed6be6c4..257e1e4b4a9a 100644
+--- a/lib/attrsets.nix
++++ b/lib/attrsets.nix
+@@ -491,36 +491,27 @@ rec {
+   # [
+   #   {
+   #     name = "from";
+-  #     value = [ "foo" "bar" ];
++  #     remaining = [ "foo" "bar" ];
+   #   }
+   #   {
+   #     name = "to";
+-  #     value = [ "foo" "baz" ];
++  #     remaining = [ "foo" "baz" ];
+   #   }
+   # ]
+   # TODO document arguments
++  #
++  # Operations can be given multiple times.
++  #
+   # In most cases, you want to use the non-' version of this function.
+-  pathOperationsToAttrPaths' = prefix: name: value: # prefix -> previousPath, value -> next?
++  pathOperationsToAttrPaths' = previousPath: name: remaining:
      let
--      fromOpt = getAttrFromPath from options;
--      toOf = attrByPath to
--        (abort "Renaming error: option `${showOption to}' does not exist.");
--      toType = let opt = attrByPath to {} options; in opt.type or (types.submodule {});
-+      attrPaths = lib.attrsets.pathOperationsToAttrPaths spec;
-+      existsInSpec = op: spec != { } && hasAttr attrPaths op;
-+      getPathForOp =
-+        op:
-+        if existsInSpec op
-+        then attrPaths.${op}
-+        else if args.${op} != null
-+        then args.${op}
-+        else abort "You must provide `doRename` with the `${op}` attribute path.";
-+
-+      pathTo = getPathForOp "to";
-+      pathFrom = getPathForOp "from";
-+
-+      fromOpt = getAttrFromPath pathFrom options;
-+      toOf = attrByPath pathTo
-+        (abort "Renaming error: option `${showOption pathTo}' does not exist.");
-+      toType = let opt = attrByPath pathTo {} options; in opt.type or (types.submodule {});
+-      # Null means root
+-      newPrefix = prefix ++ optional (name != null) name; # currentPath
++      currentPath = previousPath ++ optional (name != null) name; # Null denotes the root
      in
-     {
--      options = setAttrByPath from (mkOption {
-+      options = setAttrByPath pathFrom (mkOption {
-         inherit visible;
--        description = "Alias of {option}`${showOption to}`.";
-+        description = "Alias of {option}`${showOption pathTo}`.";
-         apply = x: use (toOf config);
-       } // optionalAttrs (toType != null) {
-         type = toType;
-@@ -1355,11 +1369,11 @@ let
-       config = mkIf condition (mkMerge [
-         (optionalAttrs (options ? warnings) {
-           warnings = optional (warn && fromOpt.isDefined)
--            "The option `${showOption from}' defined in ${showFiles fromOpt.files} has been renamed to `${showOption to}'.";
-+            "The option `${showOption pathFrom}' defined in ${showFiles fromOpt.files} has been renamed to `${showOption pathTo}'.";
-         })
-         (if withPriority
--          then mkAliasAndWrapDefsWithPriority (setAttrByPath to) fromOpt
--          else mkAliasAndWrapDefinitions (setAttrByPath to) fromOpt)
-+          then mkAliasAndWrapDefsWithPriority (setAttrByPath pathTo) fromOpt
-+          else mkAliasAndWrapDefinitions (setAttrByPath pathTo) fromOpt)
-       ]);
-     };
+-    if isString value # Any string value is a terminator
+-    then [ (nameValuePair value newPrefix) ] # TODO alternatively do regular map and check the type later?
+-    else
+-      let
+-        names = lib.attrNames value;
+-      in
+-        if length names == 1
+-        then
+-          let
+-            name = head names;
+-          in pathOperationsToAttrPaths' newPrefix name value.${name}
+-        else
+-          # In theory, you could have more than one "to" or "from" but that
+-          # would just be an invalid spec. Checking this is more complexity than
+-          # it's woth.
+-        concatMap (name: pathOperationsToAttrPaths' newPrefix name value.${name}) names;
++    if isString remaining # Any string is a terminator
++    then [ (nameValuePair remaining currentPath) ]
++    else concatMap
++      (nextName: pathOperationsToAttrPaths' currentPath nextName remaining.${nextName})
++      (attrNames remaining);
  
+   # Transforms an attribute path operation specification expression like
+   #
+@@ -539,6 +530,9 @@ rec {
+   #
+   # This also works with paths that require quoting; simply quote your
+   # specification's attributes as usual.
++  #
++  # The same operation can in theory be given multiple times but that results in
++  # undefined behaviour.
+   pathOperationsToAttrPaths = spec: listToAttrs (pathOperationsToAttrPaths' [ ] null spec);
+ 
+   /**

@@ -1,21 +1,17 @@
-From: "twhitehead" <twhitehead@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Need to export NIX_XDG_DESKTOP_PORTAL_DIR to user systemd environment under sway too
-Date: Wed, 27 Nov 2024 20:21:46 +0000
-Message-ID: <357464.c2504712806@nixpkgs.nixlore.dev>
-In-Reply-To: <357464@nixpkgs.nixlore.dev>
-References: <357464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-render-docs-redirects: init
+Date: Wed, 27 Nov 2024 20:54:57 +0000
+Message-ID: <357383.r2465936935@nixpkgs.nixlore.dev>
+In-Reply-To: <357383@nixpkgs.nixlore.dev>
+References: <357383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357464#issuecomment-2504712806
-X-GitHub-Login: twhitehead
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357383#pullrequestreview-2465936935
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@teutat3s it is odd that you see `NIX_XDG_DESKTOP_PORTAL_DIR` in your user systemd environment while I do not.
+Approved.
 
-Grepping the `nixpkgs/nixos` it seems this is set via `environment.sessionVariables` by [`portal.nix`](https://github.com/NixOS/nixpkgs/blob/nixos-24.05/nixos/modules/config/xdg/portal.nix#L159).
-
-Looks like these get set via `/etc/pam/environment`, and I see `pam_env.so` is included before `pam_systemd.so`, so I am guessing user systemd should be inheriting any variables set this way.
-
-Hummm, wonder how it was possible I wasn't seeing `NIX_XDG_DESKTOP_PORTAL_DIR` set... :thinking:
+Reviewed-by: fricklerhandwerk <fricklerhandwerk@users.noreply.github.com>

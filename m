@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] `nixVersions.{git,nix_2_25_meson}`: init
-Date: Wed, 27 Nov 2024 21:43:35 +0000
-Message-ID: <359030.c2504819294@nixpkgs.nixlore.dev>
-In-Reply-To: <359030@nixpkgs.nixlore.dev>
-References: <359030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.ms-python.python: Add aarch64-linux support
+Date: Wed, 27 Nov 2024 21:56:50 +0000
+Message-ID: <358779.merged.1732744610@nixpkgs.nixlore.dev>
+In-Reply-To: <358779@nixpkgs.nixlore.dev>
+References: <358779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359030#issuecomment-2504819294
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358779
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/2024-11-27-nix-team-meeting-minutes-198/56691/1
+Merged into master as 0da9e4ec6b56915dd49271ca32571a92654bb21f.

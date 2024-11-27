@@ -1,26 +1,24 @@
-From: "LuNeder" <LuNeder@users.noreply.github.com>
+From: "MFlossmann" <MFlossmann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] alvr: build from source
-Date: Sat, 23 Nov 2024 15:58:34 +0000
-Message-ID: <308097.c2495522286@nixpkgs.nixlore.dev>
+Date: Wed, 27 Nov 2024 19:09:56 +0000
+Message-ID: <308097.c2504611647@nixpkgs.nixlore.dev>
 In-Reply-To: <308097@nixpkgs.nixlore.dev>
 References: <308097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308097#issuecomment-2495522286
-X-GitHub-Login: LuNeder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308097#issuecomment-2504611647
+X-GitHub-Login: MFlossmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I still can't get it to work. The headset and SteamVR both appear connected. I can see the VR image output on the laptop screen and it moves with the movement on the headset, it all appears to be working on that side, but inside the headset it's just plain black. The rendering sppears smooth. I tried adding `~/.local/share/Steam/steamapps/common/SteamVR/bin/vrmonitor.sh %command%` to SteamVR's launch settings as @NovaViper suggested but that just resulted in SteamVR crashing and saying that "some files are missing".
-> 
-> Any suggestions?
-> 
-> Quest 2, AMD Ryzen 7 8845HS laptop, no dedicated GPU
+I got a new problem with a GTX 1660 TI: 
 
-I have the exact same problem here!!
-Updating the kernel from 6.11.6 to 6.11.7 (and .8?) (plus updating to get the fhsenv fix from K900) had initially fixed it, but then after a NixOS update it broke again.
+```
+ERROR Encoder: cu->cuMemcpy2DAsync(&cpy, cuda_dev->stream) failed
+ERROR Encoder:  -> CUDA_ERROR_INVALID_VALUE: invalid argument
+ERROR Encoder: 
+ERROR error in encoder thread: Failed to transfer Vulkan image to CUDA frame Generic error in an external library
+```
 
-Once you connect your headset to SteamVR, does it crash?
-
-We’ve been talking about this on the NixOS gaming room in the NixOS Matrix space, but until now I was the only one having this issue. Maybe you’d be interested in joining?
+Both Headset and VR view are black, until SteamVR hits a restart loop, with the same error. Not sure what other info to supply, other than me being on the most current unstable state of nixpkgs.

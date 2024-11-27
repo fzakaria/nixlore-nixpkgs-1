@@ -1,17 +1,20 @@
-From: "girlmaya" <girlmaya@users.noreply.github.com>
+From: "hammad-r-javed" <hammad-r-javed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] botamusique: 7.2.2 -> 7.2.3
-Date: Wed, 27 Nov 2024 20:24:16 +0000
-Message-ID: <278354.c2504715920@nixpkgs.nixlore.dev>
-In-Reply-To: <278354@nixpkgs.nixlore.dev>
-References: <278354@nixpkgs.nixlore.dev>
+Subject: Re: twigate package displays error `No such file or directory (os error 2)` when doing `sudo twingate setup`
+Date: Wed, 27 Nov 2024 21:40:35 +0000
+Message-ID: <278219.c2504810180@nixpkgs.nixlore.dev>
+In-Reply-To: <278219@nixpkgs.nixlore.dev>
+References: <278219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278354#issuecomment-2504715920
-X-GitHub-Login: girlmaya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/278219#issuecomment-2504810180
+X-GitHub-Login: hammad-r-javed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @Elinvention 
+Hey, enabling the twingate service worked for me (found that tidbit on a nixOS forum thread). I added the following to my nixOS config:
+```
+services.twingate.enable = true;
+```
 
-Do you have botamusique 7.2.3 working locally? Are you using the changes in this PR? If not, it would be of great help to me if you could provide a working setup
+Hope that helps!

@@ -1,49 +1,56 @@
-From: "Ben Gamari" <ben@smart-cactus.org>
+From: "Majiir" <Majiir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] graphia: 4.2 -> 5.1
-Date: Wed, 27 Nov 2024 16:38:58 +0000
-Message-ID: <359615.patch.12b908e27f74@nixpkgs.nixlore.dev>
-In-Reply-To: <359615@nixpkgs.nixlore.dev>
-References: <359615@nixpkgs.nixlore.dev>
+Subject: Build failure: pixman (`armv7l` cross)
+Date: Wed, 27 Nov 2024 16:46:09 +0000
+Message-ID: <359616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359615/commits/12b908e27f74c7dd8948a17a5f72a81069171f44
-X-GitHub-Login: bgamari
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/359616
+X-GitHub-Login: Majiir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/misc/graphia/default.nix | 13 ++-----------
- 1 file changed, 2 insertions(+), 11 deletions(-)
+## Steps To Reproduce
 
-diff --git a/pkgs/applications/science/misc/graphia/default.nix b/pkgs/applications/science/misc/graphia/default.nix
-index 88fc3a8c0e57..5aaab612f9ae 100644
---- a/pkgs/applications/science/misc/graphia/default.nix
-+++ b/pkgs/applications/science/misc/graphia/default.nix
-@@ -13,24 +13,15 @@
- 
- stdenv.mkDerivation rec {
-   pname = "graphia";
--  version = "4.2";
-+  version = "5.1";
- 
-   src = fetchFromGitHub {
-     owner = "graphia-app";
-     repo = "graphia";
-     rev = version;
--    sha256 = "sha256-8+tlQbTr6BGx+/gjviuNrQQWcxC/j6dJ+PxwB4fYmqQ=";
-+    sha256 = "sha256-gAJwAz3iKa4auRtsrPS9dz3ieiB09FeL6VN5Psq1i8Y=";
-   };
- 
--  patches = [
--    # Fix gcc-13 build:
--    (fetchpatch {
--      name = "gcc-13.patch";
--      url = "https://github.com/graphia-app/graphia/commit/78fb55a4d73f96e9a182de433c7da60330bd5b5e.patch";
--      hash = "sha256-waI2ur3gOKMQvqB2Qnyz7oMOMConl3jLMVKKmOmTpJs=";
--    })
--  ];
--
-   nativeBuildInputs = [
-     cmake
-     git # needs to define some hash as a version
+`nix build nixpkgs#pkgsCross.armv7l-hf-multiplatform.pixman`
+
+## Build log
+
+[Build log](https://gist.github.com/Majiir/ff20b4e6a340e0e27f3be277282eb0cb)
+
+## Additional context
+
+- :red_circle: **Bisected the issue to https://github.com/NixOS/nixpkgs/pull/332582.**
+
+- These builds succeed:
+
+    `nix build nixpkgs#pixman`
+    `nix build nixpkgs#pkgsCross.aarch64-multiplatform.pixman`
+
+## Metadata
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.59, NixOS, 24.05 (Uakari), 24.05.20241104.d063c1d`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.8`
+```
+but tested with latest `master` at 6490fd94d60c5d666efb35bc1f022e7dfa379090.
+
+## Notify maintainers
+
+@trofi
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/359616

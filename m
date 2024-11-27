@@ -1,12 +1,12 @@
 From: "Ben Gamari" <ben@smart-cactus.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] compressed-tensors: init at 0.8.0
-Date: Wed, 27 Nov 2024 16:10:59 +0000
-Message-ID: <359609.patch.6c0665582883@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] mistral-common: init at 1.5.1
+Date: Wed, 27 Nov 2024 16:11:00 +0000
+Message-ID: <359609.patch.48d3a516f28a@nixpkgs.nixlore.dev>
 In-Reply-To: <359609@nixpkgs.nixlore.dev>
 References: <359609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359609/commits/6c06655828838b2624b05da2716a238a54efe43f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359609/commits/48d3a516f28a226995e3823d14a43bbe74677e58
 X-GitHub-Login: bgamari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,59 +14,79 @@ Content-Transfer-Encoding: 8bit
 
 This is a dependency of vllm-0.6.4.
 ---
- .../compressed-tensors/default.nix            | 32 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/development/python-modules/compressed-tensors/default.nix
+ .../python-modules/mistral-common/default.nix | 52 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 54 insertions(+)
+ create mode 100644 pkgs/development/python-modules/mistral-common/default.nix
 
-diff --git a/pkgs/development/python-modules/compressed-tensors/default.nix b/pkgs/development/python-modules/compressed-tensors/default.nix
+diff --git a/pkgs/development/python-modules/mistral-common/default.nix b/pkgs/development/python-modules/mistral-common/default.nix
 new file mode 100644
-index 000000000000..c20856a1909a
+index 000000000000..3395fce576b8
 --- /dev/null
-+++ b/pkgs/development/python-modules/compressed-tensors/default.nix
-@@ -0,0 +1,32 @@
++++ b/pkgs/development/python-modules/mistral-common/default.nix
+@@ -0,0 +1,52 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
-+  setuptools,
++  poetry-core,
++  numpy,
 +  pydantic,
-+  transformers,
-+  torch,
++  jsonschema,
++  sentencepiece,
++  typing-extensions,
++  tiktoken,
++  pillow,
++  requests,
++  pythonOlder,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "compressed-tensors";
-+  version = "0.8.0";
++  pname = "mistral-common";
++  version = "1.5.1";
 +  pyproject = true;
 +
-+  src = fetchFromGitHub {
-+    owner = "neuralmagic";
-+    repo = pname;
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-iTCGfufnrCT1LMz0e5MfD4XfbvYhUb/Ujbfnb5MkTUw=";
-+  };
-+
 +  build-system = [
-+    setuptools
++    poetry-core
 +  ];
++
++  disabled = pythonOlder "3.8";
 +
 +  dependencies = [
++    numpy
 +    pydantic
-+    transformers
-+    torch
++    jsonschema
++    sentencepiece
++    typing-extensions
++    tiktoken
++    pillow
++    requests
 +  ];
++
++  src = fetchFromGitHub {
++    owner = "mistralai";
++    repo = pname;
++    rev = "refs/tags/v${version}";
++    hash = "sha256-TaFqkR/P/xoKMCsB8G98CHN0I3d80S2uLYyDg0P88VE=";
++  };
++
++  meta = with lib; {
++    description = "mistral-common is a set of tools to help you work with Mistral models.";
++    homepage = "https://github.com/mistralai/mistral-common";
++    license = licenses.mit;
++    maintainers = with maintainers; [ bgamari ];
++  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8c0fe5e270bd..9f0ea4866ae2 100644
+index 9f0ea4866ae2..10ef5569d20a 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2524,6 +2524,8 @@ self: super: with self; {
+@@ -8097,6 +8097,8 @@ self: super: with self; {
  
-   compressai = callPackage ../development/python-modules/compressai { };
+   mistletoe = callPackage ../development/python-modules/mistletoe { };
  
-+  compressed-tensors = callPackage ../development/python-modules/compressed-tensors { };
++  mistral-common = callPackage ../development/python-modules/mistral-common { };
 +
-   compressed-rtf = callPackage ../development/python-modules/compressed-rtf { };
+   mistune = callPackage ../development/python-modules/mistune { };
  
-   concurrent-log-handler = callPackage ../development/python-modules/concurrent-log-handler { };
+   mitmproxy = callPackage ../development/python-modules/mitmproxy { };

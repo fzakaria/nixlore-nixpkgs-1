@@ -1,17 +1,15 @@
-From: "hakan-demirli" <hakan-demirli@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: evdi
-Date: Wed, 27 Nov 2024 13:15:05 +0000
-Message-ID: <344058.c2503852338@nixpkgs.nixlore.dev>
-In-Reply-To: <344058@nixpkgs.nixlore.dev>
-References: <344058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.codecompanion-nvim: init at 2024-09-23
+Date: Wed, 27 Nov 2024 21:01:20 +0000
+Message-ID: <344072.c2504762797@nixpkgs.nixlore.dev>
+In-Reply-To: <344072@nixpkgs.nixlore.dev>
+References: <344072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344058#issuecomment-2503852338
-X-GitHub-Login: hakan-demirli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344072#issuecomment-2504762797
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream PR for 6.12:
-
-https://github.com/DisplayLink/evdi/pull/498
+merged in https://github.com/NixOS/nixpkgs/pull/358913

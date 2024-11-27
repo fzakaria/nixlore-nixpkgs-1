@@ -1,27 +1,17 @@
 From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] fetch{rpm,deb}: init
-Date: Wed, 27 Nov 2024 23:02:22 +0000
-Message-ID: <359152.rc1861327659@nixpkgs.nixlore.dev>
-In-Reply-To: <359152.patch.450bc21a1ce5@nixpkgs.nixlore.dev>
-References: <359152@nixpkgs.nixlore.dev> <359152.patch.450bc21a1ce5@nixpkgs.nixlore.dev>
+Date: Wed, 27 Nov 2024 23:03:11 +0000
+Message-ID: <359152.r2466056735@nixpkgs.nixlore.dev>
+In-Reply-To: <359152@nixpkgs.nixlore.dev>
+References: <359152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359152#discussion_r1861327659
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359152#pullrequestreview-2466056735
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/fetchrpm/default.nix b/pkgs/build-support/fetchrpm/default.nix
-> @@ -0,0 +1,78 @@
-> [...]
-> +          echo "Unable to resolve: $symlink"
-> +          rm $symlink
-> +        fi
-> +      done
-> +
-> +      # Step 4: Fix permissions
-> +      find $out -exec chmod ugo+rX {} +
-> +      find $out -exec chmod ugo-ws {} +
+I like what I see in the examples.
 
-Same permissions query.
+I've got a couple straight-forward Nix code suggestions, then some curious questions about the post-processing performed on the `deb` and `rpm` files.

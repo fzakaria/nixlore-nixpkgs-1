@@ -1,15 +1,17 @@
-From: "rhelmot" <rhelmot@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glib: disable sysprof feature on FreeBSD
-Date: Wed, 27 Nov 2024 02:05:21 +0000
-Message-ID: <356762.c2502500419@nixpkgs.nixlore.dev>
-In-Reply-To: <356762@nixpkgs.nixlore.dev>
-References: <356762@nixpkgs.nixlore.dev>
+Subject: Re: virt-viewer: Audio doesn't work
+Date: Wed, 27 Nov 2024 05:54:53 +0000
+Message-ID: <356839.c2502939730@nixpkgs.nixlore.dev>
+In-Reply-To: <356839@nixpkgs.nixlore.dev>
+References: <356839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356762#issuecomment-2502500419
-X-GitHub-Login: rhelmot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356839#issuecomment-2502939730
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have a [better patch](https://github.com/NixOS/nixpkgs/compare/master...rhelmot:nixpkgs:glib-sysprof-again) as requested, but it has to target staging in order to achieve maximum cleanliness. I'll keep my eye out for the next master->staging merge and submit it then.
+Standard questions: is this reboot or is relogin enough? Does the issue appear under a freshly created test user? 
+
+(But I have never used sound with virt-viewer, I think)

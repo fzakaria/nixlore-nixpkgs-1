@@ -1,39 +1,30 @@
 From: "Atemu" <git@atemu.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/22] document a bit
-Date: Wed, 27 Nov 2024 20:55:48 +0000
-Message-ID: <359668.patch.a78bfe0c43a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/22] todo
+Date: Wed, 27 Nov 2024 20:55:49 +0000
+Message-ID: <359668.patch.99d8008fe5b8@nixpkgs.nixlore.dev>
 In-Reply-To: <359668@nixpkgs.nixlore.dev>
 References: <359668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359668/commits/a78bfe0c43a64d81009f3193f76e62bc16adebf2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359668/commits/99d8008fe5b8d082ee1126e184cb23c053c68de3
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/modules.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ lib/modules.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/lib/modules.nix b/lib/modules.nix
-index 0f3e38e941cb..fe3bc0e1b014 100644
+index fe3bc0e1b014..0ba0483a207b 100644
 --- a/lib/modules.nix
 +++ b/lib/modules.nix
-@@ -1264,7 +1264,15 @@ let
-       (opt.highestPrio or defaultOverridePriority)
-       (f opt.value);
- 
--  # Spec is an attrpath spec, extra is an additional argument, depending on the action
-+  /**
-+
-+    # Spec is an attrpath spec, extra is an additional argument, depending on the action
-+
-+    A modern version of `lib.modules.doRename` that is used using attrpath
-+    declarations as defined in `lib.modules.associateWithAttrPath`.
-+
-+    # Inputs
-+  */
-   doRename2 = spec: extra:
-     let
-       attrPaths = lib.attrsets.associateWithAttrPath spec;
+@@ -1287,6 +1287,7 @@ let
+         mkRenamedOptionModule (getPathForOp "from") (getPathForOp "to")
+     else if existsInSpec "original" || existsInSpec "alias" then
+       assert (lib.assertMsg (existsInSpec "original" && existsInSpec "alias") "The rename spec provided to doRename must contain `original` and `alias`.");
++      # TODO alias since?
+       mkAliasOptionModule (getPathForOp "original") (getPathForOp "alias")
+     else if existsInSpec "remove" then
+       mkRemovedOptionModule (getPathForOp "remove") extra

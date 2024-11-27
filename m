@@ -1,62 +1,54 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.py3status: Fix typelib
-Date: Wed, 27 Nov 2024 17:31:12 +0000
-Message-ID: <359630.patch.e148d958c50f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.py3status: 3.59 -> 3.60
+Date: Wed, 27 Nov 2024 17:31:13 +0000
+Message-ID: <359630.patch.d08734b18ceb@nixpkgs.nixlore.dev>
 In-Reply-To: <359630@nixpkgs.nixlore.dev>
 References: <359630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359630/commits/e148d958c50f35770834a3e2c44beefbdcc835b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359630/commits/d08734b18ceb9b51d7e8198e5d1d32b6f9343715
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`cannot import name GLib, introspection typelib not found`
+Changelog: https://www.github.com/ultrabug/py3status/blob/3.60/CHANGELOG
 ---
- .../python-modules/py3status/default.nix        | 17 ++++++++++++++++-
- 1 file changed, 16 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/py3status/default.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/py3status/default.nix b/pkgs/development/python-modules/py3status/default.nix
-index 5090946a1268..6977c970b16c 100644
+index 6977c970b16c..b75c71a7beeb 100644
 --- a/pkgs/development/python-modules/py3status/default.nix
 +++ b/pkgs/development/python-modules/py3status/default.nix
-@@ -20,7 +20,10 @@
-   requests,
-   setuptools,
-   tzlocal,
-+  wrapGAppsHook3,
-   xorg,
-+  glib,
-+  gobject-introspection,
- }:
+@@ -13,7 +13,6 @@
+   libnotify,
+   lm_sensors,
+   procps,
+-  pydbus,
+   pygobject3,
+   pyserial,
+   pytz,
+@@ -28,12 +27,12 @@
  
  buildPythonPackage rec {
-@@ -33,7 +36,13 @@ buildPythonPackage rec {
-     hash = "sha256-3m/34xfPpe8T4yicbTtQtTqfq5Zz2T0AZl8fCKRg/CE=";
+   pname = "py3status";
+-  version = "3.59";
++  version = "3.60";
+   pyproject = true;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-3m/34xfPpe8T4yicbTtQtTqfq5Zz2T0AZl8fCKRg/CE=";
++    hash = "sha256-l7qlw3imOXY1nsNiFRB28Z6+uw+YGJGOO4GM7ryr1Q4=";
    };
  
--  nativeBuildInputs = [ hatchling ];
-+  nativeBuildInputs = [
-+    hatchling
-+    wrapGAppsHook3
-+    gobject-introspection
-+  ];
-+
-+  buildInputs = [ glib ];
- 
-   propagatedBuildInputs = [
-     pytz
-@@ -61,6 +70,12 @@ buildPythonPackage rec {
-     sed -i -e "s|'xset|'${xorg.xset}/bin/xset|" py3status/modules/keyboard_layout.py
-   '';
- 
-+  dontWrapGApps = true;
-+
-+  preFixup = ''
-+    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
-+  '';
-+
-   doCheck = false;
- 
-   meta = with lib; {
+   nativeBuildInputs = [
+@@ -49,7 +48,6 @@ buildPythonPackage rec {
+     requests
+     tzlocal
+     i3ipc
+-    pydbus
+     pygobject3
+     pyserial
+     setuptools

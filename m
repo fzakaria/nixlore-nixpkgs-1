@@ -1,15 +1,38 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-24.11] firefox-unwrapped: 132.0.2 -> 133.0
-Date: Wed, 27 Nov 2024 13:26:12 +0000
-Message-ID: <359469.merged.1732713972@nixpkgs.nixlore.dev>
-In-Reply-To: <359469@nixpkgs.nixlore.dev>
-References: <359469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.polyfactory: 2.18.0 -> 2.18.1
+Date: Wed, 27 Nov 2024 13:26:28 +0000
+Message-ID: <359283.c2503876878@nixpkgs.nixlore.dev>
+In-Reply-To: <359283@nixpkgs.nixlore.dev>
+References: <359283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359469
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359283#issuecomment-2503876878
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 6318dc0af67e1444765f115a2f744b6e571cb7e2.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 359283`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- chatgpt-retrieval-plugin
+- chatgpt-retrieval-plugin.dist
+
+  :white_check_mark: 8 packages built:
+
+- litestar
+- litestar.dist
+- python311Packages.polyfactory
+- python311Packages.polyfactory.dist
+- python312Packages.polyfactory
+- python312Packages.polyfactory.dist
+- python312Packages.weaviate-client
+- python312Packages.weaviate-client.dist

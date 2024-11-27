@@ -1,43 +1,20 @@
-From: "techknowlogick" <techknowlogick@gitea.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildkite-agent: 3.87.0 -> 3.87.1
-Date: Wed, 27 Nov 2024 16:46:28 +0000
-Message-ID: <359617.patch.7be46539bbfc@nixpkgs.nixlore.dev>
-In-Reply-To: <359617@nixpkgs.nixlore.dev>
-References: <359617@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-24.11]_opam:_2.2.0_=E2=86=92_2.3.?= =?utf-8?q?0?=
+Date: Wed, 27 Nov 2024 16:47:44 +0000
+Message-ID: <359618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359617/commits/7be46539bbfc5f6ec985a52cd018d9b24c8ffaf2
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359618
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/buildkite/agent/compare/v3.87.0...v3.87.1
----
- pkgs/by-name/bu/buildkite-agent/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #359044.
 
-diff --git a/pkgs/by-name/bu/buildkite-agent/package.nix b/pkgs/by-name/bu/buildkite-agent/package.nix
-index 14c0c3dd74e7..5eec3d1ebbea 100644
---- a/pkgs/by-name/bu/buildkite-agent/package.nix
-+++ b/pkgs/by-name/bu/buildkite-agent/package.nix
-@@ -13,16 +13,16 @@
- }:
- buildGoModule rec {
-   pname = "buildkite-agent";
--  version = "3.87.0";
-+  version = "3.87.1";
- 
-   src = fetchFromGitHub {
-     owner = "buildkite";
-     repo = "agent";
-     rev = "v${version}";
--    hash = "sha256-yCbK6qS7A8K4B3qTZnA6Hl5kOdQ8UCDGmHsVh6LFpbM=";
-+    hash = "sha256-L7ruto57E4uUEwo18krZgCQYl+9aJoIGgeecNEeVt54=";
-   };
- 
--  vendorHash = "sha256-Ovi1xK+TtWli6ZG0s5Pu0JGAjtbyUWBgiKCBybVbcXk=";
-+  vendorHash = "sha256-Snms9jzQ8+Tw+pJJth7AndskebF31bHKviJBA6Qu52I=";
- 
-   postPatch = ''
-     substituteInPlace clicommand/agent_start.go --replace /bin/bash ${bash}/bin/bash
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/359618
+base-commit: addb5a419c100be8a4115fa3e2a344f9892dcb8f

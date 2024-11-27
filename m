@@ -1,35 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] arcticons-sans: 0.580 -> 0.590
-Date: Wed, 27 Nov 2024 02:10:36 +0000
-Message-ID: <359474.patch.4f19436c96c5@nixpkgs.nixlore.dev>
-In-Reply-To: <359474@nixpkgs.nixlore.dev>
-References: <359474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devtoolbox: 1.2 -> 1.2.1
+Date: Wed, 27 Nov 2024 02:12:05 +0000
+Message-ID: <359079.merged.1732673525@nixpkgs.nixlore.dev>
+In-Reply-To: <359079@nixpkgs.nixlore.dev>
+References: <359079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359474/commits/4f19436c96c5c02fc9712b75d1f1d5594463b5a0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359079
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ar/arcticons-sans/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ar/arcticons-sans/package.nix b/pkgs/by-name/ar/arcticons-sans/package.nix
-index fb743aceee5c..da1ccd8a0eaf 100644
---- a/pkgs/by-name/ar/arcticons-sans/package.nix
-+++ b/pkgs/by-name/ar/arcticons-sans/package.nix
-@@ -5,10 +5,10 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "arcticons-sans";
--  version = "0.580";
-+  version = "0.590";
- 
-   src = fetchzip {
--    hash = "sha256-BRyYHOuz7zxD1zD4L4DmI9dFhGePmGFDqYmS0DIbvi8=";
-+    hash = "sha256-0iSkTfUMgrKi6LF+9KAihPus0biGuOFsYN51ydYAF5E=";
-     url = "https://github.com/arcticons-team/arcticons-font/archive/refs/tags/${finalAttrs.version}.zip";
-   };
- 
+Merged into master as f32410348d9e6c1dc3e464c87e13c13740810642.

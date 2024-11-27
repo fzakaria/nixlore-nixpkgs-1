@@ -1,21 +1,28 @@
-From: "moni-dz" <moni-dz@users.noreply.github.com>
+From: "nartsisss" <nartsisss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] enableAllTerminfo: re-add unbroken contour
-Date: Wed, 27 Nov 2024 16:11:01 +0000
-Message-ID: <359542.c2504267329@nixpkgs.nixlore.dev>
-In-Reply-To: <359542@nixpkgs.nixlore.dev>
-References: <359542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] topiary: 0.3.0 -> 0.5.1
+Date: Wed, 27 Nov 2024 16:17:23 +0000
+Message-ID: <359145.c2504281280@nixpkgs.nixlore.dev>
+In-Reply-To: <359145@nixpkgs.nixlore.dev>
+References: <359145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359542#issuecomment-2504267329
-X-GitHub-Login: moni-dz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359145#issuecomment-2504281280
+X-GitHub-Login: nartsisss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think we should ask the maintainer of contour (@moni-dz) if they have bandwidth to fix breakage, considering last time this was broken a little over a year, I think it's good to have someone designated to fix it in case of breakage again.
+Idk why the hash on my machine is different from Ofborg's. Maybe related to `useFetchCargoVendor`?
 
-yeah especially for linux, I can only test and build on `aarch64-darwin` relatively quick, and checking contour's CMakeLists.txt to replace all the vendored dependencies takes quite a bit of my time
+```
+...
+Fetching https://crates.io/api/v1/crates/zerocopy-derive/0.7.35/download -> tarballs/zerocopy-derive-0.7.35.tar.gz
+buildPhase completed in 50 seconds
+error: hash mismatch in fixed-output derivation '/nix/store/ys95sazfz0f9l938xdp6n8cv3xd5aanc-topiary-0.5.1-vendor-staging.drv':
+         specified: sha256-o3Y37W6d2kVI6zsyrOZ8UJXehhDVeFYE+BZPiMq3ArY=
+            got:    sha256-bk5993v0wn/emzJKvxaPBYjqCmP0BpOuFMga7ZOyqXg=
+error: 1 dependencies of derivation '/nix/store/gg0484pq66kx8lxrh8gn36wwl621n3h1-topiary-0.5.1-vendor.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/6xiw5ib3sz4jryz4pkprlkv0g69jpwgv-topiary-0.5.1.drv' failed to build
+```
 
-> broken a little over a year
-
-part of it is because contour started using newer `apple-sdk` versions that didn't exist prior to the darwin SDK rework
+Upd: `cargoHash` (using  `useFetchCargoVendor`) on linux and darwin is different...

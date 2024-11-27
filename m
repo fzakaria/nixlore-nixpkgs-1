@@ -1,45 +1,58 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.boltztrap2: fix build
-Date: Wed, 27 Nov 2024 23:01:04 +0000
-Message-ID: <359697@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.boltztrap2: fix build
+Date: Wed, 27 Nov 2024 23:01:05 +0000
+Message-ID: <359697.patch.3ed3828ad715@nixpkgs.nixlore.dev>
+In-Reply-To: <359697@nixpkgs.nixlore.dev>
+References: <359697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359697
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359697/commits/3ed3828ad715476649b39fc626f222c9b45a6115
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/boltztrap2/default.nix           | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/359697
-base-commit: 45dab5318859f24b7ccebfbdba48829779518448
+diff --git a/pkgs/development/python-modules/boltztrap2/default.nix b/pkgs/development/python-modules/boltztrap2/default.nix
+index 6ca2997257c9..9f8e737f2979 100644
+--- a/pkgs/development/python-modules/boltztrap2/default.nix
++++ b/pkgs/development/python-modules/boltztrap2/default.nix
+@@ -12,6 +12,7 @@
+   cython,
+   cmake,
+   setuptools,
++  setuptools-scm,
+ }:
+ 
+ buildPythonPackage rec {
+@@ -19,19 +20,23 @@ buildPythonPackage rec {
+   version = "24.9.4";
+ 
+   pyproject = true;
+-  build-system = [ setuptools ];
++
++  build-system = [
++    setuptools
++    setuptools-scm
++  ];
+ 
+   disabled = pythonOlder "3.5";
+ 
+   src = fetchPypi {
+-    pname = "BoltzTraP2";
++    pname = "boltztrap2";
+     inherit version;
+     hash = "sha256-BfGR7sY0E9r+RXA1fC9uy1GXC+EFV1RKOvMyvGcf+aE=";
+   };
+ 
+   postPatch = ''
+-    substituteInPlace setup.py \
+-      --replace-fail "USE_CYTHON = False" "USE_CYTHON = True"
++    substituteInPlace pyproject.toml \
++      --replace-fail "numpy>=2.0.0" "numpy"
+   '';
+ 
+   dontUseCmakeConfigure = true;

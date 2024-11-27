@@ -1,30 +1,56 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] python312Packages.keras: add GaetanLepage as maintainer
-Date: Wed, 27 Nov 2024 14:23:50 +0000
-Message-ID: <359590.patch.7289b48c67da@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] python312Packages.tf-keras: 2.17.0 -> 2.18.0
+Date: Wed, 27 Nov 2024 14:23:51 +0000
+Message-ID: <359590.patch.cb2bc4fc7196@nixpkgs.nixlore.dev>
 In-Reply-To: <359590@nixpkgs.nixlore.dev>
 References: <359590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359590/commits/7289b48c67dae8a2aa91a278c36ba7b779532939
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359590/commits/cb2bc4fc719622ae30ccd0f439b56efb173b2203
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/keras/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/python-modules/tf-keras/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/keras/default.nix b/pkgs/development/python-modules/keras/default.nix
-index f28d2025af97..36225c577d01 100644
---- a/pkgs/development/python-modules/keras/default.nix
-+++ b/pkgs/development/python-modules/keras/default.nix
-@@ -61,6 +61,6 @@ buildPythonPackage rec {
-     homepage = "https://keras.io";
-     changelog = "https://github.com/keras-team/keras/releases/tag/v${version}";
-     license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ ];
-+    maintainers = with lib.maintainers; [ GaetanLepage ];
+diff --git a/pkgs/development/python-modules/tf-keras/default.nix b/pkgs/development/python-modules/tf-keras/default.nix
+index 1664a05c2914..202aaea145d8 100644
+--- a/pkgs/development/python-modules/tf-keras/default.nix
++++ b/pkgs/development/python-modules/tf-keras/default.nix
+@@ -9,6 +9,8 @@
+   # dependencies
+   numpy,
+   tensorflow,
++  pythonAtLeast,
++  distutils,
+ 
+   # tests
+   pytestCheckHook,
+@@ -16,13 +18,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "tf-keras";
+-  version = "2.17.0";
++  version = "2.18.0";
+   pyproject = true;
+ 
+   src = fetchPypi {
+     pname = "tf_keras";
+     inherit version;
+-    hash = "sha256-/al8GNow2g9ypafoDz7uNDsJ9MIG2tbFfJRPss0YVg4=";
++    hash = "sha256-6/dEUZsyKv6tMwhqKrqHIkVHMpSv/UCXNpTz63x6130=";
    };
- }
+ 
+   build-system = [
+@@ -32,7 +34,7 @@ buildPythonPackage rec {
+   dependencies = [
+     numpy
+     tensorflow
+-  ];
++  ] ++ lib.optionals (pythonAtLeast "3.12") [ distutils ];
+ 
+   pythonImportsCheck = [ "tf_keras" ];
+ 

@@ -1,16 +1,19 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_opam:_2.2.0_=E2=86=92_2.3.0?=
-Date: Wed, 27 Nov 2024 16:47:45 +0000
-Message-ID: <359044.c2504344126@nixpkgs.nixlore.dev>
-In-Reply-To: <359044@nixpkgs.nixlore.dev>
-References: <359044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uv: only generate shell completions when possible
+Date: Wed, 27 Nov 2024 18:11:05 +0000
+Message-ID: <358982.r2465704558@nixpkgs.nixlore.dev>
+In-Reply-To: <358982@nixpkgs.nixlore.dev>
+References: <358982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359044#issuecomment-2504344126
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358982#pullrequestreview-2465704558
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #359618
+Approved.
+
+Diff LGTM
+
+Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>

@@ -1,15 +1,17 @@
-From: "Majiir" <Majiir@users.noreply.github.com>
+From: "DCsunset" <DCsunset@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: pixman (`armv7l` cross)
-Date: Wed, 27 Nov 2024 22:34:28 +0000
-Message-ID: <359616.c2504916646@nixpkgs.nixlore.dev>
-In-Reply-To: <359616@nixpkgs.nixlore.dev>
-References: <359616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pandoc-include: 1.4.0 -> 1.4.1
+Date: Wed, 27 Nov 2024 22:35:23 +0000
+Message-ID: <359691.r2466043213@nixpkgs.nixlore.dev>
+In-Reply-To: <359691@nixpkgs.nixlore.dev>
+References: <359691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/359616#issuecomment-2504916646
-X-GitHub-Login: Majiir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359691#pullrequestreview-2466043213
+X-GitHub-Login: DCsunset
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, that does fix it, thanks!
+Approved.
+
+Reviewed-by: DCsunset <DCsunset@users.noreply.github.com>

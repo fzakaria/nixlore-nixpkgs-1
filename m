@@ -1,76 +1,66 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] python312Packages.tinycss2: 1.3.0 -> 1.4.0
-Date: Wed, 27 Nov 2024 17:51:57 +0000
-Message-ID: <359636.patch.4348c4b5f27e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] pretix: 2024.10.0 -> 2024.11.0
+Date: Wed, 27 Nov 2024 17:51:58 +0000
+Message-ID: <359636.patch.cbc54468f239@nixpkgs.nixlore.dev>
 In-Reply-To: <359636@nixpkgs.nixlore.dev>
 References: <359636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359636/commits/4348c4b5f27e042ef2935edb18007144d26443fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359636/commits/cbc54468f239a29af9af2e810d4f7ac438a0cf2d
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Kozea/tinycss2/releases/tag/v1.4.0
-https://github.com/kozea/tinycss2/compare/v1.3.0...v1.4.0
+https://pretix.eu/about/en/blog/20241127-release-2024-11/
+https://github.com/pretix/pretix/compare/refs/tags/v2024.10.0...v2024.11.0
 ---
- .../python-modules/tinycss2/default.nix       | 26 ++++++++-----------
- 1 file changed, 11 insertions(+), 15 deletions(-)
+ pkgs/by-name/pr/pretix/package.nix | 16 +++-------------
+ 1 file changed, 3 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tinycss2/default.nix b/pkgs/development/python-modules/tinycss2/default.nix
-index 730bbfc4f4d7..5702722a4c9c 100644
---- a/pkgs/development/python-modules/tinycss2/default.nix
-+++ b/pkgs/development/python-modules/tinycss2/default.nix
-@@ -3,40 +3,36 @@
-   buildPythonPackage,
-   pythonOlder,
-   fetchFromGitHub,
-+  flit-core,
-   webencodings,
-+  pytest-cov-stub,
-   pytestCheckHook,
--  flit-core,
- }:
- 
- buildPythonPackage rec {
-   pname = "tinycss2";
--  version = "1.3.0";
--  format = "pyproject";
-+  version = "1.4.0";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.8";
- 
-   src = fetchFromGitHub {
-     owner = "kozea";
-     repo = "tinycss2";
+diff --git a/pkgs/by-name/pr/pretix/package.nix b/pkgs/by-name/pr/pretix/package.nix
+index ddbbe8781a4e..8f77670f467f 100644
+--- a/pkgs/by-name/pr/pretix/package.nix
++++ b/pkgs/by-name/pr/pretix/package.nix
+@@ -13,16 +13,6 @@ let
+   python = python3.override {
+     self = python;
+     packageOverrides = self: super: {
+-      bleach = super.bleach.overridePythonAttrs (oldAttrs: rec {
+-        version = "5.0.1";
 -
--    # Tag v1.3.0 is missing the actual version number bump.
--    rev = "bda62b101530588718d931d61bcc343a628b9af9";
-+    rev = "refs/tags/${version}";
-     # for tests
-     fetchSubmodules = true;
-     hash = "sha256-Exjxdm0VnnjHUKjquXsC/zDmwA7bELHdX1f55IGBjYk=";
+-        src = fetchPypi {
+-          pname = "bleach";
+-          inherit version;
+-          hash = "sha256-DQMlXEfrm9Lyaqm7fyEHcy5+j+GVyi9kcJ/POwpKCFw=";
+-        };
+-      });
+-
+       django = super.django_4;
+ 
+       django-oauth-toolkit = super.django-oauth-toolkit.overridePythonAttrs (oldAttrs: {
+@@ -51,13 +41,13 @@ let
    };
  
--  postPatch = ''
--    substituteInPlace pyproject.toml \
--      --replace "'pytest-cov', 'pytest-flake8', 'pytest-isort', 'coverage[toml]'" "" \
--      --replace "--isort --flake8 --cov --no-cov-on-fail" ""
--  '';
--
--  nativeBuildInputs = [ flit-core ];
-+  build-system = [ flit-core ];
+   pname = "pretix";
+-  version = "2024.10.0";
++  version = "2024.11.0";
  
--  propagatedBuildInputs = [ webencodings ];
-+  dependencies = [ webencodings ];
+   src = fetchFromGitHub {
+     owner = "pretix";
+     repo = "pretix";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-MCiCr00N7894DjckAw3vpxdiNtlgzqivlbSY4A/327E=";
++    hash = "sha256-vmk7oW9foXkZdt3XOLJDbPldX2TruJOgd8mmi5tGqNw=";
+   };
  
--  nativeCheckInputs = [ pytestCheckHook ];
-+  nativeCheckInputs = [
-+    pytest-cov-stub
-+    pytestCheckHook
-+  ];
+   npmDeps = buildNpmPackage {
+@@ -65,7 +55,7 @@ let
+     inherit version src;
  
-   meta = with lib; {
-     description = "Low-level CSS parser for Python";
+     sourceRoot = "${src.name}/src/pretix/static/npm_dir";
+-    npmDepsHash = "sha256-PPcA6TBsU/gGk4wII+w7VZOm65nS7qGjZ/UoQs31s9M=";
++    npmDepsHash = "sha256-4PrOrI2cykkuzob+DMeAu/GF5OMCho40G3BjCwVW/tE=";
+ 
+     dontBuild = true;
+ 

@@ -1,15 +1,15 @@
-From: "chovine" <chovine@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.certbot-dns-linode: init at 2.11.0
-Date: Tue, 26 Nov 2024 10:25:08 +0000
-Message-ID: <331147.c2500231636@nixpkgs.nixlore.dev>
-In-Reply-To: <331147@nixpkgs.nixlore.dev>
-References: <331147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins.vim-moonfly-colors: init at 2024-07-25
+Date: Wed, 27 Nov 2024 21:03:31 +0000
+Message-ID: <331164.c2504765585@nixpkgs.nixlore.dev>
+In-Reply-To: <331164@nixpkgs.nixlore.dev>
+References: <331164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331147#issuecomment-2500231636
-X-GitHub-Login: chovine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331164#issuecomment-2504765585
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same fix as commit 14a0219 for the deprecation warning.
+@PerchunPak fixed the updater to do the correct thing if you wanna try again

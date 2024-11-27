@@ -1,43 +1,20 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lomiri.lomiri-url-dispatcher: Fix libexec binary location in services
-Date: Wed, 27 Nov 2024 22:05:04 +0000
-Message-ID: <359687.patch.bd1f484c0505@nixpkgs.nixlore.dev>
-In-Reply-To: <359687@nixpkgs.nixlore.dev>
-References: <359687@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] nixos/mailman: wrap mailman cli to start as mailman user
+Date: Wed, 27 Nov 2024 22:07:57 +0000
+Message-ID: <359688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359687/commits/bd1f484c05055a197371649e9cd7b9bfabf7a956
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359688
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../lomiri/services/lomiri-url-dispatcher/default.nix      | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+Bot-based backport to `release-24.11`, triggered by a label in #332847.
 
-diff --git a/pkgs/desktops/lomiri/services/lomiri-url-dispatcher/default.nix b/pkgs/desktops/lomiri/services/lomiri-url-dispatcher/default.nix
-index d26ae0780da2..f94b6f971f8b 100644
---- a/pkgs/desktops/lomiri/services/lomiri-url-dispatcher/default.nix
-+++ b/pkgs/desktops/lomiri/services/lomiri-url-dispatcher/default.nix
-@@ -125,6 +125,12 @@ stdenv.mkDerivation (finalAttrs: {
-   cmakeFlags = [
-     (lib.cmakeBool "LOCAL_INSTALL" true)
-     (lib.cmakeBool "enable_mirclient" false)
-+    # libexec has binaries that services will run
-+    # To reduce size for non-Lomiri situations that pull this package in (i.e. ayatana indicators)
-+    # we want only the solib in lib output
-+    # But service files have LIBEXECDIR path hardcoded, which would need manual fixing if using moveToOutput in fixup
-+    # Just tell it to put libexec stuff into other output
-+    (lib.cmakeFeature "CMAKE_INSTALL_LIBEXECDIR" "${placeholder "out"}/libexec")
-   ];
- 
-   doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
-@@ -153,7 +159,6 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   postFixup = ''
-     moveToOutput share $out
--    moveToOutput libexec $out
-   '';
- 
-   passthru = {
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/359688
+base-commit: a1a3ea8e78d945baa1479c06607f09260bd3a9a1

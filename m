@@ -1,15 +1,20 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] devtoolbox: 1.2 -> 1.2.1
-Date: Wed, 27 Nov 2024 02:12:05 +0000
-Message-ID: <359079.merged.1732673525@nixpkgs.nixlore.dev>
-In-Reply-To: <359079@nixpkgs.nixlore.dev>
-References: <359079@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] devtoolbox: 1.2 -> 1.2.1
+Date: Wed, 27 Nov 2024 02:12:32 +0000
+Message-ID: <359475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359079
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359475
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f32410348d9e6c1dc3e464c87e13c13740810642.
+Bot-based backport to `release-24.11`, triggered by a label in #359079.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/359475
+base-commit: 39a79978d602450db1b11a0b8c1c76877db226c6

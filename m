@@ -1,45 +1,102 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [backport 24.05]: toot: 0.42.0 -> 0.47.0
-Date: Wed, 27 Nov 2024 10:49:28 +0000
-Message-ID: <359547@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] toot: 0.42.0 -> 0.45.0
+Date: Wed, 27 Nov 2024 10:49:29 +0000
+Message-ID: <359547.patch.db25d37ac6ca@nixpkgs.nixlore.dev>
+In-Reply-To: <359547@nixpkgs.nixlore.dev>
+References: <359547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359547
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359547/commits/db25d37ac6ca7f935fb50b0ed7e85a24de952d4a
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Diff: https://github.com/ihabunek/toot/compare/0.42.0...0.45.0
+Changelog:
+https://github.com/ihabunek/toot/releases/tag/0.45.0
+https://github.com/ihabunek/toot/releases/tag/0.44.1
+https://github.com/ihabunek/toot/releases/tag/0.44.0
+https://github.com/ihabunek/toot/releases/tag/0.43.0
+(cherry picked from commit 2d3e8a86f857fc0d39fdb0a3b2612cc6b29d7677)
+Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
+ pkgs/applications/misc/toot/default.nix | 49 ++++++++++++++++++-------
+ 1 file changed, 35 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/359547
-base-commit: 4462dc2332f2f37d608b4e8def1577734e016d17
+diff --git a/pkgs/applications/misc/toot/default.nix b/pkgs/applications/misc/toot/default.nix
+index 496644ff4d42..0f1b5ce9ed1b 100644
+--- a/pkgs/applications/misc/toot/default.nix
++++ b/pkgs/applications/misc/toot/default.nix
+@@ -1,36 +1,57 @@
+-{ lib, fetchFromGitHub, python3Packages, nixosTests }:
++{
++  lib,
++  fetchFromGitHub,
++  python3Packages,
++  nixosTests,
++}:
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "toot";
+-  version = "0.42.0";
++  version = "0.45.0";
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+-    owner  = "ihabunek";
+-    repo   = "toot";
++    owner = "ihabunek";
++    repo = "toot";
+     rev = "refs/tags/${version}";
+-    sha256 = "sha256-FxA/loJzb/DBI1vWC71IFqdFcwjwIezhBJCGNeBzRoU=";
++    hash = "sha256-xBpqB81LSOq+eGVwEL6fAxBR8UXCduf5syzCdwydW4Q=";
+   };
+ 
+   nativeCheckInputs = with python3Packages; [ pytest ];
+ 
+-  propagatedBuildInputs = with python3Packages;
+-  [
+-    requests beautifulsoup4 future wcwidth
+-    urwid urwidgets psycopg2 tomlkit click
++  build-system = with python3Packages; [
++    setuptools
++    setuptools-scm
++  ];
++
++  dependencies = with python3Packages; [
++    requests
++    beautifulsoup4
++    wcwidth
++    urwid
++    urwidgets
++    tomlkit
++    click
++    pillow
++    term-image
+   ];
+ 
+   checkPhase = ''
++    runHook preCheck
+     py.test
++    runHook postCheck
+   '';
+ 
+   passthru.tests.toot = nixosTests.pleroma;
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Mastodon CLI interface";
+     mainProgram = "toot";
+-    homepage    = "https://github.com/ihabunek/toot";
+-    license     = licenses.gpl3;
+-    maintainers = [ maintainers.matthiasbeyer ];
++    homepage = "https://github.com/ihabunek/toot";
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [
++      matthiasbeyer
++      aleksana
++    ];
+   };
+-
+ }

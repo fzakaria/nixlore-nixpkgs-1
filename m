@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnome-maps: fix cross compilation
-Date: Wed, 27 Nov 2024 11:43:24 +0000
-Message-ID: <357238.merged.1732707804@nixpkgs.nixlore.dev>
-In-Reply-To: <357238@nixpkgs.nixlore.dev>
-References: <357238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] railway: 3.17.10 -> 3.18.0
+Date: Wed, 27 Nov 2024 14:33:25 +0000
+Message-ID: <357082.merged.1732718005@nixpkgs.nixlore.dev>
+In-Reply-To: <357082@nixpkgs.nixlore.dev>
+References: <357082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357238
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357082
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 722661d33bbc6b4e9acba8cc8ae7c8084cbf9fda.
+Merged into master as e245a698cd491e8d91cabc22901fd8c8cedf2e23.

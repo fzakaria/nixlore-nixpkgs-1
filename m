@@ -1,17 +1,17 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] z3: 4.8.17 -> 4.13.4; z3_4_12: 4.12.5 -> 4.12.6
-Date: Tue, 26 Nov 2024 07:03:46 +0000
-Message-ID: <327052.r2460558803@nixpkgs.nixlore.dev>
-In-Reply-To: <327052@nixpkgs.nixlore.dev>
-References: <327052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] timew-sync-client: init at 1.0.1-unstable-2024-08-05
+Date: Wed, 27 Nov 2024 03:40:20 +0000
+Message-ID: <326945.r2463645826@nixpkgs.nixlore.dev>
+In-Reply-To: <326945@nixpkgs.nixlore.dev>
+References: <326945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327052#pullrequestreview-2460558803
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326945#pullrequestreview-2463645826
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: RossComputerGuy <RossComputerGuy@users.noreply.github.com>
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>

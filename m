@@ -1,79 +1,48 @@
-From: "Jonathan Davies" <jpds@protonmail.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] apacheKafka: drop 3.6
-Date: Wed, 27 Nov 2024 11:56:55 +0000
-Message-ID: <359557.patch.e28cde906f79@nixpkgs.nixlore.dev>
-In-Reply-To: <359557@nixpkgs.nixlore.dev>
-References: <359557@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] folio: 24.12 -> 24.13
+Date: Wed, 27 Nov 2024 11:58:43 +0000
+Message-ID: <359558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359557/commits/e28cde906f79288f7fc4558e91fb3c79f9bde2d2
-X-GitHub-Login: jpds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359558
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/kafka.nix                 | 1 -
- pkgs/servers/apache-kafka/default.nix | 7 -------
- pkgs/top-level/aliases.nix            | 3 ++-
- pkgs/top-level/all-packages.nix       | 1 -
- 4 files changed, 2 insertions(+), 10 deletions(-)
+Diff: https://github.com/toolstack/Folio/compare/24.12...24.13
+Changelog: https://github.com/toolstack/Folio/releases/tag/24.13
 
-diff --git a/nixos/tests/kafka.nix b/nixos/tests/kafka.nix
-index 8d0eeee2e38e..416c0dcb8081 100644
---- a/nixos/tests/kafka.nix
-+++ b/nixos/tests/kafka.nix
-@@ -103,7 +103,6 @@ let
-   }) { inherit system; });
- 
- in with pkgs; {
--  kafka_3_6 = makeKafkaTest "kafka_3_6" { kafkaPackage = apacheKafka_3_6; };
-   kafka_3_7 = makeKafkaTest "kafka_3_7" { kafkaPackage = apacheKafka_3_7; };
-   kafka_3_8 = makeKafkaTest "kafka_3_8" { kafkaPackage = apacheKafka_3_8; };
-   kafka_3_9 = makeKafkaTest "kafka_3_9" { kafkaPackage = apacheKafka_3_9; };
-diff --git a/pkgs/servers/apache-kafka/default.nix b/pkgs/servers/apache-kafka/default.nix
-index 1968591c3c8b..6e31ee06ca0e 100644
---- a/pkgs/servers/apache-kafka/default.nix
-+++ b/pkgs/servers/apache-kafka/default.nix
-@@ -23,13 +23,6 @@ let
-       jre = jdk17_headless;
-       nixosTest = nixosTests.kafka.kafka_3_7;
-     };
--    "3_6" = {
--      kafkaVersion = "3.6.2";
--      scalaVersion = "2.13";
--      sha256 = "sha256-wxfkf3cUHTFG6VY9nLodZIbIHmcLIR7OasRqn3Lkqqw=";
--      jre = jdk17_headless;
--      nixosTest = nixosTests.kafka.kafka_3_6;
--    };
-   };
- 
-   build = versionInfo: stdenv.mkDerivation rec {
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 1f24eadb8713..4b1296eab261 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -110,9 +110,10 @@ mapAliases {
-   androidndkPkgs_23b = lib.warnOnInstantiate "The package set `androidndkPkgs_23b` has been renamed to `androidndkPkgs_23`." androidndkPkgs_23; # Added 2024-07-21
-   ankisyncd = throw "ankisyncd is dead, use anki-sync-server instead"; # Added 2024-08-10
-   ao = libfive; # Added 2024-10-11
--  apacheKafka_3_5 = throw "apacheKafka_2_8 through _3_5 have been removed from nixpkgs as outdated"; # Added 2024-06-13
-   anbox = throw "'anbox' has been removed as the upstream project is unmaintained, see https://github.com/anbox/.github/blob/main/profile/README.md"; # Added 2025-01-04
-   anevicon = throw "'anevicon' has been removed because the upstream repository no longer exists"; # Added 2025-01-26
-+  apacheKafka_3_5 = throw "apacheKafka_2_8 through _3_6 have been removed from nixpkgs as outdated"; # Added 2024-06-13
-+  apacheKafka_3_6 = throw "apacheKafka_2_8 through _3_6 have been removed from nixpkgs as outdated"; # Added 2024-11-27
-   antimicroX = throw "'antimicroX' has been renamed to/replaced by 'antimicrox'"; # Converted to throw 2024-10-17
-   apacheAnt = ant; # Added 2024-11-28
-   apple-sdk_10_12 = throw "apple-sdk_10_12 was removed as Nixpkgs no longer supports macOS 10.12; see the 25.05 release notes"; # Added 2024-10-27
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5f1dcd39d3d5..067b644047bc 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7477,7 +7477,6 @@ with pkgs;
-   antlr = antlr4;
- 
-   inherit (callPackages ../servers/apache-kafka { })
--    apacheKafka_3_6
-     apacheKafka_3_7
-     apacheKafka_3_8
-     apacheKafka_3_9;
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/359558
+base-commit: 722661d33bbc6b4e9acba8cc8ae7c8084cbf9fda

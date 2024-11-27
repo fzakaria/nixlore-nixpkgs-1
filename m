@@ -1,15 +1,17 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opengist: 1.7.5 -> 1.8.3
-Date: Tue, 26 Nov 2024 23:15:01 +0000
-Message-ID: <354830.c2502157425@nixpkgs.nixlore.dev>
-In-Reply-To: <354830@nixpkgs.nixlore.dev>
-References: <354830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] mihomo-party: 1.4.5 -> 1.5.12
+Date: Wed, 27 Nov 2024 00:41:31 +0000
+Message-ID: <354854.c2502351394@nixpkgs.nixlore.dev>
+In-Reply-To: <354854@nixpkgs.nixlore.dev>
+References: <354854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354830#issuecomment-2502157425
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354854#issuecomment-2502351394
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build opengist
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4882

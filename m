@@ -1,19 +1,27 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] [24.05] gh: 2.49.2 -> 2.63.0
-Date: Wed, 27 Nov 2024 23:17:21 +0000
-Message-ID: <359431.r2466076595@nixpkgs.nixlore.dev>
-In-Reply-To: <359431@nixpkgs.nixlore.dev>
-References: <359431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] fetch{rpm,deb}: init
+Date: Wed, 27 Nov 2024 23:17:43 +0000
+Message-ID: <359152.rc1861336526@nixpkgs.nixlore.dev>
+In-Reply-To: <359152.rc1861323169@nixpkgs.nixlore.dev>
+References: <359152@nixpkgs.nixlore.dev> <359152.rc1861323169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359431#pullrequestreview-2466076595
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359152#discussion_r1861336526
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/build-support/fetchrpm/default.nix b/pkgs/build-support/fetchrpm/default.nix
+> @@ -0,0 +1,78 @@
+> [...]
+> +  // {
+> +    inherit name;
+> +    nativeBuildInputs = [
+> +      rpm
+> +      cpio
+> +    ];
+> +    downloadToTemp = true;
+> +    recursiveHash = true;
 
-Thanks for this, @LeSuisse, very helpful 👍
-
-Reviewed-by: afh <afh@users.noreply.github.com>
+Same response as with `fetchdeb`.

@@ -1,12 +1,12 @@
 From: "Jonathan Davies" <jpds@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] nixos/clickhouse: Added keeper testcase
-Date: Wed, 27 Nov 2024 19:15:21 +0000
-Message-ID: <359653.patch.d1e65bf4e642@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] nixos/clickhouse: Add S3 testcase
+Date: Wed, 27 Nov 2024 19:15:22 +0000
+Message-ID: <359653.patch.4d60b8f537c3@nixpkgs.nixlore.dev>
 In-Reply-To: <359653@nixpkgs.nixlore.dev>
 References: <359653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359653/commits/d1e65bf4e6426042d933c1794b9ce78449a6b55c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359653/commits/4d60b8f537c3cb24231febff5f1e3378b3e72122
 X-GitHub-Login: jpds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,208 +14,146 @@ Content-Transfer-Encoding: 8bit
 
 ---
  nixos/tests/clickhouse/default.nix |   1 +
- nixos/tests/clickhouse/keeper.nix  | 185 +++++++++++++++++++++++++++++
- 2 files changed, 186 insertions(+)
- create mode 100644 nixos/tests/clickhouse/keeper.nix
+ nixos/tests/clickhouse/s3.nix      | 123 +++++++++++++++++++++++++++++
+ 2 files changed, 124 insertions(+)
+ create mode 100644 nixos/tests/clickhouse/s3.nix
 
 diff --git a/nixos/tests/clickhouse/default.nix b/nixos/tests/clickhouse/default.nix
-index ebc4a4702398..bd52a1ebbd67 100644
+index bd52a1ebbd67..0efa24146ee3 100644
 --- a/nixos/tests/clickhouse/default.nix
 +++ b/nixos/tests/clickhouse/default.nix
-@@ -7,4 +7,5 @@
- {
+@@ -8,4 +8,5 @@
    base = import ./base.nix { inherit system pkgs; };
    kafka = import ./kafka.nix { inherit system pkgs; };
-+  keeper = import ./keeper.nix { inherit system pkgs; };
+   keeper = import ./keeper.nix { inherit system pkgs; };
++  s3 = import ./s3.nix { inherit system pkgs; };
  }
-diff --git a/nixos/tests/clickhouse/keeper.nix b/nixos/tests/clickhouse/keeper.nix
+diff --git a/nixos/tests/clickhouse/s3.nix b/nixos/tests/clickhouse/s3.nix
 new file mode 100644
-index 000000000000..27e839e288a7
+index 000000000000..b3ba5b360cc0
 --- /dev/null
-+++ b/nixos/tests/clickhouse/keeper.nix
-@@ -0,0 +1,185 @@
++++ b/nixos/tests/clickhouse/s3.nix
+@@ -0,0 +1,123 @@
 +import ../make-test-python.nix (
-+  { lib, pkgs, ... }:
-+  rec {
-+    name = "clickhouse-keeper";
++  { pkgs, ... }:
++
++  let
++    s3 = {
++      bucket = "clickhouse-bucket";
++      accessKey = "BKIKJAA5BMMU2RHO6IBB";
++      secretKey = "V7f1CwQqAcwo80UEIJEjc5gVQUSSx5ohQ9GSrr12";
++    };
++
++    clickhouseS3StorageConfig = ''
++      <clickhouse>
++        <storage_configuration>
++          <disks>
++            <s3_disk>
++              <type>s3</type>
++              <endpoint>http://minio:9000/${s3.bucket}/</endpoint>
++              <access_key_id>${s3.accessKey}</access_key_id>
++              <secret_access_key>${s3.secretKey}</secret_access_key>
++              <metadata_path>/var/lib/clickhouse/disks/s3_disk/</metadata_path>
++            </s3_disk>
++            <s3_cache>
++              <type>cache</type>
++              <disk>s3_disk</disk>
++              <path>/var/lib/clickhouse/disks/s3_cache/</path>
++              <max_size>10Gi</max_size>
++            </s3_cache>
++          </disks>
++          <policies>
++            <s3_main>
++              <volumes>
++                <main>
++                  <disk>s3_disk</disk>
++                </main>
++              </volumes>
++            </s3_main>
++          </policies>
++        </storage_configuration>
++      </clickhouse>
++    '';
++  in
++  {
++    name = "clickhouse-s3";
 +    meta.maintainers = with pkgs.lib.maintainers; [ jpds ];
 +
-+    nodes =
-+      let
-+        node = i: {
-+
-+          environment.etc = {
-+            "clickhouse-server/config.d/cluster.xml".text = ''
-+              <clickhouse>
-+                <remote_servers>
-+                  <perftest_2shards_1replicas>
-+                    ${lib.concatStrings (
-+                      lib.imap0 (j: name: ''
-+                        <shard>
-+                          <replica>
-+                              <host>${name}</host>
-+                              <port>9000</port>
-+                          </replica>
-+                        </shard>
-+                      '') (builtins.attrNames nodes)
-+                    )}
-+                  </perftest_2shards_1replicas>
-+                </remote_servers>
-+              </clickhouse>
-+            '';
-+
-+            "clickhouse-server/config.d/keeper.xml".text = ''
-+              <clickhouse>
-+                <keeper_server>
-+                  <server_id>${toString i}</server_id>
-+                  <tcp_port>9181</tcp_port>
-+                  <log_storage_path>/var/lib/clickhouse/coordination/log</log_storage_path>
-+                  <snapshot_storage_path>/var/lib/clickhouse/coordination/snapshots</snapshot_storage_path>
-+
-+                  <coordination_settings>
-+                    <operation_timeout_ms>10000</operation_timeout_ms>
-+                    <session_timeout_ms>30000</session_timeout_ms>
-+                    <raft_logs_level>trace</raft_logs_level>
-+                    <rotate_log_storage_interval>10000</rotate_log_storage_interval>
-+                  </coordination_settings>
-+
-+                  <raft_configuration>
-+                    ${lib.concatStrings (
-+                      lib.imap1 (j: name: ''
-+                        <server>
-+                          <id>${toString j}</id>
-+                          <hostname>${name}</hostname>
-+                          <port>9444</port>
-+                        </server>
-+                      '') (builtins.attrNames nodes)
-+                    )}
-+                  </raft_configuration>
-+                </keeper_server>
-+
-+                <zookeeper>
-+                  ${lib.concatStrings (
-+                    lib.imap0 (j: name: ''
-+                      <node>
-+                        <host>${name}</host>
-+                        <port>9181</port>
-+                      </node>
-+                    '') (builtins.attrNames nodes)
-+                  )}
-+                </zookeeper>
-+
-+                <distributed_ddl>
-+                  <path>/clickhouse/testcluster/task_queue/ddl</path>
-+                </distributed_ddl>
-+              </clickhouse>
-+            '';
-+
-+            "clickhouse-server/config.d/listen.xml".text = ''
-+              <clickhouse>
-+                <listen_host>::</listen_host>
-+              </clickhouse>
-+            '';
-+
-+            "clickhouse-server/config.d/macros.xml".text = ''
-+              <clickhouse>
-+                <macros>
-+                    <replica>${toString i}</replica>
-+                    <cluster>perftest_2shards_1replicas</cluster>
-+                </macros>
-+              </clickhouse>
-+            '';
++    nodes = {
++      clickhouse = {
++        environment.etc = {
++          "clickhouse-server/config.d/s3.xml" = {
++            text = "${clickhouseS3StorageConfig}";
 +          };
-+
-+          networking.firewall.allowedTCPPorts = [
-+            9009
-+            9181
-+            9444
-+          ];
-+
-+          services.clickhouse.enable = true;
-+
-+          systemd.services.clickhouse = {
-+            after = [ "network-online.target" ];
-+            requires = [ "network-online.target" ];
-+          };
-+
-+          virtualisation.memorySize = 1024 * 4;
-+          virtualisation.diskSize = 1024 * 10;
 +        };
-+      in
-+      {
-+        clickhouse1 = node 1;
-+        clickhouse2 = node 2;
++
++        services.clickhouse.enable = true;
++        virtualisation.diskSize = 15 * 1024;
++        virtualisation.memorySize = 4 * 1024;
 +      };
++
++      minio =
++        { pkgs, ... }:
++        {
++          virtualisation.diskSize = 2 * 1024;
++          networking.firewall.allowedTCPPorts = [ 9000 ];
++
++          services.minio = {
++            enable = true;
++            inherit (s3) accessKey secretKey;
++          };
++
++          environment.systemPackages = [ pkgs.minio-client ];
++        };
++    };
 +
 +    testScript =
 +      let
 +        # work around quote/substitution complexity by Nix, Perl, bash and SQL.
-+        clustersQuery = pkgs.writeText "clusters.sql" "SHOW clusters";
-+        keeperQuery = pkgs.writeText "keeper.sql" "SELECT * FROM system.zookeeper WHERE path IN ('/', '/clickhouse') FORMAT VERTICAL";
-+        systemClustersQuery = pkgs.writeText "system-clusters.sql" "SELECT host_name, host_address, replica_num FROM system.clusters WHERE cluster = 'perftest_2shards_1replicas'";
-+
-+        tableDDL = pkgs.writeText "table.sql" ''
-+          CREATE TABLE test ON cluster 'perftest_2shards_1replicas'   ( A Int64, S String)
-+          Engine = ReplicatedMergeTree('/clickhouse/{cluster}/tables/{database}/{table}', '{replica}')
-+          ORDER BY A;
++        tableDDL = pkgs.writeText "ddl.sql" ''
++          CREATE TABLE `demo` (
++            `value` String
++          )
++          ENGINE = MergeTree
++          ORDER BY value
++          SETTINGS storage_policy = 's3_main';
 +        '';
-+
-+        insertDDL = pkgs.writeText "insert.sql" "
-+          INSERT INTO test SELECT number, '' FROM numbers(100000000);
-+        ";
-+
-+        selectCountQuery = pkgs.writeText "select-count.sql" "
-+          select count() from test;
-+        ";
++        insertQuery = pkgs.writeText "insert.sql" "INSERT INTO `demo` (`value`) VALUES ('foo');";
++        selectQuery = pkgs.writeText "select.sql" "SELECT * from `demo`";
 +      in
 +      ''
-+        clickhouse1.start()
-+        clickhouse2.start()
-+
-+        for machine in clickhouse1, clickhouse2:
-+          machine.wait_for_unit("clickhouse.service")
-+          machine.wait_for_open_port(9000)
-+          machine.wait_for_open_port(9009)
-+          machine.wait_for_open_port(9181)
-+          machine.wait_for_open_port(9444)
-+
-+          machine.wait_until_succeeds(
-+            """
-+              journalctl -o cat -u clickhouse.service | grep "Merging configuration file '/etc/clickhouse-server/config.d/keeper.xml'"
-+            """
-+          )
-+
-+          machine.log(machine.succeed(
-+            "cat ${clustersQuery} | clickhouse-client | grep perftest_2shards_1replicas"
-+          ))
-+
-+          machine.log(machine.succeed(
-+            "cat ${keeperQuery} | clickhouse-client"
-+          ))
-+
-+          machine.succeed(
-+            "cat ${systemClustersQuery} | clickhouse-client | grep clickhouse1"
-+          )
-+          machine.succeed(
-+            "cat ${systemClustersQuery} | clickhouse-client | grep clickhouse2"
-+          )
-+
-+          machine.succeed(
-+            "ls /var/lib/clickhouse/coordination/log | grep changelog"
-+          )
-+
-+        clickhouse2.succeed(
-+          "cat ${tableDDL} | clickhouse-client"
++        minio.wait_for_unit("minio")
++        minio.wait_for_open_port(9000)
++        minio.succeed(
++          "mc alias set minio "
++          + "http://localhost:9000 "
++          + "${s3.accessKey} ${s3.secretKey} --api s3v4",
++          "mc mb minio/${s3.bucket}",
 +        )
 +
-+        clickhouse2.succeed(
-+          "cat ${insertDDL} | clickhouse-client"
++        clickhouse.start()
++        clickhouse.wait_for_unit("clickhouse.service")
++        clickhouse.wait_for_open_port(9000)
++
++        clickhouse.wait_until_succeeds(
++          """
++            journalctl -o cat -u clickhouse.service | grep "Merging configuration file '/etc/clickhouse-server/config.d/s3.xml'"
++          """
 +        )
 +
-+        for machine in clickhouse1, clickhouse2:
-+          machine.wait_until_succeeds(
-+            "cat ${selectCountQuery} | clickhouse-client | grep 100000000"
-+          )
++        clickhouse.succeed(
++            "cat ${tableDDL} | clickhouse-client"
++        )
++        clickhouse.succeed(
++            "cat ${insertQuery} | clickhouse-client"
++        )
++        clickhouse.succeed(
++            "cat ${selectQuery} | clickhouse-client | grep foo"
++        )
++
++        minio.log(minio.succeed(
++          "mc ls minio/${s3.bucket}",
++        ))
 +      '';
 +  }
 +)

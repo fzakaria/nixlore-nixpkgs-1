@@ -1,47 +1,55 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] protobuf_29: init at 29.0
-Date: Wed, 27 Nov 2024 22:58:49 +0000
-Message-ID: <359696@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] protobuf_29: init at 29.0
+Date: Wed, 27 Nov 2024 22:58:50 +0000
+Message-ID: <359696.patch.9ea0de6394c7@nixpkgs.nixlore.dev>
+In-Reply-To: <359696@nixpkgs.nixlore.dev>
+References: <359696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359696
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359696/commits/9ea0de6394c7b7d616b55f369ab19c63fce45894
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-https://github.com/protocolbuffers/protobuf/releases/tag/v29.0
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/protobuf/29.nix | 9 +++++++++
+ pkgs/top-level/all-packages.nix            | 2 ++
+ 2 files changed, 11 insertions(+)
+ create mode 100644 pkgs/development/libraries/protobuf/29.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/359696
-base-commit: 45dab5318859f24b7ccebfbdba48829779518448
+diff --git a/pkgs/development/libraries/protobuf/29.nix b/pkgs/development/libraries/protobuf/29.nix
+new file mode 100644
+index 000000000000..07c5b6b1d307
+--- /dev/null
++++ b/pkgs/development/libraries/protobuf/29.nix
+@@ -0,0 +1,9 @@
++{ callPackage, ... }@args:
++
++callPackage ./generic.nix (
++  {
++    version = "29.0";
++    hash = "sha256-7t5aL8K8hRhE3V8YUQXQmihWMy+KGeS+msRakmonLUM=";
++  }
++  // args
++)
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4b6419813241..1f13594a9445 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10660,6 +10660,7 @@ with pkgs;
+ 
+   inherit
+     ({
++      protobuf_29 = callPackage ../development/libraries/protobuf/29.nix { };
+       protobuf_28 = callPackage ../development/libraries/protobuf/28.nix { };
+       protobuf_27 = callPackage ../development/libraries/protobuf/27.nix { };
+       protobuf_26 = callPackage ../development/libraries/protobuf/26.nix { };
+@@ -10672,6 +10673,7 @@ with pkgs;
+         abseil-cpp = abseil-cpp_202103;
+       };
+     })
++    protobuf_29
+     protobuf_28
+     protobuf_27
+     protobuf_26

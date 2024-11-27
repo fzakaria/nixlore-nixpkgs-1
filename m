@@ -1,62 +1,39 @@
 From: "Ben Gamari" <ben@smart-cactus.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] partial-json-parser: init at 0.2.1.1.post4
-Date: Wed, 27 Nov 2024 16:11:01 +0000
-Message-ID: <359609.patch.28fe3e52cdfd@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] pythonPackages/cupy: Drop patch already present upstream
+Date: Wed, 27 Nov 2024 16:11:02 +0000
+Message-ID: <359609.patch.38cab7e30287@nixpkgs.nixlore.dev>
 In-Reply-To: <359609@nixpkgs.nixlore.dev>
 References: <359609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359609/commits/28fe3e52cdfd8936fd9a455befb820f173353dfe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359609/commits/38cab7e30287a2301479ade3d3b5a498b675ba75
 X-GitHub-Login: bgamari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a dependency of vllm-0.6.4.
+It appears that a conflicting patch is present in 13.3.0 and the
+operative change applied by the nixpkgs patch has been merged upstream.
 ---
- .../partial-json-parser/default.nix           | 22 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 24 insertions(+)
- create mode 100644 pkgs/development/python-modules/partial-json-parser/default.nix
+ pkgs/development/python-modules/cupy/default.nix | 8 --------
+ 1 file changed, 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/partial-json-parser/default.nix b/pkgs/development/python-modules/partial-json-parser/default.nix
-new file mode 100644
-index 000000000000..7b03546ab9fc
---- /dev/null
-+++ b/pkgs/development/python-modules/partial-json-parser/default.nix
-@@ -0,0 +1,22 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchPypi,
-+  pdm-backend,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "partial-json-parser";
-+  version = "0.2.1.1.post4";
-+  pyproject = true;
-+
-+  src = fetchPypi {
-+    pname = "partial_json_parser";
-+    inherit version;
-+    hash = "sha256-o48Rzriahvv70KytQXDUF9yzF2IcbsmrXytmUvP0YL8=";
-+  };
-+
-+  build-system = [
-+    pdm-backend
-+  ];
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 10ef5569d20a..d51f218b62bc 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9857,6 +9857,8 @@ self: super: with self; {
+diff --git a/pkgs/development/python-modules/cupy/default.nix b/pkgs/development/python-modules/cupy/default.nix
+index e0f3e8311db1..dbc4735aa279 100644
+--- a/pkgs/development/python-modules/cupy/default.nix
++++ b/pkgs/development/python-modules/cupy/default.nix
+@@ -55,14 +55,6 @@ buildPythonPackage rec {
+     fetchSubmodules = true;
+   };
  
-   parts = callPackage ../development/python-modules/parts { };
- 
-+  partial-json-parser = callPackage ../development/python-modules/partial-json-parser { };
-+
-   particle = callPackage ../development/python-modules/particle { };
- 
-   parver = callPackage ../development/python-modules/parver { };
+-  patches = [
+-    (fetchpatch {
+-      url =
+-        "https://github.com/cfhammill/cupy/commit/67526c756e4a0a70f0420bf0e7f081b8a35a8ee5.patch";
+-      hash = "sha256-WZgexBdM9J0ep5s+9CGZriVq0ZidCRccox+g0iDDywQ=";
+-    })
+-  ];
+-
+   # See https://docs.cupy.dev/en/v10.2.0/reference/environment.html. Seting both
+   # CUPY_NUM_BUILD_JOBS and CUPY_NUM_NVCC_THREADS to NIX_BUILD_CORES results in
+   # a small amount of thrashing but it turns out there are a large number of

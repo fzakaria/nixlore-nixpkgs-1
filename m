@@ -1,23 +1,25 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.dask-awkward: 2024.9.0 -> 2024.11.0
-Date: Wed, 27 Nov 2024 13:01:59 +0000
-Message-ID: <359517.rc1860623220@nixpkgs.nixlore.dev>
-In-Reply-To: <359517.rc1860387069@nixpkgs.nixlore.dev>
-References: <359517@nixpkgs.nixlore.dev> <359517.rc1860387069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meteo-qt: add .desktop file
+Date: Wed, 27 Nov 2024 13:12:30 +0000
+Message-ID: <359109.rc1860638571@nixpkgs.nixlore.dev>
+In-Reply-To: <359109.patch.167244df67f9@nixpkgs.nixlore.dev>
+References: <359109@nixpkgs.nixlore.dev> <359109.patch.167244df67f9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359517#discussion_r1860623220
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359109#discussion_r1860638571
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/dask-awkward/default.nix b/pkgs/development/python-modules/dask-awkward/default.nix
-> @@ -27,7 +27,7 @@
+> diff --git a/pkgs/by-name/me/meteo-qt/package.nix b/pkgs/by-name/me/meteo-qt/package.nix
+> @@ -29,6 +29,10 @@ python3Packages.buildPythonApplication rec {
+>      pyqt5
+>    ];
 >  
->  buildPythonPackage rec {
->    pname = "dask-awkward";
-> -  version = "2024.9.0";
-> +  version = "2024.11.0";
+> +  postFixup = ''
+> +    mv $out/lib/python3*/site-packages/usr/share $out/share
 
-Indeed, this is weird. I have double-checked and the hash has indeed stayed the same.
+```suggestion
+    mv $out/${python3Packages.python.sitePackages}/usr/share $out/share
+```

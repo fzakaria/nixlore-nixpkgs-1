@@ -1,45 +1,42 @@
-From: "nullcubee" <nullcubee@users.noreply.github.com>
+From: "Martin Joerg" <martin.joerg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_pmbootstrap_2.3.1_=E2=86=92_3.0.0?=
-Date: Wed, 27 Nov 2024 21:24:05 +0000
-Message-ID: <359675@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] audiobookshelf: 2.17.1 -> 2.17.2
+Date: Wed, 27 Nov 2024 21:24:06 +0000
+Message-ID: <359674.patch.1954fcacf742@nixpkgs.nixlore.dev>
+In-Reply-To: <359674@nixpkgs.nixlore.dev>
+References: <359674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/359675
-X-GitHub-Login: nullcubee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359674/commits/1954fcacf742fe9820683de042229e8ebf17c733
+X-GitHub-Login: mjoerg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Package Information
+https://github.com/advplyr/audiobookshelf/releases/tag/v2.17.2
+https://github.com/advplyr/audiobookshelf/compare/refs/tags/v2.17.1...refs/tags/v2.17.2
 
-- Package name: `pmbootstrap`
-- Latest released version: 3.0.0
-- Current version on the unstable channel: 2.3.1
-- Current version on the stable/release channel: 2.2.0 (nixos-24.05)
-
-### Other Notes
-Upstream git repo has been migrated to https://gitlab.postmarketos.org/postmarketOS/pmbootstrap
-
-See: https://postmarketos.org/blog/2024/10/14/gitlab-migration/
-
-## Checklist
-
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-## Notify maintainers
-
-@onny
-
+backport #359250
+(cherry picked from commit 460d09233615d3c13bfa400ed99cb90acbc54434)
 ---
+ pkgs/by-name/au/audiobookshelf/source.json | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/359675
+diff --git a/pkgs/by-name/au/audiobookshelf/source.json b/pkgs/by-name/au/audiobookshelf/source.json
+index d5035c074743..b5b441db8990 100644
+--- a/pkgs/by-name/au/audiobookshelf/source.json
++++ b/pkgs/by-name/au/audiobookshelf/source.json
+@@ -1,9 +1,9 @@
+ {
+   "owner": "advplyr",
+   "repo": "audiobookshelf",
+-  "rev": "22f85d3af9815f4946eeeb2218d532cf5f543da8",
+-  "hash": "sha256-GAHl9QKs6O01wtt5ajSKwkIOc1VdM76cpw2MRdaC17M=",
+-  "version": "2.17.1",
+-  "depsHash": "sha256-ijFY/sp0P3Ya1076ZfIA8g+3tz0jvXBwKWGGr7Bw2+M=",
+-  "clientDepsHash": "sha256-by2LpKAfyyteBywTWiWZFufKerb39Jqzz+zsjl3f/bk="
++  "rev": "f850db23fe37dfe5044c2f5f641931528b291bf2",
++  "hash": "sha256-iboQnPmWIk/bYjEF+opjKU+XJVSD5DGCfqp6BJQRW3w=",
++  "version": "2.17.2",
++  "depsHash": "sha256-W56EG5SCiAcjHhR5WR1UBY9Xt0D0p8duEiUzx+luLfc=",
++  "clientDepsHash": "sha256-gEgd2PCFWqNuRXhnFZylGS0GTMJUD0KeHbRgYxMUMPM="
+ }

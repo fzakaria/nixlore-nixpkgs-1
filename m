@@ -1,68 +1,49 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "j0hax" <j0hax@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: bottles: Steam runtime error
-Date: Wed, 27 Nov 2024 03:36:41 +0000
-Message-ID: <359483@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linuxPackages_latest.broadcom_sta: add patch to compile on Kernel 6.12
+Date: Wed, 27 Nov 2024 03:39:11 +0000
+Message-ID: <359484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/359483
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359484
+X-GitHub-Login: j0hax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Describe the bug
+Commit 5f60d5f6bbc1, part of Kernel 6.12, moves asm/unaligned.h to linux/unaligned.h. As a result we use a trivial patch from Manjaro which simply switches the include path if compiling for 6.12.
 
-Running a Proton bottle with Steam runtime enabled does not work.
-## Steps To Reproduce
+Closes #359375.
 
-Steps to reproduce the behavior:
+## Things done
 
-1. Launch `bottles`
-2. Create a bottle, change it to a Proton runner like Proton-GE
-3. Enable Steam Runtime if unchecked
-4. Launch an executable and see error in terminal
-5. Uncheck Steam Runtime, runs as expected.
-
-## Expected behavior
-
-The bottle runs with the Steam runtime
-
-## Screenshots
-```
-21:05:15 (INFO) Launching an executable…
-21:05:15 (INFO) Using Steam runtime scout
-
-steam-runtime-identify-library-abi: Failed to execute child process ?/sbin/ldconfig? (No such file or directory)
-run.sh[492435]: steam-runtime-identify-library-abi --ldconfig-paths failed, falling back to ldconfig
-run.sh[492435]: Warning: An unexpected error occurred while executing "/sbin/ldconfig -XNv", the exit status was 127
-env: /home/keenan/.local/share/Steam/ubuntu12_32/steam-runtime/lib/x86_64-linux-gnu/libattr.so.1: version `ATTR_1.3' not found (required by env)
-21:05:35 (INFO) Setting Key use_steam_runtime=False for bottle test…
-```
-## Additional context
-
-This may have been an issue before the latest Bottles package update, but I only just moved to the native Bottles package after being a Flatpak version user. I didn't notice this issue when [reviewing the latest package update](https://github.com/NixOS/nixpkgs/pull/353501). [My Steam config is here](https://github.com/keenanweaver/nix-config/blob/main/modules/apps/steam/default.nix). The Steam Runtime (Scout) package is installed in Steam.
-
-## Metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.12.1, NixOS, 25.05 (Warbler), 25.05.20241125.4633a7c`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.24.10`
- - nixpkgs: `/nix/store/frfyxcpzsdasdin76x83krbhpgkis8b0-source`
-## Notify maintainers
-@Gliczy
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/359483
+GitHub: https://github.com/NixOS/nixpkgs/pull/359484
+base-commit: 444f948e3c73435d186fdfaf2e2d126d5ff65134

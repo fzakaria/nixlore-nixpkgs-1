@@ -1,15 +1,19 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eyedropper: 1.0.0 -> 2.0.1
-Date: Wed, 27 Nov 2024 14:51:16 +0000
-Message-ID: <352751.c2504074603@nixpkgs.nixlore.dev>
-In-Reply-To: <352751@nixpkgs.nixlore.dev>
-References: <352751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/wg-access-server: bugfix missing cfg dns.enabled
+Date: Wed, 27 Nov 2024 17:04:36 +0000
+Message-ID: <352839.r2465583327@nixpkgs.nixlore.dev>
+In-Reply-To: <352839@nixpkgs.nixlore.dev>
+References: <352839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352751#issuecomment-2504074603
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352839#pullrequestreview-2465583327
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-24.11 with exitcode 1
+Approved.
+
+LGTM. Also mkRenamedOptionModule doesn't really make sense as it was broken before.
+
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>

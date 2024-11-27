@@ -1,40 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.pyvista: 0.44.1 -> 0.44.2
-Date: Wed, 27 Nov 2024 05:55:54 +0000
-Message-ID: <359503.patch.760b9f71de66@nixpkgs.nixlore.dev>
-In-Reply-To: <359503@nixpkgs.nixlore.dev>
-References: <359503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hdf4: 4.2.15 -> 4.3.0
+Date: Wed, 27 Nov 2024 05:57:13 +0000
+Message-ID: <359497.c2502946570@nixpkgs.nixlore.dev>
+In-Reply-To: <359497@nixpkgs.nixlore.dev>
+References: <359497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359503/commits/760b9f71de664eebd47975aacc1de72f262809e5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359497#issuecomment-2502946570
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyvista/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+And now we don’t do that.
 
-diff --git a/pkgs/development/python-modules/pyvista/default.nix b/pkgs/development/python-modules/pyvista/default.nix
-index 19c5051f9493..43e506c62dfc 100644
---- a/pkgs/development/python-modules/pyvista/default.nix
-+++ b/pkgs/development/python-modules/pyvista/default.nix
-@@ -15,7 +15,7 @@
- 
- buildPythonPackage rec {
-   pname = "pyvista";
--  version = "0.44.1";
-+  version = "0.44.2";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-     owner = "pyvista";
-     repo = "pyvista";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-P4kmsaeZqwEUdLJmfTRHkh8zdlOGLw+YLp9fa05xLXU=";
-+    hash = "sha256-ZQfI0lmh/cwE224yk6a2G3gLUCsBjCQqPI1y4zYj0FI=";
-   };
- 
-   build-system = [ setuptools ];
+(We should probably patch out [these lines](https://github.com/HDFGroup/hdf4/blob/dfc5bb8da48f78af29603b82ed9519cb58e3e351/config/cmake/HDFMacros.cmake#L458-L463), but it’s the same with or without that change.)

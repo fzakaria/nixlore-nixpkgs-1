@@ -1,47 +1,55 @@
-From: "ehamberg" <ehamberg@users.noreply.github.com>
+From: "Erlend Hamberg" <erlend@hamberg.no>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] meli: 0.8.8 -> 0.8.9
-Date: Wed, 27 Nov 2024 19:35:09 +0000
-Message-ID: <359656@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] meli: 0.8.8 -> 0.8.9
+Date: Wed, 27 Nov 2024 19:35:10 +0000
+Message-ID: <359656.patch.edf127d95b04@nixpkgs.nixlore.dev>
+In-Reply-To: <359656@nixpkgs.nixlore.dev>
+References: <359656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359656
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359656/commits/edf127d95b046c59b1878d8bd0b81ad6627229ad
 X-GitHub-Login: ehamberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://git.meli-email.org/meli/meli/releases/tag/v0.8.9
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/me/meli/package.nix | 16 +++-------------
+ 1 file changed, 3 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/359656
-base-commit: 4329ff5f84e6e19064060e9eb51f4b96c542a7e8
+diff --git a/pkgs/by-name/me/meli/package.nix b/pkgs/by-name/me/meli/package.nix
+index e3ae239fbc87..679a0c7326db 100644
+--- a/pkgs/by-name/me/meli/package.nix
++++ b/pkgs/by-name/me/meli/package.nix
+@@ -24,7 +24,7 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "meli";
+-  version = "0.8.8";
++  version = "0.8.9";
+ 
+   src = fetchzip {
+     urls = [
+@@ -32,20 +32,10 @@ rustPlatform.buildRustPackage rec {
+       "https://codeberg.org/meli/meli/archive/v${version}.tar.gz"
+       "https://github.com/meli/meli/archive/refs/tags/v${version}.tar.gz"
+     ];
+-    hash = "sha256-XOUOIlFKxI7eL7KEEfLyYTsNqc2lc9sJNt9RqPavuW8=";
++    hash = "sha256-zFsKL9F6PGoYjxFfFs2Bkdm2ZCeJtnTygkgCL7AXl9o=";
+   };
+ 
+-    cargoPatches = [
+-    (fetchpatch {
+-      # https://git.meli-email.org/meli/meli/issues/522
+-      # https://git.meli-email.org/meli/meli/issues/524
+-      name = "fix test_fd_locks() on platforms without OFD support";
+-      url = "https://git.meli-email.org/meli/meli/commit/b7e215f9c238f8364e2a1f0d10ac668d0cfe91ad.patch";
+-      hash = "sha256-227vnFuxhQ0Hh5A/J8y7Ei89AxbNXReMn3c3EVRN4Tc=";
+-    })
+-  ];
+-
+-  cargoHash = "sha256-SMvpmWEHUWo0snR/DiUmfZJnXy1QtVOowO8CErM9Xjg=";
++  cargoHash = "sha256-us/jlsRbg0Y6FwznbRZeqK1TwwgL1uBwBdyneyvdI6Q=";
+ 
+   # Needed to get openssl-sys to use pkg-config
+   OPENSSL_NO_VENDOR=1;

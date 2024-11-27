@@ -1,20 +1,16 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] devtoolbox: 1.2 -> 1.2.1
-Date: Wed, 27 Nov 2024 02:12:32 +0000
-Message-ID: <359475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devtoolbox: 1.2 -> 1.2.1
+Date: Wed, 27 Nov 2024 02:12:33 +0000
+Message-ID: <359079.c2502514182@nixpkgs.nixlore.dev>
+In-Reply-To: <359079@nixpkgs.nixlore.dev>
+References: <359079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359475
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359079#issuecomment-2502514182
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #359079.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/359475
-base-commit: 39a79978d602450db1b11a0b8c1c76877db226c6
+Successfully created backport PR for `release-24.11`:
+- #359475

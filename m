@@ -1,15 +1,28 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.tinygrad: 0.9.2 -> 0.10.0
-Date: Wed, 27 Nov 2024 06:49:36 +0000
-Message-ID: <357177.merged.1732690176@nixpkgs.nixlore.dev>
-In-Reply-To: <357177@nixpkgs.nixlore.dev>
-References: <357177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] ant.hook: init, migrate a few packages
+Date: Wed, 27 Nov 2024 07:19:14 +0000
+Message-ID: <357162.c2503095307@nixpkgs.nixlore.dev>
+In-Reply-To: <357162@nixpkgs.nixlore.dev>
+References: <357162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357177
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357162#issuecomment-2503095307
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a708493e9a0f88c520258eae051592a7bdb37f29.
+Result of `nixpkgs-review pr 357162` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package blacklisted:
+
+- nixos-install-tools
+
+  6 packages built:
+
+- jffi
+- jing
+- mkgmap-splitter
+- nixpkgs-manual
+- openrocket
+- xmloscopy

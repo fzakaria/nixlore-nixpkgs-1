@@ -1,47 +1,103 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] simulide: migrate to pkgs/by-name
-Date: Wed, 27 Nov 2024 11:33:44 +0000
-Message-ID: <359552@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] simulide: don't use libsForQt5.callPackage
+Date: Wed, 27 Nov 2024 11:33:45 +0000
+Message-ID: <359552.patch.34ae6ed370f6@nixpkgs.nixlore.dev>
+In-Reply-To: <359552@nixpkgs.nixlore.dev>
+References: <359552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359552
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359552/commits/34ae6ed370f62c76126bf79fbf6a3f3bd43781ec
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should not cause any rebuilds.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../science/electronics/simulide/default.nix  | 31 ++++++++++---------
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 2 files changed, 17 insertions(+), 16 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/359552
-base-commit: 722661d33bbc6b4e9acba8cc8ae7c8084cbf9fda
+diff --git a/pkgs/applications/science/electronics/simulide/default.nix b/pkgs/applications/science/electronics/simulide/default.nix
+index 717f7b57de74..441b6e4e27b5 100644
+--- a/pkgs/applications/science/electronics/simulide/default.nix
++++ b/pkgs/applications/science/electronics/simulide/default.nix
+@@ -1,12 +1,8 @@
+ {
+   lib,
++  stdenv,
+   fetchbzr,
+-  mkDerivation,
+-  qmake,
+-  qtserialport,
+-  qtmultimedia,
+-  qttools,
+-  qtscript,
++  libsForQt5,
+ }:
+ 
+ let
+@@ -24,7 +20,7 @@ let
+         cp simulide $out/bin/simulide
+       '',
+     }:
+-    mkDerivation {
++    stdenv.mkDerivation {
+       pname = "simulide";
+       version = "${version}-${release}";
+       inherit src;
+@@ -48,13 +44,18 @@ let
+         cd build_XX
+       '';
+ 
+-      nativeBuildInputs = [ qmake ];
++      nativeBuildInputs = with libsForQt5; [
++        qmake
++        wrapQtAppsHook
++      ];
+ 
+-      buildInputs = [
+-        qtserialport
+-        qtmultimedia
+-        qttools
+-      ] ++ extraBuildInputs;
++      buildInputs =
++        (with libsForQt5; [
++          qtserialport
++          qtmultimedia
++          qttools
++        ])
++        ++ extraBuildInputs;
+ 
+       installPhase = ''
+         runHook preInstall
+@@ -104,7 +105,7 @@ in
+       sed -i src/gpsim/value.h -e '1i #include <cstdint>'
+       sed -i src/gpsim/modules/watchdog.h -e '1i #include <cstdint>'
+     '';
+-    extraBuildInputs = [ qtscript ];
++    extraBuildInputs = [ libsForQt5.qtscript ];
+     iconPath = "resources/icons/hicolor/256x256/simulide.png"; # upstream had a messed up icon path in this release
+     installFiles = ''
+       cp -r share/simulide/* $out/share/simulide
+@@ -121,7 +122,7 @@ in
+       sha256 = "sha256-rJWZvnjVzaKXU2ktbde1w8LSNvu0jWkDIk4dq2l7t5g=";
+       inherit rev;
+     };
+-    extraBuildInputs = [ qtscript ];
++    extraBuildInputs = [ libsForQt5.qtscript ];
+   };
+ 
+   simulide_1_1_0 = generic rec {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4b6419813241..df7c22c26302 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17878,7 +17878,7 @@ with pkgs;
+ 
+   appcsxcad = libsForQt5.callPackage ../applications/science/electronics/appcsxcad { };
+ 
+-  inherit (libsForQt5.callPackage ../applications/science/electronics/simulide { })
++  inherit (callPackage ../applications/science/electronics/simulide { })
+     simulide_0_4_15 simulide_1_0_0 simulide_1_1_0;
+ 
+   simulide = simulide_1_0_0;

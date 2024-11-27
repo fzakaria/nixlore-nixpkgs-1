@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sasutils: 0.5.0 -> 0.6.1
-Date: Wed, 27 Nov 2024 14:15:30 +0000
-Message-ID: <359418.merged.1732716930@nixpkgs.nixlore.dev>
-In-Reply-To: <359418@nixpkgs.nixlore.dev>
-References: <359418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yara-x: 0.10.0 -> 0.11.0
+Date: Wed, 27 Nov 2024 14:16:44 +0000
+Message-ID: <359354.merged.1732717004@nixpkgs.nixlore.dev>
+In-Reply-To: <359354@nixpkgs.nixlore.dev>
+References: <359354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359418
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359354
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 527c254473e06067c248291692d09e0b1aa89445.
+Merged into master as 8d9c3f67a01d819d7d155d1b4a9b0de117122778.

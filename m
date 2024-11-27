@@ -1,15 +1,25 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "lucasbergman" <lucasbergman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] audit: backport upstream fix for static builds
-Date: Wed, 27 Nov 2024 18:04:45 +0000
-Message-ID: <359466.merged.1732730685@nixpkgs.nixlore.dev>
-In-Reply-To: <359466@nixpkgs.nixlore.dev>
-References: <359466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] moneydance: fix GTK crash
+Date: Wed, 27 Nov 2024 18:11:55 +0000
+Message-ID: <359411.rc1861084427@nixpkgs.nixlore.dev>
+In-Reply-To: <359411.rc1861023939@nixpkgs.nixlore.dev>
+References: <359411@nixpkgs.nixlore.dev> <359411.rc1861023939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359466
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359411#discussion_r1861084427
+X-GitHub-Login: lucasbergman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as a7c536702f80bd741ca2b7a012a3faa6eb4caa28.
+> diff --git a/pkgs/by-name/mo/moneydance/package.nix b/pkgs/by-name/mo/moneydance/package.nix
+> @@ -20,36 +21,48 @@ stdenv.mkDerivation (finalAttrs: {
+>      hash = "sha256-wwSb3CuhuXB4I9jq+TpLPbd1k9UzqQbAaZkGKgi+nns=";
+>    };
+>  
+> -  nativeBuildInputs = [ makeWrapper ];
+> +  nativeBuildInputs = [
+> +    makeWrapper
+> +    wrapGAppsHook3
+
+@Artturin My hero! Applied this and verified it does the right thing.

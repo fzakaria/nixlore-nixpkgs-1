@@ -1,15 +1,21 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildFHSEnv: void ldconfig warnings
-Date: Wed, 27 Nov 2024 23:15:37 +0000
-Message-ID: <359080.merged.1732749337@nixpkgs.nixlore.dev>
-In-Reply-To: <359080@nixpkgs.nixlore.dev>
-References: <359080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] [24.05] gh: 2.49.2 -> 2.63.0
+Date: Wed, 27 Nov 2024 23:16:34 +0000
+Message-ID: <359431.c2504965317@nixpkgs.nixlore.dev>
+In-Reply-To: <359431@nixpkgs.nixlore.dev>
+References: <359431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359080
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359431#issuecomment-2504965317
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fe1509dc6cd0f2f9a6967559c5c0c194cb73fa68.
+Result of `nixpkgs-review pr 359431` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- gh (github-cli)
+- gh-f
+- gh-notify

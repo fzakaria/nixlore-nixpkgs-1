@@ -1,19 +1,15 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pt2-clone: 1.70 -> 1.71
-Date: Wed, 27 Nov 2024 13:35:02 +0000
-Message-ID: <359495.r2465047106@nixpkgs.nixlore.dev>
-In-Reply-To: <359495@nixpkgs.nixlore.dev>
-References: <359495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] checkov: 3.2.296 -> 3.2.316, python312Packages.bc-detect-secrets: 1.5.18 -> 1.5.27
+Date: Wed, 27 Nov 2024 13:37:30 +0000
+Message-ID: <359281.merged.1732714650@nixpkgs.nixlore.dev>
+In-Reply-To: <359281@nixpkgs.nixlore.dev>
+References: <359281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359495#pullrequestreview-2465047106
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359281
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-The test failure is not new. I'll fix that separately.
-
-Reviewed-by: fgaz <fgaz@users.noreply.github.com>
+Merged into master as b6fff454c2d7fb7b9714b2714e69a1196bf56cdf.

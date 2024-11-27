@@ -1,34 +1,47 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.dask-awkward: 2024.9.0 -> 2024.11.0
-Date: Wed, 27 Nov 2024 07:47:30 +0000
-Message-ID: <359517.patch.f6413abd1935@nixpkgs.nixlore.dev>
-In-Reply-To: <359517@nixpkgs.nixlore.dev>
-References: <359517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.publicsuffixlist: 1.0.2.20241124 -> 1.0.2.20241127
+Date: Wed, 27 Nov 2024 07:47:33 +0000
+Message-ID: <359516.c2503138016@nixpkgs.nixlore.dev>
+In-Reply-To: <359516@nixpkgs.nixlore.dev>
+References: <359516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359517/commits/f6413abd1935af16d773c9dbd3656f107dd579d3
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359516#issuecomment-2503138016
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/dask-contrib/dask-awkward/compare/refs/tags/2024.9.0...2024.11.0
+## `nixpkgs-review` result
 
-Changelog: https://github.com/dask-contrib/dask-awkward/releases/tag/2024.11.0
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 359516`
+
 ---
- pkgs/development/python-modules/dask-awkward/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/dask-awkward/default.nix b/pkgs/development/python-modules/dask-awkward/default.nix
-index 18bf0952ca2b..aab5e5e3a1a3 100644
---- a/pkgs/development/python-modules/dask-awkward/default.nix
-+++ b/pkgs/development/python-modules/dask-awkward/default.nix
-@@ -27,7 +27,7 @@
- 
- buildPythonPackage rec {
-   pname = "dask-awkward";
--  version = "2024.9.0";
-+  version = "2024.11.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- python311Packages.parsedmarc
+- python311Packages.parsedmarc.dist
+- python312Packages.parsedmarc
+- python312Packages.parsedmarc.dist
+
+  :white_check_mark: 15 packages built:
+
+- parsedmarc
+- parsedmarc.dist
+- pretalx
+- pretalx.dist
+- pretalx.static
+- python311Packages.checkdmarc
+- python311Packages.checkdmarc.dist
+- python311Packages.publicsuffixlist
+- python311Packages.publicsuffixlist.dist
+- python312Packages.checkdmarc
+- python312Packages.checkdmarc.dist
+- python312Packages.publicsuffixlist
+- python312Packages.publicsuffixlist.dist
+- trustymail
+- trustymail.dist

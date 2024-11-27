@@ -1,45 +1,65 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] psqlodbc: adopt with NixOS/postgres team
-Date: Wed, 27 Nov 2024 20:16:56 +0000
-Message-ID: <359659.patch.878140ef7596@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] psqlodbc: 16.00.0000 -> 17.00.0002
+Date: Wed, 27 Nov 2024 20:16:57 +0000
+Message-ID: <359659.patch.e9da71e08695@nixpkgs.nixlore.dev>
 In-Reply-To: <359659@nixpkgs.nixlore.dev>
 References: <359659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359659/commits/878140ef759691234403d6fd7cbe2b55c657366b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359659/commits/e9da71e086951afc23af61cf86fd642d07ddf5ed
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since psqlodbc is an official upstream project, we should take ownership
-of it.
----
- ci/OWNERS                            | 1 +
- pkgs/by-name/ps/psqlodbc/package.nix | 2 +-
- 2 files changed, 2 insertions(+), 1 deletion(-)
+The latest version is not available from odbc/versions.old/.., thus move
+to fetchFromGitHub.
 
-diff --git a/ci/OWNERS b/ci/OWNERS
-index dd952ddeebb4..657afa5effc2 100644
---- a/ci/OWNERS
-+++ b/ci/OWNERS
-@@ -246,6 +246,7 @@ pkgs/development/python-modules/buildcatrust/ @ajs124 @lukegb @mweinelt
- /maintainers/scripts/kde @K900 @NickCao @SuperSandro2000 @ttuegel
- 
- # PostgreSQL and related stuff
-+/pkgs/by-name/ps/psqlodbc @NixOS/postgres
- /pkgs/servers/sql/postgresql @NixOS/postgres
- /pkgs/development/tools/rust/cargo-pgrx @NixOS/postgres
- /nixos/modules/services/databases/postgresql.md @NixOS/postgres
+No changelog found anywhere.
+---
+ pkgs/by-name/ps/psqlodbc/package.nix | 17 ++++++++++++-----
+ 1 file changed, 12 insertions(+), 5 deletions(-)
+
 diff --git a/pkgs/by-name/ps/psqlodbc/package.nix b/pkgs/by-name/ps/psqlodbc/package.nix
-index 3b3de027f1f9..1f9e3ab13666 100644
+index 1f9e3ab13666..7562771762f6 100644
 --- a/pkgs/by-name/ps/psqlodbc/package.nix
 +++ b/pkgs/by-name/ps/psqlodbc/package.nix
-@@ -43,6 +43,6 @@ stdenv.mkDerivation rec {
-     description = "ODBC driver for PostgreSQL";
-     license = licenses.lgpl2;
-     platforms = platforms.unix;
--    maintainers = [ ];
-+    maintainers = postgresql.meta.maintainers;
+@@ -1,7 +1,8 @@
+ {
+   lib,
+   stdenv,
+-  fetchurl,
++  fetchFromGitHub,
++  autoreconfHook,
+   postgresql,
+   openssl,
+   withLibiodbc ? false,
+@@ -14,11 +15,13 @@ assert lib.xor withLibiodbc withUnixODBC;
+ 
+ stdenv.mkDerivation rec {
+   pname = "psqlodbc";
+-  version = "16.00.0000";
++  version = "${builtins.replaceStrings [ "_" ] [ "." ] (lib.strings.removePrefix "REL-" src.tag)}";
+ 
+-  src = fetchurl {
+-    url = "mirror://postgresql/odbc/versions.old/src/${pname}-${version}.tar.gz";
+-    hash = "sha256-r9iS+J0uzujT87IxTxvVvy0CIBhyxuNDHlwxCW7KTIs=";
++  src = fetchFromGitHub {
++    owner = "postgresql-interfaces";
++    repo = "psqlodbc";
++    tag = "REL-17_00_0002";
++    hash = "sha256-zCjoX+Ew8sS5TWkFSgoqUN5ukEF38kq+MdfgCQQGv9w=";
    };
- }
+ 
+   buildInputs =
+@@ -29,6 +32,10 @@ stdenv.mkDerivation rec {
+     ++ lib.optional withLibiodbc libiodbc
+     ++ lib.optional withUnixODBC unixODBC;
+ 
++  nativeBuildInputs = [
++    autoreconfHook
++  ];
++
+   passthru = lib.optionalAttrs withUnixODBC {
+     fancyName = "PostgreSQL";
+     driver = "lib/psqlodbcw.so";

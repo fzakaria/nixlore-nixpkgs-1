@@ -1,17 +1,19 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "nwjsmith" <nwjsmith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] nixos-rebuild-ng: implement `--target-host`
-Date: Wed, 27 Nov 2024 16:27:41 +0000
-Message-ID: <359097.c2504303044@nixpkgs.nixlore.dev>
-In-Reply-To: <359097@nixpkgs.nixlore.dev>
-References: <359097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tigerbeetle: 0.16.12 -> 0.16.14
+Date: Wed, 27 Nov 2024 16:28:47 +0000
+Message-ID: <359386.r2465504792@nixpkgs.nixlore.dev>
+In-Reply-To: <359386@nixpkgs.nixlore.dev>
+References: <359386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359097#issuecomment-2504303044
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359386#pullrequestreview-2465504792
+X-GitHub-Login: nwjsmith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Will stop forcing push for now, I am doing that bad habit of just rewriting code since refactoring is fun 😅.
+Approved.
 
-CC @Scrumplex for review.
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: nwjsmith <nwjsmith@users.noreply.github.com>

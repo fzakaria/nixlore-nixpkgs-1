@@ -1,15 +1,17 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/iso-image: fix `isoImage.grubTheme = null;`
-Date: Wed, 27 Nov 2024 20:52:06 +0000
-Message-ID: <359374.merged.1732740726@nixpkgs.nixlore.dev>
-In-Reply-To: <359374@nixpkgs.nixlore.dev>
-References: <359374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vimPlugins.{spacevim,SpaceVim}: point to spacevim; spacevim: 1.8.0 -> 2.3.0
+Date: Wed, 27 Nov 2024 20:56:39 +0000
+Message-ID: <359304.r2465939104@nixpkgs.nixlore.dev>
+In-Reply-To: <359304@nixpkgs.nixlore.dev>
+References: <359304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359374
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359304#pullrequestreview-2465939104
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 98dece1bf5f69dbe87f236cb1caf5952fa4da2f3.
+Approved.
+
+Reviewed-by: teto <teto@users.noreply.github.com>

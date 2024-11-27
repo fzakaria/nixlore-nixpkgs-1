@@ -1,20 +1,41 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Mauricio Collares" <mauricio@collares.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] singular: 4.3.2p16 -> 4.4.0p6
-Date: Wed, 27 Nov 2024 12:26:15 +0000
-Message-ID: <359562@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] singular: 4.3.2p16 -> 4.4.0p6
+Date: Wed, 27 Nov 2024 12:26:16 +0000
+Message-ID: <359562.patch.18780567b20a@nixpkgs.nixlore.dev>
+In-Reply-To: <359562@nixpkgs.nixlore.dev>
+References: <359562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359562
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359562/commits/18780567b20aa2a8b2091fed2fe21d836537ae1d
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #357545.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit d51508538c2aef713c79a3d8bc0b2541388c0c09)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/359562
-base-commit: 2020b73e3ba0b046bb8d1fd372e1e51e881d43e1
+ pkgs/by-name/si/singular/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/si/singular/package.nix b/pkgs/by-name/si/singular/package.nix
+index fff9c7dfaf90..f26e1e8d1edd 100644
+--- a/pkgs/by-name/si/singular/package.nix
++++ b/pkgs/by-name/si/singular/package.nix
+@@ -21,7 +21,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "singular";
+-  version = "4.3.2p16";
++  version = "4.4.0p6";
+ 
+   # since the tarball does not contain tests, we fetch from GitHub.
+   src = fetchFromGitHub {
+@@ -31,7 +31,7 @@ stdenv.mkDerivation rec {
+     # if a release is tagged (which sometimes does not happen), it will
+     # be in the format below.
+     rev = "Release-${lib.replaceStrings ["."] ["-"] version}";
+-    hash = "sha256-5JZgI5lnfX4JlBSEAL7Wv6uao/57GBaMqwgslJt9Bjk=";
++    hash = "sha256-QxMMMnXaWe+0ogA6+3eOtdROb0RolSveya6DIx97/YY=";
+ 
+     # the repository's .gitattributes file contains the lines "/Tst/
+     # export-ignore" and "/doc/ export-ignore" so some directories are

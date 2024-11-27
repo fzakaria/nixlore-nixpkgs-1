@@ -1,48 +1,25 @@
-From: "Johannes Arnold" <johannes@rnold.online>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxPackages_latest.broadcom_sta: add patch to compile on Kernel 6.12
-Date: Wed, 27 Nov 2024 03:39:12 +0000
-Message-ID: <359484.patch.18a80ee43c6b@nixpkgs.nixlore.dev>
-In-Reply-To: <359484@nixpkgs.nixlore.dev>
-References: <359484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] audit: backport upstream fix for static builds
+Date: Wed, 27 Nov 2024 03:40:17 +0000
+Message-ID: <359466.rc1859790623@nixpkgs.nixlore.dev>
+In-Reply-To: <359466.rc1859774762@nixpkgs.nixlore.dev>
+References: <359466@nixpkgs.nixlore.dev> <359466.rc1859774762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359484/commits/18a80ee43c6b16754ce49ef18b82db8777553181
-X-GitHub-Login: j0hax
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359466#discussion_r1859790623
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Commit 5f60d5f6bbc1, part of Kernel 6.12, moves asm/unaligned.h to
-linux/unaligned.h. As a result we use a trivial patch which simply
-switches the include path if compiling for 6.12.
----
- pkgs/os-specific/linux/broadcom-sta/default.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/au/audit/package.nix b/pkgs/by-name/au/audit/package.nix
+> @@ -25,6 +25,14 @@ stdenv.mkDerivation (finalAttrs: {
+>      hash = "sha256-1dG11Q7kotDReHW8aua9an1bNNlVfqhHo5+uxTH6qgo=";
+>    };
+>  
+> +  patches = [
+> +    (fetchpatch {
 
-diff --git a/pkgs/os-specific/linux/broadcom-sta/default.nix b/pkgs/os-specific/linux/broadcom-sta/default.nix
-index 7bf505f7fa94..9d310b02e179 100644
---- a/pkgs/os-specific/linux/broadcom-sta/default.nix
-+++ b/pkgs/os-specific/linux/broadcom-sta/default.nix
-@@ -3,6 +3,7 @@
-   stdenv,
-   fetchurl,
-   fetchFromGitHub,
-+  fetchpatch2,
-   kernel,
- }:
- 
-@@ -66,7 +67,13 @@ stdenv.mkDerivation {
- 
-   nativeBuildInputs = kernel.moduleBuildDependencies;
- 
--  patches = map (patch: "${rpmFusionPatches}/${patch}") patchset;
-+  patches = map (patch: "${rpmFusionPatches}/${patch}") patchset ++ [
-+    # Fix for Kernel 6.12 and later (5f60d5f6bbc1)
-+    (fetchpatch2 {
-+      url = "https://gist.githubusercontent.com/joanbm/20db669eed4d8367a457780747be8cb9/raw/5536ba1354b6b97013530e7345d3bf29e92225b1/broadcom-wl-fix-linux-6.12.patch";
-+      hash = "sha256-Y5VgWp0m5tNp8lxDhIg7IodbqyUsJVHHiVIFgP9ioHE=";
-+    })
-+  ];
- 
-   makeFlags = [ "KBASE=${kernel.dev}/lib/modules/${kernel.modDirVersion}" ];
- 
+I think it would be more polite to just [link the document you’re copying from](https://github.com/jtojnar/nixpkgs-hammering/blob/922ec48e954235772735191acc9f2cefeb7b6604/explanations/missing-patch-comment.md) rather than pasting the whole thing on a PR by a committer of many years’ experience, especially when the majority of it is irrelevant in this case. (BTW, the advice about being able to get stable commit URLs for PRs is incorrect, as Alyssa has pointed out on numerous PRs in the past :) )
+
+(Personally I think a good patch name, like a good variable name, is adequate documentation when the comment would simply restate the name. Admittedly `static.patch` is not the most verbose, but I think there is no ambiguity about what a patch named `static.patch` is there for. Patches with an opaque URL, no comment, and no filename are a much bigger issue though, of course.)

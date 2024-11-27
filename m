@@ -1,15 +1,15 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gh: 2.61.0 -> 2.62.0
-Date: Wed, 27 Nov 2024 19:11:09 +0000
-Message-ID: <356029.c2504613377@nixpkgs.nixlore.dev>
-In-Reply-To: <356029@nixpkgs.nixlore.dev>
-References: <356029@nixpkgs.nixlore.dev>
+Subject: Re: Internal compiler error (Segmentation fault) in GCC when building z3, qtwebengine
+Date: Wed, 27 Nov 2024 20:11:04 +0000
+Message-ID: <355935.c2504698883@nixpkgs.nixlore.dev>
+In-Reply-To: <355935@nixpkgs.nixlore.dev>
+References: <355935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356029#issuecomment-2504613377
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355935#issuecomment-2504698883
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for flagging this accordingly, @LeSuisse, much appreciated.
+Aw shucks. :-(

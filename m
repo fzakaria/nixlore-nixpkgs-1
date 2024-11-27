@@ -1,15 +1,20 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] firefox-unwrapped: 132.0.2 -> 133.0
-Date: Wed, 27 Nov 2024 01:30:38 +0000
-Message-ID: <359324.merged.1732671038@nixpkgs.nixlore.dev>
-In-Reply-To: <359324@nixpkgs.nixlore.dev>
-References: <359324@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-24.05] firefox-unwrapped: 132.0.2 -> 133.0
+Date: Wed, 27 Nov 2024 01:31:06 +0000
+Message-ID: <359468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359324
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359468
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e0643f7d8323d28e4d928040b2b3f22bfc96879d.
+Bot-based backport to `release-24.05`, triggered by a label in #359324.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/359468
+base-commit: 8aef1b3127a94b147144618cdce5b8c834a1413c

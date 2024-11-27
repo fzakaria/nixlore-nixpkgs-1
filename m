@@ -1,15 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/30] Rework guile packages
-Date: Sun, 24 Nov 2024 15:35:56 +0000
-Message-ID: <346464.closed.1732462556@nixpkgs.nixlore.dev>
-In-Reply-To: <346464@nixpkgs.nixlore.dev>
-References: <346464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] windterm: init at 2.6.1
+Date: Wed, 27 Nov 2024 00:41:30 +0000
+Message-ID: <346369.c2502351380@nixpkgs.nixlore.dev>
+In-Reply-To: <346369@nixpkgs.nixlore.dev>
+References: <346369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346464
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346369#issuecomment-2502351380
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4882

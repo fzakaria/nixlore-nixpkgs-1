@@ -1,13 +1,13 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] orca-slicer: fix webkit2gtk
-Date: Wed, 27 Nov 2024 12:41:58 +0000
-Message-ID: <358948.c2503780832@nixpkgs.nixlore.dev>
-In-Reply-To: <358948@nixpkgs.nixlore.dev>
-References: <358948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aider-chat: 0.62.0 -> 0.65.0
+Date: Wed, 27 Nov 2024 13:23:46 +0000
+Message-ID: <358832.c2503871080@nixpkgs.nixlore.dev>
+In-Reply-To: <358832@nixpkgs.nixlore.dev>
+References: <358832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358948#issuecomment-2503780832
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358832#issuecomment-2503871080
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,26 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 358948`
+Command: `nixpkgs-review pr 358832`
 
 ---
-### `x86_64-linux`
+### `x86_64-darwin`
 
-  :white_check_mark: 2 packages built:
+  :fast_forward: 6 packages marked as broken and skipped:
 
-- orca-slicer
-- orca-slicer.debug
+- open-interpreter
+- open-interpreter.dist
+- python311Packages.open-interpreter
+- python311Packages.open-interpreter.dist
+- python312Packages.open-interpreter
+- python312Packages.open-interpreter.dist
+
+  :white_check_mark: 7 packages built:
+
+- aider-chat
+- aider-chat.dist
+- python311Packages.litellm
+- python311Packages.litellm.dist
+- python312Packages.litellm
+- python312Packages.litellm.dist
+- vimPlugins.aider-nvim

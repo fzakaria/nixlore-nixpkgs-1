@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] devtoolbox: 1.2 -> 1.2.1
+Subject: Re: [PATCH 0/1] clash-rs: 0.7.1 -> 0.7.2
 Date: Wed, 27 Nov 2024 00:41:33 +0000
-Message-ID: <359079.c2502351425@nixpkgs.nixlore.dev>
-In-Reply-To: <359079@nixpkgs.nixlore.dev>
-References: <359079@nixpkgs.nixlore.dev>
+Message-ID: <359311.c2502351435@nixpkgs.nixlore.dev>
+In-Reply-To: <359311@nixpkgs.nixlore.dev>
+References: <359311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359079#issuecomment-2502351425
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359311#issuecomment-2502351435
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

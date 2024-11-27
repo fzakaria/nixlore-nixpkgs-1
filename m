@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.tfe: 0.59.0 -> 0.60.1
-Date: Wed, 27 Nov 2024 11:21:04 +0000
-Message-ID: <359550.patch.b2cc1006bddf@nixpkgs.nixlore.dev>
-In-Reply-To: <359550@nixpkgs.nixlore.dev>
-References: <359550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/23] nixos-rebuild-ng: implement `--target-host`
+Date: Wed, 27 Nov 2024 11:21:57 +0000
+Message-ID: <359097.rc1860486138@nixpkgs.nixlore.dev>
+In-Reply-To: <359097.rc1860468195@nixpkgs.nixlore.dev>
+References: <359097@nixpkgs.nixlore.dev> <359097.rc1860468195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359550/commits/b2cc1006bddf1bbba885415e4f9459edf14e695c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359097#discussion_r1860486138
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py
+> @@ -112,7 +112,7 @@ def parser_warn(msg):
+>  
+>      # TODO: use deprecated=True in Python >=3.13
+>      if args.no_ssh_tty:
+> -        parser_warn("--no-ssh-tty deprecated, SSH's pseudo-TTY is never used anymore")
+> +        parser_warn("--no-ssh-tty deprecated, SSH's TTY is never used anymore")
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 2ad5a2eacca3..9b13d8d07657 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -1264,13 +1264,13 @@
-     "vendorHash": null
-   },
-   "tfe": {
--    "hash": "sha256-v5DHEp/O0y4TrOpqOfkBtv4IWTvXV2WPypsRUj3XgOw=",
-+    "hash": "sha256-gCgbov6Psb884CJjYBIQM0180gwEQIt3yjXlZpgODao=",
-     "homepage": "https://registry.terraform.io/providers/hashicorp/tfe",
-     "owner": "hashicorp",
-     "repo": "terraform-provider-tfe",
--    "rev": "v0.59.0",
-+    "rev": "v0.60.1",
-     "spdx": "MPL-2.0",
--    "vendorHash": "sha256-LgTSyu1TzGT+SV2y9Xoqxv2F828nSTIJp03yMV9OkjM="
-+    "vendorHash": "sha256-8k2t5oUBzA9qMtmkJiq4wNpKpUT+Y83vx/TiUDs+B68="
-   },
-   "thunder": {
-     "hash": "sha256-2i1DSOSt/vbFs0QCPogEBvADhLJFKbrQzwZ20ChCQMk=",
+No, SSH's TTY (the `-t` flag) is never used anymore, this is why we have `--ask-sudo-password` (that asks the password using Python's `getpass` instead and pass the password via stdin using `--stdin` flag in `sudo`).
+
+The reason for it is because SSH's TTY mess up with lots of the expectations you have with SSH, e.g.: it combines stdout and stderr in one stream (stdout), so if you expect a command to print something to stderr for example it will be wrong.
+
+Of course this can be workaround, but it is better to simple not do it. The bonus is that using something like `--ask-sudo-password` means we avoid the previous issue where the `sudo` password were asked twice because each SSH connection created a new TTY and by default the SSH cache is associated to each TTY (it can be changed, but it is rarely done so). Also this is the way other tools do it, for example Ansible has a `--ask-become-pass` that is similar behavior of `--ask-sudo-password`.

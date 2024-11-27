@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pegasus-frontend: update 0-unstable-2023-12-05 -> 0-unstable-2024-11-11
-Date: Wed, 27 Nov 2024 01:42:39 +0000
-Message-ID: <359306.c2502458798@nixpkgs.nixlore.dev>
-In-Reply-To: <359306@nixpkgs.nixlore.dev>
-References: <359306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] home-assistant: support azure_data_explorer component
+Date: Wed, 27 Nov 2024 01:43:23 +0000
+Message-ID: <359438.merged.1732671803@nixpkgs.nixlore.dev>
+In-Reply-To: <359438@nixpkgs.nixlore.dev>
+References: <359438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359306#issuecomment-2502458798
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359438
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tengkuizdihar Can you change the commit message and pr title to: `pegasus-frontend: 0-unstable-2023-12-05 -> 0-unstable-2024-11-11`
+Merged into master as 36f0b3aeb23cb1d48287c20063ed711a209f001c.

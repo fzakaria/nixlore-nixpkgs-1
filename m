@@ -1,31 +1,17 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] fetch{rpm,deb}: init
-Date: Wed, 27 Nov 2024 23:18:47 +0000
-Message-ID: <359152.rc1861337132@nixpkgs.nixlore.dev>
-In-Reply-To: <359152.rc1861323417@nixpkgs.nixlore.dev>
-References: <359152@nixpkgs.nixlore.dev> <359152.rc1861323417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] [24.05] gh: 2.49.2 -> 2.63.0
+Date: Wed, 27 Nov 2024 23:19:29 +0000
+Message-ID: <359431.c2504967618@nixpkgs.nixlore.dev>
+In-Reply-To: <359431@nixpkgs.nixlore.dev>
+References: <359431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359152#discussion_r1861337132
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359431#issuecomment-2504967618
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/fetchdeb/default.nix b/pkgs/build-support/fetchdeb/default.nix
-> @@ -0,0 +1,67 @@
-> [...]
-> +    downloadToTemp = true;
-> +    recursiveHash = true;
-> +    postFetch = ''
-> +      # Step 1: Unpack and extract
-> +      dpkg-deb -x $downloadedFile $out
-> +
-> +      # Step 2: Fix dangling symlinks
-> +      find "$out" -type l | while read -r symlink; do
+⚠️ Please note that gh [2.63.0](https://github.com/cli/cli/releases/tag/v2.63.0) has been released containing a security fix for [GHSA-jwcm-9g39-pmcw](https://github.com/cli/cli/security/advisories/GHSA-jwcm-9g39-pmcw)
 
-So, just confirming, you'd like me to make this modification:
-
-```suggestion
-      find "$out" -type l | while IFS= read -r -d '' symlink; do
-```
+**Edit:** Merged PR for update of gh nixpkg: #359702

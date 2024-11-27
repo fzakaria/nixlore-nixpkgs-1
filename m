@@ -1,49 +1,80 @@
-From: "justinas" <justinas@users.noreply.github.com>
+From: "Justinas Stankevicius" <justinas@justinas.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] home-assistant-custom-components.philips_airpurifier_coap: init at 0.28.0, python3Packages.aioairctrl: init at 0.2.5
-Date: Wed, 27 Nov 2024 19:07:46 +0000
-Message-ID: <359651@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.aioairctrl: init at 0.2.5
+Date: Wed, 27 Nov 2024 19:07:47 +0000
+Message-ID: <359651.patch.b7ee10f46614@nixpkgs.nixlore.dev>
+In-Reply-To: <359651@nixpkgs.nixlore.dev>
+References: <359651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359651
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359651/commits/b7ee10f466147f486f7f08c46217688ae166b2f4
 X-GitHub-Login: justinas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds the [philips-airpurifier-coap](https://github.com/kongo09/philips-airpurifier-coap) Home Assistant custom component.
-
-Manually confirmed that the integration works on my Home Assistant instance.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/aioairctrl/default.nix     | 41 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/python-modules/aioairctrl/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/359651
-base-commit: 7ea7a19b2d52f2cbbf066d397c434f5478512352
+diff --git a/pkgs/development/python-modules/aioairctrl/default.nix b/pkgs/development/python-modules/aioairctrl/default.nix
+new file mode 100644
+index 000000000000..4a1de2c77dfb
+--- /dev/null
++++ b/pkgs/development/python-modules/aioairctrl/default.nix
+@@ -0,0 +1,41 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchPypi,
++  setuptools,
++  wheel,
++  aiocoap,
++  pycryptodomex,
++}:
++
++buildPythonPackage rec {
++  pname = "aioairctrl";
++  version = "0.2.5";
++  pyproject = true;
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-BPUV79S2A0F6vZA2pd3XNLpmRHTp6RSoNXPcI+OJRbk=";
++  };
++
++  build-system = [
++    setuptools
++    wheel
++  ];
++
++  dependencies = [
++    aiocoap
++    pycryptodomex
++  ];
++
++  pythonImportsCheck = [ "aioairctrl" ];
++
++  doCheck = false; # no tests
++
++  meta = {
++    description = "Library for controlling Philips air purifiers (using encrypted CoAP)";
++    homepage = "https://github.com/kongo09/aioairctrl";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ justinas ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 19a640eaf5ef..359eb578f7b3 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -153,6 +153,8 @@ self: super: with self; {
+ 
+   aio-pika = callPackage ../development/python-modules/aio-pika { };
+ 
++  aioairctrl = callPackage ../development/python-modules/aioairctrl { };
++
+   aioacaia = callPackage ../development/python-modules/aioacaia { };
+ 
+   aioairzone = callPackage ../development/python-modules/aioairzone { };

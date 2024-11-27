@@ -1,17 +1,20 @@
-From: "Philipp-M" <Philipp-M@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] efm-langserver: 0.0.53 -> 0.0.54
-Date: Wed, 27 Nov 2024 01:31:19 +0000
-Message-ID: <359292.r2463302639@nixpkgs.nixlore.dev>
-In-Reply-To: <359292@nixpkgs.nixlore.dev>
-References: <359292@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-24.11] firefox-unwrapped: 132.0.2 -> 133.0
+Date: Wed, 27 Nov 2024 01:31:20 +0000
+Message-ID: <359469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359292#pullrequestreview-2463302639
-X-GitHub-Login: Philipp-M
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359469
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-24.11`, triggered by a label in #359324.
 
-Reviewed-by: Philipp-M <Philipp-M@users.noreply.github.com>
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/359469
+base-commit: 39a79978d602450db1b11a0b8c1c76877db226c6

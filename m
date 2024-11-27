@@ -1,19 +1,21 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.influxdb3-python: 0.9.0 -> 0.10.0
-Date: Wed, 27 Nov 2024 19:01:37 +0000
-Message-ID: <359619.r2465783269@nixpkgs.nixlore.dev>
-In-Reply-To: <359619@nixpkgs.nixlore.dev>
-References: <359619@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: PACKAGENAME
+Date: Wed, 27 Nov 2024 19:02:35 +0000
+Message-ID: <359584.c2504601026@nixpkgs.nixlore.dev>
+In-Reply-To: <359584@nixpkgs.nixlore.dev>
+References: <359584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359619#pullrequestreview-2465783269
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/359584#issuecomment-2504601026
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I'm not an expert on NixOS related failures, so I can't help a lot.
 
-Change looks good to me.
+Is it on purpose that gen 171,172,173 has a lower linux kernel version?
+Maybe you added something that overrides it (perhaps from nixos-hardware)?
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Have you lost the working config?
+If you have version control over your configs, you might be able to do some diff-ing.

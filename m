@@ -1,50 +1,77 @@
-From: "itepastra" <itepastra@users.noreply.github.com>
+From: "Noa Aarts" <noa@voorwaarts.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] kodiPackages.{twitch, python-twitch}: init at 3.0.2
-Date: Wed, 27 Nov 2024 16:19:29 +0000
-Message-ID: <359610@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] kodiPackages.python-twitch: init at 3.0.2
+Date: Wed, 27 Nov 2024 16:19:30 +0000
+Message-ID: <359610.patch.68df486a4185@nixpkgs.nixlore.dev>
+In-Reply-To: <359610@nixpkgs.nixlore.dev>
+References: <359610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359610
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359610/commits/68df486a4185943dfd9a846e228da8f9a9f32cf9
 X-GitHub-Login: itepastra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- **kodiPackages.python-twitch: init at 3.0.2**
-- **kodiPackages.twitch: init at 3.0.2**
-
-fixes #274154
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../kodi/addons/python-twitch/default.nix     | 38 +++++++++++++++++++
+ pkgs/top-level/kodi-packages.nix              |  2 +
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/applications/video/kodi/addons/python-twitch/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/359610
-base-commit: ea567964eccaf0244205980d443301e70469cab2
+diff --git a/pkgs/applications/video/kodi/addons/python-twitch/default.nix b/pkgs/applications/video/kodi/addons/python-twitch/default.nix
+new file mode 100644
+index 000000000000..5e19e4ab6d29
+--- /dev/null
++++ b/pkgs/applications/video/kodi/addons/python-twitch/default.nix
+@@ -0,0 +1,38 @@
++{
++  lib,
++  rel,
++  buildKodiAddon,
++  fetchzip,
++  addonUpdateScript,
++  requests,
++  six,
++}:
++buildKodiAddon rec {
++  pname = "python-twitch";
++  namespace = "script.module.python.twitch";
++  version = "3.0.2";
++
++  src = fetchzip {
++    url = "https://mirrors.kodi.tv/addons/${lib.toLower rel}/${namespace}/${namespace}-${version}.zip";
++    sha256 = "sha256-9MzGrBlMz8nZKTgCJrMAWDxKiZuzlhnTOxbja+XTxCI=";
++  };
++
++  propagatedBuildInputs = [
++    requests
++    six
++  ];
++
++  passthru = {
++    pythonPath = "lib";
++    updateScript = addonUpdateScript {
++      attrPath = "kodi.packages.twitch-module";
++    };
++  };
++
++  meta = {
++    homepage = "https://github.com/anxdpanic/script.module.python.twitch";
++    description = "Python twitch library packed for Kodi";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ itepastra ];
++  };
++}
+diff --git a/pkgs/top-level/kodi-packages.nix b/pkgs/top-level/kodi-packages.nix
+index d82b6d150a8b..fd7463b494f4 100644
+--- a/pkgs/top-level/kodi-packages.nix
++++ b/pkgs/top-level/kodi-packages.nix
+@@ -185,6 +185,8 @@ let
+ 
+     plugin-cache = callPackage ../applications/video/kodi/addons/plugin-cache { };
+ 
++    python-twitch = callPackage ../applications/video/kodi/addons/python-twitch { };
++
+     requests = callPackage ../applications/video/kodi/addons/requests { };
+ 
+     requests-cache = callPackage ../applications/video/kodi/addons/requests-cache { };

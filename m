@@ -1,17 +1,25 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "taha-yassine" <taha-yassine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nginxModules.njs: 0.8.4 -> 0.8.7
-Date: Wed, 27 Nov 2024 01:41:34 +0000
-Message-ID: <358923.c2502456372@nixpkgs.nixlore.dev>
-In-Reply-To: <358923@nixpkgs.nixlore.dev>
-References: <358923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aider-chat: 0.62.0 -> 0.65.0
+Date: Wed, 27 Nov 2024 02:34:29 +0000
+Message-ID: <358832.r2463517325@nixpkgs.nixlore.dev>
+In-Reply-To: <358832@nixpkgs.nixlore.dev>
+References: <358832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358923#issuecomment-2502456372
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358832#pullrequestreview-2463517325
+X-GitHub-Login: taha-yassine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Hijacking this PR to fix a small issue.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4886
+I just noticed that setting `AIDER_CHECK_UPDATE` through `preCheck` has no effect. The app still checks for an update if it's the very first time it's launched. To reproduce, `rm -rf $HOME/.aider` and then launch aider. It will check for updates.
+
+To fix the issue, I found that this works great, but I don't know if it's the recommended way.
+
+```nix
+makeWrapperArgs = [
+   "--set AIDER_CHECK_UPDATE false"
+ ];
+```

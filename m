@@ -1,12 +1,12 @@
 From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] fetch{rpm,deb}: init
-Date: Wed, 27 Nov 2024 23:21:25 +0000
-Message-ID: <359152.rc1861338435@nixpkgs.nixlore.dev>
-In-Reply-To: <359152.rc1861325814@nixpkgs.nixlore.dev>
-References: <359152@nixpkgs.nixlore.dev> <359152.rc1861325814@nixpkgs.nixlore.dev>
+Date: Wed, 27 Nov 2024 23:21:32 +0000
+Message-ID: <359152.rc1861338492@nixpkgs.nixlore.dev>
+In-Reply-To: <359152.rc1861325948@nixpkgs.nixlore.dev>
+References: <359152@nixpkgs.nixlore.dev> <359152.rc1861325948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359152#discussion_r1861338435
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359152#discussion_r1861338492
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/build-support/fetchrpm/default.nix b/pkgs/build-support/fetchrpm/default.nix
 > @@ -0,0 +1,78 @@
 > [...]
-> +      rpm2cpio $downloadedFile | cpio -idmv
-> +      popd
+> +            current_dir=$(dirname "$current_dir") # Move to the parent directory
+> +        done
 > +
-> +      # Step 2: Decompress
-> +      find $out -type f \( -iname "*.tar" -o -iname "*.tar.gz" -o -iname "*.tar.xz" -o -iname "*.tar.bz2" -o -iname "*.tar.zst" \) -exec sh -c 'for archive; do tar -xf "$archive" -C "$(dirname "$archive")"; done' sh {} +
-> +
-> +      # Step 3: Fix dangling symlinks
-> +      find "$out" -type l | while read -r symlink; do
+> +        # If unresolved, delete the symlink
+> +        if [ ! -e "$symlink" ]; then
+> +          echo "Unable to resolve: $symlink"
+> +          rm $symlink
+> +        fi
 
-Same `print0` response.
+Same response.

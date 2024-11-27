@@ -1,41 +1,20 @@
-From: "Bruno BELANYI" <bruno@belanyi.fr>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixosTests.paperless: use 'database.createLocally'
-Date: Wed, 27 Nov 2024 12:29:24 +0000
-Message-ID: <359563.patch.bec086164a28@nixpkgs.nixlore.dev>
-In-Reply-To: <359563@nixpkgs.nixlore.dev>
-References: <359563@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] woodpecker-server: 2.7.1 -> 2.7.3
+Date: Wed, 27 Nov 2024 12:29:33 +0000
+Message-ID: <359564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359563/commits/bec086164a2888b90ad4bb51bd112dd474cef670
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359564
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/paperless.nix | 11 +----------
- 1 file changed, 1 insertion(+), 10 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #359540.
 
-diff --git a/nixos/tests/paperless.nix b/nixos/tests/paperless.nix
-index c89578066914..2a2a74eeb241 100644
---- a/nixos/tests/paperless.nix
-+++ b/nixos/tests/paperless.nix
-@@ -12,17 +12,8 @@ import ./make-test-python.nix ({ lib, ... }: {
-     };
-     postgres = { config, pkgs, ... }: {
-       imports = [ self.simple ];
--      services.postgresql = {
--        enable = true;
--        ensureDatabases = [ "paperless" ];
--        ensureUsers = [
--          { name = config.services.paperless.user;
--            ensureDBOwnership = true;
--          }
--        ];
--      };
-+      services.paperless.database.createLocally = true;
-       services.paperless.settings = {
--        PAPERLESS_DBHOST = "/run/postgresql";
-         PAPERLESS_OCR_LANGUAGE = "deu";
-       };
-     };
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/359564
+base-commit: 2020b73e3ba0b046bb8d1fd372e1e51e881d43e1

@@ -1,29 +1,18 @@
-From: "hakan-demirli" <hakan-demirli@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.noisereduce: init at 3.0.2
-Date: Wed, 27 Nov 2024 05:54:18 +0000
-Message-ID: <359500.c2502938034@nixpkgs.nixlore.dev>
-In-Reply-To: <359500@nixpkgs.nixlore.dev>
-References: <359500@nixpkgs.nixlore.dev>
+Subject: Re: Tracking: Outdated {neo}vimPlugins
+Date: Wed, 27 Nov 2024 05:54:41 +0000
+Message-ID: <359498.c2502939148@nixpkgs.nixlore.dev>
+In-Reply-To: <359498@nixpkgs.nixlore.dev>
+References: <359498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359500#issuecomment-2502938034
-X-GitHub-Login: hakan-demirli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/359498#issuecomment-2502939148
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> We could double check these and see if they don't have a new version because they are abandoned, forked, just stable maintenance, etc.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 359500`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python311Packages.noisereduce
-- python311Packages.noisereduce.dist
-- python312Packages.noisereduce
-- python312Packages.noisereduce.dist
+Unlike Neovim, Vim has a pretty stable API, so it's not uncommon for Vimscript plugins that haven't been maintained in 10 years to still be useful.
+We should definitely remove any larger Neovim plugins that aren't being maintained.

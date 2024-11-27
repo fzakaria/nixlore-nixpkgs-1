@@ -1,13 +1,13 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] neovim: add 'autowrapRuntimeDeps' to append
-Date: Wed, 27 Nov 2024 23:23:33 +0000
-Message-ID: <358587.rc1861339454@nixpkgs.nixlore.dev>
+Date: Wed, 27 Nov 2024 23:31:19 +0000
+Message-ID: <358587.rc1861343176@nixpkgs.nixlore.dev>
 In-Reply-To: <358587.rc1861306340@nixpkgs.nixlore.dev>
 References: <358587@nixpkgs.nixlore.dev> <358587.rc1861306340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358587#discussion_r1861339454
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358587#discussion_r1861343176
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,6 +21,5 @@ Content-Transfer-Encoding: 8bit
 > +    # append to PATH runtime deps of plugins
 > +    , autowrapRuntimeDeps ? false
 
-I don't see a reason for changing plugins to use `runtimeDeps` in a subsequent PR. We can do it here to tackle problems before merging the feature. Unless you don't want to do this right now
-
-But yeah, we can keep it opt-in for now, though I doubt someone would use opt-in undocumented features outside of [@]NixOS/neovim team
+if we stop patching the plugins because of this PR, then disabling `autowrapRuntimeDeps` would entail user regressions so you are right we might need to enable it by default straightaway. @mrcjkb would opt-out by default be okay with you ? 
+You might see regressions for some plugins where paths would stop being hardcoded. Mixing an apt neovim with a nix plugin would stop working for instance (contrary to today). I beliee it's fine to not support these scenarios since not patching plugins makes maintaining plugins easier, we better respect upstream and it means plugins work on neovim as on other distributions: you can override the dependencies without having to regenerate the whole system

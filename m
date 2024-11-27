@@ -1,10 +1,12 @@
-From: "soanvig" <soanvig@users.noreply.github.com>
+From: "Soanvig" <soanvig@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rio: 0.1.17 -> 0.2.3
-Date: Wed, 27 Nov 2024 16:55:01 +0000
-Message-ID: <359621@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rio: 0.1.17 -> 0.2.4
+Date: Wed, 27 Nov 2024 16:55:02 +0000
+Message-ID: <359621.patch.178ee76b7f7d@nixpkgs.nixlore.dev>
+In-Reply-To: <359621@nixpkgs.nixlore.dev>
+References: <359621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359621
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359621/commits/178ee76b7f7da79a9d53e8d1e8b48675fca150bf
 X-GitHub-Login: soanvig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,40 +16,32 @@ https://github.com/raphamorim/rio/releases/tag/v0.2.0
 https://github.com/raphamorim/rio/releases/tag/v0.2.1
 https://github.com/raphamorim/rio/releases/tag/v0.2.2
 https://github.com/raphamorim/rio/releases/tag/v0.2.3
-
-Extracted note from 0.2.0:
-> Breaking: Minimum MacOS version went from El Captain to Big Sur on ARM64 and Catalina on Intel x86.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/raphamorim/rio/releases/tag/v0.2.4
 ---
+ pkgs/by-name/ri/rio/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/359621
-base-commit: 622926a4d0ee190a8f5cfce969a072c63a174904
+diff --git a/pkgs/by-name/ri/rio/package.nix b/pkgs/by-name/ri/rio/package.nix
+index 7c6a6094b12b..aa52e7d23866 100644
+--- a/pkgs/by-name/ri/rio/package.nix
++++ b/pkgs/by-name/ri/rio/package.nix
+@@ -54,16 +54,16 @@ let
+ in
+ rustPlatform.buildRustPackage rec {
+   pname = "rio";
+-  version = "0.1.17";
++  version = "0.2.4";
+ 
+   src = fetchFromGitHub {
+     owner = "raphamorim";
+     repo = "rio";
+     rev = "v${version}";
+-    hash = "sha256-10E7tIuix0BGKFbADLhcReRC01FXV/dBivJjfSe/X/c=";
++    hash = "sha256-dH/r6Bumis8WOM/c/FAvFD2QYuMeHWOMQuU6zLWrlaM=";
+   };
+ 
+-  cargoHash = "sha256-yGOvY5+ThSey/k8ilTTC0CzaOIJtc4hDYmdrHJC3HyE=";
++  cargoHash = "sha256-ERB8l5WCgk6oLLWcI99mfGrWIQvsHH4bhaaCS3VqQTs=";
+ 
+   nativeBuildInputs =
+     [

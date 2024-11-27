@@ -1,12 +1,12 @@
 From: "Jonathan Davies" <jpds@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] nixos/clickhouse: Added Kafka engine testcase
-Date: Wed, 27 Nov 2024 19:15:20 +0000
-Message-ID: <359653.patch.39cab037fa57@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] nixos/clickhouse: Added keeper testcase
+Date: Wed, 27 Nov 2024 19:15:21 +0000
+Message-ID: <359653.patch.d1e65bf4e642@nixpkgs.nixlore.dev>
 In-Reply-To: <359653@nixpkgs.nixlore.dev>
 References: <359653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359653/commits/39cab037fa5752b25787664692a304f5f14b289a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359653/commits/d1e65bf4e6426042d933c1794b9ce78449a6b55c
 X-GitHub-Login: jpds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,197 +14,208 @@ Content-Transfer-Encoding: 8bit
 
 ---
  nixos/tests/clickhouse/default.nix |   1 +
- nixos/tests/clickhouse/kafka.nix   | 174 +++++++++++++++++++++++++++++
- 2 files changed, 175 insertions(+)
- create mode 100644 nixos/tests/clickhouse/kafka.nix
+ nixos/tests/clickhouse/keeper.nix  | 185 +++++++++++++++++++++++++++++
+ 2 files changed, 186 insertions(+)
+ create mode 100644 nixos/tests/clickhouse/keeper.nix
 
 diff --git a/nixos/tests/clickhouse/default.nix b/nixos/tests/clickhouse/default.nix
-index 931d58d1fa11..ebc4a4702398 100644
+index ebc4a4702398..bd52a1ebbd67 100644
 --- a/nixos/tests/clickhouse/default.nix
 +++ b/nixos/tests/clickhouse/default.nix
-@@ -6,4 +6,5 @@
- 
+@@ -7,4 +7,5 @@
  {
    base = import ./base.nix { inherit system pkgs; };
-+  kafka = import ./kafka.nix { inherit system pkgs; };
+   kafka = import ./kafka.nix { inherit system pkgs; };
++  keeper = import ./keeper.nix { inherit system pkgs; };
  }
-diff --git a/nixos/tests/clickhouse/kafka.nix b/nixos/tests/clickhouse/kafka.nix
+diff --git a/nixos/tests/clickhouse/keeper.nix b/nixos/tests/clickhouse/keeper.nix
 new file mode 100644
-index 000000000000..2dd6f1946e35
+index 000000000000..27e839e288a7
 --- /dev/null
-+++ b/nixos/tests/clickhouse/kafka.nix
-@@ -0,0 +1,174 @@
++++ b/nixos/tests/clickhouse/keeper.nix
+@@ -0,0 +1,185 @@
 +import ../make-test-python.nix (
-+  { pkgs, ... }:
-+
-+  let
-+    kafkaNamedCollectionConfig = ''
-+      <clickhouse>
-+        <named_collections>
-+          <cluster_1>
-+              <!-- ClickHouse Kafka engine parameters -->
-+              <kafka_broker_list>kafka:9092</kafka_broker_list>
-+              <kafka_topic_list>test_topic</kafka_topic_list>
-+              <kafka_group_name>clickhouse</kafka_group_name>
-+              <kafka_format>JSONEachRow</kafka_format>
-+              <kafka_commit_every_batch>0</kafka_commit_every_batch>
-+              <kafka_num_consumers>1</kafka_num_consumers>
-+              <kafka_thread_per_consumer>1</kafka_thread_per_consumer>
-+
-+              <!-- Kafka extended configuration -->
-+              <kafka>
-+                <debug>all</debug>
-+                <auto_offset_reset>earliest</auto_offset_reset>
-+              </kafka>
-+          </cluster_1>
-+        </named_collections>
-+      </clickhouse>
-+    '';
-+
-+    kafkaNamedCollection = pkgs.writeText "kafka.xml" kafkaNamedCollectionConfig;
-+  in
-+  {
-+    name = "clickhouse-kafka";
++  { lib, pkgs, ... }:
++  rec {
++    name = "clickhouse-keeper";
 +    meta.maintainers = with pkgs.lib.maintainers; [ jpds ];
 +
-+    nodes = {
-+      clickhouse = {
-+        environment.etc = {
-+          "clickhouse-server/config.d/kafka.xml" = {
-+            source = "${kafkaNamedCollection}";
++    nodes =
++      let
++        node = i: {
++
++          environment.etc = {
++            "clickhouse-server/config.d/cluster.xml".text = ''
++              <clickhouse>
++                <remote_servers>
++                  <perftest_2shards_1replicas>
++                    ${lib.concatStrings (
++                      lib.imap0 (j: name: ''
++                        <shard>
++                          <replica>
++                              <host>${name}</host>
++                              <port>9000</port>
++                          </replica>
++                        </shard>
++                      '') (builtins.attrNames nodes)
++                    )}
++                  </perftest_2shards_1replicas>
++                </remote_servers>
++              </clickhouse>
++            '';
++
++            "clickhouse-server/config.d/keeper.xml".text = ''
++              <clickhouse>
++                <keeper_server>
++                  <server_id>${toString i}</server_id>
++                  <tcp_port>9181</tcp_port>
++                  <log_storage_path>/var/lib/clickhouse/coordination/log</log_storage_path>
++                  <snapshot_storage_path>/var/lib/clickhouse/coordination/snapshots</snapshot_storage_path>
++
++                  <coordination_settings>
++                    <operation_timeout_ms>10000</operation_timeout_ms>
++                    <session_timeout_ms>30000</session_timeout_ms>
++                    <raft_logs_level>trace</raft_logs_level>
++                    <rotate_log_storage_interval>10000</rotate_log_storage_interval>
++                  </coordination_settings>
++
++                  <raft_configuration>
++                    ${lib.concatStrings (
++                      lib.imap1 (j: name: ''
++                        <server>
++                          <id>${toString j}</id>
++                          <hostname>${name}</hostname>
++                          <port>9444</port>
++                        </server>
++                      '') (builtins.attrNames nodes)
++                    )}
++                  </raft_configuration>
++                </keeper_server>
++
++                <zookeeper>
++                  ${lib.concatStrings (
++                    lib.imap0 (j: name: ''
++                      <node>
++                        <host>${name}</host>
++                        <port>9181</port>
++                      </node>
++                    '') (builtins.attrNames nodes)
++                  )}
++                </zookeeper>
++
++                <distributed_ddl>
++                  <path>/clickhouse/testcluster/task_queue/ddl</path>
++                </distributed_ddl>
++              </clickhouse>
++            '';
++
++            "clickhouse-server/config.d/listen.xml".text = ''
++              <clickhouse>
++                <listen_host>::</listen_host>
++              </clickhouse>
++            '';
++
++            "clickhouse-server/config.d/macros.xml".text = ''
++              <clickhouse>
++                <macros>
++                    <replica>${toString i}</replica>
++                    <cluster>perftest_2shards_1replicas</cluster>
++                </macros>
++              </clickhouse>
++            '';
 +          };
-+        };
 +
-+        services.clickhouse.enable = true;
-+        virtualisation.memorySize = 4096;
-+      };
++          networking.firewall.allowedTCPPorts = [
++            9009
++            9181
++            9444
++          ];
 +
-+      kafka = {
-+        networking.firewall.allowedTCPPorts = [
-+          9092
-+          9093
-+        ];
++          services.clickhouse.enable = true;
 +
-+        environment.systemPackages = [
-+          pkgs.apacheKafka
-+          pkgs.jq
-+        ];
-+
-+        services.apache-kafka = {
-+          enable = true;
-+
-+          # Randomly generated uuid. You can get one by running:
-+          # kafka-storage.sh random-uuid
-+          clusterId = "b81s-MuGSwyt_B9_h37wtQ";
-+
-+          formatLogDirs = true;
-+
-+          settings = {
-+            listeners = [
-+              "PLAINTEXT://:9092"
-+              "CONTROLLER://:9093"
-+            ];
-+            "listener.security.protocol.map" = [
-+              "PLAINTEXT:PLAINTEXT"
-+              "CONTROLLER:PLAINTEXT"
-+            ];
-+            "controller.quorum.voters" = [
-+              "1@kafka:9093"
-+            ];
-+            "controller.listener.names" = [ "CONTROLLER" ];
-+
-+            "node.id" = 1;
-+            "broker.rack" = 1;
-+
-+            "process.roles" = [
-+              "broker"
-+              "controller"
-+            ];
-+
-+            "log.dirs" = [ "/var/lib/apache-kafka" ];
-+            "num.partitions" = 1;
-+            "offsets.topic.replication.factor" = 1;
-+            "transaction.state.log.replication.factor" = 1;
-+            "transaction.state.log.min.isr" = 1;
++          systemd.services.clickhouse = {
++            after = [ "network-online.target" ];
++            requires = [ "network-online.target" ];
 +          };
-+        };
 +
-+        systemd.services.apache-kafka.serviceConfig.StateDirectory = "apache-kafka";
++          virtualisation.memorySize = 1024 * 4;
++          virtualisation.diskSize = 1024 * 10;
++        };
++      in
++      {
++        clickhouse1 = node 1;
++        clickhouse2 = node 2;
 +      };
-+    };
 +
 +    testScript =
 +      let
-+        jsonTestMessage = pkgs.writeText "kafka-test-data.json" ''
-+          { "id": 1, "first_name": "Fred", "age": 32 }
-+          { "id": 2, "first_name": "Barbara", "age": 30 }
-+          { "id": 3, "first_name": "Nicola", "age": 12 }
-+        '';
 +        # work around quote/substitution complexity by Nix, Perl, bash and SQL.
-+        tableKafkaDDL = pkgs.writeText "ddl-kafka.sql" ''
-+          CREATE TABLE `test_kafka_topic` (
-+            `id` UInt32,
-+            `first_name` String,
-+            `age` UInt32
-+          ) ENGINE = Kafka(cluster_1);
++        clustersQuery = pkgs.writeText "clusters.sql" "SHOW clusters";
++        keeperQuery = pkgs.writeText "keeper.sql" "SELECT * FROM system.zookeeper WHERE path IN ('/', '/clickhouse') FORMAT VERTICAL";
++        systemClustersQuery = pkgs.writeText "system-clusters.sql" "SELECT host_name, host_address, replica_num FROM system.clusters WHERE cluster = 'perftest_2shards_1replicas'";
++
++        tableDDL = pkgs.writeText "table.sql" ''
++          CREATE TABLE test ON cluster 'perftest_2shards_1replicas'   ( A Int64, S String)
++          Engine = ReplicatedMergeTree('/clickhouse/{cluster}/tables/{database}/{table}', '{replica}')
++          ORDER BY A;
 +        '';
 +
-+        tableDDL = pkgs.writeText "ddl.sql" ''
-+          CREATE TABLE `test_topic` (
-+            `id` UInt32,
-+            `first_name` String,
-+            `age` UInt32
-+          ) ENGINE = MergeTree ORDER BY id;
-+        '';
++        insertDDL = pkgs.writeText "insert.sql" "
++          INSERT INTO test SELECT number, '' FROM numbers(100000000);
++        ";
 +
-+        viewDDL = pkgs.writeText "view.sql" ''
-+          CREATE MATERIALIZED VIEW kafka_view TO test_topic AS
-+          SELECT
-+              id,
-+              first_name,
-+              age,
-+          FROM test_kafka_topic;
-+        '';
-+        selectQuery = pkgs.writeText "select.sql" "SELECT sum(age) from `test_topic`";
++        selectCountQuery = pkgs.writeText "select-count.sql" "
++          select count() from test;
++        ";
 +      in
 +      ''
-+        kafka.start()
-+        kafka.wait_for_unit("apache-kafka")
-+        kafka.wait_for_open_port(9092)
++        clickhouse1.start()
++        clickhouse2.start()
 +
-+        clickhouse.start()
-+        clickhouse.wait_for_unit("clickhouse")
-+        clickhouse.wait_for_open_port(9000)
++        for machine in clickhouse1, clickhouse2:
++          machine.wait_for_unit("clickhouse.service")
++          machine.wait_for_open_port(9000)
++          machine.wait_for_open_port(9009)
++          machine.wait_for_open_port(9181)
++          machine.wait_for_open_port(9444)
 +
-+        clickhouse.wait_until_succeeds(
-+          """
-+            journalctl -o cat -u clickhouse.service | grep "Merging configuration file '/etc/clickhouse-server/config.d/kafka.xml'"
-+          """
-+        )
++          machine.wait_until_succeeds(
++            """
++              journalctl -o cat -u clickhouse.service | grep "Merging configuration file '/etc/clickhouse-server/config.d/keeper.xml'"
++            """
++          )
 +
-+        clickhouse.succeed(
-+          "cat ${tableKafkaDDL} | clickhouse-client"
-+        )
++          machine.log(machine.succeed(
++            "cat ${clustersQuery} | clickhouse-client | grep perftest_2shards_1replicas"
++          ))
 +
-+        clickhouse.succeed(
++          machine.log(machine.succeed(
++            "cat ${keeperQuery} | clickhouse-client"
++          ))
++
++          machine.succeed(
++            "cat ${systemClustersQuery} | clickhouse-client | grep clickhouse1"
++          )
++          machine.succeed(
++            "cat ${systemClustersQuery} | clickhouse-client | grep clickhouse2"
++          )
++
++          machine.succeed(
++            "ls /var/lib/clickhouse/coordination/log | grep changelog"
++          )
++
++        clickhouse2.succeed(
 +          "cat ${tableDDL} | clickhouse-client"
 +        )
 +
-+        clickhouse.succeed(
-+          "cat ${viewDDL} | clickhouse-client"
++        clickhouse2.succeed(
++          "cat ${insertDDL} | clickhouse-client"
 +        )
 +
-+        kafka.succeed(
-+          "jq -rc . ${jsonTestMessage} | kafka-console-producer.sh --topic test_topic --bootstrap-server kafka:9092"
-+        )
-+
-+        kafka.wait_until_succeeds(
-+          "journalctl -o cat -u apache-kafka.service | grep 'Created a new member id ClickHouse-clickhouse-default-test_kafka_topic'"
-+        )
-+
-+        clickhouse.wait_until_succeeds(
-+          "cat ${selectQuery} | clickhouse-client | grep 74"
-+        )
++        for machine in clickhouse1, clickhouse2:
++          machine.wait_until_succeeds(
++            "cat ${selectCountQuery} | clickhouse-client | grep 100000000"
++          )
 +      '';
 +  }
 +)

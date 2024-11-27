@@ -1,51 +1,198 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "Atemu" <git@atemu.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/22] Declare attrpaths using attrset nesting
-Date: Wed, 27 Nov 2024 20:55:29 +0000
-Message-ID: <359668@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/22] [wip] modulePathSpec parser
+Date: Wed, 27 Nov 2024 20:55:30 +0000
+Message-ID: <359668.patch.ae6cf4ed3d20@nixpkgs.nixlore.dev>
+In-Reply-To: <359668@nixpkgs.nixlore.dev>
+References: <359668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359668
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359668/commits/ae6cf4ed3d20f4544442ebc9aebd8d1331a2b2af
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This provides a simple method of declaring attrpaths using attrset syntax rather than lists of trings. This is intended to be a less unwieldy alternative that also formats better due to not requiring lists with many elements.
-
-I'll squash and add proper commit messages later.
-
-I've done a bit of testing and it seems to work alright.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ lib/modules.nix            | 57 +++++++++++++++++++++++-
+ lib/tests/rename-spect.nix | 91 ++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 147 insertions(+), 1 deletion(-)
+ create mode 100644 lib/tests/rename-spect.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/359668
-base-commit: 98dece1bf5f69dbe87f236cb1caf5952fa4da2f3
+diff --git a/lib/modules.nix b/lib/modules.nix
+index 855ffaf25ed8..8e2de01fac9f 100644
+--- a/lib/modules.nix
++++ b/lib/modules.nix
+@@ -1263,13 +1263,66 @@ let
+       (opt.highestPrio or defaultOverridePriority)
+       (f opt.value);
+ 
++  # Transforms an expression like
++  # {
++  #   foo = {
++  #     bar = "from";
++  #     baz = "to";
++  #   };
++  # }
++  #
++  # into
++  #
++  # [
++  #   {
++  #     name = "from";
++  #     value = [ "foo" "bar" ];
++  #   }
++  #   {
++  #     name = "to";
++  #     value = [ "foo" "baz" ];
++  #   }
++  # ]
++  #
++  # TODO modulePathSpec
++  processAttr = prefix: name: value: # prefix -> previousPath, value -> next?
++    let
++      # Null means root
++      newPrefix = prefix ++ lib.optional (name != null) name; # currentPath
++    in
++    if lib.isString value # Any string value is a terminator
++    then [ (lib.nameValuePair value newPrefix) ] # TODO alternatively do regular map and check the type later?
++    else
++      let
++        names = lib.attrNames value;
++      in
++        if lib.length names == 1
++        then
++          let
++            name = lib.head names;
++          in processAttr newPrefix name value.${name}
++        else
++          # In theory, you could have more than one "to" or "from" but that
++          # would just be an invalid spec. Checking this is more complexity than
++          # it's woth.
++        lib.concatMap (name: processAttr newPrefix name value.${name}) names;
++
++
++  # {
++  #   foo.bar = "from";
++  #   baz.quux = "to";
++  # }
++  transformRenameSpec = spec: lib.listToAttrs (processAttr [ ] null spec);
++
+   /*
+     Return a module that help declares an option that has been renamed.
+     When a value is defined for the old option, it is forwarded to the `to` option.
+    */
+   doRename = {
++    # A specification for from and to
++    spec,
+     # List of strings representing the attribute path of the old option.
+-    from,
++    from, # TODO extract from spec
+     # List of strings representing the attribute path of the new option.
+     to,
+     # Boolean, whether the old option is to be included in documentation.
+@@ -1559,6 +1612,8 @@ private //
+     defaultOrderPriority
+     defaultOverridePriority
+     defaultPriority
++    transformRenameSpec
++    processAttr
+     doRename
+     evalModules
+     evalOptionValue  # for use by lib.types
+diff --git a/lib/tests/rename-spect.nix b/lib/tests/rename-spect.nix
+new file mode 100644
+index 000000000000..063968286360
+--- /dev/null
++++ b/lib/tests/rename-spect.nix
+@@ -0,0 +1,91 @@
++let
++  lib = import ../default.nix;
++in
++
++lib.runTests {
++  testProcessAttrImmediate = {
++    expr = lib.modules.processAttr [ ] "foo" "from";
++    expected = [
++      {
++        name = "from";
++        value = [ "foo" ];
++      }
++    ];
++  };
++  testProcessAttrNested1 = {
++    expr = lib.modules.processAttr [ ] "foo" { bar = "from"; };
++    expected = [
++      {
++        name = "from";
++        value = [
++          "foo"
++          "bar"
++        ];
++      }
++    ];
++  };
++  testProcessAttrNestedInSame = {
++    expr = lib.modules.processAttr [ ] "foo" {
++      bar = "from";
++      baz = "to";
++    };
++    expected = [
++      {
++        name = "from";
++        value = [
++          "foo"
++          "bar"
++        ];
++      }
++      {
++        name = "to";
++        value = [
++          "foo"
++          "baz"
++        ];
++      }
++    ];
++  };
++  testProcessAttrNestedInSameDeeper = {
++    expr = lib.modules.processAttr [ ] "foo" {
++      common.prefix.bar = "from";
++      common.prefix.baz = "to";
++    };
++    expected = [
++      {
++        name = "from";
++        value = [
++          "foo"
++          "common"
++          "prefix"
++          "bar"
++        ];
++      }
++      {
++        name = "to";
++        value = [
++          "foo"
++          "common"
++          "prefix"
++          "baz"
++        ];
++      }
++    ];
++  };
++  testRenameSpec = {
++    expr = lib.modules.transformRenameSpec {
++      foo.bar = "from";
++      baz.quux = "to";
++    };
++    expected = {
++      from = [
++        "foo"
++        "bar"
++      ];
++      to = [
++        "baz"
++        "quux"
++      ];
++    };
++  };
++}

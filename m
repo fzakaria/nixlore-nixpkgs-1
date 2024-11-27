@@ -2,14 +2,15 @@ From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] angular-language-server: remove overjealous templating
 Date: Wed, 27 Nov 2024 14:15:27 +0000
-Message-ID: <354195.c2503990537@nixpkgs.nixlore.dev>
+Message-ID: <354195.c2503990556@nixpkgs.nixlore.dev>
 In-Reply-To: <354195@nixpkgs.nixlore.dev>
 References: <354195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354195#issuecomment-2503990537
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354195#issuecomment-2503990556
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-24.11 with exitcode 1
+Successfully created backport PR for `release-24.11`:
+- #359589

@@ -1,17 +1,21 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nickel: 1.8.1 -> 1.9.0
-Date: Wed, 27 Nov 2024 07:45:33 +0000
-Message-ID: <358879.r2464147042@nixpkgs.nixlore.dev>
-In-Reply-To: <358879@nixpkgs.nixlore.dev>
-References: <358879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] superlu: 5.2.1 -> 7.0.0; openmolcas: unpin Boost
+Date: Wed, 27 Nov 2024 09:19:23 +0000
+Message-ID: <359050.r2464417799@nixpkgs.nixlore.dev>
+In-Reply-To: <359050@nixpkgs.nixlore.dev>
+References: <359050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358879#pullrequestreview-2464147042
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359050#pullrequestreview-2464417799
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+openmolcas LGTM. I am just a bit confused here: how is openmolcas connected to superlu?
+
+cc @sheepforce
+
+Reviewed-by: markuskowa <markuskowa@users.noreply.github.com>

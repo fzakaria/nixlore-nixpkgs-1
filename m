@@ -1,15 +1,39 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ant: use upstream launcher script
-Date: Wed, 27 Nov 2024 22:14:04 +0000
-Message-ID: <359451.c2504885191@nixpkgs.nixlore.dev>
-In-Reply-To: <359451@nixpkgs.nixlore.dev>
-References: <359451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] vapoursynth: fix darwin build
+Date: Wed, 27 Nov 2024 22:16:06 +0000
+Message-ID: <359263.c2504887887@nixpkgs.nixlore.dev>
+In-Reply-To: <359263@nixpkgs.nixlore.dev>
+References: <359263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359451#issuecomment-2504885191
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359263#issuecomment-2504887887
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've modified the patch to use `echo` and vanilla Bash variable substitution instead of a complicated `sed` invocation; hopefully it's easier to read now.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 359263`
+
+---
+### `aarch64-darwin`
+
+  :x: 3 packages failed to build:
+
+- vapoursynth-editor
+- vapoursynth-nnedi3
+- vapoursynth-znedi3
+
+  :white_check_mark: 8 packages built:
+
+- av1an
+- av1an-unwrapped
+- python311Packages.vapoursynth
+- python311Packages.vapoursynth.dist
+- python312Packages.vapoursynth
+- python312Packages.vapoursynth.dist
+- vapoursynth
+- vapoursynth-mvtools

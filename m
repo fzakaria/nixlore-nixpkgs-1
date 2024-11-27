@@ -1,78 +1,49 @@
-From: "Ruben de Schipper" <rubendeschipper@gmail.com>
+From: "mjoerg" <mjoerg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] c2000-cgt: init at 22.6.1.LTS
-Date: Wed, 27 Nov 2024 21:18:14 +0000
-Message-ID: <359673.patch.b1a3374533d2@nixpkgs.nixlore.dev>
-In-Reply-To: <359673@nixpkgs.nixlore.dev>
-References: <359673@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [24.11] audiobookshelf: 2.16.2 -> 2.17.2
+Date: Wed, 27 Nov 2024 21:24:04 +0000
+Message-ID: <359674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359673/commits/b1a3374533d2244244d62f7a4a6a7813e9cf96c3
-X-GitHub-Login: teczito
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359674
+X-GitHub-Login: mjoerg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes:
-https://software-dl.ti.com/codegen/esd/cgt_public_sw/C2000/22.6.1.LTS/README.html
----
- pkgs/by-name/c2/c2000-cgt/package.nix | 51 +++++++++++++++++++++++++++
- 1 file changed, 51 insertions(+)
- create mode 100644 pkgs/by-name/c2/c2000-cgt/package.nix
+## Description of changes
 
-diff --git a/pkgs/by-name/c2/c2000-cgt/package.nix b/pkgs/by-name/c2/c2000-cgt/package.nix
-new file mode 100644
-index 000000000000..d322b8d7a283
---- /dev/null
-+++ b/pkgs/by-name/c2/c2000-cgt/package.nix
-@@ -0,0 +1,51 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  buildFHSEnv,
-+  fetchurl,
-+}:
-+
-+let
-+  fhs = buildFHSEnv {
-+    name = "fhs-shell";
-+  };
-+in
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "c2000-cgt";
-+  version = "22.6.1.LTS";
-+
-+  src = fetchurl {
-+    url = "https://dr-download.ti.com/software-development/ide-configuration-compiler-or-debugger/MD-xqxJ05PLfM/${finalAttrs.version}/ti_cgt_c2000_${finalAttrs.version}_linux-x64_installer.bin";
-+    hash = "sha256-h+exdlyD7Bj3LZTDVME8jHesInaUUUUmFiIKJR+rM9o=";
-+  };
-+
-+  dontUnpack = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p /build/
-+    cp -a $src /build/installer.bin
-+
-+    chmod +x /build/installer.bin
-+    ${fhs}/bin/fhs-shell -c '/build/installer.bin --mode unattended --prefix /build/ti'
-+    mv /build/ti/ti-cgt-c2000_${finalAttrs.version} $out
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "C28x/CLA code generation tools (CGT) - compiler";
-+    longDescription = ''
-+      The TI C28x code generation tools (C2000-CGT) facilitate the development of applications
-+      for TI C28x microcontroller platforms. The platforms include the Concerto (F28M3xx),
-+      Piccolo (280xx), Delfino floating-point (283xx), and C28x fixed-point (2823x/280x/281x) device families.
-+    '';
-+    homepage = "https://www.ti.com/tool/C2000-CGT";
-+    changelog = "https://software-dl.ti.com/codegen/esd/cgt_public_sw/C2000/${finalAttrs.version}/README.html";
-+    license = lib.licenses.unfree;
-+    maintainers = with lib.maintainers; [ teczito ];
-+    mainProgram = "cl2000";
-+    platforms = [ "x86_64-linux" ];
-+  };
-+})
+backport #357085 #359250
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/359674
+base-commit: cdc744b66888b4985e9db5bc31fdf65a85fc4593

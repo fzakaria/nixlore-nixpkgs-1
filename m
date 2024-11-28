@@ -1,50 +1,80 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] python312Packages.python-socketio; onionshare: fix on darwin
-Date: Thu, 28 Nov 2024 16:19:47 +0000
-Message-ID: <359885@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] python312Packages.python-socketio: add __darwinAllowLocalNetworking
+Date: Thu, 28 Nov 2024 16:19:48 +0000
+Message-ID: <359885.patch.875cba81ba1d@nixpkgs.nixlore.dev>
+In-Reply-To: <359885@nixpkgs.nixlore.dev>
+References: <359885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359885
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359885/commits/875cba81ba1dcc374dbc11d15750001209b1b327
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Fixes both `python312Packages.python-socketio` and `onionshare` which tests behave inconsistently on `darwin` (rely on opening specific ports).
-This PR also ships a (big, sorry) refactor of `onionshare` that allows to move it to `by-name`.
-
-cc @Mic92 @bbjubjub2494
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-socketio/default.nix               | 22 ++++++++++++-------
+ 1 file changed, 14 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/359885
-base-commit: 02fe29395df8e5571291ebcc6114f94dd33f722b
+diff --git a/pkgs/development/python-modules/python-socketio/default.nix b/pkgs/development/python-modules/python-socketio/default.nix
+index c59201a466cd..0d05971cd2bb 100644
+--- a/pkgs/development/python-modules/python-socketio/default.nix
++++ b/pkgs/development/python-modules/python-socketio/default.nix
+@@ -1,8 +1,8 @@
+ {
+   lib,
++  stdenv,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  pythonOlder,
+ 
+   # build-system
+   setuptools,
+@@ -29,8 +29,6 @@ buildPythonPackage rec {
+   version = "5.11.4";
+   pyproject = true;
+ 
+-  disabled = pythonOlder "3.6";
+-
+   src = fetchFromGitHub {
+     owner = "miguelgrinberg";
+     repo = "python-socketio";
+@@ -38,9 +36,9 @@ buildPythonPackage rec {
+     hash = "sha256-iWe9IwUR+nq9SAmHzFZYUJpVOOEbc1ZdiMAjaBjQrVs=";
+   };
+ 
+-  nativeBuildInputs = [ setuptools ];
++  build-system = [ setuptools ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     bidict
+     python-engineio
+   ];
+@@ -62,7 +60,15 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "socketio" ];
+ 
+-  meta = with lib; {
++  disabledTestPaths = lib.optionals stdenv.hostPlatform.isDarwin [
++    # Use fixed ports which leads to failures when building concurrently
++    "tests/async/test_admin.py"
++    "tests/common/test_admin.py"
++  ];
++
++  __darwinAllowLocalNetworking = true;
++
++  meta = {
+     description = "Python Socket.IO server and client";
+     longDescription = ''
+       Socket.IO is a lightweight transport protocol that enables real-time
+@@ -70,7 +76,7 @@ buildPythonPackage rec {
+     '';
+     homepage = "https://github.com/miguelgrinberg/python-socketio/";
+     changelog = "https://github.com/miguelgrinberg/python-socketio/blob/v${version}/CHANGES.md";
+-    license = with licenses; [ mit ];
+-    maintainers = with maintainers; [ mic92 ];
++    license = with lib.licenses; [ mit ];
++    maintainers = with lib.maintainers; [ mic92 ];
+   };
+ }

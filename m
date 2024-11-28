@@ -1,31 +1,17 @@
-From: "Yueh-Shun Li" <shamrocklee@posteo.net>
+From: "azuwis" <azuwis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildGoModule: no longer filter out vendorSha256
-Date: Thu, 28 Nov 2024 09:08:10 +0000
-Message-ID: <359798.patch.7542b942a467@nixpkgs.nixlore.dev>
-In-Reply-To: <359798@nixpkgs.nixlore.dev>
-References: <359798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qt6.qtwebengine: fix build on darwin, disable metal shader compilation
+Date: Thu, 28 Nov 2024 09:10:08 +0000
+Message-ID: <359755.c2505608137@nixpkgs.nixlore.dev>
+In-Reply-To: <359755@nixpkgs.nixlore.dev>
+References: <359755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359798/commits/7542b942a4670f79e33a9d387ee253e37587582d
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359755#issuecomment-2505608137
+X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/go/module.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+I don't think `metal_internal_shader_compilation_supported` is a proper gn arg, since it's not in `declare_args`, unlike `angle_enable_swiftshader` and others:
 
-diff --git a/pkgs/build-support/go/module.nix b/pkgs/build-support/go/module.nix
-index 993e18bd9fcc..d0766faeaaf6 100644
---- a/pkgs/build-support/go/module.nix
-+++ b/pkgs/build-support/go/module.nix
-@@ -59,7 +59,7 @@
- }@args':
- 
- let
--  args = removeAttrs args' [ "overrideModAttrs" "vendorSha256" ];
-+  args = removeAttrs args' [ "overrideModAttrs" ];
- 
-   GO111MODULE = "on";
-   GOTOOLCHAIN = "local";
+https://github.com/google/angle/blob/2dc072ec71ccba7464600b8a84d6ef98623eb319/gni/angle.gni#L233-L238

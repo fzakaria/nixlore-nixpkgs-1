@@ -1,43 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.tencentcloud-sdk-python: 3.0.1272 -> 3.0.1273
-Date: Thu, 28 Nov 2024 08:02:47 +0000
-Message-ID: <359777.patch.e1e6f5acd33b@nixpkgs.nixlore.dev>
-In-Reply-To: <359777@nixpkgs.nixlore.dev>
-References: <359777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xtreemfs: unpin Boost
+Date: Thu, 28 Nov 2024 08:05:45 +0000
+Message-ID: <359747.c2505484967@nixpkgs.nixlore.dev>
+In-Reply-To: <359747@nixpkgs.nixlore.dev>
+References: <359747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359777/commits/e1e6f5acd33b387c4ff2d7ef7b8033e28ef55e28
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359747#issuecomment-2505484967
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/TencentCloud/tencentcloud-sdk-python/compare/refs/tags/3.0.1272...3.0.1273
-
-Changelog: https://github.com/TencentCloud/tencentcloud-sdk-python/blob/3.0.1273/CHANGELOG.md
----
- .../python-modules/tencentcloud-sdk-python/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix b/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-index e1a505704dba..3e621c2a2a6d 100644
---- a/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-+++ b/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "tencentcloud-sdk-python";
--  version = "3.0.1272";
-+  version = "3.0.1273";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "TencentCloud";
-     repo = "tencentcloud-sdk-python";
-     rev = "refs/tags/${version}";
--    hash = "sha256-J6W4czmoxxdEudKoeqEH57vNBb2fEyqYU2LAiYTBq40=";
-+    hash = "sha256-VuclFe6Msa4vll2X82a1LeKnq28H6xy+HYV3mLKu/jQ=";
-   };
- 
-   build-system = [ setuptools ];
+It seems like it still gets a trickle of maintenance commits. OTOH, we’re pinning a commit even older than its 8½ year old stable version… so yeah, I wouldn’t object to dropping it. cc @7c6f434c @matejc – if we want to keep this we should probably at least bump to the current commit?

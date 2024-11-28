@@ -1,33 +1,27 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "xddxdd" <xddxdd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kikoplay: init at 1.0.3
-Date: Thu, 28 Nov 2024 07:08:25 +0000
-Message-ID: <354929.rc1861617319@nixpkgs.nixlore.dev>
-In-Reply-To: <354929.patch.0cd0e98df198@nixpkgs.nixlore.dev>
-References: <354929@nixpkgs.nixlore.dev> <354929.patch.0cd0e98df198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dingtalk: init at 7.6.15.4102301
+Date: Thu, 28 Nov 2024 07:08:36 +0000
+Message-ID: <354928.rc1861617492@nixpkgs.nixlore.dev>
+In-Reply-To: <354928.rc1861294506@nixpkgs.nixlore.dev>
+References: <354928@nixpkgs.nixlore.dev> <354928.rc1861294506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354929#discussion_r1861617319
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354928#discussion_r1861617492
+X-GitHub-Login: xddxdd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ki/kikoplay/package.nix b/pkgs/by-name/ki/kikoplay/package.nix
-> @@ -0,0 +1,92 @@
+> diff --git a/pkgs/by-name/di/dingtalk/package.nix b/pkgs/by-name/di/dingtalk/package.nix
+> @@ -0,0 +1,234 @@
 > [...]
-> +    rev = "${version}";
-> +    hash = "sha256-y+sT0aHDvKFNaJIxnGxDXZXUiCzuXVF7FPc8t//RMW4=";
-> +  };
-> +
-> +  nativeBuildInputs = [
-> +    libsForQt5.qmake
-> +    qt5.wrapQtAppsHook
-> +    makeWrapper
+> +  libxkbcommon,
+> +  mesa,
+> +  mtdev,
+> +  nghttp2,
+> +  nspr,
+> +  nss,
+> +  openldap,
+> +  openssl_1_1,
 
-```suggestion
-    makeWrapper
-    qt5.qtwebsockets # required here by qmake
-```
-Otherwise the build fails if you enable `strictDeps = true`.
-
-Package LGTM besides this.
+Thanks for letting me know. Since OpenSSL 1.1 is a hard dependency for DingTalk, I will close this PR.

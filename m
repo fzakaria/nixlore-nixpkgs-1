@@ -1,47 +1,72 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "wxt" <3264117476@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python312Packages.fastnlo-toolkit: fix build
-Date: Thu, 28 Nov 2024 09:35:59 +0000
-Message-ID: <359805@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] fastnlo-toolkit: nixfmt
+Date: Thu, 28 Nov 2024 09:36:00 +0000
+Message-ID: <359805.patch.17399d3824ab@nixpkgs.nixlore.dev>
+In-Reply-To: <359805@nixpkgs.nixlore.dev>
+References: <359805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359805
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359805/commits/17399d3824abc5b64e9a3af22784a8cf55cba507
 X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ZHF: https://github.com/NixOS/nixpkgs/issues/352882
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/fa/fastnlo-toolkit/package.nix | 32 ++++++++++-----------
+ 1 file changed, 16 insertions(+), 16 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/359805
-base-commit: 50bfbbd7d48f8623a9ccaf1f646ee3512c98c961
+diff --git a/pkgs/by-name/fa/fastnlo-toolkit/package.nix b/pkgs/by-name/fa/fastnlo-toolkit/package.nix
+index 820afcbd8f68..65cdc94622c6 100644
+--- a/pkgs/by-name/fa/fastnlo-toolkit/package.nix
++++ b/pkgs/by-name/fa/fastnlo-toolkit/package.nix
+@@ -1,16 +1,17 @@
+-{ lib
+-, stdenv
+-, fetchurl
+-, boost
+-, gfortran
+-, lhapdf
+-, ncurses
+-, perl
+-, python ? null
+-, swig
+-, yoda
+-, zlib
+-, withPython ? false
++{
++  lib,
++  stdenv,
++  fetchurl,
++  boost,
++  gfortran,
++  lhapdf,
++  ncurses,
++  perl,
++  python ? null,
++  swig,
++  yoda,
++  zlib,
++  withPython ? false,
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -33,8 +34,7 @@ stdenv.mkDerivation rec {
+     gfortran.cc.lib
+     lhapdf
+     yoda
+-  ] ++ lib.optional withPython python
+-    ++ lib.optional (withPython && python.isPy3k) ncurses;
++  ] ++ lib.optional withPython python ++ lib.optional (withPython && python.isPy3k) ncurses;
+ 
+   propagatedBuildInputs = [
+     zlib
+@@ -67,7 +67,7 @@ stdenv.mkDerivation rec {
+ 
+   # None of our currently packaged versions of swig are C++17-friendly
+   # Use a workaround from https://github.com/swig/swig/issues/1538
+-  env.CXXFLAGS="-D_LIBCPP_ENABLE_CXX17_REMOVED_FEATURES";
++  env.CXXFLAGS = "-D_LIBCPP_ENABLE_CXX17_REMOVED_FEATURES";
+ 
+   meta = with lib; {
+     homepage = "http://fastnlo.hepforge.org";

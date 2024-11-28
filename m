@@ -1,63 +1,49 @@
-From: "Ivan Mincik" <ivan.mincik@gmail.com>
+From: "anmonteiro" <anmonteiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qgis: use default python version
-Date: Thu, 28 Nov 2024 07:40:08 +0000
-Message-ID: <359758.patch.145b28d89928@nixpkgs.nixlore.dev>
-In-Reply-To: <359758@nixpkgs.nixlore.dev>
-References: <359758@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocaml: don't add `bin-utils` for darwin
+Date: Thu, 28 Nov 2024 07:41:15 +0000
+Message-ID: <359759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359758/commits/145b28d89928b49544664107f520aaf9a233c4b7
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359759
+X-GitHub-Login: anmonteiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/gis/qgis/unwrapped-ltr.nix | 4 ++--
- pkgs/applications/gis/qgis/unwrapped.nix     | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+https://github.com/NixOS/nixpkgs/pull/359231 was a regression for darwin, which I'm fixing here by making the `bin-utils` dependency optional.
 
-diff --git a/pkgs/applications/gis/qgis/unwrapped-ltr.nix b/pkgs/applications/gis/qgis/unwrapped-ltr.nix
-index bc807b7e1074..af4fdd4abb68 100644
---- a/pkgs/applications/gis/qgis/unwrapped-ltr.nix
-+++ b/pkgs/applications/gis/qgis/unwrapped-ltr.nix
-@@ -30,7 +30,7 @@
- , postgresql
- , proj
- , protobuf
--, python311
-+, python3
- , qca-qt5
- , qscintilla
- , qt3d
-@@ -49,7 +49,7 @@
- }:
- 
- let
--  py = python311.override {
-+  py = python3.override {
-     self = py;
-     packageOverrides = self: super: {
-       pyqt5 = super.pyqt5.override {
-diff --git a/pkgs/applications/gis/qgis/unwrapped.nix b/pkgs/applications/gis/qgis/unwrapped.nix
-index 577dfdf5e17f..9b01df56622d 100644
---- a/pkgs/applications/gis/qgis/unwrapped.nix
-+++ b/pkgs/applications/gis/qgis/unwrapped.nix
-@@ -30,7 +30,7 @@
- , postgresql
- , proj
- , protobuf
--, python311
-+, python3
- , qca-qt5
- , qscintilla
- , qt3d
-@@ -49,7 +49,7 @@
- }:
- 
- let
--  py = python311.override {
-+  py = python3.override {
-     self = py;
-     packageOverrides = self: super: {
-       pyqt5 = super.pyqt5.override {
+Our regular source sync caught this in this gh actions build: https://github.com/nix-ocaml/nix-overlays/pull/1794
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/359759
+base-commit: 8a30b22d0a25932019abdb593485980b95633b75

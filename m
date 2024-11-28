@@ -1,17 +1,15 @@
-From: "Uthar" <Uthar@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sbcl: Disable failing doCheck on aarch64-darwin
-Date: Thu, 28 Nov 2024 16:57:33 +0000
-Message-ID: <359214.c2506515943@nixpkgs.nixlore.dev>
-In-Reply-To: <359214@nixpkgs.nixlore.dev>
-References: <359214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.soxr: fix build on x86_64-darwin
+Date: Thu, 28 Nov 2024 17:24:15 +0000
+Message-ID: <359539.merged.1732814655@nixpkgs.nixlore.dev>
+In-Reply-To: <359539@nixpkgs.nixlore.dev>
+References: <359539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359214#issuecomment-2506515943
-X-GitHub-Login: Uthar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359539
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->  it's a environment variable that gets injected into processes by mac if a file ~/.CFUserTextEncoding exists.
-
-Nasty!
+Merged into master as 8c5c3e5bc22db3e8588cf521dd3be4422fbe6bbe.

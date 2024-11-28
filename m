@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "al3xtjames" <al3xtjames@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-24.11] mesa: 24.2.7 -> 24.2.8
-Date: Thu, 28 Nov 2024 07:20:17 +0000
-Message-ID: <359751.merged.1732778417@nixpkgs.nixlore.dev>
-In-Reply-To: <359751@nixpkgs.nixlore.dev>
-References: <359751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] cargo-{audit,c,clone}: migrate to new apple-sdk pattern
+Date: Thu, 28 Nov 2024 07:21:16 +0000
+Message-ID: <359737.c2505417541@nixpkgs.nixlore.dev>
+In-Reply-To: <359737@nixpkgs.nixlore.dev>
+References: <359737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359751
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359737#issuecomment-2505417541
+X-GitHub-Login: al3xtjames
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-24.11 as 2b1f55193e46251cf228c0ebd33bf05bb690842e.
+Good point, it's optional for `cargo-audit` and `cargo-c` (though not `cargo-clone`).

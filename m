@@ -1,50 +1,52 @@
-From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
+From: "myclevorname" <myclevorname@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rl-2411: Match to master branch
-Date: Thu, 28 Nov 2024 20:23:16 +0000
-Message-ID: <359949.patch.f2a770702e4c@nixpkgs.nixlore.dev>
-In-Reply-To: <359949@nixpkgs.nixlore.dev>
-References: <359949@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tilp: init at 1.18
+Date: Thu, 28 Nov 2024 20:23:18 +0000
+Message-ID: <359950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359949/commits/f2a770702e4c0ef7b8a0adcc8204329cddebef8f
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359950
+X-GitHub-Login: myclevorname
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Other than https://github.com/NixOS/nixpkgs/pull/359942 and
-https://github.com/NixOS/nixpkgs/pull/359946, this is the only
-difference between the file on master vs release-24.11
+TILP is a program that allows for communication with TI graphing calculators. TILP [was added to Nixpkgs](https://github.com/NixOS/nixpkgs/pull/101796) in 2020, but was [dropped](https://github.com/NixOS/nixpkgs/pull/155061/commits/5ffbf9ed8114485a3fd99efcce55ec9518522e26) in 2022 due to its dependency on libglade, which [wasn't actually necessary](https://github.com/NixOS/nixpkgs/issues/76098#issuecomment-2504152186). Fixes https://github.com/CE-Programming/CEmu/issues/507
 
-Doing this allows backporting restructuring of this document on master
-without having to resolve merge conflicts
+I renamed the package to tilp due to this guideline:
+> - For the `pname` attribute:
+>
+>   - It _should_ be identical to the upstream package name.
+
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- nixos/doc/manual/release-notes/rl-2411.section.md | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
-index 663b48653010..39d00f2e290c 100644
---- a/nixos/doc/manual/release-notes/rl-2411.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2411.section.md
-@@ -749,12 +749,9 @@
-   - The `atlassian-crowd` package and its `services.crowd` NixOS module
-   - The `atlassian-jira` package and its `services.jira` NixOS module
- 
--
- - `python3Packages.nose` has been removed, as it has been deprecated and unmaintained for almost a decade and does not work on Python 3.12.
-   Please switch to `pytest` or another test runner/framework.
- 
--- torq has been removed because upstreamed went closed source.
--
- - `dotnet-sdk`, `dotnet-runtime`, and all other dotnet packages now use a
-   wrapper package containing `bin/dotnet`, build hooks, etc. If you need to
-   reference the underlying dotnet distribution (DOTNET_ROOT) you should use e.g.
-@@ -769,6 +766,8 @@
-   rather than dotnet 6. For packages that still need dotnet 6, use
-   `dotnet-sdk_6`, etc.
- 
-+- torq has been removed because upstreamed went closed source.
-+
- ## Other Notable Changes {#sec-release-24.11-notable-changes}
- 
- <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/359950
+base-commit: 12cadcb077d309327aceda215eddbe8b62c864e8

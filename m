@@ -1,15 +1,23 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xtreemfs: unpin Boost
-Date: Thu, 28 Nov 2024 08:05:45 +0000
-Message-ID: <359747.c2505484967@nixpkgs.nixlore.dev>
-In-Reply-To: <359747@nixpkgs.nixlore.dev>
-References: <359747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] buildGoModule: Use the `env` attribute to pass environment variables
+Date: Thu, 28 Nov 2024 08:06:48 +0000
+Message-ID: <359641.rc1861682228@nixpkgs.nixlore.dev>
+In-Reply-To: <359641.rc1861640394@nixpkgs.nixlore.dev>
+References: <359641@nixpkgs.nixlore.dev> <359641.rc1861640394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359747#issuecomment-2505484967
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359641#discussion_r1861682228
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems like it still gets a trickle of maintenance commits. OTOH, we’re pinning a commit even older than its 8½ year old stable version… so yeah, I wouldn’t object to dropping it. cc @7c6f434c @matejc – if we want to keep this we should probably at least bump to the current commit?
+> diff --git a/doc/languages-frameworks/go.section.md b/doc/languages-frameworks/go.section.md
+> @@ -176,13 +176,13 @@ Following example could be used to only build the example-cli and example-server
+>  
+>  Specified as a string or list of strings. Causes the builder to skip building child packages that match any of the provided values.
+>  
+> -### `CGO_ENABLED` {#var-go-CGO_ENABLED}
+> +### `env.CGO_ENABLED` {#var-go-CGO_ENABLED}
+
+I moved the paragraphs under `var-go-CGO_ENABLED` under the environment variables subsection and mentioned using the `env` attribute.

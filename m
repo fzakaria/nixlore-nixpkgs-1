@@ -1,15 +1,46 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.11] fwupd: 1.9.25 -> 2.0.1
-Date: Thu, 28 Nov 2024 04:49:47 +0000
-Message-ID: <358659.c2505257119@nixpkgs.nixlore.dev>
-In-Reply-To: <358659@nixpkgs.nixlore.dev>
-References: <358659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cups-filters: 1.28.17 -> 2.0.1
+Date: Thu, 28 Nov 2024 09:13:43 +0000
+Message-ID: <358724.c2505615291@nixpkgs.nixlore.dev>
+In-Reply-To: <358724@nixpkgs.nixlore.dev>
+References: <358724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358659#issuecomment-2505257119
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358724#issuecomment-2505615291
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure what has been the backport policy for fwupd in the past, but there are definitely plenty of packages for which we do backport minor version bumps, and new fwupd releases often include bug fixes and additional hardware support.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 358724`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 16 packages built:
+
+- cups-browsed
+- cups-filters
+- foomatic-db
+- foomatic-db-ppds
+- foomatic-db-ppds-withNonfreeDb
+- libcupsfilters
+- libppd
+- ocsinventory-agent
+- ocsinventory-agent.devdoc
+- perl538Packages.NetCUPS
+- perl538Packages.NetCUPS.devdoc
+- perl540Packages.NetCUPS
+- perl540Packages.NetCUPS.devdoc
+- ptouch-driver
+- splix
+- system-config-printer

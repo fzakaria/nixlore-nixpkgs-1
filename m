@@ -1,71 +1,41 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/17] nemo: 6.2.8 -> 6.4.2
-Date: Thu, 28 Nov 2024 14:18:44 +0000
-Message-ID: <359855.patch.d3d93401373f@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/17] nemo-emblems: 6.2.1 -> 6.4.0
+Date: Thu, 28 Nov 2024 14:18:45 +0000
+Message-ID: <359855.patch.c2cbfebd9243@nixpkgs.nixlore.dev>
 In-Reply-To: <359855@nixpkgs.nixlore.dev>
 References: <359855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359855/commits/d3d93401373f283a323d005b462ea6617a7ad82c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359855/commits/c2cbfebd92437e90357bd8608f80aedce48033b7
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/linuxmint/nemo/compare/6.2.8...6.4.2
+https://github.com/linuxmint/nemo-extensions/compare/nemo-emblems-6.2.1...6.4.0
 ---
- pkgs/by-name/ne/nemo/package.nix | 18 ++++++++++++++----
- 1 file changed, 14 insertions(+), 4 deletions(-)
+ pkgs/by-name/ne/nemo-emblems/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ne/nemo/package.nix b/pkgs/by-name/ne/nemo/package.nix
-index 8a7cee2c85a4..a73b9e60aaec 100644
---- a/pkgs/by-name/ne/nemo/package.nix
-+++ b/pkgs/by-name/ne/nemo/package.nix
-@@ -7,7 +7,7 @@
- , lib
- , stdenv
- , wrapGAppsHook3
--, libxml2
-+, libxmlb
- , gtk3
- , gvfs
- , cinnamon-desktop
-@@ -19,17 +19,26 @@
- , shared-mime-info
- , cinnamon-translations
- , libgsf
-+, python3
- }:
+diff --git a/pkgs/by-name/ne/nemo-emblems/package.nix b/pkgs/by-name/ne/nemo-emblems/package.nix
+index 6f87281ed08c..467211a3830a 100644
+--- a/pkgs/by-name/ne/nemo-emblems/package.nix
++++ b/pkgs/by-name/ne/nemo-emblems/package.nix
+@@ -6,14 +6,14 @@
  
-+let
-+  # For action-layout-editor.
-+  pythonEnv = python3.withPackages (pp: with pp; [
-+    pycairo
-+    pygobject3
-+    python-xapp
-+  ]);
-+in
- stdenv.mkDerivation rec {
-   pname = "nemo";
--  version = "6.2.8";
-+  version = "6.4.2";
+ python3.pkgs.buildPythonApplication rec {
+   pname = "nemo-emblems";
+-  version = "6.2.1";
++  version = "6.4.0";
  
+   # nixpkgs-update: no auto update
    src = fetchFromGitHub {
      owner = "linuxmint";
-     repo = pname;
-     rev = version;
--    hash = "sha256-1GJLsUlptwXcZUWIOztskV0nHA9BnPmnVeTgUwJ+QDQ=";
-+    hash = "sha256-J7GQV+T5Lsmu1eELQJE9C3uLI6SoTJNPp648MYqEHvo=";
+     repo = "nemo-extensions";
+-    rev = "nemo-emblems-${version}";
+-    hash = "sha256-HfWZntG+SHrzkN4fa3qYj9+fM6zF32qFquL/InoUi/k=";
++    rev = version;
++    hash = "sha256-39hWA4SNuEeaPA6D5mWMHjJDs4hYK7/ZdPkTyskvm5Y=";
    };
  
-   patches = [
-@@ -44,7 +53,8 @@ stdenv.mkDerivation rec {
-     glib
-     gtk3
-     cinnamon-desktop
--    libxml2
-+    libxmlb # action-layout-editor
-+    pythonEnv
-     xapp
-     libexif
-     exempi
+   format = "setuptools";

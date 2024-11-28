@@ -1,89 +1,71 @@
 From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Modules.docling-core: 2.3.2 -> 2.16.1
-Date: Thu, 28 Nov 2024 08:25:37 +0000
-Message-ID: <359783.patch.371745963769@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.docling-parse: 2.0.3 -> 3.1.2
+Date: Thu, 28 Nov 2024 08:25:38 +0000
+Message-ID: <359783.patch.2150d69a544c@nixpkgs.nixlore.dev>
 In-Reply-To: <359783@nixpkgs.nixlore.dev>
 References: <359783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359783/commits/3717459637694848fe677768c6cb649fe7b64ce5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359783/commits/2150d69a544c4b8bb0ae1f6602dfff212a1d2875
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/docling-core/default.nix   | 24 +++++++++++++++----
- 1 file changed, 19 insertions(+), 5 deletions(-)
+ .../python-modules/docling-parse/default.nix   | 18 +++++++++++++++---
+ 1 file changed, 15 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/docling-core/default.nix b/pkgs/development/python-modules/docling-core/default.nix
-index 9cb68ab3a0aa..b714265bf136 100644
---- a/pkgs/development/python-modules/docling-core/default.nix
-+++ b/pkgs/development/python-modules/docling-core/default.nix
-@@ -3,12 +3,18 @@
-   buildPythonPackage,
-   fetchFromGitHub,
+diff --git a/pkgs/development/python-modules/docling-parse/default.nix b/pkgs/development/python-modules/docling-parse/default.nix
+index 6273905c4207..ee8b4e8c7d13 100644
+--- a/pkgs/development/python-modules/docling-parse/default.nix
++++ b/pkgs/development/python-modules/docling-parse/default.nix
+@@ -7,26 +7,30 @@
+   cxxopts,
    poetry-core,
-+  # dependencies
-   jsonref,
-   jsonschema,
-   pandas,
-   pillow,
-   pydantic,
-   tabulate,
-+  pyyaml,
-+  typing-extensions,
-+  transformers,
-+  typer,
-+  latex2mathml,
-   jsondiff,
-   requests,
+   pybind11,
+-  tabulate,
+   zlib,
+   nlohmann_json,
+   utf8cpp,
+   libjpeg,
+   qpdf,
+   loguru-cpp,
++  # python dependencies
++  tabulate,
++  pillow,
++  pydantic,
++  docling-core,
    pytestCheckHook,
-@@ -16,14 +22,14 @@
+ }:
  
  buildPythonPackage rec {
-   pname = "docling-core";
--  version = "2.3.2";
-+  version = "2.16.1";
+   pname = "docling-parse";
+-  version = "2.0.3";
++  version = "3.1.2";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "DS4SD";
-     repo = "docling-core";
+     repo = "docling-parse";
      tag = "v${version}";
--    hash = "sha256-N8rL+5bCVF4Qi5eqgkaB2r3LTYoqTVPeK4gQ6stiW/w=";
-+    hash = "sha256-oW/jX9IHCpztc0FDm8/3OzDmOxM92jrkFq/JeAcI9ZA=";
+-    hash = "sha256-pZJ7lneg4ftAoWS5AOflkkKCwZGF4TJIuqDjq4W4VBw=";
++    hash = "sha256-SgVLk1kruUSjtzuo/5YFY4Keha8zMzovm/UeCtfGaNY=";
    };
  
-   build-system = [
-@@ -31,12 +37,18 @@ buildPythonPackage rec {
-   ];
+   dontUseCmakeConfigure = true;
+@@ -61,6 +65,14 @@ buildPythonPackage rec {
  
    dependencies = [
--    jsonref
-     jsonschema
--    pandas
--    pillow
-     pydantic
-+    jsonref
      tabulate
-+    pandas
 +    pillow
-+    pyyaml
-+    typing-extensions
-+    transformers
-+    # semchunk
-+    typer
-+    latex2mathml
-   ];
- 
-   pythonRelaxDeps = [
-@@ -47,6 +59,8 @@ buildPythonPackage rec {
-     "docling_core"
-   ];
- 
-+  doCheck = false;
++    pydantic
++    docling-core
++  ];
 +
-   nativeCheckInputs = [
-     jsondiff
-     pytestCheckHook
++  pythonRelaxDeps = [
++    "pydantic"
++    "pillow"
+   ];
+ 
+   pythonImportsCheck = [

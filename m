@@ -1,23 +1,17 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] buildGoModule: Use the `env` attribute to pass environment variables
-Date: Thu, 28 Nov 2024 07:32:16 +0000
-Message-ID: <359641.rc1861640394@nixpkgs.nixlore.dev>
-In-Reply-To: <359641.patch.3b1ec755ca88@nixpkgs.nixlore.dev>
-References: <359641@nixpkgs.nixlore.dev> <359641.patch.3b1ec755ca88@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_electricsheep:_add_patch_for_Boost_=E2=89=A5_1.?= =?utf-8?q?85?=
+Date: Thu, 28 Nov 2024 07:32:56 +0000
+Message-ID: <359748.rc1861640983@nixpkgs.nixlore.dev>
+In-Reply-To: <359748.patch.8fa5e5b33f9d@nixpkgs.nixlore.dev>
+References: <359748@nixpkgs.nixlore.dev> <359748.patch.8fa5e5b33f9d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359641#discussion_r1861640394
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359748#discussion_r1861640983
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/go.section.md b/doc/languages-frameworks/go.section.md
-> @@ -176,13 +176,13 @@ Following example could be used to only build the example-cli and example-server
->  
->  Specified as a string or list of strings. Causes the builder to skip building child packages that match any of the provided values.
->  
-> -### `CGO_ENABLED` {#var-go-CGO_ENABLED}
-> +### `env.CGO_ENABLED` {#var-go-CGO_ENABLED}
+> diff --git a/pkgs/by-name/el/electricsheep/boost-1.85.patch b/pkgs/by-name/el/electricsheep/boost-1.85.patch
 
-There is a section about "Controlling the Go environment" (L248), which is hinting at GOFLAGS and the other things you'd like to see in `env.`. Maybe we can somehow join these? Preferably move that sec directly under the var section and env.CGO_ENABLED into it.
+You could avoid carrying a copy of the patch if you don't delete your upstream branch and use `https://github.com/scottdraves/electricsheep/commit/a8a7f4460b8f46ca752389f3e1fa43b5c95f2bac.patch` as the url. Besides, I don't think Github ever garbage collects these URLs, but I couldn't find any docs about that.

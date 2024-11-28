@@ -1,17 +1,15 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] warp-terminal: 0.2024.11.19.08.02.stable_01 -> 0.2024.11.19.08.02.stable_03
-Date: Thu, 28 Nov 2024 19:58:52 +0000
-Message-ID: <359477.c2506705607@nixpkgs.nixlore.dev>
-In-Reply-To: <359477@nixpkgs.nixlore.dev>
-References: <359477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] nixos/binfmt: add option `addEmulatedSystemsToNixSandbox`
+Date: Thu, 28 Nov 2024 20:00:29 +0000
+Message-ID: <359316.merged.1732824029@nixpkgs.nixlore.dev>
+In-Reply-To: <359316@nixpkgs.nixlore.dev>
+References: <359316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359477#issuecomment-2506705607
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359316
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, I just noticed...
-
-Please change to target master; the update will arrive at `nixos-unstable` by itself
+Merged into release-24.11 as 8ab985890c21d85b20c4524c3dde8009d026992d.

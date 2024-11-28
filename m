@@ -1,32 +1,38 @@
-From: "rewine" <luhongxu@deepin.org>
+From: "developomp" <developomp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clazy: use the default version of llvmPackages
-Date: Thu, 28 Nov 2024 09:59:04 +0000
-Message-ID: <359807.patch.5a05a339d838@nixpkgs.nixlore.dev>
-In-Reply-To: <359807@nixpkgs.nixlore.dev>
-References: <359807@nixpkgs.nixlore.dev>
+Subject: Package request: krunker
+Date: Thu, 28 Nov 2024 09:59:42 +0000
+Message-ID: <359808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359807/commits/5a05a339d838d6d2c18c80193d2e60ff78391987
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/359808
+X-GitHub-Login: developomp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+## Project description
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d5cf9339704a..90a1a8651858 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5980,8 +5980,7 @@ with pkgs;
-   };
- 
-   clazy = callPackage ../development/tools/analysis/clazy {
--    llvmPackages = llvmPackages_14;
--    stdenv = llvmPackages_14.stdenv;
-+    stdenv = llvmPackages.stdenv;
-   };
- 
-   #Use this instead of stdenv to build with clang
+Krunker.io is a free Multiplayer Online Game.
+
+## Metadata
+
+* homepage URL: https://krunker.io
+* source URL:
+  * https://client2.krunker.io/setup.AppImage
+  * https://client2.krunker.io/setup.dmg
+* license:
+* platforms: linux, darwin
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/359808

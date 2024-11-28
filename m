@@ -1,48 +1,42 @@
 From: "Moraxyc" <i@qaq.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] pywal16: add man page
-Date: Thu, 28 Nov 2024 06:18:49 +0000
-Message-ID: <359741.patch.3a78dd097dd7@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] pywal16: add optional-dependencies
+Date: Thu, 28 Nov 2024 06:18:50 +0000
+Message-ID: <359741.patch.9f4747e9d0ec@nixpkgs.nixlore.dev>
 In-Reply-To: <359741@nixpkgs.nixlore.dev>
 References: <359741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359741/commits/3a78dd097dd7057624dc492ce3f5064c6d988cc5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359741/commits/9f4747e9d0ec8f808c07bab6f3f3fd197b6ae1a5
 X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/py/pywal16/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/by-name/py/pywal16/package.nix | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
 diff --git a/pkgs/by-name/py/pywal16/package.nix b/pkgs/by-name/py/pywal16/package.nix
-index 37fe05ee5df1..211a9229fb34 100644
+index 211a9229fb34..466475af7006 100644
 --- a/pkgs/by-name/py/pywal16/package.nix
 +++ b/pkgs/by-name/py/pywal16/package.nix
-@@ -3,6 +3,7 @@
-   python3,
-   fetchFromGitHub,
-   imagemagick,
-+  installShellFiles,
- }:
+@@ -37,6 +37,19 @@ python3.pkgs.buildPythonApplication rec {
  
- python3.pkgs.buildPythonApplication rec {
-@@ -19,11 +20,17 @@ python3.pkgs.buildPythonApplication rec {
+   pythonImportsCheck = [ "pywal" ];
  
-   build-system = [ python3.pkgs.setuptools ];
- 
-+  nativeBuildInputs = [ installShellFiles ];
++  optional-dependencies = with python3.pkgs; {
++    colorthief = [ colorthief ];
++    colorz = [ colorz ];
++    fast-colorthief = [ fast-colorthief ];
++    haishoku = [ haishoku ];
++    all = [
++      colorthief
++      colorz
++      ast-colorthief
++      haishoku
++    ];
++  };
 +
-   nativeCheckInputs = [
-     python3.pkgs.pytestCheckHook
-     imagemagick
-   ];
- 
-+  postInstall = ''
-+    installManPage data/man/man1/wal.1
-+  '';
-+
-   preCheck = ''
-     export HOME=$(mktemp -d)
-   '';
+   meta = {
+     description = "16 colors fork of pywal";
+     homepage = "https://github.com/eylles/pywal16";

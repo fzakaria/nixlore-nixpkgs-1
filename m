@@ -1,31 +1,20 @@
-From: "Alexander Sieg" <alex@xanderio.de>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] cyclonedx-cli: add team cyberus to maintainers
-Date: Thu, 28 Nov 2024 13:18:03 +0000
-Message-ID: <359842.patch.7ce5501df046@nixpkgs.nixlore.dev>
-In-Reply-To: <359842@nixpkgs.nixlore.dev>
-References: <359842@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.05] desktopToDarwinBundle: fix 16x, 32x app icons
+Date: Thu, 28 Nov 2024 13:19:57 +0000
+Message-ID: <359843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359842/commits/7ce5501df0460974a6286b5d7389743c4f241fbb
-X-GitHub-Login: xanderio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359843
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cy/cyclonedx-cli/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-24.05`, triggered by a label in #358247.
 
-diff --git a/pkgs/by-name/cy/cyclonedx-cli/package.nix b/pkgs/by-name/cy/cyclonedx-cli/package.nix
-index 06ff0b9c6b7c..2938acbc49af 100644
---- a/pkgs/by-name/cy/cyclonedx-cli/package.nix
-+++ b/pkgs/by-name/cy/cyclonedx-cli/package.nix
-@@ -32,7 +32,7 @@ buildDotnetModule rec {
-     description = "CycloneDX CLI tool for SBOM analysis, merging, diffs and format conversions";
-     homepage = "https://github.com/CycloneDX/cyclonedx-cli";
-     changelog = "https://github.com/CycloneDX/cyclonedx-cli/releases/tag/v${version}";
--    maintainers = with maintainers; [ thillux ];
-+    maintainers = (with maintainers; [ thillux ]) ++ teams.cyberus.members;
-     license = licenses.asl20;
-     platforms = with platforms; (linux ++ darwin);
-     mainProgram = "cyclonedx";
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/359843
+base-commit: 0c5b4ecbed5b155b705336aa96d878e55acd8685

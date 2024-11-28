@@ -1,75 +1,53 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "ShadowReaper420" <ShadowReaper420@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.qcodes: 0.50.0 -> 0.50.1
-Date: Thu, 28 Nov 2024 12:03:46 +0000
-Message-ID: <359828.c2505960621@nixpkgs.nixlore.dev>
-In-Reply-To: <359828@nixpkgs.nixlore.dev>
-References: <359828@nixpkgs.nixlore.dev>
+Subject: Nexusmods-app doesn't create .desktop file
+Date: Thu, 28 Nov 2024 12:03:53 +0000
+Message-ID: <359833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359828#issuecomment-2505960621
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/359833
+X-GitHub-Login: ShadowReaper420
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Describe the bug
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Hi, After installing Nexusmods-app from nixpkgs I am unable to run it from my app launcher or terminal.
 
-Command: `nixpkgs-review pr 359828`
+## Steps To Reproduce
 
----
-### `x86_64-linux`
+Steps to reproduce the behavior:
 
-  :white_check_mark: 8 packages built:
+1. Install the package
+2. Check your app launcher
+3. It's not there....
 
-- python311Packages.qcodes
-- python311Packages.qcodes-contrib-drivers
-- python311Packages.qcodes-contrib-drivers.dist
-- python311Packages.qcodes.dist
-- python312Packages.qcodes
-- python312Packages.qcodes-contrib-drivers
-- python312Packages.qcodes-contrib-drivers.dist
-- python312Packages.qcodes.dist
+## Expected behavior
 
----
-### `aarch64-linux`
+For there to be a .desktop file and to able to launch the app
 
-  :white_check_mark: 8 packages built:
+## Metadata
+```
 
-- python311Packages.qcodes
-- python311Packages.qcodes-contrib-drivers
-- python311Packages.qcodes-contrib-drivers.dist
-- python311Packages.qcodes.dist
-- python312Packages.qcodes
-- python312Packages.qcodes-contrib-drivers
-- python312Packages.qcodes-contrib-drivers.dist
-- python312Packages.qcodes.dist
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.52, NixOS, 24.11 (Vicuna), 24.11.20240926.1925c60`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.7`
+ - nixpkgs: `/nix/store/fpivx4sjcp2vk4rp9nhliln5cwcp3kc6-source`
+```
+## Notify maintainers
 
 ---
-### `x86_64-darwin`
 
-  :white_check_mark: 8 packages built:
-
-- python311Packages.qcodes
-- python311Packages.qcodes-contrib-drivers
-- python311Packages.qcodes-contrib-drivers.dist
-- python311Packages.qcodes.dist
-- python312Packages.qcodes
-- python312Packages.qcodes-contrib-drivers
-- python312Packages.qcodes-contrib-drivers.dist
-- python312Packages.qcodes.dist
+Note for maintainers: Please tag this issue in your PR.
 
 ---
-### `aarch64-darwin`
 
-  :white_check_mark: 8 packages built:
+Add a :+1: [reaction] to [issues you find important].
 
-- python311Packages.qcodes
-- python311Packages.qcodes-contrib-drivers
-- python311Packages.qcodes-contrib-drivers.dist
-- python311Packages.qcodes.dist
-- python312Packages.qcodes
-- python312Packages.qcodes-contrib-drivers
-- python312Packages.qcodes-contrib-drivers.dist
-- python312Packages.qcodes.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/359833

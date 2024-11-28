@@ -1,15 +1,15 @@
-From: "Daru-san" <Daru-san@users.noreply.github.com>
+From: "Nanotwerp" <Nanotwerp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elia: init at 1.9.0
-Date: Wed, 20 Nov 2024 15:44:07 +0000
-Message-ID: <317782.closed.1732117447@nixpkgs.nixlore.dev>
-In-Reply-To: <317782@nixpkgs.nixlore.dev>
-References: <317782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] caddy: add support for compiling with Caddy modules (plugins)
+Date: Thu, 28 Nov 2024 20:04:53 +0000
+Message-ID: <317881.c2506710786@nixpkgs.nixlore.dev>
+In-Reply-To: <317881@nixpkgs.nixlore.dev>
+References: <317881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317782
-X-GitHub-Login: Daru-san
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317881#issuecomment-2506710786
+X-GitHub-Login: Nanotwerp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closing. Superseded by #358586!

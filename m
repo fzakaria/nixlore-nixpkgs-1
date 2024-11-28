@@ -1,139 +1,59 @@
-From: "Peter Waller" <p@pwaller.net>
+From: "pjungkamp" <pjungkamp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llvmPackages: Drop buildLlvmTools from llvm package derivations
-Date: Thu, 28 Nov 2024 21:30:24 +0000
-Message-ID: <359967.patch.c4c393e464f7@nixpkgs.nixlore.dev>
-In-Reply-To: <359967@nixpkgs.nixlore.dev>
-References: <359967@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vpl-gpu-rt: Set platforms to x86_64-linux only
+Date: Thu, 28 Nov 2024 21:31:33 +0000
+Message-ID: <359968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359967/commits/c4c393e464f7e90a658c3fcbbf4de84f926c3751
-X-GitHub-Login: pwaller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359968
+X-GitHub-Login: pjungkamp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This an RFC in the form of a patch.
+The upstream README notes:
 
-I've noticed that if you try to build a (buildPlatform != hostPlatform)
-llvmPackages which aren't available via hydra, you incur a build of
-LLVM.
+> Operating System:
+> - Linux x86-64 fully supported
+> - Linux x86 only build
 
-(For example, pkgsStatic.llvmPackages_git.llvm does two builds of LLVM).
+But the SSE4 optimizations in the `ipp` library depend on x86_64 specific assembly.
 
-LLVM has the capability of cross-building an llvm-tblgen internally. And
-tablegen is relatively cheap to rebuild, only requiring 8 CPU minutes or
-so to build. LLVM is much more expensive to build.
+Any platform except for x86_64 seems to be broken here.
 
-So I propose to drop LLVM_TABLEGEN_EXE and related variables and let the
-LLVM build system do its thing. It does mean that a buildPlatform
-llvm-tblgen will get built (and discarded) repeatedly in different
-derivations (e.g. in .llvm and .clang), but at least it is less
-expensive than building LLVM and Clang twice.
+Closes #359086
 
-Note that I haven't interfered with the cross compiler wrapper logic,
-I think buildLlvmTools must remain there, only the llvm packages
-themselves.
+@evanrichter do you agree here?
 
-Signed-off-by: Peter Waller <p@pwaller.net>
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../compilers/llvm/common/bolt/default.nix           |  6 +-----
- .../compilers/llvm/common/clang/default.nix          | 12 +-----------
- .../compilers/llvm/common/lld/default.nix            |  2 --
- .../compilers/llvm/common/llvm/default.nix           |  2 --
- .../compilers/llvm/common/mlir/default.nix           |  3 ---
- 5 files changed, 2 insertions(+), 23 deletions(-)
 
-diff --git a/pkgs/development/compilers/llvm/common/bolt/default.nix b/pkgs/development/compilers/llvm/common/bolt/default.nix
-index d62841b48d0a..6b65b59d2c3a 100644
---- a/pkgs/development/compilers/llvm/common/bolt/default.nix
-+++ b/pkgs/development/compilers/llvm/common/bolt/default.nix
-@@ -51,11 +51,7 @@ stdenv.mkDerivation (finalAttrs: {
-     libxml2
-   ];
- 
--  cmakeFlags =
--    lib.optionals (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
--      (lib.cmakeFeature "LLVM_TABLEGEN_EXE" "${buildLlvmTools.llvm}/bin/llvm-tblgen")
--    ]
--    ++ devExtraCmakeFlags;
-+  cmakeFlags = devExtraCmakeFlags;
- 
-   postUnpack = ''
-     chmod -R u+w -- $sourceRoot/..
-diff --git a/pkgs/development/compilers/llvm/common/clang/default.nix b/pkgs/development/compilers/llvm/common/clang/default.nix
-index 88f5dfd84d6a..2422c78b3da1 100644
---- a/pkgs/development/compilers/llvm/common/clang/default.nix
-+++ b/pkgs/development/compilers/llvm/common/clang/default.nix
-@@ -13,7 +13,6 @@
- , release_version
- , version
- , python3
--, buildLlvmTools
- , fixDarwinDylibNames
- , enableManpages ? false
- , clang-tools-extra_src ? null
-@@ -63,16 +62,7 @@ let
-       "-DSPHINX_OUTPUT_MAN=ON"
-       "-DSPHINX_OUTPUT_HTML=OFF"
-       "-DSPHINX_WARNINGS_AS_ERRORS=OFF"
--    ] ++ lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) ([
--      "-DLLVM_TABLEGEN_EXE=${buildLlvmTools.llvm}/bin/llvm-tblgen"
--      "-DCLANG_TABLEGEN=${buildLlvmTools.libclang.dev}/bin/clang-tblgen"
--    ] ++ lib.optionals (lib.versionAtLeast release_version "15") [
--      # Added in LLVM15:
--      # `clang-tidy-confusable-chars-gen`: https://github.com/llvm/llvm-project/commit/c3574ef739fbfcc59d405985a3a4fa6f4619ecdb
--      # `clang-pseudo-gen`: https://github.com/llvm/llvm-project/commit/cd2292ef824591cc34cc299910a3098545c840c7
--      "-DCLANG_TIDY_CONFUSABLE_CHARS_GEN=${buildLlvmTools.libclang.dev}/bin/clang-tidy-confusable-chars-gen"
--      "-DCLANG_PSEUDO_GEN=${buildLlvmTools.libclang.dev}/bin/clang-pseudo-gen"
--    ]) ++ lib.optional (lib.versionAtLeast release_version "20") "-DLLVM_DIR=${libllvm.dev}/lib/cmake/llvm"
-+    ] ++ lib.optional (lib.versionAtLeast release_version "20") "-DLLVM_DIR=${libllvm.dev}/lib/cmake/llvm"
-       ++ devExtraCmakeFlags;
- 
-     postPatch = ''
-diff --git a/pkgs/development/compilers/llvm/common/lld/default.nix b/pkgs/development/compilers/llvm/common/lld/default.nix
-index 32cf5cb46460..9676979ff097 100644
---- a/pkgs/development/compilers/llvm/common/lld/default.nix
-+++ b/pkgs/development/compilers/llvm/common/lld/default.nix
-@@ -56,8 +56,6 @@ stdenv.mkDerivation (rec {
-     "-DLLVM_CONFIG_PATH=${libllvm.dev}/bin/llvm-config${lib.optionalString (stdenv.hostPlatform != stdenv.buildPlatform) "-native"}"
-   ] ++ lib.optionals (lib.versionAtLeast release_version "15") [
-     "-DLLD_INSTALL_PACKAGE_DIR=${placeholder "dev"}/lib/cmake/lld"
--  ] ++ lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
--    "-DLLVM_TABLEGEN_EXE=${buildLlvmTools.llvm}/bin/llvm-tblgen"
-   ] ++ devExtraCmakeFlags;
- 
-   # Musl's default stack size is too small for lld to be able to link Firefox.
-diff --git a/pkgs/development/compilers/llvm/common/llvm/default.nix b/pkgs/development/compilers/llvm/common/llvm/default.nix
-index bd384108408c..d173c71851f1 100644
---- a/pkgs/development/compilers/llvm/common/llvm/default.nix
-+++ b/pkgs/development/compilers/llvm/common/llvm/default.nix
-@@ -27,7 +27,6 @@
- , zlib
- , which
- , sysctl
--, buildLlvmTools
- , debugVersion ? false
- , doCheck ? !stdenv.hostPlatform.isAarch32 && (if lib.versionOlder release_version "15" then stdenv.hostPlatform.isLinux else true)
-   && (!stdenv.hostPlatform.isx86_32 /* TODO: why */) && (!stdenv.hostPlatform.isMusl)
-@@ -382,7 +381,6 @@ stdenv.mkDerivation (finalAttrs: {
-     "-DCAN_TARGET_i386=false"
-   ] ++ optionals ((stdenv.hostPlatform != stdenv.buildPlatform) && !(stdenv.buildPlatform.canExecute stdenv.hostPlatform)) [
-     "-DCMAKE_CROSSCOMPILING=True"
--    "-DLLVM_TABLEGEN=${buildLlvmTools.llvm}/bin/llvm-tblgen"
-     (
-       let
-         nativeCC = pkgsBuildBuild.targetPackages.stdenv.cc;
-diff --git a/pkgs/development/compilers/llvm/common/mlir/default.nix b/pkgs/development/compilers/llvm/common/mlir/default.nix
-index 9c3c71c3b705..31d29b37f89a 100644
---- a/pkgs/development/compilers/llvm/common/mlir/default.nix
-+++ b/pkgs/development/compilers/llvm/common/mlir/default.nix
-@@ -64,9 +64,6 @@ stdenv.mkDerivation rec {
-     "-DLLVM_ENABLE_PIC=OFF"
-     "-DLLVM_BUILD_STATIC=ON"
-     "-DLLVM_LINK_LLVM_DYLIB=OFF"
--  ] ++ lib.optionals ((stdenv.hostPlatform != stdenv.buildPlatform) && !(stdenv.buildPlatform.canExecute stdenv.hostPlatform)) [
--    "-DLLVM_TABLEGEN_EXE=${buildLlvmTools.llvm}/bin/llvm-tblgen"
--    "-DMLIR_TABLEGEN_EXE=${buildLlvmTools.mlir}/bin/mlir-tblgen"
-   ] ++ devExtraCmakeFlags;
- 
-   outputs = [ "out" "dev" ];
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/359968
+base-commit: 62510f7f048fb770847add86b810cee3c1087e41

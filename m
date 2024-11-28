@@ -1,47 +1,117 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "aucub" <78630225+aucub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] obs-studio-plugins.input-overlay: 5.0.5 -> 5.0.6
-Date: Thu, 28 Nov 2024 21:35:24 +0000
-Message-ID: <359973@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] obs-studio-plugins.input-overlay: 5.0.5 -> 5.0.6
+Date: Thu, 28 Nov 2024 21:35:25 +0000
+Message-ID: <359973.patch.f6b4c1a4d75b@nixpkgs.nixlore.dev>
+In-Reply-To: <359973@nixpkgs.nixlore.dev>
+References: <359973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359973
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359973/commits/f6b4c1a4d75bee647c29104710c531398c1a8bab
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #358818
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../obs-studio/plugins/input-overlay.nix      | 69 +++++++++++--------
+ 1 file changed, 40 insertions(+), 29 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/359973
-base-commit: 9a6d55f8252446f46a17989917ede4cfcb88a3b7
+diff --git a/pkgs/applications/video/obs-studio/plugins/input-overlay.nix b/pkgs/applications/video/obs-studio/plugins/input-overlay.nix
+index aff145b1fc74..f818cf689cb1 100644
+--- a/pkgs/applications/video/obs-studio/plugins/input-overlay.nix
++++ b/pkgs/applications/video/obs-studio/plugins/input-overlay.nix
+@@ -1,32 +1,50 @@
+-{ stdenv, lib
+-, fetchFromGitHub
+-, cmake
+-, pkg-config
+-, obs-studio
+-, libuiohook
+-, qtbase
+-, xorg
+-, libxkbcommon
+-, libxkbfile
+-, SDL2
++{
++  stdenv,
++  lib,
++  fetchFromGitHub,
++  cmake,
++  pkg-config,
++  obs-studio,
++  libuiohook,
++  qtbase,
++  xorg,
++  libxkbcommon,
++  libxkbfile,
++  SDL2,
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "obs-input-overlay";
+-  version = "5.0.5";
++  version = "5.0.6";
++
+   src = fetchFromGitHub {
+     owner = "univrsal";
+     repo = "input-overlay";
+-    rev = "v${version}";
+-    hash = "sha256-9HqEz+KnTt8MyhwqFWjalbl3H/DCzumckXMctCGhs3o=";
++    rev = "refs/tags/${version}";
++    hash = "sha256-ju4u7hhx+hTuq7Oh0DBPV8RRM8zqyyvYV74KymU0+2c=";
+     fetchSubmodules = true;
+   };
+ 
+-  nativeBuildInputs = [ cmake pkg-config ];
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++  ];
++
+   buildInputs = [
+-    obs-studio libuiohook qtbase SDL2
+-    xorg.libX11 xorg.libXau xorg.libXdmcp xorg.libXtst xorg.libXext
+-    xorg.libXi xorg.libXt xorg.libXinerama libxkbcommon libxkbfile
++    obs-studio
++    libuiohook
++    qtbase
++    SDL2
++    xorg.libX11
++    xorg.libXau
++    xorg.libXdmcp
++    xorg.libXtst
++    xorg.libXext
++    xorg.libXi
++    xorg.libXt
++    xorg.libXinerama
++    libxkbcommon
++    libxkbfile
+   ];
+ 
+   cmakeFlags = [
+@@ -37,21 +55,14 @@ stdenv.mkDerivation rec {
+     sed -i '/set(CMAKE_CXX_FLAGS "-march=native")/d' 'source/CMakeLists.txt'
+   '';
+ 
+-  postInstall = ''
+-    mkdir $out/lib $out/share
+-    mv $out/obs-plugins/64bit $out/lib/obs-plugins
+-    rm -rf $out/obs-plugins
+-    mv $out/data $out/share/obs
+-  '';
+-
+   dontWrapQtApps = true;
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Show keyboard, gamepad and mouse input on stream";
+     homepage = "https://github.com/univrsal/input-overlay";
+-    maintainers = with maintainers; [ glittershark ];
+-    license = licenses.gpl2;
+-    platforms = platforms.linux;
++    maintainers = with lib.maintainers; [ glittershark ];
++    license = lib.licenses.gpl2;
++    platforms = lib.platforms.linux;
+     # never built on aarch64-linux since first introduction in nixpkgs
+     broken = stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64;
+   };

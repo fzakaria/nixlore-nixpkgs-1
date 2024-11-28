@@ -1,17 +1,21 @@
-From: "shyim" <shyim@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fastly: 10.16.0 -> 10.17.0
-Date: Thu, 28 Nov 2024 12:27:25 +0000
-Message-ID: <359629.r2468016980@nixpkgs.nixlore.dev>
-In-Reply-To: <359629@nixpkgs.nixlore.dev>
-References: <359629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gswatcher: init at 1.7.1
+Date: Thu, 28 Nov 2024 12:27:54 +0000
+Message-ID: <359789.c2506005513@nixpkgs.nixlore.dev>
+In-Reply-To: <359789@nixpkgs.nixlore.dev>
+References: <359789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359629#pullrequestreview-2468016980
-X-GitHub-Login: shyim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359789#issuecomment-2506005513
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Thank you so much for packaging this!
 
-Reviewed-by: shyim <shyim@users.noreply.github.com>
+Looks like it's building correctly. However, I am getting an error on launch:
+
+![image](https://github.com/user-attachments/assets/8232dfd7-56fd-4c6d-aa78-9f7b930982b4)
+
+When trying to add a server, the program freezes.

@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_scheherazade-new:_4.000_=E2=86=92_4.300?=
-Date: Thu, 28 Nov 2024 07:29:45 +0000
-Message-ID: <359413.c2505429139@nixpkgs.nixlore.dev>
-In-Reply-To: <359413@nixpkgs.nixlore.dev>
-References: <359413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.iocsearcher: 1.0.0 -> 2.4.3-unstable-2024-10-08
+Date: Thu, 28 Nov 2024 07:37:24 +0000
+Message-ID: <359545.merged.1732779444@nixpkgs.nixlore.dev>
+In-Reply-To: <359545@nixpkgs.nixlore.dev>
+References: <359545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359413#issuecomment-2505429139
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359545
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #359754
+Merged into master as 991195ade7f0dcc19bc80967885ed4f743a7eaa9.

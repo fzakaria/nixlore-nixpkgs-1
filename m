@@ -1,57 +1,71 @@
 From: "Alex Chapman" <alex@farfromthere.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] python312Packages.crewai-tools: init at 0.14.0
-Date: Thu, 28 Nov 2024 01:29:34 +0000
-Message-ID: <359718.patch.a6f79bc60b27@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] python312Packages.crewai: init at 0.80.0
+Date: Thu, 28 Nov 2024 01:29:35 +0000
+Message-ID: <359718.patch.bfc2dd5fecbc@nixpkgs.nixlore.dev>
 In-Reply-To: <359718@nixpkgs.nixlore.dev>
 References: <359718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359718/commits/a6f79bc60b2749f4340d34b8dc50710ac5fe0d3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359718/commits/bfc2dd5fecbc44601475e1e0af0517d16c81891c
 X-GitHub-Login: AJChapman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/crewai-tools/default.nix   | 78 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 80 insertions(+)
- create mode 100644 pkgs/development/python-modules/crewai-tools/default.nix
+ .../python-modules/crewai/default.nix         | 124 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |   2 +
+ 2 files changed, 126 insertions(+)
+ create mode 100644 pkgs/development/python-modules/crewai/default.nix
 
-diff --git a/pkgs/development/python-modules/crewai-tools/default.nix b/pkgs/development/python-modules/crewai-tools/default.nix
+diff --git a/pkgs/development/python-modules/crewai/default.nix b/pkgs/development/python-modules/crewai/default.nix
 new file mode 100644
-index 000000000000..e4cecead1c8f
+index 000000000000..b57eae9d8079
 --- /dev/null
-+++ b/pkgs/development/python-modules/crewai-tools/default.nix
-@@ -0,0 +1,78 @@
++++ b/pkgs/development/python-modules/crewai/default.nix
+@@ -0,0 +1,124 @@
 +{
 +  lib,
 +  stdenv,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +  pythonOlder,
++  gitUpdater,
 +
 +  # build-system
 +  hatchling,
 +
 +  # dependencies
 +  pydantic,
-+  pytest,
-+  lancedb,
++  langchain,
 +  openai,
++  opentelemetry-api,
++  opentelemetry-sdk,
++  opentelemetry-exporter-otlp-proto-http,
++  instructor,
++  regex,
++  crewai-tools,
++  click,
++  python-dotenv,
++  appdirs,
++  jsonref,
++  json-repair,
++  auth0-python,
++  litellm,
++  pyvis,
++  uv,
++  tomli-w,
++  tomli,
 +  chromadb,
-+  pytube,
-+  requests,
-+  beautifulsoup4,
-+  selenium,
-+  docx2txt,
-+  docker,
-+  embedchain,
++
++  # optionals
++  agentops,
++  mem0ai,
 +}:
 +
-+buildPythonPackage {
-+  pname = "crewai-tools";
-+  version = "0.14.0";
++buildPythonPackage rec {
++  pname = "crewai";
++  version = "0.80.0";
 +
 +  pyproject = true;
 +
@@ -59,30 +73,49 @@ index 000000000000..e4cecead1c8f
 +
 +  src = fetchFromGitHub {
 +    owner = "crewAIInc";
-+    repo = "crewAI-tools";
-+    # Note: There are no tagged releases yet so we just use the latest revision
-+    rev = "03f77f0"; # "refs/tags/${version}";
-+    hash = "sha256-sxb6nBVoTTOAOs11uwDbtgH9cJ7yc7gwqxhoftgdVMU=";
++    repo = "crewAI";
++    rev = "refs/tags/${version}";
++    hash = "sha256-MVWNjV2S2l96tEeaH+3sKftUVRDSkx0dLpfMbWsRRdc=";
 +  };
 +
 +  dependencies = [
 +    pydantic
-+    pytest
-+    lancedb
++    langchain
 +    openai
++    opentelemetry-api
++    opentelemetry-sdk
++    opentelemetry-exporter-otlp-proto-http
++    instructor
++    regex
++    crewai-tools
++    click
++    python-dotenv
++    appdirs
++    jsonref
++    json-repair
++    auth0-python
++    litellm
++    pyvis
++    uv
++    tomli-w
++    tomli
 +    chromadb
-+    pytube
-+    requests
-+    beautifulsoup4
-+    selenium
-+    docx2txt
-+    docker
-+    embedchain
 +  ];
 +
-+  pythonRemoveDeps = [
-+    # This is really only a development dependency
-+    "pyright"
++  optional-dependencies =
++    let
++      extras = {
++        tools = [ crewai-tools ];
++        agentops = [ agentops ];
++        mem0 = [ mem0ai ];
++      };
++    in
++    extras // { all = lib.concatLists (lib.attrValues extras); };
++
++  pythonRelaxDeps = [
++    "pyvis"
++    "tomli"
++    "tomli-w"
 +  ];
 +
 +  build-system = [ hatchling ];
@@ -91,27 +124,40 @@ index 000000000000..e4cecead1c8f
 +
 +  doCheck = true;
 +
-+  pythonImportsCheck = [ "crewai[tools]" ];
++  # This is for the import check.
++  # Importing crewai needs a writable CREWAI_STORAGE_DIR.
++  postInstall = ''
++    export CREWAI_STORAGE_DIR=$(mktemp -d)
++  '';
++
++  pythonImportsCheck = [ "crewai" ];
++
++  passthru.updateScript = gitUpdater { };
 +
 +  meta = {
-+    description = "Library for building tools for CrewAI, and a collection of pre-built tools.";
-+    # Note: There are no releases yet so the closest thing to a download page is the github page
-+    downloadPage = "https://github.com/crewAIInc/crewAI-tools";
++    changelog = "https://github.com/crewAIInc/crewAI/releases";
++    description = "Framework for orchestrating role-playing, autonomous AI agents.";
++    downloadPage = "https://github.com/crewAIInc/crewAI/releases/tag/${version}";
 +    homepage = "https://www.crewai.com/";
 +    license = lib.licenses.mit;
++    longDescription = ''
++      Framework for orchestrating role-playing, autonomous AI agents.
++      By fostering collaborative intelligence, CrewAI empowers agents
++      to work together seamlessly, tackling complex tasks.
++    '';
 +    maintainers = with lib.maintainers; [ alexchapman ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 650719240f6d..5a778df0fce0 100644
+index 5a778df0fce0..eb8d79641b51 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
 @@ -2684,6 +2684,8 @@ self: super: with self; {
  
    credstash = callPackage ../development/python-modules/credstash { };
  
-+  crewai-tools = callPackage ../development/python-modules/crewai-tools { };
++  crewai = callPackage ../development/python-modules/crewai { };
 +
-   criticality-score = callPackage ../development/python-modules/criticality-score { };
+   crewai-tools = callPackage ../development/python-modules/crewai-tools { };
  
-   crocoddyl = toPythonModule (pkgs.crocoddyl.override {
+   criticality-score = callPackage ../development/python-modules/criticality-score { };

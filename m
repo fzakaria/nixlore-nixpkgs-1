@@ -1,12 +1,12 @@
 From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] mpvScripts: Use `lib.packagesFromDirectoryRecursive`
-Date: Thu, 28 Nov 2024 23:40:09 +0000
-Message-ID: <359866.c2506855655@nixpkgs.nixlore.dev>
+Date: Thu, 28 Nov 2024 23:40:14 +0000
+Message-ID: <359866.c2506855680@nixpkgs.nixlore.dev>
 In-Reply-To: <359866@nixpkgs.nixlore.dev>
 References: <359866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359866#issuecomment-2506855655
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359866#issuecomment-2506855680
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,7 +19,7 @@ Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 Command: `nixpkgs-review pr 359866`
 
 ---
-### `aarch64-darwin`
+### `x86_64-linux`
 
   :white_check_mark: 8 packages built:
 

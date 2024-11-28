@@ -1,17 +1,17 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "vog" <vog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mpvScripts: Use `lib.packagesFromDirectoryRecursive`
-Date: Thu, 28 Nov 2024 23:32:52 +0000
-Message-ID: <359866.c2506852392@nixpkgs.nixlore.dev>
-In-Reply-To: <359866@nixpkgs.nixlore.dev>
-References: <359866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.melange: init at 4.0.1-52 + 4.0.0-51 + 4.0.0-414
+Date: Thu, 28 Nov 2024 23:33:43 +0000
+Message-ID: <359923.c2506852785@nixpkgs.nixlore.dev>
+In-Reply-To: <359923@nixpkgs.nixlore.dev>
+References: <359923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359866#issuecomment-2506852392
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359923#issuecomment-2506852785
+X-GitHub-Login: vog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> btw i had already put out a PR for this #359714 but they're 99% identical so lets go with yours since it doesn't have merge conflicts :)
+I believe the latest version of my pull request addresses all discussed issues.
 
-Oh, sorry I completely missed it  >_>'
+@anmonteiro @Lassulus Is there anything else that I should take care of?

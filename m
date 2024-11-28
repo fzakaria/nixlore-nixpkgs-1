@@ -1,17 +1,31 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Use GHA eval to assign rebuild labels
-Date: Thu, 28 Nov 2024 08:43:52 +0000
-Message-ID: <359704.c2505554434@nixpkgs.nixlore.dev>
-In-Reply-To: <359704@nixpkgs.nixlore.dev>
-References: <359704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.findimports: 2.5.1 -> 2.5.2
+Date: Thu, 28 Nov 2024 08:44:03 +0000
+Message-ID: <359769.c2505554788@nixpkgs.nixlore.dev>
+In-Reply-To: <359769@nixpkgs.nixlore.dev>
+References: <359769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359704#issuecomment-2505554434
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359769#issuecomment-2505554788
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Would be nice to get a comment from GitHub actions on PRs:
+## `nixpkgs-review` result
 
-And if that is deemed to be too much clutter in the PR, the same output could also be added to the action log (hidden behind the "details" link).
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 359769`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- circup
+- circup.dist
+- python311Packages.findimports
+- python311Packages.findimports.dist
+- python312Packages.findimports
+- python312Packages.findimports.dist

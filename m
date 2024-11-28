@@ -1,17 +1,17 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "RodEsp" <RodEsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs_{20,22}: fix test-os failure
-Date: Thu, 28 Nov 2024 16:09:14 +0000
-Message-ID: <359526.r2468525365@nixpkgs.nixlore.dev>
-In-Reply-To: <359526@nixpkgs.nixlore.dev>
-References: <359526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] warp-terminal: 0.2024.11.19.08.02.stable_01 -> 0.2024.11.19.08.02.stable_03
+Date: Thu, 28 Nov 2024 16:12:36 +0000
+Message-ID: <359477.c2506448404@nixpkgs.nixlore.dev>
+In-Reply-To: <359477@nixpkgs.nixlore.dev>
+References: <359477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359526#pullrequestreview-2468525365
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359477#issuecomment-2506448404
+X-GitHub-Login: RodEsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Thanks @DontEatOreo!
 
-Reviewed-by: aduh95 <aduh95@users.noreply.github.com>
+I'll rebase in a few mins when I'm at my computer but in terms of the title, I don't see a difference between what you posted and the current title. But maybe I'm missing something?

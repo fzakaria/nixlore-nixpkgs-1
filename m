@@ -1,53 +1,26 @@
-From: "blinry" <blinry@users.noreply.github.com>
+From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: pyxel: No module named 'pyxel.cli'
-Date: Thu, 28 Nov 2024 12:28:17 +0000
-Message-ID: <359836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] factoriolab: 3.8.1 -> 3.8.4
+Date: Thu, 28 Nov 2024 12:29:17 +0000
+Message-ID: <359720.c2506008117@nixpkgs.nixlore.dev>
+In-Reply-To: <359720@nixpkgs.nixlore.dev>
+References: <359720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/359836
-X-GitHub-Login: blinry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359720#issuecomment-2506008117
+X-GitHub-Login: PatrickDaG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Describe the bug
+## `nixpkgs-review` result
 
-When building pyxel on the current master (cee3b715318cc3d748862b0736718ac69f73db53), and running the resulting binary, I get the following error:
-```
-Traceback (most recent call last):
-  File "/nix/store/835662msvvs4am7ndqpv0y5zf3nmpqyz-pyxel-2.1.6/bin/.pyxel-wrapped", line 6, in <module>
-    from pyxel.cli import cli
-ModuleNotFoundError: No module named 'pyxel.cli'
-```
-## Steps To Reproduce
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Steps to reproduce the behavior:
-
-1. `nix run nixpkgs#pyxel`
-
-## Metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.12.1, NixOS, 25.05 (Warbler), 25.05.20241125.4633a7c`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.24.10`
- - nixpkgs: `/nix/store/frfyxcpzsdasdin76x83krbhpgkis8b0-source`
-
-## Notify maintainers
-
-@TomaSajt
+Command: `nixpkgs-review pr 359720`
 
 ---
+### `x86_64-linux`
 
-Note for maintainers: Please tag this issue in your PR.
+  :white_check_mark: 1 package built:
 
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/359836
+- factoriolab

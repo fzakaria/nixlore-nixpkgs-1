@@ -1,27 +1,15 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "Astavie" <Astavie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lla: init at 0.2.9
-Date: Thu, 28 Nov 2024 12:40:02 +0000
-Message-ID: <359293.rc1862105400@nixpkgs.nixlore.dev>
-In-Reply-To: <359293.rc1862046071@nixpkgs.nixlore.dev>
-References: <359293@nixpkgs.nixlore.dev> <359293.rc1862046071@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_zrythm_1.0.0-rc2_=E2=86=92_1.0.0?=
+Date: Thu, 28 Nov 2024 12:43:57 +0000
+Message-ID: <359350.c2506035351@nixpkgs.nixlore.dev>
+In-Reply-To: <359350@nixpkgs.nixlore.dev>
+References: <359350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359293#discussion_r1862105400
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/359350#issuecomment-2506035351
+X-GitHub-Login: Astavie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ll/lla/package.nix b/pkgs/by-name/ll/lla/package.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +  meta = {
-> +    description = "Modern alternative to ls";
-> +    longDescription = ''
-> +      `lla` is a high-performance, extensible alternative to the traditional ls command, written in Rust.
-> +      It offers enhanced functionality, customizable output, and a plugin system for extended capabilities.
-> +    '';
-> +    homepage = "https://github.com/triyanox/lla";
-> +    changelog = "https://github.com/triyanox/lla/blob/refs/tags/${version}/CHANGELOG.md";
-
-Oops
+The @r-ryantm bot should update zrythm to 1.0.0 and open a PR once it gets around to checking the zrythm package again, or perhaps someone could run the update script manually and open a PR. I won't be able to do that myself in the coming few days.

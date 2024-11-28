@@ -1,35 +1,15 @@
-From: "hukasu" <hukasu@users.noreply.github.com>
+From: "lukas-mertens" <lukas-mertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: vogl
-Date: Thu, 28 Nov 2024 18:06:33 +0000
-Message-ID: <359907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafanaPlugins.grafana-github-datasource: init at 1.9.2
+Date: Thu, 28 Nov 2024 18:06:59 +0000
+Message-ID: <359906.closed.1732817219@nixpkgs.nixlore.dev>
+In-Reply-To: <359906@nixpkgs.nixlore.dev>
+References: <359906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/359907
-X-GitHub-Login: hukasu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359906
+X-GitHub-Login: lukas-mertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Project description
-Valve's graphics profiler
-
-## Metadata
-
-* homepage URL: https://github.com/ValveSoftware/vogl
-* source URL: https://github.com/ValveSoftware/vogl
-* license: mit
-* platforms: unix, linux, darwin, windows
-
----
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/359907
+Closed without merging.

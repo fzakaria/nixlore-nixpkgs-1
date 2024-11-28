@@ -1,41 +1,47 @@
-From: "Emil Thorsoe" <jekarlson@gmail.com>
+From: "KSJ2000" <KSJ2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] enableAllTerminfo: re-add unbroken contour
-Date: Thu, 28 Nov 2024 09:31:33 +0000
-Message-ID: <359803.patch.6b729dc6eacf@nixpkgs.nixlore.dev>
-In-Reply-To: <359803@nixpkgs.nixlore.dev>
-References: <359803@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] psst: add darwin support; unstable-2024-10-24 -> 0-unstable-2025-02-22
+Date: Thu, 28 Nov 2024 09:32:21 +0000
+Message-ID: <359804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359803/commits/6b729dc6eacf389230e48e0dfcb2e89f82de8767
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359804
+X-GitHub-Login: KSJ2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 92a4d1d60df2ee3fac4f3989fdff2cd8019a9f20)
----
- nixos/modules/config/terminfo.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+Closes https://github.com/NixOS/nixpkgs/issues/359335
 
-diff --git a/nixos/modules/config/terminfo.nix b/nixos/modules/config/terminfo.nix
-index 78d4847092d5..53ae04f236ab 100644
---- a/nixos/modules/config/terminfo.nix
-+++ b/nixos/modules/config/terminfo.nix
-@@ -27,9 +27,6 @@
-     # This should not contain packages that are broken or can't build, since it
-     # will break this expression
-     #
--    # Currently broken packages:
--    # - contour
--    #
-     # can be generated with:
-     # lib.attrNames (lib.filterAttrs
-     #  (_: drv: (builtins.tryEval (lib.isDerivation drv && drv ? terminfo)).value)
-@@ -39,6 +36,7 @@
-         with pkgs.pkgsBuildBuild;
-         [
-           alacritty
-+          contour
-           foot
-           kitty
-           mtm
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/359804
+base-commit: 241bdd94c68f9d7d1d28d524c861b4e15a690594

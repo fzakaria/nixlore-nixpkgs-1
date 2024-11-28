@@ -1,42 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] davinci-resolve: 19.0.2 -> 19.1
-Date: Thu, 28 Nov 2024 19:56:43 +0000
-Message-ID: <359934.patch.8872fb10ac34@nixpkgs.nixlore.dev>
-In-Reply-To: <359934@nixpkgs.nixlore.dev>
-References: <359934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.melange: init at 4.0.1-52 + 4.0.0-51 + 4.0.0-414
+Date: Thu, 28 Nov 2024 19:58:23 +0000
+Message-ID: <359923.rc1862644517@nixpkgs.nixlore.dev>
+In-Reply-To: <359923.rc1862606808@nixpkgs.nixlore.dev>
+References: <359923@nixpkgs.nixlore.dev> <359923.rc1862606808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359934/commits/8872fb10ac344b4f880e3a6ed7d59ee95c681aa8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359923#discussion_r1862644517
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/davinci-resolve/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/tools/ocaml/melange/default.nix b/pkgs/development/tools/ocaml/melange/default.nix
+> @@ -0,0 +1,65 @@
+> +{
 
-diff --git a/pkgs/applications/video/davinci-resolve/default.nix b/pkgs/applications/video/davinci-resolve/default.nix
-index 686821482e6d..d66202afcc71 100644
---- a/pkgs/applications/video/davinci-resolve/default.nix
-+++ b/pkgs/applications/video/davinci-resolve/default.nix
-@@ -34,7 +34,7 @@ let
-   davinci = (
-     stdenv.mkDerivation rec {
-       pname = "davinci-resolve${lib.optionalString studioVariant "-studio"}";
--      version = "19.0.2";
-+      version = "19.1";
- 
-       nativeBuildInputs = [
-         (appimage-run.override { buildFHSEnv = buildFHSEnvChroot; } )
-@@ -55,8 +55,8 @@ let
-           outputHashAlgo = "sha256";
-           outputHash =
-             if studioVariant
--            then "sha256-q11stWFWRDUebAUzGH23R3Spd3EdDG85+6yB/srYCJY="
--            else "sha256-dYTrO0wpIN68WhBovmYLK5uWOQ1nubpSyKqPCDMPMiM=";
-+            then "sha256-uEUZt0TQ4XrAag6NoCPUtYSnkwpwh3BNlol1z/EmP9E="
-+            else "sha256-3VVyfXT/mZFuf2GGkNS47ErSdAGpdUUwwwKY19zBBZo=";
- 
-           impureEnvVars = lib.fetchers.proxyImpureEnvVars;
- 
+I think the later sounds like a good idea, but I'm not an expert in the ocaml ecosystem :)

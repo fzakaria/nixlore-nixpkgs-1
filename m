@@ -1,92 +1,73 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/17] cinnamon-common: 6.2.9 -> 6.4.1
-Date: Thu, 28 Nov 2024 14:18:34 +0000
-Message-ID: <359855.patch.7392ad0ac211@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/17] cinnamon-control-center: 6.2.0 -> 6.4.0
+Date: Thu, 28 Nov 2024 14:18:35 +0000
+Message-ID: <359855.patch.8c1957866a00@nixpkgs.nixlore.dev>
 In-Reply-To: <359855@nixpkgs.nixlore.dev>
 References: <359855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359855/commits/7392ad0ac211623b44492e79b561043d800f5fef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359855/commits/8c1957866a00bdb20793163719d74efc14da6a14
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/linuxmint/cinnamon/compare/6.2.9...6.4.1
----
- pkgs/by-name/ci/cinnamon-common/package.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+https://github.com/linuxmint/cinnamon-control-center/compare/6.2.0...6.4.0
 
-diff --git a/pkgs/by-name/ci/cinnamon-common/package.nix b/pkgs/by-name/ci/cinnamon-common/package.nix
-index 538884f8278c..1f9410611301 100644
---- a/pkgs/by-name/ci/cinnamon-common/package.nix
-+++ b/pkgs/by-name/ci/cinnamon-common/package.nix
-@@ -9,6 +9,7 @@
- , cjs
- , evolution-data-server
- , fetchFromGitHub
-+, gcr
- , gdk-pixbuf
- , gettext
- , libgnomekbd
-@@ -18,6 +19,7 @@
- , gtk3
- , intltool
- , json-glib
-+, libsecret
- , libstartup_notification
- , libXtst
- , libXdamage
-@@ -71,13 +73,13 @@ in
- # TODO (after 25.05 branch-off): Rename to pkgs.cinnamon
+The datetime panel was removed, so I assume we don't need tzdata anymore.
+---
+ .../by-name/ci/cinnamon-control-center/package.nix | 14 ++------------
+ 1 file changed, 2 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/by-name/ci/cinnamon-control-center/package.nix b/pkgs/by-name/ci/cinnamon-control-center/package.nix
+index 2c9308f15a92..f18f5329679a 100644
+--- a/pkgs/by-name/ci/cinnamon-control-center/package.nix
++++ b/pkgs/by-name/ci/cinnamon-control-center/package.nix
+@@ -19,7 +19,6 @@
+ , libgudev
+ , libwacom
+ , wrapGAppsHook3
+-, tzdata
+ , glibc
+ , libnma
+ , modemmanager
+@@ -34,13 +33,13 @@
+ 
  stdenv.mkDerivation rec {
-   pname = "cinnamon-common";
--  version = "6.2.9";
-+  version = "6.4.1";
+   pname = "cinnamon-control-center";
+-  version = "6.2.0";
++  version = "6.4.0";
  
    src = fetchFromGitHub {
      owner = "linuxmint";
-     repo = "cinnamon";
+     repo = pname;
      rev = version;
--    hash = "sha256-CW87zZogjdTOCp6mx5ctV6T9YQVQGo3yw0lPTkiCNkE=";
-+    hash = "sha256-xkM6t1AiFpfAJOUEP2eeWBtYLQa36FNxrpPiRgHot3w=";
+-    hash = "sha256-Blod69RzPTE3DztRo0PK0MKCE+vq0HWrcJcC/1e8eRI=";
++    hash = "sha256-hS1vFrwMYUinFLWx33nnlcXwcMkqDCivElI1HaZsSSE=";
    };
  
-   patches = [
-@@ -94,11 +96,13 @@ stdenv.mkDerivation rec {
-     cjs
-     dbus
-     evolution-data-server # for calendar-server
-+    gcr
-     gdk-pixbuf
-     glib
-     gsound
-     gtk3
-     json-glib
-+    libsecret
-     libstartup_notification
-     libXtst
-     libXdamage
-@@ -136,6 +140,7 @@ stdenv.mkDerivation rec {
-     intltool
-     gtk-doc
-     perl
-+    python3.pkgs.libsass # for pysassc
-     python3.pkgs.wrapPython
-     pkg-config
+   buildInputs = [
+@@ -57,7 +56,6 @@ stdenv.mkDerivation rec {
+     colord
+     libgudev
+     libwacom
+-    tzdata
+     networkmanager
+     libnma
+     modemmanager
+@@ -67,15 +65,7 @@ stdenv.mkDerivation rec {
+     upower
    ];
-@@ -160,12 +165,13 @@ stdenv.mkDerivation rec {
-       substituteInPlace ./modules/cs_info.py              --replace-fail "lspci" "${pciutils}/bin/lspci"
-       substituteInPlace ./modules/cs_keyboard.py          --replace-fail "/usr/bin/cinnamon-dbus-command" "$out/bin/cinnamon-dbus-command"
-       substituteInPlace ./modules/cs_themes.py            --replace-fail "$out/share/cinnamon/styles.d" "/run/current-system/sw/share/cinnamon/styles.d"
-+      substituteInPlace ./modules/cs_user.py              --replace-fail "/usr/bin/passwd" "/run/wrappers/bin/passwd"
-     popd
  
-     substituteInPlace ./files/usr/bin/cinnamon-session-{cinnamon,cinnamon2d} \
-       --replace-fail "exec cinnamon-session" "exec ${cinnamon-session}/bin/cinnamon-session"
- 
--    patchShebangs src/data-to-c.pl
-+    patchShebangs src/data-to-c.pl data/theme/parse-sass.sh
+-  /* ./panels/datetime/test-timezone.c:4:#define TZ_DIR "/usr/share/zoneinfo/"
+-    ./panels/datetime/tz.h:32:#  define TZ_DATA_FILE "/usr/share/zoneinfo/zone.tab"
+-    ./panels/datetime/tz.h:34:#  define TZ_DATA_FILE "/usr/share/lib/zoneinfo/tab/zone_sun.tab" */
+-
+   postPatch = ''
+-    sed 's|TZ_DIR "/usr/share/zoneinfo/"|TZ_DIR "${tzdata}/share/zoneinfo/"|g' -i ./panels/datetime/test-timezone.c
+-    sed 's|TZ_DATA_FILE "/usr/share/zoneinfo/zone.tab"|TZ_DATA_FILE "${tzdata}/share/zoneinfo/zone.tab"|g' -i ./panels/datetime/tz.h
+-    sed 's|"/usr/share/i18n/locales/"|"${glibc}/share/i18n/locales/"|g' -i panels/datetime/test-endianess.c
+-
+     patchShebangs meson_install_schemas.py
    '';
  
-   postInstall = ''

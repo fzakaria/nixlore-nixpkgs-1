@@ -1,13 +1,13 @@
-From: "aqrln" <aqrln@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] prisma,prisma-engines: 5.22.0 -> 6.0.1
-Date: Thu, 28 Nov 2024 22:08:26 +0000
-Message-ID: <359944.c2506803324@nixpkgs.nixlore.dev>
-In-Reply-To: <359944@nixpkgs.nixlore.dev>
-References: <359944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.halohome: 0.6.0 -> 0.7.0
+Date: Thu, 28 Nov 2024 22:09:03 +0000
+Message-ID: <359990.c2506803657@nixpkgs.nixlore.dev>
+In-Reply-To: <359990@nixpkgs.nixlore.dev>
+References: <359990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359944#issuecomment-2506803324
-X-GitHub-Login: aqrln
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359990#issuecomment-2506803657
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,18 +16,14 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review`
+Command: `nixpkgs-review pr 359990`
 
 ---
-### `aarch64-linux`
-
-  :fast_forward: 1 package blacklisted:
-
-- nixos-install-tools
+### `x86_64-linux`
 
   :white_check_mark: 4 packages built:
 
-- documenso
-- pingvin-share.backend
-- prisma
-- prisma-engines
+- python311Packages.halohome
+- python311Packages.halohome.dist
+- python312Packages.halohome
+- python312Packages.halohome.dist

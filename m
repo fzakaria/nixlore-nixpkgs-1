@@ -1,21 +1,15 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "amozeo" <amozeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] strawberry: 1.1.3 -> 1.2.2
-Date: Thu, 28 Nov 2024 17:56:58 +0000
-Message-ID: <358024.r2468668901@nixpkgs.nixlore.dev>
-In-Reply-To: <358024@nixpkgs.nixlore.dev>
-References: <358024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add warning for configuration file copy in flake systems
+Date: Thu, 28 Nov 2024 18:02:15 +0000
+Message-ID: <357824.r2468673501@nixpkgs.nixlore.dev>
+In-Reply-To: <357824@nixpkgs.nixlore.dev>
+References: <357824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358024#pullrequestreview-2468668901
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357824#pullrequestreview-2468673501
+X-GitHub-Login: amozeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-If this is being formatted, it should be done with [`nixfmt`](https://github.com/NixOS/nixfmt)
-
-> Does this need a release note entry?
-
-As you're dropping the Qt 5 version of the package, I would recommend it
+Consider adding module warning. When system is evaluated from a flake, `config.nixpkgs.flake.source` is defined, [here](https://github.com/NixOS/nixpkgs/blob/aa912dbb9570dcf7534e5ce7a3eea32b264db688/flake.nix#L74).

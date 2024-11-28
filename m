@@ -1,26 +1,32 @@
 From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/os-release: make default_hostname distribution default
-Date: Thu, 28 Nov 2024 08:26:53 +0000
-Message-ID: <359571.rc1861719866@nixpkgs.nixlore.dev>
-In-Reply-To: <359571.patch.5a6ea278da9a@nixpkgs.nixlore.dev>
-References: <359571@nixpkgs.nixlore.dev> <359571.patch.5a6ea278da9a@nixpkgs.nixlore.dev>
+Date: Thu, 28 Nov 2024 08:26:56 +0000
+Message-ID: <359571.r2467099878@nixpkgs.nixlore.dev>
+In-Reply-To: <359571@nixpkgs.nixlore.dev>
+References: <359571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359571#discussion_r1861719866
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359571#pullrequestreview-2467099878
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/misc/version.nix b/nixos/modules/misc/version.nix
-> @@ -41,7 +41,7 @@ let
->        IMAGE_VERSION = optionalString (config.system.image.version != null) config.system.image.version;
->        VARIANT = optionalString (cfg.variantName != null) cfg.variantName;
->        VARIANT_ID = optionalString (cfg.variant_id != null) cfg.variant_id;
-> -      DEFAULT_HOSTNAME = config.networking.fqdnOrHostName;
-> +      DEFAULT_HOSTNAME = optionalString (config.networking.hostName != "") config.networking.fqdnOrHostName;
-
-I may be misunderstanding the manual page, but I think both implementations are incorrect. This setting should not deviate from the distribution default, which is `config.system.nixos.distroId`. An user setting a different hostname should not alter the distribution default.
-```suggestion
-      DEFAULT_HOSTNAME = config.system.nixos.distroId;
-```
+**For reference, the relevant /etc/os-release manual page.**
+## Distribution-level defaults and metadata
+  **`DEFAULT_HOSTNAME=`**
+> A string specifying the hostname if [`hostname(5)`](https://www.freedesktop.org/software/systemd/man/latest/hostname.html) is not
+> present and no other configuration source specifies the
+> hostname. Must be either a single DNS label (a string
+> composed of 7-bit ASCII lower-case characters and no spaces
+> or dots, limited to the format allowed for DNS domain name
+> labels), or a sequence of such labels separated by single
+> dots that forms a valid DNS FQDN. The hostname must be at
+> most 64 characters, which is a Linux limitation (DNS allows
+> longer names).
+>
+> See [`org.freedesktop.hostname1(5)`](https://www.freedesktop.org/software/systemd/man/latest/org.freedesktop.hostname1.html) for a description of how
+> [`systemd-hostnamed.service(8)`](https://www.freedesktop.org/software/systemd/man/latest/systemd-hostnamed.service.html) determines the fallback
+> hostname.
+>
+> Added in version 248.

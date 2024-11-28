@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protobuf: 28.3 -> 29.0
-Date: Thu, 28 Nov 2024 19:48:35 +0000
-Message-ID: <359933.c2506697412@nixpkgs.nixlore.dev>
-In-Reply-To: <359933@nixpkgs.nixlore.dev>
-References: <359933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Use GHA eval to assign rebuild labels
+Date: Thu, 28 Nov 2024 19:49:07 +0000
+Message-ID: <359704.c2506697842@nixpkgs.nixlore.dev>
+In-Reply-To: <359704@nixpkgs.nixlore.dev>
+References: <359704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359933#issuecomment-2506697412
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359704#issuecomment-2506697842
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build protobuf protobuf.tests
+It works now! https://github.com/tweag/nixpkgs/pull/102#event-15468930686

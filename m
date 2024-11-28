@@ -1,17 +1,26 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpactor: 2024.11.05.0 -> 2024.11.28.0
-Date: Thu, 28 Nov 2024 20:06:14 +0000
-Message-ID: <359939.r2468775373@nixpkgs.nixlore.dev>
-In-Reply-To: <359939@nixpkgs.nixlore.dev>
-References: <359939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glab: 1.49.0 -> 1.50.0
+Date: Thu, 28 Nov 2024 20:07:26 +0000
+Message-ID: <359935.c2506712979@nixpkgs.nixlore.dev>
+In-Reply-To: <359935@nixpkgs.nixlore.dev>
+References: <359935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359939#pullrequestreview-2468775373
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359935#issuecomment-2506712979
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 359935`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- glab

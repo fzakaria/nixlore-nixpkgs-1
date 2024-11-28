@@ -1,15 +1,15 @@
-From: "RodEsp" <RodEsp@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] warp-terminal: 0.2024.11.19.08.02.stable_01 -> 0.2024.11.19.08.02.stable_03
-Date: Thu, 28 Nov 2024 16:14:59 +0000
-Message-ID: <359477.c2506452334@nixpkgs.nixlore.dev>
-In-Reply-To: <359477@nixpkgs.nixlore.dev>
-References: <359477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rman: fix build with GCC 14
+Date: Thu, 28 Nov 2024 16:15:25 +0000
+Message-ID: <359353.c2506453100@nixpkgs.nixlore.dev>
+In-Reply-To: <359353@nixpkgs.nixlore.dev>
+References: <359353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359477#issuecomment-2506452334
-X-GitHub-Login: RodEsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359353#issuecomment-2506453100
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oooh, I didn't realize the commit needed to have that format too. My bad. Will fix!
+By the way, with this (and my other open PRs) I can build my entire desktop system on staging (+ strictDepsByDefault) :slightly_smiling_face:

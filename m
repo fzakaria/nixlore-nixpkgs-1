@@ -1,413 +1,135 @@
 From: "nicoo" <nicoo@mur.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] mpvScripts: Use `lib.packagesFromDirectoryRecursive`
-Date: Thu, 28 Nov 2024 15:19:36 +0000
-Message-ID: <359866.patch.1bca51002363@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_2/2]_mpvScripts:_mpv_=E2=86=92_builtins?=
+Date: Thu, 28 Nov 2024 15:19:37 +0000
+Message-ID: <359866.patch.e7535d9bc9b0@nixpkgs.nixlore.dev>
 In-Reply-To: <359866@nixpkgs.nixlore.dev>
 References: <359866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359866/commits/1bca51002363052af0c52e5867494c583476b87c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359866/commits/e7535d9bc9b06377cfb61ba937246a7c5c3a3884
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As a side-effect, scripts built from the same repo are now grouped into attrsets.
-Aliases for the current scripts were added.
 ---
- pkgs/applications/video/mpv/default.nix       |   2 +-
- pkgs/applications/video/mpv/scripts.nix       | 124 ++++++++++++++
- .../video/mpv/scripts/default.nix             | 159 ------------------
- pkgs/applications/video/mpv/scripts/mpv.nix   |  26 +--
- .../video/mpv/scripts/occivink.nix            |  34 ++--
- 5 files changed, 157 insertions(+), 188 deletions(-)
- create mode 100644 pkgs/applications/video/mpv/scripts.nix
- delete mode 100644 pkgs/applications/video/mpv/scripts/default.nix
+ pkgs/applications/video/mpv/scripts.nix       |  2 +-
+ .../video/mpv/scripts/builtins.nix            | 44 +++++++++++++++++++
+ pkgs/applications/video/mpv/scripts/mpv.nix   | 44 -------------------
+ 3 files changed, 45 insertions(+), 45 deletions(-)
+ create mode 100644 pkgs/applications/video/mpv/scripts/builtins.nix
+ delete mode 100644 pkgs/applications/video/mpv/scripts/mpv.nix
 
-diff --git a/pkgs/applications/video/mpv/default.nix b/pkgs/applications/video/mpv/default.nix
-index 30a3fa8be994..e66f19778605 100644
---- a/pkgs/applications/video/mpv/default.nix
-+++ b/pkgs/applications/video/mpv/default.nix
-@@ -282,7 +282,7 @@ stdenv.mkDerivation (finalAttrs: {
-       ;
- 
-     wrapper = callPackage ./wrapper.nix { };
--    scripts = callPackage ./scripts { };
-+    scripts = callPackage ./scripts.nix { };
- 
-     tests = {
-       inherit (nixosTests) mpv;
 diff --git a/pkgs/applications/video/mpv/scripts.nix b/pkgs/applications/video/mpv/scripts.nix
-new file mode 100644
-index 000000000000..06df10beecd5
---- /dev/null
+index 06df10beecd5..151674c8a958 100644
+--- a/pkgs/applications/video/mpv/scripts.nix
 +++ b/pkgs/applications/video/mpv/scripts.nix
-@@ -0,0 +1,124 @@
+@@ -95,7 +95,7 @@ let
+       ];
+ 
+   mkAliases = self: {
+-    inherit (self.mpv)
++    inherit (self.builtins)
+       acompressor
+       autocrop
+       autodeint
+diff --git a/pkgs/applications/video/mpv/scripts/builtins.nix b/pkgs/applications/video/mpv/scripts/builtins.nix
+new file mode 100644
+index 000000000000..5e0af3403fb2
+--- /dev/null
++++ b/pkgs/applications/video/mpv/scripts/builtins.nix
+@@ -0,0 +1,44 @@
 +{
 +  lib,
-+  config,
-+  newScope,
-+  runCommand,
++  buildLua,
++  mpv-unwrapped,
 +}:
 +
 +let
-+  unionOfDisjoints = lib.fold lib.attrsets.unionOfDisjoint { };
-+
-+  addTests =
-+    attrPath: drv:
-+    if !lib.isDerivation drv then
-+      drv
-+    else
-+      let
-+        name = lib.concatStringsSep "." attrPath;
-+
-+        inherit (drv) scriptName;
-+        scriptPath = "share/mpv/scripts/${scriptName}";
-+        fullScriptPath = "${drv}/${scriptPath}";
-+      in
-+      drv.overrideAttrs (old: {
-+        passthru = (old.passthru or { }) // {
-+          tests = unionOfDisjoints [
-+            (old.passthru.tests or { })
-+
-+            {
-+              scriptName-is-valid =
-+                runCommand "mpvScripts.${name}.passthru.tests.scriptName-is-valid"
-+                  {
-+                    meta.maintainers = with lib.maintainers; [ nicoo ];
-+                    preferLocalBuild = true;
-+                  }
-+                  ''
-+                    if [ -e "${fullScriptPath}" ]; then
-+                      touch $out
-+                    else
-+                      echo "mpvScripts.${name} does not contain a script named \"${scriptName}\"" >&2
-+                      exit 1
-+                    fi
-+                  '';
-+            }
-+
-+            # can't check whether `fullScriptPath` is a directory, in pure-evaluation mode
-+            (lib.optionalAttrs
-+              (
-+                !lib.any (s: lib.hasSuffix s drv.passthru.scriptName) [
-+                  ".js"
-+                  ".lua"
-+                  ".so"
-+                ]
-+              )
-+              {
-+                single-main-in-script-dir =
-+                  runCommand "mpvScripts.${name}.passthru.tests.single-main-in-script-dir"
-+                    {
-+                      meta.maintainers = with lib.maintainers; [ nicoo ];
-+                      preferLocalBuild = true;
-+                    }
-+                    ''
-+                      die() {
-+                        echo "$@" >&2
-+                        exit 1
-+                      }
-+
-+                      cd "${drv}/${scriptPath}"  # so the glob expands to filenames only
-+                      mains=( main.* )
-+                      if [ "''${#mains[*]}" -eq 1 ]; then
-+                        touch $out
-+                      elif [ "''${#mains[*]}" -eq 0 ]; then
-+                        die "'${scriptPath}' contains no 'main.*' file"
-+                      else
-+                        die "'${scriptPath}' contains multiple 'main.*' files:" "''${mains[*]}"
-+                      fi
-+                    '';
-+              }
-+            )
-+          ];
-+        };
-+      });
-+
-+  scope =
-+    self:
-+    with lib;
-+    pipe
-+      {
-+        inherit (self) callPackage;
-+        directory = ./scripts;
-+      }
-+      [
-+        packagesFromDirectoryRecursive
-+        recurseIntoAttrs
-+        (mapAttrsRecursiveCond (x: x.recurseForDerivations or false) addTests)
-+      ];
-+
-+  mkAliases = self: {
-+    inherit (self.mpv)
-+      acompressor
-+      autocrop
-+      autodeint
-+      autoload
-+      ; # added 2024-11-28
-+    inherit (self.occivink)
-+      blacklistExtensions
-+      crop
-+      encode
-+      seekTo
-+      ; # added 2024-11-28
-+    youtube-quality = throw "'youtube-quality' is no longer maintained, use 'quality-menu' instead"; # added 2023-07-14
-+  };
-+in
-+
-+lib.pipe scope [
-+  (lib.makeScope newScope)
-+  (
-+    self:
++  mkBuiltin =
++    name: args:
 +    let
-+      aliases = mkAliases self;
++      srcPath = "TOOLS/lua/${name}.lua";
 +    in
-+    assert builtins.intersectAttrs self aliases == { };
-+    self // lib.optionalAttrs config.allowAliases aliases
-+  )
-+]
-diff --git a/pkgs/applications/video/mpv/scripts/default.nix b/pkgs/applications/video/mpv/scripts/default.nix
-deleted file mode 100644
-index 5e3d3aa4e3ab..000000000000
---- a/pkgs/applications/video/mpv/scripts/default.nix
-+++ /dev/null
-@@ -1,159 +0,0 @@
--{
--  lib,
--  config,
--  newScope,
--  runCommand,
--}:
--
--let
--  unionOfDisjoints = lib.fold lib.attrsets.unionOfDisjoint { };
--
--  addTests =
--    attrPath: drv:
--    if !lib.isDerivation drv then
--      drv
--    else
--      let
--        name = lib.concatStringsSep "." attrPath;
--
--        inherit (drv) scriptName;
--        scriptPath = "share/mpv/scripts/${scriptName}";
--        fullScriptPath = "${drv}/${scriptPath}";
--      in
--      drv.overrideAttrs (old: {
--        passthru = (old.passthru or { }) // {
--          tests = unionOfDisjoints [
--            (old.passthru.tests or { })
--
--            {
--              scriptName-is-valid =
--                runCommand "mpvScripts.${name}.passthru.tests.scriptName-is-valid"
--                  {
--                    meta.maintainers = with lib.maintainers; [ nicoo ];
--                    preferLocalBuild = true;
--                  }
--                  ''
--                    if [ -e "${fullScriptPath}" ]; then
--                      touch $out
--                    else
--                      echo "mpvScripts.${name} does not contain a script named \"${scriptName}\"" >&2
--                      exit 1
--                    fi
--                  '';
--            }
--
--            # can't check whether `fullScriptPath` is a directory, in pure-evaluation mode
--            (lib.optionalAttrs
--              (
--                !lib.any (s: lib.hasSuffix s drv.passthru.scriptName) [
--                  ".js"
--                  ".lua"
--                  ".so"
--                ]
--              )
--              {
--                single-main-in-script-dir =
--                  runCommand "mpvScripts.${name}.passthru.tests.single-main-in-script-dir"
--                    {
--                      meta.maintainers = with lib.maintainers; [ nicoo ];
--                      preferLocalBuild = true;
--                    }
--                    ''
--                      die() {
--                        echo "$@" >&2
--                        exit 1
--                      }
--
--                      cd "${drv}/${scriptPath}"  # so the glob expands to filenames only
--                      mains=( main.* )
--                      if [ "''${#mains[*]}" -eq 1 ]; then
--                        touch $out
--                      elif [ "''${#mains[*]}" -eq 0 ]; then
--                        die "'${scriptPath}' contains no 'main.*' file"
--                      else
--                        die "'${scriptPath}' contains multiple 'main.*' files:" "''${mains[*]}"
--                      fi
--                    '';
--              }
--            )
--          ];
--        };
--      });
--
--  scope =
--    self:
--    let
--      inherit (self) callPackage;
--    in
--    lib.mapAttrsRecursiveCond (x: x.recurseForDerivations or false) addTests (
--      lib.recurseIntoAttrs {
--        inherit (callPackage ./mpv.nix { })
--          acompressor
--          autocrop
--          autodeint
--          autoload
--          ;
--        inherit (callPackage ./occivink.nix { })
--          blacklistExtensions
--          crop
--          encode
--          seekTo
--          ;
--
--        buildLua = callPackage ./buildLua.nix { };
--        autosub = callPackage ./autosub.nix { };
--        autosubsync-mpv = callPackage ./autosubsync-mpv.nix { };
--        chapterskip = callPackage ./chapterskip.nix { };
--        convert = callPackage ./convert.nix { };
--        cutter = callPackage ./cutter.nix { };
--        dynamic-crop = callPackage ./dynamic-crop.nix { };
--        evafast = callPackage ./evafast.nix { };
--        inhibit-gnome = callPackage ./inhibit-gnome.nix { };
--        memo = callPackage ./memo.nix { };
--        manga-reader = callPackage ./manga-reader.nix { };
--        modernx = callPackage ./modernx.nix { };
--        modernx-zydezu = callPackage ./modernx-zydezu.nix { };
--        mpris = callPackage ./mpris.nix { };
--        mpv-cheatsheet = callPackage ./mpv-cheatsheet.nix { };
--        mpv-discord = callPackage ./mpv-discord.nix { };
--        mpv-notify-send = callPackage ./mpv-notify-send.nix { };
--        mpv-osc-modern = callPackage ./mpv-osc-modern.nix { };
--        mpv-osc-tethys = callPackage ./mpv-osc-tethys.nix { };
--        mpv-playlistmanager = callPackage ./mpv-playlistmanager.nix { };
--        mpv-slicing = callPackage ./mpv-slicing.nix { };
--        mpv-subtitle-lines = callPackage ./mpv-subtitle-lines.nix { };
--        mpv-webm = callPackage ./mpv-webm.nix { };
--        mpvacious = callPackage ./mpvacious.nix { };
--        quack = callPackage ./quack.nix { };
--        quality-menu = callPackage ./quality-menu.nix { };
--        reload = callPackage ./reload.nix { };
--        simple-mpv-webui = callPackage ./simple-mpv-webui.nix { };
--        smart-copy-paste-2 = callPackage ./smart-copy-paste-2.nix { };
--        smartskip = callPackage ./smartskip.nix { };
--        sponsorblock = callPackage ./sponsorblock.nix { };
--        sponsorblock-minimal = callPackage ./sponsorblock-minimal.nix { };
--        thumbfast = callPackage ./thumbfast.nix { };
--        thumbnail = callPackage ./thumbnail.nix { };
--        uosc = callPackage ./uosc.nix { };
--        videoclip = callPackage ./videoclip.nix { };
--        visualizer = callPackage ./visualizer.nix { };
--        vr-reversal = callPackage ./vr-reversal.nix { };
--        webtorrent-mpv-hook = callPackage ./webtorrent-mpv-hook.nix { };
--        youtube-chat = callPackage ./youtube-chat.nix { };
--        youtube-upnext = callPackage ./youtube-upnext.nix { };
--      }
--    );
--
--  aliases = {
--    youtube-quality = throw "'youtube-quality' is no longer maintained, use 'quality-menu' instead"; # added 2023-07-14
--  };
--in
--
--lib.pipe scope [
--  (lib.makeScope newScope)
--  (
--    self:
--    assert builtins.intersectAttrs self aliases == { };
--    self // lib.optionalAttrs config.allowAliases aliases
--  )
--]
-diff --git a/pkgs/applications/video/mpv/scripts/mpv.nix b/pkgs/applications/video/mpv/scripts/mpv.nix
-index a81ac77686d5..5e0af3403fb2 100644
---- a/pkgs/applications/video/mpv/scripts/mpv.nix
-+++ b/pkgs/applications/video/mpv/scripts/mpv.nix
-@@ -25,18 +25,20 @@ let
-       } args
-     );
- in
--lib.mapAttrs (name: lib.makeOverridable (mkBuiltin name)) {
--  acompressor.meta = {
--    description = "Script to toggle and control ffmpeg's dynamic range compression filter";
--    maintainers = with lib.maintainers; [ nicoo ];
--  };
++    buildLua (
++      lib.attrsets.recursiveUpdate rec {
++        inherit (mpv-unwrapped) src version;
++        pname = "mpv-${name}";
++
++        dontUnpack = true;
++        scriptPath = "${src}/${srcPath}";
++
++        meta = with lib; {
++          inherit (mpv-unwrapped.meta) license;
++          homepage = "https://github.com/mpv-player/mpv/blob/v${version}/${srcPath}";
++        };
++      } args
++    );
++in
 +lib.recurseIntoAttrs (
 +  lib.mapAttrs (name: lib.makeOverridable (mkBuiltin name)) {
 +    acompressor.meta = {
 +      description = "Script to toggle and control ffmpeg's dynamic range compression filter";
 +      maintainers = with lib.maintainers; [ nicoo ];
 +    };
- 
--  autocrop.meta.description = "This script uses the lavfi cropdetect filter to automatically insert a crop filter with appropriate parameters for the currently playing video";
++
 +    autocrop.meta.description = "This script uses the lavfi cropdetect filter to automatically insert a crop filter with appropriate parameters for the currently playing video";
- 
--  autodeint.meta.description = "This script uses the lavfi idet filter to automatically insert the appropriate deinterlacing filter based on a short section of the currently playing video";
++
 +    autodeint.meta.description = "This script uses the lavfi idet filter to automatically insert the appropriate deinterlacing filter based on a short section of the currently playing video";
- 
--  autoload.meta = {
--    description = "This script automatically loads playlist entries before and after the currently played file";
--    maintainers = [ lib.maintainers.dawidsowa ];
--  };
--}
++
 +    autoload.meta = {
 +      description = "This script automatically loads playlist entries before and after the currently played file";
 +      maintainers = [ lib.maintainers.dawidsowa ];
 +    };
 +  }
 +)
-diff --git a/pkgs/applications/video/mpv/scripts/occivink.nix b/pkgs/applications/video/mpv/scripts/occivink.nix
-index f9fe912a612f..cadb4933e9b5 100644
---- a/pkgs/applications/video/mpv/scripts/occivink.nix
-+++ b/pkgs/applications/video/mpv/scripts/occivink.nix
-@@ -42,19 +42,21 @@ let
-     in
-     buildLua (lib.attrsets.recursiveUpdate self args);
- in
--lib.mapAttrs (name: lib.makeOverridable (mkScript name)) {
+diff --git a/pkgs/applications/video/mpv/scripts/mpv.nix b/pkgs/applications/video/mpv/scripts/mpv.nix
+deleted file mode 100644
+index 5e0af3403fb2..000000000000
+--- a/pkgs/applications/video/mpv/scripts/mpv.nix
++++ /dev/null
+@@ -1,44 +0,0 @@
+-{
+-  lib,
+-  buildLua,
+-  mpv-unwrapped,
+-}:
 -
--  # Usage: `pkgs.mpv.override { scripts = [ pkgs.mpvScripts.seekTo ]; }`
--  crop.meta.description = "Crop the current video in a visual manner";
--  seekTo.meta.description = "Mpv script for seeking to a specific position";
--  blacklistExtensions.meta.description = "Automatically remove playlist entries based on their extension";
+-let
+-  mkBuiltin =
+-    name: args:
+-    let
+-      srcPath = "TOOLS/lua/${name}.lua";
+-    in
+-    buildLua (
+-      lib.attrsets.recursiveUpdate rec {
+-        inherit (mpv-unwrapped) src version;
+-        pname = "mpv-${name}";
 -
--  encode = {
--    meta.description = "Make an extract of the video currently playing using ffmpeg";
+-        dontUnpack = true;
+-        scriptPath = "${src}/${srcPath}";
 -
--    postPatch = ''
--      substituteInPlace scripts/encode.lua \
--          --replace-fail '"ffmpeg"' '"${lib.getExe ffmpeg}"'
--    '';
--  };
--}
-+lib.recurseIntoAttrs (
-+  lib.mapAttrs (name: lib.makeOverridable (mkScript name)) {
-+
-+    # Usage: `pkgs.mpv.override { scripts = [ pkgs.mpvScripts.seekTo ]; }`
-+    crop.meta.description = "Crop the current video in a visual manner";
-+    seekTo.meta.description = "Mpv script for seeking to a specific position";
-+    blacklistExtensions.meta.description = "Automatically remove playlist entries based on their extension";
-+
-+    encode = {
-+      meta.description = "Make an extract of the video currently playing using ffmpeg";
-+
-+      postPatch = ''
-+        substituteInPlace scripts/encode.lua \
-+            --replace-fail '"ffmpeg"' '"${lib.getExe ffmpeg}"'
-+      '';
-+    };
-+  }
-+)
+-        meta = with lib; {
+-          inherit (mpv-unwrapped.meta) license;
+-          homepage = "https://github.com/mpv-player/mpv/blob/v${version}/${srcPath}";
+-        };
+-      } args
+-    );
+-in
+-lib.recurseIntoAttrs (
+-  lib.mapAttrs (name: lib.makeOverridable (mkBuiltin name)) {
+-    acompressor.meta = {
+-      description = "Script to toggle and control ffmpeg's dynamic range compression filter";
+-      maintainers = with lib.maintainers; [ nicoo ];
+-    };
+-
+-    autocrop.meta.description = "This script uses the lavfi cropdetect filter to automatically insert a crop filter with appropriate parameters for the currently playing video";
+-
+-    autodeint.meta.description = "This script uses the lavfi idet filter to automatically insert the appropriate deinterlacing filter based on a short section of the currently playing video";
+-
+-    autoload.meta = {
+-      description = "This script automatically loads playlist entries before and after the currently played file";
+-      maintainers = [ lib.maintainers.dawidsowa ];
+-    };
+-  }
+-)

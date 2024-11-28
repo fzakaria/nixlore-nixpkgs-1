@@ -1,17 +1,15 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] buildGoModule: Use the `env` attribute to pass environment variables
-Date: Thu, 28 Nov 2024 07:54:25 +0000
-Message-ID: <359641.c2505465864@nixpkgs.nixlore.dev>
-In-Reply-To: <359641@nixpkgs.nixlore.dev>
-References: <359641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa: 24.2.7 -> 24.2.8
+Date: Thu, 28 Nov 2024 07:54:42 +0000
+Message-ID: <359749.c2505466495@nixpkgs.nixlore.dev>
+In-Reply-To: <359749@nixpkgs.nixlore.dev>
+References: <359749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359641#issuecomment-2505465864
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359749#issuecomment-2505466495
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Regarding the use of environment variables to control the Go compiler, the current implementation of this PR shadows `env.GO111MODULES`, `env.GOTOOLCHAIN`, `env.GOOS`, and `env.GOARCH`, as the previous `buildGoModule` implementation did to the directly-specified version of these arguments.
-
-Should we respect users' specifications for all these variables via `env` or keep shadowing them silently?
+24.3.1 not close yet?

@@ -1,49 +1,59 @@
-From: "al3xtjames" <al3xtjames@users.noreply.github.com>
+From: "Alex James" <git@alextjam.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] cargo-{audit,c,clone}: migrate to new apple-sdk pattern
-Date: Thu, 28 Nov 2024 06:01:34 +0000
-Message-ID: <359737@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] cargo-audit: migrate to new apple-sdk pattern
+Date: Thu, 28 Nov 2024 06:01:35 +0000
+Message-ID: <359737.patch.9faa26ac5a96@nixpkgs.nixlore.dev>
+In-Reply-To: <359737@nixpkgs.nixlore.dev>
+References: <359737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359737
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359737/commits/9faa26ac5a96eab79e2c21f3869b74ca42087f1f
 X-GitHub-Login: al3xtjames
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tracked by #354146.
-
-While we're here, also migrate to `pkgs/by-name` and run `nixfmt-rfc-style`.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/rust/cargo-audit/default.nix | 7 -------
+ pkgs/top-level/all-packages.nix                     | 4 +---
+ 2 files changed, 1 insertion(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/359737
-base-commit: 3e0abe92350a9864ef67d4c9106b484125d47f37
+diff --git a/pkgs/development/tools/rust/cargo-audit/default.nix b/pkgs/development/tools/rust/cargo-audit/default.nix
+index 8e478a869487..54097ecf27ff 100644
+--- a/pkgs/development/tools/rust/cargo-audit/default.nix
++++ b/pkgs/development/tools/rust/cargo-audit/default.nix
+@@ -5,9 +5,6 @@
+   pkg-config,
+   openssl,
+   zlib,
+-  stdenv,
+-  Security,
+-  SystemConfiguration,
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+@@ -30,10 +27,6 @@ rustPlatform.buildRustPackage rec {
+     [
+       openssl
+       zlib
+-    ]
+-    ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-      Security
+-      SystemConfiguration
+     ];
+ 
+   buildFeatures = [ "fix" ];
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2cddec191f0b..f42d5aa4cfd0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6562,9 +6562,7 @@ with pkgs;
+ 
+   defaultCrateOverrides = callPackage ../build-support/rust/default-crate-overrides.nix { };
+ 
+-  cargo-audit = callPackage ../development/tools/rust/cargo-audit {
+-    inherit (darwin.apple_sdk.frameworks) Security SystemConfiguration;
+-  };
++  cargo-audit = callPackage ../development/tools/rust/cargo-audit { };
+   cargo-c = callPackage ../development/tools/rust/cargo-c {
+     inherit (darwin.apple_sdk.frameworks) CoreFoundation Security;
+   };

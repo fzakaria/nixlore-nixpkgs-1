@@ -1,15 +1,28 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kanidm: allow hydra to cache alternative build with secret provisioning
-Date: Thu, 28 Nov 2024 17:35:25 +0000
-Message-ID: <358782.merged.1732815325@nixpkgs.nixlore.dev>
-In-Reply-To: <358782@nixpkgs.nixlore.dev>
-References: <358782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cloudflare-warp: add versionCheckHook
+Date: Thu, 28 Nov 2024 17:36:36 +0000
+Message-ID: <358956.c2506565803@nixpkgs.nixlore.dev>
+In-Reply-To: <358956@nixpkgs.nixlore.dev>
+References: <358956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358782
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358956#issuecomment-2506565803
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c7c136a6105863cb34d2f26ae936331467c3cb3c.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 358956`
+
+---
+### `x86_64-linux`
+
+---
+### `x86_64-darwin`
+
+---
+### `aarch64-darwin`

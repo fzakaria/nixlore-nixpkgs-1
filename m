@@ -1,20 +1,19 @@
-From: "MakiseKurisu" <MakiseKurisu@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ch9344: 2.0 -> 0-unstable-2024-11-15
-Date: Thu, 28 Nov 2024 11:48:56 +0000
-Message-ID: <354536.rc1862039387@nixpkgs.nixlore.dev>
-In-Reply-To: <354536.rc1861647524@nixpkgs.nixlore.dev>
-References: <354536@nixpkgs.nixlore.dev> <354536.rc1861647524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nerdfonts: separate into individual font packages, 3.2.1 -> 3.3.0
+Date: Thu, 28 Nov 2024 11:57:43 +0000
+Message-ID: <354543.c2505949348@nixpkgs.nixlore.dev>
+In-Reply-To: <354543@nixpkgs.nixlore.dev>
+References: <354543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354536#discussion_r1862039387
-X-GitHub-Login: MakiseKurisu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354543#issuecomment-2505949348
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/ch9344/default.nix b/pkgs/os-specific/linux/ch9344/default.nix
-> @@ -34,7 +35,7 @@ stdenv.mkDerivation rec {
->  
->    meta = with lib; {
+> > On current master I see this is not reverted.
+> 
+> But it was reverted in develop? Why?
 
-Header file appears to be [GPL v2 only](https://github.com/WCHSoftGroup/ch9344ser_linux/blob/main/driver/ch9344.h#L1). So the whole package should be the lowest common denominator no?
+If you are talking about [this revert](https://github.com/eadwu/nixpkgs/commit/c14e80c057d9cc82f7746f100d522472478f61fc), then it has nothing to do with `nixos/nixpkgs` - it is a private fork, don't use it. I wonder too why did they revert it, but I don't care enough in order to ask.

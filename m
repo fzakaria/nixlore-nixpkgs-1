@@ -1,17 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: add `--enable-wayland-ime` flag to all Electron packages that uses `NIXOS_OZONE_WL`
-Date: Thu, 28 Nov 2024 02:29:31 +0000
-Message-ID: <358620.c2505143096@nixpkgs.nixlore.dev>
-In-Reply-To: <358620@nixpkgs.nixlore.dev>
-References: <358620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.11] fwupd: 1.9.25 -> 2.0.1
+Date: Thu, 28 Nov 2024 04:49:47 +0000
+Message-ID: <358659.c2505257119@nixpkgs.nixlore.dev>
+In-Reply-To: <358659@nixpkgs.nixlore.dev>
+References: <358659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358620#issuecomment-2505143096
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358659#issuecomment-2505257119
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I am not familiar with nixpkgs, but does the build failure depend on whether or not a flag is passed?
-
-I'm just always curious to see how many packages are affected by any given change and what the current status of builds are. In this case, it shouldn't affect the outcome of a given build.
+I'm not sure what has been the backport policy for fwupd in the past, but there are definitely plenty of packages for which we do backport minor version bumps, and new fwupd releases often include bug fixes and additional hardware support.

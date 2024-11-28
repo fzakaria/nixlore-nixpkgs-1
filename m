@@ -1,15 +1,29 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protobuf_29: init at 29.0
-Date: Thu, 28 Nov 2024 08:38:24 +0000
-Message-ID: <359696.merged.1732783104@nixpkgs.nixlore.dev>
-In-Reply-To: <359696@nixpkgs.nixlore.dev>
-References: <359696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.aiorwlock: 1.4.0 -> 1.5.0
+Date: Thu, 28 Nov 2024 08:42:29 +0000
+Message-ID: <359784.c2505551893@nixpkgs.nixlore.dev>
+In-Reply-To: <359784@nixpkgs.nixlore.dev>
+References: <359784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359696
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359784#issuecomment-2505551893
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 277ad755e733849c25d27d5a118fb66651ada54b.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 359784`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python311Packages.aiorwlock
+- python311Packages.aiorwlock.dist
+- python312Packages.aiorwlock
+- python312Packages.aiorwlock.dist

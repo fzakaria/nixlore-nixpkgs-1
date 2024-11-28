@@ -1,63 +1,39 @@
 From: "Ivan Mincik" <ivan.mincik@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] qgis: use default python version
-Date: Thu, 28 Nov 2024 15:03:12 +0000
-Message-ID: <359862.patch.145b28d89928@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] qgis: 3.38.3 -> 3.40.1
+Date: Thu, 28 Nov 2024 15:03:13 +0000
+Message-ID: <359862.patch.26aaf01eb309@nixpkgs.nixlore.dev>
 In-Reply-To: <359862@nixpkgs.nixlore.dev>
 References: <359862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359862/commits/145b28d89928b49544664107f520aaf9a233c4b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359862/commits/26aaf01eb3090b8f0a39398c6cab5ebb1adfabda
 X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/gis/qgis/unwrapped-ltr.nix | 4 ++--
- pkgs/applications/gis/qgis/unwrapped.nix     | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ pkgs/applications/gis/qgis/unwrapped.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/gis/qgis/unwrapped-ltr.nix b/pkgs/applications/gis/qgis/unwrapped-ltr.nix
-index bc807b7e1074..af4fdd4abb68 100644
---- a/pkgs/applications/gis/qgis/unwrapped-ltr.nix
-+++ b/pkgs/applications/gis/qgis/unwrapped-ltr.nix
-@@ -30,7 +30,7 @@
- , postgresql
- , proj
- , protobuf
--, python311
-+, python3
- , qca-qt5
- , qscintilla
- , qt3d
-@@ -49,7 +49,7 @@
- }:
- 
- let
--  py = python311.override {
-+  py = python3.override {
-     self = py;
-     packageOverrides = self: super: {
-       pyqt5 = super.pyqt5.override {
 diff --git a/pkgs/applications/gis/qgis/unwrapped.nix b/pkgs/applications/gis/qgis/unwrapped.nix
-index 577dfdf5e17f..9b01df56622d 100644
+index 9b01df56622d..484b61b9acda 100644
 --- a/pkgs/applications/gis/qgis/unwrapped.nix
 +++ b/pkgs/applications/gis/qgis/unwrapped.nix
-@@ -30,7 +30,7 @@
- , postgresql
- , proj
- , protobuf
--, python311
-+, python3
- , qca-qt5
- , qscintilla
- , qt3d
-@@ -49,7 +49,7 @@
- }:
+@@ -80,14 +80,14 @@ let
+     urllib3
+   ];
+ in mkDerivation rec {
+-  version = "3.38.3";
++  version = "3.40.1";
+   pname = "qgis-unwrapped";
  
- let
--  py = python311.override {
-+  py = python3.override {
-     self = py;
-     packageOverrides = self: super: {
-       pyqt5 = super.pyqt5.override {
+   src = fetchFromGitHub {
+     owner = "qgis";
+     repo = "QGIS";
+     rev = "final-${lib.replaceStrings [ "." ] [ "_" ] version}";
+-    hash = "sha256-yJFYq4t0LzBr+O2bmtBSeehQ2vfUaZIQfOY68WZcHG4=";
++    hash = "sha256-C86RwyeIZrflC5F2VQCw1LwF9VM4/OBEsLbGPiWKeco=";
+   };
+ 
+   passthru = {

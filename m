@@ -1,29 +1,26 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "BlaiZephyr" <BlaiZephyr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lla: init at 0.2.9
-Date: Thu, 28 Nov 2024 11:54:36 +0000
-Message-ID: <359293.rc1862046071@nixpkgs.nixlore.dev>
-In-Reply-To: <359293.patch.6d53ec21a026@nixpkgs.nixlore.dev>
-References: <359293@nixpkgs.nixlore.dev> <359293.patch.6d53ec21a026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] websurfx: init at 1.20.7
+Date: Thu, 28 Nov 2024 12:14:17 +0000
+Message-ID: <359459.c2505980347@nixpkgs.nixlore.dev>
+In-Reply-To: <359459@nixpkgs.nixlore.dev>
+References: <359459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359293#discussion_r1862046071
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359459#issuecomment-2505980347
+X-GitHub-Login: BlaiZephyr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ll/lla/package.nix b/pkgs/by-name/ll/lla/package.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +  meta = {
-> +    description = "Modern alternative to ls";
-> +    longDescription = ''
-> +      `lla` is a high-performance, extensible alternative to the traditional ls command, written in Rust.
-> +      It offers enhanced functionality, customizable output, and a plugin system for extended capabilities.
-> +    '';
-> +    homepage = "https://github.com/triyanox/lla";
-> +    changelog = "https://github.com/triyanox/lla/blob/refs/tags/${version}/CHANGELOG.md";
+## `nixpkgs-review` result
 
-```suggestion
-    changelog = "https://github.com/triyanox/lla/blob/refs/tags/v${version}/CHANGELOG.md";
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 359459`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- websurfx

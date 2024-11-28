@@ -1,43 +1,17 @@
-From: =?utf-8?q?Christina_S=C3=B8rensen?= <christina@cafkafk.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] eza: 0.20.9 -> 0.20.10
-Date: Thu, 28 Nov 2024 07:43:16 +0000
-Message-ID: <359760.patch.a5db1dd47711@nixpkgs.nixlore.dev>
-In-Reply-To: <359760@nixpkgs.nixlore.dev>
-References: <359760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qt6.qtwebengine: fix build on darwin, disable metal shader compilation
+Date: Thu, 28 Nov 2024 07:44:49 +0000
+Message-ID: <359755.c2505450836@nixpkgs.nixlore.dev>
+In-Reply-To: <359755@nixpkgs.nixlore.dev>
+References: <359755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359760/commits/a5db1dd47711c0c6ef2a06f8b10640f4fe3a85c8
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359755#issuecomment-2505450836
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://github.com/eza-community/eza/releases/tag/v0.20.10
----
- pkgs/by-name/ez/eza/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+There are commits from after the Metal shader build was introduced that introduce a proper flag for it, so we shouldn’t need to patch the build unless we maybe need to backport the upstream commits that added that flexibility. (Apparently Google’s toolchain itself can’t use the shader compiler.)
 
-diff --git a/pkgs/by-name/ez/eza/package.nix b/pkgs/by-name/ez/eza/package.nix
-index 9452224d8390..9c2c21a52044 100644
---- a/pkgs/by-name/ez/eza/package.nix
-+++ b/pkgs/by-name/ez/eza/package.nix
-@@ -17,16 +17,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "eza";
--  version = "0.20.9";
-+  version = "0.20.10";
- 
-   src = fetchFromGitHub {
-     owner = "eza-community";
-     repo = "eza";
-     rev = "v${version}";
--    hash = "sha256-iWANQD5+cn/vUYdy6MXBYIEl5BOiG6WPuYYsOyWzUuM=";
-+    hash = "sha256-zAyklIIm6jAhFmaBu3BEysLfGEwB34rpYztZaJEQtYg=";
-   };
- 
--  cargoHash = "sha256-gagCf81TT+6LsxypHoMZXHU0ux4f8wytwDMGyaDbXyg=";
-+  cargoHash = "sha256-fXrw753Hn4fbeX6+GRoH9MKrH0udjxnBK7AVCHnqIcs=";
- 
-   nativeBuildInputs = [ cmake pkg-config installShellFiles pandoc ];
-   buildInputs = [ zlib ]
+IIRC @niklaskorz (?) got as far as you previously. The Bluetooth thing seemed like it might be a compiler version issue (maybe try on `staging` with LLVM 19?) or an SDK version issue, but I don’t have any particular insight beyond that.

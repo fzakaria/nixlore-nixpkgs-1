@@ -1,15 +1,15 @@
-From: "futu2" <futu2@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nixos-rebuild fail: error: 'buf-language-server' was removed as its development has moved to the 'buf' package
-Date: Thu, 28 Nov 2024 00:25:39 +0000
-Message-ID: <358914.closed.1732753539@nixpkgs.nixlore.dev>
-In-Reply-To: <358914@nixpkgs.nixlore.dev>
-References: <358914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xfce.xfce4-notes-plugin: Generate C code with newer Vala
+Date: Thu, 28 Nov 2024 00:33:06 +0000
+Message-ID: <359006.merged.1732753986@nixpkgs.nixlore.dev>
+In-Reply-To: <359006@nixpkgs.nixlore.dev>
+References: <359006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358914
-X-GitHub-Login: futu2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359006
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as ad34a33ee8c36c8d11b43adb133a52ee637ced7c.

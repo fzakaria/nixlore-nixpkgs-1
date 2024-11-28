@@ -1,29 +1,15 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] c2000-cgt: init at 22.6.1.LTS
-Date: Thu, 28 Nov 2024 07:57:45 +0000
-Message-ID: <359673.rc1861669911@nixpkgs.nixlore.dev>
-In-Reply-To: <359673.patch.b1a3374533d2@nixpkgs.nixlore.dev>
-References: <359673@nixpkgs.nixlore.dev> <359673.patch.b1a3374533d2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.11] coqPackages.Ordinal: init at 0.5.3
+Date: Thu, 28 Nov 2024 07:58:13 +0000
+Message-ID: <359767.merged.1732780693@nixpkgs.nixlore.dev>
+In-Reply-To: <359767@nixpkgs.nixlore.dev>
+References: <359767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359673#discussion_r1861669911
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359767
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/c2/c2000-cgt/package.nix b/pkgs/by-name/c2/c2000-cgt/package.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +    name = "fhs-shell";
-> +  };
-> +in
-> +stdenvNoCC.mkDerivation (finalAttrs: {
-> +  pname = "cgt_c2000";
-> +  version = "22.6.1.LTS";
-> +
-> +  src = pkgs.fetchurl {
-
-```suggestion
-  src = fetchurl {
-```
+Merged into release-24.11 as 21534ca8dd99de1303ef59c88ff24a5f3b76a67f.

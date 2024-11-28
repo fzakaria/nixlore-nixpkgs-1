@@ -1,46 +1,24 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.cleanlab: disabled failing test on python 3.12
-Date: Thu, 28 Nov 2024 10:57:35 +0000
-Message-ID: <359810.c2505835405@nixpkgs.nixlore.dev>
-In-Reply-To: <359810@nixpkgs.nixlore.dev>
-References: <359810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gh: 2.62.0 -> 2.63.0
+Date: Thu, 28 Nov 2024 10:59:32 +0000
+Message-ID: <359702.c2505839328@nixpkgs.nixlore.dev>
+In-Reply-To: <359702@nixpkgs.nixlore.dev>
+References: <359702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359810#issuecomment-2505835405
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359702#issuecomment-2505839328
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Backport failed for `staging-24.05`, because it was unable to cherry-pick the commit(s).
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 359810`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python312Packages.cleanlab
-- python312Packages.cleanlab.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python312Packages.cleanlab
-- python312Packages.cleanlab.dist
-
----
-### `x86_64-darwin`
-
----
-### `aarch64-darwin`
-
-  :fast_forward: 2 packages marked as broken and skipped:
-
-- python312Packages.cleanlab
-- python312Packages.cleanlab.dist
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin staging-24.05
+git worktree add -d .worktree/backport-359702-to-staging-24.05 origin/staging-24.05
+cd .worktree/backport-359702-to-staging-24.05
+git switch --create backport-359702-to-staging-24.05
+git cherry-pick -x 64d681ac931f182518b09909a217bca527ff9a71
+```

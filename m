@@ -1,35 +1,29 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "KSJ2000" <KSJ2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rerun: 0.18.2 -> 0.20.2
-Date: Thu, 28 Nov 2024 07:35:49 +0000
-Message-ID: <358093.rc1861644870@nixpkgs.nixlore.dev>
-In-Reply-To: <358093.rc1861138476@nixpkgs.nixlore.dev>
-References: <358093@nixpkgs.nixlore.dev> <358093.rc1861138476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] qbittorrent: 5.0.1 -> 5.0.2; move to by-name; modernize derivation
+Date: Thu, 28 Nov 2024 08:26:53 +0000
+Message-ID: <358115.rc1861719862@nixpkgs.nixlore.dev>
+In-Reply-To: <358115.rc1860247665@nixpkgs.nixlore.dev>
+References: <358115@nixpkgs.nixlore.dev> <358115.rc1860247665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358093#discussion_r1861644870
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358115#discussion_r1861719862
+X-GitHub-Login: KSJ2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/re/rerun/package.nix b/pkgs/by-name/re/rerun/package.nix
-> @@ -22,19 +21,15 @@
+> diff --git a/pkgs/by-name/qb/qbittorrent/package.nix b/pkgs/by-name/qb/qbittorrent/package.nix
+> @@ -0,0 +1,98 @@
 > [...]
->    };
->  
-> -  cargoHash = "sha256-ZyjRe4M6RabSKhKCLa1ed1fsF6dkUt2a1c8C/1E48+M=";
-> -  # the crate uses an old rust version (currently 1.76)
-> -  # nixpkgs only works with the latest rust (currently 1.80)
-> -  # so we patch this
-> -  cargoPatches = [ ./rust-version.patch ];
-> +  cargoHash = "sha256-CIPjJSoHUAF8tCU4NNclsIViu9hWwmsVYpjvySRqqfc=";
+> +    wrapGAppsHook3
+> +    qt6.wrapQtAppsHook
+> +  ];
+> +
+> +  buildInputs =
+> +    [
+> +      boost
+> +      hicolor-icon-theme
 
-The first reply didn't show at first, hm
-
-> Yeah, but that’s probably just because macOS uses a case‐insensitive filesystem
-
-Ah, that sounds plausible.
-
-> try using `useFetchCargoVendor`
-
-Right, "the new fetcher"?
+What would you do in the case of qbittorrent-enhanced?
+The name of the binary is qbittorrent as well after compiling.
+Would you just rename postInstall and mainProgram to use just qbittorrent instead of qbittorrent-enhanced?

@@ -1,40 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dmarc-metrics-exporter: 1.1.0 -> 1.2.0
-Date: Thu, 28 Nov 2024 00:16:35 +0000
-Message-ID: <359710.patch.4e8039602804@nixpkgs.nixlore.dev>
-In-Reply-To: <359710@nixpkgs.nixlore.dev>
-References: <359710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mpvScripts: handle nested attrsets
+Date: Thu, 28 Nov 2024 00:18:12 +0000
+Message-ID: <359625.r2466115177@nixpkgs.nixlore.dev>
+In-Reply-To: <359625@nixpkgs.nixlore.dev>
+References: <359625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359710/commits/4e80396028047ac25db1f87c5828b4b31514ee21
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359625#pullrequestreview-2466115177
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dm/dmarc-metrics-exporter/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/dm/dmarc-metrics-exporter/package.nix b/pkgs/by-name/dm/dmarc-metrics-exporter/package.nix
-index 7b6ef72c7d20..0a0cab6b0e9c 100644
---- a/pkgs/by-name/dm/dmarc-metrics-exporter/package.nix
-+++ b/pkgs/by-name/dm/dmarc-metrics-exporter/package.nix
-@@ -7,7 +7,7 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "dmarc-metrics-exporter";
--  version = "1.1.0";
-+  version = "1.2.0";
- 
-   pyproject = true;
- 
-@@ -15,7 +15,7 @@ python3.pkgs.buildPythonApplication rec {
-     owner = "jgosmann";
-     repo = "dmarc-metrics-exporter";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-xzIYlOZ1HeW+jbVDVlUPTIooFraQ0cJltsDoCzVMNsA=";
-+    hash = "sha256-cIsI4TNYuLK0fpUg9lnbl5KSBtzQoT/pTByI9hiy/7o=";
-   };
- 
-   pythonRelaxDeps = true;
+verified that when applied to !347323 `mpvScripts.mpv-image-viewer.detect-image.passthru.tests.scriptName-is-valid` now exists (and passes).
+
+tangential to this PR: mpv scripts could benefit from switching over to the same `lib.filesystem.packagesFromDirectoryRecursive` infrastructure used by `pkgs/by-name`. i see a lot of merge conflicts around the `callPackage`s as we add new scripts, which that could clear up.
+
+Reviewed-by: uninsane <uninsane@users.noreply.github.com>

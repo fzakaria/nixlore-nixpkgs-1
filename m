@@ -1,15 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "RodEsp" <RodEsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] nixos/binfmt: add option `addEmulatedSystemsToNixSandbox`
-Date: Thu, 28 Nov 2024 20:00:29 +0000
-Message-ID: <359316.merged.1732824029@nixpkgs.nixlore.dev>
-In-Reply-To: <359316@nixpkgs.nixlore.dev>
-References: <359316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] warp-terminal: 0.2024.11.19.08.02.stable_01 -> 0.2024.11.19.08.02.stable_03
+Date: Thu, 28 Nov 2024 20:06:17 +0000
+Message-ID: <359477.c2506712067@nixpkgs.nixlore.dev>
+In-Reply-To: <359477@nixpkgs.nixlore.dev>
+References: <359477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359316
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359477#issuecomment-2506712067
+X-GitHub-Login: RodEsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 8ab985890c21d85b20c4524c3dde8009d026992d.
+👍🏼 thanks
+
+Closed in favor of https://github.com/NixOS/nixpkgs/pull/359940

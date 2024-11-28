@@ -1,22 +1,15 @@
-From: "developomp" <developomp@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: krunker
-Date: Thu, 28 Nov 2024 11:03:12 +0000
-Message-ID: <359808.c2505846657@nixpkgs.nixlore.dev>
-In-Reply-To: <359808@nixpkgs.nixlore.dev>
-References: <359808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gh: 2.62.0 -> 2.63.0
+Date: Thu, 28 Nov 2024 11:03:28 +0000
+Message-ID: <359702.c2505847260@nixpkgs.nixlore.dev>
+In-Reply-To: <359702@nixpkgs.nixlore.dev>
+References: <359702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/359808#issuecomment-2505846657
-X-GitHub-Login: developomp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359702#issuecomment-2505847260
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can't this just be ran with `appimage-run`?
-
-That would require users of the package to either:
-- use CLI
-- manually add desktop entries
-- or install a tool to manage their AppImages
-
-I think the benefit of a AppImage wrapper package is the ease of use *after* installation rather than the installation process itself.
+It's just that I applied the wrong label :)

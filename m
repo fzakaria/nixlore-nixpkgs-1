@@ -1,26 +1,39 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "0n-s" <0n-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] greenmask: 0.2.3 -> 0.2.5
-Date: Thu, 28 Nov 2024 21:57:51 +0000
-Message-ID: <359983.c2506797061@nixpkgs.nixlore.dev>
-In-Reply-To: <359983@nixpkgs.nixlore.dev>
-References: <359983@nixpkgs.nixlore.dev>
+Subject: Package request: thtk
+Date: Thu, 28 Nov 2024 21:58:07 +0000
+Message-ID: <359985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359983#issuecomment-2506797061
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/359985
+X-GitHub-Login: 0n-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Project description
+Command-line toolkit for extracting, modifying, and repacking the data of the [Team Shanghai Alice](https://en.touhouwiki.net/wiki/Team_Shanghai_Alice) games.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Metadata
 
-Command: `nixpkgs-review pr 359983`
+* homepage URL: https://thtk.thpatch.net
+* source URL: https://github.com/thpatch/thtk
+* license: BSD-2-Clause
+* platforms: at least Linux & Windows but probably other platforms as well
+
+Remember `-DWITH_LIBPNG_SOURCE=OFF` to use system libpng.
+
+It also has a Midnight Commander plugin. I don't know whether NixOS has the infrastructure for this.
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+Note for maintainers: Please tag this issue in your PR.
 
-- greenmask
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/359985

@@ -1,36 +1,15 @@
-From: "aucub" <78630225+aucub@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] zrythm: 1.0.0-rc.2 -> 1.0.0
-Date: Thu, 28 Nov 2024 20:39:42 +0000
-Message-ID: <359953.patch.0d83445493a2@nixpkgs.nixlore.dev>
-In-Reply-To: <359953@nixpkgs.nixlore.dev>
-References: <359953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] level-zero: 1.18.3 -> 1.19.2
+Date: Thu, 28 Nov 2024 20:39:43 +0000
+Message-ID: <359682.merged.1732826383@nixpkgs.nixlore.dev>
+In-Reply-To: <359682@nixpkgs.nixlore.dev>
+References: <359682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359953/commits/0d83445493a21e96f3da88a2086f832e9d31e283
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359682
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/zrythm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/audio/zrythm/default.nix b/pkgs/applications/audio/zrythm/default.nix
-index da36dfde736b..e241e80c42d3 100644
---- a/pkgs/applications/audio/zrythm/default.nix
-+++ b/pkgs/applications/audio/zrythm/default.nix
-@@ -79,11 +79,11 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "zrythm";
--  version = "1.0.0-rc.2";
-+  version = "1.0.0";
- 
-   src = fetchzip {
-     url = "https://www.zrythm.org/releases/zrythm-${finalAttrs.version}.tar.xz";
--    sha256 = "sha256-Da//nY0yXSbDPEg6t9jgL32NoT8dFYSQ4Kzc/KbHGSk=";
-+    sha256 = "sha256-qI1UEIeIJdYQcOWMjJa55DaWjDIabx56dSwjhm64ROM=";
-   };
- 
-   passthru.updateScript = writeScript "update-zrythm" ''
+Merged into master as e72faf80155f2c139eed2142ee2b2c7491f33f82.

@@ -1,231 +1,168 @@
 From: "nicoo" <nicoo@mur.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/18] lib/tests: move `packages-from-directory/*` into a subdir
-Date: Thu, 28 Nov 2024 21:56:07 +0000
-Message-ID: <359984.patch.3eb6c8c06526@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/18] lib.packagesFromDirectoryRecursive: use explicit recursion, support nested scopes
+Date: Thu, 28 Nov 2024 21:56:08 +0000
+Message-ID: <359984.patch.03968c43afa8@nixpkgs.nixlore.dev>
 In-Reply-To: <359984@nixpkgs.nixlore.dev>
 References: <359984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359984/commits/3eb6c8c0652671c070addc40fd7b272e42012e11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359984/commits/03968c43afa80fa6c215dfbee050f5c54f7245d8
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-in preparation for adding more tests for `lib.packagesFromDirectoryRecursive`
 ---
- lib/tests/misc.nix                                            | 4 ++--
- lib/tests/packages-from-directory/a.nix                       | 1 -
- lib/tests/packages-from-directory/b.nix                       | 1 -
- lib/tests/packages-from-directory/c/my-extra-feature.patch    | 0
- .../c/not-a-namespace/not-a-package.nix                       | 1 -
- lib/tests/packages-from-directory/c/package.nix               | 1 -
- lib/tests/packages-from-directory/c/support-definitions.nix   | 1 -
- lib/tests/packages-from-directory/my-namespace/d.nix          | 1 -
- lib/tests/packages-from-directory/my-namespace/e.nix          | 1 -
- lib/tests/packages-from-directory/my-namespace/f/package.nix  | 1 -
- .../my-namespace/my-sub-namespace/g.nix                       | 1 -
- .../my-namespace/my-sub-namespace/h.nix                       | 1 -
- lib/tests/packages-from-directory/plain/a.nix                 | 1 +
- lib/tests/packages-from-directory/plain/b.nix                 | 1 +
- .../packages-from-directory/plain/c/my-extra-feature.patch    | 0
- .../plain/c/not-a-namespace/not-a-package.nix                 | 1 +
- lib/tests/packages-from-directory/plain/c/package.nix         | 1 +
- .../packages-from-directory/plain/c/support-definitions.nix   | 1 +
- lib/tests/packages-from-directory/plain/my-namespace/d.nix    | 1 +
- lib/tests/packages-from-directory/plain/my-namespace/e.nix    | 1 +
- .../packages-from-directory/plain/my-namespace/f/package.nix  | 1 +
- .../plain/my-namespace/my-sub-namespace/g.nix                 | 1 +
- .../plain/my-namespace/my-sub-namespace/h.nix                 | 1 +
- 23 files changed, 12 insertions(+), 12 deletions(-)
- delete mode 100644 lib/tests/packages-from-directory/a.nix
- delete mode 100644 lib/tests/packages-from-directory/b.nix
- delete mode 100644 lib/tests/packages-from-directory/c/my-extra-feature.patch
- delete mode 100644 lib/tests/packages-from-directory/c/not-a-namespace/not-a-package.nix
- delete mode 100644 lib/tests/packages-from-directory/c/package.nix
- delete mode 100644 lib/tests/packages-from-directory/c/support-definitions.nix
- delete mode 100644 lib/tests/packages-from-directory/my-namespace/d.nix
- delete mode 100644 lib/tests/packages-from-directory/my-namespace/e.nix
- delete mode 100644 lib/tests/packages-from-directory/my-namespace/f/package.nix
- delete mode 100644 lib/tests/packages-from-directory/my-namespace/my-sub-namespace/g.nix
- delete mode 100644 lib/tests/packages-from-directory/my-namespace/my-sub-namespace/h.nix
- create mode 100644 lib/tests/packages-from-directory/plain/a.nix
- create mode 100644 lib/tests/packages-from-directory/plain/b.nix
- create mode 100644 lib/tests/packages-from-directory/plain/c/my-extra-feature.patch
- create mode 100644 lib/tests/packages-from-directory/plain/c/not-a-namespace/not-a-package.nix
- create mode 100644 lib/tests/packages-from-directory/plain/c/package.nix
- create mode 100644 lib/tests/packages-from-directory/plain/c/support-definitions.nix
- create mode 100644 lib/tests/packages-from-directory/plain/my-namespace/d.nix
- create mode 100644 lib/tests/packages-from-directory/plain/my-namespace/e.nix
- create mode 100644 lib/tests/packages-from-directory/plain/my-namespace/f/package.nix
- create mode 100644 lib/tests/packages-from-directory/plain/my-namespace/my-sub-namespace/g.nix
- create mode 100644 lib/tests/packages-from-directory/plain/my-namespace/my-sub-namespace/h.nix
+ lib/filesystem.nix                            | 75 ++++++++++---------
+ nixos/doc/manual/redirects.json               |  3 +
+ .../manual/release-notes/rl-2505.section.md   |  4 +
+ 3 files changed, 47 insertions(+), 35 deletions(-)
 
-diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
-index f0c4b6f2c5e1..89f2d6152db1 100644
---- a/lib/tests/misc.nix
-+++ b/lib/tests/misc.nix
-@@ -2559,7 +2559,7 @@ runTests {
-   testPackagesFromDirectoryRecursive = {
-     expr = packagesFromDirectoryRecursive {
-       callPackage = path: overrides: import path overrides;
--      directory = ./packages-from-directory;
-+      directory = ./packages-from-directory/plain;
-     };
-     expected = {
-       a = "a";
-@@ -2584,7 +2584,7 @@ runTests {
-   testPackagesFromDirectoryRecursiveTopLevelPackageNix = {
-     expr = packagesFromDirectoryRecursive {
-       callPackage = path: overrides: import path overrides;
--      directory = ./packages-from-directory/c;
-+      directory = ./packages-from-directory/plain/c;
-     };
-     expected = "c";
-   };
-diff --git a/lib/tests/packages-from-directory/a.nix b/lib/tests/packages-from-directory/a.nix
-deleted file mode 100644
-index 0ba3be1fa5a5..000000000000
---- a/lib/tests/packages-from-directory/a.nix
-+++ /dev/null
-@@ -1 +0,0 @@
--{ }: "a"
-diff --git a/lib/tests/packages-from-directory/b.nix b/lib/tests/packages-from-directory/b.nix
-deleted file mode 100644
-index 37d4cc1dffcf..000000000000
---- a/lib/tests/packages-from-directory/b.nix
-+++ /dev/null
-@@ -1 +0,0 @@
--{ }: "b"
-diff --git a/lib/tests/packages-from-directory/c/my-extra-feature.patch b/lib/tests/packages-from-directory/c/my-extra-feature.patch
-deleted file mode 100644
-index e69de29bb2d1..000000000000
-diff --git a/lib/tests/packages-from-directory/c/not-a-namespace/not-a-package.nix b/lib/tests/packages-from-directory/c/not-a-namespace/not-a-package.nix
-deleted file mode 100644
-index ffcd4415b08f..000000000000
---- a/lib/tests/packages-from-directory/c/not-a-namespace/not-a-package.nix
-+++ /dev/null
-@@ -1 +0,0 @@
--{ }
-diff --git a/lib/tests/packages-from-directory/c/package.nix b/lib/tests/packages-from-directory/c/package.nix
-deleted file mode 100644
-index 33caddbec880..000000000000
---- a/lib/tests/packages-from-directory/c/package.nix
-+++ /dev/null
-@@ -1 +0,0 @@
--{ }: "c"
-diff --git a/lib/tests/packages-from-directory/c/support-definitions.nix b/lib/tests/packages-from-directory/c/support-definitions.nix
-deleted file mode 100644
-index ffcd4415b08f..000000000000
---- a/lib/tests/packages-from-directory/c/support-definitions.nix
-+++ /dev/null
-@@ -1 +0,0 @@
--{ }
-diff --git a/lib/tests/packages-from-directory/my-namespace/d.nix b/lib/tests/packages-from-directory/my-namespace/d.nix
-deleted file mode 100644
-index 20596bd6a97c..000000000000
---- a/lib/tests/packages-from-directory/my-namespace/d.nix
-+++ /dev/null
-@@ -1 +0,0 @@
--{ }: "d"
-diff --git a/lib/tests/packages-from-directory/my-namespace/e.nix b/lib/tests/packages-from-directory/my-namespace/e.nix
-deleted file mode 100644
-index 9e7f6951f521..000000000000
---- a/lib/tests/packages-from-directory/my-namespace/e.nix
-+++ /dev/null
-@@ -1 +0,0 @@
--{ }: "e"
-diff --git a/lib/tests/packages-from-directory/my-namespace/f/package.nix b/lib/tests/packages-from-directory/my-namespace/f/package.nix
-deleted file mode 100644
-index d58cfe01d606..000000000000
---- a/lib/tests/packages-from-directory/my-namespace/f/package.nix
-+++ /dev/null
-@@ -1 +0,0 @@
--{ }: "f"
-diff --git a/lib/tests/packages-from-directory/my-namespace/my-sub-namespace/g.nix b/lib/tests/packages-from-directory/my-namespace/my-sub-namespace/g.nix
-deleted file mode 100644
-index e8f6b37f3468..000000000000
---- a/lib/tests/packages-from-directory/my-namespace/my-sub-namespace/g.nix
-+++ /dev/null
-@@ -1 +0,0 @@
--{ }: "g"
-diff --git a/lib/tests/packages-from-directory/my-namespace/my-sub-namespace/h.nix b/lib/tests/packages-from-directory/my-namespace/my-sub-namespace/h.nix
-deleted file mode 100644
-index 34a0416e9577..000000000000
---- a/lib/tests/packages-from-directory/my-namespace/my-sub-namespace/h.nix
-+++ /dev/null
-@@ -1 +0,0 @@
--{ }: "h"
-diff --git a/lib/tests/packages-from-directory/plain/a.nix b/lib/tests/packages-from-directory/plain/a.nix
-new file mode 100644
-index 000000000000..0ba3be1fa5a5
---- /dev/null
-+++ b/lib/tests/packages-from-directory/plain/a.nix
-@@ -0,0 +1 @@
-+{ }: "a"
-diff --git a/lib/tests/packages-from-directory/plain/b.nix b/lib/tests/packages-from-directory/plain/b.nix
-new file mode 100644
-index 000000000000..37d4cc1dffcf
---- /dev/null
-+++ b/lib/tests/packages-from-directory/plain/b.nix
-@@ -0,0 +1 @@
-+{ }: "b"
-diff --git a/lib/tests/packages-from-directory/plain/c/my-extra-feature.patch b/lib/tests/packages-from-directory/plain/c/my-extra-feature.patch
-new file mode 100644
-index 000000000000..e69de29bb2d1
-diff --git a/lib/tests/packages-from-directory/plain/c/not-a-namespace/not-a-package.nix b/lib/tests/packages-from-directory/plain/c/not-a-namespace/not-a-package.nix
-new file mode 100644
-index 000000000000..ffcd4415b08f
---- /dev/null
-+++ b/lib/tests/packages-from-directory/plain/c/not-a-namespace/not-a-package.nix
-@@ -0,0 +1 @@
-+{ }
-diff --git a/lib/tests/packages-from-directory/plain/c/package.nix b/lib/tests/packages-from-directory/plain/c/package.nix
-new file mode 100644
-index 000000000000..33caddbec880
---- /dev/null
-+++ b/lib/tests/packages-from-directory/plain/c/package.nix
-@@ -0,0 +1 @@
-+{ }: "c"
-diff --git a/lib/tests/packages-from-directory/plain/c/support-definitions.nix b/lib/tests/packages-from-directory/plain/c/support-definitions.nix
-new file mode 100644
-index 000000000000..ffcd4415b08f
---- /dev/null
-+++ b/lib/tests/packages-from-directory/plain/c/support-definitions.nix
-@@ -0,0 +1 @@
-+{ }
-diff --git a/lib/tests/packages-from-directory/plain/my-namespace/d.nix b/lib/tests/packages-from-directory/plain/my-namespace/d.nix
-new file mode 100644
-index 000000000000..20596bd6a97c
---- /dev/null
-+++ b/lib/tests/packages-from-directory/plain/my-namespace/d.nix
-@@ -0,0 +1 @@
-+{ }: "d"
-diff --git a/lib/tests/packages-from-directory/plain/my-namespace/e.nix b/lib/tests/packages-from-directory/plain/my-namespace/e.nix
-new file mode 100644
-index 000000000000..9e7f6951f521
---- /dev/null
-+++ b/lib/tests/packages-from-directory/plain/my-namespace/e.nix
-@@ -0,0 +1 @@
-+{ }: "e"
-diff --git a/lib/tests/packages-from-directory/plain/my-namespace/f/package.nix b/lib/tests/packages-from-directory/plain/my-namespace/f/package.nix
-new file mode 100644
-index 000000000000..d58cfe01d606
---- /dev/null
-+++ b/lib/tests/packages-from-directory/plain/my-namespace/f/package.nix
-@@ -0,0 +1 @@
-+{ }: "f"
-diff --git a/lib/tests/packages-from-directory/plain/my-namespace/my-sub-namespace/g.nix b/lib/tests/packages-from-directory/plain/my-namespace/my-sub-namespace/g.nix
-new file mode 100644
-index 000000000000..e8f6b37f3468
---- /dev/null
-+++ b/lib/tests/packages-from-directory/plain/my-namespace/my-sub-namespace/g.nix
-@@ -0,0 +1 @@
-+{ }: "g"
-diff --git a/lib/tests/packages-from-directory/plain/my-namespace/my-sub-namespace/h.nix b/lib/tests/packages-from-directory/plain/my-namespace/my-sub-namespace/h.nix
-new file mode 100644
-index 000000000000..34a0416e9577
---- /dev/null
-+++ b/lib/tests/packages-from-directory/plain/my-namespace/my-sub-namespace/h.nix
-@@ -0,0 +1 @@
-+{ }: "h"
+diff --git a/lib/filesystem.nix b/lib/filesystem.nix
+index 5dfdde85b9d2..866eff710a20 100644
+--- a/lib/filesystem.nix
++++ b/lib/filesystem.nix
+@@ -306,11 +306,12 @@ in
+     # Type
+ 
+     ```
+-    packagesFromDirectoryRecursive :: {
++    packagesFromDirectoryRecursive :: (args :: {
+       callPackage :: Path -> {} -> a,
+       directory :: Path,
++      recurseIntoDirectory? :: (args -> AttrSet) -> args -> AttrSet,
+       ...
+-    } -> AttrSet
++    }) -> AttrSet
+     ```
+ 
+     # Inputs
+@@ -322,6 +323,10 @@ in
+     `directory`
+     : The directory to read package files from.
+ 
++    `recurseIntoDirectory`
++    : This argument is applied to the function which processes directories.
++    : Equivalently, this function takes `processDir` and `args`, and can modify arguments passed to `processDir`
++      (same as above) before calling it, as well as modify its output (which is then returned by `recurseIntoDirectory`).
+ 
+     # Examples
+     :::{.example}
+@@ -342,12 +347,16 @@ in
+     ::::{.example}
+     ## Create a scope for the nix files found in a directory
+     ```nix
+-    lib.makeScope pkgs.newScope (
+-      self: packagesFromDirectoryRecursive {
+-        inherit (self) callPackage;
+-        directory = ./my-packages;
+-      }
+-    )
++    packagesFromDirectoryRecursive {
++      inherit (pkgs) callPackage newScope;
++      recurseIntoDirectory = f: { newScope, ... }@args:
++        lib.recurseIntoAttrset (lib.makeScope newScope (self:
++          f (args // {
++            inherit (self) callPackage newScope;
++          })
++        ));
++      directory = ./my-packages;
++    }
+     => { ... }
+     ```
+ 
+@@ -366,22 +375,15 @@ in
+     :::{.note}
+     `a.nix` cannot directly take as inputs packages defined in a child directory, such as `b1`.
+     :::
+-
+-    :::{.warning}
+-    As of now, `lib.packagesFromDirectoryRecursive` cannot create nested scopes for sub-directories.
+-
+-    In particular, files under `b/` can only require (as inputs) other files under `my-packages`,
+-    but not to those in the same directory, nor those in a parent directory; e.g, `b2.nix` cannot directly
+-    require `b1`.
+-    :::
+     ::::
+   */
+   packagesFromDirectoryRecursive =
+     {
+       callPackage,
+       directory,
++      recurseIntoDirectory ? lib.id,
+       ...
+-    }:
++    }@args:
+     let
+       inherit (lib) concatMapAttrs removeSuffix;
+       inherit (lib.path) append;
+@@ -390,22 +392,25 @@ in
+     if pathExists defaultPath then
+       # if `${directory}/package.nix` exists, call it directly
+       callPackage defaultPath {}
+-    else concatMapAttrs (name: type:
+-      # otherwise, for each directory entry
+-      let path = append directory name; in
+-      if type == "directory" then {
+-        # recurse into directories
+-        "${name}" = packagesFromDirectoryRecursive {
+-          inherit callPackage;
+-          directory = path;
+-        };
+-      } else if type == "regular" && hasSuffix ".nix" name then {
+-        # call .nix files
+-        "${removeSuffix ".nix" name}" = callPackage path {};
+-      } else if type == "regular" then {
+-        # ignore non-nix files
+-      } else throw ''
+-        lib.filesystem.packagesFromDirectoryRecursive: Unsupported file type ${type} at path ${toString path}
+-      ''
+-    ) (builtins.readDir directory);
++    else let
++      f = { callPackage, ... }@newArgs:
++        concatMapAttrs (name: type:
++          # otherwise, for each directory entry
++          let path = append directory name; in
++          if type == "directory" then {
++            # recurse into directories
++            "${name}" = packagesFromDirectoryRecursive (newArgs // {
++              directory = path;
++            });
++          } else if type == "regular" && hasSuffix ".nix" name then {
++            # call .nix files
++            "${removeSuffix ".nix" name}" = callPackage path {};
++          } else if type == "regular" then {
++            # ignore non-nix files
++          } else throw ''
++            lib.filesystem.packagesFromDirectoryRecursive: Unsupported file type ${type} at path ${toString path}
++          ''
++        ) (builtins.readDir directory);
++      in
++        recurseIntoDirectory f args;
+ }
+diff --git a/nixos/doc/manual/redirects.json b/nixos/doc/manual/redirects.json
+index 428dbdcc54c2..fb27dde0ffec 100644
+--- a/nixos/doc/manual/redirects.json
++++ b/nixos/doc/manual/redirects.json
+@@ -149,6 +149,9 @@
+   "sec-changing-config": [
+     "index.html#sec-changing-config"
+   ],
++  "sec-release-25.05-lib-notable-changes": [
++    "release-notes.html#sec-release-25.05-lib-notable-changes"
++  ],
+   "sec-upgrading": [
+     "index.html#sec-upgrading"
+   ],
+diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
+index 39e75a30446e..c711a9644119 100644
+--- a/nixos/doc/manual/release-notes/rl-2505.section.md
++++ b/nixos/doc/manual/release-notes/rl-2505.section.md
+@@ -310,3 +310,7 @@
+ - Structure of the `functor` of some types has changed. `functor` is an implementation detail and should not be relied upon. If you did rely on it let us know in this [PR](https://github.com/NixOS/nixpkgs/pull/363565).
+   - [`lib.types.enum`](https://nixos.org/manual/nixos/unstable/#sec-option-types-basic): Previously the `functor.payload` was the list of enum values directly. Now it is an attribute set containing the values in the `values` attribute.
+   - [`lib.types.separatedString`](https://nixos.org/manual/nixos/unstable/#sec-option-types-string): Previously the `functor.payload` was the seperator directly. Now it is an attribute set containing the seperator in the `sep` attribute.
++
++### Other notable changes {#sec-release-25.05-lib-notable-changes}
++
++- `lib.packagesFromDirectoryRecursive` can now construct nested scopes matching the directory tree passed as input.

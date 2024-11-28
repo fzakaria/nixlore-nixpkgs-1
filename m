@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opentofu: patch plugins to use opentofu plugin registry
-Date: Thu, 28 Nov 2024 16:44:11 +0000
-Message-ID: <358522.merged.1732812251@nixpkgs.nixlore.dev>
-In-Reply-To: <358522@nixpkgs.nixlore.dev>
-References: <358522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains.rider: Use unwrapped location of sdk
+Date: Thu, 28 Nov 2024 16:45:56 +0000
+Message-ID: <358178.merged.1732812356@nixpkgs.nixlore.dev>
+In-Reply-To: <358178@nixpkgs.nixlore.dev>
+References: <358178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358522
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358178
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bed88b7c2c612a0b867a5997baa9b5c9755c16e5.
+Merged into master as 581d7e4d23b91daf2afa0005a5d3d01d6a8884fe.

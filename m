@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atlas: 0.28.1 -> 0.29.0
-Date: Thu, 28 Nov 2024 08:58:58 +0000
-Message-ID: <359587.c2505584595@nixpkgs.nixlore.dev>
-In-Reply-To: <359587@nixpkgs.nixlore.dev>
-References: <359587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qt6.qtwebengine: fix build on darwin, disable metal shader compilation
+Date: Thu, 28 Nov 2024 09:01:11 +0000
+Message-ID: <359755.c2505588978@nixpkgs.nixlore.dev>
+In-Reply-To: <359755@nixpkgs.nixlore.dev>
+References: <359755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359587#issuecomment-2505584595
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359755#issuecomment-2505588978
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+https://github.com/google/angle/commit/a9b01747f6454356a53c377c980c6b549e982fb4 added the flag I’m thinking of. Since it’s apparently used by Chrome, it should be quite reliable.

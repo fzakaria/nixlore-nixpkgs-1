@@ -1,27 +1,24 @@
-From: "teczito" <teczito@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] c2000-cgt: init at 22.6.1.LTS
-Date: Thu, 28 Nov 2024 07:25:40 +0000
-Message-ID: <359673.rc1861633098@nixpkgs.nixlore.dev>
-In-Reply-To: <359673.rc1861275339@nixpkgs.nixlore.dev>
-References: <359673@nixpkgs.nixlore.dev> <359673.rc1861275339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] buildGoModule: Use the `env` attribute to pass environment variables
+Date: Thu, 28 Nov 2024 07:26:00 +0000
+Message-ID: <359641.rc1861633435@nixpkgs.nixlore.dev>
+In-Reply-To: <359641.patch.af99530831a0@nixpkgs.nixlore.dev>
+References: <359641@nixpkgs.nixlore.dev> <359641.patch.af99530831a0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359673#discussion_r1861633098
-X-GitHub-Login: teczito
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359641#discussion_r1861633435
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/c2/c2000-cgt/package.nix b/pkgs/by-name/c2/c2000-cgt/package.nix
-> @@ -0,0 +1,55 @@
-> [...]
-> +  package = stdenvNoCC.mkDerivation rec {
-> +    pname = "cgt_c2000";
-> +    version = "22.6.1.LTS";
-> +
-> +    filename = "ti_${pname}_${version}_linux-x64_installer.bin";
-> +
-> +    src = builtins.fetchurl {
-> +      url = "https://dr-download.ti.com/software-development/ide-configuration-compiler-or-debugger/MD-xqxJ05PLfM/${version}/${filename}";
+> diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
+> @@ -25,6 +25,12 @@
+>  - `binwalk` was updated to 3.1.0, which has been rewritten in rust. The python module is no longer available.
+>    See the release notes of [3.1.0](https://github.com/ReFirmLabs/binwalk/releases/tag/v3.1.0) for more information.
+>  
+> +- `buildGoModule` now pases environment variables via the `env` attribute. `CGO_ENABLED` should now be specified with `env.CGO_ENABLED` when passing to buildGoModule. Direct specification of `CGO_ENABLED` is now redirected by a compatibility layer with a warning, but will become an error in future releases.
 
-Yes, it's a constant across all versions.
+```suggestion
+- `buildGoModule` now passes environment variables via the `env` attribute. `CGO_ENABLED` should now be specified with `env.CGO_ENABLED` when passing to buildGoModule. Direct specification of `CGO_ENABLED` is now redirected by a compatibility layer with a warning, but will become an error in future releases.
+```

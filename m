@@ -1,58 +1,19 @@
-From: "wxt" <3264117476@qq.com>
+From: "sephii" <sephii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packagesfastnlo-toolkit: fix build
-Date: Thu, 28 Nov 2024 09:36:01 +0000
-Message-ID: <359805.patch.d3021e5509bd@nixpkgs.nixlore.dev>
-In-Reply-To: <359805@nixpkgs.nixlore.dev>
-References: <359805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.django-rest-registration: fix build
+Date: Thu, 28 Nov 2024 09:36:17 +0000
+Message-ID: <359565.r2467367359@nixpkgs.nixlore.dev>
+In-Reply-To: <359565@nixpkgs.nixlore.dev>
+References: <359565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359805/commits/d3021e5509bdd7a6969b4f9928cc6aa5858540f1
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359565#pullrequestreview-2467367359
+X-GitHub-Login: sephii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fa/fastnlo-toolkit/package.nix | 20 ++++++++++++++++----
- 1 file changed, 16 insertions(+), 4 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/fa/fastnlo-toolkit/package.nix b/pkgs/by-name/fa/fastnlo-toolkit/package.nix
-index 65cdc94622c6..3b1a011e10ff 100644
---- a/pkgs/by-name/fa/fastnlo-toolkit/package.nix
-+++ b/pkgs/by-name/fa/fastnlo-toolkit/package.nix
-@@ -20,9 +20,16 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://fastnlo.hepforge.org/code/v25/fastnlo_toolkit-${version}.tar.gz";
--    sha256 = "sha256-7aIMYCOkHC/17CHYiEfrxvtSJxTDivrS7BQ32cGiEy0=";
-+    hash = "sha256-7aIMYCOkHC/17CHYiEfrxvtSJxTDivrS7BQ32cGiEy0=";
-   };
- 
-+  postPatch = ''
-+    substituteInPlace py-compile \
-+      --replace-fail "import sys, os, py_compile, imp" "import sys, os, py_compile, importlib" \
-+      --replace-fail "imp." "importlib." \
-+      --replace-fail "hasattr(imp" "hasattr(importlib"
-+  '';
-+
-   patches = [
-     # Compatibility with YODA 2.x
-     ./yoda2_support.patch
-@@ -36,9 +43,14 @@ stdenv.mkDerivation rec {
-     yoda
-   ] ++ lib.optional withPython python ++ lib.optional (withPython && python.isPy3k) ncurses;
- 
--  propagatedBuildInputs = [
--    zlib
--  ] ++ lib.optional withPython swig;
-+  propagatedBuildInputs =
-+    [
-+      zlib
-+    ]
-+    ++ lib.optional withPython [
-+      swig
-+      python.pkgs.distutils
-+    ];
- 
-   preConfigure = ''
-     substituteInPlace ./fastnlotoolkit/Makefile.in \
+Thanks!
+
+Reviewed-by: sephii <sephii@users.noreply.github.com>

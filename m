@@ -1,49 +1,118 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.stable-baselines3: 2.3.2-unstable-2024-11-04 -> 2.4.0
-Date: Thu, 28 Nov 2024 07:58:29 +0000
-Message-ID: <359773@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.stable-baselines3: 2.3.2-unstable-2024-11-04 -> 2.4.0
+Date: Thu, 28 Nov 2024 07:58:30 +0000
+Message-ID: <359773.patch.e820bbfd879d@nixpkgs.nixlore.dev>
+In-Reply-To: <359773@nixpkgs.nixlore.dev>
+References: <359773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359773
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359773/commits/e820bbfd879d7ec0a2929c46a1af23aa5ab1cc14
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+Diff:
+https://github.com/DLR-RM/stable-baselines3/compare/8f0b488bc5a897f1ac2b95f493bcb6b7e92d311c...v2.4.0
 
-Changelog: https://github.com/DLR-RM/stable-baselines3/releases/tag/v2.4.0
-
-cc @derdennisop
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Changelog:
+https://github.com/DLR-RM/stable-baselines3/releases/tag/v2.4.0
 ---
+ .../stable-baselines3/default.nix             | 46 +++++++------------
+ 1 file changed, 17 insertions(+), 29 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/359773
-base-commit: 226216574ada4c3ecefcbbec41f39ce4655f78ef
+diff --git a/pkgs/development/python-modules/stable-baselines3/default.nix b/pkgs/development/python-modules/stable-baselines3/default.nix
+index 60f36cd6c050..ceb8ff03ca87 100644
+--- a/pkgs/development/python-modules/stable-baselines3/default.nix
++++ b/pkgs/development/python-modules/stable-baselines3/default.nix
+@@ -1,65 +1,53 @@
+ {
+   lib,
+-  ale-py,
+   buildPythonPackage,
+-  cloudpickle,
+   fetchFromGitHub,
++
++  # build-system
++  setuptools,
++
++  # dependencies
++  cloudpickle,
+   gymnasium,
+   matplotlib,
+   numpy,
+-  opencv4,
+   pandas,
+-  pillow,
+-  psutil,
+-  pygame,
++  torch,
++
++  # tests
++  ale-py,
+   pytestCheckHook,
+-  pythonOlder,
+   rich,
+-  setuptools,
+-  tensorboard,
+-  torch,
+   tqdm,
+ }:
+ buildPythonPackage rec {
+   pname = "stable-baselines3";
+-  version = "2.3.2-unstable-2024-11-04";
++  version = "2.4.0";
+   pyproject = true;
+ 
+-  disabled = pythonOlder "3.8";
+-
+   src = fetchFromGitHub {
+     owner = "DLR-RM";
+     repo = "stable-baselines3";
+-    # commit with updated dependencies since gymnasium is not compatible with the latest release:
+-    # https://github.com/DLR-RM/stable-baselines3/pull/1837
+-    rev = "8f0b488bc5a897f1ac2b95f493bcb6b7e92d311c";
+-    hash = "sha256-zhmNZ86lowFJKes3i/TBBBsO8ZMuUUQsphQ98IsmHd4=";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-OFmjAkUS0wrns5CkWjqR7zTjKLVPI/NrpVIKJhLAwYM=";
+   };
+ 
+-  pythonRelaxDeps = true;
+-
+   build-system = [ setuptools ];
+ 
+   dependencies = [
+-    ale-py
+     cloudpickle
+     gymnasium
+     matplotlib
+     numpy
+-    opencv4
+     pandas
+-    pillow
+-    psutil
+-    pygame
+-    rich
+-    tensorboard
+     torch
+-    tqdm
+   ];
+ 
+   nativeCheckInputs = [
++    ale-py
+     pytestCheckHook
+-    torch
++    rich
++    tqdm
+   ];
+ 
+   pythonImportsCheck = [ "stable_baselines3" ];
+@@ -81,7 +69,7 @@ buildPythonPackage rec {
+   meta = {
+     description = "PyTorch version of Stable Baselines, reliable implementations of reinforcement learning algorithms";
+     homepage = "https://github.com/DLR-RM/stable-baselines3";
+-    # changelog = "https://github.com/DLR-RM/stable-baselines3/releases/tag/v${version}";
++    changelog = "https://github.com/DLR-RM/stable-baselines3/releases/tag/v${version}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ derdennisop ];
+   };

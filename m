@@ -1,18 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "niknetniko" <niknetniko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] limine: 8.0.14 -> 8.4.0
-Date: Thu, 28 Nov 2024 09:24:09 +0000
-Message-ID: <358033.c2505636723@nixpkgs.nixlore.dev>
-In-Reply-To: <358033@nixpkgs.nixlore.dev>
-References: <358033@nixpkgs.nixlore.dev>
+Subject: Re: CLion does not work when Nova engine is enabled
+Date: Thu, 28 Nov 2024 12:49:56 +0000
+Message-ID: <358012.c2506046688@nixpkgs.nixlore.dev>
+In-Reply-To: <358012@nixpkgs.nixlore.dev>
+References: <358012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358033#issuecomment-2505636723
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358012#issuecomment-2506046688
+X-GitHub-Login: niknetniko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@surfaceflinger merge failed:
-```
-403 Forbidden: {"message":"Resource not accessible by integration","documentation_url":"https://docs.github.com/rest/pulls/pulls#merge-a-pull-request","status":"403"}
-```
+FYI: the issue in Clion should be fixed in #357916, which has been merged and should thus be available on unstable soon. The issue in Rider should be fixed in #358178.

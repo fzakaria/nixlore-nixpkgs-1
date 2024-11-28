@@ -1,21 +1,15 @@
-From: "audishos" <audishos@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Graphics glitches in electron apps
-Date: Mon, 25 Nov 2024 20:55:26 +0000
-Message-ID: <332512.c2499014139@nixpkgs.nixlore.dev>
-In-Reply-To: <332512@nixpkgs.nixlore.dev>
-References: <332512@nixpkgs.nixlore.dev>
+Subject: Re: firefox: discord tab crashes, but not in firefox-bin
+Date: Thu, 28 Nov 2024 11:23:33 +0000
+Message-ID: <332540.c2505886506@nixpkgs.nixlore.dev>
+In-Reply-To: <332540@nixpkgs.nixlore.dev>
+References: <332540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332512#issuecomment-2499014139
-X-GitHub-Login: audishos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332540#issuecomment-2505886506
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Wait, I think it might just be a multiple GPU problem then. I don't have an iGPU, but I also have an RX 490. @audishos do you have an iGPU / extra GPU?
-
-Yes. Intel iGPU that is unused.
-
-> Assuming this is a desktop, this seems to be related to the second GPU being intel. In my case disabling intel iGPU from BIOS made the problem go away.
-
-This fixed it for me! I had to explicitly change the GPU bios setting from auto to PCIE. Thank you @Lassebq ! this has been a pretty major annoyance and I'm glad to have it solved.
+This is not exclusive to discord: teams also crashes when it tries to use the microphone (joining a call with the mic disabled is fine). Interesting enough, the crash does not occur with jitsi calls.

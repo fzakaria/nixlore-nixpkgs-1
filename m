@@ -1,15 +1,19 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "felipeqq2" <felipeqq2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.codecompanion.nvim: init at 2024-10-09
-Date: Wed, 27 Nov 2024 21:01:31 +0000
-Message-ID: <334011.closed.1732741291@nixpkgs.nixlore.dev>
-In-Reply-To: <334011@nixpkgs.nixlore.dev>
-References: <334011@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_clolcat_1.1_=E2=86=92_lolcat-c_1.5?=
+Date: Thu, 28 Nov 2024 01:27:04 +0000
+Message-ID: <333577.c2505091154@nixpkgs.nixlore.dev>
+In-Reply-To: <333577@nixpkgs.nixlore.dev>
+References: <333577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334011
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333577#issuecomment-2505091154
+X-GitHub-Login: felipeqq2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Hey @SpidFightFR !
+
+Thanks for your answer (I also forgot about this issue...). I honestly don't know how to deal with this, and will ping the matrix chat for more input.
+
+Reporting this bug to upstream is also a possibility, though I don't think it'll be fixed.

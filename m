@@ -1,45 +1,42 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] taskwarrior3: put libuuid in buildInputs
+Subject: [PATCH 1/1] stackit-cli: 0.16.0 -> 0.17.0
 Date: Thu, 28 Nov 2024 16:48:25 +0000
-Message-ID: <359893.patch.8ef11d09edb8@nixpkgs.nixlore.dev>
-In-Reply-To: <359893@nixpkgs.nixlore.dev>
-References: <359893@nixpkgs.nixlore.dev>
+Message-ID: <359894.patch.2b79771aa104@nixpkgs.nixlore.dev>
+In-Reply-To: <359894@nixpkgs.nixlore.dev>
+References: <359894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359893/commits/8ef11d09edb82498eb535e59f1ed88ec96d36049
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359894/commits/2b79771aa104e514d4428643968360e030b7526e
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And use strictDeps = true; to avoid such mistakes in the future.
 ---
- pkgs/by-name/ta/taskwarrior3/package.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ pkgs/by-name/st/stackit-cli/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ta/taskwarrior3/package.nix b/pkgs/by-name/ta/taskwarrior3/package.nix
-index ca64d91c0260..8fae12fa1644 100644
---- a/pkgs/by-name/ta/taskwarrior3/package.nix
-+++ b/pkgs/by-name/ta/taskwarrior3/package.nix
-@@ -40,9 +40,9 @@ stdenv.mkDerivation (finalAttrs: {
-     export CMAKE_PREFIX_PATH="${corrosion}:$CMAKE_PREFIX_PATH"
-   '';
+diff --git a/pkgs/by-name/st/stackit-cli/package.nix b/pkgs/by-name/st/stackit-cli/package.nix
+index 70a4f00290c5..84a53d4ba3a6 100644
+--- a/pkgs/by-name/st/stackit-cli/package.nix
++++ b/pkgs/by-name/st/stackit-cli/package.nix
+@@ -11,16 +11,16 @@
  
-+  strictDeps = true;
-   nativeBuildInputs = [
-     cmake
--    libuuid
-     python3
-     installShellFiles
-     corrosion
-@@ -51,6 +51,10 @@ stdenv.mkDerivation (finalAttrs: {
-     rustPlatform.cargoSetupHook
-   ];
+ buildGoModule rec {
+   pname = "stackit-cli";
+-  version = "0.16.0";
++  version = "0.17.0";
  
-+  buildInputs = [
-+    libuuid
-+  ];
-+
-   doCheck = true;
-   checkTarget = "build_tests";
+   src = fetchFromGitHub {
+     owner = "stackitcloud";
+     repo = "stackit-cli";
+     rev = "v${version}";
+-    hash = "sha256-9s7F3pcamzwAESA/mKnCnSPpSmAX+L81fDoDpR71gzA=";
++    hash = "sha256-oDy/imlRoMS1kVHlMSCHaurNJX5eSs6W2sj14ZpsF8k=";
+   };
+ 
+-  vendorHash = "sha256-QNi98VRy5BtML8jTxaDR3ZQfkXqjmfCf5IrcvGKE+rc=";
++  vendorHash = "sha256-EWDtVs9H7e+HSyO1ZzCV5T+pGporQhRNlI9VkXc6j1E=";
+ 
+   subPackages = [ "." ];
  

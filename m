@@ -1,26 +1,15 @@
-From: "bkp5190" <bkp5190@users.noreply.github.com>
+From: "bodby" <bodby@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitlab-runner: 17.2.0 -> 17.6.0
-Date: Thu, 28 Nov 2024 01:04:27 +0000
-Message-ID: <356040.c2505072893@nixpkgs.nixlore.dev>
-In-Reply-To: <356040@nixpkgs.nixlore.dev>
-References: <356040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] shantell-sans: init at 1.011
+Date: Thu, 28 Nov 2024 06:32:24 +0000
+Message-ID: <355623.closed.1732775544@nixpkgs.nixlore.dev>
+In-Reply-To: <355623@nixpkgs.nixlore.dev>
+References: <355623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356040#issuecomment-2505072893
-X-GitHub-Login: bkp5190
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355623
+X-GitHub-Login: bodby
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 356040`
-
----
-### `aarch64-darwin`
-
-  :x: 1 package failed to build:
-
-- gitlab-runner
+Closed without merging.

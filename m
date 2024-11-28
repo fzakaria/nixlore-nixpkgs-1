@@ -1,15 +1,15 @@
-From: "malte-v" <malte-v@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: soju NixOS module should support ACME
-Date: Tue, 26 Nov 2024 00:48:42 +0000
-Message-ID: <353554.c2499328604@nixpkgs.nixlore.dev>
-In-Reply-To: <353554@nixpkgs.nixlore.dev>
-References: <353554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] tracee: 0.20.0 -> 0.22.3
+Date: Thu, 28 Nov 2024 11:13:04 +0000
+Message-ID: <353550.closed.1732792384@nixpkgs.nixlore.dev>
+In-Reply-To: <353550@nixpkgs.nixlore.dev>
+References: <353550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353554#issuecomment-2499328604
-X-GitHub-Login: malte-v
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353550
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-PR: #359163
+Closed without merging.

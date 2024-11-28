@@ -1,80 +1,156 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] python312Packages.python-socketio: add __darwinAllowLocalNetworking
-Date: Thu, 28 Nov 2024 16:19:48 +0000
-Message-ID: <359885.patch.875cba81ba1d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] onionshare: format
+Date: Thu, 28 Nov 2024 16:19:49 +0000
+Message-ID: <359885.patch.c2c53cb7b1c2@nixpkgs.nixlore.dev>
 In-Reply-To: <359885@nixpkgs.nixlore.dev>
 References: <359885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359885/commits/875cba81ba1dcc374dbc11d15750001209b1b327
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359885/commits/c2c53cb7b1c2f3da4fd724753c441f9c4fc3c31a
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-socketio/default.nix               | 22 ++++++++++++-------
- 1 file changed, 14 insertions(+), 8 deletions(-)
+ .../networking/onionshare/default.nix         | 102 ++++++++++--------
+ 1 file changed, 59 insertions(+), 43 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-socketio/default.nix b/pkgs/development/python-modules/python-socketio/default.nix
-index c59201a466cd..0d05971cd2bb 100644
---- a/pkgs/development/python-modules/python-socketio/default.nix
-+++ b/pkgs/development/python-modules/python-socketio/default.nix
-@@ -1,8 +1,8 @@
- {
-   lib,
+diff --git a/pkgs/applications/networking/onionshare/default.nix b/pkgs/applications/networking/onionshare/default.nix
+index e0b6a80c1749..993fbdcbf9ae 100644
+--- a/pkgs/applications/networking/onionshare/default.nix
++++ b/pkgs/applications/networking/onionshare/default.nix
+@@ -1,14 +1,15 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-, fetchpatch
+-, meek
+-, obfs4
+-, python3
+-, qt5
+-, snowflake
+-, substituteAll
+-, tor
++{
++  lib,
 +  stdenv,
-   buildPythonPackage,
-   fetchFromGitHub,
--  pythonOlder,
++  fetchFromGitHub,
++  fetchpatch,
++  meek,
++  obfs4,
++  python3,
++  qt5,
++  snowflake,
++  substituteAll,
++  tor,
+ }:
  
-   # build-system
-   setuptools,
-@@ -29,8 +29,6 @@ buildPythonPackage rec {
-   version = "5.11.4";
-   pyproject = true;
+ let
+@@ -55,7 +56,12 @@ rec {
+       # hardcode store paths of dependencies
+       (substituteAll {
+         src = ./fix-paths.patch;
+-        inherit tor meek obfs4 snowflake;
++        inherit
++          tor
++          meek
++          obfs4
++          snowflake
++          ;
+         inherit (tor) geoip;
+       })
  
--  disabled = pythonOlder "3.6";
--
-   src = fetchFromGitHub {
-     owner = "miguelgrinberg";
-     repo = "python-socketio";
-@@ -38,9 +36,9 @@ buildPythonPackage rec {
-     hash = "sha256-iWe9IwUR+nq9SAmHzFZYUJpVOOEbc1ZdiMAjaBjQrVs=";
-   };
+@@ -68,26 +74,29 @@ rec {
+         hash = "sha256-4XkqaEhMhvj6PyMssnLfXRazdP4k+c9mMDveho7pWg8=";
+       })
+     ];
+-    dependencies = with python3.pkgs; [
+-      colorama
+-      flask
+-      flask-compress
+-      flask-socketio
+-      gevent-websocket
+-      packaging
+-      psutil
+-      pycrypto
+-      pynacl
+-      pyside6
+-      pysocks
+-      qrcode
+-      requests
+-      setuptools
+-      stem
+-      unidecode
+-      waitress
+-      werkzeug
+-    ] ++ requests.optional-dependencies.socks;
++    dependencies =
++      with python3.pkgs;
++      [
++        colorama
++        flask
++        flask-compress
++        flask-socketio
++        gevent-websocket
++        packaging
++        psutil
++        pycrypto
++        pynacl
++        pyside6
++        pysocks
++        qrcode
++        requests
++        setuptools
++        stem
++        unidecode
++        waitress
++        werkzeug
++      ]
++      ++ requests.optional-dependencies.socks;
  
--  nativeBuildInputs = [ setuptools ];
-+  build-system = [ setuptools ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     bidict
-     python-engineio
-   ];
-@@ -62,7 +60,15 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [ "socketio" ];
- 
--  meta = with lib; {
-+  disabledTestPaths = lib.optionals stdenv.hostPlatform.isDarwin [
-+    # Use fixed ports which leads to failures when building concurrently
-+    "tests/async/test_admin.py"
-+    "tests/common/test_admin.py"
-+  ];
-+
-+  __darwinAllowLocalNetworking = true;
-+
-+  meta = {
-     description = "Python Socket.IO server and client";
-     longDescription = ''
-       Socket.IO is a lightweight transport protocol that enables real-time
-@@ -70,7 +76,7 @@ buildPythonPackage rec {
+     buildInputs = [
+       obfs4
+@@ -103,16 +112,18 @@ rec {
+       export HOME="$(mktemp -d)"
      '';
-     homepage = "https://github.com/miguelgrinberg/python-socketio/";
-     changelog = "https://github.com/miguelgrinberg/python-socketio/blob/v${version}/CHANGES.md";
--    license = with licenses; [ mit ];
--    maintainers = with maintainers; [ mic92 ];
-+    license = with lib.licenses; [ mit ];
-+    maintainers = with lib.maintainers; [ mic92 ];
-   };
- }
+ 
+-    disabledTests = lib.optionals stdenv.hostPlatform.isLinux [
+-      "test_get_tor_paths_linux"  # expects /usr instead of /nix/store
+-    ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-      # requires meek-client which is not packaged
+-      "test_get_tor_paths_darwin"
+-      # on darwin (and only on darwin) onionshare attempts to discover
+-      # user's *real* homedir via /etc/passwd, making it more painful
+-      # to fake
+-      "test_receive_mode_webhook"
+-    ];
++    disabledTests =
++      lib.optionals stdenv.hostPlatform.isLinux [
++        "test_get_tor_paths_linux" # expects /usr instead of /nix/store
++      ]
++      ++ lib.optionals stdenv.hostPlatform.isDarwin [
++        # requires meek-client which is not packaged
++        "test_get_tor_paths_darwin"
++        # on darwin (and only on darwin) onionshare attempts to discover
++        # user's *real* homedir via /etc/passwd, making it more painful
++        # to fake
++        "test_receive_mode_webhook"
++      ];
+ 
+     meta = meta // {
+       mainProgram = "onionshare-cli";
+@@ -127,7 +138,12 @@ rec {
+       # hardcode store paths of dependencies
+       (substituteAll {
+         src = ./fix-paths-gui.patch;
+-        inherit tor meek obfs4 snowflake;
++        inherit
++          tor
++          meek
++          obfs4
++          snowflake
++          ;
+         inherit (tor) geoip;
+       })
+ 

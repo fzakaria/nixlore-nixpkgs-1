@@ -1,27 +1,30 @@
-From: "sephii" <sephii@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.django-rest-registration: fix build
-Date: Thu, 28 Nov 2024 07:46:46 +0000
-Message-ID: <359565.rc1861657042@nixpkgs.nixlore.dev>
-In-Reply-To: <359565.patch.0419cb537e6e@nixpkgs.nixlore.dev>
-References: <359565@nixpkgs.nixlore.dev> <359565.patch.0419cb537e6e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Use GHA eval to assign rebuild labels
+Date: Thu, 28 Nov 2024 07:47:02 +0000
+Message-ID: <359704.rc1861657301@nixpkgs.nixlore.dev>
+In-Reply-To: <359704.patch.af1aa40e7332@nixpkgs.nixlore.dev>
+References: <359704@nixpkgs.nixlore.dev> <359704.patch.af1aa40e7332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359565#discussion_r1861657042
-X-GitHub-Login: sephii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359704#discussion_r1861657301
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/django-rest-registration/default.nix b/pkgs/development/python-modules/django-rest-registration/default.nix
-> @@ -7,23 +7,28 @@
+> diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
+> @@ -124,18 +150,71 @@ jobs:
 > [...]
-> +    repo = "django-rest-registration";
->      rev = "refs/tags/v${version}";
->      hash = "sha256-EaS1qN7GpfPPeSLwwQdVWSRO2dv0DG5LD7vnXckz4Bg=";
->    };
->  
-> -  propagatedBuildInputs = [
-> +  dependencies = [
-> +    jwt
+> -          path: result/*
+> +          path: prResult/*
+> +
+> +      - name: Get base run id
+> +        if: needs.attrs.outputs.baseSha
+> +        id: baseRunId
+> +        run: |
+> +          set -e
 
-This library is only used in tests, please move it to `checkInputs`.
+Is this not the default?
+
+```suggestion
+```

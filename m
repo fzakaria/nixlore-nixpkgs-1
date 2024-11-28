@@ -1,17 +1,15 @@
-From: "ZenithalHourlyRate" <ZenithalHourlyRate@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mill: 0.12.2 -> 0.12.3
-Date: Thu, 28 Nov 2024 02:01:52 +0000
-Message-ID: <359491.r2466191135@nixpkgs.nixlore.dev>
-In-Reply-To: <359491@nixpkgs.nixlore.dev>
-References: <359491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ants: 2.5.3 -> 2.5.4
+Date: Thu, 28 Nov 2024 02:02:29 +0000
+Message-ID: <359485.c2505119661@nixpkgs.nixlore.dev>
+In-Reply-To: <359485@nixpkgs.nixlore.dev>
+References: <359485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359491#pullrequestreview-2466191135
-X-GitHub-Login: ZenithalHourlyRate
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359485#issuecomment-2505119661
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ZenithalHourlyRate <ZenithalHourlyRate@users.noreply.github.com>
+Eval and Linux builds finished at least.

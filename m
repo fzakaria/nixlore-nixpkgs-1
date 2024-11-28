@@ -1,45 +1,74 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "aucub" <78630225+aucub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mihomo-party: 1.4.5 -> 1.5.12
-Date: Thu, 28 Nov 2024 18:15:00 +0000
-Message-ID: <359912@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mihomo-party: 1.4.5 -> 1.5.12
+Date: Thu, 28 Nov 2024 18:15:01 +0000
+Message-ID: <359912.patch.d35845f8f8ba@nixpkgs.nixlore.dev>
+In-Reply-To: <359912@nixpkgs.nixlore.dev>
+References: <359912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359912
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359912/commits/d35845f8f8ba8abaebe1011e8dbe882126606958
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/mi/mihomo-party/package.nix | 36 ++++++++++++++++++------
+ 1 file changed, 27 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/359912
-base-commit: 58cca6e00961bf3ff655eb83ceccb439078048f9
+diff --git a/pkgs/by-name/mi/mihomo-party/package.nix b/pkgs/by-name/mi/mihomo-party/package.nix
+index 1a879e408e93..8c46298a4005 100644
+--- a/pkgs/by-name/mi/mihomo-party/package.nix
++++ b/pkgs/by-name/mi/mihomo-party/package.nix
+@@ -15,15 +15,31 @@
+   libGL,
+ }:
+ let
+-  pname = "mihomo-party";
+-  version = "1.4.5";
+-  src = fetchurl {
+-    url = "https://github.com/mihomo-party-org/mihomo-party/releases/download/v${version}/mihomo-party-linux-${version}-amd64.deb";
+-    hash = "sha256-O332nt2kgpDGY84S78Tx2PGUw1Pyj80ab2ZE3woYm4Y=";
+-  };
++  version = "1.5.12";
++  src =
++    let
++      inherit (stdenv.hostPlatform) system;
++      selectSystem = attrs: attrs.${system};
++      suffix = selectSystem {
++        x86_64-linux = "amd64";
++        aarch64-linux = "arm64";
++      };
++      hash = selectSystem {
++        x86_64-linux = "sha256-1vJ2FcJOcpNyfSm5HyLkexsULBBPlI0AW2jXuhK8khA=";
++        aarch64-linux = "sha256-P+zCO6HxcQJAGIVxOSRga+1Bqtn31mw2v+/EyEDpgF8=";
++      };
++    in
++    fetchurl {
++      url = "https://github.com/mihomo-party-org/mihomo-party/releases/download/v${version}/mihomo-party-linux-${version}-${suffix}.deb";
++      inherit hash;
++    };
+ in
+ stdenv.mkDerivation {
+-  inherit pname version src;
++  inherit version src;
++
++  pname = "mihomo-party";
++
++  passthru.updateScript = ./update.sh;
+ 
+   nativeBuildInputs = [
+     dpkg
+@@ -70,8 +86,10 @@ stdenv.mkDerivation {
+     description = "Another Mihomo GUI";
+     homepage = "https://github.com/mihomo-party-org/mihomo-party";
+     mainProgram = "mihomo-party";
+-    platforms = with lib.platforms; linux ++ darwin;
+-    broken = !(stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isx86_64);
++    platforms = [
++      "aarch64-linux"
++      "x86_64-linux"
++    ];
+     license = lib.licenses.gpl3Plus;
+     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+     maintainers = with lib.maintainers; [ aucub ];

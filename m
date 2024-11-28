@@ -1,48 +1,60 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "Ivan Mincik" <ivan.mincik@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] grass: use default python version
-Date: Thu, 28 Nov 2024 07:52:52 +0000
-Message-ID: <359762@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] grass: use default python version
+Date: Thu, 28 Nov 2024 07:52:53 +0000
+Message-ID: <359762.patch.5ceee66acce6@nixpkgs.nixlore.dev>
+In-Reply-To: <359762@nixpkgs.nixlore.dev>
+References: <359762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359762
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359762/commits/5ceee66acce696e002cd4e8b23e7b27efc25a19b
 X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-Use default Python version instead of hardcoded Python 3.11.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/gis/grass/default.nix | 10 +++-------
+ 1 file changed, 3 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/359762
-base-commit: 45364c3d8a6d2f37d66154ddd291c183116938bf
+diff --git a/pkgs/applications/gis/grass/default.nix b/pkgs/applications/gis/grass/default.nix
+index 68bbcb46b526..b89e4fd339dc 100644
+--- a/pkgs/applications/gis/grass/default.nix
++++ b/pkgs/applications/gis/grass/default.nix
+@@ -29,7 +29,7 @@
+ , pkg-config
+ , postgresql
+ , proj
+-, python311Packages
++, python3Packages
+ , readline
+ , sqlite
+ , wxGTK32
+@@ -37,10 +37,6 @@
+ , zstd
+ }:
+ 
+-let
+-  pyPackages = python311Packages;
+-
+-in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "grass";
+   version = "8.4.0";
+@@ -62,7 +58,7 @@ stdenv.mkDerivation (finalAttrs: {
+     geos # for `geos-config`
+     netcdf # for `nc-config`
+     pkg-config
+-  ] ++ (with pyPackages; [ python-dateutil numpy wxpython ]);
++  ] ++ (with python3Packages; [ python-dateutil numpy wxpython ]);
+ 
+   buildInputs = [
+     blas
+@@ -139,7 +135,7 @@ stdenv.mkDerivation (finalAttrs: {
+   postInstall = ''
+     wrapProgram $out/bin/grass \
+     --set PYTHONPATH $PYTHONPATH \
+-    --set GRASS_PYTHON ${pyPackages.python.interpreter} \
++    --set GRASS_PYTHON ${python3Packages.python.interpreter} \
+     --suffix LD_LIBRARY_PATH ':' '${gdal}/lib'
+     ln -s $out/grass*/lib $out/lib
+     ln -s $out/grass*/include $out/include

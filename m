@@ -1,35 +1,27 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.asteroid-filterbanks: fix build
-Date: Thu, 28 Nov 2024 12:29:57 +0000
-Message-ID: <359359.rc1862091043@nixpkgs.nixlore.dev>
-In-Reply-To: <359359.rc1859214986@nixpkgs.nixlore.dev>
-References: <359359@nixpkgs.nixlore.dev> <359359.rc1859214986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lla: init at 0.2.9
+Date: Thu, 28 Nov 2024 12:40:02 +0000
+Message-ID: <359293.rc1862105400@nixpkgs.nixlore.dev>
+In-Reply-To: <359293.rc1862046071@nixpkgs.nixlore.dev>
+References: <359293@nixpkgs.nixlore.dev> <359293.rc1862046071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359359#discussion_r1862091043
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359293#discussion_r1862105400
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/asteroid-filterbanks/default.nix b/pkgs/development/python-modules/asteroid-filterbanks/default.nix
-> @@ -36,7 +35,6 @@ buildPythonPackage rec {
->      coverage
->      librosa
->      numpy
-> -    pre-commit
->      pytest
->      scipy
->      torch
+> diff --git a/pkgs/by-name/ll/lla/package.nix b/pkgs/by-name/ll/lla/package.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +  meta = {
+> +    description = "Modern alternative to ls";
+> +    longDescription = ''
+> +      `lla` is a high-performance, extensible alternative to the traditional ls command, written in Rust.
+> +      It offers enhanced functionality, customizable output, and a plugin system for extended capabilities.
+> +    '';
+> +    homepage = "https://github.com/triyanox/lla";
+> +    changelog = "https://github.com/triyanox/lla/blob/refs/tags/${version}/CHANGELOG.md";
 
-> black and coverage are not runtime dependencies.
-
-So you're suggesting that these be moved to `buildInputs`?
-
-> typing-extensions is one
-
-and this be added to `propagatedBuildInputs`?
-
-> Also, it looks like that pytest is misplaced.
-
-I'm not sure what you mean by this.
+Oops

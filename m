@@ -1,18 +1,52 @@
-From: "max06" <max06@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/installer: Allow setting a password on cmdline for pxe boot
-Date: Thu, 28 Nov 2024 12:53:31 +0000
-Message-ID: <358722.c2506055592@nixpkgs.nixlore.dev>
-In-Reply-To: <358722@nixpkgs.nixlore.dev>
-References: <358722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cups-filters: 1.28.17 -> 2.0.1
+Date: Thu, 28 Nov 2024 17:16:34 +0000
+Message-ID: <358724.r2468619267@nixpkgs.nixlore.dev>
+In-Reply-To: <358724@nixpkgs.nixlore.dev>
+References: <358724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358722#issuecomment-2506055592
-X-GitHub-Login: max06
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358724#pullrequestreview-2468619267
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 I fixed the missing kernel parameters and added the `live.nixos.passwordHash`-Option as well for testing. I also replaced the first implementation with `sed` by `usermod`, less issues with characters in the password hash.
+Approved.
 
-Please review and merge, if there's nothing else to do here.
-Thanks alot!
+The change looks good to me. Ideally I would prefer if someone using cups regularly could do a quick functional test before merging.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 358724`
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 16 packages built:
+
+- cups-browsed
+- cups-filters
+- foomatic-db
+- foomatic-db-ppds
+- foomatic-db-ppds-withNonfreeDb
+- libcupsfilters
+- libppd
+- ocsinventory-agent
+- ocsinventory-agent.devdoc
+- perl538Packages.NetCUPS
+- perl538Packages.NetCUPS.devdoc
+- perl540Packages.NetCUPS
+- perl540Packages.NetCUPS.devdoc
+- ptouch-driver
+- splix
+- system-config-printer
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>

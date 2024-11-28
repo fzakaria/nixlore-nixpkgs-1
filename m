@@ -1,19 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] buildGoModule: Use the `env` attribute to pass environment variables
-Date: Thu, 28 Nov 2024 07:19:09 +0000
-Message-ID: <359641.r2466852776@nixpkgs.nixlore.dev>
-In-Reply-To: <359641@nixpkgs.nixlore.dev>
-References: <359641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-24.11] mesa: 24.2.6 -> 24.2.7
+Date: Thu, 28 Nov 2024 07:19:25 +0000
+Message-ID: <359750.merged.1732778365@nixpkgs.nixlore.dev>
+In-Reply-To: <359750@nixpkgs.nixlore.dev>
+References: <359750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359641#pullrequestreview-2466852776
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359750
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Changes to `buildGoModule` look pretty good to me. Haven't iterated the packages' specific commits, but I guess they are trivial and should be good to go.
-
-Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
+Merged into staging-24.11 as 5013f85d6df1a508a2100e3e3ca5320228a7e562.

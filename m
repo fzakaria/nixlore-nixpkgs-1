@@ -1,30 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.elmax-api: 0.0.6.1 -> 0.0.6.2
-Date: Thu, 28 Nov 2024 08:21:56 +0000
-Message-ID: <359770.c2505513154@nixpkgs.nixlore.dev>
-In-Reply-To: <359770@nixpkgs.nixlore.dev>
-References: <359770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Use GHA eval to assign rebuild labels
+Date: Thu, 28 Nov 2024 08:22:19 +0000
+Message-ID: <359704.rc1861713871@nixpkgs.nixlore.dev>
+In-Reply-To: <359704.rc1861643825@nixpkgs.nixlore.dev>
+References: <359704@nixpkgs.nixlore.dev> <359704.rc1861643825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359770#issuecomment-2505513154
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359704#discussion_r1861713871
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
+> @@ -1,6 +1,15 @@
+> [...]
+> +  push:
+> +    # Keep this synced with ci/request-reviews/dev-branches.txt
+> +    branches:
+> +      - master
+> +      - staging
+> +      - release-*
+> +      - staging-*
+> +      - haskell-updates
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 359770`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- home-assistant-component-tests.elmax
-- python311Packages.elmax-api
-- python311Packages.elmax-api.dist
-- python312Packages.elmax-api
-- python312Packages.elmax-api.dist
+Hexa agreed, we can add `python-updates`.

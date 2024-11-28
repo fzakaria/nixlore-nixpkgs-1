@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-pptx: 0.6.23 -> 1.0.2
-Date: Thu, 28 Nov 2024 10:18:50 +0000
-Message-ID: <359781.c2505756279@nixpkgs.nixlore.dev>
-In-Reply-To: <359781@nixpkgs.nixlore.dev>
-References: <359781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tandoor-recipes: 1.5.19 -> 1.5.24
+Date: Thu, 28 Nov 2024 10:19:53 +0000
+Message-ID: <359601.c2505758572@nixpkgs.nixlore.dev>
+In-Reply-To: <359601@nixpkgs.nixlore.dev>
+References: <359601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359781#issuecomment-2505756279
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359601#issuecomment-2505758572
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failures are unrelated to the update
+Not able to test this as I don't run Tandoor Recipes anymore (in fact, I opened #359603 to drop myself from the maintainers list).

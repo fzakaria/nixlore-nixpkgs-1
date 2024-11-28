@@ -1,72 +1,79 @@
 From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.flake8-class-newline: init at 1.6.0
-Date: Thu, 28 Nov 2024 16:45:15 +0000
-Message-ID: <359892.patch.13f86a9b2629@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.flake8-deprecated: init at 2.2.1
+Date: Thu, 28 Nov 2024 16:45:16 +0000
+Message-ID: <359892.patch.3bb468326cd3@nixpkgs.nixlore.dev>
 In-Reply-To: <359892@nixpkgs.nixlore.dev>
 References: <359892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359892/commits/13f86a9b26296a90521c758951e6ecb9db2563e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359892/commits/3bb468326cd3abcc225321f7099c95b2281027c1
 X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../flake8-class-newline/default.nix          | 33 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/development/python-modules/flake8-class-newline/default.nix
+ .../flake8-deprecated/default.nix             | 40 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/development/python-modules/flake8-deprecated/default.nix
 
-diff --git a/pkgs/development/python-modules/flake8-class-newline/default.nix b/pkgs/development/python-modules/flake8-class-newline/default.nix
+diff --git a/pkgs/development/python-modules/flake8-deprecated/default.nix b/pkgs/development/python-modules/flake8-deprecated/default.nix
 new file mode 100644
-index 000000000000..8e1b66d22422
+index 000000000000..df28a68cc467
 --- /dev/null
-+++ b/pkgs/development/python-modules/flake8-class-newline/default.nix
-@@ -0,0 +1,33 @@
++++ b/pkgs/development/python-modules/flake8-deprecated/default.nix
+@@ -0,0 +1,40 @@
 +{
 +  lib,
++  pythonOlder,
 +  fetchPypi,
 +  buildPythonPackage,
-+  setuptools,
++  hatchling,
 +  flake8,
 +  pytestCheckHook,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "flake8-class-newline";
-+  version = "1.6.0";
++  pname = "flake8-deprecated";
++  version = "2.2.1";
++  pyproject = true;
++
++  disabled = pythonOlder "3.8";
 +
 +  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-UUxJI8iOuLPdUttLVbjTSDUg24nbgK9rqBKkrxVCH/E=";
++    pname = "flake8_deprecated";
++    inherit version;
++    hash = "sha256-7pbKAB0coFYfqORvI+LSRgsYqGaWNzyrZE4QKuD/KqI=";
 +  };
 +
-+  build-system = [ setuptools ];
++  build-system = [ hatchling ];
 +
 +  dependencies = [ flake8 ];
 +
 +  nativeCheckInputs = [ pytestCheckHook ];
 +
-+  pythonImportsCheck = [ "flake8_class_newline" ];
++  pytestFlagsArray = [ "run_tests.py" ];
++
++  pythonImportsCheck = [ "flake8_deprecated" ];
 +
 +  meta = with lib; {
-+    description = "Flake8 extension to check if a new line is present after a class definition";
-+    homepage = "https://github.com/alexandervaneck/flake8-class-newline";
-+    license = licenses.mit;
++    description = "Flake8 plugin that warns about deprecated method calls";
++    homepage = "https://github.com/gforcada/flake8-deprecated";
++    license = licenses.gpl2Only;
 +    maintainers = with maintainers; [ lopsided98 ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c5065e4563a8..314d6c955d2b 100644
+index 314d6c955d2b..1c7f9b24b8a6 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4579,6 +4579,8 @@ self: super: with self; {
+@@ -4583,6 +4583,8 @@ self: super: with self; {
  
-   flake8-length = callPackage ../development/python-modules/flake8-length { };
- 
-+  flake8-class-newline = callPackage ../development/python-modules/flake8-class-newline { };
-+
    flake8-debugger = callPackage ../development/python-modules/flake8-debugger { };
  
++  flake8-deprecated = callPackage ../development/python-modules/flake8-deprecated { };
++
    flake8-docstrings = callPackage ../development/python-modules/flake8-docstrings { };
+ 
+   flake8-future-import = callPackage ../development/python-modules/flake8-future-import { };

@@ -1,47 +1,96 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "Leah Amelia Chen" <hi@pluie.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gswatcher: init at 1.7.1
-Date: Thu, 28 Nov 2024 08:30:37 +0000
-Message-ID: <359789@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gswatcher: init at 1.7.1
+Date: Thu, 28 Nov 2024 08:30:38 +0000
+Message-ID: <359789.patch.cb460d69fbcc@nixpkgs.nixlore.dev>
+In-Reply-To: <359789@nixpkgs.nixlore.dev>
+References: <359789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359789
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359789/commits/cb460d69fbcc78a178fe55736283b18fe9554c3f
 X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #359606
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/gs/gswatcher/package.nix | 71 +++++++++++++++++++++++++++
+ 1 file changed, 71 insertions(+)
+ create mode 100644 pkgs/by-name/gs/gswatcher/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/359789
-base-commit: 1c30becbdd07c6960fb564d53f493794c170cb9a
+diff --git a/pkgs/by-name/gs/gswatcher/package.nix b/pkgs/by-name/gs/gswatcher/package.nix
+new file mode 100644
+index 000000000000..cfdae25a27f8
+--- /dev/null
++++ b/pkgs/by-name/gs/gswatcher/package.nix
+@@ -0,0 +1,71 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++
++  meson,
++  ninja,
++  vala,
++  wrapGAppsHook4,
++  desktop-file-utils,
++  pkg-config,
++  imagemagick,
++
++  gtk4,
++  libadwaita,
++  libgee,
++  lua5_4,
++  geoip,
++  geolite-legacy,
++
++  versionCheckHook,
++  nix-update-script,
++}:
++stdenv.mkDerivation (finalAttrs: {
++  pname = "gswatcher";
++  version = "1.7.1";
++
++  src = fetchFromGitHub {
++    owner = "lxndr";
++    repo = "gswatcher";
++    rev = "refs/tags/v${finalAttrs.version}";
++    hash = "sha256-U09vovOanYmDl5ymFC3bXU8pi8aUq2tPUE5AEoqmfpc=";
++  };
++
++  nativeBuildInputs = [
++    meson
++    ninja
++    vala
++    wrapGAppsHook4
++    desktop-file-utils
++    # Not packaged yet, optional
++    # appstream-util
++    pkg-config
++    imagemagick
++  ];
++
++  buildInputs = [
++    gtk4
++    libadwaita
++    libgee
++    lua5_4
++    geoip
++  ];
++
++  postInstall = ''
++    ln -s ${geolite-legacy}/share/GeoIP $out/share/GeoIP
++  '';
++
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ versionCheckHook ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Simple game server monitor and administrative tool";
++    homepage = "https://github.com/lxndr/gswatcher";
++    license = with lib.licenses; [ agpl3Plus ];
++    platforms = lib.platforms.linux;
++    maintainers = with lib.maintainers; [ pluiedev ];
++  };
++})

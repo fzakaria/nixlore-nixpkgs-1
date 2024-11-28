@@ -1,71 +1,109 @@
 From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.docling-parse: 2.0.3 -> 3.1.2
-Date: Thu, 28 Nov 2024 08:25:38 +0000
-Message-ID: <359783.patch.2150d69a544c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.docling-ibm-models: 2.0.4 -> 3.3.0
+Date: Thu, 28 Nov 2024 08:25:39 +0000
+Message-ID: <359783.patch.7932cca2f361@nixpkgs.nixlore.dev>
 In-Reply-To: <359783@nixpkgs.nixlore.dev>
 References: <359783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359783/commits/2150d69a544c4b8bb0ae1f6602dfff212a1d2875
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359783/commits/7932cca2f36101e2251af4a02b293dfd5b0956a4
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/docling-parse/default.nix   | 18 +++++++++++++++---
- 1 file changed, 15 insertions(+), 3 deletions(-)
+docling-ibm-models: fix read onlyy file system
 
-diff --git a/pkgs/development/python-modules/docling-parse/default.nix b/pkgs/development/python-modules/docling-parse/default.nix
-index 6273905c4207..ee8b4e8c7d13 100644
---- a/pkgs/development/python-modules/docling-parse/default.nix
-+++ b/pkgs/development/python-modules/docling-parse/default.nix
-@@ -7,26 +7,30 @@
-   cxxopts,
+docling-ibm-models: disable broken tests
+---
+ .../docling-ibm-models/default.nix            | 34 ++++++++++++-------
+ 1 file changed, 22 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/python-modules/docling-ibm-models/default.nix b/pkgs/development/python-modules/docling-ibm-models/default.nix
+index 7d0a39a5e9a8..bc1fdaae7846 100644
+--- a/pkgs/development/python-modules/docling-ibm-models/default.nix
++++ b/pkgs/development/python-modules/docling-ibm-models/default.nix
+@@ -3,28 +3,30 @@
+   buildPythonPackage,
+   fetchFromGitHub,
    poetry-core,
-   pybind11,
--  tabulate,
-   zlib,
-   nlohmann_json,
-   utf8cpp,
-   libjpeg,
-   qpdf,
-   loguru-cpp,
-+  # python dependencies
-+  tabulate,
-+  pillow,
-+  pydantic,
-+  docling-core,
++  # dependencies
++  torch,
++  torchvision,
++  transformers,
+   huggingface-hub,
+   jsonlines,
+-  mean-average-precision,
+   numpy,
+   opencv-python-headless,
+   pillow,
+-  torch,
+-  torchvision,
+   tqdm,
++  safetensors,
    pytestCheckHook,
  }:
  
  buildPythonPackage rec {
-   pname = "docling-parse";
--  version = "2.0.3";
-+  version = "3.1.2";
+   pname = "docling-ibm-models";
+-  version = "2.0.4";
++  version = "3.3.0";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "DS4SD";
-     repo = "docling-parse";
+     repo = "docling-ibm-models";
      tag = "v${version}";
--    hash = "sha256-pZJ7lneg4ftAoWS5AOflkkKCwZGF4TJIuqDjq4W4VBw=";
-+    hash = "sha256-SgVLk1kruUSjtzuo/5YFY4Keha8zMzovm/UeCtfGaNY=";
+-    hash = "sha256-QZvkkazxgkGuSQKIYI+YghH7pLlDSEbCGhg89gZsOpk=";
++    hash = "sha256-wxkHd+TCBibOTWO09JOsjX6oBtUxZ/9IOmyLdeptzeQ=";
    };
  
-   dontUseCmakeConfigure = true;
-@@ -61,6 +65,14 @@ buildPythonPackage rec {
+   build-system = [
+@@ -32,21 +34,23 @@ buildPythonPackage rec {
+   ];
  
    dependencies = [
-     tabulate
+-    huggingface-hub
+-    jsonlines
+-    mean-average-precision
+-    numpy
+-    opencv-python-headless
+-    pillow
+     torch
+     torchvision
++    transformers
++    numpy
++    jsonlines
 +    pillow
-+    pydantic
-+    docling-core
-+  ];
-+
-+  pythonRelaxDeps = [
-+    "pydantic"
-+    "pillow"
+     tqdm
++    opencv-python-headless
++    huggingface-hub
++    safetensors
+   ];
+ 
+   pythonRelaxDeps = [
+-    "mean_average_precision"
+     "pillow"
+     "torchvision"
++    "transformers"
++    "numpy"
    ];
  
    pythonImportsCheck = [
+@@ -57,10 +61,16 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
+ 
++  preCheck = ''
++    export HOME="$TEMPDIR"
++  '';
++
+   disabledTests = [
+     # Requires network access
+     "test_layoutpredictor"
+     "test_tf_predictor"
++    "test_code_formula_predictor" # huggingface_hub.errors.LocalEntryNotFoundError
++    "test_figure_classifier" # huggingface_hub.errors.LocalEntryNotFoundError
+   ];
+ 
+   meta = {

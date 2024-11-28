@@ -1,12 +1,12 @@
 From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aider-chat: 0.62.0 -> 0.65.0
-Date: Thu, 28 Nov 2024 07:20:29 +0000
-Message-ID: <358832.c2505416486@nixpkgs.nixlore.dev>
-In-Reply-To: <358832@nixpkgs.nixlore.dev>
-References: <358832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django-apscheduler: init at 0.7.0
+Date: Thu, 28 Nov 2024 07:33:40 +0000
+Message-ID: <358890.c2505434570@nixpkgs.nixlore.dev>
+In-Reply-To: <358890@nixpkgs.nixlore.dev>
+References: <358890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358832#issuecomment-2505416486
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358890#issuecomment-2505434570
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,26 +16,14 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 358832`
+Command: `nixpkgs-review pr 358890`
 
 ---
 ### `x86_64-darwin`
 
-  :fast_forward: 6 packages marked as broken and skipped:
+  :white_check_mark: 4 packages built:
 
-- open-interpreter
-- open-interpreter.dist
-- python311Packages.open-interpreter
-- python311Packages.open-interpreter.dist
-- python312Packages.open-interpreter
-- python312Packages.open-interpreter.dist
-
-  :white_check_mark: 7 packages built:
-
-- aider-chat
-- aider-chat.dist
-- python311Packages.litellm
-- python311Packages.litellm.dist
-- python312Packages.litellm
-- python312Packages.litellm.dist
-- vimPlugins.aider-nvim
+- python311Packages.django-apscheduler
+- python311Packages.django-apscheduler.dist
+- python312Packages.django-apscheduler
+- python312Packages.django-apscheduler.dist

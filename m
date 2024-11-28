@@ -1,15 +1,25 @@
 From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] lnav: add prql support
-Date: Thu, 28 Nov 2024 16:45:31 +0000
-Message-ID: <349284.c2506498575@nixpkgs.nixlore.dev>
-In-Reply-To: <349284@nixpkgs.nixlore.dev>
-References: <349284@nixpkgs.nixlore.dev>
+Date: Thu, 28 Nov 2024 17:06:28 +0000
+Message-ID: <349284.rc1862507996@nixpkgs.nixlore.dev>
+In-Reply-To: <349284.patch.13cbe83728ed@nixpkgs.nixlore.dev>
+References: <349284@nixpkgs.nixlore.dev> <349284.patch.13cbe83728ed@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349284#issuecomment-2506498575
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349284#discussion_r1862507996
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How would I verify whether prql support works? I don't know what that is.
+> diff --git a/pkgs/by-name/ln/lnav/package.nix b/pkgs/by-name/ln/lnav/package.nix
+> @@ -48,10 +54,18 @@ stdenv.mkDerivation rec {
+>      readline
+>      sqlite
+>      curl
+> -    gpm
+>      libarchive
+> +  ] ++ lib.optionals (!stdenv.isDarwin) [
+> +    gpm
+
+This isn't valid formatting, please run nixpkgs RFC-style `nixfmt`.

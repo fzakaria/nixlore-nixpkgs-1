@@ -1,37 +1,41 @@
 From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] ios-deploy: reformat
-Date: Thu, 28 Nov 2024 16:27:34 +0000
-Message-ID: <359888.patch.6c59ecc7699b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] ios-deploy: migrate to new apple-sdk pattern
+Date: Thu, 28 Nov 2024 16:27:35 +0000
+Message-ID: <359888.patch.5c2988371e99@nixpkgs.nixlore.dev>
 In-Reply-To: <359888@nixpkgs.nixlore.dev>
 References: <359888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359888/commits/6c59ecc7699bbcc5c9cb1ae6d3cb066e75c4f32f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359888/commits/5c2988371e99f84e34e8cfd4525e68fc7f6e0759
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/io/ios-deploy/package.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+ pkgs/by-name/io/ios-deploy/package.nix | 5 -----
+ 1 file changed, 5 deletions(-)
 
 diff --git a/pkgs/by-name/io/ios-deploy/package.nix b/pkgs/by-name/io/ios-deploy/package.nix
-index c405ac8e1c8b..f25b119a1218 100644
+index f25b119a1218..21b6fc5b4f9c 100644
 --- a/pkgs/by-name/io/ios-deploy/package.nix
 +++ b/pkgs/by-name/io/ios-deploy/package.nix
-@@ -1,8 +1,9 @@
--{ lib
--, stdenv
--, fetchFromGitHub
--, darwin
--, testers
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  darwin,
-+  testers,
+@@ -2,7 +2,6 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
+-  darwin,
+   testers,
  }:
  
- let
+@@ -20,10 +19,6 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-TVGC+f+1ow3b93CK3PhIL70le5SZxxb2ug5OkIg8XCA=";
+   };
+ 
+-  buildInputs = [
+-    darwin.apple_sdk.frameworks.Foundation
+-  ];
+-
+   buildPhase = ''
+     runHook preBuild
+ 

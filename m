@@ -1,57 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.scikit-posthocs: 0.9.1 -> 0.11.0
-Date: Thu, 28 Nov 2024 18:15:55 +0000
-Message-ID: <359913.patch.5a4f44dd31e7@nixpkgs.nixlore.dev>
-In-Reply-To: <359913@nixpkgs.nixlore.dev>
-References: <359913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python312Packages.crewai: init at 0.80.0
+Date: Thu, 28 Nov 2024 18:18:15 +0000
+Message-ID: <359718.rc1862574772@nixpkgs.nixlore.dev>
+In-Reply-To: <359718.rc1861604705@nixpkgs.nixlore.dev>
+References: <359718@nixpkgs.nixlore.dev> <359718.rc1861604705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359913/commits/5a4f44dd31e7fbab2184839df1560a33fe5e5b79
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359718#discussion_r1862574772
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/scikit-posthocs/default.nix       | 12 ++++--------
- 1 file changed, 4 insertions(+), 8 deletions(-)
+> diff --git a/pkgs/development/python-modules/embedchain/default.nix b/pkgs/development/python-modules/embedchain/default.nix
+> @@ -0,0 +1,105 @@
+> [...]
+> +  inherit version;
+> +  pyproject = true;
+> +
+> +  disabled = pythonOlder "3.9";
+> +
+> +  nativeBuildInputs = [ poetry-core ];
+> +
+> +  src = "${repo}/embedchain";
 
-diff --git a/pkgs/development/python-modules/scikit-posthocs/default.nix b/pkgs/development/python-modules/scikit-posthocs/default.nix
-index 2a25488c1557..4ed82e24de1c 100644
---- a/pkgs/development/python-modules/scikit-posthocs/default.nix
-+++ b/pkgs/development/python-modules/scikit-posthocs/default.nix
-@@ -3,7 +3,6 @@
-   buildPythonPackage,
-   fetchFromGitHub,
-   setuptools,
--  wheel,
-   matplotlib,
-   numpy,
-   pandas,
-@@ -16,22 +15,19 @@
- 
- buildPythonPackage rec {
-   pname = "scikit-posthocs";
--  version = "0.9.1";
-+  version = "0.11.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "maximtrp";
-     repo = "scikit-posthocs";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-ssaTd+A7lzd4tlKHGkgKixi3XjZLQBcPs6UOEzX/hrk=";
-+    hash = "sha256-KrQqd3zChw9sxjbrTrxXInXAJLyXwPkhbPa9One6I+g=";
-   };
- 
--  nativeBuildInputs = [
--    setuptools
--    wheel
--  ];
-+  build-system = [ setuptools ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     matplotlib
-     numpy
-     pandas
+You don't need to download the repo again in here. Import mem0ai as a dependency, then `src = mem0ai.src;` and `sourceRoot = "${src.name}/embedchain";`

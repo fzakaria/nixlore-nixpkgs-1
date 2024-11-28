@@ -1,72 +1,58 @@
 From: "wxt" <3264117476@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] fastnlo-toolkit: nixfmt
-Date: Thu, 28 Nov 2024 09:36:00 +0000
-Message-ID: <359805.patch.17399d3824ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packagesfastnlo-toolkit: fix build
+Date: Thu, 28 Nov 2024 09:36:01 +0000
+Message-ID: <359805.patch.d3021e5509bd@nixpkgs.nixlore.dev>
 In-Reply-To: <359805@nixpkgs.nixlore.dev>
 References: <359805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359805/commits/17399d3824abc5b64e9a3af22784a8cf55cba507
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359805/commits/d3021e5509bdd7a6969b4f9928cc6aa5858540f1
 X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fa/fastnlo-toolkit/package.nix | 32 ++++++++++-----------
- 1 file changed, 16 insertions(+), 16 deletions(-)
+ pkgs/by-name/fa/fastnlo-toolkit/package.nix | 20 ++++++++++++++++----
+ 1 file changed, 16 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/fa/fastnlo-toolkit/package.nix b/pkgs/by-name/fa/fastnlo-toolkit/package.nix
-index 820afcbd8f68..65cdc94622c6 100644
+index 65cdc94622c6..3b1a011e10ff 100644
 --- a/pkgs/by-name/fa/fastnlo-toolkit/package.nix
 +++ b/pkgs/by-name/fa/fastnlo-toolkit/package.nix
-@@ -1,16 +1,17 @@
--{ lib
--, stdenv
--, fetchurl
--, boost
--, gfortran
--, lhapdf
--, ncurses
--, perl
--, python ? null
--, swig
--, yoda
--, zlib
--, withPython ? false
-+{
-+  lib,
-+  stdenv,
-+  fetchurl,
-+  boost,
-+  gfortran,
-+  lhapdf,
-+  ncurses,
-+  perl,
-+  python ? null,
-+  swig,
-+  yoda,
-+  zlib,
-+  withPython ? false,
- }:
+@@ -20,9 +20,16 @@ stdenv.mkDerivation rec {
  
- stdenv.mkDerivation rec {
-@@ -33,8 +34,7 @@ stdenv.mkDerivation rec {
-     gfortran.cc.lib
-     lhapdf
+   src = fetchurl {
+     url = "https://fastnlo.hepforge.org/code/v25/fastnlo_toolkit-${version}.tar.gz";
+-    sha256 = "sha256-7aIMYCOkHC/17CHYiEfrxvtSJxTDivrS7BQ32cGiEy0=";
++    hash = "sha256-7aIMYCOkHC/17CHYiEfrxvtSJxTDivrS7BQ32cGiEy0=";
+   };
+ 
++  postPatch = ''
++    substituteInPlace py-compile \
++      --replace-fail "import sys, os, py_compile, imp" "import sys, os, py_compile, importlib" \
++      --replace-fail "imp." "importlib." \
++      --replace-fail "hasattr(imp" "hasattr(importlib"
++  '';
++
+   patches = [
+     # Compatibility with YODA 2.x
+     ./yoda2_support.patch
+@@ -36,9 +43,14 @@ stdenv.mkDerivation rec {
      yoda
--  ] ++ lib.optional withPython python
--    ++ lib.optional (withPython && python.isPy3k) ncurses;
-+  ] ++ lib.optional withPython python ++ lib.optional (withPython && python.isPy3k) ncurses;
+   ] ++ lib.optional withPython python ++ lib.optional (withPython && python.isPy3k) ncurses;
  
-   propagatedBuildInputs = [
-     zlib
-@@ -67,7 +67,7 @@ stdenv.mkDerivation rec {
+-  propagatedBuildInputs = [
+-    zlib
+-  ] ++ lib.optional withPython swig;
++  propagatedBuildInputs =
++    [
++      zlib
++    ]
++    ++ lib.optional withPython [
++      swig
++      python.pkgs.distutils
++    ];
  
-   # None of our currently packaged versions of swig are C++17-friendly
-   # Use a workaround from https://github.com/swig/swig/issues/1538
--  env.CXXFLAGS="-D_LIBCPP_ENABLE_CXX17_REMOVED_FEATURES";
-+  env.CXXFLAGS = "-D_LIBCPP_ENABLE_CXX17_REMOVED_FEATURES";
- 
-   meta = with lib; {
-     homepage = "http://fastnlo.hepforge.org";
+   preConfigure = ''
+     substituteInPlace ./fastnlotoolkit/Makefile.in \

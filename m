@@ -1,62 +1,51 @@
-From: "x123" <x123@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] certstream-server-go: init at 1.7.0
-Date: Thu, 28 Nov 2024 06:10:32 +0000
-Message-ID: <359739.patch.30a7706904f7@nixpkgs.nixlore.dev>
-In-Reply-To: <359739@nixpkgs.nixlore.dev>
-References: <359739@nixpkgs.nixlore.dev>
+Subject: orca-slicer: Virtual Camera Tools
+Date: Thu, 28 Nov 2024 06:14:51 +0000
+Message-ID: <359740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359739/commits/30a7706904f750fbeba4bef79e2217725de770e1
-X-GitHub-Login: x123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/359740
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ce/certstream-server-go/package.nix       | 37 +++++++++++++++++++
- 1 file changed, 37 insertions(+)
- create mode 100644 pkgs/by-name/ce/certstream-server-go/package.nix
+## Describe the bug
 
-diff --git a/pkgs/by-name/ce/certstream-server-go/package.nix b/pkgs/by-name/ce/certstream-server-go/package.nix
-new file mode 100644
-index 000000000000..a6fac3934297
---- /dev/null
-+++ b/pkgs/by-name/ce/certstream-server-go/package.nix
-@@ -0,0 +1,37 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  nix-update-script,
-+}:
-+buildGoModule rec {
-+  pname = "certstream-server-go";
-+  version = "1.7.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "d-Rickyy-b";
-+    repo = "certstream-server-go";
-+    tag = "v${version}";
-+    hash = "sha256-iA4kwhGvAkRL0cMCfo0mdQYUZbWk3Y8xdb7jjjTaRFM=";
-+  };
-+
-+  vendorHash = "sha256-S5uF+i5Qsgi3M7B7LbO7CDO2GkWXn4X8wK/hgSSedHo=";
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+  ];
-+
-+  passthru = {
-+    updateScript = nix-update-script { };
-+  };
-+
-+  meta = {
-+    description = "Drop-in replacement in Golang for the certstream server by Calidog";
-+    homepage = "https://github.com/d-Rickyy-b/certstream-server-go";
-+    changelog = "https://github.com/d-Rickyy-b/certstream-server-go/blob/v${version}/CHANGELOG.md";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ x123 ];
-+    mainProgram = "certstream-server-go";
-+  };
-+}
+I cannot install Virtual Camera Tools.
+So i can enable Go Live
+
+## Steps To Reproduce
+
+Virtual Camera Tools is required for this task!
+Try to install Virtual Camera Tools.
+
+## Expected behavior
+
+## Screenshots
+
+![image](https://github.com/user-attachments/assets/7af3f544-6e09-4f3b-a065-1f79b6226ef2)
+
+## Additional context
+
+Note that I have bambu-studio & orca-slicer
+I will do tests on another distro to validate the behavior.
+Also a strange point I can still activate the live it could be a bug of the software rather than a problem of nixos.
+
+## Metadata
+
+## Notify maintainers
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/359740

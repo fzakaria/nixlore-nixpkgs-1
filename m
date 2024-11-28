@@ -1,43 +1,54 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.halohome: 0.6.0 -> 0.7.0
-Date: Thu, 28 Nov 2024 22:02:39 +0000
-Message-ID: <359990.patch.51c0f230d5f0@nixpkgs.nixlore.dev>
-In-Reply-To: <359990@nixpkgs.nixlore.dev>
-References: <359990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.aiomisc: 17.5.26 -> 17.5.29
+Date: Thu, 28 Nov 2024 22:03:15 +0000
+Message-ID: <359976.c2506800175@nixpkgs.nixlore.dev>
+In-Reply-To: <359976@nixpkgs.nixlore.dev>
+References: <359976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359990/commits/51c0f230d5f0c4ee9726e9663a16acbb0341d32c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359976#issuecomment-2506800175
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/nayaverdier/halohome/compare/refs/tags/0.6.0...0.7.0
+## `nixpkgs-review` result
 
-Changelog: https://github.com/nayaverdier/halohome/blob/0.7.0/CHANGELOG.md
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 359976`
+
 ---
- pkgs/development/python-modules/halohome/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/halohome/default.nix b/pkgs/development/python-modules/halohome/default.nix
-index bbb445b4eb5f..1308fe4658d4 100644
---- a/pkgs/development/python-modules/halohome/default.nix
-+++ b/pkgs/development/python-modules/halohome/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "halohome";
--  version = "0.6.0";
-+  version = "0.7.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "nayaverdier";
-     repo = "halohome";
-     rev = "refs/tags/${version}";
--    hash = "sha256-oGwg9frE5LaUxmXjwaD0ZtY6D8D7f8tH0knZDaSm+XI=";
-+    hash = "sha256-JOQ2q5lbdVTerXPt6QHBiTG9PzN9LiuLcN+XnOoyYjA=";
-   };
- 
-   build-system = [ setuptools ];
+  :white_check_mark: 29 packages built:
+
+- home-assistant-component-tests.velbus
+- python311Packages.aio-pika
+- python311Packages.aio-pika.dist
+- python311Packages.aiofile
+- python311Packages.aiofile.dist
+- python311Packages.aiomisc
+- python311Packages.aiomisc-pytest
+- python311Packages.aiomisc-pytest.dist
+- python311Packages.aiomisc.dist
+- python311Packages.aiormq
+- python311Packages.aiormq.dist
+- python311Packages.caio
+- python311Packages.caio.dist
+- python311Packages.velbus-aio
+- python311Packages.velbus-aio.dist
+- python312Packages.aio-pika
+- python312Packages.aio-pika.dist
+- python312Packages.aiofile
+- python312Packages.aiofile.dist
+- python312Packages.aiomisc
+- python312Packages.aiomisc-pytest
+- python312Packages.aiomisc-pytest.dist
+- python312Packages.aiomisc.dist
+- python312Packages.aiormq
+- python312Packages.aiormq.dist
+- python312Packages.caio
+- python312Packages.caio.dist
+- python312Packages.velbus-aio
+- python312Packages.velbus-aio.dist

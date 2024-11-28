@@ -1,97 +1,56 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.jh2: init at 5.0.4
-Date: Thu, 28 Nov 2024 22:17:37 +0000
-Message-ID: <359996.patch.bfff65c1e5e9@nixpkgs.nixlore.dev>
-In-Reply-To: <359996@nixpkgs.nixlore.dev>
-References: <359996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] lib.packagesFromDirectoryRecursive: use explicit recursion, support nested scopes
+Date: Thu, 28 Nov 2024 22:19:31 +0000
+Message-ID: <359984.c2506809315@nixpkgs.nixlore.dev>
+In-Reply-To: <359984@nixpkgs.nixlore.dev>
+References: <359984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359996/commits/bfff65c1e5e9e73ac3b2d43339da4314c0a8ede0
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359984#issuecomment-2506809315
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-HTTP/2 State-Machine based protocol implementation
+One aspect of this API I'm not particularly keen on, is that it pushes users towards shoving additional data into the parameters attrset, which isn't forwards-compatible: it will break if new parameters are added.
 
-https://github.com/jawah/h2
----
- .../python-modules/jh2/default.nix            | 55 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 57 insertions(+)
- create mode 100644 pkgs/development/python-modules/jh2/default.nix
+We can make extra data for `recurseIntoDirectory` use a specific parameter instead, but
+- this can't be enforced, as long as the function silently ignores unknown parameters, and ;
+- from an ergonomics perspective it is somewhat... awkwards:
+```nix
+packagesFromDirectoryRecursive {
+  inherit (pkgs) callPackage;
+  directory = ./packages-from-directory/scope;
 
-diff --git a/pkgs/development/python-modules/jh2/default.nix b/pkgs/development/python-modules/jh2/default.nix
-new file mode 100644
-index 000000000000..8da07d9294d6
---- /dev/null
-+++ b/pkgs/development/python-modules/jh2/default.nix
-@@ -0,0 +1,55 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  cargo,
-+  fetchFromGitHub,
-+  hypothesis,
-+  pytestCheckHook,
-+  pythonOlder,
-+  rustc,
-+  rustPlatform,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "jh2";
-+  version = "5.0.4";
-+  pyproject = true;
-+
-+  disabled = pythonOlder "3.10";
-+
-+  src = fetchFromGitHub {
-+    owner = "jawah";
-+    repo = "h2";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-la1tZ+t6HeGqaua1f858mT1IRyqS0hnoOiKr656vthQ=";
-+    fetchSubmodules = true;
-+  };
-+
-+  cargoDeps = rustPlatform.fetchCargoTarball {
-+    inherit src;
-+    name = "${pname}-${version}";
-+    hash = "sha256-m1MkKhwTMDGsC0jt1skyFb23Ln5spa+vUEOyA5pHxP4=";
-+  };
-+
-+  build-system = [
-+    cargo
-+    rustPlatform.cargoSetupHook
-+    rustPlatform.maturinBuildHook
-+    rustc
-+  ];
-+
-+  nativeCheckInputs = [
-+    hypothesis
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [ "jh2" ];
-+
-+  meta = {
-+    description = "HTTP/2 State-Machine based protocol implementation";
-+    homepage = "https://github.com/jawah/h2";
-+    changelog = "https://github.com/jawah/h2/blob/${src.rev}/CHANGELOG.rst";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 64e349ca071f..136c4ad0b146 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -6564,6 +6564,8 @@ self: super: with self; {
- 
-   jenkins-job-builder = callPackage ../development/python-modules/jenkins-job-builder { };
- 
-+  jh2 = callPackage ../development/python-modules/jh2 { };
-+
-   jianpu-ly = callPackage ../development/python-modules/jianpu-ly { };
- 
-   jieba = callPackage ../development/python-modules/jieba { };
+  extraArgs = { inherit (pkgs) newScope; };
+  recurseIntoDirectory = f: { extraArgs, ... }@args:
+    lib.recurseIntoAttrs (lib.makeScope extraArgs.newScope (self:
+      f (args // {
+        inherit (self) callPackage;
+        extraArgs = { inherit (self) newScope; };
+      })
+    ));
+}
+```
+vs.
+```nix
+packagesFromDirectoryRecursive {
+  inherit (pkgs) callPackage newScope;
+  directory = ./packages-from-directory/scope;
+
+  recurseIntoDirectory = f: { newScope, ... }@args:
+    lib.recurseIntoAttrs (lib.makeScope newScope (self:
+      f (args // {
+        inherit (self) callPackage newScope;
+      })
+    ));
+}
+```
+
+PS: Alternatively, we could commit to never using `newScope` as a parameter in `packagesFromDirectoryRecursive` itself, so as to get better ergonomics in that common usecase, while directing users to use an `extraArgs` parameter for additional data.
+
+I think that would be my prefered option, assuming we stop accepting unknown parameters; otherwise, the example will teach users they can put arbitrary data directly in the function arguments, which isn't forward-compatible.
+
+It also aligns well with [the proposal] to make this `recurseIntoDirectory` function the default when `newScope` is provided.
+
+[the proposal]: https://github.com/NixOS/nixpkgs/pull/359984#discussion_r1864813612

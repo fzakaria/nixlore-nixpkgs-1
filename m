@@ -1,42 +1,23 @@
-From: "Alexander Sieg" <alex@xanderio.de>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] outline: 0.81.0 -> 0.81.1
-Date: Thu, 28 Nov 2024 13:24:44 +0000
-Message-ID: <359846.patch.ae50f5511f43@nixpkgs.nixlore.dev>
-In-Reply-To: <359846@nixpkgs.nixlore.dev>
-References: <359846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/22] Declare attrpaths using attrset nesting
+Date: Thu, 28 Nov 2024 13:25:48 +0000
+Message-ID: <359668.c2506126054@nixpkgs.nixlore.dev>
+In-Reply-To: <359668@nixpkgs.nixlore.dev>
+References: <359668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359846/commits/ae50f5511f430ca0f103ba7809bc100943eb08f5
-X-GitHub-Login: xanderio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359668#issuecomment-2506126054
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/outline/outline/compare/v0.81.0...v0.81.1
+Yeah, I don't like the double conversion either.
 
-Changelog: https://github.com/outline/outline/releases
-(cherry picked from commit a944e46c81d59aaed8fe53a3c683aa0863f23e4d)
----
- pkgs/servers/web-apps/outline/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I see this a first step towards making this attrset-based representation a viable way to declare attrpaths though. You have to keep in mind that this "standard" I just came up with is, to my knowledge, brand new.  
+Once this is reasonably established (by way of this PR and simple usage in the most common scenario with `doRename`), we can think about refactoring the functions that handle attrpaths to make it the default representation instead of the old `listOf str` which would then only be usable with a transformation step.
 
-diff --git a/pkgs/servers/web-apps/outline/default.nix b/pkgs/servers/web-apps/outline/default.nix
-index 71eec3bbe6c8..d0224b11cd23 100644
---- a/pkgs/servers/web-apps/outline/default.nix
-+++ b/pkgs/servers/web-apps/outline/default.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "outline";
--  version = "0.81.0";
-+  version = "0.81.1";
- 
-   src = fetchFromGitHub {
-     owner = "outline";
-     repo = "outline";
-     rev = "v${version}";
--    hash = "sha256-PgRdIdk0VJHFa+rNRV4mlZ0A/jHmAg0O9td98y1itzw=";
-+    hash = "sha256-P0JDkuEm5eeVwi0+C7uSytA2NPQXUgJEDxqPiJfRNvs=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper prefetch-yarn-deps fixup-yarn-lock ];
+I see that as an efficiency optimisation though. I haven't done any benchmarks but this doesn't smell like the sort of thing that would cause significant slowdown. Even if it did, attrpath declarations aren't *that* common and therefore rarely on the hot path I'd assume.
+
+We could abstract this function I built even further by parameterising the function to "pack" a final value (currently `(n: v: [ (lib.nameValuePair n v) ]`) aswell as the function to combine multiple packed values (currently `concatMap`). That would allow you to choose which representation you want the function to construct from the get-go but I feel like that might be over-engineering it.  
+I could try my hand at it though if you think it'd be worth eliminating the `listOf nameValuePair` intermediate format.

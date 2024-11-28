@@ -1,15 +1,15 @@
-From: "amozeo" <amozeo@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add warning for configuration file copy in flake systems
-Date: Thu, 28 Nov 2024 18:02:15 +0000
-Message-ID: <357824.r2468673501@nixpkgs.nixlore.dev>
-In-Reply-To: <357824@nixpkgs.nixlore.dev>
-References: <357824@nixpkgs.nixlore.dev>
+Subject: Re: nixos-24.11 no ordering with samba module settings
+Date: Thu, 28 Nov 2024 18:58:10 +0000
+Message-ID: <357829.c2506654908@nixpkgs.nixlore.dev>
+In-Reply-To: <357829@nixpkgs.nixlore.dev>
+References: <357829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357824#pullrequestreview-2468673501
-X-GitHub-Login: amozeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357829#issuecomment-2506654908
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Consider adding module warning. When system is evaluated from a flake, `config.nixpkgs.flake.source` is defined, [here](https://github.com/NixOS/nixpkgs/blob/aa912dbb9570dcf7534e5ce7a3eea32b264db688/flake.nix#L74).
+@kkt4 Could you prepare a PR with your proposed changes?

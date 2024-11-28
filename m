@@ -1,30 +1,15 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "staticssleever668" <staticssleever668@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] karp: init at 0-unstable-2024-11-20
-Date: Thu, 28 Nov 2024 21:15:12 +0000
-Message-ID: <357773.r2468818640@nixpkgs.nixlore.dev>
-In-Reply-To: <357773@nixpkgs.nixlore.dev>
-References: <357773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] strawberry: 1.1.3 -> 1.2.2
+Date: Thu, 28 Nov 2024 21:54:14 +0000
+Message-ID: <358024.c2506792184@nixpkgs.nixlore.dev>
+In-Reply-To: <358024@nixpkgs.nixlore.dev>
+References: <358024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357773#pullrequestreview-2468818640
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358024#issuecomment-2506792184
+X-GitHub-Login: staticssleever668
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 357773`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- karp
-
-Reviewed-by: getchoo <getchoo@users.noreply.github.com>
+Thanks! Turns out I've been using nixfmt-classic instead of nixfmt-rfc-style. I have also added a release note entry now.

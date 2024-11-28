@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protobuf: 28.3 -> 29.0
-Date: Thu, 28 Nov 2024 20:52:24 +0000
-Message-ID: <359933.c2506746779@nixpkgs.nixlore.dev>
-In-Reply-To: <359933@nixpkgs.nixlore.dev>
-References: <359933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Apparmor: Adopt package, nixos module and nixos tests
+Date: Thu, 28 Nov 2024 20:53:17 +0000
+Message-ID: <359817.r2468805519@nixpkgs.nixlore.dev>
+In-Reply-To: <359817@nixpkgs.nixlore.dev>
+References: <359817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359933#issuecomment-2506746779
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359817#pullrequestreview-2468805519
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build mitmproxy
+Approved.
+
+Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>

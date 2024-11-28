@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] Single package fixpoint step 2: introduce `mkPackage`
-Date: Sun, 10 Nov 2024 21:00:40 +0000
-Message-ID: <296769.c2466916084@nixpkgs.nixlore.dev>
-In-Reply-To: <296769@nixpkgs.nixlore.dev>
-References: <296769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gphoto2: Add option for group name
+Date: Thu, 28 Nov 2024 21:33:31 +0000
+Message-ID: <296832.rc1862701786@nixpkgs.nixlore.dev>
+In-Reply-To: <296832.rc1582400932@nixpkgs.nixlore.dev>
+References: <296832@nixpkgs.nixlore.dev> <296832.rc1582400932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296769#issuecomment-2466916084
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296832#discussion_r1862701786
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/nixos/tests/gphoto2/custom-group-name.nix b/nixos/tests/gphoto2/custom-group-name.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +  testScript = ''
+> +    ${machineName}.start()
+> +
+> +    ${machineName}.succeed("gphoto2 --version")
+> +    ${machineName}.succeed("getent group my-group")
+> +
+> +    # Make sure it doesn't also create the default group
+> +    ${machineName}.fail("getent group camera")
 
-https://discourse.nixos.org/t/is-it-possible-for-us-to-remove-builtins-functionargs/51960/4
+Wouldn't that require simulating an actual camera device? That sounds really difficult. The value of the current test is that it does verify that the change does what it says on the tin.

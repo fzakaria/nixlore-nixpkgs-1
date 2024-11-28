@@ -1,61 +1,49 @@
 From: "nicoo" <nicoo@mur.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] lib.packagesFromDirectoryRecursive: More precise type signature
-Date: Thu, 28 Nov 2024 17:05:19 +0000
-Message-ID: <359898.patch.13b953c8644e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] lib.packagesFromDirectoryRecursive: document inputs better
+Date: Thu, 28 Nov 2024 17:05:20 +0000
+Message-ID: <359898.patch.781b44b39d17@nixpkgs.nixlore.dev>
 In-Reply-To: <359898@nixpkgs.nixlore.dev>
 References: <359898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359898/commits/13b953c8644e7457bf2b429ca14d7367f6eebf85
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359898/commits/781b44b39d1738e544ca0acfe391beda22408c22
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pulled above the inputs section to avoid duplicating information.
+Cut out redundant boilerplate, explain what the `callPackage` parameter is.
+
+Co-authored-by: Valentin Gagarin <valentin@gagarin.work>
 ---
- lib/filesystem.nix | 20 ++++++++++----------
- 1 file changed, 10 insertions(+), 10 deletions(-)
+ lib/filesystem.nix | 16 +++++-----------
+ 1 file changed, 5 insertions(+), 11 deletions(-)
 
 diff --git a/lib/filesystem.nix b/lib/filesystem.nix
-index 5a78bcca4ebd..2f43792017f9 100644
+index 2f43792017f9..17ca23606f8b 100644
 --- a/lib/filesystem.nix
 +++ b/lib/filesystem.nix
-@@ -306,6 +306,16 @@ in
-         As a result, directories with no `.nix` files (including empty
-         directories) will be transformed into empty attribute sets.
+@@ -318,18 +318,12 @@ in
  
-+    # Type
-+
-+    ```
-+    packagesFromDirectoryRecursive :: {
-+      callPackage :: Path -> {} -> a,
-+      directory :: Path,
-+      ...
-+    } -> AttrSet
-+    ```
-+
      # Inputs
  
-     Structured function argument
-@@ -317,20 +327,10 @@ in
+-    Structured function argument
++    `callPackage`
++    : The function used to convert a Nix file's path into a leaf of the attribute set.
++      It is typically the `callPackage` function, taken from either `pkgs` or a new scope corresponding to the `directory`.
  
-       : `pkgs.callPackage`
+-    : Attribute set containing the following attributes.
+-      Additional attributes are ignored.
+-
+-      `callPackage`
+-
+-      : `pkgs.callPackage`
+-
+-      `directory`
+-
+-      : The directory to read package files from
++    `directory`
++    : The directory to read package files from.
  
--        Type: `Path -> AttrSet -> a`
--
-       `directory`
- 
-       : The directory to read package files from
- 
--        Type: `Path`
--
--
--    # Type
--
--    ```
--    packagesFromDirectoryRecursive :: AttrSet -> AttrSet
--    ```
  
      # Examples
-     :::{.example}

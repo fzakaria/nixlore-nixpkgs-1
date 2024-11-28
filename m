@@ -1,27 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "louis-thevenet" <louis-thevenet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.graphrag: 0.3.6 -> 0.5.0
-Date: Thu, 28 Nov 2024 09:19:06 +0000
-Message-ID: <359792.c2505626363@nixpkgs.nixlore.dev>
-In-Reply-To: <359792@nixpkgs.nixlore.dev>
-References: <359792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] vault-tasks: init at 0.4.0
+Date: Thu, 28 Nov 2024 09:20:44 +0000
+Message-ID: <359795.r2467306879@nixpkgs.nixlore.dev>
+In-Reply-To: <359795@nixpkgs.nixlore.dev>
+References: <359795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359792#issuecomment-2505626363
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359795#pullrequestreview-2467306879
+X-GitHub-Login: louis-thevenet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+lgtm
 
-Command: `nixpkgs-review pr 359792`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python311Packages.graphrag
-- python311Packages.graphrag.dist
+Reviewed-by: louis-thevenet <louis-thevenet@users.noreply.github.com>

@@ -1,47 +1,126 @@
-From: "bcyran" <bcyran@users.noreply.github.com>
+From: "Bazyli Cyran" <bazyli@cyran.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] philipstv: init at 2.1.1
-Date: Thu, 28 Nov 2024 16:22:31 +0000
-Message-ID: <359886@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] philipstv: init at 2.1.1
+Date: Thu, 28 Nov 2024 16:22:32 +0000
+Message-ID: <359886.patch.93dcf8df4c2c@nixpkgs.nixlore.dev>
+In-Reply-To: <359886@nixpkgs.nixlore.dev>
+References: <359886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359886
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359886/commits/93dcf8df4c2cd4107fd1af8928792e5bf086339d
 X-GitHub-Login: bcyran
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adding [`philipstv`](https://github.com/bcyran/philipstv) - Python library and CLI application for remote controlling Philips TVs running on Android TV.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/philipstv/default.nix      | 73 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ pkgs/top-level/python-packages.nix            |  2 +
+ 3 files changed, 77 insertions(+)
+ create mode 100644 pkgs/development/python-modules/philipstv/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/359886
-base-commit: 9763b802cea94c20b3b85ea408bf5bf4dd1fcaf1
+diff --git a/pkgs/development/python-modules/philipstv/default.nix b/pkgs/development/python-modules/philipstv/default.nix
+new file mode 100644
+index 000000000000..4becffc7f750
+--- /dev/null
++++ b/pkgs/development/python-modules/philipstv/default.nix
+@@ -0,0 +1,73 @@
++{
++  lib,
++  fetchFromGitHub,
++  buildPythonPackage,
++  pythonOlder,
++  poetry-core,
++  poetry-dynamic-versioning,
++  installShellFiles,
++  pytestCheckHook,
++  requests-mock,
++  requests,
++  pydantic,
++  click,
++  appdirs,
++  stdenv,
++  nix-update-script,
++}:
++
++buildPythonPackage rec {
++  pname = "philipstv";
++  version = "2.1.1";
++  pyproject = true;
++
++  disabled = pythonOlder "3.9";
++
++  src = fetchFromGitHub {
++    owner = "bcyran";
++    repo = "philipstv";
++    rev = "refs/tags/${version}";
++    hash = "sha256-BvQurZls9NjtHhTXLQ9t8fHkAF/QU/c6mmRvNmE0v90=";
++  };
++
++  build-system = [
++    poetry-core
++    poetry-dynamic-versioning
++  ];
++
++  nativeBuildInputs = [
++    installShellFiles
++  ];
++
++  dependencies = [
++    requests
++    pydantic
++    click
++    appdirs
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    requests-mock
++  ];
++
++  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
++    installShellCompletion --cmd philipstv \
++      --bash <(_PHILIPSTV_COMPLETE=bash_source $out/bin/philipstv) \
++      --zsh <(_PHILIPSTV_COMPLETE=zsh_source $out/bin/philipstv) \
++      --fish <(_PHILIPSTV_COMPLETE=fish_source $out/bin/philipstv)
++  '';
++
++  pythonImportsCheck = [ "philipstv" ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "CLI and library to control Philips Android-powered TVs";
++    homepage = "https://github.com/bcyran/philipstv";
++    changelog = "https://github.com/bcyran/philipstv/releases/tag/${version}";
++    license = lib.licenses.mit;
++    mainProgram = "philipstv";
++    maintainers = with lib.maintainers; [ bcyran ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index bb347d601be5..e21d1e0ba61c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18470,6 +18470,8 @@ with pkgs;
+ 
+   pgmodeler = qt6Packages.callPackage ../applications/misc/pgmodeler { };
+ 
++  philipstv = with python3Packages; toPythonApplication philipstv;
++
+   pjsip = darwin.apple_sdk_11_0.callPackage ../applications/networking/pjsip {
+     inherit (darwin.apple_sdk_11_0.frameworks) AppKit CoreFoundation Security;
+   };
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 67119e79acce..802439efa160 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -10141,6 +10141,8 @@ self: super: with self; {
+ 
+   phik = callPackage ../development/python-modules/phik { };
+ 
++  philipstv = callPackage ../development/python-modules/philipstv { };
++
+   phone-modem = callPackage ../development/python-modules/phone-modem { };
+ 
+   phonenumbers = callPackage ../development/python-modules/phonenumbers { };

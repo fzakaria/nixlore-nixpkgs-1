@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dmarc-metrics-exporter: 1.1.0 -> 1.2.0
-Date: Thu, 28 Nov 2024 14:07:27 +0000
-Message-ID: <359710.r2468273067@nixpkgs.nixlore.dev>
-In-Reply-To: <359710@nixpkgs.nixlore.dev>
-References: <359710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.coinmetrics-api-client: 2024.10.31.17 -> 2024.11.21.20
+Date: Thu, 28 Nov 2024 14:09:05 +0000
+Message-ID: <359788.merged.1732802945@nixpkgs.nixlore.dev>
+In-Reply-To: <359788@nixpkgs.nixlore.dev>
+References: <359788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359710#pullrequestreview-2468273067
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359788
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 60e64ed72cf15e3d6100695348c942fc5ee41ae5.

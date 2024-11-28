@@ -1,40 +1,40 @@
 From: =?utf-8?q?Jos=C3=A9_Ribeiro?= <work@jlbribeiro.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] feishin: 0.11.1 -> 0.12.0
-Date: Thu, 28 Nov 2024 21:14:30 +0000
-Message-ID: <359962.patch.6ce5063d8275@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] feishin: 0.12.0 -> 0.12.1
+Date: Thu, 28 Nov 2024 21:14:31 +0000
+Message-ID: <359962.patch.cb20f06e97f4@nixpkgs.nixlore.dev>
 In-Reply-To: <359962@nixpkgs.nixlore.dev>
 References: <359962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359962/commits/6ce5063d82750ff4109d025d51a7b275dbddb178
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359962/commits/cb20f06e97f4603500cee5337708429b4238f59b
 X-GitHub-Login: jlbribeiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/jeffvli/feishin/compare/v0.11.1...v0.12.0
-Changelog: https://github.com/jeffvli/feishin/releases/tag/v0.12.0
+Diff: https://github.com/jeffvli/feishin/compare/v0.12.0...v0.12.1
+Changelog: https://github.com/jeffvli/feishin/releases/tag/v0.12.1
 ---
  pkgs/by-name/fe/feishin/package.nix | 8 ++++----
  1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/fe/feishin/package.nix b/pkgs/by-name/fe/feishin/package.nix
-index db26c0d6105a..f83ca10e1597 100644
+index f83ca10e1597..5aa6f3d19719 100644
 --- a/pkgs/by-name/fe/feishin/package.nix
 +++ b/pkgs/by-name/fe/feishin/package.nix
 @@ -11,13 +11,13 @@
  }:
  let
    pname = "feishin";
--  version = "0.11.1";
-+  version = "0.12.0";
+-  version = "0.12.0";
++  version = "0.12.1";
  
    src = fetchFromGitHub {
      owner = "jeffvli";
      repo = "feishin";
      rev = "v${version}";
--    hash = "sha256-fHaNluLes25P/mSTSYFt97pC6uKYuBI/3PUHc84zoWg=";
-+    hash = "sha256-cyCyiWPXHAIYAUQJVtSlOKq94GLu6DkjYAwQ3kYnnPM=";
+-    hash = "sha256-cyCyiWPXHAIYAUQJVtSlOKq94GLu6DkjYAwQ3kYnnPM=";
++    hash = "sha256-UpNtRZhAqRq/sRVkgg/RbLUWNXvHkAyGhu29zWE6Lk0=";
    };
  
    electron = electron_31;
@@ -42,8 +42,8 @@ index db26c0d6105a..f83ca10e1597 100644
    inherit pname version;
  
    inherit src;
--  npmDepsHash = "sha256-8xFB47PJpa+3U+Xy+DEdWoW3/f+naFKtLQsDDVgUccA=";
-+  npmDepsHash = "sha256-+UQjcqIkdQMtV9MeqWpwe36eYoRiZ4KKDzUydNs6Bqc=";
+-  npmDepsHash = "sha256-+UQjcqIkdQMtV9MeqWpwe36eYoRiZ4KKDzUydNs6Bqc=";
++  npmDepsHash = "sha256-0YfydhQZgxjMvZYosuS+rGA+9qzSYTLilQqMqlnR1oQ=";
  
    npmFlags = [ "--legacy-peer-deps" ];
    makeCacheWritable = true;
@@ -51,8 +51,8 @@ index db26c0d6105a..f83ca10e1597 100644
          inherit version;
  
          src = "${src}/release/app";
--        npmDepsHash = "sha256-gufOUBfHTDkIqRTdPqXuuk1ZT0y80y/GyI7ssvHnBYo=";
-+        npmDepsHash = "sha256-rsxBvbQz3gSzT2REWm0GcUF+fRk4z+NTTcHSITIByic=";
+-        npmDepsHash = "sha256-rsxBvbQz3gSzT2REWm0GcUF+fRk4z+NTTcHSITIByic=";
++        npmDepsHash = "sha256-KZ4TDf9Nz1/dPWAN/gI3tq0gvzI4BvSR3fawte2n9u0=";
  
          npmFlags = [ "--ignore-scripts" ];
          dontNpmBuild = true;

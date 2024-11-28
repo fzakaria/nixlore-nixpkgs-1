@@ -1,52 +1,46 @@
-From: "Lorenzo Manacorda" <lorenzo@mailbox.org>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] taler-exchange,taler-merchant: fix description
-Date: Thu, 28 Nov 2024 14:24:33 +0000
-Message-ID: <359858.patch.9bdf42fec35d@nixpkgs.nixlore.dev>
-In-Reply-To: <359858@nixpkgs.nixlore.dev>
-References: <359858@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] sile: 0.15.6 -> 0.15.7
+Date: Thu, 28 Nov 2024 14:25:13 +0000
+Message-ID: <359859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359858/commits/9bdf42fec35dfc757fe700cb28c68c7a56f228c1
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359859
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Make description a one-liner, move rest to longDescription.
----
- pkgs/by-name/ta/taler-exchange/package.nix | 5 +++--
- pkgs/by-name/ta/taler-merchant/package.nix | 3 ++-
- 2 files changed, 5 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/by-name/ta/taler-exchange/package.nix b/pkgs/by-name/ta/taler-exchange/package.nix
-index 31c347b9e8c2..10dea51455a1 100644
---- a/pkgs/by-name/ta/taler-exchange/package.nix
-+++ b/pkgs/by-name/ta/taler-exchange/package.nix
-@@ -102,10 +102,11 @@ stdenv.mkDerivation (finalAttrs: {
-   checkTarget = "check";
- 
-   meta = {
--    description = ''
-+    description = "Exchange component for the GNU Taler electronic payment system";
-+    longDescription = ''
-       Taler is an electronic payment system providing the ability to pay
-       anonymously using digital cash.  Taler consists of a network protocol
--      definition (using a RESTful API over HTTP), a Exchange (which creates
-+      definition (using a RESTful API over HTTP), an Exchange (which creates
-       digital coins), a Wallet (which allows customers to manage, store and
-       spend digital coins), and a Merchant website which allows customers to
-       spend their digital coins.  Naturally, each Merchant is different, but
-diff --git a/pkgs/by-name/ta/taler-merchant/package.nix b/pkgs/by-name/ta/taler-merchant/package.nix
-index 60350fcf5794..75f0356f6a0e 100644
---- a/pkgs/by-name/ta/taler-merchant/package.nix
-+++ b/pkgs/by-name/ta/taler-merchant/package.nix
-@@ -80,7 +80,8 @@ stdenv.mkDerivation (finalAttrs: {
-   checkTarget = "check";
- 
-   meta = {
--    description = ''
-+    description = "Merchant component for the GNU Taler electronic payment system";
-+    longDescription = ''
-       This is the GNU Taler merchant backend. It provides the logic that should run
-       at every GNU Taler merchant.  The GNU Taler merchant is a RESTful backend that
-       can be used to setup orders and process payments.  This component allows
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/359859
+base-commit: a0d6d9ed670266f6799683bb29bdea127aee2221

@@ -1,40 +1,23 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reuse: 4.0.3 -> 5.0.2
-Date: Thu, 28 Nov 2024 21:15:34 +0000
-Message-ID: <357590.r2468818868@nixpkgs.nixlore.dev>
-In-Reply-To: <357590@nixpkgs.nixlore.dev>
-References: <357590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wlvncc: unstable-2023-01-05 -> unstable-2024-11-24
+Date: Thu, 28 Nov 2024 23:15:32 +0000
+Message-ID: <357566.rc1862750664@nixpkgs.nixlore.dev>
+In-Reply-To: <357566.patch.9d34f3ceb56e@nixpkgs.nixlore.dev>
+References: <357566@nixpkgs.nixlore.dev> <357566.patch.9d34f3ceb56e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357590#pullrequestreview-2468818868
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357566#discussion_r1862750664
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/wl/wlvncc/package.nix b/pkgs/by-name/wl/wlvncc/package.nix
+> @@ -24,13 +24,13 @@
+>  }:
+>  stdenv.mkDerivation {
+>    pname = "wlvncc";
+> -  version = "unstable-2023-01-05";
+> +  version = "unstable-2024-11-23";
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 357590`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 11 packages built:
-
-- amberol
-- python311Packages.reuse
-- python311Packages.reuse.dist
-- python311Packages.reuse.doc
-- python311Packages.reuse.man
-- reuse (python312Packages.reuse)
-- reuse.dist (python312Packages.reuse.dist)
-- reuse.doc (python312Packages.reuse.doc)
-- reuse.man (python312Packages.reuse.man)
-- sbomnix
-- sbomnix.dist
-
-Reviewed-by: getchoo <getchoo@users.noreply.github.com>
+Nit: Should be `0-unstable-2024-11-23`, see https://github.com/NixOS/nixpkgs/blob/522d5d85db83d3c9960edbedf1ba5a1b2001707d/pkgs/README.md#versioning .

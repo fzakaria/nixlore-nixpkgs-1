@@ -1,15 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "steeleduncan" <steeleduncan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.qcodes: 0.50.0 -> 0.50.1
-Date: Thu, 28 Nov 2024 23:09:51 +0000
-Message-ID: <359828.merged.1732835391@nixpkgs.nixlore.dev>
-In-Reply-To: <359828@nixpkgs.nixlore.dev>
-References: <359828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] philipstv: init at 2.1.1
+Date: Thu, 28 Nov 2024 23:10:39 +0000
+Message-ID: <359886.rc1862748613@nixpkgs.nixlore.dev>
+In-Reply-To: <359886.patch.93dcf8df4c2c@nixpkgs.nixlore.dev>
+References: <359886@nixpkgs.nixlore.dev> <359886.patch.93dcf8df4c2c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359828
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359886#discussion_r1862748613
+X-GitHub-Login: steeleduncan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 522d5d85db83d3c9960edbedf1ba5a1b2001707d.
+> diff --git a/pkgs/development/python-modules/philipstv/default.nix b/pkgs/development/python-modules/philipstv/default.nix
+> @@ -0,0 +1,67 @@
+> [...]
+> +  format = "pyproject";
+> +
+> +  disabled = pythonOlder "3.9";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "bcyran";
+> +    repo = "philipstv";
+> +    rev = version;
+
+`"refs/tags/${version}"`

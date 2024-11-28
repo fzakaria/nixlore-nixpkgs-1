@@ -1,17 +1,36 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python312Packages.crewai: init at 0.80.0
-Date: Thu, 28 Nov 2024 02:36:54 +0000
-Message-ID: <359718.c2505149146@nixpkgs.nixlore.dev>
-In-Reply-To: <359718@nixpkgs.nixlore.dev>
-References: <359718@nixpkgs.nixlore.dev>
+Subject: Package request: chonkie
+Date: Thu, 28 Nov 2024 02:37:01 +0000
+Message-ID: <359722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359718#issuecomment-2505149146
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/359722
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+## Project description
 
-https://discourse.nixos.org/t/building-a-python-package-that-uses-uv/56687/2
+The no-nonsense RAG chunking library that's lightweight, lightning-fast, and ready to CHONK your texts.
+
+## Metadata
+
+* homepage URL: https://docs.chonkie.ai/
+* source URL: https://github.com/bhavnicksm/chonkie
+* license: mit
+* platforms: unix, linux, darwin
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/359722

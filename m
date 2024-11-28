@@ -1,39 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "hadilq" <hadilq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.boto3-stubs: 1.35.29 -> 1.35.71, python312Packages.botocore-stubs: 1.35.29 -> 1.35.71
-Date: Thu, 28 Nov 2024 22:12:09 +0000
-Message-ID: <359978.c2506805382@nixpkgs.nixlore.dev>
-In-Reply-To: <359978@nixpkgs.nixlore.dev>
-References: <359978@nixpkgs.nixlore.dev>
+Subject: Re: androidenv.composeAndroidPackages produces broken emulator on aarch64-darwin
+Date: Thu, 28 Nov 2024 22:12:33 +0000
+Message-ID: <359918.c2506805599@nixpkgs.nixlore.dev>
+In-Reply-To: <359918@nixpkgs.nixlore.dev>
+References: <359918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359978#issuecomment-2506805382
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/359918#issuecomment-2506805599
+X-GitHub-Login: hadilq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 359978`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 14 packages built:
-
-- aws-sam-cli
-- aws-sam-cli.dist
-- python311Packages.boto3-stubs
-- python311Packages.boto3-stubs.dist
-- python311Packages.botocore-stubs
-- python311Packages.botocore-stubs.dist
-- python311Packages.types-aiobotocore
-- python311Packages.types-aiobotocore.dist
-- python312Packages.boto3-stubs
-- python312Packages.boto3-stubs.dist
-- python312Packages.botocore-stubs
-- python312Packages.botocore-stubs.dist
-- python312Packages.types-aiobotocore
-- python312Packages.types-aiobotocore.dist
+Thank you for reporting! Currently I don't have a Mac, however, if it's not executable it must be reproducible on NixOS too. I'll check it tonight.

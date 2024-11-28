@@ -1,15 +1,41 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `flutterPackages-source.*.engine`: no `/out/host_*/gen/` in engine output?
-Date: Thu, 28 Nov 2024 06:51:46 +0000
-Message-ID: <358937.closed.1732776706@nixpkgs.nixlore.dev>
-In-Reply-To: <358937@nixpkgs.nixlore.dev>
-References: <358937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aider-chat: 0.62.0 -> 0.65.0
+Date: Thu, 28 Nov 2024 07:20:29 +0000
+Message-ID: <358832.c2505416486@nixpkgs.nixlore.dev>
+In-Reply-To: <358832@nixpkgs.nixlore.dev>
+References: <358832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358937
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358832#issuecomment-2505416486
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 358832`
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 6 packages marked as broken and skipped:
+
+- open-interpreter
+- open-interpreter.dist
+- python311Packages.open-interpreter
+- python311Packages.open-interpreter.dist
+- python312Packages.open-interpreter
+- python312Packages.open-interpreter.dist
+
+  :white_check_mark: 7 packages built:
+
+- aider-chat
+- aider-chat.dist
+- python311Packages.litellm
+- python311Packages.litellm.dist
+- python312Packages.litellm
+- python312Packages.litellm.dist
+- vimPlugins.aider-nvim

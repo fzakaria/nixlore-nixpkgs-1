@@ -1,21 +1,43 @@
-From: "pjungkamp" <pjungkamp@users.noreply.github.com>
+From: "al3xtjames" <al3xtjames@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: pkgsi686Linux.vpl-gpu-rt
-Date: Thu, 28 Nov 2024 21:16:52 +0000
-Message-ID: <359086.c2506764193@nixpkgs.nixlore.dev>
-In-Reply-To: <359086@nixpkgs.nixlore.dev>
-References: <359086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] vapoursynth: fix darwin build
+Date: Thu, 28 Nov 2024 21:51:45 +0000
+Message-ID: <359263.c2506786180@nixpkgs.nixlore.dev>
+In-Reply-To: <359263@nixpkgs.nixlore.dev>
+References: <359263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/359086#issuecomment-2506764193
-X-GitHub-Login: pjungkamp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359263#issuecomment-2506786180
+X-GitHub-Login: al3xtjames
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The main library `libmfx-gen.so` seems to have a hard dependency on the x86_64-only assembly optimizations in `contrib/ipp`.
-I think marking `vpl-gpu-rt` as broken on anything but `x86_64` would be appropriate.
+## `nixpkgs-review` result
 
-If someone else wants to dig into the CMake files, here is the dependency chain leading to `ipp_sse4`:
-`${mfxlibname}` -> `mfxcore` -> `${LIBS}` -> `${IPP_LIBS}` -> `ipp` -> `ipp_sse4`
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-The main CMakeFiles of interest here are `contrib/ipp/CMakeLists.txt` for the SSE4 optimized `ipp` library and `_studio/mfx_lib/CMakeLists.txt` for the `mfx-gen1` library.
+Command: `nixpkgs-review pr 359263`
+
+---
+### `x86_64-darwin`
+
+  :x: 2 packages failed to build:
+
+- av1an
+- av1an-unwrapped
+
+  :white_check_mark: 13 packages built:
+
+- python311Packages.vapoursynth
+- python311Packages.vapoursynth.dist
+- python312Packages.vapoursynth
+- python312Packages.vapoursynth.dist
+- vapoursynth
+- vapoursynth-bestsource
+- vapoursynth-bestsource.dev
+- vapoursynth-editor
+- vapoursynth-eedi3
+- vapoursynth-mvtools
+- vapoursynth-nnedi3
+- vapoursynth-nnedi3cl
+- vapoursynth-znedi3

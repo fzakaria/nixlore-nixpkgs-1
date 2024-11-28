@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: add initialHashedPasswordFile option
-Date: Thu, 28 Nov 2024 17:59:09 +0000
-Message-ID: <359104.c2506598230@nixpkgs.nixlore.dev>
-In-Reply-To: <359104@nixpkgs.nixlore.dev>
-References: <359104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steam: fix fhsenv version
+Date: Thu, 28 Nov 2024 18:12:16 +0000
+Message-ID: <359399.closed.1732817536@nixpkgs.nixlore.dev>
+In-Reply-To: <359399@nixpkgs.nixlore.dev>
+References: <359399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359104#issuecomment-2506598230
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359399
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4889
+Closed without merging.

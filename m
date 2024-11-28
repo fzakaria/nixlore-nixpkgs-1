@@ -1,41 +1,39 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/17] nemo-emblems: 6.2.1 -> 6.4.0
-Date: Thu, 28 Nov 2024 14:18:45 +0000
-Message-ID: <359855.patch.c2cbfebd9243@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/17] nemo-fileroller: 6.2.0 -> 6.4.0
+Date: Thu, 28 Nov 2024 14:18:46 +0000
+Message-ID: <359855.patch.f5571c171f34@nixpkgs.nixlore.dev>
 In-Reply-To: <359855@nixpkgs.nixlore.dev>
 References: <359855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359855/commits/c2cbfebd92437e90357bd8608f80aedce48033b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359855/commits/f5571c171f348bc2afa9ceca3b106ab4156a56ad
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/linuxmint/nemo-extensions/compare/nemo-emblems-6.2.1...6.4.0
+https://github.com/linuxmint/nemo-extensions/compare/6.2.0...6.4.0
 ---
- pkgs/by-name/ne/nemo-emblems/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ne/nemo-fileroller/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ne/nemo-emblems/package.nix b/pkgs/by-name/ne/nemo-emblems/package.nix
-index 6f87281ed08c..467211a3830a 100644
---- a/pkgs/by-name/ne/nemo-emblems/package.nix
-+++ b/pkgs/by-name/ne/nemo-emblems/package.nix
-@@ -6,14 +6,14 @@
+diff --git a/pkgs/by-name/ne/nemo-fileroller/package.nix b/pkgs/by-name/ne/nemo-fileroller/package.nix
+index be45cd9193cb..9800fd9bb3d2 100644
+--- a/pkgs/by-name/ne/nemo-fileroller/package.nix
++++ b/pkgs/by-name/ne/nemo-fileroller/package.nix
+@@ -13,13 +13,13 @@
  
- python3.pkgs.buildPythonApplication rec {
-   pname = "nemo-emblems";
--  version = "6.2.1";
+ stdenv.mkDerivation rec {
+   pname = "nemo-fileroller";
+-  version = "6.2.0";
 +  version = "6.4.0";
  
-   # nixpkgs-update: no auto update
    src = fetchFromGitHub {
      owner = "linuxmint";
      repo = "nemo-extensions";
--    rev = "nemo-emblems-${version}";
--    hash = "sha256-HfWZntG+SHrzkN4fa3qYj9+fM6zF32qFquL/InoUi/k=";
-+    rev = version;
+     rev = version;
+-    hash = "sha256-qghGgd+OWYiXvcGUfgiQT6rR4mJPAOfOtYB3lWLg4iA=";
 +    hash = "sha256-39hWA4SNuEeaPA6D5mWMHjJDs4hYK7/ZdPkTyskvm5Y=";
    };
  
-   format = "setuptools";
+   sourceRoot = "${src.name}/nemo-fileroller";

@@ -1,24 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mopidy: restart the systemd service on failure
-Date: Wed, 27 Nov 2024 19:24:57 +0000
-Message-ID: <357250.c2504633488@nixpkgs.nixlore.dev>
-In-Reply-To: <357250@nixpkgs.nixlore.dev>
-References: <357250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnome-maps: fix cross compilation
+Date: Thu, 28 Nov 2024 00:08:47 +0000
+Message-ID: <357238.rc1861360677@nixpkgs.nixlore.dev>
+In-Reply-To: <357238.rc1860514226@nixpkgs.nixlore.dev>
+References: <357238@nixpkgs.nixlore.dev> <357238.rc1860514226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357250#issuecomment-2504633488
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357238#discussion_r1861360677
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/by-name/gn/gnome-maps/package.nix b/pkgs/by-name/gn/gnome-maps/package.nix
+> @@ -68,6 +69,13 @@ stdenv.mkDerivation (finalAttrs: {
+>      libsoup_3
+>    ];
+>  
+> +  mesonFlags = [
+> +    "--cross-file=${writeText "crossfile.ini" ''
+> +      [binaries]
+> +      gjs = '${lib.getExe gjs}'
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.11
-git worktree add -d .worktree/backport-357250-to-release-24.11 origin/release-24.11
-cd .worktree/backport-357250-to-release-24.11
-git switch --create backport-357250-to-release-24.11
-git cherry-pick -x 90dfafee359919d2574139ce4da1c896b45e5d4e
-```
+if anyone builds that i'll be happy to test/review!
+
+a bit low on my own priorities to write that myself though

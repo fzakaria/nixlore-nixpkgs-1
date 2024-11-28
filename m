@@ -1,15 +1,21 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "jakubgs" <jakubgs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ants: 2.5.3 -> 2.5.4
-Date: Thu, 28 Nov 2024 14:37:17 +0000
-Message-ID: <359485.merged.1732804637@nixpkgs.nixlore.dev>
-In-Reply-To: <359485@nixpkgs.nixlore.dev>
-References: <359485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mtr-exporter: 0.3.0 -> 0.4.0
+Date: Thu, 28 Nov 2024 14:40:25 +0000
+Message-ID: <359175.r2468351126@nixpkgs.nixlore.dev>
+In-Reply-To: <359175@nixpkgs.nixlore.dev>
+References: <359175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359485
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359175#pullrequestreview-2468351126
+X-GitHub-Login: jakubgs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 54a93b6c5a857957df910b3025fc7545050250a0.
+Approved.
+
+Nice, this release includes an improvement to labeling of types of hops:
+
+- https://github.com/mgumz/mtr-exporter/pull/13
+
+Reviewed-by: jakubgs <jakubgs@users.noreply.github.com>

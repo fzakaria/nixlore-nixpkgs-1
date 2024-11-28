@@ -1,15 +1,19 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] cargo-{audit,c,clone}: migrate to new apple-sdk pattern
-Date: Thu, 28 Nov 2024 06:16:23 +0000
-Message-ID: <359737.c2505339511@nixpkgs.nixlore.dev>
-In-Reply-To: <359737@nixpkgs.nixlore.dev>
-References: <359737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] buildGoModule: Use the `env` attribute to pass environment variables
+Date: Thu, 28 Nov 2024 06:18:14 +0000
+Message-ID: <359641.c2505341599@nixpkgs.nixlore.dev>
+In-Reply-To: <359641@nixpkgs.nixlore.dev>
+References: <359641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359737#issuecomment-2505339511
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359641#issuecomment-2505341599
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you check if the OpenSSL dependencies here can be conditioned on `!stdenv.hostPlatform.isDarwin`? Often the `Security` dependency is for native TLS that doesn’t depend on OpenSSL.
+> Does it maybe make sense to keep `CGO_ENABLED` as part of the interface here like `GOFLAGS`, just because it’s so ubiquitous?
+
+It would be easier for now, as you are suggesting.
+
+Still, if we plan to convert build helpers to support fixed-point attributes (`finalAttrs: { ... }`) like `stdenv.mkDerivation` does, the fewer `removeAttrs` the better. (Build helpers without `removeAttrs` can use `overrideAttrs` to achieve out-of-the-box conversion without waiting for #234651.)

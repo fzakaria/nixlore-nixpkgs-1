@@ -1,15 +1,15 @@
-From: "istudyatuni" <istudyatuni@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mitimasu: init at 0-unstable-2023-10-24
-Date: Thu, 28 Nov 2024 06:31:16 +0000
-Message-ID: <357618.c2505356448@nixpkgs.nixlore.dev>
-In-Reply-To: <357618@nixpkgs.nixlore.dev>
-References: <357618@nixpkgs.nixlore.dev>
+Subject: Re: Requesting Electron on darwin
+Date: Thu, 28 Nov 2024 09:44:48 +0000
+Message-ID: <357731.c2505679224@nixpkgs.nixlore.dev>
+In-Reply-To: <357731@nixpkgs.nixlore.dev>
+References: <357731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357618#issuecomment-2505356448
-X-GitHub-Login: istudyatuni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357731#issuecomment-2505679224
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+It builds, but the problem is why is the search nixos website saying it only supports linux that is not right.

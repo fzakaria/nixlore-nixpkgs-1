@@ -1,27 +1,20 @@
-From: "AJChapman" <AJChapman@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python312Packages.crewai: init at 0.80.0
-Date: Thu, 28 Nov 2024 23:06:32 +0000
-Message-ID: <359718.rc1862746843@nixpkgs.nixlore.dev>
-In-Reply-To: <359718.rc1862564493@nixpkgs.nixlore.dev>
-References: <359718@nixpkgs.nixlore.dev> <359718.rc1862564493@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] lomiri.lomiri-url-dispatcher: Fix libexec binary location in services
+Date: Thu, 28 Nov 2024 23:06:56 +0000
+Message-ID: <360004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359718#discussion_r1862746843
-X-GitHub-Login: AJChapman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360004
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/agentops/default.nix b/pkgs/development/python-modules/agentops/default.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +    termcolor
-> +    pyyaml
-> +  ];
-> +  doCheck = true;
-> +  pythonImportsCheck = [ "agentops" ];
-> +  meta = {
-> +    description = "AgentOps helps developers build, evaluate, and monitor AI agents.";
-> +    downloadPage = "https://github.com/AgentOps-AI/agentops/releases";
+Bot-based backport to `release-24.11`, triggered by a label in #359687.
 
-You've changed `downloadPage` to `changelog`. Was that deliberate? I'm going to assume not. Will change the `downloadPage` entries as you suggest without changing them to be `changelog` entries.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/360004
+base-commit: 578a15c4c4c938644cbf8f22f646f92b0d4cc8fa

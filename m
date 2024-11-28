@@ -1,15 +1,26 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpactor: 2024.11.05.0 -> 2024.11.28.0
-Date: Thu, 28 Nov 2024 21:36:51 +0000
-Message-ID: <359939.merged.1732829811@nixpkgs.nixlore.dev>
-In-Reply-To: <359939@nixpkgs.nixlore.dev>
-References: <359939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cnspec: 11.31.1 -> 11.32.0
+Date: Thu, 28 Nov 2024 21:38:24 +0000
+Message-ID: <359970.c2506777541@nixpkgs.nixlore.dev>
+In-Reply-To: <359970@nixpkgs.nixlore.dev>
+References: <359970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359939
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359970#issuecomment-2506777541
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eeab2e4e5e9d07fe7a81c626b25ffbc9fc24297e.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 359970`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cnspec

@@ -1,17 +1,30 @@
-From: "alerque" <alerque@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] decasify: init at 0.8.0
-Date: Thu, 28 Nov 2024 20:22:39 +0000
-Message-ID: <355894.rc1862660197@nixpkgs.nixlore.dev>
-In-Reply-To: <355894.rc1862544025@nixpkgs.nixlore.dev>
-References: <355894@nixpkgs.nixlore.dev> <355894.rc1862544025@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_temporal:_1.25.1_=E2=86=92_1.25.2?=
+Date: Thu, 28 Nov 2024 21:14:16 +0000
+Message-ID: <355780.r2468818112@nixpkgs.nixlore.dev>
+In-Reply-To: <355780@nixpkgs.nixlore.dev>
+References: <355780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355894#discussion_r1862660197
-X-GitHub-Login: alerque
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355780#pullrequestreview-2468818112
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
+Approved.
 
-Yuck, that second commit wasn't ready or tested yet, I didn't mean to push it here at all, I meant to push it to another machine of mine. Sorry, I just backed it out and we're back to the original this PR was targeting.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 355780`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- temporal
+
+Reviewed-by: getchoo <getchoo@users.noreply.github.com>

@@ -1,38 +1,15 @@
-From: "developomp" <developomp@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: krunker
-Date: Thu, 28 Nov 2024 09:59:42 +0000
-Message-ID: <359808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocaml: don't add `bin-utils` for darwin
+Date: Thu, 28 Nov 2024 10:04:01 +0000
+Message-ID: <359759.merged.1732788241@nixpkgs.nixlore.dev>
+In-Reply-To: <359759@nixpkgs.nixlore.dev>
+References: <359759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/359808
-X-GitHub-Login: developomp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359759
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Project description
-
-Krunker.io is a free Multiplayer Online Game.
-
-## Metadata
-
-* homepage URL: https://krunker.io
-* source URL:
-  * https://client2.krunker.io/setup.AppImage
-  * https://client2.krunker.io/setup.dmg
-* license:
-* platforms: linux, darwin
-
----
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/359808
+Merged into master as 46e484a4ff37a43b959ebb4de57ae5ab12c47b56.

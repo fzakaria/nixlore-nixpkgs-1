@@ -1,15 +1,17 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] quill: 0.2.17 -> 0.5.1
-Date: Thu, 28 Nov 2024 02:17:28 +0000
-Message-ID: <356925.merged.1732760248@nixpkgs.nixlore.dev>
-In-Reply-To: <356925@nixpkgs.nixlore.dev>
-References: <356925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gping: 1.17.3 -> 1.18.0
+Date: Thu, 28 Nov 2024 06:42:43 +0000
+Message-ID: <356624.r2466746046@nixpkgs.nixlore.dev>
+In-Reply-To: <356624@nixpkgs.nixlore.dev>
+References: <356624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356925
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356624#pullrequestreview-2466746046
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2d9cb77fbc1914a895740a266c3f12fc41de0314.
+Approved.
+
+Reviewed-by: cafkafk <cafkafk@users.noreply.github.com>

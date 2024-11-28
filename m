@@ -1,29 +1,29 @@
 From: "Alex Chapman" <alex@farfromthere.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] python312Packages.embedchain: init at 0.1.123
-Date: Thu, 28 Nov 2024 01:29:33 +0000
-Message-ID: <359718.patch.751082e0a3dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] python312Packages.crewai-tools: init at 0.14.0
+Date: Thu, 28 Nov 2024 01:29:34 +0000
+Message-ID: <359718.patch.a6f79bc60b27@nixpkgs.nixlore.dev>
 In-Reply-To: <359718@nixpkgs.nixlore.dev>
 References: <359718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359718/commits/751082e0a3dd7775dd143cc55307e16c3d2cbe8d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359718/commits/a6f79bc60b2749f4340d34b8dc50710ac5fe0d3b
 X-GitHub-Login: AJChapman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/embedchain/default.nix     | 100 ++++++++++++++++++
- pkgs/top-level/python-packages.nix            |   2 +
- 2 files changed, 102 insertions(+)
- create mode 100644 pkgs/development/python-modules/embedchain/default.nix
+ .../python-modules/crewai-tools/default.nix   | 78 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 80 insertions(+)
+ create mode 100644 pkgs/development/python-modules/crewai-tools/default.nix
 
-diff --git a/pkgs/development/python-modules/embedchain/default.nix b/pkgs/development/python-modules/embedchain/default.nix
+diff --git a/pkgs/development/python-modules/crewai-tools/default.nix b/pkgs/development/python-modules/crewai-tools/default.nix
 new file mode 100644
-index 000000000000..088ca6c51b22
+index 000000000000..e4cecead1c8f
 --- /dev/null
-+++ b/pkgs/development/python-modules/embedchain/default.nix
-@@ -0,0 +1,100 @@
++++ b/pkgs/development/python-modules/crewai-tools/default.nix
+@@ -0,0 +1,78 @@
 +{
 +  lib,
 +  stdenv,
@@ -32,108 +32,86 @@ index 000000000000..088ca6c51b22
 +  pythonOlder,
 +
 +  # build-system
-+  poetry-core,
++  hatchling,
 +
 +  # dependencies
-+  python-dotenv,
-+  langchain,
-+  requests,
++  pydantic,
++  pytest,
++  lancedb,
 +  openai,
 +  chromadb,
-+  posthog,
-+  rich,
++  pytube,
++  requests,
 +  beautifulsoup4,
-+  pypdf,
-+  gptcache,
-+  pysbd,
-+  mem0ai,
-+  schema,
-+  langchain-openai,
-+  sqlalchemy,
-+  alembic,
-+  langchain-cohere,
-+  langchain-community,
-+  langsmith,
-+
-+  # runtime dependencies
-+  google-cloud-aiplatform,
++  selenium,
++  docx2txt,
++  docker,
++  embedchain,
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "embedchain";
-+  version = mem0ai.version;
++buildPythonPackage {
++  pname = "crewai-tools";
++  version = "0.14.0";
 +
 +  pyproject = true;
 +
-+  disabled = pythonOlder "3.9";
++  disabled = pythonOlder "3.10";
 +
-+  src = mem0ai.src;
-+  sourceRoot = "${src.name}/embedchain";
++  src = fetchFromGitHub {
++    owner = "crewAIInc";
++    repo = "crewAI-tools";
++    # Note: There are no tagged releases yet so we just use the latest revision
++    rev = "03f77f0"; # "refs/tags/${version}";
++    hash = "sha256-sxb6nBVoTTOAOs11uwDbtgH9cJ7yc7gwqxhoftgdVMU=";
++  };
 +
 +  dependencies = [
-+    python-dotenv
-+    langchain
-+    requests
++    pydantic
++    pytest
++    lancedb
 +    openai
 +    chromadb
-+    posthog
-+    rich
++    pytube
++    requests
 +    beautifulsoup4
-+    pypdf
-+    google-cloud-aiplatform
-+    gptcache
-+    pysbd
-+    mem0ai
-+    schema
-+    langchain-openai
-+    sqlalchemy
-+    alembic
-+    langchain-cohere
-+    langchain-community
-+    langsmith
++    selenium
++    docx2txt
++    docker
++    embedchain
 +  ];
 +
-+  pythonRelaxDeps = [
-+    "chromadb"
-+    "langchain-community"
++  pythonRemoveDeps = [
++    # This is really only a development dependency
++    "pyright"
 +  ];
 +
-+  build-system = [ poetry-core ];
++  build-system = [ hatchling ];
 +
 +  enableParallelBuilding = true;
 +
 +  doCheck = true;
 +
-+  # This is for the import check.
-+  # Importing embedchain needs a writable EMBEDCHAIN_CONFIG_DIR,
-+  # and also transitively imports mem0, which needs a writable MEM0_DIR.
-+  postInstall = ''
-+    export EMBEDCHAIN_CONFIG_DIR=$(mktemp -d)
-+    export MEM0_DIR=$(mktemp -d)
-+  '';
-+
-+  pythonImportsCheck = [ "embedchain" ];
-+
-+  # Note: We don't need a passthru.updateScript because this package will updated when mem0ai does
++  pythonImportsCheck = [ "crewai[tools]" ];
 +
 +  meta = {
-+    description = "Embedchain is a RAG framework to create data pipelines. It loads, indexes, retrieves and syncs all the data.";
-+    downloadPage = mem0ai.meta.downloadPage;
-+    homepage = "https://github.com/mem0ai/mem0/tree/main/embedchain";
-+    license = lib.licenses.asl20;
++    description = "Library for building tools for CrewAI, and a collection of pre-built tools.";
++    # Note: There are no releases yet so the closest thing to a download page is the github page
++    downloadPage = "https://github.com/crewAIInc/crewAI-tools";
++    homepage = "https://www.crewai.com/";
++    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ alexchapman ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 08c5fb0cabfe..650719240f6d 100644
+index 650719240f6d..5a778df0fce0 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4070,6 +4070,8 @@ self: super: with self; {
+@@ -2684,6 +2684,8 @@ self: super: with self; {
  
-   email-validator = callPackage ../development/python-modules/email-validator { };
+   credstash = callPackage ../development/python-modules/credstash { };
  
-+  embedchain = callPackage ../development/python-modules/embedchain { };
++  crewai-tools = callPackage ../development/python-modules/crewai-tools { };
 +
-   embedding-reader = callPackage ../development/python-modules/embedding-reader { };
+   criticality-score = callPackage ../development/python-modules/criticality-score { };
  
-   embrace = callPackage ../development/python-modules/embrace { };
+   crocoddyl = toPythonModule (pkgs.crocoddyl.override {

@@ -1,306 +1,63 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] fire: Move to pkgs/by-name
-Date: Thu, 28 Nov 2024 11:07:53 +0000
-Message-ID: <359816.patch.87cb5bd71201@nixpkgs.nixlore.dev>
-In-Reply-To: <359816@nixpkgs.nixlore.dev>
-References: <359816@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Apparmor: Adopt package, nixos module and nixos tests
+Date: Thu, 28 Nov 2024 11:08:03 +0000
+Message-ID: <359817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359816/commits/87cb5bd712012ccc8eff7a4fc28b8ddc506fe669
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359817
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 652d9def63a53e4e195ae1825bee5afa1f3706a5)
----
- pkgs/applications/audio/fire/default.nix | 129 -----------------------
- pkgs/by-name/fi/fire/package.nix         | 129 +++++++++++++++++++++++
- pkgs/top-level/all-packages.nix          |   2 -
- 3 files changed, 129 insertions(+), 131 deletions(-)
- delete mode 100644 pkgs/applications/audio/fire/default.nix
- create mode 100644 pkgs/by-name/fi/fire/package.nix
+This adds me (@LordGrimmauld ) to the maintainers of AppArmor things. I use aa, and i plan on improving aa support in NixOS.
 
-diff --git a/pkgs/applications/audio/fire/default.nix b/pkgs/applications/audio/fire/default.nix
-deleted file mode 100644
-index f8f32d05708f..000000000000
---- a/pkgs/applications/audio/fire/default.nix
-+++ /dev/null
-@@ -1,129 +0,0 @@
--{
--  stdenv,
--  lib,
--  fetchFromGitHub,
--  unstableGitUpdater,
--  catch2_3,
--  cmake,
--  pkg-config,
--  libX11,
--  libXrandr,
--  libXinerama,
--  libXext,
--  libXcursor,
--  freetype,
--  alsa-lib,
--  apple-sdk_11,
--}:
--
--stdenv.mkDerivation (finalAttrs: {
--  pname = "fire";
--  version = "1.0.1-unstable-2024-10-22";
--
--  src = fetchFromGitHub {
--    owner = "jerryuhoo";
--    repo = "Fire";
--    rev = "4c3275caa0dbd9e65c6c3d574cc5ac1c828e529a";
--    fetchSubmodules = true;
--    hash = "sha256-DyYP/uDawa+m2FtNvEvu36iRl6zfMyGNMMad5f/rX4k=";
--  };
--
--  postPatch =
--    ''
--      # Disable automatic copying of built plugins during buildPhase, it defaults
--      # into user home and we want to have building & installing separated.
--      substituteInPlace CMakeLists.txt \
--        --replace-fail 'COPY_PLUGIN_AFTER_BUILD TRUE' 'COPY_PLUGIN_AFTER_BUILD FALSE'
--    ''
--    + lib.optionalString stdenv.hostPlatform.isLinux ''
--      # Remove hardcoded LTO flags: needs extra setup on Linux
--      substituteInPlace CMakeLists.txt \
--        --replace-fail 'juce::juce_recommended_lto_flags' '# Not forcing LTO'
--    ''
--    + lib.optionalString (!finalAttrs.finalPackage.doCheck) ''
--      substituteInPlace CMakeLists.txt \
--        --replace-fail 'include(Tests)' '# Not building tests' \
--        --replace-fail 'include(Benchmarks)' '# Not building benchmark test'
--    '';
--
--  strictDeps = true;
--
--  nativeBuildInputs = [
--    cmake
--    pkg-config
--  ];
--
--  buildInputs =
--    lib.optionals stdenv.hostPlatform.isLinux [
--      libX11
--      libXrandr
--      libXinerama
--      libXext
--      libXcursor
--      freetype
--      alsa-lib
--    ]
--    ++ lib.optionals stdenv.hostPlatform.isDarwin [ apple-sdk_11 ];
--
--  cmakeFlags = [
--    (lib.cmakeBool "FETCHCONTENT_FULLY_DISCONNECTED" true)
--    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_CATCH2" "${catch2_3.src}")
--  ];
--
--  installPhase =
--    let
--      pathMappings =
--        [
--          {
--            from = "LV2";
--            to = "${placeholder "out"}/${
--              if stdenv.hostPlatform.isDarwin then "Library/Audio/Plug-Ins/LV2" else "lib/lv2"
--            }";
--          }
--          {
--            from = "VST3";
--            to = "${placeholder "out"}/${
--              if stdenv.hostPlatform.isDarwin then "Library/Audio/Plug-Ins/VST3" else "lib/vst3"
--            }";
--          }
--          # this one's a guess, don't know where ppl have agreed to put them yet
--          {
--            from = "CLAP";
--            to = "${placeholder "out"}/${
--              if stdenv.hostPlatform.isDarwin then "Library/Audio/Plug-Ins/CLAP" else "lib/clap"
--            }";
--          }
--        ]
--        ++ lib.optionals stdenv.hostPlatform.isDarwin [
--          {
--            from = "AU";
--            to = "${placeholder "out"}/Library/Audio/Plug-Ins/Components";
--          }
--        ];
--    in
--    ''
--      runHook preInstall
--
--    ''
--    + lib.strings.concatMapStringsSep "\n" (entry: ''
--      mkdir -p ${entry.to}
--      # Exact path of the build artefact depends on used CMAKE_BUILD_TYPE
--      cp -r Fire_artefacts/*/${entry.from}/* ${entry.to}/
--    '') pathMappings
--    + ''
--
--      runHook postInstall
--    '';
--
--  doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
--
--  passthru.updateScript = unstableGitUpdater { tagPrefix = "v"; };
--
--  meta = {
--    description = "Multi-band distortion plugin by Wings";
--    homepage = "https://github.com/jerryuhoo/Fire";
--    license = lib.licenses.agpl3Only; # Not clarified if Only or Plus
--    platforms = lib.platforms.unix;
--    maintainers = with lib.maintainers; [ OPNA2608 ];
--  };
--})
-diff --git a/pkgs/by-name/fi/fire/package.nix b/pkgs/by-name/fi/fire/package.nix
-new file mode 100644
-index 000000000000..f8f32d05708f
---- /dev/null
-+++ b/pkgs/by-name/fi/fire/package.nix
-@@ -0,0 +1,129 @@
-+{
-+  stdenv,
-+  lib,
-+  fetchFromGitHub,
-+  unstableGitUpdater,
-+  catch2_3,
-+  cmake,
-+  pkg-config,
-+  libX11,
-+  libXrandr,
-+  libXinerama,
-+  libXext,
-+  libXcursor,
-+  freetype,
-+  alsa-lib,
-+  apple-sdk_11,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "fire";
-+  version = "1.0.1-unstable-2024-10-22";
-+
-+  src = fetchFromGitHub {
-+    owner = "jerryuhoo";
-+    repo = "Fire";
-+    rev = "4c3275caa0dbd9e65c6c3d574cc5ac1c828e529a";
-+    fetchSubmodules = true;
-+    hash = "sha256-DyYP/uDawa+m2FtNvEvu36iRl6zfMyGNMMad5f/rX4k=";
-+  };
-+
-+  postPatch =
-+    ''
-+      # Disable automatic copying of built plugins during buildPhase, it defaults
-+      # into user home and we want to have building & installing separated.
-+      substituteInPlace CMakeLists.txt \
-+        --replace-fail 'COPY_PLUGIN_AFTER_BUILD TRUE' 'COPY_PLUGIN_AFTER_BUILD FALSE'
-+    ''
-+    + lib.optionalString stdenv.hostPlatform.isLinux ''
-+      # Remove hardcoded LTO flags: needs extra setup on Linux
-+      substituteInPlace CMakeLists.txt \
-+        --replace-fail 'juce::juce_recommended_lto_flags' '# Not forcing LTO'
-+    ''
-+    + lib.optionalString (!finalAttrs.finalPackage.doCheck) ''
-+      substituteInPlace CMakeLists.txt \
-+        --replace-fail 'include(Tests)' '# Not building tests' \
-+        --replace-fail 'include(Benchmarks)' '# Not building benchmark test'
-+    '';
-+
-+  strictDeps = true;
-+
-+  nativeBuildInputs = [
-+    cmake
-+    pkg-config
-+  ];
-+
-+  buildInputs =
-+    lib.optionals stdenv.hostPlatform.isLinux [
-+      libX11
-+      libXrandr
-+      libXinerama
-+      libXext
-+      libXcursor
-+      freetype
-+      alsa-lib
-+    ]
-+    ++ lib.optionals stdenv.hostPlatform.isDarwin [ apple-sdk_11 ];
-+
-+  cmakeFlags = [
-+    (lib.cmakeBool "FETCHCONTENT_FULLY_DISCONNECTED" true)
-+    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_CATCH2" "${catch2_3.src}")
-+  ];
-+
-+  installPhase =
-+    let
-+      pathMappings =
-+        [
-+          {
-+            from = "LV2";
-+            to = "${placeholder "out"}/${
-+              if stdenv.hostPlatform.isDarwin then "Library/Audio/Plug-Ins/LV2" else "lib/lv2"
-+            }";
-+          }
-+          {
-+            from = "VST3";
-+            to = "${placeholder "out"}/${
-+              if stdenv.hostPlatform.isDarwin then "Library/Audio/Plug-Ins/VST3" else "lib/vst3"
-+            }";
-+          }
-+          # this one's a guess, don't know where ppl have agreed to put them yet
-+          {
-+            from = "CLAP";
-+            to = "${placeholder "out"}/${
-+              if stdenv.hostPlatform.isDarwin then "Library/Audio/Plug-Ins/CLAP" else "lib/clap"
-+            }";
-+          }
-+        ]
-+        ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+          {
-+            from = "AU";
-+            to = "${placeholder "out"}/Library/Audio/Plug-Ins/Components";
-+          }
-+        ];
-+    in
-+    ''
-+      runHook preInstall
-+
-+    ''
-+    + lib.strings.concatMapStringsSep "\n" (entry: ''
-+      mkdir -p ${entry.to}
-+      # Exact path of the build artefact depends on used CMAKE_BUILD_TYPE
-+      cp -r Fire_artefacts/*/${entry.from}/* ${entry.to}/
-+    '') pathMappings
-+    + ''
-+
-+      runHook postInstall
-+    '';
-+
-+  doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
-+
-+  passthru.updateScript = unstableGitUpdater { tagPrefix = "v"; };
-+
-+  meta = {
-+    description = "Multi-band distortion plugin by Wings";
-+    homepage = "https://github.com/jerryuhoo/Fire";
-+    license = lib.licenses.agpl3Only; # Not clarified if Only or Plus
-+    platforms = lib.platforms.unix;
-+    maintainers = with lib.maintainers; [ OPNA2608 ];
-+  };
-+})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 96dcc3887a41..d9c38f903ac7 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -14081,8 +14081,6 @@ with pkgs;
-     inherit (darwin.apple_sdk_11_0.frameworks) CoreServices Security;
-   };
- 
--  fire = callPackage ../applications/audio/fire { };
--
-   buildMozillaMach = opts: callPackage (import ../applications/networking/browsers/firefox/common.nix opts) { };
- 
-   firefox-unwrapped = import ../applications/networking/browsers/firefox/packages/firefox.nix {
+I already started work on aa things, and wrote some posts on my hedgedoc about my approach:
+- [AppArmor and apparmor.d on NixOS - HedgeDoc 1](https://hedgedoc.grimmauld.de/s/hWcvJEniW#)
+- [The Glob is dead, long live the alias! - AppArmor on NixOS Part 2 - HedgeDoc 1](https://hedgedoc.grimmauld.de/s/03eJUe0X3#)
+
+Now i plan on upstreaming some of my work and overall improving the state of apparmor in NixOS.
+
+Currently, the situation is quite sad:
+- my other apparmor PR (#356796 ) is looking for reviewers, with none of the current aa maintainers reacting
+- sections of the apparmor package refer to build issues from 9 years ago, arguing why certain things are the way they are.
+- the apparmor nixos tests are broken
+- the apparmor nixos tests aren't even relevant, they just check the apparmor rules being put in place. They do not check for the rules catching anything. At least they check for apparmor successfully parsing those rules!
+- Rule packages like roddhjav-apparmor-rules are completely broken, for multiple reasons. For one, the build system in place for those rules is entirely ignored. Second, those rule packages expect FHS compliant systems, which NixOS is not. I honestly wonder how those packages even made it in, being so broken they literally never worked for anyone.
+- Forum posts and GH issues about these things go unanswered for months, if not years.
+
+I am in contact with various upstreams, including roddjav of the afforementioned broken apparmor rule package, as well as apparmor itself to try and make NixOS support work. Adopting the relevant parts in nixpkgs is reasonable i think.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/359817
+base-commit: e3ac562312bd5d6cc336df03ded166c96cb04023

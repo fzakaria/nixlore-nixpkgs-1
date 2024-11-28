@@ -1,15 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jdev082" <jdev082@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] trunk-io: 1.3.2 -> 1.3.4
-Date: Thu, 28 Nov 2024 19:22:18 +0000
-Message-ID: <358302.merged.1732821738@nixpkgs.nixlore.dev>
-In-Reply-To: <358302@nixpkgs.nixlore.dev>
-References: <358302@nixpkgs.nixlore.dev>
+Subject: Re: sddm: black screen on nvidia with kernel 6.12
+Date: Thu, 28 Nov 2024 19:28:08 +0000
+Message-ID: <358262.c2506680202@nixpkgs.nixlore.dev>
+In-Reply-To: <358262@nixpkgs.nixlore.dev>
+References: <358262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358302
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358262#issuecomment-2506680202
+X-GitHub-Login: jdev082
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6dfdf6749f30d1a30eedd2a1015c1ad9fc1ac9a1.
+:tada: This issue seems to have been fixed with the latest updates! :tada:
+
+NVIDIA 565.57.01
+
+```
+$ uname -r
+6.12.1
+```

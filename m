@@ -1,20 +1,39 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "johanneskastl" <johanneskastl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ch9344: 2.0 -> 0-unstable-2024-11-15
-Date: Thu, 28 Nov 2024 07:38:23 +0000
-Message-ID: <354536.rc1861647524@nixpkgs.nixlore.dev>
-In-Reply-To: <354536.patch.c353ff94025b@nixpkgs.nixlore.dev>
-References: <354536@nixpkgs.nixlore.dev> <354536.patch.c353ff94025b@nixpkgs.nixlore.dev>
+Subject: Re: Collision between vimPlugins.vim-vagrant and vimPlugins.ansible-vim
+Date: Thu, 28 Nov 2024 09:56:38 +0000
+Message-ID: <354514.c2505703583@nixpkgs.nixlore.dev>
+In-Reply-To: <354514@nixpkgs.nixlore.dev>
+References: <354514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354536#discussion_r1861647524
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354514#issuecomment-2505703583
+X-GitHub-Login: johanneskastl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/ch9344/default.nix b/pkgs/os-specific/linux/ch9344/default.nix
-> @@ -34,7 +35,7 @@ stdenv.mkDerivation rec {
->  
->    meta = with lib; {
+Thanks for your reply. I have them in my home-manager configuration.
 
-Please set license = gpl2Plus per https://github.com/WCHSoftGroup/ch9344ser_linux/blob/main/driver/ch9344.c#L10-L13
+```
+[...]
+  home.packages = with pkgs; [
+[...]
+    vimPlugins.ansible-vim
+[...]
+  ]
+[...]
+```
+
+On another machine I did something different, and have this in the home-manager configuration:
+
+```
+[...]
+  programs.vim = {
+    plugins = with pkgs.vimPlugins; [
+      ansible-vim
+[...]
+```
+
+But I just noticed I might have a duplicate declaration, i.e. both of the ways above, on one machine. Maybe this collides?
+
+I'll check and report back...

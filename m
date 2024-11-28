@@ -1,17 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python312Packages.cvxpy: 1.5.3 -> 1.6.0
-Date: Thu, 28 Nov 2024 07:18:30 +0000
-Message-ID: <355146.r2466855419@nixpkgs.nixlore.dev>
-In-Reply-To: <355146@nixpkgs.nixlore.dev>
-References: <355146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Doxygen update and clang 19
+Date: Thu, 28 Nov 2024 10:45:34 +0000
+Message-ID: <355080.c2505811291@nixpkgs.nixlore.dev>
+In-Reply-To: <355080@nixpkgs.nixlore.dev>
+References: <355080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355146#pullrequestreview-2466855419
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355080#issuecomment-2505811291
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+#334150 was already open :/

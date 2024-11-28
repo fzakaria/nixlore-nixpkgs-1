@@ -1,54 +1,45 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] saleae-logic-2: fix appimageTools version
-Date: Thu, 28 Nov 2024 19:26:02 +0000
-Message-ID: <359930.patch.9f332351e6d2@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] quba: fix appimageTools version
+Date: Thu, 28 Nov 2024 19:26:03 +0000
+Message-ID: <359930.patch.00b20dc6670c@nixpkgs.nixlore.dev>
 In-Reply-To: <359930@nixpkgs.nixlore.dev>
 References: <359930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359930/commits/9f332351e6d2c4efb739f9e2b34f98be15fb9cfe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359930/commits/00b20dc6670c2cf762e829472407878facc5bc73
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sa/saleae-logic-2/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/by-name/qu/quba/package.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/sa/saleae-logic-2/package.nix b/pkgs/by-name/sa/saleae-logic-2/package.nix
-index ce77855b419e..69e972afa7b7 100644
---- a/pkgs/by-name/sa/saleae-logic-2/package.nix
-+++ b/pkgs/by-name/sa/saleae-logic-2/package.nix
-@@ -1,14 +1,14 @@
- { lib, fetchurl, makeDesktopItem, appimageTools }:
+diff --git a/pkgs/by-name/qu/quba/package.nix b/pkgs/by-name/qu/quba/package.nix
+index cfd80c6bdbe8..9142875eb8a2 100644
+--- a/pkgs/by-name/qu/quba/package.nix
++++ b/pkgs/by-name/qu/quba/package.nix
+@@ -7,20 +7,18 @@
  let
--  name = "saleae-logic-2";
-+  pname = "saleae-logic-2";
-   version = "2.4.13";
+   version = "1.4.0";
+   pname = "quba";
+-  name = "${pname}-${version}";
+ 
    src = fetchurl {
-     url = "https://downloads.saleae.com/logic2/Logic-${version}-linux-x64.AppImage";
-     hash = "sha256-0GIZQKQDY3arDUlxjQKWOHDB3j76xVwkx5H+8q+d0Rc=";
+     url = "https://github.com/ZUGFeRD/quba-viewer/releases/download/v${version}/Quba-${version}.AppImage";
+     hash = "sha256-EsTF7W1np5qbQQh3pdqsFe32olvGK3AowGWjqHPEfoM=";
    };
-   desktopItem = makeDesktopItem {
--    inherit name;
--    exec = name;
-+    name = "saleae-logic-2";
-+    exec = "saleae-logic-2";
-     icon = "Logic";
-     comment = "Software for Saleae logic analyzers";
-     desktopName = "Saleae Logic";
-@@ -17,11 +17,11 @@ let
-   };
+ 
+-  appimageContents = appimageTools.extractType1 { inherit name src; };
++  appimageContents = appimageTools.extractType1 { inherit pname version src; };
  in
- appimageTools.wrapType2 {
+ appimageTools.wrapType1 {
 -  inherit name src;
 +  inherit pname version src;
  
-   extraInstallCommands =
-     let
--      appimageContents = appimageTools.extractType2 { inherit name src; };
-+      appimageContents = appimageTools.extractType2 { inherit pname version src; };
-     in
-       ''
-         mkdir -p $out/etc/udev/rules.d
+   extraInstallCommands = ''
+-    mv $out/bin/${name} $out/bin/${pname}
+     install -m 444 -D ${appimageContents}/${pname}.desktop -t $out/share/applications
+     substituteInPlace $out/share/applications/${pname}.desktop \
+       --replace-fail 'Exec=AppRun' 'Exec=${pname}'

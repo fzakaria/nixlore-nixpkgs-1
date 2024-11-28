@@ -1,15 +1,19 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Modrinth doesn't launch on unstable channel
-Date: Thu, 28 Nov 2024 14:56:01 +0000
-Message-ID: <359820.c2506306080@nixpkgs.nixlore.dev>
-In-Reply-To: <359820@nixpkgs.nixlore.dev>
-References: <359820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] taler-exchange,taler-merchant: fix description
+Date: Thu, 28 Nov 2024 14:56:18 +0000
+Message-ID: <359858.r2468387673@nixpkgs.nixlore.dev>
+In-Reply-To: <359858@nixpkgs.nixlore.dev>
+References: <359858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/359820#issuecomment-2506306080
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359858#pullrequestreview-2468387673
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do you have a NVIDIA card? There are a *lot* of known bugs with webkitgtk and the drivers currently, including just segfaulting on launch
+Approved.
+
+Looks good to me, thanks!
+
+Reviewed-by: eljamm <eljamm@users.noreply.github.com>

@@ -1,51 +1,31 @@
 From: "Andreas Fuchs" <asf@boinkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] Address review feedback: Attempt to fix wonky indentation
-Date: Thu, 28 Nov 2024 02:46:06 +0000
-Message-ID: <359724.patch.878be9c20b28@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] Address review feedback: It's "configuration switch"
+Date: Thu, 28 Nov 2024 02:46:07 +0000
+Message-ID: <359724.patch.bc1cfec92030@nixpkgs.nixlore.dev>
 In-Reply-To: <359724@nixpkgs.nixlore.dev>
 References: <359724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359724/commits/878be9c20b2876cc364534dead058c09a46225a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359724/commits/bc1cfec92030da8d95deb0e46fcf095b7a3e3918
 X-GitHub-Login: antifuchs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/lib/systemd-lib.nix                | 3 ++-
- nixos/modules/services/hardware/udev.nix | 7 +++----
- 2 files changed, 5 insertions(+), 5 deletions(-)
+ nixos/lib/systemd-unit-options.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/lib/systemd-lib.nix b/nixos/lib/systemd-lib.nix
-index fdf5525c5385..b8848f56a6c0 100644
---- a/nixos/lib/systemd-lib.nix
-+++ b/nixos/lib/systemd-lib.nix
-@@ -579,7 +579,8 @@ in rec {
-       '' else "")
-        + optionalString (def ? stopIfChanged && !def.stopIfChanged) ''
-          X-StopIfChanged=false
--       '' + optionalString (def ? notSocketActivated && def.notSocketActivated) ''
-+      ''
-+       + optionalString (def ? notSocketActivated && def.notSocketActivated) ''
-          X-NotSocketActivated=true
-       '' + attrsToSection def.serviceConfig);
-     };
-diff --git a/nixos/modules/services/hardware/udev.nix b/nixos/modules/services/hardware/udev.nix
-index 1ea001fcc26a..f46c845c0848 100644
---- a/nixos/modules/services/hardware/udev.nix
-+++ b/nixos/modules/services/hardware/udev.nix
-@@ -434,10 +434,9 @@ in
-     '';
- 
-     systemd.services.systemd-udevd = {
--        restartTriggers = [ config.environment.etc."udev/rules.d".source ];
--        notSocketActivated = true;
--      };
--
-+      restartTriggers = [ config.environment.etc."udev/rules.d".source ];
-+      notSocketActivated = true;
-+    };
-   };
- 
-   imports = [
+diff --git a/nixos/lib/systemd-unit-options.nix b/nixos/lib/systemd-unit-options.nix
+index 44fef28ec11e..b158ab7fca96 100644
+--- a/nixos/lib/systemd-unit-options.nix
++++ b/nixos/lib/systemd-unit-options.nix
+@@ -540,7 +540,7 @@ in rec {
+         default = false;
+         description = ''
+           If set, a changed unit is never assumed to be
+-          socket-activated on configuration activation, even if
++          socket-activated on configuration switch, even if
+           it might have associated socket units. Instead, the unit
+           will be restarted (or stopped/started) as if it had no
+           associated sockets.

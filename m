@@ -1,83 +1,47 @@
-From: "FliegendeWurst" <2012gdwu+github@posteo.de>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] notepadqq: fix build
-Date: Thu, 28 Nov 2024 15:19:26 +0000
-Message-ID: <359865.patch.a29b36945dad@nixpkgs.nixlore.dev>
-In-Reply-To: <359865@nixpkgs.nixlore.dev>
-References: <359865@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mpvScripts: Use `lib.packagesFromDirectoryRecursive`
+Date: Thu, 28 Nov 2024 15:19:35 +0000
+Message-ID: <359866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359865/commits/a29b36945dad5e5481a9269a921e1e8b1f36f541
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359866
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Aleksana <alexander.huang.y@gmail.com>
----
- .../editors/notepadqq/default.nix             |  9 ++++++++
- .../editors/notepadqq/fix-configure.patch     | 22 +++++++++++++++++++
- 2 files changed, 31 insertions(+)
- create mode 100644 pkgs/applications/editors/notepadqq/fix-configure.patch
+In `mpvScripts`:
+- replace manually-enumerated drvs (in `default.nix`) with [`lib.packagesFromDirectoryRecursive`] automation
+  - rename `scripts/default.nix` to `scripts.nix` so it isn't included in the directory, avoiding infinite recursion in `mpvScripts.default.default...` ;
+  - add compatibility aliases for drvs which `packagesFromDirectoryRecursive` grouped into a single attrset ;
+- rename the new `mpvScript.mpv` attrset to `mpvScripts.builtins`.
 
-diff --git a/pkgs/applications/editors/notepadqq/default.nix b/pkgs/applications/editors/notepadqq/default.nix
-index 56de0b332a55..0fbf6685a79d 100644
---- a/pkgs/applications/editors/notepadqq/default.nix
-+++ b/pkgs/applications/editors/notepadqq/default.nix
-@@ -23,6 +23,12 @@ mkDerivation rec {
-     sha256 = "sha256-XA9Ay9kJApY+bDeOf0iPv+BWYFuTmIuqsLEPgRTCZCE=";
-   };
- 
-+  patches = [
-+    # Fix: chmod in the Makefile fails randomly
-+    # Move it to preFixup instead
-+    ./fix-configure.patch
-+  ];
-+
-   nativeBuildInputs = [
-     pkg-config
-     which
-@@ -37,6 +43,8 @@ mkDerivation rec {
-     qtwebsockets
-   ];
- 
-+  strictDeps = false; # breaks qmake
-+
-   preConfigure = ''
-     export LRELEASE="lrelease"
-   '';
-@@ -44,6 +52,7 @@ mkDerivation rec {
-   dontWrapQtApps = true;
- 
-   preFixup = ''
-+    chmod +x $out/bin/notepadqq
-     wrapQtApp $out/bin/notepadqq
-   '';
- 
-diff --git a/pkgs/applications/editors/notepadqq/fix-configure.patch b/pkgs/applications/editors/notepadqq/fix-configure.patch
-new file mode 100644
-index 000000000000..56c0eaadd5e0
---- /dev/null
-+++ b/pkgs/applications/editors/notepadqq/fix-configure.patch
-@@ -0,0 +1,22 @@
-+diff --git a/src/ui/ui.pro b/src/ui/ui.pro
-+index a1346eb..f8052a2 100644
-+--- a/src/ui/ui.pro
-++++ b/src/ui/ui.pro
-+@@ -293,16 +293,9 @@ unix:!macx {
-+     appstream.path = "$$INSTALL_ROOT$$PREFIX/share/metainfo/"
-+     appstream.files += "$$INSTALLFILESDIR/notepadqq.appdata.xml"
-+ 
-+-    # == Dummy target used to fix permissions at the end of the install ==
-+-    # A random path. Without one, qmake refuses to create the rule.
-+-    set_permissions.path = "$$INSTALL_ROOT$$PREFIX/bin/"
-+-    # We want to keep $$INSTALL_ROOT as a variable in the makefile, so we use $(INSTALL_ROOT)
-+-    unix:set_permissions.extra = chmod 755 $(INSTALL_ROOT)\"$$PREFIX/bin/notepadqq\"
-+-
-+     # MAKE INSTALL
-+     INSTALLS += target \
-+          icon_h16 icon_h22 icon_h24 icon_h32 icon_h48 icon_h64 icon_h96 icon_h128 icon_h256 icon_h512 icon_hscalable \
-+-         misc_data launch shortcuts appstream \
-+-         set_permissions
-++         misc_data launch shortcuts appstream
-+ 
-+ }
+Open questions:
+- [ ] Do we keep those aliases “forever” ?  (We don't need to answer the question immediately, as compat. aliases should be kept for at least a year IMO)
+  In many cases, the grouping is not relevant for users, as the scripts are not functionally-related.  On the other hand, selecting `occivink.seekTo` is not much more work than `seekTo`, and this spares us some maintenance work.
+- [ ] Is `mpvScripts.builtins` an appropriate name ?  I'm not particularly attached to it, at least, but couldn't think of anything more descriptive (for an attrset containing tools from `${mpv.src}/TOOLS/lua`)
+
+[`lib.packagesFromDirectoryRecursive`]: https://noogle.dev/f/lib/filesystem/packagesFromDirectoryRecursive
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] Tested [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/359866
+base-commit: a04f8743c79181522067bac025431890923b3da1

@@ -1,116 +1,45 @@
-From: "Wroclaw" <wroclaw223@outlook.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/luksroot: add timeout support for systemd-initrd
-Date: Thu, 28 Nov 2024 16:13:25 +0000
-Message-ID: <359882.patch.a8413bf80526@nixpkgs.nixlore.dev>
-In-Reply-To: <359882@nixpkgs.nixlore.dev>
-References: <359882@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] botan{2,3}: always set --cpu, fix cross compilation
+Date: Thu, 28 Nov 2024 16:13:54 +0000
+Message-ID: <359883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359882/commits/a8413bf805265b2214956f631b451929874fc6bc
-X-GitHub-Login: amozeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359883
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/system/boot/luksroot.nix | 86 +++++++++++++++-----------
- 1 file changed, 51 insertions(+), 35 deletions(-)
+## Things done
 
-diff --git a/nixos/modules/system/boot/luksroot.nix b/nixos/modules/system/boot/luksroot.nix
-index 1578947acb73..8afa2816fb50 100644
---- a/nixos/modules/system/boot/luksroot.nix
-+++ b/nixos/modules/system/boot/luksroot.nix
-@@ -1337,42 +1337,58 @@ in
-     boot.initrd.systemd.services =
-       let
-         devicesWithClevis = filterAttrs (device: _: (hasAttr device clevis.devices)) luks.devices;
-+        devicesWithTimeout = filterAttrs (_: dev: dev.timeout != null) luks.devices;
-       in
--      mkIf (clevis.enable && systemd.enable) (
--        mapAttrs' (
--          name: _:
--          nameValuePair "cryptsetup-clevis-${name}" {
--            wantedBy = [ "systemd-cryptsetup@${utils.escapeSystemdPath name}.service" ];
--            before = [
--              "systemd-cryptsetup@${utils.escapeSystemdPath name}.service"
--              "initrd-switch-root.target"
--              "shutdown.target"
--            ];
--            wants = optional clevis.useTang "network-online.target";
--            after = [
--              "systemd-modules-load.service"
--              "tpm2.target"
--            ]
--            ++ optional clevis.useTang "network-online.target";
--            script = ''
--              mkdir -p /clevis-${name}
--              mount -t ramfs none /clevis-${name}
--              umask 277
--              clevis decrypt < /etc/clevis/${name}.jwe > /clevis-${name}/decrypted
--            '';
--            conflicts = [
--              "initrd-switch-root.target"
--              "shutdown.target"
--            ];
--            unitConfig.DefaultDependencies = "no";
--            serviceConfig = {
--              Type = "oneshot";
--              RemainAfterExit = true;
--              ExecStop = "${config.boot.initrd.systemd.package.util-linux}/bin/umount /clevis-${name}";
--            };
--          }
--        ) devicesWithClevis
--      );
-+      mkMerge [
-+        (mkIf (clevis.enable && systemd.enable) (
-+          mapAttrs' (
-+            name: _:
-+            nameValuePair "cryptsetup-clevis-${name}" {
-+              wantedBy = [ "systemd-cryptsetup@${utils.escapeSystemdPath name}.service" ];
-+              before = [
-+                "systemd-cryptsetup@${utils.escapeSystemdPath name}.service"
-+                "initrd-switch-root.target"
-+                "shutdown.target"
-+              ];
-+              wants = optional clevis.useTang "network-online.target";
-+              after = [
-+                "systemd-modules-load.service"
-+                "tpm2.target"
-+              ]
-+              ++ optional clevis.useTang "network-online.target";
-+              script = ''
-+                mkdir -p /clevis-${name}
-+                mount -t ramfs none /clevis-${name}
-+                umask 277
-+                clevis decrypt < /etc/clevis/${name}.jwe > /clevis-${name}/decrypted
-+              '';
-+              conflicts = [
-+                "initrd-switch-root.target"
-+                "shutdown.target"
-+              ];
-+              unitConfig.DefaultDependencies = "no";
-+              serviceConfig = {
-+                Type = "oneshot";
-+                RemainAfterExit = true;
-+                ExecStop = "${config.boot.initrd.systemd.package.util-linux}/bin/umount /clevis-${name}";
-+              };
-+            }
-+          ) devicesWithClevis
-+        ))
-+
-+        (mkIf systemd.enable (
-+          mapAttrs' (
-+            name: dev:
-+            nameValuePair "systemd-cryptsetup@${utils.escapeSystemdPath name}" {
-+              overrideStrategy = "asDropin";
-+              unitConfig = {
-+                JobTimeoutSec = dev.timeout;
-+                JobTimeoutAction = "poweroff";
-+              };
-+            }
-+          ) devicesWithTimeout
-+        ))
-+      ];
- 
-     environment.systemPackages = [ pkgs.cryptsetup ];
-   };
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/359883
+base-commit: a04f8743c79181522067bac025431890923b3da1

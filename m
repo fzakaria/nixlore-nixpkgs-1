@@ -1,25 +1,27 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_sile:_0.15.6_=E2=86=92_0.15.7?=
-Date: Thu, 28 Nov 2024 17:40:15 +0000
-Message-ID: <359303.rc1862541290@nixpkgs.nixlore.dev>
-In-Reply-To: <359303.rc1861272428@nixpkgs.nixlore.dev>
-References: <359303@nixpkgs.nixlore.dev> <359303.rc1861272428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rosa: 1.2.46 -> 1.2.48
+Date: Thu, 28 Nov 2024 17:47:24 +0000
+Message-ID: <359440.rc1862547106@nixpkgs.nixlore.dev>
+In-Reply-To: <359440.patch.db6cb512e542@nixpkgs.nixlore.dev>
+References: <359440@nixpkgs.nixlore.dev> <359440.patch.db6cb512e542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359303#discussion_r1862541290
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359440#discussion_r1862547106
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/si/sile/package.nix b/pkgs/by-name/si/sile/package.nix
-> @@ -115,6 +115,9 @@ stdenv.mkDerivation (finalAttrs: {
->        ps:
->        with ps;
->        [
-> +        # used for module detection, also recommended at runtime for 3rd party module installation
-> +        luarocks
+> diff --git a/pkgs/by-name/ro/rosa/package.nix b/pkgs/by-name/ro/rosa/package.nix
+> @@ -22,10 +22,9 @@ buildGoModule rec {
+> [...]
+>    preCheck = ''
+> -    # Workaround for cmd/list/rhRegion/cmd_test.go:39
+> -    #   Failed to get OCM regions: Can't retrieve shards: Get "https://api.stage.openshift.com/static/ocm-shards.json": dial tcp: lookup api.stage.openshift.com on [::1]:53: read udp [::1]:55793->[::1]:53: read: connection refused
+> -    substituteInPlace "cmd/list/rhRegion/cmd_test.go" \
+> -      --replace-fail "TestRhRegionCommand" "SkipRhRegionCommand"
+> +    # remove tests that require network access
+> +    rm cmd/list/rhRegion/cmd_test.go
+> +    rm cmd/describe/cluster/cmd_test.go
 
-There was no real issue with using `luajit` by default. It is now implemented. The only slight drawback is that you have to edit the too large `all-packages.nix` file, a file we try to avoid editing as much as possible.
-
-I didn't change the `lua` argument in the top of the expression to `luajit` to keep the current function arguments the same.
+These should be skipped in the way described by the [Go chapter of the manual](https://nixos.org/manual/nixpkgs/stable/#ssec-skip-go-tests)

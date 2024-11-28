@@ -1,25 +1,27 @@
-From: "Aayan-Ali-Hashim" <Aayan-Ali-Hashim@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Microsoft Edge Sidebar and copilot doesn't work
-Date: Thu, 28 Nov 2024 15:41:56 +0000
-Message-ID: <345125.c2506393426@nixpkgs.nixlore.dev>
-In-Reply-To: <345125@nixpkgs.nixlore.dev>
-References: <345125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pkgsStatic.postgresql: fix build
+Date: Thu, 28 Nov 2024 19:56:40 +0000
+Message-ID: <345289.rc1862643333@nixpkgs.nixlore.dev>
+In-Reply-To: <345289.rc1780169824@nixpkgs.nixlore.dev>
+References: <345289@nixpkgs.nixlore.dev> <345289.rc1780169824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345125#issuecomment-2506393426
-X-GitHub-Login: Aayan-Ali-Hashim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345289#discussion_r1862643333
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @AppleSeedTrees that works on mine too, Arch Linux `6.11.5-arch1-1` with `local/microsoft-edge-stable-bin 130.0.2849.56-1`,
-> 
-> the HubApps file is missing from the new profile, but it will survive microsoft-edge upgrade, I downgrade to 126 (which works fine, then upgrade to 130, and still fine, but when i create new profile in 130, the sidebar didnt works)
-> 
-> ![image](https://private-user-images.githubusercontent.com/8409391/380559574-029b08f0-c5ae-4a23-8bb9-e48b40b7252a.png?jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3MzI4MDg2NzAsIm5iZiI6MTczMjgwODM3MCwicGF0aCI6Ii84NDA5MzkxLzM4MDU1OTU3NC0wMjliMDhmMC1jNWFlLTRhMjMtOGJiOS1lNDhiNDBiNzI1MmEucG5nP1gtQW16LUFsZ29yaXRobT1BV1M0LUhNQUMtU0hBMjU2JlgtQW16LUNyZWRlbnRpYWw9QUtJQVZDT0RZTFNBNTNQUUs0WkElMkYyMDI0MTEyOCUyRnVzLWVhc3QtMSUyRnMzJTJGYXdzNF9yZXF1ZXN0JlgtQW16LURhdGU9MjAyNDExMjhUMTUzOTMwWiZYLUFtei1FeHBpcmVzPTMwMCZYLUFtei1TaWduYXR1cmU9ZDNjMWExMGU3OWI5NWIzY2E4Y2E4MDkxZDllMmE4YmM2Zjc0YWVlNjNhNWY5ZTc1ZjAyZjk0YzU1NjYzMmRmMSZYLUFtei1TaWduZWRIZWFkZXJzPWhvc3QifQ.G9WIc1YFG7IjWVXmhyvmU3gHeLHwMHYLjiiHiRueo0E)
-> 
-> I think all the hubapps file is the same ? (i attach HubApps file, just remove the .txt, github doesnt support uploading it)
-> 
-> [HubApps.txt](https://github.com/user-attachments/files/17536771/HubApps.txt)
+> diff --git a/pkgs/servers/sql/postgresql/generic.nix b/pkgs/servers/sql/postgresql/generic.nix
+> @@ -147,7 +151,11 @@ let
+> [...]
+>        ++ lib.optionals pythonSupport [ "--with-python" ]
+>        ++ lib.optionals jitSupport [ "--with-llvm" ]
+> -      ++ lib.optionals stdenv'.hostPlatform.isLinux [ "--with-pam" ]
+> +      # Building with linux-pam in pkgsStatic gives a few "undefined reference" errors like this:
+> +      #   /nix/store/3s55icpsbc36sgn7sa8q3qq4z6al6rlr-linux-pam-static-x86_64-unknown-linux-musl-1.6.1/lib/libpam.a(pam_audit.o):
+> +      #     in function `pam_modutil_audit_write':(.text+0x571):
+> +      #     undefined reference to `audit_close'
+> +      ++ lib.optionals (stdenv'.hostPlatform.isLinux && !stdenv'.hostPlatform.isStatic) [ "--with-pam" ]
 
-I don't know how should I thank you !!! thank you soooo much ! I was really curious why it isn't working and this file was the cause .
+A new version of linux-pam was released, which only supports meson. I wasn't able to make that work, yet, so couldn't try whether that would improve this static build. Something for another day.

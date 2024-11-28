@@ -1,21 +1,21 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boost: apply upstream patch for NumPy 2
-Date: Thu, 28 Nov 2024 06:29:05 +0000
-Message-ID: <359735.r2466689614@nixpkgs.nixlore.dev>
-In-Reply-To: <359735@nixpkgs.nixlore.dev>
-References: <359735@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: `llvmPackages_12.compiler-rt` (darwin)
+Date: Thu, 28 Nov 2024 06:32:08 +0000
+Message-ID: <359591.c2505357456@nixpkgs.nixlore.dev>
+In-Reply-To: <359591@nixpkgs.nixlore.dev>
+References: <359591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359735#pullrequestreview-2466689614
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/359591#issuecomment-2505357456
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+this  is fixed on staging and staging-next-24.11 branches.
 
-I have a local WIP that factors boost-python into its own derivation and needed the same patch there to get some dependencies to build.
+https://github.com/NixOS/nixpkgs/pull/356814
+https://github.com/NixOS/nixpkgs/pull/348568
 
-It didn't occur to me that we'd need that on current staging as well :sweat_smile:.
-
-Reviewed-by: tobim <tobim@users.noreply.github.com>
+https://hydra.nixos.org/build/279687043
+https://hydra.nixos.org/build/279590184

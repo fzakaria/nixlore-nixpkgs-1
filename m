@@ -1,39 +1,42 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] soulseekqt: fix appimageTools version
-Date: Thu, 28 Nov 2024 19:26:06 +0000
-Message-ID: <359930.patch.4ff9194fae15@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] appimageTools: deprecate name & version
+Date: Thu, 28 Nov 2024 19:26:07 +0000
+Message-ID: <359930.patch.0e6cb950cfb7@nixpkgs.nixlore.dev>
 In-Reply-To: <359930@nixpkgs.nixlore.dev>
 References: <359930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359930/commits/4ff9194fae15c1001458beadfe5a601f13b32dd9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359930/commits/0e6cb950cfb797c397a3f6b579ce3e4807c1f17c
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/p2p/soulseekqt/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ pkgs/build-support/appimage/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/p2p/soulseekqt/default.nix b/pkgs/applications/networking/p2p/soulseekqt/default.nix
-index 014dd89d7499..917012279eb6 100644
---- a/pkgs/applications/networking/p2p/soulseekqt/default.nix
-+++ b/pkgs/applications/networking/p2p/soulseekqt/default.nix
-@@ -9,7 +9,6 @@
- mkDerivation rec {
-   pname = "soulseekqt";
-   version = "2018-1-30";
--  name="${pname}-${version}";
- 
-   src = fetchzip {
-       url = "https://www.slsknet.org/SoulseekQt/Linux/SoulseekQt-${version}-64bit-appimage.tgz";
-@@ -17,7 +16,7 @@ mkDerivation rec {
+diff --git a/pkgs/build-support/appimage/default.nix b/pkgs/build-support/appimage/default.nix
+index a6b08042db99..18b3ec99229b 100644
+--- a/pkgs/build-support/appimage/default.nix
++++ b/pkgs/build-support/appimage/default.nix
+@@ -26,7 +26,9 @@ rec {
+     ];
    };
  
-   appextracted = appimageTools.extractType2 {
--    inherit name;
-+    inherit pname version;
-     src="${src}/SoulseekQt-2018-1-30-64bit.AppImage";
-   };
+-  extract = args@{ name ? "${args.pname}-${args.version}", postExtract ? "", src, ... }: pkgs.runCommand "${name}-extracted" {
++  extract = args@{ pname, version, name ? null, postExtract ? "", src, ... }:
++    assert lib.assertMsg (name == null) "The `name` argument is deprecated. Use `pname` and `version` instead to construct the name.";
++    pkgs.runCommand "${pname}-${version}-extracted" {
+       buildInputs = [ appimage-exec ];
+     } ''
+       appimage-exec.sh -x $out ${src}
+@@ -58,7 +60,7 @@ rec {
+   wrapType2 = args@{ src, extraPkgs ? pkgs: [ ], ... }: wrapAppImage
+     (args // {
+       inherit extraPkgs;
+-      src = extract (lib.filterAttrs (key: value: builtins.elem key [ "name" "pname" "version" "src" ]) args);
++      src = extract (lib.filterAttrs (key: value: builtins.elem key [ "pname" "version" "src" ]) args);
  
+       # passthru src to make nix-update work
+       # hack to keep the origin position (unsafeGetAttrPos)

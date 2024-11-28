@@ -1,102 +1,121 @@
 From: "Alex Chapman" <alex@farfromthere.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] python312Packages.agentops: init at 0.3.18
-Date: Thu, 28 Nov 2024 01:29:28 +0000
-Message-ID: <359718.patch.1d597d43aaa6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] python312Packages.mem0ai: init at 0.1.123
+Date: Thu, 28 Nov 2024 01:29:29 +0000
+Message-ID: <359718.patch.0fa0dfe69b29@nixpkgs.nixlore.dev>
 In-Reply-To: <359718@nixpkgs.nixlore.dev>
 References: <359718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359718/commits/1d597d43aaa6f6df22ebae5e65b4ca18dc65e024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359718/commits/0fa0dfe69b297590cd24591bb8553ac4b8963a22
 X-GitHub-Login: AJChapman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/agentops/default.nix       | 63 +++++++++++++++++++
+ .../python-modules/mem0ai/default.nix         | 82 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 65 insertions(+)
- create mode 100644 pkgs/development/python-modules/agentops/default.nix
+ 2 files changed, 84 insertions(+)
+ create mode 100644 pkgs/development/python-modules/mem0ai/default.nix
 
-diff --git a/pkgs/development/python-modules/agentops/default.nix b/pkgs/development/python-modules/agentops/default.nix
+diff --git a/pkgs/development/python-modules/mem0ai/default.nix b/pkgs/development/python-modules/mem0ai/default.nix
 new file mode 100644
-index 000000000000..d427bcde4c16
+index 000000000000..d0c65a10571f
 --- /dev/null
-+++ b/pkgs/development/python-modules/agentops/default.nix
-@@ -0,0 +1,63 @@
++++ b/pkgs/development/python-modules/mem0ai/default.nix
+@@ -0,0 +1,82 @@
 +{
 +  lib,
 +  stdenv,
 +  buildPythonPackage,
-+  setuptools,
 +  fetchFromGitHub,
 +  pythonOlder,
 +  gitUpdater,
 +
-+  # dependencies
-+  requests,
-+  psutil,
-+  packaging,
-+  termcolor,
-+  pyyaml,
++  # build-system
++  poetry-core,
++
++  # propagates
++  qdrant-client,
++  pydantic,
++  openai,
++  posthog,
++  pytz,
++  sqlalchemy,
++
++  # runtime dependencies
++  langchain-community,
++  neo4j,
++  rank-bm25,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "agentops";
-+  version = "0.3.18";
++  pname = "mem0ai";
++  version = "0.1.123";
 +
 +  pyproject = true;
 +
-+  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.9";
 +
 +  src = fetchFromGitHub {
-+    owner = "AgentOps-AI";
-+    repo = "agentops";
++    owner = "mem0ai";
++    repo = "mem0";
 +    rev = "refs/tags/${version}";
-+    hash = "sha256-g3gKvCNGdeGyKCyTEG2Gss+lI5bGqkKftn8T4bB4c0c=";
++    hash = "sha256-/+A2w1HWq2toZOyCMd580p/Nd0rXs1w2eDD5Y3t3nP4=";
 +  };
 +
 +  dependencies = [
-+    requests
-+    psutil
-+    packaging
-+    termcolor
-+    pyyaml
++    qdrant-client
++    pydantic
++    openai
++    posthog
++    pytz
++    sqlalchemy
++    langchain-community
++    neo4j
++    rank-bm25
 +  ];
 +
 +  pythonRelaxDeps = [
-+    "psutil"
-+    "packaging"
++    "langchain-community"
 +  ];
 +
-+  build-system = [ setuptools ];
++  build-system = [ poetry-core ];
 +
 +  enableParallelBuilding = true;
 +
 +  doCheck = true;
 +
-+  pythonImportsCheck = [ "agentops" ];
++  # This is for the import check.
++  # Importing mem0 needs a writeable MEM0_DIR
++  postInstall = ''
++    export MEM0_DIR=$(mktemp -d)
++  '';
++
++  # Import check currently fails when mem0 tries to make a directory in nix's read-only fs.
++  # TODO: set MEM0_DIR env variable before this check; have tried but so far unsuccessful
++  pythonImportsCheck = [ "mem0" ];
 +
 +  passthru.updateScript = gitUpdater { };
 +
 +  meta = {
-+    description = "AgentOps helps developers build, evaluate, and monitor AI agents.";
-+    downloadPage = "https://github.com/AgentOps-AI/agentops/releases/tag/${version}";
-+    homepage = "https://github.com/AgentOps-AI/agentops";
-+    license = lib.licenses.mit;
++    description = "Mem0 enhances AI assistants and agents with an intelligent memory layer.";
++    downloadPage = "https://github.com/mem0ai/mem0/releases/tag/${version}";
++    homepage = "https://mem0.ai/";
++    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ alexchapman ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d639e153ca79..c5e5898dddf9 100644
+index c5e5898dddf9..c4f1771605f6 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -123,6 +123,8 @@ self: super: with self; {
+@@ -7950,6 +7950,8 @@ self: super: with self; {
  
-   agent-py = callPackage ../development/python-modules/agent-py { };
+   melnor-bluetooth = callPackage ../development/python-modules/melnor-bluetooth { };
  
-+  agentops = callPackage ../development/python-modules/agentops { };
++  mem0ai = callPackage ../development/python-modules/mem0ai { };
 +
-   aggregate6 = callPackage ../development/python-modules/aggregate6 { };
+   memestra = callPackage ../development/python-modules/memestra { };
  
-   ago = callPackage ../development/python-modules/ago { };
+   memory-allocator = callPackage ../development/python-modules/memory-allocator { };

@@ -1,19 +1,15 @@
-From: "tedecti" <tedecti@users.noreply.github.com>
+From: "mhutter" <mhutter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains.rider: Use unwrapped location of sdk
-Date: Thu, 28 Nov 2024 07:28:04 +0000
-Message-ID: <358178.r2466892632@nixpkgs.nixlore.dev>
-In-Reply-To: <358178@nixpkgs.nixlore.dev>
-References: <358178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/containers: new registries.settings option, deprecate others
+Date: Thu, 28 Nov 2024 07:35:39 +0000
+Message-ID: <358180.c2505437520@nixpkgs.nixlore.dev>
+In-Reply-To: <358180@nixpkgs.nixlore.dev>
+References: <358180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358178#pullrequestreview-2466892632
-X-GitHub-Login: tedecti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358180#issuecomment-2505437520
+X-GitHub-Login: mhutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-pls approve this i can't even work
-
-Reviewed-by: tedecti <tedecti@users.noreply.github.com>
+Ah yes, exactly as I envisioned

@@ -1,29 +1,29 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] traccar: init at 6.5
-Date: Thu, 28 Nov 2024 07:29:15 +0000
-Message-ID: <354732.rc1861637294@nixpkgs.nixlore.dev>
+Date: Thu, 28 Nov 2024 07:29:23 +0000
+Message-ID: <354732.rc1861637412@nixpkgs.nixlore.dev>
 In-Reply-To: <354732.patch.9293bc7d55ae@nixpkgs.nixlore.dev>
 References: <354732@nixpkgs.nixlore.dev> <354732.patch.9293bc7d55ae@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354732#discussion_r1861637294
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354732#discussion_r1861637412
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/traccar.nix b/nixos/modules/services/monitoring/traccar.nix
-> @@ -0,0 +1,125 @@
+> diff --git a/pkgs/by-name/tr/traccar/package.nix b/pkgs/by-name/tr/traccar/package.nix
+> @@ -0,0 +1,42 @@
 > [...]
-> +            -o ${configFilePath}
-> +          umask $old_umask
-> +        '';
+> +      mkdir -p $out/$dir
+> +      cp -a $dir $out
+> +    done
 > +
-> +        serviceConfig = {
-> +          DynamicUser = true;
-> +          EnvironmentFile = cfg.environmentFile;
-> +          ExecStart = "${pkgs.traccar}/traccar-wrapped ${configFilePath}";
+> +    mkdir -p $out/share/traccar
+> +    install -Dm644 tracker-server.jar $out
+> +
+> +    makeWrapper ${pkgs.openjdk}/bin/java $out/traccar-wrapped \
 
 ```suggestion
-          ExecStart = "${lib.getExe pkgs.traccar} ${configFilePath}";
+    makeWrapper ${pkgs.openjdk}/bin/java $out/bin/traccar \
 ```

@@ -1,29 +1,35 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "hukasu" <hukasu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python312Packages.crewai: init at 0.80.0
-Date: Thu, 28 Nov 2024 18:06:03 +0000
-Message-ID: <359718.rc1862565688@nixpkgs.nixlore.dev>
-In-Reply-To: <359718.patch.751082e0a3dd@nixpkgs.nixlore.dev>
-References: <359718@nixpkgs.nixlore.dev> <359718.patch.751082e0a3dd@nixpkgs.nixlore.dev>
+Subject: Package request: vogl
+Date: Thu, 28 Nov 2024 18:06:33 +0000
+Message-ID: <359907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359718#discussion_r1862565688
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/359907
+X-GitHub-Login: hukasu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/embedchain/default.nix b/pkgs/development/python-modules/embedchain/default.nix
-> @@ -0,0 +1,105 @@
-> [...]
-> +buildPythonPackage {
-> +  pname = "embedchain";
-> +  inherit version;
-> +  pyproject = true;
-> +
-> +  disabled = pythonOlder "3.9";
-> +
-> +  nativeBuildInputs = [ poetry-core ];
+## Project description
+Valve's graphics profiler
 
-```suggestion
-  build-system = [ poetry-core ];
-```
+## Metadata
+
+* homepage URL: https://github.com/ValveSoftware/vogl
+* source URL: https://github.com/ValveSoftware/vogl
+* license: mit
+* platforms: unix, linux, darwin, windows
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/359907

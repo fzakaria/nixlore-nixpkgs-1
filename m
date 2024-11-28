@@ -1,15 +1,15 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mpvScripts: handle nested attrsets
-Date: Thu, 28 Nov 2024 12:35:38 +0000
-Message-ID: <359625.merged.1732797338@nixpkgs.nixlore.dev>
-In-Reply-To: <359625@nixpkgs.nixlore.dev>
-References: <359625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] golangci-lint: 1.62.0 -> 1.62.2
+Date: Thu, 28 Nov 2024 12:47:00 +0000
+Message-ID: <359686.merged.1732798020@nixpkgs.nixlore.dev>
+In-Reply-To: <359686@nixpkgs.nixlore.dev>
+References: <359686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359625
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359686
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 595e00cbcac55249c2f27998472210b71c129227.
+Merged into release-24.11 as f29cd78bf15f37acbf6ad2dcb0da4334fb61da9e.

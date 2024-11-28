@@ -1,24 +1,20 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gh: 2.62.0 -> 2.63.0
-Date: Thu, 28 Nov 2024 10:59:32 +0000
-Message-ID: <359702.c2505839328@nixpkgs.nixlore.dev>
-In-Reply-To: <359702@nixpkgs.nixlore.dev>
-References: <359702@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] gh: 2.62.0 -> 2.63.0
+Date: Thu, 28 Nov 2024 11:02:17 +0000
+Message-ID: <359814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359702#issuecomment-2505839328
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359814
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `staging-24.05`, because it was unable to cherry-pick the commit(s).
+Bot-based backport to `release-24.11`, triggered by a label in #359702.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin staging-24.05
-git worktree add -d .worktree/backport-359702-to-staging-24.05 origin/staging-24.05
-cd .worktree/backport-359702-to-staging-24.05
-git switch --create backport-359702-to-staging-24.05
-git cherry-pick -x 64d681ac931f182518b09909a217bca527ff9a71
-```
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/359814
+base-commit: fd357b165e3b1a6b1a7b8d04e4a285b3bad1bb54

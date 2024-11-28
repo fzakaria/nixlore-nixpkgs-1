@@ -1,17 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] add python-updates to dev branches
-Date: Thu, 28 Nov 2024 07:36:50 +0000
-Message-ID: <359756@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] add python-updates to dev branches
+Date: Thu, 28 Nov 2024 07:36:51 +0000
+Message-ID: <359756.patch.668d72c474b1@nixpkgs.nixlore.dev>
+In-Reply-To: <359756@nixpkgs.nixlore.dev>
+References: <359756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359756
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359756/commits/668d72c474b12cbe35fb7f875145b832e59e6115
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mweinelt we still use this branch, right? Context is https://github.com/NixOS/nixpkgs/pull/359704/files#diff-9e3f5fe38ce802f0ce30f02c0431fec7354f8f5c8a5716b3bcf8f990e2afd8b1R90
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/359756
-base-commit: e22a76560587846f1b45eaabd3ce1ceab1762b0b
+ ci/request-reviews/dev-branches.txt | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/ci/request-reviews/dev-branches.txt b/ci/request-reviews/dev-branches.txt
+index 2282529881ba..ffc4d6d6611b 100644
+--- a/ci/request-reviews/dev-branches.txt
++++ b/ci/request-reviews/dev-branches.txt
+@@ -5,3 +5,4 @@ staging
+ release-*
+ staging-*
+ haskell-updates
++python-updates

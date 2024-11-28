@@ -1,15 +1,17 @@
-From: "RodEsp" <RodEsp@users.noreply.github.com>
+From: "Uthar" <Uthar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] warp-terminal: 0.2024.11.19.08.02.stable_01 -> 0.2024.11.19.08.02.stable_03
-Date: Thu, 28 Nov 2024 16:30:10 +0000
-Message-ID: <359477.c2506476219@nixpkgs.nixlore.dev>
-In-Reply-To: <359477@nixpkgs.nixlore.dev>
-References: <359477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sbcl: Disable failing doCheck on aarch64-darwin
+Date: Thu, 28 Nov 2024 16:57:33 +0000
+Message-ID: <359214.c2506515943@nixpkgs.nixlore.dev>
+In-Reply-To: <359214@nixpkgs.nixlore.dev>
+References: <359214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359477#issuecomment-2506476219
-X-GitHub-Login: RodEsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359214#issuecomment-2506515943
+X-GitHub-Login: Uthar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There, that should do it. Thanks again @DontEatOreo!
+>  it's a environment variable that gets injected into processes by mac if a file ~/.CFUserTextEncoding exists.
+
+Nasty!

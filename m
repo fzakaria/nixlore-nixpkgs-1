@@ -1,43 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.google-cloud-datacatalog: 3.21.0 -> 3.23.0
-Date: Thu, 28 Nov 2024 08:37:52 +0000
-Message-ID: <359790.c2505543252@nixpkgs.nixlore.dev>
-In-Reply-To: <359790@nixpkgs.nixlore.dev>
-References: <359790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.django-rest-registration: fix build
+Date: Thu, 28 Nov 2024 08:38:16 +0000
+Message-ID: <359565.rc1861736167@nixpkgs.nixlore.dev>
+In-Reply-To: <359565.rc1861657042@nixpkgs.nixlore.dev>
+References: <359565@nixpkgs.nixlore.dev> <359565.rc1861657042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359790#issuecomment-2505543252
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359565#discussion_r1861736167
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/django-rest-registration/default.nix b/pkgs/development/python-modules/django-rest-registration/default.nix
+> @@ -7,23 +7,28 @@
+> [...]
+> +    repo = "django-rest-registration";
+>      rev = "refs/tags/v${version}";
+>      hash = "sha256-EaS1qN7GpfPPeSLwwQdVWSRO2dv0DG5LD7vnXckz4Bg=";
+>    };
+>  
+> -  propagatedBuildInputs = [
+> +  dependencies = [
+> +    jwt
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 359790`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 18 packages built:
-
-- harlequin
-- harlequin.dist
-- python311Packages.dbt-bigquery
-- python311Packages.dbt-bigquery.dist
-- python311Packages.google-cloud-bigquery
-- python311Packages.google-cloud-bigquery.dist
-- python311Packages.google-cloud-datacatalog
-- python311Packages.google-cloud-datacatalog.dist
-- python311Packages.harlequin-bigquery
-- python311Packages.harlequin-bigquery.dist
-- python312Packages.dbt-bigquery
-- python312Packages.dbt-bigquery.dist
-- python312Packages.google-cloud-bigquery
-- python312Packages.google-cloud-bigquery.dist
-- python312Packages.google-cloud-datacatalog
-- python312Packages.google-cloud-datacatalog.dist
-- python312Packages.harlequin-bigquery
-- python312Packages.harlequin-bigquery.dist
+@sephii Done.

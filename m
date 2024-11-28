@@ -1,42 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vog" <vog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] php81Packages.grumphp: 2.6.0 -> 2.9.0
-Date: Thu, 28 Nov 2024 19:11:37 +0000
-Message-ID: <359926.patch.265b3aa46a81@nixpkgs.nixlore.dev>
-In-Reply-To: <359926@nixpkgs.nixlore.dev>
-References: <359926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.melange: init at 4.0.1-52 + 4.0.0-51 + 4.0.0-414
+Date: Thu, 28 Nov 2024 19:15:04 +0000
+Message-ID: <359923.rc1862615777@nixpkgs.nixlore.dev>
+In-Reply-To: <359923.rc1862606808@nixpkgs.nixlore.dev>
+References: <359923@nixpkgs.nixlore.dev> <359923.rc1862606808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359926/commits/265b3aa46a81596ec8dac3c3574893c6605863e2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359923#discussion_r1862615777
+X-GitHub-Login: vog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/php-packages/grumphp/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/tools/ocaml/melange/default.nix b/pkgs/development/tools/ocaml/melange/default.nix
+> @@ -0,0 +1,65 @@
+> +{
 
-diff --git a/pkgs/development/php-packages/grumphp/default.nix b/pkgs/development/php-packages/grumphp/default.nix
-index 40d7a9c0dd69..41d10a3dd352 100644
---- a/pkgs/development/php-packages/grumphp/default.nix
-+++ b/pkgs/development/php-packages/grumphp/default.nix
-@@ -6,16 +6,16 @@
- 
- php.buildComposerProject2 (finalAttrs: {
-   pname = "grumphp";
--  version = "2.6.0";
-+  version = "2.9.0";
- 
-   src = fetchFromGitHub {
-     owner = "phpro";
-     repo = "grumphp";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-W4LNzdgWxXDPL46/C8SX99lpRMp/xL5q5v6vX3H80XU=";
-+    hash = "sha256-6SO5LUK39pEVcJqL86CwuyU7xpi8ydJxin5sHqBYwmg=";
-   };
- 
--  vendorHash = "sha256-9oInSBlN6hDe9Bj/ISP/7O9Q1xp4tXRm99XhsrJog0E=";
-+  vendorHash = "sha256-pupoPA4VZKACv4nPiRIwe1BOXojnnXrjKOpq0JGl9Uc=";
- 
-   meta = {
-     changelog = "https://github.com/phpro/grumphp/releases/tag/v${finalAttrs.version}";
+Thinking more of this, should I rename this package to "melange-re", i.e. move it to `pkgs/by-name/me/melange-re`?
+
+If so, would it be okay to still be named `ocamlPackages.melange` in the Nix code, or should it be renamed to `ocamlPackages.melange-re` as well?

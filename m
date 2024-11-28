@@ -1,27 +1,35 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] nixos-rebuild-ng: implement `--target-host`
-Date: Thu, 28 Nov 2024 12:17:49 +0000
-Message-ID: <359097.c2505986815@nixpkgs.nixlore.dev>
-In-Reply-To: <359097@nixpkgs.nixlore.dev>
-References: <359097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.asteroid-filterbanks: fix build
+Date: Thu, 28 Nov 2024 12:29:57 +0000
+Message-ID: <359359.rc1862091043@nixpkgs.nixlore.dev>
+In-Reply-To: <359359.rc1859214986@nixpkgs.nixlore.dev>
+References: <359359@nixpkgs.nixlore.dev> <359359.rc1859214986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359097#issuecomment-2505986815
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359359#discussion_r1862091043
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/asteroid-filterbanks/default.nix b/pkgs/development/python-modules/asteroid-filterbanks/default.nix
+> @@ -36,7 +35,6 @@ buildPythonPackage rec {
+>      coverage
+>      librosa
+>      numpy
+> -    pre-commit
+>      pytest
+>      scipy
+>      torch
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+> black and coverage are not runtime dependencies.
 
-Command: `nixpkgs-review pr 359097`
+So you're suggesting that these be moved to `buildInputs`?
 
----
-### `x86_64-linux`
+> typing-extensions is one
 
-  :white_check_mark: 2 packages built:
+and this be added to `propagatedBuildInputs`?
 
-- nixos-rebuild-ng
-- nixos-rebuild-ng.dist
+> Also, it looks like that pytest is misplaced.
+
+I'm not sure what you mean by this.

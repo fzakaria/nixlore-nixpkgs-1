@@ -1,27 +1,17 @@
-From: "iynaix" <iynaix@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] realcugan-ncnn-vulkan: init at 20220728
-Date: Sun, 17 Nov 2024 02:27:06 +0000
-Message-ID: <295212.rc1845275440@nixpkgs.nixlore.dev>
-In-Reply-To: <295212.rc1845243950@nixpkgs.nixlore.dev>
-References: <295212@nixpkgs.nixlore.dev> <295212.rc1845243950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] formats.kdl: init
+Date: Thu, 28 Nov 2024 22:37:07 +0000
+Message-ID: <295211.c2506825180@nixpkgs.nixlore.dev>
+In-Reply-To: <295211@nixpkgs.nixlore.dev>
+References: <295211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295212#discussion_r1845275440
-X-GitHub-Login: iynaix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295211#issuecomment-2506825180
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/re/realcugan-ncnn-vulkan/package.nix b/pkgs/by-name/re/realcugan-ncnn-vulkan/package.nix
-> @@ -0,0 +1,70 @@
-> [...]
-> +
-> +  patches = [
-> +    ./cmakelists.patch
-> +    ./models_path.patch
-> +  ];
-> +
-> +  cmakeFlags = [
-> +    "-DUSE_SYSTEM_NCNN=1"
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Thanks, made the changes
+https://discourse.nixos.org/t/searching-for-format-conversion-documentation-e-g-nix-to-toml-etc/49408/5

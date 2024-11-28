@@ -1,43 +1,17 @@
-From: "RodEsp" <1084688+RodEsp@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] warp-terminal: 0.2024.11.19.08.02.stable_01 -> 0.2024.11.19.08.02.stable_03
-Date: Thu, 28 Nov 2024 20:05:36 +0000
-Message-ID: <359940.patch.7a294f6ffb7b@nixpkgs.nixlore.dev>
-In-Reply-To: <359940@nixpkgs.nixlore.dev>
-References: <359940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpactor: 2024.11.05.0 -> 2024.11.28.0
+Date: Thu, 28 Nov 2024 20:06:14 +0000
+Message-ID: <359939.r2468775373@nixpkgs.nixlore.dev>
+In-Reply-To: <359939@nixpkgs.nixlore.dev>
+References: <359939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359940/commits/7a294f6ffb7b95a0109cc2611e5703139e899427
-X-GitHub-Login: RodEsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359939#pullrequestreview-2468775373
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wa/warp-terminal/versions.json | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/wa/warp-terminal/versions.json b/pkgs/by-name/wa/warp-terminal/versions.json
-index 7edef151703d..48a4a92c919f 100644
---- a/pkgs/by-name/wa/warp-terminal/versions.json
-+++ b/pkgs/by-name/wa/warp-terminal/versions.json
-@@ -1,14 +1,14 @@
- {
-   "darwin": {
--    "hash": "sha256-zvM7CcWYFXMN9dLoJqXnQlENmWDGYRKXQACtUQnXmmE=",
--    "version": "0.2024.11.19.08.02.stable_01"
-+    "hash": "sha256-N1CvHYWhwi75+eelp3UPrqnigRTg1LWKhmVDNXv96LA=",
-+    "version": "0.2024.11.19.08.02.stable_03"
-   },
-   "linux_x86_64": {
--    "hash": "sha256-4uYVA+6NI11X/rYwEzHeTiPnDyntpZcBBBCiZkc9ik8=",
--    "version": "0.2024.11.19.08.02.stable_01"
-+    "hash": "sha256-vxK9GFYYFZK3NIIejh6dAK3sKkpAR4cyOSC/t2Aodg8=",
-+    "version": "0.2024.11.19.08.02.stable_03"
-   },
-   "linux_aarch64": {
--    "hash": "sha256-3Tx/NcWV0zyTRp5FVqWTfnhXoxrW3ph/Ytc2tjfNhcs=",
--    "version": "0.2024.11.19.08.02.stable_01"
-+    "hash": "sha256-eADShsB0/kKNMzBP1/JZ0Kofh2iTQtsxFz2N1H+hxY0=",
-+    "version": "0.2024.11.19.08.02.stable_03"
-   }
- }
+Reviewed-by: drupol <drupol@users.noreply.github.com>

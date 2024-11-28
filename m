@@ -1,16 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] enableAllTerminfo: re-add unbroken contour
-Date: Thu, 28 Nov 2024 09:31:33 +0000
-Message-ID: <359542.c2505651918@nixpkgs.nixlore.dev>
-In-Reply-To: <359542@nixpkgs.nixlore.dev>
-References: <359542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] fetch{rpm,deb}: init
+Date: Thu, 28 Nov 2024 09:54:03 +0000
+Message-ID: <359152.r2467333301@nixpkgs.nixlore.dev>
+In-Reply-To: <359152@nixpkgs.nixlore.dev>
+References: <359152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359542#issuecomment-2505651918
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359152#pullrequestreview-2467333301
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #359803
+I think in most cases, hooks should be preferred than using a fetcher which include unpacking, with the main usage for such fetchers being dynamically generated archives where the content does not change, but the file itself does.
+
+Also, just adding an unpack hook to the nativeBuildInputs of fetchzip makes it work with that archive type.

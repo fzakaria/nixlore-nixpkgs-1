@@ -1,15 +1,15 @@
-From: "YR-ZR0" <YR-ZR0@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Kitty - finder does not have permission to open null
-Date: Thu, 28 Nov 2024 11:04:04 +0000
-Message-ID: <358208.closed.1732791844@nixpkgs.nixlore.dev>
-In-Reply-To: <358208@nixpkgs.nixlore.dev>
-References: <358208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dexed: unstable-2022-07-09 -> 0.9.8, modernise, fix Darwin
+Date: Thu, 28 Nov 2024 11:07:01 +0000
+Message-ID: <358164.merged.1732792021@nixpkgs.nixlore.dev>
+In-Reply-To: <358164@nixpkgs.nixlore.dev>
+References: <358164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358208
-X-GitHub-Login: YR-ZR0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358164
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 335b323f4d10d97e362af6770515f482c740f99d.

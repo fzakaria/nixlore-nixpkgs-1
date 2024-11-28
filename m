@@ -1,49 +1,41 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/17] cjs: 6.2.0 -> 6.4.0
-Date: Thu, 28 Nov 2024 14:18:42 +0000
-Message-ID: <359855.patch.6b1ff5c7e366@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/17] muffin: 6.2.0 -> 6.4.1
+Date: Thu, 28 Nov 2024 14:18:43 +0000
+Message-ID: <359855.patch.d62cd526c846@nixpkgs.nixlore.dev>
 In-Reply-To: <359855@nixpkgs.nixlore.dev>
 References: <359855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359855/commits/6b1ff5c7e366456e02eb809907c0dc3ec42e6306
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359855/commits/d62cd526c8462cb16ce2b3dbf49e8119afec0c7d
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/linuxmint/cjs/compare/6.2.0...6.4.0
+https://github.com/linuxmint/muffin/compare/6.2.0...6.4.1
 ---
- pkgs/by-name/cj/cjs/package.nix | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+ pkgs/by-name/mu/muffin/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/cj/cjs/package.nix b/pkgs/by-name/cj/cjs/package.nix
-index 57cfe2796740..8203ad4a9ecd 100644
---- a/pkgs/by-name/cj/cjs/package.nix
-+++ b/pkgs/by-name/cj/cjs/package.nix
-@@ -18,13 +18,13 @@
+diff --git a/pkgs/by-name/mu/muffin/package.nix b/pkgs/by-name/mu/muffin/package.nix
+index c1a67a0d2737..a95834b04c25 100644
+--- a/pkgs/by-name/mu/muffin/package.nix
++++ b/pkgs/by-name/mu/muffin/package.nix
+@@ -41,7 +41,7 @@
  
  stdenv.mkDerivation rec {
-   pname = "cjs";
+   pname = "muffin";
 -  version = "6.2.0";
-+  version = "6.4.0";
++  version = "6.4.1";
  
-   src = fetchFromGitHub {
+   outputs = [ "out" "dev" "man" ];
+ 
+@@ -49,7 +49,7 @@ stdenv.mkDerivation rec {
      owner = "linuxmint";
-     repo = "cjs";
+     repo = pname;
      rev = version;
--    hash = "sha256-/74E10txRjwN9RkjVB8M0MPYakJ659yJWanc4DC09wg=";
-+    hash = "sha256-2lkIWroOo3hxu9/L/Ty7CADzVrZ0ohyHVmm65NoNlD4=";
+-    hash = "sha256-k8hUYA4/OzL2TB8s5DJpa2nFXV2U9eY09TLkqBDq9WE=";
++    hash = "sha256-cGC1yGft3uEqefm2DvZrMaROoZKYd6LNY0IJ+58f6vs=";
    };
  
-   outputs = [ "out" "dev" ];
-@@ -60,9 +60,6 @@ stdenv.mkDerivation rec {
- 
-   postPatch = ''
-     patchShebangs --build build/choose-tests-locale.sh
--
--    # https://github.com/linuxmint/cjs/issues/123
--    substituteInPlace meson.build --replace-fail "extra_args: '--warn-error'," ""
-   '';
- 
-   meta = with lib; {
+   patches = [

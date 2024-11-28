@@ -1,17 +1,43 @@
-From: "azuwis" <azuwis@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qt6.qtwebengine: fix build on darwin, disable metal shader compilation
-Date: Thu, 28 Nov 2024 09:10:08 +0000
-Message-ID: <359755.c2505608137@nixpkgs.nixlore.dev>
-In-Reply-To: <359755@nixpkgs.nixlore.dev>
-References: <359755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-pptx: 0.6.23 -> 1.0.2
+Date: Thu, 28 Nov 2024 09:11:37 +0000
+Message-ID: <359781.c2505611185@nixpkgs.nixlore.dev>
+In-Reply-To: <359781@nixpkgs.nixlore.dev>
+References: <359781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359755#issuecomment-2505608137
-X-GitHub-Login: azuwis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359781#issuecomment-2505611185
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think `metal_internal_shader_compilation_supported` is a proper gn arg, since it's not in `declare_args`, unlike `angle_enable_swiftshader` and others:
+## `nixpkgs-review` result
 
-https://github.com/google/angle/blob/2dc072ec71ccba7464600b8a84d6ef98623eb319/gni/angle.gni#L233-L238
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 359781`
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- chatgpt-retrieval-plugin
+- chatgpt-retrieval-plugin.dist
+- open-webui
+- open-webui.dist
+
+  :x: 2 packages failed to build:
+
+- python311Packages.unstructured
+- python311Packages.unstructured.dist
+
+  :white_check_mark: 6 packages built:
+
+- python311Packages.python-pptx
+- python311Packages.python-pptx.dist
+- python312Packages.python-pptx
+- python312Packages.python-pptx.dist
+- python312Packages.unstructured
+- python312Packages.unstructured.dist

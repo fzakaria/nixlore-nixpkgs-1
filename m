@@ -1,15 +1,17 @@
-From: "ethorsoe" <ethorsoe@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] enableAllTerminfo: re-add unbroken contour
-Date: Thu, 28 Nov 2024 09:44:57 +0000
-Message-ID: <359803.c2505679553@nixpkgs.nixlore.dev>
-In-Reply-To: <359803@nixpkgs.nixlore.dev>
-References: <359803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.stable-baselines3: 2.3.2-unstable-2024-11-04 -> 2.4.0
+Date: Thu, 28 Nov 2024 09:45:16 +0000
+Message-ID: <359773.r2467401652@nixpkgs.nixlore.dev>
+In-Reply-To: <359773@nixpkgs.nixlore.dev>
+References: <359773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359803#issuecomment-2505679553
-X-GitHub-Login: ethorsoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359773#pullrequestreview-2467401652
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#358386 added this to stable too
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

@@ -1,15 +1,24 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "khsoh" <khsoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jx: 3.10.156 -> 3.11.1
-Date: Thu, 28 Nov 2024 03:48:54 +0000
-Message-ID: <359676.merged.1732765734@nixpkgs.nixlore.dev>
-In-Reply-To: <359676@nixpkgs.nixlore.dev>
-References: <359676@nixpkgs.nixlore.dev>
+Subject: Re: Migration to nerd-fonts fail
+Date: Thu, 28 Nov 2024 03:53:15 +0000
+Message-ID: <359731.c2505213032@nixpkgs.nixlore.dev>
+In-Reply-To: <359731@nixpkgs.nixlore.dev>
+References: <359731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359676
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/359731#issuecomment-2505213032
+X-GitHub-Login: khsoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c945a25c0b77ec991f74501bb245a36823ec6f9f.
+Found the fix:
+
+```
+fonts.packages = with pkgs;
+  [
+    nerd-fonts.fira-mono
+  ];
+```
+
+I think this change in specification should be mentioned in the release notes.

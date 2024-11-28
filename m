@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.soxr: fix build on x86_64-darwin
-Date: Thu, 28 Nov 2024 17:24:40 +0000
-Message-ID: <359539.c2506551327@nixpkgs.nixlore.dev>
-In-Reply-To: <359539@nixpkgs.nixlore.dev>
-References: <359539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] comrak: 0.23.0 -> 0.31.0
+Date: Thu, 28 Nov 2024 17:29:12 +0000
+Message-ID: <359209.merged.1732814952@nixpkgs.nixlore.dev>
+In-Reply-To: <359209@nixpkgs.nixlore.dev>
+References: <359209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359539#issuecomment-2506551327
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359209
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #359901
+Merged into master as 60e11b72fad8edc75c9ea3fa1090a3273aab5187.

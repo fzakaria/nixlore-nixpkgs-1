@@ -1,124 +1,57 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "lromor" <lromor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] taskwarrior3: 3.1.0 -> 3.2.0-unstable-2024-12-17
-Date: Thu, 28 Nov 2024 16:48:28 +0000
-Message-ID: <359893.patch.a0076d98cfaa@nixpkgs.nixlore.dev>
-In-Reply-To: <359893@nixpkgs.nixlore.dev>
-References: <359893@nixpkgs.nixlore.dev>
+Subject: bazel_7: Inconsistent behavior between `nix-shell` and `nix develop`
+Date: Thu, 28 Nov 2024 16:49:55 +0000
+Message-ID: <359895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359893/commits/a0076d98cfaabe9f9ca806e7e7b5f8eb827a54da
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/359895
+X-GitHub-Login: lromor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated to this unstable version due to:
+## Describe the bug
 
-https://github.com/GothenburgBitFactory/taskwarrior/issues/3705
+Setting up a bazel environment using `nix-shell` and `nix develop` produces very different results.
 
-Diff: https://github.com/GothenburgBitFactory/taskwarrior/compare/v3.1.0...cc505e488184e958bcaedad6fed86f91d128e6bd
+## Steps To Reproduce
 
-Changelog: https://github.com/GothenburgBitFactory/taskwarrior/blob//cc505e488184e958bcaedad6fed86f91d128e6bdChangeLog
+Steps to reproduce the behavior:
+
+1. Checkout: https://github.com/lromor/nix-flake-bazel-issue.
+2. Run `nix develop` and `bazel fetch`. The command fails with:
+```
+Starting local Bazel server and connecting to it...
+ERROR: Error computing the main repository mapping: MODULE.bazel expected but not found at .cache/bazel/_bazel_user/a90ccea912d5ae8671f8bec43ac7772f/external/foo~/MODULE.bazel: .cache/bazel/_bazel_user/a90ccea912d5ae8671f8bec43ac7772f/external/foo~/MODULE.bazel (No such file or directory)
+```
+or sometimes:
+```
+ERROR: module extension "toolchains" from "@@rules_java~//java:extensions.bzl" does not generate repository "remote_jdk8_linux_toolchain_config_repo", yet it is imported as "remote_jdk8_linux_toolchain_config_repo" in the usage at https://bcr.bazel.build/modules/rules_java/7.6.5/MODULE.bazel:20:27 (did you mean 'remotejdk11_linux_toolchain_config_repo'?)
+```
+## Expected behavior
+
+Expect the command to complete successfully, same as in: `nix-shell`, `bazel fetch`.
+```
+Starting local Bazel server and connecting to it...
+DEBUG:  .cache/bazel/_bazel_user/a90ccea912d5ae8671f8bec43ac7772f/external/rules_jvm_external~/coursier.bzl:486:22: The inputs to rules_jvm_external~~maven~rules_jvm_external_deps_install.json have changed, but the lock file has not been regenerated. Consider running 'bazel run @unpinned_rules_jvm_external~~maven~rules_jvm_external_deps//:pin'
+INFO: All external dependencies fetched successfully.
+```
+## Notify maintainers
+
+@mboes
+@avdv
+@uri-canva
+
 ---
- pkgs/by-name/ta/taskwarrior3/package.nix | 52 ++++++++++++++++++++----
- 1 file changed, 45 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/ta/taskwarrior3/package.nix b/pkgs/by-name/ta/taskwarrior3/package.nix
-index 77eb93f6731e..078c4542052d 100644
---- a/pkgs/by-name/ta/taskwarrior3/package.nix
-+++ b/pkgs/by-name/ta/taskwarrior3/package.nix
-@@ -6,6 +6,8 @@
-   # nativeBuildInputs
-   cmake,
-   rustPlatform,
-+  rustc,
-+  cargo,
-   installShellFiles,
- 
-   # buildInputs
-@@ -14,34 +16,61 @@
- 
-   # passthru.tests
-   nixosTests,
-+
-+  # nativeCheckInputs
-+  python3,
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "taskwarrior";
--  version = "3.1.0";
-+  version = "3.2.0-unstable-2024-12-17";
-   src = fetchFromGitHub {
-     owner = "GothenburgBitFactory";
-     repo = "taskwarrior";
--    rev = "v${finalAttrs.version}";
--    hash = "sha256-iKpOExj1xM9rU/rIcOLLKMrZrAfz7y9X2kt2CjfMOOQ=";
-+    rev = "cc505e488184e958bcaedad6fed86f91d128e6bd";
-+    hash = "sha256-M9pRoilxTHppX/efvppBI+QiPYXBEkvWxiEnodjqryk=";
-     fetchSubmodules = true;
-   };
-   cargoDeps = rustPlatform.fetchCargoTarball {
-     name = "${finalAttrs.pname}-${finalAttrs.version}-cargo-deps";
-     inherit (finalAttrs) src;
--    sourceRoot = finalAttrs.src.name;
--    hash = "sha256-L+hYYKXSOG4XYdexLMG3wdA7st+A9Wk9muzipSNjxrA=";
-+    hash = "sha256-QPnW+FWbsjvjQr5CRuOGLIaUWSGItlFDwLEtZfRbihA="; # For fetchCargoTarball with name arguments
-   };
--  cargoRoot = "./";
- 
-   postPatch = ''
-     substituteInPlace src/commands/CmdNews.cpp \
-       --replace-fail "xdg-open" "${lib.getBin xdg-utils}/bin/xdg-open"
-   '';
-+  # The CMakeLists files used by upstream issue a `cargo install` command to
-+  # install a rust tool (cxxbridge-cmd) that is supposed to be included in the Cargo.toml's and
-+  # `Cargo.lock` files of upstream. Setting CARGO_HOME like that helps `cargo
-+  # install` find the dependencies we prefetched. See also:
-+  # https://github.com/GothenburgBitFactory/taskwarrior/issues/3705
-+  postUnpack = ''
-+    export CARGO_HOME=$PWD/.cargo
-+  '';
-+  # Test failures, see:
-+  # https://github.com/GothenburgBitFactory/taskwarrior/issues/3727
-+  failingTests = [
-+    "bash_completion.test.py"
-+    "hooks.env.test.py"
-+    "hooks.on-add.test.py"
-+    "hooks.on-launch.test.py"
-+    "hooks.on-modify.test.py"
-+    "hooks.on-exit.test.py"
-+  ];
-+  preConfigure = ''
-+    substituteInPlace test/CMakeLists.txt \
-+      ${lib.concatMapStringsSep "\\\n  " (t: "--replace-fail ${t} '' ") finalAttrs.failingTests}
-+  '';
- 
-   strictDeps = true;
-   nativeBuildInputs = [
-     cmake
-     rustPlatform.cargoSetupHook
-+    # To install cxxbridge-cmd before configurePhase, see above linked upstream
-+    # issue.
-+    rustc
-+    cargo
-     installShellFiles
-   ];
- 
-@@ -50,7 +79,16 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   doCheck = true;
--  checkTarget = "build_tests";
-+  preCheck = ''
-+    # See:
-+    # https://github.com/GothenburgBitFactory/taskwarrior/blob/v3.2.0/doc/devel/contrib/development.md#run-the-test-suite
-+    make test_runner
-+    # Otherwise all '/usr/bin/env python' shebangs are not found by ctest
-+    patchShebangs test/*.py test/*/*.py
-+  '';
-+  nativeCheckInputs = [
-+    python3
-+  ];
- 
-   postInstall = ''
-     # ZSH is installed automatically from some reason, only bash and fish need
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/359895

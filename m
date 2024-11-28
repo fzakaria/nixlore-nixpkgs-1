@@ -1,27 +1,17 @@
-From: "johnkferguson" <johnkferguson@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aider-chat: add playwright version
-Date: Thu, 28 Nov 2024 15:08:46 +0000
-Message-ID: <354796.c2506331491@nixpkgs.nixlore.dev>
-In-Reply-To: <354796@nixpkgs.nixlore.dev>
-References: <354796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vtk: 9.2.6 -> 9.3.1
+Date: Thu, 28 Nov 2024 17:41:37 +0000
+Message-ID: <354855.c2506578964@nixpkgs.nixlore.dev>
+In-Reply-To: <354855@nixpkgs.nixlore.dev>
+References: <354855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354796#issuecomment-2506331491
-X-GitHub-Login: johnkferguson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354855#issuecomment-2506578964
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey, I'm a bit new to `nix` and `home-manager`. How are you supposed to configure this so `aider` has access to `playwright`?
+I haven't looked into the `python312Packages.dicom2nifti` issue yet, but this PR still has the problem that caused #277465 not to be merged, i.e., the Darwin build timing out in a pretty ridiculous way, apparently only finishing ~30% of the build. I don't have any Darwin machines to investigate but I really don't think 9.3.x should be taking 3x longer to build than 9.2.6.
 
-I have `home-manager` setup with:
-
-```nix
-packages = with pkgs; [
-      aider-chat.withPlaywright
-      chromium
-      python3Packages.playwright
-    ];
-```
-
-I've tried it with different combinations of the above, but whenever I invoke the `/web` command within aider, it asks me if I want to install `playwright`. Am I supposed to be setting this up differently? Thanks.
+@emilazy curious if you have any thoughts on this given you changed some Darwin-related compiler warnings settings for this package recently?

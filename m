@@ -1,56 +1,17 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.aiohttp-fast-zlib: 0.1.1 -> 0.2.0
-Date: Thu, 28 Nov 2024 08:27:25 +0000
-Message-ID: <359786.patch.884b5b4f48d6@nixpkgs.nixlore.dev>
-In-Reply-To: <359786@nixpkgs.nixlore.dev>
-References: <359786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qt6.qtwebengine: fix build on darwin, disable metal shader compilation
+Date: Thu, 28 Nov 2024 08:28:08 +0000
+Message-ID: <359755.c2505524298@nixpkgs.nixlore.dev>
+In-Reply-To: <359755@nixpkgs.nixlore.dev>
+References: <359755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359786/commits/884b5b4f48d6f6a936a13bedec4bcd59f1bb3ca6
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359755#issuecomment-2505524298
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bdraco/aiohttp-fast-zlib/compare/refs/tags/v0.1.1...v0.2.0
+> IIRC @niklaskorz (?) got as far as you previously. The Bluetooth thing seemed like it might be a compiler version issue (maybe try on `staging` with LLVM 19?) or an SDK version issue, but I don’t have any particular insight beyond that.
 
-Changelog: https://github.com/bdraco/aiohttp-fast-zlib/blob/refs/tags/v0.2.0/CHANGELOG.md
----
- .../python-modules/aiohttp-fast-zlib/default.nix     | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/development/python-modules/aiohttp-fast-zlib/default.nix b/pkgs/development/python-modules/aiohttp-fast-zlib/default.nix
-index 3cea7804918e..2abb85df7706 100644
---- a/pkgs/development/python-modules/aiohttp-fast-zlib/default.nix
-+++ b/pkgs/development/python-modules/aiohttp-fast-zlib/default.nix
-@@ -1,24 +1,24 @@
- {
-   lib,
-+  aiohttp,
-   buildPythonPackage,
-   fetchFromGitHub,
--  poetry-core,
--  aiohttp,
-   isal,
--  zlib-ng,
-+  poetry-core,
-   pytestCheckHook,
-+  zlib-ng,
- }:
- 
- buildPythonPackage rec {
-   pname = "aiohttp-fast-zlib";
--  version = "0.1.1";
-+  version = "0.2.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "bdraco";
-     repo = "aiohttp-fast-zlib";
--    rev = "v${version}";
--    hash = "sha256-uPmttfEiWmEtQrBZYwiSjLTMmXhZ0MmaAQJMXTSQj+U=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-fvZVviKN/CL42Zmmm6k/JNdeAljRoqN63rlduNJVr98=";
-   };
- 
-   postPatch = ''
+My only encounter with the Metal shader compiler was in the context of zed-editor (not chromium), which I also solved by contributing runtime (instead of build time) shader compilation as an optional flag: https://github.com/zed-industries/zed/pull/7148/commits/6dca6093b25c9f23300a7ea37ee324edeea31409

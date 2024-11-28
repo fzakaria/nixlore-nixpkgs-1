@@ -1,15 +1,31 @@
-From: "stackcoder" <stackcoder@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/telegraf: Missing path for `smartctl` (from the `smartmontools` package)
-Date: Mon, 25 Nov 2024 15:16:27 +0000
-Message-ID: <270225.c2498300133@nixpkgs.nixlore.dev>
-In-Reply-To: <270225@nixpkgs.nixlore.dev>
-References: <270225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.packagesFromDirectoryRecursive: init
+Date: Thu, 28 Nov 2024 16:22:25 +0000
+Message-ID: <270537.rc1862458435@nixpkgs.nixlore.dev>
+In-Reply-To: <270537.rc1414699234@nixpkgs.nixlore.dev>
+References: <270537@nixpkgs.nixlore.dev> <270537.rc1414699234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/270225#issuecomment-2498300133
-X-GitHub-Login: stackcoder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270537#discussion_r1862458435
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The current [implementation](https://github.com/nix-community/srvos/blob/1cccd525fb0c2b1a4f838ffb9f16882b32b544c2/nixos/mixins/telegraf.nix#L139) in srvos allows everyone (= other) to execute smartctl. Please consider limiting the permissions e.g. `permissions = "u=x,g=x,o=";` before integrating the wrapper in nixpkgs.
+> diff --git a/lib/filesystem.nix b/lib/filesystem.nix
+> @@ -154,4 +166,162 @@ in
+> [...]
+> +    Type:
+> +      packagesFromDirectory :: (Path -> AttrSet -> Package) -> Path -> AttrSet
+> +  */
+> +  packagesFromDirectory =
+> +    # `pkgs.callPackage`
+> +    callPackage:
+> +    # The directory to read package files from
+> +    directory:
+
+@Gabriella439, could you clarify the forward-compatibility aspect?  As-is, `packagesFromDirectoryRecursive` will silently ignore any unknown parameter, which seems to me more likely to cause subtle bugs than make things work on older nixpkgs version: presumably, new (optional) parameters would only be introduced (and specified) if they change the function's behaviour.
+
+Having (older versions of) `packagesFromDirectoryRecursive` silently revert to the default behaviour, is then non-compatible (the behaviour is different) but the incompatibility is silent rather than an explicit error.
+
+Sorry for coming rather late to the party: I only learnt of `packagesFromDirectory` yesterday, and it's great!  Thank you and @9999years :heart:

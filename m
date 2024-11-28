@@ -1,47 +1,47 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] appimageTools: use version
-Date: Thu, 28 Nov 2024 19:25:59 +0000
-Message-ID: <359930@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] steam-rom-manager: fix appimageTools version
+Date: Thu, 28 Nov 2024 19:26:00 +0000
+Message-ID: <359930.patch.085b17a0671d@nixpkgs.nixlore.dev>
+In-Reply-To: <359930@nixpkgs.nixlore.dev>
+References: <359930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359930
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359930/commits/085b17a0671dc37a722d55e59d5e55c718985cb3
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-part of #336576 and #103997
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/st/steam-rom-manager/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/359930
-base-commit: 1c7406ae551fd2e1da24f16f85a4335f935605d9
+diff --git a/pkgs/by-name/st/steam-rom-manager/package.nix b/pkgs/by-name/st/steam-rom-manager/package.nix
+index 9b74ee139847..9406330b8bf0 100644
+--- a/pkgs/by-name/st/steam-rom-manager/package.nix
++++ b/pkgs/by-name/st/steam-rom-manager/package.nix
+@@ -1,7 +1,7 @@
+ { lib, appimageTools, fetchurl }:
+ 
+ appimageTools.wrapType2 rec {
+-  name = "steam-rom-manager";
++  pname = "steam-rom-manager";
+   version = "2.5.22";
+ 
+   src = fetchurl {
+@@ -10,11 +10,11 @@ appimageTools.wrapType2 rec {
+   };
+ 
+   extraInstallCommands = let
+-    appimageContents = appimageTools.extract { inherit name src; };
++    appimageContents = appimageTools.extract { inherit pname version src; };
+     in ''
+-      install -m 444 -D ${appimageContents}/${name}.desktop -t $out/share/applications
+-      substituteInPlace $out/share/applications/${name}.desktop \
+-        --replace 'Exec=AppRun' 'Exec=${name}'
++      install -m 444 -D ${appimageContents}/steam-rom-manager.desktop -t $out/share/applications
++      substituteInPlace $out/share/applications/steam-rom-manager.desktop \
++        --replace 'Exec=AppRun' 'Exec=steam-rom-manager'
+       cp -r ${appimageContents}/usr/share/icons $out/share
+     '';
+ 

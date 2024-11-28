@@ -1,31 +1,30 @@
 From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] karp: init at 0-unstable-2024-11-20
-Date: Thu, 28 Nov 2024 21:15:09 +0000
-Message-ID: <357773.rc1862691208@nixpkgs.nixlore.dev>
-In-Reply-To: <357773.patch.94c04ecddbb4@nixpkgs.nixlore.dev>
-References: <357773@nixpkgs.nixlore.dev> <357773.patch.94c04ecddbb4@nixpkgs.nixlore.dev>
+Date: Thu, 28 Nov 2024 21:15:12 +0000
+Message-ID: <357773.r2468818640@nixpkgs.nixlore.dev>
+In-Reply-To: <357773@nixpkgs.nixlore.dev>
+References: <357773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357773#discussion_r1862691208
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357773#pullrequestreview-2468818640
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ka/karp/package.nix b/pkgs/by-name/ka/karp/package.nix
-> @@ -0,0 +1,69 @@
-> [...]
-> +    owner = "graphics";
-> +    repo = "karp";
-> +    rev = "f26d6c43adc2feb2b0569df126f3a7be5d95ac2e";
-> +    hash = "sha256-w1wrPaqQ6NBtbY5OEtxGlc72mXuLrlefq6A02U9wWHc=";
-> +  };
-> +
-> +  nativeBuildInputs = [
-> +    cmake
+Approved.
 
-```suggestion
-    cmake
-    ninja
-```
-Use ninja over make may speed up build times a bit
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 357773`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- karp
+
+Reviewed-by: getchoo <getchoo@users.noreply.github.com>

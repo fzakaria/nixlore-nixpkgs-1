@@ -1,31 +1,17 @@
-From: "Antonio Nuno Monteiro" <anmonteiro@gmail.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocaml: don't add `bin-utils` for darwin
-Date: Thu, 28 Nov 2024 07:41:16 +0000
-Message-ID: <359759.patch.5020a1c82a38@nixpkgs.nixlore.dev>
-In-Reply-To: <359759@nixpkgs.nixlore.dev>
-References: <359759@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_electricsheep:_add_patch_for_Boost_=E2=89=A5_1.?= =?utf-8?q?85?=
+Date: Thu, 28 Nov 2024 07:42:26 +0000
+Message-ID: <359748.rc1861652859@nixpkgs.nixlore.dev>
+In-Reply-To: <359748.rc1861640983@nixpkgs.nixlore.dev>
+References: <359748@nixpkgs.nixlore.dev> <359748.rc1861640983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359759/commits/5020a1c82a3879e6056bcedab64878226869dc62
-X-GitHub-Login: anmonteiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359748#discussion_r1861652859
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/ocaml/generic.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/el/electricsheep/boost-1.85.patch b/pkgs/by-name/el/electricsheep/boost-1.85.patch
 
-diff --git a/pkgs/development/compilers/ocaml/generic.nix b/pkgs/development/compilers/ocaml/generic.nix
-index 264c3611706a..7b847b06b5b3 100644
---- a/pkgs/development/compilers/ocaml/generic.nix
-+++ b/pkgs/development/compilers/ocaml/generic.nix
-@@ -111,7 +111,7 @@ stdenv.mkDerivation (args // {
-     else ["nixpkgs_world"];
-   buildInputs = optional (lib.versionOlder version "4.07") ncurses
-     ++ optionals useX11 [ libX11 xorgproto ];
--  depsBuildBuild = [ binutils ];
-+  depsBuildBuild = lib.optionals (!stdenv.hostPlatform.isDarwin) [ binutils ];
-   propagatedBuildInputs = optional spaceTimeSupport libunwind;
-   installTargets = [ "install" ] ++ optional useNativeCompilers "installopt";
-   preConfigure = optionalString (lib.versionOlder version "4.04") ''
+This has come up a few times before; they sadly do if you ever force‐push, and fairly aggressively too; I’ve seen GC’d commits from this year, you can type random PR numbers in Nixpkgs and find force‐pushed commits that have disappeared. So if the PR needs amending for review feedback, it could break past revisions of Nixpkgs. That’s a general FOD problem, but best to avoid making it worse than we have to.

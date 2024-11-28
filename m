@@ -1,23 +1,29 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] buildGoModule: Use the `env` attribute to pass environment variables
-Date: Thu, 28 Nov 2024 07:45:44 +0000
-Message-ID: <359641.rc1861655979@nixpkgs.nixlore.dev>
-In-Reply-To: <359641.rc1861640394@nixpkgs.nixlore.dev>
-References: <359641@nixpkgs.nixlore.dev> <359641.rc1861640394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Use GHA eval to assign rebuild labels
+Date: Thu, 28 Nov 2024 07:46:30 +0000
+Message-ID: <359704.rc1861656766@nixpkgs.nixlore.dev>
+In-Reply-To: <359704.patch.af1aa40e7332@nixpkgs.nixlore.dev>
+References: <359704@nixpkgs.nixlore.dev> <359704.patch.af1aa40e7332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359641#discussion_r1861655979
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359704#discussion_r1861656766
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/go.section.md b/doc/languages-frameworks/go.section.md
-> @@ -176,13 +176,13 @@ Following example could be used to only build the example-cli and example-server
->  
->  Specified as a string or list of strings. Causes the builder to skip building child packages that match any of the provided values.
->  
-> -### `CGO_ENABLED` {#var-go-CGO_ENABLED}
-> +### `env.CGO_ENABLED` {#var-go-CGO_ENABLED}
+> diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
+> @@ -124,18 +150,71 @@ jobs:
+> [...]
+> +        run: |
+> +          set -e
+> +
+> +          # TODO: Wait until it's done
+> +          # Get the latest eval.yml workflow run for the PR's base commit
+> +          if ! run=$(gh api --method GET /repos/"$REPOSITORY"/actions/workflows/eval.yml/runs \
+> +            -f head_sha="$BASE_SHA" \
+> +            --jq '.workflow_runs | sort_by(.run_started_at) | .[-1]')
 
-Cool!
+```suggestion
+            --jq '.workflow_runs | sort_by(.run_started_at) | .[-1]') \
+```

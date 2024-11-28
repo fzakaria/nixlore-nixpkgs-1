@@ -1,57 +1,55 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/9] taskwarrior3: remove unneeded nativeBuildInputs
-Date: Thu, 28 Nov 2024 16:48:26 +0000
-Message-ID: <359893.patch.96f64d381dff@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/9] taskwarrior3: reorder inputs
+Date: Thu, 28 Nov 2024 16:48:27 +0000
+Message-ID: <359893.patch.64be18585641@nixpkgs.nixlore.dev>
 In-Reply-To: <359893@nixpkgs.nixlore.dev>
 References: <359893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359893/commits/96f64d381dff9fb2ddb212766760a805c5d3ef1e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359893/commits/64be18585641e43b4140681b7467813773d0c48d
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ta/taskwarrior3/package.nix | 12 ------------
- 1 file changed, 12 deletions(-)
+ pkgs/by-name/ta/taskwarrior3/package.nix | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/ta/taskwarrior3/package.nix b/pkgs/by-name/ta/taskwarrior3/package.nix
-index 8fae12fa1644..9619026b6c61 100644
+index 9619026b6c61..77eb93f6731e 100644
 --- a/pkgs/by-name/ta/taskwarrior3/package.nix
 +++ b/pkgs/by-name/ta/taskwarrior3/package.nix
-@@ -1,15 +1,11 @@
+@@ -1,13 +1,19 @@
  {
-   rustPlatform,
--  rustc,
--  cargo,
--  corrosion,
+-  rustPlatform,
    lib,
    stdenv,
    fetchFromGitHub,
++
++  # nativeBuildInputs
    cmake,
++  rustPlatform,
++  installShellFiles,
++
++  # buildInputs
    libuuid,
-   nixosTests,
--  python3,
+-  nixosTests,
    xdg-utils,
-   installShellFiles,
+-  installShellFiles,
++
++  # passthru.tests
++  nixosTests,
  }:
-@@ -36,18 +32,10 @@ stdenv.mkDerivation (finalAttrs: {
-       --replace-fail "xdg-open" "${lib.getBin xdg-utils}/bin/xdg-open"
-   '';
- 
--  preConfigure = ''
--    export CMAKE_PREFIX_PATH="${corrosion}:$CMAKE_PREFIX_PATH"
--  '';
--
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "taskwarrior";
+@@ -35,8 +41,8 @@ stdenv.mkDerivation (finalAttrs: {
    strictDeps = true;
    nativeBuildInputs = [
      cmake
--    python3
-     installShellFiles
--    corrosion
--    cargo
--    rustc
+-    installShellFiles
      rustPlatform.cargoSetupHook
++    installShellFiles
    ];
  
+   buildInputs = [

@@ -1,30 +1,19 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "anmonteiro" <anmonteiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] depotdownloader: 2.7.3 -> 2.7.4
-Date: Thu, 28 Nov 2024 21:06:58 +0000
-Message-ID: <359705.r2468813980@nixpkgs.nixlore.dev>
-In-Reply-To: <359705@nixpkgs.nixlore.dev>
-References: <359705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.melange: init at 4.0.1-52 + 4.0.0-51 + 4.0.0-414
+Date: Thu, 28 Nov 2024 21:07:02 +0000
+Message-ID: <359923.rc1862686660@nixpkgs.nixlore.dev>
+In-Reply-To: <359923.rc1862606808@nixpkgs.nixlore.dev>
+References: <359923@nixpkgs.nixlore.dev> <359923.rc1862606808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359705#pullrequestreview-2468813980
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359923#discussion_r1862686660
+X-GitHub-Login: anmonteiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/tools/ocaml/melange/default.nix b/pkgs/development/tools/ocaml/melange/default.nix
+> @@ -0,0 +1,65 @@
+> +{
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 359705`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- depotdownloader
-
-Reviewed-by: getchoo <getchoo@users.noreply.github.com>
+let's add it to `ocaml-ng.ocamlPackages_5_*.melange`

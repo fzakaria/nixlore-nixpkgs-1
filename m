@@ -1,27 +1,27 @@
-From: "teczito" <teczito@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] c2000-cgt: init at 22.6.1.LTS
-Date: Thu, 28 Nov 2024 06:51:19 +0000
-Message-ID: <359673.rc1861602281@nixpkgs.nixlore.dev>
-In-Reply-To: <359673.rc1861276303@nixpkgs.nixlore.dev>
-References: <359673@nixpkgs.nixlore.dev> <359673.rc1861276303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python312Packages.crewai: init at 0.80.0
+Date: Thu, 28 Nov 2024 06:54:19 +0000
+Message-ID: <359718.rc1861604705@nixpkgs.nixlore.dev>
+In-Reply-To: <359718.patch.751082e0a3dd@nixpkgs.nixlore.dev>
+References: <359718@nixpkgs.nixlore.dev> <359718.patch.751082e0a3dd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359673#discussion_r1861602281
-X-GitHub-Login: teczito
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359718#discussion_r1861604705
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/c2/c2000-cgt/package.nix b/pkgs/by-name/c2/c2000-cgt/package.nix
-> @@ -0,0 +1,55 @@
+> diff --git a/pkgs/development/python-modules/embedchain/default.nix b/pkgs/development/python-modules/embedchain/default.nix
+> @@ -0,0 +1,105 @@
 > [...]
-> +    installPhase = ''
-> +      runHook preInstall
+> +  inherit version;
+> +  pyproject = true;
 > +
-> +      mkdir -p $out/install/
-> +      cp -a $src $out/install/installer.bin
+> +  disabled = pythonOlder "3.9";
 > +
-> +      chmod +x $out/install/installer.bin
-> +      ${fhs}/bin/fhs-shell -c '$out/install/installer.bin --mode unattended --prefix /build/ti'
+> +  nativeBuildInputs = [ poetry-core ];
+> +
+> +  src = "${repo}/embedchain";
 
-I coudn't use `$out` as prefix, but I moved the installer outside the output.
+I think there's a better way to do that, I don't remember it at the moment, maybe @GaetanLepage knows ?

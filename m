@@ -1,17 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Flatpak NixOS service makes some apps fail to open URLs
-Date: Thu, 28 Nov 2024 20:51:43 +0000
-Message-ID: <359951.c2506746276@nixpkgs.nixlore.dev>
-In-Reply-To: <359951@nixpkgs.nixlore.dev>
-References: <359951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protobuf: 28.3 -> 29.0
+Date: Thu, 28 Nov 2024 20:52:24 +0000
+Message-ID: <359933.c2506746779@nixpkgs.nixlore.dev>
+In-Reply-To: <359933@nixpkgs.nixlore.dev>
+References: <359933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/359951#issuecomment-2506746276
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359933#issuecomment-2506746779
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Duplicate of https://github.com/NixOS/nixpkgs/issues/189851
-
-You need to make sure you import necessary environment variables into your activation environment.
+@ofborg build mitmproxy

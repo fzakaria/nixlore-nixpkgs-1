@@ -1,12 +1,12 @@
 From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mill: 0.12.2 -> 0.12.3
-Date: Thu, 28 Nov 2024 21:07:58 +0000
-Message-ID: <359491.r2468814576@nixpkgs.nixlore.dev>
-In-Reply-To: <359491@nixpkgs.nixlore.dev>
-References: <359491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tcsh: 6.24.13 -> 6.24.14
+Date: Thu, 28 Nov 2024 21:11:35 +0000
+Message-ID: <359458.r2468816640@nixpkgs.nixlore.dev>
+In-Reply-To: <359458@nixpkgs.nixlore.dev>
+References: <359458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359491#pullrequestreview-2468814576
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359458#pullrequestreview-2468816640
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,13 +18,16 @@ Approved.
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 359491`
+Command: `nixpkgs-review pr 359458`
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 4 packages built:
 
-- mill
+- magic-vlsi
+- nwchem
+- radiance
+- tcsh
 
 Reviewed-by: getchoo <getchoo@users.noreply.github.com>

@@ -1,17 +1,38 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] enableAllTerminfo: re-add unbroken contour
-Date: Thu, 28 Nov 2024 06:34:23 +0000
-Message-ID: <359542.c2505359981@nixpkgs.nixlore.dev>
-In-Reply-To: <359542@nixpkgs.nixlore.dev>
-References: <359542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] `flutterPackages-source.*.engine`: don't remove `gen`
+Date: Thu, 28 Nov 2024 06:47:32 +0000
+Message-ID: <359123.c2505374653@nixpkgs.nixlore.dev>
+In-Reply-To: <359123@nixpkgs.nixlore.dev>
+References: <359123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359542#issuecomment-2505359981
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359123#issuecomment-2505374653
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> part of it is because contour started using newer `apple-sdk` versions that didn't exist prior to the darwin SDK rework
+## `nixpkgs-review` result
 
-So we don't expect new breakage anytime soon?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 359123`
+
+---
+### `aarch64-linux`
+
+  :x: 7 packages failed to build:
+
+- expidus.calculator
+- expidus.calculator.debug
+- expidus.calculator.pubcache
+- expidus.file-manager
+- expidus.file-manager.debug
+- expidus.file-manager.pubcache
+- flutterPackages-source.v3_19
+
+  :white_check_mark: 3 packages built:
+
+- flutterPackages-source.beta
+- flutterPackages-source.stable
+- flutterPackages-source.v3_26

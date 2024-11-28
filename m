@@ -1,39 +1,21 @@
-From: "johanneskastl" <johanneskastl@users.noreply.github.com>
+From: "gshpychka" <gshpychka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Collision between vimPlugins.vim-vagrant and vimPlugins.ansible-vim
-Date: Thu, 28 Nov 2024 09:56:38 +0000
-Message-ID: <354514.c2505703583@nixpkgs.nixlore.dev>
-In-Reply-To: <354514@nixpkgs.nixlore.dev>
-References: <354514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nerdfonts: separate into individual font packages, 3.2.1 -> 3.3.0
+Date: Thu, 28 Nov 2024 11:33:03 +0000
+Message-ID: <354543.c2505904444@nixpkgs.nixlore.dev>
+In-Reply-To: <354543@nixpkgs.nixlore.dev>
+References: <354543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354514#issuecomment-2505703583
-X-GitHub-Login: johanneskastl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354543#issuecomment-2505904444
+X-GitHub-Login: gshpychka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for your reply. I have them in my home-manager configuration.
+> If you happen to be building your system configuration against Nixpkgs branch `nixos-unstable-small`, or against branch `master` then yes
 
-```
-[...]
-  home.packages = with pkgs; [
-[...]
-    vimPlugins.ansible-vim
-[...]
-  ]
-[...]
-```
+Thank you. I'm building against `nixpkgs-unstable`.
 
-On another machine I did something different, and have this in the home-manager configuration:
+> On current master I see this is not reverted.
 
-```
-[...]
-  programs.vim = {
-    plugins = with pkgs.vimPlugins; [
-      ansible-vim
-[...]
-```
-
-But I just noticed I might have a duplicate declaration, i.e. both of the ways above, on one machine. Maybe this collides?
-
-I'll check and report back...
+But it was reverted in develop? Why?

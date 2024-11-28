@@ -1,15 +1,17 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "chuangzhu" <chuangzhu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] comrak: 0.23.0 -> 0.31.0
-Date: Thu, 28 Nov 2024 17:29:12 +0000
-Message-ID: <359209.merged.1732814952@nixpkgs.nixlore.dev>
-In-Reply-To: <359209@nixpkgs.nixlore.dev>
-References: <359209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] komikku: 1.63.0 -> 1.64.0
+Date: Thu, 28 Nov 2024 17:30:21 +0000
+Message-ID: <359153.r2468634055@nixpkgs.nixlore.dev>
+In-Reply-To: <359153@nixpkgs.nixlore.dev>
+References: <359153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359209
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359153#pullrequestreview-2468634055
+X-GitHub-Login: chuangzhu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 60e11b72fad8edc75c9ea3fa1090a3273aab5187.
+Approved.
+
+Reviewed-by: chuangzhu <chuangzhu@users.noreply.github.com>

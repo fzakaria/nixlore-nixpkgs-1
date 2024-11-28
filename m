@@ -1,17 +1,15 @@
-From: "shyim" <shyim@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blackfire: 2.28.13 -> 2.28.20
-Date: Thu, 28 Nov 2024 13:03:16 +0000
-Message-ID: <359648.r2468133051@nixpkgs.nixlore.dev>
-In-Reply-To: <359648@nixpkgs.nixlore.dev>
-References: <359648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gswatcher: init at 1.7.1
+Date: Thu, 28 Nov 2024 13:04:46 +0000
+Message-ID: <359789.c2506079487@nixpkgs.nixlore.dev>
+In-Reply-To: <359789@nixpkgs.nixlore.dev>
+References: <359789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359648#pullrequestreview-2468133051
-X-GitHub-Login: shyim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359789#issuecomment-2506079487
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: shyim <shyim@users.noreply.github.com>
+Hum. I'm not that familiar with GeoIP and I'll try and see what it tries to do with it

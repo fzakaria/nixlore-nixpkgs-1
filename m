@@ -1,17 +1,27 @@
-From: "lukts30" <lukts30@users.noreply.github.com>
+From: "pcasaretto" <pcasaretto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] libguestfs: move to by-name, 1.50.1 -> 1.54.0
-Date: Thu, 28 Nov 2024 18:58:49 +0000
-Message-ID: <349339.c2506655494@nixpkgs.nixlore.dev>
-In-Reply-To: <349339@nixpkgs.nixlore.dev>
-References: <349339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] lnav: add prql support
+Date: Fri, 29 Nov 2024 20:11:56 +0000
+Message-ID: <349284.rc1863906497@nixpkgs.nixlore.dev>
+In-Reply-To: <349284.rc1862482456@nixpkgs.nixlore.dev>
+References: <349284@nixpkgs.nixlore.dev> <349284.rc1862482456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349339#issuecomment-2506655494
-X-GitHub-Login: lukts30
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349284#discussion_r1863906497
+X-GitHub-Login: pcasaretto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Commit https://github.com/NixOS/nixpkgs/pull/350431/commits/012e588480eb0bf9ac51991afda957a1a8bfbf27 would be needed for the backport and also https://github.com/NixOS/nixpkgs/pull/345943 since this PR enabled building `guestfsd`. 
+> diff --git a/pkgs/by-name/ln/lnav/package.nix b/pkgs/by-name/ln/lnav/package.nix
+> @@ -48,10 +54,18 @@ stdenv.mkDerivation rec {
+> [...]
+> -    gpm
+>      libarchive
+> +  ] ++ lib.optionals (!stdenv.isDarwin) [
+> +    gpm
+>    ];
+>  
+> +  cargoDeps = rustPlatform.fetchCargoVendor {
+> +    src = "${src}/src/third-party/prqlc-c";
 
-I am also rather unfamiliar with the workflow and requirements for backports.
+You are right!

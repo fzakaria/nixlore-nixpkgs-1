@@ -1,20 +1,39 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] pt2-clone: 1.70 -> 1.71
-Date: Fri, 29 Nov 2024 16:31:37 +0000
-Message-ID: <360158@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pt2-clone: 1.70 -> 1.71
+Date: Fri, 29 Nov 2024 16:31:38 +0000
+Message-ID: <360158.patch.ebedfcb8bfd5@nixpkgs.nixlore.dev>
+In-Reply-To: <360158@nixpkgs.nixlore.dev>
+References: <360158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360158
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360158/commits/ebedfcb8bfd5ac65966f005160eb39fe4ce50c0f
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #359495.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 27759f6798ae1b033e480647ca1f86d5cac2149f)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/360158
-base-commit: 5060af0dbe680b1df4a84ed6a1656a4fade8d232
+ pkgs/by-name/pt/pt2-clone/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/pt/pt2-clone/package.nix b/pkgs/by-name/pt/pt2-clone/package.nix
+index 0cbb64e6dcad..c04c51554328 100644
+--- a/pkgs/by-name/pt/pt2-clone/package.nix
++++ b/pkgs/by-name/pt/pt2-clone/package.nix
+@@ -8,13 +8,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "pt2-clone";
+-  version = "1.70";
++  version = "1.71";
+ 
+   src = fetchFromGitHub {
+     owner = "8bitbubsy";
+     repo = "pt2-clone";
+     rev = "v${finalAttrs.version}";
+-    sha256 = "sha256-oGdgvyVIqM4YVxyr5DFBJ+YLtH95vqbNv0arD9yskdo=";
++    sha256 = "sha256-wyiY4qiWnisWKjBmkZSbmndJMMtogAQ+MWu4VLHROY0=";
+   };
+ 
+   nativeBuildInputs = [ cmake ];

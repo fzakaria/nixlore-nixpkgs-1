@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] appimageTools: use version
-Date: Fri, 29 Nov 2024 07:53:09 +0000
-Message-ID: <359930.c2507262832@nixpkgs.nixlore.dev>
-In-Reply-To: <359930@nixpkgs.nixlore.dev>
-References: <359930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.DBDMariaDB: fix strictDeps = true
+Date: Fri, 29 Nov 2024 07:56:08 +0000
+Message-ID: <359874.c2507266610@nixpkgs.nixlore.dev>
+In-Reply-To: <359874@nixpkgs.nixlore.dev>
+References: <359874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359930#issuecomment-2507262832
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359874#issuecomment-2507266610
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2134
+@ofborg build perlPackages.DBDMariaDB

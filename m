@@ -1,13 +1,13 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] docmost: init at 0.5.0
-Date: Fri, 29 Nov 2024 11:22:40 +0000
-Message-ID: <355762.rc1863376943@nixpkgs.nixlore.dev>
+Date: Fri, 29 Nov 2024 11:45:44 +0000
+Message-ID: <355762.rc1863402978@nixpkgs.nixlore.dev>
 In-Reply-To: <355762.rc1857273909@nixpkgs.nixlore.dev>
 References: <355762@nixpkgs.nixlore.dev> <355762.rc1857273909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355762#discussion_r1863376943
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355762#discussion_r1863402978
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  dontBuild = true;
 
-The log is from ofborg. If you want to try something, just push to this PR.
+I don't own any Macs 🤷🏼‍♀️

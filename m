@@ -1,44 +1,19 @@
-From: "Cosmic Horror" <CosmicHorrorDev@pm.me>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] to-html: Add shell completions
-Date: Fri, 29 Nov 2024 17:59:58 +0000
-Message-ID: <360178.patch.88f32cf694a7@nixpkgs.nixlore.dev>
-In-Reply-To: <360178@nixpkgs.nixlore.dev>
-References: <360178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] samba: fix broken tarball URLs
+Date: Fri, 29 Nov 2024 18:00:33 +0000
+Message-ID: <360157.r2470377820@nixpkgs.nixlore.dev>
+In-Reply-To: <360157@nixpkgs.nixlore.dev>
+References: <360157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360178/commits/88f32cf694a7f6fc16c2e5b80d615b8b317fa9c4
-X-GitHub-Login: CosmicHorrorDev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360157#pullrequestreview-2470377820
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/to/to-html/package.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+Approved.
 
-diff --git a/pkgs/by-name/to/to-html/package.nix b/pkgs/by-name/to/to-html/package.nix
-index 493ceb60a054..cfa80570f50c 100644
---- a/pkgs/by-name/to/to-html/package.nix
-+++ b/pkgs/by-name/to/to-html/package.nix
-@@ -1,5 +1,6 @@
- { lib
- , fetchFromGitHub
-+, installShellFiles
- , rustPlatform
- }:
- 
-@@ -19,6 +20,14 @@ rustPlatform.buildRustPackage rec {
-   # Requires external resources
-   doCheck = false;
- 
-+  nativeBuildInputs = [ installShellFiles ];
-+
-+  postInstall = ''
-+    installShellCompletion \
-+      $releaseDir/build/to-html-*/out/to-html.{bash,fish} \
-+      --zsh $releaseDir/build/to-html-*/out/_to-html
-+  '';
-+
-   meta = {
-     description = "Terminal wrapper for rendering a terminal on a website by converting ANSI escape sequences to HTML";
-     mainProgram = "to-html";
+Validated that `nix-build --check -A samba.src` and `nix-build --check -A cifs-utils.src` both work now with the same hash. Thanks for the find and fix @ophestra!
+
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>

@@ -1,19 +1,17 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] orca-slicer: fix webkit2gtk
-Date: Fri, 29 Nov 2024 15:55:23 +0000
-Message-ID: <358948.c2508072862@nixpkgs.nixlore.dev>
+Date: Fri, 29 Nov 2024 16:00:13 +0000
+Message-ID: <358948.c2508079221@nixpkgs.nixlore.dev>
 In-Reply-To: <358948@nixpkgs.nixlore.dev>
 References: <358948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358948#issuecomment-2508072862
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358948#issuecomment-2508079221
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is gonna require a lot of changes. We need to build wxGTK with webkitgtk_4_1 support. Upstream has a fork of wxWidgets with many changes to support this in their own builds: https://github.com/SoftFever/Orca-deps-wxWidgets
-
-That would involve backporting https://github.com/wxWidgets/wxWidgets/pull/23633. I am not sure if we want to do this for everyone, or just Orca, but considering it has been merged upstream, it *might* be okay to backport it in general.
-
-There is also https://github.com/wxWidgets/wxWidgets/commit/440b8639708f57e4b66f4e83a0e8eafd6417b0c8, but I am unsure if it is strictly needed. It might fix some issue in OrcaSlicer though.
+Thanks for the information I will look at this this weekend and see what can be done.
+For now I have spent a lot of time trying to correct it but I think I have not used the right method so I will approach orca-slicer directly moreover I know the software since I use it myself so I would like to correct it quickly for 24.11
+Otherwise I will force libsoup2 to be used and return to webkitgtk_40

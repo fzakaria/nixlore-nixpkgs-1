@@ -1,49 +1,66 @@
-From: "skissue" <skissue@users.noreply.github.com>
+From: "Ad" <me@skissue.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tree-sitter-grammars: add hyprlang
-Date: Fri, 29 Nov 2024 04:03:44 +0000
-Message-ID: <360038@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tree-sitter-grammars: add hyprlang
+Date: Fri, 29 Nov 2024 04:03:45 +0000
+Message-ID: <360038.patch.d76046c8a298@nixpkgs.nixlore.dev>
+In-Reply-To: <360038@nixpkgs.nixlore.dev>
+References: <360038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360038
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360038/commits/d76046c8a298a5df3bb635e82ce98cc53896fe3e
 X-GitHub-Login: skissue
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tree-sitter grammar for [Hyprlang](https://hyprland.org/hyprlang) from https://github.com/tree-sitter-grammars/tree-sitter-hyprlang. Also added [tree-sitter/zig-tree-sitter](https://github.com/tree-sitter/zig-tree-sitter) to the ignore list to unblock the update script.
-
-This is my first time contributing to nixpkgs, so please let me know if anything needs to be changed!
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../tools/parsing/tree-sitter/grammars/default.nix   |  1 +
+ .../tree-sitter/grammars/tree-sitter-hyprlang.json   | 12 ++++++++++++
+ .../development/tools/parsing/tree-sitter/update.nix |  4 ++++
+ 3 files changed, 17 insertions(+)
+ create mode 100644 pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-hyprlang.json
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/360038
-base-commit: c0851de93d254d3c91c4dbe3c11eb32316c7a564
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/default.nix b/pkgs/development/tools/parsing/tree-sitter/grammars/default.nix
+index f67e28ff950f..161faf250d6c 100644
+--- a/pkgs/development/tools/parsing/tree-sitter/grammars/default.nix
++++ b/pkgs/development/tools/parsing/tree-sitter/grammars/default.nix
+@@ -44,6 +44,7 @@
+   tree-sitter-hjson = lib.importJSON ./tree-sitter-hjson.json;
+   tree-sitter-html = lib.importJSON ./tree-sitter-html.json;
+   tree-sitter-http = lib.importJSON ./tree-sitter-http.json;
++  tree-sitter-hyprlang = lib.importJSON ./tree-sitter-hyprlang.json;
+   tree-sitter-janet-simple = lib.importJSON ./tree-sitter-janet-simple.json;
+   tree-sitter-java = lib.importJSON ./tree-sitter-java.json;
+   tree-sitter-javascript = lib.importJSON ./tree-sitter-javascript.json;
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-hyprlang.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-hyprlang.json
+new file mode 100644
+index 000000000000..f63d8243613a
+--- /dev/null
++++ b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-hyprlang.json
+@@ -0,0 +1,12 @@
++{
++  "url": "https://github.com/tree-sitter-grammars/tree-sitter-hyprlang",
++  "rev": "86025136c12cd1058985479a6b1935829077f1af",
++  "date": "2024-02-10T18:00:17+03:00",
++  "path": "/nix/store/q5csx65ydwbz66bgjjpa6c1yvy3zy6vq-tree-sitter-hyprlang",
++  "sha256": "0z84nl1mb77rwqq86ggaiqdd2lwg3nxrlkbhsn8zhcqnaphq0wfl",
++  "hash": "sha256-1HGA4VUWM/iR1XBNmrsdj1PRGo7qPYMw5vmcVQO1BH0=",
++  "fetchLFS": false,
++  "fetchSubmodules": false,
++  "deepClone": false,
++  "leaveDotGit": false
++}
+diff --git a/pkgs/development/tools/parsing/tree-sitter/update.nix b/pkgs/development/tools/parsing/tree-sitter/update.nix
+index 6ce9ddf849fc..b323af069d21 100644
+--- a/pkgs/development/tools/parsing/tree-sitter/update.nix
++++ b/pkgs/development/tools/parsing/tree-sitter/update.nix
+@@ -462,6 +462,10 @@ let
+       orga = "kaermorchen";
+       repo = "tree-sitter-twig";
+     };
++    "tree-sitter-hyprlang" = {
++      orga = "tree-sitter-grammars";
++      repo = "tree-sitter-hyprlang";
++    };
+   };
+ 
+   allGrammars =

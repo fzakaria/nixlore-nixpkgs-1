@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Steinhagen" <Steinhagen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-deb: fix build failure
-Date: Fri, 29 Nov 2024 08:33:26 +0000
-Message-ID: <359774.c2507320121@nixpkgs.nixlore.dev>
-In-Reply-To: <359774@nixpkgs.nixlore.dev>
-References: <359774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] protonvpn-gui: 4.7.4 -> 4.8.0
+Date: Fri, 29 Nov 2024 08:34:03 +0000
+Message-ID: <359877.c2507320961@nixpkgs.nixlore.dev>
+In-Reply-To: <359877@nixpkgs.nixlore.dev>
+References: <359877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359774#issuecomment-2507320121
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359877#issuecomment-2507320961
+X-GitHub-Login: Steinhagen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #360072
+Everything seems to work fine with this update. Probably all dependencies of ProtonVPN should be verified if they are correctly working on other non-x86 platforms.

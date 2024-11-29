@@ -1,23 +1,30 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages: don't depend on setup hooks' bash eval
-Date: Fri, 29 Nov 2024 07:29:24 +0000
-Message-ID: <352976.c2507233671@nixpkgs.nixlore.dev>
-In-Reply-To: <352976@nixpkgs.nixlore.dev>
-References: <352976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.glances-api: 0.8.0 -> 0.9.0
+Date: Fri, 29 Nov 2024 07:32:25 +0000
+Message-ID: <352978.c2507237352@nixpkgs.nixlore.dev>
+In-Reply-To: <352978@nixpkgs.nixlore.dev>
+References: <352978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352976#issuecomment-2507233671
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352978#issuecomment-2507237352
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I re-built from the PR, and the broken packages now build. More specifically, it fixes #354054.
+## `nixpkgs-review` result
 
-I don't know how you come to that conclusion. My observations:
-- The certbot-dns- packages build fine on master right now.
-- This PR has not made its way to master, yet.
-- The packages fail to build on release-24.11.
-- When I backport the changes *to those packages* to 24.11 - they still fail to build.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Nothing indicates that any of the changes here fix the build for those packages anywhere.
+Command: `nixpkgs-review pr 352978`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- home-assistant-component-tests.glances
+- python311Packages.glances-api
+- python311Packages.glances-api.dist
+- python312Packages.glances-api
+- python312Packages.glances-api.dist

@@ -1,15 +1,19 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Electron: Inconsistent addition of `--enable-wayland-ime` when `NIXOS_OZONE_WL` is set
-Date: Fri, 29 Nov 2024 17:48:24 +0000
-Message-ID: <358368.closed.1732902504@nixpkgs.nixlore.dev>
-In-Reply-To: <358368@nixpkgs.nixlore.dev>
-References: <358368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu: fix strictDeps
+Date: Fri, 29 Nov 2024 22:22:56 +0000
+Message-ID: <358487.r2470559283@nixpkgs.nixlore.dev>
+In-Reply-To: <358487@nixpkgs.nixlore.dev>
+References: <358487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358368
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358487#pullrequestreview-2470559283
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Thanks for answering my questions; LGTM.
+
+Reviewed-by: SigmaSquadron <SigmaSquadron@users.noreply.github.com>

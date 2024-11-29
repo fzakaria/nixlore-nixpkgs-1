@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-lovelace-modules.vacuum-card: init at 2.10.1
-Date: Fri, 29 Nov 2024 15:41:29 +0000
-Message-ID: <357070.c2508053959@nixpkgs.nixlore.dev>
-In-Reply-To: <357070@nixpkgs.nixlore.dev>
-References: <357070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] ant.hook: init, migrate a few packages
+Date: Fri, 29 Nov 2024 18:17:21 +0000
+Message-ID: <357162.c2508246593@nixpkgs.nixlore.dev>
+In-Reply-To: <357162@nixpkgs.nixlore.dev>
+References: <357162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357070#issuecomment-2508053959
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357162#issuecomment-2508246593
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The commit message needs to use the full attribute name.
+> This PR is blocked by #360019.
+
+I merged the successor patch, https://github.com/NixOS/nixpkgs/pull/360077.

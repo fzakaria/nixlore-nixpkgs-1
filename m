@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.tskit: 0.5.8 -> 0.6.0
-Date: Fri, 29 Nov 2024 16:35:14 +0000
-Message-ID: <359358.merged.1732898114@nixpkgs.nixlore.dev>
-In-Reply-To: <359358@nixpkgs.nixlore.dev>
-References: <359358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] hdf5_1_10: enable cpp support
+Date: Fri, 29 Nov 2024 16:41:25 +0000
+Message-ID: <359531.r2470288777@nixpkgs.nixlore.dev>
+In-Reply-To: <359531@nixpkgs.nixlore.dev>
+References: <359531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359358
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359531#pullrequestreview-2470288777
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0eac31b71594e55ac33065719a58f7be3ef4f0f3.
+Approved.
+
+Reviewed-by: uninsane <uninsane@users.noreply.github.com>

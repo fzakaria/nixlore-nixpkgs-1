@@ -1,19 +1,33 @@
-From: "xdbr" <xdbr@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Onlyoffice document server fail to start
-Date: Thu, 28 Nov 2024 11:31:58 +0000
-Message-ID: <352443.c2505902430@nixpkgs.nixlore.dev>
-In-Reply-To: <352443@nixpkgs.nixlore.dev>
-References: <352443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] neovim-require-check-hook: auto discover modules to require
+Date: Fri, 29 Nov 2024 03:52:37 +0000
+Message-ID: <352277.c2507045026@nixpkgs.nixlore.dev>
+In-Reply-To: <352277@nixpkgs.nixlore.dev>
+References: <352277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352443#issuecomment-2505902430
-X-GitHub-Login: xdbr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352277#issuecomment-2507045026
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I ran into the same problem and actually tried exactly the same workaround as @hatch01... Alas, it didn't work.
+Only one plugin fails on all four platforms!
 
-I too suspect that this might be an upstream issue with bwrap, however I am not familiar with bwrap at all. 
+```diff
+diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+index 1603ccaf1895..b840b1b83242 100644
+--- a/pkgs/applications/editors/vim/plugins/overrides.nix
++++ b/pkgs/applications/editors/vim/plugins/overrides.nix
+@@ -3341,6 +3341,8 @@ in
+     postPatch = ''
+       substituteInPlace lua/tsc/utils.lua --replace '@tsc@' ${typescript}/bin/tsc
+     '';
++
++    nvimSkipModule = "tsc.better-messages-test";
+   };
+ 
+   trouble-nvim = super.trouble-nvim.overrideAttrs {
+```
 
-Maybe @SuperSandro2000 have a look at this?
+I think we can merge it

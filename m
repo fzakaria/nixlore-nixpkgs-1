@@ -1,42 +1,59 @@
-From: "Paul Meyer" <katexochen0@gmail.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] cameradar: unbreak
-Date: Fri, 29 Nov 2024 18:59:37 +0000
-Message-ID: <360196.patch.d9931a5695d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] cameradar: refactor
+Date: Fri, 29 Nov 2024 18:59:38 +0000
+Message-ID: <360196.patch.54e1c9fe000e@nixpkgs.nixlore.dev>
 In-Reply-To: <360196@nixpkgs.nixlore.dev>
 References: <360196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360196/commits/d9931a5695d3a570b5fdf4279735fe13fb101baf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360196/commits/54e1c9fe000e98f0e3ca107b4d4b016029967763
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Paul Meyer <katexochen0@gmail.com>
 ---
- pkgs/by-name/ca/cameradar/package.nix | 6 ------
- 1 file changed, 6 deletions(-)
+ pkgs/by-name/ca/cameradar/package.nix | 20 +++++++-------------
+ 1 file changed, 7 insertions(+), 13 deletions(-)
 
 diff --git a/pkgs/by-name/ca/cameradar/package.nix b/pkgs/by-name/ca/cameradar/package.nix
-index 1a7b2dc647a5..8232308bd6a8 100644
+index 8232308bd6a8..ca5ec3f8a4c4 100644
 --- a/pkgs/by-name/ca/cameradar/package.nix
 +++ b/pkgs/by-name/ca/cameradar/package.nix
-@@ -30,8 +30,6 @@ buildGoModule rec {
-   subPackages = [
-     "cmd/cameradar"
-   ];
--  # At least one test is outdated
--  #doCheck = false;
+@@ -13,29 +13,23 @@ buildGoModule rec {
+   src = fetchFromGitHub {
+     owner = "Ullaakut";
+     repo = "cameradar";
+-    rev = "v${version}";
+-    sha256 = "sha256-nfqgBUgcLjPLdn8hs1q0FLDBHbloeMKETDrv3a5SZq0=";
++    tag = "v${version}";
++    hash = "sha256-nfqgBUgcLjPLdn8hs1q0FLDBHbloeMKETDrv3a5SZq0=";
+   };
+ 
+   vendorHash = "sha256-AIi57DWMvAKl0PhuwHO/0cHoDKk5e0bJsqHYBka4NiU=";
+ 
+-  nativeBuildInputs = [
+-    pkg-config
+-  ];
++  nativeBuildInputs = [ pkg-config ];
+ 
+-  buildInputs = [
+-    curl
+-  ];
++  buildInputs = [ curl ];
+ 
+-  subPackages = [
+-    "cmd/cameradar"
+-  ];
++  subPackages = [ "cmd/cameradar" ];
  
    meta = {
      description = "RTSP stream access tool";
-@@ -39,9 +37,5 @@ buildGoModule rec {
-     changelog = "https://github.com/Ullaakut/cameradar/releases/tag/v${version}";
-     license = with lib.licenses; [ mit ];
+     homepage = "https://github.com/Ullaakut/cameradar";
+-    changelog = "https://github.com/Ullaakut/cameradar/releases/tag/v${version}";
+-    license = with lib.licenses; [ mit ];
++    changelog = "https://github.com/Ullaakut/cameradar/releases/tag/${src.tag}";
++    license = lib.licenses.mit;
      maintainers = with lib.maintainers; [ fab ];
--    # Upstream issue, doesn't build with latest curl, see
--    # https://github.com/Ullaakut/cameradar/issues/320
--    # https://github.com/andelf/go-curl/issues/84
--    broken = true;
    };
  }

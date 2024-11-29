@@ -1,15 +1,27 @@
-From: "dbeecham" <dbeecham@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/luksroot: add timeout option for devices
-Date: Fri, 29 Nov 2024 01:41:12 +0000
-Message-ID: <359882.c2506928625@nixpkgs.nixlore.dev>
-In-Reply-To: <359882@nixpkgs.nixlore.dev>
-References: <359882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chainsaw 2.9.2 -> 2.10.1
+Date: Fri, 29 Nov 2024 01:41:30 +0000
+Message-ID: <360011.rc1862822183@nixpkgs.nixlore.dev>
+In-Reply-To: <360011.rc1862806953@nixpkgs.nixlore.dev>
+References: <360011@nixpkgs.nixlore.dev> <360011.rc1862806953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359882#issuecomment-2506928625
-X-GitHub-Login: dbeecham
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360011#discussion_r1862822183
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why a timeout of 1s on the reads? Wouldn't something like `read -t ${device.timeout} | timeout` work just the same? Or using `timeout`?
+> diff --git a/pkgs/by-name/ch/chainsaw/package.nix b/pkgs/by-name/ch/chainsaw/package.nix
+> @@ -8,20 +8,18 @@
+> [...]
+>  
+> -  cargoHash = "sha256-1w3DYP69aOphoqbsZIF9aX56Lftg2niKClmImLTa5DE=";
+> +  cargoHash = "sha256-WuPfYxI61wsQyOKqPF7/a3Hx9vMBCkTkoXsZczgeKpg=";
+>  
+> -  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
+> -    darwin.apple_sdk.frameworks.CoreFoundation
+> -  ];
+> +  buildInputs = lib.optionals stdenv.isDarwin [ darwin.apple_sdk.frameworks.CoreFoundation ];
+
+Looks like a new line has been inserted at the EOF.

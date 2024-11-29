@@ -1,47 +1,39 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@gitea.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cirrus-cli: 0.132.0 -> 0.133.0
-Date: Fri, 29 Nov 2024 16:14:44 +0000
-Message-ID: <360155@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cirrus-cli: 0.132.0 -> 0.133.0
+Date: Fri, 29 Nov 2024 16:14:45 +0000
+Message-ID: <360155.patch.747ce40fe298@nixpkgs.nixlore.dev>
+In-Reply-To: <360155@nixpkgs.nixlore.dev>
+References: <360155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360155
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360155/commits/747ce40fe2980f720e9745915984fb71a38a0b3d
 X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/cirruslabs/cirrus-cli/compare/v0.132.0...v0.133.0
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ci/cirrus-cli/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/360155
-base-commit: e6b629da2735d17d47e32626591f4d6fd3499fe7
+diff --git a/pkgs/by-name/ci/cirrus-cli/package.nix b/pkgs/by-name/ci/cirrus-cli/package.nix
+index 946bf84ae8c2..a2c65797ad23 100644
+--- a/pkgs/by-name/ci/cirrus-cli/package.nix
++++ b/pkgs/by-name/ci/cirrus-cli/package.nix
+@@ -6,13 +6,13 @@
+ 
+ buildGoModule rec {
+   pname = "cirrus-cli";
+-  version = "0.132.0";
++  version = "0.133.0";
+ 
+   src = fetchFromGitHub {
+     owner = "cirruslabs";
+     repo = "cirrus-cli";
+     rev = "v${version}";
+-    hash = "sha256-juDe/Dw8tdVoz5F1bGGQMwZYz9HbQaQ0xZo8LqD03RA=";
++    hash = "sha256-uID2rHHsYYfGBDi4bg19G3Em0ztWGe5goBj1hIdAMkE=";
+   };
+ 
+   vendorHash = "sha256-+OMhaAGA+pmiDUyXDo9UfQ0SFEAN9zuNZjnLkgr7a+0=";

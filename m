@@ -1,19 +1,15 @@
-From: "DieracDelta" <DieracDelta@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bear: fix cross compilation, set strictDeps
-Date: Fri, 29 Nov 2024 13:06:15 +0000
-Message-ID: <359880.r2469884682@nixpkgs.nixlore.dev>
-In-Reply-To: <359880@nixpkgs.nixlore.dev>
-References: <359880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] nixfmt-rfc-style: 2024-08-16 -> 2024-11-26
+Date: Fri, 29 Nov 2024 13:10:36 +0000
+Message-ID: <359955.merged.1732885836@nixpkgs.nixlore.dev>
+In-Reply-To: <359955@nixpkgs.nixlore.dev>
+References: <359955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359880#pullrequestreview-2469884682
-X-GitHub-Login: DieracDelta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359955
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-tested on x8664-linux. LGTM!
-
-Reviewed-by: DieracDelta <DieracDelta@users.noreply.github.com>
+Merged into release-24.11 as 1509fdacc310cc3b2476269d16ccafa5285936d1.

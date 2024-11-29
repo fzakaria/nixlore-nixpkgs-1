@@ -1,49 +1,110 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/prometheus.exporters.unifi: drop
-Date: Fri, 29 Nov 2024 18:50:35 +0000
-Message-ID: <360193@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/prometheus.exporters.unifi: drop
+Date: Fri, 29 Nov 2024 18:50:36 +0000
+Message-ID: <360193.patch.f2979c010872@nixpkgs.nixlore.dev>
+In-Reply-To: <360193@nixpkgs.nixlore.dev>
+References: <360193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360193
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360193/commits/f2979c010872ed34f8333767f4717149980889ca
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The corresponding package was dropped in https://github.com/NixOS/nixpkgs/pull/176036.
-
-fixes https://github.com/NixOS/nixpkgs/issues/360179
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The corresponding package was dropped in 826bef9b514bd5ceb5af55ccd79592778de03277.
 ---
+ .../monitoring/prometheus/exporters.nix       |  1 -
+ .../monitoring/prometheus/exporters/unifi.nix | 71 -------------------
+ 2 files changed, 72 deletions(-)
+ delete mode 100644 nixos/modules/services/monitoring/prometheus/exporters/unifi.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/360193
-base-commit: e3ac562312bd5d6cc336df03ded166c96cb04023
+diff --git a/nixos/modules/services/monitoring/prometheus/exporters.nix b/nixos/modules/services/monitoring/prometheus/exporters.nix
+index c388a7aa5558..20f0183b752e 100644
+--- a/nixos/modules/services/monitoring/prometheus/exporters.nix
++++ b/nixos/modules/services/monitoring/prometheus/exporters.nix
+@@ -89,7 +89,6 @@ let
+     "surfboard"
+     "systemd"
+     "unbound"
+-    "unifi"
+     "unpoller"
+     "v2ray"
+     "varnish"
+diff --git a/nixos/modules/services/monitoring/prometheus/exporters/unifi.nix b/nixos/modules/services/monitoring/prometheus/exporters/unifi.nix
+deleted file mode 100644
+index 07d177251f40..000000000000
+--- a/nixos/modules/services/monitoring/prometheus/exporters/unifi.nix
++++ /dev/null
+@@ -1,71 +0,0 @@
+-{ config, lib, pkgs, options, ... }:
+-
+-let
+-  cfg = config.services.prometheus.exporters.unifi;
+-  inherit (lib)
+-    mkOption
+-    types
+-    escapeShellArg
+-    optionalString
+-    concatStringsSep
+-    ;
+-in
+-{
+-  port = 9130;
+-  extraOpts = {
+-    unifiAddress = mkOption {
+-      type = types.str;
+-      example = "https://10.0.0.1:8443";
+-      description = ''
+-        URL of the UniFi Controller API.
+-      '';
+-    };
+-
+-    unifiInsecure = mkOption {
+-      type = types.bool;
+-      default = false;
+-      description = ''
+-        If enabled skip the verification of the TLS certificate of the UniFi Controller API.
+-        Use with caution.
+-      '';
+-    };
+-
+-    unifiUsername = mkOption {
+-      type = types.str;
+-      example = "ReadOnlyUser";
+-      description = ''
+-        username for authentication against UniFi Controller API.
+-      '';
+-    };
+-
+-    unifiPassword = mkOption {
+-      type = types.str;
+-      description = ''
+-        Password for authentication against UniFi Controller API.
+-      '';
+-    };
+-
+-    unifiTimeout = mkOption {
+-      type = types.str;
+-      default = "5s";
+-      example = "2m";
+-      description = ''
+-        Timeout including unit for UniFi Controller API requests.
+-      '';
+-    };
+-  };
+-  serviceOpts = {
+-    serviceConfig = {
+-      ExecStart = ''
+-        ${pkgs.prometheus-unifi-exporter}/bin/unifi_exporter \
+-          -telemetry.addr ${cfg.listenAddress}:${toString cfg.port} \
+-          -unifi.addr ${cfg.unifiAddress} \
+-          -unifi.username ${escapeShellArg cfg.unifiUsername} \
+-          -unifi.password ${escapeShellArg cfg.unifiPassword} \
+-          -unifi.timeout ${cfg.unifiTimeout} \
+-          ${optionalString cfg.unifiInsecure "-unifi.insecure" } \
+-          ${concatStringsSep " \\\n  " cfg.extraFlags}
+-      '';
+-    };
+-  };
+-}

@@ -1,15 +1,15 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fishnet: format with nixfmt-rfc-style and add passthru.tests.version
-Date: Fri, 29 Nov 2024 13:47:48 +0000
-Message-ID: <357516.c2507856507@nixpkgs.nixlore.dev>
-In-Reply-To: <357516@nixpkgs.nixlore.dev>
-References: <357516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-render-docs-redirects: init
+Date: Fri, 29 Nov 2024 14:03:08 +0000
+Message-ID: <357383.merged.1732888988@nixpkgs.nixlore.dev>
+In-Reply-To: <357383@nixpkgs.nixlore.dev>
+References: <357383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357516#issuecomment-2507856507
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357383
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for reviewing and merging!
+Merged into master as 836d207c6c64f9398ad3c816be72f79ec2d3fb4a.

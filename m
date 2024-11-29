@@ -1,38 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Paul Meyer" <katexochen0@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] cameradar: 5.0.2 -> 5.0.4
-Date: Fri, 29 Nov 2024 18:59:36 +0000
-Message-ID: <360196.patch.716cca561350@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] cameradar: unbreak
+Date: Fri, 29 Nov 2024 18:59:37 +0000
+Message-ID: <360196.patch.d9931a5695d3@nixpkgs.nixlore.dev>
 In-Reply-To: <360196@nixpkgs.nixlore.dev>
 References: <360196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360196/commits/716cca561350bedeb9db0cd491eb549be741b9bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360196/commits/d9931a5695d3a570b5fdf4279735fe13fb101baf
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Signed-off-by: Paul Meyer <katexochen0@gmail.com>
 ---
- pkgs/by-name/ca/cameradar/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ca/cameradar/package.nix | 6 ------
+ 1 file changed, 6 deletions(-)
 
 diff --git a/pkgs/by-name/ca/cameradar/package.nix b/pkgs/by-name/ca/cameradar/package.nix
-index aa44bf6eead4..1a7b2dc647a5 100644
+index 1a7b2dc647a5..8232308bd6a8 100644
 --- a/pkgs/by-name/ca/cameradar/package.nix
 +++ b/pkgs/by-name/ca/cameradar/package.nix
-@@ -8,13 +8,13 @@
+@@ -30,8 +30,6 @@ buildGoModule rec {
+   subPackages = [
+     "cmd/cameradar"
+   ];
+-  # At least one test is outdated
+-  #doCheck = false;
  
- buildGoModule rec {
-   pname = "cameradar";
--  version = "5.0.2";
-+  version = "5.0.4";
- 
-   src = fetchFromGitHub {
-     owner = "Ullaakut";
-     repo = "cameradar";
-     rev = "v${version}";
--    sha256 = "sha256-GOqmz/aiOLGMfs9rQBIEQSgBycPzhu8BohcAc2U+gBw=";
-+    sha256 = "sha256-nfqgBUgcLjPLdn8hs1q0FLDBHbloeMKETDrv3a5SZq0=";
+   meta = {
+     description = "RTSP stream access tool";
+@@ -39,9 +37,5 @@ buildGoModule rec {
+     changelog = "https://github.com/Ullaakut/cameradar/releases/tag/v${version}";
+     license = with lib.licenses; [ mit ];
+     maintainers = with lib.maintainers; [ fab ];
+-    # Upstream issue, doesn't build with latest curl, see
+-    # https://github.com/Ullaakut/cameradar/issues/320
+-    # https://github.com/andelf/go-curl/issues/84
+-    broken = true;
    };
- 
-   vendorHash = "sha256-AIi57DWMvAKl0PhuwHO/0cHoDKk5e0bJsqHYBka4NiU=";
+ }

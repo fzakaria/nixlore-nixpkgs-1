@@ -1,27 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.tensorflow: rename generated wheel from tensorflow_cpu to tensorflow
-Date: Fri, 29 Nov 2024 17:26:13 +0000
-Message-ID: <359605.rc1863802439@nixpkgs.nixlore.dev>
-In-Reply-To: <359605.rc1863801014@nixpkgs.nixlore.dev>
-References: <359605@nixpkgs.nixlore.dev> <359605.rc1863801014@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.sedlex:_3.2_=E2=86=92_3.3?=
+Date: Fri, 29 Nov 2024 17:27:32 +0000
+Message-ID: <359890.r2470350095@nixpkgs.nixlore.dev>
+In-Reply-To: <359890@nixpkgs.nixlore.dev>
+References: <359890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359605#discussion_r1863802439
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359890#pullrequestreview-2470350095
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/tensorflow/bin.nix b/pkgs/development/python-modules/tensorflow/bin.nix
-> @@ -141,73 +141,96 @@ buildPythonPackage {
-> [...]
-> -        ''}
-> -      done
-> -    '';
-> +    # When using the cpu-only wheel, the final package will be named `tensorflow_cpu`.
-> +    # Then, in each package requiring `tensorflow`, our pythonRuntimeDepsCheck will fail with:
-> +    # importlib.metadata.PackageNotFoundError: No package metadata was found for tensorflow
-> +    # Hence, we manually rename the package to `tensorflow`.
-> +    lib.optionalString (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isx86_64 && (!cudaSupport))
+Approved.
 
-On other platforms, the wheel is already named `tensorflow`. Only the wheel for `x86_64-linux` is called `tensorflow_cpu`.
+Reviewed-by: ulrikstrid <ulrikstrid@users.noreply.github.com>

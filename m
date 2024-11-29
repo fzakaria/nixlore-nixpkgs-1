@@ -1,19 +1,17 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chainsaw 2.9.2 -> 2.10.1
-Date: Fri, 29 Nov 2024 03:42:55 +0000
-Message-ID: <360011.r2469030164@nixpkgs.nixlore.dev>
-In-Reply-To: <360011@nixpkgs.nixlore.dev>
-References: <360011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rl-2411: `lib` release notes
+Date: Fri, 29 Nov 2024 03:44:55 +0000
+Message-ID: <359887.r2469032486@nixpkgs.nixlore.dev>
+In-Reply-To: <359887@nixpkgs.nixlore.dev>
+References: <359887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360011#pullrequestreview-2469030164
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359887#pullrequestreview-2469032486
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Thanks!
-
-Reviewed-by: Gliczy <Gliczy@users.noreply.github.com>
+Reviewed-by: RossComputerGuy <RossComputerGuy@users.noreply.github.com>

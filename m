@@ -1,23 +1,26 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rl-2411: `lib` release notes
-Date: Fri, 29 Nov 2024 22:01:46 +0000
-Message-ID: <359887.rc1863957350@nixpkgs.nixlore.dev>
-In-Reply-To: <359887.rc1863936199@nixpkgs.nixlore.dev>
-References: <359887@nixpkgs.nixlore.dev> <359887.rc1863936199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sweethome3d: fix list of platforms and darwin build
+Date: Fri, 29 Nov 2024 22:03:17 +0000
+Message-ID: <359837.rc1863957971@nixpkgs.nixlore.dev>
+In-Reply-To: <359837.patch.ea674d1f23bf@nixpkgs.nixlore.dev>
+References: <359837@nixpkgs.nixlore.dev> <359837.patch.ea674d1f23bf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359887#discussion_r1863957350
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359837#discussion_r1863957971
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
-> @@ -986,3 +982,54 @@ content initially copied from the community wiki. The wiki enhances the official
->  existing resources and providing a categorization system for easy navigation, and is guided by a new "Manual
->  of Style" — a contribution guide and enhanced templates. It offers a wealth of new information, including
->  articles on applications, desktop environments, and a growing number of translations in multiple languages.
-> +
-> +## Nixpkgs Library {#sec-release-24.11-lib}
+> diff --git a/pkgs/applications/misc/sweethome3d/default.nix b/pkgs/applications/misc/sweethome3d/default.nix
+> @@ -100,7 +99,7 @@ let
+>        inherit description;
+>        inherit license;
+>        maintainers = [ lib.maintainers.edwtjo ];
+> -      platforms = lib.platforms.linux;
+> +      platforms = jdk.meta.platforms;
 
-Ah I see, sure!
+nit
+```suggestion
+      inherit (jdk.meta) platforms;
+```

@@ -1,23 +1,15 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: don't preserve ownership information in `defaultUnpack` hook
-Date: Fri, 29 Nov 2024 20:26:57 +0000
-Message-ID: <359873.rc1863915822@nixpkgs.nixlore.dev>
-In-Reply-To: <359873.rc1863195063@nixpkgs.nixlore.dev>
-References: <359873@nixpkgs.nixlore.dev> <359873.rc1863195063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] lomiri.lomiri-url-dispatcher: Fix libexec binary location in services
+Date: Fri, 29 Nov 2024 20:30:31 +0000
+Message-ID: <360004.c2508619095@nixpkgs.nixlore.dev>
+In-Reply-To: <360004@nixpkgs.nixlore.dev>
+References: <360004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359873#discussion_r1863915822
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360004#issuecomment-2508619095
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-> @@ -1211,7 +1211,7 @@ _defaultUnpack() {
->          # We can't preserve hardlinks because they may have been
->          # introduced by store optimization, which might break things
->          # in the build.
-> -        cp -pr --reflink=auto -- "$fn" "$destination"
-> +        cp -r --preserve=mode,timestamps --reflink=auto -- "$fn" "$destination"
-
-Yea, that seems right. I must have misread and thought `mode` was removed instead of `ownership`.
+@ofborg test ayatana-indicators lomiri lomiri-system-settings

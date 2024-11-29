@@ -1,173 +1,49 @@
-From: "Pouya Abbassi" <abbassi.pouya@gmail.com>
+From: "SuperSamus" <SuperSamus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] st-snazzy: rename from siduck76-st
-Date: Fri, 29 Nov 2024 21:22:17 +0000
-Message-ID: <360236.patch.dbe6cd859a9e@nixpkgs.nixlore.dev>
-In-Reply-To: <360236@nixpkgs.nixlore.dev>
-References: <360236@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pcsx2: 2.1.127 -> 2.3.39
+Date: Fri, 29 Nov 2024 21:24:51 +0000
+Message-ID: <360237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360236/commits/dbe6cd859a9ef0c7f01a11b875bda257ea4f6634
-X-GitHub-Login: pouya-abbassi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360237
+X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../manual/release-notes/rl-2505.section.md   |  3 ++
- .../terminal-emulators/st/siduck76-st.nix     | 52 -------------------
- pkgs/by-name/st/st-snazzy/package.nix         | 47 +++++++++++++++++
- pkgs/top-level/aliases.nix                    |  1 +
- pkgs/top-level/all-packages.nix               |  1 -
- 5 files changed, 51 insertions(+), 53 deletions(-)
- delete mode 100644 pkgs/applications/terminal-emulators/st/siduck76-st.nix
- create mode 100644 pkgs/by-name/st/st-snazzy/package.nix
+Patched shaderc isn't necessary anymore, and `PACKAGE_MODE` was restored upstream.
 
-diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
-index db753bbdf4ae..3f1e22e8c297 100644
---- a/nixos/doc/manual/release-notes/rl-2505.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2505.section.md
-@@ -233,6 +233,9 @@
- 
- - `programs.clash-verge.tunMode` was deprecated and removed because now service mode is neccessary to start program. Without `programs.clash-verge.enable`, clash-verge-rev will refuse to start.
- 
-+- `siduck76-st` has been renamed to `st-snazzy`, like the project's [flake](https://github.com/siduck/st/blob/main/flake.nix).
-+
-+
- <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
- 
- ## Other Notable Changes {#sec-release-25.05-notable-changes}
-diff --git a/pkgs/applications/terminal-emulators/st/siduck76-st.nix b/pkgs/applications/terminal-emulators/st/siduck76-st.nix
-deleted file mode 100644
-index 478c9b1ea7d5..000000000000
---- a/pkgs/applications/terminal-emulators/st/siduck76-st.nix
-+++ /dev/null
-@@ -1,52 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchFromGitHub,
--  fontconfig,
--  harfbuzz,
--  libX11,
--  libXext,
--  libXft,
--  ncurses,
--  pkg-config,
--}:
--
--stdenv.mkDerivation rec {
--  pname = "siduck76-st";
--  version = "0.pre+unstable=2021-08-20";
--
--  src = fetchFromGitHub {
--    owner = "siduck76";
--    repo = "st";
--    rev = "c9bda1de1f3f94ba507fa0eacc96d6a4f338637f";
--    hash = "sha256-5n+QkSlVhhku7adtl7TuWhDl3zdwFaXc7Ot1RaIN54A=";
--  };
--
--  nativeBuildInputs = [
--    pkg-config
--  ];
--  buildInputs = [
--    fontconfig
--    harfbuzz
--    libX11
--    libXext
--    libXft
--    ncurses
--  ];
--
--  installPhase = ''
--    runHook preInstall
--
--    TERMINFO=$out/share/terminfo make install PREFIX=$out
--
--    runHook postInstall
--  '';
--
--  meta = with lib; {
--    homepage = "https://github.com/siduck76/st";
--    description = "Fork of st with many add-ons";
--    license = licenses.mit;
--    maintainers = with maintainers; [ pouya ];
--    platforms = platforms.linux;
--  };
--}
-diff --git a/pkgs/by-name/st/st-snazzy/package.nix b/pkgs/by-name/st/st-snazzy/package.nix
-new file mode 100644
-index 000000000000..2a947e1a81cd
---- /dev/null
-+++ b/pkgs/by-name/st/st-snazzy/package.nix
-@@ -0,0 +1,47 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  fontconfig,
-+  harfbuzz,
-+  libX11,
-+  libXft,
-+  ncurses,
-+  gd,
-+  glib,
-+  pkg-config,
-+}:
-+
-+stdenv.mkDerivation {
-+  pname = "st-snazzy";
-+  version = "0.8.5-unstable-2024-09-06";
-+
-+  src = fetchFromGitHub {
-+    owner = "siduck";
-+    repo = "st";
-+    rev = "a7582f96afdee6bf0793cd0d8f84b755fd6aabf6";
-+    hash = "sha256-wohkmDsm26kqFGQKuY6NuBQsifT7nZNgrLqLFsU+Vog=";
-+  };
-+
-+  nativeBuildInputs = [ pkg-config ];
-+  buildInputs = [
-+    fontconfig
-+    harfbuzz
-+    libX11
-+    libXft
-+    ncurses
-+    gd
-+    glib
-+  ];
-+
-+  makeFlags = [ "PREFIX=${placeholder "out"}" ];
-+  env.TERMINFO = "${placeholder "out"}/share/terminfo";
-+
-+  meta = {
-+    homepage = "https://github.com/siduck/st";
-+    description = "snazzy terminal (suckless + beautiful)";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ pouya ];
-+    platforms = lib.platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 2b5d5afbf31f..4e017dd8154f 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -1183,6 +1183,7 @@ mapAliases {
-   sexp = sexpp; # Added 2023-07-03
-   inherit (libsForQt5.mauiPackages) shelf; # added 2022-05-17
-   shipyard = jumppad; # Added 2023-06-06
-+  siduck76-st = st-snazzy; # Added 2024-12-24
-   signal-desktop-beta = throw "signal-desktop-beta has been removed to make the signal-desktop package easier to maintain";
-   shout = nodePackages.shout; # Added unknown; moved 2024-10-19
-   sky = throw "'sky' has been removed because its upstream website disappeared"; # Added 2024-07-21
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7057e2550531..ed3751d5ef7d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1572,7 +1572,6 @@ with pkgs;
-   };
-   xst = callPackage ../applications/terminal-emulators/st/xst.nix { };
-   mcaimi-st = callPackage ../applications/terminal-emulators/st/mcaimi-st.nix { };
--  siduck76-st = callPackage ../applications/terminal-emulators/st/siduck76-st.nix { };
- 
-   stupidterm = callPackage ../applications/terminal-emulators/stupidterm {
-     gtk = gtk3;
+Tested game on both Vulkan and OpenGL, and whether game patches were functional.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/360237
+base-commit: 2aabd119612465ac42cc6da75684e23789fbc293

@@ -1,66 +1,51 @@
-From: "Hadi" <hadilq.dev@gmail.com>
+From: "pwaller" <pwaller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] androidenv: upgradde to repository2-3
-Date: Fri, 29 Nov 2024 15:58:44 +0000
-Message-ID: <360151.patch.90c8b98330cc@nixpkgs.nixlore.dev>
-In-Reply-To: <360151@nixpkgs.nixlore.dev>
-References: <360151@nixpkgs.nixlore.dev>
+Subject: rsync build varies according to kernel cmdline ipv6.disable
+Date: Fri, 29 Nov 2024 15:58:48 +0000
+Message-ID: <360152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360151/commits/90c8b98330ccd14e39434f9959ac2f38d542094c
-X-GitHub-Login: hadilq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/360152
+X-GitHub-Login: pwaller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-androidenv: apply numinit patch to have a nice error message
+## Issue description
 
-androidenv handle unsupported systems, and make tests running by default!
+Rsync is not currently reproducible. Upstream issue: https://github.com/RsyncProject/rsync/issues/675
 
-androidenv run nixfmt
+On nixos-unstable:
 
-androidenv: support emulator/systemimages/NDK only for certain systems
+```
+nix build --rebuild nixpkgs/23e89b7da85c3640bbc2173fe04f4bd114342367#rsync
+```
 
-androidenv: apply nixfmt
+(or `nix-build --check -A rsync` from that commit)
 
-androidenv: give a warning if archive doesn't exist
+Reports:
+
+```
+error: derivation '/nix/store/gppvg32hwnf1h9dvf38mjwfrs74s12jz-rsync-3.3.0.drv' may not be deterministic: output '/nix/store/x850848v3xl4wxjqzc3q9jp7j6fbkh27-rsync-3.3.0' differs from '/nix/store/x850848v3xl4wxjqzc3q9jp7j6fbkh27-rsync-3.3.0.check'
+```
+
+Diffoscope output for the two paths show only the binaries differ, and they differ in various virtual addresses: [rsync-diffoscope.txt.gz](https://github.com/user-attachments/files/17961249/rsync-diffoscope.txt.gz)
+
+
+### Steps to reproduce
+
+* Grab rsync from cache.nixos.org.
+* Attempt to rebuild it.
+
+## Technical details
+
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.11.9, NixOS, 25.05 (Warbler), 25.05.20241119.23e89b7`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.10`
+ - nixpkgs: `/nix/store/c9wv7i0af6mysmy65x6nvyfw5izzxv4g-source`
+```
+
 ---
- .../mobile/androidenv/build-tools.nix         |    7 +-
- pkgs/development/mobile/androidenv/cmake.nix  |    2 +-
- .../androidenv/compose-android-packages.nix   |   51 +-
- .../development/mobile/androidenv/default.nix |   12 +-
- .../androidenv/deploy-androidpackages.nix     |    6 +-
- .../mobile/androidenv/emulator.nix            |    7 +-
- .../examples/shell-with-emulator.nix          |   11 +-
- .../examples/shell-without-emulator.nix       |    8 +-
- .../mobile/androidenv/examples/shell.nix      |   11 +-
- .../mobile/androidenv/fetchrepo.sh            |    6 +-
- pkgs/development/mobile/androidenv/mkrepo.rb  |    8 +-
- pkgs/development/mobile/androidenv/mkrepo.sh  |   18 +-
- .../mobile/androidenv/ndk-bundle/default.nix  |    2 +-
- .../mobile/androidenv/platform-tools.nix      |    2 +-
- pkgs/development/mobile/androidenv/repo.json  | 5694 ++++++++++++++---
- .../mobile/androidenv/test-suite.nix          |   12 +-
- pkgs/development/mobile/androidenv/tools.nix  |    6 +-
- 17 files changed, 5063 insertions(+), 800 deletions(-)
-
-[nixlore: this patch is 637079 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/development/mobile/androidenv/build-tools.nix b/pkgs/development/mobile/androidenv/build-tools.nix
-diff --git a/pkgs/development/mobile/androidenv/cmake.nix b/pkgs/development/mobile/androidenv/cmake.nix
-diff --git a/pkgs/development/mobile/androidenv/compose-android-packages.nix b/pkgs/development/mobile/androidenv/compose-android-packages.nix
-diff --git a/pkgs/development/mobile/androidenv/default.nix b/pkgs/development/mobile/androidenv/default.nix
-diff --git a/pkgs/development/mobile/androidenv/deploy-androidpackages.nix b/pkgs/development/mobile/androidenv/deploy-androidpackages.nix
-diff --git a/pkgs/development/mobile/androidenv/emulator.nix b/pkgs/development/mobile/androidenv/emulator.nix
-diff --git a/pkgs/development/mobile/androidenv/examples/shell-with-emulator.nix b/pkgs/development/mobile/androidenv/examples/shell-with-emulator.nix
-diff --git a/pkgs/development/mobile/androidenv/examples/shell-without-emulator.nix b/pkgs/development/mobile/androidenv/examples/shell-without-emulator.nix
-diff --git a/pkgs/development/mobile/androidenv/examples/shell.nix b/pkgs/development/mobile/androidenv/examples/shell.nix
-diff --git a/pkgs/development/mobile/androidenv/fetchrepo.sh b/pkgs/development/mobile/androidenv/fetchrepo.sh
-diff --git a/pkgs/development/mobile/androidenv/mkrepo.rb b/pkgs/development/mobile/androidenv/mkrepo.rb
-diff --git a/pkgs/development/mobile/androidenv/mkrepo.sh b/pkgs/development/mobile/androidenv/mkrepo.sh
-diff --git a/pkgs/development/mobile/androidenv/ndk-bundle/default.nix b/pkgs/development/mobile/androidenv/ndk-bundle/default.nix
-diff --git a/pkgs/development/mobile/androidenv/platform-tools.nix b/pkgs/development/mobile/androidenv/platform-tools.nix
-diff --git a/pkgs/development/mobile/androidenv/repo.json b/pkgs/development/mobile/androidenv/repo.json
-diff --git a/pkgs/development/mobile/androidenv/test-suite.nix b/pkgs/development/mobile/androidenv/test-suite.nix
-diff --git a/pkgs/development/mobile/androidenv/tools.nix b/pkgs/development/mobile/androidenv/tools.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/90c8b98330ccd14e39434f9959ac2f38d542094c.patch
+GitHub: https://github.com/NixOS/nixpkgs/issues/360152

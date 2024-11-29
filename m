@@ -1,114 +1,47 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nagstamon: 3.14.0 -> 3.16.2
-Date: Fri, 29 Nov 2024 20:53:39 +0000
-Message-ID: <360226.patch.9def9189a9ee@nixpkgs.nixlore.dev>
-In-Reply-To: <360226@nixpkgs.nixlore.dev>
-References: <360226@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] doc/release-notes: init wiki section
+Date: Fri, 29 Nov 2024 20:56:19 +0000
+Message-ID: <360227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360226/commits/9def9189a9ee91d897af5651ee5e5454a431da46
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360227
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: liberodark <liberodark@gmail.com>
+(cherry picked from commit 319cef6187b1182af30f8bc409aba465611dabf3)
 
-Diff: https://github.com/HenriWahl/Nagstamon/compare/v3.14.0...v3.16.2
+## Things done
 
-Changelog: https://github.com/HenriWahl/Nagstamon/releases/tag/v3.16.2
-(cherry picked from commit a848fde40e15114c70c9d2a5e97d94e4fa4605ef)
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/by-name/na/nagstamon/package.nix | 60 +++++++++++++++++++--------
- 1 file changed, 42 insertions(+), 18 deletions(-)
 
-diff --git a/pkgs/by-name/na/nagstamon/package.nix b/pkgs/by-name/na/nagstamon/package.nix
-index f09082bdd197..f25d5e4d68a5 100644
---- a/pkgs/by-name/na/nagstamon/package.nix
-+++ b/pkgs/by-name/na/nagstamon/package.nix
-@@ -1,43 +1,67 @@
- {
-   lib,
--  fetchurl,
-+  fetchFromGitHub,
-   python3Packages,
-+  qt6Packages,
- }:
- 
- python3Packages.buildPythonApplication rec {
-   pname = "nagstamon";
--  version = "3.14.0";
-+  version = "3.16.2";
- 
--  src = fetchurl {
--    url = "https://github.com/HenriWahl/Nagstamon/archive/refs/tags/v${version}.tar.gz";
--    sha256 = "sha256-9RxQ/rfvoyjSUsY4tmAkBdVQqZYi3X6PBzQYFIeenzA=";
-+  src = fetchFromGitHub {
-+    owner = "HenriWahl";
-+    repo = "Nagstamon";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-9w8ux+AeSg0vDhnk28/2eCE2zYLvAjD7mB0pJBMFs2I=";
-   };
- 
--  # Test assumes darwin
--  doCheck = false;
--
-   build-system = with python3Packages; [ setuptools ];
-+
-+  nativeBuildInputs = [ qt6Packages.wrapQtAppsHook ];
-+
-+  buildInputs = [
-+    qt6Packages.qtmultimedia
-+    qt6Packages.qtsvg
-+  ];
-+
-+  dontWrapQtApps = true;
-+
-+  preFixup = ''
-+    makeWrapperArgs+=("''${qtWrapperArgs[@]}")
-+  '';
-+
-   dependencies = with python3Packages; [
--    configparser
--    pyqt6
--    psutil
--    requests
-+    arrow
-     beautifulsoup4
-+    configparser
-+    dbus-python
-     keyring
--    requests-kerberos
-     lxml
--    dbus-python
--    python-dateutil
-+    psutil
-+    pyqt6
-     pysocks
-+    python-dateutil
-+    requests
-+    requests-kerberos
-+  ];
-+
-+  nativeCheckInputs = with python3Packages; [
-+    pylint
-+    pytestCheckHook
-   ];
- 
--  meta = with lib; {
-+  meta = {
-     description = "Status monitor for the desktop";
-     homepage = "https://nagstamon.de/";
--    license = licenses.gpl2Plus;
--    maintainers = with maintainers; [
-+    changelog = "https://github.com/HenriWahl/Nagstamon/releases/tag/v${version}";
-+    license = lib.licenses.gpl2Plus;
-+    maintainers = with lib.maintainers; [
-       pSub
-       liberodark
-     ];
-+    mainProgram = "nagstamon.py";
-+    # NameError: name 'bdist_rpm_options' is not defined. Did you mean: 'bdist_mac_options'?
-+    badPlatforms = [ lib.systems.inspect.patterns.isDarwin ];
-   };
- }
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/360227
+base-commit: 353af7d2d23b00da8dd76a76f4c553b768d881bd

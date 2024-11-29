@@ -1,15 +1,16 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] matrix-synapse: 1.119.0 -> 1.120.0
-Date: Fri, 29 Nov 2024 21:10:29 +0000
-Message-ID: <359402.merged.1732914629@nixpkgs.nixlore.dev>
+Date: Fri, 29 Nov 2024 21:11:02 +0000
+Message-ID: <359402.c2508667438@nixpkgs.nixlore.dev>
 In-Reply-To: <359402@nixpkgs.nixlore.dev>
 References: <359402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359402
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359402#issuecomment-2508667438
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 207dd001b471c387decc3daeb7cc38dc2488a39a.
+Successfully created backport PR for `release-24.05`:
+- #360231

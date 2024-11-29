@@ -1,13 +1,13 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.tensorflow: rename generated wheel from tensorflow_cpu to tensorflow
-Date: Fri, 29 Nov 2024 17:24:10 +0000
-Message-ID: <359605.rc1863801014@nixpkgs.nixlore.dev>
-In-Reply-To: <359605.patch.5bd4f7e74925@nixpkgs.nixlore.dev>
-References: <359605@nixpkgs.nixlore.dev> <359605.patch.5bd4f7e74925@nixpkgs.nixlore.dev>
+Date: Fri, 29 Nov 2024 17:26:13 +0000
+Message-ID: <359605.rc1863802439@nixpkgs.nixlore.dev>
+In-Reply-To: <359605.rc1863801014@nixpkgs.nixlore.dev>
+References: <359605@nixpkgs.nixlore.dev> <359605.rc1863801014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359605#discussion_r1863801014
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359605#discussion_r1863802439
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    # Hence, we manually rename the package to `tensorflow`.
 > +    lib.optionalString (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isx86_64 && (!cudaSupport))
 
-Why make this conditional on the platform? Is it unlikely that other platforms will get CPU support going forward?
+On other platforms, the wheel is already named `tensorflow`. Only the wheel for `x86_64-linux` is called `tensorflow_cpu`.

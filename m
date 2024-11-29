@@ -1,15 +1,15 @@
-From: "lostmsu" <lostmsu@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vscode-extensions: allow dependencies on other VSCode extensions
-Date: Fri, 29 Nov 2024 01:22:29 +0000
-Message-ID: <331738.c2506916547@nixpkgs.nixlore.dev>
-In-Reply-To: <331738@nixpkgs.nixlore.dev>
-References: <331738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] {nix,lix}: add withNixDebug overrideable
+Date: Fri, 29 Nov 2024 19:37:57 +0000
+Message-ID: <331794.closed.1732909077@nixpkgs.nixlore.dev>
+In-Reply-To: <331794@nixpkgs.nixlore.dev>
+References: <331794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331738#issuecomment-2506916547
-X-GitHub-Login: lostmsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331794
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If this is not implemented, extensions packs should not be part of nixpkgs, because they actually do not work. Perhaps should be marked unmaintained.
+Closed without merging.

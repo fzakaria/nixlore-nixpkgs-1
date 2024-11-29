@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "kovreee" <kovreee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] .github/labeler.yml: add ruby label for gem changes
-Date: Fri, 29 Nov 2024 09:12:34 +0000
-Message-ID: <357031.merged.1732871554@nixpkgs.nixlore.dev>
-In-Reply-To: <357031@nixpkgs.nixlore.dev>
-References: <357031@nixpkgs.nixlore.dev>
+Subject: Re: OBS Studio fails to use lossless audio
+Date: Fri, 29 Nov 2024 12:41:17 +0000
+Message-ID: <356683.c2507742829@nixpkgs.nixlore.dev>
+In-Reply-To: <356683@nixpkgs.nixlore.dev>
+References: <356683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357031
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356683#issuecomment-2507742829
+X-GitHub-Login: kovreee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e1c06e7f8462b77c52228c25807dc50bf0f3332d.
+hey korrat! can you explain how you fixed it? I am not really sure how to do that...

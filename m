@@ -1,19 +1,19 @@
-From: "dev-null-undefined" <dev-null-undefined@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Wrong type types.path for nullable config field.
-Date: Fri, 29 Nov 2024 19:29:01 +0000
-Message-ID: <360203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nexusmods-app: 0.6.3 -> 0.7.0
+Date: Fri, 29 Nov 2024 19:36:44 +0000
+Message-ID: <360174.r2470451533@nixpkgs.nixlore.dev>
+In-Reply-To: <360174@nixpkgs.nixlore.dev>
+References: <360174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/360203
-X-GitHub-Login: dev-null-undefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360174#pullrequestreview-2470451533
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/blob/4633a7c72337ea8fd23a4f2ba3972865e3ec685d/nixos/modules/services/monitoring/prometheus/exporters/mysqld.nix#L25
+Approved.
 
-The module config should allow null path if you don't want to specify the config, so the type should probably be something like
-`types.path or types.null`
+LGTM; untested - thanks!
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/360203
+Reviewed-by: l0b0 <l0b0@users.noreply.github.com>

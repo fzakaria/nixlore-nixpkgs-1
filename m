@@ -1,15 +1,15 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] pt2-clone: 1.70 -> 1.71
-Date: Fri, 29 Nov 2024 16:40:42 +0000
-Message-ID: <360158.reopened.1732898442@nixpkgs.nixlore.dev>
-In-Reply-To: <360158@nixpkgs.nixlore.dev>
-References: <360158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] samba: fix broken tarball URLs
+Date: Fri, 29 Nov 2024 16:41:06 +0000
+Message-ID: <360157.c2508132842@nixpkgs.nixlore.dev>
+In-Reply-To: <360157@nixpkgs.nixlore.dev>
+References: <360157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360158
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360157#issuecomment-2508132842
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+The directory structure looks quite different. Is this a mirror or something else?

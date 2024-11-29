@@ -1,27 +1,16 @@
-From: "poscat0x04" <poscat0x04@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nginxModules.njs: 0.8.4 -> 0.8.7
-Date: Fri, 29 Nov 2024 03:27:03 +0000
-Message-ID: <358923.rc1862888416@nixpkgs.nixlore.dev>
-In-Reply-To: <358923.rc1862619526@nixpkgs.nixlore.dev>
-References: <358923@nixpkgs.nixlore.dev> <358923.rc1862619526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libjxl: build against system lcms2
+Date: Fri, 29 Nov 2024 07:08:09 +0000
+Message-ID: <359039.c2507209148@nixpkgs.nixlore.dev>
+In-Reply-To: <359039@nixpkgs.nixlore.dev>
+References: <359039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358923#discussion_r1862888416
-X-GitHub-Login: poscat0x04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359039#issuecomment-2507209148
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/http/nginx/modules.nix b/pkgs/servers/http/nginx/modules.nix
-> @@ -505,11 +505,12 @@ let self = {
-> [...]
->      name = "njs";
-> -    src = fetchhg {
-> -      url = "https://hg.nginx.org/njs";
-> -      rev = "0.8.4";
-> -      sha256 = "sha256-SooPFx4WNEezPD+W/wmMLY+FdkGRoojLNUFbhn3Riyg=";
-> -      name = "nginx-njs";
-> +    src = fetchFromGitHub {
-> +      name = "njs";
-
-done
+The change broke `patchPhase`:
+- https://github.com/NixOS/nixpkgs/pull/359952

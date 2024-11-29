@@ -1,48 +1,177 @@
-From: "dansbandit" <dansbandit@users.noreply.github.com>
+From: "dansbandit" <4530687+dansbandit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cabal-desktop: init at 8.0.0
-Date: Fri, 29 Nov 2024 04:10:39 +0000
-Message-ID: <360039@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cabal-desktop: init at 8.0.0
+Date: Fri, 29 Nov 2024 04:10:40 +0000
+Message-ID: <360039.patch.61c64f9bb91d@nixpkgs.nixlore.dev>
+In-Reply-To: <360039@nixpkgs.nixlore.dev>
+References: <360039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360039
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360039/commits/61c64f9bb91da682c2f89cd7d9f88cfe768c09c1
 X-GitHub-Login: dansbandit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cabal-desktop is a desktop client for cabal, the p2p/decentralized/offline-first chat platform.
-
-changelog: https://github.com/cabal-club/cabal-desktop/blob/v8.0.0/CHANGELOG.md
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ca/cabal-desktop/package.nix | 152 ++++++++++++++++++++++
+ 1 file changed, 152 insertions(+)
+ create mode 100644 pkgs/by-name/ca/cabal-desktop/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/360039
-base-commit: 2f815b9c551591fedddffb68156c91658f47aba8
+diff --git a/pkgs/by-name/ca/cabal-desktop/package.nix b/pkgs/by-name/ca/cabal-desktop/package.nix
+new file mode 100644
+index 000000000000..493631b1908a
+--- /dev/null
++++ b/pkgs/by-name/ca/cabal-desktop/package.nix
+@@ -0,0 +1,152 @@
++{
++  lib,
++  stdenv,
++  fetchurl,
++  alsa-lib,
++  at-spi2-atk,
++  at-spi2-core,
++  atk,
++  autoPatchelfHook,
++  cairo,
++  cups,
++  dbus,
++  dpkg,
++  expat,
++  fontconfig,
++  glib,
++  glibc,
++  gcc-unwrapped,
++  gdk-pixbuf,
++  gsettings-desktop-schemas,
++  gtk3,
++  libx11,
++  libxscrnsaver,
++  libxcomposite,
++  libxcursor,
++  libxdamage,
++  libxext,
++  libxfixes,
++  libxi,
++  libxrandr,
++  libxrender,
++  libxtst,
++  libappindicator-gtk3,
++  libcap,
++  libdrm,
++  libgnome-keyring,
++  libgpg-error,
++  libnotify,
++  libsodium,
++  libudev0-shim,
++  libuuid,
++  libxcb,
++  libxshmfence,
++  makeWrapper,
++  mesa,
++  nspr,
++  nss,
++  pango,
++  wrapGAppsHook3,
++}:
++
++let
++
++  dependencies = [
++    alsa-lib
++    at-spi2-atk
++    at-spi2-core
++    atk
++    cairo
++    cups
++    dbus
++    expat
++    fontconfig
++    gdk-pixbuf
++    glib
++    gsettings-desktop-schemas
++    gtk3
++    libx11
++    libxscrnsaver
++    libxcomposite
++    libxcursor
++    libxdamage
++    libxext
++    libxfixes
++    libxi
++    libxrandr
++    libxrender
++    libxtst
++    libappindicator-gtk3
++    libcap
++    libdrm
++    libgnome-keyring
++    libgpg-error
++    libnotify
++    libsodium
++    libudev0-shim
++    libuuid
++    libxcb
++    libxshmfence
++    mesa
++    nspr
++    nss
++    pango
++    stdenv.cc.cc
++  ];
++
++  libPath =
++    lib.makeLibraryPath dependencies + ":" + lib.makeSearchPathOutput "lib" "lib64" dependencies;
++  binPath = lib.makeBinPath dependencies;
++in
++stdenv.mkDerivation (finalAttrs: {
++  pname = "cabal-desktop";
++  version = "8.0.0";
++
++  src = fetchurl {
++    url = "https://github.com/cabal-club/cabal-desktop/releases/download/v${finalAttrs.version}/cabal-desktop_${finalAttrs.version}_amd64.deb";
++    hash = "sha256-ajalBzJ1biMu7sF0rLm8gnftPz3SFv8otGptDICaxXc=";
++  };
++
++  nativeBuildInputs = [
++    autoPatchelfHook
++    dpkg
++    makeWrapper
++    wrapGAppsHook3
++  ];
++
++  __structuredAttrs = true;
++  strictDeps = true;
++  buildInputs = dependencies;
++
++  runtimeDependencies = lib.makeLibraryPath [
++    libudev0-shim
++  ];
++
++  installPhase = ''
++    runHook preInstall
++    mkdir -p $out/share/cabal-desktop $out/bin $out/lib
++    mv opt/Cabal/* $out/share/cabal-desktop
++    mv usr/share/* $out/share/
++    ln -s $out/share/cabal-desktop/cabal-desktop $out/bin/cabal-desktop
++    runHook preInstall
++
++    makeBinaryWrapper $out/share/cabal-desktop/cabal-desktop $out/bin/cabal-desktop \
++      --prefix LD_LIBRARY_PATH : ${libPath} \
++      --prefix PATH : ${binPath}
++  '';
++
++  preFixup = ''
++    substituteInPlace $out/share/applications/cabal-desktop.desktop \
++      --replace-fail "/opt/Cabal/cabal-desktop" "cabal-desktop"
++  '';
++
++  meta = {
++    homepage = "https://cabal.chat";
++    changelog = "https://github.com/cabal-club/cabal-desktop/blob/v${finalAttrs.version}/CHANGELOG.md";
++    description = "Desktop client for cabal, the p2p/decentralized/offline-first chat platform";
++    license = lib.licenses.agpl3Only;
++    maintainers = [ lib.maintainers.dansbandit ];
++    platforms = lib.platforms.linux;
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++  };
++})

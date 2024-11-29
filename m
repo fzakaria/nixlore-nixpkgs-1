@@ -1,44 +1,32 @@
-From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
+From: "r-vdp" <ramses@well-founded.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/41] nixos-rebuild-ng: move check for missing action argument earlier
-Date: Fri, 29 Nov 2024 20:14:16 +0000
-Message-ID: <360215.patch.cab7882bf521@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/41] nixos-rebuild-ng: make sure to copy the new closure when doing test or build
+Date: Fri, 29 Nov 2024 20:14:17 +0000
+Message-ID: <360215.patch.a61aede3688d@nixpkgs.nixlore.dev>
 In-Reply-To: <360215@nixpkgs.nixlore.dev>
 References: <360215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360215/commits/cab7882bf5215adc8b0187bcbd1c9454f68e493a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360215/commits/a61aede3688d97cd8dd47f311c7e898cc006d8f7
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py     | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py
-index a6153ae974f8..92394197110a 100644
+index 92394197110a..3371424ea214 100644
 --- a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py
 +++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py
-@@ -122,6 +122,10 @@ def parse_args(
-     if args.ask_sudo_password:
-         args.sudo = True
- 
-+    if args.help or args.action is None:
-+        r = run(["man", "8", "nixos-rebuild"], check=False)
-+        parser.exit(r.returncode)
-+
-     # TODO: use deprecated=True in Python >=3.13
-     if args.install_grub:
-         parser_warn("--install-grub deprecated, use --install-bootloader instead")
-@@ -154,10 +158,6 @@ def parse_args(
-     if args.flake and (args.file or args.attr):
-         parser.error("--flake cannot be used with --file or --attr")
- 
--    if args.help or args.action is None:
--        r = run(["man", "8", "nixos-rebuild"], check=False)
--        parser.exit(r.returncode)
--
-     return args, args_groups
- 
- 
+@@ -331,6 +331,9 @@ def execute(argv: list[str]) -> None:
+                     dry_run=dry_run,
+                     **build_flags,
+                 )
++            # If we are rolling back, the generation that we roll back to, should already be present on the remote
++            if not args.rollback:
++                nix.copy_closure(path_to_config, target_host, **copy_flags)
+             if action in (Action.TEST, Action.DRY_ACTIVATE):
+                 nix.switch_to_configuration(
+                     path_to_config,

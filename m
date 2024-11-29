@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.haversine: 2.8.1 -> 2.9.0
-Date: Fri, 29 Nov 2024 13:54:01 +0000
-Message-ID: <359987.merged.1732888441@nixpkgs.nixlore.dev>
-In-Reply-To: <359987@nixpkgs.nixlore.dev>
-References: <359987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mpvScripts: Use `lib.packagesFromDirectoryRecursive`
+Date: Fri, 29 Nov 2024 13:55:01 +0000
+Message-ID: <359866.c2507868183@nixpkgs.nixlore.dev>
+In-Reply-To: <359866@nixpkgs.nixlore.dev>
+References: <359866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359987
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359866#issuecomment-2507868183
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1cba7befa3d313ab9515550ba0c29f2d30ca16fb.
+@ofborg eval

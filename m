@@ -1,27 +1,36 @@
-From: "steeleduncan" <steeleduncan@users.noreply.github.com>
+From: "euank" <euank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vuetorrent: init at 2.18.0
-Date: Fri, 29 Nov 2024 10:03:09 +0000
-Message-ID: <358030.rc1863272429@nixpkgs.nixlore.dev>
-In-Reply-To: <358030.rc1854776976@nixpkgs.nixlore.dev>
-References: <358030@nixpkgs.nixlore.dev> <358030.rc1854776976@nixpkgs.nixlore.dev>
+Subject: Re: Anki black screen start
+Date: Fri, 29 Nov 2024 11:06:42 +0000
+Message-ID: <357839.c2507587413@nixpkgs.nixlore.dev>
+In-Reply-To: <357839@nixpkgs.nixlore.dev>
+References: <357839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358030#discussion_r1863272429
-X-GitHub-Login: steeleduncan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357839#issuecomment-2507587413
+X-GitHub-Login: euank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/vu/vuetorrent/package.nix b/pkgs/by-name/vu/vuetorrent/package.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +  version = "2.18.0";
-> +
-> +  src = fetchzip {
-> +    url = "https://github.com/VueTorrent/VueTorrent/releases/download/v${version}/vuetorrent.zip";
-> +    hash = "sha256-Z+N1RgcF67R6hWEfmfBls1+YLWkhEJQuOVqXXJCyptE=";
-> +  };
-> +
-> +  installPhase = ''
+Hey, thanks for the report!
 
-Sorry, that wasn't clear. Yes, the first line of the `installPhase` should be `runHook preInstall` and the last line should be `runHook postInstall`
+I can't reproduce it on my machine, and based on "VULKAN: vkCreateImage failed" in the log, it seems like it could be graphics driver dependent.
+
+I'm using wayland + the amdgpu drivers with no issues for what it's worth.
+
+Would you mind trying the upstream debugging info from upstream [here](https://docs.ankiweb.net/platform/linux/display-issues.html)?
+
+Specifically, try:
+
+```
+echo software > ~/.local/share/Anki2/gldriver6
+```
+
+and see if it runs after that.
+
+If that doesn't work, mind also providing:
+
+1. Desktop environment / compositor (i.e. `sway` or such)
+2. Graphics driver / graphics card
+
+I'm curious if anyone with similar hardware/drivers can repro it or not

@@ -1,17 +1,17 @@
-From: "yellowhat" <yellowhat@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: make-disk-image.nix: `cannot initialize fsdev 'sa'`
-Date: Fri, 29 Nov 2024 14:06:45 +0000
-Message-ID: <359782.c2507889397@nixpkgs.nixlore.dev>
-In-Reply-To: <359782@nixpkgs.nixlore.dev>
-References: <359782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vkdt: 0.9.0 -> 0.9.1
+Date: Fri, 29 Nov 2024 14:06:55 +0000
+Message-ID: <360000.r2469993954@nixpkgs.nixlore.dev>
+In-Reply-To: <360000@nixpkgs.nixlore.dev>
+References: <360000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/359782#issuecomment-2507889397
-X-GitHub-Login: yellowhat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360000#pullrequestreview-2469993954
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks
+Approved.
 
-The host itself is also nixos-unstable.
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

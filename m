@@ -1,40 +1,17 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treefmt2: 2.1.0 -> 2.1.1
-Date: Fri, 29 Nov 2024 14:21:15 +0000
-Message-ID: <360123.c2507914545@nixpkgs.nixlore.dev>
-In-Reply-To: <360123@nixpkgs.nixlore.dev>
-References: <360123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes-controller-tools: 0.16.4 -> 0.16.5
+Date: Fri, 29 Nov 2024 14:21:16 +0000
+Message-ID: <360127.r2470023166@nixpkgs.nixlore.dev>
+In-Reply-To: <360127@nixpkgs.nixlore.dev>
+References: <360127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360123#issuecomment-2507914545
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360127#pullrequestreview-2470023166
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 360123`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- treefmt2
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- treefmt2
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- treefmt2
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

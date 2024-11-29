@@ -1,17 +1,17 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nginx: don't disable IPC
-Date: Fri, 29 Nov 2024 16:42:09 +0000
-Message-ID: <360008.c2508134029@nixpkgs.nixlore.dev>
-In-Reply-To: <360008@nixpkgs.nixlore.dev>
-References: <360008@nixpkgs.nixlore.dev>
+Subject: Re: Bibata-modern-classic main curser isbroken now
+Date: Fri, 29 Nov 2024 16:44:32 +0000
+Message-ID: <359821.c2508136839@nixpkgs.nixlore.dev>
+In-Reply-To: <359821@nixpkgs.nixlore.dev>
+References: <359821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360008#issuecomment-2508134029
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/359821#issuecomment-2508136839
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> You need to have a location which presumably uses complex regexs.
+Closing as the PR linked above has been merged.
 
-Didn't find a suitable variant.
+@istudyatuni the program in the screenshot is `nvd`.

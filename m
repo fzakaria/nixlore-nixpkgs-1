@@ -1,47 +1,116 @@
-From: "nathanregner" <nathanregner@users.noreply.github.com>
+From: "Nathan Regner" <nathanregner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] buildGraalvm: fix build on x86_64-darwin
-Date: Fri, 29 Nov 2024 23:06:04 +0000
-Message-ID: <360254@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] buildGraalvm: fix build on x86_64-darwin
+Date: Fri, 29 Nov 2024 23:06:05 +0000
+Message-ID: <360254.patch.83b526817ad2@nixpkgs.nixlore.dev>
+In-Reply-To: <360254@nixpkgs.nixlore.dev>
+References: <360254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360254
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360254/commits/83b526817ad2a8a834a46e290110617fe3391bf0
 X-GitHub-Login: nathanregner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related: https://github.com/NixOS/nixpkgs/issues/354059
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../community-edition/buildGraalvm.nix        | 26 ++++++++++++++-----
+ .../graalvm/community-edition/default.nix     |  6 -----
+ 2 files changed, 20 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/360254
-base-commit: 36f2ee4d6f170990679831860e08e4f258d13a35
+diff --git a/pkgs/development/compilers/graalvm/community-edition/buildGraalvm.nix b/pkgs/development/compilers/graalvm/community-edition/buildGraalvm.nix
+index 6db4e4312f29..366e2a9c17d7 100644
+--- a/pkgs/development/compilers/graalvm/community-edition/buildGraalvm.nix
++++ b/pkgs/development/compilers/graalvm/community-edition/buildGraalvm.nix
+@@ -1,10 +1,11 @@
+ { lib
+ , stdenv
+ , alsa-lib
++, apple-sdk_11
+ , autoPatchelfHook
+ , cairo
+ , cups
+-, darwin
++, darwinMinVersionHook
+ , fontconfig
+ , glib
+ , glibc
+@@ -29,10 +30,12 @@ let
+     "lib"
+     "stdenv"
+     "alsa-lib"
++    "apple-sdk_11"
+     "autoPatchelfHook"
+     "cairo"
+     "cups"
+     "darwin"
++    "darwinMinVersionHook"
+     "fontconfig"
+     "glib"
+     "glibc"
+@@ -106,8 +109,7 @@ let
+     nativeBuildInputs = [ unzip makeWrapper ]
+       ++ lib.optional stdenv.hostPlatform.isLinux autoPatchelfHook;
+ 
+-    propagatedBuildInputs = [ setJavaClassPath zlib ]
+-      ++ lib.optional stdenv.hostPlatform.isDarwin darwin.apple_sdk_11_0.frameworks.Foundation;
++    propagatedBuildInputs = [ setJavaClassPath zlib ];
+ 
+     buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
+       alsa-lib # libasound.so wanted by lib/libjsound.so
+@@ -118,13 +120,15 @@ let
+       xorg.libXi
+       xorg.libXrender
+       xorg.libXtst
+-    ];
++    ] ++ (lib.optionals stdenv.hostPlatform.isDarwin [
++        apple-sdk_11
++        (darwinMinVersionHook "11.0")
++      ]);
+ 
+     postInstall =
+       let
+         cLibsAsFlags = (map (l: "--add-flags '-H:CLibraryPath=${l}/lib'") cLibs);
+         preservedNixVariables = [
+-          "-ELOCALE_ARCHIVE"
+           "-ENIX_BINTOOLS"
+           "-ENIX_BINTOOLS_WRAPPER_TARGET_HOST_${stdenv.cc.suffixSalt}"
+           "-ENIX_BUILD_CORES"
+@@ -134,10 +138,20 @@ let
+           "-ENIX_CFLAGS_COMPILE"
+           "-ENIX_HARDENING_ENABLE"
+           "-ENIX_LDFLAGS"
++        ] ++ lib.optionals stdenv.hostPlatform.isLinux [
++          "-ELOCALE_ARCHIVE"
++        ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
++          "-EDEVELOPER_DIR"
++          "-EDEVELOPER_DIR_FOR_BUILD"
++          "-EDEVELOPER_DIR_FOR_TARGET"
++          "-EMACOSX_DEPLOYMENT_TARGET"
++          "-EMACOSX_DEPLOYMENT_TARGET_FOR_BUILD"
++          "-EMACOSX_DEPLOYMENT_TARGET_FOR_TARGET"
++          "-ENIX_APPLE_SDK_VERSION"
+         ];
+         preservedNixVariablesAsFlags = (map (f: "--add-flags '${f}'") preservedNixVariables);
+       in
+-      ''
++        ''
+         # jni.h expects jni_md.h to be in the header search path.
+         ln -sf $out/include/linux/*_md.h $out/include/
+ 
+diff --git a/pkgs/development/compilers/graalvm/community-edition/default.nix b/pkgs/development/compilers/graalvm/community-edition/default.nix
+index c546d65ef02c..2c703dd502b2 100644
+--- a/pkgs/development/compilers/graalvm/community-edition/default.nix
++++ b/pkgs/development/compilers/graalvm/community-edition/default.nix
+@@ -4,12 +4,6 @@
+ 
+ lib.makeScope pkgs.newScope (self:
+ {
+-  stdenv =
+-    if pkgs.stdenv.hostPlatform.isDarwin then
+-      pkgs.darwin.apple_sdk_11_0.stdenv
+-    else
+-      pkgs.stdenv;
+-
+   buildGraalvm = self.callPackage ./buildGraalvm.nix;
+ 
+   buildGraalvmProduct = self.callPackage ./buildGraalvmProduct.nix;

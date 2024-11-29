@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking: Migrate from PCRE to PCRE2
-Date: Thu, 28 Nov 2024 23:14:59 +0000
-Message-ID: <356387.c2506843834@nixpkgs.nixlore.dev>
-In-Reply-To: <356387@nixpkgs.nixlore.dev>
-References: <356387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nav: init at 1.2.1
+Date: Fri, 29 Nov 2024 07:38:05 +0000
+Message-ID: <356071.r2469266606@nixpkgs.nixlore.dev>
+In-Reply-To: <356071@nixpkgs.nixlore.dev>
+References: <356071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356387#issuecomment-2506843834
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356071#pullrequestreview-2469266606
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We need to be careful with services that have systemd hardening because they can block the PCRE2 jit like eg https://github.com/NixOS/nixpkgs/pull/179444
+Approved.
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

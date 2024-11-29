@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] updatecli: 0.82.0 -> 0.88.0
-Date: Fri, 29 Nov 2024 08:49:16 +0000
-Message-ID: <360016.c2507343885@nixpkgs.nixlore.dev>
-In-Reply-To: <360016@nixpkgs.nixlore.dev>
-References: <360016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.nbmake: disable unreliable tests
+Date: Fri, 29 Nov 2024 08:52:55 +0000
+Message-ID: <359867.r2469392898@nixpkgs.nixlore.dev>
+In-Reply-To: <359867@nixpkgs.nixlore.dev>
+References: <359867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360016#issuecomment-2507343885
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359867#pullrequestreview-2469392898
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One or more checks are still pending, please retry after they are done. darwin checks can be ignored.
+Approved.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

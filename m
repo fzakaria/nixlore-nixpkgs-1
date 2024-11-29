@@ -1,15 +1,15 @@
-From: "Steinhagen" <Steinhagen@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] protonvpn-gui: 4.7.4 -> 4.8.0
-Date: Fri, 29 Nov 2024 08:34:03 +0000
-Message-ID: <359877.c2507320961@nixpkgs.nixlore.dev>
-In-Reply-To: <359877@nixpkgs.nixlore.dev>
-References: <359877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ant: modernize, make `apacheAnt` an alias
+Date: Fri, 29 Nov 2024 08:40:34 +0000
+Message-ID: <360019.closed.1732869634@nixpkgs.nixlore.dev>
+In-Reply-To: <360019@nixpkgs.nixlore.dev>
+References: <360019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359877#issuecomment-2507320961
-X-GitHub-Login: Steinhagen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360019
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Everything seems to work fine with this update. Probably all dependencies of ProtonVPN should be verified if they are correctly working on other non-x86 platforms.
+Closed without merging.

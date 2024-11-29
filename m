@@ -1,86 +1,44 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "0n-s" <0n-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.asteroid-filterbanks: fix tests
-Date: Fri, 29 Nov 2024 12:50:49 +0000
-Message-ID: <360116.c2507759779@nixpkgs.nixlore.dev>
-In-Reply-To: <360116@nixpkgs.nixlore.dev>
-References: <360116@nixpkgs.nixlore.dev>
+Subject: libaom bin: please include `noise_model` & `photon_noise_table`.
+Date: Fri, 29 Nov 2024 12:54:06 +0000
+Message-ID: <360120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360116#issuecomment-2507759779
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/360120
+X-GitHub-Login: 0n-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Issue description
+These are programs in the libaom examples directory. They are quite useful for AV1's film grain feature.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- `noise_model` generates film grain tables based on a source & its denoised version, allowing it to work with almost any video's noise.
+- `photon_noise_table` generates tables suitable for the photon noise that exists in recordings from a digital camera.
 
-Command: `nixpkgs-review pr 360116`
+Please include them in the `bin` output.
 
----
-### `x86_64-linux`
+Despite being from `libaom`, the tables these tools generate can be used by a variety of encoders (I believe SVT-AV1 & the newest version of x265 can, at least).
 
-  :x: 8 packages failed to build:
+### Steps to reproduce
+1. Install libaom.
+2. The aforementioned binaries aren't available.
 
-- python311Packages.asteroid-filterbanks
-- python311Packages.asteroid-filterbanks.dist
-- python311Packages.pyannote-audio
-- python311Packages.pyannote-audio.dist
-- python312Packages.pyannote-audio
-- python312Packages.pyannote-audio.dist
-- whisper-ctranslate2
-- whisper-ctranslate2.dist
+### Maintainer ping
+@primeos
+@kiloreux
+@dandellion
 
-  :white_check_mark: 2 packages built:
-
-- python312Packages.asteroid-filterbanks
-- python312Packages.asteroid-filterbanks.dist
-
----
-### `aarch64-linux`
-
-  :x: 10 packages failed to build:
-
-- python311Packages.asteroid-filterbanks
-- python311Packages.asteroid-filterbanks.dist
-- python311Packages.pyannote-audio
-- python311Packages.pyannote-audio.dist
-- python312Packages.asteroid-filterbanks
-- python312Packages.asteroid-filterbanks.dist
-- python312Packages.pyannote-audio
-- python312Packages.pyannote-audio.dist
-- whisper-ctranslate2
-- whisper-ctranslate2.dist
+## Technical details
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.11.5, NixOS, 24.11 (Vicuna), 24.11pre696981.18536bf04cd7`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.9`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
 
 ---
-### `x86_64-darwin`
-
-  :x: 2 packages failed to build:
-
-- python311Packages.asteroid-filterbanks
-- python311Packages.asteroid-filterbanks.dist
-
-  :white_check_mark: 2 packages built:
-
-- python312Packages.asteroid-filterbanks
-- python312Packages.asteroid-filterbanks.dist
-
----
-### `aarch64-darwin`
-
-  :x: 8 packages failed to build:
-
-- python311Packages.asteroid-filterbanks
-- python311Packages.asteroid-filterbanks.dist
-- python311Packages.pyannote-audio
-- python311Packages.pyannote-audio.dist
-- python312Packages.pyannote-audio
-- python312Packages.pyannote-audio.dist
-- whisper-ctranslate2
-- whisper-ctranslate2.dist
-
-  :white_check_mark: 2 packages built:
-
-- python312Packages.asteroid-filterbanks
-- python312Packages.asteroid-filterbanks.dist
+GitHub: https://github.com/NixOS/nixpkgs/issues/360120

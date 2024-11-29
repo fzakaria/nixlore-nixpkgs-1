@@ -1,23 +1,26 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] appimageTools: use version
+Subject: Re: [PATCH 0/1] sidequest: fix fhsenv version
 Date: Fri, 29 Nov 2024 18:05:03 +0000
-Message-ID: <359930.rc1863829404@nixpkgs.nixlore.dev>
-In-Reply-To: <359930.patch.0c64b29d2ac3@nixpkgs.nixlore.dev>
-References: <359930@nixpkgs.nixlore.dev> <359930.patch.0c64b29d2ac3@nixpkgs.nixlore.dev>
+Message-ID: <359965.c2508220712@nixpkgs.nixlore.dev>
+In-Reply-To: <359965@nixpkgs.nixlore.dev>
+References: <359965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359930#discussion_r1863829404
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359965#issuecomment-2508220712
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/de/deskreen/package.nix b/pkgs/by-name/de/deskreen/package.nix
-> @@ -4,7 +4,7 @@
->  , appimageTools
->  }:
->  
-> -stdenvNoCC.mkDerivation (finalAttrs: {
-> +stdenvNoCC.mkDerivation (finalAttrs: rec {
+## `nixpkgs-review` result
 
-no `rec` please
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 359965`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- sidequest

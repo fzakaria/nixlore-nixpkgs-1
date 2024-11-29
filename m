@@ -1,138 +1,133 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/41] nixos-rebuild-ng: move reexec earlier
-Date: Fri, 29 Nov 2024 20:14:14 +0000
-Message-ID: <360215.patch.c50144ab79b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/41] nixos-rebuild-ng: add SSH_DEFAULT_OPTS to copy-closure
+Date: Fri, 29 Nov 2024 20:14:15 +0000
+Message-ID: <360215.patch.b118371ebb1f@nixpkgs.nixlore.dev>
 In-Reply-To: <360215@nixpkgs.nixlore.dev>
 References: <360215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360215/commits/c50144ab79b9a5cbeea195f032be2f8bb5a73147
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360215/commits/b118371ebb1fe22a0723f72832b9062dc1597deb
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../src/nixos_rebuild/__init__.py             | 82 ++++++++++++-------
- 1 file changed, 52 insertions(+), 30 deletions(-)
+ .../ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py | 14 ++++++++------
+ .../src/nixos_rebuild/process.py                 |  2 +-
+ .../ni/nixos-rebuild-ng/src/tests/test_nix.py    | 16 ++++++++++------
+ 3 files changed, 19 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py
-index d51a3c273c33..a6153ae974f8 100644
---- a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py
-+++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py
-@@ -11,7 +11,7 @@ from typing import assert_never
- from . import nix
- from .models import Action, BuildAttr, Flake, NRError, Profile
- from .process import Remote, cleanup_ssh
--from .utils import LogFormatter
-+from .utils import Args, LogFormatter
+diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py
+index 7cc606561404..e4e1c5663fcb 100644
+--- a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py
++++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py
+@@ -1,5 +1,6 @@
+ import logging
+ import os
++import shlex
+ from datetime import datetime
+ from importlib.resources import files
+ from pathlib import Path
+@@ -17,7 +18,7 @@ from .models import (
+     Profile,
+     Remote,
+ )
+-from .process import run_wrapper
++from .process import SSH_DEFAULT_OPTS, run_wrapper
+ from .utils import Args, dict_to_flags
  
- logger = logging.getLogger()
- logger.setLevel(logging.INFO)
-@@ -161,22 +161,60 @@ def parse_args(
-     return args, args_groups
+ FLAKE_FLAGS: Final = ["--extra-experimental-features", "nix-command flakes"]
+@@ -153,12 +154,13 @@ def copy_closure(
+             closure,
+         ],
+         extra_env={
+-            # for the remote to remote case, we can't use host.opts because it
+-            # includes the ControlPane opts that will not work in the remote,
+-            # because the temporary directory that we created will not exist
+-            "NIX_SSHOPTS": os.environ.get("NIX_SSHOPTS", "")
++            # for the remote to remote case, we can't add SSH_DEFAULT_OPTS to
++            # host.opts because it includes the ControlPane opts that will not
++            # work in the remote, because the temporary directory that we
++            # created will not exist
++            "NIX_SSHOPTS": shlex.join(host.opts)
+             if from_host and to_host
+-            else " ".join(host.opts)
++            else shlex.join(SSH_DEFAULT_OPTS + host.opts)
+         },
+         remote=from_host if to_host else None,
+     )
+diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/process.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/process.py
+index 54200f14d85a..a9e8d7dff295 100644
+--- a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/process.py
++++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/process.py
+@@ -38,7 +38,7 @@ class Remote:
+         if not host:
+             return None
+ 
+-        opts = os.getenv("NIX_SSHOPTS", "").split()
++        opts = shlex.split(os.getenv("NIX_SSHOPTS", ""))
+         if validate_opts:
+             cls._validate_opts(opts, ask_sudo_password)
+         sudo_password = None
+diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_nix.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_nix.py
+index 093cba93ef36..0a98270490f9 100644
+--- a/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_nix.py
++++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_nix.py
+@@ -8,6 +8,7 @@ import pytest
+ 
+ import nixos_rebuild.models as m
+ import nixos_rebuild.nix as n
++import nixos_rebuild.process as p
+ 
+ from .helpers import get_qualified_name
+ 
+@@ -108,7 +109,9 @@ def test_remote_build(mock_run: Any, monkeypatch: Any) -> None:
+                     "user@host",
+                     Path("/path/to/file"),
+                 ],
+-                extra_env={"NIX_SSHOPTS": "--ssh opts"},
++                extra_env={
++                    "NIX_SSHOPTS": " ".join(p.SSH_DEFAULT_OPTS + ["--ssh opts"])
++                },
+                 remote=None,
+             ),
+             call(
+@@ -159,7 +162,9 @@ def test_remote_build_flake(mock_run: Any) -> None:
+                     "user@host",
+                     Path("/path/to/file"),
+                 ],
+-                extra_env={"NIX_SSHOPTS": "--ssh opts"},
++                extra_env={
++                    "NIX_SSHOPTS": " ".join(p.SSH_DEFAULT_OPTS + ["--ssh opts"])
++                },
+                 remote=None,
+             ),
+             call(
+@@ -191,23 +196,22 @@ def test_copy_closure(mock_run: Any, monkeypatch: Any) -> None:
+     n.copy_closure(closure, target_host)
+     mock_run.assert_called_with(
+         ["nix-copy-closure", "--to", "user@target.host", closure],
+-        extra_env={"NIX_SSHOPTS": "--ssh target-opt"},
++        extra_env={"NIX_SSHOPTS": " ".join(p.SSH_DEFAULT_OPTS + ["--ssh target-opt"])},
+         remote=None,
+     )
+ 
+     n.copy_closure(closure, None, build_host)
+     mock_run.assert_called_with(
+         ["nix-copy-closure", "--from", "user@build.host", closure],
+-        extra_env={"NIX_SSHOPTS": "--ssh build-opt"},
++        extra_env={"NIX_SSHOPTS": " ".join(p.SSH_DEFAULT_OPTS + ["--ssh build-opt"])},
+         remote=None,
+     )
+ 
+-    monkeypatch.setenv("NIX_SSHOPTS", "--ssh build-target-opt")
+     n.copy_closure(closure, target_host, build_host)
+     mock_run.assert_called_with(
+         ["nix-copy-closure", "--to", "user@target.host", closure],
+         remote=build_host,
+-        extra_env={"NIX_SSHOPTS": "--ssh build-target-opt"},
++        extra_env={"NIX_SSHOPTS": "--ssh target-opt"},
+     )
  
  
-+def reexec(
-+    argv: list[str],
-+    args: argparse.Namespace,
-+    build_flags: dict[str, Args],
-+    flake_build_flags: dict[str, Args],
-+) -> None:
-+    drv = None
-+    try:
-+        # Need to set target_host=None, to avoid connecting to remote
-+        if flake := Flake.from_arg(args.flake, None):
-+            drv = nix.build_flake(
-+                "pkgs.nixos-rebuild-ng",
-+                flake,
-+                **flake_build_flags,
-+                no_link=True,
-+            )
-+        else:
-+            drv = nix.build(
-+                "pkgs.nixos-rebuild-ng",
-+                BuildAttr.from_arg(args.attr, args.file),
-+                **build_flags,
-+                no_out_link=True,
-+            )
-+    except CalledProcessError:
-+        logger.warning("could not find a newer version of nixos-rebuild")
-+
-+    if drv:
-+        new = drv / "bin/nixos-rebuild-ng"
-+        current = Path(argv[0])
-+        # Disable re-exec during development
-+        if current.name != "__main__.py" and new != current:
-+            logging.debug(
-+                "detected newer version of script, re-exec'ing, current=%s, new=%s",
-+                argv[0],
-+                new,
-+            )
-+            cleanup_ssh()
-+            os.execve(new, argv, os.environ | {"_NIXOS_REBUILD_REEXEC": "1"})
-+
-+
- def execute(argv: list[str]) -> None:
-     args, args_groups = parse_args(argv)
- 
-+    atexit.register(cleanup_ssh)
-+
-     common_flags = vars(args_groups["common_flags"])
-     common_build_flags = common_flags | vars(args_groups["common_build_flags"])
-     build_flags = common_build_flags | vars(args_groups["classic_build_flags"])
-     flake_build_flags = common_build_flags | vars(args_groups["flake_build_flags"])
-     copy_flags = common_flags | vars(args_groups["copy_flags"])
- 
--    atexit.register(cleanup_ssh)
-+    if args.upgrade or args.upgrade_all:
-+        nix.upgrade_channels(bool(args.upgrade_all))
- 
--    profile = Profile.from_arg(args.profile_name)
--    build_host = Remote.from_arg(args.build_host, False, validate_opts=False)
--    target_host = Remote.from_arg(args.target_host, args.ask_sudo_password)
--    build_attr = BuildAttr.from_arg(args.attr, args.file)
--    flake = Flake.from_arg(args.flake, target_host)
-     action = Action(args.action)
-     # Only run shell scripts from the Nixpkgs tree if the action is
-     # "switch", "boot", or "test". With other actions (such as "build"),
-@@ -185,32 +223,16 @@ def execute(argv: list[str]) -> None:
-     # untrusted tree.
-     can_run = action in (Action.SWITCH, Action.BOOT, Action.TEST)
- 
--    if args.upgrade or args.upgrade_all:
--        nix.upgrade_channels(bool(args.upgrade_all))
--
-     # Re-exec to a newer version of the script before building to ensure we get
-     # the latest fixes
-     if can_run and not args.fast and not os.environ.get("_NIXOS_REBUILD_REEXEC"):
--        try:
--            if flake:
--                drv = nix.build_flake(
--                    "pkgs.nixos-rebuild-ng", flake, **flake_build_flags
--                )
--            else:
--                drv = nix.build("pkgs.nixos-rebuild-ng", build_attr, **build_flags)
--            new = drv / "bin/nixos-rebuild-ng"
--            current = Path(argv[0])
--            # Disable re-exec during development
--            if current.name != "__main__.py" and new != current:
--                logging.debug(
--                    "detected newer version of script, re-exec'ing, current=%s, new=%s",
--                    argv[0],
--                    new,
--                )
--                cleanup_ssh()
--                os.execve(new, argv, os.environ | {"_NIXOS_REBUILD_REEXEC": "1"})
--        except CalledProcessError:
--            logger.warning("could not find a newer version of nixos-rebuild")
-+        reexec(argv, args, build_flags, flake_build_flags)
-+
-+    profile = Profile.from_arg(args.profile_name)
-+    target_host = Remote.from_arg(args.target_host, args.ask_sudo_password)
-+    build_host = Remote.from_arg(args.build_host, False, validate_opts=False)
-+    build_attr = BuildAttr.from_arg(args.attr, args.file)
-+    flake = Flake.from_arg(args.flake, target_host)
- 
-     if can_run and not flake:
-         nixpkgs_path = nix.find_file("nixpkgs", **build_flags)

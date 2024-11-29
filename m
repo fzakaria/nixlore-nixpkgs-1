@@ -1,51 +1,20 @@
-From: "pwaller" <pwaller@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: rsync build varies according to kernel cmdline ipv6.disable
-Date: Fri, 29 Nov 2024 15:58:48 +0000
-Message-ID: <360152@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] libblake3: 1.5.4 -> 1.5.5
+Date: Fri, 29 Nov 2024 15:59:24 +0000
+Message-ID: <360153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/360152
-X-GitHub-Login: pwaller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360153
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Bot-based backport to `release-24.11`, triggered by a label in #359566.
 
-Rsync is not currently reproducible. Upstream issue: https://github.com/RsyncProject/rsync/issues/675
-
-On nixos-unstable:
-
-```
-nix build --rebuild nixpkgs/23e89b7da85c3640bbc2173fe04f4bd114342367#rsync
-```
-
-(or `nix-build --check -A rsync` from that commit)
-
-Reports:
-
-```
-error: derivation '/nix/store/gppvg32hwnf1h9dvf38mjwfrs74s12jz-rsync-3.3.0.drv' may not be deterministic: output '/nix/store/x850848v3xl4wxjqzc3q9jp7j6fbkh27-rsync-3.3.0' differs from '/nix/store/x850848v3xl4wxjqzc3q9jp7j6fbkh27-rsync-3.3.0.check'
-```
-
-Diffoscope output for the two paths show only the binaries differ, and they differ in various virtual addresses: [rsync-diffoscope.txt.gz](https://github.com/user-attachments/files/17961249/rsync-diffoscope.txt.gz)
-
-
-### Steps to reproduce
-
-* Grab rsync from cache.nixos.org.
-* Attempt to rebuild it.
-
-## Technical details
-
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 6.11.9, NixOS, 25.05 (Warbler), 25.05.20241119.23e89b7`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.24.10`
- - nixpkgs: `/nix/store/c9wv7i0af6mysmy65x6nvyfw5izzxv4g-source`
-```
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/360152
+GitHub: https://github.com/NixOS/nixpkgs/pull/360153
+base-commit: 7d6dc5f9861f78d546890fd4dba34c21ce1bb80e

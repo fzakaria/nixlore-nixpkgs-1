@@ -1,36 +1,20 @@
-From: "Alexis Hildebrandt" <afh@surryhill.net>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] got: 0.105 -> 0.106
-Date: Fri, 29 Nov 2024 10:17:44 +0000
-Message-ID: <360096.patch.c1d9c706d3b6@nixpkgs.nixlore.dev>
-In-Reply-To: <360096@nixpkgs.nixlore.dev>
-References: <360096@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] [Backport staging-24.11] python312Packages.tldextract: 5.1.2 -> 5.1.3
+Date: Fri, 29 Nov 2024 10:20:46 +0000
+Message-ID: <360097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360096/commits/c1d9c706d3b659049c36eb886b7775f28b230369
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360097
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/got/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `staging-24.11`, triggered by a label in #353812.
 
-diff --git a/pkgs/by-name/go/got/package.nix b/pkgs/by-name/go/got/package.nix
-index d48673c8a43a..3259ce5711e6 100644
---- a/pkgs/by-name/go/got/package.nix
-+++ b/pkgs/by-name/go/got/package.nix
-@@ -27,11 +27,11 @@ let
- in
- stdenv'.mkDerivation (finalAttrs: {
-   pname = "got";
--  version = "0.105";
-+  version = "0.106";
- 
-   src = fetchurl {
-     url = "https://gameoftrees.org/releases/portable/got-portable-${finalAttrs.version}.tar.gz";
--    hash = "sha256-MXPjYNzQb6JBvsMfxN+GKEP/7fKwEGBWgGgLDf1cokQ=";
-+    hash = "sha256-MHnXQsElBH3jOd2SPXXQuWCZWjpLVn7QjvNtESvbB8w=";
-   };
- 
-   nativeBuildInputs = [ pkg-config bison ]
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/360097
+base-commit: 218276caf9e97f519e5490192405992abd403d3f

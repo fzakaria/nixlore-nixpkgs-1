@@ -1,12 +1,12 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] websurfx: init at 1.20.7
-Date: Fri, 29 Nov 2024 08:17:57 +0000
-Message-ID: <359459.r2463654534@nixpkgs.nixlore.dev>
-In-Reply-To: <359459@nixpkgs.nixlore.dev>
-References: <359459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] acr-cli: init at 0.14
+Date: Fri, 29 Nov 2024 09:00:03 +0000
+Message-ID: <359508.r2469408502@nixpkgs.nixlore.dev>
+In-Reply-To: <359508@nixpkgs.nixlore.dev>
+References: <359508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359459#pullrequestreview-2463654534
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359508#pullrequestreview-2469408502
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

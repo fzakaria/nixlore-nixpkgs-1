@@ -1,19 +1,15 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alpaca: 2.8.0 -> 2.9.0
-Date: Fri, 29 Nov 2024 19:50:50 +0000
-Message-ID: <360033.r2470460281@nixpkgs.nixlore.dev>
-In-Reply-To: <360033@nixpkgs.nixlore.dev>
-References: <360033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: remove AndersonTorres from maintainers
+Date: Fri, 29 Nov 2024 19:53:47 +0000
+Message-ID: <360012.merged.1732910027@nixpkgs.nixlore.dev>
+In-Reply-To: <360012@nixpkgs.nixlore.dev>
+References: <360012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360033#pullrequestreview-2470460281
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360012
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Diff LGTM
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Merged into master as b9816a9ba61e67ec79692b761f37b19530fdad51.

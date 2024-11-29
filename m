@@ -1,15 +1,19 @@
-From: "ophestra" <ophestra@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] samba: fix broken tarball URLs
-Date: Fri, 29 Nov 2024 17:25:12 +0000
-Message-ID: <360157.c2508185213@nixpkgs.nixlore.dev>
+Date: Fri, 29 Nov 2024 17:26:11 +0000
+Message-ID: <360157.c2508186003@nixpkgs.nixlore.dev>
 In-Reply-To: <360157@nixpkgs.nixlore.dev>
 References: <360157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360157#issuecomment-2508185213
-X-GitHub-Login: ophestra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360157#issuecomment-2508186003
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It tries to download from https://www.samba.org/ftp/pub/samba/stable/samba-4.20.4.tar.gz which was silently moved to https://download.samba.org/pub/samba/stable/samba-4.20.4.tar.gz and now returns Not Found.
+> > Is there a command you're using to build without substituters? I'd like to try it myself.
+> 
+> Make sure samba's src is not present in the nix store then build with `--option build-use-substitutes true`.
+
+Sorry, what's the command? I'm not getting any failures with `nix-build --option build-use-substitutes true -A samba --check`.

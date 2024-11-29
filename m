@@ -1,15 +1,15 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] lomiri.lomiri-url-dispatcher: Fix libexec binary location in services
-Date: Fri, 29 Nov 2024 20:30:31 +0000
-Message-ID: <360004.c2508619095@nixpkgs.nixlore.dev>
-In-Reply-To: <360004@nixpkgs.nixlore.dev>
-References: <360004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.cryptodev: 1.13 -> 1.14
+Date: Fri, 29 Nov 2024 20:32:17 +0000
+Message-ID: <359871.c2508623748@nixpkgs.nixlore.dev>
+In-Reply-To: <359871@nixpkgs.nixlore.dev>
+References: <359871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360004#issuecomment-2508619095
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359871#issuecomment-2508623748
+X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test ayatana-indicators lomiri lomiri-system-settings
+The `linuxKernel.packages.linux_latest_libre.cryptodev` failure is unrelated. `linuxKernel.kernels.linux_latest_libre` is currently b0rken. See #359464.

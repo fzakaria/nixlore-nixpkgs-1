@@ -1,27 +1,31 @@
-From: "hadilq" <hadilq@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] androidenv: upgrade to repository2-3
-Date: Fri, 29 Nov 2024 18:24:43 +0000
-Message-ID: <360151.rc1863840788@nixpkgs.nixlore.dev>
-In-Reply-To: <360151.rc1863821822@nixpkgs.nixlore.dev>
-References: <360151@nixpkgs.nixlore.dev> <360151.rc1863821822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nexusmods-app: 0.6.3 -> 0.7.0
+Date: Fri, 29 Nov 2024 18:25:45 +0000
+Message-ID: <360174.rc1863841460@nixpkgs.nixlore.dev>
+In-Reply-To: <360174.rc1863836650@nixpkgs.nixlore.dev>
+References: <360174@nixpkgs.nixlore.dev> <360174.rc1863836650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360151#discussion_r1863840788
-X-GitHub-Login: hadilq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360174#discussion_r1863841460
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/mobile/androidenv/repo.json b/pkgs/development/mobile/androidenv/repo.json
-> @@ -15331,15 +18252,91 @@
+> diff --git a/pkgs/by-name/ne/nexusmods-app/package.nix b/pkgs/by-name/ne/nexusmods-app/package.nix
+> @@ -59,8 +59,14 @@ buildDotnetModule (finalAttrs: {
 > [...]
-> +            "url": "https://dl.google.com/android/repository/emulator-linux_x64-12658423.zip"
-> +          },
-> +          {
-> +            "os": "macosx",
-> +            "sha1": "88d045da40b76e9ff0893c4b477866bf0119ecd1",
-> +            "size": 320263693,
-> +            "url": "https://dl.google.com/android/repository/emulator-darwin_aarch64-12658423.zip"
-> +          },
+>  
+> -  dotnet-sdk = dotnetCorePackages.sdk_8_0;
+> -  dotnet-runtime = dotnetCorePackages.runtime_8_0;
+> +  # TODO: remove SDK 8; StrawberryShake currently needs it
+> +  dotnet-sdk =
+> +    with dotnetCorePackages;
+> +    combinePackages [
+> +      sdk_8_0
 
-Interesting! You are right! Let me check! We may need to iterate like this multiple times, since I don't have access to an aarch64 CPU, right now!
+Q: do both the sdk and the runtime get installed or is one only used for _building_ the derivation?
+
+I initially went with sdk because I guessed that the SDK was used for building and the runtime was installed as a runtime dep to allow running.
+
+I wanted to avoid inflating the final closure installed on end-users systems, but if you think a different approach is better that's fine by me :grinning:

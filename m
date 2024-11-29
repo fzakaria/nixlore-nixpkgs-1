@@ -1,27 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sv-lang: 3.0 -> 7.0
-Date: Fri, 29 Nov 2024 07:49:00 +0000
-Message-ID: <355401.rc1863089242@nixpkgs.nixlore.dev>
-In-Reply-To: <355401.patch.3c71f72eed9b@nixpkgs.nixlore.dev>
-References: <355401@nixpkgs.nixlore.dev> <355401.patch.3c71f72eed9b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] gdal: 3.9.3 -> 3.10.0
+Date: Fri, 29 Nov 2024 08:08:31 +0000
+Message-ID: <355220.c2507284590@nixpkgs.nixlore.dev>
+In-Reply-To: <355220@nixpkgs.nixlore.dev>
+References: <355220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355401#discussion_r1863089242
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355220#issuecomment-2507284590
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sv/sv-lang/package.nix b/pkgs/by-name/sv/sv-lang/package.nix
-> @@ -5,38 +5,24 @@
-> [...]
->      owner = "MikePopoloski";
->      repo = "slang";
->      rev = "v${version}";
-> -    sha256 = "sha256-v2sStvukLFMRXGeATxvizmnwEPDE4kwnS06n+37OrJA=";
-> +    sha256 = "sha256-msSc6jw2xbEZfOwtqwFEDIKcwf5SDKp+j15lVbNO98g=";
->    };
->  
-> +  broken = stdenv.hostPlatform.isDarwin;
+> [cogeotiff/rio-tiler#769](https://github.com/cogeotiff/rio-tiler/issues/769)
 
-This should be meta.broken :)
+If we can't provide a fix we should mark rio-tiler as broken to unblock this GDAL update.

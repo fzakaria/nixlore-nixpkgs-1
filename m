@@ -1,47 +1,48 @@
-From: "lostmsu" <lostmsu@users.noreply.github.com>
+From: "Victor Nova" <lostfreeman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] dotnet-dbus: init at 0.21.2
-Date: Fri, 29 Nov 2024 04:56:40 +0000
-Message-ID: <360047@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] added dotnet-dbus tool that generates C# code for D-Bus interfaces
+Date: Fri, 29 Nov 2024 04:56:41 +0000
+Message-ID: <360047.patch.25c633486e3a@nixpkgs.nixlore.dev>
+In-Reply-To: <360047@nixpkgs.nixlore.dev>
+References: <360047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360047
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360047/commits/25c633486e3aa517c3b8957fe793b44ad22e4a75
 X-GitHub-Login: lostmsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/tmds/Tmds.DBus?tab=readme-ov-file#example
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/do/dotnet-dbus/package.nix | 23 +++++++++++++++++++++++
+ 1 file changed, 23 insertions(+)
+ create mode 100644 pkgs/by-name/do/dotnet-dbus/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/360047
-base-commit: abf234f409a95f8d6e30691b8fe05ee9fce768e9
+diff --git a/pkgs/by-name/do/dotnet-dbus/package.nix b/pkgs/by-name/do/dotnet-dbus/package.nix
+new file mode 100644
+index 000000000000..6b8608327a69
+--- /dev/null
++++ b/pkgs/by-name/do/dotnet-dbus/package.nix
+@@ -0,0 +1,23 @@
++{ buildDotnetGlobalTool, lib }:
++
++buildDotnetGlobalTool {
++  pname = "dotnet-dbus";
++  version = "0.21.2";
++
++  nugetName = "Tmds.DBus.Tool";
++  nugetHash = "sha256-PUJ0hvKJT/gReWkiBffw8B/oSPG/rNXISidwEQF8uzA=";
++
++  meta = with lib; {
++    description = "dotnet-dbus - Tmds.DBus tool for generating C# code from D-Bus XML interface descriptions";
++    longDescription = ''
++      Tmds.DBus is a library that can be used to connect to D-Bus from .NET applications.
++      This tool helps generate C# code from D-Bus XML interface descriptions.
++    '';
++    downloadPage = "https://www.nuget.org/packages/Tmds.DBus.Tool";
++    homepage = "https://github.com/tmds/Tmds.DBus";
++    changelog = "https://github.com/tmds/Tmds.DBus/releases";
++    license = licenses.mit;
++    maintainers = with maintainers; [ lostmsu ];
++    mainProgram = "dotnet-dbus";
++  };
++}

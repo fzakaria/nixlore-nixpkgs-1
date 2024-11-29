@@ -1,26 +1,26 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] python312Packages.certbot-dns-cloudflare: ignore DeprecationWarning
-Date: Fri, 29 Nov 2024 10:20:49 +0000
-Message-ID: <360097.patch.dbf9a57cd10d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] python312Packages.certbot-dns-rfc2136: ignore DeprecationWarning
+Date: Fri, 29 Nov 2024 10:20:50 +0000
+Message-ID: <360097.patch.0584dc20f9c6@nixpkgs.nixlore.dev>
 In-Reply-To: <360097@nixpkgs.nixlore.dev>
 References: <360097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360097/commits/dbf9a57cd10d3ea576fb57f1fd57e04518b175af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360097/commits/0584dc20f9c61201e73df2f481f824de287b8acb
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 487e53512283f9ccd20fe0e9888c32adff7e1442)
+(cherry picked from commit 3dcad335b14fee939b4c2ae5c51f47b91a78072a)
 ---
- .../python-modules/certbot-dns-cloudflare/default.nix          | 3 ++-
+ .../development/python-modules/certbot-dns-rfc2136/default.nix | 3 ++-
  1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/certbot-dns-cloudflare/default.nix b/pkgs/development/python-modules/certbot-dns-cloudflare/default.nix
-index 1d0a48549c16..9833bed552d4 100644
---- a/pkgs/development/python-modules/certbot-dns-cloudflare/default.nix
-+++ b/pkgs/development/python-modules/certbot-dns-cloudflare/default.nix
+diff --git a/pkgs/development/python-modules/certbot-dns-rfc2136/default.nix b/pkgs/development/python-modules/certbot-dns-rfc2136/default.nix
+index d4883bd2ad02..c0910bdf40f8 100644
+--- a/pkgs/development/python-modules/certbot-dns-rfc2136/default.nix
++++ b/pkgs/development/python-modules/certbot-dns-rfc2136/default.nix
 @@ -28,7 +28,8 @@ buildPythonPackage rec {
      "-o cache_dir=$(mktemp -d)"
  

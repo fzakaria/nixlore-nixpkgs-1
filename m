@@ -1,15 +1,17 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "ophestra" <ophestra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scaleway-cli: 2.34.0 -> 2.35.0
-Date: Fri, 29 Nov 2024 17:08:10 +0000
-Message-ID: <360163.closed.1732900090@nixpkgs.nixlore.dev>
-In-Reply-To: <360163@nixpkgs.nixlore.dev>
-References: <360163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdePackages.phonon-vlc: fix src fetching
+Date: Fri, 29 Nov 2024 17:10:09 +0000
+Message-ID: <360156.c2508170234@nixpkgs.nixlore.dev>
+In-Reply-To: <360156@nixpkgs.nixlore.dev>
+References: <360156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360163
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360156#issuecomment-2508170234
+X-GitHub-Login: ophestra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> Oops.
+
+This is currently preventing build without substituters as the current link is dead.

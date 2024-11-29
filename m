@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tesh: fix build
-Date: Fri, 29 Nov 2024 08:35:50 +0000
-Message-ID: <357625.c2507323490@nixpkgs.nixlore.dev>
-In-Reply-To: <357625@nixpkgs.nixlore.dev>
-References: <357625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.strawberry-graphql: 0.243.1 -> 0.250.1
+Date: Fri, 29 Nov 2024 16:35:53 +0000
+Message-ID: <357733.c2508125788@nixpkgs.nixlore.dev>
+In-Reply-To: <357733@nixpkgs.nixlore.dev>
+References: <357733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357625#issuecomment-2507323490
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357733#issuecomment-2508125788
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #360075
+Closed by #357872.

@@ -1,19 +1,29 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chainsaw 2.9.2 -> 2.10.1
-Date: Fri, 29 Nov 2024 11:06:01 +0000
-Message-ID: <360011.r2469671604@nixpkgs.nixlore.dev>
-In-Reply-To: <360011@nixpkgs.nixlore.dev>
-References: <360011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] git-graph: unstable-23-01-14 -> 0.6.0
+Date: Fri, 29 Nov 2024 11:06:28 +0000
+Message-ID: <359806.rc1863357236@nixpkgs.nixlore.dev>
+In-Reply-To: <359806.patch.d1fc66799f00@nixpkgs.nixlore.dev>
+References: <359806@nixpkgs.nixlore.dev> <359806.patch.d1fc66799f00@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360011#pullrequestreview-2469671604
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359806#discussion_r1863357236
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/gi/git-graph/package.nix b/pkgs/by-name/gi/git-graph/package.nix
+> @@ -6,23 +6,23 @@
+> [...]
+> +  version = "0.6.0";
+>  
+>    src = fetchFromGitHub {
+>      owner = "mlange-42";
+>      repo = pname;
+> -    rev = "9bd54eb0aed6f108364bce9ad0bdff12077038fc";
+> -    hash = "sha256-tMM/mpt9yzZYSpnOGBuGLM0XTJiiyChfUrERMuyn3mQ=";
+> +    rev = "refs/tags/${version}";
 
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+```suggestion
+    rev = "${version}";
+```

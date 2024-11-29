@@ -1,21 +1,31 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/systems: elaborate properly with non-matching system / config / parsed args
-Date: Thu, 28 Nov 2024 20:34:17 +0000
-Message-ID: <351608.c2506733534@nixpkgs.nixlore.dev>
-In-Reply-To: <351608@nixpkgs.nixlore.dev>
-References: <351608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.hebi-py: init at 2.7.9
+Date: Fri, 29 Nov 2024 07:40:00 +0000
+Message-ID: <351799.rc1863079996@nixpkgs.nixlore.dev>
+In-Reply-To: <351799.r2469269460@nixpkgs.nixlore.dev>
+References: <351799@nixpkgs.nixlore.dev> <351799.r2469269460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351608#issuecomment-2506733534
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351799#discussion_r1863079996
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> will a later rule for a sub directory "take away" your code owner for the top-level?
+> diff --git a/pkgs/development/python-modules/hebi/default.nix b/pkgs/development/python-modules/hebi/default.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +  };
+> +
+> +  build-system = [ setuptools ];
+> +  dependencies = [
+> +    numpy
+> +    pyyaml
+> +  ];
+> +
 
-Indeed, [that's the case](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners#codeowners-syntax):
+```suggestion
 
-> If you want to match two or more code owners with the same pattern, all the code owners must be on the same line. If the code owners are not on the same line, the pattern matches only the last mentioned code owner.
+  doCheck = false; # no tests
 
-Not a problem though :slightly_smiling_face:
+```

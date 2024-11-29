@@ -1,22 +1,17 @@
-From: "lucc" <lucc@users.noreply.github.com>
+From: "IamTheCarl" <IamTheCarl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: vagrant
-Date: Fri, 29 Nov 2024 17:01:01 +0000
-Message-ID: <348938.c2508159894@nixpkgs.nixlore.dev>
-In-Reply-To: <348938@nixpkgs.nixlore.dev>
-References: <348938@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: haskellPackages.unordered-containers checks are freezing
+Date: Fri, 29 Nov 2024 17:26:00 +0000
+Message-ID: <349053.c2508185844@nixpkgs.nixlore.dev>
+In-Reply-To: <349053@nixpkgs.nixlore.dev>
+References: <349053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348938#issuecomment-2508159894
-X-GitHub-Login: lucc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349053#issuecomment-2508185844
+X-GitHub-Login: IamTheCarl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@johanneskastl because there is no option for vagrant you should be able to put the package into `home.packages`:
-~~~nix
-home.packages = [
-  (vagrant.override {withLibvirt=false;})
-];
-~~~
+I do not have v4l-utils installed, however I do find it interesting that now two of the packages discovered to cause this problem have something to do with video capture. I am wondering if there is a common dependency between those two (I could see obs depending on v4l in general) causing the issue. Searching through the dependency tree manually, I didn't find v4l-utils in obs-vkcapture's dependencies, but my search wasn't exhaustive.
 
-Otherwise you could check the FAQ: https://nix-community.github.io/home-manager/index.xhtml#_how_do_i_change_the_package_used_by_a_module
+v4l-utils has a dependency on libjpeg, which I did find on my system. I didn't find any of v4l-utils' other dependencies on my system.

@@ -1,50 +1,33 @@
-From: "rhelmot" <rhelmot@users.noreply.github.com>
+From: "Audrey Dutcher" <audrey@rhelmot.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bash-completion: hack around a release bug impacting BSDs
-Date: Fri, 29 Nov 2024 04:36:28 +0000
-Message-ID: <360045@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bash-completion: hack around a release bug impacting BSDs
+Date: Fri, 29 Nov 2024 04:36:29 +0000
+Message-ID: <360045.patch.801174a20057@nixpkgs.nixlore.dev>
+In-Reply-To: <360045@nixpkgs.nixlore.dev>
+References: <360045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360045
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360045/commits/801174a20057d252f7820298ba07543738b99f02
 X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 See https://github.com/scop/bash-completion/issues/1282
-
-Wow, this one is weird. There are just files missing from the release tarball that make the build fail on BSDs, and only on BSDs. Pending a new release, which I expect should happen very soon, this is a hackfix to get the build back up and running.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-  - [x] x86_64-freebsd (cross)
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ba/bash-completion/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/360045
-base-commit: abf234f409a95f8d6e30691b8fe05ee9fce768e9
+diff --git a/pkgs/by-name/ba/bash-completion/package.nix b/pkgs/by-name/ba/bash-completion/package.nix
+index 6408f0610ff6..40d4c564ff9e 100644
+--- a/pkgs/by-name/ba/bash-completion/package.nix
++++ b/pkgs/by-name/ba/bash-completion/package.nix
+@@ -61,6 +61,9 @@ stdenv.mkDerivation rec {
+ 
+   prePatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
+     sed -i -e 's/readlink -f/readlink/g' bash_completion completions/*
++  '' + lib.optionalString stdenv.hostPlatform.isFreeBSD ''
++    # please remove this next release!
++    touch completions/{pkg_delete,freebsd-update,kldload,kldunload,portinstall,portsnap,portupgrade}
+   '';
+ 
+   meta = with lib; {

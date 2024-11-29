@@ -1,33 +1,17 @@
-From: "yellowhat" <yellowhat@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: make-disk-image.nix: `cannot initialize fsdev 'sa'`
-Date: Fri, 29 Nov 2024 13:19:39 +0000
-Message-ID: <359782.c2507807806@nixpkgs.nixlore.dev>
-In-Reply-To: <359782@nixpkgs.nixlore.dev>
-References: <359782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glab: 1.49.0 -> 1.50.0
+Date: Fri, 29 Nov 2024 13:26:07 +0000
+Message-ID: <359935.c2507818066@nixpkgs.nixlore.dev>
+In-Reply-To: <359935@nixpkgs.nixlore.dev>
+References: <359935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/359782#issuecomment-2507807806
-X-GitHub-Login: yellowhat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359935#issuecomment-2507818066
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I do not get it, I am running:
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-```bash
-args=(
-    --interactive
-    --tty
-    --rm
-    --device /dev/kvm
-    --volume "${PWD}:/data:z"
-    --workdir /data
-)
-podman run "${args[@]}" docker.io/nixos/nix:latest
-
-nix --extra-experimental-features "flakes nix-command" build .#nixosConfigurations.qcow2.config.system.build.qcow2 --print-build-logs
-```
-
-and exactly the same `flake.nix` that you posted.
-
-I have been running in this way in the last 8 months almost daily.
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2135

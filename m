@@ -1,22 +1,20 @@
-From: "ophestra" <ophestra@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] samba: fix broken tarball URLs
-Date: Fri, 29 Nov 2024 17:28:03 +0000
-Message-ID: <360157.c2508187704@nixpkgs.nixlore.dev>
-In-Reply-To: <360157@nixpkgs.nixlore.dev>
-References: <360157@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-24.11]_ocamlPackages.sedlex:_3.2_?= =?utf-8?q?=E2=86=92_3.3?=
+Date: Fri, 29 Nov 2024 17:28:05 +0000
+Message-ID: <360171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360157#issuecomment-2508187704
-X-GitHub-Login: ophestra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360171
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > > Is there a command you're using to build without substituters? I'd like to try it myself.
-> > 
-> > 
-> > Make sure samba's src is not present in the nix store then build with `--option build-use-substitutes true`.
-> 
-> Sorry, what's the command? I'm not getting any failures with `nix-build --option build-use-substitutes true -A samba --check`.
+Bot-based backport to `release-24.11`, triggered by a label in #359890.
 
-Sorry I mistyped, it should be `--option build-use-substitutes false`, and you'll need to garbage collect to get rid of src from the nix store.
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/360171
+base-commit: c087c53eebb6de092103fb7812c50cceb482c8c6

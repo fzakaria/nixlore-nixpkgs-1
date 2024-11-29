@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] checkov: 3.2.316 -> 3.2.322
-Date: Fri, 29 Nov 2024 14:03:19 +0000
-Message-ID: <359969.merged.1732888999@nixpkgs.nixlore.dev>
-In-Reply-To: <359969@nixpkgs.nixlore.dev>
-References: <359969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.markdownify: 0.13.1 -> 0.14.1
+Date: Fri, 29 Nov 2024 14:05:57 +0000
+Message-ID: <360014.r2469992166@nixpkgs.nixlore.dev>
+In-Reply-To: <360014@nixpkgs.nixlore.dev>
+References: <360014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359969
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360014#pullrequestreview-2469992166
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8e9268dfbbdef415feed864f632c6e5cdbf188f7.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

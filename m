@@ -1,15 +1,17 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] android-studio: fix fhsenv version
-Date: Fri, 29 Nov 2024 22:04:57 +0000
-Message-ID: <359961.merged.1732917897@nixpkgs.nixlore.dev>
-In-Reply-To: <359961@nixpkgs.nixlore.dev>
-References: <359961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rl-2411: `lib` release notes
+Date: Fri, 29 Nov 2024 22:05:36 +0000
+Message-ID: <359887.r2470548285@nixpkgs.nixlore.dev>
+In-Reply-To: <359887@nixpkgs.nixlore.dev>
+References: <359887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359961
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359887#pullrequestreview-2470548285
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as da01f1f995ddea253db0f29a7dbb61100765457f.
+Approved.
+
+Reviewed-by: getchoo <getchoo@users.noreply.github.com>

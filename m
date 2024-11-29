@@ -1,15 +1,25 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: "asymmetric" <asymmetric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] git-graph: unstable-23-01-14 -> 0.6.0
-Date: Fri, 29 Nov 2024 11:07:23 +0000
-Message-ID: <359806.r2469672369@nixpkgs.nixlore.dev>
-In-Reply-To: <359806@nixpkgs.nixlore.dev>
-References: <359806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] taler-exchange: add missing script dependencies
+Date: Fri, 29 Nov 2024 11:07:47 +0000
+Message-ID: <359602.rc1863358829@nixpkgs.nixlore.dev>
+In-Reply-To: <359602.rc1863356360@nixpkgs.nixlore.dev>
+References: <359602@nixpkgs.nixlore.dev> <359602.rc1863356360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359806#pullrequestreview-2469672369
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359602#discussion_r1863358829
+X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/ta/taler-exchange/package.nix b/pkgs/by-name/ta/taler-exchange/package.nix
+> @@ -90,6 +92,13 @@ stdenv.mkDerivation (finalAttrs: {
+>      popd
+>    '';
+>  
+> +  postFixup = ''
+> +    for file in taler-config taler-exchange-kyc-{kycaid,persona}-converter.sh taler-unified-setup.sh; do
+> +      wrapProgram $out/bin/$file \
+> +        --prefix PATH : ${lib.makeBinPath [ gnunet ]}
+
+Also wget.

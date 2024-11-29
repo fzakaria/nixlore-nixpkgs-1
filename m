@@ -1,75 +1,45 @@
-From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
+From: "tensor5" <tensor5@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/41] nixos-rebuild-ng: fix cleanup_ssh
+Subject: [PATCH 0/4] kopia: add shell completion scripts
 Date: Fri, 29 Nov 2024 20:14:08 +0000
-Message-ID: <360215.patch.776c21be0fc8@nixpkgs.nixlore.dev>
-In-Reply-To: <360215@nixpkgs.nixlore.dev>
-References: <360215@nixpkgs.nixlore.dev>
+Message-ID: <360216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360215/commits/776c21be0fc89962e04a0b44dd65ec2ef6d5adc5
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360216
+X-GitHub-Login: tensor5
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../src/nixos_rebuild/process.py              |  4 +++-
- .../src/tests/test_process.py                 | 24 ++++++++++++++++++-
- 2 files changed, 26 insertions(+), 2 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/process.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/process.py
-index 6fa5be980c16..1c118d48b850 100644
---- a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/process.py
-+++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/process.py
-@@ -69,7 +69,9 @@ class RunKwargs(TypedDict, total=False):
- def cleanup_ssh(tmp_dir: Path) -> None:
-     "Close SSH ControlMaster connection."
-     for ctrl in tmp_dir.glob("ssh-*"):
--        subprocess.run(["ssh", "-o", f"ControlPath={ctrl}", "exit"], check=False)
-+        subprocess.run(
-+            ["ssh", "-o", f"ControlPath={ctrl}", "-O", "exit", "dummyhost"], check=False
-+        )
- 
- 
- def run_wrapper(
-diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_process.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_process.py
-index 57d3865bcef4..998ad5dedc83 100644
---- a/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_process.py
-+++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_process.py
-@@ -1,6 +1,6 @@
- from pathlib import Path
- from typing import Any
--from unittest.mock import patch
-+from unittest.mock import call, patch
- 
- import nixos_rebuild.models as m
- import nixos_rebuild.process as p
-@@ -8,6 +8,28 @@ import nixos_rebuild.process as p
- from .helpers import get_qualified_name
- 
- 
-+@patch(get_qualified_name(p.subprocess.run))
-+def test_cleanup_ssh(mock_run: Any, tmp_path: Path) -> None:
-+    (tmp_path / "ssh-conn").touch()
-+
-+    p.cleanup_ssh(tmp_path)
-+    mock_run.assert_has_calls(
-+        [
-+            call(
-+                [
-+                    "ssh",
-+                    "-o",
-+                    f"ControlPath={tmp_path}/ssh-conn",
-+                    "-O",
-+                    "exit",
-+                    "dummyhost",
-+                ],
-+                check=False,
-+            )
-+        ]
-+    )
-+
-+
- @patch(get_qualified_name(p.subprocess.run))
- def test_run(mock_run: Any) -> None:
-     p.run_wrapper(["test", "--with", "flags"], check=True)
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/360216
+base-commit: b9816a9ba61e67ec79692b761f37b19530fdad51

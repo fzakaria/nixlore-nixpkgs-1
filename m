@@ -1,25 +1,27 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nexusmods-app: fix passthru tests
-Date: Fri, 29 Nov 2024 21:11:07 +0000
-Message-ID: <354018.c2508667477@nixpkgs.nixlore.dev>
-In-Reply-To: <354018@nixpkgs.nixlore.dev>
-References: <354018@nixpkgs.nixlore.dev>
+Date: Fri, 29 Nov 2024 21:16:23 +0000
+Message-ID: <354018.rc1863938537@nixpkgs.nixlore.dev>
+In-Reply-To: <354018.patch.0462ffbc3070@nixpkgs.nixlore.dev>
+References: <354018@nixpkgs.nixlore.dev> <354018.patch.0462ffbc3070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354018#issuecomment-2508667477
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354018#discussion_r1863938537
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Build using
-> 
-> ```shell
-> $ nix-build -A pkgs.nexusmods-app.passthru.tests
-> ```
+> diff --git a/pkgs/by-name/ne/nexusmods-app/package.nix b/pkgs/by-name/ne/nexusmods-app/package.nix
+> @@ -140,15 +141,23 @@ buildDotnetModule (finalAttrs: {
+> [...]
+>        in
+> -      {
+> -        serve = runTest "serve" ''
+> -          NexusMods.App
+> -        '';
+> +      # TODO: Currently the CLI commands also launch the GUI, causing the test to fail
+> +      # https://github.com/Nexus-Mods/NexusMods.App/issues/2179
+> +      lib.optionalAttrs false {
 
-That finishes in less than a second on my machine, with no feedback and exit code 0. Adding `--check` does not change the outcome.
-
-`nix-build -A nexusmods-app --check` fails with this interesting message:
-
-> error: derivation '/nix/store/5xzldg25sballz8119xvrjsfrfjr9xdj-nexusmods-app-0.6.3.drv' may not be deterministic: output '/nix/store/7ccpwslwpnig1gfz99mbsq946bzb9vi9-nexusmods-app-0.6.3' differs
+`optional false` seems a bit of a hack, but I think I'd rather do this than comment it out...

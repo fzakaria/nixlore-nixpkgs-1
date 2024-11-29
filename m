@@ -1,17 +1,29 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: don't preserve ownership information in `defaultUnpack` hook
-Date: Fri, 29 Nov 2024 17:48:33 +0000
-Message-ID: <359873.c2508206265@nixpkgs.nixlore.dev>
-In-Reply-To: <359873@nixpkgs.nixlore.dev>
-References: <359873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.tensorflow: rename generated wheel from tensorflow_cpu to tensorflow
+Date: Fri, 29 Nov 2024 17:52:03 +0000
+Message-ID: <359605.rc1863821500@nixpkgs.nixlore.dev>
+In-Reply-To: <359605.rc1863801014@nixpkgs.nixlore.dev>
+References: <359605@nixpkgs.nixlore.dev> <359605.rc1863801014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359873#issuecomment-2508206265
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359605#discussion_r1863821500
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As a distributed filesystems engineer, the root cause for this failure you're experiencing almost certainly resides somewhere between your NFS server and its configuration and the mount options on your NFS client. An NFS server, properly mounted, should *absolutely* be able to hold all the permissions that `cp -p` is copying, and doubly so for the Nix store, which is world-readable without making use of the sticky bit or setuid/setgid bits.
+> diff --git a/pkgs/development/python-modules/tensorflow/bin.nix b/pkgs/development/python-modules/tensorflow/bin.nix
+> @@ -141,73 +141,96 @@ buildPythonPackage {
+> [...]
+> -        ''}
+> -      done
+> -    '';
+> +    # When using the cpu-only wheel, the final package will be named `tensorflow_cpu`.
+> +    # Then, in each package requiring `tensorflow`, our pythonRuntimeDepsCheck will fail with:
+> +    # importlib.metadata.PackageNotFoundError: No package metadata was found for tensorflow
+> +    # Hence, we manually rename the package to `tensorflow`.
+> +    lib.optionalString (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isx86_64 && (!cudaSupport))
 
-In particular, you're likely experiencing a problem caused by attempting to set ownership (chown/chgrp) without having the permissions to do so.
+That is because x86-64-linux is at this time the only platform with CPU support.
+
+Why is `!cudaSupport` insufficient? Isn't that like "I want the GPU version"?

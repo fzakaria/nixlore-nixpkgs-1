@@ -1,15 +1,22 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpvScripts.mpv-image-viewer: init at 0-unstable-2023-03-03
-Date: Thu, 28 Nov 2024 20:22:28 +0000
-Message-ID: <347323.c2506724635@nixpkgs.nixlore.dev>
-In-Reply-To: <347323@nixpkgs.nixlore.dev>
-References: <347323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zen-browser: init at 1.0.1-a.22
+Date: Fri, 29 Nov 2024 05:25:01 +0000
+Message-ID: <347222.r2469113111@nixpkgs.nixlore.dev>
+In-Reply-To: <347222@nixpkgs.nixlore.dev>
+References: <347222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347323#issuecomment-2506724635
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347222#pullrequestreview-2469113111
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for missing all of that on first review, I think I just stopped when I noticed the generic tests were missing  :sweat_smile:
+Approved.
+
+I had my doubts about the reproducibility of using git commit in build steps, but if the result doesn't affect the output drv, it shouldn't matter. 
+The upstream seems to be rapidly updating in line with upstream firefox releases.
+
+Leaving to @mweinelt, @emilazy  for approval.
+
+Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>

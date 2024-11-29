@@ -1,17 +1,17 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter-grammars.tree-sitter-twig: init
-Date: Fri, 29 Nov 2024 11:18:05 +0000
-Message-ID: <355404.rc1863371529@nixpkgs.nixlore.dev>
-In-Reply-To: <355404.rc1862937945@nixpkgs.nixlore.dev>
-References: <355404@nixpkgs.nixlore.dev> <355404.rc1862937945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sv-lang: 3.0 -> 7.0
+Date: Fri, 29 Nov 2024 11:33:51 +0000
+Message-ID: <355401.r2469719030@nixpkgs.nixlore.dev>
+In-Reply-To: <355401@nixpkgs.nixlore.dev>
+References: <355401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355404#discussion_r1863371529
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355401#pullrequestreview-2469719030
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-twig.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-twig.json
+Approved.
 
-I think the .json file is meant to be handwritten: see https://tree-sitter.github.io/tree-sitter/creating-parsers#command-init
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

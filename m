@@ -1,15 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nv-codec-headers: multiple-version support
-Date: Fri, 29 Nov 2024 00:14:27 +0000
-Message-ID: <356852.closed.1732839267@nixpkgs.nixlore.dev>
-In-Reply-To: <356852@nixpkgs.nixlore.dev>
-References: <356852@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_juce:_7.0.11_=E2=86=92_8.0.4?=
+Date: Fri, 29 Nov 2024 07:03:04 +0000
+Message-ID: <356771.c2507203653@nixpkgs.nixlore.dev>
+In-Reply-To: <356771@nixpkgs.nixlore.dev>
+References: <356771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356852
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356771#issuecomment-2507203653
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4892

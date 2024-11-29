@@ -1,74 +1,43 @@
-From: "Shogo Takata" <peshogo@gmail.com>
+From: "Nathan13888" <Nathan13888@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-deb: fix build failure
-Date: Fri, 29 Nov 2024 08:33:27 +0000
-Message-ID: <360072.patch.65ed34e2b70a@nixpkgs.nixlore.dev>
-In-Reply-To: <360072@nixpkgs.nixlore.dev>
-References: <360072@nixpkgs.nixlore.dev>
+Subject: Package request: windsurf
+Date: Fri, 29 Nov 2024 08:34:46 +0000
+Message-ID: <360073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360072/commits/65ed34e2b70a3ad9829b07c113705b89c01d0e4f
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/360073
+X-GitHub-Login: Nathan13888
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ae379c99c9e408db1b4a60434cd34b61131aeea4)
----
- pkgs/by-name/ca/cargo-deb/package.nix | 31 +++++++++++++++++++++------
- 1 file changed, 24 insertions(+), 7 deletions(-)
+## Project description
 
-diff --git a/pkgs/by-name/ca/cargo-deb/package.nix b/pkgs/by-name/ca/cargo-deb/package.nix
-index 1b3180e33813..59ecbd5bfdc6 100644
---- a/pkgs/by-name/ca/cargo-deb/package.nix
-+++ b/pkgs/by-name/ca/cargo-deb/package.nix
-@@ -1,8 +1,9 @@
--{ lib
--, rustPlatform
--, fetchFromGitHub
--, makeWrapper
--, dpkg
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  makeWrapper,
-+  dpkg,
- }:
- 
- rustPlatform.buildRustPackage rec {
-@@ -22,10 +23,23 @@ rustPlatform.buildRustPackage rec {
-     makeWrapper
-   ];
- 
--  # This is an FHS specific assert depending on glibc location
-   checkFlags = [
-+    # This is an FHS specific assert depending on glibc location
-     "--skip=dependencies::resolve_test"
-     "--skip=run_cargo_deb_command_on_example_dir_with_separate_debug_symbols"
-+    # The following tests require empty CARGO_BUILD_TARGET env variable, but we
-+    # set it ever since https://github.com/NixOS/nixpkgs/pull/298108.
-+    "--skip=build_with_command_line_compress_gz"
-+    "--skip=build_with_command_line_compress_xz"
-+    "--skip=build_with_explicit_compress_type_gz"
-+    "--skip=build_with_explicit_compress_type_xz"
-+    "--skip=build_workspaces"
-+    "--skip=cwd_dir1"
-+    "--skip=cwd_dir2"
-+    "--skip=cwd_dir3"
-+    "--skip=run_cargo_deb_command_on_example_dir"
-+    "--skip=run_cargo_deb_command_on_example_dir_with_variant"
-+    "--skip=run_cargo_deb_command_on_example_dir_with_version"
-   ];
- 
-   postInstall = ''
-@@ -38,6 +52,9 @@ rustPlatform.buildRustPackage rec {
-     mainProgram = "cargo-deb";
-     homepage = "https://github.com/kornelski/cargo-deb";
-     license = licenses.mit;
--    maintainers = with maintainers; [ Br1ght0ne matthiasbeyer ];
-+    maintainers = with maintainers; [
-+      Br1ght0ne
-+      matthiasbeyer
-+    ];
-   };
- }
+Another VS-code based editor similar to Cursor ([website](https://www.cursor.com/), [nixpkg](https://github.com/NixOS/nixpkgs/issues/309541)).
+
+* https://windsurf.ai/
+* https://x.com/codeiumdev/status/1856741823768879172
+
+## Metadata
+
+* homepage URL: https://codeium.com/windsurf
+* source URL: https://codeium.com/windsurf/download_linux
+https://windsurf-stable.codeiumdata.com/linux-x64/stable/d33d40f6cd3a4d7e451b22e94359230a4aa8c161/Windsurf-linux-x64-1.0.5.tar.gz
+```
+curl -fsSL "https://windsurf-stable.codeiumdata.com/wVxQEIWkwPUEAGf3/windsurf.gpg" | sudo gpg --dearmor -o /usr/share/keyrings/windsurf-stable-archive-keyring.gpg
+echo "deb [signed-by=/usr/share/keyrings/windsurf-stable-archive-keyring.gpg arch=amd64] https://windsurf-stable.codeiumdata.com/wVxQEIWkwPUEAGf3/apt stable main" | sudo tee /etc/apt/sources.list.d/windsurf.list > /dev/null
+```
+* license: mit, NON-FREE
+* platforms: linux
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/360073

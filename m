@@ -1,27 +1,17 @@
 From: "Parth" <Parth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] lockbook: init at 0.9.15
-Date: Fri, 29 Nov 2024 16:34:00 +0000
-Message-ID: <358794.rc1863758555@nixpkgs.nixlore.dev>
-In-Reply-To: <358794.rc1863188327@nixpkgs.nixlore.dev>
-References: <358794@nixpkgs.nixlore.dev> <358794.rc1863188327@nixpkgs.nixlore.dev>
+Date: Fri, 29 Nov 2024 16:36:32 +0000
+Message-ID: <358794.c2508126501@nixpkgs.nixlore.dev>
+In-Reply-To: <358794@nixpkgs.nixlore.dev>
+References: <358794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358794#discussion_r1863758555
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358794#issuecomment-2508126501
 X-GitHub-Login: Parth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/lo/lockbook/package.nix b/pkgs/by-name/lo/lockbook/package.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +    installShellCompletion --zsh --name _lockbook <($out/bin/lockbook completions zsh)
-> +    installShellCompletion --fish --name lockbook.fish <($out/bin/lockbook completions fish)
-> +  '';
-> +
-> +  meta = {
-> +    description = "Private, polished note-taking platform";
-> +    longDescription = ''
-> +      Write notes, sketch ideas, and store files in one secure place. Share seamlessly, keep data synced, and access it on any platform—even offline. Lockbook encrypts files so even we can’t see them, but don’t take our word for it: Lockbook is 100% open-source.
+Thanks @Aleksanaa, @donovanglover I believe I addressed all your comments, could you take another pass when you have some time?
 
-Thank you, I fixed & force pushed
+Having some trouble understanding the permission hierarchy is there someone else I should be tagging for the final merge?

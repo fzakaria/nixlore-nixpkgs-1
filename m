@@ -1,15 +1,17 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "ophestra" <ophestra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] bloat: 0-unstable-2024-06-17 -> 0-unstable-2024-10-28
-Date: Fri, 29 Nov 2024 17:02:36 +0000
-Message-ID: <360166.reopened.1732899756@nixpkgs.nixlore.dev>
-In-Reply-To: <360166@nixpkgs.nixlore.dev>
-References: <360166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] samba: fix broken tarball URLs
+Date: Fri, 29 Nov 2024 17:06:52 +0000
+Message-ID: <360157.c2508166435@nixpkgs.nixlore.dev>
+In-Reply-To: <360157@nixpkgs.nixlore.dev>
+References: <360157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360166
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360157#issuecomment-2508166435
+X-GitHub-Login: ophestra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+> The directory structure looks quite different. Is this a mirror or something else?
+
+Some files under https://www.samba.org/ftp/ are no longer available, like the samba tarball itself, and are instead available under https://download.samba.org/ with the same path, while other files remain the same. I ran into this when building NixOS without substituters.

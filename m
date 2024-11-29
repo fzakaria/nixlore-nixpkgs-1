@@ -1,17 +1,30 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_juce:_7.0.11_=E2=86=92_8.0.4?=
-Date: Fri, 29 Nov 2024 07:03:04 +0000
-Message-ID: <356771.c2507203653@nixpkgs.nixlore.dev>
-In-Reply-To: <356771@nixpkgs.nixlore.dev>
-References: <356771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aws-lc: init at 1.39.0
+Date: Fri, 29 Nov 2024 07:22:15 +0000
+Message-ID: <356628.rc1863062455@nixpkgs.nixlore.dev>
+In-Reply-To: <356628.patch.36a73cab5004@nixpkgs.nixlore.dev>
+References: <356628@nixpkgs.nixlore.dev> <356628.patch.36a73cab5004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356771#issuecomment-2507203653
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356628#discussion_r1863062455
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/aw/aws-lc/package.nix b/pkgs/by-name/aw/aws-lc/package.nix
+> @@ -0,0 +1,93 @@
+> [...]
+> +  stdenv,
+> +  overrideSDK,
+> +  cmakeMinimal,
+> +  fetchFromGitHub,
+> +  ninja,
+> +  testers,
+> +  aws-lc,
+> +  useSharedLibraries ? !stdenv.targetPlatform.isStatic,
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4892
+```suggestion
+  useSharedLibraries ? !stdenv.hostPlatform.isStatic,
+```
+targetPlatform is only relevant for compilers

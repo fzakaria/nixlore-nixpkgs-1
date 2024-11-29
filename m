@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] virtualisation: Use system.build.image, normalize file names
-Date: Fri, 29 Nov 2024 21:54:18 +0000
-Message-ID: <359339.merged.1732917258@nixpkgs.nixlore.dev>
-In-Reply-To: <359339@nixpkgs.nixlore.dev>
-References: <359339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mutt: remove ? null from packages
+Date: Fri, 29 Nov 2024 21:57:34 +0000
+Message-ID: <359273.merged.1732917454@nixpkgs.nixlore.dev>
+In-Reply-To: <359273@nixpkgs.nixlore.dev>
+References: <359273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359339
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359273
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 223586a61734b5fa2165eafbb8665d36d4d1ccd5.
+Merged into master as c1d4a2c2c128f7d317c721542407d9111d7000d9.

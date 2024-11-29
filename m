@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.asteroid-filterbanks: fix build
-Date: Fri, 29 Nov 2024 14:20:27 +0000
-Message-ID: <359359.closed.1732890027@nixpkgs.nixlore.dev>
-In-Reply-To: <359359@nixpkgs.nixlore.dev>
-References: <359359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/renovate: unset service restart
+Date: Fri, 29 Nov 2024 14:22:06 +0000
+Message-ID: <359403.merged.1732890126@nixpkgs.nixlore.dev>
+In-Reply-To: <359403@nixpkgs.nixlore.dev>
+References: <359403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359359
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359403
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 854baca4aa80df6b33d104a38a2bdfd03a0f23cc.

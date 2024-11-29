@@ -1,17 +1,17 @@
-From: "robbins" <robbins@users.noreply.github.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] android-studio: fix fhsenv version
-Date: Fri, 29 Nov 2024 17:53:10 +0000
-Message-ID: <359961.r2470372334@nixpkgs.nixlore.dev>
-In-Reply-To: <359961@nixpkgs.nixlore.dev>
-References: <359961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] binwalk: fix `checkPhase` on Darwin
+Date: Fri, 29 Nov 2024 17:53:40 +0000
+Message-ID: <360001.r2470372721@nixpkgs.nixlore.dev>
+In-Reply-To: <360001@nixpkgs.nixlore.dev>
+References: <360001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359961#pullrequestreview-2470372334
-X-GitHub-Login: robbins
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360001#pullrequestreview-2470372721
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: robbins <robbins@users.noreply.github.com>
+Reviewed-by: felbinger <felbinger@users.noreply.github.com>

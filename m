@@ -1,40 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.python-arango: 8.1.2 -> 8.1.3
-Date: Fri, 29 Nov 2024 08:05:16 +0000
-Message-ID: <360067.patch.38260c284ce9@nixpkgs.nixlore.dev>
-In-Reply-To: <360067@nixpkgs.nixlore.dev>
-References: <360067@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] foliate: 3.1.1 -> 3.2.0
+Date: Fri, 29 Nov 2024 08:13:28 +0000
+Message-ID: <360068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360067/commits/38260c284ce93cc94994d4192a5ba9979db77431
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360068
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/python-arango/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #359860.
 
-diff --git a/pkgs/development/python-modules/python-arango/default.nix b/pkgs/development/python-modules/python-arango/default.nix
-index 2242b0b7c891..ed8ded65d5bc 100644
---- a/pkgs/development/python-modules/python-arango/default.nix
-+++ b/pkgs/development/python-modules/python-arango/default.nix
-@@ -33,7 +33,7 @@ in
- 
- buildPythonPackage rec {
-   pname = "python-arango";
--  version = "8.1.2";
-+  version = "8.1.3";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -42,7 +42,7 @@ buildPythonPackage rec {
-     owner = "arangodb";
-     repo = "python-arango";
-     rev = "refs/tags/${version}";
--    hash = "sha256-EK1jZajACdc5IWF/Tgg3albUAH566G0IwUsHk4dZpoQ=";
-+    hash = "sha256-DNcKmjlolku0BiV+4G0TClIMAeBRWg96OZgv601V/LA=";
-   };
- 
-   nativeBuildInputs = [
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/360068
+base-commit: 3fa9a70d56471a9b11606fdbb0440b5a7014c6eb

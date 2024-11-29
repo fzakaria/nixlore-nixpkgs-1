@@ -1,51 +1,50 @@
-From: "pouya-abbassi" <pouya-abbassi@users.noreply.github.com>
+From: "Pouya Abbassi" <abbassi.pouya@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Bump and rename siduck76-st > st-snazzy
-Date: Fri, 29 Nov 2024 21:22:15 +0000
-Message-ID: <360236@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add pouya
+Date: Fri, 29 Nov 2024 21:22:16 +0000
+Message-ID: <360236.patch.eea887fd23d6@nixpkgs.nixlore.dev>
+In-Reply-To: <360236@nixpkgs.nixlore.dev>
+References: <360236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360236/commits/eea887fd23d6a9b7240d079d9238cd52ef9cb072
 X-GitHub-Login: pouya-abbassi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The username has changed, and the name/description of the project.
-
-Also the nixpkgs version was too old.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-I have made a flake, used the nixpkgs on my machine as input, and ran `nix build` to get the result.
-
 ---
+ maintainers/maintainer-list.nix                         | 7 +++++++
+ pkgs/applications/terminal-emulators/st/siduck76-st.nix | 2 +-
+ 2 files changed, 8 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/360236
-base-commit: de1864217bfa9b5845f465e771e0ecb48b30e02d
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index e55b7c07349f..2696ff51b979 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -18078,6 +18078,13 @@
+     github = "potb";
+     githubId = 10779093;
+   };
++  pouya = {
++    email = "me@pouyacode.net";
++    github = "pouya-abbassi";
++    githubId = 8519318;
++    name = "Pouya Abbasi";
++    keys = [ { fingerprint = "8CC7 EB15 3563 4205 E9C2  AAD9 AF5A 5A4A D4FD 8797"; } ];
++  };
+   poweredbypie = {
+     name = "poweredbypie";
+     github = "poweredbypie";
+diff --git a/pkgs/applications/terminal-emulators/st/siduck76-st.nix b/pkgs/applications/terminal-emulators/st/siduck76-st.nix
+index d981ba481e59..478c9b1ea7d5 100644
+--- a/pkgs/applications/terminal-emulators/st/siduck76-st.nix
++++ b/pkgs/applications/terminal-emulators/st/siduck76-st.nix
+@@ -46,7 +46,7 @@ stdenv.mkDerivation rec {
+     homepage = "https://github.com/siduck76/st";
+     description = "Fork of st with many add-ons";
+     license = licenses.mit;
+-    maintainers = with maintainers; [ ];
++    maintainers = with maintainers; [ pouya ];
+     platforms = platforms.linux;
+   };
+ }

@@ -1,89 +1,15 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.js=5Fof=5Focaml:_5.8.2_=E2=86=92_5.9.?= =?utf-8?q?1?=
-Date: Fri, 29 Nov 2024 14:51:39 +0000
-Message-ID: <360137.patch.41bbd47eb416@nixpkgs.nixlore.dev>
-In-Reply-To: <360137@nixpkgs.nixlore.dev>
-References: <360137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treefmt2: 2.1.0 -> 2.1.1
+Date: Fri, 29 Nov 2024 14:52:24 +0000
+Message-ID: <360123.merged.1732891944@nixpkgs.nixlore.dev>
+In-Reply-To: <360123@nixpkgs.nixlore.dev>
+References: <360123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360137/commits/41bbd47eb416ac2561233d701510eb5b8658e2c9
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360123
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/tools/ocaml/js_of_ocaml/compiler.nix | 12 ++++++++----
- pkgs/development/tools/ocaml/js_of_ocaml/default.nix |  4 ++--
- pkgs/development/tools/ocaml/js_of_ocaml/lwt.nix     |  4 ++--
- 3 files changed, 12 insertions(+), 8 deletions(-)
-
-diff --git a/pkgs/development/tools/ocaml/js_of_ocaml/compiler.nix b/pkgs/development/tools/ocaml/js_of_ocaml/compiler.nix
-index 54067eb63d21..15fa959c90fa 100644
---- a/pkgs/development/tools/ocaml/js_of_ocaml/compiler.nix
-+++ b/pkgs/development/tools/ocaml/js_of_ocaml/compiler.nix
-@@ -1,16 +1,20 @@
--{ lib, fetchurl, buildDunePackage
-+{ lib, fetchurl, ocaml, buildDunePackage
- , cmdliner, yojson, ppxlib, findlib
- , menhir, menhirLib, sedlex
-+, version ? if lib.versionAtLeast ocaml.version "4.11" then "5.9.1" else "5.8.2"
- }:
- 
--buildDunePackage rec {
-+buildDunePackage {
-   pname = "js_of_ocaml-compiler";
--  version = "5.8.2";
-+  inherit version;
-   minimalOCamlVersion = "4.08";
- 
-   src = fetchurl {
-     url = "https://github.com/ocsigen/js_of_ocaml/releases/download/${version}/js_of_ocaml-${version}.tbz";
--    hash = "sha256-ciAZS9L5sU2VgVOlogZ1A1nXtJ3hL+iNdFDThc7L8Eo=";
-+    hash = {
-+      "5.9.1" = "sha256-aMlcYIcdjpyaVMgvNeLtUEE7y0QPIg0LNRayoe4ccwc=";
-+      "5.8.2" = "sha256-ciAZS9L5sU2VgVOlogZ1A1nXtJ3hL+iNdFDThc7L8Eo=";
-+    }."${version}";
-   };
- 
-   nativeBuildInputs = [ menhir ];
-diff --git a/pkgs/development/tools/ocaml/js_of_ocaml/default.nix b/pkgs/development/tools/ocaml/js_of_ocaml/default.nix
-index 71e35f749e83..0ee5e4452947 100644
---- a/pkgs/development/tools/ocaml/js_of_ocaml/default.nix
-+++ b/pkgs/development/tools/ocaml/js_of_ocaml/default.nix
-@@ -1,5 +1,5 @@
- { buildDunePackage, js_of_ocaml-compiler
--, ppxlib, uchar
-+, ppxlib
- }:
- 
- buildDunePackage {
-@@ -9,7 +9,7 @@ buildDunePackage {
- 
-   buildInputs = [ ppxlib ];
- 
--  propagatedBuildInputs = [ js_of_ocaml-compiler uchar ];
-+  propagatedBuildInputs = [ js_of_ocaml-compiler ];
- 
-   meta = builtins.removeAttrs js_of_ocaml-compiler.meta [ "mainProgram" ];
- }
-diff --git a/pkgs/development/tools/ocaml/js_of_ocaml/lwt.nix b/pkgs/development/tools/ocaml/js_of_ocaml/lwt.nix
-index 90d92415a9fc..5f25fca582be 100644
---- a/pkgs/development/tools/ocaml/js_of_ocaml/lwt.nix
-+++ b/pkgs/development/tools/ocaml/js_of_ocaml/lwt.nix
-@@ -1,5 +1,5 @@
- { buildDunePackage, js_of_ocaml-compiler, js_of_ocaml-ppx
--, js_of_ocaml, ocaml_lwt, lwt_log
-+, js_of_ocaml, lwt, lwt_log
- }:
- 
- buildDunePackage {
-@@ -9,7 +9,7 @@ buildDunePackage {
- 
-   buildInputs = [ js_of_ocaml-ppx ];
- 
--  propagatedBuildInputs = [ js_of_ocaml ocaml_lwt lwt_log ];
-+  propagatedBuildInputs = [ js_of_ocaml lwt lwt_log ];
- 
-   meta = builtins.removeAttrs js_of_ocaml-compiler.meta [ "mainProgram" ];
- }
+Merged into master as be9539b79400ae5a0179c20ee7feceba5f4581e5.

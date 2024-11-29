@@ -1,31 +1,52 @@
-From: "Aleksana" <alexander.huang.y@gmail.com>
+From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] Update pkgs/by-name/ko/kopia/package.nix
-Date: Fri, 29 Nov 2024 20:14:10 +0000
-Message-ID: <360216.patch.a9343b0e4c4e@nixpkgs.nixlore.dev>
-In-Reply-To: <360216@nixpkgs.nixlore.dev>
-References: <360216@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/41] nixos-rebuild-ng: add missing flags from nixos-rebuild-ng
+Date: Fri, 29 Nov 2024 20:14:11 +0000
+Message-ID: <360215.patch.bebec2668b43@nixpkgs.nixlore.dev>
+In-Reply-To: <360215@nixpkgs.nixlore.dev>
+References: <360215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360216/commits/a9343b0e4c4e9205f31b9116b19220c52e134eb4
-X-GitHub-Login: tensor5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360215/commits/bebec2668b43941ec833c81c57e519f328c57862
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ko/kopia/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py    | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ko/kopia/package.nix b/pkgs/by-name/ko/kopia/package.nix
-index 9f0b6390dd06..8bfa92604f26 100644
---- a/pkgs/by-name/ko/kopia/package.nix
-+++ b/pkgs/by-name/ko/kopia/package.nix
-@@ -24,7 +24,7 @@ buildGoModule rec {
+diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py
+index f0bbabdb66ab..e7124f93001b 100644
+--- a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py
++++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py
+@@ -53,7 +53,9 @@ def get_parser() -> tuple[argparse.ArgumentParser, dict[str, argparse.ArgumentPa
+     classic_build_flags.add_argument("--no-build-output", "-Q", action="store_true")
  
-   nativeBuildInputs = [ installShellFiles ];
+     copy_flags = argparse.ArgumentParser(add_help=False)
+-    copy_flags.add_argument("--use-substitutes", "-s", action="store_true")
++    copy_flags.add_argument(
++        "--use-substitutes", "--substitute-on-destination", "-s", action="store_true"
++    )
  
--  postInstall = ''
-+  postInstall = lib.optionals stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-     installShellCompletion --cmd kopia \
-       --bash <($out/bin/kopia --completion-script-bash) \
-       --zsh <($out/bin/kopia --completion-script-zsh)
+     sub_parsers = {
+         "common_flags": common_flags,
+@@ -90,6 +92,7 @@ def get_parser() -> tuple[argparse.ArgumentParser, dict[str, argparse.ArgumentPa
+     main_parser.add_argument("--fast", action="store_true")
+     main_parser.add_argument("--build-host")
+     main_parser.add_argument("--target-host")
++    main_parser.add_argument("--no-build-nix", action="store_true")  # deprecated
+     main_parser.add_argument("action", choices=Action.values(), nargs="?")
+ 
+     return main_parser, sub_parsers
+@@ -133,6 +136,10 @@ def parse_args(
+     if args.no_ssh_tty:
+         parser_warn("--no-ssh-tty deprecated, SSH's TTY is never used anymore")
+ 
++    # TODO: use deprecated=True in Python >=3.13
++    if args.no_build_nix:
++        parser_warn("--no-build-nix deprecated, we do not build nix anymore")
++
+     if args.action == Action.EDIT.value and (args.file or args.attr):
+         parser.error("--file and --attr are not supported with 'edit'")
+ 

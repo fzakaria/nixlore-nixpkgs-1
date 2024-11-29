@@ -1,36 +1,42 @@
-From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
+From: "r-vdp" <ramses@well-founded.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 38/41] nixos-rebuild-ng: disable _NIXOS_REBUILD_REEXEC for now
-Date: Fri, 29 Nov 2024 20:14:25 +0000
-Message-ID: <360215.patch.d34056b2189d@nixpkgs.nixlore.dev>
+Subject: [PATCH 39/41] nixos-rebuild-ng: don't try to register the profile when doing build or test
+Date: Fri, 29 Nov 2024 20:14:26 +0000
+Message-ID: <360215.patch.debea81ba7f3@nixpkgs.nixlore.dev>
 In-Reply-To: <360215@nixpkgs.nixlore.dev>
 References: <360215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360215/commits/d34056b2189d60118b5914db0d5d349efd25a3e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360215/commits/debea81ba7f3b06c34edfeb5b2bec0907d912d66
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py      | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ .../nixos-rebuild-ng/src/nixos_rebuild/__init__.py  | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py
-index 5b90caf545a2..043aa9a3e157 100644
+index 043aa9a3e157..d41a0fcbd1bf 100644
 --- a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py
 +++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py
-@@ -229,7 +229,12 @@ def execute(argv: list[str]) -> None:
- 
-     # Re-exec to a newer version of the script before building to ensure we get
-     # the latest fixes
--    if can_run and not args.fast and not os.environ.get("_NIXOS_REBUILD_REEXEC"):
-+    if (
-+        False  # disabled until we introduce `config.system.build.nixos-rebuild-ng`
-+        and can_run
-+        and not args.fast
-+        and not os.environ.get("_NIXOS_REBUILD_REEXEC")
-+    ):
-         reexec(argv, args, build_flags, flake_build_flags)
- 
-     profile = Profile.from_arg(args.profile_name)
+@@ -322,12 +322,13 @@ def execute(argv: list[str]) -> None:
+                     from_host=build_host,
+                     **copy_flags,
+                 )
+-                nix.set_profile(
+-                    profile,
+-                    path_to_config,
+-                    target_host=target_host,
+-                    sudo=args.sudo,
+-                )
++                if action in (Action.SWITCH, Action.BOOT):
++                    nix.set_profile(
++                        profile,
++                        path_to_config,
++                        target_host=target_host,
++                        sudo=args.sudo,
++                    )
+             if action in (Action.SWITCH, Action.BOOT, Action.TEST, Action.DRY_ACTIVATE):
+                 nix.switch_to_configuration(
+                     path_to_config,

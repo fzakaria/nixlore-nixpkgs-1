@@ -1,23 +1,29 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rl-2411: `lib` release notes
-Date: Fri, 29 Nov 2024 22:00:52 +0000
-Message-ID: <359887.rc1863956976@nixpkgs.nixlore.dev>
-In-Reply-To: <359887.rc1863936199@nixpkgs.nixlore.dev>
-References: <359887@nixpkgs.nixlore.dev> <359887.rc1863936199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildGoModule: form `GOFLAGS` from `goFlags`
+Date: Fri, 29 Nov 2024 22:01:00 +0000
+Message-ID: <359744.rc1863957044@nixpkgs.nixlore.dev>
+In-Reply-To: <359744.patch.8bd0d067dc6d@nixpkgs.nixlore.dev>
+References: <359744@nixpkgs.nixlore.dev> <359744.patch.8bd0d067dc6d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359887#discussion_r1863956976
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359744#discussion_r1863957044
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
-> @@ -986,3 +982,54 @@ content initially copied from the community wiki. The wiki enhances the official
->  existing resources and providing a categorization system for easy navigation, and is guided by a new "Manual
->  of Style" — a contribution guide and enhanced templates. It offers a wealth of new information, including
->  articles on applications, desktop environments, and a growing number of translations in multiple languages.
+> diff --git a/pkgs/build-support/go/module.nix b/pkgs/build-support/go/module.nix
+> @@ -171,16 +171,32 @@ in
+> [...]
+> -    GOFLAGS = GOFLAGS
+> -      ++ lib.warnIf (lib.any (lib.hasPrefix "-mod=") GOFLAGS) "use `proxyVendor` to control Go module/vendor behavior instead of setting `-mod=` in GOFLAGS"
+> -        (lib.optional (!finalAttrs.proxyVendor) "-mod=vendor")
+> -      ++ lib.warnIf (builtins.elem "-trimpath" GOFLAGS) "`-trimpath` is added by default to GOFLAGS by buildGoModule when allowGoReference isn't set to true"
+> -        (lib.optional (!allowGoReference) "-trimpath");
+> +  env = args.env or { } // {
 > +
-> +## Nixpkgs Library {#sec-release-24.11-lib}
+> +    GOFLAGS = lib.concatStringsSep " " finalAttrs.goFlags;
 
-That was a poor choice of words. What I meant is they are changes directly relating to the release, with additions, breakages, etc. being listed that will immediately affect users. I think it would be nice to keep those together with the NixOS equivalents, rather than have them split by what is more like a general update on a complementary resource
+I'm not sure if we should do this from nix.
+
+Can't we perhaps have `goFlags` be used as a bash array and set `GOFLAGS` later in bash?

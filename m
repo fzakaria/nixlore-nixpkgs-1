@@ -1,15 +1,15 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildGoModule: form `GOFLAGS` from `goFlags`
-Date: Fri, 29 Nov 2024 23:08:15 +0000
-Message-ID: <359744.c2508725148@nixpkgs.nixlore.dev>
-In-Reply-To: <359744@nixpkgs.nixlore.dev>
-References: <359744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rl-2411: `lib` release notes
+Date: Fri, 29 Nov 2024 23:19:12 +0000
+Message-ID: <359887.c2508728769@nixpkgs.nixlore.dev>
+In-Reply-To: <359887@nixpkgs.nixlore.dev>
+References: <359887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359744#issuecomment-2508725148
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359887#issuecomment-2508728769
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By the way, is the rationale behind having `goFlags` the fact that lists are more ergonomic to use with overrideAttrs?
+Damnit, why did it fail‽

@@ -1,13 +1,13 @@
-From: "unrooted" <unrooted@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] chainsaw 2.9.2 -> 2.10.1
-Date: Fri, 29 Nov 2024 01:32:28 +0000
-Message-ID: <360011.rc1862817110@nixpkgs.nixlore.dev>
+Date: Fri, 29 Nov 2024 01:35:18 +0000
+Message-ID: <360011.rc1862818534@nixpkgs.nixlore.dev>
 In-Reply-To: <360011.rc1862806953@nixpkgs.nixlore.dev>
 References: <360011@nixpkgs.nixlore.dev> <360011.rc1862806953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360011#discussion_r1862817110
-X-GitHub-Login: unrooted
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360011#discussion_r1862818534
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,10 @@ Content-Transfer-Encoding: 8bit
 > -  ];
 > +  buildInputs = lib.optionals stdenv.isDarwin [ darwin.apple_sdk.frameworks.CoreFoundation ];
 
-seems like the check for formatting is failing then 🤔
+Re-run `nixfmt-rfc-style`.
+The `buildInputs` line should look like so:
+```nix
+  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
+    darwin.apple_sdk.frameworks.CoreFoundation
+  ];
+```

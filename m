@@ -1,49 +1,66 @@
-From: "hadilq" <hadilq@users.noreply.github.com>
+From: "Hadi" <hadilq.dev@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] androidenv: upgrade to repository2-3
-Date: Fri, 29 Nov 2024 15:58:43 +0000
-Message-ID: <360151@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] androidenv: upgradde to repository2-3
+Date: Fri, 29 Nov 2024 15:58:44 +0000
+Message-ID: <360151.patch.90c8b98330cc@nixpkgs.nixlore.dev>
+In-Reply-To: <360151@nixpkgs.nixlore.dev>
+References: <360151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360151
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360151/commits/90c8b98330ccd14e39434f9959ac2f38d542094c
 X-GitHub-Login: hadilq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-AndroidEnv is relying on XML files provided by Google(available in https://dl.google.com/android/repository/) so we need to update them if Google bumped their version up. Here we updated to repository2-3.xml.
+androidenv: apply numinit patch to have a nice error message
 
-Thanks to @adrian-gierakowski to figured this out in https://github.com/NixOS/nixpkgs/issues/359918!
+androidenv handle unsupported systems, and make tests running by default!
 
-## Things done
+androidenv run nixfmt
 
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+androidenv: support emulator/systemimages/NDK only for certain systems
 
+androidenv: apply nixfmt
+
+androidenv: give a warning if archive doesn't exist
 ---
+ .../mobile/androidenv/build-tools.nix         |    7 +-
+ pkgs/development/mobile/androidenv/cmake.nix  |    2 +-
+ .../androidenv/compose-android-packages.nix   |   51 +-
+ .../development/mobile/androidenv/default.nix |   12 +-
+ .../androidenv/deploy-androidpackages.nix     |    6 +-
+ .../mobile/androidenv/emulator.nix            |    7 +-
+ .../examples/shell-with-emulator.nix          |   11 +-
+ .../examples/shell-without-emulator.nix       |    8 +-
+ .../mobile/androidenv/examples/shell.nix      |   11 +-
+ .../mobile/androidenv/fetchrepo.sh            |    6 +-
+ pkgs/development/mobile/androidenv/mkrepo.rb  |    8 +-
+ pkgs/development/mobile/androidenv/mkrepo.sh  |   18 +-
+ .../mobile/androidenv/ndk-bundle/default.nix  |    2 +-
+ .../mobile/androidenv/platform-tools.nix      |    2 +-
+ pkgs/development/mobile/androidenv/repo.json  | 5694 ++++++++++++++---
+ .../mobile/androidenv/test-suite.nix          |   12 +-
+ pkgs/development/mobile/androidenv/tools.nix  |    6 +-
+ 17 files changed, 5063 insertions(+), 800 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
+[nixlore: this patch is 637079 bytes, so its hunks are left out. The file headers below are complete.]
 
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+diff --git a/pkgs/development/mobile/androidenv/build-tools.nix b/pkgs/development/mobile/androidenv/build-tools.nix
+diff --git a/pkgs/development/mobile/androidenv/cmake.nix b/pkgs/development/mobile/androidenv/cmake.nix
+diff --git a/pkgs/development/mobile/androidenv/compose-android-packages.nix b/pkgs/development/mobile/androidenv/compose-android-packages.nix
+diff --git a/pkgs/development/mobile/androidenv/default.nix b/pkgs/development/mobile/androidenv/default.nix
+diff --git a/pkgs/development/mobile/androidenv/deploy-androidpackages.nix b/pkgs/development/mobile/androidenv/deploy-androidpackages.nix
+diff --git a/pkgs/development/mobile/androidenv/emulator.nix b/pkgs/development/mobile/androidenv/emulator.nix
+diff --git a/pkgs/development/mobile/androidenv/examples/shell-with-emulator.nix b/pkgs/development/mobile/androidenv/examples/shell-with-emulator.nix
+diff --git a/pkgs/development/mobile/androidenv/examples/shell-without-emulator.nix b/pkgs/development/mobile/androidenv/examples/shell-without-emulator.nix
+diff --git a/pkgs/development/mobile/androidenv/examples/shell.nix b/pkgs/development/mobile/androidenv/examples/shell.nix
+diff --git a/pkgs/development/mobile/androidenv/fetchrepo.sh b/pkgs/development/mobile/androidenv/fetchrepo.sh
+diff --git a/pkgs/development/mobile/androidenv/mkrepo.rb b/pkgs/development/mobile/androidenv/mkrepo.rb
+diff --git a/pkgs/development/mobile/androidenv/mkrepo.sh b/pkgs/development/mobile/androidenv/mkrepo.sh
+diff --git a/pkgs/development/mobile/androidenv/ndk-bundle/default.nix b/pkgs/development/mobile/androidenv/ndk-bundle/default.nix
+diff --git a/pkgs/development/mobile/androidenv/platform-tools.nix b/pkgs/development/mobile/androidenv/platform-tools.nix
+diff --git a/pkgs/development/mobile/androidenv/repo.json b/pkgs/development/mobile/androidenv/repo.json
+diff --git a/pkgs/development/mobile/androidenv/test-suite.nix b/pkgs/development/mobile/androidenv/test-suite.nix
+diff --git a/pkgs/development/mobile/androidenv/tools.nix b/pkgs/development/mobile/androidenv/tools.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/360151
-base-commit: 5c6ca3c5aaba4ba12b5e18021745bc65c5999b03
+The whole patch: https://github.com/NixOS/nixpkgs/commit/90c8b98330ccd14e39434f9959ac2f38d542094c.patch

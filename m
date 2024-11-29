@@ -1,20 +1,37 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] nixos/renovate: unset service restart
-Date: Fri, 29 Nov 2024 14:22:33 +0000
-Message-ID: <360133@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/renovate: unset service restart
+Date: Fri, 29 Nov 2024 14:22:34 +0000
+Message-ID: <360133.patch.49b0b1c9dd80@nixpkgs.nixlore.dev>
+In-Reply-To: <360133@nixpkgs.nixlore.dev>
+References: <360133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360133
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360133/commits/49b0b1c9dd8030ea61756513581cfadee9cb4c96
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #359403.
+Unsetting `Restart=` defaults to `Restart=no`. We don't want Renovate to
+automatically restart, as it might trigger rate limits.
 
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+See https://github.com/NixOS/nixpkgs/issues/358028
 
+Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
+(cherry picked from commit 849225f9a1b84aadcd0a378c4d607d8feea9336f)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/360133
-base-commit: b6d9ccf0cee502679a68e654ad6a1ffd4d2bd705
+ nixos/modules/services/misc/renovate.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/nixos/modules/services/misc/renovate.nix b/nixos/modules/services/misc/renovate.nix
+index 9fbd8ec9e1ac..18a0e817b9d7 100644
+--- a/nixos/modules/services/misc/renovate.nix
++++ b/nixos/modules/services/misc/renovate.nix
+@@ -104,7 +104,6 @@ in
+         Group = "renovate";
+         DynamicUser = true;
+         LoadCredential = lib.mapAttrsToList (name: value: "SECRET-${name}:${value}") cfg.credentials;
+-        Restart = "on-failure";
+         CacheDirectory = "renovate";
+         StateDirectory = "renovate";
+ 

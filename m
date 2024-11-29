@@ -1,17 +1,27 @@
 From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Bump and rename siduck76-st > st-snazzy
-Date: Fri, 29 Nov 2024 22:35:45 +0000
-Message-ID: <360236.r2470570470@nixpkgs.nixlore.dev>
-In-Reply-To: <360236@nixpkgs.nixlore.dev>
-References: <360236@nixpkgs.nixlore.dev>
+Date: Fri, 29 Nov 2024 22:36:33 +0000
+Message-ID: <360236.rc1863973884@nixpkgs.nixlore.dev>
+In-Reply-To: <360236.rc1863973010@nixpkgs.nixlore.dev>
+References: <360236@nixpkgs.nixlore.dev> <360236.rc1863973010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360236#pullrequestreview-2470570470
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360236#discussion_r1863973884
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/st/st-snazzy/package.nix b/pkgs/by-name/st/st-snazzy/package.nix
+> @@ -42,10 +44,10 @@ stdenv.mkDerivation rec {
+> [...]
+> -    homepage = "https://github.com/siduck76/st";
+> -    description = "Fork of st with many add-ons";
+> +    homepage = "https://github.com/siduck/st";
+> +    description = "snazzy terminal (suckless + beautiful)";
+>      license = licenses.mit;
+> -    maintainers = with maintainers; [ ];
+> +    maintainers = with maintainers; [ AndersonTorres ];
+>      platforms = platforms.linux;
 
-You'll have to squash your commits and put messages according to CONTRIBUTING.md/Commit conventions
+Sidenote: Don't readd AndersonTorresas maintainer without asking! This is a no-go.

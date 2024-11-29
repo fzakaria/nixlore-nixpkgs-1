@@ -1,17 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sphinxcontrib-svg2pdfconverter: init at 1.3.0
-Date: Sun, 24 Nov 2024 18:14:45 +0000
-Message-ID: <319013.r2456766501@nixpkgs.nixlore.dev>
-In-Reply-To: <319013@nixpkgs.nixlore.dev>
-References: <319013@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_bazel=5F7_7.1.2_=E2=86=92_7.3.x?=
+Date: Fri, 29 Nov 2024 03:59:27 +0000
+Message-ID: <318833.closed.1732852767@nixpkgs.nixlore.dev>
+In-Reply-To: <318833@nixpkgs.nixlore.dev>
+References: <318833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319013#pullrequestreview-2456766501
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318833
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+Closed.

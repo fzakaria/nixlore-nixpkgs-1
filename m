@@ -1,47 +1,143 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "aucub" <78630225+aucub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] snapmaker-luban: 4.10.2 -> 4.14.0
-Date: Fri, 29 Nov 2024 05:45:31 +0000
-Message-ID: <360053@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] snapmaker-luban: 4.10.2 -> 4.14.0
+Date: Fri, 29 Nov 2024 05:45:32 +0000
+Message-ID: <360053.patch.3f24c10cad29@nixpkgs.nixlore.dev>
+In-Reply-To: <360053@nixpkgs.nixlore.dev>
+References: <360053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360053
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360053/commits/3f24c10cad293248813670221d9b50138273918d
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #329666
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/sn/snapmaker-luban/package.nix | 91 +++++++++++++++++----
+ 1 file changed, 74 insertions(+), 17 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/360053
-base-commit: b9816a9ba61e67ec79692b761f37b19530fdad51
+diff --git a/pkgs/by-name/sn/snapmaker-luban/package.nix b/pkgs/by-name/sn/snapmaker-luban/package.nix
+index eaa2fe15a743..b8ceaa04f039 100644
+--- a/pkgs/by-name/sn/snapmaker-luban/package.nix
++++ b/pkgs/by-name/sn/snapmaker-luban/package.nix
+@@ -1,18 +1,49 @@
+-{ lib, stdenv, autoPatchelfHook, makeDesktopItem, copyDesktopItems, wrapGAppsHook3, fetchurl
+-, alsa-lib, at-spi2-atk, at-spi2-core, atk, cairo, cups
+-, gtk3, nss, glib, nspr, gdk-pixbuf, libdrm, mesa
+-, libX11, libXScrnSaver, libXcomposite, libXcursor, libXdamage, libXext
+-, libXfixes, libXi, libXrandr, libXrender, libXtst, libxcb, libxshmfence, pango
+-, gcc-unwrapped, udev
++{
++  lib,
++  stdenv,
++  autoPatchelfHook,
++  makeDesktopItem,
++  copyDesktopItems,
++  wrapGAppsHook3,
++  fetchurl,
++  alsa-lib,
++  at-spi2-atk,
++  at-spi2-core,
++  atk,
++  cairo,
++  cups,
++  gtk3,
++  nss,
++  glib,
++  nspr,
++  gdk-pixbuf,
++  libdrm,
++  mesa,
++  libX11,
++  libXScrnSaver,
++  libXcomposite,
++  libXcursor,
++  libXdamage,
++  libXext,
++  libXfixes,
++  libXi,
++  libXrandr,
++  libXrender,
++  libXtst,
++  libxcb,
++  libxshmfence,
++  pango,
++  gcc-unwrapped,
++  udev,
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "snapmaker-luban";
+-  version = "4.10.2";
++  version = "4.14.0";
+ 
+   src = fetchurl {
+     url = "https://github.com/Snapmaker/Luban/releases/download/v${version}/snapmaker-luban-${version}-linux-x64.tar.gz";
+-    sha256 = "sha256-unxI0L8pcF6iWWa57GpYv/aYsApKAKfRaes3uXE7izM=";
++    hash = "sha256-/cJxVhY9zJdsg8l+BxJDr53/Lsz4JMBGMIS2HD6NXvM=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -42,10 +73,33 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   libPath = lib.makeLibraryPath [
+-    stdenv.cc.cc alsa-lib atk at-spi2-atk at-spi2-core cairo cups
+-    gdk-pixbuf glib gtk3 libX11 libXcomposite libxshmfence
+-    libXcursor libXdamage libXext libXfixes libXi libXrandr libXrender
+-    libXtst nspr nss libxcb pango libXScrnSaver udev
++    stdenv.cc.cc
++    alsa-lib
++    atk
++    at-spi2-atk
++    at-spi2-core
++    cairo
++    cups
++    gdk-pixbuf
++    glib
++    gtk3
++    libX11
++    libXcomposite
++    libxshmfence
++    libXcursor
++    libXdamage
++    libXext
++    libXfixes
++    libXi
++    libXrandr
++    libXrender
++    libXtst
++    nspr
++    nss
++    libxcb
++    pango
++    libXScrnSaver
++    udev
+   ];
+ 
+   autoPatchelfIgnoreMissingDeps = [
+@@ -83,16 +137,19 @@ stdenv.mkDerivation rec {
+       icon = "snapmaker-luban";
+       desktopName = "Snapmaker Luban";
+       genericName = meta.description;
+-      categories = [ "Office" "Printing" ];
++      categories = [
++        "Office"
++        "Printing"
++      ];
+     })
+   ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Snapmaker Luban is an easy-to-use 3-in-1 software tailor-made for Snapmaker machines";
+     homepage = "https://github.com/Snapmaker/Luban";
+-    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+-    license = licenses.gpl3;
+-    maintainers = [ maintainers.simonkampe ];
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++    license = lib.licenses.gpl3;
++    maintainers = with lib.maintainers; [ simonkampe ];
+     platforms = [ "x86_64-linux" ];
+     knownVulnerabilities = [ "CVE-2023-5217" ];
+   };

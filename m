@@ -1,15 +1,15 @@
-From: "akgrant43" <akgrant43@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glamoroustoolkit: 1.1.7 -> 1.1.8
-Date: Fri, 29 Nov 2024 14:18:15 +0000
-Message-ID: <360069.c2507909469@nixpkgs.nixlore.dev>
-In-Reply-To: <360069@nixpkgs.nixlore.dev>
-References: <360069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.asteroid-filterbanks: fix tests
+Date: Fri, 29 Nov 2024 14:19:54 +0000
+Message-ID: <360116.merged.1732889994@nixpkgs.nixlore.dev>
+In-Reply-To: <360116@nixpkgs.nixlore.dev>
+References: <360116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360069#issuecomment-2507909469
-X-GitHub-Login: akgrant43
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360116
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, @qbit  & @NickCao !  You're way ahead of me. :-)
+Merged into master as eca5c988af27d40a5fb8cb8a38bd563a79f6ed9a.

@@ -1,15 +1,15 @@
-From: "daniel-fahey" <daniel-fahey@users.noreply.github.com>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] protonmail-bridge-gui: patch source to support Qt 6.8
-Date: Fri, 29 Nov 2024 10:51:14 +0000
-Message-ID: <350283.closed.1732877474@nixpkgs.nixlore.dev>
-In-Reply-To: <350283@nixpkgs.nixlore.dev>
-References: <350283@nixpkgs.nixlore.dev>
+Subject: Re: Update request: pdm-backend 2.4.1 -> 2.4.3
+Date: Fri, 29 Nov 2024 15:12:38 +0000
+Message-ID: <350523.closed.1732893158@nixpkgs.nixlore.dev>
+In-Reply-To: <350523@nixpkgs.nixlore.dev>
+References: <350523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350283
-X-GitHub-Login: daniel-fahey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350523
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.

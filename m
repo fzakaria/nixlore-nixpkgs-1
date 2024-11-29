@@ -1,44 +1,15 @@
-From: "misilelab" <misileminecord@gmail.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uv: 0.5.4 -> 0.5.5
-Date: Fri, 29 Nov 2024 13:35:26 +0000
-Message-ID: <360125.patch.d2b52620bf1d@nixpkgs.nixlore.dev>
-In-Reply-To: <360125@nixpkgs.nixlore.dev>
-References: <360125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] enchant: fix broken release URL
+Date: Fri, 29 Nov 2024 13:37:36 +0000
+Message-ID: <360079.c2507839122@nixpkgs.nixlore.dev>
+In-Reply-To: <360079@nixpkgs.nixlore.dev>
+References: <360079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360125/commits/d2b52620bf1dec76526d45865e49326796470c85
-X-GitHub-Login: MisileLab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360079#issuecomment-2507839122
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: misilelaboratory <misileminecord@gmail.com>
----
- pkgs/by-name/uv/uv/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/uv/uv/package.nix b/pkgs/by-name/uv/uv/package.nix
-index 73ec3e84f860..3abe878f2afd 100644
---- a/pkgs/by-name/uv/uv/package.nix
-+++ b/pkgs/by-name/uv/uv/package.nix
-@@ -13,17 +13,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "uv";
--  version = "0.5.4";
-+  version = "0.5.5";
- 
-   src = fetchFromGitHub {
-     owner = "astral-sh";
-     repo = "uv";
-     rev = "refs/tags/${version}";
--    hash = "sha256-Kieh76RUrDEwdL04mvCXOqbXHasMMpXRqp0LwMOIHdM=";
-+    hash = "sha256-E0U6K+lvtIM9htpMpFN36JHA772LgTHaTCVGiTTlvQk=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-ZhHUKotXVDdwJs2kqIxME5I1FitWetx7FrQtluuIUWo=";
-+  cargoHash = "sha256-WbA0/HojU/E2ccAvV2sv9EAXLqcb+99LFHxddcYFZFw=";
- 
-   nativeBuildInputs = [
-     cmake
+Also the homepage is inaccessible now. Could you change it to http://rrthomas.github.io/enchant/ ?

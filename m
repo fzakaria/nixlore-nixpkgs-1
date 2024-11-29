@@ -1,47 +1,101 @@
-From: "theobori" <theobori@users.noreply.github.com>
+From: =?utf-8?q?Th=C3=A9o_Bori?= <theo1.bori@epitech.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] thtk: init at 12-unstable-2025-05-06
-Date: Fri, 29 Nov 2024 15:39:50 +0000
-Message-ID: <360147@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] thtk: init at 12-unstable-2026-10-08
+Date: Fri, 29 Nov 2024 15:39:51 +0000
+Message-ID: <360147.patch.eaf6b8d11099@nixpkgs.nixlore.dev>
+In-Reply-To: <360147@nixpkgs.nixlore.dev>
+References: <360147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360147
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360147/commits/eaf6b8d11099a416eec0b5c1a9fd281cc1920bf5
 X-GitHub-Login: theobori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix #359985
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/th/thtk/package.nix | 76 ++++++++++++++++++++++++++++++++
+ 1 file changed, 76 insertions(+)
+ create mode 100644 pkgs/by-name/th/thtk/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/360147
-base-commit: be3d75e4d6e206e8e9a92d8f71b3149db16092fd
+diff --git a/pkgs/by-name/th/thtk/package.nix b/pkgs/by-name/th/thtk/package.nix
+new file mode 100644
+index 000000000000..fcb330a0eeff
+--- /dev/null
++++ b/pkgs/by-name/th/thtk/package.nix
+@@ -0,0 +1,76 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  cmake,
++  flex,
++  bison,
++  pkg-config,
++  zlib,
++  libpng,
++  unstableGitUpdater,
++  validatePkgConfig,
++  testers,
++}:
++let
++  thtypes = fetchFromGitHub {
++    owner = "thpatch";
++    repo = "thtypes";
++    rev = "29ed7d6e1db555ad15fd29edcc0763754ad5b764";
++    hash = "sha256-j3lrToLuS7SbzzdL3/8uB0nL1z04GtmfmKIC/v37jwI=";
++  };
++in
++stdenv.mkDerivation (finalAttrs: {
++  pname = "thtk";
++  version = "12-unstable-2026-10-08";
++
++  src = fetchFromGitHub {
++    owner = "thpatch";
++    repo = "thtk";
++    rev = "917a3d3858850f01276b7fb5b9327e2c24d27d5b";
++    hash = "sha256-cdOA66RRNRvE+LwbdEmKO7KYGQEQRGZ2OwWUHL0KwPU=";
++  };
++
++  # Required header files for the build phase
++  env.NIX_CFLAGS_COMPILE = "-I${thtypes}";
++
++  nativeBuildInputs = [
++    cmake
++    bison
++    flex
++    pkg-config
++    validatePkgConfig
++  ];
++
++  buildInputs = [
++    zlib
++    libpng
++    flex
++    bison
++  ];
++
++  passthru = {
++    updateScript = unstableGitUpdater { };
++    tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
++  };
++
++  cmakeFlags = [
++    (lib.cmakeBool "WITH_LIBPNG_SOURCE" false)
++  ];
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  meta = {
++    description = "Touhou Toolkit";
++    homepage = "https://github.com/thpatch/thtk";
++    changelog = "https://github.com/thpatch/thtk/releases";
++    license = lib.licenses.bsd2;
++    pkgConfigModules = [ "thtk" ];
++    platforms = with lib.platforms; linux ++ windows;
++    maintainers = with lib.maintainers; [
++      theobori
++      pagedMov
++    ];
++  };
++})

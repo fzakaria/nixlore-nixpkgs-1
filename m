@@ -1,17 +1,15 @@
-From: "yellowhat" <yellowhat@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: make-disk-image.nix: `cannot initialize fsdev 'sa'`
-Date: Fri, 29 Nov 2024 12:30:17 +0000
-Message-ID: <359782.c2507724719@nixpkgs.nixlore.dev>
-In-Reply-To: <359782@nixpkgs.nixlore.dev>
-References: <359782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] mopac: 23.0.0 -> 23.0.2
+Date: Fri, 29 Nov 2024 12:42:39 +0000
+Message-ID: <359864.merged.1732884159@nixpkgs.nixlore.dev>
+In-Reply-To: <359864@nixpkgs.nixlore.dev>
+References: <359864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/359782#issuecomment-2507724719
-X-GitHub-Login: yellowhat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359864
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry but the "broken" commit is https://github.com/NixOS/nixpkgs/commit/4633a7c72337ea8fd23a4f2ba3972865e3ec685d (currently the latest) not https://github.com/NixOS/nixpkgs/commit/23e89b7da85c3640bbc2173fe04f4bd114342367.
-
-Could you retry?
+Merged into release-24.11 as 2615e3d0b54870528187c9c9bbd4ed3a1b01ca33.

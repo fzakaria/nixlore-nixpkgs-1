@@ -1,16 +1,35 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] WIP: experiment with a hook based alternative to buildGoModule
-Date: Thu, 28 Nov 2024 08:37:33 +0000
-Message-ID: <353526.c2505542683@nixpkgs.nixlore.dev>
-In-Reply-To: <353526@nixpkgs.nixlore.dev>
-References: <353526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] bump signal export to 3.2.2
+Date: Fri, 29 Nov 2024 13:26:21 +0000
+Message-ID: <353086.rc1863525551@nixpkgs.nixlore.dev>
+In-Reply-To: <353086.rc1832647846@nixpkgs.nixlore.dev>
+References: <353086@nixpkgs.nixlore.dev> <353086.rc1832647846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353526#issuecomment-2505542683
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353086#discussion_r1863525551
+X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I like the idea of moving to a hook based alternative, but I think it will need some discussion on how exactly such a future builder would look like. Maybe you can make your experiment consumable via an out-of-tree flake for now, so people can evaluate and test it? This is what was done for gomod2nix (which didn't end up in nixpkgs in the end).
-Also, notice there is another hook-based experiment in https://github.com/adisbladis/gobuild.nix. :)
+> diff --git a/pkgs/development/python-modules/sqlcipher3/default.nix b/pkgs/development/python-modules/sqlcipher3/default.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +    openssl
+> +  ];
+> +
+> +  meta = with lib; {
+> +    mainProgram = "sqlcipher3";
+> +    homepage = "https://github.com/coleifer/sqlcipher3";
+> +    description = "Python 3 bindings for SQLCipher";
+> +    platforms = platforms.unix;
+
+Hello!
+
+I just (force-)pushed to your branch.
+
+Just added pythonImportChecks hook. That one checks that the exported module, sqliteciphers3 in this case, can be imported - which gives some indication that the build is not completely broken.
+
+The problem with pytestCheckHook here is that the test files don't start with "test_". We would need to patch in a pytest.ini or so with "python_files" set, but then we run into a nixpkgs problem where the built python extension is only installed in the output, not in the build directory where the checkPhase runs by default.
+
+We could fix that, but I'd prefer to do that in another PR if needed. You are also correct that we would have to download the source from github or so for that to work.

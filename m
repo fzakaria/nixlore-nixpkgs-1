@@ -1,30 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.glances-api: 0.8.0 -> 0.9.0
-Date: Fri, 29 Nov 2024 07:32:25 +0000
-Message-ID: <352978.c2507237352@nixpkgs.nixlore.dev>
-In-Reply-To: <352978@nixpkgs.nixlore.dev>
-References: <352978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] caf: apply formatting
+Date: Fri, 29 Nov 2024 08:18:24 +0000
+Message-ID: <352592.r2469328919@nixpkgs.nixlore.dev>
+In-Reply-To: <352592@nixpkgs.nixlore.dev>
+References: <352592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352978#issuecomment-2507237352
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352592#pullrequestreview-2469328919
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 352978`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- home-assistant-component-tests.glances
-- python311Packages.glances-api
-- python311Packages.glances-api.dist
-- python312Packages.glances-api
-- python312Packages.glances-api.dist
+Reviewed-by: Pandapip1 <Pandapip1@users.noreply.github.com>

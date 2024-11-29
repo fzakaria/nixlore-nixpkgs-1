@@ -1,19 +1,34 @@
-From: "leana8959" <leana8959@users.noreply.github.com>
+From: "korrat" <korrat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mini-calc: 3.2.0 -> 3.3.2
-Date: Fri, 29 Nov 2024 17:29:51 +0000
-Message-ID: <356679.c2508189327@nixpkgs.nixlore.dev>
-In-Reply-To: <356679@nixpkgs.nixlore.dev>
-References: <356679@nixpkgs.nixlore.dev>
+Subject: Re: OBS Studio fails to use lossless audio
+Date: Fri, 29 Nov 2024 18:38:58 +0000
+Message-ID: <356683.c2508307902@nixpkgs.nixlore.dev>
+In-Reply-To: <356683@nixpkgs.nixlore.dev>
+References: <356683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356679#issuecomment-2508189327
-X-GitHub-Login: leana8959
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356683#issuecomment-2508307902
+X-GitHub-Login: korrat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should I close this because the bot caught up with #360145?
+I have the following module in my home-manager config:
 
-The bot didn't change the repo owner, would it be preferable to merge this one instead ?
+```
+{pkgs}: let
+  obs-studio = pkgs.obs-studio.override {ffmpeg = pkgs.ffmpeg_6;};
+in {
+  enable = true;
+  package = obs-studio;
 
-Thanks :)
+  plugins = builtins.map (pkg: pkg.override {inherit obs-studio;}) (with pkgs.obs-studio-plugins; [
+    input-overlay
+    obs-pipewire-audio-capture
+    wlrobs
+  ]);
+}
+```
+
+The relevant line is line 2, where I'm overriding the `ffmpeg` input to the `obs-studio` package use `ffmpeg_6`.
+
+I also override `obs-studio` for each plugin, just to be sure. I'm not certain that is required, but it makes things easier.

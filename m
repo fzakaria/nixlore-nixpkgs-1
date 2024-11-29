@@ -1,15 +1,15 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "djds" <djds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Doxygen update and clang 19
-Date: Thu, 28 Nov 2024 10:52:01 +0000
-Message-ID: <355080.c2505824181@nixpkgs.nixlore.dev>
-In-Reply-To: <355080@nixpkgs.nixlore.dev>
-References: <355080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] traefik: 3.1.4 -> 3.2.0
+Date: Fri, 29 Nov 2024 20:12:11 +0000
+Message-ID: <355094.c2508570886@nixpkgs.nixlore.dev>
+In-Reply-To: <355094@nixpkgs.nixlore.dev>
+References: <355094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355080#issuecomment-2505824181
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355094#issuecomment-2508570886
+X-GitHub-Login: djds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-no worries, that clang 19 fix was necessary, thanks for it. I'll rebase the other one
+Superseded by https://github.com/NixOS/nixpkgs/pull/360213.

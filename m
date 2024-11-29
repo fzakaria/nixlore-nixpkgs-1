@@ -1,17 +1,15 @@
-From: "ofalvai" <ofalvai@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qemu: fix strictDeps
-Date: Fri, 29 Nov 2024 17:22:42 +0000
-Message-ID: <358487.c2508182865@nixpkgs.nixlore.dev>
-In-Reply-To: <358487@nixpkgs.nixlore.dev>
-References: <358487@nixpkgs.nixlore.dev>
+Subject: Re: Electron: Inconsistent addition of `--enable-wayland-ime` when `NIXOS_OZONE_WL` is set
+Date: Fri, 29 Nov 2024 17:48:24 +0000
+Message-ID: <358368.closed.1732902504@nixpkgs.nixlore.dev>
+In-Reply-To: <358368@nixpkgs.nixlore.dev>
+References: <358368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358487#issuecomment-2508182865
-X-GitHub-Login: ofalvai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358368
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Why is this going to staging?
-
-I wasn't sure how many rebuilds this will cause, so I chose staging. It's not an urgent fix so I'm fine with the staging merge.
+Closed.

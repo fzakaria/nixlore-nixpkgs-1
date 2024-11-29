@@ -1,116 +1,51 @@
 From: "Nathan Regner" <nathanregner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] buildGraalvm: fix build on x86_64-darwin
-Date: Fri, 29 Nov 2024 23:06:05 +0000
-Message-ID: <360254.patch.83b526817ad2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] buildGraalvmNativeImage: fix build on darwin-x86_64
+Date: Fri, 29 Nov 2024 23:06:06 +0000
+Message-ID: <360254.patch.551230b7a99d@nixpkgs.nixlore.dev>
 In-Reply-To: <360254@nixpkgs.nixlore.dev>
 References: <360254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360254/commits/83b526817ad2a8a834a46e290110617fe3391bf0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360254/commits/551230b7a99d557f45a76158c4abbcc307db7ad5
 X-GitHub-Login: nathanregner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../community-edition/buildGraalvm.nix        | 26 ++++++++++++++-----
- .../graalvm/community-edition/default.nix     |  6 -----
- 2 files changed, 20 insertions(+), 12 deletions(-)
+ .../build-support/build-graalvm-native-image/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/development/compilers/graalvm/community-edition/buildGraalvm.nix b/pkgs/development/compilers/graalvm/community-edition/buildGraalvm.nix
-index 6db4e4312f29..366e2a9c17d7 100644
---- a/pkgs/development/compilers/graalvm/community-edition/buildGraalvm.nix
-+++ b/pkgs/development/compilers/graalvm/community-edition/buildGraalvm.nix
-@@ -1,10 +1,11 @@
+diff --git a/pkgs/build-support/build-graalvm-native-image/default.nix b/pkgs/build-support/build-graalvm-native-image/default.nix
+index d2f3aef8860c..59c77e93e79b 100644
+--- a/pkgs/build-support/build-graalvm-native-image/default.nix
++++ b/pkgs/build-support/build-graalvm-native-image/default.nix
+@@ -1,5 +1,7 @@
  { lib
  , stdenv
- , alsa-lib
 +, apple-sdk_11
- , autoPatchelfHook
- , cairo
- , cups
--, darwin
 +, darwinMinVersionHook
- , fontconfig
- , glib
- , glibc
-@@ -29,10 +30,12 @@ let
+ , glibcLocales
+   # The GraalVM derivation to use
+ , graalvmDrv
+@@ -30,6 +32,8 @@ let
+   extraArgs = builtins.removeAttrs args [
      "lib"
      "stdenv"
-     "alsa-lib"
 +    "apple-sdk_11"
-     "autoPatchelfHook"
-     "cairo"
-     "cups"
-     "darwin"
 +    "darwinMinVersionHook"
-     "fontconfig"
-     "glib"
-     "glibc"
-@@ -106,8 +109,7 @@ let
-     nativeBuildInputs = [ unzip makeWrapper ]
-       ++ lib.optional stdenv.hostPlatform.isLinux autoPatchelfHook;
+     "glibcLocales"
+     "jar"
+     "dontUnpack"
+@@ -48,6 +52,11 @@ stdenv.mkDerivation ({
  
--    propagatedBuildInputs = [ setJavaClassPath zlib ]
--      ++ lib.optional stdenv.hostPlatform.isDarwin darwin.apple_sdk_11_0.frameworks.Foundation;
-+    propagatedBuildInputs = [ setJavaClassPath zlib ];
+   nativeBuildInputs = (args.nativeBuildInputs or [ ]) ++ [ graalvmDrv glibcLocales removeReferencesTo ];
  
-     buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
-       alsa-lib # libasound.so wanted by lib/libjsound.so
-@@ -118,13 +120,15 @@ let
-       xorg.libXi
-       xorg.libXrender
-       xorg.libXtst
--    ];
-+    ] ++ (lib.optionals stdenv.hostPlatform.isDarwin [
-+        apple-sdk_11
-+        (darwinMinVersionHook "11.0")
-+      ]);
++  buildInputs = lib.optionals (stdenv.hostPlatform.isDarwin) [
++    apple-sdk_11
++    (darwinMinVersionHook "11.0")
++  ];
++
+   nativeImageBuildArgs = nativeImageBuildArgs ++ extraNativeImageBuildArgs ++ [ graalvmXmx ];
  
-     postInstall =
-       let
-         cLibsAsFlags = (map (l: "--add-flags '-H:CLibraryPath=${l}/lib'") cLibs);
-         preservedNixVariables = [
--          "-ELOCALE_ARCHIVE"
-           "-ENIX_BINTOOLS"
-           "-ENIX_BINTOOLS_WRAPPER_TARGET_HOST_${stdenv.cc.suffixSalt}"
-           "-ENIX_BUILD_CORES"
-@@ -134,10 +138,20 @@ let
-           "-ENIX_CFLAGS_COMPILE"
-           "-ENIX_HARDENING_ENABLE"
-           "-ENIX_LDFLAGS"
-+        ] ++ lib.optionals stdenv.hostPlatform.isLinux [
-+          "-ELOCALE_ARCHIVE"
-+        ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+          "-EDEVELOPER_DIR"
-+          "-EDEVELOPER_DIR_FOR_BUILD"
-+          "-EDEVELOPER_DIR_FOR_TARGET"
-+          "-EMACOSX_DEPLOYMENT_TARGET"
-+          "-EMACOSX_DEPLOYMENT_TARGET_FOR_BUILD"
-+          "-EMACOSX_DEPLOYMENT_TARGET_FOR_TARGET"
-+          "-ENIX_APPLE_SDK_VERSION"
-         ];
-         preservedNixVariablesAsFlags = (map (f: "--add-flags '${f}'") preservedNixVariables);
-       in
--      ''
-+        ''
-         # jni.h expects jni_md.h to be in the header search path.
-         ln -sf $out/include/linux/*_md.h $out/include/
- 
-diff --git a/pkgs/development/compilers/graalvm/community-edition/default.nix b/pkgs/development/compilers/graalvm/community-edition/default.nix
-index c546d65ef02c..2c703dd502b2 100644
---- a/pkgs/development/compilers/graalvm/community-edition/default.nix
-+++ b/pkgs/development/compilers/graalvm/community-edition/default.nix
-@@ -4,12 +4,6 @@
- 
- lib.makeScope pkgs.newScope (self:
- {
--  stdenv =
--    if pkgs.stdenv.hostPlatform.isDarwin then
--      pkgs.darwin.apple_sdk_11_0.stdenv
--    else
--      pkgs.stdenv;
--
-   buildGraalvm = self.callPackage ./buildGraalvm.nix;
- 
-   buildGraalvmProduct = self.callPackage ./buildGraalvmProduct.nix;
+   buildPhase = args.buildPhase or ''

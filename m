@@ -1,24 +1,40 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/release-notes: init wiki section
-Date: Fri, 29 Nov 2024 10:22:10 +0000
-Message-ID: <360006.c2507509463@nixpkgs.nixlore.dev>
-In-Reply-To: <360006@nixpkgs.nixlore.dev>
-References: <360006@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_zotero:_7.0.8_=E2=86=92_7.0.10?=
+Date: Fri, 29 Nov 2024 10:22:31 +0000
+Message-ID: <359851.c2507510104@nixpkgs.nixlore.dev>
+In-Reply-To: <359851@nixpkgs.nixlore.dev>
+References: <359851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360006#issuecomment-2507509463
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359851#issuecomment-2507510104
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+## `nixpkgs-review` result
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.11
-git worktree add -d .worktree/backport-360006-to-release-24.11 origin/release-24.11
-cd .worktree/backport-360006-to-release-24.11
-git switch --create backport-360006-to-release-24.11
-git cherry-pick -x 319cef6187b1182af30f8bc409aba465611dabf3
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 359851`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- zotero
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- zotero
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- zotero

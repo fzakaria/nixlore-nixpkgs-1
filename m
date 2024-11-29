@@ -1,15 +1,27 @@
-From: "bcyran" <bcyran@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] philipstv: init at 2.1.1
-Date: Fri, 29 Nov 2024 17:23:03 +0000
-Message-ID: <359886.c2508183205@nixpkgs.nixlore.dev>
-In-Reply-To: <359886@nixpkgs.nixlore.dev>
-References: <359886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.tensorflow: rename generated wheel from tensorflow_cpu to tensorflow
+Date: Fri, 29 Nov 2024 17:24:10 +0000
+Message-ID: <359605.rc1863801014@nixpkgs.nixlore.dev>
+In-Reply-To: <359605.patch.5bd4f7e74925@nixpkgs.nixlore.dev>
+References: <359605@nixpkgs.nixlore.dev> <359605.patch.5bd4f7e74925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359886#issuecomment-2508183205
-X-GitHub-Login: bcyran
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359605#discussion_r1863801014
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@steeleduncan @Aleksanaa All comments addressed, thank you!
+> diff --git a/pkgs/development/python-modules/tensorflow/bin.nix b/pkgs/development/python-modules/tensorflow/bin.nix
+> @@ -141,73 +141,96 @@ buildPythonPackage {
+> [...]
+> -        ''}
+> -      done
+> -    '';
+> +    # When using the cpu-only wheel, the final package will be named `tensorflow_cpu`.
+> +    # Then, in each package requiring `tensorflow`, our pythonRuntimeDepsCheck will fail with:
+> +    # importlib.metadata.PackageNotFoundError: No package metadata was found for tensorflow
+> +    # Hence, we manually rename the package to `tensorflow`.
+> +    lib.optionalString (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isx86_64 && (!cudaSupport))
+
+Why make this conditional on the platform? Is it unlikely that other platforms will get CPU support going forward?

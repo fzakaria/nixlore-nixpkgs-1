@@ -1,19 +1,20 @@
 From: "azuwis" <azuwis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] qbittorrent: 5.0.1 -> 5.0.2; move to by-name; modernize derivation
-Date: Fri, 29 Nov 2024 02:09:58 +0000
-Message-ID: <358115.rc1862841450@nixpkgs.nixlore.dev>
-In-Reply-To: <358115.patch.d2d419c37fd1@nixpkgs.nixlore.dev>
-References: <358115@nixpkgs.nixlore.dev> <358115.patch.d2d419c37fd1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qbittorrent-enhanced: 4.6.7.10 -> 5.0.2.10; add nox variant
+Date: Fri, 29 Nov 2024 02:10:23 +0000
+Message-ID: <358112.rc1862841732@nixpkgs.nixlore.dev>
+In-Reply-To: <358112.patch.612f8258d728@nixpkgs.nixlore.dev>
+References: <358112@nixpkgs.nixlore.dev> <358112.patch.612f8258d728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358115#discussion_r1862841450
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358112#discussion_r1862841732
 X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/qb/qbittorrent/package.nix b/pkgs/by-name/qb/qbittorrent/package.nix
-> @@ -0,0 +1,97 @@
+> diff --git a/pkgs/by-name/qb/qbittorrent-enhanced/package.nix b/pkgs/by-name/qb/qbittorrent-enhanced/package.nix
+> @@ -1,48 +1,95 @@
+> [...]
 > +{
 > +  apple-sdk_11,
 > +  boost,
@@ -25,5 +26,3 @@ Content-Transfer-Encoding: 8bit
 
 ```suggestion
 ```
-
-Forget about this line.

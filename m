@@ -1,17 +1,29 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glab: 1.49.0 -> 1.50.0
-Date: Fri, 29 Nov 2024 13:26:07 +0000
-Message-ID: <359935.c2507818066@nixpkgs.nixlore.dev>
-In-Reply-To: <359935@nixpkgs.nixlore.dev>
-References: <359935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tilp: init at 1.18
+Date: Fri, 29 Nov 2024 13:27:12 +0000
+Message-ID: <359950.rc1863526593@nixpkgs.nixlore.dev>
+In-Reply-To: <359950.patch.1508c6ea4555@nixpkgs.nixlore.dev>
+References: <359950@nixpkgs.nixlore.dev> <359950.patch.1508c6ea4555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359935#issuecomment-2507818066
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359950#discussion_r1863526593
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/ti/tilp/package.nix b/pkgs/by-name/ti/tilp/package.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +    libticonv
+> +    libtifiles2
+> +    libticables2
+> +    libticalcs2
+> +    gtk2
+> +  ];
+> +  meta = {
+> +    description = "TILP is a program allowing a computer to communicate with TI graphing calculators";
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2135
+```suggestion
+    description = "Communicate with TI graphing calculators";
+```

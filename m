@@ -1,40 +1,29 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "nginx: upgrade pcre to pcre2"
-Date: Fri, 29 Nov 2024 18:17:35 +0000
-Message-ID: <360184.patch.6625e52d8e6d@nixpkgs.nixlore.dev>
-In-Reply-To: <360184@nixpkgs.nixlore.dev>
-References: <360184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nexusmods-app: 0.6.3 -> 0.7.0
+Date: Fri, 29 Nov 2024 18:17:40 +0000
+Message-ID: <360174.rc1863836650@nixpkgs.nixlore.dev>
+In-Reply-To: <360174.patch.cd8b3d654d3f@nixpkgs.nixlore.dev>
+References: <360174@nixpkgs.nixlore.dev> <360174.patch.cd8b3d654d3f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360184/commits/6625e52d8e6dd2894f248ebeaf1183c7a9f872ab
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360174#discussion_r1863836650
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 861b05cff266cb78a2fd7204bb9476f4e82549a5.
+> diff --git a/pkgs/by-name/ne/nexusmods-app/package.nix b/pkgs/by-name/ne/nexusmods-app/package.nix
+> @@ -59,8 +59,14 @@ buildDotnetModule (finalAttrs: {
+> [...]
+>  
+> -  dotnet-sdk = dotnetCorePackages.sdk_8_0;
+> -  dotnet-runtime = dotnetCorePackages.runtime_8_0;
+> +  # TODO: remove SDK 8; StrawberryShake currently needs it
+> +  dotnet-sdk =
+> +    with dotnetCorePackages;
+> +    combinePackages [
+> +      sdk_8_0
 
-See #355989 & #360008. This needs more testing and polish.
----
- pkgs/servers/http/nginx/generic.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+this really should be documented or checked, but it'll use the `dotnet` CLI from the one at the head of the list, so generally it's a good idea to put the newest one first.
 
-diff --git a/pkgs/servers/http/nginx/generic.nix b/pkgs/servers/http/nginx/generic.nix
-index e2f1bb3473e2..77faa94aba21 100644
---- a/pkgs/servers/http/nginx/generic.nix
-+++ b/pkgs/servers/http/nginx/generic.nix
-@@ -1,4 +1,4 @@
--outer@{ lib, stdenv, fetchurl, fetchpatch, openssl, zlib-ng, pcre2, libxml2, libxslt
-+outer@{ lib, stdenv, fetchurl, fetchpatch, openssl, zlib-ng, pcre, libxml2, libxslt
- , nginx-doc
- 
- , nixosTests
-@@ -66,7 +66,7 @@ stdenv.mkDerivation {
-     removeReferencesTo
-   ] ++ nativeBuildInputs;
- 
--  buildInputs = [ openssl zlib-ng pcre2 libxml2 libxslt perl ]
-+  buildInputs = [ openssl zlib-ng pcre libxml2 libxslt perl ]
-     ++ buildInputs
-     ++ mapModules "inputs"
-     ++ lib.optional withGeoIP geoip
+Also, have you tried with just runtime_8_0?  I'm curious if that works.

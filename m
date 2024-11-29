@@ -1,37 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "0n-s" <0n-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] glamoroustoolkit: 1.1.7 -> 1.1.8
-Date: Fri, 29 Nov 2024 08:16:52 +0000
-Message-ID: <360069.patch.b0bb6ea98567@nixpkgs.nixlore.dev>
-In-Reply-To: <360069@nixpkgs.nixlore.dev>
-References: <360069@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_x265_3.6_=E2=86=92_4.1?=
+Date: Fri, 29 Nov 2024 08:17:04 +0000
+Message-ID: <360070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360069/commits/b0bb6ea985671a1d5f93392a9374b48c7047f5f2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/360070
+X-GitHub-Login: 0n-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gl/glamoroustoolkit/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Package Information
 
-diff --git a/pkgs/by-name/gl/glamoroustoolkit/package.nix b/pkgs/by-name/gl/glamoroustoolkit/package.nix
-index d09dec9a18aa..f28c82283722 100644
---- a/pkgs/by-name/gl/glamoroustoolkit/package.nix
-+++ b/pkgs/by-name/gl/glamoroustoolkit/package.nix
-@@ -28,12 +28,12 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "glamoroustoolkit";
--  version = "1.1.7";
-+  version = "1.1.8";
- 
-   src = fetchzip {
-     url = "https://github.com/feenkcom/gtoolkit-vm/releases/download/v${finalAttrs.version}/GlamorousToolkit-x86_64-unknown-linux-gnu.zip";
-     stripRoot = false;
--    hash = "sha256-ji77uc7UnfiDVCERWwDpMnBiSJjDrr84yYrobLhKWlE=";
-+    hash = "sha256-r7q8apszeiON3MPMSY7GHHTh+hSXlAl35pUTxFV78kk=";
-   };
- 
-   nativeBuildInputs = [
+- Package name: x265
+- Latest released version: 4.1
+- Current version on the unstable channel: 3.6
+- Current version on the stable/release channel: 3.5
+
+This release notably fixes longstanding memory leaks.
+
+Since 3.6 there's also a bunch of really nice features, among them MV-HEVC, SCC, & film grain parameter signaling (allows for extremely grainy sources to retain their grain with very little bandwidth).
+
+## Checklist
+
+- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+## Notify maintainers
+
+@codyopel
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/360070

@@ -1,19 +1,15 @@
-From: "Tomodachi94" <tomodachi94@protonmail.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ant: use finalAttrs
-Date: Fri, 29 Nov 2024 01:26:12 +0000
-Message-ID: <360019.patch.9032cf5fe5dc@nixpkgs.nixlore.dev>
-In-Reply-To: <360019@nixpkgs.nixlore.dev>
-References: <360019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo,clippy,rustc,rustfmt: 1.82.0 -> 1.83.0
+Date: Fri, 29 Nov 2024 01:27:35 +0000
+Message-ID: <359900.c2506919718@nixpkgs.nixlore.dev>
+In-Reply-To: <359900@nixpkgs.nixlore.dev>
+References: <359900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360019/commits/9032cf5fe5dcca1b705ac03cfa58a8e43cb461b6
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359900#issuecomment-2506919718
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
----
-[nixlore: this commit changes 178123 files, too many to show as a patch.]
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/9032cf5fe5dcca1b705ac03cfa58a8e43cb461b6.patch
+Built fd.aarch64-darwin, fd.x86_64-darwin.

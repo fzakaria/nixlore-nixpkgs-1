@@ -1,15 +1,20 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [release-24.11] Lib release notes backport
-Date: Fri, 29 Nov 2024 23:31:13 +0000
-Message-ID: <360255.merged.1732923073@nixpkgs.nixlore.dev>
-In-Reply-To: <360255@nixpkgs.nixlore.dev>
-References: <360255@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] Use GHA eval to assign rebuild labels
+Date: Fri, 29 Nov 2024 23:33:44 +0000
+Message-ID: <360258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360255
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360258
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as d20209c9cb07495799ae423a305e31ef40d25edb.
+Bot-based backport to `release-24.11`, triggered by a label in #359704.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/360258
+base-commit: d20209c9cb07495799ae423a305e31ef40d25edb

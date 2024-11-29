@@ -1,12 +1,12 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nav: init at 1.2.1
-Date: Fri, 29 Nov 2024 07:38:05 +0000
-Message-ID: <356071.r2469266606@nixpkgs.nixlore.dev>
-In-Reply-To: <356071@nixpkgs.nixlore.dev>
-References: <356071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vermin: init a 1.6.0
+Date: Fri, 29 Nov 2024 07:44:39 +0000
+Message-ID: <356403.r2469276064@nixpkgs.nixlore.dev>
+In-Reply-To: <356403@nixpkgs.nixlore.dev>
+References: <356403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356071#pullrequestreview-2469266606
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356403#pullrequestreview-2469276064
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

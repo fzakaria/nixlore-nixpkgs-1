@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "thillux" <thillux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpactor: 2024.11.05.0 -> 2024.11.28.0
-Date: Fri, 29 Nov 2024 09:15:33 +0000
-Message-ID: <359939.c2507389012@nixpkgs.nixlore.dev>
-In-Reply-To: <359939@nixpkgs.nixlore.dev>
-References: <359939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] botan{2,3}: always set --cpu, fix cross compilation
+Date: Fri, 29 Nov 2024 09:18:07 +0000
+Message-ID: <359883.c2507393246@nixpkgs.nixlore.dev>
+In-Reply-To: <359883@nixpkgs.nixlore.dev>
+References: <359883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359939#issuecomment-2507389012
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359883#issuecomment-2507393246
+X-GitHub-Login: thillux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #360083
+I tested the build on x86-64 and arm64, works for me.

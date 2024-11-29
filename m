@@ -1,52 +1,51 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "pouya-abbassi" <pouya-abbassi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/mysql: fix evaluation of percona test
-Date: Fri, 29 Nov 2024 21:17:06 +0000
-Message-ID: <360235.patch.e6b563eaa51a@nixpkgs.nixlore.dev>
-In-Reply-To: <360235@nixpkgs.nixlore.dev>
-References: <360235@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Bump and rename siduck76-st > st-snazzy
+Date: Fri, 29 Nov 2024 21:22:15 +0000
+Message-ID: <360236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360235/commits/e6b563eaa51aca160a586c9d3d2c1515217e38ed
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360236
+X-GitHub-Login: pouya-abbassi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Commit e14483d6a67399485876ab51c9726dbd2eb0836a fixed a bug in the `ini`
-type with `listsAsDuplicatedKeys = true;`: multiple list declarations
-weren't merged, but latter declarations shadowed the former without any
-error.
+The username has changed, and the name/description of the project.
 
-The fix brought another issue to surface however: before, the
-`plugin-load-add` declaration in the MySQL test shadowed the
-`auth_socket.so` setting in the module. But now the attempt
-to merge a list and a single declaration breaks because of
-`types.either` seeing a mix of declarations from the left
-AND right type.
+Also the nixpkgs version was too old.
 
-Turning the `plugin-load-add` in the module into a list triggers the
-correct merging behavior and thus fixes the evaluation error (and
-merging behavior of `plugin-load-add`)!
+## Things done
 
-This wasn't an issue for mysql itself (empty `plugin-load-add` in the
-test) and neither for mariadb (the `auth_socket.so` isn't added for
-this).
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [x] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-(cherry picked from commit c055f6bc0a7ee3b315cc19ae4f20ed32b99bda2a)
+I have made a flake, used the nixpkgs on my machine as input, and ran `nix build` to get the result.
+
 ---
- nixos/modules/services/databases/mysql.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/databases/mysql.nix b/nixos/modules/services/databases/mysql.nix
-index 40844b26d0da..412fe4836cd3 100644
---- a/nixos/modules/services/databases/mysql.nix
-+++ b/nixos/modules/services/databases/mysql.nix
-@@ -314,7 +314,7 @@ in
-         binlog-ignore-db = [ "information_schema" "performance_schema" "mysql" ];
-       })
-       (lib.mkIf (!isMariaDB) {
--        plugin-load-add = "auth_socket.so";
-+        plugin-load-add = [ "auth_socket.so" ];
-       })
-     ];
- 
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/360236
+base-commit: de1864217bfa9b5845f465e771e0ecb48b30e02d

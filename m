@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phrase-cli: 2.33.1 -> 2.34.1
-Date: Fri, 29 Nov 2024 14:24:00 +0000
-Message-ID: <360129.r2470028322@nixpkgs.nixlore.dev>
-In-Reply-To: <360129@nixpkgs.nixlore.dev>
-References: <360129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Nextcloud: Update apps
+Date: Fri, 29 Nov 2024 14:30:11 +0000
+Message-ID: <360095.merged.1732890611@nixpkgs.nixlore.dev>
+In-Reply-To: <360095@nixpkgs.nixlore.dev>
+References: <360095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360129#pullrequestreview-2470028322
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360095
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 99b2f3707d29e54212ab40388a7a300d7edd5b2a.

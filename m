@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mumble-overlay: just build it the upstream way
-Date: Fri, 29 Nov 2024 06:38:34 +0000
-Message-ID: <359620.merged.1732862314@nixpkgs.nixlore.dev>
-In-Reply-To: <359620@nixpkgs.nixlore.dev>
-References: <359620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eza: 0.20.9 -> 0.20.10
+Date: Fri, 29 Nov 2024 06:42:27 +0000
+Message-ID: <359760.merged.1732862547@nixpkgs.nixlore.dev>
+In-Reply-To: <359760@nixpkgs.nixlore.dev>
+References: <359760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359620
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359760
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 769f42e45a71c245db46cb683bad94703019fcc8.
+Merged into master as c688c75483bfa36e8def4f539741800e28d3598c.

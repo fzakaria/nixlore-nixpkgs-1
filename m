@@ -1,20 +1,32 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Juanjo Presa" <juanjop@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] nixos/os-release: make default_hostname distribution default
-Date: Fri, 29 Nov 2024 22:54:47 +0000
-Message-ID: <360251@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/os-release: make default_hostname distroId
+Date: Fri, 29 Nov 2024 22:54:48 +0000
+Message-ID: <360251.patch.8b24d59d1c23@nixpkgs.nixlore.dev>
+In-Reply-To: <360251@nixpkgs.nixlore.dev>
+References: <360251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360251
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360251/commits/8b24d59d1c235588285439c3db34d439817afb1e
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #359571.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 5a6ea278da9a822471410a0e0f7a743527adc39a)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/360251
-base-commit: 070f07edb7d99767d8ee6a0ec0e163970444c8ed
+ nixos/modules/misc/version.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/misc/version.nix b/nixos/modules/misc/version.nix
+index f77261b162a6..9e9d5f9de4e7 100644
+--- a/nixos/modules/misc/version.nix
++++ b/nixos/modules/misc/version.nix
+@@ -41,7 +41,7 @@ let
+       IMAGE_VERSION = optionalString (config.system.image.version != null) config.system.image.version;
+       VARIANT = optionalString (cfg.variantName != null) cfg.variantName;
+       VARIANT_ID = optionalString (cfg.variant_id != null) cfg.variant_id;
+-      DEFAULT_HOSTNAME = config.networking.fqdnOrHostName;
++      DEFAULT_HOSTNAME = config.system.nixos.distroId;
+       SUPPORT_END = "2025-06-30";
+     };
+ 

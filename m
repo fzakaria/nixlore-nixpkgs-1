@@ -1,15 +1,17 @@
-From: "walseb" <walseb@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Firefox NixExtensions no longer works after upgrading to 23.11
-Date: Mon, 25 Nov 2024 11:40:54 +0000
-Message-ID: <273509.c2497778143@nixpkgs.nixlore.dev>
-In-Reply-To: <273509@nixpkgs.nixlore.dev>
-References: <273509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] mopidy-argos: init at version 1.15.0
+Date: Fri, 29 Nov 2024 07:54:21 +0000
+Message-ID: <273471.r2469290257@nixpkgs.nixlore.dev>
+In-Reply-To: <273471@nixpkgs.nixlore.dev>
+References: <273471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273509#issuecomment-2497778143
-X-GitHub-Login: walseb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273471#pullrequestreview-2469290257
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unrelated, but switching to firefox-devedition allows me to install plugins through Nix without recompiling as it already has the correct signing settings.
+Approved.
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

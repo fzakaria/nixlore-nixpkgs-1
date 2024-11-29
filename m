@@ -1,62 +1,31 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] python312Packages.certbot-dns-ovh: ignore DeprecationWarning
-Date: Fri, 29 Nov 2024 10:20:48 +0000
-Message-ID: <360097.patch.cab317ae917f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] python312Packages.certbot-dns-cloudflare: ignore DeprecationWarning
+Date: Fri, 29 Nov 2024 10:20:49 +0000
+Message-ID: <360097.patch.dbf9a57cd10d@nixpkgs.nixlore.dev>
 In-Reply-To: <360097@nixpkgs.nixlore.dev>
 References: <360097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360097/commits/cab317ae917f071f1941e31a6ff646d58fcce0bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360097/commits/dbf9a57cd10d3ea576fb57f1fd57e04518b175af
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit eca7e4cc74c0021aa91f11a719391011145f158d)
+(cherry picked from commit 487e53512283f9ccd20fe0e9888c32adff7e1442)
 ---
- .../python-modules/certbot-dns-ovh/default.nix     | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+ .../python-modules/certbot-dns-cloudflare/default.nix          | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/certbot-dns-ovh/default.nix b/pkgs/development/python-modules/certbot-dns-ovh/default.nix
-index 4858b5827969..6e976eccb8ce 100644
---- a/pkgs/development/python-modules/certbot-dns-ovh/default.nix
-+++ b/pkgs/development/python-modules/certbot-dns-ovh/default.nix
-@@ -1,22 +1,25 @@
- {
--  buildPythonPackage,
-   acme,
-+  buildPythonPackage,
-   certbot,
-   dns-lexicon,
-   pytestCheckHook,
-   pythonOlder,
-+  setuptools,
- }:
- 
- buildPythonPackage rec {
-   pname = "certbot-dns-ovh";
--  format = "setuptools";
-+  pyproject = true;
- 
-   inherit (certbot) src version;
-   disabled = pythonOlder "3.6";
- 
-   sourceRoot = "${src.name}/certbot-dns-ovh";
- 
--  propagatedBuildInputs = [
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-     acme
-     certbot
-     dns-lexicon
-@@ -28,9 +31,8 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/certbot-dns-cloudflare/default.nix b/pkgs/development/python-modules/certbot-dns-cloudflare/default.nix
+index 1d0a48549c16..9833bed552d4 100644
+--- a/pkgs/development/python-modules/certbot-dns-cloudflare/default.nix
++++ b/pkgs/development/python-modules/certbot-dns-cloudflare/default.nix
+@@ -28,7 +28,8 @@ buildPythonPackage rec {
      "-o cache_dir=$(mktemp -d)"
  
      # Monitor https://github.com/certbot/certbot/issues/9606 for a solution
 -    "-W 'ignore:pkg_resources is deprecated as an API:DeprecationWarning'"
--    "-W 'ignore:Package lexicon.providers is deprecated and will be removed in Lexicon 4>=.:DeprecationWarning'"
--    "-W 'ignore:Legacy configuration object has been used to load the ConfigResolver.:DeprecationWarning'"
 +    "-W"
 +    "ignore::DeprecationWarning"
    ];

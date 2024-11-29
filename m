@@ -1,15 +1,15 @@
-From: "luzpaz" <luzpaz@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_juce:_7.0.11_=E2=86=92_8.0.4?=
-Date: Fri, 29 Nov 2024 14:05:07 +0000
-Message-ID: <356771.c2507886481@nixpkgs.nixlore.dev>
-In-Reply-To: <356771@nixpkgs.nixlore.dev>
-References: <356771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minutor: init at 2.21.0
+Date: Fri, 29 Nov 2024 14:53:05 +0000
+Message-ID: <356699.merged.1732891985@nixpkgs.nixlore.dev>
+In-Reply-To: <356699@nixpkgs.nixlore.dev>
+References: <356699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356771#issuecomment-2507886481
-X-GitHub-Login: luzpaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356699
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note: 8.0.4 has been released: https://github.com/juce-framework/JUCE/releases/tag/8.0.4
+Merged into master as cc9e038ab7d84e75626c0fe5162a34c99bc259bc.

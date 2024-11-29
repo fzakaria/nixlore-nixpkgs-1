@@ -1,17 +1,16 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "dev-null-undefined" <dev-null-undefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.js=5Fof=5Focaml:_5.8.2_=E2=86=92_?= =?utf-8?q?5.9.1?=
-Date: Fri, 29 Nov 2024 18:08:09 +0000
-Message-ID: <360137.r2470383415@nixpkgs.nixlore.dev>
-In-Reply-To: <360137@nixpkgs.nixlore.dev>
-References: <360137@nixpkgs.nixlore.dev>
+Subject: pkgs.prometheus-unifi-exporter no longer exists
+Date: Fri, 29 Nov 2024 18:09:05 +0000
+Message-ID: <360179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360137#pullrequestreview-2470383415
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/360179
+X-GitHub-Login: dev-null-undefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+https://github.com/NixOS/nixpkgs/blob/4633a7c72337ea8fd23a4f2ba3972865e3ec685d/nixos/modules/services/monitoring/prometheus/exporters/unifi.nix#L60
 
-Reviewed-by: ulrikstrid <ulrikstrid@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/360179

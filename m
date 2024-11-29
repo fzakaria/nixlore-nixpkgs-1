@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.datapoint: 0.9.9 -> 0.12.1
-Date: Fri, 29 Nov 2024 19:41:46 +0000
-Message-ID: <360206@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.datapoint: 0.9.9 -> 0.12.1
+Date: Fri, 29 Nov 2024 19:41:47 +0000
+Message-ID: <360206.patch.249accee2405@nixpkgs.nixlore.dev>
+In-Reply-To: <360206@nixpkgs.nixlore.dev>
+References: <360206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360206
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360206/commits/249accee2405f1195a2fa8d8f2044192c1d2f56d
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,89 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/EJEP/datapoint-python/compare/v0.9.9...0.12.1
 
 Changelog: https://github.com/EJEP/datapoint-python/blob/0.12.1/CHANGELOG.md
-
-Home Assistant PR: https://github.com/home-assistant/core/pull/131425
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/datapoint/default.nix      | 40 +++++++++----------
+ 1 file changed, 19 insertions(+), 21 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/360206
-base-commit: 3c9a9d79437febdf7204a338ce8ffa3bad432f3a
+diff --git a/pkgs/development/python-modules/datapoint/default.nix b/pkgs/development/python-modules/datapoint/default.nix
+index 9b5bd87ec68d..3196e966a087 100644
+--- a/pkgs/development/python-modules/datapoint/default.nix
++++ b/pkgs/development/python-modules/datapoint/default.nix
+@@ -2,43 +2,43 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  fetchpatch2,
+   appdirs,
+-  pytz,
++  geojson,
++  hatchling,
+   requests,
+   pytestCheckHook,
+   requests-mock,
+   pythonOlder,
+-  setuptools,
++  versioningit,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "datapoint";
+-  version = "0.9.9";
++  version = "0.12.1";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.8";
+ 
+   src = fetchFromGitHub {
+-    owner = "ejep";
++    owner = "EJEP";
+     repo = "datapoint-python";
+-    tag = "v${version}";
+-    hash = "sha256-zUvwfBwJe8SaB96/Jz7Qeanz1mHmLVp2JW9qkR2dRnY=";
++    tag = version;
++    hash = "sha256-caIbz/tMQbFKK5UVhYiEnGv3EoI3H2y5V4EDASQ253o=";
+   };
+ 
+-  patches = [
+-    (fetchpatch2 {
+-      # Hardcode version (instead of using versioneer)
+-      url = "https://github.com/EJEP/datapoint-python/commit/57e649b26ecf39fb11f507eb920b1d059d433721.patch";
+-      hash = "sha256-trOPtwlaJDeA4Kau4fwZCxqJiw96+T/le461t09O8io=";
+-    })
+-  ];
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail 'dynamic = ["version"]' 'version = "${version}"'
++  '';
+ 
+-  nativeBuildInputs = [ setuptools ];
++  build-system = [
++    hatchling
++    versioningit
++  ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     appdirs
+-    pytz
++    geojson
+     requests
+   ];
+ 
+@@ -47,14 +47,12 @@ buildPythonPackage rec {
+     requests-mock
+   ];
+ 
+-  pytestFlagsArray = [ "tests/unit" ];
+-
+   pythonImportsCheck = [ "datapoint" ];
+ 
+   meta = {
+     description = "Python interface to the Met Office's Datapoint API";
+-    homepage = "https://github.com/ejep/datapoint-python";
+-    changelog = "https://github.com/EJEP/datapoint-python/blob/v${version}/CHANGELOG.md";
++    homepage = "https://github.com/EJEP/datapoint-python";
++    changelog = "https://github.com/EJEP/datapoint-python/blob/${src.tag}/CHANGELOG.md";
+     license = lib.licenses.gpl3Only;
+     maintainers = with lib.maintainers; [ dotlambda ];
+   };

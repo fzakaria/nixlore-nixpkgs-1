@@ -1,45 +1,33 @@
 From: "azuwis" <azuwis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] qbittorrent-enhanced: 4.6.7.10 -> 5.0.2.10; add nox variant
-Date: Fri, 29 Nov 2024 02:39:55 +0000
-Message-ID: <358112.r2468966318@nixpkgs.nixlore.dev>
-In-Reply-To: <358112@nixpkgs.nixlore.dev>
-References: <358112@nixpkgs.nixlore.dev>
+Date: Fri, 29 Nov 2024 02:50:10 +0000
+Message-ID: <358112.rc1862866678@nixpkgs.nixlore.dev>
+In-Reply-To: <358112.rc1855451701@nixpkgs.nixlore.dev>
+References: <358112@nixpkgs.nixlore.dev> <358112.rc1855451701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358112#pullrequestreview-2468966318
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358112#discussion_r1862866678
 X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Instead of duplicating all the code with qbittorrent, I think we can also rewrite to something like:
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -15462,6 +15462,8 @@ with pkgs;
+>    };
+>    qbittorrent-nox = qbittorrent.override { guiSupport = false; };
+>  
+> +  qbittorrent-enhanced-nox = callPackage ../by-name/qb/qbittorrent-enhanced/package.nix { guiSupport = false; };
 
-``` nix
-{
-  lib,
-  fetchFromGitHub,
-  qbittorrent,
-  guiSupport ? true,
-}:
+`.override` should also work.
 
-(qbittorrent.override { inherit guiSupport; }).overrideAttrs (old: rec {
-  pname = "qbittorrent-enhanced" + lib.optionalString (!guiSupport) "-nox";
-  version = "5.0.2.10";
+But I wonder what's the different between `.override` and `callPackage .. { }`, is it related to package splicing?
 
-  src = fetchFromGitHub {
-    owner = "c0re100";
-    repo = "qBittorrent-Enhanced-Edition";
-    rev = "release-${version}";
-    hash = "sha256-9RCG530zWQ+qzP0Y+y69NFlBWVA8GT29dY8aC1cvq7o=";
-  };
+I've seen quite a lot of `callPackage ../by-name` usages:
 
-  meta = old.meta // {
-    description = "Unofficial enhanced version of qBittorrent, a BitTorrent client";
-    homepage = "https://github.com/c0re100/qBittorrent-Enhanced-Edition";
-    changelog = "https://github.com/c0re100/qBittorrent-Enhanced-Edition/blob/release-${version}/Changelog";
-    maintainers = with lib.maintainers; [ ByteSudoer ];
-  };
-})
+```
+$ grep -F 'callPackage ../by-name' pkgs/top-level/all-packages.nix | wc -l
+147
 ```
 
-~~Or even better, integrate into qbittorrent like the `-nox` variant.~~
+But `.override` with packages from `by-name` can not be easily counted.

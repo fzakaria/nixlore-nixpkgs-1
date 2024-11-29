@@ -1,28 +1,27 @@
-From: "pouya-abbassi" <pouya-abbassi@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Bump and rename siduck76-st > st-snazzy
-Date: Fri, 29 Nov 2024 23:19:24 +0000
-Message-ID: <360236.rc1863988440@nixpkgs.nixlore.dev>
-In-Reply-To: <360236.rc1863973010@nixpkgs.nixlore.dev>
-References: <360236@nixpkgs.nixlore.dev> <360236.rc1863973010@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [release-24.11] Lib release notes backport
+Date: Fri, 29 Nov 2024 23:23:07 +0000
+Message-ID: <360255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360236#discussion_r1863988440
-X-GitHub-Login: pouya-abbassi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360255
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/st/st-snazzy/package.nix b/pkgs/by-name/st/st-snazzy/package.nix
-> @@ -42,10 +44,10 @@ stdenv.mkDerivation rec {
-> [...]
-> -    homepage = "https://github.com/siduck76/st";
-> -    description = "Fork of st with many add-ons";
-> +    homepage = "https://github.com/siduck/st";
-> +    description = "snazzy terminal (suckless + beautiful)";
->      license = licenses.mit;
-> -    maintainers = with maintainers; [ ];
-> +    maintainers = with maintainers; [ AndersonTorres ];
->      platforms = platforms.linux;
+Backport of https://github.com/NixOS/nixpkgs/pull/359887
 
-I don't know why I thought they were the original maintainer.
-Thanks for review.
+## Things done
+- [x] Built the NixOS manual on `x86_64-linux`
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/360255
+base-commit: 112aa8791f1aee43fc88b6a7c0818cd2a6f8641b

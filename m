@@ -1,21 +1,27 @@
-From: "ruro" <ruro@users.noreply.github.com>
+From: "jfchevrette" <jfchevrette@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: pkgsi686Linux.vpl-gpu-rt
-Date: Fri, 29 Nov 2024 03:05:59 +0000
-Message-ID: <359086.c2507011961@nixpkgs.nixlore.dev>
-In-Reply-To: <359086@nixpkgs.nixlore.dev>
-References: <359086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rosa: 1.2.46 -> 1.2.48
+Date: Fri, 29 Nov 2024 03:40:02 +0000
+Message-ID: <359440.rc1862896123@nixpkgs.nixlore.dev>
+In-Reply-To: <359440.rc1862547106@nixpkgs.nixlore.dev>
+References: <359440@nixpkgs.nixlore.dev> <359440.rc1862547106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/359086#issuecomment-2507011961
-X-GitHub-Login: ruro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359440#discussion_r1862896123
+X-GitHub-Login: jfchevrette
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am really not sure, what is
-> - Linux x86-64 fully supported
-> - Linux x86 _**only build**_
+> diff --git a/pkgs/by-name/ro/rosa/package.nix b/pkgs/by-name/ro/rosa/package.nix
+> @@ -22,10 +22,9 @@ buildGoModule rec {
+> [...]
+>    preCheck = ''
+> -    # Workaround for cmd/list/rhRegion/cmd_test.go:39
+> -    #   Failed to get OCM regions: Can't retrieve shards: Get "https://api.stage.openshift.com/static/ocm-shards.json": dial tcp: lookup api.stage.openshift.com on [::1]:53: read udp [::1]:55793->[::1]:53: read: connection refused
+> -    substituteInPlace "cmd/list/rhRegion/cmd_test.go" \
+> -      --replace-fail "TestRhRegionCommand" "SkipRhRegionCommand"
+> +    # remove tests that require network access
+> +    rm cmd/list/rhRegion/cmd_test.go
+> +    rm cmd/describe/cluster/cmd_test.go
 
-supposed to mean (emphasis mine). Maybe they are talking about cross-compilation (x86 -> x86-64) or something?
-
-Either way, I personally don't really have a need for it on non-64-bit. So I would be satisfied if it were marked as broken. Or maybe it would be better to have its `meta.platform` adjusted to indicate that only x86-64 is supported (iirc, "broken" means "temporarily broken", not "unsupported").
+Thank you for taking the time to point this out. I've reviewed the docs you linked as well as the [buildGoModule source](https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/go/module.nix) and I think the refactored commit is better, including the change to use `excludedPackages` to exclude the `tests/e2e` test suite

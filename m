@@ -1,36 +1,19 @@
-From: "DannyDannyDanny" <DannyDannyDanny@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: love2d
-Date: Fri, 29 Nov 2024 13:19:40 +0000
-Message-ID: <360122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.asteroid-filterbanks: fix tests
+Date: Fri, 29 Nov 2024 13:23:40 +0000
+Message-ID: <360116.rc1863522293@nixpkgs.nixlore.dev>
+In-Reply-To: <360116.rc1863504089@nixpkgs.nixlore.dev>
+References: <360116@nixpkgs.nixlore.dev> <360116.rc1863504089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/360122
-X-GitHub-Login: DannyDannyDanny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360116#discussion_r1863522293
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Project description
+> diff --git a/pkgs/development/python-modules/asteroid-filterbanks/torch-stft-return-complex.patch b/pkgs/development/python-modules/asteroid-filterbanks/torch-stft-return-complex.patch
 
-LÖVE is an *awesome* framework you can use to make 2D games in Lua. It's free, open-source and multi-platform.
-
-## Metadata
-
-* homepage URL: https://love2d.org/
-* source URL:https://github.com/love2d/love/
-* license: zlib
-* platforms: unix, linux, darwin,
-
----
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/360122
+Done:
+- https://github.com/asteroid-team/asteroid-filterbanks/pull/23
+- https://github.com/asteroid-team/asteroid-filterbanks/pull/24

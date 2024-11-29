@@ -1,15 +1,15 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ecwolf: add `passthru.updateScript`
-Date: Fri, 08 Nov 2024 12:21:54 +0000
-Message-ID: <289653.merged.1731068514@nixpkgs.nixlore.dev>
-In-Reply-To: <289653@nixpkgs.nixlore.dev>
-References: <289653@nixpkgs.nixlore.dev>
+Subject: Re: `dockerTools.buildImageWithNixDb` does not produce reproducible images
+Date: Fri, 29 Nov 2024 21:29:03 +0000
+Message-ID: <289813.c2508678065@nixpkgs.nixlore.dev>
+In-Reply-To: <289813@nixpkgs.nixlore.dev>
+References: <289813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289653
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/289813#issuecomment-2508678065
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 73794b4d2d5c9751558aafa7f074c24125ca7b27.
+Going to close the issue, it seems that the issue has been addressed.

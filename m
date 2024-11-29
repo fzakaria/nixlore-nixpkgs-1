@@ -1,13 +1,13 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "rhelmot" <rhelmot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gettext: remove dead patch causing failures on BSDs
-Date: Fri, 29 Nov 2024 04:35:38 +0000
-Message-ID: <360044.rc1862932040@nixpkgs.nixlore.dev>
-In-Reply-To: <360044.patch.3f2884a2867e@nixpkgs.nixlore.dev>
-References: <360044@nixpkgs.nixlore.dev> <360044.patch.3f2884a2867e@nixpkgs.nixlore.dev>
+Date: Fri, 29 Nov 2024 04:36:23 +0000
+Message-ID: <360044.rc1862932480@nixpkgs.nixlore.dev>
+In-Reply-To: <360044.rc1862932040@nixpkgs.nixlore.dev>
+References: <360044@nixpkgs.nixlore.dev> <360044.rc1862932040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360044#discussion_r1862932040
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360044#discussion_r1862932480
+X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    # Remove in 0.22.5 upgrade.
 > -    ++ lib.optional (stdenv.cc.isClang && !stdenv.targetPlatform.isDarwin) ./fix-getcwd-clang.patch;
 
-the patch file can be removed as well.
+You're so right!

@@ -1,53 +1,41 @@
-From: "rebmit" <rebmit@users.noreply.github.com>
+From: "Lu Wang" <rebmit@rebmit.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xdg-desktop-portal-gnome: add missing nautilus dependency
-Date: Fri, 29 Nov 2024 10:40:21 +0000
-Message-ID: <360101@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xdg-desktop-portal-gnome: add missing nautilus dependency
+Date: Fri, 29 Nov 2024 10:40:22 +0000
+Message-ID: <360101.patch.781f6bb90be4@nixpkgs.nixlore.dev>
+In-Reply-To: <360101@nixpkgs.nixlore.dev>
+References: <360101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360101/commits/781f6bb90be4523d0af8762e221086894cc8049e
 X-GitHub-Login: rebmit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/xdg-desktop-portal-gnome/-/blob/main/NEWS?ref_type=heads#L19
-https://gitlab.gnome.org/GNOME/xdg-desktop-portal-gnome/-/merge_requests/173
-https://gitlab.gnome.org/GNOME/nautilus/-/issues/3401
-
-xdg-desktop-portal-gnome now uses nautilus for the file chooser portal, so it needs to be added as a dependency.
-
-Add nautilus to the `propagatedUserEnvPkgs` to ensure that the dbus services provided by nautilus are loaded properly.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/xd/xdg-desktop-portal-gnome/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/360101
-base-commit: 159ff449cdd9682408c205d1c9ad81ee20ffd63b
+diff --git a/pkgs/by-name/xd/xdg-desktop-portal-gnome/package.nix b/pkgs/by-name/xd/xdg-desktop-portal-gnome/package.nix
+index 93b8347e5ccc..30bc90b53a1d 100644
+--- a/pkgs/by-name/xd/xdg-desktop-portal-gnome/package.nix
++++ b/pkgs/by-name/xd/xdg-desktop-portal-gnome/package.nix
+@@ -13,6 +13,7 @@
+   librsvg,
+   meson,
+   ninja,
++  nautilus,
+   pkg-config,
+   wayland,
+   wayland-scanner,
+@@ -67,6 +68,10 @@ stdenv.mkDerivation (finalAttrs: {
+     }"
+   '';
+ 
++  propagatedUserEnvPkgs = [
++    nautilus
++  ];
++
+   passthru = {
+     updateScript = gnome.updateScript {
+       packageName = "xdg-desktop-portal-gnome";

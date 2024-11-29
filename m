@@ -1,62 +1,19 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "dev-null-undefined" <dev-null-undefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] morf: init at 1.0.0
-Date: Fri, 29 Nov 2024 19:21:08 +0000
-Message-ID: <360202.patch.55d1ba40f24f@nixpkgs.nixlore.dev>
-In-Reply-To: <360202@nixpkgs.nixlore.dev>
-References: <360202@nixpkgs.nixlore.dev>
+Subject: Wrong type types.path for nullable config field.
+Date: Fri, 29 Nov 2024 19:29:01 +0000
+Message-ID: <360203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360202/commits/55d1ba40f24f818a6a20acf421414bb4eacbd21e
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/360203
+X-GitHub-Login: dev-null-undefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Offensive mobile security tool designed to identify and address
-sensitive information
+https://github.com/NixOS/nixpkgs/blob/4633a7c72337ea8fd23a4f2ba3972865e3ec685d/nixos/modules/services/monitoring/prometheus/exporters/mysqld.nix#L25
 
-https://github.com/amrudesh1/morf
+The module config should allow null path if you don't want to specify the config, so the type should probably be something like
+`types.path or types.null`
+
 ---
- pkgs/by-name/mo/morf/package.nix | 33 ++++++++++++++++++++++++++++++++
- 1 file changed, 33 insertions(+)
- create mode 100644 pkgs/by-name/mo/morf/package.nix
-
-diff --git a/pkgs/by-name/mo/morf/package.nix b/pkgs/by-name/mo/morf/package.nix
-new file mode 100644
-index 000000000000..c2a9f7ba2811
---- /dev/null
-+++ b/pkgs/by-name/mo/morf/package.nix
-@@ -0,0 +1,33 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+}:
-+
-+buildGoModule rec {
-+  pname = "morf";
-+  version = "1.0.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "amrudesh1";
-+    repo = "morf";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-3PJ+YtKSH6HHAXBSHO8iMP2HFiuW1RQ0N8iUjQD7NBw=";
-+  };
-+
-+  vendorHash = "sha256-tK58UGCI7CuJsFSM7htRQT98tzunAOXyYAxhCkdTJdU=";
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+  ];
-+
-+  meta = {
-+    description = "Offensive mobile security tool designed to identify and address sensitive information";
-+    homepage = "https://github.com/amrudesh1/morf";
-+    changelog = "https://github.com/amrudesh1/morf/releases/tag/v${version}";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ fab ];
-+    mainProgram = "morf";
-+  };
-+}
+GitHub: https://github.com/NixOS/nixpkgs/issues/360203

@@ -1,15 +1,15 @@
-From: "HonbraDev" <HonbraDev@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot use UNIX socket for http listener in services.matrix-synapse
-Date: Mon, 25 Nov 2024 06:39:55 +0000
-Message-ID: <268225.closed.1732516795@nixpkgs.nixlore.dev>
-In-Reply-To: <268225@nixpkgs.nixlore.dev>
-References: <268225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] organicmaps: 2023.08.18-8 -> 2023.11.17-17
+Date: Fri, 29 Nov 2024 17:05:01 +0000
+Message-ID: <268129.c2508164320@nixpkgs.nixlore.dev>
+In-Reply-To: <268129@nixpkgs.nixlore.dev>
+References: <268129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/268225
-X-GitHub-Login: HonbraDev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268129#issuecomment-2508164320
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Tracking issue: #331344

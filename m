@@ -1,15 +1,15 @@
-From: "aidalgol" <aidalgol@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `heroic`: `gamescope` does not work
-Date: Fri, 29 Nov 2024 20:27:39 +0000
-Message-ID: <358847.closed.1732912059@nixpkgs.nixlore.dev>
-In-Reply-To: <358847@nixpkgs.nixlore.dev>
-References: <358847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flatpak: set meta.mainProgram
+Date: Fri, 29 Nov 2024 22:06:09 +0000
+Message-ID: <358995.merged.1732917969@nixpkgs.nixlore.dev>
+In-Reply-To: <358995@nixpkgs.nixlore.dev>
+References: <358995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358847
-X-GitHub-Login: aidalgol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358995
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as bc604cb91257890671b1a5fb87b55d0ff9af43eb.

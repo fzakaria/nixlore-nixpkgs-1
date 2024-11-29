@@ -1,39 +1,28 @@
-From: "Gliczy" <129636582+Gliczy@users.noreply.github.com>
+From: "TheGiraffe3" <TheGiraffe3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] alpaca: 2.8.0 -> 2.9.0
-Date: Fri, 29 Nov 2024 03:20:24 +0000
-Message-ID: <360033.patch.f3f3a3eee096@nixpkgs.nixlore.dev>
-In-Reply-To: <360033@nixpkgs.nixlore.dev>
-References: <360033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Use GHA eval to assign rebuild labels
+Date: Fri, 29 Nov 2024 03:22:15 +0000
+Message-ID: <359704.rc1862885586@nixpkgs.nixlore.dev>
+In-Reply-To: <359704.patch.af1aa40e7332@nixpkgs.nixlore.dev>
+References: <359704@nixpkgs.nixlore.dev> <359704.patch.af1aa40e7332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360033/commits/f3f3a3eee09659b9b401155a7b03dc07f902a3c2
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359704#discussion_r1862885586
+X-GitHub-Login: TheGiraffe3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/al/alpaca/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
+> @@ -124,18 +153,93 @@ jobs:
+> [...]
+> +        if: steps.baseRunId.outputs.baseRunId
+> +        run: |
+> +          nix-build nixpkgs/ci -A eval.compare \
+> +            --arg beforeResultDir ./baseResult \
+> +            --arg afterResultDir ./prResult \
+> +            -o comparison
+> +
+> +          # TODO: Request reviews from maintainers for packages whose files are modified in the PR
 
-diff --git a/pkgs/by-name/al/alpaca/package.nix b/pkgs/by-name/al/alpaca/package.nix
-index e338cf83b54e..5e98d5eb20c3 100644
---- a/pkgs/by-name/al/alpaca/package.nix
-+++ b/pkgs/by-name/al/alpaca/package.nix
-@@ -18,14 +18,14 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "alpaca";
--  version = "2.8.0";
-+  version = "2.9.0";
-   pyproject = false; # Built with meson
- 
-   src = fetchFromGitHub {
-     owner = "Jeffser";
-     repo = "Alpaca";
-     rev = "refs/tags/${version}";
--    hash = "sha256-Wk7a5/fO87yl/TolzoonSRLkc2TGEZKgVCgXcUuhjQI=";
-+    hash = "sha256-ionioPA69haDIyXjqU84nuTNtI32jOnhd6oCTRI6vcA=";
-   };
- 
-   nativeBuildInputs = [
+https://github.com/necojackarc/auto-request-review
+Would this be a solution?

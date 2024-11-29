@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python3.12-mss-9.0.2
-Date: Fri, 29 Nov 2024 02:13:11 +0000
-Message-ID: <353664.closed.1732846391@nixpkgs.nixlore.dev>
-In-Reply-To: <353664@nixpkgs.nixlore.dev>
-References: <353664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] papers: 46.2 -> 47.0
+Date: Fri, 29 Nov 2024 08:08:01 +0000
+Message-ID: <353971.r2469311965@nixpkgs.nixlore.dev>
+In-Reply-To: <353971@nixpkgs.nixlore.dev>
+References: <353971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353664
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353971#pullrequestreview-2469311965
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

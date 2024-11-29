@@ -1,20 +1,30 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@cachix.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] tesh: fix build
-Date: Fri, 29 Nov 2024 08:35:50 +0000
-Message-ID: <360075@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tesh: fix build
+Date: Fri, 29 Nov 2024 08:35:51 +0000
+Message-ID: <360075.patch.e2c1570939d8@nixpkgs.nixlore.dev>
+In-Reply-To: <360075@nixpkgs.nixlore.dev>
+References: <360075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360075
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360075/commits/e2c1570939d8a0053d76edc76a1515573b94cd07
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #357625.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 5f4f6718627fde799586b4b17d73ea745cacf603)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/360075
-base-commit: 4107f436c7dd8c47fb986af177b06a0a1fc93587
+ pkgs/by-name/te/tesh/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/te/tesh/package.nix b/pkgs/by-name/te/tesh/package.nix
+index d4d2c1e0ed71..13284d8e0db4 100644
+--- a/pkgs/by-name/te/tesh/package.nix
++++ b/pkgs/by-name/te/tesh/package.nix
+@@ -17,5 +17,5 @@ in python3Packages.buildPythonPackage rec {
+ 
+   checkInputs = [ python3Packages.pytest ];
+   nativeBuildInputs = [ python3Packages.poetry-core ];
+-  propagatedBuildInputs = with python3Packages; [ click pexpect ];
++  propagatedBuildInputs = with python3Packages; [ click pexpect distutils ];
+ }

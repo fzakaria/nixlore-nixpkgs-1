@@ -1,29 +1,20 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "amozeo" <amozeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] git-graph: unstable-23-01-14 -> 0.6.0
-Date: Fri, 29 Nov 2024 09:42:17 +0000
-Message-ID: <359806.rc1863242142@nixpkgs.nixlore.dev>
-In-Reply-To: <359806.patch.d1fc66799f00@nixpkgs.nixlore.dev>
-References: <359806@nixpkgs.nixlore.dev> <359806.patch.d1fc66799f00@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/luksroot: add timeout option for devices
+Date: Fri, 29 Nov 2024 09:45:25 +0000
+Message-ID: <359882.c2507441279@nixpkgs.nixlore.dev>
+In-Reply-To: <359882@nixpkgs.nixlore.dev>
+References: <359882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359806#discussion_r1863242142
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359882#issuecomment-2507441279
+X-GitHub-Login: amozeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gi/git-graph/package.nix b/pkgs/by-name/gi/git-graph/package.nix
-> @@ -6,23 +6,23 @@
-> [...]
-> +  version = "0.6.0";
->  
->    src = fetchFromGitHub {
->      owner = "mlange-42";
->      repo = pname;
-> -    rev = "9bd54eb0aed6f108364bce9ad0bdff12077038fc";
-> -    hash = "sha256-tMM/mpt9yzZYSpnOGBuGLM0XTJiiyChfUrERMuyn3mQ=";
-> +    rev = "0.6.0";
+> Why a timeout of 1s on the reads? Wouldn't something like `read -t ${device.timeout} | timeout` work just the same? Or using `timeout`?
 
-```suggestion
-    rev = "refs/tags/${version}";
-```
+Timeout on reads were added in a9d69a74d6edb6bcca29b1189d4bc3b203ecaf25, 6 years ago. Commit message states it was made for "reusing common cryptsetup invocation subexpressions".
+For `askpass`, I made the same loop that was present already in `openCommand`.
+
+I don't understand your second question. Snippet that you provided doesn't make sense, since `timeout` requires command as an argument to be executed with timeout.

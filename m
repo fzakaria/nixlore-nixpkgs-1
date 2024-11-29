@@ -1,40 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "itepastra" <itepastra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.kafka-python-ng: 2.2.2 -> 2.2.3
-Date: Fri, 29 Nov 2024 20:48:04 +0000
-Message-ID: <360223.patch.47da8867f3cf@nixpkgs.nixlore.dev>
-In-Reply-To: <360223@nixpkgs.nixlore.dev>
-References: <360223@nixpkgs.nixlore.dev>
+Subject: Build failure: microsoft-identity-broker
+Date: Fri, 29 Nov 2024 20:52:09 +0000
+Message-ID: <360224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360223/commits/47da8867f3cf1cd2200cbc0c38148e7265e51d84
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/360224
+X-GitHub-Login: itepastra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/kafka-python-ng/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Steps To Reproduce
 
-diff --git a/pkgs/development/python-modules/kafka-python-ng/default.nix b/pkgs/development/python-modules/kafka-python-ng/default.nix
-index 79d253cacc8e..6252e1a5044a 100644
---- a/pkgs/development/python-modules/kafka-python-ng/default.nix
-+++ b/pkgs/development/python-modules/kafka-python-ng/default.nix
-@@ -15,7 +15,7 @@
- }:
- 
- buildPythonPackage rec {
--  version = "2.2.2";
-+  version = "2.2.3";
-   pname = "kafka-python-ng";
-   pyproject = true;
- 
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-     owner = "wbarnha";
-     repo = "kafka-python-ng";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-ELJvcj91MQ2RTjT1dwgnTGSSG5lP6B6/45dFgtNY2Cc=";
-+    hash = "sha256-a2RFiBRh3S2YQBekpwEK74ow8bGlgWCGqSf2vcgYPYk=";
-   };
- 
-   build-system = [ setuptools-scm ];
+Steps to reproduce the behavior:
+
+1. build microsoft-identity-broker
+
+## Build log
+
+Build Log
+```
+microsoft-identity-broker_2.0.1_amd64.deb> trying https://packages.microsoft.com/ubuntu/22.04/prod/pool/main/m/microsoft-identity-broker/microsoft-identity-broker_2.0.1_amd64.deb
+microsoft-identity-broker_2.0.1_amd64.deb>   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+microsoft-identity-broker_2.0.1_amd64.deb>                                  Dload  Upload   Total   Spent    Left  Speed
+microsoft-identity-broker_2.0.1_amd64.deb> 100 80.5M  100 80.5M    0     0  4383k      0  0:00:18  0:00:18 --:--:-- 4650k
+error: hash mismatch in fixed-output derivation '/nix/store/nk69q4s20hihbhf0vp7wbchq0x1kvsrc-microsoft-identity-broker_2.0.1_amd64.deb.drv':
+         specified: sha256-I4Q6ucT6ps8/QGiQTNbMXcKxq6UMcuwJ0Prcqvov56M=
+            got:    sha256-v/FxtdvRaUHYqvFSkJIZyicIdcyxQ8lPpY5rb9smnqA=
+error: 1 dependencies of derivation '/nix/store/41181qny2gah27rf1blnnj8agi2bhxvf-microsoft-identity-broker-2.0.1.drv' failed to build
+
+```
+## Additional context
+
+## Metadata
+
+> nix-info -m
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.11.10, NixOS, 25.05 (Warbler), 25.05.20241128.251e822`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.10`
+ - channels(root): `"nixos-23.11"`
+ - nixpkgs: `/nix/store/6adv0yxjghqny1ip70j1piib30fkqldg-source`
+
+## Notify maintainers
+@rhysmdnz
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/360224

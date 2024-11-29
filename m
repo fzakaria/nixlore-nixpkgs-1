@@ -1,27 +1,19 @@
 From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] fetch{rpm,deb}: init
-Date: Fri, 29 Nov 2024 18:14:41 +0000
-Message-ID: <359152.rc1863834932@nixpkgs.nixlore.dev>
-In-Reply-To: <359152.rc1861811661@nixpkgs.nixlore.dev>
-References: <359152@nixpkgs.nixlore.dev> <359152.rc1861811661@nixpkgs.nixlore.dev>
+Date: Fri, 29 Nov 2024 18:16:38 +0000
+Message-ID: <359152.c2508244469@nixpkgs.nixlore.dev>
+In-Reply-To: <359152@nixpkgs.nixlore.dev>
+References: <359152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359152#discussion_r1863834932
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359152#issuecomment-2508244469
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/fetchdeb/default.nix b/pkgs/build-support/fetchdeb/default.nix
-> @@ -0,0 +1,67 @@
-> [...]
-> +      done
-> +
-> +      # Step 3: Fix permissions
-> +      find $out -exec chmod ugo+rX {} +
-> +      find $out -exec chmod ugo-ws {} +
-> +    '';
-> +  }
-> +)
+I really like the technical functionality of hooks, @jopejoe1, but I note that they're _really_ hard to discover, and their impact is pretty inscrutable, whereas the impact of `fetchdeb` is really easy to read and understand what it does (fetch a `.deb` file!).
 
-I like this suggestion a **lot** since it reduces the amount of moving pieces and doesn't duplicate the hook for dpkg.
+I'm with @Pandapip1 that having `fetchdeb` and `fetchrpm` be top-level fetchers seems like a good idea... and I'm with you that the functionality of unpacking them should remain in the hooks, rather than be embedded in the fetcher.
+
+Do we all agree on that as a way forward?

@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdePackages.phonon-vlc: fix src fetching
-Date: Fri, 29 Nov 2024 18:02:35 +0000
-Message-ID: <360156.c2508218531@nixpkgs.nixlore.dev>
-In-Reply-To: <360156@nixpkgs.nixlore.dev>
-References: <360156@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.js=5Fof=5Focaml:_5.8.2_=E2=86=92_?= =?utf-8?q?5.9.1?=
+Date: Fri, 29 Nov 2024 18:08:09 +0000
+Message-ID: <360137.r2470383415@nixpkgs.nixlore.dev>
+In-Reply-To: <360137@nixpkgs.nixlore.dev>
+References: <360137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360156#issuecomment-2508218531
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360137#pullrequestreview-2470383415
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've reached out on Matrix.
+Approved.
+
+Reviewed-by: ulrikstrid <ulrikstrid@users.noreply.github.com>

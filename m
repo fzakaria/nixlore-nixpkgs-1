@@ -1,15 +1,30 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/44] treewide/nixos: remove `with lib;` part 5
-Date: Fri, 29 Nov 2024 20:14:48 +0000
-Message-ID: <335647.c2508577751@nixpkgs.nixlore.dev>
-In-Reply-To: <335647@nixpkgs.nixlore.dev>
-References: <335647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] xautocfg: init at 1.2
+Date: Sat, 30 Nov 2024 03:07:57 +0000
+Message-ID: <335733.rc1864059601@nixpkgs.nixlore.dev>
+In-Reply-To: <335733.patch.5aeb48131e9a@nixpkgs.nixlore.dev>
+References: <335733@nixpkgs.nixlore.dev> <335733.patch.5aeb48131e9a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335647#issuecomment-2508577751
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335733#discussion_r1864059601
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@philiptaron this was done with the new one. But the commit messages are not yet improved...
+> diff --git a/pkgs/by-name/xa/xautocfg/package.nix b/pkgs/by-name/xa/xautocfg/package.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +  ];
+> +
+> +  meta = {
+> +    homepage = "https://github.com/SFTtech/xautocfg";
+> +    description = "Automatic keyboard repeat rate configuration for new keyboards";
+> +    license = lib.licenses.gpl3Only;
+> +    maintainers = with lib.maintainers; [ jceb ];
+> +    mainProgram = "xautocfg";
+
+```suggestion
+    mainProgram = "xautocfg";
+    platforms = lib.platforms.linux;
+```

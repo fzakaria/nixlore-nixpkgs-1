@@ -1,49 +1,30 @@
 From: "Noa Aarts" <noa@voorwaarts.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] add changed packages to build summary
-Date: Sat, 30 Nov 2024 08:02:29 +0000
-Message-ID: <360333.patch.555d26b10ec6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] hello: add chagne
+Date: Sat, 30 Nov 2024 08:02:30 +0000
+Message-ID: <360333.patch.efc9342fa6d3@nixpkgs.nixlore.dev>
 In-Reply-To: <360333@nixpkgs.nixlore.dev>
 References: <360333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360333/commits/555d26b10ec6c5caee1f7da1826b0a6bb3c5293a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360333/commits/efc9342fa6d30e6e1821bb4bad03f5e5a2f3bddc
 X-GitHub-Login: itepastra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .github/workflows/eval.yml | 2 +-
- ci/eval/default.nix        | 6 ++++++
- 2 files changed, 7 insertions(+), 1 deletion(-)
+ pkgs/by-name/he/hello/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
-index 90be4670e414..a4435345f4cd 100644
---- a/.github/workflows/eval.yml
-+++ b/.github/workflows/eval.yml
-@@ -210,7 +210,7 @@ jobs:
-             --arg beforeResultDir ./baseResult \
-             --arg afterResultDir ./prResult \
-             -o comparison
--
-+          cat comparison/step-summary.md >> "$GITHUB_STEP_SUMMARY"
-           # TODO: Request reviews from maintainers for packages whose files are modified in the PR
+diff --git a/pkgs/by-name/he/hello/package.nix b/pkgs/by-name/he/hello/package.nix
+index 0590131913f4..e1cbf4b1df8c 100644
+--- a/pkgs/by-name/he/hello/package.nix
++++ b/pkgs/by-name/he/hello/package.nix
+@@ -35,6 +35,7 @@ stdenv.mkDerivation (finalAttrs: {
+   # Give hello some install checks for testing purpose.
+   postInstallCheck = ''
+     stat "''${!outputBin}/bin/${finalAttrs.meta.mainProgram}"
++    echo "I got changed"
+   '';
  
-       - name: Upload the combined results
-diff --git a/ci/eval/default.nix b/ci/eval/default.nix
-index efd8d6637a2d..42a4d3729741 100644
---- a/ci/eval/default.nix
-+++ b/ci/eval/default.nix
-@@ -261,6 +261,12 @@ let
-           --slurpfile after ${afterResultDir}/outpaths.json \
-           > $out/changed-paths.json
- 
-+        echo "## Added\n" > $out/step-summary.md
-+        jq -r '.attrdiff.added[]' $out/changed-paths.json >> $out/step-summary.md
-+        echo "\n## Removed\n" >> $out/step-summary.md
-+        jq -r '.attrdiff.removed[]' $out/changed-paths.json >> $out/step-summary.md
-+        echo "\n## Changed\n" >> $out/step-summary.md
-+        jq -r '.attrdiff.changed[]' $out/changed-paths.json >> $out/step-summary.md
-         # TODO: Compare eval stats
-       '';
- 
+   passthru.tests = {

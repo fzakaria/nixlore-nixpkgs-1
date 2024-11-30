@@ -1,65 +1,29 @@
-From: "John Wang" <johnz.wang@outlook.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sptlrx: 1.1.0 -> 1.2.2
-Date: Sat, 30 Nov 2024 12:44:35 +0000
-Message-ID: <360405.patch.09b9a5dbabca@nixpkgs.nixlore.dev>
-In-Reply-To: <360405@nixpkgs.nixlore.dev>
-References: <360405@nixpkgs.nixlore.dev>
+Subject: [Feature request] add `--system` argument support to `nixos-rebuild`
+Date: Sat, 30 Nov 2024 12:44:40 +0000
+Message-ID: <360406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360405/commits/09b9a5dbabca967ced5c48c2b947ce040576d274
-X-GitHub-Login: jzw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/360406
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update pkgs/by-name/sp/sptlrx/package.nix
+## Issue description
+I have the following workflow:
 
-Co-authored-by: seth <getchoo@tuta.io>
+1. build a system from a flake on a powerful machine (e.g. `nix build --print-out-paths --no-link .#nixosConfigurations.remote.config.system.build.toplevel`) and get an output path
+2. push the output path to an `attic` instance (e.g. `nix shell nixpkgs#attic-client -c attic push mycache /nix/store/...`)
+3. on a remote machine, execute `sudo nix-env -p /nix/var/nix/profiles/system --set /nix/store/... && sudo /nix/var/nix/profiles/system/bin/switch-to-configuration switch`
+
+This way I can evaluate and build a system closure for an underpowered machine (1 cpu core, 1G of RAM).
+
+Would be nice to be able to do `nixos-rebuild switch --system /nix/store/...` instead of remembering that weird long command (3).
+
+The `nixos-install` [already have this feature](https://github.com/NixOS/nixpkgs/blob/7a6eb7e69dccde9604a5e22fbd259ad6edfac79f/pkgs/by-name/ni/nixos-install/nixos-install.sh#L39).
+
+cc @thiagokokada (nixos-rebuild-ng)
+
 ---
- pkgs/by-name/sp/sptlrx/package.nix | 16 ++++++++++++----
- 1 file changed, 12 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/by-name/sp/sptlrx/package.nix b/pkgs/by-name/sp/sptlrx/package.nix
-index b385898202c2..391ebb01a457 100644
---- a/pkgs/by-name/sp/sptlrx/package.nix
-+++ b/pkgs/by-name/sp/sptlrx/package.nix
-@@ -2,19 +2,26 @@
- 
- buildGoModule rec {
-   pname = "sptlrx";
--  version = "1.1.0";
-+  version = "1.2.2";
- 
-   src = fetchFromGitHub {
-     owner = "raitonoberu";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-6GbefTWrhH6RdASmSrugd4xESkwqFVF5qwFmf0JUDTY=";
-+    hash = "sha256-b8ALhEjolH0RH+I9HVQeOagPBi2isLNUxqKdj5u2O9s=";
-   };
- 
--  vendorHash = "sha256-Ll5jUjpx4165BAE86/z95i4xa8fdKlfxqrUc/gDLqJ0=";
-+  vendorHash = "sha256-pExSQcYjqliZZg/91t52yk6UJ4QCbpToMpONIFUNkwc=";
- 
-   ldflags = [ "-s" "-w" ];
- 
-+  checkFlags =
-+    let
-+      # Requires network access
-+      skippedTests = [ "TestGetIndex" ];
-+    in
-+    [ "-skip=^${lib.concatStringsSep "$|^" skippedTests}$" ];
-+
-   passthru = {
-     updateScript = nix-update-script { };
-     tests.version = testers.testVersion {
-@@ -26,7 +33,8 @@ buildGoModule rec {
-   meta = with lib; {
-     description = "Spotify lyrics in your terminal";
-     homepage = "https://github.com/raitonoberu/sptlrx";
--    changelog = "https://github.com/raitonoberu/sptlrx/releases/tag/v${version}";
-+    changelog =
-+      "https://github.com/raitonoberu/sptlrx/releases/tag/v${version}";
-     license = licenses.mit;
-     maintainers = with maintainers; [ MoritzBoehme ];
-     mainProgram = "sptlrx";
+GitHub: https://github.com/NixOS/nixpkgs/issues/360406

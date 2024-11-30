@@ -1,44 +1,69 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.moderngl-window: 3.0.0 -> 3.0.1
-Date: Sat, 30 Nov 2024 19:23:11 +0000
-Message-ID: <360534.patch.e1481f5f7fe3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.moderngl-window: 3.0.0 -> 3.0.2
+Date: Sat, 30 Nov 2024 19:31:20 +0000
+Message-ID: <360534.c2509166422@nixpkgs.nixlore.dev>
 In-Reply-To: <360534@nixpkgs.nixlore.dev>
 References: <360534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360534/commits/e1481f5f7fe327717e91e63556ac644b5391334b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360534#issuecomment-2509166422
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff:
-https://github.com/moderngl/moderngl_window/compare/refs/tags/3.0.0...3.0.2
+## `nixpkgs-review` result
 
-Changelog:
-https://github.com/moderngl/moderngl-window/blob/3.0.2/CHANGELOG.md
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 360534`
+
 ---
- pkgs/development/python-modules/moderngl-window/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/moderngl-window/default.nix b/pkgs/development/python-modules/moderngl-window/default.nix
-index 98f091927bdb..0f24382261fe 100644
---- a/pkgs/development/python-modules/moderngl-window/default.nix
-+++ b/pkgs/development/python-modules/moderngl-window/default.nix
-@@ -28,14 +28,14 @@
- 
- buildPythonPackage rec {
-   pname = "moderngl-window";
--  version = "3.0.0";
-+  version = "3.0.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "moderngl";
-     repo = "moderngl_window";
-     rev = "refs/tags/${version}";
--    hash = "sha256-V6QQCQcSSEt11+Xv6HtWZSH+/nPFRZZK1ThQJipIT0M=";
-+    hash = "sha256-J7vcEuJC0fVYyalSm9jDT44mLThoMw78Xmj5Ap3Q9ME=";
-   };
- 
-   pythonRelaxDeps = [ "pillow" ];
+  :white_check_mark: 16 packages built:
+
+- git-sim
+- git-sim.dist
+- manim (python312Packages.manim)
+- manim-slides
+- manim-slides.dist
+- manim.dist (python312Packages.manim.dist)
+- python311Packages.manim
+- python311Packages.manim-slides
+- python311Packages.manim-slides.dist
+- python311Packages.manim.dist
+- python311Packages.moderngl-window
+- python311Packages.moderngl-window.dist
+- python312Packages.manim-slides
+- python312Packages.manim-slides.dist
+- python312Packages.moderngl-window
+- python312Packages.moderngl-window.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 16 packages built:
+
+- git-sim
+- git-sim.dist
+- manim (python312Packages.manim)
+- manim-slides
+- manim-slides.dist
+- manim.dist (python312Packages.manim.dist)
+- python311Packages.manim
+- python311Packages.manim-slides
+- python311Packages.manim-slides.dist
+- python311Packages.manim.dist
+- python311Packages.moderngl-window
+- python311Packages.moderngl-window.dist
+- python312Packages.manim-slides
+- python312Packages.manim-slides.dist
+- python312Packages.moderngl-window
+- python312Packages.moderngl-window.dist
+
+---
+### `x86_64-darwin`
+
+---
+### `aarch64-darwin`

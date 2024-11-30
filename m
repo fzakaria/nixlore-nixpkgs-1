@@ -1,16 +1,30 @@
-From: "hauskens" <hauskens@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Chatterino7: init at 7.5.1
-Date: Thu, 28 Nov 2024 21:52:30 +0000
-Message-ID: <345298.c2506786675@nixpkgs.nixlore.dev>
-In-Reply-To: <345298@nixpkgs.nixlore.dev>
-References: <345298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pkgsStatic.postgresql: fix build
+Date: Sat, 30 Nov 2024 12:07:59 +0000
+Message-ID: <345289.c2508939932@nixpkgs.nixlore.dev>
+In-Reply-To: <345289@nixpkgs.nixlore.dev>
+References: <345289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345298#issuecomment-2506786675
-X-GitHub-Login: hauskens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345289#issuecomment-2508939932
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@0Supa Some small improvements was done to this PR since you last approved it, but i think we're good now. 
-Could you review the changes? I think this is ready for merge once approved
+The idea was to have a package that builds at least so that you can the `libpq.a`, correct?
+For me, it still fails with
+
+```
+***
+ERROR: `xmllint' is missing on your system.
+***
+make[3]: *** [Makefile:72: postgres-full.xml] Error 1
+make[3]: Leaving directory '/build/postgresql-17.2/doc/src/sgml'
+make[2]: *** [Makefile:8: all] Error 2
+make[2]: Leaving directory '/build/postgresql-17.2/doc/src'
+make[1]: *** [Makefile:16: all] Error 2
+make[1]: Leaving directory '/build/postgresql-17.2/doc'
+make: *** [GNUmakefile:16: world-doc-recurse] Error 2
+make: *** Waiting for unfinished jobs....
+```

@@ -1,15 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] stdenv.mkDerivation: support output checks with and without structuredAttrs
-Date: Sat, 30 Nov 2024 11:35:31 +0000
-Message-ID: <357054.merged.1732966531@nixpkgs.nixlore.dev>
-In-Reply-To: <357054@nixpkgs.nixlore.dev>
-References: <357054@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_juce:_7.0.11_=E2=86=92_8.0.4?=
+Date: Sat, 30 Nov 2024 12:07:20 +0000
+Message-ID: <356771.r2470894317@nixpkgs.nixlore.dev>
+In-Reply-To: <356771@nixpkgs.nixlore.dev>
+References: <356771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357054
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356771#pullrequestreview-2470894317
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 65b948d4153c1a177018320c61564ffc3f49ffa8.
+Approved.
+
+Reviewed-by: kashw2 <kashw2@users.noreply.github.com>

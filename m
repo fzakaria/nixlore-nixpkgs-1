@@ -1,23 +1,15 @@
-From: "thomasjm" <thomasjm@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] julia.withPackages: expose the version on the derivation
-Date: Sat, 30 Nov 2024 09:40:07 +0000
-Message-ID: <360303.rc1864186665@nixpkgs.nixlore.dev>
-In-Reply-To: <360303.rc1864154845@nixpkgs.nixlore.dev>
-References: <360303@nixpkgs.nixlore.dev> <360303.rc1864154845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mate.mate-terminal: fix cross compilation, format with nixfmt
+Date: Sat, 30 Nov 2024 09:43:41 +0000
+Message-ID: <360189.merged.1732959821@nixpkgs.nixlore.dev>
+In-Reply-To: <360189@nixpkgs.nixlore.dev>
+References: <360189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360303#discussion_r1864186665
-X-GitHub-Login: thomasjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360189
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/julia-modules/default.nix b/pkgs/development/julia-modules/default.nix
-> @@ -167,6 +167,7 @@ runCommand "julia-${julia.version}-env" {
->  
->    inherit julia;
->    inherit juliaWrapped;
-> +  version = julia.version;
->    meta = julia.meta;
-
-Thanks! Done, and I also realized everything in here might as well go in `passthru`.
+Merged into master as 9b8a474730730313b6b03761a4b37e21655cdace.

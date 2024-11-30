@@ -1,43 +1,47 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] incus: fix container tests from image rename
-Date: Sat, 30 Nov 2024 05:13:17 +0000
-Message-ID: <360305.patch.c494726b98c3@nixpkgs.nixlore.dev>
-In-Reply-To: <360305@nixpkgs.nixlore.dev>
-References: <360305@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] bloomeetunes: init at 2.10.9
+Date: Sat, 30 Nov 2024 05:14:04 +0000
+Message-ID: <360306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360305/commits/c494726b98c31f34dafd0571aca743861422d391
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360306
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .git-blame-ignore-revs          | 3 +++
- nixos/tests/incus/container.nix | 2 +-
- 2 files changed, 4 insertions(+), 1 deletion(-)
+bloomeetunes: Bloomee is a cross-platform music app designed to bring you ad-free tunes from various sources. https://github.com/HemantKArya/BloomeeTunes
 
-diff --git a/.git-blame-ignore-revs b/.git-blame-ignore-revs
-index 3c29ff42fb17..c3ca7bf19112 100644
---- a/.git-blame-ignore-revs
-+++ b/.git-blame-ignore-revs
-@@ -212,3 +212,6 @@ ce21e97a1f20dee15da85c084f9d1148d84f853b
- 
- # format files with nixfmt (#347275)
- adb9714bd909df283c66bbd641bd631ff50a4260
-+
-+# treewide: incus packages
-+9ab59bb5fb943ad6740f64f5a79eae9642fb8211
-diff --git a/nixos/tests/incus/container.nix b/nixos/tests/incus/container.nix
-index ade7688b70ac..bed5b579a40c 100644
---- a/nixos/tests/incus/container.nix
-+++ b/nixos/tests/incus/container.nix
-@@ -20,7 +20,7 @@ import ../make-test-python.nix (
- 
-     container-image-metadata = "${
-       releases.incusContainerMeta.${pkgs.stdenv.hostPlatform.system}
--    }/tarball/nixos-system-${pkgs.stdenv.hostPlatform.system}.tar.xz";
-+    }/tarball/nixos-image-lxc-*-${pkgs.stdenv.hostPlatform.system}.tar.xz";
-     container-image-rootfs = "${
-       releases.incusContainerImage.${pkgs.stdenv.hostPlatform.system}
-     }/nixos-lxc-image-${pkgs.stdenv.hostPlatform.system}.squashfs";
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/360306
+base-commit: c8019cd034d29fcbc399e4984d6b7db4dd5862f8

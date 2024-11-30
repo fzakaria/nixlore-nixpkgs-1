@@ -1,34 +1,52 @@
-From: "Reno Dakota" <paparodeo@proton.me>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] libuv: disable test for darwin sandbox
-Date: Sat, 30 Nov 2024 14:18:15 +0000
-Message-ID: <360437.patch.7d85e7c1afdf@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] libgit2: switch to pcre2
+Date: Sat, 30 Nov 2024 14:18:16 +0000
+Message-ID: <360437.patch.c1f4c53d8d1b@nixpkgs.nixlore.dev>
 In-Reply-To: <360437@nixpkgs.nixlore.dev>
 References: <360437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360437/commits/7d85e7c1afdf741cf061aa5dc3c8aa01bf1c7877
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360437/commits/c1f4c53d8d1b08ec329e68bcf15d7689e6de8771
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fs_event_watch_delete_dir fails in the darwin sandbox. disable it.
+pcre is EOL
 
-(cherry picked from commit 312737ea68be42c32ffce0b355b3fb29b7cb52a2)
-(cherry picked from commit cf43e134b6da0aae9ca70a29b6d45033562ec639)
+(cherry picked from commit 05a480c3af6fed341033979a2a69dbd46caa5ac2)
+(cherry picked from commit 41bd3a4640c255b3b872253856c146c98379b556)
 ---
- pkgs/development/libraries/libuv/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/libraries/libgit2/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libuv/default.nix b/pkgs/development/libraries/libuv/default.nix
-index 12fee00ae9fc..2b8020d43093 100644
---- a/pkgs/development/libraries/libuv/default.nix
-+++ b/pkgs/development/libraries/libuv/default.nix
-@@ -72,6 +72,7 @@ stdenv.mkDerivation (finalAttrs: {
-         "fs_event_watch_dir_recursive" "fs_event_watch_file"
-         "fs_event_watch_file_current_dir" "fs_event_watch_file_exact_path"
-         "process_priority" "udp_create_early_bad_bind"
-+        "fs_event_watch_delete_dir"
-     ] ++ lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64) [
-         # fail on macos < 10.15 (starting in libuv 1.47.0)
-         "fs_write_alotof_bufs_with_offset" "fs_write_multiple_bufs" "fs_read_bufs"
+diff --git a/pkgs/development/libraries/libgit2/default.nix b/pkgs/development/libraries/libgit2/default.nix
+index 847894d06587..72c52ea899eb 100644
+--- a/pkgs/development/libraries/libgit2/default.nix
++++ b/pkgs/development/libraries/libgit2/default.nix
+@@ -7,7 +7,7 @@
+ , zlib
+ , libssh2
+ , openssl
+-, pcre
++, pcre2
+ , libiconv
+ , Security
+ , staticBuild ? stdenv.hostPlatform.isStatic
+@@ -35,6 +35,7 @@ stdenv.mkDerivation (finalAttrs: {
+   };
+ 
+   cmakeFlags = [
++    "-DREGEX_BACKEND=pcre2"
+     "-DUSE_HTTP_PARSER=system"
+     "-DUSE_SSH=ON"
+     (lib.cmakeBool "USE_GSSAPI" withGssapi)
+@@ -47,7 +48,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   nativeBuildInputs = [ cmake python3 pkg-config ];
+ 
+-  buildInputs = [ zlib libssh2 openssl pcre llhttp ]
++  buildInputs = [ zlib libssh2 openssl pcre2 llhttp ]
+     ++ lib.optional withGssapi krb5
+     ++ lib.optional stdenv.hostPlatform.isDarwin Security;
+ 

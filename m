@@ -1,15 +1,31 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [24.05] brave: 1.71.121 -> 1.73.91
-Date: Sat, 30 Nov 2024 11:20:20 +0000
-Message-ID: <359924.merged.1732965620@nixpkgs.nixlore.dev>
-In-Reply-To: <359924@nixpkgs.nixlore.dev>
-References: <359924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.tensorflow: rename generated wheel from tensorflow_cpu to tensorflow
+Date: Sat, 30 Nov 2024 11:20:27 +0000
+Message-ID: <359605.c2508927665@nixpkgs.nixlore.dev>
+In-Reply-To: <359605@nixpkgs.nixlore.dev>
+References: <359605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359924
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359605#issuecomment-2508927665
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as a8efa95d1333890ed4ae98f5d111bb06a6d65f75.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 359605`
+
+---
+### `x86_64-linux`
+
+---
+### `aarch64-linux`
+
+---
+### `x86_64-darwin`
+
+---
+### `aarch64-darwin`

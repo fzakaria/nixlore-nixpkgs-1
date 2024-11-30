@@ -1,15 +1,15 @@
-From: "pwaller" <pwaller@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rsync build varies according to kernel cmdline ipv6.disable
-Date: Sat, 30 Nov 2024 12:48:08 +0000
-Message-ID: <360152.c2508951801@nixpkgs.nixlore.dev>
-In-Reply-To: <360152@nixpkgs.nixlore.dev>
-References: <360152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lnav: remove optional dependency on gpm on darwin
+Date: Sat, 30 Nov 2024 12:48:33 +0000
+Message-ID: <360350.c2508951890@nixpkgs.nixlore.dev>
+In-Reply-To: <360350@nixpkgs.nixlore.dev>
+References: <360350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/360152#issuecomment-2508951801
-X-GitHub-Login: pwaller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360350#issuecomment-2508951890
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Per @raboof's suggestion on matrix, `--enable-ipv6` skips the configure check, and defines HAVE_INET6 on my ipv6.disable=1 machine.
+This wasn't backlinked and isn't easy to discover but the fix for this is in https://github.com/NixOS/nixpkgs/pull/360350 already which will be merged shortly.

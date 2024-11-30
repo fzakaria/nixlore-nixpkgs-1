@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gqrx-gr-audio: 2.17.5 -> 2.17.6
-Date: Sat, 30 Nov 2024 13:30:58 +0000
-Message-ID: <360423.patch.b3bafc57ab3e@nixpkgs.nixlore.dev>
-In-Reply-To: <360423@nixpkgs.nixlore.dev>
-References: <360423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kube-bench: 0.9.0 -> 0.9.2
+Date: Sat, 30 Nov 2024 13:32:08 +0000
+Message-ID: <360257.r2470905451@nixpkgs.nixlore.dev>
+In-Reply-To: <360257@nixpkgs.nixlore.dev>
+References: <360257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360423/commits/b3bafc57ab3e5ed1a3d28f8b5473ce3bec0f0bd9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360257#pullrequestreview-2470905451
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/radio/gqrx/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/radio/gqrx/default.nix b/pkgs/applications/radio/gqrx/default.nix
-index 14675124b0ed..5e11d6119bea 100644
---- a/pkgs/applications/radio/gqrx/default.nix
-+++ b/pkgs/applications/radio/gqrx/default.nix
-@@ -27,13 +27,13 @@ assert !(pulseaudioSupport && portaudioSupport);
- 
- gnuradioMinimal.pkgs.mkDerivation rec {
-   pname = "gqrx";
--  version = "2.17.5";
-+  version = "2.17.6";
- 
-   src = fetchFromGitHub {
-     owner = "gqrx-sdr";
-     repo = "gqrx";
-     rev = "v${version}";
--    hash = "sha256-9VePsl/vaSTZ1TMyIeaGoZNrZv+O/7BxQ3ubD5S2EjY=";
-+    hash = "sha256-/ykKcwOotu8kn+EpJI+EUeqSkHZ2IrSh+o7lBGeHrZ0=";
-   };
- 
-   nativeBuildInputs = [
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

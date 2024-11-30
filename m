@@ -1,12 +1,12 @@
 From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kanboard: init at 1.2.42
-Date: Sat, 30 Nov 2024 06:07:57 +0000
-Message-ID: <357229.rc1864102335@nixpkgs.nixlore.dev>
+Date: Sat, 30 Nov 2024 06:08:04 +0000
+Message-ID: <357229.rc1864102364@nixpkgs.nixlore.dev>
 In-Reply-To: <357229.patch.5401412c3a1e@nixpkgs.nixlore.dev>
 References: <357229@nixpkgs.nixlore.dev> <357229.patch.5401412c3a1e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357229#discussion_r1864102335
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357229#discussion_r1864102364
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,17 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/ka/kanboard/package.nix b/pkgs/by-name/ka/kanboard/package.nix
 > @@ -0,0 +1,44 @@
 > [...]
-> +  lib,
-> +  stdenvNoCC,
-> +  fetchFromGitHub,
-> +  nixosTests,
-> +  nix-update-script,
-> +}:
-> +
 > +stdenvNoCC.mkDerivation (attrs: {
+> +  pname = "kanboard";
+> +  version = "1.2.42";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "kanboard";
+> +    repo = "kanboard";
+> +    rev = "refs/tags/v${attrs.version}";
 
 ```suggestion
-stdenvNoCC.mkDerivation (finalAttrs: {
+    rev = "refs/tags/v${finalAttrs.version}";
 ```
-
-Bit of a nitpick, but `finalAttrs` is the pseudo-standard name for this lambda

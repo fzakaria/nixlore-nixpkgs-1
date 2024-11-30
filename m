@@ -1,31 +1,32 @@
-From: "Wroclaw" <wroclaw223@outlook.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: add github attribute to amozeo
-Date: Sat, 30 Nov 2024 14:15:48 +0000
-Message-ID: <360436.patch.39b2b3b5a679@nixpkgs.nixlore.dev>
-In-Reply-To: <360436@nixpkgs.nixlore.dev>
-References: <360436@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] staging-next 2024-11-30
+Date: Sat, 30 Nov 2024 14:17:07 +0000
+Message-ID: <360437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360436/commits/39b2b3b5a679140291c4a79f9489a69debae3098
-X-GitHub-Login: amozeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360437
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-tooling around nixpkgs doesn't use githubId attribute
----
- maintainers/maintainer-list.nix | 1 +
- 1 file changed, 1 insertion(+)
+This is a special quick staging-next iteration which brings (almost) just changes which reached 24.11 a few days ago.  Thanks to us not having diverged from 24.11 too much yet, we won't get a large rebuild.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 51e282bfce87..ee680a4fecfc 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -1309,6 +1309,7 @@
-   };
-   amozeo = {
-     email = "wroclaw223@outlook.com";
-+    github = "amozeo";
-     githubId = 37040543;
-     name = "Wroclaw";
-   };
+
+##### Helpful links
+
+- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
+- important jobs:
+  https://hydra.nixos.org/job/nixpkgs/staging-next/unstable#tabs-constituents
+  https://hydra.nixos.org/job/nixos/staging-next-small/tested
+- jobsets:
+  https://hydra.nixos.org/jobset/nixpkgs/staging-next
+  https://hydra.nixos.org/jobset/nixos/staging-next-small
+- nix-review reports: https://malob.github.io/nix-review-tools-reports/
+- previous staging-next: https://github.com/NixOS/nixpkgs/pull/354201
+##### Important breakages
+_nothing notable so far_
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/360437
+base-commit: cd519af995cc5fa35c594751a42a02ba6b705ee6

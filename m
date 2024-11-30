@@ -1,19 +1,29 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: sonarr
-Date: Sat, 30 Nov 2024 23:39:00 +0000
-Message-ID: <360592.c2509478318@nixpkgs.nixlore.dev>
-In-Reply-To: <360592@nixpkgs.nixlore.dev>
-References: <360592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.aiohomeconnect: init at 0.6.0
+Date: Sat, 30 Nov 2024 23:39:12 +0000
+Message-ID: <360584.c2509478363@nixpkgs.nixlore.dev>
+In-Reply-To: <360584@nixpkgs.nixlore.dev>
+References: <360584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/360592#issuecomment-2509478318
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360584#issuecomment-2509478363
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yeah, i tried just replacing them with `8.x` but it seems that build scripts expect `6.x`
+## `nixpkgs-review` result
 
-looking in upstream i am under the impression this _can_ build with `8.x` but maybe some sort of build time config switch is required
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-i didn't investigate further than that
+Command: `nixpkgs-review pr 360584`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python311Packages.aiohomeconnect
+- python311Packages.aiohomeconnect.dist
+- python312Packages.aiohomeconnect
+- python312Packages.aiohomeconnect.dist

@@ -1,164 +1,47 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "pbek" <pbek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python312Packages.msticpy: init at 2.14.0
-Date: Sat, 30 Nov 2024 12:19:39 +0000
-Message-ID: <360391.patch.7c5423a666f9@nixpkgs.nixlore.dev>
-In-Reply-To: <360391@nixpkgs.nixlore.dev>
-References: <360391@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lact: mention NVIDIA
+Date: Sat, 30 Nov 2024 12:19:59 +0000
+Message-ID: <360392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360391/commits/7c5423a666f990637aa42a15862458204784ff85
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360392
+X-GitHub-Login: pbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Microsoft Threat Intelligence Security Tools
+Since version 0.6.0 lact also supports NVIDIA GPUs.
 
-https://github.com/microsoft/msticpy
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../python-modules/msticpy/default.nix        | 122 ++++++++++++++++++
- pkgs/top-level/python-packages.nix            |   2 +
- 2 files changed, 124 insertions(+)
- create mode 100644 pkgs/development/python-modules/msticpy/default.nix
 
-diff --git a/pkgs/development/python-modules/msticpy/default.nix b/pkgs/development/python-modules/msticpy/default.nix
-new file mode 100644
-index 000000000000..737a54b83f26
---- /dev/null
-+++ b/pkgs/development/python-modules/msticpy/default.nix
-@@ -0,0 +1,122 @@
-+{
-+  lib,
-+  attrs,
-+  azure-common,
-+  azure-core,
-+  azure-identity,
-+  azure-keyvault-secrets,
-+  azure-kusto-data,
-+  azure-mgmt-keyvault,
-+  azure-mgmt-subscription,
-+  azure-monitor-query,
-+  beautifulsoup4,
-+  bokeh,
-+  buildPythonPackage,
-+  cache,
-+  cryptography,
-+  deprecated,
-+  dnspython,
-+  fetchFromGitHub,
-+  folium,
-+  geoip2,
-+  html5lib,
-+  httpx,
-+  importlib-resources,
-+  ipython,
-+  ipywidgets,
-+  keyring,
-+  lxml,
-+  markdown,
-+  msal-extensions,
-+  msal,
-+  msrest,
-+  msrestazure,
-+  nest-asyncio,
-+  networkx,
-+  packaging,
-+  pandas,
-+  pydantic,
-+  pygments,
-+  pyjwt,
-+  pythonOlder,
-+  pyyaml,
-+  setuptools,
-+  tldextract,
-+  tqdm,
-+  typing-extensions,
-+  urllib3,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "msticpy";
-+  version = "2.14.0";
-+  pyproject = true;
-+
-+  disabled = pythonOlder "3.8";
-+
-+  src = fetchFromGitHub {
-+    owner = "microsoft";
-+    repo = "msticpy";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-9qTcXcgUxjSLbsWT7O9ilYuRRPPyN0v9NzUkbd4cIn0=";
-+  };
-+
-+  pythonRelaxDeps = [ "bokeh" ];
-+
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-+    attrs
-+    azure-common
-+    azure-core
-+    azure-identity
-+    azure-keyvault-secrets
-+    azure-kusto-data
-+    azure-mgmt-keyvault
-+    azure-mgmt-subscription
-+    azure-monitor-query
-+    beautifulsoup4
-+    bokeh
-+    cryptography
-+    deprecated
-+    dnspython
-+    folium
-+    geoip2
-+    html5lib
-+    httpx
-+    importlib-resources
-+    ipython
-+    ipywidgets
-+    keyring
-+    lxml
-+    msal
-+    msal-extensions
-+    msrest
-+    msrestazure
-+    nest-asyncio
-+    networkx
-+    packaging
-+    pandas
-+    pydantic
-+    pygments
-+    pyjwt
-+    pyyaml
-+    tldextract
-+    tqdm
-+    typing-extensions
-+    urllib3
-+  ];
-+
-+  # Test requires network access
-+  doCheck = false;
-+
-+  pythonImportsCheck = [ "msticpy" ];
-+
-+  meta = {
-+    description = "Microsoft Threat Intelligence Security Tools";
-+    homepage = "https://github.com/microsoft/msticpy";
-+    changelog = "https://github.com/microsoft/msticpy/releases/tag/v${version}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e3a86b7e7a0e..ff07eb3d8e42 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -8443,6 +8443,8 @@ self: super: with self; {
- 
-   mss = callPackage ../development/python-modules/mss { };
- 
-+  msticpy = callPackage ../development/python-modules/msticpy { };
-+
-   msrestazure = callPackage ../development/python-modules/msrestazure { };
- 
-   msrest = callPackage ../development/python-modules/msrest { };
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/360392
+base-commit: a3f0dacb1204bdca8aea478d4e72b65fadccf015

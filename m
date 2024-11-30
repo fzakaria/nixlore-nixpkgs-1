@@ -1,17 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] percona-server_8_0: 8.0.37-29 -> 8.0.39-30, percona-server: 8.4.0-1 -> 8.4.2-2
-Date: Sat, 30 Nov 2024 10:38:50 +0000
-Message-ID: <359824.c2508917679@nixpkgs.nixlore.dev>
-In-Reply-To: <359824@nixpkgs.nixlore.dev>
-References: <359824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.tensorflow: rename generated wheel from tensorflow_cpu to tensorflow
+Date: Sat, 30 Nov 2024 11:14:29 +0000
+Message-ID: <359605.rc1864221162@nixpkgs.nixlore.dev>
+In-Reply-To: <359605.rc1863801014@nixpkgs.nixlore.dev>
+References: <359605@nixpkgs.nixlore.dev> <359605.rc1863801014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359824#issuecomment-2508917679
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359605#discussion_r1864221162
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@osnyx given that we'll probably want to patch this in our infra as well, would you mind preparing a change that directly targets nixos's release-24.05 branch?
+> diff --git a/pkgs/development/python-modules/tensorflow/bin.nix b/pkgs/development/python-modules/tensorflow/bin.nix
+> @@ -141,73 +141,96 @@ buildPythonPackage {
+> [...]
+> -        ''}
+> -      done
+> -    '';
+> +    # When using the cpu-only wheel, the final package will be named `tensorflow_cpu`.
+> +    # Then, in each package requiring `tensorflow`, our pythonRuntimeDepsCheck will fail with:
+> +    # importlib.metadata.PackageNotFoundError: No package metadata was found for tensorflow
+> +    # Hence, we manually rename the package to `tensorflow`.
+> +    lib.optionalString (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isx86_64 && (!cudaSupport))
 
-My schedule for at least this weekend is kinda packed already, so I'd rather not have yet another sidequest.
+Very good idea ! Done.

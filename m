@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxKernel.packages.linux_6_12.evdi: add support for kernel >= 6.12
-Date: Sat, 30 Nov 2024 11:51:12 +0000
-Message-ID: <360378.merged.1732967472@nixpkgs.nixlore.dev>
-In-Reply-To: <360378@nixpkgs.nixlore.dev>
-References: <360378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] matrix-synapse: 1.119.0 -> 1.120.0
+Date: Sat, 30 Nov 2024 11:54:13 +0000
+Message-ID: <360231.merged.1732967653@nixpkgs.nixlore.dev>
+In-Reply-To: <360231@nixpkgs.nixlore.dev>
+References: <360231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360378
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360231
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dfd6a4a50f9021fcda82f5151642e5e13670d4f2.
+Merged into release-24.05 as d634159c8bf583a28a7d963b9a3cb6729bb3b2f1.

@@ -1,16 +1,22 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "azuwis" <azuwis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dmarc-metrics-exporter: 1.1.0 -> 1.2.0
-Date: Sat, 30 Nov 2024 12:49:48 +0000
-Message-ID: <359710.c2508952227@nixpkgs.nixlore.dev>
-In-Reply-To: <359710@nixpkgs.nixlore.dev>
-References: <359710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qt6.qtwebengine: fix build on darwin, disable metal shader compilation
+Date: Sat, 30 Nov 2024 12:57:03 +0000
+Message-ID: <359755.rc1864246684@nixpkgs.nixlore.dev>
+In-Reply-To: <359755.rc1864176008@nixpkgs.nixlore.dev>
+References: <359755@nixpkgs.nixlore.dev> <359755.rc1864176008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359710#issuecomment-2508952227
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359755#discussion_r1864246684
+X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #360410
+> diff --git a/pkgs/development/libraries/qt-6/modules/qtwebengine.nix b/pkgs/development/libraries/qt-6/modules/qtwebengine.nix
+> @@ -143,6 +152,9 @@ qtModule {
+>        --replace "AppleClang" "Clang"
+>      substituteInPlace cmake/Functions.cmake \
+>        --replace "/usr/bin/xcrun" "${xcbuild}/bin/xcrun"
+> +    # Disable metal shader compilation, Xcode only
+
+Done

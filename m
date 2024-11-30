@@ -1,27 +1,55 @@
-From: "vincentbernat" <vincentbernat@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] caddy: add suport for compiling Caddy with plugins
-Date: Sat, 30 Nov 2024 06:34:15 +0000
-Message-ID: <358586.rc1864111869@nixpkgs.nixlore.dev>
-In-Reply-To: <358586.rc1863847576@nixpkgs.nixlore.dev>
-References: <358586@nixpkgs.nixlore.dev> <358586.rc1863847576@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_rabbitmq-server:_4.0.2_=E2=86=92_4.0.4?=
+Date: Sat, 30 Nov 2024 11:14:13 +0000
+Message-ID: <358653.c2508926153@nixpkgs.nixlore.dev>
+In-Reply-To: <358653@nixpkgs.nixlore.dev>
+References: <358653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358586#discussion_r1864111869
-X-GitHub-Login: vincentbernat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358653#issuecomment-2508926153
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ca/caddy/package.nix b/pkgs/by-name/ca/caddy/package.nix
-> @@ -61,12 +65,82 @@ buildGoModule {
-> [...]
-> +          version = finalAttrs.version;
-> +
-> +          nativeBuildInputs = [
-> +            go
-> +            xcaddy
-> +            cacert
-> +          ];
-> +          unpackPhase = "true";
+## `nixpkgs-review` result
 
-Fixed. Thanks.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 358653`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- rabbitmq-server
+- rabbitmq-server.doc
+- rabbitmq-server.man
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- rabbitmq-server
+- rabbitmq-server.doc
+- rabbitmq-server.man
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- rabbitmq-server
+- rabbitmq-server.doc
+- rabbitmq-server.man
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- rabbitmq-server
+- rabbitmq-server.doc
+- rabbitmq-server.man

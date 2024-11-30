@@ -1,15 +1,20 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] Cinnamon 6.4
-Date: Sat, 30 Nov 2024 06:19:32 +0000
-Message-ID: <359855.c2508851345@nixpkgs.nixlore.dev>
-In-Reply-To: <359855@nixpkgs.nixlore.dev>
-References: <359855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python312Packages.crewai: init at 0.80.0
+Date: Sat, 30 Nov 2024 06:22:30 +0000
+Message-ID: <359718.rc1864105576@nixpkgs.nixlore.dev>
+In-Reply-To: <359718.r2470720576@nixpkgs.nixlore.dev>
+References: <359718@nixpkgs.nixlore.dev> <359718.r2470720576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359855#issuecomment-2508851345
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359718#discussion_r1864105576
+X-GitHub-Login: pineapplehunter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would consider this PR as "finished". If you wish to test please feel free to do (I may do the merge very soon).
+> diff --git a/pkgs/development/python-modules/pyright/default.nix b/pkgs/development/python-modules/pyright/default.nix
+> @@ -0,0 +1,54 @@
+> +{
+
+I don't think pyright is needed to build crewai, and it is causing many packages to rebuild.
+Could you remove this package?

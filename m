@@ -1,17 +1,15 @@
-From: "ereslibre" <ereslibre@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] fastly: 10.16.0 -> 10.17.0
-Date: Sat, 30 Nov 2024 05:51:00 +0000
-Message-ID: <360150.r2470717403@nixpkgs.nixlore.dev>
-In-Reply-To: <360150@nixpkgs.nixlore.dev>
-References: <360150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] nixos/networkd: add dhcpServerConfig.PersistLeases option
+Date: Sat, 30 Nov 2024 05:54:07 +0000
+Message-ID: <360311.merged.1732946047@nixpkgs.nixlore.dev>
+In-Reply-To: <360311@nixpkgs.nixlore.dev>
+References: <360311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360150#pullrequestreview-2470717403
-X-GitHub-Login: ereslibre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360311
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ereslibre <ereslibre@users.noreply.github.com>
+Merged into release-24.11 as 4ab5e28e7a37c852243ce85c80e4f45de8fe4dc6.

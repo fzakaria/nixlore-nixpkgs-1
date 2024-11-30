@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.aiohomeconnect: init at 0.6.0
-Date: Sat, 30 Nov 2024 22:36:10 +0000
-Message-ID: <360584@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.aiohomeconnect: init at 0.6.0
+Date: Sat, 30 Nov 2024 22:36:11 +0000
+Message-ID: <360584.patch.337540dd0518@nixpkgs.nixlore.dev>
+In-Reply-To: <360584@nixpkgs.nixlore.dev>
+References: <360584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360584
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360584/commits/337540dd05180f322193a5323690e6996a239636
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,37 +15,95 @@ Content-Transfer-Encoding: 8bit
 An asyncio client for the Home Connect API
 
 https://github.com/MartinHjelmare/aiohomeconnect
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/aiohomeconnect/default.nix | 67 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 69 insertions(+)
+ create mode 100644 pkgs/development/python-modules/aiohomeconnect/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/360584
-base-commit: 337b082d286a6efb43b52729a2bae617adba3cbc
+diff --git a/pkgs/development/python-modules/aiohomeconnect/default.nix b/pkgs/development/python-modules/aiohomeconnect/default.nix
+new file mode 100644
+index 000000000000..5fb81b688288
+--- /dev/null
++++ b/pkgs/development/python-modules/aiohomeconnect/default.nix
+@@ -0,0 +1,67 @@
++{
++  lib,
++  authlib,
++  buildPythonPackage,
++  fastapi,
++  fetchFromGitHub,
++  httpx,
++  mashumaro,
++  poetry-core,
++  pytest-asyncio,
++  pytest-cov-stub,
++  pytest-httpx,
++  pytestCheckHook,
++  pythonOlder,
++  typer,
++  uvicorn,
++}:
++
++buildPythonPackage rec {
++  pname = "aiohomeconnect";
++  version = "0.6.0";
++  pyproject = true;
++
++  disabled = pythonOlder "3.11";
++
++  src = fetchFromGitHub {
++    owner = "MartinHjelmare";
++    repo = "aiohomeconnect";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-fPjr4LygYIfSOiVU1yD6ICKkEGJMWOTRrT6oh7DBGTI=";
++  };
++
++  pythonRelaxDeps = [ "httpx" ];
++
++  build-system = [ poetry-core ];
++
++  dependencies = [
++    httpx
++    mashumaro
++  ];
++
++  optional-dependencies = {
++    cli = [
++      authlib
++      fastapi
++      typer
++      uvicorn
++    ];
++  };
++
++  nativeCheckInputs = [
++    pytest-asyncio
++    pytest-cov-stub
++    pytest-httpx
++    pytestCheckHook
++  ] ++ lib.flatten (builtins.attrValues optional-dependencies);
++
++  pythonImportsCheck = [ "aiohomeconnect" ];
++
++  meta = {
++    description = "An asyncio client for the Home Connect API";
++    homepage = "https://github.com/MartinHjelmare/aiohomeconnect";
++    changelog = "https://github.com/MartinHjelmare/aiohomeconnect/blob/${src.rev}/CHANGELOG.md";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 033bb020cc06..d7f5276ff08b 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -245,6 +245,8 @@ self: super: with self; {
+ 
+   aiohasupervisor = callPackage ../development/python-modules/aiohasupervisor { };
+ 
++  aiohomeconnect = callPackage ../development/python-modules/aiohomeconnect { };
++
+   aiohomekit = callPackage ../development/python-modules/aiohomekit { };
+ 
+   aiohttp = callPackage ../development/python-modules/aiohttp { };

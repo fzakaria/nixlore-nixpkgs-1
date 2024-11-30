@@ -1,15 +1,19 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zen-browser: init at 1.0.1-a.22
-Date: Sat, 30 Nov 2024 15:36:29 +0000
-Message-ID: <347222.c2509010579@nixpkgs.nixlore.dev>
-In-Reply-To: <347222@nixpkgs.nixlore.dev>
-References: <347222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] buildPythonPackage, buildPythonApplication: support `__structuredAttrs = true`
+Date: Sat, 30 Nov 2024 15:43:34 +0000
+Message-ID: <347194.rc1864302421@nixpkgs.nixlore.dev>
+In-Reply-To: <347194.rc1818073811@nixpkgs.nixlore.dev>
+References: <347194@nixpkgs.nixlore.dev> <347194.rc1818073811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347222#issuecomment-2509010579
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347194#discussion_r1864302421
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That still leave the issue of why or fixed the fact that the [closure size of llvm](https://github.com/NixOS/nixpkgs/pull/347222#issuecomment-2496976507) & approvals from earlier.
+> diff --git a/pkgs/development/interpreters/python/hooks/pytest-check-hook.sh b/pkgs/development/interpreters/python/hooks/pytest-check-hook.sh
+> @@ -19,9 +30,10 @@ function _concatSep {
+>  }
+
+Added multi-char separator support for concatStringsSep in #360466.

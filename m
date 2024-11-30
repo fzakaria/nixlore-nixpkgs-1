@@ -1,46 +1,48 @@
 From: "Christoph Heiss" <christoph@c8h4.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] forgejo-runner: 4.0.1 -> 5.0.3
-Date: Sat, 30 Nov 2024 19:45:46 +0000
-Message-ID: <360535.patch.feaad39ec715@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] forgejo-runner: enable package tests
+Date: Sat, 30 Nov 2024 19:45:47 +0000
+Message-ID: <360535.patch.0d5bcfecb5f4@nixpkgs.nixlore.dev>
 In-Reply-To: <360535@nixpkgs.nixlore.dev>
 References: <360535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360535/commits/feaad39ec715556b3471b5822b47ce33be850def
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360535/commits/0d5bcfecb5f41758ab3780a258a87c9d56adc6ed
 X-GitHub-Login: christoph-heiss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://code.forgejo.org/forgejo/runner/src/branch/main/RELEASE-NOTES.md#5-0-3
-
 Signed-off-by: Christoph Heiss <christoph@c8h4.io>
 ---
- pkgs/by-name/fo/forgejo-runner/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/fo/forgejo-runner/package.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/fo/forgejo-runner/package.nix b/pkgs/by-name/fo/forgejo-runner/package.nix
-index 27a497470468..e05372eb254f 100644
+index e05372eb254f..296f1bc6e42b 100644
 --- a/pkgs/by-name/fo/forgejo-runner/package.nix
 +++ b/pkgs/by-name/fo/forgejo-runner/package.nix
-@@ -8,17 +8,17 @@
+@@ -6,6 +6,13 @@
+ , nixosTests
+ }:
  
++let
++  # tests which assume network access in some form
++  disabledTests = [
++    "Test_runCreateRunnerFile"
++    "Test_ping"
++  ];
++in
  buildGoModule rec {
    pname = "forgejo-runner";
--  version = "4.0.1";
-+  version = "5.0.3";
+   version = "5.0.3";
+@@ -26,7 +33,9 @@ buildGoModule rec {
+     "-X gitea.com/gitea/act_runner/internal/pkg/ver.version=${src.rev}"
+   ];
  
-   src = fetchFromGitea {
-     domain = "code.forgejo.org";
-     owner = "forgejo";
-     repo = "runner";
-     rev = "v${version}";
--    hash = "sha256-hG8gCohf+U8T9A9Abqey9upErJklbCp8HuzHQKFcu3E=";
-+    hash = "sha256-c1s2n4s2LY4KvQrPZJpAnXzJCTe6Fbc0cf1plwHZPiA=";
-   };
+-  doCheck = false; # Test try to lookup code.forgejo.org.
++  checkFlags = [
++    "-skip ${lib.concatStringsSep "|" disabledTests}"
++  ];
  
--  vendorHash = "sha256-yRXI9/LVj4f7qFdScqfpL5WCsK+lJXa6yQmdbUhfrKY=";
-+  vendorHash = "sha256-DQcVknodbVlHygJkrGSfVGPKXR9kLGeyivNjYmjtFNs=";
- 
-   ldflags = [
-     "-s"
+   passthru.tests = {
+     inherit (nixosTests.forgejo) sqlite3;

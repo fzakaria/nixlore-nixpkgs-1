@@ -1,52 +1,39 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] libgit2: switch to pcre2
-Date: Sat, 30 Nov 2024 14:18:16 +0000
-Message-ID: <360437.patch.c1f4c53d8d1b@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] meson.setupHook: Add timeout-multiplier
+Date: Sat, 30 Nov 2024 14:18:17 +0000
+Message-ID: <360437.patch.57b1a4b411fe@nixpkgs.nixlore.dev>
 In-Reply-To: <360437@nixpkgs.nixlore.dev>
 References: <360437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360437/commits/c1f4c53d8d1b08ec329e68bcf15d7689e6de8771
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360437/commits/57b1a4b411fe2e4ce725762edfebe81286ff8082
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pcre is EOL
+0 ss infinite, nix will take care of the timeout
 
-(cherry picked from commit 05a480c3af6fed341033979a2a69dbd46caa5ac2)
-(cherry picked from commit 41bd3a4640c255b3b872253856c146c98379b556)
+In loaded environments the tests can take longer to build
+
+(cherry picked from commit 54522e10d558fa88e032d24b426ec788d34a70ec)
+(cherry picked from commit a49bc5c9e512fb2bbc5b96c44042a5e330d2116d)
 ---
- pkgs/development/libraries/libgit2/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/by-name/me/meson/setup-hook.sh | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/libraries/libgit2/default.nix b/pkgs/development/libraries/libgit2/default.nix
-index 847894d06587..72c52ea899eb 100644
---- a/pkgs/development/libraries/libgit2/default.nix
-+++ b/pkgs/development/libraries/libgit2/default.nix
-@@ -7,7 +7,7 @@
- , zlib
- , libssh2
- , openssl
--, pcre
-+, pcre2
- , libiconv
- , Security
- , staticBuild ? stdenv.hostPlatform.isStatic
-@@ -35,6 +35,7 @@ stdenv.mkDerivation (finalAttrs: {
-   };
+diff --git a/pkgs/by-name/me/meson/setup-hook.sh b/pkgs/by-name/me/meson/setup-hook.sh
+index a88a276f09a8..b2061a12058c 100644
+--- a/pkgs/by-name/me/meson/setup-hook.sh
++++ b/pkgs/by-name/me/meson/setup-hook.sh
+@@ -54,6 +54,10 @@ mesonCheckPhase() {
+     local flagsArray=()
+     concatTo flagsArray mesonCheckFlags mesonCheckFlagsArray
  
-   cmakeFlags = [
-+    "-DREGEX_BACKEND=pcre2"
-     "-DUSE_HTTP_PARSER=system"
-     "-DUSE_SSH=ON"
-     (lib.cmakeBool "USE_GSSAPI" withGssapi)
-@@ -47,7 +48,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   nativeBuildInputs = [ cmake python3 pkg-config ];
- 
--  buildInputs = [ zlib libssh2 openssl pcre llhttp ]
-+  buildInputs = [ zlib libssh2 openssl pcre2 llhttp ]
-     ++ lib.optional withGssapi krb5
-     ++ lib.optional stdenv.hostPlatform.isDarwin Security;
++    if [ -z "${dontAddTimeoutMultiplier:-}" ]; then
++        flagsArray+=("--timeout-multiplier=0")
++    fi
++
+     echoCmd 'mesonCheckPhase flags' "${flagsArray[@]}"
+     meson test --no-rebuild --print-errorlogs "${flagsArray[@]}"
  

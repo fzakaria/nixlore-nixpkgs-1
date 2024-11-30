@@ -1,27 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.tensorflow: rename generated wheel from tensorflow_cpu to tensorflow
-Date: Sat, 30 Nov 2024 11:32:10 +0000
-Message-ID: <359605.rc1864225548@nixpkgs.nixlore.dev>
-In-Reply-To: <359605.rc1863801014@nixpkgs.nixlore.dev>
-References: <359605@nixpkgs.nixlore.dev> <359605.rc1863801014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mistral-rs: switch to fetchCargoVendor
+Date: Sat, 30 Nov 2024 12:06:17 +0000
+Message-ID: <359997.c2508939397@nixpkgs.nixlore.dev>
+In-Reply-To: <359997@nixpkgs.nixlore.dev>
+References: <359997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359605#discussion_r1864225548
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359997#issuecomment-2508939397
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/tensorflow/bin.nix b/pkgs/development/python-modules/tensorflow/bin.nix
-> @@ -141,73 +141,96 @@ buildPythonPackage {
-> [...]
-> -        ''}
-> -      done
-> -    '';
-> +    # When using the cpu-only wheel, the final package will be named `tensorflow_cpu`.
-> +    # Then, in each package requiring `tensorflow`, our pythonRuntimeDepsCheck will fail with:
-> +    # importlib.metadata.PackageNotFoundError: No package metadata was found for tensorflow
-> +    # Hence, we manually rename the package to `tensorflow`.
-> +    lib.optionalString (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isx86_64 && (!cudaSupport))
-
-I have adjusted the regex to `".*tensorflow_cpu.*"` because yours was not matching.
+Nit: the PR title as merged still mentions `config.cudaCapability`

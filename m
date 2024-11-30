@@ -1,39 +1,50 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] gobject-introspection: setup-hook: move giDiscoverSelf to postInstallHook
-Date: Sat, 30 Nov 2024 14:46:35 +0000
-Message-ID: <360450.patch.2a887396513a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.pytest-forked: simplify setup hook
+Date: Sat, 30 Nov 2024 14:46:36 +0000
+Message-ID: <360450.patch.54f045716d34@nixpkgs.nixlore.dev>
 In-Reply-To: <360450@nixpkgs.nixlore.dev>
 References: <360450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360450/commits/2a887396513a5cd369d6913d15db5b7ccf56d54b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360450/commits/54f045716d34649a316b3d792b069f6529d7ecc9
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same reasoning as commit before.
+We need to make sure that pytest-forked's setup hook runs before the
+pytestCheckPhase. Instead of mangling the preDistPhases in a complex
+way, we can just set our environment variables in postInstallCheckHook,
+which is run right before all preDistPhases.
 ---
- .../libraries/gobject-introspection/setup-hook.sh        | 9 ++-------
- 1 file changed, 2 insertions(+), 7 deletions(-)
+ .../python-modules/pytest-forked/setup-hook.sh | 18 ++----------------
+ 1 file changed, 2 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/development/libraries/gobject-introspection/setup-hook.sh b/pkgs/development/libraries/gobject-introspection/setup-hook.sh
-index 50571a8f914d..ee048867a278 100644
---- a/pkgs/development/libraries/gobject-introspection/setup-hook.sh
-+++ b/pkgs/development/libraries/gobject-introspection/setup-hook.sh
-@@ -19,13 +19,8 @@ giDiscoverSelf() {
+diff --git a/pkgs/development/python-modules/pytest-forked/setup-hook.sh b/pkgs/development/python-modules/pytest-forked/setup-hook.sh
+index 0eff690e9079..88ccd0aac171 100644
+--- a/pkgs/development/python-modules/pytest-forked/setup-hook.sh
++++ b/pkgs/development/python-modules/pytest-forked/setup-hook.sh
+@@ -12,21 +12,7 @@ pytestForkedHook() {
+     fi
  }
  
- # gappsWrapperArgsHook expects GI_TYPELIB_PATH variable to be set by this.
--# Until we have dependency mechanism in generic builder, we need to use this ugly hack.
--if [[ " ${preFixupPhases:-} " =~ " gappsWrapperArgsHook " ]]; then
--    preFixupPhases+=" "
--    preFixupPhases="${preFixupPhases/ gappsWrapperArgsHook / giDiscoverSelf gappsWrapperArgsHook }"
--else
--    preFixupPhases+=" giDiscoverSelf"
--fi
-+# Until we have dependency mechanism in generic builder, we need to use this hack.
-+postInstallHooks+=(giDiscoverSelf)
- 
- _multioutMoveGlibGir() {
-   moveToOutput share/gir-1.0 "${!outputDev}"
+-# the flags should be added before pytestCheckHook runs so
+-# until we have dependency mechanism in generic builder, we need to use this ugly hack.
+-
+ if [ -z "${dontUsePytestForked-}" ] && [ -z "${dontUsePytestCheck-}" ]; then
+-    if [[ " ${preDistPhases[*]:-} " =~ " pytestCheckPhase " ]]; then
+-        _preDistPhases="${preDistPhases[*]} "
+-        _preDistPhases="${_preDistPhases/ pytestCheckPhase / pytestForkedHook pytestCheckPhase }"
+-        if [[ -n "${__structuredAttrs-}" ]]; then
+-            preDistPhases=()
+-        else
+-            preDistPhases=""
+-        fi
+-        appendToVar preDistPhases $_preDistPhases
+-        unset _preDistPhases
+-    else
+-        appendToVar preDistPhases pytestForkedHook
+-    fi
++    # The flags should be added before pytestCheckHook runs in preDistPhases.
++    postInstallCheckHooks+=(pytestForkedHook)
+ fi

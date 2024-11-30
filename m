@@ -1,27 +1,32 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.tensorflow: rename generated wheel from tensorflow_cpu to tensorflow
-Date: Sat, 30 Nov 2024 11:14:29 +0000
-Message-ID: <359605.rc1864221162@nixpkgs.nixlore.dev>
-In-Reply-To: <359605.rc1863801014@nixpkgs.nixlore.dev>
-References: <359605@nixpkgs.nixlore.dev> <359605.rc1863801014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [24.05] brave: 1.71.121 -> 1.73.91
+Date: Sat, 30 Nov 2024 11:20:12 +0000
+Message-ID: <359924.r2470888524@nixpkgs.nixlore.dev>
+In-Reply-To: <359924@nixpkgs.nixlore.dev>
+References: <359924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359605#discussion_r1864221162
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359924#pullrequestreview-2470888524
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/tensorflow/bin.nix b/pkgs/development/python-modules/tensorflow/bin.nix
-> @@ -141,73 +141,96 @@ buildPythonPackage {
-> [...]
-> -        ''}
-> -      done
-> -    '';
-> +    # When using the cpu-only wheel, the final package will be named `tensorflow_cpu`.
-> +    # Then, in each package requiring `tensorflow`, our pythonRuntimeDepsCheck will fail with:
-> +    # importlib.metadata.PackageNotFoundError: No package metadata was found for tensorflow
-> +    # Hence, we manually rename the package to `tensorflow`.
-> +    lib.optionalString (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isx86_64 && (!cudaSupport))
+Approved.
 
-Very good idea ! Done.
+A quick test shows no issue.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 359924`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- brave
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>

@@ -1,15 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo,clippy,rustc,rustfmt: 1.82.0 -> 1.83.0
-Date: Sat, 30 Nov 2024 10:34:22 +0000
-Message-ID: <359900.merged.1732962862@nixpkgs.nixlore.dev>
-In-Reply-To: <359900@nixpkgs.nixlore.dev>
-References: <359900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] percona-server_8_0: 8.0.37-29 -> 8.0.39-30, percona-server: 8.4.0-1 -> 8.4.2-2
+Date: Sat, 30 Nov 2024 10:38:50 +0000
+Message-ID: <359824.c2508917679@nixpkgs.nixlore.dev>
+In-Reply-To: <359824@nixpkgs.nixlore.dev>
+References: <359824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359900
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359824#issuecomment-2508917679
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 66817904a04dc5f6f1c4018b29b7783edb32c453.
+@osnyx given that we'll probably want to patch this in our infra as well, would you mind preparing a change that directly targets nixos's release-24.05 branch?
+
+My schedule for at least this weekend is kinda packed already, so I'd rather not have yet another sidequest.

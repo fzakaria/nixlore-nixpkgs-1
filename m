@@ -1,40 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.microsoft-kiota-http: 1.3.3 -> 1.3.4
-Date: Sat, 30 Nov 2024 16:28:42 +0000
-Message-ID: <360479.patch.2ed07b6ddd3c@nixpkgs.nixlore.dev>
-In-Reply-To: <360479@nixpkgs.nixlore.dev>
-References: <360479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] codeium: various minor improvements
+Date: Sat, 30 Nov 2024 16:30:25 +0000
+Message-ID: <360477.c2509025798@nixpkgs.nixlore.dev>
+In-Reply-To: <360477@nixpkgs.nixlore.dev>
+References: <360477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360479/commits/2ed07b6ddd3cf22a417c1d7813779e19ba1ca8d3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360477#issuecomment-2509025798
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/microsoft-kiota-http/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/microsoft-kiota-http/default.nix b/pkgs/development/python-modules/microsoft-kiota-http/default.nix
-index 09261b23023a..cc5af52c241d 100644
---- a/pkgs/development/python-modules/microsoft-kiota-http/default.nix
-+++ b/pkgs/development/python-modules/microsoft-kiota-http/default.nix
-@@ -16,7 +16,7 @@
- 
- buildPythonPackage rec {
-   pname = "microsoft-kiota-http";
--  version = "1.3.3";
-+  version = "1.3.4";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-     owner = "microsoft";
-     repo = "kiota-http-python";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-dtSTrsLVDNJ+s5B3wLvZ9qGerZ8fdYpEsqrBoPf7Lrk=";
-+    hash = "sha256-0hntB9GSDE05l/ghWTzMrX1MAPdWNHJVIQFpskraDV8=";
-   };
- 
-   build-system = [ flit-core ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 360477`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- codeium
+- emacsPackages.codeium
+- vimPlugins.codeium-nvim
+- vimPluginsUpdater
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- codeium
+- emacsPackages.codeium
+- vimPlugins.codeium-nvim
+- vimPluginsUpdater
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- codeium
+- emacsPackages.codeium
+- vimPlugins.codeium-nvim
+- vimPluginsUpdater
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- codeium
+- emacsPackages.codeium
+- vimPlugins.codeium-nvim
+- vimPluginsUpdater

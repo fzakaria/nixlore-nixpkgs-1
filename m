@@ -1,42 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pyflyby: 1.9.6 -> 1.9.8
-Date: Sat, 30 Nov 2024 14:52:25 +0000
-Message-ID: <360453.patch.f67fcd9a11c7@nixpkgs.nixlore.dev>
-In-Reply-To: <360453@nixpkgs.nixlore.dev>
-References: <360453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.reolink-aio: 0.11.3 -> 0.11.4
+Date: Sat, 30 Nov 2024 14:54:38 +0000
+Message-ID: <360448.c2508986152@nixpkgs.nixlore.dev>
+In-Reply-To: <360448@nixpkgs.nixlore.dev>
+References: <360448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360453/commits/f67fcd9a11c78fd85e7d503c0f18736a23c9c6eb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360448#issuecomment-2508986152
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/py/pyflyby/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/py/pyflyby/package.nix b/pkgs/by-name/py/pyflyby/package.nix
-index 271402c1a46f..d01a3716458e 100644
---- a/pkgs/by-name/py/pyflyby/package.nix
-+++ b/pkgs/by-name/py/pyflyby/package.nix
-@@ -4,7 +4,7 @@
-   fetchFromGitHub,
- }:
- let
--  version = "1.9.6";
-+  version = "1.9.8";
- in
- python3.pkgs.buildPythonApplication rec {
-   inherit version;
-@@ -14,8 +14,8 @@ python3.pkgs.buildPythonApplication rec {
-   src = fetchFromGitHub {
-     owner = "deshaw";
-     repo = "pyflyby";
--    rev = version;
--    hash = "sha256-QkoFr9tFtZ+ZEWlxe9csrzoYFl9/V2l4hKYfUWsXUdc=";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-lMOLdPirPrld/DfX7YPdFJ+4K451aATz4vql4z+lLO0=";
-   };
- 
-   build-system = with python3.pkgs; [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 360448`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- home-assistant-component-tests.reolink
+- python311Packages.reolink-aio
+- python311Packages.reolink-aio.dist
+- python312Packages.reolink-aio
+- python312Packages.reolink-aio.dist

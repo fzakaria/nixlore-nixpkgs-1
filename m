@@ -1,39 +1,77 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Hannes1909" <Hannes1909@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gapless: 4.0 -> 4.2
-Date: Sat, 30 Nov 2024 10:39:41 +0000
-Message-ID: <360368.patch.f3bb835a462a@nixpkgs.nixlore.dev>
-In-Reply-To: <360368@nixpkgs.nixlore.dev>
-References: <360368@nixpkgs.nixlore.dev>
+Subject: OpenTabletDriver-0.6.4.0 - Dotnet SDK 6.0.36 is EOL, please use 8.0 (LTS) or 9.0 (Current)
+Date: Sat, 30 Nov 2024 10:39:57 +0000
+Message-ID: <360369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360368/commits/f3bb835a462a04cc9a0e90bbe2820c5797f2338f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/360369
+X-GitHub-Login: Hannes1909
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ga/gapless/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Describe the bug
 
-diff --git a/pkgs/by-name/ga/gapless/package.nix b/pkgs/by-name/ga/gapless/package.nix
-index 1f42ef3e8916..c9b0c0e58738 100644
---- a/pkgs/by-name/ga/gapless/package.nix
-+++ b/pkgs/by-name/ga/gapless/package.nix
-@@ -15,14 +15,14 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gapless";
--  version = "4.0";
-+  version = "4.2";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.gnome.org";
-     owner = "neithern";
-     repo = "g4music";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-t9YthW8HZz2kXYPvidVRy7GVB2cRGEOCrXZtIpW65MA=";
-+    hash = "sha256-lH3bogDbUjfNC6rC1UG2MiLRmc8YDaP0+STNKzg54dQ=";
-   };
- 
-   nativeBuildInputs = [
+home manager switch refuses to evaluate, since dotnet-runtime-6.0.36 is marked as insecure
+
+## Steps To Reproduce
+
+Steps to reproduce the behavior:
+
+HomeManager Config:
+```
+{ config, pkgs, ... }:
+
+{
+  home.packages = [
+    pkgs.opentabletdriver
+  ];
+}
+```
+1. home-manager switch
+2. error: Package ‘dotnet-runtime-6.0.36’ in /nix/store/cv1ra2falylwgap7q9p501mn8shyg1b1-nixos/nixos/pkgs/development/compilers/dotnet/build-dotnet.nix:212 is marked as insecure, refusing to evaluate.
+
+## Expected behavior
+
+OpenTabletDriver should use 8.0 (LTS) or 9.0 (Current) version of dotnet-runtime instead of permitting old versions as an exception if possible
+
+## Screenshots
+
+No screenshots, just terminal output :)
+
+## Additional context
+
+The source file in question should be
+
+Lines 35, 37:
+```
+  dotnetInstallFlags = [ "--framework=net6.0" ];
+  dotnet-sdk = dotnetCorePackages.sdk_6_0;
+```
+## Metadata
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.63, NixOS, 25.05 (Warbler), 25.05beta712559.4633a7c72337`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.10`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+## Notify maintainers
+
+@gepbird
+@thiagokokada
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/360369

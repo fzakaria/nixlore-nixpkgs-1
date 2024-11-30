@@ -1,31 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "steinuil" <steinuil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.vobject: 0.9.7 -> 0.9.8
-Date: Sat, 30 Nov 2024 02:31:49 +0000
-Message-ID: <353145.rc1864050226@nixpkgs.nixlore.dev>
-In-Reply-To: <353145.patch.21d6e5c77685@nixpkgs.nixlore.dev>
-References: <353145@nixpkgs.nixlore.dev> <353145.patch.21d6e5c77685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcamera: re-sign IPA modules after fixup
+Date: Sat, 30 Nov 2024 02:54:49 +0000
+Message-ID: <353336.c2508801287@nixpkgs.nixlore.dev>
+In-Reply-To: <353336@nixpkgs.nixlore.dev>
+References: <353336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353145#discussion_r1864050226
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353336#issuecomment-2508801287
+X-GitHub-Login: steinuil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/vobject/default.nix b/pkgs/development/python-modules/vobject/default.nix
-> @@ -3,29 +3,42 @@
-> [...]
-> +  pythonImportsCheck = [ "vobject" ];
-> +
-> +  nativeCheckInputs = [ pytestCheckHook ];
-> +
-> +  pytestFlagsArray = [ "tests.py" ];
->  
->    meta = with lib; {
->      description = "Module for reading vCard and vCalendar files";
+Currently the behavior (at least on my device) is that libcamera segfaults after failing to find the IPA proxy so if it already started talking to the camera it makes sense that it'd leave it in a broken state. On my device when libcamera segfaults it also brings down wireplumber and pipewire with it, so if I don't blacklist the kernel module for the camera driver I don't even get any sound!
 
-```suggestion
-  meta = with lib; {
-    changelog = "https://github.com/py-vobject/vobject/releases/tag/v${version}";
-    description = "Module for reading vCard and vCalendar files";
-```
+I'm looking forward to getting this merged so I don't have to recompile webkitgtk on my workstation anymore :)

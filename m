@@ -1,40 +1,15 @@
-From: "Marlin Cremers" <marlinc@marlinc.nl>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jetbrains.rider: use dotnet sdk 8 as sdk 7 has been marked insecure
-Date: Sat, 30 Nov 2024 11:17:03 +0000
-Message-ID: <360383.patch.cad8b485ed3b@nixpkgs.nixlore.dev>
-In-Reply-To: <360383@nixpkgs.nixlore.dev>
-References: <360383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxKernel.packages.linux_6_12.evdi: add support for kernel >= 6.12
+Date: Sat, 30 Nov 2024 11:17:22 +0000
+Message-ID: <360378.c2508926976@nixpkgs.nixlore.dev>
+In-Reply-To: <360378@nixpkgs.nixlore.dev>
+References: <360378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360383/commits/cad8b485ed3bb11cc8f217969908b45c74168a68
-X-GitHub-Login: Marlinc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360378#issuecomment-2508926976
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Relates to https://github.com/NixOS/nixpkgs/pull/358533
----
- pkgs/applications/editors/jetbrains/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/editors/jetbrains/default.nix b/pkgs/applications/editors/jetbrains/default.nix
-index 3c75102d9298..e2552a631bec 100644
---- a/pkgs/applications/editors/jetbrains/default.nix
-+++ b/pkgs/applications/editors/jetbrains/default.nix
-@@ -14,7 +14,6 @@ in
- , zlib
- , python3
- , lldb
--, dotnet-sdk_7
- , dotnet-sdk_8
- , maven
- , openssl
-@@ -241,7 +240,7 @@ rec {
- 
-           for dir in lib/ReSharperHost/linux-*; do
-             rm -rf $dir/dotnet
--            ln -s ${dotnet-sdk_7.unwrapped}/share/dotnet $dir/dotnet
-+            ln -s ${dotnet-sdk_8.unwrapped}/share/dotnet $dir/dotnet
-           done
-         )
-       '';
+@ofborg build linuxKernel.packages.linux_6_12.evdi

@@ -1,47 +1,141 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] mullvad-vpn: format; move to by-name
-Date: Sat, 30 Nov 2024 17:16:54 +0000
-Message-ID: <360494@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] mullvad-vpn: format
+Date: Sat, 30 Nov 2024 17:16:55 +0000
+Message-ID: <360494.patch.d6ba42ff017e@nixpkgs.nixlore.dev>
+In-Reply-To: <360494@nixpkgs.nixlore.dev>
+References: <360494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360494/commits/d6ba42ff017e4fa4ea5aaa99a15083589c4b6019
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-cc @Br1ght0ne @ymarkus @AtaraxiaSjel
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../networking/mullvad-vpn/default.nix        | 87 +++++++++++--------
+ 1 file changed, 52 insertions(+), 35 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/360494
-base-commit: e00faec99b05b57bffd7b8e2ef1ac74c08b5abad
+diff --git a/pkgs/applications/networking/mullvad-vpn/default.nix b/pkgs/applications/networking/mullvad-vpn/default.nix
+index 3ad1de8041ec..cb514b375cb9 100644
+--- a/pkgs/applications/networking/mullvad-vpn/default.nix
++++ b/pkgs/applications/networking/mullvad-vpn/default.nix
+@@ -1,32 +1,33 @@
+-{ stdenv
+-, lib
+-, fetchurl
+-, dpkg
+-, alsa-lib
+-, atk
+-, cairo
+-, cups
+-, dbus
+-, expat
+-, fontconfig
+-, freetype
+-, gdk-pixbuf
+-, glib
+-, pango
+-, nspr
+-, nss
+-, gtk3
+-, mesa
+-, libGL
+-, wayland
+-, xorg
+-, autoPatchelfHook
+-, systemd
+-, libnotify
+-, libappindicator
+-, makeWrapper
+-, coreutils
+-, gnugrep
++{
++  stdenv,
++  lib,
++  fetchurl,
++  dpkg,
++  alsa-lib,
++  atk,
++  cairo,
++  cups,
++  dbus,
++  expat,
++  fontconfig,
++  freetype,
++  gdk-pixbuf,
++  glib,
++  pango,
++  nspr,
++  nss,
++  gtk3,
++  mesa,
++  libGL,
++  wayland,
++  xorg,
++  autoPatchelfHook,
++  systemd,
++  libnotify,
++  libappindicator,
++  makeWrapper,
++  coreutils,
++  gnugrep,
+ }:
+ 
+ let
+@@ -66,7 +67,9 @@ let
+ 
+   version = "2024.7";
+ 
+-  selectSystem = attrs: attrs.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
++  selectSystem =
++    attrs:
++    attrs.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
+ 
+   platform = selectSystem {
+     x86_64-linux = "amd64";
+@@ -99,7 +102,13 @@ stdenv.mkDerivation {
+   dontBuild = true;
+   dontConfigure = true;
+ 
+-  runtimeDependencies = [ (lib.getLib systemd) libGL libnotify libappindicator wayland ];
++  runtimeDependencies = [
++    (lib.getLib systemd)
++    libGL
++    libnotify
++    libappindicator
++    wayland
++  ];
+ 
+   installPhase = ''
+     runHook preInstall
+@@ -115,7 +124,12 @@ stdenv.mkDerivation {
+ 
+     wrapProgram $out/bin/mullvad-vpn \
+       --set MULLVAD_DISABLE_UPDATE_NOTIFICATION 1 \
+-      --prefix PATH : ${lib.makeBinPath [ coreutils gnugrep ]}
++      --prefix PATH : ${
++        lib.makeBinPath [
++          coreutils
++          gnugrep
++        ]
++      }
+ 
+     wrapProgram $out/bin/mullvad-daemon \
+         --set-default MULLVAD_RESOURCE_DIR "$out/share/mullvad/resources"
+@@ -136,9 +150,12 @@ stdenv.mkDerivation {
+     changelog = "https://github.com/mullvad/mullvadvpn-app/blob/${version}/CHANGELOG.md";
+     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+     license = licenses.gpl3Only;
+-    platforms = platforms.unix ;
++    platforms = platforms.unix;
+     badPlatforms = [ lib.systems.inspect.patterns.isDarwin ];
+-    maintainers = with maintainers; [ Br1ght0ne ymarkus ataraxiasjel ];
++    maintainers = with maintainers; [
++      Br1ght0ne
++      ymarkus
++      ataraxiasjel
++    ];
+   };
+-
+ }

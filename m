@@ -1,15 +1,31 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netscanner: 0.6.0 -> 0.6.1
-Date: Sat, 30 Nov 2024 17:26:26 +0000
-Message-ID: <360493.c2509081283@nixpkgs.nixlore.dev>
-In-Reply-To: <360493@nixpkgs.nixlore.dev>
-References: <360493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mullvad-vpn: format; move to by-name
+Date: Sat, 30 Nov 2024 17:26:47 +0000
+Message-ID: <360494.c2509081377@nixpkgs.nixlore.dev>
+In-Reply-To: <360494@nixpkgs.nixlore.dev>
+References: <360494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360493#issuecomment-2509081283
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360494#issuecomment-2509081377
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Builds fine with `nix build`, didn't test nixpkgs-review due to OOM issues.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 360494`
+
+---
+### `x86_64-linux`
+
+---
+### `aarch64-linux`
+
+---
+### `x86_64-darwin`
+
+---
+### `aarch64-darwin`

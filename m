@@ -1,17 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Use GHA eval to assign rebuild labels
-Date: Sat, 30 Nov 2024 01:53:16 +0000
-Message-ID: <359704.c2508782283@nixpkgs.nixlore.dev>
-In-Reply-To: <359704@nixpkgs.nixlore.dev>
-References: <359704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alpaca: 2.8.0 -> 2.9.0
+Date: Sat, 30 Nov 2024 02:43:37 +0000
+Message-ID: <360033.merged.1732934617@nixpkgs.nixlore.dev>
+In-Reply-To: <360033@nixpkgs.nixlore.dev>
+References: <360033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359704#issuecomment-2508782283
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360033
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Something else that I'm just realising: This labeling workflow only _adds_ labels right now, it never removes them. So if the number of rebuilds changes, it will be very confusing..
-
-https://github.com/NixOS/nixpkgs/pull/360277
+Merged into master as e09014221957491aa7f7fb979149d755003951eb.

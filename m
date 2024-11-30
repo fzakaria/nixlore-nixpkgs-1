@@ -1,67 +1,42 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] python313Packages.binsync: refactor
-Date: Sat, 30 Nov 2024 05:46:08 +0000
-Message-ID: <360310.patch.61d332d984b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] python312Packages.pyqodeng-angr: 0.0.11 -> 0.0.13
+Date: Sat, 30 Nov 2024 05:46:09 +0000
+Message-ID: <360310.patch.f0f8b0d5615a@nixpkgs.nixlore.dev>
 In-Reply-To: <360310@nixpkgs.nixlore.dev>
 References: <360310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360310/commits/61d332d984b5d6fd016f717caf53ccce05477800
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360310/commits/f0f8b0d5615a67044201c5746a108721eb7bc81a
 X-GitHub-Login: spencerpogo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/binsync/default.nix          | 17 +++++++----------
- 1 file changed, 7 insertions(+), 10 deletions(-)
+Diff: https://github.com/angr/pyqodeng/compare/refs/tags/v0.0.11...v0.0.13
 
-diff --git a/pkgs/development/python-modules/binsync/default.nix b/pkgs/development/python-modules/binsync/default.nix
-index 8b3aaa6767a6..fe6ff5e21797 100644
---- a/pkgs/development/python-modules/binsync/default.nix
-+++ b/pkgs/development/python-modules/binsync/default.nix
-@@ -2,20 +2,18 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  setuptools,
-   filelock,
-   gitpython,
-   libbs,
-   prompt-toolkit,
-   pycparser,
-+  pyside6,
-+  pytest-qt,
-   pytestCheckHook,
-+  setuptools,
-   sortedcontainers,
-   toml,
-   tqdm,
--  pyside6,
--  flake8,
--  pytest,
--  pytest-qt,
- }:
+Changelog: https://github.com/angr/pyqodeng/blob/refs/tags/v0.0.13/CHANGELOG.rst
+---
+ pkgs/development/python-modules/pyqodeng-angr/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyqodeng-angr/default.nix b/pkgs/development/python-modules/pyqodeng-angr/default.nix
+index d0a57da32491..2724a0c95814 100644
+--- a/pkgs/development/python-modules/pyqodeng-angr/default.nix
++++ b/pkgs/development/python-modules/pyqodeng-angr/default.nix
+@@ -14,14 +14,14 @@
  
  buildPythonPackage rec {
-@@ -47,16 +45,15 @@ buildPythonPackage rec {
-     ghidra = [ pyside6 ];
+   pname = "pyqodeng-angr";
+-  version = "0.0.11";
++  version = "0.0.13";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "angr";
+     repo = "pyqodeng";
+     tag = "v${version}";
+-    hash = "sha256-QA/h5CHGrv3HYIrRaJ1Eq+iXXmQ6dYbq2zixeO9rS1c=";
++    hash = "sha256-t4LcPVQfktAaTqTr9L2VDCEHbSO7qxCvUDz6rj0Zre4=";
    };
  
--  doCheck = true;
--
-   nativeCheckInputs = [
--    pytestCheckHook
--    pytest-qt
-     pyside6
-+    pytest-qt
-+    pytestCheckHook
-   ];
- 
-   disabledTestPaths = [
--    "tests/test_angr_gui.py" # tries to import angrmanagement
-+    # Test tries to import angrmanagement
-+    "tests/test_angr_gui.py"
-   ];
- 
-   pythonImportsCheck = [ "binsync" ];
+   postPatch = ''

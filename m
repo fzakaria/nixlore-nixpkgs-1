@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "dylex" <dylex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.libcst: 1.5.0 -> 1.5.1
-Date: Sat, 30 Nov 2024 16:29:59 +0000
-Message-ID: <357874.merged.1732984199@nixpkgs.nixlore.dev>
-In-Reply-To: <357874@nixpkgs.nixlore.dev>
-References: <357874@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: glibcLocales with trivial replaceStdenv
+Date: Sat, 30 Nov 2024 20:04:52 +0000
+Message-ID: <358004.c2509182125@nixpkgs.nixlore.dev>
+In-Reply-To: <358004@nixpkgs.nixlore.dev>
+References: <358004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357874
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358004#issuecomment-2509182125
+X-GitHub-Login: dylex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a0565521372aeb9afa9a10fc141db44761509b21.
+I've somehow resolved this with some updates to #144747

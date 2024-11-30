@@ -1,17 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "makuru-org" <makuru-org@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kanidm: 1.3 is EOL
-Date: Sat, 30 Nov 2024 22:15:26 +0000
-Message-ID: <357739.c2509401471@nixpkgs.nixlore.dev>
-In-Reply-To: <357739@nixpkgs.nixlore.dev>
-References: <357739@nixpkgs.nixlore.dev>
+Subject: Re: Module request: tidb
+Date: Sat, 30 Nov 2024 22:21:55 +0000
+Message-ID: <357606.c2509402936@nixpkgs.nixlore.dev>
+In-Reply-To: <357606@nixpkgs.nixlore.dev>
+References: <357606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357739#issuecomment-2509401471
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357606#issuecomment-2509402936
+X-GitHub-Login: makuru-org
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So we are retroactively forcing people to build kanidm from source on a deprecated NixOS version? What's the point of this? What differentiates kanidm from any other software which is EOL by now?
+The problem with making a package is, that you need a backend, where TiDB writes to and that can only be TiKV and SQLite the latter is a bad idea, because then don't have a high availability cluster and might as well, use regular MySQL instead.
 
-Or is the nixos module just poorly handling updates of kanidm?
+I have worked on providing a package for TiKV BUT I didn't come far.
+https://github.com/makuru-dd/tikv.nix
+Build error: https://github.com/tikv/tikv/issues/17098
+If you want to add pull requests, I be very thankful!

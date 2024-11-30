@@ -1,46 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go-minimock: 3.4.1 -> 3.4.3
-Date: Sat, 30 Nov 2024 18:06:28 +0000
-Message-ID: <360511.patch.a08fcec62f5a@nixpkgs.nixlore.dev>
-In-Reply-To: <360511@nixpkgs.nixlore.dev>
-References: <360511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nchat: 5.2.11 -> 5.3.5
+Date: Sat, 30 Nov 2024 18:06:40 +0000
+Message-ID: <360432.r2471032369@nixpkgs.nixlore.dev>
+In-Reply-To: <360432@nixpkgs.nixlore.dev>
+References: <360432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360511/commits/a08fcec62f5a1c5fcbfb1303c9546846d6e96e84
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360432#pullrequestreview-2471032369
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/go-minimock/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/go/go-minimock/package.nix b/pkgs/by-name/go/go-minimock/package.nix
-index 8238d97a596a..4b82975d5bc6 100644
---- a/pkgs/by-name/go/go-minimock/package.nix
-+++ b/pkgs/by-name/go/go-minimock/package.nix
-@@ -2,20 +2,20 @@
- 
- buildGoModule rec {
-   pname = "go-minimock";
--  version = "3.4.1";
-+  version = "3.4.3";
- 
-   src = fetchFromGitHub {
-     owner = "gojuno";
-     repo = "minimock";
-     rev = "v${version}";
--    hash = "sha256-YwaC+saod1IoVj6fc6Zucwy83XhnPgqaOp1IcxEmlaw=";
-+    hash = "sha256-K7b77EqcXl4fZcpp93Jwg3fXLVmDuantv4QJYHj/Fik=";
-   };
- 
-   ldflags = [
-     "-s" "-w" "-X main.version=${version}"
-   ];
- 
--  vendorHash = "sha256-0dqbDG/fKaznxeVMSVCEtkQn76dOso6XBiw6xlKqgwM=";
-+  vendorHash = "sha256-zk5ulVxn7qAsU5i5z6eG0OMN5ExSu/ceBKu8UMwoiPo=";
- 
-   doCheck = true;
- 
+Reviewed-by: sikmir <sikmir@users.noreply.github.com>

@@ -1,49 +1,59 @@
-From: "genga898" <genga898@users.noreply.github.com>
+From: "genga" <genga898@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gqmqtt: init at 0.2.0-alpha
-Date: Sat, 30 Nov 2024 05:48:26 +0000
-Message-ID: <360312@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gqmqtt: init at 0.2.0-alpha
+Date: Sat, 30 Nov 2024 05:48:27 +0000
+Message-ID: <360312.patch.96cd7a15b69c@nixpkgs.nixlore.dev>
+In-Reply-To: <360312@nixpkgs.nixlore.dev>
+References: <360312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360312
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360312/commits/96cd7a15b69ccd32be71a56eb1ae98c10e0b3b30
 X-GitHub-Login: genga898
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #359302
-
-Add [gqmqtt](https://github.com/klumw/gqmqtt) to nixpkgs
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+gqmqtt: add updateScript
 ---
+ pkgs/by-name/gq/gqmqtt/package.nix | 33 ++++++++++++++++++++++++++++++
+ 1 file changed, 33 insertions(+)
+ create mode 100644 pkgs/by-name/gq/gqmqtt/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/360312
-base-commit: 0b3416b40b3b6a467cae1d7ca40ec1d57a85d774
+diff --git a/pkgs/by-name/gq/gqmqtt/package.nix b/pkgs/by-name/gq/gqmqtt/package.nix
+new file mode 100644
+index 000000000000..55fb2c8d420c
+--- /dev/null
++++ b/pkgs/by-name/gq/gqmqtt/package.nix
+@@ -0,0 +1,33 @@
++{
++  lib,
++  fetchFromGitHub,
++  buildGoModule,
++  nix-update-script,
++}:
++
++buildGoModule rec {
++  pname = "gqmqtt";
++  version = "0.2.0-alpha";
++
++  src = fetchFromGitHub {
++    owner = "klumw";
++    repo = "gqmqtt";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-4FV2Z3eow69v/Z6sfVfJew/N8ceiXX+JtvLidmiysPk=";
++  };
++
++  vendorHash = "sha256-4kT3dswD+Zlgal/kt3jOclDKkrBNXOZqvSPXg79TqX0=";
++
++  passthru = {
++    updateScript = nix-update-script { };
++  };
++
++  meta = {
++    description = "GQ GMC-500+ USB serial to MQTT bridge";
++    homepage = "https://github.com/klumw/gqmqtt";
++    changelog = "https://github.com/klumw/gqmqtt/releases/tag/v${version}";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ genga898 ];
++    mainProgram = "gqmqtt";
++  };
++}

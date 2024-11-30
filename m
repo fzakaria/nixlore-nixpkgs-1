@@ -1,15 +1,39 @@
-From: "bfortz" <bfortz@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_mixxx_2.4.1_=E2=86=92_2.4.2?=
-Date: Sat, 30 Nov 2024 17:47:15 +0000
-Message-ID: <360229.closed.1732988835@nixpkgs.nixlore.dev>
-In-Reply-To: <360229@nixpkgs.nixlore.dev>
-References: <360229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mullvad-vpn: format; move to by-name
+Date: Sat, 30 Nov 2024 17:47:19 +0000
+Message-ID: <360494.c2509087026@nixpkgs.nixlore.dev>
+In-Reply-To: <360494@nixpkgs.nixlore.dev>
+References: <360494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/360229
-X-GitHub-Login: bfortz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360494#issuecomment-2509087026
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 360494`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mullvad-vpn
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mullvad-vpn
+
+---
+### `x86_64-darwin`
+
+---
+### `aarch64-darwin`

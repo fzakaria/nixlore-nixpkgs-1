@@ -1,15 +1,25 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bash: define DEFAULT_LOADABLE_BUILTINS_PATH for non-FHS builds
-Date: Sat, 30 Nov 2024 20:22:40 +0000
-Message-ID: <290165.r2471053124@nixpkgs.nixlore.dev>
-In-Reply-To: <290165@nixpkgs.nixlore.dev>
-References: <290165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Added `boot.modprobeConfig.useUbuntuModuleBlacklist`.
+Date: Sat, 30 Nov 2024 22:35:13 +0000
+Message-ID: <290330.rc1864582562@nixpkgs.nixlore.dev>
+In-Reply-To: <290330.patch.548eb2776de0@nixpkgs.nixlore.dev>
+References: <290330@nixpkgs.nixlore.dev> <290330.patch.548eb2776de0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290165#pullrequestreview-2471053124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290330#discussion_r1864582562
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/nixos/modules/system/boot/modprobe.nix b/nixos/modules/system/boot/modprobe.nix
+> @@ -11,6 +11,10 @@ with lib;
+>        default = true;
+>      };
+>  
+> +    boot.modprobeConfig.useUbuntuModuleBlacklist = mkEnableOption (lib.mdDoc "Ubuntu distro's module blacklist") // {
+
+```suggestion
+    boot.modprobeConfig.useUbuntuModuleBlacklist = mkEnableOption "Ubuntu distro's module blacklist" // {
+```
+mdDoc is obsolete.

@@ -1,46 +1,39 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "Andrew Brooks" <andrewgrantbrooks@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] xorg.libX11: Fix spurious Xerror when running synchronized
-Date: Sat, 30 Nov 2024 14:17:54 +0000
-Message-ID: <360437.patch.a1868a1013b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] tcl: 8.6.13 -> 8.6.15
+Date: Sat, 30 Nov 2024 14:17:55 +0000
+Message-ID: <360437.patch.f02861764364@nixpkgs.nixlore.dev>
 In-Reply-To: <360437@nixpkgs.nixlore.dev>
 References: <360437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360437/commits/a1868a1013b10cec6593b5a9d14b030391f53750
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360437/commits/f02861764364ad34432561c4faa7f463a0955a2a
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This backports https://gitlab.freedesktop.org/xorg/lib/libx11/-/merge_requests/264.
-
-This fixes 'XIO: fatal IO error 9 (Bad file descriptor) on X server
-":102"' when GNOME's mutter is tearing down.
-
-ref: https://src.fedoraproject.org/rpms/libX11/c/ddc5e3368d876332178857fbdd3dce97fe614f9c
-ref: https://gitlab.gnome.org/GNOME/mutter/-/commit/f88b54502c77000d70e30984e7903b808d947049
-(cherry picked from commit 6ac7c0c4d0e8f4fdae1f08f263f23c689f1ecb76)
-(cherry picked from commit 9b1475f9c400ca704d615ae6f80de747244a8e59)
+(cherry picked from commit b8d86f5728a8a4fdc832a88e78eba4aab29ef992)
+(cherry picked from commit c7e2230a5da44c1730f7e1f9f5307b064029b5b8)
 ---
- pkgs/servers/x11/xorg/overrides.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/development/interpreters/tcl/8.6.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
-index fcc9937b63b8..94158aa99fcd 100644
---- a/pkgs/servers/x11/xorg/overrides.nix
-+++ b/pkgs/servers/x11/xorg/overrides.nix
-@@ -149,6 +149,14 @@ self: super:
+diff --git a/pkgs/development/interpreters/tcl/8.6.nix b/pkgs/development/interpreters/tcl/8.6.nix
+index 0edd47e83d6c..9da653b2f761 100644
+--- a/pkgs/development/interpreters/tcl/8.6.nix
++++ b/pkgs/development/interpreters/tcl/8.6.nix
+@@ -2,12 +2,12 @@
  
-   libX11 = super.libX11.overrideAttrs (attrs: {
-     outputs = [ "out" "dev" "man" ];
-+    patches = [
-+      # Fix spurious Xerror when running synchronized
-+      # https://gitlab.freedesktop.org/xorg/lib/libx11/-/merge_requests/264
-+      (fetchpatch {
-+        url = "https://gitlab.freedesktop.org/xorg/lib/libx11/-/commit/f3d6ebac35301d4ad068e307f0fbe6aa12ccbccb.patch";
-+        hash = "sha256-wQNMsbQ+h9VlNiWr+r34AxvViC8fq02ZhcARRnw7O9k=";
-+      })
-+    ];
-     configureFlags = attrs.configureFlags or []
-       ++ malloc0ReturnsNullCrossFlag
-       ++ lib.optional (stdenv.targetPlatform.useLLVM or false) "ac_cv_path_RAWCPP=cpp";
+ callPackage ./generic.nix (args // rec {
+   release = "8.6";
+-  version = "${release}.13";
++  version = "${release}.15";
+ 
+   # Note: when updating, the hash in pkgs/development/libraries/tk/8.6.nix must also be updated!
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/tcl/tcl${version}-src.tar.gz";
+-    sha256 = "sha256-Q6H650EvYf8R3iz9BdKM/Dpzdi81SkF8YjcKVOLK8GY=";
++    sha256 = "sha256-hh4Vl1Py4vvW7BSEEDcVsL5WvjNXUiuFjTy7X4k//vE=";
+   };
+ })

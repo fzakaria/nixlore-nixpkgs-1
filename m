@@ -1,15 +1,21 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] redlib: 0.35.1-unstable-2024-11-01 -> 0.35.1-unstable-2024-11-22
-Date: Sat, 30 Nov 2024 09:55:05 +0000
-Message-ID: <358226.merged.1732960505@nixpkgs.nixlore.dev>
-In-Reply-To: <358226@nixpkgs.nixlore.dev>
-References: <358226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu: fix strictDeps
+Date: Sat, 30 Nov 2024 11:26:27 +0000
+Message-ID: <358487.r2470889234@nixpkgs.nixlore.dev>
+In-Reply-To: <358487@nixpkgs.nixlore.dev>
+References: <358487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358226
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358487#pullrequestreview-2470889234
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 08ae94860803b14f7d3e4801bbddcc360a3b8eb7.
+Approved.
+
+Thanks!
+
+(I've switched base to master, because it's good to limit staging to only changes that need to be there, to avoid making it more out of sync and difficult to merge than necessary.)
+
+Reviewed-by: alyssais <alyssais@users.noreply.github.com>

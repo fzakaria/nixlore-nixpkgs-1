@@ -1,82 +1,53 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.pysuezv2: init at 1.3.2
-Date: Sat, 30 Nov 2024 15:22:12 +0000
-Message-ID: <360460.patch.2e5767d6a577@nixpkgs.nixlore.dev>
-In-Reply-To: <360460@nixpkgs.nixlore.dev>
-References: <360460@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pyhepmc: 2.13.4 -> 2.14.0
+Date: Sat, 30 Nov 2024 15:22:33 +0000
+Message-ID: <360461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360460/commits/2e5767d6a5779e529d5a039175985566e8589e0f
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360461
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Module for dealing with water consumption data from Suez
+ZHF #352882
 
-https://github.com/jb101010-2/pySuez
+This fixes build fail on darwin:
+```
+/nix/store/0m4n63p6lldjys591p2r5kbr87zcpfbz-libcxx-16.0.6-dev/include/c++/v1/__memory/uninitialized_algorithms.h:521:18: error: use of overloaded operator '!=' is ambiguous (with operand types 'std::reverse_iterator<std::shared_ptr<const HepMC3::GenParticle> *>' and 'std::reverse_iterator<std::shared_ptr<const HepMC3::GenParticle> *>')
+  for (; __first != __last; ++__first)
+         ~~~~~~~ ^  ~~~~~~
+```
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../python-modules/pysuezv2/default.nix       | 40 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/development/python-modules/pysuezv2/default.nix
 
-diff --git a/pkgs/development/python-modules/pysuezv2/default.nix b/pkgs/development/python-modules/pysuezv2/default.nix
-new file mode 100644
-index 000000000000..7232ad38ba09
---- /dev/null
-+++ b/pkgs/development/python-modules/pysuezv2/default.nix
-@@ -0,0 +1,40 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  hatchling,
-+  aiohttp,
-+  pythonOlder,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "pysuezv2";
-+  version = "1.3.2";
-+  pyproject = true;
-+
-+  disabled = pythonOlder "3.8";
-+
-+  src = fetchFromGitHub {
-+    owner = "jb101010-2";
-+    repo = "pySuez";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-aThZN5Ece9zzEICjLj2HmYoLwDhd7rft3Il3kM73h7M=";
-+  };
-+
-+  build-system = [ hatchling ];
-+
-+  dependencies = [ aiohttp ];
-+
-+  # Module has no tests
-+  doCheck = false;
-+
-+  pythonImportsCheck = [ "pysuez" ];
-+
-+  meta = {
-+    description = "Module for dealing with water consumption data from Suez";
-+    homepage = "https://github.com/jb101010-2/pySuez";
-+    changelog = "https://github.com/jb101010-2/pySuez/releases/tag/${version}";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 033bb020cc06..256a13040705 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -10564,6 +10564,8 @@ self: super: with self; {
- 
-   pysuez = callPackage ../development/python-modules/pysuez { };
- 
-+  pysuezv2 = callPackage ../development/python-modules/pysuezv2 { };
-+
-   pysqlitecipher = callPackage ../development/python-modules/pysqlitecipher { };
- 
-   pysyncthru = callPackage ../development/python-modules/pysyncthru { };
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/360461
+base-commit: 5a7a68136d2fe9289906394ab635d5796d35dfe6

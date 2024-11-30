@@ -1,17 +1,15 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] tclPackages.jimlib: init at 0.16.0
-Date: Fri, 29 Nov 2024 23:15:27 +0000
-Message-ID: <352558.rc1863987320@nixpkgs.nixlore.dev>
-In-Reply-To: <352558.rc1854336693@nixpkgs.nixlore.dev>
-References: <352558@nixpkgs.nixlore.dev> <352558.rc1854336693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.glances-api: 0.8.0 -> 0.9.0
+Date: Sat, 30 Nov 2024 12:28:35 +0000
+Message-ID: <352978.merged.1732969715@nixpkgs.nixlore.dev>
+In-Reply-To: <352978@nixpkgs.nixlore.dev>
+References: <352978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352558#discussion_r1863987320
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352978
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tcl-modules/by-name/ji/jimlib/package.nix b/pkgs/development/tcl-modules/by-name/ji/jimlib/package.nix
-
-That's the (build-time) stdenv path. There is no guarantee that tar and uname are present in a running system
+Merged into master as 183d46031585c4909c5988632cde681eaac38e30.

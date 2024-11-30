@@ -1,60 +1,50 @@
-From: "Tom McLaughlin" <tom@mac.lan>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] julia.withPackages: set empty JULIA_SSL_CA_ROOTS_PATH on darwin
-Date: Sat, 30 Nov 2024 09:29:09 +0000
-Message-ID: <360353.patch.23038522f118@nixpkgs.nixlore.dev>
-In-Reply-To: <360353@nixpkgs.nixlore.dev>
-References: <360353@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gg-jj: init at 0.23.0
+Date: Sat, 30 Nov 2024 09:33:57 +0000
+Message-ID: <360354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360353/commits/23038522f11831d6a8c0232c3ba98bf322ef4102
-X-GitHub-Login: thomasjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360354
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/julia-modules/depot.nix | 17 ++++++++++++++++-
- 1 file changed, 16 insertions(+), 1 deletion(-)
+Closes #299856
 
-diff --git a/pkgs/development/julia-modules/depot.nix b/pkgs/development/julia-modules/depot.nix
-index 017bc19acd50..6e10f46cc72c 100644
---- a/pkgs/development/julia-modules/depot.nix
-+++ b/pkgs/development/julia-modules/depot.nix
-@@ -6,6 +6,7 @@
- , git
- , julia
- , python3
-+, stdenv
- 
- , closureYaml
- , extraLibs
-@@ -16,6 +17,20 @@
- , registry
- }:
- 
-+let
-+  # On darwin, we don't want to specify JULIA_SSL_CA_ROOTS_PATH. If we do (using a -bin julia derivation, which is the
-+  # only kind darwin currently supports), you get an error like this:
-+  #
-+  # GitError(Code:ERROR, Class:SSL, Your Julia is built with a SSL/TLS engine that libgit2 doesn't know how to configure
-+  # to use a file or directory of certificate authority roots, but your environment specifies one via the SSL_CERT_FILE
-+  # variable. If you believe your system's root certificates are safe to use, you can `export JULIA_SSL_CA_ROOTS_PATH=""`
-+  # in your environment to use those instead.)
-+  setJuliaSslCaRootsPath = if stdenv.targetPlatform.isDarwin
-+    then ''export JULIA_SSL_CA_ROOTS_PATH=""''
-+    else ''export JULIA_SSL_CA_ROOTS_PATH="${cacert}/etc/ssl/certs/ca-bundle.crt"'';
-+
-+in
-+
- runCommand "julia-depot" {
-     nativeBuildInputs = [curl git julia (python3.withPackages (ps: with ps; [pyyaml]))] ++ extraLibs;
-     inherit precompile registry;
-@@ -38,7 +53,7 @@ runCommand "julia-depot" {
-   # export JULIA_DEBUG=Pkg
-   # export JULIA_DEBUG=loading
- 
--  export JULIA_SSL_CA_ROOTS_PATH="${cacert}/etc/ssl/certs/ca-bundle.crt"
-+  ${setJuliaSslCaRootsPath}
- 
-   # Only precompile if configured to below
-   export JULIA_PKG_PRECOMPILE_AUTO=0
+It actually works this time.
+![image](https://github.com/user-attachments/assets/a82b61b7-3339-4434-8afe-3886dbab223c)
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/360354
+base-commit: 8c819ae53d1f72dcc74387e6f7d4c6d5bc439e8a

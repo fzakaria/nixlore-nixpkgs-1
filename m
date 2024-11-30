@@ -1,23 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] opentabletdriver: 0.6.4.0 -> 0.6.4.0-unstable-2024-11-25
-Date: Sat, 30 Nov 2024 14:28:07 +0000
-Message-ID: <360389.rc1864270132@nixpkgs.nixlore.dev>
-In-Reply-To: <360389.rc1864262563@nixpkgs.nixlore.dev>
-References: <360389@nixpkgs.nixlore.dev> <360389.rc1864262563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-rebuild-ng: don't repeat the keep_going argument
+Date: Sat, 30 Nov 2024 14:28:54 +0000
+Message-ID: <360287.merged.1732976934@nixpkgs.nixlore.dev>
+In-Reply-To: <360287@nixpkgs.nixlore.dev>
+References: <360287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360389#discussion_r1864270132
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360287
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/opentabletdriver/package.nix b/pkgs/by-name/op/opentabletdriver/package.nix
-> @@ -94,10 +103,10 @@ buildDotnetModule rec {
->  
->      install -Dm644 $src/OpenTabletDriver.UX/Assets/otd.png -t $out/share/pixmaps
->  
-> +    # Generate udev rules from source
-> +    export OTD_CONFIGURATIONS="$src/OpenTabletDriver.Configurations/Configurations"
-
-Yes, but what's the reason to overwrite it? Default location seems to work.
+Merged into master as 9f069654459c2f7f296cececa1002324eba57b1b.

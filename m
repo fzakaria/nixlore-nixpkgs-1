@@ -1,23 +1,25 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] pkgsStatic.postgresql: fix build
-Date: Sat, 30 Nov 2024 16:02:44 +0000
-Message-ID: <345289.c2509017386@nixpkgs.nixlore.dev>
-In-Reply-To: <345289@nixpkgs.nixlore.dev>
-References: <345289@nixpkgs.nixlore.dev>
+Date: Sat, 30 Nov 2024 16:30:39 +0000
+Message-ID: <345289.rc1864313650@nixpkgs.nixlore.dev>
+In-Reply-To: <345289.patch.a77adf3285ce@nixpkgs.nixlore.dev>
+References: <345289@nixpkgs.nixlore.dev> <345289.patch.a77adf3285ce@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345289#issuecomment-2509017386
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345289#discussion_r1864313650
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> For me, it still fails with
+> diff --git a/pkgs/servers/sql/postgresql/generic.nix b/pkgs/servers/sql/postgresql/generic.nix
+> @@ -218,8 +218,7 @@ let
+>        ++ lib.optionals pythonSupport [ "--with-python" ]
+>        ++ lib.optionals jitSupport [ "--with-llvm" ]
+>        ++ lib.optionals pamSupport [ "--with-pam" ]
+> -      # This could be removed once the upstream issue is resolved:
+> -      # https://postgr.es/m/flat/427c7c25-e8e1-4fc5-a1fb-01ceff185e5b%40technowledgy.de
+> +      # This can be removed once v16 is removed. v17+ ships with it.
+>        ++ lib.optionals (stdenv'.hostPlatform.isDarwin && atLeast "16") [ "LDFLAGS_EX_BE=-Wl,-export_dynamic" ]
 
-Right, so while I opened this PR against staging, I was still testing on master, where v16 was the default. This only breaks for v17, where we added new tools for building the docs:
-
-https://github.com/NixOS/nixpkgs/blob/60a1ffe606ada6e593e311da77c33be5192de4ea/pkgs/servers/sql/postgresql/generic.nix#L113
-
-Seems like we should have technically added a `nativeBuildInput` of `libxml2`, too. But since this was in `buildInputs` already, and we don't build with `strictDeps = true` - this was not a problem as long as not building cross. Also confirmed that postgresql_17 is failing with strictDeps for the same reason on master.
-
-Thus: I enabled strictDeps and added libxml2 as a nativeBuildInput. This should fix it and prevent regressions.
+Should we make it explicit in the code, rather than a comment?  Just check if the major version is exactly 16?

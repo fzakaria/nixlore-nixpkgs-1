@@ -1,29 +1,27 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] linuxPackages.nvidia_x11: add efa-nv-peermem
-Date: Sat, 30 Nov 2024 12:31:04 +0000
-Message-ID: <360375.rc1864240106@nixpkgs.nixlore.dev>
-In-Reply-To: <360375.patch.56f96df23af3@nixpkgs.nixlore.dev>
-References: <360375@nixpkgs.nixlore.dev> <360375.patch.56f96df23af3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ggshield: 1.33.0 -> 1.34.0
+Date: Sat, 30 Nov 2024 12:33:38 +0000
+Message-ID: <360396.c2508947598@nixpkgs.nixlore.dev>
+In-Reply-To: <360396@nixpkgs.nixlore.dev>
+References: <360396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360375#discussion_r1864240106
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360396#issuecomment-2508947598
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/nvidia-x11/generic.nix b/pkgs/os-specific/linux/nvidia-x11/generic.nix
-> @@ -246,6 +247,12 @@ let
-> [...]
->            })
->            openSha256;
-> +        efa-nv-peermem = lib.mapNullable
-> +          (nvidia-open: callPackage ../efa/nv-peermem.nix {
-> +            inherit nvidia-open;
-> +            broken = brokenEFANVPeerMem;
-> +          })
-> +          self.open;
+## `nixpkgs-review` result
 
-It's a nit and it's certainly OK for the first iteration, but I think making the open driver a passthru attribute of `nvidia_x11` might have been a mistake in the first place, and maybe we're repeating it.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-But this is a part of the separate conversation about untangling nvidia drivers from `services.xserver.videoDrivers`
+Command: `nixpkgs-review pr 360396`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- ggshield
+- ggshield.dist

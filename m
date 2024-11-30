@@ -1,42 +1,32 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] folly: add update script
-Date: Sat, 30 Nov 2024 14:18:38 +0000
-Message-ID: <360437.patch.ca120bbcdf8d@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] folly: add emily to maintainers
+Date: Sat, 30 Nov 2024 14:18:39 +0000
+Message-ID: <360437.patch.3571e8d763e4@nixpkgs.nixlore.dev>
 In-Reply-To: <360437@nixpkgs.nixlore.dev>
 References: <360437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360437/commits/ca120bbcdf8d86dc29b43f350924b9e830902fe2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360437/commits/3571e8d763e40fbe353666366b02aa54c0ac7b89
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f86db4874da1299fe7b09c470ae618c544eaa923)
-(cherry picked from commit e456bdb0cb53957eb96c9e95c30a93941f1f7ea2)
+(cherry picked from commit df175d625e04e14a69fffbc186c3c69d52e825cf)
+(cherry picked from commit 0e61fccd4cf0fa083307929f4e055d5e2d6e0a4d)
 ---
- pkgs/by-name/fo/folly/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/by-name/fo/folly/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/by-name/fo/folly/package.nix b/pkgs/by-name/fo/folly/package.nix
-index 3de4d6c632a5..86f626fbce77 100644
+index 86f626fbce77..589c65c6f551 100644
 --- a/pkgs/by-name/fo/folly/package.nix
 +++ b/pkgs/by-name/fo/folly/package.nix
-@@ -32,6 +32,8 @@
- 
-   follyMobile ? false,
- 
-+  nix-update-script,
-+
-   # for passthru.tests
-   python3,
-   watchman,
-@@ -178,6 +180,8 @@ stdenv.mkDerivation (finalAttrs: {
-     inherit boost;
-     fmt = fmt_11;
- 
-+    updateScript = nix-update-script { };
-+
-     tests = {
-       inherit watchman;
-       inherit (python3.pkgs) django pywatchman;
+@@ -198,6 +198,7 @@ stdenv.mkDerivation (finalAttrs: {
+     maintainers = with lib.maintainers; [
+       abbradar
+       pierreis
++      emily
+     ];
+   };
+ })

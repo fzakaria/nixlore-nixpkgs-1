@@ -1,38 +1,44 @@
-From: "adrian-gierakowski" <adrian-gierakowski@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] androidenv: upgrade to repository2-3
-Date: Sat, 30 Nov 2024 12:44:20 +0000
-Message-ID: <360151.rc1864243434@nixpkgs.nixlore.dev>
-In-Reply-To: <360151.rc1863821822@nixpkgs.nixlore.dev>
-References: <360151@nixpkgs.nixlore.dev> <360151.rc1863821822@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixosTests.vscodium: Workaround OCR tests
+Date: Sat, 30 Nov 2024 12:44:30 +0000
+Message-ID: <360404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360151#discussion_r1864243434
-X-GitHub-Login: adrian-gierakowski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360404
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/mobile/androidenv/repo.json b/pkgs/development/mobile/androidenv/repo.json
-> @@ -15331,15 +18252,91 @@
-> [...]
-> +            "url": "https://dl.google.com/android/repository/emulator-linux_x64-12658423.zip"
-> +          },
-> +          {
-> +            "os": "macosx",
-> +            "sha1": "88d045da40b76e9ff0893c4b477866bf0119ecd1",
-> +            "size": 320263693,
-> +            "url": "https://dl.google.com/android/repository/emulator-darwin_aarch64-12658423.zip"
-> +          },
+An attempt to help https://hydra.nixos.org/build/279535629/nixlog/1.
 
-we're getting problem, but I think we still have some issues:
-1. we are missing x86_64-darwin versions of the emulator in [repo.json.](https://github.com/NixOS/nixpkgs/blob/a7927a90b7c16703a01189693639366ec4f31132/pkgs/development/mobile/androidenv/repo.json#L18857-L18879) (compare that to [android-nixpkgs](https://github.com/tadfisher/android-nixpkgs/blob/6fc652b651d3cd2c7d40f1f6a40630041cc0687a/channels/beta/default.nix#L3005-L3021) which has 4 entries).
-2. seem like "arch" is missing for some versions of emulator (and maybe other packades) in `repo.json`, for example it's present [here](https://github.com/NixOS/nixpkgs/blob/a7927a90b7c16703a01189693639366ec4f31132/pkgs/development/mobile/androidenv/repo.json#L18737-L18760) but missing [here](https://github.com/NixOS/nixpkgs/blob/a7927a90b7c16703a01189693639366ec4f31132/pkgs/development/mobile/androidenv/repo.json#L18700-L18719)
+The "Get Started with" text is much easier to find. Also scale vscodium to help OCR find the "Untitled" text.
 
-consequence of point 1 is that we get correct binary on aarch64-darwin as can be seen in [this test run](https://github.com/rhinofi/android-nixpkgs-test/actions/runs/12096436144/job/33730732869)) 
+(Lets see what ofborg says with this, note that wayland test already fails on aarch64-linux before)
 
-![image](https://github.com/user-attachments/assets/86cf88f5-ba71-423b-aa6a-ab2d218deea9)
+## Things done
 
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-but get a build (or rather evaluation) failure x86_64-darwin (see [here](https://github.com/rhinofi/android-nixpkgs-test/actions/runs/12096436145/job/33730732850))
- 
-consequence of point 2 is that for some versions of emulator (35.1.4) we're get the old behaviour
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/360404
+base-commit: 7a6eb7e69dccde9604a5e22fbd259ad6edfac79f

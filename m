@@ -1,39 +1,39 @@
 From: "Jean-Baptiste Giraudeau" <jb@giraudeau.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] gancio: 1.19.4 -> 1.21.0
-Date: Sat, 30 Nov 2024 13:50:32 +0000
-Message-ID: <360430.patch.31b204abe69f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] gancioPlugins.telegram-bridge: 1.0.4 -> 1.0.5
+Date: Sat, 30 Nov 2024 13:50:33 +0000
+Message-ID: <360430.patch.366fa2ff4944@nixpkgs.nixlore.dev>
 In-Reply-To: <360430@nixpkgs.nixlore.dev>
 References: <360430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360430/commits/31b204abe69f7c4296faec3ec3a83063fee4f64d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360430/commits/366fa2ff4944933bc80bd597a43ce6769623a759
 X-GitHub-Login: jbgi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ga/gancio/package.nix | 4 ++--
+ pkgs/by-name/ga/gancio/plugin-telegram-bridge/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ga/gancio/package.nix b/pkgs/by-name/ga/gancio/package.nix
-index fac0b137ec6e..7c3c207779c0 100644
---- a/pkgs/by-name/ga/gancio/package.nix
-+++ b/pkgs/by-name/ga/gancio/package.nix
-@@ -19,14 +19,14 @@
+diff --git a/pkgs/by-name/ga/gancio/plugin-telegram-bridge/default.nix b/pkgs/by-name/ga/gancio/plugin-telegram-bridge/default.nix
+index 5c3e7e0fda2b..989ad2354952 100644
+--- a/pkgs/by-name/ga/gancio/plugin-telegram-bridge/default.nix
++++ b/pkgs/by-name/ga/gancio/plugin-telegram-bridge/default.nix
+@@ -11,14 +11,14 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gancio";
--  version = "1.19.4";
-+  version = "1.21.0";
+ stdenv.mkDerivation rec {
+   pname = "gancio-plugin-telegram-bridge";
+-  version = "1.0.4";
++  version = "1.0.5";
  
    src = fetchFromGitLab {
      domain = "framagit.org";
-     owner = "les";
-     repo = "gancio";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-x8s7eBVmHCY3kAjHjACotCncvZq6OBiLPJGF6hvfawE=";
-+    hash = "sha256-hpOTiGU2DGOeKqggYQhdBZgFBp6S0CAQ2stpr9zzItg=";
+     owner = "bcn.convocala";
+     repo = "gancio-plugin-telegram-bridge";
+     rev = "v${version}";
+-    hash = "sha256-Da8PxCX1Z1dKJu9AiwdRDfb1r1P2KiZe8BClYB9Rz48=";
++    hash = "sha256-URiyV7bl8t25NlVJM/gEqPB67TZ4vQdfu4mvHITteSQ=";
    };
  
-   offlineCache = fetchYarnDeps {
+   # upstream doesn't provide a yarn.lock file

@@ -1,39 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wrmilling" <wrmilling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mqtt-randompub: 0.2.2 -> 0.3.0
-Date: Sat, 30 Nov 2024 13:24:08 +0000
-Message-ID: <360420.patch.cb923be9782f@nixpkgs.nixlore.dev>
-In-Reply-To: <360420@nixpkgs.nixlore.dev>
-References: <360420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] legcord: 1.0.4 -> 1.0.5
+Date: Sat, 30 Nov 2024 13:24:59 +0000
+Message-ID: <360228.r2470904562@nixpkgs.nixlore.dev>
+In-Reply-To: <360228@nixpkgs.nixlore.dev>
+References: <360228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360420/commits/cb923be9782f61c41f85441910f12d5e102ad182
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360228#pullrequestreview-2470904562
+X-GitHub-Login: wrmilling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mq/mqtt-randompub/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/mq/mqtt-randompub/package.nix b/pkgs/by-name/mq/mqtt-randompub/package.nix
-index 033bb53d1ef5..37d43d291e06 100644
---- a/pkgs/by-name/mq/mqtt-randompub/package.nix
-+++ b/pkgs/by-name/mq/mqtt-randompub/package.nix
-@@ -6,14 +6,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "mqtt-randompub";
--  version = "0.2.2";
-+  version = "0.3.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "fabaff";
-     repo = "mqtt-randompub";
-     rev = "refs/tags/${version}";
--    hash = "sha256-vAFEVlw9reRP+4Qwywv+cP27SU1c3seL3Z+b/YfUdl8=";
-+    hash = "sha256-X9gITmzyUNtYW8IMTcBiubPscBEO5OGjdxot9wRD/BY=";
-   };
- 
-   build-system = with python3.pkgs; [ setuptools ];
+LGTM
+
+Reviewed-by: wrmilling <wrmilling@users.noreply.github.com>

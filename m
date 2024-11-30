@@ -1,43 +1,33 @@
 From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] bottom: remove `with lib;`, order `meta` attrs
-Date: Sat, 30 Nov 2024 21:56:24 +0000
-Message-ID: <360568.patch.d597f4d7f4d5@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] bottom: `fetchFromGitHub` refactor
+Date: Sat, 30 Nov 2024 21:56:25 +0000
+Message-ID: <360568.patch.4f020a6956f4@nixpkgs.nixlore.dev>
 In-Reply-To: <360568@nixpkgs.nixlore.dev>
 References: <360568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360568/commits/d597f4d7f4d57e8b075522e6b7d6fa84bf68c8f9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360568/commits/4f020a6956f4eabcff4d496ecc0957d08d6cd8c4
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/bo/bottom/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/by-name/bo/bottom/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/bo/bottom/package.nix b/pkgs/by-name/bo/bottom/package.nix
-index 48266986baaa..95bdc0aff521 100644
+index 95bdc0aff521..86329303ecf9 100644
 --- a/pkgs/by-name/bo/bottom/package.nix
 +++ b/pkgs/by-name/bo/bottom/package.nix
-@@ -49,15 +49,15 @@ rustPlatform.buildRustPackage rec {
-     package = bottom;
+@@ -16,8 +16,8 @@ rustPlatform.buildRustPackage rec {
+ 
+   src = fetchFromGitHub {
+     owner = "ClementTsang";
+-    repo = pname;
+-    rev = version;
++    repo = "bottom";
++    tag = version;
+     hash = "sha256-hm0Xfd/iW+431HflvZErjzeZtSdXVb/ReoNIeETJ5Ik=";
    };
  
--  meta = with lib; {
-+  meta = {
-+    changelog = "https://github.com/ClementTsang/bottom/blob/${version}/CHANGELOG.md";
-     description = "Cross-platform graphical process/system monitor with a customizable interface";
-     homepage = "https://github.com/ClementTsang/bottom";
--    changelog = "https://github.com/ClementTsang/bottom/blob/${version}/CHANGELOG.md";
--    license = licenses.mit;
--    maintainers = with maintainers; [
-+    license = lib.licenses.mit;
-+    mainProgram = "btm";
-+    maintainers = with lib.maintainers; [
-       berbiche
-       figsoda
-     ];
--    mainProgram = "btm";
-   };
- }

@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.txtai: 7.4.0 -> 8.0.0; fix
-Date: Fri, 29 Nov 2024 10:30:42 +0000
-Message-ID: <352153.merged.1732876242@nixpkgs.nixlore.dev>
-In-Reply-To: <352153@nixpkgs.nixlore.dev>
-References: <352153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnsdbq: init at 2.6.7
+Date: Sat, 30 Nov 2024 13:13:53 +0000
+Message-ID: <352135.r2470903222@nixpkgs.nixlore.dev>
+In-Reply-To: <352135@nixpkgs.nixlore.dev>
+References: <352135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352153
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352135#pullrequestreview-2470903222
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5b7acac7d2922f4c6a6b8c791290ec5849c41598.
+Approved.
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

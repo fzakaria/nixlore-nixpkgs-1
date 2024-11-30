@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: OpenTabletDriver-0.6.4.0 - Dotnet SDK 6.0.36 is EOL, please use 8.0 (LTS) or 9.0 (Current)
-Date: Sat, 30 Nov 2024 21:31:49 +0000
-Message-ID: <360369.closed.1733002309@nixpkgs.nixlore.dev>
-In-Reply-To: <360369@nixpkgs.nixlore.dev>
-References: <360369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/networking: fix GRE test
+Date: Sat, 30 Nov 2024 21:33:47 +0000
+Message-ID: <360349.merged.1733002427@nixpkgs.nixlore.dev>
+In-Reply-To: <360349@nixpkgs.nixlore.dev>
+References: <360349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/360369
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360349
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 39728bf9bddd9ffe78fe4b307bd29d4c6a64f40f.

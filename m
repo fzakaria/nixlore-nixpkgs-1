@@ -1,15 +1,24 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] maintainers: remove stnley
-Date: Sat, 30 Nov 2024 01:36:38 +0000
-Message-ID: <360275.merged.1732930598@nixpkgs.nixlore.dev>
+Date: Sat, 30 Nov 2024 01:37:10 +0000
+Message-ID: <360275.c2508778012@nixpkgs.nixlore.dev>
 In-Reply-To: <360275@nixpkgs.nixlore.dev>
 References: <360275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360275
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360275#issuecomment-2508778012
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 69f2173cf686abe686cb2fa21d3db33e06875d1a.
+Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.05
+git worktree add -d .worktree/backport-360275-to-release-24.05 origin/release-24.05
+cd .worktree/backport-360275-to-release-24.05
+git switch --create backport-360275-to-release-24.05
+git cherry-pick -x 6394be51d20ab357bad94de01160d4a6341bcc8c
+```

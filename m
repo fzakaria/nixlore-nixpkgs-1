@@ -1,22 +1,17 @@
 From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] ntfy-sh: add secret file support
-Date: Sat, 30 Nov 2024 04:35:11 +0000
-Message-ID: <358260.rc1864080150@nixpkgs.nixlore.dev>
-In-Reply-To: <358260.patch.bcba9bea2715@nixpkgs.nixlore.dev>
-References: <358260@nixpkgs.nixlore.dev> <358260.patch.bcba9bea2715@nixpkgs.nixlore.dev>
+Date: Sat, 30 Nov 2024 04:36:34 +0000
+Message-ID: <358260.r2470707717@nixpkgs.nixlore.dev>
+In-Reply-To: <358260@nixpkgs.nixlore.dev>
+References: <358260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358260#discussion_r1864080150
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358260#pullrequestreview-2470707717
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/ntfy-sh.nix b/nixos/modules/services/misc/ntfy-sh.nix
-> @@ -102,7 +144,6 @@ in
->            RestrictNamespaces = true;
->            RestrictRealtime = true;
->            MemoryDenyWriteExecute = true;
-> -          # Upstream Recommandation
+Changes requested.
 
-Same here, makes sense to note this comes from upstream.
+I don't understand why you added all those unrelated changes to the PR.

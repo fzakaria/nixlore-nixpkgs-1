@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nco: 5.2.8 -> 5.2.9
-Date: Sat, 30 Nov 2024 18:38:07 +0000
-Message-ID: <360520.patch.06810f6b1faa@nixpkgs.nixlore.dev>
-In-Reply-To: <360520@nixpkgs.nixlore.dev>
-References: <360520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains.rider: use dotnet-sdk8 for ReSharper
+Date: Sat, 30 Nov 2024 18:38:25 +0000
+Message-ID: <360480.c2509136772@nixpkgs.nixlore.dev>
+In-Reply-To: <360480@nixpkgs.nixlore.dev>
+References: <360480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360520/commits/06810f6b1faacf0580363902cdc5b3db19ad0ac4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360480#issuecomment-2509136772
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nc/nco/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Oops, sorry, missed the fact this is duplicating PRs as a friend contacted me over this on discord and i just went and fixed it before looking... One day i'll learn! But also, the original one doesn't even merge anymore. Not just because of the unwrap: the same dotnet bump happened in https://github.com/NixOS/nixpkgs/commit/2d31028ce6e3993fdace9155069909469becced3 for clion already, which is the other reason the original PR now has merge conflicts.
 
-diff --git a/pkgs/by-name/nc/nco/package.nix b/pkgs/by-name/nc/nco/package.nix
-index 3affdfbf5743..22cc45f0447f 100644
---- a/pkgs/by-name/nc/nco/package.nix
-+++ b/pkgs/by-name/nc/nco/package.nix
-@@ -15,13 +15,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "nco";
--  version = "5.2.8";
-+  version = "5.2.9";
- 
-   src = fetchFromGitHub {
-     owner = "nco";
-     repo = "nco";
-     rev = finalAttrs.version;
--    hash = "sha256-FTaXgBmDlQv75roeJo4dJyJCpzOj9ilJo2hdxDnyjno=";
-+    hash = "sha256-EEBtHbaPS6LmtZL2xJPVvQmLsJaxMbxcOeFePRPxCws=";
-   };
- 
-   nativeBuildInputs = [
+I honestly don't care which one gets merged, but until merge conflicts on the other one are resolved i'll leave this one open at least as an option. Once merge conflicts are resolved on the other PR, i am happy to just close this one in favor of the original.

@@ -1,71 +1,64 @@
-From: "jcowgar" <jcowgar@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Emacs fails with libgccjit.so: error invoking gcc driver
-Date: Sat, 30 Nov 2024 12:56:07 +0000
-Message-ID: <360412@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] runInLinuxVM: refactor structuredAttrs support, fix disko
+Date: Sat, 30 Nov 2024 12:56:50 +0000
+Message-ID: <360413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/360412
-X-GitHub-Login: jcowgar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360413
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Describe the bug
+In #354535 we fixed runInLinuxVM with structuredAttrs. However, this broke some out of tree users, e.g. disko: https://github.com/nix-community/disko/issues/900.
 
-When installing and then running Emacs, Warnings are emitted in Emacs:
-```
-⛔ Warning (native-compiler): libgccjit.so: error: error invoking gcc driver
-⛔ Warning (native-compiler): /nix/store/ny5j2ay81dzl931yzfk2wds3k83ygxn0-emacs-30.0.92/share/emacs/site-lisp/site-start.el: Error Internal native compiler error: "failed to compile", "/Users/jeremy/.emacs.d/eln-cache/30.0.92-802b27dc/site-start-f0b9874f-8f4312e0.eln", "error invoking gcc driver"
-```
-Prior to execution, there is no `~/.emacs.d`, it is created on initial start. I ensured there was no `~/.config/emacs` as well. Fresh install, simply emacs.
+In this series of commits I'm going through the structuredAttrs support for runInLinuxVM step-by-step again. After some cleanups and improvements, I decided to change the approach a bit. To make `.attrs.sh` available in stage2, we mounted the `/build` folder instead of only `/tmp/xchg` in #354535. I'm reverting back to `/tmp/xchg` here and instead am copying the attrs files into that folder as well.
 
-This report includes screen shots of the emacs30 package, but I have tried straight emacs and emacs29 packages with the exact same result.
+This makes cases like disko work, which:
+- create their own TMPDIR: https://github.com/nix-community/disko/blob/b71e3faca99b40fb801f03fd950fbefbbba691a4/lib/make-disk-image.nix#L144-L146
+- and override the `saved-env` file in that directory anyway: https://github.com/nix-community/disko/blob/b71e3faca99b40fb801f03fd950fbefbbba691a4/lib/make-disk-image.nix#L204
 
-This is a warning here and emacs will continue to function however as you begin to add packages or attempt to install tree sitter grammar files, the same error occurs and thus emacs is unusable the moment you need a tree sitter grammar file to provide editing capability for a particular language.
+This was previously not picked up anymore after changing the folder to `/build`.
 
-## Steps To Reproduce
+Could you test / confirm that this branch fixes it for you, @iFreilicht?
 
-Steps to reproduce the behavior:
+cc @Ma27
 
-1. Add pkgs.emacs to configuration.nix
+Resolves #359782
 
-## Expected behavior
+## Things done
 
-I expect Emacs to start with no warnings
-
-## Screenshots
-
-https://github.com/user-attachments/assets/dc7528c9-2406-4c24-ad88-a4f7c5e665d8
-
-## Additional context
-
-This is on a macOS system using nix-darwin and an aarch64 (M3).
-
-## Metadata
-
- - system: `"aarch64-darwin"`
- - host os: `Darwin 24.1.0, macOS 15.1.1`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.24.10`
- - channels(root): `"nixpkgs"`
- - nixpkgs: `/nix/store/7c2g8d7nzs52snmcf5fk5m4nwvnbkqqm-source`
-
-## Notify maintainers
-
-libgccjit maintainers: @Synthetica9, @vcunat, @Ericson2314
-emacs maintainers: @AndersonTorres, @adisbladis, @jwiegley, @lovek323, @matthewbauer
+- Built on platform(s)
+  - [x] x86_64-linux:
+    - nix-build pkgs/build-support/vm/test.nix -A buildStructuredAttrsHelloInVM -A buildHelloInVM
+    - nix-build -A apptainer.tests.image-hello-cowsay
+    - nix-build -A nixosTests.systemd-boot
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/360412
+GitHub: https://github.com/NixOS/nixpkgs/pull/360413
+base-commit: 4e0999e058f1e25673eb1a8024f9953e1d1da11f

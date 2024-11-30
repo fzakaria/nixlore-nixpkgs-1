@@ -1,38 +1,41 @@
-From: "Randy Eckenrode" <randy@largeandhighquality.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] stdenv: elaborate on nature of mass rebuilds
-Date: Sat, 30 Nov 2024 14:18:03 +0000
-Message-ID: <360437.patch.85f95c56e4a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] llvmPackages_{12,13}.lldb: don't try to find nonexistent patch
+Date: Sat, 30 Nov 2024 14:18:04 +0000
+Message-ID: <360437.patch.fe5ea976bfba@nixpkgs.nixlore.dev>
 In-Reply-To: <360437@nixpkgs.nixlore.dev>
 References: <360437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360437/commits/85f95c56e4a177ef8f1278f50aad210e1e7dc64e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360437/commits/fe5ea976bfba609f41e2383ce8d3922e1edcb66f
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 719c731df3f1b48570fc1e89d83e27d78ee26b23)
-(cherry picked from commit 7ad36a5523482864431135715ba35cce2c6d46ae)
----
- pkgs/stdenv/generic/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+We just need to make sure the attribute evaluates so we can cleanly
+access `meta.broken` for those versions.
 
-diff --git a/pkgs/stdenv/generic/default.nix b/pkgs/stdenv/generic/default.nix
-index 2cda43d5632f..9952a6ae0623 100644
---- a/pkgs/stdenv/generic/default.nix
-+++ b/pkgs/stdenv/generic/default.nix
-@@ -115,8 +115,11 @@ let
-       '' + lib.optionalString (hostPlatform.isDarwin && hostPlatform.isMacOS) ''
-         export MACOSX_DEPLOYMENT_TARGET=${hostPlatform.darwinMinVersion}
-       ''
--      # TODO this should be uncommented, but it causes stupid mass rebuilds. I
--      # think the best solution would just be to fixup linux RPATHs so we don't
-+      # TODO this should be uncommented, but it causes stupid mass rebuilds due to
-+      # `pkgsCross.*.buildPackages` not being the same, resulting in cross-compiling
-+      # for a target rebuilding all of `nativeBuildInputs` for that target.
-+      #
-+      # I think the best solution would just be to fixup linux RPATHs so we don't
-       # need to set `-rpath` anywhere.
-       # + lib.optionalString targetPlatform.isDarwin ''
-       #   export NIX_DONT_SET_RPATH_FOR_TARGET=1
+(cherry picked from commit ce6c31c312584ce8f5a32fd7bbfe5e89734524b4)
+(cherry picked from commit 9bf90993f4ba264b12733c3ae768db6e821279c5)
+---
+ pkgs/development/compilers/llvm/common/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/compilers/llvm/common/default.nix b/pkgs/development/compilers/llvm/common/default.nix
+index 707bb91b875d..9d74c65eaaf1 100644
+--- a/pkgs/development/compilers/llvm/common/default.nix
++++ b/pkgs/development/compilers/llvm/common/default.nix
+@@ -713,8 +713,12 @@ let
+             #
+             # See here for some context:
+             # https://github.com/NixOS/nixpkgs/pull/194634#issuecomment-1272129132
++            #
++            # Patch is applied for >= 14 as the versions below are broken anyways.
+             ++ lib.optional (
+-              stdenv.targetPlatform.isDarwin && lib.versionOlder stdenv.targetPlatform.darwinSdkVersion "11.0"
++              lib.versionAtLeast metadata.release_version "14"
++              && stdenv.targetPlatform.isDarwin
++              && lib.versionOlder stdenv.targetPlatform.darwinSdkVersion "11.0"
+             ) (metadata.getVersionFile "lldb/cpu_subtype_arm64e_replacement.patch");
+         }
+         // lib.optionalAttrs (lib.versions.major metadata.release_version == "16") {

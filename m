@@ -1,16 +1,19 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libmediainfo: add curl support
-Date: Sat, 30 Nov 2024 14:54:01 +0000
-Message-ID: <358992.c2508986009@nixpkgs.nixlore.dev>
-In-Reply-To: <358992@nixpkgs.nixlore.dev>
-References: <358992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghostscript: fix install names on Darwin
+Date: Sat, 30 Nov 2024 15:19:35 +0000
+Message-ID: <359025.r2470928564@nixpkgs.nixlore.dev>
+In-Reply-To: <359025@nixpkgs.nixlore.dev>
+References: <359025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358992#issuecomment-2508986009
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359025#pullrequestreview-2470928564
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@devhell merge not permitted (#305350): 
-pr author is not in restricted authors list, in the list are: r-ryantm
+Approved.
+
+Tested that basic functionality (`ps2pdf`) still works with the changed build instructions.
+
+Reviewed-by: tobim <tobim@users.noreply.github.com>

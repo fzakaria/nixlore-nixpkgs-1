@@ -1,193 +1,55 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] systemd: revert boot-breaking systemd-boot change
-Date: Sat, 30 Nov 2024 14:17:58 +0000
-Message-ID: <360437.patch.df7b79ae5a95@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] postgresql_16: 16.4 -> 16.5
+Date: Sat, 30 Nov 2024 14:17:59 +0000
+Message-ID: <360437.patch.88cd14d0f245@nixpkgs.nixlore.dev>
 In-Reply-To: <360437@nixpkgs.nixlore.dev>
 References: <360437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360437/commits/df7b79ae5a95ef6946199410edf5340966d66129
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360437/commits/88cd14d0f2452dfd8573d0db26d041a25c470fb9
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes boot for me.
+Release Notes:
+https://www.postgresql.org/about/news/postgresql-171-165-159-1414-1317-and-1221-released-2955/
 
-Closes: https://github.com/NixOS/nixpkgs/pull/355284
-(cherry picked from commit 63ce4665b2ce60fbe35d7cdf2b434dd10f1b4095)
-(cherry picked from commit 91ea63fc21d90d9c017e600ae448a6bfc794c9aa)
+(cherry picked from commit 797b544bda2f9b921c9757c422aa68a1de1b431b)
+(cherry picked from commit 77ea13f37774efb6360729f03767ef72b1333e4f)
 ---
- ...-initrd_prepare-semantically-equival.patch | 150 ++++++++++++++++++
- pkgs/os-specific/linux/systemd/default.nix    |   1 +
- 2 files changed, 151 insertions(+)
- create mode 100644 pkgs/os-specific/linux/systemd/0019-Revert-boot-Make-initrd_prepare-semantically-equival.patch
+ pkgs/servers/sql/postgresql/16.nix      | 4 ++--
+ pkgs/servers/sql/postgresql/generic.nix | 7 -------
+ 2 files changed, 2 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/systemd/0019-Revert-boot-Make-initrd_prepare-semantically-equival.patch b/pkgs/os-specific/linux/systemd/0019-Revert-boot-Make-initrd_prepare-semantically-equival.patch
-new file mode 100644
-index 000000000000..f33b730d015a
---- /dev/null
-+++ b/pkgs/os-specific/linux/systemd/0019-Revert-boot-Make-initrd_prepare-semantically-equival.patch
-@@ -0,0 +1,150 @@
-+From bc1abc37f1cf0368d9c320c9d3845154d85f66b1 Mon Sep 17 00:00:00 2001
-+From: Alyssa Ross <hi@alyssa.is>
-+Date: Mon, 11 Nov 2024 23:09:21 +0100
-+Subject: [PATCH] Revert "boot: Make initrd_prepare() semantically equivalent
-+ to combine_initrds()"
-+
-+This reverts commit d64193a2a652b15db9cb9ed10c6b77a17ca46cd2.
-+
-+This breaks boot on Apple Silicon, and probably other platforms with no memory
-+mapped below 4G.
-+
-+Link: https://github.com/systemd/systemd/issues/35026
-+---
-+ src/boot/efi/boot.c | 60 ++++++++++++---------------------------------
-+ 1 file changed, 16 insertions(+), 44 deletions(-)
-+
-+diff --git a/src/boot/efi/boot.c b/src/boot/efi/boot.c
-+index ecbb4e0509..f94b59db59 100644
-+--- a/src/boot/efi/boot.c
-++++ b/src/boot/efi/boot.c
-+@@ -11,7 +11,6 @@
-+ #include "initrd.h"
-+ #include "linux.h"
-+ #include "measure.h"
-+-#include "memory-util-fundamental.h"
-+ #include "part-discovery.h"
-+ #include "pe.h"
-+ #include "proto/block-io.h"
-+@@ -2249,18 +2248,18 @@ static EFI_STATUS initrd_prepare(
-+                 EFI_FILE *root,
-+                 const BootEntry *entry,
-+                 char16_t **ret_options,
-+-                Pages *ret_initrd_pages,
-++                void **ret_initrd,
-+                 size_t *ret_initrd_size) {
-+ 
-+         assert(root);
-+         assert(entry);
-+         assert(ret_options);
-+-        assert(ret_initrd_pages);
-++        assert(ret_initrd);
-+         assert(ret_initrd_size);
-+ 
-+         if (entry->type != LOADER_LINUX || !entry->initrd) {
-+                 *ret_options = NULL;
-+-                *ret_initrd_pages = (Pages) {};
-++                *ret_initrd = NULL;
-+                 *ret_initrd_size = 0;
-+                 return EFI_SUCCESS;
-+         }
-+@@ -2274,6 +2273,7 @@ static EFI_STATUS initrd_prepare(
-+ 
-+         EFI_STATUS err;
-+         size_t size = 0;
-++        _cleanup_free_ uint8_t *initrd = NULL;
-+ 
-+         STRV_FOREACH(i, entry->initrd) {
-+                 _cleanup_free_ char16_t *o = options;
-+@@ -2292,58 +2292,30 @@ static EFI_STATUS initrd_prepare(
-+                 if (err != EFI_SUCCESS)
-+                         return err;
-+ 
-+-                if (!INC_SAFE(&size, ALIGN4(info->FileSize)))
-+-                        return EFI_OUT_OF_RESOURCES;
-+-        }
-+-
-+-        _cleanup_pages_ Pages pages = xmalloc_pages(
-+-                AllocateMaxAddress,
-+-                EfiLoaderData,
-+-                EFI_SIZE_TO_PAGES(size),
-+-                UINT32_MAX /* Below 4G boundary. */);
-+-        uint8_t *p = PHYSICAL_ADDRESS_TO_POINTER(pages.addr);
-+-
-+-        STRV_FOREACH(i, entry->initrd) {
-+-                _cleanup_(file_closep) EFI_FILE *handle = NULL;
-+-                err = root->Open(root, &handle, *i, EFI_FILE_MODE_READ, 0);
-+-                if (err != EFI_SUCCESS)
-+-                        return err;
-+-
-+-                _cleanup_free_ EFI_FILE_INFO *info = NULL;
-+-                err = get_file_info(handle, &info, NULL);
-+-                if (err != EFI_SUCCESS)
-+-                        return err;
-+-
-+                 if (info->FileSize == 0) /* Automatically skip over empty files */
-+                         continue;
-+ 
-+-                size_t read_size = info->FileSize;
-+-                err = chunked_read(handle, &read_size, p);
-++                size_t new_size, read_size = info->FileSize;
-++                if (!ADD_SAFE(&new_size, size, read_size))
-++                        return EFI_OUT_OF_RESOURCES;
-++                initrd = xrealloc(initrd, size, new_size);
-++
-++                err = chunked_read(handle, &read_size, initrd + size);
-+                 if (err != EFI_SUCCESS)
-+                         return err;
-+ 
-+                 /* Make sure the actual read size is what we expected. */
-+-                assert(read_size == info->FileSize);
-+-                p += read_size;
-+-
-+-                size_t pad;
-+-                pad = ALIGN4(read_size) - read_size;
-+-                if (pad == 0)
-+-                        continue;
-+-
-+-                memzero(p, pad);
-+-                p += pad;
-++                assert(size + read_size == new_size);
-++                size = new_size;
-+         }
-+ 
-+-        assert(PHYSICAL_ADDRESS_TO_POINTER(pages.addr + size) == p);
-+-
-+         if (entry->options) {
-+                 _cleanup_free_ char16_t *o = options;
-+                 options = xasprintf("%ls %ls", o, entry->options);
-+         }
-+ 
-+         *ret_options = TAKE_PTR(options);
-+-        *ret_initrd_pages = TAKE_STRUCT(pages);
-++        *ret_initrd = TAKE_PTR(initrd);
-+         *ret_initrd_size = size;
-+         return EFI_SUCCESS;
-+ }
-+@@ -2373,9 +2345,9 @@ static EFI_STATUS image_start(
-+                 return log_error_status(err, "Error making file device path: %m");
-+ 
-+         size_t initrd_size = 0;
-+-        _cleanup_pages_ Pages initrd_pages = {};
-++        _cleanup_free_ void *initrd = NULL;
-+         _cleanup_free_ char16_t *options_initrd = NULL;
-+-        err = initrd_prepare(image_root, entry, &options_initrd, &initrd_pages, &initrd_size);
-++        err = initrd_prepare(image_root, entry, &options_initrd, &initrd, &initrd_size);
-+         if (err != EFI_SUCCESS)
-+                 return log_error_status(err, "Error preparing initrd: %m");
-+ 
-+@@ -2393,7 +2365,7 @@ static EFI_STATUS image_start(
-+         }
-+ 
-+         _cleanup_(cleanup_initrd) EFI_HANDLE initrd_handle = NULL;
-+-        err = initrd_register(PHYSICAL_ADDRESS_TO_POINTER(initrd_pages.addr), initrd_size, &initrd_handle);
-++        err = initrd_register(initrd, initrd_size, &initrd_handle);
-+         if (err != EFI_SUCCESS)
-+                 return log_error_status(err, "Error registering initrd: %m");
-+ 
-+-- 
-+2.47.0
-+
-diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-index 691dd4f815ba..5d10d3bcd3f0 100644
---- a/pkgs/os-specific/linux/systemd/default.nix
-+++ b/pkgs/os-specific/linux/systemd/default.nix
-@@ -232,6 +232,7 @@ stdenv.mkDerivation (finalAttrs: {
-     ./0015-tpm2_context_init-fix-driver-name-checking.patch
-     ./0016-systemctl-edit-suggest-systemdctl-edit-runtime-on-sy.patch
-     ./0017-meson.build-do-not-create-systemdstatedir.patch
-+    ./0019-Revert-boot-Make-initrd_prepare-semantically-equival.patch
- 
-     # https://github.com/systemd/systemd/issues/33392
-     (fetchpatch2 {
+diff --git a/pkgs/servers/sql/postgresql/16.nix b/pkgs/servers/sql/postgresql/16.nix
+index 16215d890be4..d8322f42d387 100644
+--- a/pkgs/servers/sql/postgresql/16.nix
++++ b/pkgs/servers/sql/postgresql/16.nix
+@@ -1,6 +1,6 @@
+ import ./generic.nix {
+-  version = "16.4";
+-  hash = "sha256-lxdm1kWqc+k7nvTjvkQgG09FtUdwlbBJElQD+fM4bW8=";
++  version = "16.5";
++  hash = "sha256-psu7cDf5jLivp9OXC3xIBAzwKxFeOSU6DAN6i7jnePA=";
+   muslPatches = {
+     dont-use-locale-a = {
+       url = "https://git.alpinelinux.org/aports/plain/main/postgresql16/dont-use-locale-a-on-musl.patch?id=08a24be262339fd093e641860680944c3590238e";
+diff --git a/pkgs/servers/sql/postgresql/generic.nix b/pkgs/servers/sql/postgresql/generic.nix
+index 4630b766fd67..8a0069764a00 100644
+--- a/pkgs/servers/sql/postgresql/generic.nix
++++ b/pkgs/servers/sql/postgresql/generic.nix
+@@ -157,13 +157,6 @@ let
+         src = ./patches/locale-binary-path.patch;
+         locale = "${if stdenv.hostPlatform.isDarwin then darwin.adv_cmds else lib.getBin stdenv.cc.libc}/bin/locale";
+       })
+-    ] ++ lib.optionals (olderThan "17" && atLeast "16") [
+-      # TODO: Remove this with the next set of minor releases
+-      (fetchpatch ({
+-          url = "https://github.com/postgres/postgres/commit/b27622c90869aab63cfe22159a459c57768b0fa4.patch";
+-          hash = "sha256-7G+BkJULhyx6nlMEjClcr2PJg6awgymZHr2JgGhXanA=";
+-          excludes = [ "doc/*" ];
+-        }))
+     ] ++ lib.optionals stdenv'.hostPlatform.isMusl (
+       # Using fetchurl instead of fetchpatch on purpose: https://github.com/NixOS/nixpkgs/issues/240141
+       map fetchurl (lib.attrValues muslPatches)

@@ -1,50 +1,31 @@
-From: "ritiek" <ritiek@users.noreply.github.com>
+From: "Ritiek Malhotra" <ritiekmalhotra123@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] discordchatexporter-cli: support all unix platforms
-Date: Sat, 30 Nov 2024 10:49:03 +0000
-Message-ID: <360371@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] discordchatexporter-cli: support all unix platforms
+Date: Sat, 30 Nov 2024 10:49:04 +0000
+Message-ID: <360371.patch.1b0f797f91c5@nixpkgs.nixlore.dev>
+In-Reply-To: <360371@nixpkgs.nixlore.dev>
+References: <360371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360371
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360371/commits/1b0f797f91c5e6343097a6c071d686d0a820677c
 X-GitHub-Login: ritiek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-discordchatexporter-cli: support all unix platforms.
-https://github.com/Tyrrrz/DiscordChatExporter/releases
-
-needed this change to have it install on my aarch64 rpi, works fine without requiring any additional changes.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/di/discordchatexporter-cli/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/360371
-base-commit: 94ff31ecb8a459c1e31ec42711903d7996a2883a
+diff --git a/pkgs/by-name/di/discordchatexporter-cli/package.nix b/pkgs/by-name/di/discordchatexporter-cli/package.nix
+index 68722d2c6142..81a3b2fa09df 100644
+--- a/pkgs/by-name/di/discordchatexporter-cli/package.nix
++++ b/pkgs/by-name/di/discordchatexporter-cli/package.nix
+@@ -40,7 +40,7 @@ buildDotnetModule rec {
+     license = licenses.gpl3Plus;
+     changelog = "https://github.com/Tyrrrz/DiscordChatExporter/blob/${version}/Changelog.md";
+     maintainers = with maintainers; [ ];
+-    platforms = [ "x86_64-linux" ];
++    platforms = platforms.unix;
+     mainProgram = "discordchatexporter-cli";
+   };
+ }

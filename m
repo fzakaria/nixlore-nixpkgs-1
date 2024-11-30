@@ -1,36 +1,48 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/12] caligula: use rustPlatform.bindgenHook
-Date: Sat, 30 Nov 2024 13:44:31 +0000
-Message-ID: <360427.patch.b88f9fe29472@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/12] caligula: use new darwin sdk pattern
+Date: Sat, 30 Nov 2024 13:44:32 +0000
+Message-ID: <360427.patch.f9b5b1f98c36@nixpkgs.nixlore.dev>
 In-Reply-To: <360427@nixpkgs.nixlore.dev>
 References: <360427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360427/commits/b88f9fe294723f9b111c9b949d419f56a776b433
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360427/commits/f9b5b1f98c36b5a44a2ac0d2bf9c4df096b3a9f4
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ca/caligula/package.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ pkgs/by-name/ca/caligula/package.nix | 12 ------------
+ 1 file changed, 12 deletions(-)
 
 diff --git a/pkgs/by-name/ca/caligula/package.nix b/pkgs/by-name/ca/caligula/package.nix
-index b423fa01beca..da88e59572f1 100644
+index da88e59572f1..75cc0534138c 100644
 --- a/pkgs/by-name/ca/caligula/package.nix
 +++ b/pkgs/by-name/ca/caligula/package.nix
-@@ -19,10 +19,9 @@ rustPlatform.buildRustPackage rec {
+@@ -1,9 +1,6 @@
+ { lib
+ , rustPlatform
+ , fetchFromGitHub
+-, llvmPackages
+-, stdenv
+-, darwin
+ }:
  
-   cargoHash = "sha256-ma7JVbWSiKfkCXCDwA8DFm2+KPrWR+8nSdgGSqehNg8=";
+ rustPlatform.buildRustPackage rec {
+@@ -23,15 +20,6 @@ rustPlatform.buildRustPackage rec {
+     rustPlatform.bindgenHook
+   ];
  
--  env = {
--     LIBCLANG_PATH = "${lib.getLib llvmPackages.libclang}/lib";
--   };
+-  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin (
+-    with darwin.apple_sdk.frameworks; [
+-      Cocoa
+-      IOKit
+-      Foundation
+-      DiskArbitration
+-    ]
+-  );
 -
-+  nativeBuildInputs = [
-+    rustPlatform.bindgenHook
-+  ];
+   RUSTFLAGS = "--cfg tracing_unstable";
  
-   buildInputs = lib.optionals stdenv.hostPlatform.isDarwin (
-     with darwin.apple_sdk.frameworks; [
+   meta = with lib; {

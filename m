@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.vobject: 0.9.7 -> 0.9.8
-Date: Sat, 30 Nov 2024 17:21:06 +0000
-Message-ID: <353145.merged.1732987266@nixpkgs.nixlore.dev>
-In-Reply-To: <353145@nixpkgs.nixlore.dev>
-References: <353145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] rhino: 1.7R2 -> 1.7.15, various improvements
+Date: Sat, 30 Nov 2024 23:16:03 +0000
+Message-ID: <353254.c2509473783@nixpkgs.nixlore.dev>
+In-Reply-To: <353254@nixpkgs.nixlore.dev>
+References: <353254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353145
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353254#issuecomment-2509473783
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2b4d67b7e6791560e0db84ce30cdacddf04b8f97.
+Currently blocked. We need `rhino-all` for LibreOffice, but that hasn't been released yet. I've [asked nicely](https://github.com/mozilla/rhino/discussions/1742) for upstream to release a new version.
+
+The patch that introduces rhino-all is part of a monolithic patch that conflicts with the current release, making it difficult to simply include it in `patches`.

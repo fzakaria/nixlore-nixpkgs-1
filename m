@@ -1,48 +1,57 @@
-From: "Noa Aarts" <noa@voorwaarts.nl>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] github/workflows/eval: add markdown of added, removed and changed
-Date: Sat, 30 Nov 2024 08:28:05 +0000
-Message-ID: <360339.patch.0e27bc3f9e23@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] github/workflows/eval: limit number of packages in markdown
+Date: Sat, 30 Nov 2024 08:28:06 +0000
+Message-ID: <360339.patch.8b7ed6e105f3@nixpkgs.nixlore.dev>
 In-Reply-To: <360339@nixpkgs.nixlore.dev>
 References: <360339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360339/commits/0e27bc3f9e23c20ad1e2f0b7399be165710dc5e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360339/commits/8b7ed6e105f377e01f5da3c3a022b65d3b03a023
 X-GitHub-Login: itepastra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .github/workflows/eval.yml | 2 +-
- ci/eval/default.nix        | 5 +++++
- 2 files changed, 6 insertions(+), 1 deletion(-)
+ ci/eval/default.nix              |  6 +-----
+ ci/eval/generate-step-summary.jq | 14 ++++++++++++++
+ 2 files changed, 15 insertions(+), 5 deletions(-)
+ create mode 100644 ci/eval/generate-step-summary.jq
 
-diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
-index 90be4670e414..a4435345f4cd 100644
---- a/.github/workflows/eval.yml
-+++ b/.github/workflows/eval.yml
-@@ -210,7 +210,7 @@ jobs:
-             --arg beforeResultDir ./baseResult \
-             --arg afterResultDir ./prResult \
-             -o comparison
--
-+          cat comparison/step-summary.md >> "$GITHUB_STEP_SUMMARY"
-           # TODO: Request reviews from maintainers for packages whose files are modified in the PR
- 
-       - name: Upload the combined results
 diff --git a/ci/eval/default.nix b/ci/eval/default.nix
-index efd8d6637a2d..775b259bfa87 100644
+index 775b259bfa87..ef107d4ce517 100644
 --- a/ci/eval/default.nix
 +++ b/ci/eval/default.nix
-@@ -261,6 +261,11 @@ let
+@@ -261,11 +261,7 @@ let
            --slurpfile after ${afterResultDir}/outpaths.json \
            > $out/changed-paths.json
  
-+        jq -r '
-+        "## Added\n" + (.attrdiff.added | map("- \(. )") | join("\n")) + "\n" +
-+        "## Removed\n" + (.attrdiff.removed | map("- \(. )") | join("\n")) + "\n" +
-+        "## Changed\n" + (.attrdiff.changed | map("- \(. )") | join("\n")) + "\n"
-+        ' < $out/changed-paths.json > $out/step-summary.md
+-        jq -r '
+-        "## Added\n" + (.attrdiff.added | map("- \(. )") | join("\n")) + "\n" +
+-        "## Removed\n" + (.attrdiff.removed | map("- \(. )") | join("\n")) + "\n" +
+-        "## Changed\n" + (.attrdiff.changed | map("- \(. )") | join("\n")) + "\n"
+-        ' < $out/changed-paths.json > $out/step-summary.md
++        jq -r -f ${./generate-step-summary.jq} < $out/changed-paths.json > $out/step-summary.md
          # TODO: Compare eval stats
        '';
  
+diff --git a/ci/eval/generate-step-summary.jq b/ci/eval/generate-step-summary.jq
+new file mode 100644
+index 000000000000..f76ea15e365f
+--- /dev/null
++++ b/ci/eval/generate-step-summary.jq
+@@ -0,0 +1,14 @@
++def truncate(xs; n):
++  if xs | length > n then xs[:n] + ["..."]
++  else xs
++  end;
++
++def itemize_packages(xs):
++  truncate(xs; 3000) | map("- \(. )") | join("\n");
++
++def section(title; xs):
++  "## " + title + " (" + (xs | length | tostring) + ")\n" + itemize_packages(xs);
++
++section("Added"; .attrdiff.added) + "\n\n" +
++section("Removed"; .attrdiff.removed) + "\n\n" +
++section("Changed"; .attrdiff.changed)

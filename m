@@ -1,18 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.vobject: 0.9.7 -> 0.9.8
-Date: Sat, 30 Nov 2024 04:11:03 +0000
-Message-ID: <353145.c2508820735@nixpkgs.nixlore.dev>
-In-Reply-To: <353145@nixpkgs.nixlore.dev>
-References: <353145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/networkd: add dhcpServerConfig.PersistLeases option
+Date: Sat, 30 Nov 2024 05:46:20 +0000
+Message-ID: <353189.r2470716944@nixpkgs.nixlore.dev>
+In-Reply-To: <353189@nixpkgs.nixlore.dev>
+References: <353189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353145#issuecomment-2508820735
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353189#pullrequestreview-2470716944
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Approved.
 
-> 2 packages failed to build
-
-radicale2 will be dropped in #360284
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>

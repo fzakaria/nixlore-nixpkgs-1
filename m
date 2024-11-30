@@ -1,51 +1,46 @@
-From: "minfrin" <minfrin@users.noreply.github.com>
+From: "Graham Leggett" <minfrin@sharp.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] redwax-tool: 0.9.1 -> 0.9.7
-Date: Sat, 30 Nov 2024 08:41:30 +0000
-Message-ID: <360341@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] Upgrade redwax-tool to v0.9.7.
+Date: Sat, 30 Nov 2024 08:41:31 +0000
+Message-ID: <360341.patch.32f1efc20c7a@nixpkgs.nixlore.dev>
+In-Reply-To: <360341@nixpkgs.nixlore.dev>
+References: <360341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360341/commits/32f1efc20c7acdcd5d5c0adf36b1b149dc154a17
 X-GitHub-Login: minfrin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upgrade to redwax-tool v0.9.7.
-
-Add libraries for nss, p11-kit, libical, ldns, libunbound.
-
-Note: as yet untested, still learning :)
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/re/redwax-tool/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/360341
-base-commit: 54040bae8e6668c1e83e3cdf0eeca79edb73234d
+diff --git a/pkgs/by-name/re/redwax-tool/package.nix b/pkgs/by-name/re/redwax-tool/package.nix
+index 50a2d36699e7..713e90a99098 100644
+--- a/pkgs/by-name/re/redwax-tool/package.nix
++++ b/pkgs/by-name/re/redwax-tool/package.nix
+@@ -1,19 +1,19 @@
+ { lib, stdenv, fetchsvn
+ , autoreconfHook, pkg-config, txt2man, which
+-, openssl, apr, aprutil
++, openssl, nss, p11-kit, libical, ldns, libunbound, apr, aprutil
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "redwax-tool";
+-  version = "0.9.1";
++  version = "0.9.7";
+ 
+   src = fetchsvn {
+     url = "https://source.redwax.eu/svn/redwax/rt/redwax-tool/tags/redwax-tool-${version}/";
+-    sha256 = "sha256-MWSB1AkkRS18UUHGq8EWv3OIXPSVHpmrdD5Eq1VdbkA=";
++    sha256 = "sha256-fill-me-in";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook pkg-config txt2man which ];
+-  buildInputs = [ openssl apr aprutil ];
++  buildInputs = [ openssl nss p11-kit libical ldns libunbound apr aprutil ];
+ 
+   meta = with lib; {
+     homepage = "https://redwax.eu/rt/";

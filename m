@@ -1,42 +1,43 @@
 From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/9] bottom: add gpu driver recognition
-Date: Sat, 30 Nov 2024 21:56:23 +0000
-Message-ID: <360568.patch.537c6af0bb12@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/9] bottom: remove `with lib;`, order `meta` attrs
+Date: Sat, 30 Nov 2024 21:56:24 +0000
+Message-ID: <360568.patch.d597f4d7f4d5@nixpkgs.nixlore.dev>
 In-Reply-To: <360568@nixpkgs.nixlore.dev>
 References: <360568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360568/commits/537c6af0bb12cefac56701196206bc484c361cae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360568/commits/d597f4d7f4d57e8b075522e6b7d6fa84bf68c8f9
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/bo/bottom/package.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ pkgs/by-name/bo/bottom/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/by-name/bo/bottom/package.nix b/pkgs/by-name/bo/bottom/package.nix
-index 915f8f0d3465..48266986baaa 100644
+index 48266986baaa..95bdc0aff521 100644
 --- a/pkgs/by-name/bo/bottom/package.nix
 +++ b/pkgs/by-name/bo/bottom/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   rustPlatform,
-   fetchFromGitHub,
-+  autoAddDriverRunpath,
-   installShellFiles,
-   stdenv,
-   apple-sdk_11,
-@@ -22,7 +23,10 @@ rustPlatform.buildRustPackage rec {
+@@ -49,15 +49,15 @@ rustPlatform.buildRustPackage rec {
+     package = bottom;
+   };
  
-   cargoHash = "sha256-FQbJx6ijX8kE4qxT7OQ7FwxLKJB5/moTKhBK0bfvBas=";
- 
--  nativeBuildInputs = [ installShellFiles ];
-+  nativeBuildInputs = [
-+    autoAddDriverRunpath
-+    installShellFiles
-+  ];
- 
-   buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
-     apple-sdk_11
+-  meta = with lib; {
++  meta = {
++    changelog = "https://github.com/ClementTsang/bottom/blob/${version}/CHANGELOG.md";
+     description = "Cross-platform graphical process/system monitor with a customizable interface";
+     homepage = "https://github.com/ClementTsang/bottom";
+-    changelog = "https://github.com/ClementTsang/bottom/blob/${version}/CHANGELOG.md";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [
++    license = lib.licenses.mit;
++    mainProgram = "btm";
++    maintainers = with lib.maintainers; [
+       berbiche
+       figsoda
+     ];
+-    mainProgram = "btm";
+   };
+ }

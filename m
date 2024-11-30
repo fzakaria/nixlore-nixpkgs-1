@@ -1,17 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] traccar: init at 6.5
-Date: Thu, 28 Nov 2024 21:38:29 +0000
-Message-ID: <354732.r2468831541@nixpkgs.nixlore.dev>
-In-Reply-To: <354732@nixpkgs.nixlore.dev>
-References: <354732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iptables: 1.8.10 -> 1.8.11
+Date: Sat, 30 Nov 2024 04:45:58 +0000
+Message-ID: <354615.r2470709316@nixpkgs.nixlore.dev>
+In-Reply-To: <354615@nixpkgs.nixlore.dev>
+References: <354615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354732#pullrequestreview-2468831541
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354615#pullrequestreview-2470709316
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>

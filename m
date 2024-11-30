@@ -1,17 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emulationstation-de: 2.2.1 -> 3.0.2
-Date: Fri, 29 Nov 2024 22:38:56 +0000
-Message-ID: <299298.c2508714160@nixpkgs.nixlore.dev>
-In-Reply-To: <299298@nixpkgs.nixlore.dev>
-References: <299298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cruft: init at 2.15.0
+Date: Sat, 30 Nov 2024 04:55:10 +0000
+Message-ID: <299346.merged.1732942510@nixpkgs.nixlore.dev>
+In-Reply-To: <299346@nixpkgs.nixlore.dev>
+References: <299346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299298#issuecomment-2508714160
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299346
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged since this is already an improvement from the current one.
-
-Further updates can go in new PRs.
+Merged into master as bb3c18e58d8f21663b1fba7731c078d09da7a1b2.

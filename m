@@ -1,63 +1,84 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] folly: reorder attributes
-Date: Sat, 30 Nov 2024 14:18:25 +0000
-Message-ID: <360437.patch.80dd0dc4e623@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] folly: reorder inputs to match upstream file
+Date: Sat, 30 Nov 2024 14:18:26 +0000
+Message-ID: <360437.patch.4fc612be9dc7@nixpkgs.nixlore.dev>
 In-Reply-To: <360437@nixpkgs.nixlore.dev>
 References: <360437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360437/commits/80dd0dc4e623ade32623c65dc656239915f73617
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360437/commits/4fc612be9dc733aff5157a635aaf75b62c013b04
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 593f78887a31e513b07aa0bd0a3edb2b74d4e3aa)
-(cherry picked from commit 2fcd56c3cd922290cf1347fae8cf2f46df9fbbf4)
+(cherry picked from commit 7ae3a8ada67d2dff01b1d5e60c0333fd08c938a4)
+(cherry picked from commit 383254a33b79d270994659b1c4161c46abe85247)
 ---
- pkgs/by-name/fo/folly/package.nix | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+ pkgs/by-name/fo/folly/package.nix | 28 ++++++++++++++++------------
+ 1 file changed, 16 insertions(+), 12 deletions(-)
 
 diff --git a/pkgs/by-name/fo/folly/package.nix b/pkgs/by-name/fo/folly/package.nix
-index edcea827a46d..b12cab0d390d 100644
+index b12cab0d390d..0ca78d23bb17 100644
 --- a/pkgs/by-name/fo/folly/package.nix
 +++ b/pkgs/by-name/fo/folly/package.nix
-@@ -31,6 +31,12 @@ stdenv.mkDerivation (finalAttrs: {
-   pname = "folly";
-   version = "2024.03.11.00";
- 
-+  # split outputs to reduce downstream closure sizes
-+  outputs = [
-+    "out"
-+    "dev"
-+  ];
+@@ -1,25 +1,29 @@
+ {
+   lib,
+   stdenv,
 +
-   src = fetchFromGitHub {
-     owner = "facebook";
-     repo = "folly";
-@@ -69,11 +75,6 @@ stdenv.mkDerivation (finalAttrs: {
-   # jemalloc headers are required in include/folly/portability/Malloc.h
-   propagatedBuildInputs = lib.optional stdenv.hostPlatform.isLinux jemalloc;
+   fetchFromGitHub,
+-  boost,
++
+   cmake,
++  pkg-config,
++
++  boost,
+   double-conversion,
+-  fmt_8,
+   gflags,
+   glog,
+   libevent,
+-  libiberty,
+-  libunwind,
+-  lz4,
++  zlib,
+   openssl,
+-  pkg-config,
+   xz,
+-  zlib,
++  lz4,
+   zstd,
++  libiberty,
++  libunwind,
++  fmt_8,
+   jemalloc,
+   apple-sdk_11,
+   darwinMinVersionHook,
++
+   follyMobile ? false,
  
--  env.NIX_CFLAGS_COMPILE = toString [
--    "-DFOLLY_MOBILE=${if follyMobile then "1" else "0"}"
--    "-fpermissive"
--  ];
--
-   cmakeFlags = [
-     "-DBUILD_SHARED_LIBS=ON"
- 
-@@ -87,10 +88,9 @@ stdenv.mkDerivation (finalAttrs: {
-     "-DCMAKE_INSTALL_LIBDIR=lib"
-   ];
- 
--  # split outputs to reduce downstream closure sizes
--  outputs = [
--    "out"
--    "dev"
-+  env.NIX_CFLAGS_COMPILE = toString [
-+    "-DFOLLY_MOBILE=${if follyMobile then "1" else "0"}"
-+    "-fpermissive"
-   ];
- 
-   # patch prefix issues again
+   # for passthru.tests
+@@ -54,17 +58,17 @@ stdenv.mkDerivation (finalAttrs: {
+     [
+       boost
+       double-conversion
+-      glog
+       gflags
++      glog
+       libevent
+-      libiberty
++      zlib
+       openssl
+-      lz4
+       xz
+-      zlib
++      lz4
++      zstd
++      libiberty
+       libunwind
+       fmt_8
+-      zstd
+     ]
+     ++ lib.optional stdenv.hostPlatform.isLinux jemalloc
+     ++ lib.optionals stdenv.hostPlatform.isDarwin [

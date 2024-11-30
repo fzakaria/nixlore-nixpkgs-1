@@ -1,27 +1,17 @@
-From: "thomasjm" <thomasjm@users.noreply.github.com>
+From: "charludo" <charludo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xeus-cling: fix improper linking with LLVM
-Date: Sat, 30 Nov 2024 06:13:08 +0000
-Message-ID: <351130.rc1864103556@nixpkgs.nixlore.dev>
-In-Reply-To: <351130.rc1830180190@nixpkgs.nixlore.dev>
-References: <351130@nixpkgs.nixlore.dev> <351130.rc1830180190@nixpkgs.nixlore.dev>
+Subject: Re: Package request: pinchflat
+Date: Sat, 30 Nov 2024 10:55:02 +0000
+Message-ID: <351127.c2508921552@nixpkgs.nixlore.dev>
+In-Reply-To: <351127@nixpkgs.nixlore.dev>
+References: <351127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351130#discussion_r1864103556
-X-GitHub-Login: thomasjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/351127#issuecomment-2508921552
+X-GitHub-Login: charludo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/jupyter-kernels/xeus-cling/default.nix b/pkgs/applications/editors/jupyter-kernels/xeus-cling/default.nix
-> @@ -11,48 +14,81 @@
-> [...]
-> +      "${xeus-cling}/bin/xcpp"
-> +      "-std=${std}"
-> +      "-f" "{connection_file}"
-> +    ];
-> +    language = "cpp";
-> +    logo32 = fetchurl {
-> +      url = "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/ISO_C%2B%2B_Logo.svg/32px-ISO_C%2B%2B_Logo.svg.png";
-> +      hash = "sha256-cr0TB8/j2mkcFhfCkz9F7ZANOuTlWA2OcWtDcXyOjHw=";
+I would also love for this to be available, and have [started working on it](https://github.com/NixOS/nixpkgs/compare/master...charludo:nixpkgs:init-pinchflat), albeit currently with some difficulties relating to `exqlite`.
 
-Done
+Additionally, the project currently uses hardcoded paths for downloads and configs (`/downloads` and `/config`), which are perfectly fine in docker-based setups, but clearly a problem in our context. I have opened an upstream issue about it: kieraneglin/pinchflat#490.

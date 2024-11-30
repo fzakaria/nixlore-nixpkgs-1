@@ -1,17 +1,17 @@
-From: "melvyn2" <melvyn2@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains.rider: use dotnet-sdk8 for ReSharper
-Date: Sat, 30 Nov 2024 18:07:31 +0000
-Message-ID: <360480.r2471032517@nixpkgs.nixlore.dev>
-In-Reply-To: <360480@nixpkgs.nixlore.dev>
-References: <360480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/41] nixos-rebuild-ng: implement the remaining missing features
+Date: Sat, 30 Nov 2024 18:13:37 +0000
+Message-ID: <360215.c2509130622@nixpkgs.nixlore.dev>
+In-Reply-To: <360215@nixpkgs.nixlore.dev>
+References: <360215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360480#pullrequestreview-2471032517
-X-GitHub-Login: melvyn2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360215#issuecomment-2509130622
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+CC @r-vdp can you test this PR and see if `--target-host` works with `test`?
 
-Reviewed-by: melvyn2 <melvyn2@users.noreply.github.com>
+Do not forget to pass `--fast` while testing otherwise it will try to do the re-exec and load the older `nixos-rebuild-ng`.

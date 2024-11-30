@@ -1,18 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] roxterm: 3.14.3 -> 3.15.3
-Date: Sat, 30 Nov 2024 23:38:42 +0000
-Message-ID: <360327.c2509478269@nixpkgs.nixlore.dev>
-In-Reply-To: <360327@nixpkgs.nixlore.dev>
-References: <360327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] php83Packages.psalm: fix hash
+Date: Sat, 30 Nov 2024 23:45:49 +0000
+Message-ID: <360544.merged.1733010349@nixpkgs.nixlore.dev>
+In-Reply-To: <360544@nixpkgs.nixlore.dev>
+References: <360544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360327#issuecomment-2509478269
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360544
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@AndersonTorres merge failed:
-```
-403 Forbidden: {"message":"Resource not accessible by integration","documentation_url":"https://docs.github.com/rest/pulls/pulls#merge-a-pull-request","status":"403"}
-```
+Merged into release-24.11 as d0d06c0c36a2040ee456da3715a56455bf3dead0.

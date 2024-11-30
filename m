@@ -1,15 +1,20 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] python312Packages.mss: 9.0.2 -> 10.0.0
-Date: Sat, 30 Nov 2024 17:32:03 +0000
-Message-ID: <360496.merged.1732987923@nixpkgs.nixlore.dev>
-In-Reply-To: <360496@nixpkgs.nixlore.dev>
-References: <360496@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] openssh: add initrd-network-ssh nixos test to passthru.tests
+Date: Sat, 30 Nov 2024 17:34:51 +0000
+Message-ID: <360498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360496
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360498
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as ff4502831e2432714cffd4f6a3d7d410279acdbb.
+Bot-based backport to `release-24.11`, triggered by a label in #356190.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/360498
+base-commit: ff4502831e2432714cffd4f6a3d7d410279acdbb

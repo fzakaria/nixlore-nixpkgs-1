@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] thrift-ls: 0.2.2 -> 0.2.5
-Date: Sat, 30 Nov 2024 15:15:37 +0000
-Message-ID: <360458.patch.4e6986c433d4@nixpkgs.nixlore.dev>
-In-Reply-To: <360458@nixpkgs.nixlore.dev>
-References: <360458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] treewide: use rustPlatform.bindgenHook
+Date: Sat, 30 Nov 2024 15:16:24 +0000
+Message-ID: <360427.merged.1732979784@nixpkgs.nixlore.dev>
+In-Reply-To: <360427@nixpkgs.nixlore.dev>
+References: <360427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360458/commits/4e6986c433d4ce5bdfea5f0954a4be6086e68ece
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360427
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/th/thrift-ls/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/th/thrift-ls/package.nix b/pkgs/by-name/th/thrift-ls/package.nix
-index 9a93061b7749..3b97e030594d 100644
---- a/pkgs/by-name/th/thrift-ls/package.nix
-+++ b/pkgs/by-name/th/thrift-ls/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule rec {
-   pname = "thrift-ls";
--  version = "0.2.2";
-+  version = "0.2.5";
- 
-   src = fetchFromGitHub {
-     owner = "joyme123";
-     repo = "thrift-ls";
-     rev = "v${version}";
--    hash = "sha256-hZpzez3xNnN76OcIzEswPbvw6QTU51Jnrry3AWCtbFk=";
-+    hash = "sha256-BkkXvmJ1XmDamU2Mt0BjbSnNVwlBxphW1FvE4x32ja0=";
-   };
- 
-   vendorHash = "sha256-YoZ2dku84065Ygh9XU6dOwmCkuwX0r8a0Oo8c1HPsS4=";
+Merged into master as 5a7a68136d2fe9289906394ab635d5796d35dfe6.

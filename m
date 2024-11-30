@@ -1,40 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] litmusctl: 1.11.0 -> 1.12.0
-Date: Sat, 30 Nov 2024 23:27:53 +0000
-Message-ID: <360599.patch.8ee6aa113b7c@nixpkgs.nixlore.dev>
-In-Reply-To: <360599@nixpkgs.nixlore.dev>
-References: <360599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] omnisharp-roslyn: bump from .NET 6 to 8, add support for 9
+Date: Sat, 30 Nov 2024 23:27:55 +0000
+Message-ID: <360598.rc1864666344@nixpkgs.nixlore.dev>
+In-Reply-To: <360598.r2471275741@nixpkgs.nixlore.dev>
+References: <360598@nixpkgs.nixlore.dev> <360598.r2471275741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360599/commits/8ee6aa113b7c328f6da2de98384c465d5189c33d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360598#discussion_r1864666344
+X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/litmusctl/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/om/omnisharp-roslyn/update.sh b/pkgs/by-name/om/omnisharp-roslyn/update.sh
+> @@ -14,7 +14,10 @@ if [[ "$new_version" == "$old_version" ]]; then
+> [...]
+> -cd ../../../..
+> +pushd ../../../..
+>  update-source-version omnisharp-roslyn "${new_version//v}"
+>  
+>  $(nix-build -A omnisharp-roslyn.fetch-deps --no-out-link)
+> +popd
+> +
+> +nixfmt deps.nix
 
-diff --git a/pkgs/by-name/li/litmusctl/package.nix b/pkgs/by-name/li/litmusctl/package.nix
-index 5fd5b3ad54d4..f7922663206a 100644
---- a/pkgs/by-name/li/litmusctl/package.nix
-+++ b/pkgs/by-name/li/litmusctl/package.nix
-@@ -7,7 +7,7 @@
- 
- buildGoModule rec {
-   pname = "litmusctl";
--  version = "1.11.0";
-+  version = "1.12.0";
- 
-   nativeBuildInputs = [
-     installShellFiles
-@@ -21,7 +21,7 @@ buildGoModule rec {
-     owner = "litmuschaos";
-     repo = "litmusctl";
-     rev = "${version}";
--    hash = "sha256-ByDtmKLdPSFGIPCdFlNr2yv3gnyfdjiuIuKcryvKwkY=";
-+    hash = "sha256-pqkUaR/r9GKvTt8hEjqgSuEcNuSeRE+rtlj47uS5/dY=";
-   };
- 
-   vendorHash = "sha256-7FYOQ89aUFPX+5NCPYKg+YGCXstQ6j9DK4V2mCgklu0=";
+I think this should be handled elsewhere other than in the update script.
+
+We have #358025 tracking this so I think this commit should be removed and the unformatted file should be committed instead.

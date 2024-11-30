@@ -1,36 +1,29 @@
-From: "brianmay" <brianmay@users.noreply.github.com>
+From: "saipavanc" <saipavanc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: gpclient refers to /usr/bin/gpservice
-Date: Thu, 28 Nov 2024 22:18:49 +0000
-Message-ID: <350111.c2506808945@nixpkgs.nixlore.dev>
+Date: Sat, 30 Nov 2024 08:33:38 +0000
+Message-ID: <350111.c2508886954@nixpkgs.nixlore.dev>
 In-Reply-To: <350111@nixpkgs.nixlore.dev>
 References: <350111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350111#issuecomment-2506808945
-X-GitHub-Login: brianmay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350111#issuecomment-2508886954
+X-GitHub-Login: saipavanc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The release notes are lacking IMHO. They say what has changed and why, but not what nixos users must change.
-
-Anyway delete this:
-```nix
-services.globalprotect = {enable = true;};
+Thank you very much for the clarification. I was wondering what I could do, but did not find anything at all to help. This finally was progress. Still not complete yet, I tried the following:
 ```
-Add this:
-```nix
-environment.systemPackages = with pkgs; [
-    gpauth
-    gpclient
-  ];
-```
-I am still not clear if I need both, but I think I do.
+sudo  gpclient --fix-openssl connect <portal> --browser brave
+[2024-11-30T08:30:27Z INFO  gpclient::cli] gpclient started: 2.3.9 (2024-11-20)
+[2024-11-30T08:30:27Z INFO  gpapi::portal::prelogin] Portal prelogin with user_agent: PAN GlobalProtect
+[2024-11-30T08:30:27Z INFO  gpapi::portal::prelogin] Perform prelogin, user_agent: PAN GlobalProtect
+[2024-11-30T08:30:28Z INFO  gpauth::cli] gpauth started: 2.3.9 (2024-11-20)
+[2024-11-30T08:30:28Z INFO  gpauth::cli] Fixing OpenSSL environment
+[2024-11-30T08:30:28Z INFO  gpapi::process::browser_authenticator] Launching browser: brave
+[2024-11-30T08:30:28Z INFO  gpauth::cli] Please continue the authentication process in the default browser
+[2024-11-30T08:30:28Z INFO  gpauth::cli] Listening authentication data on port 45389
+[2024-11-30T08:30:28Z INFO  gpauth::cli] If it hangs, please check the logs at `/tmp/gpcallback.log` for more information
 
-Then start the VPN with a command like:
-```sh
-sudo  gpclient --fix-openssl  connect  <endpoint>
 ```
-At least this is sufficient for my needs :-)
-
-I notice that there still is a [services.globalprotect](https://github.com/NixOS/nixpkgs/blob/nixos-24.11/nixos/modules/services/networking/globalprotect-vpn.nix) settings, but I think this relies on the gpservice binary that doesn't exist anymore(???), so maybe the nixos module should get dropped entirely?
+I am able to finish the SAML authentication, but the terminal is stuck on this command. Is there anything I can do to fix this? I looked at the log, and it has nothing by the port number in one line.

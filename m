@@ -1,19 +1,27 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-rebuild-ng: make sure to copy the new closure when doing test or build
-Date: Sat, 30 Nov 2024 17:59:06 +0000
-Message-ID: <360491.c2509111318@nixpkgs.nixlore.dev>
-In-Reply-To: <360491@nixpkgs.nixlore.dev>
-References: <360491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] monkeysAudio: 10.76 -> 10.81
+Date: Sat, 30 Nov 2024 17:59:09 +0000
+Message-ID: <360264.rc1864404185@nixpkgs.nixlore.dev>
+In-Reply-To: <360264.patch.71ec67dcc77b@nixpkgs.nixlore.dev>
+References: <360264@nixpkgs.nixlore.dev> <360264.patch.71ec67dcc77b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360491#issuecomment-2509111318
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360264#discussion_r1864404185
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `--target-host` was not supposed to work with `test` or `build` and is being removed in the next PR: https://github.com/NixOS/nixpkgs/pull/360215.
-> 
-> It is not that we can't make it work, but right now it doesn't in `nixos-rebuild` and I don't want to add new features to `nixos-rebuild-ng` (yet). So this is probably something that needs to be redone later.
+> diff --git a/pkgs/by-name/ma/mac/package.nix b/pkgs/by-name/ma/mac/package.nix
+> @@ -1,36 +0,0 @@
+> [...]
+> -stdenv.mkDerivation rec {
+> -  pname = "mac";
+> -  version = "4.11-u4-b5-s7";
+> -
+> -  src = fetchurl {
+> -    url = "https://www.deb-multimedia.org/pool/main/m/monkeys-audio/monkeys-audio_${version}.orig.tar.gz";
+> -    sha256 = "16i96cw5r3xbsivjigqp15vv32wa38k86mxq11qx1pzmpryqpqkk";
+> -  };
 
-Hmm, I use this all the time with the current implementation and it works just fine.
+Thanks for noticing this!

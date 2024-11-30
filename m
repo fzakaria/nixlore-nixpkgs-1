@@ -1,93 +1,82 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python312Packages.azure-kusto-ingest: refactor
-Date: Sat, 30 Nov 2024 12:19:37 +0000
-Message-ID: <360391.patch.b7396ef667e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python312Packages.cache: init at 1.0.3
+Date: Sat, 30 Nov 2024 12:19:38 +0000
+Message-ID: <360391.patch.f02092f1875b@nixpkgs.nixlore.dev>
 In-Reply-To: <360391@nixpkgs.nixlore.dev>
 References: <360391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360391/commits/b7396ef667e66f0612f8391e15ff7f4a3c95dd2f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360391/commits/f02092f1875bed51c9562b529385ce1393665e9f
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../azure-kusto-ingest/default.nix            | 35 +++++++++++++------
- 1 file changed, 25 insertions(+), 10 deletions(-)
+Module for caching
 
-diff --git a/pkgs/development/python-modules/azure-kusto-ingest/default.nix b/pkgs/development/python-modules/azure-kusto-ingest/default.nix
-index d5572fbbf56e..9dff851fd88e 100644
---- a/pkgs/development/python-modules/azure-kusto-ingest/default.nix
-+++ b/pkgs/development/python-modules/azure-kusto-ingest/default.nix
-@@ -1,13 +1,18 @@
- {
-   lib,
--  buildPythonPackage,
--  fetchFromGitHub,
--  setuptools,
-+  aiohttp,
-   azure-kusto-data,
-   azure-storage-blob,
-   azure-storage-queue,
--  tenacity,
+https://github.com/jneen/python-cache
+---
+ .../python-modules/cache/default.nix          | 40 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/development/python-modules/cache/default.nix
+
+diff --git a/pkgs/development/python-modules/cache/default.nix b/pkgs/development/python-modules/cache/default.nix
+new file mode 100644
+index 000000000000..678b394b5a67
+--- /dev/null
++++ b/pkgs/development/python-modules/cache/default.nix
+@@ -0,0 +1,40 @@
++{
++  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
-   pandas,
-+  pytest-asyncio,
-+  pytestCheckHook,
-+  pythonOlder,
-+  responses,
 +  setuptools,
-+  tenacity,
- }:
- 
- buildPythonPackage rec {
-@@ -15,6 +20,8 @@ buildPythonPackage rec {
-   version = "4.6.1";
-   pyproject = true;
- 
-+  disabled = pythonOlder "3.10";
++  pytestCheckHook,
++}:
 +
-   src = fetchFromGitHub {
-     owner = "Azure";
-     repo = "azure-kusto-python";
-@@ -22,7 +29,7 @@ buildPythonPackage rec {
-     hash = "sha256-rm8G3/WAUlK1/80uk3uiTqDA5hUIr+VVZEmPe0mYBjI=";
-   };
- 
--  sourceRoot = "${src.name}/azure-kusto-ingest";
-+  sourceRoot = "${src.name}/${pname}";
- 
-   build-system = [ setuptools ];
- 
-@@ -37,16 +44,24 @@ buildPythonPackage rec {
-     pandas = [ pandas ];
-   };
- 
--  # Tests require secret connection strings
--  # and a network connection.
--  doCheck = false;
-+  nativeCheckInputs = [
-+    aiohttp
-+    pytest-asyncio
-+    pytestCheckHook
-+    responses
-+  ] ++ lib.flatten (builtins.attrValues optional-dependencies);
- 
-   pythonImportsCheck = [ "azure.kusto.ingest" ];
- 
-+  disabledTestPaths = [
-+    # Tests require network access
-+    "tests/test_e2e_ingest.py"
++buildPythonPackage rec {
++  pname = "cache";
++  version = "1.0.3";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "jneen";
++    repo = "python-cache";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-vfVNo2B9fnjyjgR7cGrcsi9srWcTs3s8fhmvNF8okN0=";
++  };
++
++  build-system = [ setuptools ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  pythonImportsCheck = [ "cache" ];
++
++  disabledTests = [
++    # Tests are out-dated
++    "test_arguments"
++    "test_hash_arguments"
 +  ];
 +
-   meta = {
-+    description = "Module for Kusto Ingest";
-+    homepage = "https://github.com/Azure/azure-kusto-python/tree/master/azure-kusto-ingest";
-     changelog = "https://github.com/Azure/azure-kusto-python/releases/tag/v${version}";
--    description = "Kusto Ingest Client";
--    homepage = "https://github.com/Azure/azure-kusto-python";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ pyrox0 ];
-   };
++  meta = {
++    description = "Module for caching";
++    homepage = "https://github.com/jneen/python-cache";
++    changelog = "https://github.com/jneen/python-cache/releases/tag/v${version}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 033bb020cc06..e3a86b7e7a0e 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1974,6 +1974,8 @@ self: super: with self; {
+ 
+   bz2file = callPackage ../development/python-modules/bz2file { };
+ 
++  cache = callPackage ../development/python-modules/cache { };
++
+   cachecontrol = callPackage ../development/python-modules/cachecontrol { };
+ 
+   cached-ipaddress = callPackage ../development/python-modules/cached-ipaddress { };

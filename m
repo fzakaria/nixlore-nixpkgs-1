@@ -1,49 +1,71 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/networkd: use upstream wait-online@ unit
-Date: Sat, 30 Nov 2024 06:16:12 +0000
-Message-ID: <360319@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/networkd: use upstream wait-online@ unit
+Date: Sat, 30 Nov 2024 06:16:13 +0000
+Message-ID: <360319.patch.0d48c50f4b01@nixpkgs.nixlore.dev>
+In-Reply-To: <360319@nixpkgs.nixlore.dev>
+References: <360319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360319
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360319/commits/0d48c50f4b01ff434fa58900e62c02a078f62681
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use the upstream unit for systemd-networkd-wait-online@.service and fix the spelling.
-
-Issue identified in #308323.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Use the upstream unit for systemd-networkd-wait-online@.service and fix
+the spelling.
 ---
+ nixos/modules/system/boot/networkd.nix | 16 ++++++----------
+ nixos/tests/systemd-networkd.nix       |  4 ++++
+ 2 files changed, 10 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/360319
-base-commit: 0ea5454f75c7027e3e1492369e40ed5e9294f094
+diff --git a/nixos/modules/system/boot/networkd.nix b/nixos/modules/system/boot/networkd.nix
+index 2ff79f1cdc85..2bd24414bbe9 100644
+--- a/nixos/modules/system/boot/networkd.nix
++++ b/nixos/modules/system/boot/networkd.nix
+@@ -2843,16 +2843,11 @@ let
+         ];
+       };
+ 
+-      systemd.services."systemd-network-wait-online@" = {
+-        description = "Wait for Network Interface %I to be Configured";
+-        conflicts = [ "shutdown.target" ];
+-        requisite = [ "systemd-networkd.service" ];
+-        after = [ "systemd-networkd.service" ];
+-        serviceConfig = {
+-          Type = "oneshot";
+-          RemainAfterExit = true;
+-          ExecStart = "${config.systemd.package}/lib/systemd/systemd-networkd-wait-online -i %I ${utils.escapeSystemdExecArgs cfg.wait-online.extraArgs}";
+-        };
++      systemd.services."systemd-networkd-wait-online@" = {
++        serviceConfig.ExecStart = [
++          ""
++          "${config.systemd.package}/lib/systemd/systemd-networkd-wait-online -i %i ${utils.escapeSystemdExecArgs cfg.wait-online.extraArgs}"
++        ];
+       };
+ 
+     })
+@@ -2872,6 +2867,7 @@ let
+ 
+       systemd.additionalUpstreamSystemUnits = [
+         "systemd-networkd-wait-online.service"
++        "systemd-networkd-wait-online@.service"
+         "systemd-networkd.service"
+         "systemd-networkd.socket"
+         "systemd-networkd-persistent-storage.service"
+diff --git a/nixos/tests/systemd-networkd.nix b/nixos/tests/systemd-networkd.nix
+index 34272f9b0411..2923967cc897 100644
+--- a/nixos/tests/systemd-networkd.nix
++++ b/nixos/tests/systemd-networkd.nix
+@@ -96,7 +96,11 @@ in import ./make-test-python.nix ({pkgs, ... }: {
+   };
+ testScript = ''
+     start_all()
++    node1.succeed("systemctl start systemd-networkd-wait-online@eth1.service")
++    node1.wait_for_unit("systemd-networkd-wait-online@eth1.service")
+     node1.wait_for_unit("systemd-networkd-wait-online.service")
++    node2.succeed("systemctl start systemd-networkd-wait-online@eth1.service")
++    node2.wait_for_unit("systemd-networkd-wait-online@eth1.service")
+     node2.wait_for_unit("systemd-networkd-wait-online.service")
+ 
+     # ================================

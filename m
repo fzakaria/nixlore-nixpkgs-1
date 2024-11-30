@@ -1,15 +1,27 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mate.mate-terminal: fix cross compilation, format with nixfmt
-Date: Sat, 30 Nov 2024 09:43:41 +0000
-Message-ID: <360189.merged.1732959821@nixpkgs.nixlore.dev>
-In-Reply-To: <360189@nixpkgs.nixlore.dev>
-References: <360189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php.extensions.uuid: init at v1.2.1
+Date: Sat, 30 Nov 2024 09:45:48 +0000
+Message-ID: <360352.rc1864188114@nixpkgs.nixlore.dev>
+In-Reply-To: <360352.patch.a9f1795e90f9@nixpkgs.nixlore.dev>
+References: <360352@nixpkgs.nixlore.dev> <360352.patch.a9f1795e90f9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360189
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360352#discussion_r1864188114
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9b8a474730730313b6b03761a4b37e21655cdace.
+> diff --git a/pkgs/development/php-packages/uuid/default.nix b/pkgs/development/php-packages/uuid/default.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +
+> +  buildInputs = [ libuuid ];
+> +  makeFlags = [ "phpincludedir=$(dev)/include" ];
+> +  doCheck = true;
+> +
+> +  env.PHP_UUID_DIR = libuuid;
+> +
+> +  meta = with lib; {
+
+We usually try to get rid of `with lib;` in front of attributes set.

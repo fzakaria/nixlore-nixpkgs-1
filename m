@@ -1,45 +1,114 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "aucub" <78630225+aucub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hiddify-app: 2.5.7-unstable-2024-10-30 -> 2.5.7-unstable-2024-11-18
-Date: Sat, 30 Nov 2024 23:54:19 +0000
-Message-ID: <360605@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hiddify-app: 2.5.7-unstable-2024-10-30 -> 2.5.7-unstable-2024-11-18
+Date: Sat, 30 Nov 2024 23:54:20 +0000
+Message-ID: <360605.patch.39de3af3b1d3@nixpkgs.nixlore.dev>
+In-Reply-To: <360605@nixpkgs.nixlore.dev>
+References: <360605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360605
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360605/commits/39de3af3b1d3d5a8b7d05e8e79453f9b535439d7
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/hi/hiddify-app/package.nix | 44 +++++--------------------
+ 1 file changed, 8 insertions(+), 36 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/360605
-base-commit: f85d75627e39c90aa83d47c4cd942b8b20b6dded
+diff --git a/pkgs/by-name/hi/hiddify-app/package.nix b/pkgs/by-name/hi/hiddify-app/package.nix
+index 172c4d65bc34..88ce64869f5c 100644
+--- a/pkgs/by-name/hi/hiddify-app/package.nix
++++ b/pkgs/by-name/hi/hiddify-app/package.nix
+@@ -2,11 +2,9 @@
+   lib,
+   fetchFromGitHub,
+   pkg-config,
+-  flutter,
++  flutter324,
+   buildGoModule,
+   libayatana-appindicator,
+-  stdenv,
+-  fetchurl,
+   makeDesktopItem,
+   copyDesktopItems,
+   wrapGAppsHook3,
+@@ -14,12 +12,12 @@
+ }:
+ let
+   pname = "hiddify-app";
+-  version = "2.5.7-unstable-2024-10-30";
++  version = "2.5.7-unstable-2024-11-18";
+   src = fetchFromGitHub {
+     owner = "hiddify";
+     repo = "hiddify-app";
+-    rev = "0144cddf670df11d1586a0dc76483f4c4f5b4230";
+-    hash = "sha256-bjZkc0H0409YxM6AGrhm6gPaKNj/9SiVs0AUPoLJX+o=";
++    rev = "9d3de0ae2ea2687f189f75fa2a9196a035a0bb32";
++    hash = "sha256-P04A14lFfgvl0kkxMsNXNaHnwfJ3AWkhrfI7VMESGHc=";
+     fetchSubmodules = true;
+   };
+   libcore = buildGoModule rec {
+@@ -55,9 +53,8 @@ let
+     installPhase = ''
+       runHook preInstall
+ 
+-      mkdir -p $out/bin $out/lib
+-      cp ./bin/HiddifyCli $out/bin/HiddifyCli
+-      cp ./lib/libcore.so $out/lib/libcore.so
++      install -Dm0755 ./bin/HiddifyCli $out/bin/HiddifyCli
++      install -Dm0755 ./lib/libcore.so $out/lib/libcore.so
+ 
+       runHook postInstall
+     '';
+@@ -71,12 +68,8 @@ let
+       maintainers = with lib.maintainers; [ aucub ];
+     };
+   };
+-  sqlite-autoconf = fetchurl {
+-    url = "https://sqlite.org/2024/sqlite-autoconf-3460000.tar.gz";
+-    hash = "sha256-b45qezNSc3SIFvmztiu9w3Koid6HgtfwSMZTpEdBen0=";
+-  };
+ in
+-flutter.buildFlutterApplication {
++flutter324.buildFlutterApplication {
+   inherit pname version src;
+ 
+   pubspecLock = lib.importJSON ./pubspec.lock.json;
+@@ -92,26 +85,6 @@ flutter.buildFlutterApplication {
+     copyDesktopItems
+   ];
+ 
+-  customSourceBuilders = {
+-    sqlite3_flutter_libs =
+-      { version, src, ... }:
+-      stdenv.mkDerivation rec {
+-        pname = "sqlite3_flutter_libs";
+-        inherit version src;
+-        inherit (src) passthru;
+-        postPatch = ''
+-          substituteInPlace linux/CMakeLists.txt \
+-            --replace-fail "https://sqlite.org/2024/sqlite-autoconf-3460000.tar.gz" "file://${sqlite-autoconf}"
+-        '';
+-        installPhase = ''
+-          runHook preInstall
+-          mkdir $out
+-          cp -a ./* $out/
+-          runHook postInstall
+-        '';
+-      };
+-  };
+-
+   postPatch = ''
+     substituteInPlace ./linux/my_application.cc \
+       --replace-fail "./hiddify.png" "${placeholder "out"}/share/pixmaps/hiddify.png"
+@@ -125,8 +98,7 @@ flutter.buildFlutterApplication {
+   '';
+ 
+   postInstall = ''
+-    mkdir -p $out/share/pixmaps/
+-    cp ./assets/images/source/ic_launcher_border.png $out/share/pixmaps/hiddify.png
++    install -Dm0644 ./assets/images/source/ic_launcher_border.png $out/share/pixmaps/hiddify.png
+   '';
+ 
+   desktopItems = [

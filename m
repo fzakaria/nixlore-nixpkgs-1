@@ -1,40 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.herepy: 3.6.4 -> 3.6.5
-Date: Sat, 30 Nov 2024 12:40:30 +0000
-Message-ID: <360403.patch.56597456e194@nixpkgs.nixlore.dev>
-In-Reply-To: <360403@nixpkgs.nixlore.dev>
-References: <360403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.fastcore: 1.7.20 -> 1.7.22
+Date: Sat, 30 Nov 2024 12:43:23 +0000
+Message-ID: <360397.c2508950153@nixpkgs.nixlore.dev>
+In-Reply-To: <360397@nixpkgs.nixlore.dev>
+References: <360397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360403/commits/56597456e194fde80d8100a5b2af5504d79fa4b7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360397#issuecomment-2508950153
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/herepy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/herepy/default.nix b/pkgs/development/python-modules/herepy/default.nix
-index 617a2be4493d..f934de881cbe 100644
---- a/pkgs/development/python-modules/herepy/default.nix
-+++ b/pkgs/development/python-modules/herepy/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "herepy";
--  version = "3.6.4";
-+  version = "3.6.5";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "abdullahselek";
-     repo = "HerePy";
-     rev = "refs/tags/${version}";
--    hash = "sha256-XefoRAaWq5sPQsrqek6kibRjKU+ZImQmt32jutfptNw=";
-+    hash = "sha256-8DwzzC0sTrGnMpuADc55HCIeH/KyWacv8X+Ubh+n7ZM=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 360397`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 26 packages built:
+
+- ghdorker
+- ghdorker.dist
+- python311Packages.execnb
+- python311Packages.execnb.dist
+- python311Packages.fastai
+- python311Packages.fastai.dist
+- python311Packages.fastcore
+- python311Packages.fastcore.dist
+- python311Packages.fastdownload
+- python311Packages.fastdownload.dist
+- python311Packages.ghapi
+- python311Packages.ghapi.dist
+- python311Packages.nbdev
+- python311Packages.nbdev.dist
+- python312Packages.execnb
+- python312Packages.execnb.dist
+- python312Packages.fastai
+- python312Packages.fastai.dist
+- python312Packages.fastcore
+- python312Packages.fastcore.dist
+- python312Packages.fastdownload
+- python312Packages.fastdownload.dist
+- python312Packages.ghapi
+- python312Packages.ghapi.dist
+- python312Packages.nbdev
+- python312Packages.nbdev.dist

@@ -1,12 +1,12 @@
 From: "Christoph Heiss" <christoph@c8h4.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] forgejo-runner: enable package tests
-Date: Sat, 30 Nov 2024 19:45:47 +0000
-Message-ID: <360535.patch.0d5bcfecb5f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] forgejo-runner: use `versionCheckHook` for program version check
+Date: Sat, 30 Nov 2024 19:45:48 +0000
+Message-ID: <360535.patch.e41fbfb28030@nixpkgs.nixlore.dev>
 In-Reply-To: <360535@nixpkgs.nixlore.dev>
 References: <360535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360535/commits/0d5bcfecb5f41758ab3780a258a87c9d56adc6ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360535/commits/e41fbfb28030b5e58d00cd5b0693d59af6072480
 X-GitHub-Login: christoph-heiss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,35 +14,44 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Christoph Heiss <christoph@c8h4.io>
 ---
- pkgs/by-name/fo/forgejo-runner/package.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+ pkgs/by-name/fo/forgejo-runner/package.nix | 21 +++++++++++----------
+ 1 file changed, 11 insertions(+), 10 deletions(-)
 
 diff --git a/pkgs/by-name/fo/forgejo-runner/package.nix b/pkgs/by-name/fo/forgejo-runner/package.nix
-index e05372eb254f..296f1bc6e42b 100644
+index 296f1bc6e42b..4aa3a47351c0 100644
 --- a/pkgs/by-name/fo/forgejo-runner/package.nix
 +++ b/pkgs/by-name/fo/forgejo-runner/package.nix
-@@ -6,6 +6,13 @@
- , nixosTests
+@@ -1,9 +1,9 @@
+-{ lib
+-, buildGoModule
+-, fetchFromGitea
+-, testers
+-, forgejo-runner
+-, nixosTests
++{
++  lib,
++  buildGoModule,
++  fetchFromGitea,
++  nixosTests,
++  versionCheckHook,
  }:
  
-+let
-+  # tests which assume network access in some form
-+  disabledTests = [
-+    "Test_runCreateRunnerFile"
-+    "Test_ping"
-+  ];
-+in
- buildGoModule rec {
-   pname = "forgejo-runner";
-   version = "5.0.3";
-@@ -26,7 +33,9 @@ buildGoModule rec {
-     "-X gitea.com/gitea/act_runner/internal/pkg/ver.version=${src.rev}"
+ let
+@@ -37,12 +37,13 @@ buildGoModule rec {
+     "-skip ${lib.concatStringsSep "|" disabledTests}"
    ];
  
--  doCheck = false; # Test try to lookup code.forgejo.org.
-+  checkFlags = [
-+    "-skip ${lib.concatStringsSep "|" disabledTests}"
-+  ];
- 
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  versionCheckProgram = "${placeholder "out"}/bin/${meta.mainProgram}";
++  versionCheckProgramArg = [ "--version" ];
++
    passthru.tests = {
      inherit (nixosTests.forgejo) sqlite3;
+-    version = testers.testVersion {
+-      package = forgejo-runner;
+-      version = src.rev;
+-    };
+   };
+ 
+   meta = with lib; {

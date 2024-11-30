@@ -1,49 +1,120 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python312Packages.msticpy: init at 2.14.0
-Date: Sat, 30 Nov 2024 12:19:35 +0000
-Message-ID: <360391@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python312Packages.azure-kusto-data: refactor
+Date: Sat, 30 Nov 2024 12:19:36 +0000
+Message-ID: <360391.patch.747acc25bf0d@nixpkgs.nixlore.dev>
+In-Reply-To: <360391@nixpkgs.nixlore.dev>
+References: <360391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360391
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360391/commits/747acc25bf0d25234bc4c3bdefee02ed686b3518
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Microsoft Threat Intelligence Security Tools
-
-https://github.com/microsoft/msticpy
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../azure-kusto-data/default.nix              | 61 ++++++++++++-------
+ 1 file changed, 39 insertions(+), 22 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/360391
-base-commit: a3f0dacb1204bdca8aea478d4e72b65fadccf015
+diff --git a/pkgs/development/python-modules/azure-kusto-data/default.nix b/pkgs/development/python-modules/azure-kusto-data/default.nix
+index a4ead5a9be5a..869e972a0161 100644
+--- a/pkgs/development/python-modules/azure-kusto-data/default.nix
++++ b/pkgs/development/python-modules/azure-kusto-data/default.nix
+@@ -1,17 +1,20 @@
+ {
+   lib,
+-  buildPythonPackage,
+-  fetchPypi,
+-  setuptools,
+-  python-dateutil,
+-  requests,
++  aiohttp,
++  asgiref,
++  azure-core,
+   azure-identity,
+-  msal,
++  buildPythonPackage,
++  fetchFromGitHub,
+   ijson,
+-  azure-core,
+-  asgiref,
+-  aiohttp,
++  msal,
+   pandas,
++  pytest-asyncio,
++  pytestCheckHook,
++  python-dateutil,
++  pythonOlder,
++  requests,
++  setuptools,
+ }:
+ 
+ buildPythonPackage rec {
+@@ -19,40 +22,54 @@ buildPythonPackage rec {
+   version = "4.6.1";
+   pyproject = true;
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-tfOnb6rFjTzg4af26gK5gk1185mejAiaDvetE/r4L0Q=";
++  disabled = pythonOlder "3.10";
++
++  src = fetchFromGitHub {
++    owner = "Azure";
++    repo = "azure-kusto-python";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-rm8G3/WAUlK1/80uk3uiTqDA5hUIr+VVZEmPe0mYBjI=";
+   };
+ 
++  sourceRoot = "${src.name}/${pname}";
++
+   build-system = [ setuptools ];
+ 
+   dependencies = [
+-    python-dateutil
+-    requests
++    azure-core
+     azure-identity
+-    msal
+     ijson
+-    azure-core
++    msal
++    python-dateutil
++    requests
+   ];
+ 
+   optional-dependencies = {
+-    pandas = [ pandas ];
+     aio = [
+       aiohttp
+       asgiref
+     ];
++    pandas = [ pandas ];
+   };
+ 
+-  # Tests require secret connection strings
+-  # and a network connection.
+-  doCheck = false;
++  nativeCheckInputs = [
++    pytest-asyncio
++    pytestCheckHook
++  ] ++ lib.flatten (builtins.attrValues optional-dependencies);
+ 
+   pythonImportsCheck = [ "azure.kusto.data" ];
+ 
++  disabledTestPaths = [
++    # Tests require network access
++    "tests/aio/test_async_token_providers.py"
++    "tests/test_token_providers.py"
++    "tests/test_e2e_data.py"
++  ];
++
+   meta = {
+-    changelog = "https://github.com/Azure/azure-kusto-python/releases/tag/v${version}";
+     description = "Kusto Data Client";
+-    homepage = "https://github.com/Azure/azure-kusto-python";
++    homepage = "https://pypi.org/project/azure-kusto-data/";
++    changelog = "https://github.com/Azure/azure-kusto-python/releases/tag/v${version}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ pyrox0 ];
+   };

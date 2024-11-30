@@ -1,61 +1,29 @@
-From: "Silvan Mosberger" <contact@infinisil.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] workflows/eval: Clear unnecessary rebuild labels
-Date: Sat, 30 Nov 2024 01:52:24 +0000
-Message-ID: <360277.patch.ea65e3038a72@nixpkgs.nixlore.dev>
-In-Reply-To: <360277@nixpkgs.nixlore.dev>
-References: <360277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildGraalvm: fix build on x86_64-darwin
+Date: Sat, 30 Nov 2024 02:02:49 +0000
+Message-ID: <360254.rc1864043290@nixpkgs.nixlore.dev>
+In-Reply-To: <360254.rc1863984577@nixpkgs.nixlore.dev>
+References: <360254@nixpkgs.nixlore.dev> <360254.rc1863984577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360277/commits/ea65e3038a72e0fc5700c40e45ae4b8642401c59
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360254#discussion_r1864043290
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previously the labels would never be removed, even if the number of
-rebuilds changed
----
- .github/workflows/eval.yml | 30 +++++++++++++++++++++++++++---
- 1 file changed, 27 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/compilers/graalvm/community-edition/buildGraalvm.nix b/pkgs/development/compilers/graalvm/community-edition/buildGraalvm.nix
+> @@ -107,7 +110,10 @@ let
+>        ++ lib.optional stdenv.hostPlatform.isLinux autoPatchelfHook;
+>  
+>      propagatedBuildInputs = [ setJavaClassPath zlib ]
+> -      ++ lib.optional stdenv.hostPlatform.isDarwin darwin.apple_sdk_11_0.frameworks.Foundation;
+> +      ++ lib.optionals (stdenv.hostPlatform.isDarwin && lib.versionOlder apple-sdk.version "11") [
 
-diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
-index 90be4670e414..2ff4ee4dd304 100644
---- a/.github/workflows/eval.yml
-+++ b/.github/workflows/eval.yml
-@@ -237,9 +237,33 @@ jobs:
- 
-       - name: Tagging pull request
-         run: |
-+          # Get all currently set rebuild labels
-           gh api \
--            --method POST \
--            /repos/${{ github.repository }}/issues/${{ github.event.number }}/labels \
--            --input <(jq -c '{ labels: .labels }' comparison/changed-paths.json)
-+            /repos/"$REPOSITORY"/issues/"$NUMBER"/labels \
-+            --jq '.[].name | select(startswith("10.rebuild"))' \
-+            | sort > before
-+
-+          # And the labels that should be there
-+          jq -r '.labels[]' comparison/changed-paths.json \
-+            | sort > after
-+
-+          # Remove the ones not needed anymore
-+          while read -r toRemove; do
-+            echo "Removing label $toRemove"
-+            gh api \
-+              --method DELETE \
-+              /repos/"$REPOSITORY"/issues/"$NUMBER"/labels/"$toRemove"
-+          done < <(comm -23 before after)
-+
-+          # And add the ones that aren't set already
-+          while read -r toAdd; do
-+            echo "Adding label $toAdd"
-+            gh api \
-+              --method POST \
-+              /repos/"$REPOSITORY"/issues/"$NUMBER"/labels \
-+              -f "labels[]=$toAdd"
-+          done < <(comm -13 before after)
-         env:
-           GH_TOKEN: ${{ github.token }}
-+          REPOSITORY: ${{ github.repository }}
-+          NUMBER: ${{ github.event.number }}
+so it turns out that the ` lib.versionOlder apple-sdk.version "11"`  logic is unnecessary. The build will use the highest sdk. so if some other package propagates `apple-sdk_12` then `apple-sdk_12` will be used even if we add `apple-sdk_11` here. or if `apple-sdk` ends up being version 12, we'll use version 12 even if we specify `apple-sdk_11` here.
+
+```suggestion
+      ++ lib.optionals stdenv.hostPlatform.isDarwin [
+```
+
+also note that both the Darwins (aarch64/x86_64) will be using the same sdk version (11) soonish (the change is in staging but maybe a few weeks before it makes its way to master)

@@ -1,47 +1,60 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "jopejoe1" <johannes@joens.email>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] monkeysAudio: 10.76 -> 10.81
-Date: Sat, 30 Nov 2024 00:33:48 +0000
-Message-ID: <360264@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] monkeysAudio: 10.76 -> 10.81
+Date: Sat, 30 Nov 2024 00:33:49 +0000
+Message-ID: <360264.patch.ddeb99747d98@nixpkgs.nixlore.dev>
+In-Reply-To: <360264@nixpkgs.nixlore.dev>
+References: <360264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360264
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360264/commits/ddeb99747d98d9e5d1ac0eb5e1fdc0c4cdc6feb7
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also dropped mac package as that is just an old version of monkeysAudio and also updated the license to bsd3 as they changed it.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+License was simply updated in the website, with no release notes or a
+Git commit available unfortunately.
 ---
+ pkgs/by-name/mo/monkeysAudio/package.nix | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/360264
-base-commit: e961c1fb71a3365223c91fcefc72017b37ce6d4e
+diff --git a/pkgs/by-name/mo/monkeysAudio/package.nix b/pkgs/by-name/mo/monkeysAudio/package.nix
+index a46362b7f8e3..7d4cb724ea01 100644
+--- a/pkgs/by-name/mo/monkeysAudio/package.nix
++++ b/pkgs/by-name/mo/monkeysAudio/package.nix
+@@ -5,15 +5,21 @@
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+-  version = "10.76";
++  version = "10.81";
+   pname = "monkeys-audio";
+ 
+   src = fetchzip {
+     url = "https://monkeysaudio.com/files/MAC_${
+       builtins.concatStringsSep "" (lib.strings.splitString "." finalAttrs.version)}_SDK.zip";
+-    hash = "sha256-ropQZraOombq6zG5vXU/kBtQggy30ErbU79gbEtrIxs=";
++    hash = "sha256-sI2u+H/ewva9r+g5xSNqal0DMul+a9Y4FV6dEzulvSI=";
+     stripRoot = false;
+   };
++
++  env.NIX_CFLAGS_COMPILE = toString [
++    # Otherwise, >> related build errors are encountered
++    "-std=c++11"
++  ];
++
+   nativeBuildInputs = [
+     cmake
+   ];
+@@ -22,10 +28,7 @@ stdenv.mkDerivation (finalAttrs: {
+     description = "APE codec and decompressor";
+     platforms = platforms.linux;
+     mainProgram = "mac";
+-    # This is not considered a GPL license, but it seems rather free although
+-    # it's not standard, see a quote of it:
+-    # https://github.com/NixOS/nixpkgs/pull/171682#issuecomment-1120260551
+-    license = licenses.free;
++    license = licenses.bsd3;
+     maintainers = with maintainers; [ doronbehar ];
+   };
+ })

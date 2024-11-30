@@ -1,20 +1,41 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-24.11] nfs-ganesha: 6.2 -> 6.3
-Date: Sat, 30 Nov 2024 11:04:16 +0000
-Message-ID: <360376@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nfs-ganesha: 6.2 -> 6.3
+Date: Sat, 30 Nov 2024 11:04:17 +0000
+Message-ID: <360376.patch.70ea72388e5e@nixpkgs.nixlore.dev>
+In-Reply-To: <360376@nixpkgs.nixlore.dev>
+References: <360376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360376
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360376/commits/70ea72388e5e228b708a09c6a2fc9607cfbfc8cc
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #359179.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 7dd27c3376369166880c1dbca8e12dea22cb6290)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/360376
-base-commit: 809802e9ab4b56e7a3db576832e95e3f7b74781a
+ pkgs/by-name/nf/nfs-ganesha/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/nf/nfs-ganesha/package.nix b/pkgs/by-name/nf/nfs-ganesha/package.nix
+index 422c3e885a63..5d34e652fb22 100644
+--- a/pkgs/by-name/nf/nfs-ganesha/package.nix
++++ b/pkgs/by-name/nf/nfs-ganesha/package.nix
+@@ -20,7 +20,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "nfs-ganesha";
+-  version = "6.2";
++  version = "6.3";
+ 
+   outputs = [
+     "out"
+@@ -32,7 +32,7 @@ stdenv.mkDerivation rec {
+     owner = "nfs-ganesha";
+     repo = "nfs-ganesha";
+     rev = "V${version}";
+-    hash = "sha256-wWN9E6QxipTh5ppEyEbhqG0uSVjd+DzWgY/oj5FIso0=";
++    hash = "sha256-4gPhmBC42uCcaEhdJj9ZWw4ECB9UYwP+c2ndBFbBK0k=";
+   };
+ 
+   preConfigure = "cd src";

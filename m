@@ -1,15 +1,17 @@
-From: "BatteredBunny" <BatteredBunny@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] caddy: add suport for compiling Caddy with plugins
-Date: Sat, 30 Nov 2024 12:10:45 +0000
-Message-ID: <358586.c2508940738@nixpkgs.nixlore.dev>
-In-Reply-To: <358586@nixpkgs.nixlore.dev>
-References: <358586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pg_top: 3.7.0 -> 4.1.0
+Date: Sat, 30 Nov 2024 12:14:51 +0000
+Message-ID: <358676.r2470895186@nixpkgs.nixlore.dev>
+In-Reply-To: <358676@nixpkgs.nixlore.dev>
+References: <358676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358586#issuecomment-2508940738
-X-GitHub-Login: BatteredBunny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358676#pullrequestreview-2470895186
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fyi theres a typo in the commit message
+Approved.
+
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>

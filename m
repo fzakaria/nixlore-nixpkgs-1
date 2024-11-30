@@ -1,47 +1,72 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.mypy-boto3-builder: 7.26.1 -> 8.5.0
-Date: Sat, 30 Nov 2024 22:50:44 +0000
-Message-ID: <360587@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.mypy-boto3-builder: 7.26.1 -> 8.5.0
+Date: Sat, 30 Nov 2024 22:50:45 +0000
+Message-ID: <360587.patch.d758f880e617@nixpkgs.nixlore.dev>
+In-Reply-To: <360587@nixpkgs.nixlore.dev>
+References: <360587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360587
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360587/commits/d758f880e61782ba9ce77c7d07b72494ea7033b9
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/youtype/mypy_boto3_builder/releases/tag/8.5.0
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../mypy-boto3-builder/default.nix               | 16 ++++++++++++----
+ 1 file changed, 12 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/360587
-base-commit: 6369dcd1327af7e075dd1b3d57eb8d67aecae88f
+diff --git a/pkgs/development/python-modules/mypy-boto3-builder/default.nix b/pkgs/development/python-modules/mypy-boto3-builder/default.nix
+index 6350efe5bcfe..b7140620f795 100644
+--- a/pkgs/development/python-modules/mypy-boto3-builder/default.nix
++++ b/pkgs/development/python-modules/mypy-boto3-builder/default.nix
+@@ -13,24 +13,27 @@
+   pip,
+   poetry-core,
+   pyparsing,
++  pytest-mock,
+   pytestCheckHook,
+   pythonOlder,
++  requests-mock,
++  ruff,
+   setuptools,
+   typing-extensions,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "mypy-boto3-builder";
+-  version = "7.26.1";
++  version = "8.5.0";
+   pyproject = true;
+ 
+-  disabled = pythonOlder "3.10";
++  disabled = pythonOlder "3.12";
+ 
+   src = fetchFromGitHub {
+     owner = "youtype";
+     repo = "mypy_boto3_builder";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-BuJ94E9GFGOD7gD5T1Sxchxye3REr2n3wzI0+jGMPuA=";
++    hash = "sha256-ipi31Kbh7GdKQl7PzvR4tSWzjjHogrpHPPgzn8V/RTc=";
+   };
+ 
+   build-system = [ poetry-core ];
+@@ -46,11 +49,16 @@ buildPythonPackage rec {
+     newversion
+     pip
+     pyparsing
++    ruff
+     setuptools
+     typing-extensions
+   ];
+ 
+-  nativeCheckInputs = [ pytestCheckHook ];
++  nativeCheckInputs = [
++    pytest-mock
++    requests-mock
++    pytestCheckHook
++  ];
+ 
+   pythonImportsCheck = [ "mypy_boto3_builder" ];
+ 

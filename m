@@ -1,41 +1,101 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] haskell.compiler.ghcHEAD: bootstrap using GHC 9.10
-Date: Sat, 30 Nov 2024 15:32:46 +0000
-Message-ID: <360462.patch.cd9a3bedbdad@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] haskell.packages.ghcHEAD: start compiler config for GHC 9.14
+Date: Sat, 30 Nov 2024 15:32:47 +0000
+Message-ID: <360462.patch.6ed38cc9dc4a@nixpkgs.nixlore.dev>
 In-Reply-To: <360462@nixpkgs.nixlore.dev>
 References: <360462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360462/commits/cd9a3bedbdad2fdebba126ad6b1fc453c22573f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360462/commits/6ed38cc9dc4a6c617d5c6b773246137eff806397
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GHC 9.6 can be used in a pinch, but not to build e.g. a cross compiler.
-
-(cherry picked from commit 4fb0a4a47c6b7fad61c3caaa3937a4e18afeee7e)
+(cherry picked from commit 9c2ca55dd36db44b59c6993840679cbfab9206b9)
 ---
- pkgs/top-level/haskell-packages.nix | 9 ++-------
- 1 file changed, 2 insertions(+), 7 deletions(-)
+ .../configuration-ghc-9.14.x.nix              | 61 +++++++++++++++++++
+ pkgs/top-level/haskell-packages.nix           |  2 +-
+ 2 files changed, 62 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/haskell-modules/configuration-ghc-9.14.x.nix
 
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.14.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.14.x.nix
+new file mode 100644
+index 000000000000..6d45b7041f1b
+--- /dev/null
++++ b/pkgs/development/haskell-modules/configuration-ghc-9.14.x.nix
+@@ -0,0 +1,61 @@
++{ pkgs, haskellLib }:
++
++let
++  inherit (pkgs) lib;
++
++in
++
++self: super: {
++  llvmPackages = lib.dontRecurseIntoAttrs self.ghc.llvmPackages;
++
++  # Disable GHC core libraries
++  array = null;
++  base = null;
++  binary = null;
++  bytestring = null;
++  Cabal = null;
++  Cabal-syntax = null;
++  containers = null;
++  deepseq = null;
++  directory = null;
++  exceptions = null;
++  file-io = null;
++  filepath = null;
++  ghc-bignum = null;
++  ghc-boot = null;
++  ghc-boot-th = null;
++  ghc-compact = null;
++  ghc-experimental = null;
++  ghc-heap = null;
++  ghc-internal = null;
++  ghc-platform = null;
++  ghc-prim = null;
++  ghc-toolchain = null;
++  ghci = null;
++  haddock-api = null;
++  haddock-library = null;
++  haskeline = null;
++  hpc = null;
++  integer-gmp = null;
++  mtl = null;
++  os-string = null;
++  parsec = null;
++  pretty = null;
++  process = null;
++  rts = null;
++  semaphore-compat = null;
++  stm = null;
++  system-cxx-std-lib = null;
++  template-haskell = null;
++  # GHC only builds terminfo if it is a native compiler
++  terminfo =
++    if pkgs.stdenv.hostPlatform == pkgs.stdenv.buildPlatform then
++      null
++    else
++      haskellLib.doDistribute self.terminfo_0_4_1_6;
++  text = null;
++  time = null;
++  transformers = null;
++  unix = null;
++  xhtml = null;
++}
 diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
-index b3f6a71d3315..82f5e9d9d4f0 100644
+index 82f5e9d9d4f0..ececbd86ee3e 100644
 --- a/pkgs/top-level/haskell-packages.nix
 +++ b/pkgs/top-level/haskell-packages.nix
-@@ -429,13 +429,8 @@ in {
-     ghc910 = compiler.ghc9101;
-     ghcHEAD = callPackage ../development/compilers/ghc/head.nix {
-       bootPkgs =
--        # For GHC 9.6 no armv7l bindists are available.
--        if stdenv.buildPlatform.isAarch32 then
--          bb.packages.ghc963
--        else if stdenv.buildPlatform.isPower64 && stdenv.buildPlatform.isLittleEndian then
--          bb.packages.ghc963
--        else
--          bb.packages.ghc963Binary;
-+        # No suitable bindist packaged yet
-+        bb.packages.ghc9101;
-       inherit (buildPackages.python3Packages) sphinx;
-       # Need to use apple's patched xattr until
-       # https://github.com/xattr/xattr/issues/44 and
+@@ -599,7 +599,7 @@ in {
+     ghcHEAD = callPackage ../development/haskell-modules {
+       buildHaskellPackages = bh.packages.ghcHEAD;
+       ghc = bh.compiler.ghcHEAD;
+-      compilerConfig = callPackage ../development/haskell-modules/configuration-ghc-9.12.x.nix { };
++      compilerConfig = callPackage ../development/haskell-modules/configuration-ghc-9.14.x.nix { };
+     };
+ 
+     ghcjs = packages.ghcjs810;

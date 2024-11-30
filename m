@@ -1,84 +1,57 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas.gerbet@enalean.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [24.05] percona-server_8_0: 8.0.37-29 -> 8.0.39-30, percona-server: 8.4.0-1 -> 8.4.2-2
-Date: Sat, 30 Nov 2024 11:16:26 +0000
-Message-ID: <360382@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] percona-server: 8.4.0-1 -> 8.4.2-2
+Date: Sat, 30 Nov 2024 11:16:27 +0000
+Message-ID: <360382.patch.d26b603b5d57@nixpkgs.nixlore.dev>
+In-Reply-To: <360382@nixpkgs.nixlore.dev>
+References: <360382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360382
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360382/commits/d26b603b5d57e815ad279416885492771c40a521
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport of #359824
-
 Changes:
 https://docs.percona.com/percona-server/8.4/release-notes/8.4.2-2.html
 https://docs.percona.com/percona-server/8.4/release-notes/8.4.1.html
-https://docs.percona.com/percona-server/8.0/release-notes/8.0.39-30.html
-https://docs.percona.com/percona-server/8.0/release-notes/8.0.38.html
 
-Fixes:
+Fixes
 * CVE-2024-21171
 * CVE-2024-21177
 * CVE-2024-21163
-* CVE-2024-21173
+* CVE-2024-21176
+* CVE-2024-20996
+* CVE-2024-21157
 * CVE-2024-21179
 * CVE-2024-21127
 * CVE-2024-21129
 * CVE-2024-21125
 * CVE-2024-21130
 * CVE-2024-21162
-* CVE-2024-21165
 * CVE-2024-21142
 * CVE-2024-21134
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 360382`
-
+(cherry picked from commit 2fbd23ab9ee1412063c3a0ede9dc4638bb9aa900)
 ---
-### `x86_64-linux`
+ pkgs/servers/sql/percona-server/8_4.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-  :white_check_mark: 4 packages built:
-
-- percona-server
-- percona-server.static
-- percona-server_8_4
-- percona-server_8_4.static
-
----
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/360382
-base-commit: 93b7c597a43c1baa9404bf4163ee9888cb6d580c
+diff --git a/pkgs/servers/sql/percona-server/8_4.nix b/pkgs/servers/sql/percona-server/8_4.nix
+index 39fa97a6a6e4..dba6bceb4de9 100644
+--- a/pkgs/servers/sql/percona-server/8_4.nix
++++ b/pkgs/servers/sql/percona-server/8_4.nix
+@@ -50,11 +50,11 @@ assert !(withJemalloc && withTcmalloc);
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "percona-server";
+-  version = "8.4.0-1";
++  version = "8.4.2-2";
+ 
+   src = fetchurl {
+     url = "https://downloads.percona.com/downloads/Percona-Server-${lib.versions.majorMinor finalAttrs.version}/Percona-Server-${finalAttrs.version}/source/tarball/percona-server-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-76PXXqTNBVsD7RX2vhp7RyESiFpJL0h0zG9ucNfy3uQ=";
++    hash = "sha256-KdaF2+vZfWf6fW8HWi+c97SHW+WqmlcpdPzUUgX94EY=";
+   };
+ 
+   nativeBuildInputs = [

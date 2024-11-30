@@ -1,15 +1,21 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package `nodePackages.rollup` failed to execute, NixOS 23.11
-Date: Wed, 20 Nov 2024 14:05:53 +0000
-Message-ID: <294183.c2488675561@nixpkgs.nixlore.dev>
-In-Reply-To: <294183@nixpkgs.nixlore.dev>
-References: <294183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/java: No bashisms in `environment.shellInit` script
+Date: Sat, 30 Nov 2024 22:53:01 +0000
+Message-ID: <294121.r2471235726@nixpkgs.nixlore.dev>
+In-Reply-To: <294121@nixpkgs.nixlore.dev>
+References: <294121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/294183#issuecomment-2488675561
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294121#pullrequestreview-2471235726
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The easiest fix would be to tell node2nix to override rollup dependency using `@rollup/wasm-node`, but I have no idea how to do that.
+Approved.
+
+Lgtm. Reasoning is sound and makes sense, because `source` isn't in the POSIX specification. Thank you!
+
+(Aside: Pinging `@NixOS/java` works in the future; the owners bot should also ping the team in PRs which are based on a newer `master`.)
+
+Reviewed-by: tomodachi94 <tomodachi94@users.noreply.github.com>

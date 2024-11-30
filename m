@@ -1,20 +1,41 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Matt Perlman" <matt@seagem.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] nixos/networkd: add dhcpServerConfig.PersistLeases option
-Date: Sat, 30 Nov 2024 05:47:20 +0000
-Message-ID: <360311@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/networkd: add dhcpServerConfig.PersistLeases option
+Date: Sat, 30 Nov 2024 05:47:21 +0000
+Message-ID: <360311.patch.8b4d73ad4c1f@nixpkgs.nixlore.dev>
+In-Reply-To: <360311@nixpkgs.nixlore.dev>
+References: <360311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360311
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360311/commits/8b4d73ad4c1f384ab3fe0ce0e0aeddaa856ace1f
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #353189.
+PersistLeases was added to networkd version 256 (https://www.freedesktop.org/software/systemd/man/latest/systemd.network.html#PersistLeases=)
 
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 42ac7b2428fc0895ebf1809d62b9ef47a2686258)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/360311
-base-commit: 540fd6abc0890948933ea0acba12ccf9d22cf53b
+ nixos/modules/system/boot/networkd.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/nixos/modules/system/boot/networkd.nix b/nixos/modules/system/boot/networkd.nix
+index 715425b0dc6d..2ddc42f4ff0e 100644
+--- a/nixos/modules/system/boot/networkd.nix
++++ b/nixos/modules/system/boot/networkd.nix
+@@ -1033,6 +1033,7 @@ let
+           "BootServerName"
+           "BootFilename"
+           "IPv6OnlyPreferredSec"
++          "PersistLeases"
+         ])
+         (assertInt "PoolOffset")
+         (assertMinimum "PoolOffset" 0)
+@@ -1047,6 +1048,7 @@ let
+         (assertValueOneOf "EmitRouter" boolValues)
+         (assertValueOneOf "EmitTimezone" boolValues)
+         (assertValueOneOf "BindToInterface" boolValues)
++        (assertValueOneOf "PersistLeases" boolValues)
+       ];
+ 
+       sectionIPv6SendRA = checkUnitConfig "IPv6SendRA" [

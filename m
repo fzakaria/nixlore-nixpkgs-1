@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "hgl" <hgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.array-api-strict: 2.0.1 -> 2.2
-Date: Sat, 30 Nov 2024 16:04:41 +0000
-Message-ID: <360474.patch.31faab38bee3@nixpkgs.nixlore.dev>
-In-Reply-To: <360474@nixpkgs.nixlore.dev>
-References: <360474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ppp: add support for systemd
+Date: Sat, 30 Nov 2024 16:05:11 +0000
+Message-ID: <360146.c2509018045@nixpkgs.nixlore.dev>
+In-Reply-To: <360146@nixpkgs.nixlore.dev>
+References: <360146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360474/commits/31faab38bee31d3692ca976a599185d189fb60f9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360146#issuecomment-2509018045
+X-GitHub-Login: hgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/array-api-strict/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/array-api-strict/default.nix b/pkgs/development/python-modules/array-api-strict/default.nix
-index 7450717251b2..c55e2140cdac 100644
---- a/pkgs/development/python-modules/array-api-strict/default.nix
-+++ b/pkgs/development/python-modules/array-api-strict/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage rec {
-   pname = "array-api-strict";
--  version = "2.0.1";
-+  version = "2.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "data-apis";
-     repo = "array-api-strict";
-     rev = "refs/tags/${version}";
--    hash = "sha256-sGuMhtxhXXFD6KAiujuWdDe2+gKYN3ijiXvi07a2AgA=";
-+    hash = "sha256-9WIKN2mekJIOD076946xkNqMlfeTaLuuB9qqAJN8Xwc=";
-   };
- 
-   build-system = [ setuptools ];
+cc @peterhoeg @yu-re-ka @mweinelt

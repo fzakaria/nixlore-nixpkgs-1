@@ -1,50 +1,46 @@
-From: "Majiir" <Majiir@users.noreply.github.com>
+From: "Majiir Paktu" <majiir@nabaal.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] atop: fix cross-compilation
-Date: Sat, 30 Nov 2024 16:49:07 +0000
-Message-ID: <360488@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] atop: fix cross-compilation
+Date: Sat, 30 Nov 2024 16:49:08 +0000
+Message-ID: <360488.patch.a6ee73b54347@nixpkgs.nixlore.dev>
+In-Reply-To: <360488@nixpkgs.nixlore.dev>
+References: <360488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360488
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360488/commits/a6ee73b5434708162ade53424ffdef6457791e4e
 X-GitHub-Login: Majiir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes https://github.com/NixOS/nixpkgs/issues/360024.
-
-atop 2.10 broke cross-compilation by hard-coding a build architecture pkg-config. atop 2.11 fixed the issue by reading the PKG_CONFIG environment variable, but cross-compilation remained broken in nixpkgs because PKG_CONFIG was not set. Moving pkg-config to nativeBuildInputs fixes the variable and the build.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] armv7l-hf-multiplatform (cross)
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+atop 2.10 broke cross-compilation by hard-coding a build architecture
+pkg-config. atop 2.11 fixed the issue by reading the PKG_CONFIG
+environment variable, but cross-compilation remained broken in nixpkgs
+because PKG_CONFIG was not set. Moving pkg-config to nativeBuildInputs
+fixes the variable and the build.
 ---
+ pkgs/by-name/at/atop/package.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/360488
-base-commit: f4a5f018f7f15ae644cb4ba4854b5a4062ae57b6
+diff --git a/pkgs/by-name/at/atop/package.nix b/pkgs/by-name/at/atop/package.nix
+index 33a00242989f..575ed69bfc79 100644
+--- a/pkgs/by-name/at/atop/package.nix
++++ b/pkgs/by-name/at/atop/package.nix
+@@ -22,7 +22,9 @@ stdenv.mkDerivation rec {
+     hash = "sha256-m5TGZmAu//e/QC7M5wbDR/OMOctjSY+dOWJoYeVkbiA=";
+   };
+ 
+-  nativeBuildInputs = lib.optionals withAtopgpu [
++  nativeBuildInputs = [
++    pkg-config
++  ] ++ lib.optionals withAtopgpu [
+     python3.pkgs.wrapPython
+   ];
+ 
+@@ -30,7 +32,6 @@ stdenv.mkDerivation rec {
+     glib
+     zlib
+     ncurses
+-    pkg-config
+   ] ++ lib.optionals withAtopgpu [
+     python3
+   ];

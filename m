@@ -1,32 +1,40 @@
-From: "azuwis" <azuwis@users.noreply.github.com>
+From: "zlabio" <zlabio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ci/check-shell: only run if `shell.nix` or `./ci/**` is changed
-Date: Sat, 30 Nov 2024 02:30:44 +0000
-Message-ID: <360249.rc1864050004@nixpkgs.nixlore.dev>
-In-Reply-To: <360249.rc1863984209@nixpkgs.nixlore.dev>
-References: <360249@nixpkgs.nixlore.dev> <360249.rc1863984209@nixpkgs.nixlore.dev>
+Subject: gptscript: can't run the "Chat with a Local CLI" example: exit status 127 with error output: failed to run: ERROR:
+Date: Sat, 30 Nov 2024 02:31:17 +0000
+Message-ID: <360282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360249#discussion_r1864050004
-X-GitHub-Login: azuwis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/360282
+X-GitHub-Login: zlabio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/check-shell.yml b/.github/workflows/check-shell.yml
-> @@ -2,6 +2,9 @@ name: "Check shell"
->  
->  on:
->    pull_request_target:
-> +    paths:
-> +      - 'shell.nix'
-> +      - './ci/**'
+## Steps To Reproduce
 
-`./ci/**` does not work in practice.
+Followed the steps https://docs.gptscript.ai/examples/cli
 
-I opened 2 PRs in my own nixpkgs fork.
+1. Add the new file:
+`vi cli-demo.gpt`
 
-1) Edit `shell.nix`: https://github.com/azuwis/nixpkgs/pull/1
+Then, input the contents listed in the doc.
 
-2) Edit `ci/default.nix` https://github.com/azuwis/nixpkgs/pull/2
+2. Then run:
 
-You can see in https://github.com/azuwis/nixpkgs/actions/workflows/check-shell.yml that only https://github.com/azuwis/nixpkgs/pull/1 trigger the `check-shell` workflow.
+`gptscript cli-demo.gpt`
+
+It shows error:
+
+> run encountered an error: ERROR: The following is the help text for the gh cli and some of its sub-commands. Use these when figuring out how to construct new commands. Note that the --search flag is used for filtering and sorting as well; there is no dedicated --sort flag.
+> : exit status 127 with error output: failed to run: ERROR: The following is the help text for the gh cli and some of its sub-commands. Use these when figuring out how to construct new commands. Note that the --search flag is used for filtering and sorting as well; there is no dedicated --sort flag.
+> : exit status 127
+> 
+
+From the output I can see the `echo` part already works, but I don't know what is the exit 127 means?
+
+How can I fix this issue and run the "Chat with a Local CLI" example?
+
+Thanks
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/360282

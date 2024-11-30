@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mpvScripts.mpv-image-viewer.equalizer: 0-unstable-2023-03-03 -> 0-unstable-2024-11-23
-Date: Sat, 30 Nov 2024 01:38:54 +0000
-Message-ID: <360276.patch.f96263643968@nixpkgs.nixlore.dev>
-In-Reply-To: <360276@nixpkgs.nixlore.dev>
-References: <360276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ant: modernize, update primary name
+Date: Sat, 30 Nov 2024 01:48:18 +0000
+Message-ID: <360077.c2508780975@nixpkgs.nixlore.dev>
+In-Reply-To: <360077@nixpkgs.nixlore.dev>
+References: <360077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360276/commits/f962636439680f403ef87dbcb1fb5bca8a3443be
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360077#issuecomment-2508780975
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/mpv/scripts/mpv-image-viewer.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> I know you're following guidance on adding the revision to `.git-blame-ignore-revs`, but something in me rebels against it.
 
-diff --git a/pkgs/applications/video/mpv/scripts/mpv-image-viewer.nix b/pkgs/applications/video/mpv/scripts/mpv-image-viewer.nix
-index f00f0cbd9ba4..9527ed2c651f 100644
---- a/pkgs/applications/video/mpv/scripts/mpv-image-viewer.nix
-+++ b/pkgs/applications/video/mpv/scripts/mpv-image-viewer.nix
-@@ -10,12 +10,12 @@ let
-     let
-       self = {
-         inherit pname;
--        version = "0-unstable-2023-03-03";
-+        version = "0-unstable-2024-11-23";
-         src = fetchFromGitHub {
-           owner = "occivink";
-           repo = "mpv-image-viewer";
--          rev = "efc82147cba4809f22e9afae6ed7a41ad9794ffd";
--          hash = "sha256-H7uBwrIb5uNEr3m+rHED/hO2CHypGu7hbcRpC30am2Q=";
-+          rev = "128b498e3e57a14deea5ca9bbf662f8c1ca79e8d";
-+          hash = "sha256-VwIL1529CW9MLK4N9jHHddSSZD5RsJ5bWGWqGJ751C0=";
-         };
- 
-         sourceRoot = "source/scripts";
+The main reason I went out of my way to add it in this case is because the reformatting reindents the entire `installPhase`, hindering a `git blame` in that case.

@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.django-modeltranslation: 0.19.10 -> 0.19.11
-Date: Sat, 30 Nov 2024 22:30:46 +0000
-Message-ID: <360583.patch.c80d5dad0cb9@nixpkgs.nixlore.dev>
-In-Reply-To: <360583@nixpkgs.nixlore.dev>
-References: <360583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wget: modernize and use PCRE2 instead of PCRE1
+Date: Sat, 30 Nov 2024 22:31:28 +0000
+Message-ID: <360567.rc1864572345@nixpkgs.nixlore.dev>
+In-Reply-To: <360567.rc1864565784@nixpkgs.nixlore.dev>
+References: <360567@nixpkgs.nixlore.dev> <360567.rc1864565784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360583/commits/c80d5dad0cb96adac81ca19f05cfe9b3fbe31569
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360567#discussion_r1864572345
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/django-modeltranslation/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/wg/wget/package.nix b/pkgs/by-name/wg/wget/package.nix
+> @@ -18,18 +36,36 @@ stdenv.mkDerivation rec {
+> [...]
+>    '';
+>  
+> -  nativeBuildInputs = [ gettext pkg-config perlPackages.perl lzip libiconv libintl nukeReferences ];
+> -  buildInputs = [ libidn2 zlib pcre libuuid ]
+> +  nativeBuildInputs = [
+> +    gettext
+> +    pkg-config
+> +    perlPackages.perl
 
-diff --git a/pkgs/development/python-modules/django-modeltranslation/default.nix b/pkgs/development/python-modules/django-modeltranslation/default.nix
-index 1fb63c59cd4c..aac9565e0556 100644
---- a/pkgs/development/python-modules/django-modeltranslation/default.nix
-+++ b/pkgs/development/python-modules/django-modeltranslation/default.nix
-@@ -13,7 +13,7 @@
- let
-   # 0.18.12 was yanked from PyPI, it refers to this issue:
-   # https://github.com/deschler/django-modeltranslation/issues/701
--  version = "0.19.10";
-+  version = "0.19.11";
- in
- buildPythonPackage {
-   pname = "django-modeltranslation";
-@@ -23,7 +23,7 @@ buildPythonPackage {
-     owner = "deschler";
-     repo = "django-modeltranslation";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-E3CaQx5SGOnxqjLFY0opcKZF4DMl2HKSUD0gOnA25RA=";
-+    hash = "sha256-J/D0rHhxJMpOSGu9LQ6tPKnjBZhqTX6I5YcSkx5+qXk=";
-   };
- 
-   disabled = pythonOlder "3.6";
+`perlPackages` is referenced below in checkInputs

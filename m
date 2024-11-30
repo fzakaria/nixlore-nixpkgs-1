@@ -1,126 +1,41 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] haskell.compiler.ghcHEAD: disable --hyperlinked-source on aarch64
-Date: Sat, 30 Nov 2024 17:38:08 +0000
-Message-ID: <360499.patch.c91c4a0f556c@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] haskell.compiler.ghcHEAD: bootstrap using GHC 9.10
+Date: Sat, 30 Nov 2024 17:38:09 +0000
+Message-ID: <360499.patch.bde0bc80d642@nixpkgs.nixlore.dev>
 In-Reply-To: <360499@nixpkgs.nixlore.dev>
 References: <360499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360499/commits/c91c4a0f556c843b7fe8dc4caf5c7c18a8abf8ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360499/commits/bde0bc80d642e0203bd86b61177b4e4957cdb1e8
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Disable enableHyperlinkedSource for GHC >= 9.11 to keep GHC under the
-3GB Hydra output limit. Note that we use a patch as opposed to the new
-extraArgs interfaces for the reasons given in the comments added in this
-commit.
+GHC 9.6 can be used in a pinch, but not to build e.g. a cross compiler.
 
-(cherry picked from commit ec3ec6038a01c6e22637565976ed82e1625fa006)
+(cherry picked from commit 4fb0a4a47c6b7fad61c3caaa3937a4e18afeee7e)
 ---
- .../compilers/ghc/common-hadrian.nix          | 21 ++++++++++++-------
- ...isable-hyperlinked-source-extra-args.patch | 13 ++++++++++++
- .../disable-hyperlinked-source-pre-9.8.patch  | 12 +++++++++++
- .../hadrian/disable-hyperlinked-source.patch  | 12 -----------
- 4 files changed, 38 insertions(+), 20 deletions(-)
- create mode 100644 pkgs/development/tools/haskell/hadrian/disable-hyperlinked-source-extra-args.patch
- create mode 100644 pkgs/development/tools/haskell/hadrian/disable-hyperlinked-source-pre-9.8.patch
- delete mode 100644 pkgs/development/tools/haskell/hadrian/disable-hyperlinked-source.patch
+ pkgs/top-level/haskell-packages.nix | 9 ++-------
+ 1 file changed, 2 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/compilers/ghc/common-hadrian.nix b/pkgs/development/compilers/ghc/common-hadrian.nix
-index b062a2d514d4..7bb2135779a4 100644
---- a/pkgs/development/compilers/ghc/common-hadrian.nix
-+++ b/pkgs/development/compilers/ghc/common-hadrian.nix
-@@ -169,10 +169,11 @@
- 
-       patches =
-         let
--          # Disable haddock generating pretty source listings to stay under 3GB on aarch64-linux
-           enableHyperlinkedSource =
--            lib.versionAtLeast version "9.8" ||
--            !(stdenv.hostPlatform.isAarch64 && stdenv.hostPlatform.isLinux);
-+            # Disable haddock generating pretty source listings to stay under 3GB on aarch64-linux
-+            !(stdenv.hostPlatform.isAarch64 && stdenv.hostPlatform.isLinux)
-+            # 9.8 and 9.10 don't run into this problem for some reason
-+            || (lib.versionAtLeast version "9.8" && lib.versionOlder version "9.11");
-         in
-         [
-           # Fix docs build with Sphinx >= 7 https://gitlab.haskell.org/ghc/ghc/-/issues/24129
-@@ -207,12 +208,16 @@
-            then ./Cabal-at-least-3.6-paths-fix-cycle-aarch64-darwin.patch
-            else ./Cabal-3.12-paths-fix-cycle-aarch64-darwin.patch)
-         ]
--        # Prevents passing --hyperlinked-source to haddock. This is a custom
--        # workaround as we wait for this to be configurable via userSettings or
--        # similar. https://gitlab.haskell.org/ghc/ghc/-/issues/23625
-+        # Prevents passing --hyperlinked-source to haddock. Note that this can
-+        # be configured via a user defined flavour now. Unfortunately, it is
-+        # impossible to import an existing flavour in UserSettings, so patching
-+        # the defaults is actually simpler and less maintenance intensive
-+        # compared to keeping an entire flavour definition in sync with upstream
-+        # manually. See also https://gitlab.haskell.org/ghc/ghc/-/issues/23625
-         ++ lib.optionals (!enableHyperlinkedSource) [
--          # TODO(@sternenseemann): Doesn't apply for GHC >= 9.8
--          ../../tools/haskell/hadrian/disable-hyperlinked-source.patch
-+          (if lib.versionOlder version "9.8"
-+           then ../../tools/haskell/hadrian/disable-hyperlinked-source-pre-9.8.patch
-+           else ../../tools/haskell/hadrian/disable-hyperlinked-source-extra-args.patch)
-         ]
-         # Incorrect bounds on Cabal in hadrian
-         # https://gitlab.haskell.org/ghc/ghc/-/issues/24100
-diff --git a/pkgs/development/tools/haskell/hadrian/disable-hyperlinked-source-extra-args.patch b/pkgs/development/tools/haskell/hadrian/disable-hyperlinked-source-extra-args.patch
-new file mode 100644
-index 000000000000..dbbf126a4425
---- /dev/null
-+++ b/pkgs/development/tools/haskell/hadrian/disable-hyperlinked-source-extra-args.patch
-@@ -0,0 +1,13 @@
-+diff --git a/hadrian/src/Settings/Default.hs b/hadrian/src/Settings/Default.hs
-+index 0b743788ec..a7ff841609 100644
-+--- a/hadrian/src/Settings/Default.hs
-++++ b/hadrian/src/Settings/Default.hs
-+@@ -249,7 +249,7 @@ defaultExtraArgs =
-+ 
-+ defaultHaddockExtraArgs :: Args
-+ defaultHaddockExtraArgs = builder (Haddock BuildPackage) ?
-+-  mconcat [ arg "--hyperlinked-source", arg "--hoogle", arg "--quickjump" ]
-++  mconcat [ arg "--hoogle", arg "--quickjump" ]
-+ 
-+ 
-+ -- | Default source arguments, e.g. optimisation settings.
-diff --git a/pkgs/development/tools/haskell/hadrian/disable-hyperlinked-source-pre-9.8.patch b/pkgs/development/tools/haskell/hadrian/disable-hyperlinked-source-pre-9.8.patch
-new file mode 100644
-index 000000000000..103871bb65e1
---- /dev/null
-+++ b/pkgs/development/tools/haskell/hadrian/disable-hyperlinked-source-pre-9.8.patch
-@@ -0,0 +1,12 @@
-+diff --git a/hadrian/src/Settings/Builders/Haddock.hs b/hadrian/src/Settings/Builders/Haddock.hs
-+index 902b2f85e2..429a441c3b 100644
-+--- a/hadrian/src/Settings/Builders/Haddock.hs
-++++ b/hadrian/src/Settings/Builders/Haddock.hs
-+@@ -57,7 +57,6 @@ haddockBuilderArgs = mconcat
-+             , arg $ "--odir=" ++ takeDirectory output
-+             , arg $ "--dump-interface=" ++ output
-+             , arg "--html"
-+-            , arg "--hyperlinked-source"
-+             , arg "--hoogle"
-+             , arg "--quickjump"
-+             , arg $ "--title=" ++ pkgName pkg ++ "-" ++ version
-diff --git a/pkgs/development/tools/haskell/hadrian/disable-hyperlinked-source.patch b/pkgs/development/tools/haskell/hadrian/disable-hyperlinked-source.patch
-deleted file mode 100644
-index 103871bb65e1..000000000000
---- a/pkgs/development/tools/haskell/hadrian/disable-hyperlinked-source.patch
-+++ /dev/null
-@@ -1,12 +0,0 @@
--diff --git a/hadrian/src/Settings/Builders/Haddock.hs b/hadrian/src/Settings/Builders/Haddock.hs
--index 902b2f85e2..429a441c3b 100644
----- a/hadrian/src/Settings/Builders/Haddock.hs
--+++ b/hadrian/src/Settings/Builders/Haddock.hs
--@@ -57,7 +57,6 @@ haddockBuilderArgs = mconcat
--             , arg $ "--odir=" ++ takeDirectory output
--             , arg $ "--dump-interface=" ++ output
--             , arg "--html"
---            , arg "--hyperlinked-source"
--             , arg "--hoogle"
--             , arg "--quickjump"
--             , arg $ "--title=" ++ pkgName pkg ++ "-" ++ version
+diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
+index b3f6a71d3315..82f5e9d9d4f0 100644
+--- a/pkgs/top-level/haskell-packages.nix
++++ b/pkgs/top-level/haskell-packages.nix
+@@ -429,13 +429,8 @@ in {
+     ghc910 = compiler.ghc9101;
+     ghcHEAD = callPackage ../development/compilers/ghc/head.nix {
+       bootPkgs =
+-        # For GHC 9.6 no armv7l bindists are available.
+-        if stdenv.buildPlatform.isAarch32 then
+-          bb.packages.ghc963
+-        else if stdenv.buildPlatform.isPower64 && stdenv.buildPlatform.isLittleEndian then
+-          bb.packages.ghc963
+-        else
+-          bb.packages.ghc963Binary;
++        # No suitable bindist packaged yet
++        bb.packages.ghc9101;
+       inherit (buildPackages.python3Packages) sphinx;
+       # Need to use apple's patched xattr until
+       # https://github.com/xattr/xattr/issues/44 and

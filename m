@@ -1,19 +1,15 @@
-From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
+From: "chewblacka" <chewblacka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snowflake: 2.9.2 -> 2.10.1
-Date: Sat, 30 Nov 2024 08:58:11 +0000
-Message-ID: <360210.r2470822869@nixpkgs.nixlore.dev>
-In-Reply-To: <360210@nixpkgs.nixlore.dev>
-References: <360210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ytdownloader: 3.18.3 -> 3.18.4
+Date: Sat, 30 Nov 2024 08:58:46 +0000
+Message-ID: <360118.c2508892869@nixpkgs.nixlore.dev>
+In-Reply-To: <360118@nixpkgs.nixlore.dev>
+References: <360118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360210#pullrequestreview-2470822869
-X-GitHub-Login: bbjubjub2494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360118#issuecomment-2508892869
+X-GitHub-Login: chewblacka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-lgtm
-
-Reviewed-by: bbjubjub2494 <bbjubjub2494@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge

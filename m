@@ -1,17 +1,17 @@
-From: "DerDennisOP" <DerDennisOP@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos-containers: add networkNamespace option
-Date: Sat, 30 Nov 2024 12:04:04 +0000
-Message-ID: <359352.r2470893916@nixpkgs.nixlore.dev>
-In-Reply-To: <359352@nixpkgs.nixlore.dev>
-References: <359352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.pg-gvm: move from top-level package
+Date: Sat, 30 Nov 2024 12:29:11 +0000
+Message-ID: <359421.r2470897876@nixpkgs.nixlore.dev>
+In-Reply-To: <359421@nixpkgs.nixlore.dev>
+References: <359421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359352#pullrequestreview-2470893916
-X-GitHub-Login: DerDennisOP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359421#pullrequestreview-2470897876
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Code LGTM. However: as long as you used built this against the correct postgresql version it still worked before, correct?
 
-Reviewed-by: DerDennisOP <DerDennisOP@users.noreply.github.com>
+I think this warrants a `pg-gvm = throw "..."` expression in `aliases.nix`.

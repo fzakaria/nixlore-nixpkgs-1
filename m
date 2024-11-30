@@ -1,174 +1,196 @@
-From: "David McFarland" <corngood@gmail.com>
+From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] autoconf-archive: fix quoting of m4_fatal
-Date: Sat, 30 Nov 2024 14:18:10 +0000
-Message-ID: <360437.patch.e608a7688ac4@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] Revert "systemd: revert boot-breaking systemd-boot change"
+Date: Sat, 30 Nov 2024 14:18:11 +0000
+Message-ID: <360437.patch.72deeb8efb0f@nixpkgs.nixlore.dev>
 In-Reply-To: <360437@nixpkgs.nixlore.dev>
 References: <360437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360437/commits/e608a7688ac4b08d1bd449040b87b8e78d8b15ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360437/commits/72deeb8efb0f9bb84080ab2e783ab63594b2ddd9
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This cherry-picks a patch set fixing calls to m4_fatal which caused some
-packages to fail in autoconf (e.g. cava).
+This was incorporated upstream in v256.8 as
+<https://github.com/systemd/systemd/commit/a9d9db7f4e4a75f6dbda5c31fbbf325eff9d63b4>.
 
-(cherry picked from commit bdd6ddd20d7f5ff12ef5a8156603550516d9d5c2)
-(cherry picked from commit 83c8c7fad4c5eeb9e4950c13d6d7a37c17d9d42f)
+This reverts commit 63ce4665b2ce60fbe35d7cdf2b434dd10f1b4095.
+
+Fixes: 6fc6e7bce851f59f61c3f96c62a014bedc40fbf0
+(cherry picked from commit 19853b79530b5c99e5e1412aaf9721e0ec3b70bb)
+(cherry picked from commit 9f685aba062f906ae1fa5b42a23bf0f2a5663510)
 ---
- ..._check_gl.m4-properly-quote-m4_fatal.patch | 38 +++++++++++++++++++
- ...check_glx.m4-properly-quote-m4_fatal.patch | 37 ++++++++++++++++++
- ...tch_flags.m4-properly-quote-m4_fatal.patch | 32 ++++++++++++++++
- pkgs/by-name/au/autoconf-archive/package.nix  |  9 +++++
- 4 files changed, 116 insertions(+)
- create mode 100644 pkgs/by-name/au/autoconf-archive/0001-ax_check_gl.m4-properly-quote-m4_fatal.patch
- create mode 100644 pkgs/by-name/au/autoconf-archive/0002-ax_check_glx.m4-properly-quote-m4_fatal.patch
- create mode 100644 pkgs/by-name/au/autoconf-archive/0003-ax_switch_flags.m4-properly-quote-m4_fatal.patch
+ ...-initrd_prepare-semantically-equival.patch | 150 ------------------
+ pkgs/os-specific/linux/systemd/default.nix    |   1 -
+ 2 files changed, 151 deletions(-)
+ delete mode 100644 pkgs/os-specific/linux/systemd/0019-Revert-boot-Make-initrd_prepare-semantically-equival.patch
 
-diff --git a/pkgs/by-name/au/autoconf-archive/0001-ax_check_gl.m4-properly-quote-m4_fatal.patch b/pkgs/by-name/au/autoconf-archive/0001-ax_check_gl.m4-properly-quote-m4_fatal.patch
-new file mode 100644
-index 000000000000..d8dd804eac38
---- /dev/null
-+++ b/pkgs/by-name/au/autoconf-archive/0001-ax_check_gl.m4-properly-quote-m4_fatal.patch
-@@ -0,0 +1,38 @@
-+From 427e226a2fe3980388abffd6de25ed6b9591cce3 Mon Sep 17 00:00:00 2001
-+From: Eli Schwartz <eschwartz93@gmail.com>
-+Date: Sat, 19 Oct 2024 21:51:30 -0400
-+Subject: [PATCH 1/3] ax_check_gl.m4: properly quote m4_fatal
-+
-+It needs to only run as an argument of m4_if, not all the time.
-+
-+Fixes: 753493bf7e251997f02559b98fc599d4a337d8cd
-+Bug: https://bugs.gentoo.org/941845
-+---
-+ m4/ax_check_gl.m4 | 4 ++--
-+ 1 file changed, 2 insertions(+), 2 deletions(-)
-+
-+diff --git a/m4/ax_check_gl.m4 b/m4/ax_check_gl.m4
-+index 850d407..4c2e4ef 100644
-+--- a/m4/ax_check_gl.m4
-++++ b/m4/ax_check_gl.m4
-+@@ -85,7 +85,7 @@
-+ #   modified version of the Autoconf Macro, you may extend this special
-+ #   exception to the GPL to apply to your modified version as well.
-+ 
-+-#serial 23
-++#serial 24
-+ 
-+ # example gl program
-+ m4_define([_AX_CHECK_GL_PROGRAM],
-+@@ -187,7 +187,7 @@ AC_DEFUN([_AX_CHECK_GL_LINK_CV],
-+ AC_DEFUN([_AX_CHECK_GL_MANUAL_LIBS_GENERIC], [
-+   AS_IF([test -n "$GL_LIBS"],[], [
-+     ax_check_gl_manual_libs_generic_extra_libs="$1"
-+-    m4_if($1, [], m4_fatal([$0: argument must not be empty]))
-++    m4_if($1, [], [m4_fatal([$0: argument must not be empty])])
-+ 
-+     _AX_CHECK_GL_SAVE_FLAGS([CFLAGS])
-+     AC_SEARCH_LIBS([glBegin],[$ax_check_gl_manual_libs_generic_extra_libs], [
-+-- 
-+2.46.1
-+
-diff --git a/pkgs/by-name/au/autoconf-archive/0002-ax_check_glx.m4-properly-quote-m4_fatal.patch b/pkgs/by-name/au/autoconf-archive/0002-ax_check_glx.m4-properly-quote-m4_fatal.patch
-new file mode 100644
-index 000000000000..98ec29531cd4
---- /dev/null
-+++ b/pkgs/by-name/au/autoconf-archive/0002-ax_check_glx.m4-properly-quote-m4_fatal.patch
-@@ -0,0 +1,37 @@
-+From e25f8d9e3ead52f998535b86c763065c5b45cc59 Mon Sep 17 00:00:00 2001
-+From: Eli Schwartz <eschwartz93@gmail.com>
-+Date: Sat, 19 Oct 2024 21:57:16 -0400
-+Subject: [PATCH 2/3] ax_check_glx.m4: properly quote m4_fatal
-+
-+It needs to only run as an argument of m4_if, not all the time.
-+
-+Fixes: 40ca66e7e52bb63e3eee2514855fcf3ad2df7673
-+---
-+ m4/ax_check_glx.m4 | 4 ++--
-+ 1 file changed, 2 insertions(+), 2 deletions(-)
-+
-+diff --git a/m4/ax_check_glx.m4 b/m4/ax_check_glx.m4
-+index c7890d9..b5027f9 100644
-+--- a/m4/ax_check_glx.m4
-++++ b/m4/ax_check_glx.m4
-+@@ -61,7 +61,7 @@
-+ #   modified version of the Autoconf Macro, you may extend this special
-+ #   exception to the GPL to apply to your modified version as well.
-+ 
-+-#serial 9
-++#serial 10
-+ 
-+ # example program
-+ m4_define([_AX_CHECK_GLX_PROGRAM],
-+@@ -183,7 +183,7 @@ AC_DEFUN([_AX_CHECK_GLX_HEADERS],
-+ AC_DEFUN([_AX_CHECK_GLX_MANUAL_LIBS_GENERIC],
-+ [dnl
-+  ax_check_glx_manual_libs_generic_extra_libs="$1"
-+- m4_if($1, [], m4_fatal([$0: argument must not be empty]))
-++ m4_if($1, [], [m4_fatal([$0: argument must not be empty])])
-+ 
-+  AC_LANG_PUSH([C])
-+  _AX_CHECK_GLX_SAVE_FLAGS()
-+-- 
-+2.46.1
-+
-diff --git a/pkgs/by-name/au/autoconf-archive/0003-ax_switch_flags.m4-properly-quote-m4_fatal.patch b/pkgs/by-name/au/autoconf-archive/0003-ax_switch_flags.m4-properly-quote-m4_fatal.patch
-new file mode 100644
-index 000000000000..d3b8f18dc0e8
---- /dev/null
-+++ b/pkgs/by-name/au/autoconf-archive/0003-ax_switch_flags.m4-properly-quote-m4_fatal.patch
-@@ -0,0 +1,32 @@
-+From 3a23daa3da0eb1a256fda631867e19345d5f6e3a Mon Sep 17 00:00:00 2001
-+From: Eli Schwartz <eschwartz93@gmail.com>
-+Date: Sat, 19 Oct 2024 21:58:52 -0400
-+Subject: [PATCH 3/3] ax_switch_flags.m4: properly quote m4_fatal
-+
-+It needs to only run as an argument of m4_if, not all the time.
-+
-+Fixes: 2adff78e224c908fd58df91852c8301c25777a8f
-+---
-+ m4/ax_switch_flags.m4 | 4 ++--
-+ 1 file changed, 2 insertions(+), 2 deletions(-)
-+
-+diff --git a/m4/ax_switch_flags.m4 b/m4/ax_switch_flags.m4
-+index dc79d1e..777aeb0 100644
-+--- a/m4/ax_switch_flags.m4
-++++ b/m4/ax_switch_flags.m4
-+@@ -36,10 +36,10 @@
-+ #   and this notice are preserved. This file is offered as-is, without any
-+ #   warranty.
-+ 
-+-#serial 5
-++#serial 6
-+ 
-+ AC_DEFUN([AX_SWITCH_FLAGS], [
-+-  m4_if($1, [], m4_fatal([$0: namespace is empty]))
-++  m4_if($1, [], [m4_fatal([$0: namespace is empty])])
-+   AC_REQUIRE(AX_SAVE_FLAGS)
-+   AC_REQUIRE(AX_RESTORE_FLAGS)
-+   AX_SAVE_FLAGS($1[])
-+-- 
-+2.46.1
-+
-diff --git a/pkgs/by-name/au/autoconf-archive/package.nix b/pkgs/by-name/au/autoconf-archive/package.nix
-index a507fd8094ef..8ac14c61bda4 100644
---- a/pkgs/by-name/au/autoconf-archive/package.nix
-+++ b/pkgs/by-name/au/autoconf-archive/package.nix
-@@ -9,6 +9,15 @@ stdenv.mkDerivation rec {
-     hash = "sha256-e81dABkW86UO10NvT3AOPSsbrePtgDIZxZLWJQKlc2M=";
-   };
+diff --git a/pkgs/os-specific/linux/systemd/0019-Revert-boot-Make-initrd_prepare-semantically-equival.patch b/pkgs/os-specific/linux/systemd/0019-Revert-boot-Make-initrd_prepare-semantically-equival.patch
+deleted file mode 100644
+index f33b730d015a..000000000000
+--- a/pkgs/os-specific/linux/systemd/0019-Revert-boot-Make-initrd_prepare-semantically-equival.patch
++++ /dev/null
+@@ -1,150 +0,0 @@
+-From bc1abc37f1cf0368d9c320c9d3845154d85f66b1 Mon Sep 17 00:00:00 2001
+-From: Alyssa Ross <hi@alyssa.is>
+-Date: Mon, 11 Nov 2024 23:09:21 +0100
+-Subject: [PATCH] Revert "boot: Make initrd_prepare() semantically equivalent
+- to combine_initrds()"
+-
+-This reverts commit d64193a2a652b15db9cb9ed10c6b77a17ca46cd2.
+-
+-This breaks boot on Apple Silicon, and probably other platforms with no memory
+-mapped below 4G.
+-
+-Link: https://github.com/systemd/systemd/issues/35026
+----
+- src/boot/efi/boot.c | 60 ++++++++++++---------------------------------
+- 1 file changed, 16 insertions(+), 44 deletions(-)
+-
+-diff --git a/src/boot/efi/boot.c b/src/boot/efi/boot.c
+-index ecbb4e0509..f94b59db59 100644
+---- a/src/boot/efi/boot.c
+-+++ b/src/boot/efi/boot.c
+-@@ -11,7 +11,6 @@
+- #include "initrd.h"
+- #include "linux.h"
+- #include "measure.h"
+--#include "memory-util-fundamental.h"
+- #include "part-discovery.h"
+- #include "pe.h"
+- #include "proto/block-io.h"
+-@@ -2249,18 +2248,18 @@ static EFI_STATUS initrd_prepare(
+-                 EFI_FILE *root,
+-                 const BootEntry *entry,
+-                 char16_t **ret_options,
+--                Pages *ret_initrd_pages,
+-+                void **ret_initrd,
+-                 size_t *ret_initrd_size) {
+- 
+-         assert(root);
+-         assert(entry);
+-         assert(ret_options);
+--        assert(ret_initrd_pages);
+-+        assert(ret_initrd);
+-         assert(ret_initrd_size);
+- 
+-         if (entry->type != LOADER_LINUX || !entry->initrd) {
+-                 *ret_options = NULL;
+--                *ret_initrd_pages = (Pages) {};
+-+                *ret_initrd = NULL;
+-                 *ret_initrd_size = 0;
+-                 return EFI_SUCCESS;
+-         }
+-@@ -2274,6 +2273,7 @@ static EFI_STATUS initrd_prepare(
+- 
+-         EFI_STATUS err;
+-         size_t size = 0;
+-+        _cleanup_free_ uint8_t *initrd = NULL;
+- 
+-         STRV_FOREACH(i, entry->initrd) {
+-                 _cleanup_free_ char16_t *o = options;
+-@@ -2292,58 +2292,30 @@ static EFI_STATUS initrd_prepare(
+-                 if (err != EFI_SUCCESS)
+-                         return err;
+- 
+--                if (!INC_SAFE(&size, ALIGN4(info->FileSize)))
+--                        return EFI_OUT_OF_RESOURCES;
+--        }
+--
+--        _cleanup_pages_ Pages pages = xmalloc_pages(
+--                AllocateMaxAddress,
+--                EfiLoaderData,
+--                EFI_SIZE_TO_PAGES(size),
+--                UINT32_MAX /* Below 4G boundary. */);
+--        uint8_t *p = PHYSICAL_ADDRESS_TO_POINTER(pages.addr);
+--
+--        STRV_FOREACH(i, entry->initrd) {
+--                _cleanup_(file_closep) EFI_FILE *handle = NULL;
+--                err = root->Open(root, &handle, *i, EFI_FILE_MODE_READ, 0);
+--                if (err != EFI_SUCCESS)
+--                        return err;
+--
+--                _cleanup_free_ EFI_FILE_INFO *info = NULL;
+--                err = get_file_info(handle, &info, NULL);
+--                if (err != EFI_SUCCESS)
+--                        return err;
+--
+-                 if (info->FileSize == 0) /* Automatically skip over empty files */
+-                         continue;
+- 
+--                size_t read_size = info->FileSize;
+--                err = chunked_read(handle, &read_size, p);
+-+                size_t new_size, read_size = info->FileSize;
+-+                if (!ADD_SAFE(&new_size, size, read_size))
+-+                        return EFI_OUT_OF_RESOURCES;
+-+                initrd = xrealloc(initrd, size, new_size);
+-+
+-+                err = chunked_read(handle, &read_size, initrd + size);
+-                 if (err != EFI_SUCCESS)
+-                         return err;
+- 
+-                 /* Make sure the actual read size is what we expected. */
+--                assert(read_size == info->FileSize);
+--                p += read_size;
+--
+--                size_t pad;
+--                pad = ALIGN4(read_size) - read_size;
+--                if (pad == 0)
+--                        continue;
+--
+--                memzero(p, pad);
+--                p += pad;
+-+                assert(size + read_size == new_size);
+-+                size = new_size;
+-         }
+- 
+--        assert(PHYSICAL_ADDRESS_TO_POINTER(pages.addr + size) == p);
+--
+-         if (entry->options) {
+-                 _cleanup_free_ char16_t *o = options;
+-                 options = xasprintf("%ls %ls", o, entry->options);
+-         }
+- 
+-         *ret_options = TAKE_PTR(options);
+--        *ret_initrd_pages = TAKE_STRUCT(pages);
+-+        *ret_initrd = TAKE_PTR(initrd);
+-         *ret_initrd_size = size;
+-         return EFI_SUCCESS;
+- }
+-@@ -2373,9 +2345,9 @@ static EFI_STATUS image_start(
+-                 return log_error_status(err, "Error making file device path: %m");
+- 
+-         size_t initrd_size = 0;
+--        _cleanup_pages_ Pages initrd_pages = {};
+-+        _cleanup_free_ void *initrd = NULL;
+-         _cleanup_free_ char16_t *options_initrd = NULL;
+--        err = initrd_prepare(image_root, entry, &options_initrd, &initrd_pages, &initrd_size);
+-+        err = initrd_prepare(image_root, entry, &options_initrd, &initrd, &initrd_size);
+-         if (err != EFI_SUCCESS)
+-                 return log_error_status(err, "Error preparing initrd: %m");
+- 
+-@@ -2393,7 +2365,7 @@ static EFI_STATUS image_start(
+-         }
+- 
+-         _cleanup_(cleanup_initrd) EFI_HANDLE initrd_handle = NULL;
+--        err = initrd_register(PHYSICAL_ADDRESS_TO_POINTER(initrd_pages.addr), initrd_size, &initrd_handle);
+-+        err = initrd_register(initrd, initrd_size, &initrd_handle);
+-         if (err != EFI_SUCCESS)
+-                 return log_error_status(err, "Error registering initrd: %m");
+- 
+--- 
+-2.47.0
+-
+diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+index 5f86cfb32f6a..425775e9dd16 100644
+--- a/pkgs/os-specific/linux/systemd/default.nix
++++ b/pkgs/os-specific/linux/systemd/default.nix
+@@ -232,7 +232,6 @@ stdenv.mkDerivation (finalAttrs: {
+     ./0015-tpm2_context_init-fix-driver-name-checking.patch
+     ./0016-systemctl-edit-suggest-systemdctl-edit-runtime-on-sy.patch
+     ./0017-meson.build-do-not-create-systemdstatedir.patch
+-    ./0019-Revert-boot-Make-initrd_prepare-semantically-equival.patch
  
-+  patches = [
-+    # cherry-picked changes from
-+    # https://git.savannah.gnu.org/gitweb/?p=autoconf-archive.git;a=commit;h=fadde164479a926d6b56dd693ded2a4c36ed89f0
-+    # can be removed on next release
-+    ./0001-ax_check_gl.m4-properly-quote-m4_fatal.patch
-+    ./0002-ax_check_glx.m4-properly-quote-m4_fatal.patch
-+    ./0003-ax_switch_flags.m4-properly-quote-m4_fatal.patch
-+  ];
-+
-   strictDeps = true;
-   enableParallelBuilding = true;
- 
+     # https://github.com/systemd/systemd/issues/33392
+     (fetchpatch2 {

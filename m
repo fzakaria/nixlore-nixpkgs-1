@@ -1,17 +1,17 @@
-From: "tejing1" <tejing1@users.noreply.github.com>
+From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/activation, switch-to-configuration-ng, doc: improve NIXOS_LUSTRATE installation experience
-Date: Sat, 30 Nov 2024 02:34:30 +0000
-Message-ID: <349049.c2508796077@nixpkgs.nixlore.dev>
-In-Reply-To: <349049@nixpkgs.nixlore.dev>
-References: <349049@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: haskellPackages.unordered-containers checks are freezing
+Date: Sat, 30 Nov 2024 17:04:44 +0000
+Message-ID: <349053.c2509073915@nixpkgs.nixlore.dev>
+In-Reply-To: <349053@nixpkgs.nixlore.dev>
+References: <349053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349049#issuecomment-2508796077
-X-GitHub-Login: tejing1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349053#issuecomment-2509073915
+X-GitHub-Login: surfaceflinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed `switch-to-configuration-ng`. I don't know rust, but it turned out to be just as trivial a change as for the perl version.
+#359690 got merged and should be available in unstable soon https://nixpk.gs/pr-tracker.html?pr=359690
 
-I can now say I've tested these instructions in practice (on both BIOS and UEFI installs of debian 12), and they work.
+@sternenseemann maybe it should also get backported to 24.11?

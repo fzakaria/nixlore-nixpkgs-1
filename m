@@ -1,55 +1,67 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] postgresql_16: 16.4 -> 16.5
-Date: Sat, 30 Nov 2024 14:17:59 +0000
-Message-ID: <360437.patch.88cd14d0f245@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] postgresql: drop build-time dependency on GHC
+Date: Sat, 30 Nov 2024 14:18:00 +0000
+Message-ID: <360437.patch.ef7dc14ab428@nixpkgs.nixlore.dev>
 In-Reply-To: <360437@nixpkgs.nixlore.dev>
 References: <360437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360437/commits/88cd14d0f2452dfd8573d0db26d041a25c470fb9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360437/commits/ef7dc14ab4287c6644c914c3949a9f99a2c41bc6
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release Notes:
-https://www.postgresql.org/about/news/postgresql-171-165-159-1414-1317-and-1221-released-2955/
+This replaces `writeShellApplication` with `writeShellScriptBin` that
+doesn't perform a shellcheck. This makes it way easier to build
+postgresql on staging since GHC is super slow to build, even with pretty
+powerful machines.
 
-(cherry picked from commit 797b544bda2f9b921c9757c422aa68a1de1b431b)
-(cherry picked from commit 77ea13f37774efb6360729f03767ef72b1333e4f)
+Also Haskell updates are currently merged straight into master which
+means that postgresql and all reverse dependencies require a rebuild on
+master then[1].
+
+[1] https://github.com/NixOS/nixpkgs/pull/354270#issuecomment-2463196665
+
+(cherry picked from commit 4cd083a3cdf25fce6d1c0bb232e241681fad34ca)
+(cherry picked from commit a40d887561d5f4a6d330181891d78174f82e84e4)
 ---
- pkgs/servers/sql/postgresql/16.nix      | 4 ++--
- pkgs/servers/sql/postgresql/generic.nix | 7 -------
- 2 files changed, 2 insertions(+), 9 deletions(-)
+ pkgs/servers/sql/postgresql/generic.nix  | 7 ++-----
+ pkgs/servers/sql/postgresql/pg_config.sh | 2 ++
+ 2 files changed, 4 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/servers/sql/postgresql/16.nix b/pkgs/servers/sql/postgresql/16.nix
-index 16215d890be4..d8322f42d387 100644
---- a/pkgs/servers/sql/postgresql/16.nix
-+++ b/pkgs/servers/sql/postgresql/16.nix
-@@ -1,6 +1,6 @@
- import ./generic.nix {
--  version = "16.4";
--  hash = "sha256-lxdm1kWqc+k7nvTjvkQgG09FtUdwlbBJElQD+fM4bW8=";
-+  version = "16.5";
-+  hash = "sha256-psu7cDf5jLivp9OXC3xIBAzwKxFeOSU6DAN6i7jnePA=";
-   muslPatches = {
-     dont-use-locale-a = {
-       url = "https://git.alpinelinux.org/aports/plain/main/postgresql16/dont-use-locale-a-on-musl.patch?id=08a24be262339fd093e641860680944c3590238e";
 diff --git a/pkgs/servers/sql/postgresql/generic.nix b/pkgs/servers/sql/postgresql/generic.nix
-index 4630b766fd67..8a0069764a00 100644
+index 8a0069764a00..af643c6c0e2b 100644
 --- a/pkgs/servers/sql/postgresql/generic.nix
 +++ b/pkgs/servers/sql/postgresql/generic.nix
-@@ -157,13 +157,6 @@ let
-         src = ./patches/locale-binary-path.patch;
-         locale = "${if stdenv.hostPlatform.isDarwin then darwin.adv_cmds else lib.getBin stdenv.cc.libc}/bin/locale";
-       })
--    ] ++ lib.optionals (olderThan "17" && atLeast "16") [
--      # TODO: Remove this with the next set of minor releases
--      (fetchpatch ({
--          url = "https://github.com/postgres/postgres/commit/b27622c90869aab63cfe22159a459c57768b0fa4.patch";
--          hash = "sha256-7G+BkJULhyx6nlMEjClcr2PJg6awgymZHr2JgGhXanA=";
--          excludes = [ "doc/*" ];
--        }))
-     ] ++ lib.optionals stdenv'.hostPlatform.isMusl (
-       # Using fetchurl instead of fetchpatch on purpose: https://github.com/NixOS/nixpkgs/issues/240141
-       map fetchurl (lib.attrValues muslPatches)
+@@ -7,7 +7,7 @@ let
+       , pkg-config, libxml2, tzdata, libkrb5, substituteAll, darwin
+       , linux-pam, bison, flex, perl, docbook_xml_dtd_45, docbook-xsl-nons, libxslt
+ 
+-      , removeReferencesTo, writeShellApplication
++      , removeReferencesTo, writeShellScriptBin
+ 
+       , systemdSupport ? lib.meta.availableOn stdenv.hostPlatform systemdLibs
+       , gssSupport ? with stdenv.hostPlatform; !isWindows && !isStatic
+@@ -49,10 +49,7 @@ let
+       else
+         stdenv;
+ 
+-    pg_config = writeShellApplication {
+-      name = "pg_config";
+-      text = builtins.readFile ./pg_config.sh;
+-    };
++    pg_config = writeShellScriptBin "pg_config" (builtins.readFile ./pg_config.sh);
+   in stdenv'.mkDerivation (finalAttrs: {
+     inherit version;
+     pname = pname + lib.optionalString jitSupport "-jit";
+diff --git a/pkgs/servers/sql/postgresql/pg_config.sh b/pkgs/servers/sql/postgresql/pg_config.sh
+index 9538b213fb97..d6293999a12d 100644
+--- a/pkgs/servers/sql/postgresql/pg_config.sh
++++ b/pkgs/servers/sql/postgresql/pg_config.sh
+@@ -1,3 +1,5 @@
++set -euo pipefail
++
+ # The real pg_config needs to be in the same path as the "postgres" binary
+ # to return proper paths. However, we want it in the -dev output to prevent
+ # cyclic references and to prevent blowing up the runtime closure. Thus, we

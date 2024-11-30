@@ -1,47 +1,84 @@
-From: "ChandlerSwift" <ChandlerSwift@users.noreply.github.com>
+From: "Chandler Swift" <chandler@chandlerswift.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] factorio-experimental: 2.0.22 -> 2.0.23
-Date: Sat, 30 Nov 2024 16:00:23 +0000
-Message-ID: <360473@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] factorio-experimental: 2.0.22 -> 2.0.23
+Date: Sat, 30 Nov 2024 16:00:24 +0000
+Message-ID: <360473.patch.37e014c97fbc@nixpkgs.nixlore.dev>
+In-Reply-To: <360473@nixpkgs.nixlore.dev>
+References: <360473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360473
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360473/commits/37e014c97fbccf930de265542b6a18f7da3c0aea
 X-GitHub-Login: ChandlerSwift
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://forums.factorio.com/123194
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/fa/factorio/versions.json | 32 +++++++++++++-------------
+ 1 file changed, 16 insertions(+), 16 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/360473
-base-commit: 60a1ffe606ada6e593e311da77c33be5192de4ea
+diff --git a/pkgs/by-name/fa/factorio/versions.json b/pkgs/by-name/fa/factorio/versions.json
+index f230733a6d14..44d500cdab3c 100644
+--- a/pkgs/by-name/fa/factorio/versions.json
++++ b/pkgs/by-name/fa/factorio/versions.json
+@@ -3,14 +3,14 @@
+     "alpha": {
+       "experimental": {
+         "candidateHashFilenames": [
+-          "factorio_linux_2.0.22.tar.xz"
++          "factorio_linux_2.0.23.tar.xz"
+         ],
+-        "name": "factorio_alpha_x64-2.0.22.tar.xz",
++        "name": "factorio_alpha_x64-2.0.23.tar.xz",
+         "needsAuth": true,
+-        "sha256": "469fb0bd5e6a30e9a282ca0b4522e1cfc514f5726b8e1b1f3b7b4bc1003d6ca3",
++        "sha256": "3a3f27a5364d33896c8b35d352d0d2d6086b4ba98627eda71b26e57127309bfb",
+         "tarDirectory": "x64",
+-        "url": "https://factorio.com/get-download/2.0.22/alpha/linux64",
+-        "version": "2.0.22"
++        "url": "https://factorio.com/get-download/2.0.23/alpha/linux64",
++        "version": "2.0.23"
+       },
+       "stable": {
+         "candidateHashFilenames": [
+@@ -51,14 +51,14 @@
+     "expansion": {
+       "experimental": {
+         "candidateHashFilenames": [
+-          "factorio-space-age_linux_2.0.22.tar.xz"
++          "factorio-space-age_linux_2.0.23.tar.xz"
+         ],
+-        "name": "factorio_expansion_x64-2.0.22.tar.xz",
++        "name": "factorio_expansion_x64-2.0.23.tar.xz",
+         "needsAuth": true,
+-        "sha256": "67ae6c12897519e9d6851b045a5bf6f7fc15c08b4d927832959399492ab18dde",
++        "sha256": "8c6bb2c3afd198b8d5e1042f2babcb2db2d55645d1e84d9cfbba77cd83ae9e6a",
+         "tarDirectory": "x64",
+-        "url": "https://factorio.com/get-download/2.0.22/expansion/linux64",
+-        "version": "2.0.22"
++        "url": "https://factorio.com/get-download/2.0.23/expansion/linux64",
++        "version": "2.0.23"
+       },
+       "stable": {
+         "candidateHashFilenames": [
+@@ -75,15 +75,15 @@
+     "headless": {
+       "experimental": {
+         "candidateHashFilenames": [
+-          "factorio-headless_linux_2.0.22.tar.xz",
+-          "factorio_headless_x64_2.0.22.tar.xz"
++          "factorio-headless_linux_2.0.23.tar.xz",
++          "factorio_headless_x64_2.0.23.tar.xz"
+         ],
+-        "name": "factorio_headless_x64-2.0.22.tar.xz",
++        "name": "factorio_headless_x64-2.0.23.tar.xz",
+         "needsAuth": false,
+-        "sha256": "14c3eea7600fbe7f35bca52fe4c277e8f5e23b34c35ebebaa46c6752c750cb85",
++        "sha256": "e819fc9ad6df061bf9d4bffc91988dd18d0e3982c8b1c22c0525d78bda3ef216",
+         "tarDirectory": "x64",
+-        "url": "https://factorio.com/get-download/2.0.22/headless/linux64",
+-        "version": "2.0.22"
++        "url": "https://factorio.com/get-download/2.0.23/headless/linux64",
++        "version": "2.0.23"
+       },
+       "stable": {
+         "candidateHashFilenames": [

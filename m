@@ -1,15 +1,17 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/systems: elaborate properly with non-matching system / config / parsed args
-Date: Fri, 29 Nov 2024 23:48:15 +0000
-Message-ID: <351608.merged.1732924095@nixpkgs.nixlore.dev>
-In-Reply-To: <351608@nixpkgs.nixlore.dev>
-References: <351608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] halloy: fix add halloy url scheme handler
+Date: Sat, 30 Nov 2024 08:00:38 +0000
+Message-ID: <351700.r2470812955@nixpkgs.nixlore.dev>
+In-Reply-To: <351700@nixpkgs.nixlore.dev>
+References: <351700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351608
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351700#pullrequestreview-2470812955
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9396352fba8fbf8aa7e63fa6de3e083d163f60b6.
+Approved.
+
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>

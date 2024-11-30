@@ -1,15 +1,35 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] ant.hook: init, migrate a few packages
-Date: Sat, 30 Nov 2024 22:35:02 +0000
-Message-ID: <357162.c2509416854@nixpkgs.nixlore.dev>
-In-Reply-To: <357162@nixpkgs.nixlore.dev>
-References: <357162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kanboard: init at 1.2.42
+Date: Sat, 30 Nov 2024 23:54:18 +0000
+Message-ID: <357229.rc1864673073@nixpkgs.nixlore.dev>
+In-Reply-To: <357229.rc1864102195@nixpkgs.nixlore.dev>
+References: <357229@nixpkgs.nixlore.dev> <357229.rc1864102195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357162#issuecomment-2509416854
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357229#discussion_r1864673073
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ant itself also does that. In [its GitHub repository](https://github.com/apache/ant/tree/375b5132adfb66953cc698aedebb9b356c1ca180), `build.xml`, `check.xml`, `docs.xml`, `fetch.xml`, and a handful more are present.
+> diff --git a/nixos/tests/web-apps/kanboard.nix b/nixos/tests/web-apps/kanboard.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +
+> +  {
+> +    name = "kanboard";
+> +    meta.maintainers = with pkgs.lib.maintainers; [ yzx9 ];
+> +
+> +    nodes = {
+> +      machine =
+> +        { ... }:
+
+I meant you should be able to remove the entire lambda -- as in make the definition
+
+```nix
+{
+  machine = {
+    # ...
+  };
+}
+```

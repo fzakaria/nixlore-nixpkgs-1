@@ -1,124 +1,15 @@
-From: "Leah Amelia Chen" <hi@pluie.me>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gg-jj: init at 0.23.0
-Date: Sat, 30 Nov 2024 09:33:58 +0000
-Message-ID: <360354.patch.65350680a0b8@nixpkgs.nixlore.dev>
-In-Reply-To: <360354@nixpkgs.nixlore.dev>
-References: <360354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mate.mate-system-monitor: fix cross compilation, format with nixfmt
+Date: Sat, 30 Nov 2024 09:35:09 +0000
+Message-ID: <360186.merged.1732959309@nixpkgs.nixlore.dev>
+In-Reply-To: <360186@nixpkgs.nixlore.dev>
+References: <360186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360354/commits/65350680a0b852f8991389f2f7f5395816159743
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360186
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gg/gg-jj/package.nix | 99 +++++++++++++++++++++++++++++++
- 1 file changed, 99 insertions(+)
- create mode 100644 pkgs/by-name/gg/gg-jj/package.nix
-
-diff --git a/pkgs/by-name/gg/gg-jj/package.nix b/pkgs/by-name/gg/gg-jj/package.nix
-new file mode 100644
-index 000000000000..a2d89037f435
---- /dev/null
-+++ b/pkgs/by-name/gg/gg-jj/package.nix
-@@ -0,0 +1,99 @@
-+{
-+  lib,
-+  stdenv,
-+
-+  rustPlatform,
-+  fetchFromGitHub,
-+  fetchNpmDeps,
-+  yq,
-+
-+  cargo-tauri,
-+  cargo,
-+  rustc,
-+  nodejs,
-+  npmHooks,
-+  pkg-config,
-+  wrapGAppsHook3,
-+
-+  openssl,
-+  webkitgtk_4_1,
-+  apple-sdk_11,
-+
-+  versionCheckHook,
-+  nix-update-script,
-+}:
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "gg";
-+  version = "0.23.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "gulbanana";
-+    repo = "gg";
-+    rev = "refs/tags/v${finalAttrs.version}";
-+    hash = "sha256-iQxPJgMxBtyindkNdQkehwPf7ZgWCI09PToqs2y1Hfw=";
-+  };
-+
-+  cargoRoot = "src-tauri";
-+  buildAndTestSubdir = "src-tauri";
-+
-+  # FIXME: Switch back to cargoHash when https://github.com/NixOS/nixpkgs/issues/356811 is fixed
-+  cargoDeps = rustPlatform.fetchCargoTarball {
-+    inherit (finalAttrs) pname version src;
-+    sourceRoot = "${finalAttrs.src.name}/${finalAttrs.cargoRoot}";
-+    hash = "sha256-Lr/0GkWHvfDy/leRLxisuTzGPZYFo2beHq9UCl6XlDo=";
-+
-+    nativeBuildInputs = [ yq ];
-+
-+    # Work around https://github.com/rust-lang/cargo/issues/10801
-+    # See https://discourse.nixos.org/t/rust-tauri-v2-error-no-matching-package-found/56751/4
-+    preBuild = ''
-+      tomlq -it '.dependencies.tauri.features += ["native-tls"]' Cargo.toml
-+    '';
-+  };
-+
-+  npmDeps = fetchNpmDeps {
-+    inherit (finalAttrs) pname version src;
-+    hash = "sha256-SMz1ohPSF5tvf2d3is4PXhnjHG9hHuS5NYmHbe46HaU=";
-+  };
-+
-+  nativeBuildInputs = [
-+    cargo-tauri.hook
-+    rustPlatform.cargoSetupHook
-+    cargo
-+    rustc
-+    nodejs
-+    npmHooks.npmConfigHook
-+    pkg-config
-+    wrapGAppsHook3
-+  ];
-+
-+  buildInputs =
-+    [ openssl ]
-+    ++ lib.optionals stdenv.hostPlatform.isLinux [
-+      webkitgtk_4_1
-+    ]
-+    ++ lib.optional stdenv.hostPlatform.isDarwin apple-sdk_11;
-+
-+  env.OPENSSL_NO_VENDOR = true;
-+
-+  postInstall = lib.optionals stdenv.hostPlatform.isDarwin ''
-+    mkdir -p $out/bin
-+    ln -s $out/Applications/gg.app/Contents/MacOS/gg $out/bin/gg
-+  '';
-+
-+  # The generated Darwin bundle cannot be tested in the same way as a standalone Linux executable
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "GUI for the version control system Jujutsu";
-+    homepage = "https://github.com/gulbanana/gg";
-+    changelog = "https://github.com/gulbanana/gg/blob/${finalAttrs.src.rev}/CHANGELOG.md";
-+    license = with lib.licenses; [ asl20 ];
-+    inherit (cargo-tauri.hook.meta) platforms;
-+    maintainers = with lib.maintainers; [ pluiedev ];
-+    mainProgram = "gg";
-+  };
-+})
+Merged into master as 14df465130abb049d71e284c13cbaf0ac7ae42c6.

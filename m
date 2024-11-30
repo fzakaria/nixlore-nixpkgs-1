@@ -1,38 +1,69 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "itepastra" <itepastra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mlx42: 2.4.0 -> 2.4.1
-Date: Sat, 30 Nov 2024 08:25:19 +0000
-Message-ID: <360338.patch.be214b4f0ef9@nixpkgs.nixlore.dev>
-In-Reply-To: <360338@nixpkgs.nixlore.dev>
-References: <360338@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] workflows/eval: add markdown of added, removed and changed
+Date: Sat, 30 Nov 2024 08:28:04 +0000
+Message-ID: <360339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360338/commits/be214b4f0ef99927fc2b7fdb73ac5e3aed22f1bb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360339
+X-GitHub-Login: itepastra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ml/mlx42/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Makes the github action for eval output the added, removed and changed paths in the summary.
 
-diff --git a/pkgs/by-name/ml/mlx42/package.nix b/pkgs/by-name/ml/mlx42/package.nix
-index 16634879e2f3..5bedd585948f 100644
---- a/pkgs/by-name/ml/mlx42/package.nix
-+++ b/pkgs/by-name/ml/mlx42/package.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "mlx42";
--  version = "2.4.0";
-+  version = "2.4.1";
- 
-   src = fetchFromGitHub {
-     owner = "codam-coding-college";
-     repo = "MLX42";
-     rev = "refs/tags/v${finalAttrs.version}";
--    hash = "sha256-jYcBvvx0Xfc/wDWSUROfQeRvn+tWvSS0ymKO1iuzg8w=";
-+    hash = "sha256-/HCP6F7N+J97n4orlLxg/4agEoq4+rJdpeW/3q+DI1I=";
-   };
- 
-   postPatch =
+The paths were already available in json format in `changed-paths.json`.
+This PR adds a human-readable representation to the summary of the format (not in a code block)
+```
+## Added
+
+
+## Removed
+
+graalvmCEPackages.graalvm-ce-musl
+graalvmCEPackages.stdenv
+
+## Changed
+
+babashka
+babashka-unwrapped
+bbin
+certificate-ripper
+clj-kondo
+cljfmt
+clojure-lsp
+cq
+dapl-native
+dbqn-native
+graalvm-ce
+graalvmCEPackages.graaljs
+graalvmCEPackages.graalnodejs
+graalvmCEPackages.graalpy
+graalvmCEPackages.graalvm-ce
+graalvmCEPackages.truffleruby
+jet
+neil
+obb
+scala-update
+tests.writers.bin.babashka
+tests.writers.simple.babashka
+tests.writers.wrapping.babashka
+tests.writers.wrapping.babashka-bin
+vscode-extensions.betterthantomorrow.calva
+yamlscript
+zprint
+```
+## Things done
+
+created https://github.com/itepastra/nixpkgs/pull/3 to see what the result looks like
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/360339
+base-commit: e30e3649008fc1ffc1c3cc895a333b316901a06e

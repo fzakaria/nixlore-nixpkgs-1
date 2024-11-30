@@ -1,32 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "pwaller" <pwaller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mdformat: 0.7.18 -> 0.7.19
-Date: Sat, 30 Nov 2024 12:46:58 +0000
-Message-ID: <360409.patch.8b3d16a807d9@nixpkgs.nixlore.dev>
-In-Reply-To: <360409@nixpkgs.nixlore.dev>
-References: <360409@nixpkgs.nixlore.dev>
+Subject: Re: rsync build varies according to kernel cmdline ipv6.disable
+Date: Sat, 30 Nov 2024 12:48:08 +0000
+Message-ID: <360152.c2508951801@nixpkgs.nixlore.dev>
+In-Reply-To: <360152@nixpkgs.nixlore.dev>
+References: <360152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360409/commits/8b3d16a807d9aa63b0ad73d015fe687ae220623e
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/360152#issuecomment-2508951801
+X-GitHub-Login: pwaller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/executablebooks/mdformat/blob/0.7.19/docs/users/changelog.md
----
- pkgs/development/python-modules/mdformat/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/python-modules/mdformat/default.nix b/pkgs/development/python-modules/mdformat/default.nix
-index 29f62b9f6893..3998c6e7de4c 100644
---- a/pkgs/development/python-modules/mdformat/default.nix
-+++ b/pkgs/development/python-modules/mdformat/default.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage rec {
-   pname = "mdformat";
--  version = "0.7.18";
-+  version = "0.7.19";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
+Per @raboof's suggestion on matrix, `--enable-ipv6` skips the configure check, and defines HAVE_INET6 on my ipv6.disable=1 machine.

@@ -1,82 +1,164 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python312Packages.cache: init at 1.0.3
-Date: Sat, 30 Nov 2024 12:19:38 +0000
-Message-ID: <360391.patch.f02092f1875b@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python312Packages.msticpy: init at 2.14.0
+Date: Sat, 30 Nov 2024 12:19:39 +0000
+Message-ID: <360391.patch.7c5423a666f9@nixpkgs.nixlore.dev>
 In-Reply-To: <360391@nixpkgs.nixlore.dev>
 References: <360391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360391/commits/f02092f1875bed51c9562b529385ce1393665e9f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360391/commits/7c5423a666f990637aa42a15862458204784ff85
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Module for caching
+Microsoft Threat Intelligence Security Tools
 
-https://github.com/jneen/python-cache
+https://github.com/microsoft/msticpy
 ---
- .../python-modules/cache/default.nix          | 40 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/development/python-modules/cache/default.nix
+ .../python-modules/msticpy/default.nix        | 122 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |   2 +
+ 2 files changed, 124 insertions(+)
+ create mode 100644 pkgs/development/python-modules/msticpy/default.nix
 
-diff --git a/pkgs/development/python-modules/cache/default.nix b/pkgs/development/python-modules/cache/default.nix
+diff --git a/pkgs/development/python-modules/msticpy/default.nix b/pkgs/development/python-modules/msticpy/default.nix
 new file mode 100644
-index 000000000000..678b394b5a67
+index 000000000000..737a54b83f26
 --- /dev/null
-+++ b/pkgs/development/python-modules/cache/default.nix
-@@ -0,0 +1,40 @@
++++ b/pkgs/development/python-modules/msticpy/default.nix
+@@ -0,0 +1,122 @@
 +{
 +  lib,
++  attrs,
++  azure-common,
++  azure-core,
++  azure-identity,
++  azure-keyvault-secrets,
++  azure-kusto-data,
++  azure-mgmt-keyvault,
++  azure-mgmt-subscription,
++  azure-monitor-query,
++  beautifulsoup4,
++  bokeh,
 +  buildPythonPackage,
++  cache,
++  cryptography,
++  deprecated,
++  dnspython,
 +  fetchFromGitHub,
++  folium,
++  geoip2,
++  html5lib,
++  httpx,
++  importlib-resources,
++  ipython,
++  ipywidgets,
++  keyring,
++  lxml,
++  markdown,
++  msal-extensions,
++  msal,
++  msrest,
++  msrestazure,
++  nest-asyncio,
++  networkx,
++  packaging,
++  pandas,
++  pydantic,
++  pygments,
++  pyjwt,
++  pythonOlder,
++  pyyaml,
 +  setuptools,
-+  pytestCheckHook,
++  tldextract,
++  tqdm,
++  typing-extensions,
++  urllib3,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "cache";
-+  version = "1.0.3";
++  pname = "msticpy";
++  version = "2.14.0";
 +  pyproject = true;
 +
++  disabled = pythonOlder "3.8";
++
 +  src = fetchFromGitHub {
-+    owner = "jneen";
-+    repo = "python-cache";
++    owner = "microsoft";
++    repo = "msticpy";
 +    rev = "refs/tags/v${version}";
-+    hash = "sha256-vfVNo2B9fnjyjgR7cGrcsi9srWcTs3s8fhmvNF8okN0=";
++    hash = "sha256-9qTcXcgUxjSLbsWT7O9ilYuRRPPyN0v9NzUkbd4cIn0=";
 +  };
++
++  pythonRelaxDeps = [ "bokeh" ];
 +
 +  build-system = [ setuptools ];
 +
-+  nativeCheckInputs = [ pytestCheckHook ];
-+
-+  pythonImportsCheck = [ "cache" ];
-+
-+  disabledTests = [
-+    # Tests are out-dated
-+    "test_arguments"
-+    "test_hash_arguments"
++  dependencies = [
++    attrs
++    azure-common
++    azure-core
++    azure-identity
++    azure-keyvault-secrets
++    azure-kusto-data
++    azure-mgmt-keyvault
++    azure-mgmt-subscription
++    azure-monitor-query
++    beautifulsoup4
++    bokeh
++    cryptography
++    deprecated
++    dnspython
++    folium
++    geoip2
++    html5lib
++    httpx
++    importlib-resources
++    ipython
++    ipywidgets
++    keyring
++    lxml
++    msal
++    msal-extensions
++    msrest
++    msrestazure
++    nest-asyncio
++    networkx
++    packaging
++    pandas
++    pydantic
++    pygments
++    pyjwt
++    pyyaml
++    tldextract
++    tqdm
++    typing-extensions
++    urllib3
 +  ];
 +
++  # Test requires network access
++  doCheck = false;
++
++  pythonImportsCheck = [ "msticpy" ];
++
 +  meta = {
-+    description = "Module for caching";
-+    homepage = "https://github.com/jneen/python-cache";
-+    changelog = "https://github.com/jneen/python-cache/releases/tag/v${version}";
++    description = "Microsoft Threat Intelligence Security Tools";
++    homepage = "https://github.com/microsoft/msticpy";
++    changelog = "https://github.com/microsoft/msticpy/releases/tag/v${version}";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 033bb020cc06..e3a86b7e7a0e 100644
+index e3a86b7e7a0e..ff07eb3d8e42 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1974,6 +1974,8 @@ self: super: with self; {
+@@ -8443,6 +8443,8 @@ self: super: with self; {
  
-   bz2file = callPackage ../development/python-modules/bz2file { };
+   mss = callPackage ../development/python-modules/mss { };
  
-+  cache = callPackage ../development/python-modules/cache { };
++  msticpy = callPackage ../development/python-modules/msticpy { };
 +
-   cachecontrol = callPackage ../development/python-modules/cachecontrol { };
+   msrestazure = callPackage ../development/python-modules/msrestazure { };
  
-   cached-ipaddress = callPackage ../development/python-modules/cached-ipaddress { };
+   msrest = callPackage ../development/python-modules/msrest { };

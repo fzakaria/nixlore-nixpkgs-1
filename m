@@ -1,20 +1,17 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sqlelf: init at 0.3
-Date: Sat, 30 Nov 2024 17:22:52 +0000
-Message-ID: <278142.rc1864369827@nixpkgs.nixlore.dev>
-In-Reply-To: <278142.patch.b80606f754b3@nixpkgs.nixlore.dev>
-References: <278142@nixpkgs.nixlore.dev> <278142.patch.b80606f754b3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boot.resumeDevice: document this needs to be specified for systemd stage1
+Date: Sat, 30 Nov 2024 17:34:09 +0000
+Message-ID: <278122.c2509083396@nixpkgs.nixlore.dev>
+In-Reply-To: <278122@nixpkgs.nixlore.dev>
+References: <278122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278142#discussion_r1864369827
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278122#issuecomment-2509083396
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sq/sqlelf/package.nix b/pkgs/by-name/sq/sqlelf/package.nix
-> @@ -0,0 +1,62 @@
-> +{ lib
-> +, stdenv
+> If I don't specify this option my machine never resumes from hibernation. If this is expected behavriour, should I raise an issue?
 
-Please format with the new formatter.
+Yes, you should (if it is still an issue)

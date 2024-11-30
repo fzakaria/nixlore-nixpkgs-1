@@ -1,69 +1,48 @@
-From: "itepastra" <itepastra@users.noreply.github.com>
+From: "Noa Aarts" <noa@voorwaarts.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] workflows/eval: add markdown of added, removed and changed
-Date: Sat, 30 Nov 2024 08:28:04 +0000
-Message-ID: <360339@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] github/workflows/eval: add markdown of added, removed and changed
+Date: Sat, 30 Nov 2024 08:28:05 +0000
+Message-ID: <360339.patch.0e27bc3f9e23@nixpkgs.nixlore.dev>
+In-Reply-To: <360339@nixpkgs.nixlore.dev>
+References: <360339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360339
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360339/commits/0e27bc3f9e23c20ad1e2f0b7399be165710dc5e6
 X-GitHub-Login: itepastra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Makes the github action for eval output the added, removed and changed paths in the summary.
-
-The paths were already available in json format in `changed-paths.json`.
-This PR adds a human-readable representation to the summary of the format (not in a code block)
-```
-## Added
-
-
-## Removed
-
-graalvmCEPackages.graalvm-ce-musl
-graalvmCEPackages.stdenv
-
-## Changed
-
-babashka
-babashka-unwrapped
-bbin
-certificate-ripper
-clj-kondo
-cljfmt
-clojure-lsp
-cq
-dapl-native
-dbqn-native
-graalvm-ce
-graalvmCEPackages.graaljs
-graalvmCEPackages.graalnodejs
-graalvmCEPackages.graalpy
-graalvmCEPackages.graalvm-ce
-graalvmCEPackages.truffleruby
-jet
-neil
-obb
-scala-update
-tests.writers.bin.babashka
-tests.writers.simple.babashka
-tests.writers.wrapping.babashka
-tests.writers.wrapping.babashka-bin
-vscode-extensions.betterthantomorrow.calva
-yamlscript
-zprint
-```
-## Things done
-
-created https://github.com/itepastra/nixpkgs/pull/3 to see what the result looks like
-
 ---
+ .github/workflows/eval.yml | 2 +-
+ ci/eval/default.nix        | 5 +++++
+ 2 files changed, 6 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/360339
-base-commit: e30e3649008fc1ffc1c3cc895a333b316901a06e
+diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
+index 90be4670e414..a4435345f4cd 100644
+--- a/.github/workflows/eval.yml
++++ b/.github/workflows/eval.yml
+@@ -210,7 +210,7 @@ jobs:
+             --arg beforeResultDir ./baseResult \
+             --arg afterResultDir ./prResult \
+             -o comparison
+-
++          cat comparison/step-summary.md >> "$GITHUB_STEP_SUMMARY"
+           # TODO: Request reviews from maintainers for packages whose files are modified in the PR
+ 
+       - name: Upload the combined results
+diff --git a/ci/eval/default.nix b/ci/eval/default.nix
+index efd8d6637a2d..775b259bfa87 100644
+--- a/ci/eval/default.nix
++++ b/ci/eval/default.nix
+@@ -261,6 +261,11 @@ let
+           --slurpfile after ${afterResultDir}/outpaths.json \
+           > $out/changed-paths.json
+ 
++        jq -r '
++        "## Added\n" + (.attrdiff.added | map("- \(. )") | join("\n")) + "\n" +
++        "## Removed\n" + (.attrdiff.removed | map("- \(. )") | join("\n")) + "\n" +
++        "## Changed\n" + (.attrdiff.changed | map("- \(. )") | join("\n")) + "\n"
++        ' < $out/changed-paths.json > $out/step-summary.md
+         # TODO: Compare eval stats
+       '';
+ 

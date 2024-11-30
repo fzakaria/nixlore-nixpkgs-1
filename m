@@ -1,19 +1,17 @@
-From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
+From: "shelvacu" <shelvacu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] omnisharp-roslyn: bump from .NET 6 to 8, add support for 9
-Date: Sat, 30 Nov 2024 23:44:42 +0000
-Message-ID: <360598.r2471278260@nixpkgs.nixlore.dev>
-In-Reply-To: <360598@nixpkgs.nixlore.dev>
-References: <360598@nixpkgs.nixlore.dev>
+Subject: Re: NixOS installer (still) cannot detect connection to internet
+Date: Sat, 30 Nov 2024 23:46:12 +0000
+Message-ID: <360593.c2509479687@nixpkgs.nixlore.dev>
+In-Reply-To: <360593@nixpkgs.nixlore.dev>
+References: <360593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360598#pullrequestreview-2471278260
-X-GitHub-Login: GGG-KILLER
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/360593#issuecomment-2509479687
+X-GitHub-Login: shelvacu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Please correct me if I'm wrong, but it seems the installer *correctly* detected that you were not connected to the internet (you had not selected an SSID or anything). The issue here is that it was unclear how to proceed. Perhaps the title should be "NixOS GUI installer has no instructions on how to connect to wifi"
 
-Can't run `nixpkgs-review` since I'm on my phone, but diff-wise it looks good.
-
-Reviewed-by: GGG-KILLER <GGG-KILLER@users.noreply.github.com>
+What you needed to do is click the wifi icon in the bottom right. The `wpa_supplicant` instructions only apply to the CLI install process, the GUI installer uses networkmanager and expects you to configure through the desktop interface.

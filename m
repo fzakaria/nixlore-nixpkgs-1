@@ -1,69 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "ppenguin" <ppenguin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.moderngl-window: 3.0.0 -> 3.0.2
-Date: Sat, 30 Nov 2024 19:31:20 +0000
-Message-ID: <360534.c2509166422@nixpkgs.nixlore.dev>
-In-Reply-To: <360534@nixpkgs.nixlore.dev>
-References: <360534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] freecad-qt6: Qt6 version (with wayland per default)
+Date: Sat, 30 Nov 2024 19:35:43 +0000
+Message-ID: <360531.c2509167376@nixpkgs.nixlore.dev>
+In-Reply-To: <360531@nixpkgs.nixlore.dev>
+References: <360531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360534#issuecomment-2509166422
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360531#issuecomment-2509167376
+X-GitHub-Login: ppenguin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Oh, it appears I have to follow this guideline, but it doesn't seem to work yet... https://github.com/NixOS/nixpkgs/tree/master/pkgs/by-name#recommendation-for-new-packages-with-multiple-versions.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Using `default.nix` or `package.nix` as a "wrapper" that does `callPackage` for the variants makes it not find the package at all...
 
-Command: `nixpkgs-review pr 360534`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 16 packages built:
-
-- git-sim
-- git-sim.dist
-- manim (python312Packages.manim)
-- manim-slides
-- manim-slides.dist
-- manim.dist (python312Packages.manim.dist)
-- python311Packages.manim
-- python311Packages.manim-slides
-- python311Packages.manim-slides.dist
-- python311Packages.manim.dist
-- python311Packages.moderngl-window
-- python311Packages.moderngl-window.dist
-- python312Packages.manim-slides
-- python312Packages.manim-slides.dist
-- python312Packages.moderngl-window
-- python312Packages.moderngl-window.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 16 packages built:
-
-- git-sim
-- git-sim.dist
-- manim (python312Packages.manim)
-- manim-slides
-- manim-slides.dist
-- manim.dist (python312Packages.manim.dist)
-- python311Packages.manim
-- python311Packages.manim-slides
-- python311Packages.manim-slides.dist
-- python311Packages.manim.dist
-- python311Packages.moderngl-window
-- python311Packages.moderngl-window.dist
-- python312Packages.manim-slides
-- python312Packages.manim-slides.dist
-- python312Packages.moderngl-window
-- python312Packages.moderngl-window.dist
-
----
-### `x86_64-darwin`
-
----
-### `aarch64-darwin`
+EDIT: I just gave up on that paradigm and made the derivation multi-Qt, while keeping it identical to the current package for the Qt5 variant.

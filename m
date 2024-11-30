@@ -1,25 +1,43 @@
-From: "felbinger" <felbinger@users.noreply.github.com>
+From: "kuruczgy" <kuruczgy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: open5gs
-Date: Sat, 30 Nov 2024 20:47:19 +0000
-Message-ID: <360551@nixpkgs.nixlore.dev>
+Subject: `glibc_multi` has binaries with wrong architecture when cross compiling
+Date: Sat, 30 Nov 2024 20:47:41 +0000
+Message-ID: <360552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/360551
-X-GitHub-Login: felbinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/360552
+X-GitHub-Login: kuruczgy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Project description
+## Describe the bug
 
-Open5GS is an advanced, open-source project designed for building and managing your own NR/LTE mobile network. Whether you’re setting up a private network for testing, research, or deployment, Open5GS offers a robust solution for configuring both 5G (NR) and LTE (evolved) networks.
+## Steps To Reproduce
 
-## Metadata
+Steps to reproduce the behavior:
 
-* homepage URL: https://open5gs.org/
-* source URL: https://github.com/open5gs/open5gs
-* license: agpl3Only
-* platforms: unix, linux
+Build
+```nix
+(import nixpkgs {
+  localSystem.system = "aarch64-linux";
+  crossSystem.system = "x86_64-linux";
+}).glibc_multi
+```
+and then run `file result/lib/32/libc.so.6`. Observe that this is an ARM aarch64 ELF file.
+
+## Expected behavior
+
+Should be 32-bit Intel 80386.
+
+## Additional context
+
+Reverting this PR seems to fix the issue: https://github.com/nixOS/nixpkgs/pull/220192
+
+## Notify maintainers
+
+@Ma27 @ConnorBaker
+
+Also tagging @Cynerd and @alyssais as you were involved in the above PR, and may have an idea about this.
 
 ---
 
@@ -33,4 +51,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/360551
+GitHub: https://github.com/NixOS/nixpkgs/issues/360552

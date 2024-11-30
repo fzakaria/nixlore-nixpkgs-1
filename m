@@ -1,17 +1,27 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sbcl: 2.4.10 -> 2.4.11
-Date: Sat, 30 Nov 2024 22:17:33 +0000
-Message-ID: <360320.c2509402005@nixpkgs.nixlore.dev>
-In-Reply-To: <360320@nixpkgs.nixlore.dev>
-References: <360320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mqtt-exporter: init at 1.5.0
+Date: Sat, 30 Nov 2024 22:23:08 +0000
+Message-ID: <360486.c2509403203@nixpkgs.nixlore.dev>
+In-Reply-To: <360486@nixpkgs.nixlore.dev>
+References: <360486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360320#issuecomment-2509402005
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360486#issuecomment-2509403203
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The only drawback is that CI builds on staging are not always informative. You are probably right about branch-off, I don't keep track of that (staging has lower Hydra priority though, so in terms of contention it's still nicer).
+## `nixpkgs-review` result
 
-But yeah, I guess hitting a 1000 rebuilds and keeping the `master` habits would not be nice, so let's switch now.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 360486`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- mqtt-exporter
+- mqtt-exporter.dist

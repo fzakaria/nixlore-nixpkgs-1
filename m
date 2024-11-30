@@ -1,19 +1,15 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zvbi: propagate libiconv and libintl
-Date: Fri, 29 Nov 2024 23:57:53 +0000
-Message-ID: <359999.r2470598820@nixpkgs.nixlore.dev>
-In-Reply-To: <359999@nixpkgs.nixlore.dev>
-References: <359999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.vinyldns: init at 0.10.3
+Date: Sat, 30 Nov 2024 00:07:23 +0000
+Message-ID: <359927.merged.1732925243@nixpkgs.nixlore.dev>
+In-Reply-To: <359927@nixpkgs.nixlore.dev>
+References: <359927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359999#pullrequestreview-2470598820
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359927
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Could you please run the formatter on the file other than that it LGTM.
-
-Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>
+Merged into master as bcc5c141bf43460909b83740e96ceeea6d0f7e12.

@@ -1,16 +1,17 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apparmor-utils: fix aa-remove-unknown read check
-Date: Fri, 29 Nov 2024 11:30:19 +0000
-Message-ID: <285915.c2507625997@nixpkgs.nixlore.dev>
-In-Reply-To: <285915@nixpkgs.nixlore.dev>
-References: <285915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/networkd: allow configuring RTTSec for CAKE qdisc
+Date: Sat, 30 Nov 2024 06:25:45 +0000
+Message-ID: <285737.r2470720904@nixpkgs.nixlore.dev>
+In-Reply-To: <285737@nixpkgs.nixlore.dev>
+References: <285737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285915#issuecomment-2507625997
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285737#pullrequestreview-2470720904
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I opened a PR finally upstreaming this to apparmor at https://gitlab.com/apparmor/apparmor/-/merge_requests/1438
-Not sure why, but i did not hit any of the auth issues OP was describing except email (fair) when i set up my gitlab account years ago.
+Approved.
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>

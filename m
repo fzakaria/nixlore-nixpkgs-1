@@ -1,40 +1,57 @@
-From: "Brian Lee" <blee@satstack.cloud>
+From: "vaibhavsagar" <vaibhavsagar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ntfy-alertmanager: 0.3.0 -> 0.4.0
-Date: Sun, 01 Dec 2024 05:57:41 +0000
-Message-ID: <360677.patch.78a32d6e3856@nixpkgs.nixlore.dev>
-In-Reply-To: <360677@nixpkgs.nixlore.dev>
-References: <360677@nixpkgs.nixlore.dev>
+Subject: KDE Plasma freezes after entering password on NixOS 24.11
+Date: Sun, 01 Dec 2024 05:58:20 +0000
+Message-ID: <360678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360677/commits/78a32d6e385656263f79e008d12ab35c0c21c6fb
-X-GitHub-Login: bleetube
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/360678
+X-GitHub-Login: vaibhavsagar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nt/ntfy-alertmanager/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Describe the bug
 
-diff --git a/pkgs/by-name/nt/ntfy-alertmanager/package.nix b/pkgs/by-name/nt/ntfy-alertmanager/package.nix
-index d1f401979880..ef87df47b46f 100644
---- a/pkgs/by-name/nt/ntfy-alertmanager/package.nix
-+++ b/pkgs/by-name/nt/ntfy-alertmanager/package.nix
-@@ -6,14 +6,14 @@
- 
- buildGoModule rec {
-   pname = "ntfy-alertmanager";
--  version = "0.3.0";
-+  version = "0.4.0";
- 
-   src = fetchurl {
-     url = "https://git.xenrox.net/~xenrox/ntfy-alertmanager/refs/download/v${version}/ntfy-alertmanager-${version}.tar.gz";
--    hash = "sha256-8VDHeK77dcbATSFfqknlhMSP93OlDNmkzRJxLN4rCVE=";
-+    hash = "sha256-5rQzJZ0BaLtfj2MfyZZJ3PEiWnaTjWOMlsJYeYENW7U=";
-   };
- 
--  vendorHash = "sha256-WKImEc7FvZm/6noC2+Lz4g+ASFEuRBE8nzTEDbXaWic=";
-+  vendorHash = "sha256-8a6dvBERegpFYFHQGJppz5tlQioQAudCe3/Q7vro+ZI=";
- 
-   meta = with lib; {
-     description = "A bridge between ntfy and Alertmanager";
+After upgrading to NixOS 24.11, I can't use the graphical login screen because it freezes after I enter my password. When I open a new virtual console using Ctrl+Alt+F1, I am able to successfully log in and then run `startplasma-wayland`, which launches the desktop and a KDE Wallet window asking me to enter my password (which is the same as my system password). I think this KDE Wallet behaviour is what is causing the graphical login freeze.
+
+## Steps To Reproduce
+
+Steps to reproduce the behavior:
+
+1. Launch a NixOS desktop using KDE Plasma
+2. Attempt to log in
+3. Observe freeze
+
+## Expected behavior
+
+I expect to be able to log in using the graphical login screen
+
+## Screenshots
+
+## Additional context
+
+## Metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.63, NixOS, 24.11 (Vicuna), 24.11.709933.c71ad5c34d51`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.10`
+ - channels(root): `"nixos-24.11"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+## Notify maintainers
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/360678

@@ -1,27 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] home-assistant-custom-components.huawei_solar: init at 1.4.1
-Date: Sun, 01 Dec 2024 20:51:58 +0000
-Message-ID: <360835.rc1865011795@nixpkgs.nixlore.dev>
-In-Reply-To: <360835.patch.54e768e5aee8@nixpkgs.nixlore.dev>
-References: <360835@nixpkgs.nixlore.dev> <360835.patch.54e768e5aee8@nixpkgs.nixlore.dev>
+Subject: Re: nixos-render-docs: Parsing error when nesting blocks without ::::
+Date: Sun, 01 Dec 2024 20:53:16 +0000
+Message-ID: <360750.c2510247052@nixpkgs.nixlore.dev>
+In-Reply-To: <360750@nixpkgs.nixlore.dev>
+References: <360750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360835#discussion_r1865011795
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/360750#issuecomment-2510247052
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/home-assistant/custom-components/huawei_solar/package.nix b/pkgs/servers/home-assistant/custom-components/huawei_solar/package.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +    repo = "huawei_solar";
-> +    rev = version;
-> +    hash = "sha256-NQusnrXZOmRVVcX6a/GvwOeW62MrkypTG01+y+L6Ihs=";
-> +  };
-> +
-> +  patchPhase = ''
-> +    mkdir -p custom_components/huawei_solar && \
-> +    find . -mindepth 1 -maxdepth 1 -not -name custom_components -exec mv -t custom_components/huawei_solar {} +'';
-
-Meh, that means the default installPhase does not work for the given repo structure. Please give me some time to come up with a fix for that.
+Do you have some error log as a reference? 
+I am wondering which tool creates this bug. 
+Nrd i guess

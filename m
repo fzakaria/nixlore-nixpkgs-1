@@ -1,13 +1,13 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/41] nixos-rebuild-ng: implement the remaining missing features
-Date: Sun, 01 Dec 2024 20:12:17 +0000
-Message-ID: <360215.rc1865002051@nixpkgs.nixlore.dev>
-In-Reply-To: <360215.patch.98e9372c1c7f@nixpkgs.nixlore.dev>
-References: <360215@nixpkgs.nixlore.dev> <360215.patch.98e9372c1c7f@nixpkgs.nixlore.dev>
+Date: Sun, 01 Dec 2024 20:15:58 +0000
+Message-ID: <360215.rc1865002823@nixpkgs.nixlore.dev>
+In-Reply-To: <360215.rc1865002051@nixpkgs.nixlore.dev>
+References: <360215@nixpkgs.nixlore.dev> <360215.rc1865002051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360215#discussion_r1865002051
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360215#discussion_r1865002823
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +            drv = nix.build_flake(
 > +                "pkgs.nixos-rebuild-ng",
 
-I think this should eventually be `config.system.build.nixos-rebuild`, so that we get a nixos-rebuild that's built against `config.nix.package`. 
+Yes, I will eventually introduce `config.system.build.nixos-rebuild-ng` when I change the module system to make an opt-in for `nixos-rebuild-ng`.
 
-Maybe we could introduce `config.system.build.nixos-rebuild-ng` for now?
-
-Currently, it's not really possible to get the right nixos-rebuild-ng in all situations, since from a generic overlay, you can't always select the right nix derivation to inject.
+For now this is mostly for testing. I don't want to do any module changes in this PR since it is already big enough.

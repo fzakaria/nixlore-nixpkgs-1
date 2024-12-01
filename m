@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_Semgep_1.69.0_=E2=86=92_1.69.0_Flake?=
-Date: Fri, 29 Nov 2024 04:08:03 +0000
-Message-ID: <306112.closed.1732853283@nixpkgs.nixlore.dev>
-In-Reply-To: <306112@nixpkgs.nixlore.dev>
-References: <306112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: make checkDependencyList tolerate null deps
+Date: Sun, 01 Dec 2024 10:37:10 +0000
+Message-ID: <306320.r2471361780@nixpkgs.nixlore.dev>
+In-Reply-To: <306320@nixpkgs.nixlore.dev>
+References: <306320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306112
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306320#pullrequestreview-2471361780
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+LGTM. Please make sure your commit message follows CONTRIBUTING.md

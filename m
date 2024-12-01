@@ -1,59 +1,145 @@
-From: "kilyanni" <kilyanni@users.noreply.github.com>
+From: "blenderfreaky" <blenderfreaky@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/17] adaptivecpp: init at 24.06.0
-Date: Sun, 01 Dec 2024 22:22:43 +0000
-Message-ID: <360893@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/17] adaptivecpp: init at 24.06.0
+Date: Sun, 01 Dec 2024 22:22:44 +0000
+Message-ID: <360893.patch.12e1b805a055@nixpkgs.nixlore.dev>
+In-Reply-To: <360893@nixpkgs.nixlore.dev>
+References: <360893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360893
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360893/commits/12e1b805a0558e3d88f1066313f29bfc1ebcd0b5
 X-GitHub-Login: kilyanni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`OpenSYCL` has been renamed to `AdaptiveCpp`, "due to external legal pressure" (see [their repo](https://github.com/AdaptiveCpp/AdaptiveCpp))
-
-The package is a 1:1 of `pkgs/development/compilers/opensycl/default.nix`, with the repository and name updated, as well as the version bumped to the newest.
-
-Open questions:
-
-- Remove `opensycl` package and add an alias or warning?
-- Update dependencies? ROCm 6 should ~and does seem to~ work now, but I haven't done sufficient testing yet
-
-Tagging maintainers: @yboettcher 
-
-## Things done
-
-Built successfully on x86_64 with AMD (ROCm) GPU.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-
+Adds adaptivecpp, based on opensycl package.
+Updated to newest version and to use LLVM 17 and ROCm 6.
 ---
+ .../compilers/adaptivecpp/default.nix         | 103 ++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |   3 +
+ 2 files changed, 106 insertions(+)
+ create mode 100644 pkgs/development/compilers/adaptivecpp/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/360893
-base-commit: dd252f51784f8a5c586126e3fd23491aba361c9b
+diff --git a/pkgs/development/compilers/adaptivecpp/default.nix b/pkgs/development/compilers/adaptivecpp/default.nix
+new file mode 100644
+index 000000000000..b06cf412b7e9
+--- /dev/null
++++ b/pkgs/development/compilers/adaptivecpp/default.nix
+@@ -0,0 +1,103 @@
++{
++  lib,
++  fetchFromGitHub,
++  llvmPackages_17,
++  lld_17,
++  python3,
++  cmake,
++  boost,
++  libxml2,
++  libffi,
++  makeWrapper,
++  config,
++  cudaPackages,
++  rocmPackages_6,
++  ompSupport ? true,
++  openclSupport ? false,
++  rocmSupport ? config.rocmSupport,
++  cudaSupport ? config.cudaSupport,
++  autoAddDriverRunpath,
++}:
++let
++  inherit (llvmPackages) stdenv;
++  rocmPackages = rocmPackages_6;
++  llvmPackages = llvmPackages_17;
++  lld = lld_17;
++in
++stdenv.mkDerivation rec {
++  pname = "adaptivecpp";
++  version = "24.06.0";
++
++  src = fetchFromGitHub {
++    owner = "AdaptiveCpp";
++    repo = "AdaptiveCpp";
++    rev = "v${version}";
++    sha256 = "sha256-TPa2DT66bGQ9VfSXaFUDuE5ng5x5fiLC2bqQ+ZVo9LQ=";
++  };
++
++  nativeBuildInputs =
++    [
++      cmake
++      makeWrapper
++    ]
++    ++ lib.optionals cudaSupport [
++      autoAddDriverRunpath
++      cudaPackages.cuda_nvcc
++    ];
++
++  buildInputs =
++    [
++      libxml2
++      libffi
++      boost
++      llvmPackages.openmp
++      llvmPackages.libclang.dev
++      llvmPackages.llvm
++    ]
++    ++ lib.optionals rocmSupport [
++      rocmPackages.clr
++      rocmPackages.rocm-runtime
++    ]
++    ++ lib.optionals cudaSupport [
++      cudaPackages.cuda_cudart
++      (lib.getOutput "stubs" cudaPackages.cuda_cudart)
++    ];
++
++  # adaptivecpp makes use of clangs internal headers. Its cmake does not successfully discover them automatically on nixos, so we supply the path manually
++  cmakeFlags =
++    [
++      "-DCLANG_INCLUDE_PATH=${llvmPackages.libclang.dev}/include"
++      (lib.cmakeBool "WITH_CPU_BACKEND" ompSupport)
++      (lib.cmakeBool "WITH_CUDA_BACKEND" cudaSupport)
++      (lib.cmakeBool "WITH_ROCM_BACKEND" rocmSupport)
++    ]
++    ++ lib.optionals (lib.versionAtLeast version "24") [
++      (lib.cmakeBool "WITH_OPENCL_BACKEND" openclSupport)
++    ];
++
++  # this hardening option breaks rocm builds
++  hardeningDisable = [ "zerocallusedregs" ];
++
++  postFixup =
++    ''
++      wrapProgram $out/bin/syclcc-clang \
++        --prefix PATH : ${
++          lib.makeBinPath [
++            python3
++            lld
++          ]
++        } \
++        --add-flags "-L${llvmPackages.openmp}/lib" \
++        --add-flags "-I${llvmPackages.openmp.dev}/include" \
++    ''
++    + lib.optionalString rocmSupport ''
++      --add-flags "--rocm-device-lib-path=${rocmPackages.rocm-device-libs}/amdgcn/bitcode"
++    '';
++
++  meta = with lib; {
++    homepage = "https://github.com/AdaptiveCpp/AdaptiveCpp";
++    description = "Multi-backend implementation of SYCL for CPUs and GPUs";
++    maintainers = with maintainers; [ yboettcher ];
++    license = licenses.bsd2;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index bb4126e3f906..bb1818bde2a7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5884,6 +5884,9 @@ with pkgs;
+   semeru-bin = semeru-bin-21;
+   semeru-jre-bin = semeru-jre-bin-21;
+ 
++  adaptivecpp = darwin.apple_sdk_11_0.callPackage ../development/compilers/adaptivecpp { };
++  adaptivecppWithRocm = adaptivecpp.override { rocmSupport = true; };
++
+   adoptopenjdk-icedtea-web = callPackage ../development/compilers/adoptopenjdk-icedtea-web {
+     jdk = jdk8;
+   };

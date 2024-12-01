@@ -1,15 +1,15 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libadwaita: 1.6.1 -> 1.6.2
-Date: Sun, 01 Dec 2024 23:26:01 +0000
-Message-ID: <358327.merged.1733095561@nixpkgs.nixlore.dev>
-In-Reply-To: <358327@nixpkgs.nixlore.dev>
-References: <358327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tinysparql: 3.8.0 -> 3.8.1
+Date: Sun, 01 Dec 2024 23:26:36 +0000
+Message-ID: <358073.merged.1733095596@nixpkgs.nixlore.dev>
+In-Reply-To: <358073@nixpkgs.nixlore.dev>
+References: <358073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358327
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358073
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e7447b790fd9cc0eac99b8e0e439d13d62d9c346.
+Merged into staging as 5d1d8f4f400beb9822cd33299fe330b6efbf42f3.

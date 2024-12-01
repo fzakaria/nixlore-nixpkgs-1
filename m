@@ -1,39 +1,38 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "ventrach" <ventrach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Tracking: implementation of RFC 0146 meta.categories
-Date: Sun, 01 Dec 2024 10:23:15 +0000
-Message-ID: <360727@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_gnomeExtensions.arcmenu_55_=E2=86=92_59_or_newe?= =?utf-8?q?r_(supported_by_gnome_47)?=
+Date: Sun, 01 Dec 2024 10:28:55 +0000
+Message-ID: <360728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/360727
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/360728
+X-GitHub-Login: ventrach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since Anderson Torres said they don't have time recently, we probably should start this work sooner rather than later.
+## Package Information
 
-### RFC:
+- Package name: gnomeExtensions.arcmenu
+- Latest released version: 55
+- Current version on the unstable channel: 67
+- Current version on the stable/release channel: 55
 
-https://github.com/NixOS/rfcs/blob/master/rfcs/0146-meta-categories.md
-https://github.com/NixOS/rfcs/pull/146
+## Checklist
 
-### Prior attempts:
+- [ ] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
 
-- https://github.com/NixOS/nixpkgs/pull/230439
-- https://github.com/NixOS/nixpkgs/pull/325357
-
-### Main tasks
-
-- [x] Establish an initial categorization team
-- [ ] Discuss main directions and reference targets
-- [ ] Decide an initial list of categories
-- [ ] Implement meta.categories field
-- [ ] Motivate people to label as many categories as possible
-- [ ] Make `nix search` and search.nixos.org support categories?
-
------
-
-CC @AndersonTorres @7c6f434c @natsukium @fgaz @GetPsyched @Lyndeno @pyrotelekinetic
+## Notify maintainers
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/360727
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/360728

@@ -1,49 +1,79 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] libsoup_2_4: Rename from libsoup
-Date: Sun, 01 Dec 2024 23:59:55 +0000
-Message-ID: <360908@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] quodlibet: Auto-inject libsoup_3 dependency
+Date: Sun, 01 Dec 2024 23:59:56 +0000
+Message-ID: <360908.patch.f8b7ca29263c@nixpkgs.nixlore.dev>
+In-Reply-To: <360908@nixpkgs.nixlore.dev>
+References: <360908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360908
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360908/commits/f8b7ca29263c515c493ec547f1821ff8bff7a7de
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The 2.4 ABI branch has not been supported by upstream for a while now but people still keep accidentally adding it to new packages.
-
-See #360897
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/audio/quodlibet/default.nix | 4 ++--
+ pkgs/top-level/all-packages.nix               | 5 -----
+ 2 files changed, 2 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/360908
-base-commit: 9ac06f06a66db7524e159c6c0b6c24418293a21a
+diff --git a/pkgs/applications/audio/quodlibet/default.nix b/pkgs/applications/audio/quodlibet/default.nix
+index 7a0063238d49..d4d8b736acc2 100644
+--- a/pkgs/applications/audio/quodlibet/default.nix
++++ b/pkgs/applications/audio/quodlibet/default.nix
+@@ -20,7 +20,7 @@
+   libappindicator-gtk3,
+   libmodplug,
+   librsvg,
+-  libsoup,
++  libsoup_3,
+   webkitgtk_4_0,
+ 
+   # optional features
+@@ -89,7 +89,7 @@ python3.pkgs.buildPythonApplication {
+       keybinder3
+       libappindicator-gtk3
+       libmodplug
+-      libsoup
++      libsoup_3
+       webkitgtk_4_0
+     ]
+     ++ lib.optionals (withXineBackend) [ xine-lib ]
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index bb4126e3f906..c8e419e1aa55 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15399,17 +15399,14 @@ with pkgs;
+     keybinder3 = null;
+     libappindicator-gtk3 = null;
+     libmodplug = null;
+-    libsoup = libsoup_3;
+   };
+ 
+   quodlibet-without-gst-plugins = quodlibet.override {
+-    libsoup = libsoup_3;
+     tag = "-without-gst-plugins";
+     withGstPlugins = false;
+   };
+ 
+   quodlibet-xine = quodlibet.override {
+-    libsoup = libsoup_3;
+     tag = "-xine";
+     withGstreamerBackend = false;
+     withXineBackend = true;
+@@ -15421,7 +15418,6 @@ with pkgs;
+     keybinder3 = keybinder3;
+     libappindicator-gtk3 = libappindicator-gtk3;
+     libmodplug = libmodplug;
+-    libsoup = libsoup_3;
+     tag = "-full";
+     withDbusPython = true;
+     withMusicBrainzNgs = true;
+@@ -15431,7 +15427,6 @@ with pkgs;
+   };
+ 
+   quodlibet-xine-full = quodlibet-full.override {
+-    libsoup = libsoup_3;
+     tag = "-xine-full";
+     withGstreamerBackend = false;
+     withXineBackend = true;

@@ -1,15 +1,15 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.wezterm-nvim: init at 2024-09-26
-Date: Sun, 01 Dec 2024 19:16:32 +0000
-Message-ID: <360822.c2510214631@nixpkgs.nixlore.dev>
-In-Reply-To: <360822@nixpkgs.nixlore.dev>
-References: <360822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flix: 0.52.0 -> 0.54.0
+Date: Sun, 01 Dec 2024 19:17:58 +0000
+Message-ID: <360627.merged.1733080678@nixpkgs.nixlore.dev>
+In-Reply-To: <360627@nixpkgs.nixlore.dev>
+References: <360627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360822#issuecomment-2510214631
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360627
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This dependents on `wezterm` [here](https://github.com/willothy/wezterm.nvim/blob/032c33b621b96cc7228955b4352b48141c482098/lua/wezterm.lua#L35). We might start specifying `runtimeDeps`? (https://github.com/NixOS/nixpkgs/pull/358587)
+Merged into master as 6533ff0b7ce951296775f92e40db2f6c6696999e.

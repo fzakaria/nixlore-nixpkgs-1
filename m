@@ -1,15 +1,17 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calamares: escape unfree package selection text quote
-Date: Sun, 01 Dec 2024 19:20:54 +0000
-Message-ID: <360808.merged.1733080854@nixpkgs.nixlore.dev>
-In-Reply-To: <360808@nixpkgs.nixlore.dev>
-References: <360808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] home-assistant-custom-components.huawei_solar: init at 1.4.1
+Date: Sun, 01 Dec 2024 19:21:16 +0000
+Message-ID: <360835.c2510216147@nixpkgs.nixlore.dev>
+In-Reply-To: <360835@nixpkgs.nixlore.dev>
+References: <360835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360808
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360835#issuecomment-2510216147
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1bc96e16df64da03baf39bfde1b0ace718907b59.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4904

@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ventrach" <ventrach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] macskk: init at 1.4.1
-Date: Sun, 01 Dec 2024 09:48:36 +0000
-Message-ID: <355636.c2509661664@nixpkgs.nixlore.dev>
-In-Reply-To: <355636@nixpkgs.nixlore.dev>
-References: <355636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions.arcmenu: 55 -> 63
+Date: Sun, 01 Dec 2024 10:32:18 +0000
+Message-ID: <355794.c2509677943@nixpkgs.nixlore.dev>
+In-Reply-To: <355794@nixpkgs.nixlore.dev>
+References: <355794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355636#issuecomment-2509661664
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355794#issuecomment-2509677943
+X-GitHub-Login: ventrach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4899
+ArcMenu 55 didn't work on then new stable 24.11

@@ -1,54 +1,41 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/10] quodlibet: Remove webkitgtk dependency
-Date: Sun, 01 Dec 2024 23:59:57 +0000
-Message-ID: <360908.patch.57eaa33dcdf4@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/10] wealthfolio: Use libsoup 3.0
+Date: Sun, 01 Dec 2024 23:59:58 +0000
+Message-ID: <360908.patch.64bb13690a03@nixpkgs.nixlore.dev>
 In-Reply-To: <360908@nixpkgs.nixlore.dev>
 References: <360908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360908/commits/57eaa33dcdf440d8a349af92856faff1100f8334
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360908/commits/64bb13690a0328f93bbb5b6826247fd9aff300bd
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is unused since 4.5.0:
-https://github.com/quodlibet/quodlibet/commit/b973220cccc9f3cdb411e68f595d2c79bf4bf76a
+WebKitGTK 4.1 ABI requires libsoup 3.0. It probably only worked because `webkitgtk_4_1` propagates `libsoup_3` and we were lucky that that version got picked up.
 ---
- pkgs/applications/audio/quodlibet/default.nix | 2 --
- pkgs/top-level/all-packages.nix               | 2 +-
- 2 files changed, 1 insertion(+), 3 deletions(-)
+ pkgs/by-name/we/wealthfolio/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/audio/quodlibet/default.nix b/pkgs/applications/audio/quodlibet/default.nix
-index d4d8b736acc2..ee2b4f8a842b 100644
---- a/pkgs/applications/audio/quodlibet/default.nix
-+++ b/pkgs/applications/audio/quodlibet/default.nix
-@@ -21,7 +21,6 @@
-   libmodplug,
-   librsvg,
-   libsoup_3,
--  webkitgtk_4_0,
+diff --git a/pkgs/by-name/we/wealthfolio/package.nix b/pkgs/by-name/we/wealthfolio/package.nix
+index a3586299ad25..fd9b1311182c 100644
+--- a/pkgs/by-name/we/wealthfolio/package.nix
++++ b/pkgs/by-name/we/wealthfolio/package.nix
+@@ -3,7 +3,7 @@
+   stdenv,
+   fetchFromGitHub,
+   cargo-tauri,
+-  libsoup,
++  libsoup_3,
+   nodejs,
+   openssl,
+   pkg-config,
+@@ -48,7 +48,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
  
-   # optional features
-   withDbusPython ? false,
-@@ -90,7 +89,6 @@ python3.pkgs.buildPythonApplication {
-       libappindicator-gtk3
-       libmodplug
-       libsoup_3
--      webkitgtk_4_0
-     ]
-     ++ lib.optionals (withXineBackend) [ xine-lib ]
-     ++ lib.optionals (withGstreamerBackend) (
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c8e419e1aa55..8c7e272bba8c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -15413,7 +15413,7 @@ with pkgs;
-   };
- 
-   quodlibet-full = quodlibet.override {
--    inherit gtksourceview webkitgtk_4_0;
-+    inherit gtksourceview;
-     kakasi = kakasi;
-     keybinder3 = keybinder3;
-     libappindicator-gtk3 = libappindicator-gtk3;
+   buildInputs = [
+-    libsoup
++    libsoup_3
+     openssl
+     webkitgtk_4_1
+   ];

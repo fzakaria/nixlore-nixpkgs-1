@@ -1,17 +1,26 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetch-npm-deps: handle all git+ urls the same during fixup
-Date: Sat, 30 Nov 2024 16:17:02 +0000
-Message-ID: <280647.r2470941883@nixpkgs.nixlore.dev>
-In-Reply-To: <280647@nixpkgs.nixlore.dev>
-References: <280647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/anki-sync-server: do not use unqualified 'cat' in execStart script
+Date: Sun, 01 Dec 2024 16:23:59 +0000
+Message-ID: <280720.rc1864945415@nixpkgs.nixlore.dev>
+In-Reply-To: <280720.patch.09ebdf44fabc@nixpkgs.nixlore.dev>
+References: <280720@nixpkgs.nixlore.dev> <280720.patch.09ebdf44fabc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280647#pullrequestreview-2470941883
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280720#discussion_r1864945415
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/misc/anki-sync-server.nix b/nixos/modules/services/misc/anki-sync-server.nix
+> @@ -123,7 +126,7 @@ in {
+>          Type = "simple";
+>          DynamicUser = true;
+>          StateDirectory = name;
+> -        ExecStart = "${anki-sync-server-run}/bin/anki-sync-server-run";
+> +        ExecStart = anki-sync-server-run;
 
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+```suggestion
+        ExecStart = lib.getExe anki-sync-server-run;
+```
+Unless we have special handling for packages.

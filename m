@@ -1,38 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] nwg-clipman: 0.2.3 -> 0.2.4
-Date: Sun, 01 Dec 2024 18:36:42 +0000
-Message-ID: <360831.patch.065274f48e32@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] capslock: 0.2.5 -> 0.2.6
+Date: Sun, 01 Dec 2024 18:36:43 +0000
+Message-ID: <360831.patch.1ad35c823844@nixpkgs.nixlore.dev>
 In-Reply-To: <360831@nixpkgs.nixlore.dev>
 References: <360831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360831/commits/065274f48e322aeab1df6570a620f87b352ea410
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360831/commits/1ad35c823844360ae1461d7be314c2cdcc788869
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/nw/nwg-clipman/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ca/capslock/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/nw/nwg-clipman/package.nix b/pkgs/by-name/nw/nwg-clipman/package.nix
-index 2db08263729a..d8d2942906d8 100644
---- a/pkgs/by-name/nw/nwg-clipman/package.nix
-+++ b/pkgs/by-name/nw/nwg-clipman/package.nix
-@@ -13,13 +13,13 @@
+diff --git a/pkgs/by-name/ca/capslock/package.nix b/pkgs/by-name/ca/capslock/package.nix
+index 06746e1b654e..83e599e7fe00 100644
+--- a/pkgs/by-name/ca/capslock/package.nix
++++ b/pkgs/by-name/ca/capslock/package.nix
+@@ -7,16 +7,16 @@
  
- python3Packages.buildPythonPackage rec {
-   pname = "nwg-clipman";
--  version = "0.2.3";
-+  version = "0.2.4";
+ buildGoModule rec {
+   pname = "capslock";
+-  version = "0.2.5";
++  version = "0.2.6";
  
    src = fetchFromGitHub {
-     owner = "nwg-piotr";
-     repo = "nwg-clipman";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-qpI/yg7yBSwcgpv6lOBysxxsX0pI+ixZghkm+U6XIrs=";
-+    hash = "sha256-bAE9E6P+qfKrfRxb134k4r7DtIWGB+4JdiXKpI7gJ5M=";
+     owner = "google";
+     repo = "capslock";
+     rev = "v${version}";
+-    hash = "sha256-w2dB8DUCjbuzdEfX4nmaGbf9TZH58t+NZtyMoBHVG8I=";
++    hash = "sha256-8B9L/lLRxDI6/qUCbL8VM37glDFBTaqb0fGI9BYfICU=";
    };
  
-   build-system = [ python3Packages.setuptools ];
+-  vendorHash = "sha256-ZRDoKB3/oxJhVFNWT71sKu8WbvIUyvXNKY1hD8ljo5U=";
++  vendorHash = "sha256-gmvnpJurjhCGS3/FH6HBZ0Zwx57ArSaw5dLHtJXCFc8=";
+ 
+   subPackages = [ "cmd/capslock" ];
+ 

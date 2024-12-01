@@ -1,20 +1,40 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-24.11] libsoup_3: 3.6.0 -> 3.6.1
-Date: Sun, 01 Dec 2024 23:37:22 +0000
-Message-ID: <360904@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libsoup_3: 3.6.0 -> 3.6.1
+Date: Sun, 01 Dec 2024 23:37:23 +0000
+Message-ID: <360904.patch.002e694b6bc5@nixpkgs.nixlore.dev>
+In-Reply-To: <360904@nixpkgs.nixlore.dev>
+References: <360904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360904
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360904/commits/002e694b6bc5fdec82382c1936eaca04d07286b6
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-24.11`, triggered by a label in #358904.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+Changes: https://gitlab.gnome.org/GNOME/libsoup/-/blob/3.6.1/NEWS
+(cherry picked from commit 3656f34ea1b2893d4a14cd94247ea43f7549b5c1)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/360904
-base-commit: 7e1cf6699946deac8525c5371f21a96af12dd6de
+ pkgs/development/libraries/libsoup/3.x.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libsoup/3.x.nix b/pkgs/development/libraries/libsoup/3.x.nix
+index 2aff5ca60377..79d4fee1ef01 100644
+--- a/pkgs/development/libraries/libsoup/3.x.nix
++++ b/pkgs/development/libraries/libsoup/3.x.nix
+@@ -21,13 +21,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "libsoup";
+-  version = "3.6.0";
++  version = "3.6.1";
+ 
+   outputs = [ "out" "dev" ] ++ lib.optional withIntrospection "devdoc";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "sha256-YpWfeR6OhEL4wTztrIxJGdePkSDVu1MBvmel5TMYtKM=";
++    sha256 = "sha256-zrHxqivdc7LNgVnTmYyWxV7wl+8V5LTzYCkgn6GK+Dg=";
+   };
+ 
+   depsBuildBuild = [

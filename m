@@ -1,41 +1,41 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "Yureka" <yureka@cyberchaos.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] vte: 0.78.1 -> 0.78.2
-Date: Sun, 01 Dec 2024 18:35:18 +0000
-Message-ID: <360831.patch.a18fac9e1a0f@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] tipp10: support running under wayland
+Date: Sun, 01 Dec 2024 18:35:19 +0000
+Message-ID: <360831.patch.b470ee270726@nixpkgs.nixlore.dev>
 In-Reply-To: <360831@nixpkgs.nixlore.dev>
 References: <360831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360831/commits/a18fac9e1a0f010c2756408041a293d600d216a2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360831/commits/b470ee270726ba8ab0ee7a089acf2f859ff30558
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://gitlab.gnome.org/GNOME/vte/-/compare/0.78.1...0.78.2?from_project_id=1893&straight=false
+In qt6, the wayland support is provided by the application rather than the system environment
+
+Change-Id: I401e6baf2ddac4cd7535dd1cf40407aa15aeed4e
 ---
- pkgs/by-name/vt/vte/package.nix | 4 ++--
+ pkgs/applications/misc/tipp10/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/vt/vte/package.nix b/pkgs/by-name/vt/vte/package.nix
-index 08b67f3b70f3..84f3f9bc54a5 100644
---- a/pkgs/by-name/vt/vte/package.nix
-+++ b/pkgs/by-name/vt/vte/package.nix
-@@ -33,7 +33,7 @@
+diff --git a/pkgs/applications/misc/tipp10/default.nix b/pkgs/applications/misc/tipp10/default.nix
+index 09a38a501e5e..2986d7981b35 100644
+--- a/pkgs/applications/misc/tipp10/default.nix
++++ b/pkgs/applications/misc/tipp10/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, cmake, lib, fetchFromGitLab,
+-  qtmultimedia, qttools, wrapQtAppsHook, ... }:
++  qtmultimedia, qttools, qtwayland, wrapQtAppsHook, ... }:
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "vte";
--  version = "0.78.1";
-+  version = "0.78.2";
- 
-   outputs = [ "out" "dev" ]
-     ++ lib.optional (gtkVersion != null) "devdoc";
-@@ -43,7 +43,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "GNOME";
-     repo = "vte";
-     rev = finalAttrs.version;
--    hash = "sha256-dVCvf4eTIJlrSzG6xLdKU47N9uAtHDwRrGkWtSmqbEU=";
-+    hash = "sha256-ZUECInBRNYkXJtGveLq8SR6YdWqJA0y9UJSxmc8mVNk=";
+ stdenv.mkDerivation rec {
+   pname = "tipp10";
+@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
    };
  
-   patches = [
+   nativeBuildInputs = [ cmake qttools wrapQtAppsHook ];
+-  buildInputs = [ qtmultimedia ];
++  buildInputs = [ qtmultimedia qtwayland ];
+ 
+   meta = {
+     description = "Learn and train typing with the ten-finger system";

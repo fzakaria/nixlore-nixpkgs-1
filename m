@@ -1,40 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] home-manager: 0-unstable-2024-10-20 -> 0-unstable-2024-11-29
-Date: Sun, 01 Dec 2024 18:36:47 +0000
-Message-ID: <360831.patch.f2bb2fbc4559@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] cargo-expand: 1.0.91 -> 1.0.95
+Date: Sun, 01 Dec 2024 18:36:48 +0000
+Message-ID: <360831.patch.1d06cb097718@nixpkgs.nixlore.dev>
 In-Reply-To: <360831@nixpkgs.nixlore.dev>
 References: <360831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360831/commits/f2bb2fbc455952586df099c4f0869e5e9ce89401
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360831/commits/1d06cb0977184b820213ec967b17393d19616c80
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ho/home-manager/package.nix | 6 +++---
+ pkgs/by-name/ca/cargo-expand/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ho/home-manager/package.nix b/pkgs/by-name/ho/home-manager/package.nix
-index bf91648b3411..95705fae3a8b 100644
---- a/pkgs/by-name/ho/home-manager/package.nix
-+++ b/pkgs/by-name/ho/home-manager/package.nix
-@@ -18,14 +18,14 @@
+diff --git a/pkgs/by-name/ca/cargo-expand/package.nix b/pkgs/by-name/ca/cargo-expand/package.nix
+index cb0b084ebf5f..739dab9a7ec1 100644
+--- a/pkgs/by-name/ca/cargo-expand/package.nix
++++ b/pkgs/by-name/ca/cargo-expand/package.nix
+@@ -5,16 +5,16 @@
  
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "home-manager";
--  version = "0-unstable-2024-10-20";
-+  version = "0-unstable-2024-11-29";
+ rustPlatform.buildRustPackage rec {
+   pname = "cargo-expand";
+-  version = "1.0.91";
++  version = "1.0.95";
  
    src = fetchFromGitHub {
-     name = "home-manager-source";
-     owner = "nix-community";
-     repo = "home-manager";
--    rev = "fe56302339bb28e3471632379d733547caec8103";
--    hash = "sha256-Dtmm1OU8Ymiy9hVWn/a2B8DhRYo9Eoyx9veERdOBR4o=";
-+    rev = "819f682269f4e002884702b87e445c82840c68f2";
-+    hash = "sha256-r8j6R3nrvwbT1aUp4EPQ1KC7gm0pu9VcV1aNaB+XG6Q=";
+     owner = "dtolnay";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-ucxqC5OqBqmM9+jKnGWLd9g2GDAXjAqSl+0ouhs6evA=";
++    hash = "sha256-VEjgSmZcy/CZ8EO/mJ2nBOpQviF4A/QQ8SpLLF/9x4c=";
    };
  
-   nativeBuildInputs = [
+-  cargoHash = "sha256-vDYpFJ+RFjouXgZc+ESPpkXA4sv5eHVZc93s+3KJj2g=";
++  cargoHash = "sha256-m/F6fI1d8i5lVyURti86FWAs/U14TXpgg/nemLAv4NI=";
+ 
+   meta = with lib; {
+     description = "Cargo subcommand to show result of macro expansion";

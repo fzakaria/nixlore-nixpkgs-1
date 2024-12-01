@@ -1,31 +1,17 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "shyim" <shyim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ci: fix GHA's rebuild-xxx: 5001+ labels
-Date: Sun, 01 Dec 2024 12:30:34 +0000
-Message-ID: <360754.patch.a06822cabfbc@nixpkgs.nixlore.dev>
-In-Reply-To: <360754@nixpkgs.nixlore.dev>
-References: <360754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shopware-cli: 0.4.51 -> 0.4.60
+Date: Sun, 01 Dec 2024 12:31:41 +0000
+Message-ID: <360694.r2471412850@nixpkgs.nixlore.dev>
+In-Reply-To: <360694@nixpkgs.nixlore.dev>
+References: <360694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360754/commits/a06822cabfbc17eec185893f8a943c34ecbc76de
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360694#pullrequestreview-2471412850
+X-GitHub-Login: shyim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- ci/eval/compare.jq | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/ci/eval/compare.jq b/ci/eval/compare.jq
-index fb94d525bc03..fa335aadae96 100644
---- a/ci/eval/compare.jq
-+++ b/ci/eval/compare.jq
-@@ -146,7 +146,7 @@ def diff($before; $after):
-       elif .value <= 5000 then
-         "2501-5000"
-       else
--        "5000+"
-+        "5001+"
-       end
-   )
- )
+Reviewed-by: shyim <shyim@users.noreply.github.com>

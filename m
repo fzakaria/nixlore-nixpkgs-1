@@ -1,52 +1,45 @@
-From: "ekarayel" <ekarayel@users.noreply.github.com>
+From: "Emin Karayel" <me@eminkarayel.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnomeExtensions.argos: Update to more recent revision for GNOME 47
-Date: Sun, 01 Dec 2024 10:06:20 +0000
-Message-ID: <360723@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnomeExtensions.argos: Update to more recent revision with support for GNOME 47
+Date: Sun, 01 Dec 2024 10:06:21 +0000
+Message-ID: <360723.patch.b803e1b03dc6@nixpkgs.nixlore.dev>
+In-Reply-To: <360723@nixpkgs.nixlore.dev>
+References: <360723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360723
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360723/commits/b803e1b03dc698150dff6e856bf7bb22e8751955
 X-GitHub-Login: ekarayel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The current version of the extension does not work with GNOME 47, which the new 24.11 release is based on. The above is an update to the latest commit, which enables support for GNOME 47.
+The current extensions does not work with GNOME 47, which the new release nixos-24.11 is based. The above is an update to the latest commit which enables support for GNOME 47.
 
 See:
 https://github.com/p-e-w/argos/commit/cd0de7c79072979bed41e0ad75741bbd8e113950
 
-I tested on NixOS 24.11 on x86, and the extension works.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+I tested on my machine and the extension works.
 ---
+ pkgs/desktops/gnome/extensions/argos/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/360723
-base-commit: e30e3649008fc1ffc1c3cc895a333b316901a06e
+diff --git a/pkgs/desktops/gnome/extensions/argos/default.nix b/pkgs/desktops/gnome/extensions/argos/default.nix
+index 66c979bd54af..9f4719a3226e 100644
+--- a/pkgs/desktops/gnome/extensions/argos/default.nix
++++ b/pkgs/desktops/gnome/extensions/argos/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "argos";
+-  version = "unstable-2024-04-03";
++  version = "unstable-2024-10-28";
+ 
+   src = fetchFromGitHub {
+     owner = "p-e-w";
+     repo = "argos";
+-    rev = "0449229e11bc2bb5c66e6f1d8503635cdf276bcf";
+-    hash = "sha256-szBk3zW+HzfxTI34lLB1DFdnwZ3W+BgeVgDkwf0UzQU=";
++    rev = "cd0de7c79072979bed41e0ad75741bbd8e113950";
++    hash = "sha256-rNS2rvHZOpl9mSoERfsX6UfEaAb6lWTI9y6HXKrl81E=";
+   };
+ 
+   installPhase = ''

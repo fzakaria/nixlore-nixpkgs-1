@@ -1,43 +1,36 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Alexis Hildebrandt" <afh@surryhill.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] python312Packages.meilisearch: 0.31.6 -> 0.32.0
-Date: Sun, 01 Dec 2024 18:35:38 +0000
-Message-ID: <360831.patch.61fdb8e0d4c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] got: 0.105 -> 0.106
+Date: Sun, 01 Dec 2024 18:35:39 +0000
+Message-ID: <360831.patch.c1d9c706d3b6@nixpkgs.nixlore.dev>
 In-Reply-To: <360831@nixpkgs.nixlore.dev>
 References: <360831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360831/commits/61fdb8e0d4c2967eab72af294bafc400d5bf10a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360831/commits/c1d9c706d3b659049c36eb886b7775f28b230369
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/meilisearch/meilisearch-python/compare/refs/tags/v0.31.6...v0.32.0
-
-Changelog: https://github.com/meilisearch/meilisearch-python/releases/tag/v0.32.0
 ---
- pkgs/development/python-modules/meilisearch/default.nix | 4 ++--
+ pkgs/by-name/go/got/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/meilisearch/default.nix b/pkgs/development/python-modules/meilisearch/default.nix
-index c0e12faa851f..b8e3dede94ed 100644
---- a/pkgs/development/python-modules/meilisearch/default.nix
-+++ b/pkgs/development/python-modules/meilisearch/default.nix
-@@ -10,7 +10,7 @@
+diff --git a/pkgs/by-name/go/got/package.nix b/pkgs/by-name/go/got/package.nix
+index d48673c8a43a..3259ce5711e6 100644
+--- a/pkgs/by-name/go/got/package.nix
++++ b/pkgs/by-name/go/got/package.nix
+@@ -27,11 +27,11 @@ let
+ in
+ stdenv'.mkDerivation (finalAttrs: {
+   pname = "got";
+-  version = "0.105";
++  version = "0.106";
  
- buildPythonPackage rec {
-   pname = "meilisearch";
--  version = "0.31.6";
-+  version = "0.32.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "meilisearch";
-     repo = "meilisearch-python";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-YMKspKryhcxecIDLg3PiKHJoRtQBsIi8N//ZtAMBvMg=";
-+    hash = "sha256-hgIgsimO2BIYyA7Wsosp1aY0JbA7u/ccuBLQnA8IMlo=";
+   src = fetchurl {
+     url = "https://gameoftrees.org/releases/portable/got-portable-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-MXPjYNzQb6JBvsMfxN+GKEP/7fKwEGBWgGgLDf1cokQ=";
++    hash = "sha256-MHnXQsElBH3jOd2SPXXQuWCZWjpLVn7QjvNtESvbB8w=";
    };
  
-   build-system = [ setuptools ];
+   nativeBuildInputs = [ pkg-config bison ]

@@ -1,43 +1,40 @@
-From: "eleanor-k" <me@eleanorkelley.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] trezor-suite: 24.8.11 -> 24.11.3
-Date: Sun, 01 Dec 2024 18:36:25 +0000
-Message-ID: <360831.patch.aba30997f234@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] cargo-public-api: 0.40.0 -> 0.42.0
+Date: Sun, 01 Dec 2024 18:36:26 +0000
+Message-ID: <360831.patch.bc367be6615f@nixpkgs.nixlore.dev>
 In-Reply-To: <360831@nixpkgs.nixlore.dev>
 References: <360831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360831/commits/aba30997f234da34e7bc586774c05045bbde2a99
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360831/commits/bc367be6615fcba2da7cf7470edc8682fb08b34c
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/trezor/trezor-suite/releases/tag/v24.11.3
 ---
- pkgs/by-name/tr/trezor-suite/package.nix | 6 +++---
+ pkgs/by-name/ca/cargo-public-api/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/tr/trezor-suite/package.nix b/pkgs/by-name/tr/trezor-suite/package.nix
-index dae20c379d91..95358e73f9f6 100644
---- a/pkgs/by-name/tr/trezor-suite/package.nix
-+++ b/pkgs/by-name/tr/trezor-suite/package.nix
-@@ -8,7 +8,7 @@
+diff --git a/pkgs/by-name/ca/cargo-public-api/package.nix b/pkgs/by-name/ca/cargo-public-api/package.nix
+index 2ba9fe941dab..be9564d52560 100644
+--- a/pkgs/by-name/ca/cargo-public-api/package.nix
++++ b/pkgs/by-name/ca/cargo-public-api/package.nix
+@@ -10,14 +10,14 @@
  
- let
-   pname = "trezor-suite";
--  version = "24.8.3";
-+  version = "24.11.3";
+ rustPlatform.buildRustPackage rec {
+   pname = "cargo-public-api";
+-  version = "0.40.0";
++  version = "0.42.0";
  
-   suffix = {
-     aarch64-linux = "linux-arm64";
-@@ -18,8 +18,8 @@ let
-   src = fetchurl {
-     url = "https://github.com/trezor/trezor-suite/releases/download/v${version}/Trezor-Suite-${version}-${suffix}.AppImage";
-     hash = { # curl -Lfs https://github.com/trezor/trezor-suite/releases/download/v${version}/latest-linux{-arm64,}.yml | grep ^sha512 | sed 's/: /-/'
--      aarch64-linux = "sha512-od/OmYbPd3mmmyz131nQCVrhuSMU9znV8REHwbJLWVRoATMc21LSwCuAGZGRE1ijowJ1DI+TkLiLEq9rLldRmw=";
--      x86_64-linux  = "sha512-IeEbscMGGaCaDQbNqmHYiKqdVm/QfyNDludiLWpcfnbN7udcxWIQG6tB9C9UY2BrimyNFvZgq1z9mZMfGScEYQ==";
-+      aarch64-linux = "sha512-erNWQTaj/WWoqy3TO7wb+ijQkwXjqfCjqvQN6/9gCVjbHswURWHX36P0rJg9vuQu6odi5EKtooDusIxjIUkQzA==";
-+      x86_64-linux  = "sha512-BorpJI0Vi6fFRGo2lATcuBiI1vTLY8vfmnUXKckJkMCBiurs/ZR08ZxKPOTaoS61BzSanUCRwcovev294bcqkA==";
-     }.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
+   src = fetchCrate {
+     inherit pname version;
+-    hash = "sha256-FXScN4xOaJOiEm9NV66wsfGOj7up1DPzLK7lMofXL2g=";
++    hash = "sha256-vQhKvL9vRUq7WqtJ25v12DuCzO90bgXLmwu2Mm1jbig=";
    };
+ 
+-  cargoHash = "sha256-v7K62jMGNwIo1XbkWpIXuoNkaRGRAqvZ/c9wdKfY+Xs=";
++  cargoHash = "sha256-Gm72Hr+bVmNwdFAIsAatTcF9Il6JG2i6dQPu1ZQy46o=";
+ 
+   nativeBuildInputs = [ pkg-config ];
  

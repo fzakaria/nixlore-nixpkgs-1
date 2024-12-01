@@ -1,45 +1,38 @@
-From: "Jeff Huffman" <tejing@tejing.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] switch-to-configuration-ng: prevent error during NIXOS_LUSTRATE install
-Date: Sun, 01 Dec 2024 18:35:44 +0000
-Message-ID: <360831.patch.4dd2fd771615@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] bats: 1.11.0 -> 1.11.1
+Date: Sun, 01 Dec 2024 18:35:45 +0000
+Message-ID: <360831.patch.a156cee721f8@nixpkgs.nixlore.dev>
 In-Reply-To: <360831@nixpkgs.nixlore.dev>
 References: <360831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360831/commits/4dd2fd771615d2efec4cbf2e9fcfe206e67b8c7a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360831/commits/a156cee721f8a0bcaf2dfb5ad12a11fa18b9344e
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../sw/switch-to-configuration-ng/src/src/main.rs        | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ pkgs/by-name/ba/bats/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/sw/switch-to-configuration-ng/src/src/main.rs b/pkgs/by-name/sw/switch-to-configuration-ng/src/src/main.rs
-index 61932cb55591..44047cbbb684 100644
---- a/pkgs/by-name/sw/switch-to-configuration-ng/src/src/main.rs
-+++ b/pkgs/by-name/sw/switch-to-configuration-ng/src/src/main.rs
-@@ -970,10 +970,6 @@ fn do_system_switch(action: Action) -> anyhow::Result<()> {
-         std::env::set_var("LOCALE_ARCHIVE", locale_archive);
-     }
+diff --git a/pkgs/by-name/ba/bats/package.nix b/pkgs/by-name/ba/bats/package.nix
+index 1cdf6369914d..12e40444c500 100644
+--- a/pkgs/by-name/ba/bats/package.nix
++++ b/pkgs/by-name/ba/bats/package.nix
+@@ -27,13 +27,13 @@
  
--    let current_system_bin = std::path::PathBuf::from("/run/current-system/sw/bin")
--        .canonicalize()
--        .context("/run/current-system/sw/bin is missing")?;
--
-     let os_release = parse_os_release().context("Failed to parse os-release")?;
+ resholve.mkDerivation rec {
+   pname = "bats";
+-  version = "1.11.0";
++  version = "1.11.1";
  
-     let distro_id_re = Regex::new(format!("^\"?{}\"?$", distro_id).as_str())
-@@ -1033,6 +1029,11 @@ fn do_system_switch(action: Action) -> anyhow::Result<()> {
-         std::process::exit(0);
-     }
+   src = fetchFromGitHub {
+     owner = "bats-core";
+     repo = "bats-core";
+     rev = "v${version}";
+-    hash = "sha256-goHIhbBoCf1eb1N8xIHdVvAURofvLDgEDXofhDHrr7Y=";
++    hash = "sha256-+qmCeLixfLak09XxgSe6ONcH1IoHGl5Au0s9JyNm95g=";
+   };
  
-+    // Needs to be after the "boot" action exits, as this directory will not exist when doing a NIXOS_LUSTRATE install
-+    let current_system_bin = std::path::PathBuf::from("/run/current-system/sw/bin")
-+        .canonicalize()
-+        .context("/run/current-system/sw/bin is missing")?;
-+
-     let current_init_interface_version =
-         std::fs::read_to_string("/run/current-system/init-interface-version").unwrap_or_default();
- 
+   patchPhase = ''

@@ -1,27 +1,37 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "pouya-abbassi" <pouya-abbassi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ci: add mergify rules for nixpkgs
-Date: Sun, 01 Dec 2024 19:49:55 +0000
-Message-ID: <360340.rc1864996796@nixpkgs.nixlore.dev>
-In-Reply-To: <360340.patch.8de3e9040f12@nixpkgs.nixlore.dev>
-References: <360340@nixpkgs.nixlore.dev> <360340.patch.8de3e9040f12@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Bump and rename siduck76-st > st-snazzy
+Date: Sun, 01 Dec 2024 20:01:24 +0000
+Message-ID: <360236.rc1864999335@nixpkgs.nixlore.dev>
+In-Reply-To: <360236.patch.dbe6cd859a9e@nixpkgs.nixlore.dev>
+References: <360236@nixpkgs.nixlore.dev> <360236.patch.dbe6cd859a9e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360340#discussion_r1864996796
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360236#discussion_r1864999335
+X-GitHub-Login: pouya-abbassi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.mergify.yml b/.mergify.yml
-> @@ -0,0 +1,23 @@
+> diff --git a/pkgs/by-name/st/st-snazzy/package.nix b/pkgs/by-name/st/st-snazzy/package.nix
+> @@ -0,0 +1,54 @@
 > [...]
-> +      - check-success=Process
-> +      - check-success=Request
-> +      - check-success=Tag
-> +      - check-success=editorconfig-check
-> +      - check-success=label-pr
-> +      - check-success=nix-files-parseable-check
-> +      - check-success=nixfmt-check
-> +      - check-success=nixpkgs-vet
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    TERMINFO=$out/share/terminfo make install PREFIX=$out
+> +
+> +    runHook postInstall
+> +  '';
 
-By-name and nixfmt checks should not be mandatory, and can be allowed to fail, I believe.
+It doesn't compile when I apply this change. I get the following error:
+```
+       > mkdir -p /usr/local/bin
+       > mkdir: cannot create directory '/usr': Permission denied
+       > make: *** [Makefile:46: install] Error 1
+```
+I'm relatively new to Nix, so I don't quite understand why you made that suggestion and what the difference is between the two forms.
+I have also tried this and got the same result:
+```
+  env.TERMINFO = "${placeholder "out"}/share/terminfo make install PREFIX=${placeholder "out"}";
+```

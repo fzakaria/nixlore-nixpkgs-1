@@ -1,43 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] discordo: 0-unstable-2024-10-13 -> 0-unstable-2024-11-30
-Date: Sun, 01 Dec 2024 22:34:14 +0000
-Message-ID: <360894.patch.0277b5e57ad8@nixpkgs.nixlore.dev>
-In-Reply-To: <360894@nixpkgs.nixlore.dev>
-References: <360894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.hvplot: fix checks on darwin
+Date: Sun, 01 Dec 2024 22:37:37 +0000
+Message-ID: <360891.c2510283091@nixpkgs.nixlore.dev>
+In-Reply-To: <360891@nixpkgs.nixlore.dev>
+References: <360891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360894/commits/0277b5e57ad888fc15242b3e5795a0dd47b8c306
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360891#issuecomment-2510283091
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/discordo/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/networking/discordo/default.nix b/pkgs/applications/networking/discordo/default.nix
-index 0116680f01eb..5c0ca836eab7 100644
---- a/pkgs/applications/networking/discordo/default.nix
-+++ b/pkgs/applications/networking/discordo/default.nix
-@@ -3,16 +3,16 @@
- 
- buildGoModule rec {
-   pname = "discordo";
--  version = "0-unstable-2024-10-13";
-+  version = "0-unstable-2024-11-30";
- 
-   src = fetchFromGitHub {
-     owner = "ayn2op";
-     repo = pname;
--    rev = "26b77d9385daa2dc056930fa302a3c06595680ba";
--    hash = "sha256-zXqYj8IBDVeDKjm0m8CYEX+tmHLpY2u7A4g38IiDNZk=";
-+    rev = "3286ebecaab3c05ddbab9e6b502a750d07cea5aa";
-+    hash = "sha256-DaD6Rv/dzky3gjjqtjObTFZp7EJ8+UK6CoFpqZ/HO9U=";
-   };
- 
--  vendorHash = "sha256-68NGcdyKuabSdW6CKAJUaJ0k2dpO0bm3OfNQ7qEVcqk=";
-+  vendorHash = "sha256-66Y5hmEEQUBsSfYaj6UzCsFhDkwCDs6y2WOsnYby1gE=";
- 
-   CGO_ENABLED = 0;
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 360891`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python311Packages.hvplot
+- python311Packages.hvplot.dist
+- python311Packages.intake
+- python311Packages.intake.dist
+- python312Packages.hvplot
+- python312Packages.hvplot.dist
+- python312Packages.intake
+- python312Packages.intake.dist
+
+---
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 360891`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- python311Packages.hvplot
+- python311Packages.hvplot.dist
+- python311Packages.intake
+- python311Packages.intake.dist
+- python312Packages.hvplot
+- python312Packages.hvplot.dist
+- python312Packages.intake
+- python312Packages.intake.dist

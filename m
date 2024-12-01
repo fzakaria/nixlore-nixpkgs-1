@@ -1,39 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] _7zz-rar: 24.08 -> 24.09
-Date: Sun, 01 Dec 2024 07:49:38 +0000
-Message-ID: <360699.patch.86ad136df8c6@nixpkgs.nixlore.dev>
-In-Reply-To: <360699@nixpkgs.nixlore.dev>
-References: <360699@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [Backport release-24.11] firefly-iii: 6.1.21 -> 6.1.24, firefly-iii-data-importer: 1.5.6 -> 1.5.7
+Date: Sun, 01 Dec 2024 08:00:05 +0000
+Message-ID: <360700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360699/commits/86ad136df8c60910c6a29545e961f375f930f16d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360700
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/archivers/7zz/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #355838.
 
-diff --git a/pkgs/tools/archivers/7zz/default.nix b/pkgs/tools/archivers/7zz/default.nix
-index d23ec4af02ee..db6c8883c000 100644
---- a/pkgs/tools/archivers/7zz/default.nix
-+++ b/pkgs/tools/archivers/7zz/default.nix
-@@ -25,13 +25,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "7zz";
--  version = "24.08";
-+  version = "24.09";
- 
-   src = fetchzip {
-     url = "https://7-zip.org/a/7z${lib.replaceStrings [ "." ] [ "" ] finalAttrs.version}-src.tar.xz";
-     hash = {
--      free = "sha256-2lv2Z4rrjmawD6aI8TmrACgo62StD720WQWOa0/u7KE=";
--      unfree = "sha256-f6hibHeTlF6RRnFiC7tOZ/A+IQdjhIrxYq6JrDVhnYI=";
-+      free = "sha256-iQJ2m2OZrdkzf2sDIbKuyu0wIUktfvySTpsGFSLDZOM=";
-+      unfree = "sha256-HVSu5GvdCY3lVXLUkHxaXco22WO52J2ldkGgfsyMVVg=";
-     }.${if enableUnfree then "unfree" else "free"};
-     stripRoot = false;
-     # remove the unRAR related code from the src drv
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/360700
+base-commit: 94073c2546d20efc0ae206b41fc0b775f1e06dab

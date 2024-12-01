@@ -1,42 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] cargo-expand: 1.0.91 -> 1.0.95
-Date: Sun, 01 Dec 2024 18:36:48 +0000
-Message-ID: <360831.patch.1d06cb097718@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] python312Packages.apycula: 0.14 -> 0.15
+Date: Sun, 01 Dec 2024 18:36:49 +0000
+Message-ID: <360831.patch.83ce73ddbc42@nixpkgs.nixlore.dev>
 In-Reply-To: <360831@nixpkgs.nixlore.dev>
 References: <360831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360831/commits/1d06cb0977184b820213ec967b17393d19616c80
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360831/commits/83ce73ddbc4265511b25ef598e17c09fcd0b250c
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ca/cargo-expand/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/apycula/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ca/cargo-expand/package.nix b/pkgs/by-name/ca/cargo-expand/package.nix
-index cb0b084ebf5f..739dab9a7ec1 100644
---- a/pkgs/by-name/ca/cargo-expand/package.nix
-+++ b/pkgs/by-name/ca/cargo-expand/package.nix
-@@ -5,16 +5,16 @@
+diff --git a/pkgs/development/python-modules/apycula/default.nix b/pkgs/development/python-modules/apycula/default.nix
+index 2c0b156272d3..6f9c019e0188 100644
+--- a/pkgs/development/python-modules/apycula/default.nix
++++ b/pkgs/development/python-modules/apycula/default.nix
+@@ -9,7 +9,7 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-expand";
--  version = "1.0.91";
-+  version = "1.0.95";
+ buildPythonPackage rec {
+   pname = "apycula";
+-  version = "0.14";
++  version = "0.15";
+   pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "dtolnay";
-     repo = pname;
-     rev = version;
--    hash = "sha256-ucxqC5OqBqmM9+jKnGWLd9g2GDAXjAqSl+0ouhs6evA=";
-+    hash = "sha256-VEjgSmZcy/CZ8EO/mJ2nBOpQviF4A/QQ8SpLLF/9x4c=";
+   disabled = pythonOlder "3.8";
+@@ -17,7 +17,7 @@ buildPythonPackage rec {
+   src = fetchPypi {
+     inherit version;
+     pname = "Apycula";
+-    hash = "sha256-sunqCWfXz91nqbJXGeivo3DoQOVgcA8grO5j3atrLbo=";
++    hash = "sha256-Bg5nHvUaW+cHZEzmZ08YuXwecVx6R8tys8ZBuqUEhTg=";
    };
  
--  cargoHash = "sha256-vDYpFJ+RFjouXgZc+ESPpkXA4sv5eHVZc93s+3KJj2g=";
-+  cargoHash = "sha256-m/F6fI1d8i5lVyURti86FWAs/U14TXpgg/nemLAv4NI=";
- 
-   meta = with lib; {
-     description = "Cargo subcommand to show result of macro expansion";
+   build-system = [ setuptools-scm ];

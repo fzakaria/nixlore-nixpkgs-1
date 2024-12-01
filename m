@@ -1,23 +1,31 @@
 From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] graphene-hardened-malloc: add updateScript
-Date: Sun, 01 Dec 2024 04:52:25 +0000
-Message-ID: <360468.rc1864734760@nixpkgs.nixlore.dev>
-In-Reply-To: <360468.patch.0771f98845a4@nixpkgs.nixlore.dev>
-References: <360468@nixpkgs.nixlore.dev> <360468.patch.0771f98845a4@nixpkgs.nixlore.dev>
+Date: Sun, 01 Dec 2024 04:52:32 +0000
+Message-ID: <360468.r2471309413@nixpkgs.nixlore.dev>
+In-Reply-To: <360468@nixpkgs.nixlore.dev>
+References: <360468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360468#discussion_r1864734760
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360468#pullrequestreview-2471309413
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gr/graphene-hardened-malloc/update.sh b/pkgs/by-name/gr/graphene-hardened-malloc/update.sh
-> @@ -0,0 +1,9 @@
-> +#!/usr/bin/env nix-shell
-> +#!nix-shell -i bash -p curl common-updater-scripts
+Approved.
 
-```suggestion
-#!nix-shell --pure -i bash -p curl common-updater-scripts
-```
-Also big nitpick
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 360468`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- graphene-hardened-malloc
+- graphene-hardened-malloc.debug
+
+Reviewed-by: getchoo <getchoo@users.noreply.github.com>

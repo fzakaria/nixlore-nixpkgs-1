@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "garylkz" <garylkz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] codecov-cli: init at 9.1.1
-Date: Sun, 01 Dec 2024 10:54:49 +0000
-Message-ID: <358490.c2509685688@nixpkgs.nixlore.dev>
-In-Reply-To: <358490@nixpkgs.nixlore.dev>
-References: <358490@nixpkgs.nixlore.dev>
+Subject: Re: gnome-software: no explore and search content after update
+Date: Sun, 01 Dec 2024 13:09:55 +0000
+Message-ID: <358118.c2509762456@nixpkgs.nixlore.dev>
+In-Reply-To: <358118@nixpkgs.nixlore.dev>
+References: <358118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358490#issuecomment-2509685688
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358118#issuecomment-2509762456
+X-GitHub-Login: garylkz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+apologies for the necroposting, but it appears the the exact issue still exists on `nixos-24.11` with this config:
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4900
+```nix
+  services.flatpak.enable = true; 
+
+  systemd.services.flatpak-repo = {
+    wantedBy = [ "multi-user.target" ];
+    path = [ pkgs.flatpak ];
+    script = ''
+      flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
+    '';
+  };
+```

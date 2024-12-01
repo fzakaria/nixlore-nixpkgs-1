@@ -1,49 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] step-cli: 0.28.0 -> 0.28.2
-Date: Sun, 01 Dec 2024 18:36:14 +0000
-Message-ID: <360831.patch.918d17f0b523@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] python3Packages.rio-tiler: mark broken
+Date: Sun, 01 Dec 2024 18:36:15 +0000
+Message-ID: <360831.patch.55dda6c193a4@nixpkgs.nixlore.dev>
 In-Reply-To: <360831@nixpkgs.nixlore.dev>
 References: <360831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360831/commits/918d17f0b5234dddf03963de7243c2ade340c2ca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360831/commits/55dda6c193a4670a3a15dbe829af64a85fb2aa62
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/cogeotiff/rio-tiler/issues/769
 ---
- pkgs/by-name/st/step-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/rio-tiler/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/by-name/st/step-cli/package.nix b/pkgs/by-name/st/step-cli/package.nix
-index b340686b1313..8fc1395d6305 100644
---- a/pkgs/by-name/st/step-cli/package.nix
-+++ b/pkgs/by-name/st/step-cli/package.nix
-@@ -6,7 +6,7 @@
-   installShellFiles,
- }:
- let
--  version = "0.28.0";
-+  version = "0.28.2";
- in
- buildGoModule {
-   pname = "step-cli";
-@@ -16,7 +16,7 @@ buildGoModule {
-     owner = "smallstep";
-     repo = "cli";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-G+/fc1qFXcNOxF+oyDmEZzzOUcODBvX+YfQ8Sx5JQK4=";
-+    hash = "sha256-noANDVupzaoWfnESsu3ucd3ZvD3K/56YvYonyp2n0ho=";
-     # this file change depending on git branch status (via .gitattributes)
-     # https://github.com/NixOS/nixpkgs/issues/84312
-     postFetch = ''
-@@ -35,7 +35,7 @@ buildGoModule {
-     rm command/certificate/remote_test.go
-   '';
- 
--  vendorHash = "sha256-yfaAms1reMGfLwiTJVRKvpNb4EzoN62W0oXoT7ErTN0=";
-+  vendorHash = "sha256-rxUzvT5vEzZ5G+YGFEw4L25ZlwEn0wTZJgjsdfloFx8=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+diff --git a/pkgs/development/python-modules/rio-tiler/default.nix b/pkgs/development/python-modules/rio-tiler/default.nix
+index c488b15fa016..22fdd998b8c5 100644
+--- a/pkgs/development/python-modules/rio-tiler/default.nix
++++ b/pkgs/development/python-modules/rio-tiler/default.nix
+@@ -62,5 +62,8 @@ buildPythonPackage rec {
+     homepage = "https://cogeotiff.github.io/rio-tiler/";
+     license = licenses.bsd3;
+     maintainers = lib.teams.geospatial.members;
++    # Tests broken with gdal 3.10
++    # https://github.com/cogeotiff/rio-tiler/issues/769
++    broken = true;
+   };
+ }

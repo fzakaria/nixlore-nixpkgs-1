@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mindforger: 1.52.0 -> 2.0.0
-Date: Sun, 01 Dec 2024 17:11:31 +0000
-Message-ID: <314128.r2471466368@nixpkgs.nixlore.dev>
-In-Reply-To: <314128@nixpkgs.nixlore.dev>
-References: <314128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] openjdk8: 8u362-ga -> 8u412-ga
+Date: Sun, 01 Dec 2024 22:40:55 +0000
+Message-ID: <314328.merged.1733092855@nixpkgs.nixlore.dev>
+In-Reply-To: <314328@nixpkgs.nixlore.dev>
+References: <314328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314128#pullrequestreview-2471466368
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314328
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would be good to squash the commits
+Merged into release-24.05 as a6be1aca0f0fd91a4cc12d0729580f389600a706.

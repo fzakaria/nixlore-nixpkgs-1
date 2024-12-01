@@ -1,38 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] thrift-ls: 0.2.2 -> 0.2.5
-Date: Sun, 01 Dec 2024 18:35:51 +0000
-Message-ID: <360831.patch.4e6986c433d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] svdtools: 0.3.19 -> 0.3.20
+Date: Sun, 01 Dec 2024 18:35:52 +0000
+Message-ID: <360831.patch.e7b29dee169f@nixpkgs.nixlore.dev>
 In-Reply-To: <360831@nixpkgs.nixlore.dev>
 References: <360831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360831/commits/4e6986c433d4ce5bdfea5f0954a4be6086e68ece
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360831/commits/e7b29dee169fd54f022b98648e22a9f4992ee7e4
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/th/thrift-ls/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/sv/svdtools/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/th/thrift-ls/package.nix b/pkgs/by-name/th/thrift-ls/package.nix
-index 9a93061b7749..3b97e030594d 100644
---- a/pkgs/by-name/th/thrift-ls/package.nix
-+++ b/pkgs/by-name/th/thrift-ls/package.nix
-@@ -6,13 +6,13 @@
+diff --git a/pkgs/by-name/sv/svdtools/package.nix b/pkgs/by-name/sv/svdtools/package.nix
+index e5b37a527a60..c42f758e3df0 100644
+--- a/pkgs/by-name/sv/svdtools/package.nix
++++ b/pkgs/by-name/sv/svdtools/package.nix
+@@ -5,14 +5,14 @@
  
- buildGoModule rec {
-   pname = "thrift-ls";
--  version = "0.2.2";
-+  version = "0.2.5";
+ rustPlatform.buildRustPackage rec {
+   pname = "svdtools";
+-  version = "0.3.19";
++  version = "0.3.20";
  
-   src = fetchFromGitHub {
-     owner = "joyme123";
-     repo = "thrift-ls";
-     rev = "v${version}";
--    hash = "sha256-hZpzez3xNnN76OcIzEswPbvw6QTU51Jnrry3AWCtbFk=";
-+    hash = "sha256-BkkXvmJ1XmDamU2Mt0BjbSnNVwlBxphW1FvE4x32ja0=";
+   src = fetchCrate {
+     inherit version pname;
+-    hash = "sha256-5s4CPV6Tke37QlyMzI6WFDb9EdRfcFDoFrmuWblbp20=";
++    hash = "sha256-Sh3VnitkR72009kcD9u42UrDB1FKbHYllHGzM07eUTU=";
    };
  
-   vendorHash = "sha256-YoZ2dku84065Ygh9XU6dOwmCkuwX0r8a0Oo8c1HPsS4=";
+-  cargoHash = "sha256-VrOFu7LNFeH70VPdz9uJxXuRtTvxKiS1dlhCdr++7+g=";
++  cargoHash = "sha256-9QiDbJMWf4OWEVOVrz4uiyjmLHNhZg0VbM1/VKTjO9M=";
+ 
+   meta = with lib; {
+     description = "Tools to handle vendor-supplied, often buggy SVD files";

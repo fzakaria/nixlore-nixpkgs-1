@@ -1,40 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Matt Moriarity" <matt@mattmoriarity.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] python312Packages.manga-ocr: 0.1.12 -> 0.1.13
-Date: Sun, 01 Dec 2024 18:36:38 +0000
-Message-ID: <360831.patch.3634f1c1d83a@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] opentofu: fix mkProvider
+Date: Sun, 01 Dec 2024 18:36:39 +0000
+Message-ID: <360831.patch.f8d3b9a5cd1f@nixpkgs.nixlore.dev>
 In-Reply-To: <360831@nixpkgs.nixlore.dev>
 References: <360831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360831/commits/3634f1c1d83a105aff3faaf5dbe29553d10f166f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360831/commits/f8d3b9a5cd1fd6fc039670cae5f30efde335d1a9
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/manga-ocr/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/op/opentofu/package.nix | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/manga-ocr/default.nix b/pkgs/development/python-modules/manga-ocr/default.nix
-index e5ee0bf3c36a..892e3b43a20c 100644
---- a/pkgs/development/python-modules/manga-ocr/default.nix
-+++ b/pkgs/development/python-modules/manga-ocr/default.nix
-@@ -8,7 +8,7 @@ with python3Packages;
- 
- buildPythonPackage rec {
-   pname = "manga-ocr";
--  version = "0.1.12";
-+  version = "0.1.13";
-   disabled = pythonOlder "3.7";
-   format = "pyproject";
- 
-@@ -16,7 +16,7 @@ buildPythonPackage rec {
-     owner = "kha-white";
-     repo = "manga-ocr";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-uSWnrHS59fNcF7ve3imMwwNJ+/dmplBAavbDoBkEgGc=";
-+    hash = "sha256-0EwXDMnA9SCmSsMVXnMenSFSzs74lorFNNym9y/NNsI=";
-   };
- 
-   build-system = [
+diff --git a/pkgs/by-name/op/opentofu/package.nix b/pkgs/by-name/op/opentofu/package.nix
+index 03bb24119123..7f4d6e22c01b 100644
+--- a/pkgs/by-name/op/opentofu/package.nix
++++ b/pkgs/by-name/op/opentofu/package.nix
+@@ -103,12 +103,15 @@ let
+     lib.mapAttrs
+       (
+         _: provider:
+-        # use opentofu plugin registry over terraform's
+-        provider.override (oldArgs: {
+-          provider-source-address = lib.replaceStrings [ "https://registry.terraform.io/providers" ] [
+-            "registry.opentofu.org"
+-          ] oldArgs.homepage;
+-        })
++        if provider ? override then
++          # use opentofu plugin registry over terraform's
++          provider.override (oldArgs: {
++            provider-source-address = lib.replaceStrings [ "https://registry.terraform.io/providers" ] [
++              "registry.opentofu.org"
++            ] oldArgs.homepage;
++          })
++        else
++          provider
+       )
+       (
+         removeAttrs terraform-providers [

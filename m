@@ -1,19 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: wger
-Date: Sun, 01 Dec 2024 10:32:43 +0000
-Message-ID: <357565.c2509678069@nixpkgs.nixlore.dev>
-In-Reply-To: <357565@nixpkgs.nixlore.dev>
-References: <357565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] logdy: 0.13.0 -> 0.13.1
+Date: Sun, 01 Dec 2024 13:46:58 +0000
+Message-ID: <357746.merged.1733060818@nixpkgs.nixlore.dev>
+In-Reply-To: <357746@nixpkgs.nixlore.dev>
+References: <357746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357565#issuecomment-2509678069
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357746
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like some really good progress.
-
-Yeah I think they might need to change wger __main__.py to be more like the fabric project instead of using invoke Run to shell out to the invoke CLI? 🤔
-
-And/or maybe propogated build dependencies or dependencies help. Usage across nixpkgs of invoke seems to be different across packages
+Merged into master as 627fffc9ee83a9acedf7594fc0627f37f05926cf.

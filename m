@@ -1,16 +1,19 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pytransportnswv2: fix build
-Date: Sun, 01 Dec 2024 18:35:02 +0000
-Message-ID: <359113.c2510200454@nixpkgs.nixlore.dev>
-In-Reply-To: <359113@nixpkgs.nixlore.dev>
-References: <359113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-24.11] jetbrains.clion: 2024.2.3 -> 2024.3
+Date: Sun, 01 Dec 2024 18:46:08 +0000
+Message-ID: <359548.c2510204265@nixpkgs.nixlore.dev>
+In-Reply-To: <359548@nixpkgs.nixlore.dev>
+References: <359548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359113#issuecomment-2510200454
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359548#issuecomment-2510204265
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #360830
+Result of `nixpkgs-review pr 359548` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- jetbrains.clion

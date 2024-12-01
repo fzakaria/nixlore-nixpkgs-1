@@ -1,12 +1,12 @@
 From: "shyim" <shyim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shopware-cli: 0.4.51 -> 0.4.60
-Date: Sun, 01 Dec 2024 12:31:41 +0000
-Message-ID: <360694.r2471412850@nixpkgs.nixlore.dev>
-In-Reply-To: <360694@nixpkgs.nixlore.dev>
-References: <360694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opensearch: 2.17.1 -> 2.18.0
+Date: Sun, 01 Dec 2024 12:34:21 +0000
+Message-ID: <360597.r2471413378@nixpkgs.nixlore.dev>
+In-Reply-To: <360597@nixpkgs.nixlore.dev>
+References: <360597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360694#pullrequestreview-2471412850
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360597#pullrequestreview-2471413378
 X-GitHub-Login: shyim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

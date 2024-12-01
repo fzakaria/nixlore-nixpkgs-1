@@ -1,17 +1,20 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amazon-ssm-agent: 3.3.987.0 -> 3.3.1345.0
-Date: Sun, 01 Dec 2024 08:48:11 +0000
-Message-ID: <360658.r2471340007@nixpkgs.nixlore.dev>
-In-Reply-To: <360658@nixpkgs.nixlore.dev>
-References: <360658@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] php84Extensions.imagick: fix darwin build
+Date: Sun, 01 Dec 2024 08:56:02 +0000
+Message-ID: <360710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360658#pullrequestreview-2471340007
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360710
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-24.11`, triggered by a label in #360575.
 
-Reviewed-by: arianvp <arianvp@users.noreply.github.com>
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/360710
+base-commit: d44a276324b63ff7ca4254b7ea51d5bac7eb6c64

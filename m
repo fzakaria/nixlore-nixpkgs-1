@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] misconfig-mapper: 1.10.0 -> 1.12.3
-Date: Sun, 01 Dec 2024 14:35:14 +0000
-Message-ID: <360608.merged.1733063714@nixpkgs.nixlore.dev>
-In-Reply-To: <360608@nixpkgs.nixlore.dev>
-References: <360608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] parallel-hashmap: 1.4.0 -> 1.4.1
+Date: Sun, 01 Dec 2024 14:35:40 +0000
+Message-ID: <360606.r2471437934@nixpkgs.nixlore.dev>
+In-Reply-To: <360606@nixpkgs.nixlore.dev>
+References: <360606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360606#pullrequestreview-2471437934
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f745fa9d7ebf8038c1049b88b98538606330dee5.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

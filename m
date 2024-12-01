@@ -1,17 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "paschoal" <paschoal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] stdenv.mkDerivation: support output checks with and without structuredAttrs
-Date: Sun, 01 Dec 2024 00:02:29 +0000
-Message-ID: <357054.c2509482520@nixpkgs.nixlore.dev>
-In-Reply-To: <357054@nixpkgs.nixlore.dev>
-References: <357054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pyfa: 2.60.2 -> 2.61.0
+Date: Sun, 01 Dec 2024 05:04:41 +0000
+Message-ID: <356622.c2509574671@nixpkgs.nixlore.dev>
+In-Reply-To: <356622@nixpkgs.nixlore.dev>
+References: <356622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357054#issuecomment-2509482520
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356622#issuecomment-2509574671
+X-GitHub-Login: paschoal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not great performance-wise 
-![image](https://github.com/user-attachments/assets/33754783-0c74-49ee-a6e7-ed8ee2138ee7)
-(ignore cpuTime)
+rebase against master and push to solve conflict @ maintainers/maintainers-list.nix

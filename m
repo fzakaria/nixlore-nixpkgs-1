@@ -1,49 +1,52 @@
-From: "Mahmoud Ayman" <mahmoudk1000@gmail.com>
+From: "ekarayel" <ekarayel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] anki-bin: 24.06.3 -> 24.11
-Date: Sun, 01 Dec 2024 10:04:58 +0000
-Message-ID: <360722.patch.17147067fce5@nixpkgs.nixlore.dev>
-In-Reply-To: <360722@nixpkgs.nixlore.dev>
-References: <360722@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnomeExtensions.argos: Update to more recent revision for GNOME 47
+Date: Sun, 01 Dec 2024 10:06:20 +0000
+Message-ID: <360723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360722/commits/17147067fce5d46febf852c33782c29b2c004a6e
-X-GitHub-Login: mahmoudk1000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360723
+X-GitHub-Login: ekarayel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/anki/bin.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+The current version of the extension does not work with GNOME 47, which the new 24.11 release is based on. The above is an update to the latest commit, which enables support for GNOME 47.
 
-diff --git a/pkgs/games/anki/bin.nix b/pkgs/games/anki/bin.nix
-index 8daf97caf56b..9fe7773702ef 100644
---- a/pkgs/games/anki/bin.nix
-+++ b/pkgs/games/anki/bin.nix
-@@ -15,22 +15,22 @@
- let
-   pname = "anki-bin";
-   # Update hashes for both Linux and Darwin!
--  version = "24.06.3";
-+  version = "24.11";
- 
-   sources = {
-     linux = fetchurl {
-       url = "https://github.com/ankitects/anki/releases/download/${version}/anki-${version}-linux-qt6.tar.zst";
--      hash = "sha256-/oyQy4QHU9DCqYplcuINy5y0d2/n+fJCpgwNDURguYU=";
-+      hash = "sha256-JXn4oxhRODHh6b5hFFj393xMRlaJRVcbMJ5AyXr+jq8=";
-     };
- 
-     # For some reason anki distributes completely separate dmg-files for the aarch64 version and the x86_64 version
-     darwin-x86_64 = fetchurl {
-       url = "https://github.com/ankitects/anki/releases/download/${version}/anki-${version}-mac-intel-qt6.dmg";
--      hash = "sha256-UQRdp/GhiRGfsBF+mV6hCKpEQGFv/I9D9KTtc1p776o=";
-+      hash = "sha256-d94lfk1pUJgxk4Dylw+fC2qt8wfRJ7tJQYm+Chp1J5k=";
-     };
-     darwin-aarch64 = fetchurl {
-       url = "https://github.com/ankitects/anki/releases/download/${version}/anki-${version}-mac-apple-qt6.dmg";
--      hash = "sha256-zi9yjJirNxFFD7wGa4++J+mDaE5dYZW+X0UUddGkjTU=";
-+      hash = "sha256-AEpyrZBQ+0FI9CxwCacGlbMDMZ7eebBRPkQ0Nstubnk=";
-     };
-   };
- 
+See:
+https://github.com/p-e-w/argos/commit/cd0de7c79072979bed41e0ad75741bbd8e113950
+
+I tested on NixOS 24.11 on x86, and the extension works.
+
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/360723
+base-commit: e30e3649008fc1ffc1c3cc895a333b316901a06e

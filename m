@@ -1,15 +1,17 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "funkeleinhorn" <funkeleinhorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/aria2: allow fine tuning download file permissions
-Date: Sun, 01 Dec 2024 10:52:02 +0000
-Message-ID: <359045.merged.1733050322@nixpkgs.nixlore.dev>
-In-Reply-To: <359045@nixpkgs.nixlore.dev>
-References: <359045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] halloy: 2024.12 -> 2024.14
+Date: Sun, 01 Dec 2024 13:07:23 +0000
+Message-ID: <359000.r2471420112@nixpkgs.nixlore.dev>
+In-Reply-To: <359000@nixpkgs.nixlore.dev>
+References: <359000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359045
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359000#pullrequestreview-2471420112
+X-GitHub-Login: funkeleinhorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 35a2fc6117831104d1791b79704007c056745f8b.
+Changes requested.
+
+I would suggest to split this up into two commits. One `halloy: fix use upstream Cargo.lock` where you put the changes to the Cargo.lock file and a second `halloy: 2024.12 -> 2024.14` where you update the package.

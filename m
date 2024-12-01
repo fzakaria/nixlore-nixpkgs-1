@@ -1,43 +1,34 @@
 From: "eleanor-k" <me@eleanorkelley.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] trezor-suite: 24.8.11 -> 24.11.3
-Date: Sun, 01 Dec 2024 00:24:34 +0000
-Message-ID: <360615.patch.aba30997f234@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] trezor-suite: Remove deprecated use of `--replace`
+Date: Sun, 01 Dec 2024 00:24:35 +0000
+Message-ID: <360615.patch.8ee37cc3dddd@nixpkgs.nixlore.dev>
 In-Reply-To: <360615@nixpkgs.nixlore.dev>
 References: <360615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360615/commits/aba30997f234da34e7bc586774c05045bbde2a99
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360615/commits/8ee37cc3dddd3c7beb43bf502df8f91b7bd63ce0
 X-GitHub-Login: eleanor-k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/trezor/trezor-suite/releases/tag/v24.11.3
+The install script uses `substituteInPlace` with the deprecated
+`--replace` option. Since it must modify the `Exec` line of the desktop
+file to launch, the option has been changed to `--replace-fail`.
 ---
- pkgs/by-name/tr/trezor-suite/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/tr/trezor-suite/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/tr/trezor-suite/package.nix b/pkgs/by-name/tr/trezor-suite/package.nix
-index dae20c379d91..95358e73f9f6 100644
+index 95358e73f9f6..91e02485833a 100644
 --- a/pkgs/by-name/tr/trezor-suite/package.nix
 +++ b/pkgs/by-name/tr/trezor-suite/package.nix
-@@ -8,7 +8,7 @@
+@@ -42,7 +42,7 @@ appimageTools.wrapType2 rec {
+     install -m 444 -D ${appimageContents}/${pname}.desktop $out/share/applications/${pname}.desktop
+     install -m 444 -D ${appimageContents}/resources/images/desktop/512x512.png $out/share/icons/hicolor/512x512/apps/${pname}.png
+     substituteInPlace $out/share/applications/${pname}.desktop \
+-      --replace 'Exec=AppRun --no-sandbox %U' 'Exec=${pname}'
++      --replace-fail 'Exec=AppRun --no-sandbox %U' 'Exec=${pname}'
  
- let
-   pname = "trezor-suite";
--  version = "24.8.3";
-+  version = "24.11.3";
- 
-   suffix = {
-     aarch64-linux = "linux-arm64";
-@@ -18,8 +18,8 @@ let
-   src = fetchurl {
-     url = "https://github.com/trezor/trezor-suite/releases/download/v${version}/Trezor-Suite-${version}-${suffix}.AppImage";
-     hash = { # curl -Lfs https://github.com/trezor/trezor-suite/releases/download/v${version}/latest-linux{-arm64,}.yml | grep ^sha512 | sed 's/: /-/'
--      aarch64-linux = "sha512-od/OmYbPd3mmmyz131nQCVrhuSMU9znV8REHwbJLWVRoATMc21LSwCuAGZGRE1ijowJ1DI+TkLiLEq9rLldRmw=";
--      x86_64-linux  = "sha512-IeEbscMGGaCaDQbNqmHYiKqdVm/QfyNDludiLWpcfnbN7udcxWIQG6tB9C9UY2BrimyNFvZgq1z9mZMfGScEYQ==";
-+      aarch64-linux = "sha512-erNWQTaj/WWoqy3TO7wb+ijQkwXjqfCjqvQN6/9gCVjbHswURWHX36P0rJg9vuQu6odi5EKtooDusIxjIUkQzA==";
-+      x86_64-linux  = "sha512-BorpJI0Vi6fFRGo2lATcuBiI1vTLY8vfmnUXKckJkMCBiurs/ZR08ZxKPOTaoS61BzSanUCRwcovev294bcqkA==";
-     }.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
-   };
- 
+     # symlink system binaries instead bundled ones
+     mkdir -p $out/share/${pname}/resources/bin/{bridge,tor}

@@ -1,101 +1,78 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.model2vec: init at 0.2.1.post1
-Date: Sun, 01 Dec 2024 02:05:26 +0000
-Message-ID: <360643.patch.8550a67a8994@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.autotiktokenizer: init at 0.2.1
+Date: Sun, 01 Dec 2024 02:05:27 +0000
+Message-ID: <360643.patch.881504a99e6f@nixpkgs.nixlore.dev>
 In-Reply-To: <360643@nixpkgs.nixlore.dev>
 References: <360643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360643/commits/8550a67a8994321079ad4117200e46280e282d71
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360643/commits/881504a99e6fea3a12daf14728eaf00a03ad4c56
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-format model2vec
 ---
- .../python-modules/model2vec/default.nix      | 61 +++++++++++++++++++
+ .../autotiktokenizer/default.nix              | 39 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 63 insertions(+)
- create mode 100644 pkgs/development/python-modules/model2vec/default.nix
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/development/python-modules/autotiktokenizer/default.nix
 
-diff --git a/pkgs/development/python-modules/model2vec/default.nix b/pkgs/development/python-modules/model2vec/default.nix
+diff --git a/pkgs/development/python-modules/autotiktokenizer/default.nix b/pkgs/development/python-modules/autotiktokenizer/default.nix
 new file mode 100644
-index 000000000000..4d3366e1a535
+index 000000000000..6724f3da91b8
 --- /dev/null
-+++ b/pkgs/development/python-modules/model2vec/default.nix
-@@ -0,0 +1,61 @@
++++ b/pkgs/development/python-modules/autotiktokenizer/default.nix
+@@ -0,0 +1,39 @@
 +{
 +  lib,
 +  fetchFromGitHub,
 +  buildPythonPackage,
 +  setuptools,
-+  setuptools-scm,
-+  jinja2,
-+  numpy,
-+  rich,
-+  safetensors,
-+  tokenizers,
-+  tqdm,
-+  pytestCheckHook,
-+  scikit-learn,
-+  torch,
-+  transformers,
++  tiktoken,
++  huggingface-hub,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "model2vec";
-+  version = "0.3.3";
++  pname = "autotiktokenizer";
++  version = "0.2.1";
 +  pyproject = true;
 +
-+  build-system = [
-+    setuptools
-+    setuptools-scm
-+  ];
++  build-system = [ setuptools ];
 +
 +  src = fetchFromGitHub {
-+    owner = "MinishLab";
-+    repo = "model2vec";
++    owner = "bhavnicksm";
++    repo = "autotiktokenizer";
 +    rev = "refs/tags/v${version}";
-+    hash = "sha256-piXpiZDOCnruHgP87dyKaqFcO6m4v8Adnkz5pw6q7+M=";
++    hash = "sha256-50rs0wp6nxzoZ/aFB9fW/LcFKSL+OHLTtSxmgqnfCuU=";
 +  };
 +
 +  dependencies = [
-+    jinja2
-+    numpy
-+    rich
-+    safetensors
-+    tokenizers
-+    tqdm
++    tiktoken
++    huggingface-hub
 +  ];
 +
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    torch
-+    scikit-learn
-+    torch
-+    transformers
-+  ];
++  doCheck = false; # attempt to connect to hugging face
 +
-+  pythonImportsCheck = [ "model2vec" ];
++  pythonImportsCheck = [ "autotiktokenizer" ];
 +
 +  meta = {
-+    description = "Fastest State-of-the-Art Static Embeddings in the World";
-+    homepage = "https://minishlab.github.io/";
++    description = "Accelerate your HuggingFace tokenizers by converting them to TikToken format";
++    homepage = "https://github.com/bhavnicksm/autotiktokenizer";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ sigmanificient ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b98b90954c29..4bcd65059a35 100644
+index 4bcd65059a35..4f9ac032eba5 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -8292,6 +8292,8 @@ self: super: with self; {
+@@ -1058,6 +1058,8 @@ self: super: with self; {
  
-   model-checker = callPackage ../development/python-modules/model-checker { };
+   autoslot = callPackage ../development/python-modules/autoslot { };
  
-+  model2vec = callPackage ../development/python-modules/model2vec { };
++  autotiktokenizer = callPackage ../development/python-modules/autotiktokenizer { };
 +
-   modelcif = callPackage ../development/python-modules/modelcif { };
- 
-   modeled = callPackage ../development/python-modules/modeled { };
+   avahi = toPythonModule (pkgs.avahi.override {
+     inherit python;
+     withPython = true;

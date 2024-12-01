@@ -1,42 +1,49 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] obs-cmd: 0.17.9 -> 0.18.0
-Date: Sun, 01 Dec 2024 18:36:13 +0000
-Message-ID: <360831.patch.73c94b5962f6@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] step-cli: 0.28.0 -> 0.28.2
+Date: Sun, 01 Dec 2024 18:36:14 +0000
+Message-ID: <360831.patch.918d17f0b523@nixpkgs.nixlore.dev>
 In-Reply-To: <360831@nixpkgs.nixlore.dev>
 References: <360831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360831/commits/73c94b5962f61ff5a947b779a70cb1d6ff4a9f27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360831/commits/918d17f0b5234dddf03963de7243c2ade340c2ca
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ob/obs-cmd/package.nix | 6 +++---
+ pkgs/by-name/st/step-cli/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ob/obs-cmd/package.nix b/pkgs/by-name/ob/obs-cmd/package.nix
-index 96c39964a39f..86a01d3ce233 100644
---- a/pkgs/by-name/ob/obs-cmd/package.nix
-+++ b/pkgs/by-name/ob/obs-cmd/package.nix
-@@ -5,16 +5,16 @@
+diff --git a/pkgs/by-name/st/step-cli/package.nix b/pkgs/by-name/st/step-cli/package.nix
+index b340686b1313..8fc1395d6305 100644
+--- a/pkgs/by-name/st/step-cli/package.nix
++++ b/pkgs/by-name/st/step-cli/package.nix
+@@ -6,7 +6,7 @@
+   installShellFiles,
+ }:
+ let
+-  version = "0.28.0";
++  version = "0.28.2";
+ in
+ buildGoModule {
+   pname = "step-cli";
+@@ -16,7 +16,7 @@ buildGoModule {
+     owner = "smallstep";
+     repo = "cli";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-G+/fc1qFXcNOxF+oyDmEZzzOUcODBvX+YfQ8Sx5JQK4=";
++    hash = "sha256-noANDVupzaoWfnESsu3ucd3ZvD3K/56YvYonyp2n0ho=";
+     # this file change depending on git branch status (via .gitattributes)
+     # https://github.com/NixOS/nixpkgs/issues/84312
+     postFetch = ''
+@@ -35,7 +35,7 @@ buildGoModule {
+     rm command/certificate/remote_test.go
+   '';
  
- rustPlatform.buildRustPackage rec {
-   pname = "obs-cmd";
--  version = "0.17.9";
-+  version = "0.18.0";
+-  vendorHash = "sha256-yfaAms1reMGfLwiTJVRKvpNb4EzoN62W0oXoT7ErTN0=";
++  vendorHash = "sha256-rxUzvT5vEzZ5G+YGFEw4L25ZlwEn0wTZJgjsdfloFx8=";
  
-   src = fetchFromGitHub {
-     owner = "grigio";
-     repo = "obs-cmd";
-     rev = "v${version}";
--    hash = "sha256-R3zGYVa5ux3pcniuXzKwxJK/5/7YrVOrqC2H42P2fK0=";
-+    hash = "sha256-lVcg7jSA8W2m98DgDEQJWetfNYvp/JYbRuo8jCsLLZs=";
-   };
+   nativeBuildInputs = [ installShellFiles ];
  
--  cargoHash = "sha256-bFOaR48xdc4+DvlFnXCWtzqMbE1cTo7xrsf/aIBlRX0=";
-+  cargoHash = "sha256-+uFLaN02iSQLdUAUh4qmUyfIrrMi1nnaNh3sR+N8KbU=";
- 
-   meta = with lib; {
-     description = "Minimal CLI to control OBS Studio via obs-websocket";

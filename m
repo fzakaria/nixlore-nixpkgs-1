@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] arpack: add ISO C binding and top arpack-mpi attribute
-Date: Sun, 01 Dec 2024 14:19:08 +0000
-Message-ID: <357259.c2509789803@nixpkgs.nixlore.dev>
-In-Reply-To: <357259@nixpkgs.nixlore.dev>
-References: <357259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] dxvk_2: 2.4 -> 2.5
+Date: Sun, 01 Dec 2024 18:32:54 +0000
+Message-ID: <357293.c2510199792@nixpkgs.nixlore.dev>
+In-Reply-To: <357293@nixpkgs.nixlore.dev>
+References: <357293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357259#issuecomment-2509789803
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357293#issuecomment-2510199792
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4902
+Closing in favor of https://github.com/NixOS/nixpkgs/pull/360783.

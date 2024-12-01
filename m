@@ -1,37 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pifpaf: 3.2.1 -> 3.2.3
-Date: Sun, 01 Dec 2024 10:29:10 +0000
-Message-ID: <360729.patch.9345d630c5ed@nixpkgs.nixlore.dev>
-In-Reply-To: <360729@nixpkgs.nixlore.dev>
-References: <360729@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] privatebin: fix description typo
+Date: Sun, 01 Dec 2024 10:37:46 +0000
+Message-ID: <360730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360729/commits/9345d630c5ed1f5ed7ea6e4b8d34ee7a4c3eaf30
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360730
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pi/pifpaf/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #360424.
 
-diff --git a/pkgs/by-name/pi/pifpaf/package.nix b/pkgs/by-name/pi/pifpaf/package.nix
-index 3979f9fc53e5..a06aaf90d22c 100644
---- a/pkgs/by-name/pi/pifpaf/package.nix
-+++ b/pkgs/by-name/pi/pifpaf/package.nix
-@@ -5,12 +5,12 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "pifpaf";
--  version = "3.2.1";
-+  version = "3.2.3";
-   format = "setuptools";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-8SSSdXBj9Yd351Iv7TdASLCfYPnkG7h6X8rBLrArgFI=";
-+    hash = "sha256-L039ZAFnYLCU52h1SczJU0T7+1gufxQlVzQr1EPCqc8=";
-   };
- 
-   propagatedBuildInputs = with python3.pkgs; [
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/360730
+base-commit: 0361d1d8933a4499d2349abf8686bf470c84e9d6

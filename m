@@ -1,40 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.lacaml: 11.0.10 -> 11.1.0
-Date: Sun, 01 Dec 2024 01:39:46 +0000
-Message-ID: <360636.patch.5d3907df24a1@nixpkgs.nixlore.dev>
-In-Reply-To: <360636@nixpkgs.nixlore.dev>
-References: <360636@nixpkgs.nixlore.dev>
+Subject: ShellCheck `environment.*shell*` options to avoid use of Bashisms (and for QA)
+Date: Sun, 01 Dec 2024 01:41:05 +0000
+Message-ID: <360637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360636/commits/5d3907df24a15ac6aabd1e7654d5f47e959438fb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/360637
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/lacaml/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Issue description
 
-diff --git a/pkgs/development/ocaml-modules/lacaml/default.nix b/pkgs/development/ocaml-modules/lacaml/default.nix
-index e747b64de6e2..613e93c83f42 100644
---- a/pkgs/development/ocaml-modules/lacaml/default.nix
-+++ b/pkgs/development/ocaml-modules/lacaml/default.nix
-@@ -6,7 +6,7 @@ assert (!blas.isILP64) && (!lapack.isILP64);
- 
- buildDunePackage rec {
-   pname = "lacaml";
--  version = "11.0.10";
-+  version = "11.1.0";
- 
-   useDune2 = true;
- 
-@@ -14,7 +14,7 @@ buildDunePackage rec {
- 
-   src = fetchurl {
-     url = "https://github.com/mmottl/lacaml/releases/download/${version}/lacaml-${version}.tbz";
--    sha256 = "sha256-Vg6Hl31u1bvh0hfWU9eqoI8pGZt4YhpGRf3ul3h+SJk=";
-+    sha256 = "sha256-3wuUX942wyWWXb5MjfeHZhx2/kS/+3JFVd04Ty/ZtwA=";
-   };
- 
-   buildInputs = [ dune-configurator ];
+Code in the `environment.shellInit` family of options, including `environment.shellInit`, `loginShellInit`, and `interactiveShellInit`, should not be assumed to be Bash.
+
+Shellcheck can [check for POSIX portability](https://github.com/koalaman/shellcheck#portability). It is a good choice because [it is already in use in other parts of NixOS](https://github.com/NixOS/nixpkgs/blob/ac35b104800bff9028425fec3b6e8a41de2bbfff/nixos/doc/manual/release-notes/rl-2411.section.md?plain=1#L79-L86). If there are doubts about using it, an alternative could be [checkbashisms](https://sourceforge.net/projects/checkbaskisms/) (but that looks unmaintained).
+
+**This would help us detect legitimate bugs** like #294121, as well as potentially improving the quality of code included through this option.
+
+Related: #21166
+
+A similar idea would be to ShellCheck the Bash equivalents to these options (and Zsh's, once ShellCheck supports it; other shells might be worth investigating).
+
+## Tasks
+
+- [ ] Find Bashisms used in these options and fix them
+- [ ] Add an activation script which runs ShellCheck on these options
+    - [ ] Maybe add `# shellcheck shell=sh` near the top of the files that these get written to?
+- [ ] Make it configurable by an option (off by default until we can reasonably assume all Bashisms/other issues are fixed)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/360637

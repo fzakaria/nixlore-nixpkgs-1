@@ -1,15 +1,16 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.11] horizon-eda: fix build
-Date: Sun, 01 Dec 2024 18:29:39 +0000
-Message-ID: <359670.merged.1733077779@nixpkgs.nixlore.dev>
-In-Reply-To: <359670@nixpkgs.nixlore.dev>
-References: <359670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.boltztrap2: fix build
+Date: Sun, 01 Dec 2024 18:31:12 +0000
+Message-ID: <359697.c2510199182@nixpkgs.nixlore.dev>
+In-Reply-To: <359697@nixpkgs.nixlore.dev>
+References: <359697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359670
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359697#issuecomment-2510199182
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as c341b29d19a4e092ed69029db10ac7d6784a0b84.
+Successfully created backport PR for `release-24.11`:
+- #360826

@@ -1,15 +1,15 @@
-From: "MrCh1ppy" <MrCh1ppy@users.noreply.github.com>
+From: "nbdd0121" <nbdd0121@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wpsoffice: bold text rendering issue due to incompatiblility with newer freetype
-Date: Fri, 22 Nov 2024 02:51:56 +0000
-Message-ID: <279314.c2492775446@nixpkgs.nixlore.dev>
-In-Reply-To: <279314@nixpkgs.nixlore.dev>
-References: <279314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zulip: build package from source
+Date: Sun, 01 Dec 2024 15:30:08 +0000
+Message-ID: <279545.c2509816836@nixpkgs.nixlore.dev>
+In-Reply-To: <279545@nixpkgs.nixlore.dev>
+References: <279545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279314#issuecomment-2492775446
-X-GitHub-Login: MrCh1ppy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279545#issuecomment-2509816836
+X-GitHub-Login: nbdd0121
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the last version of WPS has fix the issue
+Rebased to resolve conflict with https://github.com/NixOS/nixpkgs/pull/358620

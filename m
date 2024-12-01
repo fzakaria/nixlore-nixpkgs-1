@@ -1,26 +1,19 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "Patryk27" <Patryk27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/stdenv: add a note about `strictDeps`
-Date: Sun, 01 Dec 2024 11:15:33 +0000
-Message-ID: <354949.rc1864855568@nixpkgs.nixlore.dev>
-In-Reply-To: <354949.patch.cda3c8a1d54b@nixpkgs.nixlore.dev>
-References: <354949@nixpkgs.nixlore.dev> <354949.patch.cda3c8a1d54b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] clang-tools: Improve wrapper script, add tests
+Date: Sun, 01 Dec 2024 11:31:25 +0000
+Message-ID: <354755.c2509724362@nixpkgs.nixlore.dev>
+In-Reply-To: <354755@nixpkgs.nixlore.dev>
+References: <354755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354949#discussion_r1864855568
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354755#issuecomment-2509724362
+X-GitHub-Login: Patryk27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/stdenv/stdenv.chapter.md b/doc/stdenv/stdenv.chapter.md
-> @@ -206,6 +206,15 @@ For example, software using Wayland usually needs the `wayland` library at runti
->  But it also executes the `wayland-scanner` program as part of the build to generate code, so `wayland` should also be added to `nativeBuildInputs`.
->  :::
->  
-> +::: {.note}
-> +When using native compilation, `stdenv` is lenient towards incorrect uses of `buildInputs` and `nativeBuildInputs`.
+> I don't think I've broken this in my hacked up version.
 
-May not be necessary:
+You're right, my patch breaks this (including other tools like `clang-move`) - I'm looking into it now.
 
-1. Mention this behavior can break cross compilation
-2. Move introduction of `strictDeps` to a section?
+As for the overall approach to the fix, I'm not 100% sold on it either - I just cobbled together something that works better than the current approach; I'm not sure why we need the `CPATH` and `CPLUS_INCLUDE_PATH` thingies 🤔

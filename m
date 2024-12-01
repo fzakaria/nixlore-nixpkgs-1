@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sudo: 1.9.16 -> 1.9.16p2
-Date: Sun, 01 Dec 2024 14:50:10 +0000
-Message-ID: <355672.c2509801492@nixpkgs.nixlore.dev>
-In-Reply-To: <355672@nixpkgs.nixlore.dev>
-References: <355672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] decasify: init at 0.8.0
+Date: Sun, 01 Dec 2024 15:36:47 +0000
+Message-ID: <355894.c2509819393@nixpkgs.nixlore.dev>
+In-Reply-To: <355894@nixpkgs.nixlore.dev>
+References: <355894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355672#issuecomment-2509801492
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355894#issuecomment-2509819393
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #360785
+@getchoo please see the changes applied and unblock the PR :).

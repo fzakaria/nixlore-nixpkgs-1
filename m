@@ -1,42 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] turn-rs: 3.1.0 -> 3.2.0
+Subject: [PATCH 0/1] [Backport release-24.11] sudo: 1.9.16 -> 1.9.16p2
 Date: Sun, 01 Dec 2024 14:50:10 +0000
-Message-ID: <360784.patch.95c4829df89f@nixpkgs.nixlore.dev>
-In-Reply-To: <360784@nixpkgs.nixlore.dev>
-References: <360784@nixpkgs.nixlore.dev>
+Message-ID: <360785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360784/commits/95c4829df89fff1dc265d801b35be66cc3a5711c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360785
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tu/turn-rs/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #355672.
 
-diff --git a/pkgs/by-name/tu/turn-rs/package.nix b/pkgs/by-name/tu/turn-rs/package.nix
-index f2f5d863c688..77acaaa5fcf0 100644
---- a/pkgs/by-name/tu/turn-rs/package.nix
-+++ b/pkgs/by-name/tu/turn-rs/package.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "turn-rs";
--  version = "3.1.0";
-+  version = "3.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "mycrl";
-     repo = "turn-rs";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-uXMRDgSHrwT6+kejWRSE1WjXO8LaOR+fnffIXcL3A4I=";
-+    hash = "sha256-4I4mjG/euBL08v4xZdnrI8aTGVo5z2F2FDYtxKW1Qt8=";
-   };
- 
--  cargoHash = "sha256-gO2vuOQMvl6KYp529k3CYDyma5ECzOr/lcSvP4OpUUo=";
-+  cargoHash = "sha256-yRlfqG6WEtF9ebHm8Mh4FtzfoRoaQhBnOQotSpisLck=";
- 
-   passthru = {
-     updateScript = nix-update-script { };
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/360785
+base-commit: 98dfa43a4d092309221d1baee103e8f6925b4474

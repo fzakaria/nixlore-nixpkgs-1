@@ -1,15 +1,17 @@
-From: "pio2398" <pio2398@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ebusd scanconfig parameter error on single quote
-Date: Tue, 19 Nov 2024 12:44:48 +0000
-Message-ID: <329720.c2485616881@nixpkgs.nixlore.dev>
-In-Reply-To: <329720@nixpkgs.nixlore.dev>
-References: <329720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hardinfo2: init at 2.2.4
+Date: Sun, 01 Dec 2024 08:12:21 +0000
+Message-ID: <330051.r2471333791@nixpkgs.nixlore.dev>
+In-Reply-To: <330051@nixpkgs.nixlore.dev>
+References: <330051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/329720#issuecomment-2485616881
-X-GitHub-Login: pio2398
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330051#pullrequestreview-2471333791
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seem to be fixed on release 24.11.
+Approved.
+
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>

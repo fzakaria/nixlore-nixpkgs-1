@@ -1,29 +1,15 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] srs: init at 5.0-r2
-Date: Sun, 01 Dec 2024 10:25:42 +0000
-Message-ID: <302611.rc1864814597@nixpkgs.nixlore.dev>
-In-Reply-To: <302611.patch.7cd9f4198c91@nixpkgs.nixlore.dev>
-References: <302611@nixpkgs.nixlore.dev> <302611.patch.7cd9f4198c91@nixpkgs.nixlore.dev>
+Date: Sun, 01 Dec 2024 10:25:47 +0000
+Message-ID: <302611.r2471359609@nixpkgs.nixlore.dev>
+In-Reply-To: <302611@nixpkgs.nixlore.dev>
+References: <302611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302611#discussion_r1864814597
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302611#pullrequestreview-2471359609
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sr/srs/package.nix b/pkgs/by-name/sr/srs/package.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +  postInstall = ''
-> +      makeWrapper $out/objs/srs $out/bin/srs
-> +  '';
-> +
-> +  meta = with lib; {
-> +    homepage = "https://github.com/ossrs/srs";
-> +    description = "A simple, high efficiency and realtime video server, supports RTMP, WebRTC, HLS, HTTP-FLV, SRT, MPEG-DASH and GB28181";
-> +    platforms = platforms.all;
-
-```suggestion
-    platforms = platforms.unix;
-```
+Changes requested.

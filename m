@@ -1,27 +1,15 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "al3xtjames" <al3xtjames@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lib.packagesFromDirectoryRecursive: Improved documentation
-Date: Sun, 01 Dec 2024 20:48:38 +0000
-Message-ID: <359898.rc1865011095@nixpkgs.nixlore.dev>
-In-Reply-To: <359898.rc1864196859@nixpkgs.nixlore.dev>
-References: <359898@nixpkgs.nixlore.dev> <359898.rc1864196859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tiny-cuda-nn: fix a couple of build issues
+Date: Sun, 01 Dec 2024 22:47:32 +0000
+Message-ID: <359664.c2510286722@nixpkgs.nixlore.dev>
+In-Reply-To: <359664@nixpkgs.nixlore.dev>
+References: <359664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359898#discussion_r1865011095
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359664#issuecomment-2510286722
+X-GitHub-Login: al3xtjames
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/filesystem.nix b/lib/filesystem.nix
-> @@ -306,52 +306,65 @@ in
-> [...]
-> +        inherit (self) callPackage;
->          directory = ./my-packages;
->        }
->      )
->      => { ... }
->      ```
->  
-> +    Here, if `directory` contains `awoo.nix` and `owo/uwu.nix`, with the latter expecting `{ awoo }` as a parameter,
-
-If the other ones you found use 'a' and 'b' i would like you to stick to that. Its more simple and lets the Reader focus on what is important
+I was able to run `python3 samples/mlp_learning_an_image_pytorch.py` after applying the fix in https://github.com/NVlabs/tiny-cuda-nn/issues/463.

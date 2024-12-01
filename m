@@ -1,29 +1,19 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib: add defaultTo
-Date: Sun, 01 Dec 2024 09:44:41 +0000
-Message-ID: <357681.rc1864802557@nixpkgs.nixlore.dev>
-In-Reply-To: <357681.patch.8ba40fdd4fae@nixpkgs.nixlore.dev>
-References: <357681@nixpkgs.nixlore.dev> <357681.patch.8ba40fdd4fae@nixpkgs.nixlore.dev>
+Subject: Re: Package request: wger
+Date: Sun, 01 Dec 2024 10:32:43 +0000
+Message-ID: <357565.c2509678069@nixpkgs.nixlore.dev>
+In-Reply-To: <357565@nixpkgs.nixlore.dev>
+References: <357565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357681#discussion_r1864802557
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357565#issuecomment-2509678069
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/trivial.nix b/lib/trivial.nix
-> @@ -316,6 +316,40 @@ in {
-> [...]
-> +    `maybeValue`
-> +
-> +    : 2\. Function argument
-> +
-> +
-> +    # Examples
-> +    :::{.example}
-> +    ## `lib.trivial.either` usage example
+Looks like some really good progress.
 
-```suggestion
-    ## `lib.trivial.defaultTo` usage example
-```
+Yeah I think they might need to change wger __main__.py to be more like the fabric project instead of using invoke Run to shell out to the invoke CLI? 🤔
+
+And/or maybe propogated build dependencies or dependencies help. Usage across nixpkgs of invoke seems to be different across packages

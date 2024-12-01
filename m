@@ -1,20 +1,16 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] ci: fix GHA's rebuild-xxx: 5001+ labels
-Date: Sun, 01 Dec 2024 19:44:02 +0000
-Message-ID: <360853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ci: fix GHA's rebuild-xxx: 5001+ labels
+Date: Sun, 01 Dec 2024 19:44:03 +0000
+Message-ID: <360754.c2510223598@nixpkgs.nixlore.dev>
+In-Reply-To: <360754@nixpkgs.nixlore.dev>
+References: <360754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360853
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360754#issuecomment-2510223598
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #360754.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/360853
-base-commit: 7713ed6faf59d47980b94312f8ee5b2b9ea670cc
+Successfully created backport PR for `release-24.11`:
+- #360853

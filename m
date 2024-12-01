@@ -1,40 +1,55 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Erlend Hamberg" <erlend@hamberg.no>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] esphome: 2024.11.1 -> 2024.11.2
-Date: Sun, 01 Dec 2024 18:35:23 +0000
-Message-ID: <360831.patch.34652663b100@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] meli: 0.8.8 -> 0.8.9
+Date: Sun, 01 Dec 2024 18:35:24 +0000
+Message-ID: <360831.patch.edf127d95b04@nixpkgs.nixlore.dev>
 In-Reply-To: <360831@nixpkgs.nixlore.dev>
 References: <360831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360831/commits/34652663b100f2f20c0dad9f20424986061c56ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360831/commits/edf127d95b046c59b1878d8bd0b81ad6627229ad
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/esphome/esphome/releases/tag/2024.11.2
+https://git.meli-email.org/meli/meli/releases/tag/v0.8.9
 ---
- pkgs/tools/misc/esphome/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/me/meli/package.nix | 16 +++-------------
+ 1 file changed, 3 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/tools/misc/esphome/default.nix b/pkgs/tools/misc/esphome/default.nix
-index 58ad000ae2c1..b0e67470f570 100644
---- a/pkgs/tools/misc/esphome/default.nix
-+++ b/pkgs/tools/misc/esphome/default.nix
-@@ -21,14 +21,14 @@ let
- in
- python.pkgs.buildPythonApplication rec {
-   pname = "esphome";
--  version = "2024.11.1";
-+  version = "2024.11.2";
-   pyproject = true;
+diff --git a/pkgs/by-name/me/meli/package.nix b/pkgs/by-name/me/meli/package.nix
+index e3ae239fbc87..679a0c7326db 100644
+--- a/pkgs/by-name/me/meli/package.nix
++++ b/pkgs/by-name/me/meli/package.nix
+@@ -24,7 +24,7 @@
  
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-mjZNwkJgEb9jbndGCoq1b/SggKW/TcZSpjqwg3/hZEQ=";
-+    hash = "sha256-zxFP7QXZbX/kj17po3tMNHoc7OfCdFSQ73e1umf+QA8=";
+ rustPlatform.buildRustPackage rec {
+   pname = "meli";
+-  version = "0.8.8";
++  version = "0.8.9";
+ 
+   src = fetchzip {
+     urls = [
+@@ -32,20 +32,10 @@ rustPlatform.buildRustPackage rec {
+       "https://codeberg.org/meli/meli/archive/v${version}.tar.gz"
+       "https://github.com/meli/meli/archive/refs/tags/v${version}.tar.gz"
+     ];
+-    hash = "sha256-XOUOIlFKxI7eL7KEEfLyYTsNqc2lc9sJNt9RqPavuW8=";
++    hash = "sha256-zFsKL9F6PGoYjxFfFs2Bkdm2ZCeJtnTygkgCL7AXl9o=";
    };
  
-   build-systems = with python.pkgs; [
+-    cargoPatches = [
+-    (fetchpatch {
+-      # https://git.meli-email.org/meli/meli/issues/522
+-      # https://git.meli-email.org/meli/meli/issues/524
+-      name = "fix test_fd_locks() on platforms without OFD support";
+-      url = "https://git.meli-email.org/meli/meli/commit/b7e215f9c238f8364e2a1f0d10ac668d0cfe91ad.patch";
+-      hash = "sha256-227vnFuxhQ0Hh5A/J8y7Ei89AxbNXReMn3c3EVRN4Tc=";
+-    })
+-  ];
+-
+-  cargoHash = "sha256-SMvpmWEHUWo0snR/DiUmfZJnXy1QtVOowO8CErM9Xjg=";
++  cargoHash = "sha256-us/jlsRbg0Y6FwznbRZeqK1TwwgL1uBwBdyneyvdI6Q=";
+ 
+   # Needed to get openssl-sys to use pkg-config
+   OPENSSL_NO_VENDOR=1;

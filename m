@@ -1,15 +1,15 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] parlay: init at 0.6.0
-Date: Sun, 01 Dec 2024 14:44:12 +0000
-Message-ID: <324684.merged.1733064252@nixpkgs.nixlore.dev>
-In-Reply-To: <324684@nixpkgs.nixlore.dev>
-References: <324684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] prometheus-knot-exporter: 3.3.6 -> 3.3.7
+Date: Sun, 01 Dec 2024 16:06:22 +0000
+Message-ID: <324783.c2509889547@nixpkgs.nixlore.dev>
+In-Reply-To: <324783@nixpkgs.nixlore.dev>
+References: <324783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324684
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324783#issuecomment-2509889547
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 45d1c6ebd828c7e2e1b2564c1599c2d231355b30.
+24.05 is already at 3.3.8

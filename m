@@ -1,34 +1,19 @@
 From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] weechat: 4.4.3 -> 4.4.4
-Date: Sun, 01 Dec 2024 07:41:31 +0000
-Message-ID: <360366.c2509616874@nixpkgs.nixlore.dev>
+Date: Sun, 01 Dec 2024 07:46:34 +0000
+Message-ID: <360366.r2471329688@nixpkgs.nixlore.dev>
 In-Reply-To: <360366@nixpkgs.nixlore.dev>
 References: <360366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360366#issuecomment-2509616874
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360366#pullrequestreview-2471329688
 X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Thanks for this, @wahjava, LGTM! 👍
 
-Command: `nixpkgs-review pr 360366`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 9 packages built:
-
-- weechat
-- weechat-unwrapped
-- weechat-unwrapped.guile
-- weechat-unwrapped.lua
-- weechat-unwrapped.man
-- weechat-unwrapped.perl
-- weechat-unwrapped.python
-- weechat-unwrapped.ruby
-- weechat-unwrapped.tcl
+Reviewed-by: afh <afh@users.noreply.github.com>

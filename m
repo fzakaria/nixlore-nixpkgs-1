@@ -1,38 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 079/100] orchard: 0.24.1 -> 0.25.2
-Date: Sun, 01 Dec 2024 18:36:35 +0000
-Message-ID: <360831.patch.c11605806eb3@nixpkgs.nixlore.dev>
+Subject: [PATCH 080/100] prometheus-mongodb-exporter: 0.41.2 -> 0.42.0
+Date: Sun, 01 Dec 2024 18:36:36 +0000
+Message-ID: <360831.patch.2aa7ff538a56@nixpkgs.nixlore.dev>
 In-Reply-To: <360831@nixpkgs.nixlore.dev>
 References: <360831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360831/commits/c11605806eb39df2fe3e1b8edfb1826e33fad075
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360831/commits/2aa7ff538a56dea2fa409ac02e4167fb47c2c244
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/or/orchard/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/monitoring/prometheus/mongodb-exporter.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/or/orchard/package.nix b/pkgs/by-name/or/orchard/package.nix
-index e1d7f2564ebb..96299502b6ae 100644
---- a/pkgs/by-name/or/orchard/package.nix
-+++ b/pkgs/by-name/or/orchard/package.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/servers/monitoring/prometheus/mongodb-exporter.nix b/pkgs/servers/monitoring/prometheus/mongodb-exporter.nix
+index f2811a8c53e3..bb077e1da978 100644
+--- a/pkgs/servers/monitoring/prometheus/mongodb-exporter.nix
++++ b/pkgs/servers/monitoring/prometheus/mongodb-exporter.nix
+@@ -2,16 +2,16 @@
  
  buildGoModule rec {
-   pname = "orchard";
--  version = "0.24.1";
-+  version = "0.25.2";
+   pname = "mongodb_exporter";
+-  version = "0.41.2";
++  version = "0.42.0";
  
    src = fetchFromGitHub {
-     owner = "cirruslabs";
-     repo = pname;
-     rev = version;
--    hash = "sha256-6w/UcifseoajAOKZnn0GJiUzXAmLNGKLDCZkeZLK8NI=";
-+    hash = "sha256-FuqzVMpv62Knbbhy9yExyjT2UVdH2KlaQ+ETW8/abWc=";
-     # populate values that require us to use git. By doing this in postFetch we
-     # can delete .git afterwards and maintain better reproducibility of the src.
-     leaveDotGit = true;
+     owner = "percona";
+     repo = "mongodb_exporter";
+     rev = "v${version}";
+-    hash = "sha256-d2/N/NqtRglRN/3E7B5FOMpcQXP/taKFYodc6mhW7A4=";
++    hash = "sha256-cxC60kV95B2fcD6fuqWe0+KEVhcwWuaUDKpcmaQshO0=";
+   };
+ 
+-  vendorHash = "sha256-hy2w1Ix202gSJyp/EQ6uKJC8y16nw8Y78kDaP9LbU/4=";
++  vendorHash = "sha256-/aSP4bn4wiJtgLKKfdLTYl2FLUatrV02wAZZfzJwVqw=";
+ 
+   ldflags = [
+     "-s"

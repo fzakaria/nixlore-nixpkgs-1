@@ -1,69 +1,45 @@
-From: "Christopher Schnick" <crschnick@xpipe.io>
+From: "Jeff Huffman" <tejing@tejing.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] xpipe: 12.0 -> 13.2
-Date: Sun, 01 Dec 2024 18:35:43 +0000
-Message-ID: <360831.patch.14ce5a5a3d7f@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] switch-to-configuration-ng: prevent error during NIXOS_LUSTRATE install
+Date: Sun, 01 Dec 2024 18:35:44 +0000
+Message-ID: <360831.patch.4dd2fd771615@nixpkgs.nixlore.dev>
 In-Reply-To: <360831@nixpkgs.nixlore.dev>
 References: <360831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360831/commits/14ce5a5a3d7fc74beb24ec6f456ead2e04b5269f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360831/commits/4dd2fd771615d2efec4cbf2e9fcfe206e67b8c7a
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/xp/xpipe/package.nix | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+ .../sw/switch-to-configuration-ng/src/src/main.rs        | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/xp/xpipe/package.nix b/pkgs/by-name/xp/xpipe/package.nix
-index 4011c7c29eaf..0434acd9ba12 100644
---- a/pkgs/by-name/xp/xpipe/package.nix
-+++ b/pkgs/by-name/xp/xpipe/package.nix
-@@ -21,6 +21,8 @@
- , libXrender
- , libXtst
- , libXxf86vm
-+, util-linux
-+, socat
- }:
+diff --git a/pkgs/by-name/sw/switch-to-configuration-ng/src/src/main.rs b/pkgs/by-name/sw/switch-to-configuration-ng/src/src/main.rs
+index 61932cb55591..44047cbbb684 100644
+--- a/pkgs/by-name/sw/switch-to-configuration-ng/src/src/main.rs
++++ b/pkgs/by-name/sw/switch-to-configuration-ng/src/src/main.rs
+@@ -970,10 +970,6 @@ fn do_system_switch(action: Action) -> anyhow::Result<()> {
+         std::env::set_var("LOCALE_ARCHIVE", locale_archive);
+     }
  
- let
-@@ -33,14 +35,14 @@ let
-   }.${system} or throwSystem;
+-    let current_system_bin = std::path::PathBuf::from("/run/current-system/sw/bin")
+-        .canonicalize()
+-        .context("/run/current-system/sw/bin is missing")?;
+-
+     let os_release = parse_os_release().context("Failed to parse os-release")?;
  
-   hash = {
--    x86_64-linux = "sha256-0Cdu1ntG8ZPHbLOIFvVFO6Dj8ZBHl4Rb+MM46luRKj4=";
-+    x86_64-linux = "sha256-up0iDqqQ4vnkFX/gWwhLijY6qBIyDuXCDiyoWm5YuFM=";
-   }.${system} or throwSystem;
+     let distro_id_re = Regex::new(format!("^\"?{}\"?$", distro_id).as_str())
+@@ -1033,6 +1029,11 @@ fn do_system_switch(action: Action) -> anyhow::Result<()> {
+         std::process::exit(0);
+     }
  
-   displayname = "XPipe";
++    // Needs to be after the "boot" action exits, as this directory will not exist when doing a NIXOS_LUSTRATE install
++    let current_system_bin = std::path::PathBuf::from("/run/current-system/sw/bin")
++        .canonicalize()
++        .context("/run/current-system/sw/bin is missing")?;
++
+     let current_init_interface_version =
+         std::fs::read_to_string("/run/current-system/init-interface-version").unwrap_or_default();
  
- in stdenvNoCC.mkDerivation rec {
-   pname = "xpipe";
--  version = "12.0";
-+  version = "13.2";
- 
-   src = fetchzip {
-     url = "https://github.com/xpipe-io/xpipe/releases/download/${version}/xpipe-portable-linux-${arch}.tar.gz";
-@@ -74,6 +76,8 @@ in stdenvNoCC.mkDerivation rec {
-       libXrender
-       libXtst
-       libXxf86vm
-+      util-linux
-+      socat
-     ];
- 
-   desktopItem = makeDesktopItem {
-@@ -110,9 +114,9 @@ in stdenvNoCC.mkDerivation rec {
-     mv "$out/opt/$pkg/app/scripts/xpiped_debug.sh" "$out/opt/$pkg/app/scripts/xpiped_debug_raw.sh"
- 
-     makeShellWrapper "$out/opt/$pkg/app/bin/xpiped_raw" "$out/opt/$pkg/app/bin/xpiped" \
--      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ fontconfig gtk3 udev ]}"
-+      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ fontconfig gtk3 udev util-linux socat ]}"
-     makeShellWrapper "$out/opt/$pkg/app/scripts/xpiped_debug_raw.sh" "$out/opt/$pkg/app/scripts/xpiped_debug.sh" \
--      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ fontconfig gtk3 udev ]}"
-+      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ fontconfig gtk3 udev util-linux socat ]}"
- 
-     runHook postInstall
-   '';

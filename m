@@ -1,27 +1,20 @@
-From: "macaquinyho" <macaquinyho@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] home-assistant-custom-components.huawei_solar: init at 1.4.1
-Date: Sun, 01 Dec 2024 23:14:27 +0000
-Message-ID: <360835.rc1865049347@nixpkgs.nixlore.dev>
-In-Reply-To: <360835.rc1865009921@nixpkgs.nixlore.dev>
-References: <360835@nixpkgs.nixlore.dev> <360835.rc1865009921@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-24.11] tinysparql: 3.8.0 -> 3.8.1
+Date: Sun, 01 Dec 2024 23:27:02 +0000
+Message-ID: <360900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360835#discussion_r1865049347
-X-GitHub-Login: macaquinyho
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360900
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/huawei-solar/default.nix b/pkgs/development/python-modules/huawei-solar/default.nix
-> @@ -0,0 +1,57 @@
-> [...]
-> +            rev = "refs/tags/v${version}";
-> +            hash = "sha256-ScqxDO0hif8p3C6+vvm7FgSEQjCXBwUPOc7Y/3OfkoI=";
-> +          };
-> +        });
-> +      }
-> +    );
-> +  };
-> +
+Bot-based backport to `staging-24.11`, triggered by a label in #358073.
 
-Just pushed it, the only way it worked was by using `home-assistant.python`, is this right? It seems odd.
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/360900
+base-commit: 7e1cf6699946deac8525c5371f21a96af12dd6de

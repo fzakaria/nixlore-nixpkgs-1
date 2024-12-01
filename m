@@ -1,20 +1,44 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] libadwaita: 1.6.1 -> 1.6.2
-Date: Sun, 01 Dec 2024 23:27:37 +0000
-Message-ID: <360903@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libadwaita: 1.6.1 -> 1.6.2
+Date: Sun, 01 Dec 2024 23:27:38 +0000
+Message-ID: <360903.patch.4530800eabef@nixpkgs.nixlore.dev>
+In-Reply-To: <360903@nixpkgs.nixlore.dev>
+References: <360903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360903
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360903/commits/4530800eabeff9ccdbd69dc40b594a8315846e27
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #358327.
+Diff: https://gitlab.gnome.org/GNOME/libadwaita/-/compare/1.6.1...1.6.2
 
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+Changelog: https://gitlab.gnome.org/GNOME/libadwaita/-/blob/1.6.2/NEWS
+(cherry picked from commit b03d0eda20ab8e7bcaeaa2fca92092978a5c207e)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/360903
-base-commit: f6879ca8abf1da2e5579e91a65500f75aa405af7
+ pkgs/development/libraries/libadwaita/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libadwaita/default.nix b/pkgs/development/libraries/libadwaita/default.nix
+index 34b064d29412..644fae07806d 100644
+--- a/pkgs/development/libraries/libadwaita/default.nix
++++ b/pkgs/development/libraries/libadwaita/default.nix
+@@ -24,7 +24,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libadwaita";
+-  version = "1.6.1";
++  version = "1.6.2";
+ 
+   outputs = [ "out" "dev" "devdoc" ];
+   outputBin = "devdoc"; # demo app
+@@ -34,7 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "GNOME";
+     repo = "libadwaita";
+     rev = finalAttrs.version;
+-    hash = "sha256-oCTMMKpI7XqpK37SGXgQFNqCZyTuuIE6TOz/k5nUNGU=";
++    hash = "sha256-HNj6gCQFs1ECjJETtQ7oWEVT02IqRssiEtbhg1dQmY8=";
+   };
+ 
+   depsBuildBuild = [

@@ -1,17 +1,15 @@
-From: "RMTT" <RMTT@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/strongswan: update start_action option
-Date: Sun, 01 Dec 2024 14:36:00 +0000
-Message-ID: <360731.c2509796464@nixpkgs.nixlore.dev>
-In-Reply-To: <360731@nixpkgs.nixlore.dev>
-References: <360731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-public-api: 0.40.0 -> 0.42.0
+Date: Sun, 01 Dec 2024 14:36:22 +0000
+Message-ID: <360604.merged.1733063782@nixpkgs.nixlore.dev>
+In-Reply-To: <360604@nixpkgs.nixlore.dev>
+References: <360604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360731#issuecomment-2509796464
-X-GitHub-Login: RMTT
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360604
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The commit message should be `nixos/strongswan: update start_action option`, otherwise LGTM.
-
-Commit message updated.
+Merged into master as dc6f94d3cdf14db65c7bb47f5782a4ebe5a9c653.

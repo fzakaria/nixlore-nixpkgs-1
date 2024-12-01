@@ -1,19 +1,17 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calamares: escape unfree package selection text quote
-Date: Sun, 01 Dec 2024 18:26:26 +0000
-Message-ID: <360808.r2471477945@nixpkgs.nixlore.dev>
-In-Reply-To: <360808@nixpkgs.nixlore.dev>
-References: <360808@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Hardinfo2
+Date: Sun, 01 Dec 2024 18:27:27 +0000
+Message-ID: <360753.c2510197716@nixpkgs.nixlore.dev>
+In-Reply-To: <360753@nixpkgs.nixlore.dev>
+References: <360753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360808#pullrequestreview-2471477945
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/360753#issuecomment-2510197716
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Duplicate of #323355
 
-Totally missed that, oops :(
-
-Reviewed-by: Atemu <Atemu@users.noreply.github.com>
+PR to add was just merged :) #330051

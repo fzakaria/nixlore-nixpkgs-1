@@ -1,48 +1,83 @@
-From: "griffi-gh" <griffi-gh@users.noreply.github.com>
+From: "griffi-gh" <prasol258@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xsnow: 3.4.4 -> 3.7.9, use wrapGAppsHook3
-Date: Sun, 01 Dec 2024 13:15:05 +0000
-Message-ID: <360760@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xsnow: 3.4.4 -> 3.7.9
+Date: Sun, 01 Dec 2024 13:15:06 +0000
+Message-ID: <360760.patch.2995a17c25fe@nixpkgs.nixlore.dev>
+In-Reply-To: <360760@nixpkgs.nixlore.dev>
+References: <360760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360760
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360760/commits/2995a17c25fe44cf04f0857b2eeee98950e317a5
 X-GitHub-Login: griffi-gh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update to 3.7.9, use gappshook
-closes #360757
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/xs/xsnow/package.nix | 42 +++++++++++++++++++++++++------
+ 1 file changed, 35 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/360760
-base-commit: 438451f1dbd3456a35c977ca8df5ee332a77e01c
+diff --git a/pkgs/by-name/xs/xsnow/package.nix b/pkgs/by-name/xs/xsnow/package.nix
+index ba9791cc6f1a..a94ad14e8364 100644
+--- a/pkgs/by-name/xs/xsnow/package.nix
++++ b/pkgs/by-name/xs/xsnow/package.nix
+@@ -1,16 +1,39 @@
+-{ lib, stdenv, fetchurl, pkg-config, libxml2, gtk3-x11, libXt, libXpm }:
+-
++{
++  lib,
++  stdenv,
++  fetchurl,
++  pkg-config,
++  libxml2,
++  wrapGAppsHook3,
++  gtk3-x11,
++  xorg,
++  libxkbcommon,
++  gsl,
++}:
+ stdenv.mkDerivation rec {
+   pname = "xsnow";
+-  version = "3.4.4";
++  version = "3.7.9";
+ 
+   src = fetchurl {
+     url = "https://ratrabbit.nl/downloads/xsnow/xsnow-${version}.tar.gz";
+-    sha256 = "sha256-fPMy5AxKspFkcWphf/IjMc/ZQtayljThKxbcMtvOjRc=";
++    sha256 = "sha256-DEzQblUfm2kd0I21sUwO3EVUm/WHnOk7T6iMgo3+EAY=";
+   };
+ 
+-  nativeBuildInputs = [ pkg-config ];
+-  buildInputs = [ gtk3-x11 libxml2 libXt libXpm ];
++  nativeBuildInputs = [
++    pkg-config
++    wrapGAppsHook3
++  ];
++  buildInputs = [
++    gtk3-x11
++    libxkbcommon
++    libxml2
++    gsl
++  ] ++ (with xorg; [
++    libX11
++    libXpm
++    libXt
++    libXtst
++  ]);
+ 
+   makeFlags = [ "gamesdir=$(out)/bin" ];
+ 
+@@ -20,8 +43,13 @@ stdenv.mkDerivation rec {
+     description = "X-windows application that will let it snow on the root, in between and on windows";
+     mainProgram = "xsnow";
+     homepage = "https://ratrabbit.nl/ratrabbit/xsnow/";
++    changelog = "https://ratrabbit.nl/ratrabbit/xsnow/changelog/index.html";
++    downloadPage = "https://ratrabbit.nl/ratrabbit/xsnow/downloads/index.html";
+     license = licenses.gpl3Plus;
+-    maintainers = with maintainers; [ robberer ];
++    maintainers = with maintainers; [
++      robberer
++      griffi-gh
++    ];
+     platforms = platforms.unix;
+   };
+ }

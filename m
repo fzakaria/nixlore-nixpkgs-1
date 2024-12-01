@@ -1,15 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fetchgit{,hub}: add tag argument
-Date: Sun, 01 Dec 2024 00:03:43 +0000
-Message-ID: <355973.c2509482958@nixpkgs.nixlore.dev>
-In-Reply-To: <355973@nixpkgs.nixlore.dev>
-References: <355973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] firefly-iii: 6.1.21 -> 6.1.24, firefly-iii-data-importer: 1.5.6 -> 1.5.7
+Date: Sun, 01 Dec 2024 07:59:37 +0000
+Message-ID: <355838.merged.1733039977@nixpkgs.nixlore.dev>
+In-Reply-To: <355838@nixpkgs.nixlore.dev>
+References: <355838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355973#issuecomment-2509482958
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355838
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's quite a bit more complex to handle this properly but I'm working on it.
+Merged into master as c5150dd981c6086d231b0585a82f10b133d5fa79.

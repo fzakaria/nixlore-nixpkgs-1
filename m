@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "x123" <x123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hermitcli: 0.40.0 -> 0.41.0
-Date: Sun, 01 Dec 2024 08:27:53 +0000
-Message-ID: <360706.patch.755454e1025b@nixpkgs.nixlore.dev>
-In-Reply-To: <360706@nixpkgs.nixlore.dev>
-References: <360706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] narsil: 1.3.0-350-ga51756908 -> 0360f09304cb1d76be8bf5a8b9abf34d05892fbc
+Date: Sun, 01 Dec 2024 08:30:32 +0000
+Message-ID: <360666.c2509633017@nixpkgs.nixlore.dev>
+In-Reply-To: <360666@nixpkgs.nixlore.dev>
+References: <360666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360706/commits/755454e1025bf8741726c052866df6da05aa48df
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360666#issuecomment-2509633017
+X-GitHub-Login: x123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/he/hermitcli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I believe something went wrong here or the upstream had a brief tag this triggered on, as https://github.com/NickMcConnell/NarSil/releases/tag/0360f09304cb1d76be8bf5a8b9abf34d05892fbc doesn't exit.
 
-diff --git a/pkgs/by-name/he/hermitcli/package.nix b/pkgs/by-name/he/hermitcli/package.nix
-index fcb8167f428a..5a7f0155dde8 100644
---- a/pkgs/by-name/he/hermitcli/package.nix
-+++ b/pkgs/by-name/he/hermitcli/package.nix
-@@ -5,13 +5,13 @@
- 
- buildGoModule rec {
-   pname = "hermit";
--  version = "0.40.0";
-+  version = "0.41.0";
- 
-   src = fetchFromGitHub {
-     rev = "v${version}";
-     owner = "cashapp";
-     repo = "hermit";
--    hash = "sha256-oRDkuYmTR5SvmWJ9/tpW+926ShY3KrsgTiwWjQfeIEg=";
-+    hash = "sha256-pHhGMVlBJAZ9pCv5IsayLw9g1LPIHLmvRczvDPgwj/A=";
-   };
- 
-   vendorHash = "sha256-+phwbG2ODhzfzqOJ6IuT/XDzTevPrdOfJH6PKLKeJlM=";
+I believe the correct version to bump to is 1.4.0, which I'll submit in a separate PR.

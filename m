@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.tensorflow: rename generated wheel from tensorflow_cpu to tensorflow
-Date: Sun, 01 Dec 2024 10:09:06 +0000
-Message-ID: <359605.merged.1733047746@nixpkgs.nixlore.dev>
-In-Reply-To: <359605@nixpkgs.nixlore.dev>
-References: <359605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] lib.packagesFromDirectoryRecursive: use explicit recursion, support nested scopes
+Date: Sun, 01 Dec 2024 10:09:51 +0000
+Message-ID: <359984.c2509669828@nixpkgs.nixlore.dev>
+In-Reply-To: <359984@nixpkgs.nixlore.dev>
+References: <359984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359605
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359984#issuecomment-2509669828
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4454e70813bd9f42e97d0617a8a1b1380a691276.
+Rebased following the parent PR being merged

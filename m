@@ -1,36 +1,15 @@
-From: "felbinger" <felbinger@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: inkscape-extensions.inkstich
-Date: Sun, 01 Dec 2024 21:50:21 +0000
-Message-ID: <360885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mongodb-6_0: 6.0.18 -> 6.0.19
+Date: Sun, 01 Dec 2024 21:50:54 +0000
+Message-ID: <360829.c2510266072@nixpkgs.nixlore.dev>
+In-Reply-To: <360829@nixpkgs.nixlore.dev>
+References: <360829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/360885
-X-GitHub-Login: felbinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360829#issuecomment-2510266072
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Project description
-
-Ink/Stitch: an Inkscape extension for machine embroidery design 
-
-## Metadata
-
-* homepage URL: https://inkstitch.org/
-* source URL: https://github.com/inkstitch/inkstitch/
-* license: gpl3
-* platforms: unix, linux, darwin
-
----
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/360885
+@ofborg build mongodb-6_0

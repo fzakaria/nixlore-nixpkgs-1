@@ -1,41 +1,71 @@
-From: "Yureka" <yureka@cyberchaos.dev>
+From: "wxt" <3264117476@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] tipp10: support running under wayland
-Date: Sun, 01 Dec 2024 18:35:19 +0000
-Message-ID: <360831.patch.b470ee270726@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] abctl: 0.13.1 -> 0.22.0
+Date: Sun, 01 Dec 2024 18:35:20 +0000
+Message-ID: <360831.patch.1bd9d101cc4f@nixpkgs.nixlore.dev>
 In-Reply-To: <360831@nixpkgs.nixlore.dev>
 References: <360831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360831/commits/b470ee270726ba8ab0ee7a089acf2f859ff30558
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360831/commits/1bd9d101cc4f376c8b3075c90de133d86a455a17
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In qt6, the wayland support is provided by the application rather than the system environment
-
-Change-Id: I401e6baf2ddac4cd7535dd1cf40407aa15aeed4e
 ---
- pkgs/applications/misc/tipp10/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ab/abctl/package.nix | 35 +++++++++++++++++++++++--------
+ 1 file changed, 26 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/applications/misc/tipp10/default.nix b/pkgs/applications/misc/tipp10/default.nix
-index 09a38a501e5e..2986d7981b35 100644
---- a/pkgs/applications/misc/tipp10/default.nix
-+++ b/pkgs/applications/misc/tipp10/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, cmake, lib, fetchFromGitLab,
--  qtmultimedia, qttools, wrapQtAppsHook, ... }:
-+  qtmultimedia, qttools, qtwayland, wrapQtAppsHook, ... }:
+diff --git a/pkgs/by-name/ab/abctl/package.nix b/pkgs/by-name/ab/abctl/package.nix
+index bd1464c550e8..92a8b72eb0e5 100644
+--- a/pkgs/by-name/ab/abctl/package.nix
++++ b/pkgs/by-name/ab/abctl/package.nix
+@@ -3,22 +3,39 @@
+   buildGoModule,
+   fetchFromGitHub,
+   stdenv,
++  nix-update-script,
+ }:
+-let
++
++buildGoModule rec {
+   pname = "abctl";
+-  version = "0.13.1";
+-in
+-buildGoModule {
+-  inherit pname version;
++  version = "0.22.0";
  
- stdenv.mkDerivation rec {
-   pname = "tipp10";
-@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
+   src = fetchFromGitHub {
+     owner = "airbytehq";
+-    repo = pname;
+-    rev = "v${version}";
+-    hash = "sha256-ZZP5wXsPtqkZd/sdj/LU8M/DYv0gjIWRspAFrp3ETH8=";
++    repo = "abctl";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-GWtEwRXMaZNjbxZ8WGsJBwWJ2qzIY7YOk2KKUOtSEq0=";
    };
  
-   nativeBuildInputs = [ cmake qttools wrapQtAppsHook ];
--  buildInputs = [ qtmultimedia ];
-+  buildInputs = [ qtmultimedia qtwayland ];
+-  vendorHash = "sha256-uvOKH/MLIoIwYClpTIj010os9dGkkZPAVV0RYBjjzVk=";
++  checkFlags =
++    let
++      skippedTests = [
++        # network access
++        "TestManifestCmd"
++        "TestManifestCmd_Enterprise"
++        "TestManifestCmd_Nightly"
++        # docker
++        "TestValues_BadYaml"
++        "TestInvalidHostFlag_IpAddr"
++        "TestInvalidHostFlag_IpAddrWithPort"
++        "TestNewWithOptions_InitErr"
++      ];
++    in
++    [ "-skip=^${lib.concatStringsSep "$|^" skippedTests}$" ];
++
++  vendorHash = "sha256-pGNKrWgBjMeSUDE7hiJI0h1zytF+v7yuftKFxONsOHQ=";
++
++  passthru.updateScript = nix-update-script { };
  
    meta = {
-     description = "Learn and train typing with the ten-finger system";
+     description = "Airbyte's CLI for managing local Airbyte installations";

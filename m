@@ -1,28 +1,17 @@
-From: "K-Finlay" <K-Finlay@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] flutter: fix cross builds
-Date: Thu, 28 Nov 2024 01:23:48 +0000
-Message-ID: <316001.c2505088644@nixpkgs.nixlore.dev>
-In-Reply-To: <316001@nixpkgs.nixlore.dev>
-References: <316001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ammonite: add ammonite for Scala 3.3
+Date: Sun, 01 Dec 2024 22:07:13 +0000
+Message-ID: <315872.r2471514935@nixpkgs.nixlore.dev>
+In-Reply-To: <315872@nixpkgs.nixlore.dev>
+References: <315872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316001#issuecomment-2505088644
-X-GitHub-Login: K-Finlay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315872#pullrequestreview-2471514935
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would love to see these changes merged.
-Cross-compiling Flutter is a sore point, and it would be amazing if this just worked (as is the case with other languages such as Rust and C++).
+Approved.
 
-That being said, there is an issue when using the current implementation:
-```bash
-error: builder for '/nix/store/kvlb4hj7700905xgpsx1c3wq0c6n1zgk-flutter-wrapped-aarch64-unknown-linux-gnu-3.24.4.drv' failed with exit code 1;
-       last 1 log lines:
-       > error: executing '/nix/store/0irlcqx2n3qm6b1pc9rsd2i8qpvcccaj-bash-5.2p37/bin/bash': Argument list too long
-```
-
-I believe the issue is where `__spliced` is used.
-```nix
-in dart.override dartOverride // (lib.optionalAttrs (dart ? __spliced) { __spliced = lib.mapAttrs (_: dart: dart.override dartOverride) dart.__spliced; });
-```
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

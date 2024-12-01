@@ -1,15 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "eyJhb" <eyJhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] logdy: 0.13.0 -> 0.13.1
-Date: Sun, 01 Dec 2024 13:46:58 +0000
-Message-ID: <357746.merged.1733060818@nixpkgs.nixlore.dev>
-In-Reply-To: <357746@nixpkgs.nixlore.dev>
-References: <357746@nixpkgs.nixlore.dev>
+Subject: Re: Package request: wger
+Date: Sun, 01 Dec 2024 13:55:36 +0000
+Message-ID: <357565.c2509780699@nixpkgs.nixlore.dev>
+In-Reply-To: <357565@nixpkgs.nixlore.dev>
+References: <357565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357746
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357565#issuecomment-2509780699
+X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 627fffc9ee83a9acedf7594fc0627f37f05926cf.
+I've patched `tasks.py` and `pyproject.toml`, so now it builds AND we're able to run commands. Currently trying to build the cursed frontend BS.
+
+Progress is available here https://github.com/eyJhb/wger-nix

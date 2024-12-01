@@ -1,38 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] lc0: 0.31.1 -> 0.31.2
-Date: Sun, 01 Dec 2024 18:36:55 +0000
-Message-ID: <360831.patch.139853e8e4a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] ibus-engines.m17n: 1.4.32 -> 1.4.34
+Date: Sun, 01 Dec 2024 18:36:56 +0000
+Message-ID: <360831.patch.7e4c94c50922@nixpkgs.nixlore.dev>
 In-Reply-To: <360831@nixpkgs.nixlore.dev>
 References: <360831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360831/commits/139853e8e4a283af99e88a9432400e30c394c99d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360831/commits/7e4c94c50922d889d8d502bc43cc90c968f0d25a
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/lc/lc0/package.nix | 4 ++--
+ pkgs/tools/inputmethods/ibus-engines/ibus-m17n/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/lc/lc0/package.nix b/pkgs/by-name/lc/lc0/package.nix
-index b0f52143a7ff..1c1099752580 100644
---- a/pkgs/by-name/lc/lc0/package.nix
-+++ b/pkgs/by-name/lc/lc0/package.nix
-@@ -12,13 +12,13 @@
+diff --git a/pkgs/tools/inputmethods/ibus-engines/ibus-m17n/default.nix b/pkgs/tools/inputmethods/ibus-engines/ibus-m17n/default.nix
+index 1f54a01527b4..101438c8fbb7 100644
+--- a/pkgs/tools/inputmethods/ibus-engines/ibus-m17n/default.nix
++++ b/pkgs/tools/inputmethods/ibus-engines/ibus-m17n/default.nix
+@@ -13,13 +13,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "lc0";
--  version = "0.31.1";
-+  version = "0.31.2";
+   pname = "ibus-m17n";
+-  version = "1.4.32";
++  version = "1.4.34";
  
    src = fetchFromGitHub {
-     owner = "LeelaChessZero";
-     repo = "lc0";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-VbWNc41CgsS0I64QHNp+k9cM/IEai9b3SyHorfmwvsE=";
-+    hash = "sha256-8watDDxSyZ5khYqpXPyjQso2MkOzfI6o2nt0vkuiEUI=";
-     fetchSubmodules = true;
+     owner = "ibus";
+     repo = "ibus-m17n";
+     rev = version;
+-    sha256 = "sha256-wNpbjnP44eDjKygG+0VhUj8fhiRXGwfdV33H39o7asc=";
++    sha256 = "sha256-Dwnrpsk8cx51b702SXCEwfGGk4bZ8w4EPcfWpKd5RDI=";
    };
  
+   nativeBuildInputs = [

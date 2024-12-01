@@ -1,51 +1,97 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: =?utf-8?q?Sebasti=C3=A1n_Mancilla?= <smancill@smancill.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] shogun: disable failing tests
-Date: Sun, 01 Dec 2024 21:41:53 +0000
-Message-ID: <360883@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] shogun: modernize
+Date: Sun, 01 Dec 2024 21:41:54 +0000
+Message-ID: <360883.patch.ed73a9dbc4c4@nixpkgs.nixlore.dev>
+In-Reply-To: <360883@nixpkgs.nixlore.dev>
+References: <360883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360883
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360883/commits/ed73a9dbc4c4030804c02cf5122e15b3b846bf61
 X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Disable failing tests in Hydra.
-
-Supersedes #356715
-
-ZHF: #352882
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../machine-learning/shogun/default.nix       | 36 +++++++++----------
+ 1 file changed, 18 insertions(+), 18 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/360883
-base-commit: 7589c944d9589e3e7327001b7c01c22936c07a0f
+diff --git a/pkgs/applications/science/machine-learning/shogun/default.nix b/pkgs/applications/science/machine-learning/shogun/default.nix
+index 75bd2278d606..a0ac0fb26711 100644
+--- a/pkgs/applications/science/machine-learning/shogun/default.nix
++++ b/pkgs/applications/science/machine-learning/shogun/default.nix
+@@ -62,6 +62,7 @@ let
+       url = "https://github.com/Reactive-Extensions/RxCpp/archive/v${rxcppVersion}.tar.gz";
+       sha256 = "sha256-UOc5WrG8KgAA3xJsaSCjbdPE7gSnFJay9MEK31DWUXg=";
+     };
++
+     gtest = fetchurl {
+       url = "https://github.com/google/googletest/archive/release-${gtestVersion}.tar.gz";
+       sha256 = "sha256-WKb0J3yivIVlIis7vVihd2CenEiOinJkk1m6UUUNt9g=";
+@@ -69,7 +70,7 @@ let
+   };
+ in
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   inherit pname version;
+ 
+   outputs = [ "out" "dev" "doc" ];
+@@ -132,7 +133,6 @@ stdenv.mkDerivation rec {
+     ++ lib.optional opencvSupport opencv;
+ 
+   cmakeFlags = let
+-    enableIf = cond: if cond then "ON" else "OFF";
+     excludeTestsRegex = lib.concatStringsSep "|" [
+       # sporadic segfault
+       "TrainedModelSerialization"
+@@ -144,20 +144,20 @@ stdenv.mkDerivation rec {
+       "modelselection_grid_search"
+     ];
+   in [
+-    "-DBUILD_META_EXAMPLES=ON"
+-    "-DCMAKE_DISABLE_FIND_PACKAGE_ARPACK=ON"
+-    "-DCMAKE_DISABLE_FIND_PACKAGE_ARPREC=ON"
+-    "-DCMAKE_DISABLE_FIND_PACKAGE_CPLEX=ON"
+-    "-DCMAKE_DISABLE_FIND_PACKAGE_Mosek=ON"
+-    "-DCMAKE_DISABLE_FIND_PACKAGE_TFLogger=ON"
+-    "-DCMAKE_DISABLE_FIND_PACKAGE_ViennaCL=ON"
+-    "-DCMAKE_CTEST_ARGUMENTS=--exclude-regex;'${excludeTestsRegex}'"
+-    "-DENABLE_TESTING=${enableIf doCheck}"
+-    "-DDISABLE_META_INTEGRATION_TESTS=ON"
+-    "-DTRAVIS_DISABLE_META_CPP=ON"
+-    "-DINTERFACE_PYTHON=${enableIf pythonSupport}"
+-    "-DOpenCV=${enableIf opencvSupport}"
+-    "-DUSE_SVMLIGHT=${enableIf withSvmLight}"
++    (lib.cmakeBool "BUILD_META_EXAMPLES" true)
++    (lib.cmakeBool "CMAKE_DISABLE_FIND_PACKAGE_ARPACK" true)
++    (lib.cmakeBool "CMAKE_DISABLE_FIND_PACKAGE_ARPREC" true)
++    (lib.cmakeBool "CMAKE_DISABLE_FIND_PACKAGE_CPLEX" true)
++    (lib.cmakeBool "CMAKE_DISABLE_FIND_PACKAGE_Mosek" true)
++    (lib.cmakeBool "CMAKE_DISABLE_FIND_PACKAGE_TFLogger" true)
++    (lib.cmakeBool "CMAKE_DISABLE_FIND_PACKAGE_ViennaCL" true)
++    (lib.cmakeFeature "CMAKE_CTEST_ARGUMENTS" "--exclude-regex;'${excludeTestsRegex}'")
++    (lib.cmakeBool "ENABLE_TESTING" finalAttrs.doCheck)
++    (lib.cmakeBool "DISABLE_META_INTEGRATION_TESTS" true)
++    (lib.cmakeBool "TRAVIS_DISABLE_META_CPP" true)
++    (lib.cmakeBool "INTERFACE_PYTHON" pythonSupport)
++    (lib.cmakeBool "OpenCV" opencvSupport)
++    (lib.cmakeBool "USE_SVMLIGHT" withSvmLight)
+   ];
+ 
+   CXXFLAGS = "-faligned-new";
+@@ -196,7 +196,7 @@ stdenv.mkDerivation rec {
+   postFixup = ''
+     # CMake incorrectly calculates library path from dev prefix
+     substituteInPlace $dev/lib/cmake/shogun/ShogunTargets-release.cmake \
+-      --replace "\''${_IMPORT_PREFIX}/lib/" "$out/lib/"
++      --replace-fail "\''${_IMPORT_PREFIX}/lib/" "$out/lib/"
+   '';
+ 
+   meta = with lib; {
+@@ -205,4 +205,4 @@ stdenv.mkDerivation rec {
+     license = if withSvmLight then licenses.unfree else licenses.gpl3Plus;
+     maintainers = with maintainers; [ edwtjo smancill ];
+   };
+-}
++})

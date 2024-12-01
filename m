@@ -1,17 +1,15 @@
-From: "cofob" <cofob@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] proxmox-auto-install-assistant: 8.2.6 -> 8.3.3
-Date: Sun, 01 Dec 2024 10:03:56 +0000
-Message-ID: <358939.r2471354278@nixpkgs.nixlore.dev>
-In-Reply-To: <358939@nixpkgs.nixlore.dev>
-References: <358939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/aria2: allow fine tuning download file permissions
+Date: Sun, 01 Dec 2024 10:52:02 +0000
+Message-ID: <359045.merged.1733050322@nixpkgs.nixlore.dev>
+In-Reply-To: <359045@nixpkgs.nixlore.dev>
+References: <359045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358939#pullrequestreview-2471354278
-X-GitHub-Login: cofob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359045
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: cofob <cofob@users.noreply.github.com>
+Merged into master as 35a2fc6117831104d1791b79704007c056745f8b.

@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] motoc: 0.3.3 -> 0.3.4
-Date: Sun, 01 Dec 2024 14:01:42 +0000
-Message-ID: <360675.merged.1733061702@nixpkgs.nixlore.dev>
-In-Reply-To: <360675@nixpkgs.nixlore.dev>
-References: <360675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] capslock: 0.2.5 -> 0.2.6
+Date: Sun, 01 Dec 2024 14:02:13 +0000
+Message-ID: <360672.r2471431449@nixpkgs.nixlore.dev>
+In-Reply-To: <360672@nixpkgs.nixlore.dev>
+References: <360672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360675
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360672#pullrequestreview-2471431449
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e366081cbe9ed2897b4bcc280c2f83d52191e5ec.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

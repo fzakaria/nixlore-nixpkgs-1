@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protonmail-bridge: 3.14.0 -> 3.15.0
-Date: Sun, 01 Dec 2024 14:21:50 +0000
-Message-ID: <359899.c2509790846@nixpkgs.nixlore.dev>
-In-Reply-To: <359899@nixpkgs.nixlore.dev>
-References: <359899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python312Packages.[tf-]keras: update; enable tests
+Date: Sun, 01 Dec 2024 14:32:48 +0000
+Message-ID: <359590.c2509795137@nixpkgs.nixlore.dev>
+In-Reply-To: <359590@nixpkgs.nixlore.dev>
+References: <359590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359899#issuecomment-2509790846
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359590#issuecomment-2509795137
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #360778
+`aarch64-darwin` failures are handled in https://github.com/NixOS/nixpkgs/pull/360745.

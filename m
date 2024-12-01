@@ -1,29 +1,32 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treedome: 0.5.1 -> 0.5.4
-Date: Sun, 01 Dec 2024 03:47:34 +0000
-Message-ID: <360651.rc1864722506@nixpkgs.nixlore.dev>
-In-Reply-To: <360651.patch.d0c07d78d12b@nixpkgs.nixlore.dev>
-References: <360651@nixpkgs.nixlore.dev> <360651.patch.d0c07d78d12b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] influxdb-cxx: 0.7.2 -> 0.7.3
+Date: Sun, 01 Dec 2024 03:47:55 +0000
+Message-ID: <360573.r2471303703@nixpkgs.nixlore.dev>
+In-Reply-To: <360573@nixpkgs.nixlore.dev>
+References: <360573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360651#discussion_r1864722506
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360573#pullrequestreview-2471303703
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tr/treedome/package.nix b/pkgs/by-name/tr/treedome/package.nix
-> @@ -80,47 +75,33 @@ rustPlatform.buildRustPackage {
->    # Also modify tauri.conf.json so that it expects the resources at the new location
->    postPatch = ''
->      substituteInPlace ./tauri.conf.json \
-> -      --replace '"distDir": "../dist",' '"distDir": "dist",' \
-> -      --replace '"beforeBuildCommand": "yarn run build",' '"beforeBuildCommand": "",'
-> +      --replace-fail '"frontendDist": "../dist",' '"frontendDist": "dist",' \
-> +      --replace-fail '"beforeBuildCommand": "yarn run build",' '"beforeBuildCommand": "",'
+Approved.
 
-```suggestion
-```
-I'd also recommend removing this patch and the split derivation for the front end. `cargo-tauri` and the hook should be able to handle the build itself using this information, as long as you move the `offlineCache` to this derivation and add `yarnConfigHook` to `nativeBuildInputs`
+## `nixpkgs-review` result
 
-You can see an example of this with npm in the [hook's documentation](https://github.com/NixOS/nixpkgs/blob/7f86ed92ccae28a4fe69d8a62b6088766f3d9022/doc/hooks/tauri.section.md#example-code-snippet-tauri-hook-example-code-snippet)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 360573`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- influxdb-cxx
+
+Diff https://github.com/offa/influxdb-cxx/compare/v0.7.2...v0.7.3 LGTM
+
+Reviewed-by: sikmir <sikmir@users.noreply.github.com>

@@ -1,31 +1,32 @@
-From: "jwillikers" <jwillikers@users.noreply.github.com>
+From: "adfaure" <adfaure@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Kindle Comic Converter (kcc) : 5.5.1 -> 7.3.3
-Date: Sun, 01 Dec 2024 18:41:37 +0000
-Message-ID: <323382.rc1864979995@nixpkgs.nixlore.dev>
-In-Reply-To: <323382.patch.8afcd39eb94b@nixpkgs.nixlore.dev>
-References: <323382@nixpkgs.nixlore.dev> <323382.patch.8afcd39eb94b@nixpkgs.nixlore.dev>
+Date: Sun, 01 Dec 2024 19:51:45 +0000
+Message-ID: <323382.c2510226398@nixpkgs.nixlore.dev>
+In-Reply-To: <323382@nixpkgs.nixlore.dev>
+References: <323382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323382#discussion_r1864979995
-X-GitHub-Login: jwillikers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323382#issuecomment-2510226398
+X-GitHub-Login: adfaure
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/kc/kcc/package.nix b/pkgs/by-name/kc/kcc/package.nix
-> @@ -0,0 +1,62 @@
-> [...]
-> +  );
-> +
-> +  qtWrapperArgs = lib.optionals archiveSupport [
-> +    "--prefix"
-> +    "PATH"
-> +    ":"
-> +    "${lib.makeBinPath [ p7zip ]}"
-> +  ];
+> Thanks for working on this! I just wanted to play around with `kcc` and saw it was in sore need of an update. Much appreciated!
+> 
+> I don't think anything in my review is a blocker, just some improvements.
+> 
+> It would be nice to add auto-update passthru sections for both packages and a passthru version test for `kcc`, which would look like this for `kcc`.
+> 
+> ```
+>   passthru = {
+>     tests.version = testers.testVersion {
+>       package = kcc;
+>     };
+>     updateScript = nix-update-script { };
+>   };
+> ```
 
-A single string here might be easier to read.
+Can you elaborate on this please? I am not sure to understand what it does.
 
-```
-  qtWrapperArgs = lib.optionals archiveSupport [ ''--prefix PATH : ${lib.makeBinPath [ p7zip ]}'' ];
-```
+Edit: Ok I found the explanation: https://github.com/Mic92/nix-update.

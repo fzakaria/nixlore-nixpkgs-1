@@ -1,42 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] prometheus-mongodb-exporter: 0.41.2 -> 0.42.0
-Date: Sun, 01 Dec 2024 18:36:36 +0000
-Message-ID: <360831.patch.2aa7ff538a56@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] buildkite-cli: 3.2.0 -> 3.3.1
+Date: Sun, 01 Dec 2024 18:36:37 +0000
+Message-ID: <360831.patch.ef4c5d16542f@nixpkgs.nixlore.dev>
 In-Reply-To: <360831@nixpkgs.nixlore.dev>
 References: <360831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360831/commits/2aa7ff538a56dea2fa409ac02e4167fb47c2c244
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360831/commits/ef4c5d16542fcf7ac4e68319903a358b3169d341
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/monitoring/prometheus/mongodb-exporter.nix | 6 +++---
+ pkgs/by-name/bu/buildkite-cli/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/monitoring/prometheus/mongodb-exporter.nix b/pkgs/servers/monitoring/prometheus/mongodb-exporter.nix
-index f2811a8c53e3..bb077e1da978 100644
---- a/pkgs/servers/monitoring/prometheus/mongodb-exporter.nix
-+++ b/pkgs/servers/monitoring/prometheus/mongodb-exporter.nix
+diff --git a/pkgs/by-name/bu/buildkite-cli/package.nix b/pkgs/by-name/bu/buildkite-cli/package.nix
+index d8b40e0ca30d..9a9957a99aa7 100644
+--- a/pkgs/by-name/bu/buildkite-cli/package.nix
++++ b/pkgs/by-name/bu/buildkite-cli/package.nix
 @@ -2,16 +2,16 @@
  
  buildGoModule rec {
-   pname = "mongodb_exporter";
--  version = "0.41.2";
-+  version = "0.42.0";
+   pname = "buildkite-cli";
+-  version = "3.2.0";
++  version = "3.3.1";
  
    src = fetchFromGitHub {
-     owner = "percona";
-     repo = "mongodb_exporter";
+     owner = "buildkite";
+     repo = "cli";
      rev = "v${version}";
--    hash = "sha256-d2/N/NqtRglRN/3E7B5FOMpcQXP/taKFYodc6mhW7A4=";
-+    hash = "sha256-cxC60kV95B2fcD6fuqWe0+KEVhcwWuaUDKpcmaQshO0=";
+-    sha256 = "sha256-lmsL73jck3vt6oDP699BrMq0RyrXAUuTjKtvHcNtcZc=";
++    sha256 = "sha256-BmlGMS+IQMl5UVqqQagcrqkQ7vtwZ0bNU+Adjim3bMY=";
    };
  
--  vendorHash = "sha256-hy2w1Ix202gSJyp/EQ6uKJC8y16nw8Y78kDaP9LbU/4=";
-+  vendorHash = "sha256-/aSP4bn4wiJtgLKKfdLTYl2FLUatrV02wAZZfzJwVqw=";
+-  vendorHash = "sha256-PZHMJpyZ2w3GFHQW56m+9POyXR6wMt3TmNaQENg9lWw=";
++  vendorHash = "sha256-5mpJIoGlvaeFSfq9C8+i9p4vO2RBcTOuvcYtcXjJShM=";
  
-   ldflags = [
-     "-s"
+   doCheck = false;
+ 

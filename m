@@ -1,36 +1,47 @@
-From: "aucub" <78630225+aucub@users.noreply.github.com>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] zrythm: 1.0.0-rc.2 -> 1.0.0
-Date: Sun, 01 Dec 2024 18:35:35 +0000
-Message-ID: <360831.patch.0d83445493a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] steam-rom-manager: fix appimageTools version
+Date: Sun, 01 Dec 2024 18:35:36 +0000
+Message-ID: <360831.patch.085b17a0671d@nixpkgs.nixlore.dev>
 In-Reply-To: <360831@nixpkgs.nixlore.dev>
 References: <360831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360831/commits/0d83445493a21e96f3da88a2086f832e9d31e283
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360831/commits/085b17a0671dc37a722d55e59d5e55c718985cb3
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/zrythm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/st/steam-rom-manager/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/audio/zrythm/default.nix b/pkgs/applications/audio/zrythm/default.nix
-index da36dfde736b..e241e80c42d3 100644
---- a/pkgs/applications/audio/zrythm/default.nix
-+++ b/pkgs/applications/audio/zrythm/default.nix
-@@ -79,11 +79,11 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "zrythm";
--  version = "1.0.0-rc.2";
-+  version = "1.0.0";
+diff --git a/pkgs/by-name/st/steam-rom-manager/package.nix b/pkgs/by-name/st/steam-rom-manager/package.nix
+index 9b74ee139847..9406330b8bf0 100644
+--- a/pkgs/by-name/st/steam-rom-manager/package.nix
++++ b/pkgs/by-name/st/steam-rom-manager/package.nix
+@@ -1,7 +1,7 @@
+ { lib, appimageTools, fetchurl }:
  
-   src = fetchzip {
-     url = "https://www.zrythm.org/releases/zrythm-${finalAttrs.version}.tar.xz";
--    sha256 = "sha256-Da//nY0yXSbDPEg6t9jgL32NoT8dFYSQ4Kzc/KbHGSk=";
-+    sha256 = "sha256-qI1UEIeIJdYQcOWMjJa55DaWjDIabx56dSwjhm64ROM=";
+ appimageTools.wrapType2 rec {
+-  name = "steam-rom-manager";
++  pname = "steam-rom-manager";
+   version = "2.5.22";
+ 
+   src = fetchurl {
+@@ -10,11 +10,11 @@ appimageTools.wrapType2 rec {
    };
  
-   passthru.updateScript = writeScript "update-zrythm" ''
+   extraInstallCommands = let
+-    appimageContents = appimageTools.extract { inherit name src; };
++    appimageContents = appimageTools.extract { inherit pname version src; };
+     in ''
+-      install -m 444 -D ${appimageContents}/${name}.desktop -t $out/share/applications
+-      substituteInPlace $out/share/applications/${name}.desktop \
+-        --replace 'Exec=AppRun' 'Exec=${name}'
++      install -m 444 -D ${appimageContents}/steam-rom-manager.desktop -t $out/share/applications
++      substituteInPlace $out/share/applications/steam-rom-manager.desktop \
++        --replace 'Exec=AppRun' 'Exec=steam-rom-manager'
+       cp -r ${appimageContents}/usr/share/icons $out/share
+     '';
+ 

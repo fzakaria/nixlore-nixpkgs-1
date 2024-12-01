@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] twingate: 2024.98.119300 -> 2024.137.123457
-Date: Fri, 01 Nov 2024 20:42:41 +0000
-Message-ID: <312166.closed.1730493761@nixpkgs.nixlore.dev>
-In-Reply-To: <312166@nixpkgs.nixlore.dev>
-References: <312166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/zfs: Set scrub default IOSchedulingClass to idle
+Date: Sun, 01 Dec 2024 13:04:47 +0000
+Message-ID: <312193.r2471419596@nixpkgs.nixlore.dev>
+In-Reply-To: <312193@nixpkgs.nixlore.dev>
+References: <312193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312166
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312193#pullrequestreview-2471419596
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

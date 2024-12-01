@@ -1,37 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] opengrok: 1.13.23 -> 1.13.24
-Date: Sun, 01 Dec 2024 18:36:31 +0000
-Message-ID: <360831.patch.783fe2b679a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] prometheus-sql-exporter: 0.5.7 -> 0.5.8
+Date: Sun, 01 Dec 2024 18:36:32 +0000
+Message-ID: <360831.patch.ae516d991573@nixpkgs.nixlore.dev>
 In-Reply-To: <360831@nixpkgs.nixlore.dev>
 References: <360831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360831/commits/783fe2b679a89b9af256b06f23c0242db0f13221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360831/commits/ae516d991573299d7c0cc4b5b4b3da354901ea6c
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/op/opengrok/package.nix | 4 ++--
+ pkgs/servers/monitoring/prometheus/sql-exporter.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/op/opengrok/package.nix b/pkgs/by-name/op/opengrok/package.nix
-index cd1b5d574916..35116156f969 100644
---- a/pkgs/by-name/op/opengrok/package.nix
-+++ b/pkgs/by-name/op/opengrok/package.nix
-@@ -2,12 +2,12 @@
+diff --git a/pkgs/servers/monitoring/prometheus/sql-exporter.nix b/pkgs/servers/monitoring/prometheus/sql-exporter.nix
+index c0dd2e133f9d..ed3602aa6d59 100644
+--- a/pkgs/servers/monitoring/prometheus/sql-exporter.nix
++++ b/pkgs/servers/monitoring/prometheus/sql-exporter.nix
+@@ -2,13 +2,13 @@
  
- stdenv.mkDerivation rec {
-   pname = "opengrok";
--  version = "1.13.23";
-+  version = "1.13.24";
+ buildGoModule rec {
+   pname = "sql_exporter";
+-  version = "0.5.7";
++  version = "0.5.8";
  
-   # binary distribution
-   src = fetchurl {
-     url = "https://github.com/oracle/opengrok/releases/download/${version}/${pname}-${version}.tar.gz";
--    hash = "sha256-Fe4K6nBVg0l4Z3CW+k0OpUF8JEu+uINsA+jdAFJGmx8=";
-+    hash = "sha256-rAiibbNsEH+mjRq2qDKk+8pdAfnCFRpAm1Opgmw+FTY=";
+   src = fetchFromGitHub {
+     owner = "justwatchcom";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-9e3prTe7mHQJfSeIL+bEkW6GykvxA8ryD3GHgxk56Us=";
++    sha256 = "sha256-Uf5Itclc43E8tsgS8rR8F2Dq9gNVIagoB5KfEqqd7MI=";
    };
  
-   nativeBuildInputs = [ makeWrapper ];
+   vendorHash = null;

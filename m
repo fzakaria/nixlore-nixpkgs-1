@@ -1,15 +1,22 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] microsoft-edge: 130.0.2849.46 -> 131.0.2903.70
-Date: Sun, 01 Dec 2024 18:17:48 +0000
-Message-ID: <359631.merged.1733077068@nixpkgs.nixlore.dev>
-In-Reply-To: <359631@nixpkgs.nixlore.dev>
-References: <359631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildGoModule: form `GOFLAGS` from `goFlags`
+Date: Sun, 01 Dec 2024 18:18:15 +0000
+Message-ID: <359744.rc1864973948@nixpkgs.nixlore.dev>
+In-Reply-To: <359744.patch.fd5eeb97c350@nixpkgs.nixlore.dev>
+References: <359744@nixpkgs.nixlore.dev> <359744.patch.fd5eeb97c350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359631
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359744#discussion_r1864973948
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 2cc8245d828b04248dcf581f0ca4b9c1a176f2ca.
+> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+> @@ -385,6 +385,25 @@ appendToVar() {
+>      fi
+>  }
+>  
+> +removeAllPrefixedFromVar() {
+
+Yes, this is something that would be useful globally, but should probably stay in `module.nix` until the testing is done.

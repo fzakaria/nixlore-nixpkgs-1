@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] prometheus-knot-exporter: 3.3.6 -> 3.3.7
-Date: Sun, 01 Dec 2024 16:06:22 +0000
-Message-ID: <324783.closed.1733069182@nixpkgs.nixlore.dev>
-In-Reply-To: <324783@nixpkgs.nixlore.dev>
-References: <324783@nixpkgs.nixlore.dev>
+Subject: Re: py3status: Module vpn_status could not be loaded (cannot import name GLib, introspection typelib not found)
+Date: Sun, 01 Dec 2024 20:30:27 +0000
+Message-ID: <324796.closed.1733085027@nixpkgs.nixlore.dev>
+In-Reply-To: <324796@nixpkgs.nixlore.dev>
+References: <324796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324783
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324796
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.

@@ -1,48 +1,42 @@
-From: "Noa Aarts" <noa@voorwaarts.nl>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] github/workflows/eval: add markdown of added, removed and changed
-Date: Sun, 01 Dec 2024 18:35:47 +0000
-Message-ID: <360831.patch.0e27bc3f9e23@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] cargo-xwin: 0.17.3 -> 0.17.4
+Date: Sun, 01 Dec 2024 18:35:48 +0000
+Message-ID: <360831.patch.68c011a90ce9@nixpkgs.nixlore.dev>
 In-Reply-To: <360831@nixpkgs.nixlore.dev>
 References: <360831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360831/commits/0e27bc3f9e23c20ad1e2f0b7399be165710dc5e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360831/commits/68c011a90ce9a32cc0748d3226dfc6969791ddf7
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .github/workflows/eval.yml | 2 +-
- ci/eval/default.nix        | 5 +++++
- 2 files changed, 6 insertions(+), 1 deletion(-)
+ pkgs/by-name/ca/cargo-xwin/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
-index 90be4670e414..a4435345f4cd 100644
---- a/.github/workflows/eval.yml
-+++ b/.github/workflows/eval.yml
-@@ -210,7 +210,7 @@ jobs:
-             --arg beforeResultDir ./baseResult \
-             --arg afterResultDir ./prResult \
-             -o comparison
--
-+          cat comparison/step-summary.md >> "$GITHUB_STEP_SUMMARY"
-           # TODO: Request reviews from maintainers for packages whose files are modified in the PR
+diff --git a/pkgs/by-name/ca/cargo-xwin/package.nix b/pkgs/by-name/ca/cargo-xwin/package.nix
+index 4f3b16c4ddee..19b02b5dbcca 100644
+--- a/pkgs/by-name/ca/cargo-xwin/package.nix
++++ b/pkgs/by-name/ca/cargo-xwin/package.nix
+@@ -7,16 +7,16 @@
  
-       - name: Upload the combined results
-diff --git a/ci/eval/default.nix b/ci/eval/default.nix
-index efd8d6637a2d..775b259bfa87 100644
---- a/ci/eval/default.nix
-+++ b/ci/eval/default.nix
-@@ -261,6 +261,11 @@ let
-           --slurpfile after ${afterResultDir}/outpaths.json \
-           > $out/changed-paths.json
+ rustPlatform.buildRustPackage rec {
+   pname = "cargo-xwin";
+-  version = "0.17.3";
++  version = "0.17.4";
  
-+        jq -r '
-+        "## Added\n" + (.attrdiff.added | map("- \(. )") | join("\n")) + "\n" +
-+        "## Removed\n" + (.attrdiff.removed | map("- \(. )") | join("\n")) + "\n" +
-+        "## Changed\n" + (.attrdiff.changed | map("- \(. )") | join("\n")) + "\n"
-+        ' < $out/changed-paths.json > $out/step-summary.md
-         # TODO: Compare eval stats
-       '';
+   src = fetchFromGitHub {
+     owner = "rust-cross";
+     repo = "cargo-xwin";
+     rev = "v${version}";
+-    hash = "sha256-Lpcofb4yz1pR6dNJEnpkkCFdYjgt0qMzVP55kgKqjFA=";
++    hash = "sha256-lglCbrZhlNrBsHZUbUBNxT3QM5eNPYVvOLLTs993dXY=";
+   };
  
+-  cargoHash = "sha256-xVG1nET020rfMIjhIcCtNr9ZCj8SgQAvXePjyKSPjUs=";
++  cargoHash = "sha256-WG2yxE03tRUke1GJml34ej4MUoTqQT4IZQ9OTRqaZFc=";
+ 
+   buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
+     darwin.apple_sdk.frameworks.Security

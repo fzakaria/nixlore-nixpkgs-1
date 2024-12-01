@@ -1,15 +1,23 @@
-From: "paschoal" <paschoal@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pyfa: 2.60.2 -> 2.61.0
-Date: Sun, 01 Dec 2024 05:04:41 +0000
-Message-ID: <356622.c2509574671@nixpkgs.nixlore.dev>
-In-Reply-To: <356622@nixpkgs.nixlore.dev>
-References: <356622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] stdenv.mkDerivation: support output checks with and without structuredAttrs
+Date: Sun, 01 Dec 2024 09:23:51 +0000
+Message-ID: <357054.c2509652750@nixpkgs.nixlore.dev>
+In-Reply-To: <357054@nixpkgs.nixlore.dev>
+References: <357054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356622#issuecomment-2509574671
-X-GitHub-Login: paschoal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357054#issuecomment-2509652750
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-rebase against master and push to solve conflict @ maintainers/maintainers-list.nix
+> Not great performance-wise
+
+How can I run those performance tests myself?
+
+> (ignore cpuTime)
+
+What else should I be looking at, then?
+
+In general: Is there some documentation somewhere on writing performant nix code for such heavily used code paths as `mkDerivation`?

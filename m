@@ -1,83 +1,54 @@
-From: "PerchunPak" <git@perchun.it>
+From: "DOD-101" <DOD-101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gh-copilot: add auto-updating
-Date: Sun, 01 Dec 2024 17:30:55 +0000
-Message-ID: <360809.patch.4ddfda63838e@nixpkgs.nixlore.dev>
-In-Reply-To: <360809@nixpkgs.nixlore.dev>
-References: <360809@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] backlight-control-rs: init at 1.0.0
+Date: Sun, 01 Dec 2024 17:31:33 +0000
+Message-ID: <360810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360809/commits/4ddfda63838ef96c82705603c7e8014a20d5997b
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360810
+X-GitHub-Login: DOD-101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 158a39089b46d587f73e049fde7dbf65b9b42af2)
----
- pkgs/by-name/gh/gh-copilot/package.nix |  2 ++
- pkgs/by-name/gh/gh-copilot/update.sh   | 43 ++++++++++++++++++++++++++
- 2 files changed, 45 insertions(+)
- create mode 100755 pkgs/by-name/gh/gh-copilot/update.sh
+Adding [backlight_control_rs](https://github.com/DOD-101/backlight_control_rs) as a package and a NixOS module.
 
-diff --git a/pkgs/by-name/gh/gh-copilot/package.nix b/pkgs/by-name/gh/gh-copilot/package.nix
-index 1e38d90cab5d..9caec9b59fea 100644
---- a/pkgs/by-name/gh/gh-copilot/package.nix
-+++ b/pkgs/by-name/gh/gh-copilot/package.nix
-@@ -46,6 +46,8 @@ stdenv.mkDerivation (finalAttrs: {
-     runHook postInstall
-   '';
- 
-+  passthru.updateScript = ./update.sh;
-+
-   meta = {
-     changelog = "https://github.com/github/gh-copilot/releases/tag/v${finalAttrs.version}";
-     description = "Ask for assistance right in your terminal";
-diff --git a/pkgs/by-name/gh/gh-copilot/update.sh b/pkgs/by-name/gh/gh-copilot/update.sh
-new file mode 100755
-index 000000000000..cca77cd367c0
---- /dev/null
-+++ b/pkgs/by-name/gh/gh-copilot/update.sh
-@@ -0,0 +1,43 @@
-+#!/usr/bin/env nix-shell
-+#!nix-shell -i bash -p curl jq common-updater-scripts nix-prefetch
-+
-+set -euo pipefail
-+set -x
-+
-+ROOT="$(dirname "$(readlink -f "$0")")"
-+NIX_DRV="$ROOT/package.nix"
-+if [ ! -f "$NIX_DRV" ]; then
-+  echo "ERROR: cannot find gh-copilot in $ROOT"
-+  exit 1
-+fi
-+
-+fetch_arch() {
-+  VER="$1"; ARCH="$2"
-+  URL="https://github.com/github/gh-copilot/releases/download/v${VER}/${ARCH}";
-+  nix-prefetch "{ stdenv, fetchzip }:
-+stdenv.mkDerivation rec {
-+  pname = \"vere\"; version = \"${VER}\";
-+  src = fetchurl { url = \"$URL\"; };
-+}
-+"
-+}
-+
-+replace_sha() {
-+  # https://stackoverflow.com/a/38470458/22235705
-+  sed -rziE "s@($1[^\n]*\n[^\n]*hash = )\"sha256-.{44}\";@\1\"$2\";@" "$NIX_DRV"
-+}
-+
-+VERE_VER=$(curl https://api.github.com/repos/github/gh-copilot/releases/latest | jq .tag_name)
-+VERE_VER=$(echo $VERE_VER | sed -e 's/^"v//' -e 's/"$//') # transform "v1.0.2" into 1.0.2
-+
-+VERE_LINUX_X64_SHA256=$(fetch_arch "$VERE_VER" "linux-amd64")
-+VERE_LINUX_AARCH64_SHA256=$(fetch_arch "$VERE_VER" "linux-arm64")
-+VERE_DARWIN_X64_SHA256=$(fetch_arch "$VERE_VER" "darwin-amd64")
-+VERE_DARWIN_AARCH64_SHA256=$(fetch_arch "$VERE_VER" "darwin-arm64")
-+
-+sed -i "s/version = \".*\"/version = \"$VERE_VER\"/" "$NIX_DRV"
-+
-+replace_sha "linux-amd64" "$VERE_LINUX_X64_SHA256"
-+replace_sha "linux-arm64" "$VERE_LINUX_AARCH64_SHA256"
-+replace_sha "darwin-amd64" "$VERE_DARWIN_X64_SHA256"
-+replace_sha "darwin-arm64" "$VERE_DARWIN_AARCH64_SHA256"
+backlight_control_rs is a simple utility written in rust which allows the user to change the brightness of their backlight.
+
+Originally I was going to package [backlight_control](https://github.com/Hendrikto/backlight_control/) for NixOS, but since this wasn't possible I went ahead and create an alternative with a few improvements and made it NixOS compatible.
+
+This is similar to [light](https://gitlab.com/dpeukert/light), but I still think, that this is a valuable alternative and considering that `backlight_control` was being used by at least a handful of people on Arch Linux, there are probably people using nix who would appreciate an analogous offering.
+
+I have also added myself as a maintainer, for both the package and the NixOS module.
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/360810
+base-commit: 77b951f363694263cfa09203011655de8fa7f547

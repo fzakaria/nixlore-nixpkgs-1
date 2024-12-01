@@ -1,40 +1,74 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-manager: 0-unstable-2024-10-20 -> 0-unstable-2024-11-29
-Date: Sun, 01 Dec 2024 06:36:40 +0000
-Message-ID: <360686.patch.f2bb2fbc4559@nixpkgs.nixlore.dev>
-In-Reply-To: <360686@nixpkgs.nixlore.dev>
-References: <360686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.eth-typing: 4.0.0 -> 5.0.1
+Date: Sun, 01 Dec 2024 06:37:48 +0000
+Message-ID: <360667.c2509598512@nixpkgs.nixlore.dev>
+In-Reply-To: <360667@nixpkgs.nixlore.dev>
+References: <360667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360686/commits/f2bb2fbc455952586df099c4f0869e5e9ce89401
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360667#issuecomment-2509598512
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ho/home-manager/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 360667` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/by-name/ho/home-manager/package.nix b/pkgs/by-name/ho/home-manager/package.nix
-index bf91648b3411..95705fae3a8b 100644
---- a/pkgs/by-name/ho/home-manager/package.nix
-+++ b/pkgs/by-name/ho/home-manager/package.nix
-@@ -18,14 +18,14 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "home-manager";
--  version = "0-unstable-2024-10-20";
-+  version = "0-unstable-2024-11-29";
- 
-   src = fetchFromGitHub {
-     name = "home-manager-source";
-     owner = "nix-community";
-     repo = "home-manager";
--    rev = "fe56302339bb28e3471632379d733547caec8103";
--    hash = "sha256-Dtmm1OU8Ymiy9hVWn/a2B8DhRYo9Eoyx9veERdOBR4o=";
-+    rev = "819f682269f4e002884702b87e445c82840c68f2";
-+    hash = "sha256-r8j6R3nrvwbT1aUp4EPQ1KC7gm0pu9VcV1aNaB+XG6Q=";
-   };
- 
-   nativeBuildInputs = [
+  4 packages marked as broken and skipped:
+
+- python311Packages.py-eth-sig-utils
+- python311Packages.py-eth-sig-utils.dist
+- python312Packages.py-eth-sig-utils
+- python312Packages.py-eth-sig-utils.dist
+
+  49 packages built:
+
+- echidna
+- python311Packages.eth-abi
+- python311Packages.eth-abi.dist
+- python311Packages.eth-account
+- python311Packages.eth-account.dist
+- python311Packages.eth-keyfile
+- python311Packages.eth-keyfile.dist
+- python311Packages.eth-keys
+- python311Packages.eth-keys.dist
+- python311Packages.eth-rlp
+- python311Packages.eth-rlp.dist
+- python311Packages.eth-typing
+- python311Packages.eth-typing.dist
+- python311Packages.eth-utils
+- python311Packages.eth-utils.dist
+- python311Packages.hexbytes
+- python311Packages.hexbytes.dist
+- python311Packages.py-ecc
+- python311Packages.py-ecc.dist
+- python311Packages.rlp
+- python311Packages.rlp.dist
+- python311Packages.slither-analyzer
+- python311Packages.slither-analyzer.dist
+- python311Packages.web3
+- python311Packages.web3.dist
+- python312Packages.eth-abi
+- python312Packages.eth-abi.dist
+- python312Packages.eth-account
+- python312Packages.eth-account.dist
+- python312Packages.eth-keyfile
+- python312Packages.eth-keyfile.dist
+- python312Packages.eth-keys
+- python312Packages.eth-keys.dist
+- python312Packages.eth-rlp
+- python312Packages.eth-rlp.dist
+- python312Packages.eth-typing
+- python312Packages.eth-typing.dist
+- python312Packages.eth-utils
+- python312Packages.eth-utils.dist
+- python312Packages.hexbytes
+- python312Packages.hexbytes.dist
+- python312Packages.py-ecc
+- python312Packages.py-ecc.dist
+- python312Packages.rlp
+- python312Packages.rlp.dist
+- slither-analyzer (python312Packages.slither-analyzer)
+- slither-analyzer.dist (python312Packages.slither-analyzer.dist)
+- python312Packages.web3
+- python312Packages.web3.dist

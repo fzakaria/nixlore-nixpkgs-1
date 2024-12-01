@@ -1,49 +1,96 @@
-From: "joinemm" <joinemm@users.noreply.github.com>
+From: "Joonas Rautiola" <joonas@rautiola.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] youplot: 0.4.5 -> 0.4.6
-Date: Sun, 01 Dec 2024 13:15:49 +0000
-Message-ID: <360762@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] youplot: 0.4.5 -> 0.4.6
+Date: Sun, 01 Dec 2024 13:15:50 +0000
+Message-ID: <360762.patch.3f94adc34362@nixpkgs.nixlore.dev>
+In-Reply-To: <360762@nixpkgs.nixlore.dev>
+References: <360762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360762
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360762/commits/3f94adc343621f8c2913a38499e7813976229aba
 X-GitHub-Login: joinemm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/red-data-tools/YouPlot/releases/tag/v0.4.6
-
-currently packaged version emits a warning about `csv` on every invocation. This is fixed in 0.4.6.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/yo/youplot/Gemfile.lock |  9 ++++++---
+ pkgs/by-name/yo/youplot/gemset.nix   | 20 +++++++++++++++-----
+ 2 files changed, 21 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/360762
-base-commit: 438451f1dbd3456a35c977ca8df5ee332a77e01c
+diff --git a/pkgs/by-name/yo/youplot/Gemfile.lock b/pkgs/by-name/yo/youplot/Gemfile.lock
+index 17b8b43dfa2e..b12bb2c00944 100644
+--- a/pkgs/by-name/yo/youplot/Gemfile.lock
++++ b/pkgs/by-name/yo/youplot/Gemfile.lock
+@@ -1,13 +1,16 @@
+ GEM
+   remote: https://rubygems.org/
+   specs:
+-    enumerable-statistics (2.0.7)
++    csv (3.3.0)
++    enumerable-statistics (2.0.8)
+     unicode_plot (0.0.5)
+       enumerable-statistics (>= 2.0.1)
+-    youplot (0.4.5)
++    youplot (0.4.6)
++      csv
+       unicode_plot (>= 0.0.5)
+ 
+ PLATFORMS
++  x86_64-linux
+   arm64-darwin-22
+   ruby
+ 
+@@ -15,4 +18,4 @@ DEPENDENCIES
+   youplot
+ 
+ BUNDLED WITH
+-   2.5.3
++   2.5.16
+diff --git a/pkgs/by-name/yo/youplot/gemset.nix b/pkgs/by-name/yo/youplot/gemset.nix
+index ae8439540912..627338314559 100644
+--- a/pkgs/by-name/yo/youplot/gemset.nix
++++ b/pkgs/by-name/yo/youplot/gemset.nix
+@@ -1,13 +1,23 @@
+ {
++  csv = {
++    groups = ["default"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "0zfn40dvgjk1xv1z8l11hr9jfg3jncwsc9yhzsz4l4rivkpivg8b";
++      type = "gem";
++    };
++    version = "3.3.0";
++  };
+   enumerable-statistics = {
+     groups = ["default"];
+     platforms = [];
+     source = {
+       remotes = ["https://rubygems.org"];
+-      sha256 = "0dlnfncz0lbyczakgdlys44pksj6h447npj665xk41b36y0lbf7f";
++      sha256 = "1cqksgv0cf69cd30kxk2r0lq1y784wn5nvlyabfqilf1vvy6j38y";
+       type = "gem";
+     };
+-    version = "2.0.7";
++    version = "2.0.8";
+   };
+   unicode_plot = {
+     dependencies = ["enumerable-statistics"];
+@@ -21,14 +31,14 @@
+     version = "0.0.5";
+   };
+   youplot = {
+-    dependencies = ["unicode_plot"];
++    dependencies = ["csv" "unicode_plot"];
+     groups = ["default"];
+     platforms = [];
+     source = {
+       remotes = ["https://rubygems.org"];
+-      sha256 = "0imy65wjkgdkpqfympbz8lp2ih866538vk55fwz9a909ib9sbdri";
++      sha256 = "1p1vbb7p4h5a4r2rwl64gwv6cmf350grjn97zrpjhvrjih81y3yg";
+       type = "gem";
+     };
+-    version = "0.4.5";
++    version = "0.4.6";
+   };
+ }

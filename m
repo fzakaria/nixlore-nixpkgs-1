@@ -1,12 +1,12 @@
 From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python3Packages.chonkie: init at 0.2.1.post1
-Date: Sun, 01 Dec 2024 04:01:18 +0000
-Message-ID: <360643.rc1864725138@nixpkgs.nixlore.dev>
+Date: Sun, 01 Dec 2024 04:01:33 +0000
+Message-ID: <360643.rc1864725188@nixpkgs.nixlore.dev>
 In-Reply-To: <360643.patch.8550a67a8994@nixpkgs.nixlore.dev>
 References: <360643@nixpkgs.nixlore.dev> <360643.patch.8550a67a8994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360643#discussion_r1864725138
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360643#discussion_r1864725188
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,16 +15,16 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/python-modules/model2vec/default.nix b/pkgs/development/python-modules/model2vec/default.nix
 > @@ -0,0 +1,61 @@
 > [...]
-> +  nativeCheckInputs = [
-> +    pytestCheckHook
-> +    torch
-> +    scikit-learn
 > +    torch
 > +    transformers
 > +  ];
 > +
+> +  pythonImportsCheck = [ "model2vec" ];
+> +
+> +  meta = {
+> +    description = "Fastest State-of-the-Art Static Embeddings in the World";
 
 ```suggestion
-  nativeCheckInputs = [ pytestCheckHook ] ++ lib.flatten (lib.attrValues optional-dependencies);
-
+    description = "Fastest State-of-the-Art Static Embeddings in the World";
+    changelog = "https://github.com/MinishLab/model2vec/releases/tag/v${version}";
 ```

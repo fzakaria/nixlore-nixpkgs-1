@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Hardinfo2
-Date: Sun, 01 Dec 2024 18:27:28 +0000
-Message-ID: <360753.closed.1733077648@nixpkgs.nixlore.dev>
-In-Reply-To: <360753@nixpkgs.nixlore.dev>
-References: <360753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calamares: escape unfree package selection text quote
+Date: Sun, 01 Dec 2024 18:27:52 +0000
+Message-ID: <360808.c2510197878@nixpkgs.nixlore.dev>
+In-Reply-To: <360808@nixpkgs.nixlore.dev>
+References: <360808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/360753
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360808#issuecomment-2510197878
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Do the sizes still need tinkering or do you want me to merge immediately to get this fixed quickly?

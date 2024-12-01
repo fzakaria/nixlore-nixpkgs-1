@@ -1,15 +1,25 @@
-From: "jasonodoom" <jasonodoom@users.noreply.github.com>
+From: "Gabriella439" <Gabriella439@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flarum: update core and packages
-Date: Sun, 01 Dec 2024 00:06:26 +0000
-Message-ID: <360040.c2509483980@nixpkgs.nixlore.dev>
-In-Reply-To: <360040@nixpkgs.nixlore.dev>
-References: <360040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.filesystem.packagesFromDirectoryRecursive: refactor
+Date: Sun, 01 Dec 2024 00:39:28 +0000
+Message-ID: <359941.rc1864683574@nixpkgs.nixlore.dev>
+In-Reply-To: <359941.patch.51062357d64e@nixpkgs.nixlore.dev>
+References: <359941@nixpkgs.nixlore.dev> <359941.patch.51062357d64e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360040#issuecomment-2509483980
-X-GitHub-Login: jasonodoom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359941#discussion_r1864683574
+X-GitHub-Login: Gabriella439
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fsagbuya can you please update the package version too?
+> diff --git a/lib/filesystem.nix b/lib/filesystem.nix
+> @@ -18,7 +18,10 @@ let
+>      ;
+>  
+>    inherit (lib.filesystem)
+> +    pathIsDirectory
+> +    pathIsRegularFile
+>      pathType
+> +    packagesFromDirectoryRecursive
+
+Is this line necessary?  I *think* `packagesFromDirectoryRecursive` is already in scope

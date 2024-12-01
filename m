@@ -1,67 +1,45 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.pysigma: 0.11.17 -> 0.11.18, python312Packages.pysigma-backend-elasticsearch: 1.1.3 -> 1.1.5
-Date: Sun, 01 Dec 2024 00:01:23 +0000
-Message-ID: <360586.c2509482114@nixpkgs.nixlore.dev>
-In-Reply-To: <360586@nixpkgs.nixlore.dev>
-References: <360586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.11] gerrit: 3.10.2 -> 3.10.3
+Date: Sun, 01 Dec 2024 00:02:53 +0000
+Message-ID: <360562.c2509482654@nixpkgs.nixlore.dev>
+In-Reply-To: <360562@nixpkgs.nixlore.dev>
+References: <360562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360586#issuecomment-2509482114
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360562#issuecomment-2509482654
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I don't know the software at hand these sound rather significant with potential for breakage.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+> - Replace custom encoder with the standard JDK encoder, drastically improving I/O processing performance across the library.
 
-Command: `nixpkgs-review pr 360586`
+> - Use prebuilt protobuf toolchain to avoid building protoc from source.
 
----
-### `x86_64-linux`
+> - Plugin changes
 
-  :white_check_mark: 42 packages built:
+And the sub-component/dependencies updates.
 
-- python311Packages.pysigma
-- python311Packages.pysigma-backend-elasticsearch
-- python311Packages.pysigma-backend-elasticsearch.dist
-- python311Packages.pysigma-backend-insightidr
-- python311Packages.pysigma-backend-insightidr.dist
-- python311Packages.pysigma-backend-opensearch
-- python311Packages.pysigma-backend-opensearch.dist
-- python311Packages.pysigma-backend-qradar
-- python311Packages.pysigma-backend-qradar.dist
-- python311Packages.pysigma-backend-splunk
-- python311Packages.pysigma-backend-splunk.dist
-- python311Packages.pysigma-backend-sqlite
-- python311Packages.pysigma-backend-sqlite.dist
-- python311Packages.pysigma-pipeline-crowdstrike
-- python311Packages.pysigma-pipeline-crowdstrike.dist
-- python311Packages.pysigma-pipeline-sysmon
-- python311Packages.pysigma-pipeline-sysmon.dist
-- python311Packages.pysigma-pipeline-windows
-- python311Packages.pysigma-pipeline-windows.dist
-- python311Packages.pysigma.dist
-- python312Packages.pysigma
-- python312Packages.pysigma-backend-elasticsearch
-- python312Packages.pysigma-backend-elasticsearch.dist
-- python312Packages.pysigma-backend-insightidr
-- python312Packages.pysigma-backend-insightidr.dist
-- python312Packages.pysigma-backend-opensearch
-- python312Packages.pysigma-backend-opensearch.dist
-- python312Packages.pysigma-backend-qradar
-- python312Packages.pysigma-backend-qradar.dist
-- python312Packages.pysigma-backend-splunk
-- python312Packages.pysigma-backend-splunk.dist
-- python312Packages.pysigma-backend-sqlite
-- python312Packages.pysigma-backend-sqlite.dist
-- python312Packages.pysigma-pipeline-crowdstrike
-- python312Packages.pysigma-pipeline-crowdstrike.dist
-- python312Packages.pysigma-pipeline-sysmon
-- python312Packages.pysigma-pipeline-sysmon.dist
-- python312Packages.pysigma-pipeline-windows
-- python312Packages.pysigma-pipeline-windows.dist
-- python312Packages.pysigma.dist
-- sigma-cli
-- sigma-cli.dist
+This is totally fine for unstable/master of course but for stable we need to consider spacebar heaters.
+
+Unless there is very good reason to update (i.e. this fixes a critical bug that users cannot be expected to bear until the next release), I don't see a reason to backport any such updates.
+
+Stable is only stable because it only changes when and where it's necessary. If we backported all not strictly necessary changes too, we'd just have another unstable.
+
+> should we compile Gerrit from source
+
+That'd be great but not required.
+
+> cherry-pick only the security fixes and maintain our own Gerrit version?
+
+That would actually be the ideal but this is not at all expected of maintainers and rarely practised.
+
+> It's already hard to get trivial things into nixpkgs. Please don't add more effort than needed to contributors.
+
+There's a big difference between getting a potentially breaking change into unstable/master and stable and the latter should rightfully face a little more friction.
+
+> If you are not comfortable with merging this one, then that's fine, but please don't block it (not sure if "changes requested" does that). Leave the decision to the maintainers then.
+
+Others are of course free to dismiss my review.

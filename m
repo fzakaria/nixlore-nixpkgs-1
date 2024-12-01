@@ -1,21 +1,17 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] limine: 8.0.14 -> 8.4.0
-Date: Sun, 01 Dec 2024 11:04:44 +0000
-Message-ID: <358033.c2509700025@nixpkgs.nixlore.dev>
-In-Reply-To: <358033@nixpkgs.nixlore.dev>
-References: <358033@nixpkgs.nixlore.dev>
+Subject: Re: nuget-to-nix: Generated file not formatted
+Date: Sun, 01 Dec 2024 14:33:41 +0000
+Message-ID: <358025.c2509795461@nixpkgs.nixlore.dev>
+In-Reply-To: <358025@nixpkgs.nixlore.dev>
+References: <358025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358033#issuecomment-2509700025
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358025#issuecomment-2509795461
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @surfaceflinger merge failed:
-> 
-> ```
-> 403 Forbidden: {"message":"Resource not accessible by integration","documentation_url":"https://docs.github.com/rest/pulls/pulls#merge-a-pull-request","status":"403"}
-> ```
+I just think it's the wrong way to fix the `nixfmt-check` problem.  JSON _might_ be the right tool for the job, but that's not really why we're choosing it.  We're choosing it because it's not checked.  If someone decides to add json formatting and checks, we'll be right back in the same place.
 
-@Mic92 @Lassulus ping for merge bot issue
+I think it would be better to just make `fetch-deps` format the files.  Some packages already do this in their update scripts.

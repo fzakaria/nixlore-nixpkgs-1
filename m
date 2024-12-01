@@ -1,19 +1,17 @@
-From: "devurandom" <devurandom@users.noreply.github.com>
+From: "meator" <meator@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: enabling system.etc.overlay = true throws away everything in /etc like /etc/ssh/known_hosts and /etc/shadow. Locking you out
-Date: Thu, 28 Nov 2024 22:16:38 +0000
-Message-ID: <319524.c2506807793@nixpkgs.nixlore.dev>
-In-Reply-To: <319524@nixpkgs.nixlore.dev>
-References: <319524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] j4-dmenu-desktop: unstable-2023-09-12 -> r3.2
+Date: Sun, 01 Dec 2024 13:26:00 +0000
+Message-ID: <319066.c2509769279@nixpkgs.nixlore.dev>
+In-Reply-To: <319066@nixpkgs.nixlore.dev>
+References: <319066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/319524#issuecomment-2506807793
-X-GitHub-Login: devurandom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319066#issuecomment-2509769279
+X-GitHub-Login: meator
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I guess this is because we don't migrate the old `/etc` on switch. This is a nasty deficiency. IDK if we can fix it though
+There appears to be a merge conflict between this PR and `master` (although I've tried to apply this PR in my clone and no merge conflict has occurred, maybe this PR is just too old and in need of a rebase).
 
-Can I take manual steps to workaround this?  Is there a script that copies all relevant files somewhere, so they get included in the overlay?
-
-I could workaround the loss of `/etc/shadow` by setting `users.extraUsers.*.hashedPasswordFile` (encrypted e.g. with https://github.com/Mic92/sops-nix) and that would generate a new `shadow` file that'll be included in the overlay, right?
+I have also released a new version of j4-dmenu-desktop, [r3.2](https://github.com/enkore/j4-dmenu-desktop/releases/tag/r3.2)

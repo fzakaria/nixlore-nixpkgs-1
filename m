@@ -1,42 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-expand: 1.0.91 -> 1.0.95
-Date: Sun, 01 Dec 2024 06:58:20 +0000
-Message-ID: <360689.patch.1d06cb097718@nixpkgs.nixlore.dev>
-In-Reply-To: <360689@nixpkgs.nixlore.dev>
-References: <360689@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] netcdf: fix and enable strictDeps = true
+Date: Sun, 01 Dec 2024 07:01:54 +0000
+Message-ID: <360690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360689/commits/1d06cb0977184b820213ec967b17393d19616c80
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360690
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cargo-expand/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ref. #178468
 
-diff --git a/pkgs/by-name/ca/cargo-expand/package.nix b/pkgs/by-name/ca/cargo-expand/package.nix
-index cb0b084ebf5f..739dab9a7ec1 100644
---- a/pkgs/by-name/ca/cargo-expand/package.nix
-+++ b/pkgs/by-name/ca/cargo-expand/package.nix
-@@ -5,16 +5,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-expand";
--  version = "1.0.91";
-+  version = "1.0.95";
- 
-   src = fetchFromGitHub {
-     owner = "dtolnay";
-     repo = pname;
-     rev = version;
--    hash = "sha256-ucxqC5OqBqmM9+jKnGWLd9g2GDAXjAqSl+0ouhs6evA=";
-+    hash = "sha256-VEjgSmZcy/CZ8EO/mJ2nBOpQviF4A/QQ8SpLLF/9x4c=";
-   };
- 
--  cargoHash = "sha256-vDYpFJ+RFjouXgZc+ESPpkXA4sv5eHVZc93s+3KJj2g=";
-+  cargoHash = "sha256-m/F6fI1d8i5lVyURti86FWAs/U14TXpgg/nemLAv4NI=";
- 
-   meta = with lib; {
-     description = "Cargo subcommand to show result of macro expansion";
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/360690
+base-commit: 2c27ab2e60502d1ebb7cf38909de38663f762a79

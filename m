@@ -1,111 +1,66 @@
 From: "seth" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] skim: modernize
-Date: Sun, 01 Dec 2024 05:08:50 +0000
-Message-ID: <360665.patch.38383e40957f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] skim: 0.10.4 -> 0.15.0
+Date: Sun, 01 Dec 2024 05:08:51 +0000
+Message-ID: <360665.patch.8e1248bdd745@nixpkgs.nixlore.dev>
 In-Reply-To: <360665@nixpkgs.nixlore.dev>
 References: <360665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360665/commits/38383e40957f955e7fcb31a6a4b0f1063b98df9e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360665/commits/8e1248bdd745f05c1e7b2b79efe9f7b116d37c2e
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://diff.rs/skim/0.10.4/0.15.0
+
+Changelog: https://github.com/skim-rs/skim/releases/tag/v0.15.0
 ---
- pkgs/by-name/sk/skim/package.nix | 53 +++++++++++++++++++-------------
- 1 file changed, 31 insertions(+), 22 deletions(-)
+ pkgs/by-name/sk/skim/package.nix | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/by-name/sk/skim/package.nix b/pkgs/by-name/sk/skim/package.nix
-index 979b011a3544..195f2deb0b69 100644
+index 195f2deb0b69..663bed914799 100644
 --- a/pkgs/by-name/sk/skim/package.nix
 +++ b/pkgs/by-name/sk/skim/package.nix
-@@ -3,6 +3,8 @@
+@@ -1,7 +1,7 @@
+ {
+   lib,
    stdenv,
-   fetchCrate,
+-  fetchCrate,
++  fetchFromGitHub,
    installShellFiles,
-+  nix-update-script,
-+  runtimeShell,
-   rustPlatform,
- }:
+   nix-update-script,
+   runtimeShell,
+@@ -10,7 +10,7 @@
  
-@@ -10,50 +12,57 @@ rustPlatform.buildRustPackage rec {
+ rustPlatform.buildRustPackage rec {
    pname = "skim";
-   version = "0.10.4";
+-  version = "0.10.4";
++  version = "0.15.0";
+ 
+   outputs = [
+     "out"
+@@ -18,16 +18,18 @@ rustPlatform.buildRustPackage rec {
+     "vim"
+   ];
  
 -  src = fetchCrate {
 -    inherit pname version;
 -    hash = "sha256-C2yK+SO8Tpw3BxXXu1jeDzYJ2548RZa7NFWaE0SdNJ0=";
--  };
--
--  nativeBuildInputs = [ installShellFiles ];
--
-   outputs = [
-     "out"
-+    "man"
-     "vim"
-   ];
- 
--  cargoHash = "sha256-jBcgoWbmBOgU7M71lr4OXOe2S6NAXl+I8D+ZtT45Vos=";
-+  src = fetchCrate {
-+    inherit pname version;
-+    hash = "sha256-C2yK+SO8Tpw3BxXXu1jeDzYJ2548RZa7NFWaE0SdNJ0=";
-+  };
++  src = fetchFromGitHub {
++    owner = "skim-rs";
++    repo = "skim";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-Y/MVjwpNyYXjQWB3s8WRblCukBr0z81k3gf3bf58KGE=";
+   };
  
    postPatch = ''
      sed -i -e "s|expand('<sfile>:h:h')|'$out'|" plugin/skim.vim
    '';
  
--  postInstall = ''
--    install -D -m 555 bin/sk-tmux -t $out/bin
--
--    install -D -m 444 plugin/skim.vim -t $vim/plugin
--
--    install -D -m 444 shell/* -t $out/share/skim
-+  cargoHash = "sha256-jBcgoWbmBOgU7M71lr4OXOe2S6NAXl+I8D+ZtT45Vos=";
+-  cargoHash = "sha256-jBcgoWbmBOgU7M71lr4OXOe2S6NAXl+I8D+ZtT45Vos=";
++  cargoHash = "sha256-llpNnZdIFHCmyyVla+tZOgpMTavu/m3ZGFZaS5EbiVo=";
  
--    installManPage man/man1/*
-+  nativeBuildInputs = [ installShellFiles ];
+   nativeBuildInputs = [ installShellFiles ];
  
--    cat <<SCRIPT > $out/bin/sk-share
--    #! ${stdenv.shell}
-+  postBuild = ''
-+    cat <<SCRIPT > sk-share
-+    #! ${runtimeShell}
-     # Run this script to find the skim shared folder where all the shell
-     # integration scripts are living.
-     echo $out/share/skim
-     SCRIPT
--    chmod +x $out/bin/sk-share
-   '';
- 
-+  postInstall = ''
-+    installBin bin/sk-tmux
-+    install -D -m 444 plugin/skim.vim -t $vim/plugin
-+    install -D -m 444 shell/* -t $out/share/skim
-+
-+    installBin sk-share
-+    installManPage $(find man -type f)
-+  '';
-+
-+  # Doc tests are broken on aarch64
-   # https://github.com/lotabout/skim/issues/440
--  doCheck = !stdenv.hostPlatform.isAarch64;
-+  cargoTestFlags = lib.optional stdenv.hostPlatform.isAarch64 "--all-targets";
-+
-+  passthru = {
-+    updateScript = nix-update-script { };
-+  };
- 
--  meta = with lib; {
-+  meta = {
-     description = "Command-line fuzzy finder written in Rust";
-     homepage = "https://github.com/lotabout/skim";
--    license = licenses.mit;
--    maintainers = with maintainers; [ dywedir ];
-+    changelog = "https://github.com/skim-rs/skim/releases/tag/v${version}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ dywedir ];
-     mainProgram = "sk";
-   };
- }

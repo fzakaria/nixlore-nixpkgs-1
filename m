@@ -1,47 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.publicsuffixlist: 1.0.2.20241129 -> 1.0.2.20241130
-Date: Sun, 01 Dec 2024 08:12:10 +0000
-Message-ID: <360401.c2509627113@nixpkgs.nixlore.dev>
-In-Reply-To: <360401@nixpkgs.nixlore.dev>
-References: <360401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] broot: 1.44.1 -> 1.44.2
+Date: Sun, 01 Dec 2024 08:13:33 +0000
+Message-ID: <360543.merged.1733040813@nixpkgs.nixlore.dev>
+In-Reply-To: <360543@nixpkgs.nixlore.dev>
+References: <360543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360401#issuecomment-2509627113
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360543
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 360401`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 4 packages marked as broken and skipped:
-
-- python311Packages.parsedmarc
-- python311Packages.parsedmarc.dist
-- python312Packages.parsedmarc
-- python312Packages.parsedmarc.dist
-
-  :white_check_mark: 15 packages built:
-
-- parsedmarc
-- parsedmarc.dist
-- pretalx
-- pretalx.dist
-- pretalx.static
-- python311Packages.checkdmarc
-- python311Packages.checkdmarc.dist
-- python311Packages.publicsuffixlist
-- python311Packages.publicsuffixlist.dist
-- python312Packages.checkdmarc
-- python312Packages.checkdmarc.dist
-- python312Packages.publicsuffixlist
-- python312Packages.publicsuffixlist.dist
-- trustymail
-- trustymail.dist
+Merged into master as 84d80cad3ec62d216147f5156f2f25efb36f7abc.

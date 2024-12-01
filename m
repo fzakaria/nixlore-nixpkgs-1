@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sm64coopdx: 1.0.3 -> 1.0.4
-Date: Sun, 01 Dec 2024 20:08:49 +0000
-Message-ID: <359768.merged.1733083729@nixpkgs.nixlore.dev>
-In-Reply-To: <359768@nixpkgs.nixlore.dev>
-References: <359768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.py3status: Fix typelib
+Date: Sun, 01 Dec 2024 20:30:26 +0000
+Message-ID: <359630.merged.1733085026@nixpkgs.nixlore.dev>
+In-Reply-To: <359630@nixpkgs.nixlore.dev>
+References: <359630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359768
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359630
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0d9ffb008b4ab0937de7926e4a29f0a5fb809c0f.
+Merged into master as 2681fd3f0945f1134f6916d606e5c485e8624198.

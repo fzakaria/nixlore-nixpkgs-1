@@ -1,47 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] roadrunner: 2024.1.2 -> 2024.2.1
-Date: Sun, 01 Dec 2024 07:22:59 +0000
-Message-ID: <360695.patch.f262d68de188@nixpkgs.nixlore.dev>
-In-Reply-To: <360695@nixpkgs.nixlore.dev>
-References: <360695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] influxdb-cxx: 0.7.2 -> 0.7.3
+Date: Sun, 01 Dec 2024 07:26:55 +0000
+Message-ID: <360573.merged.1733038015@nixpkgs.nixlore.dev>
+In-Reply-To: <360573@nixpkgs.nixlore.dev>
+References: <360573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360695/commits/f262d68de188b41e4000241847441c58ea6a3285
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360573
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ro/roadrunner/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ro/roadrunner/package.nix b/pkgs/by-name/ro/roadrunner/package.nix
-index bfe716b5aa51..164d48120124 100644
---- a/pkgs/by-name/ro/roadrunner/package.nix
-+++ b/pkgs/by-name/ro/roadrunner/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule rec {
-   pname = "roadrunner";
--  version = "2024.1.2";
-+  version = "2024.2.1";
- 
-   src = fetchFromGitHub {
-     repo = "roadrunner";
-     owner = "roadrunner-server";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-qaG7krLu6D08izPwRwqzSpnGVQjTgNwoSky3jmSwOdM=";
-+    hash = "sha256-uZUC2+sdMka6Q++Xm5y0KZnOifW/WcFi+XqnuepdErI=";
-   };
- 
-   nativeBuildInputs = [
-@@ -45,7 +45,7 @@ buildGoModule rec {
-       --replace "127.0.0.1:0" "127.0.0.1:55554"
-   '';
- 
--  vendorHash = "sha256-vwOvp8hckamdN0qKnvaL2pm30nCMelQ8+LjqcPZR/ZQ=";
-+  vendorHash = "sha256-JHJkL99Liz9qvh3oEDYBSMueh+OItXyuxk4uHYC31po=";
- 
-   meta = {
-     changelog = "https://github.com/roadrunner-server/roadrunner/blob/v${version}/CHANGELOG.md";
+Merged into master as 767b0e3398fb899d0c88a9f7aecf30dd1cad3166.

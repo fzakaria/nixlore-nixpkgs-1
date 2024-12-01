@@ -1,19 +1,20 @@
-From: "Patryk27" <Patryk27@users.noreply.github.com>
+From: "justinas" <justinas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] clang-tools: Improve wrapper script, add tests
-Date: Sun, 01 Dec 2024 13:00:06 +0000
-Message-ID: <354755.c2509757794@nixpkgs.nixlore.dev>
-In-Reply-To: <354755@nixpkgs.nixlore.dev>
-References: <354755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] jellyfin-ffmpeg: use regular ffmpeg
+Date: Sun, 01 Dec 2024 15:52:53 +0000
+Message-ID: <354936.c2509855886@nixpkgs.nixlore.dev>
+In-Reply-To: <354936@nixpkgs.nixlore.dev>
+References: <354936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354755#issuecomment-2509757794
-X-GitHub-Login: Patryk27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354936#issuecomment-2509855886
+X-GitHub-Login: justinas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alright, I pushed a new commit that uses a bit less hacky approach - `clang-format` etc. should work as well now. Let me know what you think!
+Tested this with Intel iGPU (Gen11). For acceleration to work, I needed to add `intel-media-sdk` into `hardware.graphics.extraPackages`, whereas previously `intel-media-driver` and `intel-compute-runtime` (the latter for OpenCL features) were sufficient.
 
-I'm also open to other approaches, just don't have any other idea myself.
-
-(btw, I'll squash the commits later - I've pushed it as a separate commit to make it easier to review)
+Transcoding works with both QSV and VAAPI options in Jellyfin, including HDR tonemapping and subtitle burn-in. Notes:
+* There is currently a broader regression with OpenCL on Intel iGPUs affecting Jellyfin, see https://github.com/NixOS/nixpkgs/issues/356535 . The workaround is to use `intel-compute-runtime` from 24.05 (suggested in https://github.com/NixOS/nixpkgs/issues/356535#issuecomment-2492612489), which is what I did.
+* The requirement for `intel-media-sdk` / `vpl-gpu-rt` should probably be documented somewhere. The official NixOS manual doesn't mention either of these at all in relevant sections (e.g. "GPU acceleration") , only `intel-compute-runtime` and `intel-media-driver`. In general it is often not obvious what combination of stuff to put in `extraPackages` to get all the HW accel stuff to work for the given hardware.
+  * NB: nixos-hardware already implements logic for this, so there's that at least. https://github.com/NixOS/nixos-hardware/blob/fe01780d356d70fd119a19277bff71d3e78dad00/common/gpu/intel/default.nix#L64-L71

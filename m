@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] php84Extensions.imagick: fix darwin build
-Date: Sun, 01 Dec 2024 21:55:29 +0000
-Message-ID: <360710.merged.1733090129@nixpkgs.nixlore.dev>
-In-Reply-To: <360710@nixpkgs.nixlore.dev>
-References: <360710@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python3Packages.hvplot
+Date: Sun, 01 Dec 2024 21:58:35 +0000
+Message-ID: <360786.c2510268504@nixpkgs.nixlore.dev>
+In-Reply-To: <360786@nixpkgs.nixlore.dev>
+References: <360786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360710
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/360786#issuecomment-2510268504
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 2ba4ca0cb57734f5e890280af0e1185c307d8c05.
+looks like it is a headless issue. needs same fix as https://github.com/NixOS/nixpkgs/pull/350784/commits/9f3e8a9f0b97939c5cc79f98842db3b7940954ed

@@ -1,13 +1,13 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "lunagl" <lunagl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nerdfonts: separate into individual font packages, 3.2.1 -> 3.3.0
-Date: Sun, 01 Dec 2024 15:43:25 +0000
-Message-ID: <354543.rc1864934331@nixpkgs.nixlore.dev>
-In-Reply-To: <354543.patch.ee2bb9be3e79@nixpkgs.nixlore.dev>
-References: <354543@nixpkgs.nixlore.dev> <354543.patch.ee2bb9be3e79@nixpkgs.nixlore.dev>
+Date: Sun, 01 Dec 2024 15:44:28 +0000
+Message-ID: <354543.rc1864934557@nixpkgs.nixlore.dev>
+In-Reply-To: <354543.rc1864934331@nixpkgs.nixlore.dev>
+References: <354543@nixpkgs.nixlore.dev> <354543.rc1864934331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354543#discussion_r1864934331
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354543#discussion_r1864934557
+X-GitHub-Login: lunagl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,6 +19,4 @@ Content-Transfer-Encoding: 8bit
 >    neochat = libsForQt5.kdeGear.neochat; # added 2022-05-10
 > +  nerdfonts = throw "nerdfonts has been separated into individual font packages under the namespace nerd-fonts"; # Added 2024-11-09
 
-> What exactly should that PR add/change?
-
-This `throw` line.
+Sure I'll do that later

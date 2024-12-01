@@ -1,13 +1,13 @@
-From: "szlend" <szlend@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] busybox-sandbox-shell: replace pkgsStatic with useMusl
-Date: Sun, 01 Dec 2024 20:59:57 +0000
-Message-ID: <314845.rc1865013803@nixpkgs.nixlore.dev>
-In-Reply-To: <314845.patch.11472f0d1b10@nixpkgs.nixlore.dev>
-References: <314845@nixpkgs.nixlore.dev> <314845.patch.11472f0d1b10@nixpkgs.nixlore.dev>
+Date: Sun, 01 Dec 2024 21:04:12 +0000
+Message-ID: <314845.rc1865014980@nixpkgs.nixlore.dev>
+In-Reply-To: <314845.rc1865013803@nixpkgs.nixlore.dev>
+References: <314845@nixpkgs.nixlore.dev> <314845.rc1865013803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314845#discussion_r1865013803
-X-GitHub-Login: szlend
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314845#discussion_r1865014980
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  useMusl = stdenv.hostPlatform.isGnu && lib.meta.availableOn stdenv.hostPlatform musl;
 
-`isGnu` is GCC right? I assume we should be using musl with LLVM as well, no?
+We discussed this in this thread already: https://github.com/NixOS/nixpkgs/pull/314845#discussion_r1615254321
+
+isGnu should be glibc.

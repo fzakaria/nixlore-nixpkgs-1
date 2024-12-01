@@ -1,17 +1,17 @@
-From: "momeemt" <momeemt@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stylelint: 16.9.0 -> 16.11.0
-Date: Sun, 01 Dec 2024 13:08:21 +0000
-Message-ID: <360524.r2471420299@nixpkgs.nixlore.dev>
-In-Reply-To: <360524@nixpkgs.nixlore.dev>
-References: <360524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Bump and rename siduck76-st > st-snazzy
+Date: Sun, 01 Dec 2024 13:34:10 +0000
+Message-ID: <360236.r2471425524@nixpkgs.nixlore.dev>
+In-Reply-To: <360236@nixpkgs.nixlore.dev>
+References: <360236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360524#pullrequestreview-2471420299
-X-GitHub-Login: momeemt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360236#pullrequestreview-2471425524
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-Reviewed-by: momeemt <momeemt@users.noreply.github.com>
+Please do the maintainer addition to maintainer-list *before* the package change so our CI doesn't get confused.

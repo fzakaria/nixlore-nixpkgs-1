@@ -1,17 +1,17 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ndppd race condition with network interface renaming
-Date: Sun, 01 Dec 2024 05:04:26 +0000
-Message-ID: <360393.c2509574596@nixpkgs.nixlore.dev>
-In-Reply-To: <360393@nixpkgs.nixlore.dev>
-References: <360393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cedar: init at 4.2.2
+Date: Sun, 01 Dec 2024 05:06:36 +0000
+Message-ID: <360328.r2471310614@nixpkgs.nixlore.dev>
+In-Reply-To: <360328@nixpkgs.nixlore.dev>
+References: <360328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/360393#issuecomment-2509574596
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360328#pullrequestreview-2471310614
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would depending on `sys-subsystem-net-devices-<ifname>.device` be an appropriate fix for this issue?
+Changes requested.
 
-Another issue here are interfaces tied to hotplug devices that come and go. So I do agree that `network.target` is probably also technically not correct.
+Almost forgot: you will also want to format this with nixfmt. See https://github.com/NixOS/nixpkgs/actions/runs/12102372743/job/33743368686?pr=360328

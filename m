@@ -1,12 +1,12 @@
 From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] texlive.pkgs: improve symlinks
-Date: Sun, 01 Dec 2024 18:27:55 +0000
-Message-ID: <321932.c2510197895@nixpkgs.nixlore.dev>
+Date: Sun, 01 Dec 2024 18:27:58 +0000
+Message-ID: <321932.c2510197916@nixpkgs.nixlore.dev>
 In-Reply-To: <321932@nixpkgs.nixlore.dev>
 References: <321932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321932#issuecomment-2510197895
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321932#issuecomment-2510197916
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

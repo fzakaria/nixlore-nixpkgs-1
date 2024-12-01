@@ -1,17 +1,19 @@
-From: "bfortz" <bfortz@users.noreply.github.com>
+From: "anpin" <anpin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bitwig-studio: 5.2.5 -> 5.2.7
-Date: Sun, 01 Dec 2024 09:05:45 +0000
-Message-ID: <360429.rc1864791255@nixpkgs.nixlore.dev>
-In-Reply-To: <360429.patch.4725471ee374@nixpkgs.nixlore.dev>
-References: <360429@nixpkgs.nixlore.dev> <360429.patch.4725471ee374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] codeium: various minor improvements
+Date: Sun, 01 Dec 2024 09:43:44 +0000
+Message-ID: <360477.r2471350445@nixpkgs.nixlore.dev>
+In-Reply-To: <360477@nixpkgs.nixlore.dev>
+References: <360477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360429#discussion_r1864791255
-X-GitHub-Login: bfortz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360477#pullrequestreview-2471350445
+X-GitHub-Login: anpin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/bitwig-studio/bitwig-studio5.nix b/pkgs/applications/audio/bitwig-studio/bitwig-studio5.nix
+Approved.
 
-Please remove this commit, it is a duplicate of 026b6115d9b3f31f09790b8c6c79ed21e27e2b78 already merged.
+LGTM
+
+Reviewed-by: anpin <anpin@users.noreply.github.com>

@@ -1,42 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] buildkite-cli: 3.2.0 -> 3.3.1
-Date: Sun, 01 Dec 2024 18:36:37 +0000
-Message-ID: <360831.patch.ef4c5d16542f@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] python312Packages.manga-ocr: 0.1.12 -> 0.1.13
+Date: Sun, 01 Dec 2024 18:36:38 +0000
+Message-ID: <360831.patch.3634f1c1d83a@nixpkgs.nixlore.dev>
 In-Reply-To: <360831@nixpkgs.nixlore.dev>
 References: <360831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360831/commits/ef4c5d16542fcf7ac4e68319903a358b3169d341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360831/commits/3634f1c1d83a105aff3faaf5dbe29553d10f166f
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/bu/buildkite-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/manga-ocr/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/bu/buildkite-cli/package.nix b/pkgs/by-name/bu/buildkite-cli/package.nix
-index d8b40e0ca30d..9a9957a99aa7 100644
---- a/pkgs/by-name/bu/buildkite-cli/package.nix
-+++ b/pkgs/by-name/bu/buildkite-cli/package.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/development/python-modules/manga-ocr/default.nix b/pkgs/development/python-modules/manga-ocr/default.nix
+index e5ee0bf3c36a..892e3b43a20c 100644
+--- a/pkgs/development/python-modules/manga-ocr/default.nix
++++ b/pkgs/development/python-modules/manga-ocr/default.nix
+@@ -8,7 +8,7 @@ with python3Packages;
  
- buildGoModule rec {
-   pname = "buildkite-cli";
--  version = "3.2.0";
-+  version = "3.3.1";
+ buildPythonPackage rec {
+   pname = "manga-ocr";
+-  version = "0.1.12";
++  version = "0.1.13";
+   disabled = pythonOlder "3.7";
+   format = "pyproject";
  
-   src = fetchFromGitHub {
-     owner = "buildkite";
-     repo = "cli";
-     rev = "v${version}";
--    sha256 = "sha256-lmsL73jck3vt6oDP699BrMq0RyrXAUuTjKtvHcNtcZc=";
-+    sha256 = "sha256-BmlGMS+IQMl5UVqqQagcrqkQ7vtwZ0bNU+Adjim3bMY=";
+@@ -16,7 +16,7 @@ buildPythonPackage rec {
+     owner = "kha-white";
+     repo = "manga-ocr";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-uSWnrHS59fNcF7ve3imMwwNJ+/dmplBAavbDoBkEgGc=";
++    hash = "sha256-0EwXDMnA9SCmSsMVXnMenSFSzs74lorFNNym9y/NNsI=";
    };
  
--  vendorHash = "sha256-PZHMJpyZ2w3GFHQW56m+9POyXR6wMt3TmNaQENg9lWw=";
-+  vendorHash = "sha256-5mpJIoGlvaeFSfq9C8+i9p4vO2RBcTOuvcYtcXjJShM=";
- 
-   doCheck = false;
- 
+   build-system = [

@@ -1,27 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] home-assistant-custom-components.huawei_solar: init at 1.4.1
-Date: Sun, 01 Dec 2024 21:00:40 +0000
-Message-ID: <360835.rc1865013963@nixpkgs.nixlore.dev>
-In-Reply-To: <360835.rc1865011795@nixpkgs.nixlore.dev>
-References: <360835@nixpkgs.nixlore.dev> <360835.rc1865011795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.wezterm-nvim: init at 2024-09-26
+Date: Sun, 01 Dec 2024 21:05:38 +0000
+Message-ID: <360822.c2510251331@nixpkgs.nixlore.dev>
+In-Reply-To: <360822@nixpkgs.nixlore.dev>
+References: <360822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360835#discussion_r1865013963
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360822#issuecomment-2510251331
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/home-assistant/custom-components/huawei_solar/package.nix b/pkgs/servers/home-assistant/custom-components/huawei_solar/package.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +    repo = "huawei_solar";
-> +    rev = version;
-> +    hash = "sha256-NQusnrXZOmRVVcX6a/GvwOeW62MrkypTG01+y+L6Ihs=";
-> +  };
-> +
-> +  patchPhase = ''
-> +    mkdir -p custom_components/huawei_solar && \
-> +    find . -mindepth 1 -maxdepth 1 -not -name custom_components -exec mv -t custom_components/huawei_solar {} +'';
-
-@kkoniuszy Would it be OK for `spook` and `spook_inverse` to be installed to `$out/custom_components/{spook,spook_inverse}`?
+Going to merge, as is, sounds like https://github.com/NixOS/nixpkgs/pull/360800#issuecomment-2510243615 his preference would be to not merge those changes, yet until https://github.com/NixOS/nixpkgs/pull/358587 is available.

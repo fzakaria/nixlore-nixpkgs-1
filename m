@@ -1,21 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: musescore: none of the panels that dock appear when I try to toggle it (like Timeline, Mixer, etc)
-Date: Sat, 30 Nov 2024 18:04:35 +0000
-Message-ID: <343456.c2509126306@nixpkgs.nixlore.dev>
-In-Reply-To: <343456@nixpkgs.nixlore.dev>
-References: <343456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sblast: init at 0.7.0
+Date: Sun, 01 Dec 2024 11:02:48 +0000
+Message-ID: <343460.r2471370661@nixpkgs.nixlore.dev>
+In-Reply-To: <343460@nixpkgs.nixlore.dev>
+References: <343460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343456#issuecomment-2509126306
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343460#pullrequestreview-2471370661
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Since the upstream fix seems to be taking a while,
-
-Have you seen a patch applied upstream? Or are you referring to the still open upstream issue:
-
-- https://github.com/musescore/MuseScore/issues/24866
-
-?
+It's moved to https://github.com/ugjka/sblast now. Please use new name and source. Others lgtm

@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "BashBandito" <BashBandito@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libfmvoice: 0-unstable-2024-11-03 -> 0-unstable-2024-11-08
-Date: Sun, 01 Dec 2024 07:41:33 +0000
-Message-ID: <360698.patch.e1897c4c87c9@nixpkgs.nixlore.dev>
-In-Reply-To: <360698@nixpkgs.nixlore.dev>
-References: <360698@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_standardnotes_3.181.23_=E2=86=92_3.195.13?=
+Date: Sun, 01 Dec 2024 07:42:30 +0000
+Message-ID: <360697.c2509617161@nixpkgs.nixlore.dev>
+In-Reply-To: <360697@nixpkgs.nixlore.dev>
+References: <360697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360698/commits/e1897c4c87c944be50922f97de0a8f18287e1726
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/360697#issuecomment-2509617161
+X-GitHub-Login: BashBandito
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libfmvoice/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+My understanding is that the blank white window bug with the current nixpkgs repo version is supposed to be fixed in this new latest version.
 
-diff --git a/pkgs/by-name/li/libfmvoice/package.nix b/pkgs/by-name/li/libfmvoice/package.nix
-index 7b457400f576..e184b18f128e 100644
---- a/pkgs/by-name/li/libfmvoice/package.nix
-+++ b/pkgs/by-name/li/libfmvoice/package.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libfmvoice";
--  version = "0-unstable-2024-11-03";
-+  version = "0-unstable-2024-11-08";
- 
-   src = fetchFromGitHub {
-     owner = "vampirefrog";
-     repo = "libfmvoice";
--    rev = "c4b069cf633e52d4b7dce6e0b4277a0daa057774";
--    hash = "sha256-ZwqzrQ3kpOAZjJcstovmoNW8bG56w1YXm5ZMYIkjQ9M=";
-+    rev = "1cd83789335ba7fcae4cd2081e873ad097e3270c";
-+    hash = "sha256-XzkFfrfXefbZLXWFDy0V6agDPjzCzG5d28znQWsmcuM=";
-   };
- 
-   outputs = [
+Would be great if this can be updated so it can be used again.

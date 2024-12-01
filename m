@@ -1,15 +1,16 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-24.11]_nixos/lvm:_expand_enab?= =?utf-8?q?le_description_to_better_inform_users_about_the=E2=80=A6?=
-Date: Sun, 01 Dec 2024 18:33:11 +0000
-Message-ID: <359677.merged.1733077991@nixpkgs.nixlore.dev>
-In-Reply-To: <359677@nixpkgs.nixlore.dev>
-References: <359677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tiny-cuda-nn: fix a couple of build issues
+Date: Sun, 01 Dec 2024 18:41:00 +0000
+Message-ID: <359664.c2510202497@nixpkgs.nixlore.dev>
+In-Reply-To: <359664@nixpkgs.nixlore.dev>
+References: <359664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359677
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359664#issuecomment-2510202497
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as f81b0e427b8c0bf172474385b9a05f3eb34199cd.
+Tentatively I’ll say this looks good; I haven’t had a chance to build or test running this yet.
+@al3xtjames were you able to build and run samples to verify the program works at runtime?

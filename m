@@ -1,19 +1,27 @@
-From: "dunxen" <dunxen@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] liana: 6.0 -> 8.0
-Date: Sun, 01 Dec 2024 19:24:00 +0000
-Message-ID: <343429.c2510217050@nixpkgs.nixlore.dev>
-In-Reply-To: <343429@nixpkgs.nixlore.dev>
-References: <343429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qhexedit2: init at 0.8.9
+Date: Sun, 01 Dec 2024 20:10:32 +0000
+Message-ID: <343340.rc1865001640@nixpkgs.nixlore.dev>
+In-Reply-To: <343340.patch.07e0e431b1d3@nixpkgs.nixlore.dev>
+References: <343340@nixpkgs.nixlore.dev> <343340.patch.07e0e431b1d3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343429#issuecomment-2510217050
-X-GitHub-Login: dunxen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343340#discussion_r1865001640
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It was designed specifically to handle git dependencies, you just need to rebase your PR.
+> diff --git a/pkgs/by-name/qh/qhexedit2/package.nix b/pkgs/by-name/qh/qhexedit2/package.nix
+> @@ -0,0 +1,76 @@
+> [...]
+> +    for file in $(find . -name '*.so'); do
+> +      cp $file $out/lib
+> +    done
+> +
+> +    # Copy all .cpp files to $out/include
+> +    for file in $(find . -name '*.cpp'); do
+> +      cp $file $out/include
+> +    done
 
-Yeah you're right, pulled master and didn't actually rebase this branch 🤦‍♂️
-
-Edit: And I would have realised this mistake if I had actually used `fetchCargoVendor` when trying... sigh.
+It's very odd to copy `.o` and `.cpp` files to `$out`. Why do we need that?

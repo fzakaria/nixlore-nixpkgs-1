@@ -1,15 +1,15 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] jetbrains.rider: Use unwrapped location of sdk
-Date: Sun, 01 Dec 2024 15:03:34 +0000
-Message-ID: <360788.c2509806360@nixpkgs.nixlore.dev>
-In-Reply-To: <360788@nixpkgs.nixlore.dev>
-References: <360788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] GNOME updates 2024-12-01
+Date: Sun, 01 Dec 2024 15:06:09 +0000
+Message-ID: <360787.c2509807406@nixpkgs.nixlore.dev>
+In-Reply-To: <360787@nixpkgs.nixlore.dev>
+References: <360787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360788#issuecomment-2509806360
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360787#issuecomment-2509807406
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@corngood to backport #360383 this one needs a backport first i believe, or you'll have to deal with the merge conflicts. So imo it makes sense to do bot-backport here.
+@ofborg build rhythmbox orca libspelling gtksourceview5 gnome-text-editor gnome-software gnome-maps ghex file-roller evolution-ews evolution-data-server evolution

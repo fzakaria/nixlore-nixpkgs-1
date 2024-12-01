@@ -1,40 +1,44 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] python312Packages.databricks-sql-connector: 3.4.0 -> 3.6.0
-Date: Sun, 01 Dec 2024 18:36:45 +0000
-Message-ID: <360831.patch.6b5cc43a5107@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] n8n: 1.65.1 -> 1.70.1
+Date: Sun, 01 Dec 2024 18:36:46 +0000
+Message-ID: <360831.patch.4b82a20228f4@nixpkgs.nixlore.dev>
 In-Reply-To: <360831@nixpkgs.nixlore.dev>
 References: <360831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360831/commits/6b5cc43a51074f5d5a4f6c77fcd161a236310709
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360831/commits/4b82a20228f48c0379d210d221f2fe7b7c38facb
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/databricks-sql-connector/default.nix       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/n8/n8n/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/databricks-sql-connector/default.nix b/pkgs/development/python-modules/databricks-sql-connector/default.nix
-index 2c3243a11576..08668b89a777 100644
---- a/pkgs/development/python-modules/databricks-sql-connector/default.nix
-+++ b/pkgs/development/python-modules/databricks-sql-connector/default.nix
-@@ -20,7 +20,7 @@
+diff --git a/pkgs/by-name/n8/n8n/package.nix b/pkgs/by-name/n8/n8n/package.nix
+index 29dfa2a7f7f6..83cbd4fa8fa9 100644
+--- a/pkgs/by-name/n8/n8n/package.nix
++++ b/pkgs/by-name/n8/n8n/package.nix
+@@ -18,18 +18,18 @@
  
- buildPythonPackage rec {
-   pname = "databricks-sql-connector";
--  version = "3.4.0";
-+  version = "3.6.0";
-   format = "pyproject";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "n8n";
+-  version = "1.65.1";
++  version = "1.70.1";
  
-   disabled = pythonOlder "3.7";
-@@ -29,7 +29,7 @@ buildPythonPackage rec {
-     owner = "databricks";
-     repo = "databricks-sql-python";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-8q5qWN+i2mGbzXvkop/G6mjZegzZ/6kr1Fl7FaHwLYA=";
-+    hash = "sha256-Y0jI/06jVbivKkKd8ZXvotBBo+nvo7Wmp4VypTzDf5k=";
+   src = fetchFromGitHub {
+     owner = "n8n-io";
+     repo = "n8n";
+     rev = "n8n@${finalAttrs.version}";
+-    hash = "sha256-3fGsghGzqLb9B0qrqPuJV2pypd3kJVUrYohMe9quqG4=";
++    hash = "sha256-acbC6MO2wM9NsjqUqcs8jPNHfBg/P0wEYF5MxbnFhQQ=";
    };
  
-   pythonRelaxDeps = [
+   pnpmDeps = pnpm.fetchDeps {
+     inherit (finalAttrs) pname version src;
+-    hash = "sha256-n+A7SGfjzvB9NOt8kqi7DswKSjCTef5SJItWtFzNpwA=";
++    hash = "sha256-h2hIOVK9H5OlyhyyoRs113CbE4z4SIxVVPha0Ia9I4A=";
+   };
+ 
+   nativeBuildInputs = [

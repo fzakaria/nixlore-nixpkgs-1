@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ibus-engines.m17n: 1.4.32 -> 1.4.34
-Date: Sun, 01 Dec 2024 08:36:06 +0000
-Message-ID: <360708.patch.7e4c94c50922@nixpkgs.nixlore.dev>
-In-Reply-To: <360708@nixpkgs.nixlore.dev>
-References: <360708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] simdutf: 5.6.0 -> 5.6.3
+Date: Sun, 01 Dec 2024 08:36:07 +0000
+Message-ID: <360588.merged.1733042167@nixpkgs.nixlore.dev>
+In-Reply-To: <360588@nixpkgs.nixlore.dev>
+References: <360588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360708/commits/7e4c94c50922d889d8d502bc43cc90c968f0d25a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360588
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/inputmethods/ibus-engines/ibus-m17n/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/inputmethods/ibus-engines/ibus-m17n/default.nix b/pkgs/tools/inputmethods/ibus-engines/ibus-m17n/default.nix
-index 1f54a01527b4..101438c8fbb7 100644
---- a/pkgs/tools/inputmethods/ibus-engines/ibus-m17n/default.nix
-+++ b/pkgs/tools/inputmethods/ibus-engines/ibus-m17n/default.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "ibus-m17n";
--  version = "1.4.32";
-+  version = "1.4.34";
- 
-   src = fetchFromGitHub {
-     owner = "ibus";
-     repo = "ibus-m17n";
-     rev = version;
--    sha256 = "sha256-wNpbjnP44eDjKygG+0VhUj8fhiRXGwfdV33H39o7asc=";
-+    sha256 = "sha256-Dwnrpsk8cx51b702SXCEwfGGk4bZ8w4EPcfWpKd5RDI=";
-   };
- 
-   nativeBuildInputs = [
+Merged into master as 204e88479238df7e969cc2a913cd3968341c12bb.

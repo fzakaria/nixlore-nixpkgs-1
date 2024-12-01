@@ -1,15 +1,17 @@
-From: "jason-riddle" <jason-riddle@users.noreply.github.com>
+From: "cofob" <cofob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Docling
-Date: Sun, 01 Dec 2024 07:54:13 +0000
-Message-ID: <358846.c2509620665@nixpkgs.nixlore.dev>
-In-Reply-To: <358846@nixpkgs.nixlore.dev>
-References: <358846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] proxmox-auto-install-assistant: 8.2.6 -> 8.3.3
+Date: Sun, 01 Dec 2024 10:03:56 +0000
+Message-ID: <358939.r2471354278@nixpkgs.nixlore.dev>
+In-Reply-To: <358939@nixpkgs.nixlore.dev>
+References: <358939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358846#issuecomment-2509620665
-X-GitHub-Login: jason-riddle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358939#pullrequestreview-2471354278
+X-GitHub-Login: cofob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related: https://github.com/NixOS/nixpkgs/pull/359783
+Approved.
+
+Reviewed-by: cofob <cofob@users.noreply.github.com>

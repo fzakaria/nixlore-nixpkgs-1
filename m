@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "bcyran" <bcyran@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] philipstv: init at 2.1.1
-Date: Sun, 01 Dec 2024 12:44:32 +0000
-Message-ID: <359886.c2509751791@nixpkgs.nixlore.dev>
+Date: Sun, 01 Dec 2024 12:51:29 +0000
+Message-ID: <359886.c2509754307@nixpkgs.nixlore.dev>
 In-Reply-To: <359886@nixpkgs.nixlore.dev>
 References: <359886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359886#issuecomment-2509751791
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359886#issuecomment-2509754307
+X-GitHub-Login: bcyran
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You have to use stuff from `python3Packages`. Either way is okay so no need to move to by-name.
+@Aleksanaa TBH I couldn't find a single example of something like that. Guess I'll leave it like it is if that's ok.

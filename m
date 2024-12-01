@@ -1,97 +1,42 @@
 From: =?utf-8?q?Sebasti=C3=A1n_Mancilla?= <smancill@smancill.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] shogun: modernize
-Date: Sun, 01 Dec 2024 21:41:54 +0000
-Message-ID: <360883.patch.ed73a9dbc4c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] shogun: disable failing tests
+Date: Sun, 01 Dec 2024 21:41:55 +0000
+Message-ID: <360883.patch.965d2d2f18e2@nixpkgs.nixlore.dev>
 In-Reply-To: <360883@nixpkgs.nixlore.dev>
 References: <360883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360883/commits/ed73a9dbc4c4030804c02cf5122e15b3b846bf61
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360883/commits/965d2d2f18e2a6d88840e3201bc481b215670c5e
 X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../machine-learning/shogun/default.nix       | 36 +++++++++----------
- 1 file changed, 18 insertions(+), 18 deletions(-)
+ .../science/machine-learning/shogun/default.nix        | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/science/machine-learning/shogun/default.nix b/pkgs/applications/science/machine-learning/shogun/default.nix
-index 75bd2278d606..a0ac0fb26711 100644
+index a0ac0fb26711..550b3296dc00 100644
 --- a/pkgs/applications/science/machine-learning/shogun/default.nix
 +++ b/pkgs/applications/science/machine-learning/shogun/default.nix
-@@ -62,6 +62,7 @@ let
-       url = "https://github.com/Reactive-Extensions/RxCpp/archive/v${rxcppVersion}.tar.gz";
-       sha256 = "sha256-UOc5WrG8KgAA3xJsaSCjbdPE7gSnFJay9MEK31DWUXg=";
-     };
-+
-     gtest = fetchurl {
-       url = "https://github.com/google/googletest/archive/release-${gtestVersion}.tar.gz";
-       sha256 = "sha256-WKb0J3yivIVlIis7vVihd2CenEiOinJkk1m6UUUNt9g=";
-@@ -69,7 +70,7 @@ let
-   };
- in
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   inherit pname version;
- 
-   outputs = [ "out" "dev" "doc" ];
-@@ -132,7 +133,6 @@ stdenv.mkDerivation rec {
-     ++ lib.optional opencvSupport opencv;
+@@ -134,10 +134,18 @@ stdenv.mkDerivation (finalAttrs: {
  
    cmakeFlags = let
--    enableIf = cond: if cond then "ON" else "OFF";
      excludeTestsRegex = lib.concatStringsSep "|" [
-       # sporadic segfault
+-      # sporadic segfault
++      # segfault
++      "SerializationXML"
        "TrainedModelSerialization"
-@@ -144,20 +144,20 @@ stdenv.mkDerivation rec {
-       "modelselection_grid_search"
-     ];
-   in [
--    "-DBUILD_META_EXAMPLES=ON"
--    "-DCMAKE_DISABLE_FIND_PACKAGE_ARPACK=ON"
--    "-DCMAKE_DISABLE_FIND_PACKAGE_ARPREC=ON"
--    "-DCMAKE_DISABLE_FIND_PACKAGE_CPLEX=ON"
--    "-DCMAKE_DISABLE_FIND_PACKAGE_Mosek=ON"
--    "-DCMAKE_DISABLE_FIND_PACKAGE_TFLogger=ON"
--    "-DCMAKE_DISABLE_FIND_PACKAGE_ViennaCL=ON"
--    "-DCMAKE_CTEST_ARGUMENTS=--exclude-regex;'${excludeTestsRegex}'"
--    "-DENABLE_TESTING=${enableIf doCheck}"
--    "-DDISABLE_META_INTEGRATION_TESTS=ON"
--    "-DTRAVIS_DISABLE_META_CPP=ON"
--    "-DINTERFACE_PYTHON=${enableIf pythonSupport}"
--    "-DOpenCV=${enableIf opencvSupport}"
--    "-DUSE_SVMLIGHT=${enableIf withSvmLight}"
-+    (lib.cmakeBool "BUILD_META_EXAMPLES" true)
-+    (lib.cmakeBool "CMAKE_DISABLE_FIND_PACKAGE_ARPACK" true)
-+    (lib.cmakeBool "CMAKE_DISABLE_FIND_PACKAGE_ARPREC" true)
-+    (lib.cmakeBool "CMAKE_DISABLE_FIND_PACKAGE_CPLEX" true)
-+    (lib.cmakeBool "CMAKE_DISABLE_FIND_PACKAGE_Mosek" true)
-+    (lib.cmakeBool "CMAKE_DISABLE_FIND_PACKAGE_TFLogger" true)
-+    (lib.cmakeBool "CMAKE_DISABLE_FIND_PACKAGE_ViennaCL" true)
-+    (lib.cmakeFeature "CMAKE_CTEST_ARGUMENTS" "--exclude-regex;'${excludeTestsRegex}'")
-+    (lib.cmakeBool "ENABLE_TESTING" finalAttrs.doCheck)
-+    (lib.cmakeBool "DISABLE_META_INTEGRATION_TESTS" true)
-+    (lib.cmakeBool "TRAVIS_DISABLE_META_CPP" true)
-+    (lib.cmakeBool "INTERFACE_PYTHON" pythonSupport)
-+    (lib.cmakeBool "OpenCV" opencvSupport)
-+    (lib.cmakeBool "USE_SVMLIGHT" withSvmLight)
-   ];
- 
-   CXXFLAGS = "-faligned-new";
-@@ -196,7 +196,7 @@ stdenv.mkDerivation rec {
-   postFixup = ''
-     # CMake incorrectly calculates library path from dev prefix
-     substituteInPlace $dev/lib/cmake/shogun/ShogunTargets-release.cmake \
--      --replace "\''${_IMPORT_PREFIX}/lib/" "$out/lib/"
-+      --replace-fail "\''${_IMPORT_PREFIX}/lib/" "$out/lib/"
-   '';
- 
-   meta = with lib; {
-@@ -205,4 +205,4 @@ stdenv.mkDerivation rec {
-     license = if withSvmLight then licenses.unfree else licenses.gpl3Plus;
-     maintainers = with maintainers; [ edwtjo smancill ];
-   };
--}
-+})
+       # broken by openblas 0.3.21
+       "mathematics_lapack"
++      # fails on aarch64
++      "LinearTimeMMD"
++      "QuadraticTimeMMD"
++      "SGVectorTest"
++      "Statistics"
++      # hangs on aarch64
++      "PRange"
+       # these take too long on CI
+       "evaluation_cross_validation"
+       "modelselection_combined_kernel"

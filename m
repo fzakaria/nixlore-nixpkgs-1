@@ -1,15 +1,22 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pytest-celery: 0.1.0 -> 1.1.1
-Date: Tue, 26 Nov 2024 12:52:05 +0000
-Message-ID: <335330.merged.1732625525@nixpkgs.nixlore.dev>
-In-Reply-To: <335330@nixpkgs.nixlore.dev>
-References: <335330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Package.lifxlan: init at 1.2.8-unstable-2025-01-07
+Date: Sun, 01 Dec 2024 20:20:06 +0000
+Message-ID: <335445.c2510235749@nixpkgs.nixlore.dev>
+In-Reply-To: <335445@nixpkgs.nixlore.dev>
+References: <335445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335330
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335445#issuecomment-2510235749
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5dd9b598cf8fbd314f3bf74b65cd5825d33526db.
+Result of `nixpkgs-review pr 335445` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python311Packages.lifxlan
+- python311Packages.lifxlan.dist
+- python312Packages.lifxlan
+- python312Packages.lifxlan.dist

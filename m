@@ -1,53 +1,93 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] various: replace substituteAll with replaceVars
-Date: Sun, 01 Dec 2024 13:49:15 +0000
-Message-ID: <360770@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] various: remove unused substituteAll imports
+Date: Sun, 01 Dec 2024 13:49:16 +0000
+Message-ID: <360770.patch.217d3132cfaf@nixpkgs.nixlore.dev>
+In-Reply-To: <360770@nixpkgs.nixlore.dev>
+References: <360770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360770
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360770/commits/217d3132cfaf728be0b0728d7ecf2c05dd0791ff
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Working my way towards removing substituteAll in #237216.
-
-This deals with some special cases, which can't be auto-replaced easily. My goal is to deal with all special cases first, and then replace the remaining ones in one go.
-
-Part of my overall effort for structuredAttrs in #205690.
-
-@philiptaron @emilazy
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/build-support/docker/default.nix                     | 1 -
+ pkgs/build-support/dotnet/build-dotnet-module/default.nix | 1 -
+ pkgs/by-name/cb/cbmc/package.nix                          | 1 -
+ pkgs/by-name/tp/tpm2-pkcs11/package.nix                   | 2 +-
+ pkgs/development/compilers/llvm/common/clang/default.nix  | 1 -
+ pkgs/development/tools/electron/common.nix                | 1 -
+ 6 files changed, 1 insertion(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/360770
-base-commit: ec53e34a1d738bda450bda28635773d75487abe3
+diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
+index 80c5c79dea91..c948d802a953 100644
+--- a/pkgs/build-support/docker/default.nix
++++ b/pkgs/build-support/docker/default.nix
+@@ -26,7 +26,6 @@
+ , skopeo
+ , stdenv
+ , storeDir ? builtins.storeDir
+-, substituteAll
+ , symlinkJoin
+ , tarsum
+ , util-linux
+diff --git a/pkgs/build-support/dotnet/build-dotnet-module/default.nix b/pkgs/build-support/dotnet/build-dotnet-module/default.nix
+index 7b02b92b3c65..418e21b36c70 100644
+--- a/pkgs/build-support/dotnet/build-dotnet-module/default.nix
++++ b/pkgs/build-support/dotnet/build-dotnet-module/default.nix
+@@ -3,7 +3,6 @@
+   runtimeShell,
+   stdenvNoCC,
+   callPackage,
+-  substituteAll,
+   writeShellScript,
+   makeWrapper,
+   dotnetCorePackages,
+diff --git a/pkgs/by-name/cb/cbmc/package.nix b/pkgs/by-name/cb/cbmc/package.nix
+index fb360095c7bc..afec7c8aca05 100644
+--- a/pkgs/by-name/cb/cbmc/package.nix
++++ b/pkgs/by-name/cb/cbmc/package.nix
+@@ -11,7 +11,6 @@
+   makeWrapper,
+   perl,
+   substituteAll,
+-  substitute,
+   cudd,
+   fetchurl,
+   nix-update-script,
+diff --git a/pkgs/by-name/tp/tpm2-pkcs11/package.nix b/pkgs/by-name/tp/tpm2-pkcs11/package.nix
+index 80d9a1c45200..06ae9c5f849c 100644
+--- a/pkgs/by-name/tp/tpm2-pkcs11/package.nix
++++ b/pkgs/by-name/tp/tpm2-pkcs11/package.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, fetchFromGitHub, substituteAll
++{ stdenv, lib, fetchFromGitHub
+ , pkg-config, autoreconfHook, autoconf-archive, makeWrapper, patchelf
+ , tpm2-tss, tpm2-tools, opensc, openssl, sqlite, python3, glibc, libyaml
+ , abrmdSupport ? true, tpm2-abrmd ? null
+diff --git a/pkgs/development/compilers/llvm/common/clang/default.nix b/pkgs/development/compilers/llvm/common/clang/default.nix
+index 88f5dfd84d6a..e1d052e0ab7b 100644
+--- a/pkgs/development/compilers/llvm/common/clang/default.nix
++++ b/pkgs/development/compilers/llvm/common/clang/default.nix
+@@ -5,7 +5,6 @@
+ , src ? null
+ , monorepoSrc ? null
+ , runCommand
+-, substituteAll
+ , cmake
+ , ninja
+ , libxml2
+diff --git a/pkgs/development/tools/electron/common.nix b/pkgs/development/tools/electron/common.nix
+index bd4843edbcca..3be25cfbe9d0 100644
+--- a/pkgs/development/tools/electron/common.nix
++++ b/pkgs/development/tools/electron/common.nix
+@@ -8,7 +8,6 @@
+ , fixup-yarn-lock
+ , npmHooks
+ , yarn
+-, substituteAll
+ , libnotify
+ , unzip
+ , pkgs

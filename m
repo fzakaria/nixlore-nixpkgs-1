@@ -1,39 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tengkuizdihar" <tengkuizdihar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.kubectl: 1.14.0 -> 1.16.0
-Date: Sun, 01 Dec 2024 09:28:45 +0000
-Message-ID: <360716.patch.0878ffe68891@nixpkgs.nixlore.dev>
-In-Reply-To: <360716@nixpkgs.nixlore.dev>
-References: <360716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treedome: 0.5.1 -> 0.5.4
+Date: Sun, 01 Dec 2024 09:36:59 +0000
+Message-ID: <360651.c2509657662@nixpkgs.nixlore.dev>
+In-Reply-To: <360651@nixpkgs.nixlore.dev>
+References: <360651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360716/commits/0878ffe68891b8a3a067c72957a2303578189b60
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360651#issuecomment-2509657662
+X-GitHub-Login: tengkuizdihar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@getchoo currently, I'm having a trouble when building according to your comment (I probably misunderstood you tbh). I got the error below. This is the source https://gist.github.com/tengkuizdihar/f31346ea1ee11842ddf1b2dec7410a3f.
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 55050006b651..0ff5b8493c36 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -705,13 +705,13 @@
-     "vendorHash": "sha256-F78OR8EG0Vy3WVJWTOlAsIBazsSXGD6KeceYuGnBqjQ="
-   },
-   "kubectl": {
--    "hash": "sha256-UkUwWi7Z9cSMyZakD6JxMl+qdczAYfZQgwroCUjFIUM=",
-+    "hash": "sha256-/tlwr6fh7/8FQew0MVaftvZQVuR/FGWVcEyHXTTCIUo=",
-     "homepage": "https://registry.terraform.io/providers/gavinbunney/kubectl",
-     "owner": "gavinbunney",
-     "repo": "terraform-provider-kubectl",
--    "rev": "v1.14.0",
-+    "rev": "v1.16.0",
-     "spdx": "MPL-2.0",
--    "vendorHash": "sha256-lXQHo66b9X0jZhoF+5Ix5qewQGyI82VPJ7gGzc2CHao="
-+    "vendorHash": "sha256-K4Ro2q1dn5EdjZOGKfIuirx3kaFmRj9a1iPhgvjiFkQ="
-   },
-   "kubernetes": {
-     "hash": "sha256-xznolig6OYs6igpz3CoB5Vu3UHlfDi4zmfbTHWFJacI=",
+```bash
+error: builder for '/nix/store/qs6pb8fdvlzxm72c35mqfhx88mw6ccpm-treedome-0.5.3.drv' failed with exit code 1;
+       last 10 log lines:
+       > Executing yarnConfigHook
+       > yarn config v1.22.22
+       > success Set "yarn-offline-mirror" to "/nix/store/d3sfqjy65xlmg0zcnia38p5fjq3cim6z-offline".
+       > Done in 0.02s.
+       >
+       > syntax: fixup-yarn-lock [path to yarn.lock] [options]
+       >
+       > Options:
+       >   -h --help         Show this help
+       >   -v --verbose      Verbose output
+       For full logs, run 'nix log /nix/store/qs6pb8fdvlzxm72c35mqfhx88mw6ccpm-treedome-0.5.3.drv'.
+error: 1 dependencies of derivation '/nix/store/zkw7fp5b7lb865z5mw50d9ya89vqry8k-review-shell.drv' failed to build
+```
+
+The one that's on the tree currently is everything you said, except https://github.com/NixOS/nixpkgs/pull/360651#discussion_r1864722506. I honestly want to make it as you've said, but currently I still don't understand your comment.

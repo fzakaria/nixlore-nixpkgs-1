@@ -1,46 +1,51 @@
-From: "Boris Bera" <beraboris@gmail.com>
+From: "bmillwood" <bmillwood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] coredns: crash if unable to insert plugin around other plugin
-Date: Sun, 01 Dec 2024 16:36:31 +0000
-Message-ID: <360798.patch.b2b51acb41c3@nixpkgs.nixlore.dev>
-In-Reply-To: <360798@nixpkgs.nixlore.dev>
-References: <360798@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rubyPackages.gettext: init at 3.4.9
+Date: Sun, 01 Dec 2024 16:36:45 +0000
+Message-ID: <360799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360798/commits/b2b51acb41c34c05471d09077eae94ac3cdb3752
-X-GitHub-Login: dotboris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360799
+X-GitHub-Login: bmillwood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/coredns/package.nix | 16 ++++++++++++++--
- 1 file changed, 14 insertions(+), 2 deletions(-)
+Added the [`gettext` ruby gem](https://github.com/ruby-gettext/gettext), because I wanted to run https://github.com/kellerben/dudle which depends on it. Sounds like it's a pure-Ruby analogue of GNU gettext, not a binding to it.
 
-diff --git a/pkgs/by-name/co/coredns/package.nix b/pkgs/by-name/co/coredns/package.nix
-index 5e9502bb0da2..109b6ac2ec76 100644
---- a/pkgs/by-name/co/coredns/package.nix
-+++ b/pkgs/by-name/co/coredns/package.nix
-@@ -47,9 +47,21 @@ buildGoModule rec {
-         else if position == "start-of-file" then
-           "sed -i '1i ${formatPlugin plugin}' plugin.cfg"
-         else if lib.hasAttrByPath [ "before" ] position then
--          "sed -i '/^${position.before}:/i ${formatPlugin plugin}' plugin.cfg"
-+          ''
-+            if ! grep -q '^${position.before}:' plugin.cfg; then
-+              echo 'Failed to insert ${plugin.name} before ${position.before} in plugin.cfg: ${position.before} is not in plugin.cfg'
-+              exit 1
-+            fi
-+            sed -i '/^${position.before}:/i ${formatPlugin plugin}' plugin.cfg
-+          ''
-         else if lib.hasAttrByPath [ "after" ] position then
--          "sed -i '/^${position.after}:/a ${formatPlugin plugin}' plugin.cfg"
-+          ''
-+            if ! grep -q '^${position.after}:' plugin.cfg; then
-+              echo 'Failed to insert ${plugin.name} after ${position.after} in plugin.cfg: ${position.after} is not in plugin.cfg'
-+              exit 1
-+            fi
-+            sed -i '/^${position.after}:/a ${formatPlugin plugin}' plugin.cfg
-+          ''
-         else
-           throw ''
-             Unsupported position value in externalPlugin:
+I added the line in the `Gemfile`, then ran `maintainers/scripts/update-ruby-packages`, but it updated a lot of things so I kept only the new packages that were transitive deps of `gettext` (and the package itself). That seemed sufficient to run dudle (at least past the point where it requires the gettext package; there were issues after that but they're out of scope here).
+
+I'm not really a Ruby developer, so apologies if there's stuff I haven't understood here.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/360799
+base-commit: 162b4bf7b304b9a655ee01da216924946293f760

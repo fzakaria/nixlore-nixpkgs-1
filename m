@@ -1,98 +1,47 @@
-From: "Leah Amelia Chen" <hi@pluie.me>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clapgrep: init at 1.3.1
-Date: Sun, 01 Dec 2024 11:16:36 +0000
-Message-ID: <360741.patch.bc69e2067c90@nixpkgs.nixlore.dev>
-In-Reply-To: <360741@nixpkgs.nixlore.dev>
-References: <360741@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] vokoscreen-ng: 4.2.0 -> 4.3.0
+Date: Sun, 01 Dec 2024 11:26:50 +0000
+Message-ID: <360742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360741/commits/bc69e2067c902864fcd715d8d0d6cc55418d9496
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360742
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/clapgrep/package.nix | 73 ++++++++++++++++++++++++++++
- 1 file changed, 73 insertions(+)
- create mode 100644 pkgs/by-name/cl/clapgrep/package.nix
+https://github.com/vkohaupt/vokoscreenNG/releases/tag/4.3.0
 
-diff --git a/pkgs/by-name/cl/clapgrep/package.nix b/pkgs/by-name/cl/clapgrep/package.nix
-new file mode 100644
-index 000000000000..06b6ea3f6986
---- /dev/null
-+++ b/pkgs/by-name/cl/clapgrep/package.nix
-@@ -0,0 +1,73 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+
-+  wrapGAppsHook4,
-+  pkg-config,
-+  blueprint-compiler,
-+
-+  gtk4,
-+  libadwaita,
-+  glib,
-+
-+  nix-update-script,
-+}:
-+let
-+  version = "1.3.1";
-+  appid = "de.leopoldluley.Clapgrep";
-+in
-+rustPlatform.buildRustPackage {
-+  pname = "clapgrep";
-+  inherit version;
-+
-+  src = fetchFromGitHub {
-+    owner = "luleyleo";
-+    repo = "clapgrep";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-MYV8MrCIpa8eqp2iCLTNLZrVQOyGsMEGqlnEF43fyls=";
-+  };
-+
-+  useFetchCargoVendor = true;
-+  cargoHash = "sha256-tpWv8CznTxoAgOf0mb99peqUTQSfv+16dAmX8n7XVDQ=";
-+
-+  nativeBuildInputs = [
-+    wrapGAppsHook4
-+    pkg-config
-+    blueprint-compiler
-+  ];
-+
-+  buildInputs = [
-+    gtk4
-+    libadwaita
-+    glib
-+  ];
-+
-+  env.APP_ID = appid;
-+
-+  # see Justfile
-+  postInstall = ''
-+    mv $out/bin/clapgrep-gnome $out/bin/clapgrep
-+    install -D assets/${appid}.desktop -t $out/share/applications
-+    install -D assets/${appid}.metainfo.xml -t $out/share/metainfo
-+    install -D assets/icons/hicolor/scalable/apps/${appid}.svg -t $out/share/icons/hicolor/scalable/apps
-+
-+    mkdir -p assets/locale
-+    cat po/LINGUAS | while read lang; do
-+      mkdir -p assets/locale/$lang/LC_MESSAGES;
-+      msgfmt -o assets/locale/$lang/LC_MESSAGES/${appid}.mo po/$lang.po;
-+    done
-+    cp -r assets/locale -t $out/share
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Search through all your files";
-+    homepage = "https://github.com/luleyleo/clapgrep";
-+    license = with lib.licenses; [ gpl3Only ];
-+    platforms = lib.platforms.linux;
-+    maintainers = with lib.maintainers; [ pluiedev ];
-+    mainProgram = "clapgrep";
-+  };
-+}
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/360742
+base-commit: 0d7e457b7e81067218bb6d9dbc9b01e7529695b7

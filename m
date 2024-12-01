@@ -1,18 +1,15 @@
-From: "NovaViper" <NovaViper@users.noreply.github.com>
+From: "Mistyttm" <Mistyttm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] wivrn: 0.19 -> 0.22
-Date: Sun, 01 Dec 2024 06:12:36 +0000
-Message-ID: <350069.c2509592138@nixpkgs.nixlore.dev>
+Date: Sun, 01 Dec 2024 06:14:50 +0000
+Message-ID: <350069.c2509592671@nixpkgs.nixlore.dev>
 In-Reply-To: <350069@nixpkgs.nixlore.dev>
 References: <350069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350069#issuecomment-2509592138
-X-GitHub-Login: NovaViper
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350069#issuecomment-2509592671
+X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> it should be under config > nixpkgs > config, no?
-
-Yeah it does
-![image](https://github.com/user-attachments/assets/a4a43e3e-8339-4489-bb0a-eb74c0fc4015)
+I have this imported in my flake as an overlay so I have to seperately turn on cudaSupport for PassiveLemon's fork of nixpkgs. I don't know what you do, but maybe you also have to manually turn it on somewhere? Cause wivrn only shows nvenc greyed out when it isnt built with cudaSupport

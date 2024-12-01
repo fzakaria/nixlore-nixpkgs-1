@@ -1,25 +1,29 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.filesystem.packagesFromDirectoryRecursive: refactor
-Date: Sun, 01 Dec 2024 10:00:17 +0000
-Message-ID: <359941.rc1864806983@nixpkgs.nixlore.dev>
-In-Reply-To: <359941.rc1864683574@nixpkgs.nixlore.dev>
-References: <359941@nixpkgs.nixlore.dev> <359941.rc1864683574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] philipstv: init at 2.1.1
+Date: Sun, 01 Dec 2024 10:02:34 +0000
+Message-ID: <359886.rc1864807582@nixpkgs.nixlore.dev>
+In-Reply-To: <359886.patch.93dcf8df4c2c@nixpkgs.nixlore.dev>
+References: <359886@nixpkgs.nixlore.dev> <359886.patch.93dcf8df4c2c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359941#discussion_r1864806983
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359886#discussion_r1864807582
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/filesystem.nix b/lib/filesystem.nix
-> @@ -18,7 +18,10 @@ let
->      ;
->  
->    inherit (lib.filesystem)
-> +    pathIsDirectory
-> +    pathIsRegularFile
->      pathType
-> +    packagesFromDirectoryRecursive
+> diff --git a/pkgs/development/python-modules/philipstv/default.nix b/pkgs/development/python-modules/philipstv/default.nix
+> @@ -0,0 +1,73 @@
+> [...]
+> +  pyproject = true;
+> +
+> +  disabled = pythonOlder "3.9";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "bcyran";
+> +    repo = "philipstv";
+> +    rev = "/refs/tags${version}";
 
-No, there's no `rec` on the attrset.  I was surprised as well, as I'd assumed it to be recursive and got an error.
+```suggestion
+    rev = "refs/tags/${version}";
+```

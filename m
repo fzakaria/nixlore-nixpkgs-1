@@ -1,29 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/41] nixos-rebuild-ng: implement the remaining missing features
-Date: Sun, 01 Dec 2024 20:20:54 +0000
-Message-ID: <360215.rc1865004125@nixpkgs.nixlore.dev>
-In-Reply-To: <360215.rc1865002051@nixpkgs.nixlore.dev>
-References: <360215@nixpkgs.nixlore.dev> <360215.rc1865002051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kakoune-lsp: 18.0.2 -> 18.1.0
+Date: Sun, 01 Dec 2024 20:34:04 +0000
+Message-ID: <360504.merged.1733085244@nixpkgs.nixlore.dev>
+In-Reply-To: <360504@nixpkgs.nixlore.dev>
+References: <360504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360215#discussion_r1865004125
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360504
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py
-> @@ -131,47 +140,82 @@ def parser_warn(msg: str) -> None:
-> [...]
-> +    flake_build_flags: dict[str, Args],
-> +) -> None:
-> +    drv = None
-> +    try:
-> +        # Need to set target_host=None, to avoid connecting to remote
-> +        if flake := Flake.from_arg(args.flake, None):
-> +            drv = nix.build_flake(
-> +                "pkgs.nixos-rebuild-ng",
-
-> Currently, it's not really possible to get the right nixos-rebuild-ng in all situations, since from a generic overlay, you can't always select the right nix derivation to inject.
-
-But you make a good point, I will disable this for now.
+Merged into master as 9d4a034350db28b0e23752ff659d27a9b98fdbae.

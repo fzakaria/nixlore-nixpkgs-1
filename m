@@ -1,32 +1,17 @@
-From: "Savyasachee Jha" <genghizkhan91@hawkradius.com>
+From: "athas" <athas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nixos/firefly-iii-data-importer: Changes to clear cache more consistently upon updates
-Date: Sun, 01 Dec 2024 08:00:09 +0000
-Message-ID: <360700.patch.30d95a87b7b4@nixpkgs.nixlore.dev>
-In-Reply-To: <360700@nixpkgs.nixlore.dev>
-References: <360700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flix: 0.52.0 -> 0.54.0
+Date: Sun, 01 Dec 2024 08:01:27 +0000
+Message-ID: <360627.r2471331986@nixpkgs.nixlore.dev>
+In-Reply-To: <360627@nixpkgs.nixlore.dev>
+References: <360627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360700/commits/30d95a87b7b4c90460dbc454aa099dc490e81c31
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360627#pullrequestreview-2471331986
+X-GitHub-Login: athas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 167c90ca01bafc3df57011ef099d3779f2ab6478)
----
- nixos/modules/services/web-apps/firefly-iii-data-importer.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/nixos/modules/services/web-apps/firefly-iii-data-importer.nix b/nixos/modules/services/web-apps/firefly-iii-data-importer.nix
-index 5d1712a506d8..cbf089ce2fb7 100644
---- a/nixos/modules/services/web-apps/firefly-iii-data-importer.nix
-+++ b/nixos/modules/services/web-apps/firefly-iii-data-importer.nix
-@@ -29,7 +29,7 @@ let
-     )}
-     set +a
-     ${artisan} package:discover
--    ${artisan} cache:clear
-+    rm ${cfg.dataDir}/cache/*.php
-     ${artisan} config:cache
-   '';
- 
+Reviewed-by: athas <athas@users.noreply.github.com>

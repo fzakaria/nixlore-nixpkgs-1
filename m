@@ -1,15 +1,15 @@
-From: "charmoniumQ" <charmoniumQ@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: modules/firefly-iii: dormant cache prevents updating
-Date: Sun, 01 Dec 2024 05:53:09 +0000
-Message-ID: <346864.c2509586757@nixpkgs.nixlore.dev>
-In-Reply-To: <346864@nixpkgs.nixlore.dev>
-References: <346864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-24.05] heimdal: 7.8.0-unstable-2023-11-29 -> 7.8.0-unstable-2024-09-10
+Date: Sun, 01 Dec 2024 16:51:40 +0000
+Message-ID: <346965.c2510006775@nixpkgs.nixlore.dev>
+In-Reply-To: <346965@nixpkgs.nixlore.dev>
+References: <346965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346864#issuecomment-2509586757
-X-GitHub-Login: charmoniumQ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346965#issuecomment-2510006775
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't know what happened but I disabled/re-enabled Firefly and the error went away. :shrug:
+@h7x4 what was the intent to mark this as draft here? In https://github.com/NixOS/nixpkgs/pull/345129#issue-2554363786 you mentioned a CVE and the need to backport.

@@ -1,47 +1,49 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] nixos/{gnome,pantheon,cinnamon,budgie}: Standardize notExcluded
-Date: Sun, 01 Dec 2024 17:57:15 +0000
-Message-ID: <360817@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] nixos/lib: Add disablePackageByName
+Date: Sun, 01 Dec 2024 17:57:16 +0000
+Message-ID: <360817.patch.4ceb6ecb9ed4@nixpkgs.nixlore.dev>
+In-Reply-To: <360817@nixpkgs.nixlore.dev>
+References: <360817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360817
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360817/commits/4ceb6ecb9ed498cf15d9d3e45461daa7b2e1354b
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Follow up to https://github.com/NixOS/nixpkgs/pull/247036
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+We do this in multiple DE modules and the behaviour was not consistent.
 ---
+ nixos/lib/utils.nix | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/360817
-base-commit: 5cfe3df29c23318a43a837e0859daa5976d0cc55
+diff --git a/nixos/lib/utils.nix b/nixos/lib/utils.nix
+index 82bbfae0178b..a0518660a511 100644
+--- a/nixos/lib/utils.nix
++++ b/nixos/lib/utils.nix
+@@ -343,6 +343,25 @@ utils = rec {
+     in
+       filter (x: !(elem (getName x) namesToRemove)) packages;
+ 
++  /* Returns false if a package with the same name as the `package` is present in `packagesToDisable`.
++
++     Type:
++       disablePackageByName :: package -> [package] -> bool
++
++     Example:
++       disablePackageByName file-roller [ file-roller totem ]
++       => false
++
++     Example:
++       disablePackageByName nautilus [ file-roller totem ]
++       => true
++  */
++  disablePackageByName = package: packagesToDisable:
++    let
++      namesToDisable = map getName packagesToDisable;
++    in
++      !elem (getName package) namesToDisable;
++
+   systemdUtils = {
+     lib = import ./systemd-lib.nix { inherit lib config pkgs utils; };
+     unitOptions = import ./systemd-unit-options.nix { inherit lib systemdUtils; };

@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "silky" <silky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] svdtools: 0.3.19 -> 0.3.20
-Date: Sun, 01 Dec 2024 14:59:04 +0000
-Message-ID: <360459.merged.1733065144@nixpkgs.nixlore.dev>
-In-Reply-To: <360459@nixpkgs.nixlore.dev>
-References: <360459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] highs: 1.8.0 -> 1.8.1
+Date: Sun, 01 Dec 2024 14:59:15 +0000
+Message-ID: <360451.r2471442903@nixpkgs.nixlore.dev>
+In-Reply-To: <360451@nixpkgs.nixlore.dev>
+References: <360451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360459
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360451#pullrequestreview-2471442903
+X-GitHub-Login: silky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0bc5ff73440e0de8950e9c84e982705dbac893f4.
+Approved.
+
+Reviewed-by: silky <silky@users.noreply.github.com>

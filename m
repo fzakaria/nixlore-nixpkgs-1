@@ -1,123 +1,127 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.pytensor: disable failing tests on darwin
-Date: Sun, 01 Dec 2024 11:37:09 +0000
-Message-ID: <360745.patch.886a96922f52@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.bambi: disable crashing tests on aarch64-darwin
+Date: Sun, 01 Dec 2024 11:37:10 +0000
+Message-ID: <360745.patch.3c0a0eb7e5d3@nixpkgs.nixlore.dev>
 In-Reply-To: <360745@nixpkgs.nixlore.dev>
 References: <360745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360745/commits/886a96922f520ceaf7ff5fc307b251601453631d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360745/commits/3c0a0eb7e5d3739513aeaf582ded5b5212137f4c
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pytensor/default.nix       | 88 ++++++++++++++++---
- 1 file changed, 76 insertions(+), 12 deletions(-)
+ .../python-modules/bambi/default.nix          | 83 +++++++++++--------
+ 1 file changed, 47 insertions(+), 36 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytensor/default.nix b/pkgs/development/python-modules/pytensor/default.nix
-index d763463184a8..32451fd52ed6 100644
---- a/pkgs/development/python-modules/pytensor/default.nix
-+++ b/pkgs/development/python-modules/pytensor/default.nix
+diff --git a/pkgs/development/python-modules/bambi/default.nix b/pkgs/development/python-modules/bambi/default.nix
+index e85ae6b888fa..20f267b6d8da 100644
+--- a/pkgs/development/python-modules/bambi/default.nix
++++ b/pkgs/development/python-modules/bambi/default.nix
 @@ -1,5 +1,6 @@
  {
    lib,
 +  stdenv,
+   arviz,
+   blackjax,
    buildPythonPackage,
-   fetchFromGitHub,
- 
-@@ -78,18 +79,81 @@ buildPythonPackage rec {
-     rm -rf pytensor
+@@ -53,39 +54,49 @@ buildPythonPackage rec {
+     export HOME=$(mktemp -d)
    '';
  
 -  disabledTests = [
--    # benchmarks (require pytest-benchmark):
--    "test_elemwise_speed"
--    "test_fused_elemwise_benchmark"
--    "test_logsumexp_benchmark"
--    "test_minimal_random_function_call_benchmark"
--    "test_scan_multiple_output"
--    "test_vector_taps_benchmark"
--
--    # Failure reported upstream: https://github.com/pymc-devs/pytensor/issues/980
--    "test_choose_signature"
+-    # Tests require network access
+-    "test_alias_equal_to_name"
+-    "test_average_by"
+-    "test_ax"
+-    "test_basic"
+-    "test_censored_response"
+-    "test_custom_prior"
+-    "test_data_is_copied"
+-    "test_distributional_model"
+-    "test_elasticity"
+-    "test_extra_namespace"
+-    "test_fig_kwargs"
+-    "test_gamma_with_splines"
+-    "test_group_effects"
+-    "test_hdi_prob"
+-    "test_legend"
+-    "test_model_with_group_specific_effects"
+-    "test_model_with_intercept"
+-    "test_model_without_intercept"
+-    "test_non_distributional_model"
+-    "test_normal_with_splines"
+-    "test_predict_new_groups_fail"
+-    "test_predict_new_groups"
+-    "test_predict_offset"
+-    "test_set_alias_warnings"
+-    "test_subplot_kwargs"
+-    "test_transforms"
+-    "test_use_hdi"
+-    "test_with_group_and_panel"
+-    "test_with_groups"
+-    "test_with_user_values"
 -  ];
 +  disabledTests =
 +    [
-+      # benchmarks (require pytest-benchmark):
-+      "test_elemwise_speed"
-+      "test_fused_elemwise_benchmark"
-+      "test_logsumexp_benchmark"
-+      "test_minimal_random_function_call_benchmark"
-+      "test_scan_multiple_output"
-+      "test_vector_taps_benchmark"
-+
-+      # Failure reported upstream: https://github.com/pymc-devs/pytensor/issues/980
-+      "test_choose_signature"
++      # Tests require network access
++      "test_alias_equal_to_name"
++      "test_average_by"
++      "test_ax"
++      "test_basic"
++      "test_censored_response"
++      "test_custom_prior"
++      "test_data_is_copied"
++      "test_distributional_model"
++      "test_elasticity"
++      "test_extra_namespace"
++      "test_fig_kwargs"
++      "test_gamma_with_splines"
++      "test_group_effects"
++      "test_hdi_prob"
++      "test_legend"
++      "test_model_with_group_specific_effects"
++      "test_model_with_intercept"
++      "test_model_without_intercept"
++      "test_non_distributional_model"
++      "test_normal_with_splines"
++      "test_predict_new_groups_fail"
++      "test_predict_new_groups"
++      "test_predict_offset"
++      "test_set_alias_warnings"
++      "test_subplot_kwargs"
++      "test_transforms"
++      "test_use_hdi"
++      "test_with_group_and_panel"
++      "test_with_groups"
++      "test_with_user_values"
 +    ]
-+    ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+      # pytensor.link.c.exceptions.CompileError: Compilation failed (return status=1)
-+      "OpFromGraph"
-+      "add"
-+      "cls_ofg1"
-+      "direct"
-+      "multiply"
-+      "test_AddDS"
-+      "test_AddSD"
-+      "test_AddSS"
-+      "test_MulDS"
-+      "test_MulSD"
-+      "test_MulSS"
-+      "test_NoOutputFromInplace"
-+      "test_OpFromGraph"
-+      "test_adv_sub1_sparse_grad"
-+      "test_binary"
-+      "test_borrow_input"
-+      "test_borrow_output"
-+      "test_cache_race_condition"
-+      "test_check_for_aliased_inputs"
-+      "test_clinker_literal_cache"
-+      "test_csm_grad"
-+      "test_csm_unsorted"
-+      "test_csr_dense_grad"
-+      "test_debugprint"
-+      "test_ellipsis_einsum"
-+      "test_empty_elemwise"
-+      "test_flatten"
-+      "test_fprop"
-+      "test_get_item_list_grad"
-+      "test_grad"
-+      "test_infer_shape"
-+      "test_jax_pad"
-+      "test_kron"
-+      "test_masked_input"
-+      "test_max"
-+      "test_modes"
-+      "test_mul_s_v_grad"
-+      "test_multiple_outputs"
-+      "test_not_inplace"
-+      "test_numba_pad"
-+      "test_optimizations_preserved"
-+      "test_overided_function"
-+      "test_potential_output_aliasing_induced_by_updates"
-+      "test_profiling"
-+      "test_rebuild_strict"
-+      "test_runtime_broadcast_c"
-+      "test_scan_err1"
-+      "test_scan_err2"
-+      "test_shared"
-+      "test_structured_add_s_v_grad"
-+      "test_structureddot_csc_grad"
-+      "test_structureddot_csr_grad"
-+      "test_sum"
-+      "test_swap_SharedVariable_with_given"
-+      "test_test_value_op"
-+      "test_unary"
-+      "test_unbroadcast"
-+      "test_update_equiv"
-+      "test_update_same"
++    ++ lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64) [
++      # Python crash (in matplotlib)
++      # Fatal Python error: Aborted
++      "test_categorical_response"
++      "test_multiple_hsgp_and_by"
++      "test_multiple_outputs_with_alias"
++      "test_plot_priors"
++      "test_term_transformations"
 +    ];
  
    disabledTestPaths = [
-     # Don't run the most compute-intense tests
+     # bayeux-ml is not available
+@@ -97,11 +108,11 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "bambi" ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "High-level Bayesian model-building interface";
+     homepage = "https://bambinos.github.io/bambi";
+     changelog = "https://github.com/bambinos/bambi/releases/tag/${version}";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ bcdarwin ];
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ bcdarwin ];
+   };
+ }

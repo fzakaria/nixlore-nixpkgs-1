@@ -1,47 +1,54 @@
-From: "eldritch-cookie" <eldritch-cookie@users.noreply.github.com>
+From: "Eldritch Cookie" <eldritch.cookie@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] racket: 8.14 -> 8.15
-Date: Sun, 01 Dec 2024 13:39:18 +0000
-Message-ID: <360765@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] racket: 8.14 -> 8.15
+Date: Sun, 01 Dec 2024 13:39:19 +0000
+Message-ID: <360765.patch.884abd169f71@nixpkgs.nixlore.dev>
+In-Reply-To: <360765@nixpkgs.nixlore.dev>
+References: <360765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360765
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360765/commits/884abd169f71355cf62b0f2609775fde49da65dd
 X-GitHub-Login: eldritch-cookie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-basic package update.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/interpreters/racket/default.nix | 4 ++--
+ pkgs/development/interpreters/racket/minimal.nix | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/360765
-base-commit: f83811b938cd4782103a40d853323d57f55475f1
+diff --git a/pkgs/development/interpreters/racket/default.nix b/pkgs/development/interpreters/racket/default.nix
+index 4a16416374ff..c3a2221089d0 100644
+--- a/pkgs/development/interpreters/racket/default.nix
++++ b/pkgs/development/interpreters/racket/default.nix
+@@ -65,7 +65,7 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "racket";
+-  version = "8.14"; # always change at once with ./minimal.nix
++  version = "8.15"; # always change at once with ./minimal.nix
+ 
+   src =
+     (lib.makeOverridable (
+@@ -77,7 +77,7 @@ stdenv.mkDerivation rec {
+     ))
+       {
+         name = "${pname}-${version}";
+-        hash = "sha256-qrjMDbM27S04KAPHCK1VqV/FKkQ2yRL2FvfEnUhFriw=";
++        hash = "sha256-YCuEhFna8bIiKkapCU6Fri0o5IAGchmVf6Rq+EAOEjM=";
+       };
+ 
+   FONTCONFIG_FILE = fontsConf;
+diff --git a/pkgs/development/interpreters/racket/minimal.nix b/pkgs/development/interpreters/racket/minimal.nix
+index 3314f6d02a64..8cdf41b728ed 100644
+--- a/pkgs/development/interpreters/racket/minimal.nix
++++ b/pkgs/development/interpreters/racket/minimal.nix
+@@ -5,7 +5,7 @@ racket.overrideAttrs (oldAttrs: rec {
+   version = oldAttrs.version;
+   src = oldAttrs.src.override {
+     name = "${pname}-${version}";
+-    hash = "sha256-/BhnyIw4QQ2aMKW8FDJlsalSW3pTLqP74CXJ15td5so=";
++    hash = "sha256-GsEyxWvFIxIEn6TwhJI39mcT6OCnq2xHgFBGM+6PHcM=";
+   };
+ 
+   meta = oldAttrs.meta // {

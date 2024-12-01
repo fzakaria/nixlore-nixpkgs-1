@@ -1,15 +1,15 @@
-From: "MisileLab" <MisileLab@users.noreply.github.com>
+From: "frederictobiasc" <frederictobiasc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update request: pdm-backend 2.4.1 -> 2.4.3
-Date: Fri, 29 Nov 2024 15:12:38 +0000
-Message-ID: <350523.closed.1732893158@nixpkgs.nixlore.dev>
-In-Reply-To: <350523@nixpkgs.nixlore.dev>
-References: <350523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mautrix-whatsapp: upgrade default config to 0.11.0
+Date: Sun, 01 Dec 2024 09:47:08 +0000
+Message-ID: <350448.c2509661143@nixpkgs.nixlore.dev>
+In-Reply-To: <350448@nixpkgs.nixlore.dev>
+References: <350448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350523
-X-GitHub-Login: MisileLab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350448#issuecomment-2509661143
+X-GitHub-Login: frederictobiasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@niklaskorz have you already started? Otherwise I'll take this.

@@ -1,15 +1,15 @@
-From: "xanderio" <xanderio@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] nixos/wg-access-server: bugfix missing cfg dns.enabled
-Date: Sun, 01 Dec 2024 17:43:24 +0000
-Message-ID: <359623.merged.1733075004@nixpkgs.nixlore.dev>
-In-Reply-To: <359623@nixpkgs.nixlore.dev>
-References: <359623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ios-deploy: rename from darwin.ios-deploy
+Date: Sun, 01 Dec 2024 17:51:18 +0000
+Message-ID: <359888.merged.1733075478@nixpkgs.nixlore.dev>
+In-Reply-To: <359888@nixpkgs.nixlore.dev>
+References: <359888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359623
-X-GitHub-Login: xanderio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359888
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 15bf3639b69ec9f6d50ef2416070c03962585918.
+Merged into master as ca9881638e77cad5bec14bec2eedda89e11487a2.

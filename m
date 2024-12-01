@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "enoren5" <enoren5@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] misconfig-mapper: 1.10.0 -> 1.12.3
-Date: Sun, 01 Dec 2024 00:08:08 +0000
-Message-ID: <360608.patch.59b3ef2d6eba@nixpkgs.nixlore.dev>
-In-Reply-To: <360608@nixpkgs.nixlore.dev>
-References: <360608@nixpkgs.nixlore.dev>
+Subject: Re: NixOS installer (still) cannot detect connection to internet
+Date: Sun, 01 Dec 2024 00:08:14 +0000
+Message-ID: <360593.c2509484827@nixpkgs.nixlore.dev>
+In-Reply-To: <360593@nixpkgs.nixlore.dev>
+References: <360593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360608/commits/59b3ef2d6ebad595f29d6b68b2bd17f2cdaf879b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/360593#issuecomment-2509484827
+X-GitHub-Login: enoren5
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mi/misconfig-mapper/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/mi/misconfig-mapper/package.nix b/pkgs/by-name/mi/misconfig-mapper/package.nix
-index f5ca00cd6294..eae4efc8e1ec 100644
---- a/pkgs/by-name/mi/misconfig-mapper/package.nix
-+++ b/pkgs/by-name/mi/misconfig-mapper/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "misconfig-mapper";
--  version = "1.10.0";
-+  version = "1.12.3";
- 
-   src = fetchFromGitHub {
-     owner = "intigriti";
-     repo = "misconfig-mapper";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-7rZwrnzoVkcXg3Z5lCMVEMyB3f5pS1t33lqogwY3I7w=";
-+    hash = "sha256-TA6vnK1UAT66uPJzM4QJxjcpVZKPyAe4ZayYcrggzpc=";
-   };
- 
--  vendorHash = "sha256-ymXpuCc1Pv12kFcBf1STT2wiUXTyT4R1DHnDCeBWbSs=";
-+  vendorHash = "sha256-KN4jasuVP6WJjoqQNPhqvXcmgbj16sX//PxAloj1w20=";
- 
-   ldflags = [
-     "-s"
+:facepalm: Hi. That clarifies. It's not a bug. This was my first time running Linux on WiFi. All these years I have had my Linux towers plugged into ethernet cabels.  As you suggested, I opened network manager in the bottom right task bar, connected to my network  with the correct password, and the issue went away. I have successfully installed NixOS.

@@ -1,19 +1,32 @@
-From: "DOD-101" <DOD-101@users.noreply.github.com>
+From: "coonce" <coonce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] backlight-control-rs: init at 1.0.0
-Date: Sun, 01 Dec 2024 19:21:38 +0000
-Message-ID: <360810.c2510216237@nixpkgs.nixlore.dev>
-In-Reply-To: <360810@nixpkgs.nixlore.dev>
-References: <360810@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] jellyseerr: 1.9.2 -> 2.1.0
+Date: Sun, 01 Dec 2024 19:22:24 +0000
+Message-ID: <360844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360810#issuecomment-2510216237
-X-GitHub-Login: DOD-101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360844
+X-GitHub-Login: coonce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Submit using the email address associated with GitHub
+Updates jellyseerr to latest release (currently 2.1.0). 
+Also moves the pkg to by-name and changes updateScript to nix-update-script.
 
-I fixed the e-mail issue. I had a typo in my config. 
+Release notes:
+https://github.com/Fallenbagel/jellyseerr/releases/tag/v2.1.0
 
-Currently working on the rebasing.
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+
+
+
+@camillemndn
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/360844
+base-commit: 138326d6e9841ab9e6161730d40e09cedd670c40

@@ -1,15 +1,17 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "redxtech" <redxtech@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ant: introduce `ant.home`, change ant home to $out/share
-Date: Sun, 01 Dec 2024 21:53:52 +0000
-Message-ID: <358204.merged.1733090032@nixpkgs.nixlore.dev>
-In-Reply-To: <358204@nixpkgs.nixlore.dev>
-References: <358204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.blink-cmp: add updateScript
+Date: Sun, 01 Dec 2024 23:16:11 +0000
+Message-ID: <358078.c2510297153@nixpkgs.nixlore.dev>
+In-Reply-To: <358078@nixpkgs.nixlore.dev>
+References: <358078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358204
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358078#issuecomment-2510297153
+X-GitHub-Login: redxtech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 238d916e9ca1e30ad9093c74d2c9f34478cb3797.
+@GaetanLepage After doing some testing with `nix-update`, `useFetchCargoVendor`, and `cargoHash`, it looks like running `nix-update` will only update the version and hash for the `fetchFromGitHub` derivation, and not the `cargoHash` from the `rustPlatform.buildRustPackage` derivation.
+
+With this in mind, would it be preferred that I use nix-update within the `update.sh` to update the attributes it can, and use the custom logic to handle the `cargoHash`? Or would it be better to use the custom logic for both, since I will have to drop down to that anyway?

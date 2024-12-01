@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cargo-xwin: 0.17.3 -> 0.17.4
-Date: Sun, 01 Dec 2024 15:00:42 +0000
-Message-ID: <360431.merged.1733065242@nixpkgs.nixlore.dev>
-In-Reply-To: <360431@nixpkgs.nixlore.dev>
-References: <360431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bats: 1.11.0 -> 1.11.1
+Date: Sun, 01 Dec 2024 15:02:14 +0000
+Message-ID: <360281.merged.1733065334@nixpkgs.nixlore.dev>
+In-Reply-To: <360281@nixpkgs.nixlore.dev>
+References: <360281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360431
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360281
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1feb9c7f288ecdeac323cbe16ff9ca5e59be59e4.
+Merged into master as e6bff4c8858b2d7b6304c62270ff71ca66ee6b41.

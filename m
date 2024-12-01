@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mangayomi: init at 0.3.75
-Date: Sun, 01 Dec 2024 15:58:21 +0000
-Message-ID: <360181.c2509869161@nixpkgs.nixlore.dev>
-In-Reply-To: <360181@nixpkgs.nixlore.dev>
-References: <360181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] portfolio: 0.71.2 -> 0.72.2
+Date: Sun, 01 Dec 2024 16:39:14 +0000
+Message-ID: <360387.r2471460993@nixpkgs.nixlore.dev>
+In-Reply-To: <360387@nixpkgs.nixlore.dev>
+References: <360387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360181#issuecomment-2509869161
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360387#pullrequestreview-2471460993
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4903
+Reviewed-by: Shawn8901 <Shawn8901@users.noreply.github.com>

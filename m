@@ -1,39 +1,71 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "M0rganeDev" <M0rganeDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] librime-lua: 0-unstable-2024-08-19 -> 0-unstable-2024-11-02
-Date: Sun, 01 Dec 2024 14:32:16 +0000
-Message-ID: <360780.patch.cb5a2eddcb70@nixpkgs.nixlore.dev>
-In-Reply-To: <360780@nixpkgs.nixlore.dev>
-References: <360780@nixpkgs.nixlore.dev>
+Subject: Build failure: OpenCV
+Date: Sun, 01 Dec 2024 14:34:42 +0000
+Message-ID: <360781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360780/commits/cb5a2eddcb70cc85110e97d22f8aacdb966c33af
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/360781
+X-GitHub-Login: M0rganeDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/librime-lua/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Steps To Reproduce
 
-diff --git a/pkgs/by-name/li/librime-lua/package.nix b/pkgs/by-name/li/librime-lua/package.nix
-index 62bae2c162ca..3c60a41b6264 100644
---- a/pkgs/by-name/li/librime-lua/package.nix
-+++ b/pkgs/by-name/li/librime-lua/package.nix
-@@ -8,13 +8,13 @@
- 
- stdenvNoCC.mkDerivation {
-   pname = "librime-lua";
--  version = "0-unstable-2024-08-19";
-+  version = "0-unstable-2024-11-02";
- 
-   src = fetchFromGitHub {
-     owner = "hchunhui";
-     repo = "librime-lua";
--    rev = "fa6563cf7b40f3bfbf09e856420bff8de6820558";
--    hash = "sha256-jv5TZSp36UGbaRiXv9iUNLu3DE/yrWANQhY6TWLPD8c=";
-+    rev = "b210d0cfbd2a3cc6edd4709dd0a92c479bfca10b";
-+    hash = "sha256-ETjLN40G4I0FEsQgNY8JM4AInqyb3yJwEJTGqdIHGWg=";
-   };
- 
-   propagatedBuildInputs = [ lua ];
+Steps to reproduce the behavior:
+
+1. build opencv (through being a dependency of another software like blender or aseprite, or as a system package)
+
+## Build log
+```
+[ 51%] Linking CXX shared library ../../lib/libopencv_cudastereo.so
+[ 51%] Built target opencv_cudastereo
+[ 51%] Building NVCC (Device) object modules/cudafilters/CMakeFiles/cuda_compile_1.dir/src/cuda/cuda_compile_1_generated_row_filter.32sc1.cu.o
+[ 51%] Building NVCC (Device) object modules/cudafilters/CMakeFiles/cuda_compile_1.dir/src/cuda/cuda_compile_1_generated_row_filter.32sc3.cu.o
+[ 51%] Building NVCC (Device) object modules/cudafilters/CMakeFiles/cuda_compile_1.dir/src/cuda/cuda_compile_1_generated_row_filter.32sc4.cu.o
+[ 51%] Building NVCC (Device) object modules/cudafilters/CMakeFiles/cuda_compile_1.dir/src/cuda/cuda_compile_1_generated_row_filter.8uc1.cu.o
+[ 51%] Building NVCC (Device) object modules/cudafilters/CMakeFiles/cuda_compile_1.dir/src/cuda/cuda_compile_1_generated_row_filter.8uc3.cu.o
+[ 51%] Building CXX object modules/cudafilters/CMakeFiles/opencv_cudafilters.dir/src/filtering.cpp.o
+[ 51%] Linking CXX shared library ../../lib/libopencv_cudafilters.so
+[ 51%] Built target opencv_cudafilters
+make: *** [Makefile:166: all] Error 2
+```
+## Additional context
+
+Updated my nix-channel from 24.05 to 24.11, went on to run sudo nixos-rebuild switch (with the relevant flake for my desktop computer). I'm using the proprietary nvidia driver (stable, then switched to beta because other people said it was a possible fix).
+
+the compilation of opencv always fail after building opencv_cudafilters
+
+If more informations are needed, please let me know, thanks !
+
+edit, about 5 minutes later : turning off cuda support in `nixpkgs.config.cudaSupport` allowed me to build opencv, at the cost of rendering my workflow unusable (my problem for now), so it could be a cuda thing in opencv causing the issue
+
+edit,about 2h later : turning off cuda support, rebuilding my system, and then rebuilding my system with cuda support fixed everything
+
+## Metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.59, NixOS, 24.11 (Vicuna), 24.11.20241105.4aa3656`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.10`
+ - channels(root): `"nixos-24.11"`
+ - nixpkgs: `/nix/store/sh0v21n9zc03b94qjj4jkkg5mbsjkpzr-source`
+
+## Notify maintainers
+
+@basvandijk
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/360781

@@ -1,42 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] pyflyby: 1.9.6 -> 1.9.8
-Date: Sun, 01 Dec 2024 18:35:50 +0000
-Message-ID: <360831.patch.f67fcd9a11c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] thrift-ls: 0.2.2 -> 0.2.5
+Date: Sun, 01 Dec 2024 18:35:51 +0000
+Message-ID: <360831.patch.4e6986c433d4@nixpkgs.nixlore.dev>
 In-Reply-To: <360831@nixpkgs.nixlore.dev>
 References: <360831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360831/commits/f67fcd9a11c78fd85e7d503c0f18736a23c9c6eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360831/commits/4e6986c433d4ce5bdfea5f0954a4be6086e68ece
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/py/pyflyby/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/th/thrift-ls/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/py/pyflyby/package.nix b/pkgs/by-name/py/pyflyby/package.nix
-index 271402c1a46f..d01a3716458e 100644
---- a/pkgs/by-name/py/pyflyby/package.nix
-+++ b/pkgs/by-name/py/pyflyby/package.nix
-@@ -4,7 +4,7 @@
-   fetchFromGitHub,
- }:
- let
--  version = "1.9.6";
-+  version = "1.9.8";
- in
- python3.pkgs.buildPythonApplication rec {
-   inherit version;
-@@ -14,8 +14,8 @@ python3.pkgs.buildPythonApplication rec {
+diff --git a/pkgs/by-name/th/thrift-ls/package.nix b/pkgs/by-name/th/thrift-ls/package.nix
+index 9a93061b7749..3b97e030594d 100644
+--- a/pkgs/by-name/th/thrift-ls/package.nix
++++ b/pkgs/by-name/th/thrift-ls/package.nix
+@@ -6,13 +6,13 @@
+ 
+ buildGoModule rec {
+   pname = "thrift-ls";
+-  version = "0.2.2";
++  version = "0.2.5";
+ 
    src = fetchFromGitHub {
-     owner = "deshaw";
-     repo = "pyflyby";
--    rev = version;
--    hash = "sha256-QkoFr9tFtZ+ZEWlxe9csrzoYFl9/V2l4hKYfUWsXUdc=";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-lMOLdPirPrld/DfX7YPdFJ+4K451aATz4vql4z+lLO0=";
+     owner = "joyme123";
+     repo = "thrift-ls";
+     rev = "v${version}";
+-    hash = "sha256-hZpzez3xNnN76OcIzEswPbvw6QTU51Jnrry3AWCtbFk=";
++    hash = "sha256-BkkXvmJ1XmDamU2Mt0BjbSnNVwlBxphW1FvE4x32ja0=";
    };
  
-   build-system = with python3.pkgs; [
+   vendorHash = "sha256-YoZ2dku84065Ygh9XU6dOwmCkuwX0r8a0Oo8c1HPsS4=";

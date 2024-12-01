@@ -1,32 +1,46 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] nixos/cinnamon: Switch notExcluded to disablePackageByName
-Date: Sun, 01 Dec 2024 17:57:20 +0000
-Message-ID: <360817.patch.46cc20522f35@nixpkgs.nixlore.dev>
-In-Reply-To: <360817@nixpkgs.nixlore.dev>
-References: <360817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.pytensor: disable failing tests on darwin
+Date: Sun, 01 Dec 2024 17:57:58 +0000
+Message-ID: <360745.c2510168215@nixpkgs.nixlore.dev>
+In-Reply-To: <360745@nixpkgs.nixlore.dev>
+References: <360745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360817/commits/46cc20522f35350502c9dbfbdd0157d5064eb7df
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360745#issuecomment-2510168215
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For consistency with other DEs.
----
- nixos/modules/services/x11/desktop-managers/cinnamon.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/nixos/modules/services/x11/desktop-managers/cinnamon.nix b/nixos/modules/services/x11/desktop-managers/cinnamon.nix
-index 148645ed1d67..bf74e379169b 100644
---- a/nixos/modules/services/x11/desktop-managers/cinnamon.nix
-+++ b/nixos/modules/services/x11/desktop-managers/cinnamon.nix
-@@ -12,7 +12,7 @@ let
-     extraGSettingsOverrides = cfg.extraGSettingsOverrides;
-   };
- 
--  notExcluded = pkg: (!(lib.elem (lib.getName pkg) (map lib.getName config.environment.cinnamon.excludePackages)));
-+  notExcluded = pkg: utils.disablePackageByName pkg config.environment.cinnamon.excludePackages;
- in
- 
- {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 360745`
+
+---
+### `x86_64-linux`
+
+---
+### `aarch64-linux`
+
+---
+### `x86_64-darwin`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 12 packages built:
+
+- python311Packages.bambi
+- python311Packages.bambi.dist
+- python311Packages.pymc
+- python311Packages.pymc.dist
+- python311Packages.pytensor
+- python311Packages.pytensor.dist
+- python312Packages.bambi
+- python312Packages.bambi.dist
+- python312Packages.pymc
+- python312Packages.pymc.dist
+- python312Packages.pytensor
+- python312Packages.pytensor.dist

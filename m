@@ -1,40 +1,42 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/14] GNOME updates 2024-12-01
-Date: Sun, 01 Dec 2024 15:01:24 +0000
-Message-ID: <360787@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/14] gnome.updateScript: Fetch cache.json from download.gnome.org/sources
+Date: Sun, 01 Dec 2024 15:01:25 +0000
+Message-ID: <360787.patch.3bc8b401c113@nixpkgs.nixlore.dev>
+In-Reply-To: <360787@nixpkgs.nixlore.dev>
+References: <360787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360787
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360787/commits/3bc8b401c1137084aff0041b9ab657f9f2969cd0
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @Scrumplex for reverting 8816be7bdaa297e6b4448473f8e23e08b0ed1a0b (see the commit message in the PR).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+ftp.gnome.org/pub/GNOME/sources already redirects to download.gnome.org/sources. For some reason sometimes
+I get "Application is not available" when using the former link but this does not happen with the latter.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/360787
-base-commit: 1feb9c7f288ecdeac323cbe16ff9ca5e59be59e4
+ pkgs/desktops/gnome/find-latest-version.py | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/gnome/find-latest-version.py b/pkgs/desktops/gnome/find-latest-version.py
+index 1cc2b55fadb3..d921fd7366cb 100644
+--- a/pkgs/desktops/gnome/find-latest-version.py
++++ b/pkgs/desktops/gnome/find-latest-version.py
+@@ -102,7 +102,7 @@ def make_version_policy(
+ 
+ def find_versions(package_name: str, version_policy: VersionPolicy) -> List[Version]:
+     # The structure of cache.json: https://gitlab.gnome.org/Infrastructure/sysadmin-bin/blob/master/ftpadmin#L762
+-    cache = json.loads(requests.get(f"https://ftp.gnome.org/pub/GNOME/sources/{package_name}/cache.json").text)
++    cache = json.loads(requests.get(f"https://download.gnome.org/sources/{package_name}/cache.json").text)
+     if type(cache) != list or cache[0] != 4:
+         raise Exception("Unknown format of cache.json file.")
+ 
+@@ -117,7 +117,7 @@ parser = argparse.ArgumentParser(
+ )
+ parser.add_argument(
+     "package-name",
+-    help="Name of the directory in https://ftp.gnome.org/pub/GNOME/sources/ containing the package.",
++    help="Name of the directory in https://download.gnome.org/sources/ containing the package.",
+ )
+ parser.add_argument(
+     "version-policy",

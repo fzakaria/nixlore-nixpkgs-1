@@ -1,49 +1,284 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "aucub" <78630225+aucub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wemeet: init at 3.19.2.400
-Date: Sun, 01 Dec 2024 04:50:06 +0000
-Message-ID: <360662@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wemeet: init at 3.19.2.400
+Date: Sun, 01 Dec 2024 04:50:07 +0000
+Message-ID: <360662.patch.e8ed7dfea670@nixpkgs.nixlore.dev>
+In-Reply-To: <360662@nixpkgs.nixlore.dev>
+References: <360662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360662
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360662/commits/e8ed7dfea670f8884541927a30961e4f8cff222c
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wemeet: Tencent Video Conferencing. https://wemeet.qq.com
-Close #336638
-Fixes #361472
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/we/wemeet/package.nix | 259 +++++++++++++++++++++++++++++
+ 1 file changed, 259 insertions(+)
+ create mode 100644 pkgs/by-name/we/wemeet/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/360662
-base-commit: 8b190ae5a095cf30f56597dfccedbfc546f25a51
+diff --git a/pkgs/by-name/we/wemeet/package.nix b/pkgs/by-name/we/wemeet/package.nix
+new file mode 100644
+index 000000000000..dc9352824707
+--- /dev/null
++++ b/pkgs/by-name/we/wemeet/package.nix
+@@ -0,0 +1,259 @@
++{
++  lib,
++  stdenv,
++  fetchurl,
++  dpkg,
++  autoPatchelfHook,
++  makeWrapper,
++  nss,
++  xorg,
++  desktop-file-utils,
++  libpulseaudio,
++  libgcrypt,
++  dbus,
++  systemd,
++  udev,
++  libGL,
++  fontconfig,
++  freetype,
++  openssl,
++  wayland,
++  libdrm,
++  harfbuzz,
++  openldap,
++  curl,
++  nghttp2,
++  libunwind,
++  alsa-lib,
++  libidn2,
++  rtmpdump,
++  libpsl,
++  libkrb5,
++  xkeyboard_config,
++  libsForQt5,
++  pkg-config,
++  fetchFromGitHub,
++  cmake,
++  ninja,
++  wireplumber,
++  libportal,
++  xdg-desktop-portal,
++  opencv4WithoutCuda,
++  pipewire,
++  fetchgit,
++}:
++let
++  wemeet-wayland-screenshare = stdenv.mkDerivation {
++    pname = "wemeet-wayland-screenshare";
++    version = "0-unstable-2025-01-06";
++
++    src = fetchFromGitHub {
++      owner = "xuwd1";
++      repo = "wemeet-wayland-screenshare";
++      rev = "ab226c63380c4233e2f490ba17e6ea8f393999e2";
++      hash = "sha256-nBkbyy0VGOaPNVsEA02bSlTI6eQoVr/QVpEEpCuFdUw=";
++      fetchSubmodules = true;
++    };
++
++    nativeBuildInputs = [
++      cmake
++      ninja
++      pkg-config
++    ];
++
++    buildInputs = [
++      wireplumber
++      libportal
++      xdg-desktop-portal
++      libsForQt5.qtwayland
++      libsForQt5.xwaylandvideobridge
++      opencv4WithoutCuda
++      pipewire
++      xorg.libXdamage
++      xorg.libXrandr
++      xorg.libX11
++    ];
++
++    dontWrapQtApps = true;
++
++    meta = {
++      description = "Hooked WeMeet that enables screenshare on Wayland";
++      homepage = "https://github.com/xuwd1/wemeet-wayland-screenshare";
++      license = lib.licenses.mit;
++      maintainers = with lib.maintainers; [ aucub ];
++    };
++  };
++  libwemeetwrap = stdenv.mkDerivation {
++    # for mitigating file transfer crashes
++    pname = "libwemeetwrap";
++    version = "1.0";
++
++    src = fetchgit {
++      url = "https://aur.archlinux.org/wemeet-bin.git";
++      rev = "8f03fbc4d5ae263ed7e670473886cfa1c146aecc";
++      hash = "sha256-ExzLCIoLu4KxaoeWNhMXixdlDTIwuPiYZkO+XVK8X10=";
++    };
++
++    dontWrapQtApps = true;
++
++    nativeBuildInputs = [
++      pkg-config
++    ];
++
++    buildInputs = [
++      openssl
++      libpulseaudio
++      xorg.libX11
++    ];
++
++    buildPhase = ''
++      runHook preBuild
++
++      read -ra openssl_args < <(pkg-config --libs openssl)
++      read -ra libpulse_args < <(pkg-config --cflags --libs libpulse)
++      # Comment out `-D WRAP_FORCE_SINK_HARDWARE` to disable the patch that forces wemeet detects sink as hardware sink
++      $CC $CFLAGS -Wall -Wextra -fPIC -shared \
++        "''${openssl_args[@]}" "''${libpulse_args[@]}" \
++        -o libwemeetwrap.so wrap.c -D WRAP_FORCE_SINK_HARDWARE
++
++      runHook postBuild
++    '';
++
++    installPhase = ''
++      runHook preInstall
++
++      install -Dm755 ./libwemeetwrap.so $out/lib/libwemeetwrap.so
++
++      runHook postInstall
++    '';
++
++    meta = {
++      license = lib.licenses.unfree;
++      maintainers = with lib.maintainers; [ aucub ];
++    };
++  };
++  selectSystem =
++    attrs:
++    attrs.${stdenv.hostPlatform.system}
++      or (throw "wemeet: ${stdenv.hostPlatform.system} is not supported");
++in
++stdenv.mkDerivation {
++  pname = "wemeet";
++  version = "3.19.2.400";
++
++  src = selectSystem {
++    x86_64-linux = fetchurl {
++      url = "https://updatecdn.meeting.qq.com/cos/fb7464ffb18b94a06868265bed984007/TencentMeeting_0300000000_3.19.2.400_x86_64_default.publish.officialwebsite.deb";
++      hash = "sha256-PSGc4urZnoBxtk1cwwz/oeXMwnI02Mv1pN2e9eEf5kE=";
++    };
++    aarch64-linux = fetchurl {
++      url = "https://updatecdn.meeting.qq.com/cos/867a8a2e99a215dcd4f60fe049dbe6cf/TencentMeeting_0300000000_3.19.2.400_arm64_default.publish.officialwebsite.deb";
++      hash = "sha256-avN+PHKKC58lMC5wd0yVLD0Ct7sbb4BtXjovish0ULU=";
++    };
++  };
++
++  nativeBuildInputs = [
++    dpkg
++    autoPatchelfHook
++    makeWrapper
++  ];
++
++  buildInputs = [
++    nss
++    xorg.libX11
++    xorg.libSM
++    xorg.libICE
++    xorg.libXtst
++    desktop-file-utils
++    libpulseaudio
++    libgcrypt
++    dbus
++    systemd
++    udev
++    libGL
++    fontconfig
++    freetype
++    openssl
++    wayland
++    libdrm
++    harfbuzz
++    openldap
++    curl
++    nghttp2
++    libunwind
++    alsa-lib
++    libidn2
++    rtmpdump
++    libpsl
++    libkrb5
++    xkeyboard_config
++  ];
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/app
++    cp -r opt/wemeet $out/app/wemeet
++    cp -r usr/share $out/share
++    rm -f $out/app/wemeet/lib/libcurl.so
++    substituteInPlace $out/share/applications/wemeetapp.desktop \
++      --replace-fail "/opt/wemeet/wemeetapp.sh" "wemeet" \
++      --replace-fail "/opt/wemeet/wemeet.svg" "wemeet"
++    substituteInPlace $out/app/wemeet/bin/qt.conf \
++      --replace-fail "Prefix = ../" "Prefix = $out/app/wemeet/lib"
++    cp -r $out/app/wemeet/icons $out/share/icons || true
++    install -Dm0644 $out/app/wemeet/wemeet.svg $out/share/icons/hicolor/scalable/apps/wemeet.svg
++    ln -s $out/app/wemeet/bin/raw/xcast.conf $out/app/wemeet/bin/xcast.conf
++    ln -s $out/app/wemeet/plugins $out/app/wemeet/lib/plugins
++    ln -s $out/app/wemeet/resources $out/app/wemeet/lib/resources
++    mkdir -p $out/app/wemeet/lib/translations
++    ln -s $out/app/wemeet/translations/qtwebengine_locales $out/app/wemeet/lib/translations/qtwebengine_locales
++
++    runHook postInstall
++  '';
++
++  # set LP_NUM_THREADS limit the number of cores used by rendering
++  # set XDG_SESSION_TYPE; unset WAYLAND_DISPLAY getting border shadows to work
++  # set QT_STYLE_OVERRIDE solve the color of the font is not visible when using the included Qt
++  # set IBUS_USE_PORTAL fix ibus
++  preFixup =
++    let
++      baseWrapperArgs = [
++        "--set LP_NUM_THREADS 2"
++        "--set QT_STYLE_OVERRIDE fusion"
++        "--set IBUS_USE_PORTAL 1"
++        "--set XKB_CONFIG_ROOT ${xkeyboard_config}/share/X11/xkb"
++        "--prefix LD_LIBRARY_PATH : $out/lib:$out/translations:${xorg.libXext}/lib:${xorg.libXdamage}/lib:${opencv4WithoutCuda}/lib:${xorg.libXrandr}/lib"
++        "--prefix PATH : $out/bin"
++        "--prefix QT_PLUGIN_PATH : $out/plugins"
++      ];
++      commonWrapperArgs = baseWrapperArgs ++ [
++        "--prefix LD_PRELOAD : ${libwemeetwrap}/lib/libwemeetwrap.so"
++        "--run 'if [[ $XDG_SESSION_TYPE == \"wayland\" ]]; then export LD_PRELOAD=${wemeet-wayland-screenshare}/lib/wemeet/libhook.so\${LD_PRELOAD:+:$LD_PRELOAD}; fi'"
++      ];
++      xwaylandWrapperArgs = baseWrapperArgs ++ [
++        "--set XDG_SESSION_TYPE x11"
++        "--unset WAYLAND_DISPLAY"
++        "--prefix LD_PRELOAD : ${libwemeetwrap}/lib/libwemeetwrap.so:${wemeet-wayland-screenshare}/lib/wemeet/libhook.so"
++      ];
++    in
++    ''
++      makeWrapper $out/app/wemeet/bin/wemeetapp $out/bin/wemeet \
++        ${lib.concatStringsSep " " commonWrapperArgs}
++      makeWrapper $out/app/wemeet/bin/wemeetapp $out/bin/wemeet-xwayland \
++        ${lib.concatStringsSep " " xwaylandWrapperArgs}
++    '';
++
++  meta = {
++    description = "Tencent Video Conferencing";
++    homepage = "https://wemeet.qq.com";
++    license = lib.licenses.unfree;
++    mainProgram = "wemeet";
++    platforms = [
++      "x86_64-linux"
++      "aarch64-linux"
++    ];
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++    maintainers = with lib.maintainers; [ aucub ];
++  };
++}

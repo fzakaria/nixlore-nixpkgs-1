@@ -1,21 +1,20 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.dicomweb-client: 0.59.1 -> 0.59.3
-Date: Sun, 01 Dec 2024 19:43:58 +0000
-Message-ID: <360701.r2471491135@nixpkgs.nixlore.dev>
-In-Reply-To: <360701@nixpkgs.nixlore.dev>
-References: <360701@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] ci: fix GHA's rebuild-xxx: 5001+ labels
+Date: Sun, 01 Dec 2024 19:44:02 +0000
+Message-ID: <360853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360701#pullrequestreview-2471491135
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360853
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-24.11`, triggered by a label in #360754.
 
-LGTM.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-Also see #360852 where e.g. changelog added.
-
-Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/360853
+base-commit: 7713ed6faf59d47980b94312f8ee5b2b9ea670cc

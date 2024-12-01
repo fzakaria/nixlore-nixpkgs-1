@@ -1,42 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mark: 11.2.0 -> 11.3.0
-Date: Sun, 01 Dec 2024 13:25:06 +0000
-Message-ID: <360764.patch.ce1f649ca185@nixpkgs.nixlore.dev>
-In-Reply-To: <360764@nixpkgs.nixlore.dev>
-References: <360764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.pytensor: disable failing tests on darwin
+Date: Sun, 01 Dec 2024 13:35:40 +0000
+Message-ID: <360745.c2509773058@nixpkgs.nixlore.dev>
+In-Reply-To: <360745@nixpkgs.nixlore.dev>
+References: <360745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360764/commits/ce1f649ca1857a2fb822ccd68beabf133c3c699b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360745#issuecomment-2509773058
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/mark/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ma/mark/package.nix b/pkgs/by-name/ma/mark/package.nix
-index 6dbe584d8e00..d274746c6532 100644
---- a/pkgs/by-name/ma/mark/package.nix
-+++ b/pkgs/by-name/ma/mark/package.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "mark";
--  version = "11.2.0";
-+  version = "11.3.0";
- 
-   src = fetchFromGitHub {
-     owner  = "kovetskiy";
-     repo   = "mark";
-     rev    = version;
--    sha256 = "sha256-Pwt8HhbO+1wmEGYRny1W5HzKRWmvTneqN4fuAaKcYaA=";
-+    sha256 = "sha256-IppvQPcwix4TGxGW1iOVV60NfK4D53fZuFt5OvLrn/g=";
-   };
- 
--  vendorHash = "sha256-uokBuQquSkdbHsI3hZ7/FxE93/QOZ6jD2zB8vDPeESI=";
-+  vendorHash = "sha256-boXimID1tmZwa29rbTW5bqPz2KTnQAEAIG6d/6BPuWc=";
- 
-   ldflags = [ "-s" "-w" "-X main.version=${version}" ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 360745`
+
+---
+### `x86_64-linux`
+
+---
+### `aarch64-linux`
+
+---
+### `x86_64-darwin`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 12 packages built:
+
+- python311Packages.bambi
+- python311Packages.bambi.dist
+- python311Packages.pymc
+- python311Packages.pymc.dist
+- python311Packages.pytensor
+- python311Packages.pytensor.dist
+- python312Packages.bambi
+- python312Packages.bambi.dist
+- python312Packages.pymc
+- python312Packages.pymc.dist
+- python312Packages.pytensor
+- python312Packages.pytensor.dist

@@ -1,15 +1,51 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/strongswan: update start_action option
-Date: Sun, 01 Dec 2024 18:47:28 +0000
-Message-ID: <360731.merged.1733078848@nixpkgs.nixlore.dev>
-In-Reply-To: <360731@nixpkgs.nixlore.dev>
-References: <360731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.wezterm-nvim: init at 2024-09-26
+Date: Sun, 01 Dec 2024 18:49:09 +0000
+Message-ID: <360822.c2510205347@nixpkgs.nixlore.dev>
+In-Reply-To: <360822@nixpkgs.nixlore.dev>
+References: <360822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360731
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360822#issuecomment-2510205347
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7fd3ecc74da86807efe18805b537ae5ae00cf348.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 360822`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- vimPlugins.wezterm-nvim
+- vimPluginsUpdater
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- vimPlugins.wezterm-nvim
+- vimPluginsUpdater
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- vimPlugins.wezterm-nvim
+- vimPluginsUpdater
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- vimPlugins.wezterm-nvim
+- vimPluginsUpdater

@@ -1,38 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] prometheus-knot-exporter: 3.4.1 -> 3.4.2
-Date: Sun, 01 Dec 2024 09:41:16 +0000
-Message-ID: <360720.patch.057669acd111@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.libknot: 3.4.1 -> 3.4.2
+Date: Sun, 01 Dec 2024 09:41:17 +0000
+Message-ID: <360720.patch.e003161eac36@nixpkgs.nixlore.dev>
 In-Reply-To: <360720@nixpkgs.nixlore.dev>
 References: <360720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360720/commits/057669acd11114259243cfe9c81bb795b8042548
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360720/commits/e003161eac360dfc0ce938ef60623abd9bbd78c0
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/monitoring/prometheus/knot-exporter.nix | 4 ++--
+ pkgs/development/python-modules/libknot/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/monitoring/prometheus/knot-exporter.nix b/pkgs/servers/monitoring/prometheus/knot-exporter.nix
-index 802db52a3129..cbd46b2cd143 100644
---- a/pkgs/servers/monitoring/prometheus/knot-exporter.nix
-+++ b/pkgs/servers/monitoring/prometheus/knot-exporter.nix
-@@ -6,13 +6,13 @@
+diff --git a/pkgs/development/python-modules/libknot/default.nix b/pkgs/development/python-modules/libknot/default.nix
+index abaccdefa96f..0b5d85130e7a 100644
+--- a/pkgs/development/python-modules/libknot/default.nix
++++ b/pkgs/development/python-modules/libknot/default.nix
+@@ -12,12 +12,12 @@
  
- python3.pkgs.buildPythonApplication rec {
-   pname = "knot-exporter";
+ buildPythonPackage rec {
+   pname = "libknot";
 -  version = "3.4.1";
 +  version = "3.4.2";
    pyproject = true;
  
    src = fetchPypi {
-     pname = "knot_exporter";
-     inherit version;
--    hash = "sha256-CkuOO6pOl3/8rLKb5P5a09oNv8rvmy/mURv0b3FRNGA=";
-+    hash = "sha256-oZYBojtP4h/cl2YkKJ54JT8PTZpzvbZVbaFAEL1sAE8=";
+     inherit pname version;
+-    hash = "sha256-NJmOm2PIbH4GeDN1XlKKeLePHGatDQlWDPJtn5tUO3s=";
++    hash = "sha256-pydgUTdCHsa2Je8wfiTvK0WmXUez5JY1GNPLNAzRwtc=";
    };
  
-   nativeBuildInputs = [
+   postPatch = ''

@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.05] ddd: 3.3.12 -> 3.4.0
-Date: Sun, 01 Dec 2024 16:31:38 +0000
-Message-ID: <337472.merged.1733070698@nixpkgs.nixlore.dev>
-In-Reply-To: <337472@nixpkgs.nixlore.dev>
-References: <337472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libphidget22: init at 0-unstable-2024-04-11
+Date: Sun, 01 Dec 2024 16:54:43 +0000
+Message-ID: <337398.c2510014240@nixpkgs.nixlore.dev>
+In-Reply-To: <337398@nixpkgs.nixlore.dev>
+References: <337398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337472
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337398#issuecomment-2510014240
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 7e4a044f90c9bed9ace6d036960828a9c5ea2301.
+The two hashes don't match (anymore).

@@ -1,29 +1,27 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "pouya-abbassi" <pouya-abbassi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/41] nixos-rebuild-ng: implement the remaining missing features
-Date: Sun, 01 Dec 2024 20:15:58 +0000
-Message-ID: <360215.rc1865002823@nixpkgs.nixlore.dev>
-In-Reply-To: <360215.rc1865002051@nixpkgs.nixlore.dev>
-References: <360215@nixpkgs.nixlore.dev> <360215.rc1865002051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Bump and rename siduck76-st > st-snazzy
+Date: Sun, 01 Dec 2024 20:19:35 +0000
+Message-ID: <360236.rc1865003822@nixpkgs.nixlore.dev>
+In-Reply-To: <360236.patch.dbe6cd859a9e@nixpkgs.nixlore.dev>
+References: <360236@nixpkgs.nixlore.dev> <360236.patch.dbe6cd859a9e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360215#discussion_r1865002823
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360236#discussion_r1865003822
+X-GitHub-Login: pouya-abbassi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py
-> @@ -131,47 +140,82 @@ def parser_warn(msg: str) -> None:
+> diff --git a/pkgs/by-name/st/st-snazzy/package.nix b/pkgs/by-name/st/st-snazzy/package.nix
+> @@ -0,0 +1,54 @@
 > [...]
-> +    flake_build_flags: dict[str, Args],
-> +) -> None:
-> +    drv = None
-> +    try:
-> +        # Need to set target_host=None, to avoid connecting to remote
-> +        if flake := Flake.from_arg(args.flake, None):
-> +            drv = nix.build_flake(
-> +                "pkgs.nixos-rebuild-ng",
+> +    repo = "st";
+> +    rev = "a7582f96afdee6bf0793cd0d8f84b755fd6aabf6";
+> +    hash = "sha256-wohkmDsm26kqFGQKuY6NuBQsifT7nZNgrLqLFsU+Vog=";
+> +  };
+> +
+> +  nativeBuildInputs = [
+> +    pkg-config
+> +  ];
 
-Yes, I will eventually introduce `config.system.build.nixos-rebuild-ng` when I change the module system to make an opt-in for `nixos-rebuild-ng`.
-
-For now this is mostly for testing. I don't want to do any module changes in this PR since it is already big enough.
+`nixfmt 'pkgs/by-name/st/st-snazzy/package.nix'` doesn't like this.

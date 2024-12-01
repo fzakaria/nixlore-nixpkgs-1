@@ -1,46 +1,74 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.remote-nvim-nvim: init at 2024-08-04
-Date: Sun, 01 Dec 2024 00:32:37 +0000
-Message-ID: <360621@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.remote-nvim-nvim: init at 2024-08-04
+Date: Sun, 01 Dec 2024 00:32:38 +0000
+Message-ID: <360621.patch.e80fe3299c78@nixpkgs.nixlore.dev>
+In-Reply-To: <360621@nixpkgs.nixlore.dev>
+References: <360621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360621
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360621/commits/e80fe3299c7841b5ad802dea45db7e9b9e0534c5
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-Created for https://github.com/nix-community/nixvim/issues/2546 and tested with https://github.com/NixOS/nixpkgs/pull/352277 to find dependencies.
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
+ pkgs/applications/editors/vim/plugins/overrides.nix  |  8 ++++++++
+ .../editors/vim/plugins/vim-plugin-names             |  1 +
+ 3 files changed, 21 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/360621
-base-commit: ac35b104800bff9028425fec3b6e8a41de2bbfff
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 4ae249acd093..7f73560efd34 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -10844,6 +10844,18 @@ final: prev:
+     meta.homepage = "https://github.com/vladdoster/remember.nvim/";
+   };
+ 
++  remote-nvim-nvim = buildVimPlugin {
++    pname = "remote-nvim.nvim";
++    version = "2024-08-04";
++    src = fetchFromGitHub {
++      owner = "amitds1997";
++      repo = "remote-nvim.nvim";
++      rev = "ffbf91f6132289a8c43162aba12c7365c28d601c";
++      sha256 = "00phk7jgg1hrr3vrr5k19kx1a23srwxiqf3nl6gn4v9f7kn900pj";
++    };
++    meta.homepage = "https://github.com/amitds1997/remote-nvim.nvim/";
++  };
++
+   renamer-nvim = buildVimPlugin {
+     pname = "renamer.nvim";
+     version = "2022-08-29";
+diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+index a8d88b9d20ad..5d4422b1ef4a 100644
+--- a/pkgs/applications/editors/vim/plugins/overrides.nix
++++ b/pkgs/applications/editors/vim/plugins/overrides.nix
+@@ -2234,6 +2234,14 @@ in
+     nvimRequireCheck = "refactoring";
+   };
+ 
++  remote-nvim-nvim = super.remote-nvim-nvim.overrideAttrs {
++    dependencies = with self; [
++      nui-nvim
++      plenary-nvim
++    ];
++    nvimSkipModule = "repro";
++  };
++
+   renamer-nvim = super.renamer-nvim.overrideAttrs {
+     dependencies = [ self.plenary-nvim ];
+   };
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 067ea4fd2847..abccdd0b5c70 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -901,6 +901,7 @@ https://github.com/ryvnf/readline.vim/,,
+ https://github.com/theprimeagen/refactoring.nvim/,,
+ https://github.com/tversteeg/registers.nvim/,,
+ https://github.com/vladdoster/remember.nvim/,,
++https://github.com/amitds1997/remote-nvim.nvim/,HEAD,
+ https://github.com/filipdutescu/renamer.nvim/,,
+ https://github.com/MeanderingProgrammer/render-markdown.nvim/,,
+ https://github.com/gabrielpoca/replacer.nvim/,HEAD,

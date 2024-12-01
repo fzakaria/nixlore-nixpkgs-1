@@ -1,25 +1,27 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/networking: add option neededForBoot
-Date: Sun, 01 Dec 2024 11:34:55 +0000
-Message-ID: <360092.c2509725592@nixpkgs.nixlore.dev>
-In-Reply-To: <360092@nixpkgs.nixlore.dev>
-References: <360092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ci: add mergify rules for nixpkgs
+Date: Sun, 01 Dec 2024 11:37:49 +0000
+Message-ID: <360340.rc1864861582@nixpkgs.nixlore.dev>
+In-Reply-To: <360340.patch.8de3e9040f12@nixpkgs.nixlore.dev>
+References: <360340@nixpkgs.nixlore.dev> <360340.patch.8de3e9040f12@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360092#issuecomment-2509725592
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360340#discussion_r1864861582
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dezren39 Try running this
-```
-$ systemctl list-dependencies network-addresses-<ifname> --type device
-```
-It should print `sys-subsystem-net-devices-<ifname>.device`. Can you also check with
-```
-$ systemctl status sys-subsystem-net-devices-<ifname>.device
-```
-if the device is active `(plugged)`?
+> diff --git a/.mergify.yml b/.mergify.yml
+> @@ -0,0 +1,23 @@
+> [...]
+> +      - check-success=Request
+> +      - check-success=Tag
+> +      - check-success=editorconfig-check
+> +      - check-success=label-pr
+> +      - check-success=nix-files-parseable-check
+> +      - check-success=nixfmt-check
+> +      - check-success=nixpkgs-vet
+> +    merge_method: rebase
 
-I think that with `BindsTo=sys-subsystem-net-devices-<ifname>.device` the `network-addresses-<ifname>` service should be automatically restarted when the device appears, so the udev rules shouldn't be necessary.
+Why rebase? Rebasing gets rid of the signature and recreates the commit with entirely new hash.

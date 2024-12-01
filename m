@@ -1,47 +1,54 @@
 From: "samos667" <samos667@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.wezterm-nvim: init at 2024-09-26
-Date: Sun, 01 Dec 2024 18:18:43 +0000
-Message-ID: <360822@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.wezterm-nvim: init at 2024-09-26
+Date: Sun, 01 Dec 2024 18:18:44 +0000
+Message-ID: <360822.patch.13b4c34d5f9a@nixpkgs.nixlore.dev>
+In-Reply-To: <360822@nixpkgs.nixlore.dev>
+References: <360822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360822
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360822/commits/13b4c34d5f9a58f1d030c8284dd2afa9b5f74e4e
 X-GitHub-Login: samos667
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Created for https://github.com/nix-community/nixvim/pull/2597 . Tested on my env via https://github.com/samos667/nivis/commit/15ed3107457fd08e71d2ac72d4d986902c026b89#diff-cbf6f300dc2c874d85281d69b76107a1ea0ff415d2548078773fce518e9c0fba
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
+ .../editors/vim/plugins/vim-plugin-names             |  1 +
+ 2 files changed, 13 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/360822
-base-commit: c14612d5019cdfe1b43fc2cc32e81c3419a87fba
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 318a42f13df9..ce370c3e9910 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -18551,6 +18551,18 @@ final: prev:
+     meta.homepage = "https://github.com/mattn/webapi-vim/";
+   };
+ 
++  wezterm-nvim = buildVimPlugin {
++    pname = "wezterm.nvim";
++    version = "2024-09-26";
++    src = fetchFromGitHub {
++      owner = "willothy";
++      repo = "wezterm.nvim";
++      rev = "032c33b621b96cc7228955b4352b48141c482098";
++      sha256 = "16a3x84yh6p9i4h3fic59q29cbb6cwmqfx3051g9lxhh3r9dk0xb";
++    };
++    meta.homepage = "https://github.com/willothy/wezterm.nvim/";
++  };
++
+   wgsl-vim = buildVimPlugin {
+     pname = "wgsl.vim";
+     version = "2023-04-29";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index e89f97d07ae7..a949fa56fac0 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -1542,6 +1542,7 @@ https://github.com/liuchengxu/vista.vim/,,
+ https://github.com/Mofiqul/vscode.nvim/,,
+ https://github.com/dylanaraps/wal.vim/,,
+ https://github.com/mattn/webapi-vim/,,
++https://github.com/willothy/wezterm.nvim/,HEAD,
+ https://github.com/DingDean/wgsl.vim/,HEAD,
+ https://github.com/folke/which-key.nvim/,,
+ https://github.com/johnfrankmorgan/whitespace.nvim/,HEAD,

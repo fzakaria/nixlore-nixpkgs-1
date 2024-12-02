@@ -1,13 +1,13 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ci: add mergify rules for nixpkgs
-Date: Mon, 02 Dec 2024 02:08:44 +0000
-Message-ID: <360340.rc1865124303@nixpkgs.nixlore.dev>
+Date: Mon, 02 Dec 2024 02:12:05 +0000
+Message-ID: <360340.rc1865126004@nixpkgs.nixlore.dev>
 In-Reply-To: <360340.rc1864996796@nixpkgs.nixlore.dev>
 References: <360340@nixpkgs.nixlore.dev> <360340.rc1864996796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360340#discussion_r1865124303
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360340#discussion_r1865126004
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +      - check-success=nixfmt-check
 > +      - check-success=nixpkgs-vet
 
-Nixfmt is probably fine, but I have seen some cases where nixpkgs-vet fails (like https://github.com/NixOS/nixpkgs/pull/332242)
+> Nixfmt is probably fine, but I have seen some cases where nixpkgs-vet fails (like #332242)
 
-A human reviewer/commiter is still needed to add the PR to the merge queue.
+I believe at least that is a correct one. `firedragon` can and should be put in `by-name`.

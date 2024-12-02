@@ -1,15 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "thomasfire" <thomasfire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] neovim-require-check-hook: auto discover modules to require
-Date: Sun, 01 Dec 2024 17:59:25 +0000
-Message-ID: <352277.c2510171648@nixpkgs.nixlore.dev>
-In-Reply-To: <352277@nixpkgs.nixlore.dev>
-References: <352277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] network: Fix cycle dependency causing race of netdev and address configuration
+Date: Mon, 02 Dec 2024 03:00:26 +0000
+Message-ID: <352523.c2510464008@nixpkgs.nixlore.dev>
+In-Reply-To: <352523@nixpkgs.nixlore.dev>
+References: <352523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352277#issuecomment-2510171648
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352523#issuecomment-2510464008
+X-GitHub-Login: thomasfire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just waiting for the master -> staging merge before doing this. Looks like staging merge had conflicts so waiting on https://github.com/NixOS/nixpkgs/pull/360831
+Thanks for checking.
+
+Just rebased and fixed typo `ip link` -> `ip address` in tests.

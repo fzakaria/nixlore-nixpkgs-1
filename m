@@ -1,49 +1,77 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/48] treewide/nixos: remove `with lib;` part 9
-Date: Mon, 02 Dec 2024 23:48:40 +0000
-Message-ID: <361257@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/48] nixos/services.radvd: remove `with lib;`
+Date: Mon, 02 Dec 2024 23:48:41 +0000
+Message-ID: <361257.patch.3f68a733d195@nixpkgs.nixlore.dev>
+In-Reply-To: <361257@nixpkgs.nixlore.dev>
+References: <361257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361257
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361257/commits/3f68a733d195595be31341b15e85a50a4461056b
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-part of #208242
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/networking/radvd.nix | 20 ++++++++------------
+ 1 file changed, 8 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/361257
-base-commit: 3be90b9f3ac249c7fad58d9a6c89eff708223394
+diff --git a/nixos/modules/services/networking/radvd.nix b/nixos/modules/services/networking/radvd.nix
+index 0143324a7815..581db04e003d 100644
+--- a/nixos/modules/services/networking/radvd.nix
++++ b/nixos/modules/services/networking/radvd.nix
+@@ -1,9 +1,5 @@
+ # Module for the IPv6 Router Advertisement Daemon.
+-
+ { config, lib, pkgs, ... }:
+-
+-with lib;
+-
+ let
+ 
+   cfg = config.services.radvd;
+@@ -18,8 +14,8 @@ in
+ 
+   options.services.radvd = {
+ 
+-    enable = mkOption {
+-      type = types.bool;
++    enable = lib.mkOption {
++      type = lib.types.bool;
+       default = false;
+       description = ''
+           Whether to enable the Router Advertisement Daemon
+@@ -31,10 +27,10 @@ in
+         '';
+     };
+ 
+-    package = mkPackageOption pkgs "radvd" { };
++    package = lib.mkPackageOption pkgs "radvd" { };
+ 
+-    debugLevel = mkOption {
+-      type = types.int;
++    debugLevel = lib.mkOption {
++      type = lib.types.int;
+       default = 0;
+       example = 5;
+       description = ''
+@@ -44,8 +40,8 @@ in
+         '';
+     };
+ 
+-    config = mkOption {
+-      type = types.lines;
++    config = lib.mkOption {
++      type = lib.types.lines;
+       example =
+         ''
+           interface eth0 {
+@@ -63,7 +59,7 @@ in
+ 
+   ###### implementation
+ 
+-  config = mkIf cfg.enable {
++  config = lib.mkIf cfg.enable {
+ 
+     users.users.radvd =
+       {

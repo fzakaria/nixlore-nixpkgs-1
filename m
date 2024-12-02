@@ -1,13 +1,13 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "redxtech" <redxtech@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vimPlugins.blink-cmp: add updateScript
-Date: Mon, 02 Dec 2024 00:39:17 +0000
-Message-ID: <358078.rc1865075706@nixpkgs.nixlore.dev>
-In-Reply-To: <358078@nixpkgs.nixlore.dev>
-References: <358078@nixpkgs.nixlore.dev>
+Date: Mon, 02 Dec 2024 01:40:08 +0000
+Message-ID: <358078.rc1865108503@nixpkgs.nixlore.dev>
+In-Reply-To: <358078.rc1865075706@nixpkgs.nixlore.dev>
+References: <358078@nixpkgs.nixlore.dev> <358078.rc1865075706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358078#discussion_r1865075706
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358078#discussion_r1865108503
+X-GitHub-Login: redxtech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +sed -i "s#version = \".*\";#version = \"$BLINK_CMP_LATEST_VER\";#g" default.nix
 > +sed -i "s#\"frizbee-0.1.0\" = \".*\";#\"frizbee-0.1.0\" = \"$FRIZBEE_HASH\";#g" default.nix
 
-This looks like it's written for the old way. https://github.com/NixOS/nixpkgs/commit/bdf12d1a06827bbd421858ddcd0613e693b5afaa#diff-bea4b2fe7e71b5d6044ab3e754f94aa854eac24c600dd8c057722bc48afc9ddf We don't vendor the Cargo.lock anymore with the new fetcher.
+Good catch! I will rebase my PR from that update, and revert the `useFetchCargoVendor` back to `outputHashes`.

@@ -1,27 +1,19 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] angryoxide: init at 0.8.28
-Date: Sun, 24 Nov 2024 13:28:54 +0000
-Message-ID: <329021.rc1855450948@nixpkgs.nixlore.dev>
-In-Reply-To: <329021.rc1855438280@nixpkgs.nixlore.dev>
-References: <329021@nixpkgs.nixlore.dev> <329021.rc1855438280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildFHSEnv: symlink libexec into the FHS tree
+Date: Mon, 02 Dec 2024 00:33:25 +0000
+Message-ID: <328685.r2471553703@nixpkgs.nixlore.dev>
+In-Reply-To: <328685@nixpkgs.nixlore.dev>
+References: <328685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329021#discussion_r1855450948
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328685#pullrequestreview-2471553703
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/an/angryoxide/package.nix b/pkgs/by-name/an/angryoxide/package.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +    [
-> +      libxkbcommon
-> +      sqlite
-> +      zlib
-> +    ]
-> +    ++ lib.optionals stdenv.isDarwin [
-> +      darwin.apple_sdk.frameworks.AppKit
-> +    ]
+Approved.
 
-not needed for sure
+Yeah, makes sense.
+
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>

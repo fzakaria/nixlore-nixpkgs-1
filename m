@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyrosimple: 2.14.0 -> 2.14.1
-Date: Mon, 02 Dec 2024 13:27:54 +0000
-Message-ID: <360912.merged.1733146074@nixpkgs.nixlore.dev>
-In-Reply-To: <360912@nixpkgs.nixlore.dev>
-References: <360912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] various: replace substituteAll with replaceVars
+Date: Mon, 02 Dec 2024 13:29:47 +0000
+Message-ID: <360770.c2511550053@nixpkgs.nixlore.dev>
+In-Reply-To: <360770@nixpkgs.nixlore.dev>
+References: <360770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360912
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360770#issuecomment-2511550053
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d355a72b4bb201e306d4fd756ba058066548c164.
+> ack
+
+is this a positive (acknowledged?) or a negative (choking sound?)?

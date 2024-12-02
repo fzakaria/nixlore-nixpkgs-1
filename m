@@ -1,19 +1,17 @@
-From: "jwillikers" <jwillikers@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shairport-sync-airplay2: 4.3.4 -> 4.3.5
-Date: Mon, 02 Dec 2024 17:36:48 +0000
-Message-ID: <361119.r2473437173@nixpkgs.nixlore.dev>
-In-Reply-To: <361119@nixpkgs.nixlore.dev>
-References: <361119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] writableDirWrapper: init
+Date: Mon, 02 Dec 2024 17:38:41 +0000
+Message-ID: <361114.c2512254321@nixpkgs.nixlore.dev>
+In-Reply-To: <361114@nixpkgs.nixlore.dev>
+References: <361114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361119#pullrequestreview-2473437173
-X-GitHub-Login: jwillikers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361114#issuecomment-2512254321
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Does the documentation get linked into the manual automatically?
 
-Fixes https://github.com/NixOS/nixpkgs/issues/360768
-
-Reviewed-by: jwillikers <jwillikers@users.noreply.github.com>
+@ambroisie TBH, I'm not even sure if I got the documentation format completely correct — existing examples all seem to be contradictory and I'm only following what doc/README.md says here

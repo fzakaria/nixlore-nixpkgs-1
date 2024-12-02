@@ -1,44 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libdeltachat: 1.151.1 -> 1.151.2
-Date: Mon, 02 Dec 2024 02:18:23 +0000
-Message-ID: <360280.c2510423422@nixpkgs.nixlore.dev>
-In-Reply-To: <360280@nixpkgs.nixlore.dev>
-References: <360280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ci: add mergify rules for nixpkgs
+Date: Mon, 02 Dec 2024 02:19:23 +0000
+Message-ID: <360340.rc1865129628@nixpkgs.nixlore.dev>
+In-Reply-To: <360340.rc1864861582@nixpkgs.nixlore.dev>
+References: <360340@nixpkgs.nixlore.dev> <360340.rc1864861582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360280#issuecomment-2510423422
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360340#discussion_r1865129628
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/.mergify.yml b/.mergify.yml
+> @@ -0,0 +1,23 @@
+> [...]
+> +      - check-success=Request
+> +      - check-success=Tag
+> +      - check-success=editorconfig-check
+> +      - check-success=label-pr
+> +      - check-success=nix-files-parseable-check
+> +      - check-success=nixfmt-check
+> +      - check-success=nixpkgs-vet
+> +    merge_method: rebase
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 360280`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 19 packages built:
-
-- deltachat-cursed
-- deltachat-cursed.dist
-- deltachat-repl
-- deltachat-rpc-server
-- deltatouch
-- kdeltachat
-- libdeltachat
-- python311Packages.deltachat
-- python311Packages.deltachat-rpc-client
-- python311Packages.deltachat-rpc-client.dist
-- python311Packages.deltachat.dist
-- python311Packages.deltachat2
-- python311Packages.deltachat2.dist
-- python312Packages.deltachat
-- python312Packages.deltachat-rpc-client
-- python312Packages.deltachat-rpc-client.dist
-- python312Packages.deltachat.dist
-- python312Packages.deltachat2
-- python312Packages.deltachat2.dist
+I used to prefer rebase merge as well, as that would get rid of the merge commit, but moved away from doing that, since most people on Nixpkgs seemed to prefer "preserving the git history" by keeping the old commit hash (no rebase merge).

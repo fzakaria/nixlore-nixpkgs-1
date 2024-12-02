@@ -1,15 +1,20 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ci: Update pinned Nixpkgs
-Date: Mon, 02 Dec 2024 21:09:36 +0000
-Message-ID: <361165.merged.1733173776@nixpkgs.nixlore.dev>
-In-Reply-To: <361165@nixpkgs.nixlore.dev>
-References: <361165@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] ci: Update pinned Nixpkgs
+Date: Mon, 02 Dec 2024 21:10:04 +0000
+Message-ID: <361220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361165
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361220
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0c492272828b2377428128d8e2c582cabfe42be1.
+Bot-based backport to `release-24.11`, triggered by a label in #361165.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/361220
+base-commit: 3d6108a1085846740fe77fe6e6c6621145d54f19

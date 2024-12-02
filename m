@@ -2,14 +2,14 @@ From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] workflows/eval: Add the step summary as a comment
 Date: Mon, 02 Dec 2024 07:11:41 +0000
-Message-ID: <360962.c2510740600@nixpkgs.nixlore.dev>
+Message-ID: <360962.closed.1733123501@nixpkgs.nixlore.dev>
 In-Reply-To: <360962@nixpkgs.nixlore.dev>
 References: <360962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360962#issuecomment-2510740600
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360962
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's also a good point. Less close it.
+Closed without merging.

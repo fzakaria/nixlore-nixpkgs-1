@@ -1,15 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vim-utils.nix: format
-Date: Mon, 02 Dec 2024 15:07:03 +0000
-Message-ID: <360892.merged.1733152023@nixpkgs.nixlore.dev>
-In-Reply-To: <360892@nixpkgs.nixlore.dev>
-References: <360892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geoserver: 2.26.0 -> 2.26.1
+Date: Mon, 02 Dec 2024 15:09:20 +0000
+Message-ID: <360880.r2472975998@nixpkgs.nixlore.dev>
+In-Reply-To: <360880@nixpkgs.nixlore.dev>
+References: <360880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360892
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360880#pullrequestreview-2472975998
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 15042902eab795a2c96fc8c05f5b40031f9be6a7.
+Approved.
+
+Diff looks good, tests are passing.
+
+Reviewed-by: imincik <imincik@users.noreply.github.com>

@@ -1,115 +1,167 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/48] nixos/services.softether: remove `with lib;`
-Date: Mon, 02 Dec 2024 23:48:59 +0000
-Message-ID: <361257.patch.d99e611a8d62@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/48] nixos/services.soju: remove `with lib;`
+Date: Mon, 02 Dec 2024 23:49:00 +0000
+Message-ID: <361257.patch.88759da01a2b@nixpkgs.nixlore.dev>
 In-Reply-To: <361257@nixpkgs.nixlore.dev>
 References: <361257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361257/commits/d99e611a8d62132076ce8be807c0698f561d437f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361257/commits/88759da01a2b040449e9946dff5504518fbe280e
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../modules/services/networking/softether.nix | 35 +++++++++----------
- 1 file changed, 16 insertions(+), 19 deletions(-)
+ nixos/modules/services/networking/soju.nix | 61 ++++++++++------------
+ 1 file changed, 29 insertions(+), 32 deletions(-)
 
-diff --git a/nixos/modules/services/networking/softether.nix b/nixos/modules/services/networking/softether.nix
-index 1844b0a88b0a..2e01bfc289fc 100644
---- a/nixos/modules/services/networking/softether.nix
-+++ b/nixos/modules/services/networking/softether.nix
-@@ -1,7 +1,4 @@
+diff --git a/nixos/modules/services/networking/soju.nix b/nixos/modules/services/networking/soju.nix
+index 808c708163b2..7da04f3ce908 100644
+--- a/nixos/modules/services/networking/soju.nix
++++ b/nixos/modules/services/networking/soju.nix
+@@ -1,17 +1,14 @@
  { config, lib, pkgs, ... }:
 -
 -with lib;
 -
  let
-   cfg = config.services.softether;
+   cfg = config.services.soju;
+   stateDir = "/var/lib/soju";
+   runtimeDir = "/run/soju";
+   listen = cfg.listen
+-    ++ optional cfg.adminSocket.enable "unix+admin://${runtimeDir}/admin";
+-  listenCfg = concatMapStringsSep "\n" (l: "listen ${l}") listen;
+-  tlsCfg = optionalString (cfg.tlsCertificate != null)
++    ++ lib.optional cfg.adminSocket.enable "unix+admin://${runtimeDir}/admin";
++  listenCfg = lib.concatMapStringsSep "\n" (l: "listen ${l}") listen;
++  tlsCfg = lib.optionalString (cfg.tlsCertificate != null)
+     "tls ${cfg.tlsCertificate} ${cfg.tlsCertificateKey}";
+-  logCfg = optionalString cfg.enableMessageLogging
++  logCfg = lib.optionalString cfg.enableMessageLogging
+     "message-store fs ${stateDir}/logs";
  
-@@ -16,25 +13,25 @@ in
+   configFile = pkgs.writeText "soju.conf" ''
+@@ -20,8 +17,8 @@ let
+     ${tlsCfg}
+     db sqlite3 ${stateDir}/soju.db
+     ${logCfg}
+-    http-origin ${concatStringsSep " " cfg.httpOrigins}
+-    accept-proxy-ip ${concatStringsSep " " cfg.acceptProxyIP}
++    http-origin ${lib.concatStringsSep " " cfg.httpOrigins}
++    accept-proxy-ip ${lib.concatStringsSep " " cfg.acceptProxyIP}
  
-     services.softether = {
+     ${cfg.extraConfig}
+   '';
+@@ -34,12 +31,12 @@ in
+   ###### interface
  
--      enable = mkEnableOption "SoftEther VPN services";
-+      enable = lib.mkEnableOption "SoftEther VPN services";
+   options.services.soju = {
+-    enable = mkEnableOption "soju";
++    enable = lib.mkEnableOption "soju";
  
--      package = mkPackageOption pkgs "softether" { };
-+      package = lib.mkPackageOption pkgs "softether" { };
+-    package = mkPackageOption pkgs "soju" { };
++    package = lib.mkPackageOption pkgs "soju" { };
  
--      vpnserver.enable = mkEnableOption "SoftEther VPN Server";
-+      vpnserver.enable = lib.mkEnableOption "SoftEther VPN Server";
+-    listen = mkOption {
+-      type = types.listOf types.str;
++    listen = lib.mkOption {
++      type = lib.types.listOf lib.types.str;
+       default = [ ":6697" ];
+       description = ''
+         Where soju should listen for incoming connections. See the
+@@ -48,43 +45,43 @@ in
+       '';
+     };
  
--      vpnbridge.enable = mkEnableOption "SoftEther VPN Bridge";
-+      vpnbridge.enable = lib.mkEnableOption "SoftEther VPN Bridge";
+-    hostName = mkOption {
+-      type = types.str;
++    hostName = lib.mkOption {
++      type = lib.types.str;
+       default = config.networking.hostName;
+-      defaultText = literalExpression "config.networking.hostName";
++      defaultText = lib.literalExpression "config.networking.hostName";
+       description = "Server hostname.";
+     };
  
-       vpnclient = {
--        enable = mkEnableOption "SoftEther VPN Client";
--        up = mkOption {
--          type = types.lines;
-+        enable = lib.mkEnableOption "SoftEther VPN Client";
-+        up = lib.mkOption {
-+          type = lib.types.lines;
-           default = "";
-           description = ''
-             Shell commands executed when the Virtual Network Adapter(s) is/are starting.
-           '';
-         };
--        down = mkOption {
--          type = types.lines;
-+        down = lib.mkOption {
-+          type = lib.types.lines;
-           default = "";
-           description = ''
-             Shell commands executed when the Virtual Network Adapter(s) is/are shutting down.
-@@ -42,8 +39,8 @@ in
-         };
-       };
+-    tlsCertificate = mkOption {
+-      type = types.nullOr types.path;
++    tlsCertificate = lib.mkOption {
++      type = lib.types.nullOr lib.types.path;
+       default = null;
+       example = "/var/host.cert";
+       description = "Path to server TLS certificate.";
+     };
  
--      dataDir = mkOption {
--        type = types.path;
-+      dataDir = lib.mkOption {
-+        type = lib.types.path;
-         default = "/var/lib/softether";
-         description = ''
-           Data directory for SoftEther VPN.
-@@ -56,9 +53,9 @@ in
+-    tlsCertificateKey = mkOption {
+-      type = types.nullOr types.path;
++    tlsCertificateKey = lib.mkOption {
++      type = lib.types.nullOr lib.types.path;
+       default = null;
+       example = "/var/host.key";
+       description = "Path to server TLS certificate key.";
+     };
+ 
+-    enableMessageLogging = mkOption {
+-      type = types.bool;
++    enableMessageLogging = lib.mkOption {
++      type = lib.types.bool;
+       default = true;
+       description = "Whether to enable message logging.";
+     };
+ 
+-    adminSocket.enable = mkOption {
+-      type = types.bool;
++    adminSocket.enable = lib.mkOption {
++      type = lib.types.bool;
+       default = true;
+       description = ''
+         Listen for admin connections from sojuctl at /run/soju/admin.
+       '';
+     };
+ 
+-    httpOrigins = mkOption {
+-      type = types.listOf types.str;
++    httpOrigins = lib.mkOption {
++      type = lib.types.listOf lib.types.str;
+       default = [];
+       description = ''
+         List of allowed HTTP origins for WebSocket listeners. The parameters are
+@@ -93,8 +90,8 @@ in
+       '';
+     };
+ 
+-    acceptProxyIP = mkOption {
+-      type = types.listOf types.str;
++    acceptProxyIP = lib.mkOption {
++      type = lib.types.listOf lib.types.str;
+       default = [];
+       description = ''
+         Allow the specified IPs to act as a proxy. Proxys have the ability to
+@@ -104,8 +101,8 @@ in
+       '';
+     };
+ 
+-    extraConfig = mkOption {
+-      type = types.lines;
++    extraConfig = lib.mkOption {
++      type = lib.types.lines;
+       default = "";
+       description = "Lines added verbatim to the configuration file.";
+     };
+@@ -113,7 +110,7 @@ in
  
    ###### implementation
  
--  config = mkIf cfg.enable (
-+  config = lib.mkIf cfg.enable (
+-  config = mkIf cfg.enable {
++  config = lib.mkIf cfg.enable {
+     assertions = [
+       {
+         assertion = (cfg.tlsCertificate != null) == (cfg.tlsCertificateKey != null);
+@@ -141,5 +138,5 @@ in
+     };
+   };
  
--    mkMerge [{
-+    lib.mkMerge [{
-       environment.systemPackages = [ package ];
- 
-       systemd.services.softether-init = {
-@@ -81,7 +78,7 @@ in
-       };
-     }
- 
--    (mkIf cfg.vpnserver.enable {
-+    (lib.mkIf cfg.vpnserver.enable {
-       systemd.services.vpnserver = {
-         description = "SoftEther VPN Server";
-         after = [ "softether-init.service" ];
-@@ -102,7 +99,7 @@ in
-       };
-     })
- 
--    (mkIf cfg.vpnbridge.enable {
-+    (lib.mkIf cfg.vpnbridge.enable {
-       systemd.services.vpnbridge = {
-         description = "SoftEther VPN Bridge";
-         after = [ "softether-init.service" ];
-@@ -123,7 +120,7 @@ in
-       };
-     })
- 
--    (mkIf cfg.vpnclient.enable {
-+    (lib.mkIf cfg.vpnclient.enable {
-       systemd.services.vpnclient = {
-         description = "SoftEther VPN Client";
-         after = [ "softether-init.service" ];
+-  meta.maintainers = with maintainers; [ malte-v ];
++  meta.maintainers = with lib.maintainers; [ malte-v ];
+ }

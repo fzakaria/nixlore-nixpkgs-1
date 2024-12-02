@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "2403772980ygy" <2403772980ygy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] folio: 24.13 -> 24.14
-Date: Mon, 02 Dec 2024 02:08:31 +0000
-Message-ID: <360942.c2510413928@nixpkgs.nixlore.dev>
-In-Reply-To: <360942@nixpkgs.nixlore.dev>
-References: <360942@nixpkgs.nixlore.dev>
+Subject: Re: XMonad failed to start with sddm
+Date: Mon, 02 Dec 2024 02:13:48 +0000
+Message-ID: <360936.c2510419298@nixpkgs.nixlore.dev>
+In-Reply-To: <360936@nixpkgs.nixlore.dev>
+References: <360936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360942#issuecomment-2510413928
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/360936#issuecomment-2510419298
+X-GitHub-Login: 2403772980ygy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build folio
+I do need help on how to get the xorg log with Path 1.

@@ -1,33 +1,31 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/ananicy: fix eval when hardened kernel is used with ananicy-cpp
-Date: Mon, 02 Dec 2024 18:48:36 +0000
-Message-ID: <361172@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/ananicy: fix eval when hardened kernel is used with ananicy-cpp
+Date: Mon, 02 Dec 2024 18:48:37 +0000
+Message-ID: <361172.patch.a86b5873b6e3@nixpkgs.nixlore.dev>
+In-Reply-To: <361172@nixpkgs.nixlore.dev>
+References: <361172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361172
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361172/commits/a86b5873b6e303c33ab330165d6fb7d7ca64079c
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes https://github.com/NixOS/nixpkgs/issues/360957
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-- [x] Tested, as applicable:
-  - With my own configuration (https://github.com/JohnRTitor/nix-conf/commit/d5b1cfa026137cb16637cf82e4e39e33d542560e)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/misc/ananicy.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/361172
-base-commit: 6f99314d0c38cda55ac33e38df6eabf874de3dc6
+diff --git a/nixos/modules/services/misc/ananicy.nix b/nixos/modules/services/misc/ananicy.nix
+index 2129868a2919..5731f93ae50a 100644
+--- a/nixos/modules/services/misc/ananicy.nix
++++ b/nixos/modules/services/misc/ananicy.nix
+@@ -22,7 +22,7 @@ let
+   # Ananicy-CPP with BPF is not supported on hardened kernels https://github.com/NixOS/nixpkgs/issues/327382
+   finalPackage =
+     if (servicename == "ananicy-cpp" && config.boot.kernelPackages.isHardened) then
+-      (cfg.package { withBpf = false; })
++      (cfg.package.override { withBpf = false; })
+     else
+       cfg.package;
+ in

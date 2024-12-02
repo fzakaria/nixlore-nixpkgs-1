@@ -1,15 +1,15 @@
-From: "justinas" <justinas@users.noreply.github.com>
+From: "daniel-fahey" <daniel-fahey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ffmpeg > 6.0 should have oneVPL enabled
-Date: Sun, 01 Dec 2024 15:53:48 +0000
-Message-ID: <303074.c2509858159@nixpkgs.nixlore.dev>
-In-Reply-To: <303074@nixpkgs.nixlore.dev>
-References: <303074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terminusdb: init at 12.0.2
+Date: Mon, 02 Dec 2024 17:33:29 +0000
+Message-ID: <303209.c2512244257@nixpkgs.nixlore.dev>
+In-Reply-To: <303209@nixpkgs.nixlore.dev>
+References: <303209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303074#issuecomment-2509858159
-X-GitHub-Login: justinas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303209#issuecomment-2512244257
+X-GitHub-Login: daniel-fahey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As part of https://github.com/NixOS/nixpkgs/pull/354936, I tested VPL on i3-10100 (Gen11 graphics). It works with caveats, see https://github.com/NixOS/nixpkgs/pull/354936#issuecomment-2509855886 for more info.
+Thank you for the excellent review @SuperSandro2000 I've not yet had the time to get back to this, but hopefully will do before the new year.

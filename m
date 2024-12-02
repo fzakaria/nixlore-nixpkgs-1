@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.cyipopt: init at 1.5.0
-Date: Mon, 02 Dec 2024 11:59:03 +0000
-Message-ID: <349036.rc1865725963@nixpkgs.nixlore.dev>
+Date: Mon, 02 Dec 2024 12:14:58 +0000
+Message-ID: <349036.rc1865746825@nixpkgs.nixlore.dev>
 In-Reply-To: <349036.rc1803181124@nixpkgs.nixlore.dev>
 References: <349036@nixpkgs.nixlore.dev> <349036.rc1803181124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349036#discussion_r1865725963
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349036#discussion_r1865746825
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,10 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +  pythonImportsCheck = [ "cyipopt" ];
 > +
 
-Oh right, they run automatically.
-I think that it is better to explicitly add
-```nix
-nativeCheckInputs = [
-  pytestCheckHook
-];
-```
+Sure, it makes more sense, done, thanks.
+And I still have this `python3.12-cyipopt> ================== 30 passed, 63 skipped, 1 warning in 0.31s ===================`

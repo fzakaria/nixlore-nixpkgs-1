@@ -1,15 +1,17 @@
-From: "msgilligan" <msgilligan@users.noreply.github.com>
+From: "sellout" <sellout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Kotlin compiler can't find "class roots" when compiling with `gradle` and `jdk23` via `javaToolchains`
-Date: Mon, 02 Dec 2024 15:29:39 +0000
-Message-ID: <360954.c2511853652@nixpkgs.nixlore.dev>
-In-Reply-To: <360954@nixpkgs.nixlore.dev>
-References: <360954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unison-ucm: 0.5.27 -> 0.5.28, add native aarch64-darwin support
+Date: Mon, 02 Dec 2024 15:37:46 +0000
+Message-ID: <360905.r2473057001@nixpkgs.nixlore.dev>
+In-Reply-To: <360905@nixpkgs.nixlore.dev>
+References: <360905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/360954#issuecomment-2511853652
-X-GitHub-Login: msgilligan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360905#pullrequestreview-2473057001
+X-GitHub-Login: sellout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Another way of describing the issue would be that for `temurin-bin-23` the root of the Nix package is the same as the `JAVA_HOME`, but for `jdk23` the `JAVA_HOME` is the `lib/openjdk` subdirectory of the Nix package.
+Approved.
+
+Reviewed-by: sellout <sellout@users.noreply.github.com>

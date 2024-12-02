@@ -1,12 +1,12 @@
 From: "Louis Orleans" <louis@orleans.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] fishPlugins.nvm: init at 2.2.16
-Date: Mon, 02 Dec 2024 19:20:41 +0000
-Message-ID: <361183.patch.a8a16d2bed54@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] fishPlugins.osx: init unversioned
+Date: Mon, 02 Dec 2024 19:20:42 +0000
+Message-ID: <361183.patch.61fdf54fb200@nixpkgs.nixlore.dev>
 In-Reply-To: <361183@nixpkgs.nixlore.dev>
 References: <361183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361183/commits/a8a16d2bed54f46fa797c56dc07787dd965170c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361183/commits/61fdf54fb200935e8d81c17e58ec8a2487b1e538
 X-GitHub-Login: dudeofawesome
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,61 +14,55 @@ Content-Transfer-Encoding: 8bit
 
 ---
  pkgs/shells/fish/plugins/default.nix |  2 ++
- pkgs/shells/fish/plugins/nvm.nix     | 35 ++++++++++++++++++++++++++++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/shells/fish/plugins/nvm.nix
+ pkgs/shells/fish/plugins/osx.nix     | 29 ++++++++++++++++++++++++++++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/shells/fish/plugins/osx.nix
 
 diff --git a/pkgs/shells/fish/plugins/default.nix b/pkgs/shells/fish/plugins/default.nix
-index 3b6d7673b006..f47ef44c29da 100644
+index f47ef44c29da..e592269b9e73 100644
 --- a/pkgs/shells/fish/plugins/default.nix
 +++ b/pkgs/shells/fish/plugins/default.nix
-@@ -56,6 +56,8 @@ lib.makeScope newScope (self: with self; {
+@@ -58,6 +58,8 @@ lib.makeScope newScope (self: with self; {
  
-   node-version = callPackage ./node-version.nix { };
+   nvm = callPackage ./nvm.nix { };
  
-+  nvm = callPackage ./nvm.nix { };
++  osx = callPackage ./osx.nix { };
 +
    pisces = callPackage ./pisces.nix { };
  
    plugin-git = callPackage ./plugin-git.nix { };
-diff --git a/pkgs/shells/fish/plugins/nvm.nix b/pkgs/shells/fish/plugins/nvm.nix
+diff --git a/pkgs/shells/fish/plugins/osx.nix b/pkgs/shells/fish/plugins/osx.nix
 new file mode 100644
-index 000000000000..0e43b96d1219
+index 000000000000..c36f2abbf4b6
 --- /dev/null
-+++ b/pkgs/shells/fish/plugins/nvm.nix
-@@ -0,0 +1,35 @@
++++ b/pkgs/shells/fish/plugins/osx.nix
+@@ -0,0 +1,29 @@
 +{
 +  lib,
 +  buildFishPlugin,
 +  fetchFromGitHub,
-+  gitUpdater,
-+  fishtape_3,
++  unstableGitUpdater,
 +}:
 +
 +buildFishPlugin rec {
-+  pname = "nvm";
-+  version = "2.2.16";
++  pname = "osx";
++  version = "0-unstable-2019-01-14";
 +
 +  src = fetchFromGitHub {
-+    owner = "jorgebucaran";
-+    repo = "${pname}.fish";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-GTEkCm+OtxMS3zJI5gnFvvObkrpepq1349/LcEPQRDo=";
++    owner = "oh-my-fish";
++    repo = "plugin-${pname}";
++    rev = "27039b251201ec2e70d8e8052cbc59fa0ac3b3cd";
++    hash = "sha256-jSUIk3ewM6QnfoAtp16l96N1TlX6vR0d99dvEH53Xgw=";
 +  };
 +
 +  meta = {
 +    inherit (src.meta) homepage;
-+    description = "Node.js version manager crafted just for Fish";
++    description = "Integration with macOS Finder, iTunes, and more";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ dudeofawesome ];
 +  };
 +
 +  passthru = {
-+    updateScript = gitUpdater { };
++    updateScript = unstableGitUpdater { };
 +  };
-+
-+  checkPlugins = [ fishtape_3 ];
-+  checkPhase = ''
-+    fishtape tests/*.fish
-+  '';
 +}

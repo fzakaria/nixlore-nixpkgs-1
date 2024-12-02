@@ -1,65 +1,42 @@
 From: "Marco Rebhan" <me@dblsaiko.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] cplex: install desktop entry
-Date: Mon, 02 Dec 2024 14:19:30 +0000
-Message-ID: <361105.patch.e5e587880922@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] cplex: put openjdk in nativeBuildInputs
+Date: Mon, 02 Dec 2024 14:19:31 +0000
+Message-ID: <361105.patch.9351aae45269@nixpkgs.nixlore.dev>
 In-Reply-To: <361105@nixpkgs.nixlore.dev>
 References: <361105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361105/commits/e5e587880922d00fa025d5b1d13f3fd55577ba9c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361105/commits/9351aae45269f888708711d25e2fd8e60a7a7e7c
 X-GitHub-Login: dblsaiko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../science/math/cplex/default.nix             | 18 ++++++++++++++++--
- 1 file changed, 16 insertions(+), 2 deletions(-)
+ pkgs/applications/science/math/cplex/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/science/math/cplex/default.nix b/pkgs/applications/science/math/cplex/default.nix
-index 27568cdb2144..01309b6db7c3 100644
+index 01309b6db7c3..70f5cbbb266a 100644
 --- a/pkgs/applications/science/math/cplex/default.nix
 +++ b/pkgs/applications/science/math/cplex/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, makeWrapper, openjdk, gtk2, xorg, glibcLocales, releasePath ? null }:
-+{ lib, stdenv, makeDesktopItem, copyDesktopItems, makeWrapper, openjdk, gtk2, xorg, glibcLocales, releasePath ? null }:
- 
- # To use this package, you need to download your own cplex installer from IBM
- # and override the releasePath attribute to point to the location of the file.
-@@ -26,7 +26,7 @@ stdenv.mkDerivation rec {
+@@ -26,8 +26,8 @@ stdenv.mkDerivation rec {
      else
        releasePath;
  
--  nativeBuildInputs = [ makeWrapper ];
-+  nativeBuildInputs = [ copyDesktopItems makeWrapper ];
-   buildInputs = [ openjdk gtk2 xorg.libXtst glibcLocales ];
+-  nativeBuildInputs = [ copyDesktopItems makeWrapper ];
+-  buildInputs = [ openjdk gtk2 xorg.libXtst glibcLocales ];
++  nativeBuildInputs = [ copyDesktopItems makeWrapper openjdk ];
++  buildInputs = [ gtk2 xorg.libXtst glibcLocales ];
  
    unpackPhase = "cp $src $name";
-@@ -55,6 +55,9 @@ stdenv.mkDerivation rec {
-       $out/cpoptimizer/bin/x86-64_linux/cpoptimizer\
-       $out/bin
  
-+    mkdir -p $out/share/pixmaps
-+    ln -s $out/opl/oplide/icon.xpm $out/share/pixmaps/oplide.xpm
-+
-     mkdir -p $out/share/doc
-     mv $out/doc $out/share/doc/$name
+@@ -39,7 +39,7 @@ stdenv.mkDerivation rec {
+     runHook preBuild
  
-@@ -64,6 +67,17 @@ stdenv.mkDerivation rec {
-     runHook postInstall
+      export JAVA_TOOL_OPTIONS=-Djdk.util.zip.disableZip64ExtraFieldValidation=true
+-     sh $name LAX_VM ${openjdk}/bin/java -i silent -DLICENSE_ACCEPTED=TRUE -DUSER_INSTALL_DIR=$out
++    sh $name LAX_VM "$(command -v java)" -i silent -DLICENSE_ACCEPTED=TRUE -DUSER_INSTALL_DIR=$out
+ 
+     runHook postBuild
    '';
- 
-+  desktopItems = [
-+    (makeDesktopItem {
-+      name = "oplide";
-+      desktopName = "IBM ILOG CPLEX Optimization Studio";
-+      genericName = "Optimization Software";
-+      icon = "oplide";
-+      exec = "oplide";
-+      categories = [ "Development" "IDE" "Math" "Science" ];
-+    })
-+  ];
-+
-   fixupPhase =
-   let
-     libraryPath = lib.makeLibraryPath [ stdenv.cc.cc gtk2 xorg.libXtst ];

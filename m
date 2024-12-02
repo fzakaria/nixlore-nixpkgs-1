@@ -1,15 +1,15 @@
-From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fsautocomplete: 0.73.2 -> 0.75.0
-Date: Mon, 02 Dec 2024 23:02:38 +0000
-Message-ID: <360986.c2513159049@nixpkgs.nixlore.dev>
-In-Reply-To: <360986@nixpkgs.nixlore.dev>
-References: <360986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsStatic.ruff: ignore tests
+Date: Mon, 02 Dec 2024 23:07:05 +0000
+Message-ID: <360680.c2513164708@nixpkgs.nixlore.dev>
+In-Reply-To: <360680@nixpkgs.nixlore.dev>
+References: <360680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360986#issuecomment-2513159049
-X-GitHub-Login: MikaelFangel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360680#issuecomment-2513164708
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #340194 and supersedes #341231
+Thank you !

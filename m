@@ -1,29 +1,29 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.pandera: init at 0.20.4
-Date: Mon, 02 Dec 2024 17:27:27 +0000
-Message-ID: <354391.c2512229135@nixpkgs.nixlore.dev>
-In-Reply-To: <354391@nixpkgs.nixlore.dev>
-References: <354391@nixpkgs.nixlore.dev>
+Date: Mon, 02 Dec 2024 17:48:04 +0000
+Message-ID: <354391.rc1866322574@nixpkgs.nixlore.dev>
+In-Reply-To: <354391.patch.093faf756d38@nixpkgs.nixlore.dev>
+References: <354391@nixpkgs.nixlore.dev> <354391.patch.093faf756d38@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354391#issuecomment-2512229135
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354391#discussion_r1866322574
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Tests fail on Darwin
-> 
-> ```
-> =========================== short test summary info ============================
-> FAILED tests/geopandas/test_engine.py::test_engine_geometry_coerce_crs[data_container0] - pyproj.exceptions.ProjError: Error creating Transformer from CRS.: (Interna...
-> FAILED tests/geopandas/test_engine.py::test_engine_geometry_coerce_crs[data_container1] - pyproj.exceptions.ProjError: Error creating Transformer from CRS.: (Interna...
-> FAILED tests/geopandas/test_engine.py::test_engine_geometry_coerce_crs[data_container2] - pyproj.exceptions.ProjError: Error creating Transformer from CRS.: (Interna...
-> FAILED tests/geopandas/test_engine.py::test_engine_geometry_coerce_crs[data_container3] - pyproj.exceptions.ProjError: Error creating Transformer from CRS.: (Interna...
-> FAILED tests/geopandas/test_geopandas.py::test_schema_dtype_crs_with_coerce[gdf_args2-False] - pandera.errors.SchemaError: Error while coercing 'geometry' to type geometr...
-> = 5 failed, 3058 passed, 40 skipped, 6 xfailed, 6896 warnings in 152.70s (0:02:32) =
-> ```
-> 
-> Please fix or disable these tests, if the error is not major.
+> diff --git a/pkgs/development/python-modules/pandera/default.nix b/pkgs/development/python-modules/pandera/default.nix
+> @@ -0,0 +1,134 @@
+> [...]
+> +    [
+> +      "tests/fastapi/test_app.py" # tries to access network
+> +      "tests/core/test_docs_setting_column_widths.py" # tests doc generation, requires sphinx
+> +      "tests/modin" # requires modin, not in nixpkgs
+> +      "tests/mypy/test_static_type_checking.py" # some typing failures
+> +      "tests/pyspark" # requires spark
+> +    ]
+> +    ++ lib.optionals stdenv.isDarwin [
 
-Thanks, disabled the tests [on Darwin, with more or less useful explanation].
+```suggestion
+    ++ lib.optionals stdenv.hostPlatform.isDarwin [
+```

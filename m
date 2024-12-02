@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "vinnymeller" <vinnymeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gg-jj: init at 0.23.0
-Date: Mon, 02 Dec 2024 03:06:45 +0000
-Message-ID: <360354.c2510469506@nixpkgs.nixlore.dev>
-In-Reply-To: <360354@nixpkgs.nixlore.dev>
-References: <360354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.uxsim: 1.7.0 -> 1.7.1
+Date: Mon, 02 Dec 2024 03:09:13 +0000
+Message-ID: <360168.r2471668019@nixpkgs.nixlore.dev>
+In-Reply-To: <360168@nixpkgs.nixlore.dev>
+References: <360168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360354#issuecomment-2510469506
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360168#pullrequestreview-2471668019
+X-GitHub-Login: vinnymeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Version check fails on darwin (because it generates darwin bundle?) Please add `optionals`
+Approved.
+
+Reviewed-by: vinnymeller <vinnymeller@users.noreply.github.com>

@@ -1,50 +1,57 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "Alexis Hildebrandt" <afh@surryhill.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] remind: use gitUpdater
-Date: Mon, 02 Dec 2024 05:19:19 +0000
-Message-ID: <360976@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] remind: use gitUpdater
+Date: Mon, 02 Dec 2024 05:19:20 +0000
+Message-ID: <360976.patch.12c0a74afb0a@nixpkgs.nixlore.dev>
+In-Reply-To: <360976@nixpkgs.nixlore.dev>
+References: <360976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360976
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360976/commits/12c0a74afb0a2203db403dd3dbb6a4a7a387a014
 X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* Use `nix-update-script` for automated updates using [r-ryantm](https://github.com/r-ryantm)
-
-How would the current maintainers feel about me also becoming a maintainer for this package?
-This would allow me to merge updates through r-ryantm created update PRs.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/re/remind/package.nix | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/360976
-base-commit: cf793a6ae02dafbc1a8ee4bad8a6b0ea1d280cf9
+diff --git a/pkgs/by-name/re/remind/package.nix b/pkgs/by-name/re/remind/package.nix
+index b460c651b6b3..92fbbe740539 100644
+--- a/pkgs/by-name/re/remind/package.nix
++++ b/pkgs/by-name/re/remind/package.nix
+@@ -1,7 +1,8 @@
+ {
+   lib,
+   stdenv,
+-  fetchurl,
++  fetchFromGitea,
++  gitUpdater,
+   tk,
+   tclPackages,
+   tcl,
+@@ -17,9 +18,12 @@ tcl.mkTclDerivation rec {
+   pname = "remind";
+   version = "05.01.01";
+ 
+-  src = fetchurl {
+-    url = "https://dianne.skoll.ca/projects/remind/download/remind-${version}.tar.gz";
+-    hash = "sha256-906V9QdFHKJ1+uXv9zrFz9swfeVr/kxgkgKkGsscUY0=";
++  src = fetchFromGitea {
++    domain = "git.skoll.ca";
++    owner = "Skollsoft-Public";
++    repo = "Remind";
++    rev = version;
++    hash = "sha256-2qsJIdBsIttgofjB9Zd566I95mxkO7BTwUNPe50+bEY=";
+   };
+ 
+   propagatedBuildInputs = lib.optionals withGui [
+@@ -44,6 +48,8 @@ tcl.mkTclDerivation rec {
+     "-DHAVE_UNSETENV"
+   ]);
+ 
++  passthru.updateScript = gitUpdater { };
++
+   meta = with lib; {
+     homepage = "https://dianne.skoll.ca/projects/remind/";
+     description = "Sophisticated calendar and alarm program for the console";

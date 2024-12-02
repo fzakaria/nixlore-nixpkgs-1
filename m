@@ -1,15 +1,17 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/filesystems: Format
-Date: Mon, 02 Dec 2024 23:37:44 +0000
-Message-ID: <357495.closed.1733182664@nixpkgs.nixlore.dev>
-In-Reply-To: <357495@nixpkgs.nixlore.dev>
-References: <357495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] plasticity: 24.2.4 -> 24.2.6
+Date: Mon, 02 Dec 2024 23:38:22 +0000
+Message-ID: <357411.r2474163985@nixpkgs.nixlore.dev>
+In-Reply-To: <357411@nixpkgs.nixlore.dev>
+References: <357411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357495
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357411#pullrequestreview-2474163985
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Changes requested.
+
+Please, separate the formatting changes in a specific commit.

@@ -1,17 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.snacks-nvim: 2024-11-26 -> 2024-12-01
-Date: Mon, 02 Dec 2024 07:32:58 +0000
-Message-ID: <360824.r2471928000@nixpkgs.nixlore.dev>
-In-Reply-To: <360824@nixpkgs.nixlore.dev>
-References: <360824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] autosuspend: 7.0.2 -> 7.0.3
+Date: Mon, 02 Dec 2024 07:33:00 +0000
+Message-ID: <360963.c2510775044@nixpkgs.nixlore.dev>
+In-Reply-To: <360963@nixpkgs.nixlore.dev>
+References: <360963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360824#pullrequestreview-2471928000
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360963#issuecomment-2510775044
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Merge completed (#306934)

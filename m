@@ -1,48 +1,31 @@
-From: "gui-wf" <gui-wf@users.noreply.github.com>
+From: "Guilherme Baeta Fontes" <48162143+gui-baeta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/gnupg: fix typo
-Date: Mon, 02 Dec 2024 12:50:52 +0000
-Message-ID: <361074@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/gnupg: fix typo
+Date: Mon, 02 Dec 2024 12:50:53 +0000
+Message-ID: <361074.patch.2ae24b12461e@nixpkgs.nixlore.dev>
+In-Reply-To: <361074@nixpkgs.nixlore.dev>
+References: <361074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361074
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361074/commits/2ae24b12461ece3c37f2fbe6e8674377ae8a330e
 X-GitHub-Login: gui-wf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix typo in the description of the program module for gnupg.
-"attriutes" -> "attributes"
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/programs/gnupg.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/361074
-base-commit: f5308303dd77929fedee7dcf0c65a50b09eba67c
+diff --git a/nixos/modules/programs/gnupg.nix b/nixos/modules/programs/gnupg.nix
+index eb983d9ce78a..97cd47ba3eb8 100644
+--- a/nixos/modules/programs/gnupg.nix
++++ b/nixos/modules/programs/gnupg.nix
+@@ -58,7 +58,7 @@ in
+       defaultText = lib.literalMD "matching the configured desktop environment or `pkgs.pinentry-curses`";
+       description = ''
+         Which pinentry package to use. The path to the mainProgram as defined in
+-        the package's meta attriutes will be set in /etc/gnupg/gpg-agent.conf.
++        the package's meta attributes will be set in /etc/gnupg/gpg-agent.conf.
+         If not set by the user, it'll pick an appropriate flavor depending on the
+         system configuration (qt flavor for lxqt and plasma5, gtk2 for xfce,
+         gnome3 on all other systems with X enabled, curses otherwise).

@@ -1,15 +1,15 @@
-From: "pedorich-n" <pedorich-n@users.noreply.github.com>
+From: "wirew0rm" <wirew0rm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/netdata: fix permissions for some collectors
-Date: Sat, 30 Nov 2024 05:45:03 +0000
-Message-ID: <340073.c2508843292@nixpkgs.nixlore.dev>
-In-Reply-To: <340073@nixpkgs.nixlore.dev>
-References: <340073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] binaryen: 118 -> 119
+Date: Mon, 02 Dec 2024 08:15:39 +0000
+Message-ID: <340130.c2510850855@nixpkgs.nixlore.dev>
+In-Reply-To: <340130@nixpkgs.nixlore.dev>
+References: <340130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340073#issuecomment-2508843292
-X-GitHub-Login: pedorich-n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340130#issuecomment-2510850855
+X-GitHub-Login: wirew0rm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased PR after https://github.com/NixOS/nixpkgs/pull/335623
+#343743 is now merged and updated binaryen to 119

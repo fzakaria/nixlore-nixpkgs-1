@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.es-client: 8.15.1 -> 8.15.2
-Date: Mon, 02 Dec 2024 13:26:13 +0000
-Message-ID: <360932.merged.1733145973@nixpkgs.nixlore.dev>
-In-Reply-To: <360932@nixpkgs.nixlore.dev>
-References: <360932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-bgrt-plymouth: 0-unstable-2023-03-10 -> 0-unstable-2024-10-25
+Date: Mon, 02 Dec 2024 13:26:34 +0000
+Message-ID: <360927.r2472700105@nixpkgs.nixlore.dev>
+In-Reply-To: <360927@nixpkgs.nixlore.dev>
+References: <360927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360932
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360927#pullrequestreview-2472700105
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 06af2cf911c77df64adaba890af7544efe56c778.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

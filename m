@@ -1,169 +1,214 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/53] nixos/networking.nat.nftables: remove `with lib;`
-Date: Mon, 02 Dec 2024 23:41:31 +0000
-Message-ID: <361256.patch.68b22e632182@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/53] nixos/networking.nat: remove `with lib;`
+Date: Mon, 02 Dec 2024 23:41:32 +0000
+Message-ID: <361256.patch.67d5229a5928@nixpkgs.nixlore.dev>
 In-Reply-To: <361256@nixpkgs.nixlore.dev>
 References: <361256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361256/commits/68b22e632182784cc1a6c0f72546f1a84eacad13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361256/commits/67d5229a5928197ef20f26fab15e73a4980de171
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../services/networking/nat-nftables.nix      | 49 +++++++++----------
- 1 file changed, 23 insertions(+), 26 deletions(-)
+ nixos/modules/services/networking/nat.nix | 70 +++++++++++------------
+ 1 file changed, 33 insertions(+), 37 deletions(-)
 
-diff --git a/nixos/modules/services/networking/nat-nftables.nix b/nixos/modules/services/networking/nat-nftables.nix
-index 891559071c9e..75f58664ce78 100644
---- a/nixos/modules/services/networking/nat-nftables.nix
-+++ b/nixos/modules/services/networking/nat-nftables.nix
-@@ -1,7 +1,4 @@
- { config, lib, ... }:
+diff --git a/nixos/modules/services/networking/nat.nix b/nixos/modules/services/networking/nat.nix
+index 71a719d6d8db..2c7eceacc7b8 100644
+--- a/nixos/modules/services/networking/nat.nix
++++ b/nixos/modules/services/networking/nat.nix
+@@ -1,16 +1,12 @@
+ # This module enables Network Address Translation (NAT).
+ # XXX: todo: support multiple upstream links
+ # see http://yesican.chsoft.biz/lartc/MultihomedLinuxNetworking.html
+-
+ {
+   config,
+   lib,
+   pkgs,
+   ...
+ }:
 -
 -with lib;
 -
  let
+ 
    cfg = config.networking.nat;
+@@ -21,8 +17,8 @@ in
  
-@@ -9,16 +6,16 @@ let
-   dest = mkDest cfg.externalIP;
-   destIPv6 = mkDest cfg.externalIPv6;
+   options = {
  
--  toNftSet = list: concatStringsSep ", " list;
--  toNftRange = ports: replaceStrings [ ":" ] [ "-" ] (toString ports);
-+  toNftSet = list: lib.concatStringsSep ", " list;
-+  toNftRange = ports: lib.replaceStrings [ ":" ] [ "-" ] (toString ports);
- 
-   ifaceSet = toNftSet (map (x: ''"${x}"'') cfg.internalInterfaces);
-   ipSet = toNftSet cfg.internalIPs;
-   ipv6Set = toNftSet cfg.internalIPv6s;
--  oifExpr = optionalString (cfg.externalInterface != null) ''oifname "${cfg.externalInterface}"'';
-+  oifExpr = lib.optionalString (cfg.externalInterface != null) ''oifname "${cfg.externalInterface}"'';
- 
-   # Whether given IP (plus optional port) is an IPv6.
--  isIPv6 = ip: length (lib.splitString ":" ip) > 2;
-+  isIPv6 = ip: lib.length (lib.splitString ":" ip) > 2;
- 
-   splitIPPorts =
-     IPPorts:
-@@ -27,8 +24,8 @@ let
-       m = builtins.match "${matchIP}:([0-9-]+)" IPPorts;
-     in
-     {
--      IP = if m == null then throw "bad ip:ports `${IPPorts}'" else elemAt m 0;
--      ports = if m == null then throw "bad ip:ports `${IPPorts}'" else elemAt m 1;
-+      IP = if m == null then throw "bad ip:ports `${IPPorts}'" else lib.elemAt m 0;
-+      ports = if m == null then throw "bad ip:ports `${IPPorts}'" else lib.elemAt m 1;
+-    networking.nat.enable = mkOption {
+-      type = types.bool;
++    networking.nat.enable = lib.mkOption {
++      type = lib.types.bool;
+       default = false;
+       description = ''
+         Whether to enable Network Address Translation (NAT). A
+@@ -32,16 +28,16 @@ in
+       '';
      };
  
-   mkTable =
-@@ -56,7 +53,7 @@ let
-       # nftables maps for port forward loopback dnat
-       # daddr . l4proto . dport : addr . port
-       fwdLoopDnatMap = toNftSet (
--        concatMap (
-+        lib.concatMap (
-           fwd:
-           map (
-             loopbackip:
-@@ -76,17 +73,17 @@ let
-       chain pre {
-         type nat hook prerouting priority dstnat;
+-    networking.nat.enableIPv6 = mkOption {
+-      type = types.bool;
++    networking.nat.enableIPv6 = lib.mkOption {
++      type = lib.types.bool;
+       default = false;
+       description = ''
+         Whether to enable IPv6 NAT.
+       '';
+     };
  
--        ${optionalString (fwdMap != "") ''
-+        ${lib.optionalString (fwdMap != "") ''
-           iifname "${cfg.externalInterface}" meta l4proto { tcp, udp } dnat ${
--            optionalString (externalIP != null) "${ipVer} daddr . "
-+            lib.optionalString (externalIP != null) "${ipVer} daddr . "
-           }meta l4proto . th dport map { ${fwdMap} } comment "port forward"
-         ''}
+-    networking.nat.internalInterfaces = mkOption {
+-      type = types.listOf types.str;
++    networking.nat.internalInterfaces = lib.mkOption {
++      type = lib.types.listOf lib.types.str;
+       default = [ ];
+       example = [ "eth0" ];
+       description = ''
+@@ -51,8 +47,8 @@ in
+       '';
+     };
  
--        ${optionalString (fwdLoopDnatMap != "") ''
-+        ${lib.optionalString (fwdLoopDnatMap != "") ''
-           meta l4proto { tcp, udp } dnat ${ipVer} daddr . meta l4proto . th dport map { ${fwdLoopDnatMap} } comment "port forward loopback from other hosts behind NAT"
-         ''}
+-    networking.nat.internalIPs = mkOption {
+-      type = types.listOf types.str;
++    networking.nat.internalIPs = lib.mkOption {
++      type = lib.types.listOf lib.types.str;
+       default = [ ];
+       example = [ "192.168.1.0/24" ];
+       description = ''
+@@ -62,8 +58,8 @@ in
+       '';
+     };
  
--        ${optionalString (dmzHost != null) ''
-+        ${lib.optionalString (dmzHost != null) ''
-           iifname "${cfg.externalInterface}" dnat ${dmzHost} comment "dmz"
-         ''}
-       }
-@@ -94,14 +91,14 @@ let
-       chain post {
-         type nat hook postrouting priority srcnat;
+-    networking.nat.internalIPv6s = mkOption {
+-      type = types.listOf types.str;
++    networking.nat.internalIPv6s = lib.mkOption {
++      type = lib.types.listOf lib.types.str;
+       default = [ ];
+       example = [ "fc00::/64" ];
+       description = ''
+@@ -73,8 +69,8 @@ in
+       '';
+     };
  
--        ${optionalString (ifaceSet != "") ''
-+        ${lib.optionalString (ifaceSet != "") ''
-           iifname { ${ifaceSet} } ${oifExpr} ${dest} comment "from internal interfaces"
-         ''}
--        ${optionalString (ipSet != "") ''
-+        ${lib.optionalString (ipSet != "") ''
-           ${ipVer} saddr { ${ipSet} } ${oifExpr} ${dest} comment "from internal IPs"
-         ''}
+-    networking.nat.externalInterface = mkOption {
+-      type = types.nullOr types.str;
++    networking.nat.externalInterface = lib.mkOption {
++      type = lib.types.nullOr lib.types.str;
+       default = null;
+       example = "eth1";
+       description = ''
+@@ -82,8 +78,8 @@ in
+       '';
+     };
  
--        ${optionalString (fwdLoopSnatSet != "") ''
-+        ${lib.optionalString (fwdLoopSnatSet != "") ''
-           iifname != "${cfg.externalInterface}" ${ipVer} daddr . meta l4proto . th dport { ${fwdLoopSnatSet} } masquerade comment "port forward loopback snat"
-         ''}
-       }
-@@ -109,7 +106,7 @@ let
-       chain out {
-         type nat hook output priority mangle;
+-    networking.nat.externalIP = mkOption {
+-      type = types.nullOr types.str;
++    networking.nat.externalIP = lib.mkOption {
++      type = lib.types.nullOr lib.types.str;
+       default = null;
+       example = "203.0.113.123";
+       description = ''
+@@ -95,8 +91,8 @@ in
+       '';
+     };
  
--        ${optionalString (fwdLoopDnatMap != "") ''
-+        ${lib.optionalString (fwdLoopDnatMap != "") ''
-           meta l4proto { tcp, udp } dnat ${ipVer} daddr . meta l4proto . th dport map { ${fwdLoopDnatMap} } comment "port forward loopback from the host itself"
-         ''}
-       }
-@@ -119,7 +116,7 @@ in
+-    networking.nat.externalIPv6 = mkOption {
+-      type = types.nullOr types.str;
++    networking.nat.externalIPv6 = lib.mkOption {
++      type = lib.types.nullOr lib.types.str;
+       default = null;
+       example = "2001:dc0:2001:11::175";
+       description = ''
+@@ -108,34 +104,34 @@ in
+       '';
+     };
  
- {
+-    networking.nat.forwardPorts = mkOption {
++    networking.nat.forwardPorts = lib.mkOption {
+       type =
+-        with types;
++        with lib.types;
+         listOf (submodule {
+           options = {
+-            sourcePort = mkOption {
++            sourcePort = lib.mkOption {
+               type = types.either types.int (types.strMatching "[[:digit:]]+:[[:digit:]]+");
+               example = 8080;
+               description = "Source port of the external interface; to specify a port range, use a string with a colon (e.g. \"60000:61000\")";
+             };
  
--  config = mkIf (config.networking.nftables.enable && cfg.enable) {
-+  config = lib.mkIf (config.networking.nftables.enable && cfg.enable) {
+-            destination = mkOption {
++            destination = lib.mkOption {
+               type = types.str;
+               example = "10.0.0.1:80";
+               description = "Forward connection to destination ip:port (or [ipv6]:port); to specify a port range, use ip:start-end";
+             };
+ 
+-            proto = mkOption {
++            proto = lib.mkOption {
+               type = types.str;
+               default = "tcp";
+               example = "udp";
+               description = "Protocol of forwarded connection";
+             };
+ 
+-            loopbackIPs = mkOption {
++            loopbackIPs = lib.mkOption {
+               type = types.listOf types.str;
+               default = [ ];
+-              example = literalExpression ''[ "55.1.2.3" ]'';
++              example = lib.literalExpression ''[ "55.1.2.3" ]'';
+               description = "Public IPs for NAT reflection; for connections to `loopbackip:sourcePort` from the host itself and from other hosts behind NAT";
+             };
+           };
+@@ -160,8 +156,8 @@ in
+       '';
+     };
+ 
+-    networking.nat.dmzHost = mkOption {
+-      type = types.nullOr types.str;
++    networking.nat.dmzHost = lib.mkOption {
++      type = lib.types.nullOr lib.types.str;
+       default = null;
+       example = "10.0.0.1";
+       description = ''
+@@ -172,7 +168,7 @@ in
+ 
+   };
+ 
+-  config = mkIf config.networking.nat.enable {
++  config = lib.mkIf config.networking.nat.enable {
  
      assertions = [
        {
-@@ -142,32 +139,32 @@ in
-         content = mkTable {
-           ipVer = "ip";
-           inherit dest ipSet;
--          forwardPorts = filter (x: !(isIPv6 x.destination)) cfg.forwardPorts;
-+          forwardPorts = lib.filter (x: !(isIPv6 x.destination)) cfg.forwardPorts;
-           inherit (cfg) dmzHost externalIP;
+@@ -198,18 +194,18 @@ in
+       kernelModules = [ "nf_nat_ftp" ];
+       kernel.sysctl =
+         {
+-          "net.ipv4.conf.all.forwarding" = mkOverride 99 true;
+-          "net.ipv4.conf.default.forwarding" = mkOverride 99 true;
++          "net.ipv4.conf.all.forwarding" = lib.mkOverride 99 true;
++          "net.ipv4.conf.default.forwarding" = lib.mkOverride 99 true;
+         }
+-        // optionalAttrs cfg.enableIPv6 {
++        // lib.optionalAttrs cfg.enableIPv6 {
+           # Do not prevent IPv6 autoconfiguration.
+           # See <http://strugglers.net/~andy/blog/2011/09/04/linux-ipv6-router-advertisements-and-forwarding/>.
+-          "net.ipv6.conf.all.accept_ra" = mkOverride 99 2;
+-          "net.ipv6.conf.default.accept_ra" = mkOverride 99 2;
++          "net.ipv6.conf.all.accept_ra" = lib.mkOverride 99 2;
++          "net.ipv6.conf.default.accept_ra" = lib.mkOverride 99 2;
+ 
+           # Forward IPv6 packets.
+-          "net.ipv6.conf.all.forwarding" = mkOverride 99 true;
+-          "net.ipv6.conf.default.forwarding" = mkOverride 99 true;
++          "net.ipv6.conf.all.forwarding" = lib.mkOverride 99 true;
++          "net.ipv6.conf.default.forwarding" = lib.mkOverride 99 true;
          };
-       };
--      "nixos-nat6" = mkIf cfg.enableIPv6 {
-+      "nixos-nat6" = lib.mkIf cfg.enableIPv6 {
-         family = "ip6";
-         name = "nixos-nat";
-         content = mkTable {
-           ipVer = "ip6";
-           dest = destIPv6;
-           ipSet = ipv6Set;
--          forwardPorts = filter (x: isIPv6 x.destination) cfg.forwardPorts;
-+          forwardPorts = lib.filter (x: isIPv6 x.destination) cfg.forwardPorts;
-           dmzHost = null;
-           externalIP = cfg.externalIPv6;
-         };
-       };
      };
  
--    networking.firewall.extraForwardRules = optionalString config.networking.firewall.filterForward ''
--      ${optionalString (ifaceSet != "") ''
-+    networking.firewall.extraForwardRules = lib.optionalString config.networking.firewall.filterForward ''
-+      ${lib.optionalString (ifaceSet != "") ''
-         iifname { ${ifaceSet} } ${oifExpr} accept comment "from internal interfaces"
-       ''}
--      ${optionalString (ipSet != "") ''
-+      ${lib.optionalString (ipSet != "") ''
-         ip saddr { ${ipSet} } ${oifExpr} accept comment "from internal IPs"
-       ''}
--      ${optionalString (ipv6Set != "") ''
-+      ${lib.optionalString (ipv6Set != "") ''
-         ip6 saddr { ${ipv6Set} } ${oifExpr} accept comment "from internal IPv6s"
-       ''}
-     '';

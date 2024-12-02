@@ -1,15 +1,81 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] amazon-ssm-agent: 3.3.987.0 -> 3.3.1345.0
-Date: Mon, 02 Dec 2024 13:56:10 +0000
-Message-ID: <360850.merged.1733147770@nixpkgs.nixlore.dev>
-In-Reply-To: <360850@nixpkgs.nixlore.dev>
-References: <360850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.tensordict: disable flaky test_map_iter_interrupt_early on all platforms
+Date: Mon, 02 Dec 2024 13:56:38 +0000
+Message-ID: <361008.c2511614364@nixpkgs.nixlore.dev>
+In-Reply-To: <361008@nixpkgs.nixlore.dev>
+References: <361008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360850
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361008#issuecomment-2511614364
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as ac0c047a6d3dae10889676b8e979e628765beb8e.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 361008`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python311Packages.tensordict
+- python311Packages.tensordict.dist
+- python311Packages.torchrl
+- python311Packages.torchrl.dist
+- python312Packages.tensordict
+- python312Packages.tensordict.dist
+- python312Packages.torchrl
+- python312Packages.torchrl.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python311Packages.tensordict
+- python311Packages.tensordict.dist
+- python311Packages.torchrl
+- python311Packages.torchrl.dist
+- python312Packages.tensordict
+- python312Packages.tensordict.dist
+- python312Packages.torchrl
+- python312Packages.torchrl.dist
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- python311Packages.torchrl
+- python311Packages.torchrl.dist
+- python312Packages.torchrl
+- python312Packages.torchrl.dist
+
+  :white_check_mark: 4 packages built:
+
+- python311Packages.tensordict
+- python311Packages.tensordict.dist
+- python312Packages.tensordict
+- python312Packages.tensordict.dist
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- python311Packages.torchrl
+- python311Packages.torchrl.dist
+- python312Packages.torchrl
+- python312Packages.torchrl.dist
+
+  :white_check_mark: 4 packages built:
+
+- python311Packages.tensordict
+- python311Packages.tensordict.dist
+- python312Packages.tensordict
+- python312Packages.tensordict.dist

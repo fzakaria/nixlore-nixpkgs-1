@@ -1,15 +1,23 @@
-From: "flacks" <flacks@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] citrix-workspace: 24.5.0.76 -> 24.8.0.98
-Date: Mon, 02 Dec 2024 22:19:17 +0000
-Message-ID: <360106.c2513071288@nixpkgs.nixlore.dev>
-In-Reply-To: <360106@nixpkgs.nixlore.dev>
-References: <360106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] forgejo-runner: 4.0.1 -> 5.0.3, various quality-of-life improvements
+Date: Mon, 02 Dec 2024 22:37:19 +0000
+Message-ID: <360535.r2474091209@nixpkgs.nixlore.dev>
+In-Reply-To: <360535@nixpkgs.nixlore.dev>
+References: <360535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360106#issuecomment-2513071288
-X-GitHub-Login: flacks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360535#pullrequestreview-2474091209
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok. Will just format when I get around to the rewrite then.
+Approved.
+
+Hi, thanks, this looks very good.
+
+I am personally a bit short on time and not all that interested in Forgejo Actions anymore, so feel free to consider yourself the main maintainer of forgejo-runner if you want :)
+
+Oh and Kranzes has not reacted to forgejo-runner PRs/updates/etc. in a long time, just as a fyi.
+
+Reviewed-by: emilylange <emilylange@users.noreply.github.com>

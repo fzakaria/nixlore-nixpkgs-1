@@ -1,99 +1,127 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/48] nixos/services.shellhub-agent: remove `with lib;`
-Date: Mon, 02 Dec 2024 23:48:53 +0000
-Message-ID: <361257.patch.7e7c504db7c6@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/48] nixos/services.skydns: remove `with lib;`
+Date: Mon, 02 Dec 2024 23:48:54 +0000
+Message-ID: <361257.patch.fe7079c9d801@nixpkgs.nixlore.dev>
 In-Reply-To: <361257@nixpkgs.nixlore.dev>
 References: <361257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361257/commits/7e7c504db7c6084d5276954d1670ea9a5bfbf082
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361257/commits/fe7079c9d8015b18bed3018d8fd3e9f0d142ee1a
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../services/networking/shellhub-agent.nix    | 29 +++++++++----------
- 1 file changed, 13 insertions(+), 16 deletions(-)
+ nixos/modules/services/networking/skydns.nix | 47 +++++++++-----------
+ 1 file changed, 22 insertions(+), 25 deletions(-)
 
-diff --git a/nixos/modules/services/networking/shellhub-agent.nix b/nixos/modules/services/networking/shellhub-agent.nix
-index 57825945d9f7..2f20ef5031be 100644
---- a/nixos/modules/services/networking/shellhub-agent.nix
-+++ b/nixos/modules/services/networking/shellhub-agent.nix
-@@ -1,7 +1,4 @@
- { config, lib, pkgs, ... }:
+diff --git a/nixos/modules/services/networking/skydns.nix b/nixos/modules/services/networking/skydns.nix
+index 8c38a5fa6420..9bddee45b4e6 100644
+--- a/nixos/modules/services/networking/skydns.nix
++++ b/nixos/modules/services/networking/skydns.nix
+@@ -1,82 +1,79 @@
+ { config, pkgs, lib, ... }:
 -
 -with lib;
 -
  let
-   cfg = config.services.shellhub-agent;
- in
-@@ -12,12 +9,12 @@ in
+   cfg = config.services.skydns;
  
-     services.shellhub-agent = {
+ in {
+   options.services.skydns = {
+-    enable = mkEnableOption "skydns service";
++    enable = lib.mkEnableOption "skydns service";
  
--      enable = mkEnableOption "ShellHub Agent daemon";
-+      enable = lib.mkEnableOption "ShellHub Agent daemon";
- 
--      package = mkPackageOption pkgs "shellhub-agent" { };
-+      package = lib.mkPackageOption pkgs "shellhub-agent" { };
- 
--      preferredHostname = mkOption {
--        type = types.str;
-+      preferredHostname = lib.mkOption {
-+        type = lib.types.str;
-         default = "";
-         description = ''
-           Set the device preferred hostname. This provides a hint to
-@@ -25,8 +22,8 @@ in
-         '';
+     etcd = {
+-      machines = mkOption {
++      machines = lib.mkOption {
+         default = [ "http://127.0.0.1:2379" ];
+-        type = types.listOf types.str;
++        type = lib.types.listOf lib.types.str;
+         description = "Skydns list of etcd endpoints to connect to.";
        };
  
--      keepAliveInterval = mkOption {
--        type = types.int;
-+      keepAliveInterval = lib.mkOption {
-+        type = lib.types.int;
-         default = 30;
-         description = ''
-           Determine the interval to send the keep alive message to
-@@ -35,8 +32,8 @@ in
-         '';
+-      tlsKey = mkOption {
++      tlsKey = lib.mkOption {
+         default = null;
+-        type = types.nullOr types.path;
++        type = lib.types.nullOr lib.types.path;
+         description = "Skydns path of TLS client certificate - private key.";
        };
  
--      tenantId = mkOption {
--        type = types.str;
-+      tenantId = lib.mkOption {
-+        type = lib.types.str;
-         example = "ba0a880c-2ada-11eb-a35e-17266ef329d6";
-         description = ''
-           The tenant ID to use when connecting to the ShellHub
-@@ -44,16 +41,16 @@ in
-         '';
+-      tlsPem = mkOption {
++      tlsPem = lib.mkOption {
+         default = null;
+-        type = types.nullOr types.path;
++        type = lib.types.nullOr lib.types.path;
+         description = "Skydns path of TLS client certificate - public key.";
        };
  
--      server = mkOption {
--        type = types.str;
-+      server = lib.mkOption {
-+        type = lib.types.str;
-         default = "https://cloud.shellhub.io";
-         description = ''
-           Server address of ShellHub Gateway to connect.
-         '';
+-      caCert = mkOption {
++      caCert = lib.mkOption {
+         default = null;
+-        type = types.nullOr types.path;
++        type = lib.types.nullOr lib.types.path;
+         description = "Skydns path of TLS certificate authority public key.";
        };
+     };
  
--      privateKey = mkOption {
--        type = types.path;
-+      privateKey = lib.mkOption {
-+        type = lib.types.path;
-         default = "/var/lib/shellhub-agent/private.key";
-         description = ''
-           Location where to store the ShellHub Agent private
-@@ -65,7 +62,7 @@ in
+-    address = mkOption {
++    address = lib.mkOption {
+       default = "0.0.0.0:53";
+-      type = types.str;
++      type = lib.types.str;
+       description = "Skydns address to bind to.";
+     };
  
-   ###### implementation
+-    domain = mkOption {
++    domain = lib.mkOption {
+       default = "skydns.local.";
+-      type = types.str;
++      type = lib.types.str;
+       description = "Skydns default domain if not specified by etcd config.";
+     };
  
--  config = mkIf cfg.enable {
-+  config = lib.mkIf cfg.enable {
+-    nameservers = mkOption {
++    nameservers = lib.mkOption {
+       default = map (n: n + ":53") config.networking.nameservers;
+-      defaultText = literalExpression ''map (n: n + ":53") config.networking.nameservers'';
+-      type = types.listOf types.str;
++      defaultText = lib.literalExpression ''map (n: n + ":53") config.networking.nameservers'';
++      type = lib.types.listOf lib.types.str;
+       description = "Skydns list of nameservers to forward DNS requests to when not authoritative for a domain.";
+       example = ["8.8.8.8:53" "8.8.4.4:53"];
+     };
  
-     systemd.services.shellhub-agent = {
-       description = "ShellHub Agent";
+-    package = mkPackageOption pkgs "skydns" { };
++    package = lib.mkPackageOption pkgs "skydns" { };
+ 
+-    extraConfig = mkOption {
++    extraConfig = lib.mkOption {
+       default = {};
+-      type = types.attrsOf types.str;
++      type = lib.types.attrsOf lib.types.str;
+       description = "Skydns attribute set of extra config options passed as environment variables.";
+     };
+   };
+ 
+-  config = mkIf (cfg.enable) {
++  config = lib.mkIf (cfg.enable) {
+     systemd.services.skydns = {
+       wantedBy = [ "multi-user.target" ];
+       after = [ "network.target" "etcd.service" ];
+       description = "Skydns Service";
+       environment = {
+-        ETCD_MACHINES = concatStringsSep "," cfg.etcd.machines;
++        ETCD_MACHINES = lib.concatStringsSep "," cfg.etcd.machines;
+         ETCD_TLSKEY = cfg.etcd.tlsKey;
+         ETCD_TLSPEM = cfg.etcd.tlsPem;
+         ETCD_CACERT = cfg.etcd.caCert;
+         SKYDNS_ADDR = cfg.address;
+         SKYDNS_DOMAIN = cfg.domain;
+-        SKYDNS_NAMESERVERS = concatStringsSep "," cfg.nameservers;
++        SKYDNS_NAMESERVERS = lib.concatStringsSep "," cfg.nameservers;
+       };
+       serviceConfig = {
+         ExecStart = "${cfg.package}/bin/skydns";

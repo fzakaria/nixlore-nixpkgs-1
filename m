@@ -1,25 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "flacks" <flacks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: openra depends on insecure dotnet-runtime-wrapped-6.0.36
-Date: Mon, 02 Dec 2024 22:18:26 +0000
-Message-ID: <360335.c2513069288@nixpkgs.nixlore.dev>
-In-Reply-To: <360335@nixpkgs.nixlore.dev>
-References: <360335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] citrix-workspace: 24.5.0.76 -> 24.8.0.98
+Date: Mon, 02 Dec 2024 22:19:17 +0000
+Message-ID: <360106.c2513071288@nixpkgs.nixlore.dev>
+In-Reply-To: <360106@nixpkgs.nixlore.dev>
+References: <360106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/360335#issuecomment-2513069288
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360106#issuecomment-2513071288
+X-GitHub-Login: flacks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-.NET 8 support is being worked on upstream: https://github.com/OpenRA/OpenRA/pull/21577
-
-Until then you probably want to follow the instructions from the build log and allow the insecure dotnet-6 package:
-```nix
-nixpkgs.config.permittedInsecurePackages = [
-    "aspnetcore-runtime-6.0.36"
-    "aspnetcore-runtime-wrapped-6.0.36"
-    "dotnet-sdk-6.0.428"
-    "dotnet-sdk-wrapped-6.0.428"
-  ];
-```
+Ok. Will just format when I get around to the rewrite then.

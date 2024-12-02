@@ -1,15 +1,15 @@
-From: "ericr3r" <ericr3r@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] enpass: 6.9.2.1563 -> 6.10.1.1661
-Date: Mon, 02 Dec 2024 19:36:11 +0000
-Message-ID: <360804.c2512586400@nixpkgs.nixlore.dev>
-In-Reply-To: <360804@nixpkgs.nixlore.dev>
-References: <360804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] symfony-cli: 5.10.4 -> 5.10.5
+Date: Mon, 02 Dec 2024 19:45:02 +0000
+Message-ID: <361002.c2512610369@nixpkgs.nixlore.dev>
+In-Reply-To: <361002@nixpkgs.nixlore.dev>
+References: <361002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360804#issuecomment-2512586400
-X-GitHub-Login: ericr3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361002#issuecomment-2512610369
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ewok-old @dritter Please let me know if I should do additional steps to update Enpass and get it reviewed. I did the PR against master hoping it lands in unstable eventually.
+@ofborg build symfony-cli

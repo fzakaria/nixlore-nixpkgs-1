@@ -1,20 +1,19 @@
-From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nuget-to-nix: Generated file not formatted
-Date: Mon, 02 Dec 2024 01:40:02 +0000
-Message-ID: <358025.c2510389009@nixpkgs.nixlore.dev>
-In-Reply-To: <358025@nixpkgs.nixlore.dev>
-References: <358025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add warning for configuration file copy in flake systems
+Date: Mon, 02 Dec 2024 01:47:20 +0000
+Message-ID: <357824.r2471603675@nixpkgs.nixlore.dev>
+In-Reply-To: <357824@nixpkgs.nixlore.dev>
+References: <357824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358025#issuecomment-2510389009
-X-GitHub-Login: GGG-KILLER
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357824#pullrequestreview-2471603675
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I just don't really see what we gain from switching.  We'll have to break things and/or deal with compatibility.
+Approved.
 
-What we gain is using the right tool for the job, data is not meant to be stored as code.
-Lockfiles are data and therefore shouldn't be code files.
+Looks like a fine improvement to the description. Please merge the commits.
 
-That's my stance on it at least. In practice we don't actually gain anything, but keeping it like this just because of sunken cost while other nixpkgs builders were either correct from the start or have fixed this already feels like we are falling for the sunken cost fallacy.
+Reviewed-by: tomberek <tomberek@users.noreply.github.com>

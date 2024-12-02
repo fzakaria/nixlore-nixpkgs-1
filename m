@@ -1,69 +1,69 @@
 From: "Marco Rebhan" <me@dblsaiko.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/9] cplex: use makeWrapper instead of wrapProgram
-Date: Mon, 02 Dec 2024 14:19:33 +0000
-Message-ID: <361105.patch.7c3295abd5bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/9] cplex: fix oplide
+Date: Mon, 02 Dec 2024 14:19:34 +0000
+Message-ID: <361105.patch.2df4affe417a@nixpkgs.nixlore.dev>
 In-Reply-To: <361105@nixpkgs.nixlore.dev>
 References: <361105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361105/commits/7c3295abd5bcce3fd9570d59dbd64898bbb5826c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361105/commits/2df4affe417a3a822fc7688f925c766a9aa1d7bc
 X-GitHub-Login: dblsaiko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../science/math/cplex/default.nix            | 29 ++++++++-----------
- 1 file changed, 12 insertions(+), 17 deletions(-)
+ .../science/math/cplex/default.nix            | 21 +++++++++++++++----
+ 1 file changed, 17 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/applications/science/math/cplex/default.nix b/pkgs/applications/science/math/cplex/default.nix
-index 1293a3235e3c..0a209560e9f5 100644
+index 0a209560e9f5..d0fb7dfb73fd 100644
 --- a/pkgs/applications/science/math/cplex/default.nix
 +++ b/pkgs/applications/science/math/cplex/default.nix
-@@ -48,12 +48,17 @@ stdenv.mkDerivation rec {
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, autoPatchelfHook, makeDesktopItem, copyDesktopItems, makeWrapper, alsa-lib, openjdk, sqlite, unixODBC, gtk2, xorg, glibcLocales, releasePath ? null }:
++{ lib, stdenv, autoPatchelfHook, makeDesktopItem, copyDesktopItems, makeWrapper, alsa-lib, glib, glib-networking, gsettings-desktop-schemas, gtk3, libsecret, openjdk, sqlite, unixODBC, gtk2, xorg, glibcLocales, releasePath ? null }:
+ 
+ # To use this package, you need to download your own cplex installer from IBM
+ # and override the releasePath attribute to point to the location of the file.
+@@ -27,7 +27,7 @@ stdenv.mkDerivation rec {
+       releasePath;
+ 
+   nativeBuildInputs = [ autoPatchelfHook copyDesktopItems makeWrapper openjdk ];
+-  buildInputs = [ alsa-lib gtk2 sqlite unixODBC xorg.libXtst glibcLocales ];
++  buildInputs = [ alsa-lib gsettings-desktop-schemas gtk2 sqlite unixODBC xorg.libXtst glibcLocales ];
+ 
+   unpackPhase = "cp $src $name";
+ 
+@@ -44,7 +44,9 @@ stdenv.mkDerivation rec {
+     runHook postBuild
+   '';
+ 
+-  installPhase = ''
++  installPhase = let
++    libraryPath = lib.makeLibraryPath [ stdenv.cc.cc glib gtk2 gtk3 libsecret xorg.libXtst ];
++  in ''
      runHook preInstall
  
      mkdir -p $out/bin
--    ln -s $out/opl/bin/x86-64_linux/oplrun\
--      $out/opl/bin/x86-64_linux/oplrunjava\
--      $out/opl/oplide/oplide\
--      $out/cplex/bin/x86-64_linux/cplex\
--      $out/cpoptimizer/bin/x86-64_linux/cpoptimizer\
--      $out/bin
+@@ -56,8 +58,19 @@ stdenv.mkDerivation rec {
+       $out/cplex/bin/x86-64_linux/cplex \
+       $out/cpoptimizer/bin/x86-64_linux/cpoptimizer
+     do
+-      makeWrapper "$pgm" "$out/bin/$(basename "$pgm")" \
++      makeWrapperArgs=(
+         --set-default LOCALE_ARCHIVE ${glibcLocales}/lib/locale/locale-archive
++      )
 +
-+    for pgm in \
-+      $out/opl/bin/x86-64_linux/oplrun \
-+      $out/opl/bin/x86-64_linux/oplrunjava \
-+      $out/opl/oplide/oplide \
-+      $out/cplex/bin/x86-64_linux/cplex \
-+      $out/cpoptimizer/bin/x86-64_linux/cpoptimizer
-+    do
-+      makeWrapper "$pgm" "$out/bin/$(basename "$pgm")" \
-+        --set-default LOCALE_ARCHIVE ${glibcLocales}/lib/locale/locale-archive
-+    done
++      if [[ "$pgm" = "$out/opl/oplide/oplide" ]]; then
++        makeWrapperArgs+=(
++          --prefix LD_LIBRARY_PATH : ${libraryPath}
++          --prefix GIO_EXTRA_MODULES : "${glib-networking}/lib/gio/modules"
++          --prefix XDG_DATA_DIRS : "$GSETTINGS_SCHEMAS_PATH"
++        )
++      fi
++
++      makeWrapper "$pgm" "$out/bin/$(basename "$pgm")" "''${makeWrapperArgs[@]}"
+     done
  
      mkdir -p $out/share/pixmaps
-     ln -s $out/opl/oplide/icon.xpm $out/share/pixmaps/oplide.xpm
-@@ -78,21 +83,11 @@ stdenv.mkDerivation rec {
-     })
-   ];
- 
--  fixupPhase =
--  let
--    libraryPath = lib.makeLibraryPath [ stdenv.cc.cc gtk2 xorg.libXtst ];
--  in ''
-+  fixupPhase = ''
-     runHook preFixup
- 
-     rm -r $out/Uninstall
- 
--    for pgm in $out/opl/bin/x86-64_linux/oplrun $out/opl/bin/x86-64_linux/oplrunjava $out/opl/oplide/oplide;
--    do
--      wrapProgram $pgm \
--        --prefix LD_LIBRARY_PATH : $out/opl/bin/x86-64_linux:${libraryPath} \
--        --set LOCALE_ARCHIVE ${glibcLocales}/lib/locale/locale-archive;
--    done
--
-     runHook postFixup
-   '';
- 

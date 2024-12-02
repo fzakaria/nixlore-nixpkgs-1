@@ -1,15 +1,16 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Reaper's "Show REAPER resource path in finder/explorer" button is non-functional
-Date: Mon, 02 Dec 2024 07:16:48 +0000
-Message-ID: <341752.c2510748255@nixpkgs.nixlore.dev>
+Date: Mon, 02 Dec 2024 09:39:05 +0000
+Message-ID: <341752.c2511027275@nixpkgs.nixlore.dev>
 In-Reply-To: <341752@nixpkgs.nixlore.dev>
 References: <341752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341752#issuecomment-2510748255
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341752#issuecomment-2511027275
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How long do we want to wait to hear back from the reaper forum before handling the patch? I've cleaned up the original slapdash derivation I wrote, significantly. I could put that in a draft PR, at least, if that's useful.
+I gave it another go at https://github.com/justinfrankel/WDL/pull/26 since some PRs seem to be merged from the mirror.
+If it doesn't get an answer this week, could you post your nix file, please? We'll need to figure out which version was used for specific reaper version we're releasing.

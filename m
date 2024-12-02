@@ -1,29 +1,19 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Reduce warning spam from `nix search`
-Date: Mon, 02 Dec 2024 17:47:13 +0000
-Message-ID: <355271.rc1866321445@nixpkgs.nixlore.dev>
-In-Reply-To: <355271.patch.cf9805af62a0@nixpkgs.nixlore.dev>
-References: <355271@nixpkgs.nixlore.dev> <355271.patch.cf9805af62a0@nixpkgs.nixlore.dev>
+Date: Mon, 02 Dec 2024 17:48:14 +0000
+Message-ID: <355271.r2473459269@nixpkgs.nixlore.dev>
+In-Reply-To: <355271@nixpkgs.nixlore.dev>
+References: <355271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355271#discussion_r1866321445
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355271#pullrequestreview-2473459269
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/derivations.nix b/lib/derivations.nix
-> @@ -206,4 +208,38 @@ in
-> [...]
-> +    ```
-> +
-> +    :::
-> +  */
-> +  warnOnInstantiate =
-> +    msg: drv:
-> +    let
-> +      drvToWrap = filterAttrs (name: value: !builtins.elem name [ "meta" "name" "type" ]) drv;
+Approved.
 
-```suggestion
-      drvToWrap = removeAttrs [ "meta" "name" "type" ] drv;
-```
+Found a small simplification, but let's get this in first, so we don't get more conflicts.
+
+Reviewed-by: roberth <roberth@users.noreply.github.com>

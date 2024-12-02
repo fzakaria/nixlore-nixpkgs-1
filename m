@@ -1,27 +1,16 @@
-From: "RMTT" <RMTT@users.noreply.github.com>
+From: "Zer0-" <Zer0-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/k3s: add nftables to Path of k3s service
-Date: Mon, 02 Dec 2024 13:41:33 +0000
-Message-ID: <360796.rc1865872883@nixpkgs.nixlore.dev>
-In-Reply-To: <360796.rc1865855918@nixpkgs.nixlore.dev>
-References: <360796@nixpkgs.nixlore.dev> <360796.rc1865855918@nixpkgs.nixlore.dev>
+Subject: Re: XMonad failed to start with sddm
+Date: Mon, 02 Dec 2024 13:45:46 +0000
+Message-ID: <360936.c2511586646@nixpkgs.nixlore.dev>
+In-Reply-To: <360936@nixpkgs.nixlore.dev>
+References: <360936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360796#discussion_r1865872883
-X-GitHub-Login: RMTT
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/360936#issuecomment-2511586646
+X-GitHub-Login: Zer0-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/cluster/k3s/default.nix b/nixos/modules/services/cluster/k3s/default.nix
-> @@ -498,7 +498,7 @@ in
->            "network-online.target"
->          ];
->          wantedBy = [ "multi-user.target" ];
-> -        path = lib.optional config.boot.zfs.enabled config.boot.zfs.package;
-> +        path = [ pkgs.nftables ] ++ lib.optional config.boot.zfs.enabled config.boot.zfs.package;
-
-I had considered doing this, but:
-1. According to https://kubernetes.io/docs/reference/command-line-tools-reference/kube-proxy/ (`NFTablesProxyMode=true|false (BETA - default=true)`), nftables is the default value since kubernetes 1.31. For reference, my k3s server will report `"Error cleaning up nftables rules" err="could not find nftables binary: exec: \"nft\": executable file not found in $PATH"` even i'm using iptables mode
-2. nftables is a kube-proxy argument which can be added via command line args or ConfigMaps, so it is not detectable in nix configuration.
-
-Because above 2 reasons, i think directly add nftables to the path of k3s service is better.
+I was using lightdm (the default) and I cannot get X11 to start. I'm also using nouveau. Mine might be an unrelated issue, but I went to the xorg irc to get help and they told me to file a bug report for this. Attached is my X11 log, I will be filing a separate issue.
+[x11.txt](https://github.com/user-attachments/files/17978769/x11.txt)

@@ -1,15 +1,17 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildEnv: support ignoreSingleFileOutputs (resumed)
-Date: Mon, 02 Dec 2024 20:28:11 +0000
-Message-ID: <353752.c2512742780@nixpkgs.nixlore.dev>
-In-Reply-To: <353752@nixpkgs.nixlore.dev>
-References: <353752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpg123: 1.32.8 -> 1.32.9
+Date: Mon, 02 Dec 2024 23:00:51 +0000
+Message-ID: <353587.c2513156753@nixpkgs.nixlore.dev>
+In-Reply-To: <353587@nixpkgs.nixlore.dev>
+References: <353587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353752#issuecomment-2512742780
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353587#issuecomment-2513156753
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm amenable to both, but `ignoreSingleFileOutputs` does more clearly say what it's doing.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4909

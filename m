@@ -1,206 +1,179 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/48] nixos/services.searx: remove `with lib;`
-Date: Mon, 02 Dec 2024 23:48:50 +0000
-Message-ID: <361257.patch.209972962239@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/48] nixos/services.shadowsocks: remove `with lib;`
+Date: Mon, 02 Dec 2024 23:48:51 +0000
+Message-ID: <361257.patch.b3a99f5113af@nixpkgs.nixlore.dev>
 In-Reply-To: <361257@nixpkgs.nixlore.dev>
 References: <361257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361257/commits/20997296223919ab8f64ee8624e759270d198512
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361257/commits/b3a99f5113af3a30b13de1b63b700e6425702680
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/networking/searx.nix | 61 ++++++++++-----------
- 1 file changed, 29 insertions(+), 32 deletions(-)
+ .../services/networking/shadowsocks.nix       | 59 +++++++++----------
+ 1 file changed, 28 insertions(+), 31 deletions(-)
 
-diff --git a/nixos/modules/services/networking/searx.nix b/nixos/modules/services/networking/searx.nix
-index 0a3b104ede20..afee469ad685 100644
---- a/nixos/modules/services/networking/searx.nix
-+++ b/nixos/modules/services/networking/searx.nix
+diff --git a/nixos/modules/services/networking/shadowsocks.nix b/nixos/modules/services/networking/shadowsocks.nix
+index 2f6f40f2b0f6..cd43dc81249f 100644
+--- a/nixos/modules/services/networking/shadowsocks.nix
++++ b/nixos/modules/services/networking/shadowsocks.nix
 @@ -1,7 +1,4 @@
- { options, config, lib, pkgs, ... }:
+ { config, lib, pkgs, ... }:
 -
 -with lib;
 -
  let
-   runDir = "/run/searx";
+   cfg = config.services.shadowsocks;
  
-@@ -27,7 +24,7 @@ let
-     done
-   '';
+@@ -12,10 +9,10 @@ let
+     mode = cfg.mode;
+     user = "nobody";
+     fast_open = cfg.fastOpen;
+-  } // optionalAttrs (cfg.plugin != null) {
++  } // lib.optionalAttrs (cfg.plugin != null) {
+     plugin = cfg.plugin;
+     plugin_opts = cfg.pluginOpts;
+-  } // optionalAttrs (cfg.password != null) {
++  } // lib.optionalAttrs (cfg.password != null) {
+     password = cfg.password;
+   } // cfg.extraConfig;
  
--  settingType = with types; (oneOf
-+  settingType = with lib.types; (oneOf
-     [ bool int float str
-       (listOf settingType)
-       (attrsOf settingType)
-@@ -38,22 +35,22 @@ in
- {
+@@ -31,81 +28,81 @@ in
  
-   imports = [
--    (mkRenamedOptionModule
-+    (lib.mkRenamedOptionModule
-       [ "services" "searx" "configFile" ]
-       [ "services" "searx" "settingsFile" ])
-   ];
+     services.shadowsocks = {
  
-   options = {
-     services.searx = {
 -      enable = mkOption {
 -        type = types.bool;
 +      enable = lib.mkOption {
 +        type = lib.types.bool;
          default = false;
-         relatedPackages = [ "searx" ];
-         description = "Whether to enable Searx, the meta search engine.";
+         description = ''
+           Whether to run shadowsocks-libev shadowsocks server.
+         '';
        };
  
--      environmentFile = mkOption {
+-      localAddress = mkOption {
+-        type = types.coercedTo types.str singleton (types.listOf types.str);
++      localAddress = lib.mkOption {
++        type = lib.types.coercedTo lib.types.str lib.singleton (lib.types.listOf lib.types.str);
+         default = [ "[::0]" "0.0.0.0" ];
+         description = ''
+           Local addresses to which the server binds.
+         '';
+       };
+ 
+-      port = mkOption {
+-        type = types.port;
++      port = lib.mkOption {
++        type = lib.types.port;
+         default = 8388;
+         description = ''
+           Port which the server uses.
+         '';
+       };
+ 
+-      password = mkOption {
+-        type = types.nullOr types.str;
++      password = lib.mkOption {
++        type = lib.types.nullOr lib.types.str;
+         default = null;
+         description = ''
+           Password for connecting clients.
+         '';
+       };
+ 
+-      passwordFile = mkOption {
 -        type = types.nullOr types.path;
-+      environmentFile = lib.mkOption {
++      passwordFile = lib.mkOption {
 +        type = lib.types.nullOr lib.types.path;
          default = null;
          description = ''
-           Environment file (see `systemd.exec(5)`
-@@ -63,8 +60,8 @@ in
+           Password file with a password for connecting clients.
          '';
        };
  
--      redisCreateLocally = mkOption {
+-      mode = mkOption {
+-        type = types.enum [ "tcp_only" "tcp_and_udp" "udp_only" ];
++      mode = lib.mkOption {
++        type = lib.types.enum [ "tcp_only" "tcp_and_udp" "udp_only" ];
+         default = "tcp_and_udp";
+         description = ''
+           Relay protocols.
+         '';
+       };
+ 
+-      fastOpen = mkOption {
 -        type = types.bool;
-+      redisCreateLocally = lib.mkOption {
++      fastOpen = lib.mkOption {
 +        type = lib.types.bool;
-         default = false;
+         default = true;
          description = ''
-           Configure a local Redis server for SearXNG. This is required if you
-@@ -72,10 +69,10 @@ in
+           use TCP fast-open
          '';
        };
  
--      settings = mkOption {
--        type = types.attrsOf settingType;
-+      settings = lib.mkOption {
-+        type = lib.types.attrsOf settingType;
-         default = { };
--        example = literalExpression ''
-+        example = lib.literalExpression ''
-           { server.port = 8080;
-             server.bind_address = "0.0.0.0";
-             server.secret_key = "@SEARX_SECRET_KEY@";
-@@ -102,8 +99,8 @@ in
-         '';
-       };
- 
--      settingsFile = mkOption {
--        type = types.path;
-+      settingsFile = lib.mkOption {
-+        type = lib.types.path;
-         default = "${runDir}/settings.yml";
+-      encryptionMethod = mkOption {
+-        type = types.str;
++      encryptionMethod = lib.mkOption {
++        type = lib.types.str;
+         default = "chacha20-ietf-poly1305";
          description = ''
-           The path of the Searx server settings.yml file. If no file is
-@@ -118,10 +115,10 @@ in
+           Encryption method. See <https://github.com/shadowsocks/shadowsocks-org/wiki/AEAD-Ciphers>.
          '';
        };
  
--      limiterSettings = mkOption {
--        type = types.attrsOf settingType;
-+      limiterSettings = lib.mkOption {
-+        type = lib.types.attrsOf settingType;
-         default = { };
--        example = literalExpression ''
-+        example = lib.literalExpression ''
-           {
-             real_ip = {
-               x_for = 1;
-@@ -143,10 +140,10 @@ in
-         '';
-       };
- 
--      package = mkPackageOption pkgs "searxng" { };
-+      package = lib.mkPackageOption pkgs "searxng" { };
- 
--      runInUwsgi = mkOption {
--        type = types.bool;
-+      runInUwsgi = lib.mkOption {
-+        type = lib.types.bool;
-         default = false;
+-      plugin = mkOption {
+-        type = types.nullOr types.str;
++      plugin = lib.mkOption {
++        type = lib.types.nullOr lib.types.str;
+         default = null;
+-        example = literalExpression ''"''${pkgs.shadowsocks-v2ray-plugin}/bin/v2ray-plugin"'';
++        example = lib.literalExpression ''"''${pkgs.shadowsocks-v2ray-plugin}/bin/v2ray-plugin"'';
          description = ''
-           Whether to run searx in uWSGI as a "vassal", instead of using its
-@@ -159,10 +156,10 @@ in
+           SIP003 plugin for shadowsocks
          '';
        };
  
--      uwsgiConfig = mkOption {
-+      uwsgiConfig = lib.mkOption {
-         type = options.services.uwsgi.instance.type;
-         default = { http = ":8080"; };
--        example = literalExpression ''
-+        example = lib.literalExpression ''
-           {
-             disable-logging = true;
-             http = ":8080";                   # serve via HTTP...
-@@ -181,7 +178,7 @@ in
+-      pluginOpts = mkOption {
+-        type = types.str;
++      pluginOpts = lib.mkOption {
++        type = lib.types.str;
+         default = "";
+         example = "server;host=example.com";
+         description = ''
+@@ -113,8 +110,8 @@ in
+         '';
+       };
  
-   };
+-      extraConfig = mkOption {
+-        type = types.attrs;
++      extraConfig = lib.mkOption {
++        type = lib.types.attrs;
+         default = {};
+         example = {
+           nameserver = "8.8.8.8";
+@@ -135,7 +132,7 @@ in
+ 
+   ###### implementation
  
 -  config = mkIf cfg.enable {
 +  config = lib.mkIf cfg.enable {
-     environment.systemPackages = [ cfg.package ];
- 
-     users.users.searx =
-@@ -200,12 +197,12 @@ in
-         User = "searx";
-         RuntimeDirectory = "searx";
-         RuntimeDirectoryMode = "750";
--      } // optionalAttrs (cfg.environmentFile != null)
-+      } // lib.optionalAttrs (cfg.environmentFile != null)
-         { EnvironmentFile = builtins.toPath cfg.environmentFile; };
-       script = generateConfig;
-     };
- 
--    systemd.services.searx = mkIf (!cfg.runInUwsgi) {
-+    systemd.services.searx = lib.mkIf (!cfg.runInUwsgi) {
-       description = "Searx server, the meta search engine.";
-       wantedBy = [ "network.target" "multi-user.target" ];
-       requires = [ "searx-init.service" ];
-@@ -214,7 +211,7 @@ in
-         User  = "searx";
-         Group = "searx";
-         ExecStart = lib.getExe cfg.package;
--      } // optionalAttrs (cfg.environmentFile != null)
-+      } // lib.optionalAttrs (cfg.environmentFile != null)
-         { EnvironmentFile = builtins.toPath cfg.environmentFile; };
-       environment = {
-         SEARX_SETTINGS_PATH = cfg.settingsFile;
-@@ -222,18 +219,18 @@ in
-       };
-     };
- 
--    systemd.services.uwsgi = mkIf cfg.runInUwsgi {
-+    systemd.services.uwsgi = lib.mkIf cfg.runInUwsgi {
-       requires = [ "searx-init.service" ];
-       after = [ "searx-init.service" ];
-     };
- 
-     services.searx.settings = {
-       # merge NixOS settings with defaults settings.yml
--      use_default_settings = mkDefault true;
-+      use_default_settings = lib.mkDefault true;
-       redis.url = lib.mkIf cfg.redisCreateLocally "unix://${config.services.redis.servers.searx.unixSocket}";
-     };
- 
--    services.uwsgi = mkIf cfg.runInUwsgi {
-+    services.uwsgi = lib.mkIf cfg.runInUwsgi {
-       enable = true;
-       plugins = [ "python3" ];
- 
-@@ -268,5 +265,5 @@ in
-     };
-   };
- 
--  meta.maintainers = with maintainers; [ rnhmjoj _999eagle ];
-+  meta.maintainers = with lib.maintainers; [ rnhmjoj _999eagle ];
- }
+     assertions = [
+       {
+         # xor, make sure either password or passwordFile be set.
+@@ -151,10 +148,10 @@ in
+       description = "shadowsocks-libev Daemon";
+       after = [ "network.target" ];
+       wantedBy = [ "multi-user.target" ];
+-      path = [ pkgs.shadowsocks-libev ] ++ optional (cfg.plugin != null) cfg.plugin ++ optional (cfg.passwordFile != null) pkgs.jq;
++      path = [ pkgs.shadowsocks-libev ] ++ lib.optional (cfg.plugin != null) cfg.plugin ++ lib.optional (cfg.passwordFile != null) pkgs.jq;
+       serviceConfig.PrivateTmp = true;
+       script = ''
+-        ${optionalString (cfg.passwordFile != null) ''
++        ${lib.optionalString (cfg.passwordFile != null) ''
+           cat ${configFile} | jq --arg password "$(cat "${cfg.passwordFile}")" '. + { password: $password }' > /tmp/shadowsocks.json
+         ''}
+         exec ss-server -c ${if cfg.passwordFile != null then "/tmp/shadowsocks.json" else configFile}

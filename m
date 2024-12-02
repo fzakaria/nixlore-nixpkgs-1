@@ -1,35 +1,68 @@
 From: "Louis Orleans" <louis@orleans.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] maintainers: add dudeofawesome
-Date: Mon, 02 Dec 2024 19:20:37 +0000
-Message-ID: <361183.patch.b6f082a4dce3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] fishPlugins.editor-updater: init 1.0.0
+Date: Mon, 02 Dec 2024 19:20:38 +0000
+Message-ID: <361183.patch.dc2c4a939f00@nixpkgs.nixlore.dev>
 In-Reply-To: <361183@nixpkgs.nixlore.dev>
 References: <361183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361183/commits/b6f082a4dce3026035f35a08d8be61bb20b5e397
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361183/commits/dc2c4a939f00423e54860f3d9e94d8283ff4f1f2
 X-GitHub-Login: dudeofawesome
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/shells/fish/plugins/default.nix        |  2 ++
+ pkgs/shells/fish/plugins/editor-updater.nix | 29 +++++++++++++++++++++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/shells/fish/plugins/editor-updater.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 7602dd8ed69e..e14351a446cc 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -6025,6 +6025,12 @@
-     name = "Will Dietz";
-     keys = [ { fingerprint = "389A 78CB CD88 5E0C 4701  DEB9 FD42 C7D0 D414 94C8"; } ];
-   };
-+  dudeofawesome = {
-+    email = "tourist-04.iced@icloud.com";
-+    github = "dudeofawesome";
-+    githubId = 1683595;
-+    name = "Louis Orleans";
+diff --git a/pkgs/shells/fish/plugins/default.nix b/pkgs/shells/fish/plugins/default.nix
+index d3a4a3661c16..18fc23fc8077 100644
+--- a/pkgs/shells/fish/plugins/default.nix
++++ b/pkgs/shells/fish/plugins/default.nix
+@@ -19,6 +19,8 @@ lib.makeScope newScope (self: with self; {
+ 
+   done = callPackage ./done.nix { };
+ 
++  editor-updater = callPackage ./editor-updater.nix { };
++
+   fifc = callPackage ./fifc.nix { };
+ 
+   fish-bd = callPackage ./fish-bd.nix { };
+diff --git a/pkgs/shells/fish/plugins/editor-updater.nix b/pkgs/shells/fish/plugins/editor-updater.nix
+new file mode 100644
+index 000000000000..699ef97a6d35
+--- /dev/null
++++ b/pkgs/shells/fish/plugins/editor-updater.nix
+@@ -0,0 +1,29 @@
++{
++  lib,
++  buildFishPlugin,
++  fetchFromGitHub,
++  gitUpdater,
++}:
++
++buildFishPlugin rec {
++  pname = "editor-updater";
++  version = "1.0.0";
++
++  src = fetchFromGitHub {
++    owner = "dudeofawesome";
++    repo = "fish-plugin-${pname}";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-cS95OGrq0u9/VS19wTpzx/d8nMZqzxZt7Lzj0M/9Yp0=";
 +  };
-   dudymas = {
-     email = "jeremy.white@cloudposse.com";
-     github = "dudymas";
++
++  meta = {
++    description = "Fish shell plugin to set EDITOR in an IDE's integrated terminal";
++    homepage = "https://github.com/${src.owner}/${src.repo}";
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ dudeofawesome ];
++  };
++
++  passthru = {
++    updateScript = gitUpdater { rev-prefix = "v"; };
++  };
++}

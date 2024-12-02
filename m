@@ -1,20 +1,27 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "daspk04" <daspk04@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.beancount-plugin-utils: init at 0.0.4
-Date: Mon, 02 Dec 2024 08:22:30 +0000
-Message-ID: <325902.rc1865416141@nixpkgs.nixlore.dev>
-In-Reply-To: <325902.patch.9cdb9a699879@nixpkgs.nixlore.dev>
-References: <325902@nixpkgs.nixlore.dev> <325902.patch.9cdb9a699879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] otb: init at 9.0.0
+Date: Mon, 02 Dec 2024 16:41:46 +0000
+Message-ID: <325630.rc1866198681@nixpkgs.nixlore.dev>
+In-Reply-To: <325630.rc1846746975@nixpkgs.nixlore.dev>
+References: <325630@nixpkgs.nixlore.dev> <325630.rc1846746975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325902#discussion_r1865416141
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325630#discussion_r1866198681
+X-GitHub-Login: daspk04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/beancount-plugin-utils/default.nix b/pkgs/development/python-modules/beancount-plugin-utils/default.nix
-> @@ -0,0 +1,51 @@
-> +{ lib
-> +, beancount
+> diff --git a/pkgs/by-name/ot/otb/itk_4_13/package.nix b/pkgs/by-name/ot/otb/itk_4_13/package.nix
+> @@ -0,0 +1,147 @@
+> [...]
+> +    ./itk-1-fftw-all.diff
+> +    ./itk-2-itktestlib-all.diff
+> +    ./itk-3-remove-gcc-version-debian-medteam-all.diff
+> +  ];
+> +
+> +  # https://gitlab.orfeo-toolbox.org/orfeotoolbox/otb/-/blob/develop/SuperBuild/CMake/External_itk.cmake?ref_type=heads
+> +  cmakeFlags = [
+> +    "-DBUILD_TESTING=OFF"
 
-Needs to be formatted with the new formatter. LGTM otherwise
+Thanks @FliegendeWurst ! So I keep it as it is for now.

@@ -1,162 +1,209 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/48] nixos/services.spacecookie: remove `with lib;`
-Date: Mon, 02 Dec 2024 23:49:01 +0000
-Message-ID: <361257.patch.0305c27838e8@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/48] nixos/services.spiped: remove `with lib;`
+Date: Mon, 02 Dec 2024 23:49:02 +0000
+Message-ID: <361257.patch.7eba6efe6dad@nixpkgs.nixlore.dev>
 In-Reply-To: <361257@nixpkgs.nixlore.dev>
 References: <361257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361257/commits/0305c27838e8b8f1b539c531f15420f005040a48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361257/commits/7eba6efe6dade5de77f760abf0e71fc5823ffed0
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../services/networking/spacecookie.nix       | 53 +++++++++----------
- 1 file changed, 25 insertions(+), 28 deletions(-)
+ nixos/modules/services/networking/spiped.nix | 75 ++++++++++----------
+ 1 file changed, 36 insertions(+), 39 deletions(-)
 
-diff --git a/nixos/modules/services/networking/spacecookie.nix b/nixos/modules/services/networking/spacecookie.nix
-index 0e37b6d0305e..622db8f990f7 100644
---- a/nixos/modules/services/networking/spacecookie.nix
-+++ b/nixos/modules/services/networking/spacecookie.nix
-@@ -1,7 +1,4 @@
+diff --git a/nixos/modules/services/networking/spiped.nix b/nixos/modules/services/networking/spiped.nix
+index 09d8156d1c51..e6a9fc8db8b2 100644
+--- a/nixos/modules/services/networking/spiped.nix
++++ b/nixos/modules/services/networking/spiped.nix
+@@ -1,25 +1,22 @@
  { config, lib, pkgs, ... }:
 -
 -with lib;
 -
  let
-   cfg = config.services.spacecookie;
- 
-@@ -17,38 +14,38 @@ let
- 
- in {
-   imports = [
--    (mkRenamedOptionModule [ "services" "spacecookie" "root" ] [ "services" "spacecookie" "settings" "root" ])
--    (mkRenamedOptionModule [ "services" "spacecookie" "hostname" ] [ "services" "spacecookie" "settings" "hostname" ])
-+    (lib.mkRenamedOptionModule [ "services" "spacecookie" "root" ] [ "services" "spacecookie" "settings" "root" ])
-+    (lib.mkRenamedOptionModule [ "services" "spacecookie" "hostname" ] [ "services" "spacecookie" "settings" "hostname" ])
-   ];
- 
+   cfg = config.services.spiped;
+ in
+ {
    options = {
- 
-     services.spacecookie = {
- 
--      enable = mkEnableOption "spacecookie";
-+      enable = lib.mkEnableOption "spacecookie";
- 
--      package = mkPackageOption pkgs "spacecookie" {
-+      package = lib.mkPackageOption pkgs "spacecookie" {
-         example = "haskellPackages.spacecookie";
+     services.spiped = {
+-      enable = mkOption {
+-        type        = types.bool;
++      enable = lib.mkOption {
++        type        = lib.types.bool;
+         default     = false;
+         description = "Enable the spiped service module.";
        };
  
--      openFirewall = mkOption {
--        type = types.bool;
-+      openFirewall = lib.mkOption {
-+        type = lib.types.bool;
-         default = false;
-         description = ''
-           Whether to open the necessary port in the firewall for spacecookie.
-         '';
-       };
+-      config = mkOption {
+-        type = types.attrsOf (types.submodule (
++      config = lib.mkOption {
++        type = lib.types.attrsOf (lib.types.submodule (
+           {
+             options = {
+-              encrypt = mkOption {
+-                type    = types.bool;
++              encrypt = lib.mkOption {
++                type    = lib.types.bool;
+                 default = false;
+                 description = ''
+                   Take unencrypted connections from the
+@@ -28,8 +25,8 @@ in
+                 '';
+               };
  
--      port = mkOption {
--        type = types.port;
-+      port = lib.mkOption {
-+        type = lib.types.port;
-         default = 70;
-         description = ''
-           Port the gopher service should be exposed on.
-         '';
-       };
+-              decrypt = mkOption {
+-                type    = types.bool;
++              decrypt = lib.mkOption {
++                type    = lib.types.bool;
+                 default = false;
+                 description = ''
+                   Take encrypted connections from the
+@@ -38,8 +35,8 @@ in
+                 '';
+               };
  
--      address = mkOption {
--        type = types.str;
-+      address = lib.mkOption {
-+        type = lib.types.str;
-         default = "[::]";
-         description = ''
-           Address to listen on. Must be in the
-@@ -57,12 +54,12 @@ in {
-         '';
-       };
+-              source = mkOption {
+-                type    = types.str;
++              source = lib.mkOption {
++                type    = lib.types.str;
+                 description = ''
+                   Address on which spiped should listen for incoming
+                   connections.  Must be in one of the following formats:
+@@ -54,13 +51,13 @@ in
+                 '';
+               };
  
--      settings = mkOption {
--        type = types.submodule {
-+      settings = lib.mkOption {
-+        type = lib.types.submodule {
-           freeformType = format.type;
+-              target = mkOption {
+-                type    = types.str;
++              target = lib.mkOption {
++                type    = lib.types.str;
+                 description = "Address to which spiped should connect.";
+               };
  
--          options.hostname = mkOption {
--            type = types.str;
-+          options.hostname = lib.mkOption {
-+            type = lib.types.str;
-             default = "localhost";
-             description = ''
-               The hostname the service is reachable via. Clients
-@@ -71,8 +68,8 @@ in {
-             '';
-           };
+-              keyfile = mkOption {
+-                type    = types.path;
++              keyfile = lib.mkOption {
++                type    = lib.types.path;
+                 description = ''
+                   Name of a file containing the spiped key.
+                   As the daemon runs as the `spiped` user,
+@@ -70,8 +67,8 @@ in
+                 '';
+               };
  
--          options.root = mkOption {
--            type = types.path;
-+          options.root = lib.mkOption {
-+            type = lib.types.path;
-             default = "/srv/gopher";
-             description = ''
-               The directory spacecookie should serve via gopher.
-@@ -83,11 +80,11 @@ in {
-           };
+-              timeout = mkOption {
+-                type = types.int;
++              timeout = lib.mkOption {
++                type = lib.types.int;
+                 default = 5;
+                 description = ''
+                   Timeout, in seconds, after which an attempt to connect to
+@@ -80,16 +77,16 @@ in
+                 '';
+               };
  
-           options.log = {
--            enable = mkEnableOption "logging for spacecookie"
-+            enable = lib.mkEnableOption "logging for spacecookie"
-               // { default = true; example = false; };
+-              maxConns = mkOption {
+-                type = types.int;
++              maxConns = lib.mkOption {
++                type = lib.types.int;
+                 default = 100;
+                 description = ''
+                   Limit on the number of simultaneous connections allowed.
+                 '';
+               };
  
--            hide-ips = mkOption {
--              type = types.bool;
-+            hide-ips = lib.mkOption {
-+              type = lib.types.bool;
-               default = true;
-               description = ''
-                 If enabled, spacecookie will hide personal
-@@ -96,8 +93,8 @@ in {
-               '';
-             };
+-              waitForDNS = mkOption {
+-                type = types.bool;
++              waitForDNS = lib.mkOption {
++                type = lib.types.bool;
+                 default = false;
+                 description = ''
+                   Wait for DNS. Normally when `spiped` is
+@@ -103,14 +100,14 @@ in
+                 '';
+               };
  
--            hide-time = mkOption {
--              type = types.bool;
-+            hide-time = lib.mkOption {
-+              type = lib.types.bool;
-               # since we are starting with systemd anyways
-               # we deviate from the default behavior here:
-               # journald will add timestamps, so no need
-@@ -109,8 +106,8 @@ in {
-               '';
-             };
+-              disableKeepalives = mkOption {
+-                type = types.bool;
++              disableKeepalives = lib.mkOption {
++                type = lib.types.bool;
+                 default = false;
+                 description = "Disable transport layer keep-alives.";
+               };
  
--            level = mkOption {
--              type = types.enum [
-+            level = lib.mkOption {
-+              type = lib.types.enum [
-                 "info"
-                 "warn"
-                 "error"
-@@ -134,7 +131,7 @@ in {
+-              weakHandshake = mkOption {
+-                type = types.bool;
++              weakHandshake = lib.mkOption {
++                type = lib.types.bool;
+                 default = false;
+                 description = ''
+                   Use fast/weak handshaking: This reduces the CPU time spent
+@@ -119,16 +116,16 @@ in
+                 '';
+               };
+ 
+-              resolveRefresh = mkOption {
+-                type = types.int;
++              resolveRefresh = lib.mkOption {
++                type = lib.types.int;
+                 default = 60;
+                 description = ''
+                   Resolution refresh time for the target socket, in seconds.
+                 '';
+               };
+ 
+-              disableReresolution = mkOption {
+-                type = types.bool;
++              disableReresolution = lib.mkOption {
++                type = lib.types.bool;
+                 default = false;
+                 description = "Disable target address re-resolution.";
+               };
+@@ -138,7 +135,7 @@ in
+ 
+         default = {};
+ 
+-        example = literalExpression ''
++        example = lib.literalExpression ''
+           {
+             pipe1 =
+               { keyfile = "/var/lib/spiped/pipe1.key";
+@@ -165,8 +162,8 @@ in
      };
    };
  
 -  config = mkIf cfg.enable {
+-    assertions = mapAttrsToList (name: c: {
 +  config = lib.mkIf cfg.enable {
-     assertions = [
-       {
-         assertion = !(cfg.settings ? user);
-@@ -202,7 +199,7 @@ in {
-       };
++    assertions = lib.mapAttrsToList (name: c: {
+       assertion = (c.encrypt -> !c.decrypt) || (c.decrypt -> c.encrypt);
+       message   = "A pipe must either encrypt or decrypt";
+     }) cfg.config;
+@@ -193,17 +190,17 @@ in
      };
  
--    networking.firewall = mkIf cfg.openFirewall {
-+    networking.firewall = lib.mkIf cfg.openFirewall {
-       allowedTCPPorts = [ cfg.port ];
-     };
-   };
+     # Setup spiped config files
+-    environment.etc = mapAttrs' (name: cfg: nameValuePair "spiped/${name}.spec"
+-      { text = concatStringsSep " "
++    environment.etc = lib.mapAttrs' (name: cfg: lib.nameValuePair "spiped/${name}.spec"
++      { text = lib.concatStringsSep " "
+           [ (if cfg.encrypt then "-e" else "-d")        # Mode
+             "-s ${cfg.source}"                          # Source
+             "-t ${cfg.target}"                          # Target
+             "-k ${cfg.keyfile}"                         # Keyfile
+             "-n ${toString cfg.maxConns}"               # Max number of conns
+             "-o ${toString cfg.timeout}"                # Timeout
+-            (optionalString cfg.waitForDNS "-D")        # Wait for DNS
+-            (optionalString cfg.weakHandshake "-f")     # No PFS
+-            (optionalString cfg.disableKeepalives "-j") # Keepalives
++            (lib.optionalString cfg.waitForDNS "-D")        # Wait for DNS
++            (lib.optionalString cfg.weakHandshake "-f")     # No PFS
++            (lib.optionalString cfg.disableKeepalives "-j") # Keepalives
+             (if cfg.disableReresolution then "-R"
+               else "-r ${toString cfg.resolveRefresh}")
+           ];

@@ -1,218 +1,285 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 45/48] nixos/networking.ucarp: remove `with lib;`
-Date: Mon, 02 Dec 2024 23:49:25 +0000
-Message-ID: <361257.patch.9114a3275b90@nixpkgs.nixlore.dev>
+Subject: [PATCH 46/48] nixos/services.unbound: remove `with lib;`
+Date: Mon, 02 Dec 2024 23:49:26 +0000
+Message-ID: <361257.patch.8c8a87e5afac@nixpkgs.nixlore.dev>
 In-Reply-To: <361257@nixpkgs.nixlore.dev>
 References: <361257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361257/commits/9114a3275b90c697689260c65c8ea54e8bcef559
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361257/commits/8c8a87e5aface6e40f58d3cbe4a7fa3af78b97f1
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/networking/ucarp.nix | 91 ++++++++++-----------
- 1 file changed, 44 insertions(+), 47 deletions(-)
+ nixos/modules/services/networking/unbound.nix | 116 +++++++++---------
+ 1 file changed, 57 insertions(+), 59 deletions(-)
 
-diff --git a/nixos/modules/services/networking/ucarp.nix b/nixos/modules/services/networking/ucarp.nix
-index dca99da263a8..6d62d71f6cc5 100644
---- a/nixos/modules/services/networking/ucarp.nix
-+++ b/nixos/modules/services/networking/ucarp.nix
-@@ -1,11 +1,8 @@
+diff --git a/nixos/modules/services/networking/unbound.nix b/nixos/modules/services/networking/unbound.nix
+index 7786f6a8d4d5..c8ee635247ed 100644
+--- a/nixos/modules/services/networking/unbound.nix
++++ b/nixos/modules/services/networking/unbound.nix
+@@ -1,6 +1,4 @@
  { config, lib, pkgs, ... }:
 -
 -with lib;
--
  let
-   cfg = config.networking.ucarp;
+   cfg = config.services.unbound;
  
--  ucarpExec = concatStringsSep " " (
-+  ucarpExec = lib.concatStringsSep " " (
-     [
-       "${cfg.package}/bin/ucarp"
-       "--interface=${cfg.interface}"
-@@ -19,42 +16,42 @@ let
-       "--downscript=${cfg.downscript}"
-       "--deadratio=${toString cfg.deadratio}"
-     ]
--    ++ (optional cfg.preempt "--preempt")
--    ++ (optional cfg.neutral "--neutral")
--    ++ (optional cfg.shutdown "--shutdown")
--    ++ (optional cfg.ignoreIfState "--ignoreifstate")
--    ++ (optional cfg.noMcast "--nomcast")
--    ++ (optional (cfg.extraParam != null) "--xparam=${cfg.extraParam}")
-+    ++ (lib.optional cfg.preempt "--preempt")
-+    ++ (lib.optional cfg.neutral "--neutral")
-+    ++ (lib.optional cfg.shutdown "--shutdown")
-+    ++ (lib.optional cfg.ignoreIfState "--ignoreifstate")
-+    ++ (lib.optional cfg.noMcast "--nomcast")
-+    ++ (lib.optional (cfg.extraParam != null) "--xparam=${cfg.extraParam}")
-   );
- in {
-   options.networking.ucarp = {
--    enable = mkEnableOption "ucarp, userspace implementation of CARP";
-+    enable = lib.mkEnableOption "ucarp, userspace implementation of CARP";
+@@ -10,23 +8,23 @@ let
  
--    interface = mkOption {
--      type = types.str;
-+    interface = lib.mkOption {
-+      type = lib.types.str;
-       description = "Network interface to bind to.";
-       example = "eth0";
-     };
+   toConf = indent: n: v:
+     if builtins.isFloat v then (toOption indent n (builtins.toJSON v))
+-    else if isInt v       then (toOption indent n (toString v))
+-    else if isBool v      then (toOption indent n (yesOrNo v))
+-    else if isString v    then (toOption indent n v)
+-    else if isList v      then (concatMapStringsSep "\n" (toConf indent n) v)
+-    else if isAttrs v     then (concatStringsSep "\n" (
++    else if lib.isInt v       then (toOption indent n (toString v))
++    else if lib.isBool v      then (toOption indent n (yesOrNo v))
++    else if lib.isString v    then (toOption indent n v)
++    else if lib.isList v      then (lib.concatMapStringsSep "\n" (toConf indent n) v)
++    else if lib.isAttrs v     then (lib.concatStringsSep "\n" (
+                                   ["${indent}${n}:"] ++ (
+-                                    mapAttrsToList (toConf "${indent}  ") v
++                                    lib.mapAttrsToList (toConf "${indent}  ") v
+                                   )
+                                 ))
+-    else throw (traceSeq v "services.unbound.settings: unexpected type");
++    else throw (lib.traceSeq v "services.unbound.settings: unexpected type");
  
--    srcIp = mkOption {
--      type = types.str;
-+    srcIp = lib.mkOption {
-+      type = lib.types.str;
-       description = "Source (real) IP address of this host.";
-     };
+-  confNoServer = concatStringsSep "\n" ((mapAttrsToList (toConf "") (builtins.removeAttrs cfg.settings [ "server" ])) ++ [""]);
+-  confServer = concatStringsSep "\n" (mapAttrsToList (toConf "  ") (builtins.removeAttrs cfg.settings.server [ "define-tag" ]));
++  confNoServer = lib.concatStringsSep "\n" ((lib.mapAttrsToList (toConf "") (builtins.removeAttrs cfg.settings [ "server" ])) ++ [""]);
++  confServer = lib.concatStringsSep "\n" (lib.mapAttrsToList (toConf "  ") (builtins.removeAttrs cfg.settings.server [ "define-tag" ]));
  
--    vhId = mkOption {
--      type = types.ints.between 1 255;
-+    vhId = lib.mkOption {
-+      type = lib.types.ints.between 1 255;
-       description = "Virtual IP identifier shared between CARP hosts.";
-       example = 1;
-     };
+   confFileUnchecked = pkgs.writeText "unbound.conf" ''
+     server:
+-    ${optionalString (cfg.settings.server.define-tag != "") (toOption "  " "define-tag" cfg.settings.server.define-tag)}
++    ${lib.optionalString (cfg.settings.server.define-tag != "") (toOption "  " "define-tag" cfg.settings.server.define-tag)}
+     ${confServer}
+     ${confNoServer}
+   '';
+@@ -54,30 +52,30 @@ in {
+   options = {
+     services.unbound = {
  
--    passwordFile = mkOption {
--      type = types.str;
-+    passwordFile = lib.mkOption {
-+      type = lib.types.str;
-       description = "File containing shared password between CARP hosts.";
-       example = "/run/keys/ucarp-password";
-     };
+-      enable = mkEnableOption "Unbound domain name server";
++      enable = lib.mkEnableOption "Unbound domain name server";
  
--    preempt = mkOption {
--      type = types.bool;
-+    preempt = lib.mkOption {
-+      type = lib.types.bool;
-       description = ''
-         Enable preemptive failover.
-         Thus, this host becomes the CARP master as soon as possible.
-@@ -62,36 +59,36 @@ in {
-       default = false;
-     };
+-      package = mkPackageOption pkgs "unbound-with-systemd" { };
++      package = lib.mkPackageOption pkgs "unbound-with-systemd" { };
  
--    neutral = mkOption {
--      type = types.bool;
-+    neutral = lib.mkOption {
-+      type = lib.types.bool;
-       description = "Do not run downscript at start if the host is the backup.";
-       default = false;
-     };
+-      user = mkOption {
+-        type = types.str;
++      user = lib.mkOption {
++        type = lib.types.str;
+         default = "unbound";
+         description = "User account under which unbound runs.";
+       };
  
--    addr = mkOption {
--      type = types.str;
-+    addr = lib.mkOption {
-+      type = lib.types.str;
-       description = "Virtual shared IP address.";
-     };
+-      group = mkOption {
+-        type = types.str;
++      group = lib.mkOption {
++        type = lib.types.str;
+         default = "unbound";
+         description = "Group under which unbound runs.";
+       };
  
--    advBase = mkOption {
--      type = types.ints.unsigned;
-+    advBase = lib.mkOption {
-+      type = lib.types.ints.unsigned;
-       description = "Advertisement frequency in seconds.";
-       default = 1;
-     };
+-      stateDir = mkOption {
+-        type = types.path;
++      stateDir = lib.mkOption {
++        type = lib.types.path;
+         default = "/var/lib/unbound";
+         description = "Directory holding all state for unbound to run.";
+       };
  
--    advSkew = mkOption {
--      type = types.ints.unsigned;
-+    advSkew = lib.mkOption {
-+      type = lib.types.ints.unsigned;
-       description = "Advertisement skew in seconds.";
-       default = 0;
-     };
+-      checkconf = mkOption {
+-        type = types.bool;
++      checkconf = lib.mkOption {
++        type = lib.types.bool;
+         default = !cfg.settings ? include && !cfg.settings ? remote-control;
+         defaultText = "!services.unbound.settings ? include && !services.unbound.settings ? remote-control";
+         description = ''
+@@ -88,8 +86,8 @@ in {
+         '';
+       };
  
--    upscript = mkOption {
--      type = types.path;
-+    upscript = lib.mkOption {
-+      type = lib.types.path;
-       description = ''
-         Command to run after become master, the interface name, virtual address
-         and optional extra parameters are passed as arguments.
-       '';
--      example = literalExpression ''
-+      example = lib.literalExpression ''
-         pkgs.writeScript "upscript" '''
-           #!/bin/sh
-           ''${pkgs.iproute2}/bin/ip addr add "$2"/24 dev "$1"
-@@ -99,13 +96,13 @@ in {
-       '';
-     };
+-      resolveLocalQueries = mkOption {
+-        type = types.bool;
++      resolveLocalQueries = lib.mkOption {
++        type = lib.types.bool;
+         default = true;
+         description = ''
+           Whether unbound should resolve local queries (i.e. add 127.0.0.1 to
+@@ -97,19 +95,19 @@ in {
+         '';
+       };
  
--    downscript = mkOption {
--      type = types.path;
-+    downscript = lib.mkOption {
-+      type = lib.types.path;
-       description = ''
-         Command to run after become backup, the interface name, virtual address
-         and optional extra parameters are passed as arguments.
-       '';
--      example = literalExpression ''
-+      example = lib.literalExpression ''
-         pkgs.writeScript "downscript" '''
-           #!/bin/sh
-           ''${pkgs.iproute2}/bin/ip addr del "$2"/24 dev "$1"
-@@ -113,37 +110,37 @@ in {
-       '';
-     };
+-      enableRootTrustAnchor = mkOption {
++      enableRootTrustAnchor = lib.mkOption {
+         default = true;
+-        type = types.bool;
++        type = lib.types.bool;
+         description = "Use and update root trust anchor for DNSSEC validation.";
+       };
  
--    deadratio = mkOption {
--      type = types.ints.unsigned;
-+    deadratio = lib.mkOption {
-+      type = lib.types.ints.unsigned;
-       description = "Ratio to consider a host as dead.";
-       default = 3;
-     };
+-      localControlSocketPath = mkOption {
++      localControlSocketPath = lib.mkOption {
+         default = null;
+         # FIXME: What is the proper type here so users can specify strings,
+         # paths and null?
+         # My guess would be `types.nullOr (types.either types.str types.path)`
+         # but I haven't verified yet.
+-        type = types.nullOr types.str;
++        type = lib.types.nullOr lib.types.str;
+         example = "/run/unbound/unbound.ctl";
+         description = ''
+           When not set to `null` this option defines the path
+@@ -125,9 +123,9 @@ in {
+         '';
+       };
  
--    shutdown = mkOption {
--      type = types.bool;
-+    shutdown = lib.mkOption {
-+      type = lib.types.bool;
-       description = "Call downscript at exit.";
-       default = false;
-     };
+-      settings = mkOption {
++      settings = lib.mkOption {
+         default = {};
+-        type = with types; submodule {
++        type = with lib.types; submodule {
  
--    ignoreIfState = mkOption {
--      type = types.bool;
-+    ignoreIfState = lib.mkOption {
-+      type = lib.types.bool;
-       description = "Ignore interface state, e.g., down or no carrier.";
-       default = false;
-     };
+           freeformType = let
+             validSettingsPrimitiveTypes = oneOf [ int str bool float ];
+@@ -143,14 +141,14 @@ in {
+             };
  
--    noMcast = mkOption {
--      type = types.bool;
-+    noMcast = lib.mkOption {
-+      type = lib.types.bool;
-       description = "Use broadcast instead of multicast advertisements.";
-       default = false;
-     };
+           options = {
+-            remote-control.control-enable = mkOption {
++            remote-control.control-enable = lib.mkOption {
+               type = bool;
+               default = false;
+               internal = true;
+             };
+           };
+         };
+-        example = literalExpression ''
++        example = lib.literalExpression ''
+           {
+             server = {
+               interface = [ "127.0.0.1" ];
+@@ -182,33 +180,33 @@ in {
  
--    extraParam = mkOption {
--      type = types.nullOr types.str;
-+    extraParam = lib.mkOption {
-+      type = lib.types.nullOr lib.types.str;
-       description = "Extra parameter to pass to the up/down scripts.";
-       default = null;
-     };
- 
--    package = mkPackageOption pkgs "ucarp" {
-+    package = lib.mkPackageOption pkgs "ucarp" {
-       extraDescription = ''
-         Please note that the default package, pkgs.ucarp, has not received any
-         upstream updates for a long time and can be considered as unmaintained.
-@@ -151,7 +148,7 @@ in {
-     };
-   };
+   ###### implementation
  
 -  config = mkIf cfg.enable {
 +  config = lib.mkIf cfg.enable {
-     systemd.services.ucarp = {
-       description = "ucarp, userspace implementation of CARP";
  
+     services.unbound.settings = {
+       server = {
+-        directory = mkDefault cfg.stateDir;
++        directory = lib.mkDefault cfg.stateDir;
+         username = ''""'';
+         chroot = ''""'';
+         pidfile = ''""'';
+         # when running under systemd there is no need to daemonize
+         do-daemonize = false;
+-        interface = mkDefault ([ "127.0.0.1" ] ++ (optional config.networking.enableIPv6 "::1"));
+-        access-control = mkDefault ([ "127.0.0.0/8 allow" ] ++ (optional config.networking.enableIPv6 "::1/128 allow"));
+-        auto-trust-anchor-file = mkIf cfg.enableRootTrustAnchor rootTrustAnchorFile;
+-        tls-cert-bundle = mkDefault "/etc/ssl/certs/ca-certificates.crt";
++        interface = lib.mkDefault ([ "127.0.0.1" ] ++ (lib.optional config.networking.enableIPv6 "::1"));
++        access-control = lib.mkDefault ([ "127.0.0.0/8 allow" ] ++ (lib.optional config.networking.enableIPv6 "::1/128 allow"));
++        auto-trust-anchor-file = lib.mkIf cfg.enableRootTrustAnchor rootTrustAnchorFile;
++        tls-cert-bundle = lib.mkDefault "/etc/ssl/certs/ca-certificates.crt";
+         # prevent race conditions on system startup when interfaces are not yet
+         # configured
+-        ip-freebind = mkDefault true;
+-        define-tag = mkDefault "";
++        ip-freebind = lib.mkDefault true;
++        define-tag = lib.mkDefault "";
+       };
+       remote-control = {
+-        control-enable = mkDefault false;
+-        control-interface = mkDefault ([ "127.0.0.1" ] ++ (optional config.networking.enableIPv6 "::1"));
+-        server-key-file = mkDefault "${cfg.stateDir}/unbound_server.key";
+-        server-cert-file = mkDefault "${cfg.stateDir}/unbound_server.pem";
+-        control-key-file = mkDefault "${cfg.stateDir}/unbound_control.key";
+-        control-cert-file = mkDefault "${cfg.stateDir}/unbound_control.pem";
+-      } // optionalAttrs (cfg.localControlSocketPath != null) {
++        control-enable = lib.mkDefault false;
++        control-interface = lib.mkDefault ([ "127.0.0.1" ] ++ (lib.optional config.networking.enableIPv6 "::1"));
++        server-key-file = lib.mkDefault "${cfg.stateDir}/unbound_server.key";
++        server-cert-file = lib.mkDefault "${cfg.stateDir}/unbound_server.pem";
++        control-key-file = lib.mkDefault "${cfg.stateDir}/unbound_control.key";
++        control-cert-file = lib.mkDefault "${cfg.stateDir}/unbound_control.pem";
++      } // lib.optionalAttrs (cfg.localControlSocketPath != null) {
+         control-enable = true;
+         control-interface = cfg.localControlSocketPath;
+       };
+@@ -216,7 +214,7 @@ in {
+ 
+     environment.systemPackages = [ cfg.package ];
+ 
+-    users.users = mkIf (cfg.user == "unbound") {
++    users.users = lib.mkIf (cfg.user == "unbound") {
+       unbound = {
+         description = "unbound daemon user";
+         isSystemUser = true;
+@@ -224,13 +222,13 @@ in {
+       };
+     };
+ 
+-    users.groups = mkIf (cfg.group == "unbound") {
++    users.groups = lib.mkIf (cfg.group == "unbound") {
+       unbound = {};
+     };
+ 
+-    networking = mkIf cfg.resolveLocalQueries {
++    networking = lib.mkIf cfg.resolveLocalQueries {
+       resolvconf = {
+-        useLocalResolver = mkDefault true;
++        useLocalResolver = lib.mkDefault true;
+       };
+     };
+ 
+@@ -242,13 +240,13 @@ in {
+       before = [ "nss-lookup.target" ];
+       wantedBy = [ "multi-user.target" "nss-lookup.target" ];
+ 
+-      path = mkIf cfg.settings.remote-control.control-enable [ pkgs.openssl ];
++      path = lib.mkIf cfg.settings.remote-control.control-enable [ pkgs.openssl ];
+ 
+       preStart = ''
+-        ${optionalString cfg.enableRootTrustAnchor ''
++        ${lib.optionalString cfg.enableRootTrustAnchor ''
+           ${cfg.package}/bin/unbound-anchor -a ${rootTrustAnchorFile} || echo "Root anchor updated!"
+         ''}
+-        ${optionalString cfg.settings.remote-control.control-enable ''
++        ${lib.optionalString cfg.settings.remote-control.control-enable ''
+           ${cfg.package}/bin/unbound-control-setup -d ${cfg.stateDir}
+         ''}
+       '';
+@@ -310,11 +308,11 @@ in {
+   };
+ 
+   imports = [
+-    (mkRenamedOptionModule [ "services" "unbound" "interfaces" ] [ "services" "unbound" "settings" "server" "interface" ])
+-    (mkChangedOptionModule [ "services" "unbound" "allowedAccess" ] [ "services" "unbound" "settings" "server" "access-control" ] (
+-      config: map (value: "${value} allow") (getAttrFromPath [ "services" "unbound" "allowedAccess" ] config)
++    (lib.mkRenamedOptionModule [ "services" "unbound" "interfaces" ] [ "services" "unbound" "settings" "server" "interface" ])
++    (lib.mkChangedOptionModule [ "services" "unbound" "allowedAccess" ] [ "services" "unbound" "settings" "server" "access-control" ] (
++      config: map (value: "${value} allow") (lib.getAttrFromPath [ "services" "unbound" "allowedAccess" ] config)
+     ))
+-    (mkRemovedOptionModule [ "services" "unbound" "forwardAddresses" ] ''
++    (lib.mkRemovedOptionModule [ "services" "unbound" "forwardAddresses" ] ''
+       Add a new setting:
+       services.unbound.settings.forward-zone = [{
+         name = ".";
+@@ -323,7 +321,7 @@ in {
+       If any of those addresses are local addresses (127.0.0.1 or ::1), you must
+       also set services.unbound.settings.server.do-not-query-localhost to false.
+     '')
+-    (mkRemovedOptionModule [ "services" "unbound" "extraConfig" ] ''
++    (lib.mkRemovedOptionModule [ "services" "unbound" "extraConfig" ] ''
+       You can use services.unbound.settings to add any configuration you want.
+     '')
+   ];

@@ -1,17 +1,17 @@
-From: "thomasfire" <thomasfire@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] network: Fix cycle dependency causing race of netdev and address configuration
-Date: Mon, 02 Dec 2024 03:00:26 +0000
-Message-ID: <352523.c2510464008@nixpkgs.nixlore.dev>
-In-Reply-To: <352523@nixpkgs.nixlore.dev>
-References: <352523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ycmd: correct gopls package and link path
+Date: Mon, 02 Dec 2024 11:39:49 +0000
+Message-ID: <352222.r2472467099@nixpkgs.nixlore.dev>
+In-Reply-To: <352222@nixpkgs.nixlore.dev>
+References: <352222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352523#issuecomment-2510464008
-X-GitHub-Login: thomasfire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352222#pullrequestreview-2472467099
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for checking.
+Approved.
 
-Just rebased and fixed typo `ip link` -> `ip address` in tests.
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

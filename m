@@ -1,47 +1,69 @@
-From: "maxbrunet" <maxbrunet@users.noreply.github.com>
+From: "Maxime Brunet" <max@brnt.mx>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kubelogin: 0.1.4 -> 0.1.5
-Date: Mon, 02 Dec 2024 22:17:15 +0000
-Message-ID: <361236@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kubelogin: 0.1.4 -> 0.1.5
+Date: Mon, 02 Dec 2024 22:17:16 +0000
+Message-ID: <361236.patch.fe3a65826f5a@nixpkgs.nixlore.dev>
+In-Reply-To: <361236@nixpkgs.nixlore.dev>
+References: <361236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361236/commits/fe3a65826f5a47baf49e6f8b108999a7a5bf7be9
 X-GitHub-Login: maxbrunet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Azure/kubelogin@`v0.1.5` (release)](https://github.com/Azure/kubelogin/releases/tag/v0.1.5)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ku/kubelogin/package.nix | 24 ++++++++++++++++++------
+ 1 file changed, 18 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/361236
-base-commit: 53f3c92b4d1f5f297258954c5026e39c45afd180
+diff --git a/pkgs/by-name/ku/kubelogin/package.nix b/pkgs/by-name/ku/kubelogin/package.nix
+index 529779b87708..77f0bfd0b24c 100644
+--- a/pkgs/by-name/ku/kubelogin/package.nix
++++ b/pkgs/by-name/ku/kubelogin/package.nix
+@@ -1,21 +1,28 @@
+-{ stdenv, lib, fetchFromGitHub, buildGoModule, installShellFiles, go }:
++{
++  stdenv,
++  lib,
++  fetchFromGitHub,
++  buildGoModule,
++  installShellFiles,
++  testers,
++  kubelogin,
++}:
+ 
+ buildGoModule rec {
+   pname = "kubelogin";
+-  version = "0.1.4";
++  version = "0.1.5";
+ 
+   src = fetchFromGitHub {
+     owner = "Azure";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-DRXvnIOETNlZ50oa8PbLSwmq6VJJcerUe1Ir7s4/7Kw=";
++    sha256 = "sha256-/qA/M0Z71j3h5zKDMUWsni9lgbrCcjYHpnhFPVRJ1qA=";
+   };
+ 
+-  vendorHash = "sha256-K/GfRJ0KbizsVmKa6V3/ZLDKivJttEsqA3Q84S0S4KI=";
++  vendorHash = "sha256-qz51x1d8Uk3N5vrDMVgJxFIxXTMiDCPplI7SmJjZ3sI=";
+ 
+   ldflags = [
+-    "-X main.version=${version}"
+-    "-X main.goVersion=${lib.getVersion go}"
++    "-X main.gitTag=v${version}"
+   ];
+ 
+   nativeBuildInputs = [ installShellFiles ];
+@@ -27,6 +34,11 @@ buildGoModule rec {
+     installShellCompletion kubelogin.{bash,fish,zsh}
+   '';
+ 
++  passthru.tests.version = testers.testVersion {
++    package = kubelogin;
++    version = "v${version}";
++  };
++
+   __darwinAllowLocalNetworking = true;
+ 
+   meta = with lib; {

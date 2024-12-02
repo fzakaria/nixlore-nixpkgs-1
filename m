@@ -1,34 +1,57 @@
-From: "Kenichi Kamiya" <kachick1@gmail.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ruby_3_3: 3.3.5 -> 3.3.6
-Date: Mon, 02 Dec 2024 07:24:13 +0000
-Message-ID: <360998.patch.d9ef82ea7a2d@nixpkgs.nixlore.dev>
-In-Reply-To: <360998@nixpkgs.nixlore.dev>
-References: <360998@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Reapply: rav1e: remove build-time dependency on libgit2
+Date: Mon, 02 Dec 2024 07:25:35 +0000
+Message-ID: <360999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360998/commits/d9ef82ea7a2dcab301244bacddd99577e8cb9b9f
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360999
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 83e1ebb0c67cb310adeeabf6c4ab6218dbad403d)
----
- pkgs/development/interpreters/ruby/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+re-apply https://github.com/NixOS/nixpkgs/pull/355325 which is a better way to de-vendor libgit2 but had to be reverted on master due to mass-builds.
 
-diff --git a/pkgs/development/interpreters/ruby/default.nix b/pkgs/development/interpreters/ruby/default.nix
-index 4dece3870ae6..319b2a7b78f9 100644
---- a/pkgs/development/interpreters/ruby/default.nix
-+++ b/pkgs/development/interpreters/ruby/default.nix
-@@ -313,8 +313,8 @@ in {
-   };
- 
-   ruby_3_3 = generic {
--    version = rubyVersion "3" "3" "5" "";
--    hash = "sha256-N4GjUEIiwvJstLnrnBoS2/SUTTZs4kqf+M+Z7LznUZY=";
-+    version = rubyVersion "3" "3" "6" "";
-+    hash = "sha256-jcSP/68nD4bxAZBT8o5R5NpMzjKjZ2CgYDqa7mfX/Y0=";
-     cargoHash = "sha256-GeelTMRFIyvz1QS2L+Q3KAnyQy7jc0ejhx3TdEFVEbk=";
-   };
- 
+files are identical after this PR and https://github.com/NixOS/nixpkgs/pull/355325
+```console
+$ curl -sL https://raw.githubusercontent.com/NixOS/nixpkgs/fab8f4325c0534d7d63d46a2fafe89cee5e29e46/pkgs/by-name/ra/rav1e/package.nix | md5sum
+9804aef983596bd180816aef52172c28  -
+$ curl -sL https://raw.githubusercontent.com/NixOS/nixpkgs/c4a4f958cb5af702f61f88d0e762af1700c6a705/pkgs/by-name/ra/rav1e/package.nix|md5sum
+9804aef983596bd180816aef52172c28  -
+```
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+@emilazy
+@tjni
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/360999
+base-commit: a137772e7f3d217b39f8fa1acd7c17cd235c4ffc

@@ -1,31 +1,31 @@
 From: "jopejoe1" <johannes@joens.email>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/10] python3Packages.dscribe: use pname instead of name
-Date: Mon, 02 Dec 2024 23:20:27 +0000
-Message-ID: <361250.patch.fc34c16e9f1d@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/10] gepetto-gui: expose version and pname
+Date: Mon, 02 Dec 2024 23:20:28 +0000
+Message-ID: <361250.patch.56dcfcd9b4f2@nixpkgs.nixlore.dev>
 In-Reply-To: <361250@nixpkgs.nixlore.dev>
 References: <361250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361250/commits/fc34c16e9f1de05ede0bdfb6c7b855e7e16dfb06
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361250/commits/56dcfcd9b4f265a32bc98198e0830d264bbd6085
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/dscribe/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/ge/gepetto-viewer/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/dscribe/default.nix b/pkgs/development/python-modules/dscribe/default.nix
-index 59ff3cdd88d3..f2cacd604524 100644
---- a/pkgs/development/python-modules/dscribe/default.nix
-+++ b/pkgs/development/python-modules/dscribe/default.nix
-@@ -11,7 +11,7 @@
- }:
- 
- buildPythonPackage rec {
--  name = "dscribe";
-+  pname = "dscribe";
-   version = "2.1.1";
- 
-   src = fetchFromGitHub {
+diff --git a/pkgs/by-name/ge/gepetto-viewer/package.nix b/pkgs/by-name/ge/gepetto-viewer/package.nix
+index 9abddf1ac581..0270c84daca2 100644
+--- a/pkgs/by-name/ge/gepetto-viewer/package.nix
++++ b/pkgs/by-name/ge/gepetto-viewer/package.nix
+@@ -93,6 +93,8 @@ let
+       plugins:
+       runCommand "gepetto-gui"
+         {
++          inherit (finalAttrs) version;
++          pname = "gepetto-gui";
+           meta = {
+             # can't just "inherit (gepetto-viewer) meta;" because:
+             # error: derivation '/nix/store/…-gepetto-gui.drv' does not have wanted outputs 'bin'

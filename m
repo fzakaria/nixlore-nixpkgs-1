@@ -1,15 +1,29 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-24.05] heimdal: 7.8.0-unstable-2023-11-29 -> 7.8.0-unstable-2024-09-10
-Date: Sun, 01 Dec 2024 17:25:51 +0000
-Message-ID: <346965.c2510091858@nixpkgs.nixlore.dev>
-In-Reply-To: <346965@nixpkgs.nixlore.dev>
-References: <346965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buckets: init at 0.75.0
+Date: Mon, 02 Dec 2024 11:43:25 +0000
+Message-ID: <346573.rc1865706030@nixpkgs.nixlore.dev>
+In-Reply-To: <346573.patch.5d6219c83ced@nixpkgs.nixlore.dev>
+References: <346573@nixpkgs.nixlore.dev> <346573.patch.5d6219c83ced@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346965#issuecomment-2510091858
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346573#discussion_r1865706030
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nope, that didn't do it for me.
+> diff --git a/pkgs/by-name/bu/buckets/package.nix b/pkgs/by-name/bu/buckets/package.nix
+> @@ -0,0 +1,65 @@
+> [...]
+> +    license = lib.licenses.unfree;
+> +    maintainers = with lib.maintainers; [ kmogged ];
+> +    platforms = [
+> +      "x86_64-linux"
+> +      "aarch64-linux"
+> +    ];
+> +    mainProgram = "buckets";
+> +    broken = !stdenv.hostPlatform.isLinux;
+
+```suggestion
+```
+Not needed with the platforms above.

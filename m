@@ -1,15 +1,17 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.llama-cpp-python: init at 0.3.1
-Date: Sat, 30 Nov 2024 17:48:37 +0000
-Message-ID: <349657.c2509087395@nixpkgs.nixlore.dev>
-In-Reply-To: <349657@nixpkgs.nixlore.dev>
-References: <349657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libunistring: 1.2 -> 1.3
+Date: Mon, 02 Dec 2024 23:00:44 +0000
+Message-ID: <349697.c2513156585@nixpkgs.nixlore.dev>
+In-Reply-To: <349697@nixpkgs.nixlore.dev>
+References: <349697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349657#issuecomment-2509087395
-X-GitHub-Login: MatthewCroughan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349697#issuecomment-2513156585
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unsure if there are any outstanding issues, but best to merge instead of leaving the PR for a long time, so have merged and will try to use it and identify any outstanding issues.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4909

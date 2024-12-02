@@ -1,26 +1,26 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 44/53] nixos/services.pixiecore: remove `with lib;`
-Date: Mon, 02 Dec 2024 23:41:59 +0000
-Message-ID: <361256.patch.c92d89f0c51c@nixpkgs.nixlore.dev>
+Subject: [PATCH 45/53] nixos/services.polipo: remove `with lib;`
+Date: Mon, 02 Dec 2024 23:42:00 +0000
+Message-ID: <361256.patch.98049d26ee4d@nixpkgs.nixlore.dev>
 In-Reply-To: <361256@nixpkgs.nixlore.dev>
 References: <361256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361256/commits/c92d89f0c51ce7dfd634ae695c82412af95688f9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361256/commits/98049d26ee4dae738d2554fbf4a7bf03eb3a6e53
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../modules/services/networking/pixiecore.nix | 75 +++++++++----------
- 1 file changed, 36 insertions(+), 39 deletions(-)
+ nixos/modules/services/networking/polipo.nix | 37 +++++++++-----------
+ 1 file changed, 17 insertions(+), 20 deletions(-)
 
-diff --git a/nixos/modules/services/networking/pixiecore.nix b/nixos/modules/services/networking/pixiecore.nix
-index fc0d5ec1a7ab..32641acee686 100644
---- a/nixos/modules/services/networking/pixiecore.nix
-+++ b/nixos/modules/services/networking/pixiecore.nix
-@@ -4,53 +4,50 @@
+diff --git a/nixos/modules/services/networking/polipo.nix b/nixos/modules/services/networking/polipo.nix
+index 67f83358312e..909c54365a89 100644
+--- a/nixos/modules/services/networking/polipo.nix
++++ b/nixos/modules/services/networking/polipo.nix
+@@ -4,9 +4,6 @@
    pkgs,
    ...
  }:
@@ -28,181 +28,90 @@ index fc0d5ec1a7ab..32641acee686 100644
 -with lib;
 -
  let
-   cfg = config.services.pixiecore;
- in
- {
--  meta.maintainers = with maintainers; [ bbigras ];
-+  meta.maintainers = with lib.maintainers; [ bbigras ];
  
-   options = {
-     services.pixiecore = {
--      enable = mkEnableOption "Pixiecore";
-+      enable = lib.mkEnableOption "Pixiecore";
+   cfg = config.services.polipo;
+@@ -14,9 +11,9 @@ let
+   polipoConfig = pkgs.writeText "polipo.conf" ''
+     proxyAddress = ${cfg.proxyAddress}
+     proxyPort = ${toString cfg.proxyPort}
+-    allowedClients = ${concatStringsSep ", " cfg.allowedClients}
+-    ${optionalString (cfg.parentProxy != "") "parentProxy = ${cfg.parentProxy}"}
+-    ${optionalString (cfg.socksParentProxy != "") "socksParentProxy = ${cfg.socksParentProxy}"}
++    allowedClients = ${lib.concatStringsSep ", " cfg.allowedClients}
++    ${lib.optionalString (cfg.parentProxy != "") "parentProxy = ${cfg.parentProxy}"}
++    ${lib.optionalString (cfg.socksParentProxy != "") "socksParentProxy = ${cfg.socksParentProxy}"}
+     ${config.services.polipo.extraConfig}
+   '';
  
--      openFirewall = mkOption {
--        type = types.bool;
-+      openFirewall = lib.mkOption {
-+        type = lib.types.bool;
-         default = false;
-         description = ''
-           Open ports (67, 69, 4011 UDP and 'port', 'statusPort' TCP) in the firewall for Pixiecore.
+@@ -28,22 +25,22 @@ in
+ 
+     services.polipo = {
+ 
+-      enable = mkEnableOption "polipo caching web proxy";
++      enable = lib.mkEnableOption "polipo caching web proxy";
+ 
+-      proxyAddress = mkOption {
+-        type = types.str;
++      proxyAddress = lib.mkOption {
++        type = lib.types.str;
+         default = "127.0.0.1";
+         description = "IP address on which Polipo will listen.";
+       };
+ 
+-      proxyPort = mkOption {
+-        type = types.port;
++      proxyPort = lib.mkOption {
++        type = lib.types.port;
+         default = 8123;
+         description = "TCP port on which Polipo will listen.";
+       };
+ 
+-      allowedClients = mkOption {
+-        type = types.listOf types.str;
++      allowedClients = lib.mkOption {
++        type = lib.types.listOf lib.types.str;
+         default = [
+           "127.0.0.1"
+           "::1"
+@@ -59,8 +56,8 @@ in
          '';
        };
  
--      mode = mkOption {
-+      mode = lib.mkOption {
-         description = "Which mode to use";
-         default = "boot";
--        type = types.enum [
-+        type = lib.types.enum [
-           "api"
-           "boot"
-           "quick"
-         ];
-       };
- 
--      debug = mkOption {
--        type = types.bool;
-+      debug = lib.mkOption {
-+        type = lib.types.bool;
-         default = false;
-         description = "Log more things that aren't directly related to booting a recognized client";
-       };
- 
--      dhcpNoBind = mkOption {
--        type = types.bool;
-+      dhcpNoBind = lib.mkOption {
-+        type = lib.types.bool;
-         default = false;
-         description = "Handle DHCP traffic without binding to the DHCP server port";
-       };
- 
--      quick = mkOption {
-+      quick = lib.mkOption {
-         description = "Which quick option to use";
-         default = "xyz";
--        type = types.enum [
-+        type = lib.types.enum [
-           "arch"
-           "centos"
-           "coreos"
-@@ -61,57 +58,57 @@ in
-         ];
-       };
- 
--      kernel = mkOption {
--        type = types.str or types.path;
-+      kernel = lib.mkOption {
-+        type = lib.types.str or lib.types.path;
-         default = "";
-         description = "Kernel path. Ignored unless mode is set to 'boot'";
-       };
- 
--      initrd = mkOption {
--        type = types.str or types.path;
-+      initrd = lib.mkOption {
-+        type = lib.types.str or lib.types.path;
-         default = "";
-         description = "Initrd path. Ignored unless mode is set to 'boot'";
-       };
- 
--      cmdLine = mkOption {
+-      parentProxy = mkOption {
 -        type = types.str;
-+      cmdLine = lib.mkOption {
++      parentProxy = lib.mkOption {
 +        type = lib.types.str;
          default = "";
-         description = "Kernel commandline arguments. Ignored unless mode is set to 'boot'";
+         example = "localhost:8124";
+         description = ''
+@@ -69,8 +66,8 @@ in
+         '';
        };
  
--      listen = mkOption {
+-      socksParentProxy = mkOption {
 -        type = types.str;
-+      listen = lib.mkOption {
++      socksParentProxy = lib.mkOption {
 +        type = lib.types.str;
-         default = "0.0.0.0";
-         description = "IPv4 address to listen on";
+         default = "";
+         example = "localhost:9050";
+         description = ''
+@@ -79,8 +76,8 @@ in
+         '';
        };
  
--      port = mkOption {
--        type = types.port;
-+      port = lib.mkOption {
-+        type = lib.types.port;
-         default = 80;
-         description = "Port to listen on for HTTP";
-       };
+-      extraConfig = mkOption {
+-        type = types.lines;
++      extraConfig = lib.mkOption {
++        type = lib.types.lines;
+         default = "";
+         description = ''
+           Polio configuration. Contents will be added
+@@ -92,7 +89,7 @@ in
  
--      statusPort = mkOption {
--        type = types.port;
-+      statusPort = lib.mkOption {
-+        type = lib.types.port;
-         default = 80;
-         description = "HTTP port for status information (can be the same as --port)";
-       };
- 
--      apiServer = mkOption {
--        type = types.str;
-+      apiServer = lib.mkOption {
-+        type = lib.types.str;
-         example = "http://localhost:8080";
-         description = "URI to connect to the API. Ignored unless mode is set to 'api'";
-       };
- 
--      extraArguments = mkOption {
--        type = types.listOf types.str;
-+      extraArguments = lib.mkOption {
-+        type = lib.types.listOf lib.types.str;
-         default = [ ];
-         description = "Additional command line arguments to pass to Pixiecore";
-       };
-     };
    };
  
 -  config = mkIf cfg.enable {
 +  config = lib.mkIf cfg.enable {
-     users.groups.pixiecore = { };
-     users.users.pixiecore = {
-       description = "Pixiecore daemon user";
-@@ -119,7 +116,7 @@ in
-       isSystemUser = true;
-     };
  
--    networking.firewall = mkIf cfg.openFirewall {
-+    networking.firewall = lib.mkIf cfg.openFirewall {
-       allowedTCPPorts = [
-         cfg.port
-         cfg.statusPort
-@@ -139,7 +136,7 @@ in
-       serviceConfig = {
-         User = "pixiecore";
-         Restart = "always";
--        AmbientCapabilities = [ "cap_net_bind_service" ] ++ optional cfg.dhcpNoBind "cap_net_raw";
-+        AmbientCapabilities = [ "cap_net_bind_service" ] ++ lib.optional cfg.dhcpNoBind "cap_net_raw";
-         ExecStart =
-           let
-             argString =
-@@ -148,8 +145,8 @@ in
-                   "boot"
-                   cfg.kernel
-                 ]
--                ++ optional (cfg.initrd != "") cfg.initrd
--                ++ optionals (cfg.cmdLine != "") [
-+                ++ lib.optional (cfg.initrd != "") cfg.initrd
-+                ++ lib.optionals (cfg.cmdLine != "") [
-                   "--cmdline"
-                   cfg.cmdLine
-                 ]
-@@ -167,12 +164,12 @@ in
-           ''
-             ${pkgs.pixiecore}/bin/pixiecore \
-               ${lib.escapeShellArgs argString} \
--              ${optionalString cfg.debug "--debug"} \
--              ${optionalString cfg.dhcpNoBind "--dhcp-no-bind"} \
-+              ${lib.optionalString cfg.debug "--debug"} \
-+              ${lib.optionalString cfg.dhcpNoBind "--dhcp-no-bind"} \
-               --listen-addr ${lib.escapeShellArg cfg.listen} \
-               --port ${toString cfg.port} \
-               --status-port ${toString cfg.statusPort} \
--              ${escapeShellArgs cfg.extraArguments}
-+              ${lib.escapeShellArgs cfg.extraArguments}
-           '';
-       };
-     };
+     users.users.polipo = {
+       uid = config.ids.uids.polipo;

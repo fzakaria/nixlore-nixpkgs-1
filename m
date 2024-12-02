@@ -1,31 +1,38 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.bandit: drop support for python 3.8
+Subject: [PATCH 1/1] python312Packages.jianpu-ly: 1.801 -> 1.826
 Date: Mon, 02 Dec 2024 16:09:13 +0000
-Message-ID: <361136.patch.4b72571dcc6e@nixpkgs.nixlore.dev>
-In-Reply-To: <361136@nixpkgs.nixlore.dev>
-References: <361136@nixpkgs.nixlore.dev>
+Message-ID: <361137.patch.d05d12c3b1be@nixpkgs.nixlore.dev>
+In-Reply-To: <361137@nixpkgs.nixlore.dev>
+References: <361137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361136/commits/4b72571dcc6e1f893bc1c791ff7373830c67a98e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361137/commits/d05d12c3b1beba58e61e6ee96b4d97af9966ef7f
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/bandit/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/python-modules/jianpu-ly/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/bandit/default.nix b/pkgs/development/python-modules/bandit/default.nix
-index 686fb846b297..31bf7bbbb09f 100644
---- a/pkgs/development/python-modules/bandit/default.nix
-+++ b/pkgs/development/python-modules/bandit/default.nix
-@@ -15,7 +15,7 @@ buildPythonPackage rec {
-   version = "1.8.0";
+diff --git a/pkgs/development/python-modules/jianpu-ly/default.nix b/pkgs/development/python-modules/jianpu-ly/default.nix
+index 411f7df5ee45..2469f6569f35 100644
+--- a/pkgs/development/python-modules/jianpu-ly/default.nix
++++ b/pkgs/development/python-modules/jianpu-ly/default.nix
+@@ -8,13 +8,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "jianpu-ly";
+-  version = "1.801";
++  version = "1.826";
    pyproject = true;
  
--  disabled = pythonOlder "3.8";
-+  disabled = pythonOlder "3.9";
- 
    src = fetchPypi {
-     inherit pname version;
+     inherit version;
+     pname = "jianpu_ly";
+-    hash = "sha256-piK9Ym94cKdaHGz/ogX7ylyAF1ww0jCdRXnHN6lu2MI=";
++    hash = "sha256-9vNCwXCOEHG2WNu8nDqCKJ3Z4vrsfX1lwKvkVGRrPPA=";
+   };
+ 
+   dependencies = [ lilypond ];

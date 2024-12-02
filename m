@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lvm2: 2.03.27 -> 2.03.28
+Subject: Re: [PATCH 0/2] pixman: 0.43.4 -> 0.44.2
 Date: Mon, 02 Dec 2024 23:00:52 +0000
-Message-ID: <353762.c2513156766@nixpkgs.nixlore.dev>
-In-Reply-To: <353762@nixpkgs.nixlore.dev>
-References: <353762@nixpkgs.nixlore.dev>
+Message-ID: <353959.c2513156787@nixpkgs.nixlore.dev>
+In-Reply-To: <353959@nixpkgs.nixlore.dev>
+References: <353959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353762#issuecomment-2513156766
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353959#issuecomment-2513156787
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

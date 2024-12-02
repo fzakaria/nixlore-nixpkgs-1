@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: gg
-Date: Mon, 02 Dec 2024 15:34:40 +0000
-Message-ID: <299856.closed.1733153680@nixpkgs.nixlore.dev>
-In-Reply-To: <299856@nixpkgs.nixlore.dev>
-References: <299856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Improve dafny packaging
+Date: Mon, 02 Dec 2024 15:58:26 +0000
+Message-ID: <300009.r2473113324@nixpkgs.nixlore.dev>
+In-Reply-To: <300009@nixpkgs.nixlore.dev>
+References: <300009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299856
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300009#pullrequestreview-2473113324
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: corngood <corngood@users.noreply.github.com>

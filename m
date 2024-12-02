@@ -1,31 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nomacs-qt6: init (master + plugins)
-Date: Sun, 01 Dec 2024 21:48:57 +0000
-Message-ID: <359160.c2510265498@nixpkgs.nixlore.dev>
-In-Reply-To: <359160@nixpkgs.nixlore.dev>
-References: <359160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stdenv: make meta.position overridable
+Date: Mon, 02 Dec 2024 00:52:49 +0000
+Message-ID: <359191.c2510350220@nixpkgs.nixlore.dev>
+In-Reply-To: <359191@nixpkgs.nixlore.dev>
+References: <359191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359160#issuecomment-2510265498
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359191#issuecomment-2510350220
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 359160`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- nomacs
-- nomacs-qt6
-- nomacs-qt6.man
-- nomacs-withPlugins
-- nomacs-withPlugins.man
-- nomacs.man
+since https://github.com/Mic92/nix-update/pull/267 it has become of somewhat lower importance to get right w.r.t. nix-update, but nix-search will be affected and i have not checked nixpkgs-update

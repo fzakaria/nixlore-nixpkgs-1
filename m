@@ -1,42 +1,22 @@
-From: "FliegendeWurst" <2012gdwu+github@posteo.de>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] hugin: enable strictDeps, update homepage
-Date: Mon, 02 Dec 2024 19:06:50 +0000
-Message-ID: <361177.patch.d6921048d6d6@nixpkgs.nixlore.dev>
-In-Reply-To: <361177@nixpkgs.nixlore.dev>
-References: <361177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/ejabberd: configDir, other tweaks
+Date: Mon, 02 Dec 2024 19:08:27 +0000
+Message-ID: <361174.rc1866464874@nixpkgs.nixlore.dev>
+In-Reply-To: <361174.patch.f374b5d48a21@nixpkgs.nixlore.dev>
+References: <361174@nixpkgs.nixlore.dev> <361174.patch.f374b5d48a21@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361177/commits/d6921048d6d6e56aba06f1e7077583a20cfba8fe
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361174#discussion_r1866464874
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/hugin/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/networking/ejabberd.nix b/nixos/modules/services/networking/ejabberd.nix
+> @@ -8,10 +8,13 @@ let
+>      ${cfg.ctlConfig}
+>    '';
+>  
+> -  ectl = ''${cfg.package}/bin/ejabberdctl ${lib.optionalString (cfg.configFile != null) "--config ${cfg.configFile}"} ${lib.optionalString (cfg.configDir != null) "--config-dir ${lib.escapeShellArg cfg.configDir}"} --ctl-config "${ctlcfg}" --spool "${cfg.spoolDir}" --logs "${cfg.logsDir}"'';
 
-diff --git a/pkgs/applications/graphics/hugin/default.nix b/pkgs/applications/graphics/hugin/default.nix
-index 3674d45c53c7..7e79fe18eb73 100644
---- a/pkgs/applications/graphics/hugin/default.nix
-+++ b/pkgs/applications/graphics/hugin/default.nix
-@@ -71,7 +71,9 @@ stdenv.mkDerivation rec {
-     zlib
-   ];
- 
--  nativeBuildInputs = [ cmake makeWrapper pkg-config wrapGAppsHook3 ];
-+  nativeBuildInputs = [ cmake makeWrapper pkg-config wrapGAppsHook3 wxGTK ];
-+
-+  strictDeps = true;
- 
-   # disable installation of the python scripting interface
-   cmakeFlags = [ "-DBUILD_HSI:BOOl=OFF" ];
-@@ -89,7 +91,7 @@ stdenv.mkDerivation rec {
-   '';
- 
-   meta = with lib; {
--    homepage = "http://hugin.sourceforge.net/";
-+    homepage = "https://hugin.sourceforge.io/";
-     description = "Toolkit for stitching photographs and assembling panoramas, together with an easy to use graphical front end";
-     license = licenses.gpl2Plus;
-     maintainers = with maintainers; [ hrdinka ];
+Wow. Git is terrible at diffing.

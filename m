@@ -1,15 +1,17 @@
-From: "emilioziniades" <emilioziniades@users.noreply.github.com>
+From: "Emantor" <Emantor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotnet-outdated: don't build for EOL sdks
-Date: Mon, 02 Dec 2024 11:02:44 +0000
-Message-ID: <361048.c2511224565@nixpkgs.nixlore.dev>
-In-Reply-To: <361048@nixpkgs.nixlore.dev>
-References: <361048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] seatd: 0.8.0 -> 0.9.1
+Date: Mon, 02 Dec 2024 11:07:27 +0000
+Message-ID: <361026.r2472401803@nixpkgs.nixlore.dev>
+In-Reply-To: <361026@nixpkgs.nixlore.dev>
+References: <361026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361048#issuecomment-2511224565
-X-GitHub-Login: emilioziniades
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361026#pullrequestreview-2472401803
+X-GitHub-Login: Emantor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related to #326335
+Approved.
+
+Reviewed-by: Emantor <Emantor@users.noreply.github.com>

@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.jianpu-ly: 1.801 -> 1.826
-Date: Mon, 02 Dec 2024 16:09:13 +0000
-Message-ID: <361137.patch.d05d12c3b1be@nixpkgs.nixlore.dev>
-In-Reply-To: <361137@nixpkgs.nixlore.dev>
-References: <361137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] writableDirWrapper: init
+Date: Mon, 02 Dec 2024 16:09:58 +0000
+Message-ID: <361114.rc1866131587@nixpkgs.nixlore.dev>
+In-Reply-To: <361114.r2473112944@nixpkgs.nixlore.dev>
+References: <361114@nixpkgs.nixlore.dev> <361114.r2473112944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361137/commits/d05d12c3b1beba58e61e6ee96b4d97af9966ef7f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361114#discussion_r1866131587
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/jianpu-ly/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/build-support/writable-dir-wrapper/default.nix b/pkgs/build-support/writable-dir-wrapper/default.nix
+> @@ -0,0 +1,186 @@
+> [...]
+> +          # we first link everything into a temporary directory then move over
+> +          (
+> +            cd "$(mktemp -d)"
+> +            ${lib.concatMapStringsSep "\n" linkCommand links}
+> +            ${postLink}
+> +            cp -r ./* -t "${path}"
+> +          )
+> +        fi
 
-diff --git a/pkgs/development/python-modules/jianpu-ly/default.nix b/pkgs/development/python-modules/jianpu-ly/default.nix
-index 411f7df5ee45..2469f6569f35 100644
---- a/pkgs/development/python-modules/jianpu-ly/default.nix
-+++ b/pkgs/development/python-modules/jianpu-ly/default.nix
-@@ -8,13 +8,13 @@
- 
- buildPythonPackage rec {
-   pname = "jianpu-ly";
--  version = "1.801";
-+  version = "1.826";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit version;
-     pname = "jianpu_ly";
--    hash = "sha256-piK9Ym94cKdaHGz/ogX7ylyAF1ww0jCdRXnHN6lu2MI=";
-+    hash = "sha256-9vNCwXCOEHG2WNu8nDqCKJ3Z4vrsfX1lwKvkVGRrPPA=";
-   };
- 
-   dependencies = [ lilypond ];
+I'd extract this to a function, then call it whenever you're setting relink to true, rather than having a boolean.

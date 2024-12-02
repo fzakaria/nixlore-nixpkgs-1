@@ -1,15 +1,15 @@
-From: "kubukoz" <kubukoz@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unison-ucm: 0.5.27 -> 0.5.28, add native aarch64-darwin support
-Date: Mon, 02 Dec 2024 18:18:38 +0000
-Message-ID: <360905.merged.1733163518@nixpkgs.nixlore.dev>
-In-Reply-To: <360905@nixpkgs.nixlore.dev>
-References: <360905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qt6: 6.8.0 -> 6.8.1, reorganize everything
+Date: Mon, 02 Dec 2024 18:18:48 +0000
+Message-ID: <361047.c2512340361@nixpkgs.nixlore.dev>
+In-Reply-To: <361047@nixpkgs.nixlore.dev>
+References: <361047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360905
-X-GitHub-Login: kubukoz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361047#issuecomment-2512340361
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 355bd474d73adc3abd1dc433d95caee6242db6ad.
+https://github.com/NixOS/nixpkgs/pull/359559

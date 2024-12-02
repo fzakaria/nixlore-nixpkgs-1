@@ -1,15 +1,15 @@
-From: "PetarKirov" <PetarKirov@users.noreply.github.com>
+From: "layus" <layus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Improve dafny packaging
-Date: Sun, 01 Dec 2024 23:23:15 +0000
-Message-ID: <300009.c2510299761@nixpkgs.nixlore.dev>
+Date: Mon, 02 Dec 2024 09:57:07 +0000
+Message-ID: <300009.c2511069515@nixpkgs.nixlore.dev>
 In-Reply-To: <300009@nixpkgs.nixlore.dev>
 References: <300009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300009#issuecomment-2510299761
-X-GitHub-Login: PetarKirov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300009#issuecomment-2511069515
+X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@layus can you please rebase your PR?
+@PetarKirov Thanks for reviewing this one. I have updated it and would appreciate if you could review it again and eventually merge it.

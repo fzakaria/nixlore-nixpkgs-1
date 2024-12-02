@@ -1,15 +1,17 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mediamtx: 1.9.2 -> 1.9.3
-Date: Mon, 02 Dec 2024 22:47:15 +0000
-Message-ID: <352624.c2513139383@nixpkgs.nixlore.dev>
-In-Reply-To: <352624@nixpkgs.nixlore.dev>
-References: <352624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libzip: 1.11.1 -> 1.11.2
+Date: Mon, 02 Dec 2024 23:00:49 +0000
+Message-ID: <352797.c2513156708@nixpkgs.nixlore.dev>
+In-Reply-To: <352797@nixpkgs.nixlore.dev>
+References: <352797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352624#issuecomment-2513139383
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352797#issuecomment-2513156708
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Support for aarch64 fixed by disabling rpi cameria support.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4909

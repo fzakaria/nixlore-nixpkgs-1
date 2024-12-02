@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] lib.strings: add `trim`
-Date: Sun, 01 Dec 2024 17:21:12 +0000
-Message-ID: <354227.merged.1733073672@nixpkgs.nixlore.dev>
-In-Reply-To: <354227@nixpkgs.nixlore.dev>
-References: <354227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hwdata: 0.388 -> 0.389
+Date: Mon, 02 Dec 2024 11:12:16 +0000
+Message-ID: <354153.merged.1733137936@nixpkgs.nixlore.dev>
+In-Reply-To: <354153@nixpkgs.nixlore.dev>
+References: <354153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354227
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354153
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 8d2e9b632396995fb3a3ae8eb1f3d52f4948443e.
+Merged into staging as 3c241d340c3ed6e1b6ddd57f4dae331153765ef2.

@@ -1,125 +1,111 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 39/48] nixos/services.tinyproxy: remove `with lib;`
-Date: Mon, 02 Dec 2024 23:49:19 +0000
-Message-ID: <361257.patch.e209fe15e6f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 40/48] nixos/services.tmate-ssh-server: remove `with lib;`
+Date: Mon, 02 Dec 2024 23:49:20 +0000
+Message-ID: <361257.patch.0d538c470407@nixpkgs.nixlore.dev>
 In-Reply-To: <361257@nixpkgs.nixlore.dev>
 References: <361257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361257/commits/e209fe15e6f0b654469e12c8da14cfcc676738a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361257/commits/0d538c4704079e2bb2c902557c068a47a9b734d5
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../modules/services/networking/tinyproxy.nix | 39 +++++++++----------
- 1 file changed, 18 insertions(+), 21 deletions(-)
+ .../services/networking/tmate-ssh-server.nix  | 35 +++++++++----------
+ 1 file changed, 17 insertions(+), 18 deletions(-)
 
-diff --git a/nixos/modules/services/networking/tinyproxy.nix b/nixos/modules/services/networking/tinyproxy.nix
-index 6e07c6a541e9..dd827d7f55f5 100644
---- a/nixos/modules/services/networking/tinyproxy.nix
-+++ b/nixos/modules/services/networking/tinyproxy.nix
-@@ -1,16 +1,13 @@
+diff --git a/nixos/modules/services/networking/tmate-ssh-server.nix b/nixos/modules/services/networking/tmate-ssh-server.nix
+index 349bc3d36939..0b453e7d59b2 100644
+--- a/nixos/modules/services/networking/tmate-ssh-server.nix
++++ b/nixos/modules/services/networking/tmate-ssh-server.nix
+@@ -1,5 +1,4 @@
  { config, lib, pkgs, ... }:
--
 -with lib;
--
  let
-   cfg = config.services.tinyproxy;
-   mkValueStringTinyproxy = with lib; v:
-         if true  ==         v then "yes"
-         else if false ==    v then "no"
-         else if types.path.check v then ''"${v}"''
--        else generators.mkValueStringDefault {} v;
-+        else lib.generators.mkValueStringDefault {} v;
-   mkKeyValueTinyproxy = {
--    mkValueString ? mkValueStringDefault {}
-+    mkValueString ? lib.generators.mkValueStringDefault {}
-   }: sep: k: v:
-     if null     ==  v then ""
-     else "${lib.strings.escape [sep] k}${sep}${mkValueString v}";
-@@ -28,12 +25,12 @@ in
+   cfg = config.services.tmate-ssh-server;
  
-   options = {
-     services.tinyproxy = {
--      enable = mkEnableOption "Tinyproxy daemon";
--      package = mkPackageOption pkgs "tinyproxy" {};
--      settings = mkOption {
-+      enable = lib.mkEnableOption "Tinyproxy daemon";
-+      package = lib.mkPackageOption pkgs "tinyproxy" {};
-+      settings = lib.mkOption {
-         description = "Configuration for [tinyproxy](https://tinyproxy.github.io/).";
-         default = { };
--        example = literalExpression ''{
-+        example = lib.literalExpression ''{
-           Port 8888;
-           Listen 127.0.0.1;
-           Timeout 600;
-@@ -41,32 +38,32 @@ in
-           Anonymous = ['"Host"' '"Authorization"'];
-           ReversePath = '"/example/" "http://www.example.com/"';
-         }'';
--        type = types.submodule ({name, ...}: {
-+        type = lib.types.submodule ({name, ...}: {
-           freeformType = settingsFormat.type;
-           options = {
--            Listen = mkOption {
--              type = types.str;
-+            Listen = lib.mkOption {
-+              type = lib.types.str;
-               default = "127.0.0.1";
-               description = ''
-               Specify which address to listen to.
-               '';
-             };
--            Port = mkOption {
--              type = types.int;
-+            Port = lib.mkOption {
-+              type = lib.types.int;
-               default = 8888;
-               description = ''
-               Specify which port to listen to.
-               '';
-             };
--            Anonymous = mkOption {
--              type = types.listOf types.str;
-+            Anonymous = lib.mkOption {
-+              type = lib.types.listOf lib.types.str;
-               default = [];
-               description = ''
-               If an `Anonymous` keyword is present, then anonymous proxying is enabled. The headers listed with `Anonymous` are allowed through, while all others are denied. If no Anonymous keyword is present, then all headers are allowed through. You must include quotes around the headers.
-               '';
-             };
--            Filter = mkOption {
--              type = types.nullOr types.path;
-+            Filter = lib.mkOption {
-+              type = lib.types.nullOr lib.types.path;
-               default = null;
-               description = ''
-               Tinyproxy supports filtering of web sites based on URLs or domains. This option specifies the location of the file containing the filter rules, one rule per line.
-@@ -77,7 +74,7 @@ in
-       };
+@@ -16,12 +15,12 @@ let
+ in
+ {
+   options.services.tmate-ssh-server = {
+-    enable = mkEnableOption "tmate ssh server";
++    enable = lib.mkEnableOption "tmate ssh server";
+ 
+-    package = mkPackageOption pkgs "tmate-ssh-server" { };
++    package = lib.mkPackageOption pkgs "tmate-ssh-server" { };
+ 
+-    host = mkOption {
+-      type = types.str;
++    host = lib.mkOption {
++      type = lib.types.str;
+       description = "External host name";
+       defaultText = lib.literalExpression "config.networking.domain or config.networking.hostName";
+       default =
+@@ -31,36 +30,36 @@ in
+           domain;
+     };
+ 
+-    port = mkOption {
+-      type = types.port;
++    port = lib.mkOption {
++      type = lib.types.port;
+       description = "Listen port for the ssh server";
+       default = 2222;
+     };
+ 
+-    openFirewall = mkOption {
+-      type = types.bool;
++    openFirewall = lib.mkOption {
++      type = lib.types.bool;
+       default = false;
+       description = "Whether to automatically open the specified ports in the firewall.";
+     };
+ 
+-    advertisedPort = mkOption {
+-      type = types.port;
++    advertisedPort = lib.mkOption {
++      type = lib.types.port;
+       description = "External port advertised to clients";
+     };
+ 
+-    keysDir = mkOption {
+-      type = with types; nullOr str;
++    keysDir = lib.mkOption {
++      type = with lib.types; nullOr str;
+       description = "Directory containing ssh keys, defaulting to auto-generation";
+       default = null;
      };
    };
+ 
 -  config = mkIf cfg.enable {
 +  config = lib.mkIf cfg.enable {
-     systemd.services.tinyproxy = {
-       description = "TinyProxy daemon";
-       after = [ "network.target" ];
-@@ -86,7 +83,7 @@ in
-         User = "tinyproxy";
-         Group = "tinyproxy";
-         Type = "simple";
--        ExecStart = "${getExe cfg.package} -d -c ${configFile}";
-+        ExecStart = "${lib.getExe cfg.package} -d -c ${configFile}";
-         ExecReload = "${pkgs.coreutils}/bin/kill -SIGHUP $MAINPID";
-         KillSignal = "SIGINT";
-         TimeoutStopSec = "30s";
-@@ -100,5 +97,5 @@ in
+ 
+-    networking.firewall.allowedTCPPorts = optionals cfg.openFirewall [ cfg.port ];
++    networking.firewall.allowedTCPPorts = lib.optionals cfg.openFirewall [ cfg.port ];
+ 
+     services.tmate-ssh-server = {
+-      advertisedPort = mkDefault cfg.port;
++      advertisedPort = lib.mkDefault cfg.port;
      };
-     users.groups.tinyproxy = {};
+ 
+     environment.systemPackages =
+@@ -93,7 +92,7 @@ in
+       serviceConfig = {
+         ExecStart = "${cfg.package}/bin/tmate-ssh-server -h ${cfg.host} -p ${toString cfg.port} -q ${toString cfg.advertisedPort} -k ${keysDir}";
+       };
+-      preStart = mkIf (cfg.keysDir == null) ''
++      preStart = lib.mkIf (cfg.keysDir == null) ''
+         if [[ ! -d ${defaultKeysDir} ]]
+         then
+           mkdir -p ${defaultKeysDir}
+@@ -111,7 +110,7 @@ in
    };
--  meta.maintainers = with maintainers; [ tcheronneau ];
-+  meta.maintainers = with lib.maintainers; [ tcheronneau ];
+ 
+   meta = {
+-    maintainers = with maintainers; [ jlesquembre ];
++    maintainers = with lib.maintainers; [ jlesquembre ];
+   };
+ 
  }

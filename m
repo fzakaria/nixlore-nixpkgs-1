@@ -1,15 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "epetousis" <epetousis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-24.05] srcOnly: reflink if possible and preserve attributes
-Date: Sun, 01 Dec 2024 19:52:35 +0000
-Message-ID: <314935.closed.1733082755@nixpkgs.nixlore.dev>
-In-Reply-To: <314935@nixpkgs.nixlore.dev>
-References: <314935@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_gnomeExtensions.pop-shell:_Keyboard_shortcuts_aren=E2=80=99?= =?utf-8?q?t_listed_in_settings?=
+Date: Mon, 02 Dec 2024 10:59:08 +0000
+Message-ID: <314969.c2511215406@nixpkgs.nixlore.dev>
+In-Reply-To: <314969@nixpkgs.nixlore.dev>
+References: <314969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314935
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/314969#issuecomment-2511215406
+X-GitHub-Login: epetousis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> Personally, I don't think this is the 'ideal' way of solving this, as we are now hard-coding their keybindings.
+
+This seems like a valid workaround, at least until [jtojnar](https://github.com/jtojnar) or someone else implements a way to load keybindings into gnome-control-center.

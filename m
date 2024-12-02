@@ -1,26 +1,26 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/53] nixos/services.miredo: remove `with lib;`
-Date: Mon, 02 Dec 2024 23:41:18 +0000
-Message-ID: <361256.patch.be5284a56c98@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/53] nixos/services.mjpg-streamer: remove `with lib;`
+Date: Mon, 02 Dec 2024 23:41:19 +0000
+Message-ID: <361256.patch.6b755b361fbf@nixpkgs.nixlore.dev>
 In-Reply-To: <361256@nixpkgs.nixlore.dev>
 References: <361256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361256/commits/be5284a56c98c768bf129abdc90c69aaac9bb0f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361256/commits/6b755b361fbf0a616b91a7b11401c53e42a6ba1a
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/networking/miredo.nix | 29 +++++++++-----------
- 1 file changed, 13 insertions(+), 16 deletions(-)
+ .../services/networking/mjpg-streamer.nix     | 25 ++++++++-----------
+ 1 file changed, 11 insertions(+), 14 deletions(-)
 
-diff --git a/nixos/modules/services/networking/miredo.nix b/nixos/modules/services/networking/miredo.nix
-index d93142167179..20166b79cd22 100644
---- a/nixos/modules/services/networking/miredo.nix
-+++ b/nixos/modules/services/networking/miredo.nix
-@@ -4,17 +4,14 @@
+diff --git a/nixos/modules/services/networking/mjpg-streamer.nix b/nixos/modules/services/networking/mjpg-streamer.nix
+index 4f0747d8a262..449043ff2070 100644
+--- a/nixos/modules/services/networking/mjpg-streamer.nix
++++ b/nixos/modules/services/networking/mjpg-streamer.nix
+@@ -4,9 +4,6 @@
    pkgs,
    ...
  }:
@@ -28,75 +28,60 @@ index d93142167179..20166b79cd22 100644
 -with lib;
 -
  let
-   cfg = config.services.miredo;
-   pidFile = "/run/miredo.pid";
-   miredoConf = pkgs.writeText "miredo.conf" ''
-     InterfaceName ${cfg.interfaceName}
-     ServerAddress ${cfg.serverAddress}
--    ${optionalString (cfg.bindAddress != null) "BindAddress ${cfg.bindAddress}"}
--    ${optionalString (cfg.bindPort != null) "BindPort ${cfg.bindPort}"}
-+    ${lib.optionalString (cfg.bindAddress != null) "BindAddress ${cfg.bindAddress}"}
-+    ${lib.optionalString (cfg.bindPort != null) "BindPort ${cfg.bindPort}"}
-   '';
- in
- {
-@@ -25,13 +22,13 @@ in
  
-     services.miredo = {
+   cfg = config.services.mjpg-streamer;
+@@ -18,18 +15,18 @@ in
  
--      enable = mkEnableOption "the Miredo IPv6 tunneling service";
-+      enable = lib.mkEnableOption "the Miredo IPv6 tunneling service";
+     services.mjpg-streamer = {
  
--      package = mkPackageOption pkgs "miredo" { };
-+      package = lib.mkPackageOption pkgs "miredo" { };
+-      enable = mkEnableOption "mjpg-streamer webcam streamer";
++      enable = lib.mkEnableOption "mjpg-streamer webcam streamer";
  
--      serverAddress = mkOption {
-+      serverAddress = lib.mkOption {
-         default = "teredo.remlab.net";
+-      inputPlugin = mkOption {
 -        type = types.str;
++      inputPlugin = lib.mkOption {
 +        type = lib.types.str;
+         default = "input_uvc.so";
          description = ''
-           The hostname or primary IPv4 address of the Teredo server.
-           This setting is required if Miredo runs as a Teredo client.
-@@ -40,26 +37,26 @@ in
+           Input plugin. See plugins documentation for more information.
          '';
        };
  
--      interfaceName = mkOption {
-+      interfaceName = lib.mkOption {
-         default = "teredo";
+-      outputPlugin = mkOption {
 -        type = types.str;
++      outputPlugin = lib.mkOption {
 +        type = lib.types.str;
+         default = "output_http.so -w @www@ -n -p 5050";
          description = ''
-           Name of the network tunneling interface.
+           Output plugin. `@www@` is substituted for default mjpg-streamer www directory.
+@@ -37,14 +34,14 @@ in
          '';
        };
  
--      bindAddress = mkOption {
-+      bindAddress = lib.mkOption {
-         default = null;
--        type = types.nullOr types.str;
-+        type = lib.types.nullOr lib.types.str;
-         description = ''
-           Depending on the local firewall/NAT rules, you might need to force
-           Miredo to use a fixed UDP port and or IPv4 address.
-         '';
+-      user = mkOption {
+-        type = types.str;
++      user = lib.mkOption {
++        type = lib.types.str;
+         default = "mjpg-streamer";
+         description = "mjpg-streamer user name.";
        };
  
--      bindPort = mkOption {
-+      bindPort = lib.mkOption {
-         default = null;
--        type = types.nullOr types.str;
-+        type = lib.types.nullOr lib.types.str;
-         description = ''
-           Depending on the local firewall/NAT rules, you might need to force
-           Miredo to use a fixed UDP port and or IPv4 address.
-@@ -70,7 +67,7 @@ in
+-      group = mkOption {
+-        type = types.str;
++      group = lib.mkOption {
++        type = lib.types.str;
+         default = "video";
+         description = "mjpg-streamer group name.";
+       };
+@@ -53,9 +50,9 @@ in
  
-   ###### implementation
+   };
  
 -  config = mkIf cfg.enable {
 +  config = lib.mkIf cfg.enable {
  
-     systemd.services.miredo = {
-       wantedBy = [ "multi-user.target" ];
+-    users.users = optionalAttrs (cfg.user == "mjpg-streamer") {
++    users.users = lib.optionalAttrs (cfg.user == "mjpg-streamer") {
+       mjpg-streamer = {
+         uid = config.ids.uids.mjpg-streamer;
+         group = cfg.group;

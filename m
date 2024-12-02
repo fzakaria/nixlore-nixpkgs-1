@@ -1,17 +1,15 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] envision-unwrapped: 0-unstable-2024-10-20 -> 1.1.1
-Date: Mon, 02 Dec 2024 20:57:30 +0000
-Message-ID: <360652.r2473901986@nixpkgs.nixlore.dev>
-In-Reply-To: <360652@nixpkgs.nixlore.dev>
-References: <360652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitwuzla: 0.6.0 -> 0.6.1
+Date: Mon, 02 Dec 2024 20:58:55 +0000
+Message-ID: <360966.merged.1733173135@nixpkgs.nixlore.dev>
+In-Reply-To: <360966@nixpkgs.nixlore.dev>
+References: <360966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360652#pullrequestreview-2473901986
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360966
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>
+Merged into master as c163cc5f87e1a36522520ca5105c1f86553b3d3b.

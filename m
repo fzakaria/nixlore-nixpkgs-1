@@ -1,24 +1,21 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] invidious: fix playback for proxied video streaming
-Date: Mon, 02 Dec 2024 12:28:52 +0000
-Message-ID: <360926.c2511407763@nixpkgs.nixlore.dev>
-In-Reply-To: <360926@nixpkgs.nixlore.dev>
-References: <360926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] modules/avahi: Enable IPv6 by default
+Date: Mon, 02 Dec 2024 12:34:28 +0000
+Message-ID: <361016.c2511422770@nixpkgs.nixlore.dev>
+In-Reply-To: <361016@nixpkgs.nixlore.dev>
+References: <361016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360926#issuecomment-2511407763
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361016#issuecomment-2511422770
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+I just discovered #258424 where IPv6 was explicitly disabled. This doesn't make sense and IMHO shouldn't have been done on that PR.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.11
-git worktree add -d .worktree/backport-360926-to-release-24.11 origin/release-24.11
-cd .worktree/backport-360926-to-release-24.11
-git switch --create backport-360926-to-release-24.11
-git cherry-pick -x 0cc514472fac619bf4634e99963a474ab628847a
-```
+@SuperSandro2000 Since it wasn't mentioned in that PR, do you recall the reasoning behind disabling IPv6?
+
+> But do you support enabling nss modules by default as well? I'll update the PR accordingly.
+
+I would prefer another PR since IPv6 support itself should be less controversial.

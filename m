@@ -1,26 +1,15 @@
-From: "uncenter" <uncenter@users.noreply.github.com>
+From: "scd31" <scd31@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] bottom: add gpu recognition, new apple sdk, refactor
-Date: Mon, 02 Dec 2024 17:28:37 +0000
-Message-ID: <360568.c2512231836@nixpkgs.nixlore.dev>
-In-Reply-To: <360568@nixpkgs.nixlore.dev>
-References: <360568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab-runner: Fix marshalling of TOML datetimes
+Date: Mon, 02 Dec 2024 17:38:25 +0000
+Message-ID: <360860.c2512253857@nixpkgs.nixlore.dev>
+In-Reply-To: <360860@nixpkgs.nixlore.dev>
+References: <360860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360568#issuecomment-2512231836
-X-GitHub-Login: uncenter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360860#issuecomment-2512253857
+X-GitHub-Login: scd31
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 360568`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- bottom
+Works on my machine (: thanks!

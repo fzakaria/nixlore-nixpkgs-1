@@ -1,47 +1,51 @@
-From: "emilioziniades" <emilioziniades@users.noreply.github.com>
+From: "Emilio Ziniades" <emilioz@za.velocitytrade.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dotnet-outdated: don't build for EOL sdks
-Date: Mon, 02 Dec 2024 10:41:18 +0000
-Message-ID: <361048@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dotnet-outdated: don't build for EOL sdks
+Date: Mon, 02 Dec 2024 10:41:19 +0000
+Message-ID: <361048.patch.e314747e0949@nixpkgs.nixlore.dev>
+In-Reply-To: <361048@nixpkgs.nixlore.dev>
+References: <361048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361048
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361048/commits/e314747e0949e92697c2020f142145b9c59fe9e1
 X-GitHub-Login: emilioziniades
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This removes the dependency on dotnet 6 and dotnet 7 which are EOL
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/do/dotnet-outdated/package.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/361048
-base-commit: b76c888fe834f0ebbe450f23c5ba2608627eb80b
+diff --git a/pkgs/by-name/do/dotnet-outdated/package.nix b/pkgs/by-name/do/dotnet-outdated/package.nix
+index dda5a0f75ffe..2570178588bb 100644
+--- a/pkgs/by-name/do/dotnet-outdated/package.nix
++++ b/pkgs/by-name/do/dotnet-outdated/package.nix
+@@ -3,10 +3,7 @@
+ , buildDotnetModule
+ , dotnetCorePackages
+ }:
+-let
+-  dotnet-sdk = with dotnetCorePackages; combinePackages [ sdk_6_0 sdk_7_0 sdk_8_0 ];
+-
+-in buildDotnetModule rec {
++buildDotnetModule rec {
+   pname = "dotnet-outdated";
+   version = "4.6.4";
+ 
+@@ -17,7 +14,7 @@ in buildDotnetModule rec {
+     hash = "sha256-Ah5VOCIkSRkeDWk/KYHIc/OELo0T/HuJl0LEUiumlu0=";
+   };
+ 
+-  inherit dotnet-sdk;
++  dotnet-sdk = dotnetCorePackages.sdk_8_0;
+   dotnet-runtime = dotnetCorePackages.runtime_8_0;
+   useDotnetFromEnv = true;
+ 
+@@ -26,6 +23,7 @@ in buildDotnetModule rec {
+   projectFile = "src/DotNetOutdated/DotNetOutdated.csproj";
+   executables = "dotnet-outdated";
+ 
++  dotnetFlags = [ "-p:TargetFrameworks=net8.0" ];
+   dotnetInstallFlags = [ "--framework" "net8.0" ];
+ 
+   meta = with lib; {

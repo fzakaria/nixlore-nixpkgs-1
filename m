@@ -1,15 +1,26 @@
-From: "NikSneMC" <NikSneMC@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: windsurf
-Date: Mon, 02 Dec 2024 19:00:39 +0000
-Message-ID: <360073.c2512474862@nixpkgs.nixlore.dev>
-In-Reply-To: <360073@nixpkgs.nixlore.dev>
-References: <360073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stylelint: 16.9.0 -> 16.11.0
+Date: Mon, 02 Dec 2024 19:06:19 +0000
+Message-ID: <360524.c2512495477@nixpkgs.nixlore.dev>
+In-Reply-To: <360524@nixpkgs.nixlore.dev>
+References: <360524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/360073#issuecomment-2512474862
-X-GitHub-Login: NikSneMC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360524#issuecomment-2512495477
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like duplicate of #356478
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 360524`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- stylelint

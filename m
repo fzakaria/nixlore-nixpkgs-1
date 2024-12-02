@@ -1,33 +1,17 @@
-From: "Pavel Valodzka" <pavel@valodzka.name>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/dockerTools: fixup proot/fakeroot code - exclude also dev
-Date: Mon, 02 Dec 2024 08:46:49 +0000
-Message-ID: <361019.patch.98124c178958@nixpkgs.nixlore.dev>
-In-Reply-To: <361019@nixpkgs.nixlore.dev>
-References: <361019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] invidious: fix playback for proxied video streaming
+Date: Mon, 02 Dec 2024 08:47:04 +0000
+Message-ID: <360926.c2510910101@nixpkgs.nixlore.dev>
+In-Reply-To: <360926@nixpkgs.nixlore.dev>
+References: <360926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361019/commits/98124c1789589d7934d950ce58eae6fdfd250464
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360926#issuecomment-2510910101
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Finish work of commit 49119155125e4ce346e2881eb5dd2f79515b8e18, avoid to arhive also /dev which can fail and never usefull in containers
+@999eagle I've had a look, that's actually another issue. The issue being fixed here is that there is no error message show and the player loading/buffering forever. This is currently only broken if DASH combined with proxied streaming is used.
 
-(cherry picked from commit a180a54daa5b2970b9e19e0900c347c36a50f778)
----
- pkgs/build-support/docker/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
-index c19df2937539..5242d24ca84e 100644
---- a/pkgs/build-support/docker/default.nix
-+++ b/pkgs/build-support/docker/default.nix
-@@ -974,6 +974,7 @@ rec {
-                 eval "$fakeRootCommands"
-                 tar \
-                   --sort name \
-+                  --exclude=./dev \
-                   --exclude=./proc \
-                   --exclude=./sys \
-                   --exclude=.${builtins.storeDir} \
+You might need to add `services.invidious.sig-helper.enable` and generate po_token/visitor_data for your IP/session, see https://docs.invidious.io/installation/#generate-po_token-and-visitor_data-identities. I also needed to fetch videos via a VPN because Youtube blocked the IP ranges of my hoster.

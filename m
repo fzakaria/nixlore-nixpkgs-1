@@ -1,48 +1,29 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] uncover: add versionCheckHook
-Date: Mon, 02 Dec 2024 23:04:13 +0000
-Message-ID: <361247.patch.5b5043eaa798@nixpkgs.nixlore.dev>
-In-Reply-To: <361247@nixpkgs.nixlore.dev>
-References: <361247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] writableDirWrapper: init
+Date: Mon, 02 Dec 2024 23:05:41 +0000
+Message-ID: <361114.rc1866746687@nixpkgs.nixlore.dev>
+In-Reply-To: <361114.r2474102193@nixpkgs.nixlore.dev>
+References: <361114@nixpkgs.nixlore.dev> <361114.r2474102193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361247/commits/5b5043eaa79891190d032a8ab1d2e6267ac0f0b5
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361114#discussion_r1866746687
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/un/uncover/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+> diff --git a/pkgs/build-support/writable-dir-wrapper/default.nix b/pkgs/build-support/writable-dir-wrapper/default.nix
+> @@ -0,0 +1,190 @@
+> [...]
+> +
+> +  : Set of options for the wrapper.
+> +
+> +    `name` (String)
+> +
+> +    : File name of the wrapper.
+> +
+> +   `version` (String, _optional_)
 
-diff --git a/pkgs/by-name/un/uncover/package.nix b/pkgs/by-name/un/uncover/package.nix
-index e2c660c90b91..b89418639f28 100644
---- a/pkgs/by-name/un/uncover/package.nix
-+++ b/pkgs/by-name/un/uncover/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   buildGoModule,
-   fetchFromGitHub,
-+  versionCheckHook,
- }:
- 
- buildGoModule rec {
-@@ -19,11 +20,17 @@ buildGoModule rec {
- 
-   subPackages = [ "cmd/uncover" ];
- 
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+
-   ldflags = [
-     "-s"
-     "-w"
-   ];
- 
-+  doInstallCheck = true;
-+
-+  versionCheckProgramArg = [ "-version" ];
-+
-   meta = with lib; {
-     description = "API wrapper to search for exposed hosts";
-     longDescription = ''
+A lot of the code paths for this argument also feel...weird. I'm assuming it's for some of the games mentioned above, but I'm not sure how applicable it is to anything else really ~~although that's probably not a good argument as this helper is already pretty niche lol~~. It's logic could be reimplemented decently easy by derivations that need it rather than always here
+
+Regardless, this should also probably be renamed to something like `packageVersion`, as using a regular `version` argument like this leads me to believe I'm editing the version of the script itself, which isn't super cool

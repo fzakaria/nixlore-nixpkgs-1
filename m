@@ -1,27 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "aviallon" <aviallon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] geminicommit: init at 0.1.0, minipom: init at 0.9.4
-Date: Mon, 02 Dec 2024 12:33:16 +0000
-Message-ID: <331478.rc1865770387@nixpkgs.nixlore.dev>
-In-Reply-To: <331478.rc1865636682@nixpkgs.nixlore.dev>
-References: <331478@nixpkgs.nixlore.dev> <331478.rc1865636682@nixpkgs.nixlore.dev>
+Subject: Re: BUG: Ananicy does not work anymore on nixos-unstable
+Date: Mon, 02 Dec 2024 15:42:59 +0000
+Message-ID: <331320.c2511886370@nixpkgs.nixlore.dev>
+In-Reply-To: <331320@nixpkgs.nixlore.dev>
+References: <331320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331478#discussion_r1865770387
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331320#issuecomment-2511886370
+X-GitHub-Login: aviallon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mi/minipom/package.nix b/pkgs/by-name/mi/minipom/package.nix
-> @@ -0,0 +1,101 @@
-> [...]
-> +    repo = pname;
-> +    rev = "v${version}";
-> +    hash = "sha256-hUhGU2w4ndmU7KpFr+E4tTWkvpI8PuglPXRkyf1Q2Ys=";
-> +  };
-> +
-> +  cargoLock = {
-> +    lockFile = ./Cargo.lock;
-> +  };
-
-You add `cargoHash = ""` and rebuild, then put in the correct hash.
+@Artturin don't hesitate to ping me for this kind of bugs!

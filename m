@@ -1,49 +1,90 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.zenoh: init at 1.0.3
-Date: Mon, 02 Dec 2024 21:32:46 +0000
-Message-ID: <361227@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.zenoh: init at 1.0.3
+Date: Mon, 02 Dec 2024 21:32:47 +0000
+Message-ID: <361227.patch.906be16c3c6a@nixpkgs.nixlore.dev>
+In-Reply-To: <361227@nixpkgs.nixlore.dev>
+References: <361227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361227
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361227/commits/906be16c3c6adf2573731a863444829b1e6a43bc
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Python bindings for the Zenoh protocol (see https://zenoh.io)
-
-For Zenoh daemon see https://github.com/NixOS/nixpkgs/pull/361087.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/zenoh/default.nix          | 51 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 53 insertions(+)
+ create mode 100644 pkgs/development/python-modules/zenoh/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/361227
-base-commit: a66e967913cfb1b4896b989a194af4a4495136b9
+diff --git a/pkgs/development/python-modules/zenoh/default.nix b/pkgs/development/python-modules/zenoh/default.nix
+new file mode 100644
+index 000000000000..cacc31f4e45a
+--- /dev/null
++++ b/pkgs/development/python-modules/zenoh/default.nix
+@@ -0,0 +1,51 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  cargo,
++  rustPlatform,
++  rustc,
++  stdenv,
++  darwin,
++}:
++
++buildPythonPackage rec {
++  pname = "zenoh";
++  version = "1.0.3";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "eclipse-zenoh";
++    repo = "zenoh-python";
++    rev = version;
++    hash = "sha256-LQ6zu0yD2heprN2p6zO/ZC6uIsMlc1FyDuZ/dvOnVqU=";
++  };
++
++  cargoDeps = rustPlatform.fetchCargoVendor {
++    inherit src pname version;
++    hash = "sha256-6a2OSZLn1OYpe4tAv60uBhh/b+3QewPxVtQIDOnpk3A=";
++  };
++
++  build-system = [
++    cargo
++    rustPlatform.cargoSetupHook
++    rustPlatform.maturinBuildHook
++    rustc
++  ];
++
++  buildInputs = lib.optional stdenv.isDarwin darwin.apple_sdk.frameworks.Security;
++
++  pythonImportsCheck = [
++    "zenoh"
++  ];
++
++  meta = {
++    description = "Python API for zenoh";
++    homepage = "https://github.com/eclipse-zenoh/zenoh-python";
++    license = with lib.licenses; [
++      asl20
++      epl20
++    ];
++    maintainers = with lib.maintainers; [ markuskowa ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 1f96dc7a4b8a..450a7a64ce3a 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -18242,6 +18242,8 @@ self: super: with self; {
+     python3 = python;
+   })).py;
+ 
++  zenoh = callPackage ../development/python-modules/zenoh { };
++
+   zephyr-python-api = callPackage ../development/python-modules/zephyr-python-api { };
+ 
+   zeroc-ice = callPackage ../development/python-modules/zeroc-ice { };

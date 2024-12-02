@@ -1,17 +1,29 @@
-From: "charludo" <charludo@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: pinchflat
-Date: Sat, 30 Nov 2024 10:55:02 +0000
-Message-ID: <351127.c2508921552@nixpkgs.nixlore.dev>
-In-Reply-To: <351127@nixpkgs.nixlore.dev>
-References: <351127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] argon: init at 2.0.21
+Date: Mon, 02 Dec 2024 11:32:02 +0000
+Message-ID: <351091.rc1865691991@nixpkgs.nixlore.dev>
+In-Reply-To: <351091.patch.7e78a8175508@nixpkgs.nixlore.dev>
+References: <351091@nixpkgs.nixlore.dev> <351091.patch.7e78a8175508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/351127#issuecomment-2508921552
-X-GitHub-Login: charludo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351091#discussion_r1865691991
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would also love for this to be available, and have [started working on it](https://github.com/NixOS/nixpkgs/compare/master...charludo:nixpkgs:init-pinchflat), albeit currently with some difficulties relating to `exqlite`.
+> diff --git a/pkgs/by-name/ar/argon/package.nix b/pkgs/by-name/ar/argon/package.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +      zstd
+> +    ]
+> +    ++ lib.optionals stdenv.hostPlatform.isDarwin [
+> +      darwin.apple_sdk.frameworks.CoreFoundation
+> +      darwin.apple_sdk.frameworks.CoreServices
+> +      darwin.apple_sdk.frameworks.Foundation
+> +      darwin.apple_sdk.frameworks.Security
+> +      darwin.apple_sdk.frameworks.SystemConfiguration
 
-Additionally, the project currently uses hardcoded paths for downloads and configs (`/downloads` and `/config`), which are perfectly fine in docker-based setups, but clearly a problem in our context. I have opened an upstream issue about it: kieraneglin/pinchflat#490.
+```suggestion
+```
+Since my last review, the Darwin SDKs were updated to no longer require this, I think.

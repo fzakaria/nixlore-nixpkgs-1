@@ -1,15 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protobuf: 28.3 -> 29.0
-Date: Mon, 02 Dec 2024 15:33:52 +0000
-Message-ID: <359933.merged.1733153632@nixpkgs.nixlore.dev>
-In-Reply-To: <359933@nixpkgs.nixlore.dev>
-References: <359933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lib.packagesFromDirectoryRecursive: Improved documentation
+Date: Mon, 02 Dec 2024 16:11:52 +0000
+Message-ID: <359898.rc1866135350@nixpkgs.nixlore.dev>
+In-Reply-To: <359898.rc1864196859@nixpkgs.nixlore.dev>
+References: <359898@nixpkgs.nixlore.dev> <359898.rc1864196859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359933
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359898#discussion_r1866135350
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 84e7de03ddbdd070df12478cf25b5d5acab26e34.
+> diff --git a/lib/filesystem.nix b/lib/filesystem.nix
+> @@ -306,52 +306,65 @@ in
+> [...]
+> +        inherit (self) callPackage;
+>          directory = ./my-packages;
+>        }
+>      )
+>      => { ... }
+>      ```
+>  
+> +    Here, if `directory` contains `awoo.nix` and `owo/uwu.nix`, with the latter expecting `{ awoo }` as a parameter,
+
+Done!  Please re-review and approve (if there's no other feedback to address)

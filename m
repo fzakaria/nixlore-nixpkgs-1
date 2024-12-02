@@ -1,39 +1,40 @@
-From: "James Atkins" <james@jamesatkins.com>
+From: "centromere" <centromere@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] archivebox: add SingleFile
-Date: Mon, 02 Dec 2024 19:17:33 +0000
-Message-ID: <361180.patch.8e81cf4763e0@nixpkgs.nixlore.dev>
-In-Reply-To: <361180@nixpkgs.nixlore.dev>
-References: <361180@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lighthouse: 5.3.0 -> 6.0.1
+Date: Mon, 02 Dec 2024 19:17:57 +0000
+Message-ID: <361181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361180/commits/8e81cf4763e08a8bfabadb4a21743ba8192a7162
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361181
+X-GitHub-Login: centromere
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 018bd5d268087e3baeb1d95e5a2ad03dc25770e2)
----
- pkgs/by-name/ar/archivebox/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+[Release notes](https://github.com/sigp/lighthouse/releases/tag/v6.0.1).
 
-diff --git a/pkgs/by-name/ar/archivebox/package.nix b/pkgs/by-name/ar/archivebox/package.nix
-index 37fbb8d87708..52f5b6275265 100644
---- a/pkgs/by-name/ar/archivebox/package.nix
-+++ b/pkgs/by-name/ar/archivebox/package.nix
-@@ -7,6 +7,7 @@
- , wget
- , git
- , ripgrep
-+, single-file-cli
- , postlight-parser
- , readability-extractor
- , chromium
-@@ -90,6 +91,7 @@ python.pkgs.buildPythonApplication rec {
-     "--set WGET_BINARY ${lib.meta.getExe wget}"
-     "--set GIT_BINARY ${lib.meta.getExe git}"
-     "--set YOUTUBEDL_BINARY ${lib.meta.getExe python.pkgs.yt-dlp}"
-+    "--set SINGLEFILE_BINARY ${lib.meta.getExe single-file-cli}"
-   ] ++ (if (lib.meta.availableOn stdenv.hostPlatform chromium) then [
-     "--set CHROME_BINARY ${chromium}/bin/chromium-browser"
-   ] else [
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/361181
+base-commit: 7c5d41a85cd9050bcd071856d0d17ab6e1fd79e9

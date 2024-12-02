@@ -1,15 +1,16 @@
-From: "steeleduncan" <steeleduncan@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vuetorrent: init at 2.18.0
-Date: Mon, 02 Dec 2024 09:38:49 +0000
-Message-ID: <358030.r2472197536@nixpkgs.nixlore.dev>
-In-Reply-To: <358030@nixpkgs.nixlore.dev>
-References: <358030@nixpkgs.nixlore.dev>
+Subject: Re: Anki black screen start
+Date: Mon, 02 Dec 2024 09:40:23 +0000
+Message-ID: <357839.c2511030127@nixpkgs.nixlore.dev>
+In-Reply-To: <357839@nixpkgs.nixlore.dev>
+References: <357839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358030#pullrequestreview-2472197536
-X-GitHub-Login: steeleduncan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357839#issuecomment-2511030127
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Yes, enabling software rendering fixed it.
+Using X11, not wayland.

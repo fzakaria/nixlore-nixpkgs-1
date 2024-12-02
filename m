@@ -1,191 +1,208 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 35/53] nixos/networking.openconnect: remove `with lib;`
-Date: Mon, 02 Dec 2024 23:41:50 +0000
-Message-ID: <361256.patch.785e2c91aad5@nixpkgs.nixlore.dev>
+Subject: [PATCH 36/53] nixos/services.openvpn: remove `with lib;`
+Date: Mon, 02 Dec 2024 23:41:51 +0000
+Message-ID: <361256.patch.6bc737a0697c@nixpkgs.nixlore.dev>
 In-Reply-To: <361256@nixpkgs.nixlore.dev>
 References: <361256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361256/commits/785e2c91aad5849c288cc6942141923a40ccc5ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361256/commits/6bc737a0697c7e3ff0b11a3e8c4f8415498634eb
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../services/networking/openconnect.nix       | 63 +++++++++----------
- 1 file changed, 31 insertions(+), 32 deletions(-)
+ nixos/modules/services/networking/openvpn.nix | 53 +++++++++----------
+ 1 file changed, 25 insertions(+), 28 deletions(-)
 
-diff --git a/nixos/modules/services/networking/openconnect.nix b/nixos/modules/services/networking/openconnect.nix
-index 6660e769f48a..f592e855cac7 100644
---- a/nixos/modules/services/networking/openconnect.nix
-+++ b/nixos/modules/services/networking/openconnect.nix
-@@ -5,32 +5,31 @@
-   pkgs,
-   ...
- }:
+diff --git a/nixos/modules/services/networking/openvpn.nix b/nixos/modules/services/networking/openvpn.nix
+index 56b1f6f5ab8f..c05f510c2d50 100644
+--- a/nixos/modules/services/networking/openvpn.nix
++++ b/nixos/modules/services/networking/openvpn.nix
+@@ -1,7 +1,4 @@
+ { config, lib, pkgs, ... }:
+-
 -with lib;
+-
  let
-   cfg = config.networking.openconnect;
-   openconnect = cfg.package;
--  pkcs11 = types.strMatching "pkcs11:.+" // {
-+  pkcs11 = lib.types.strMatching "pkcs11:.+" // {
-     name = "pkcs11";
-     description = "PKCS#11 URI";
-   };
-   interfaceOptions = {
-     options = {
--      autoStart = mkOption {
-+      autoStart = lib.mkOption {
-         default = true;
-         description = "Whether this VPN connection should be started automatically.";
--        type = types.bool;
-+        type = lib.types.bool;
-       };
  
--      gateway = mkOption {
-+      gateway = lib.mkOption {
-         description = "Gateway server to connect to.";
-         example = "gateway.example.com";
--        type = types.str;
-+        type = lib.types.str;
-       };
+   cfg = config.services.openvpn;
+@@ -11,7 +8,7 @@ let
+   makeOpenVPNJob = cfg: name:
+     let
  
--      protocol = mkOption {
-+      protocol = lib.mkOption {
-         description = "Protocol to use.";
-         example = "anyconnect";
--        type = types.enum [
-+        type = lib.types.enum [
-           "anyconnect"
-           "array"
-           "nc"
-@@ -41,17 +40,17 @@ let
-         ];
-       };
+-      path = makeBinPath (getAttr "openvpn-${name}" config.systemd.services).path;
++      path = lib.makeBinPath (lib.getAttr "openvpn-${name}" config.systemd.services).path;
  
--      user = mkOption {
-+      user = lib.mkOption {
-         description = "Username to authenticate with.";
-         example = "example-user";
--        type = types.nullOr types.str;
-+        type = lib.types.nullOr lib.types.str;
-         default = null;
-       };
+       upScript = ''
+         export PATH=${path}
+@@ -28,13 +25,13 @@ let
+         done
  
-       # Note: It does not make sense to provide a way to declaratively
-       # set an authentication cookie, because they have to be requested
-       # for every new connection and would only work once.
--      passwordFile = mkOption {
-+      passwordFile = lib.mkOption {
-         description = ''
-           File containing the password to authenticate with. This
-           is passed to `openconnect` via the
-@@ -59,24 +58,24 @@ let
-         '';
-         default = null;
-         example = "/var/lib/secrets/openconnect-passwd";
--        type = types.nullOr types.path;
-+        type = lib.types.nullOr lib.types.path;
-       };
+         ${cfg.up}
+-        ${optionalString cfg.updateResolvConf
++        ${lib.optionalString cfg.updateResolvConf
+            "${pkgs.update-resolv-conf}/libexec/openvpn/update-resolv-conf"}
+       '';
  
--      certificate = mkOption {
-+      certificate = lib.mkOption {
-         description = "Certificate to authenticate with.";
-         default = null;
-         example = "/var/lib/secrets/openconnect_certificate.pem";
--        type = with types; nullOr (either path pkcs11);
-+        type = with lib.types; nullOr (either path pkcs11);
-       };
+       downScript = ''
+         export PATH=${path}
+-        ${optionalString cfg.updateResolvConf
++        ${lib.optionalString cfg.updateResolvConf
+            "${pkgs.update-resolv-conf}/libexec/openvpn/update-resolv-conf"}
+         ${cfg.down}
+       '';
+@@ -42,13 +39,13 @@ let
+       configFile = pkgs.writeText "openvpn-config-${name}"
+         ''
+           errors-to-stderr
+-          ${optionalString (cfg.up != "" || cfg.down != "" || cfg.updateResolvConf) "script-security 2"}
++          ${lib.optionalString (cfg.up != "" || cfg.down != "" || cfg.updateResolvConf) "script-security 2"}
+           ${cfg.config}
+-          ${optionalString (cfg.up != "" || cfg.updateResolvConf)
++          ${lib.optionalString (cfg.up != "" || cfg.updateResolvConf)
+               "up ${pkgs.writeShellScript "openvpn-${name}-up" upScript}"}
+-          ${optionalString (cfg.down != "" || cfg.updateResolvConf)
++          ${lib.optionalString (cfg.down != "" || cfg.updateResolvConf)
+               "down ${pkgs.writeShellScript "openvpn-${name}-down" downScript}"}
+-          ${optionalString (cfg.authUserPass != null)
++          ${lib.optionalString (cfg.authUserPass != null)
+               "auth-user-pass ${pkgs.writeText "openvpn-credentials-${name}" ''
+                 ${cfg.authUserPass.username}
+                 ${cfg.authUserPass.password}
+@@ -59,7 +56,7 @@ let
+     {
+       description = "OpenVPN instance ‘${name}’";
  
--      privateKey = mkOption {
-+      privateKey = lib.mkOption {
-         description = "Private key to authenticate with.";
-         example = "/var/lib/secrets/openconnect_private_key.pem";
-         default = null;
--        type = with types; nullOr (either path pkcs11);
-+        type = with lib.types; nullOr (either path pkcs11);
-       };
+-      wantedBy = optional cfg.autoStart "multi-user.target";
++      wantedBy = lib.optional cfg.autoStart "multi-user.target";
+       after = [ "network.target" ];
  
--      extraOptions = mkOption {
-+      extraOptions = lib.mkOption {
-         description = ''
-           Extra config to be appended to the interface config. It should
-           contain long-format options as would be accepted on the command
-@@ -92,26 +91,26 @@ let
-           no-http-keepalive = true;
-           no-dtls = true;
-         };
--        type = with types; attrsOf (either str bool);
-+        type = with lib.types; attrsOf (either str bool);
-       };
+       path = [ pkgs.iptables pkgs.iproute2 pkgs.nettools ];
+@@ -69,7 +66,7 @@ let
+       serviceConfig.Type = "notify";
      };
-   };
-   generateExtraConfig =
-     extra_cfg:
--    strings.concatStringsSep "\n" (
--      attrsets.mapAttrsToList (name: value: if (value == true) then name else "${name}=${value}") (
--        attrsets.filterAttrs (_: value: value != false) extra_cfg
-+    lib.strings.concatStringsSep "\n" (
-+      lib.attrsets.mapAttrsToList (name: value: if (value == true) then name else "${name}=${value}") (
-+        lib.attrsets.filterAttrs (_: value: value != false) extra_cfg
-       )
-     );
-   generateConfig =
-     name: icfg:
-     pkgs.writeText "config" ''
-       interface=${name}
--      ${optionalString (icfg.protocol != null) "protocol=${icfg.protocol}"}
--      ${optionalString (icfg.user != null) "user=${icfg.user}"}
--      ${optionalString (icfg.passwordFile != null) "passwd-on-stdin"}
--      ${optionalString (icfg.certificate != null) "certificate=${icfg.certificate}"}
--      ${optionalString (icfg.privateKey != null) "sslkey=${icfg.privateKey}"}
-+      ${lib.optionalString (icfg.protocol != null) "protocol=${icfg.protocol}"}
-+      ${lib.optionalString (icfg.user != null) "user=${icfg.user}"}
-+      ${lib.optionalString (icfg.passwordFile != null) "passwd-on-stdin"}
-+      ${lib.optionalString (icfg.certificate != null) "certificate=${icfg.certificate}"}
-+      ${lib.optionalString (icfg.privateKey != null) "sslkey=${icfg.privateKey}"}
  
-       ${generateExtraConfig icfg.extraOptions}
-     '';
-@@ -122,7 +121,7 @@ let
-       "network.target"
-       "network-online.target"
-     ];
--    wantedBy = optional icfg.autoStart "multi-user.target";
-+    wantedBy = lib.optional icfg.autoStart "multi-user.target";
+-  restartService = optionalAttrs cfg.restartAfterSleep {
++  restartService = lib.optionalAttrs cfg.restartAfterSleep {
+     openvpn-restart = {
+       wantedBy = [ "sleep.target" ];
+       path = [ pkgs.procps ];
+@@ -84,17 +81,17 @@ in
  
-     serviceConfig = {
-       Type = "simple";
-@@ -135,9 +134,9 @@ let
- in
  {
-   options.networking.openconnect = {
--    package = mkPackageOption pkgs "openconnect" { };
-+    package = lib.mkPackageOption pkgs "openconnect" { };
+   imports = [
+-    (mkRemovedOptionModule [ "services" "openvpn" "enable" ] "")
++    (lib.mkRemovedOptionModule [ "services" "openvpn" "enable" ] "")
+   ];
  
--    interfaces = mkOption {
-+    interfaces = lib.mkOption {
-       description = "OpenConnect interfaces.";
+   ###### interface
+ 
+   options = {
+ 
+-    services.openvpn.servers = mkOption {
++    services.openvpn.servers = lib.mkOption {
        default = { };
-       example = {
-@@ -148,16 +147,16 @@ in
-           passwordFile = "/var/lib/secrets/openconnect-passwd";
-         };
-       };
--      type = with types; attrsOf (submodule interfaceOptions);
-+      type = with lib.types; attrsOf (submodule interfaceOptions);
+ 
+-      example = literalExpression ''
++      example = lib.literalExpression ''
+         {
+           server = {
+             config = '''
+@@ -134,11 +131,11 @@ in
+         attribute name.
+       '';
+ 
+-      type = with types; attrsOf (submodule {
++      type = with lib.types; attrsOf (submodule {
+ 
+         options = {
+ 
+-          config = mkOption {
++          config = lib.mkOption {
+             type = types.lines;
+             description = ''
+               Configuration of this OpenVPN instance.  See
+@@ -150,7 +147,7 @@ in
+             '';
+           };
+ 
+-          up = mkOption {
++          up = lib.mkOption {
+             default = "";
+             type = types.lines;
+             description = ''
+@@ -158,7 +155,7 @@ in
+             '';
+           };
+ 
+-          down = mkOption {
++          down = lib.mkOption {
+             default = "";
+             type = types.lines;
+             description = ''
+@@ -166,13 +163,13 @@ in
+             '';
+           };
+ 
+-          autoStart = mkOption {
++          autoStart = lib.mkOption {
+             default = true;
+             type = types.bool;
+             description = "Whether this OpenVPN instance should be started automatically.";
+           };
+ 
+-          updateResolvConf = mkOption {
++          updateResolvConf = lib.mkOption {
+             default = false;
+             type = types.bool;
+             description = ''
+@@ -182,7 +179,7 @@ in
+             '';
+           };
+ 
+-          authUserPass = mkOption {
++          authUserPass = lib.mkOption {
+             default = null;
+             description = ''
+               This option can be used to store the username / password credentials
+@@ -193,12 +190,12 @@ in
+             type = types.nullOr (types.submodule {
+ 
+               options = {
+-                username = mkOption {
++                username = lib.mkOption {
+                   description = "The username to store inside the credentials file.";
+                   type = types.str;
+                 };
+ 
+-                password = mkOption {
++                password = lib.mkOption {
+                   description = "The password to store inside the credentials file.";
+                   type = types.str;
+                 };
+@@ -211,9 +208,9 @@ in
+ 
      };
-   };
  
-   config = {
--    systemd.services = mapAttrs' (name: value: {
-+    systemd.services = lib.mapAttrs' (name: value: {
-       name = "openconnect-${name}";
-       value = generateUnit name value;
-     }) cfg.interfaces;
-   };
+-    services.openvpn.restartAfterSleep = mkOption {
++    services.openvpn.restartAfterSleep = lib.mkOption {
+       default = true;
+-      type = types.bool;
++      type = lib.types.bool;
+       description = "Whether OpenVPN client should be restarted after sleep.";
+     };
  
--  meta.maintainers = with maintainers; [ alyaeanyx ];
-+  meta.maintainers = with lib.maintainers; [ alyaeanyx ];
- }
+@@ -222,9 +219,9 @@ in
+ 
+   ###### implementation
+ 
+-  config = mkIf (cfg.servers != { }) {
++  config = lib.mkIf (cfg.servers != { }) {
+ 
+-    systemd.services = (listToAttrs (mapAttrsToList (name: value: nameValuePair "openvpn-${name}" (makeOpenVPNJob value name)) cfg.servers))
++    systemd.services = (lib.listToAttrs (lib.mapAttrsToList (name: value: lib.nameValuePair "openvpn-${name}" (makeOpenVPNJob value name)) cfg.servers))
+       // restartService;
+ 
+     environment.systemPackages = [ openvpn ];

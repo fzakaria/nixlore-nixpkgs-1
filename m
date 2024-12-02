@@ -1,19 +1,15 @@
-From: "hauskens" <hauskens@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] infisical: 0.31.8 -> 0.32.0
-Date: Mon, 02 Dec 2024 16:37:11 +0000
-Message-ID: <360944.r2473240603@nixpkgs.nixlore.dev>
-In-Reply-To: <360944@nixpkgs.nixlore.dev>
-References: <360944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.tensordict: disable flaky test_map_iter_interrupt_early on all platforms
+Date: Mon, 02 Dec 2024 16:38:27 +0000
+Message-ID: <361008.merged.1733157507@nixpkgs.nixlore.dev>
+In-Reply-To: <361008@nixpkgs.nixlore.dev>
+References: <361008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360944#pullrequestreview-2473240603
-X-GitHub-Login: hauskens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361008
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Tested OK, login and export
-
-Reviewed-by: hauskens <hauskens@users.noreply.github.com>
+Merged into master as 41a0a66be21cbd3d9755a5aeadf8085229330743.

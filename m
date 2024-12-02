@@ -1,87 +1,58 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/53] nixos/services.mjpg-streamer: remove `with lib;`
-Date: Mon, 02 Dec 2024 23:41:19 +0000
-Message-ID: <361256.patch.6b755b361fbf@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/53] nixos/services.mmsd: remove `with lib;`
+Date: Mon, 02 Dec 2024 23:41:20 +0000
+Message-ID: <361256.patch.c422a9175b84@nixpkgs.nixlore.dev>
 In-Reply-To: <361256@nixpkgs.nixlore.dev>
 References: <361256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361256/commits/6b755b361fbf0a616b91a7b11401c53e42a6ba1a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361256/commits/c422a9175b8492109179962811c01ffb0e74e1eb
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../services/networking/mjpg-streamer.nix     | 25 ++++++++-----------
- 1 file changed, 11 insertions(+), 14 deletions(-)
+ nixos/modules/services/networking/mmsd.nix | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
 
-diff --git a/nixos/modules/services/networking/mjpg-streamer.nix b/nixos/modules/services/networking/mjpg-streamer.nix
-index 4f0747d8a262..449043ff2070 100644
---- a/nixos/modules/services/networking/mjpg-streamer.nix
-+++ b/nixos/modules/services/networking/mjpg-streamer.nix
-@@ -4,9 +4,6 @@
-   pkgs,
+diff --git a/nixos/modules/services/networking/mmsd.nix b/nixos/modules/services/networking/mmsd.nix
+index 5e65d46e0b5a..c8ed19d090b8 100644
+--- a/nixos/modules/services/networking/mmsd.nix
++++ b/nixos/modules/services/networking/mmsd.nix
+@@ -4,7 +4,6 @@
+   config,
    ...
  }:
--
 -with lib;
--
  let
- 
-   cfg = config.services.mjpg-streamer;
-@@ -18,18 +15,18 @@ in
- 
-     services.mjpg-streamer = {
- 
--      enable = mkEnableOption "mjpg-streamer webcam streamer";
-+      enable = lib.mkEnableOption "mjpg-streamer webcam streamer";
- 
--      inputPlugin = mkOption {
--        type = types.str;
-+      inputPlugin = lib.mkOption {
-+        type = lib.types.str;
-         default = "input_uvc.so";
-         description = ''
-           Input plugin. See plugins documentation for more information.
-         '';
-       };
- 
--      outputPlugin = mkOption {
--        type = types.str;
-+      outputPlugin = lib.mkOption {
-+        type = lib.types.str;
-         default = "output_http.so -w @www@ -n -p 5050";
-         description = ''
-           Output plugin. `@www@` is substituted for default mjpg-streamer www directory.
-@@ -37,14 +34,14 @@ in
-         '';
-       };
- 
--      user = mkOption {
--        type = types.str;
-+      user = lib.mkOption {
-+        type = lib.types.str;
-         default = "mjpg-streamer";
-         description = "mjpg-streamer user name.";
-       };
- 
--      group = mkOption {
--        type = types.str;
-+      group = lib.mkOption {
-+        type = lib.types.str;
-         default = "video";
-         description = "mjpg-streamer group name.";
-       };
-@@ -53,9 +50,9 @@ in
- 
+   cfg = config.services.mmsd;
+   dbusServiceFile = pkgs.writeTextDir "share/dbus-1/services/org.ofono.mms.service" ''
+@@ -19,22 +18,22 @@ let
+ in
+ {
+   options.services.mmsd = {
+-    enable = mkEnableOption "Multimedia Messaging Service Daemon";
+-    extraArgs = mkOption {
+-      type = with types; listOf str;
++    enable = lib.mkEnableOption "Multimedia Messaging Service Daemon";
++    extraArgs = lib.mkOption {
++      type = with lib.types; listOf str;
+       description = "Extra arguments passed to `mmsd-tng`";
+       default = [ ];
+       example = [ "--debug" ];
+     };
    };
- 
 -  config = mkIf cfg.enable {
 +  config = lib.mkIf cfg.enable {
- 
--    users.users = optionalAttrs (cfg.user == "mjpg-streamer") {
-+    users.users = lib.optionalAttrs (cfg.user == "mjpg-streamer") {
-       mjpg-streamer = {
-         uid = config.ids.uids.mjpg-streamer;
-         group = cfg.group;
+     services.dbus.packages = [ dbusServiceFile ];
+     systemd.user.services.mmsd = {
+       after = [ "ModemManager.service" ];
+       aliases = [ "dbus-org.ofono.mms.service" ];
+       serviceConfig = {
+         Type = "dbus";
+-        ExecStart = "${pkgs.mmsd-tng}/bin/mmsdtng " + escapeShellArgs cfg.extraArgs;
++        ExecStart = "${pkgs.mmsd-tng}/bin/mmsdtng " + lib.escapeShellArgs cfg.extraArgs;
+         BusName = "org.ofono.mms";
+         Restart = "on-failure";
+       };

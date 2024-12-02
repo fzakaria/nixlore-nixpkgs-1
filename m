@@ -1,15 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "steeleduncan" <steeleduncan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Anki black screen start
-Date: Mon, 02 Dec 2024 09:40:23 +0000
-Message-ID: <357839.closed.1733132423@nixpkgs.nixlore.dev>
-In-Reply-To: <357839@nixpkgs.nixlore.dev>
-References: <357839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vuetorrent: init at 2.18.0
+Date: Mon, 02 Dec 2024 10:05:46 +0000
+Message-ID: <358030.r2472263166@nixpkgs.nixlore.dev>
+In-Reply-To: <358030@nixpkgs.nixlore.dev>
+References: <358030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357839
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358030#pullrequestreview-2472263166
+X-GitHub-Login: steeleduncan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: steeleduncan <steeleduncan@users.noreply.github.com>

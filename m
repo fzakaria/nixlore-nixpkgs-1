@@ -1,15 +1,29 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.ihcsdk: 2.8.7 -> 2.8.9
-Date: Mon, 02 Dec 2024 02:02:11 +0000
-Message-ID: <360297.merged.1733104931@nixpkgs.nixlore.dev>
-In-Reply-To: <360297@nixpkgs.nixlore.dev>
-References: <360297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ci: add mergify rules for nixpkgs
+Date: Mon, 02 Dec 2024 02:08:44 +0000
+Message-ID: <360340.rc1865124303@nixpkgs.nixlore.dev>
+In-Reply-To: <360340.rc1864996796@nixpkgs.nixlore.dev>
+References: <360340@nixpkgs.nixlore.dev> <360340.rc1864996796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360297
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360340#discussion_r1865124303
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 50d473d6ff60ba5e26fa6981ef310fbc09d31760.
+> diff --git a/.mergify.yml b/.mergify.yml
+> @@ -0,0 +1,23 @@
+> [...]
+> +      - check-success=Process
+> +      - check-success=Request
+> +      - check-success=Tag
+> +      - check-success=editorconfig-check
+> +      - check-success=label-pr
+> +      - check-success=nix-files-parseable-check
+> +      - check-success=nixfmt-check
+> +      - check-success=nixpkgs-vet
+
+Nixfmt is probably fine, but I have seen some cases where nixpkgs-vet fails (like https://github.com/NixOS/nixpkgs/pull/332242)
+
+A human reviewer/commiter is still needed to add the PR to the merge queue.

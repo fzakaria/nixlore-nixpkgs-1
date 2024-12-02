@@ -1,68 +1,97 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/53] nixos/services.minidlna: remove `with lib;`
-Date: Mon, 02 Dec 2024 23:41:16 +0000
-Message-ID: <361256.patch.74f4994e6b8d@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/53] nixos/ervices.miniupnpd: remove `with lib;`
+Date: Mon, 02 Dec 2024 23:41:17 +0000
+Message-ID: <361256.patch.db0165f544a6@nixpkgs.nixlore.dev>
 In-Reply-To: <361256@nixpkgs.nixlore.dev>
 References: <361256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361256/commits/74f4994e6b8d429fc15599cb5d1b4ff733f9be2a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361256/commits/db0165f544a61e55d400966ab5ea343aeba48542
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/networking/minidlna.nix | 8 --------
- 1 file changed, 8 deletions(-)
+ .../modules/services/networking/miniupnpd.nix | 27 +++++++++----------
+ 1 file changed, 12 insertions(+), 15 deletions(-)
 
-diff --git a/nixos/modules/services/networking/minidlna.nix b/nixos/modules/services/networking/minidlna.nix
-index 8363f7950147..a08cbc073193 100644
---- a/nixos/modules/services/networking/minidlna.nix
-+++ b/nixos/modules/services/networking/minidlna.nix
-@@ -1,21 +1,17 @@
- { config, lib, pkgs, ... }:
+diff --git a/nixos/modules/services/networking/miniupnpd.nix b/nixos/modules/services/networking/miniupnpd.nix
+index ccbddbf3d5a1..5debffb01b8c 100644
+--- a/nixos/modules/services/networking/miniupnpd.nix
++++ b/nixos/modules/services/networking/miniupnpd.nix
+@@ -4,9 +4,6 @@
+   pkgs,
+   ...
+ }:
+-
+-with lib;
 -
  let
-   cfg = config.services.minidlna;
-   format = pkgs.formats.keyValue { listsAsDuplicateKeys = true; };
-   cfgfile = format.generate "minidlna.conf" cfg.settings;
--
- in {
-   options.services.minidlna.enable = lib.mkEnableOption "MiniDLNA, a simple DLNA server. Consider adding `openFirewall = true` into your config";
-   options.services.minidlna.openFirewall = lib.mkEnableOption "opening HTTP (TCP) and SSDP (UDP) ports in the firewall";
-   options.services.minidlna.package = lib.mkPackageOption pkgs "minidlna" {};
--
-   options.services.minidlna.settings = lib.mkOption {
-     default = {};
-     description = "Configuration for `minidlna.conf(5)`.";
-     type = lib.types.submodule {
-       freeformType = format.type;
--
-       options.media_dir = lib.mkOption {
-         type = lib.types.listOf lib.types.str;
-         default = [];
-@@ -88,23 +84,19 @@ in {
+   cfg = config.services.miniupnpd;
+   configFile = pkgs.writeText "miniupnpd.conf" ''
+@@ -14,7 +11,7 @@ let
+     enable_natpmp=${if cfg.natpmp then "yes" else "no"}
+     enable_upnp=${if cfg.upnp then "yes" else "no"}
+ 
+-    ${concatMapStrings (range: ''
++    ${lib.concatMapStrings (range: ''
+       listening_ip=${range}
+     '') cfg.internalIPs}
+ 
+@@ -34,17 +31,17 @@ in
+ {
+   options = {
+     services.miniupnpd = {
+-      enable = mkEnableOption "MiniUPnP daemon";
++      enable = lib.mkEnableOption "MiniUPnP daemon";
+ 
+-      externalInterface = mkOption {
+-        type = types.str;
++      externalInterface = lib.mkOption {
++        type = lib.types.str;
+         description = ''
+           Name of the external interface.
+         '';
        };
+ 
+-      internalIPs = mkOption {
+-        type = types.listOf types.str;
++      internalIPs = lib.mkOption {
++        type = lib.types.listOf lib.types.str;
+         example = [
+           "192.168.1.1/24"
+           "enp1s0"
+@@ -54,18 +51,18 @@ in
+         '';
+       };
+ 
+-      natpmp = mkEnableOption "NAT-PMP support";
++      natpmp = lib.mkEnableOption "NAT-PMP support";
+ 
+-      upnp = mkOption {
++      upnp = lib.mkOption {
+         default = true;
+-        type = types.bool;
++        type = lib.types.bool;
+         description = ''
+           Whether to enable UPNP support.
+         '';
+       };
+ 
+-      appendConfig = mkOption {
+-        type = types.lines;
++      appendConfig = lib.mkOption {
++        type = lib.types.lines;
+         default = "";
+         description = ''
+           Configuration lines appended to the MiniUPnP config.
+@@ -74,7 +71,7 @@ in
      };
    };
--
-   config = lib.mkIf cfg.enable {
-     networking.firewall.allowedTCPPorts = lib.mkIf cfg.openFirewall [ cfg.settings.port ];
-     networking.firewall.allowedUDPPorts = lib.mkIf cfg.openFirewall [ 1900 ];
--
-     users.groups.minidlna.gid = config.ids.gids.minidlna;
-     users.users.minidlna = {
-       description = "MiniDLNA daemon user";
-       group = "minidlna";
-       uid = config.ids.uids.minidlna;
-     };
--
-     systemd.services.minidlna = {
-       description = "MiniDLNA Server";
-       wantedBy = [ "multi-user.target" ];
-       after = [ "network.target" ];
--
-       serviceConfig = {
-         User = "minidlna";
-         Group = "minidlna";
+ 
+-  config = mkIf cfg.enable {
++  config = lib.mkIf cfg.enable {
+     networking.firewall.extraCommands = lib.mkIf (firewallScripts != [ ]) (
+       builtins.concatStringsSep "\n" (
+         map (fw: ''

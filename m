@@ -1,17 +1,48 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tonelib-metal: 1.2.6 -> 1.3.0
-Date: Mon, 02 Dec 2024 13:25:08 +0000
-Message-ID: <360197.c2511539548@nixpkgs.nixlore.dev>
-In-Reply-To: <360197@nixpkgs.nixlore.dev>
-References: <360197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] new-lg4ff: 0.4.0 -> 0-unstable-2024-11-25
+Date: Mon, 02 Dec 2024 13:28:53 +0000
+Message-ID: <360385.c2511548112@nixpkgs.nixlore.dev>
+In-Reply-To: <360385@nixpkgs.nixlore.dev>
+References: <360385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360197#issuecomment-2511539548
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360385#issuecomment-2511548112
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+## `nixpkgs-review` result
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4908
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 360385`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- linuxKernel.packages.linux_5_4_hardened.new-lg4ff
+- linuxPackages_5_4_hardened.new-lg4ff
+
+  :white_check_mark: 18 packages built:
+
+- linuxKernel.packages.linux_5_10.new-lg4ff
+- linuxPackages_5_10_hardened.new-lg4ff (linuxKernel.packages.linux_5_10_hardened.new-lg4ff)
+- linuxKernel.packages.linux_5_15.new-lg4ff
+- linuxPackages_5_15_hardened.new-lg4ff (linuxKernel.packages.linux_5_15_hardened.new-lg4ff)
+- linuxKernel.packages.linux_5_4.new-lg4ff
+- linuxKernel.packages.linux_6_1.new-lg4ff
+- linuxKernel.packages.linux_6_11.new-lg4ff
+- linuxPackages_6_11_hardened.new-lg4ff (linuxKernel.packages.linux_6_11_hardened.new-lg4ff)
+- linuxPackages_latest.new-lg4ff (linuxKernel.packages.linux_6_12.new-lg4ff)
+- linuxPackages_6_1_hardened.new-lg4ff (linuxKernel.packages.linux_6_1_hardened.new-lg4ff)
+- linuxPackages.new-lg4ff (linuxKernel.packages.linux_6_6.new-lg4ff)
+- linuxPackages_hardened.new-lg4ff (linuxPackages_6_6_hardened.new-lg4ff)
+- linuxPackages_latest-libre.new-lg4ff (linuxKernel.packages.linux_latest_libre.new-lg4ff)
+- linuxPackages-libre.new-lg4ff (linuxKernel.packages.linux_libre.new-lg4ff)
+- linuxPackages_lqx.new-lg4ff (linuxKernel.packages.linux_lqx.new-lg4ff)
+- linuxPackages_xanmod.new-lg4ff (linuxKernel.packages.linux_xanmod.new-lg4ff)
+- linuxPackages_xanmod_latest.new-lg4ff (linuxKernel.packages.linux_xanmod_latest.new-lg4ff ,linuxPackages_xanmod_stable.new-lg4ff)
+- linuxPackages_zen.new-lg4ff (linuxKernel.packages.linux_zen.new-lg4ff)

@@ -1,40 +1,69 @@
-From: "centromere" <centromere@users.noreply.github.com>
+From: "Alex Wied" <centromere@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lighthouse: 5.3.0 -> 6.0.1
-Date: Mon, 02 Dec 2024 19:17:57 +0000
-Message-ID: <361181@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lighthouse: 5.3.0 -> 6.0.1
+Date: Mon, 02 Dec 2024 19:17:58 +0000
+Message-ID: <361181.patch.31f9dd3d3b06@nixpkgs.nixlore.dev>
+In-Reply-To: <361181@nixpkgs.nixlore.dev>
+References: <361181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361181
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361181/commits/31f9dd3d3b0670da4de31b1b9f74ed4d349d032f
 X-GitHub-Login: centromere
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Release notes](https://github.com/sigp/lighthouse/releases/tag/v6.0.1).
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: John Titor <50095635+JohnRTitor@users.noreply.github.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/361181
-base-commit: 7c5d41a85cd9050bcd071856d0d17ab6e1fd79e9
+ pkgs/applications/blockchains/lighthouse/default.nix  |  7 +++----
+ .../blockchains/lighthouse/fix-dep-lazy_static.patch  | 11 -----------
+ 2 files changed, 3 insertions(+), 15 deletions(-)
+ delete mode 100644 pkgs/applications/blockchains/lighthouse/fix-dep-lazy_static.patch
+
+diff --git a/pkgs/applications/blockchains/lighthouse/default.nix b/pkgs/applications/blockchains/lighthouse/default.nix
+index 5fac7b05434c..b5fc77c9187c 100644
+--- a/pkgs/applications/blockchains/lighthouse/default.nix
++++ b/pkgs/applications/blockchains/lighthouse/default.nix
+@@ -19,7 +19,7 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "lighthouse";
+-  version = "5.3.0";
++  version = "6.0.1";
+ 
+   # lighthouse/common/deposit_contract/build.rs
+   depositContractSpecVersion = "0.12.1";
+@@ -29,15 +29,14 @@ rustPlatform.buildRustPackage rec {
+     owner = "sigp";
+     repo = "lighthouse";
+     rev = "v${version}";
+-    hash = "sha256-wIj+YabyUrgLjWCfjCAH/Xb8jUG6ss+5SwnE2M82a+4=";
++    hash = "sha256-8jHNm/MGpHGOt52rLMXLMWIVn8AXqnpAr+Wvk7DH6gc=";
+   };
+ 
+   patches = [
+     ./use-system-sqlite.patch
+-    ./fix-dep-lazy_static.patch
+   ];
+ 
+-  cargoHash = "sha256-v/gOTbkzcwmqV8XCzkLzAl6LyshVBWxUclZxx1mr53o=";
++  cargoHash = "sha256-Opkz3EVKw0M4LeWMsn1NlSw/Fg7cWVqnDJRRTPYYlLo=";
+   useFetchCargoVendor = true;
+ 
+   buildFeatures = [ "modern" "gnosis" ];
+diff --git a/pkgs/applications/blockchains/lighthouse/fix-dep-lazy_static.patch b/pkgs/applications/blockchains/lighthouse/fix-dep-lazy_static.patch
+deleted file mode 100644
+index bc0b4b51a10d..000000000000
+--- a/pkgs/applications/blockchains/lighthouse/fix-dep-lazy_static.patch
++++ /dev/null
+@@ -1,11 +0,0 @@
+-diff --git a/common/lighthouse_metrics/Cargo.toml b/common/lighthouse_metrics/Cargo.toml
+-index fe966f4a9..f4153fec2 100644
+---- a/common/lighthouse_metrics/Cargo.toml
+-+++ b/common/lighthouse_metrics/Cargo.toml
+-@@ -8,3 +8,6 @@ edition = { workspace = true }
+- 
+- [dependencies]
+- prometheus = "0.13.0"
+-+
+-+[dev-dependencies]
+-+lazy_static.workspace = true

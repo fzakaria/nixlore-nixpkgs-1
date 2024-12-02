@@ -1,15 +1,25 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2024-11-30
-Date: Mon, 02 Dec 2024 21:41:40 +0000
-Message-ID: <360437.merged.1733175700@nixpkgs.nixlore.dev>
-In-Reply-To: <360437@nixpkgs.nixlore.dev>
-References: <360437@nixpkgs.nixlore.dev>
+Subject: Re: openra depends on insecure dotnet-runtime-wrapped-6.0.36
+Date: Mon, 02 Dec 2024 22:18:26 +0000
+Message-ID: <360335.c2513069288@nixpkgs.nixlore.dev>
+In-Reply-To: <360335@nixpkgs.nixlore.dev>
+References: <360335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360437
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/360335#issuecomment-2513069288
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9af0d638827341fbc289e96d2aceb8a3e32c5fa6.
+.NET 8 support is being worked on upstream: https://github.com/OpenRA/OpenRA/pull/21577
+
+Until then you probably want to follow the instructions from the build log and allow the insecure dotnet-6 package:
+```nix
+nixpkgs.config.permittedInsecurePackages = [
+    "aspnetcore-runtime-6.0.36"
+    "aspnetcore-runtime-wrapped-6.0.36"
+    "dotnet-sdk-6.0.428"
+    "dotnet-sdk-wrapped-6.0.428"
+  ];
+```

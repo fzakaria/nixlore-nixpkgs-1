@@ -1,16 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains.rider: use dotnet sdk 8 as sdk 7 has been marked insecure
-Date: Mon, 02 Dec 2024 15:57:15 +0000
-Message-ID: <360383.c2511919768@nixpkgs.nixlore.dev>
-In-Reply-To: <360383@nixpkgs.nixlore.dev>
-References: <360383@nixpkgs.nixlore.dev>
+Subject: Re: nixosTests.networking.scripted.dhcpSimple is very flaky
+Date: Mon, 02 Dec 2024 16:00:31 +0000
+Message-ID: <360089.c2511927951@nixpkgs.nixlore.dev>
+In-Reply-To: <360089@nixpkgs.nixlore.dev>
+References: <360089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360383#issuecomment-2511919768
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/360089#issuecomment-2511927951
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #361131
+I don't think that's possible.  But it's really easy to reproduce locally.  It's much harder to make it pass.
+
+I could later paste some log here.

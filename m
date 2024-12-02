@@ -1,27 +1,27 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/53] nixos/services.ntopng: remove `with lib;`
-Date: Mon, 02 Dec 2024 23:41:46 +0000
-Message-ID: <361256.patch.3c25c648d721@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/53] nixos/services.ocserv: remove `with lib;`
+Date: Mon, 02 Dec 2024 23:41:47 +0000
+Message-ID: <361256.patch.34863c6fa7ab@nixpkgs.nixlore.dev>
 In-Reply-To: <361256@nixpkgs.nixlore.dev>
 References: <361256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361256/commits/3c25c648d721bc06860c287507a377a4e414f458
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361256/commits/34863c6fa7ab833e42fa28230ef8ce69f8f048de
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/networking/ntopng.nix | 51 +++++++++-----------
- 1 file changed, 24 insertions(+), 27 deletions(-)
+ nixos/modules/services/networking/ocserv.nix | 11 ++++-------
+ 1 file changed, 4 insertions(+), 7 deletions(-)
 
-diff --git a/nixos/modules/services/networking/ntopng.nix b/nixos/modules/services/networking/ntopng.nix
-index d8b4b86a2651..9ea323396b2c 100644
---- a/nixos/modules/services/networking/ntopng.nix
-+++ b/nixos/modules/services/networking/ntopng.nix
-@@ -5,9 +5,6 @@
-   pkgs,
+diff --git a/nixos/modules/services/networking/ocserv.nix b/nixos/modules/services/networking/ocserv.nix
+index 6c403a9b3427..9d76d7f5204b 100644
+--- a/nixos/modules/services/networking/ocserv.nix
++++ b/nixos/modules/services/networking/ocserv.nix
+@@ -4,9 +4,6 @@
+   lib,
    ...
  }:
 -
@@ -29,142 +29,27 @@ index d8b4b86a2651..9ea323396b2c 100644
 -
  let
  
-   cfg = config.services.ntopng;
-@@ -27,7 +24,7 @@ let
-       ''
-     else
-       pkgs.writeText "ntopng.conf" ''
--        ${concatStringsSep "\n" (map (e: "--interface=${e}") cfg.interfaces)}
-+        ${lib.concatStringsSep "\n" (map (e: "--interface=${e}") cfg.interfaces)}
-         --http-port=${toString cfg.httpPort}
-         --redis=${cfg.redis.address}
-         --data-dir=/var/lib/ntopng
-@@ -40,16 +37,16 @@ in
+   cfg = config.services.ocserv;
+@@ -15,10 +12,10 @@ in
+ 
  {
+   options.services.ocserv = {
+-    enable = mkEnableOption "ocserv";
++    enable = lib.mkEnableOption "ocserv";
  
-   imports = [
--    (mkRenamedOptionModule [ "services" "ntopng" "http-port" ] [ "services" "ntopng" "httpPort" ])
-+    (lib.mkRenamedOptionModule [ "services" "ntopng" "http-port" ] [ "services" "ntopng" "httpPort" ])
-   ];
+-    config = mkOption {
+-      type = types.lines;
++    config = lib.mkOption {
++      type = lib.types.lines;
  
-   options = {
- 
-     services.ntopng = {
- 
--      enable = mkOption {
-+      enable = lib.mkOption {
-         default = false;
--        type = types.bool;
-+        type = lib.types.bool;
-         description = ''
-           Enable ntopng, a high-speed web-based traffic analysis and flow
-           collection tool.
-@@ -66,37 +63,37 @@ in
-         '';
-       };
- 
--      interfaces = mkOption {
-+      interfaces = lib.mkOption {
-         default = [ "any" ];
-         example = [
-           "eth0"
-           "wlan0"
-         ];
--        type = types.listOf types.str;
-+        type = lib.types.listOf lib.types.str;
-         description = ''
-           List of interfaces to monitor. Use "any" to monitor all interfaces.
-         '';
-       };
- 
--      httpPort = mkOption {
-+      httpPort = lib.mkOption {
-         default = 3000;
--        type = types.int;
-+        type = lib.types.int;
-         description = ''
-           Sets the HTTP port of the embedded web server.
-         '';
-       };
- 
--      redis.address = mkOption {
--        type = types.str;
--        example = literalExpression "config.services.redis.ntopng.unixSocket";
-+      redis.address = lib.mkOption {
-+        type = lib.types.str;
-+        example = lib.literalExpression "config.services.redis.ntopng.unixSocket";
-         description = ''
-           Redis address - may be a Unix socket or a network host and port.
-         '';
-       };
- 
--      redis.createInstance = mkOption {
--        type = types.nullOr types.str;
--        default = optionalString (versionAtLeast config.system.stateVersion "22.05") "ntopng";
-+      redis.createInstance = lib.mkOption {
-+        type = lib.types.nullOr lib.types.str;
-+        default = lib.optionalString (lib.versionAtLeast config.system.stateVersion "22.05") "ntopng";
-         description = ''
-           Local Redis instance name. Set to `null` to disable
-           local Redis instance. Defaults to `""` for
-@@ -104,23 +101,23 @@ in
-         '';
-       };
- 
--      configText = mkOption {
-+      configText = lib.mkOption {
-         default = "";
-         example = ''
-           --interface=any
-           --http-port=3000
-           --disable-login
-         '';
--        type = types.lines;
-+        type = lib.types.lines;
-         description = ''
-           Overridable configuration file contents to use for ntopng. By
-           default, use the contents automatically generated by NixOS.
-         '';
-       };
- 
--      extraConfig = mkOption {
-+      extraConfig = lib.mkOption {
-         default = "";
--        type = types.lines;
-+        type = lib.types.lines;
-         description = ''
-           Configuration lines that will be appended to the generated ntopng
-           configuration file. Note that this mechanism does not work when the
-@@ -132,17 +129,17 @@ in
- 
+       description = ''
+         Configuration content to start an OCServ server.
+@@ -81,7 +78,7 @@ in
+     };
    };
  
 -  config = mkIf cfg.enable {
 +  config = lib.mkIf cfg.enable {
+     environment.systemPackages = [ pkgs.ocserv ];
+     environment.etc."ocserv/ocserv.conf".text = cfg.config;
  
-     # ntopng uses redis for data storage
-     services.ntopng.redis.address =
--      mkIf createRedis
-+      lib.mkIf createRedis
-         config.services.redis.servers.${cfg.redis.createInstance}.unixSocket;
- 
--    services.redis.servers = mkIf createRedis {
-+    services.redis.servers = lib.mkIf createRedis {
-       ${cfg.redis.createInstance} = {
-         enable = true;
--        user = mkIf (cfg.redis.createInstance == "ntopng") "ntopng";
-+        user = lib.mkIf (cfg.redis.createInstance == "ntopng") "ntopng";
-       };
-     };
- 
-@@ -153,8 +150,8 @@ in
- 
-     systemd.services.ntopng = {
-       description = "Ntopng Network Monitor";
--      requires = optional createRedis redisService;
--      after = [ "network.target" ] ++ optional createRedis redisService;
-+      requires = lib.optional createRedis redisService;
-+      after = [ "network.target" ] ++ lib.optional createRedis redisService;
-       wantedBy = [ "multi-user.target" ];
-       serviceConfig.ExecStart = "${pkgs.ntopng}/bin/ntopng ${configFile}";
-       unitConfig.Documentation = "man:ntopng(8)";

@@ -1,105 +1,75 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/53] nixos/services.nix-serve: remove `with lib;`
-Date: Mon, 02 Dec 2024 23:41:40 +0000
-Message-ID: <361256.patch.92e7adcc8d0a@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/53] nixos/services.nix-store-gcs-proxy: remove `with lib;`
+Date: Mon, 02 Dec 2024 23:41:41 +0000
+Message-ID: <361256.patch.4846e224accf@nixpkgs.nixlore.dev>
 In-Reply-To: <361256@nixpkgs.nixlore.dev>
 References: <361256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361256/commits/92e7adcc8d0ad16972ca6c301ea9f31994b92132
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361256/commits/4846e224accf187ade717b5bb8b15e414780bd5e
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../modules/services/networking/nix-serve.nix | 31 +++++++++----------
- 1 file changed, 14 insertions(+), 17 deletions(-)
+ .../networking/nix-store-gcs-proxy.nix        | 21 ++++++++-----------
+ 1 file changed, 9 insertions(+), 12 deletions(-)
 
-diff --git a/nixos/modules/services/networking/nix-serve.nix b/nixos/modules/services/networking/nix-serve.nix
-index 22a4db19bdee..089479bd7e5c 100644
---- a/nixos/modules/services/networking/nix-serve.nix
-+++ b/nixos/modules/services/networking/nix-serve.nix
-@@ -4,43 +4,40 @@
-   lib,
+diff --git a/nixos/modules/services/networking/nix-store-gcs-proxy.nix b/nixos/modules/services/networking/nix-store-gcs-proxy.nix
+index 828f4d5c244d..5945688df5fe 100644
+--- a/nixos/modules/services/networking/nix-store-gcs-proxy.nix
++++ b/nixos/modules/services/networking/nix-store-gcs-proxy.nix
+@@ -4,28 +4,25 @@
+   pkgs,
    ...
  }:
 -
 -with lib;
 -
  let
-   cfg = config.services.nix-serve;
+   opts =
+     { name, config, ... }:
+     {
+       options = {
+-        enable = mkOption {
++        enable = lib.mkOption {
+           default = true;
+-          type = types.bool;
++          type = lib.types.bool;
+           example = true;
+           description = "Whether to enable proxy for this bucket";
+         };
+-        bucketName = mkOption {
+-          type = types.str;
++        bucketName = lib.mkOption {
++          type = lib.types.str;
+           default = name;
+           example = "my-bucket-name";
+           description = "Name of Google storage bucket";
+         };
+-        address = mkOption {
+-          type = types.str;
++        address = lib.mkOption {
++          type = lib.types.str;
+           example = "localhost:3000";
+           description = "The address of the proxy.";
+         };
+@@ -35,8 +32,8 @@ let
+   mapProxies = function: lib.mkMerge (lib.mapAttrsToList function enabledProxies);
  in
  {
-   options = {
-     services.nix-serve = {
--      enable = mkEnableOption "nix-serve, the standalone Nix binary cache server";
-+      enable = lib.mkEnableOption "nix-serve, the standalone Nix binary cache server";
+-  options.services.nix-store-gcs-proxy = mkOption {
+-    type = types.attrsOf (types.submodule opts);
++  options.services.nix-store-gcs-proxy = lib.mkOption {
++    type = lib.types.attrsOf (lib.types.submodule opts);
+     default = { };
+     description = ''
+       An attribute set describing an HTTP to GCS proxy that allows us to use GCS
+@@ -80,5 +77,5 @@ in
+     }
+   );
  
--      port = mkOption {
--        type = types.port;
-+      port = lib.mkOption {
-+        type = lib.types.port;
-         default = 5000;
-         description = ''
-           Port number where nix-serve will listen on.
-         '';
-       };
- 
--      bindAddress = mkOption {
--        type = types.str;
-+      bindAddress = lib.mkOption {
-+        type = lib.types.str;
-         default = "0.0.0.0";
-         description = ''
-           IP address where nix-serve will bind its listening socket.
-         '';
-       };
- 
--      package = mkPackageOption pkgs "nix-serve" { };
-+      package = lib.mkPackageOption pkgs "nix-serve" { };
- 
--      openFirewall = mkOption {
--        type = types.bool;
-+      openFirewall = lib.mkOption {
-+        type = lib.types.bool;
-         default = false;
-         description = "Open ports in the firewall for nix-serve.";
-       };
- 
--      secretKeyFile = mkOption {
--        type = types.nullOr types.str;
-+      secretKeyFile = lib.mkOption {
-+        type = lib.types.nullOr lib.types.str;
-         default = null;
-         description = ''
-           The path to the file used for signing derivation data.
-@@ -54,8 +51,8 @@ in
-         '';
-       };
- 
--      extraParams = mkOption {
--        type = types.separatedString " ";
-+      extraParams = lib.mkOption {
-+        type = lib.types.separatedString " ";
-         default = "";
-         description = ''
-           Extra command line parameters for nix-serve.
-@@ -64,7 +61,7 @@ in
-     };
-   };
- 
--  config = mkIf cfg.enable {
-+  config = lib.mkIf cfg.enable {
-     nix.settings = lib.optionalAttrs (lib.versionAtLeast config.nix.package.version "2.4") {
-       extra-allowed-users = [ "nix-serve" ];
-     };
-@@ -99,7 +96,7 @@ in
-       };
-     };
- 
--    networking.firewall = mkIf cfg.openFirewall {
-+    networking.firewall = lib.mkIf cfg.openFirewall {
-       allowedTCPPorts = [ cfg.port ];
-     };
-   };
+-  meta.maintainers = [ maintainers.mrkkrp ];
++  meta.maintainers = [ lib.maintainers.mrkkrp ];
+ }

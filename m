@@ -1,63 +1,49 @@
-From: "Silvan Mosberger" <contact@infinisil.com>
+From: "Noa Aarts" <noa@voorwaarts.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] workflows/eval: Clear unnecessary rebuild labels
-Date: Mon, 02 Dec 2024 18:09:41 +0000
-Message-ID: <361168.patch.9771416c965f@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] github/workflows/eval: add markdown of added, removed and changed
+Date: Mon, 02 Dec 2024 18:09:42 +0000
+Message-ID: <361168.patch.432bc2ceacd6@nixpkgs.nixlore.dev>
 In-Reply-To: <361168@nixpkgs.nixlore.dev>
 References: <361168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361168/commits/9771416c965fb7bdd37a1727ea6045a5638faed5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361168/commits/432bc2ceacd6d801fb74acebe6093fa00cb11be4
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previously the labels would never be removed, even if the number of
-rebuilds changed
-
-(cherry picked from commit ea65e3038a72e0fc5700c40e45ae4b8642401c59)
+(cherry picked from commit 0e27bc3f9e23c20ad1e2f0b7399be165710dc5e6)
 ---
- .github/workflows/eval.yml | 30 +++++++++++++++++++++++++++---
- 1 file changed, 27 insertions(+), 3 deletions(-)
+ .github/workflows/eval.yml | 2 +-
+ ci/eval/default.nix        | 5 +++++
+ 2 files changed, 6 insertions(+), 1 deletion(-)
 
 diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
-index 1494d97141bb..c318acad7bca 100644
+index c318acad7bca..3a061961a0cd 100644
 --- a/.github/workflows/eval.yml
 +++ b/.github/workflows/eval.yml
-@@ -237,9 +237,33 @@ jobs:
+@@ -210,7 +210,7 @@ jobs:
+             --arg beforeResultDir ./baseResult \
+             --arg afterResultDir ./prResult \
+             -o comparison
+-
++          cat comparison/step-summary.md >> "$GITHUB_STEP_SUMMARY"
+           # TODO: Request reviews from maintainers for packages whose files are modified in the PR
  
-       - name: Tagging pull request
-         run: |
-+          # Get all currently set rebuild labels
-           gh api \
--            --method POST \
--            /repos/${{ github.repository }}/issues/${{ github.event.number }}/labels \
--            --input <(jq -c '{ labels: .labels }' comparison/changed-paths.json)
-+            /repos/"$REPOSITORY"/issues/"$NUMBER"/labels \
-+            --jq '.[].name | select(startswith("10.rebuild"))' \
-+            | sort > before
-+
-+          # And the labels that should be there
-+          jq -r '.labels[]' comparison/changed-paths.json \
-+            | sort > after
-+
-+          # Remove the ones not needed anymore
-+          while read -r toRemove; do
-+            echo "Removing label $toRemove"
-+            gh api \
-+              --method DELETE \
-+              /repos/"$REPOSITORY"/issues/"$NUMBER"/labels/"$toRemove"
-+          done < <(comm -23 before after)
-+
-+          # And add the ones that aren't set already
-+          while read -r toAdd; do
-+            echo "Adding label $toAdd"
-+            gh api \
-+              --method POST \
-+              /repos/"$REPOSITORY"/issues/"$NUMBER"/labels \
-+              -f "labels[]=$toAdd"
-+          done < <(comm -13 before after)
-         env:
-           GH_TOKEN: ${{ github.token }}
-+          REPOSITORY: ${{ github.repository }}
-+          NUMBER: ${{ github.event.number }}
+       - name: Upload the combined results
+diff --git a/ci/eval/default.nix b/ci/eval/default.nix
+index efd8d6637a2d..775b259bfa87 100644
+--- a/ci/eval/default.nix
++++ b/ci/eval/default.nix
+@@ -261,6 +261,11 @@ let
+           --slurpfile after ${afterResultDir}/outpaths.json \
+           > $out/changed-paths.json
+ 
++        jq -r '
++        "## Added\n" + (.attrdiff.added | map("- \(. )") | join("\n")) + "\n" +
++        "## Removed\n" + (.attrdiff.removed | map("- \(. )") | join("\n")) + "\n" +
++        "## Changed\n" + (.attrdiff.changed | map("- \(. )") | join("\n")) + "\n"
++        ' < $out/changed-paths.json > $out/step-summary.md
+         # TODO: Compare eval stats
+       '';
+ 

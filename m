@@ -1,15 +1,15 @@
-From: "scraptux" <scraptux@users.noreply.github.com>
+From: "moni-dz" <moni-dz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vscode-extensions.sas.sas-lsp: 1.10.2 -> 1.12.0
-Date: Mon, 02 Dec 2024 20:33:45 +0000
-Message-ID: <361202.closed.1733171625@nixpkgs.nixlore.dev>
-In-Reply-To: <361202@nixpkgs.nixlore.dev>
-References: <361202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elf2uf2-rs: 2.0.0 -> 2.1.1
+Date: Mon, 02 Dec 2024 20:34:27 +0000
+Message-ID: <361173.c2512759385@nixpkgs.nixlore.dev>
+In-Reply-To: <361173@nixpkgs.nixlore.dev>
+References: <361173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361202
-X-GitHub-Login: scraptux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361173#issuecomment-2512759385
+X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@NixOS/nixpkgs-merge-bot merge

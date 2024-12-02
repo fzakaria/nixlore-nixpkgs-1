@@ -1,15 +1,17 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "rypervenche" <rypervenche@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gh: use nix-update-script
-Date: Mon, 02 Dec 2024 05:29:50 +0000
-Message-ID: <360978.c2510614128@nixpkgs.nixlore.dev>
-In-Reply-To: <360978@nixpkgs.nixlore.dev>
-References: <360978@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: add rypervenche
+Date: Mon, 02 Dec 2024 05:32:26 +0000
+Message-ID: <360980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360978#issuecomment-2510614128
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360980
+X-GitHub-Login: rypervenche
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, @zowoq, I wasn't aware of the bot being able to update buildGo packages without an update script; apologies for the noise 🙂
+I'll be submitting a few font packages upon acceptance. Thanks!
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/360980
+base-commit: 26a517c504b6e3ec958a47f15ee2a1abf0dfa8c1

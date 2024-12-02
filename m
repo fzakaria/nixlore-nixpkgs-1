@@ -1,52 +1,40 @@
-From: "NetaliDev" <NetaliDev@users.noreply.github.com>
+From: "Jennifer Graul" <jgraul@relaix.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] nixos/librenms: enableLocalBilling + memory limit for cronjobs
-Date: Mon, 02 Dec 2024 16:55:09 +0000
-Message-ID: <361153@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] nixos/librenms: add default php_memory_limit and use it in cronjobs
+Date: Mon, 02 Dec 2024 16:55:10 +0000
+Message-ID: <361153.patch.c0efae7559d5@nixpkgs.nixlore.dev>
+In-Reply-To: <361153@nixpkgs.nixlore.dev>
+References: <361153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361153
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361153/commits/c0efae7559d542575a40a3627e660679f5cb1c39
 X-GitHub-Login: NetaliDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR does the following things:
-- Adds a new `enableLocalBilling` option to the LibreNMS module to disable billing on some nodes in a distributed poller setup
-  - Set to `true` as default to not break downwards compatibility
-- Sets a default for the `php_memory_limit` LibreNMS setting and also uses this setting for the cronjobs
-- Fixes some links in the Markdown docs for some options
-- Adds me to the module maintainers (I have initially written this module)
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/monitoring/librenms.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/361153
-base-commit: f49f947ec4a6d313697595e17ff06568c65abdab
+diff --git a/nixos/modules/services/monitoring/librenms.nix b/nixos/modules/services/monitoring/librenms.nix
+index b06dbe66fbde..5173efc6ae95 100644
+--- a/nixos/modules/services/monitoring/librenms.nix
++++ b/nixos/modules/services/monitoring/librenms.nix
+@@ -14,6 +14,7 @@ let
+     log_errors = on
+     post_max_size = 100M
+     upload_max_filesize = 100M
++    memory_limit = ${toString cfg.settings.php_memory_limit}M
+     date.timezone = "${config.time.timeZone}"
+   '';
+   phpIni = pkgs.runCommand "php.ini"
+@@ -376,6 +377,9 @@ in
+       # enable fast ping by default
+       "ping_rrd_step" = 60;
+ 
++      # set default memory limit to 1G
++      "php_memory_limit" = lib.mkDefault 1024;
++
+       # one minute polling
+       "rrd.step" = if cfg.enableOneMinutePolling then 60 else 300;
+       "rrd.heartbeat" = if cfg.enableOneMinutePolling then 120 else 600;

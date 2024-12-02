@@ -1,15 +1,15 @@
-From: "witchof0x20" <witchof0x20@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] xivlauncher 1.1.0 -> 1.1.1
-Date: Sun, 01 Dec 2024 23:35:49 +0000
-Message-ID: <356122.r2471535832@nixpkgs.nixlore.dev>
-In-Reply-To: <356122@nixpkgs.nixlore.dev>
-References: <356122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruby_3_2: 3.2.5 -> 3.2.6
+Date: Mon, 02 Dec 2024 07:18:01 +0000
+Message-ID: <356446.merged.1733123881@nixpkgs.nixlore.dev>
+In-Reply-To: <356446@nixpkgs.nixlore.dev>
+References: <356446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356122#pullrequestreview-2471535832
-X-GitHub-Login: witchof0x20
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356446
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM!
+Merged into master as f32579d1913e562fb02feeacb23e743c25842564.

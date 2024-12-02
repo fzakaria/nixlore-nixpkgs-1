@@ -1,15 +1,16 @@
-From: "TheRealGramdalf" <TheRealGramdalf@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dashy-ui: fix uncalled settings override phase
-Date: Mon, 02 Dec 2024 01:53:29 +0000
-Message-ID: <360933.c2510400230@nixpkgs.nixlore.dev>
+Date: Mon, 02 Dec 2024 01:53:33 +0000
+Message-ID: <360933.c2510400278@nixpkgs.nixlore.dev>
 In-Reply-To: <360933@nixpkgs.nixlore.dev>
 References: <360933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360933#issuecomment-2510400230
-X-GitHub-Login: TheRealGramdalf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360933#issuecomment-2510400278
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+@TheRealGramdalf merge not permitted (#305350): 
+pr author is not in restricted authors list, in the list are: r-ryantm

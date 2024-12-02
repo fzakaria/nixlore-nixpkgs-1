@@ -1,25 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "luftmensch-luftmensch" <luftmensch-luftmensch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesa: enable freedreno virtio kernel mode driver
-Date: Mon, 02 Dec 2024 05:44:14 +0000
-Message-ID: <360572.rc1865257645@nixpkgs.nixlore.dev>
-In-Reply-To: <360572.rc1864896714@nixpkgs.nixlore.dev>
-References: <360572@nixpkgs.nixlore.dev> <360572.rc1864896714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitopper: 0.0.16 -> 0.0.20
+Date: Mon, 02 Dec 2024 05:54:01 +0000
+Message-ID: <360975.r2471795643@nixpkgs.nixlore.dev>
+In-Reply-To: <360975@nixpkgs.nixlore.dev>
+References: <360975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360572#discussion_r1865257645
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360975#pullrequestreview-2471795643
+X-GitHub-Login: luftmensch-luftmensch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
-> @@ -92,6 +92,11 @@
->      "overlay"
->      "intel-nullhw"
->    ]
-> +
-> +# This is ignored when freedreno is not being built. (e.g. on x86_64)
-> +# virtio is needed for a guest to use DRM native context.
-> +, freedrenoKernelModeDrivers ? ["msm" "virtio"]
+Approved.
 
-What's the cost to just build all of them?
+Reviewed-by: luftmensch-luftmensch <luftmensch-luftmensch@users.noreply.github.com>

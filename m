@@ -1,17 +1,15 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "huantianad" <huantianad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs: fix build on 32 bit platforms
-Date: Mon, 02 Dec 2024 20:44:00 +0000
-Message-ID: <354842.r2473878051@nixpkgs.nixlore.dev>
-In-Reply-To: <354842@nixpkgs.nixlore.dev>
-References: <354842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] jellyfin-ffmpeg: use regular ffmpeg
+Date: Mon, 02 Dec 2024 20:59:58 +0000
+Message-ID: <354936.c2512823080@nixpkgs.nixlore.dev>
+In-Reply-To: <354936@nixpkgs.nixlore.dev>
+References: <354936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354842#pullrequestreview-2473878051
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354936#issuecomment-2512823080
+X-GitHub-Login: huantianad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: aduh95 <aduh95@users.noreply.github.com>
+You mentioned you needed to add `intel-media-sdk` at the start of your message. Does it also work if you add `intel-vpl-rt` instead? Iirc the former should be completely superseded by the latter.

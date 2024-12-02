@@ -1,10 +1,12 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stdenv.mkDerivation: support structuredAttrs in inputDerivation
-Date: Mon, 02 Dec 2024 21:53:17 +0000
-Message-ID: <361233@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stdenv.mkDerivation: support structuredAttrs in inputDerivation
+Date: Mon, 02 Dec 2024 21:53:18 +0000
+Message-ID: <361233.patch.6648c58eae48@nixpkgs.nixlore.dev>
+In-Reply-To: <361233@nixpkgs.nixlore.dev>
+References: <361233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361233
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361233/commits/6648c58eae48ea85b00413dbebb8993650e128c9
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,46 +14,44 @@ Content-Transfer-Encoding: 8bit
 
 The goal is to print all store references into $out.
 
-First, $out itself is not defined with structuredAttrs, but we can work around that with placeholder. Alternatively we could source $stdenv/setup after sourcing the attrs.sh file, but that feels like overkill.
+First, $out itself is not defined with structuredAttrs, but we can work
+around that with placeholder. Alternatively we could source
+$stdenv/setup after sourcing the attrs.sh file, but that feels like
+overkill.
 
-To support structuredAttrs we source the attrs.sh file. export will not be enough anymore, because the attrs file sets bash variables, not environment variables. Thus we resort to declare -p.
+To support structuredAttrs we source the attrs.sh file. export will not
+be enough anymore, because the attrs file sets bash variables, not
+environment variables. Thus we resort to declare -p.
 
 Resolves #321005
-
-Supersedes #215173 @roberth
-
-Part of #205690
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/stdenv/generic/make-derivation.nix | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/361233
-base-commit: 77b951f363694263cfa09203011655de8fa7f547
+diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
+index ca878fe1032d..c4e4bd930936 100644
+--- a/pkgs/stdenv/generic/make-derivation.nix
++++ b/pkgs/stdenv/generic/make-derivation.nix
+@@ -613,13 +613,19 @@ extendDerivation
+        _derivation_original_args = derivationArg.args;
+ 
+        builder = stdenv.shell;
+-       # The bash builtin `export` dumps all current environment variables,
++       # The builtin `declare -p` dumps all bash and environment variables,
+        # which is where all build input references end up (e.g. $PATH for
+        # binaries). By writing this to $out, Nix can find and register
+        # them as runtime dependencies (since Nix greps for store paths
+-       # through $out to find them)
++       # through $out to find them). Using placeholder for $out works with
++       # and without structuredAttrs.
++       # This build script does not use setup.sh or stdenv, to keep
++       # the env most pristine. This gives us a very bare bones env,
++       # hence the extra/duplicated compatibility logic and "pure bash" style.
+        args = [ "-c" ''
+-         export > $out
++         out="${placeholder "out"}"
++         if [ -e "$NIX_ATTRS_SH_FILE" ]; then . "$NIX_ATTRS_SH_FILE"; elif [ -f .attrs.sh ]; then . .attrs.sh; fi
++         declare -p > $out
+          for var in $passAsFile; do
+              pathVar="''${var}Path"
+              printf "%s" "$(< "''${!pathVar}")" >> $out

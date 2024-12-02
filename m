@@ -1,20 +1,39 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] kubefetch: 0.7.2 -> 0.8.0
-Date: Mon, 02 Dec 2024 00:49:26 +0000
-Message-ID: <360924@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kubefetch: 0.7.2 -> 0.8.0
+Date: Mon, 02 Dec 2024 00:49:27 +0000
+Message-ID: <360924.patch.c38784b4a4ec@nixpkgs.nixlore.dev>
+In-Reply-To: <360924@nixpkgs.nixlore.dev>
+References: <360924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360924
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360924/commits/c38784b4a4ec4fa59c05c1c3342faa6a924f6759
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #360487.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit eb79afa5ff41b4a0cd71aff8447df74038f8e78d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/360924
-base-commit: f6879ca8abf1da2e5579e91a65500f75aa405af7
+ pkgs/by-name/ku/kubefetch/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ku/kubefetch/package.nix b/pkgs/by-name/ku/kubefetch/package.nix
+index 94db5128593d..7f35094fbedd 100644
+--- a/pkgs/by-name/ku/kubefetch/package.nix
++++ b/pkgs/by-name/ku/kubefetch/package.nix
+@@ -5,13 +5,13 @@
+ }:
+ buildGoModule rec {
+   pname = "kubefetch";
+-  version = "0.7.2";
++  version = "0.8.0";
+ 
+   src = fetchFromGitHub {
+     owner = "jkulzer";
+     repo = "kubefetch";
+     rev = "${version}";
+-    hash = "sha256-ksnqlfm++Np5I7ZUXvVPgm3T2hHM6x9sAWdmK0Whn5k=";
++    hash = "sha256-p7YRE+o/omuGwXGpVUOvI7KbFyYGymYCRZk+Phh30RM=";
+   };
+ 
+   vendorHash = "sha256-qsncOsCxepySJI+rJnzbIGxSWlxMzqShtzcEoJD2UPw=";

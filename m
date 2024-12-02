@@ -1,25 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "ipramodd" <ipramodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Added `boot.modprobeConfig.useUbuntuModuleBlacklist`.
-Date: Sat, 30 Nov 2024 22:35:13 +0000
-Message-ID: <290330.rc1864582562@nixpkgs.nixlore.dev>
-In-Reply-To: <290330.patch.548eb2776de0@nixpkgs.nixlore.dev>
-References: <290330@nixpkgs.nixlore.dev> <290330.patch.548eb2776de0@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Plasticity
+Date: Mon, 02 Dec 2024 13:10:34 +0000
+Message-ID: <290204.c2511502098@nixpkgs.nixlore.dev>
+In-Reply-To: <290204@nixpkgs.nixlore.dev>
+References: <290204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290330#discussion_r1864582562
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290204#issuecomment-2511502098
+X-GitHub-Login: ipramodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/modprobe.nix b/nixos/modules/system/boot/modprobe.nix
-> @@ -11,6 +11,10 @@ with lib;
->        default = true;
->      };
->  
-> +    boot.modprobeConfig.useUbuntuModuleBlacklist = mkEnableOption (lib.mdDoc "Ubuntu distro's module blacklist") // {
-
-```suggestion
-    boot.modprobeConfig.useUbuntuModuleBlacklist = mkEnableOption "Ubuntu distro's module blacklist" // {
-```
-mdDoc is obsolete.
+@haakemon Unable to start 30 day trial period. it says credentials_invalid

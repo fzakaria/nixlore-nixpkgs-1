@@ -1,15 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Rijndael1998" <Rijndael1998@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] workflows/eval: add markdown of added, removed and changed
-Date: Mon, 02 Dec 2024 18:10:01 +0000
-Message-ID: <360339.c2512323365@nixpkgs.nixlore.dev>
-In-Reply-To: <360339@nixpkgs.nixlore.dev>
-References: <360339@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: orca-slicer-2.2.0
+Date: Mon, 02 Dec 2024 18:11:04 +0000
+Message-ID: <360342.c2512325432@nixpkgs.nixlore.dev>
+In-Reply-To: <360342@nixpkgs.nixlore.dev>
+References: <360342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360339#issuecomment-2512323365
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/360342#issuecomment-2512325432
+X-GitHub-Login: Rijndael1998
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manual backport: https://github.com/NixOS/nixpkgs/pull/361168
+> Still seeing this today as well. @azerbe If it's fixed by that PR, what's the way to fix this on a local installation?
+
+It's still broken for me.

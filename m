@@ -1,15 +1,15 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "keysmashes" <keysmashes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_sile:_0.15.5_=E2=86=92_0.15.6?=
-Date: Mon, 02 Dec 2024 07:45:07 +0000
-Message-ID: <355895.c2510795501@nixpkgs.nixlore.dev>
-In-Reply-To: <355895@nixpkgs.nixlore.dev>
-References: <355895@nixpkgs.nixlore.dev>
+Subject: Re: Replacing ofBorg with GitHub Actions
+Date: Mon, 02 Dec 2024 17:25:41 +0000
+Message-ID: <355847.c2512225294@nixpkgs.nixlore.dev>
+In-Reply-To: <355847@nixpkgs.nixlore.dev>
+References: <355847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355895#issuecomment-2510795501
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355847#issuecomment-2512225294
+X-GitHub-Login: keysmashes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sure! Posted the issue in https://github.com/NixOS/nixpkgs/issues/361005
+has it been raised somewhere already that github actions workflows won't run on PRs created by @github-actions? e.g. automated backports triggered using labels like `backport release-24.11`. whether or not automated PR contents can be trusted implicitly, still maintainers of changed should be pinged, when that's implemented with GHA.

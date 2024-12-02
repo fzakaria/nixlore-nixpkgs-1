@@ -1,68 +1,68 @@
 From: "Louis Orleans" <louis@orleans.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] fishPlugins.editor-updater: init 1.0.0
-Date: Mon, 02 Dec 2024 19:20:38 +0000
-Message-ID: <361183.patch.dc2c4a939f00@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] fishPlugins.node-binpath: init unversioned
+Date: Mon, 02 Dec 2024 19:20:39 +0000
+Message-ID: <361183.patch.3829fa99cc6e@nixpkgs.nixlore.dev>
 In-Reply-To: <361183@nixpkgs.nixlore.dev>
 References: <361183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361183/commits/dc2c4a939f00423e54860f3d9e94d8283ff4f1f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361183/commits/3829fa99cc6eb1546a8508e03dc602c2b008ef06
 X-GitHub-Login: dudeofawesome
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/shells/fish/plugins/default.nix        |  2 ++
- pkgs/shells/fish/plugins/editor-updater.nix | 29 +++++++++++++++++++++
+ pkgs/shells/fish/plugins/default.nix      |  2 ++
+ pkgs/shells/fish/plugins/node-binpath.nix | 29 +++++++++++++++++++++++
  2 files changed, 31 insertions(+)
- create mode 100644 pkgs/shells/fish/plugins/editor-updater.nix
+ create mode 100644 pkgs/shells/fish/plugins/node-binpath.nix
 
 diff --git a/pkgs/shells/fish/plugins/default.nix b/pkgs/shells/fish/plugins/default.nix
-index d3a4a3661c16..18fc23fc8077 100644
+index 18fc23fc8077..36c77231f990 100644
 --- a/pkgs/shells/fish/plugins/default.nix
 +++ b/pkgs/shells/fish/plugins/default.nix
-@@ -19,6 +19,8 @@ lib.makeScope newScope (self: with self; {
+@@ -52,6 +52,8 @@ lib.makeScope newScope (self: with self; {
  
-   done = callPackage ./done.nix { };
+   hydro = callPackage ./hydro.nix { };
  
-+  editor-updater = callPackage ./editor-updater.nix { };
++  node-binpath = callPackage ./node-binpath.nix { };
 +
-   fifc = callPackage ./fifc.nix { };
+   pisces = callPackage ./pisces.nix { };
  
-   fish-bd = callPackage ./fish-bd.nix { };
-diff --git a/pkgs/shells/fish/plugins/editor-updater.nix b/pkgs/shells/fish/plugins/editor-updater.nix
+   plugin-git = callPackage ./plugin-git.nix { };
+diff --git a/pkgs/shells/fish/plugins/node-binpath.nix b/pkgs/shells/fish/plugins/node-binpath.nix
 new file mode 100644
-index 000000000000..699ef97a6d35
+index 000000000000..a3eb1c6e9596
 --- /dev/null
-+++ b/pkgs/shells/fish/plugins/editor-updater.nix
++++ b/pkgs/shells/fish/plugins/node-binpath.nix
 @@ -0,0 +1,29 @@
 +{
 +  lib,
 +  buildFishPlugin,
 +  fetchFromGitHub,
-+  gitUpdater,
++  unstableGitUpdater,
 +}:
 +
 +buildFishPlugin rec {
-+  pname = "editor-updater";
-+  version = "1.0.0";
++  pname = "node-binpath";
++  version = "0-unstable-2023-08-23";
 +
 +  src = fetchFromGitHub {
-+    owner = "dudeofawesome";
-+    repo = "fish-plugin-${pname}";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-cS95OGrq0u9/VS19wTpzx/d8nMZqzxZt7Lzj0M/9Yp0=";
++    owner = "oh-my-fish";
++    repo = "plugin-${pname}";
++    rev = "70ecbe7be606b1b26bfd1a11e074bc92fe65550c";
++    hash = "sha256-Hkm9dhTC9lf2sviTIEBa56nayHgNVg8NOIvYg6EslH0=";
 +  };
 +
 +  meta = {
-+    description = "Fish shell plugin to set EDITOR in an IDE's integrated terminal";
-+    homepage = "https://github.com/${src.owner}/${src.repo}";
-+    license = lib.licenses.gpl3Only;
++    inherit (src.meta) homepage;
++    description = "Automatically add node_modules binaries to PATH";
++    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ dudeofawesome ];
 +  };
 +
 +  passthru = {
-+    updateScript = gitUpdater { rev-prefix = "v"; };
++    updateScript = unstableGitUpdater { };
 +  };
 +}

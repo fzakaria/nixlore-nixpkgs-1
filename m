@@ -1,27 +1,17 @@
-From: "mateusauler" <mateusauler@users.noreply.github.com>
+From: "flintflump" <flintflump@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] git-worktree-switcher: init at 0.2.4
-Date: Mon, 02 Dec 2024 01:58:17 +0000
-Message-ID: <355484.rc1865119403@nixpkgs.nixlore.dev>
-In-Reply-To: <355484.rc1865002317@nixpkgs.nixlore.dev>
-References: <355484@nixpkgs.nixlore.dev> <355484.rc1865002317@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: `python312Packages.pyhanko`
+Date: Mon, 02 Dec 2024 13:18:47 +0000
+Message-ID: <355162.c2511524097@nixpkgs.nixlore.dev>
+In-Reply-To: <355162@nixpkgs.nixlore.dev>
+References: <355162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355484#discussion_r1865119403
-X-GitHub-Login: mateusauler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355162#issuecomment-2511524097
+X-GitHub-Login: flintflump
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gi/git-worktree-switcher/package.nix b/pkgs/by-name/gi/git-worktree-switcher/package.nix
-> @@ -0,0 +1,60 @@
-> [...]
-> +  nativeBuildInputs = [
-> +    makeWrapper
-> +    installShellFiles
-> +  ];
-> +
-> +  patches = [
-> +    ./disable-update.patch # Disable update and auto update functionality
-> +    ./add_list_option.patch # Add `list` option to be more intuitive (`git worktree list`)
+Hi, firstly thank you all for your hard work. :heart: 
 
-@jiriks74, let's do it, then! If you'd like to submit a PR, I'll approve it.
+I'm not completely sure how updates to the release branches for python packages are handled, but does this need a backport to 24.11.? Currently, the fixed version of pyhanko is not on 24.11. yet, just on unstable.

@@ -1,17 +1,27 @@
-From: "jwillikers" <jwillikers@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Kindle Comic Converter (kcc) : 5.5.1 -> 7.3.3
-Date: Mon, 02 Dec 2024 14:00:33 +0000
-Message-ID: <323382.r2472776005@nixpkgs.nixlore.dev>
-In-Reply-To: <323382@nixpkgs.nixlore.dev>
-References: <323382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-sam-cli: 1.127.0 -> 1.131.0
+Date: Mon, 02 Dec 2024 21:45:26 +0000
+Message-ID: <323090.c2512986248@nixpkgs.nixlore.dev>
+In-Reply-To: <323090@nixpkgs.nixlore.dev>
+References: <323090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323382#pullrequestreview-2472776005
-X-GitHub-Login: jwillikers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323090#issuecomment-2512986248
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## `nixpkgs-review` result
 
-As much as I want version 7.0.0, it's marked as a pre-release. I think that the latest stable version is preferred over pre-release versions.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 323090`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- aws-sam-cli
+- aws-sam-cli.dist

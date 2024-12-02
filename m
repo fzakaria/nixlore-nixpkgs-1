@@ -1,19 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "brianmay" <brianmay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] buildPythonPackage, buildPythonApplication: support `__structuredAttrs = true`
-Date: Mon, 02 Dec 2024 08:37:19 +0000
-Message-ID: <347194.rc1865435395@nixpkgs.nixlore.dev>
-In-Reply-To: <347194@nixpkgs.nixlore.dev>
-References: <347194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zen-browser: init at 1.0.1-a.22
+Date: Mon, 02 Dec 2024 09:10:45 +0000
+Message-ID: <347222.c2510964219@nixpkgs.nixlore.dev>
+In-Reply-To: <347222@nixpkgs.nixlore.dev>
+References: <347222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347194#discussion_r1865435395
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347222#issuecomment-2510964219
+X-GitHub-Login: brianmay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/compat-helpers.sh b/pkgs/development/interpreters/python/compat-helpers.sh
+It sounds like we have to wait for a new release of Zen that addresses the 2nd point.
 
-With https://github.com/NixOS/nixpkgs/pull/360466 merged and taking the other comments into account, I think it should be possible to get rid of `compat-helpers.sh` now.
-
-WDYT?
+To be fair to the upstream they do label it as "alpha version". I think it is understandable that their releases might have known security issues. But maybe somebody should provide some feedback all the same - if that is possible. Maybe reverting back to an old Firefox version in order to reduce breakage at the expense of re-introducing old security issues wasn't the best decision...

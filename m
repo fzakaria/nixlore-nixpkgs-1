@@ -1,35 +1,27 @@
-From: "boogiewoogie" <27273554+boogiewoogit@users.noreply.github.com>
+From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] proton-ge-bin: keep version information in `$steamcompattool/version`
-Date: Mon, 02 Dec 2024 11:15:37 +0000
-Message-ID: <361054.patch.8a3b3f90feff@nixpkgs.nixlore.dev>
-In-Reply-To: <361054@nixpkgs.nixlore.dev>
-References: <361054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotnet-outdated: don't build for EOL sdks
+Date: Mon, 02 Dec 2024 11:17:17 +0000
+Message-ID: <361048.rc1865673222@nixpkgs.nixlore.dev>
+In-Reply-To: <361048.patch.e314747e0949@nixpkgs.nixlore.dev>
+References: <361048@nixpkgs.nixlore.dev> <361048.patch.e314747e0949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361054/commits/8a3b3f90feff621b3bbbc8969665baba75b6a66d
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361048#discussion_r1865673222
+X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-proton-ge-bin: keep version information in `$steamcompattool/version`
+> diff --git a/pkgs/by-name/do/dotnet-outdated/package.nix b/pkgs/by-name/do/dotnet-outdated/package.nix
+> @@ -1,42 +1,21 @@
+> [...]
+>  }:
+> -let
+> -  dotnet-sdk = with dotnetCorePackages; combinePackages [ sdk_6_0 sdk_7_0 sdk_8_0 ];
+> -
+> -in buildDotnetModule rec {
+> -  pname = "dotnet-outdated";
+> +buildDotnetGlobalTool {
+> +  pname = "dotnet-outdated-tool";
 
-Having full version information in `$steamcompattool/version` doesn't conflict with keeping the up-to-date GE-Proton prefix constant automatically, and it can still provide the info to analysis tools like mangoHUD.
-
-(cherry picked from commit 95be31c1bebf1741c16870b304ac10fbf16b67b7)
----
- pkgs/by-name/pr/proton-ge-bin/package.nix | 1 -
- 1 file changed, 1 deletion(-)
-
-diff --git a/pkgs/by-name/pr/proton-ge-bin/package.nix b/pkgs/by-name/pr/proton-ge-bin/package.nix
-index 1c7af402c372..c9d54ff40787 100644
---- a/pkgs/by-name/pr/proton-ge-bin/package.nix
-+++ b/pkgs/by-name/pr/proton-ge-bin/package.nix
-@@ -32,7 +32,6 @@ stdenvNoCC.mkDerivation (finalAttrs: {
- 
-     sed -i -r 's|GE-Proton[0-9]*-[0-9]*|GE-Proton|' $steamcompattool/compatibilitytool.vdf
-     sed -i -r 's|GE-Proton[0-9]*-[0-9]*|GE-Proton|' $steamcompattool/proton
--    sed -i -r 's|GE-Proton[0-9]*-[0-9]*|GE-Proton|' $steamcompattool/version
- 
-     runHook postBuild
-   '';
+`pname` shouldn't change imo

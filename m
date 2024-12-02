@@ -1,20 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "msgilligan" <msgilligan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qt6: 6.8.0 -> 6.8.1, reorganize everything
-Date: Mon, 02 Dec 2024 15:23:32 +0000
-Message-ID: <361047.rc1866048854@nixpkgs.nixlore.dev>
-In-Reply-To: <361047.patch.2873053688b9@nixpkgs.nixlore.dev>
-References: <361047@nixpkgs.nixlore.dev> <361047.patch.2873053688b9@nixpkgs.nixlore.dev>
+Subject: Re: Kotlin compiler can't find "class roots" when compiling with `gradle` and `jdk23` via `javaToolchains`
+Date: Mon, 02 Dec 2024 15:29:39 +0000
+Message-ID: <360954.c2511853652@nixpkgs.nixlore.dev>
+In-Reply-To: <360954@nixpkgs.nixlore.dev>
+References: <360954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361047#discussion_r1866048854
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/360954#issuecomment-2511853652
+X-GitHub-Login: msgilligan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qt-6/hooks/qtbase-setup-hook.sh b/pkgs/development/libraries/qt-6/hooks/qtbase-setup-hook.sh
-> @@ -35,16 +35,18 @@ else # Only set up Qt once.
->      }
->      envBuildHostHooks+=(qmakePathHook)
-
-We should convert other hooks to also use `addEnvHooks` while at it.
+Another way of describing the issue would be that for `temurin-bin-23` the root of the Nix package is the same as the `JAVA_HOME`, but for `jdk23` the `JAVA_HOME` is the `lib/openjdk` subdirectory of the Nix package.

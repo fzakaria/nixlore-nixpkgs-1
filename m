@@ -1,125 +1,83 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 47/53] nixos/services.pppd: remove `with lib;`
-Date: Mon, 02 Dec 2024 23:42:02 +0000
-Message-ID: <361256.patch.6279b7c6d8ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 48/53] nixos/services.pptpd: remove `with lib;`
+Date: Mon, 02 Dec 2024 23:42:03 +0000
+Message-ID: <361256.patch.9b9839ad48f6@nixpkgs.nixlore.dev>
 In-Reply-To: <361256@nixpkgs.nixlore.dev>
 References: <361256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361256/commits/6279b7c6d8ed37509514a246dff493d9b14eebdf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361256/commits/9b9839ad48f6d948190af0326ac6b4d0dec71cde
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/networking/pppd.nix | 41 ++++++++++------------
- 1 file changed, 19 insertions(+), 22 deletions(-)
+ nixos/modules/services/networking/pptpd.nix | 27 +++++++++------------
+ 1 file changed, 12 insertions(+), 15 deletions(-)
 
-diff --git a/nixos/modules/services/networking/pppd.nix b/nixos/modules/services/networking/pppd.nix
-index b4ea3e213f88..f5f4509150b0 100644
---- a/nixos/modules/services/networking/pppd.nix
-+++ b/nixos/modules/services/networking/pppd.nix
-@@ -4,9 +4,6 @@
-   pkgs,
+diff --git a/nixos/modules/services/networking/pptpd.nix b/nixos/modules/services/networking/pptpd.nix
+index a065709efe64..6d6a24051f99 100644
+--- a/nixos/modules/services/networking/pptpd.nix
++++ b/nixos/modules/services/networking/pptpd.nix
+@@ -4,40 +4,37 @@
+   lib,
    ...
  }:
 -
 -with lib;
 -
- let
-   cfg = config.services.pppd;
- in
-@@ -17,41 +14,41 @@ in
- 
+ {
    options = {
-     services.pppd = {
--      enable = mkEnableOption "pppd";
-+      enable = lib.mkEnableOption "pppd";
+     services.pptpd = {
+-      enable = mkEnableOption "pptpd, the Point-to-Point Tunneling Protocol daemon";
++      enable = lib.mkEnableOption "pptpd, the Point-to-Point Tunneling Protocol daemon";
  
--      package = mkPackageOption pkgs "ppp" { };
-+      package = lib.mkPackageOption pkgs "ppp" { };
- 
--      peers = mkOption {
-+      peers = lib.mkOption {
-         default = { };
-         description = "pppd peers.";
--        type = types.attrsOf (
--          types.submodule (
-+        type = lib.types.attrsOf (
-+          lib.types.submodule (
-             { name, ... }:
-             {
-               options = {
--                name = mkOption {
--                  type = types.str;
-+                name = lib.mkOption {
-+                  type = lib.types.str;
-                   default = name;
-                   example = "dialup";
-                   description = "Name of the PPP peer.";
-                 };
- 
--                enable = mkOption {
--                  type = types.bool;
-+                enable = lib.mkOption {
-+                  type = lib.types.bool;
-                   default = true;
-                   example = false;
-                   description = "Whether to enable this PPP peer.";
-                 };
- 
--                autostart = mkOption {
--                  type = types.bool;
-+                autostart = lib.mkOption {
-+                  type = lib.types.bool;
-                   default = true;
-                   example = false;
-                   description = "Whether the PPP session is automatically started at boot time.";
-                 };
- 
--                config = mkOption {
--                  type = types.lines;
-+                config = lib.mkOption {
-+                  type = lib.types.lines;
-                   default = "";
-                   description = "pppd configuration for this peer, see the pppd(8) man page.";
-                 };
-@@ -65,7 +62,7 @@ in
- 
-   config =
-     let
--      enabledConfigs = filter (f: f.enable) (attrValues cfg.peers);
-+      enabledConfigs = lib.filter (f: f.enable) (lib.attrValues cfg.peers);
- 
-       mkEtc = peerCfg: {
-         name = "ppp/peers/${peerCfg.name}";
-@@ -96,7 +93,7 @@ in
-               ];
-             in
-             {
--              ExecStart = "${getBin cfg.package}/sbin/pppd call ${peerCfg.name} nodetach nolog";
-+              ExecStart = "${lib.getBin cfg.package}/sbin/pppd call ${peerCfg.name} nodetach nolog";
-               Restart = "always";
-               RestartSec = 5;
- 
-@@ -145,15 +142,15 @@ in
-               RuntimeDirectory = "pppd";
-               RuntimeDirectoryPreserve = true;
-             };
--          wantedBy = mkIf peerCfg.autostart [ "multi-user.target" ];
-+          wantedBy = lib.mkIf peerCfg.autostart [ "multi-user.target" ];
-         };
+-      serverIp = mkOption {
+-        type = types.str;
++      serverIp = lib.mkOption {
++        type = lib.types.str;
+         description = "The server-side IP address.";
+         default = "10.124.124.1";
        };
  
--      etcFiles = listToAttrs (map mkEtc enabledConfigs);
--      systemdConfigs = listToAttrs (map mkSystemd enabledConfigs);
-+      etcFiles = lib.listToAttrs (map mkEtc enabledConfigs);
-+      systemdConfigs = lib.listToAttrs (map mkSystemd enabledConfigs);
+-      clientIpRange = mkOption {
+-        type = types.str;
++      clientIpRange = lib.mkOption {
++        type = lib.types.str;
+         description = "The range from which client IPs are drawn.";
+         default = "10.124.124.2-11";
+       };
  
-     in
--    mkIf cfg.enable {
-+    lib.mkIf cfg.enable {
-       environment.etc = etcFiles;
-       systemd.services = systemdConfigs;
+-      maxClients = mkOption {
+-        type = types.int;
++      maxClients = lib.mkOption {
++        type = lib.types.int;
+         description = "The maximum number of simultaneous connections.";
+         default = 10;
+       };
+ 
+-      extraPptpdOptions = mkOption {
+-        type = types.lines;
++      extraPptpdOptions = lib.mkOption {
++        type = lib.types.lines;
+         description = "Adds extra lines to the pptpd configuration file.";
+         default = "";
+       };
+ 
+-      extraPppdOptions = mkOption {
+-        type = types.lines;
++      extraPppdOptions = lib.mkOption {
++        type = lib.types.lines;
+         description = "Adds extra lines to the pppd options file.";
+         default = "";
+         example = ''
+@@ -48,7 +45,7 @@ with lib;
      };
+   };
+ 
+-  config = mkIf config.services.pptpd.enable {
++  config = lib.mkIf config.services.pptpd.enable {
+     systemd.services.pptpd =
+       let
+         cfg = config.services.pptpd;

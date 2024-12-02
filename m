@@ -1,49 +1,36 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/48] nixos/services.shadowsocks: remove `with lib;`
-Date: Mon, 02 Dec 2024 23:48:51 +0000
-Message-ID: <361257.patch.b3a99f5113af@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/48] nixos/services.shairport-sync: remove `with lib;`
+Date: Mon, 02 Dec 2024 23:48:52 +0000
+Message-ID: <361257.patch.1f08f283306d@nixpkgs.nixlore.dev>
 In-Reply-To: <361257@nixpkgs.nixlore.dev>
 References: <361257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361257/commits/b3a99f5113af3a30b13de1b63b700e6425702680
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361257/commits/1f08f283306da44490f05c6bc93b060c9312944a
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../services/networking/shadowsocks.nix       | 59 +++++++++----------
- 1 file changed, 28 insertions(+), 31 deletions(-)
+ .../services/networking/shairport-sync.nix    | 29 +++++++++----------
+ 1 file changed, 13 insertions(+), 16 deletions(-)
 
-diff --git a/nixos/modules/services/networking/shadowsocks.nix b/nixos/modules/services/networking/shadowsocks.nix
-index 2f6f40f2b0f6..cd43dc81249f 100644
---- a/nixos/modules/services/networking/shadowsocks.nix
-+++ b/nixos/modules/services/networking/shadowsocks.nix
+diff --git a/nixos/modules/services/networking/shairport-sync.nix b/nixos/modules/services/networking/shairport-sync.nix
+index aeb5ba6d8160..ded358ef95aa 100644
+--- a/nixos/modules/services/networking/shairport-sync.nix
++++ b/nixos/modules/services/networking/shairport-sync.nix
 @@ -1,7 +1,4 @@
  { config, lib, pkgs, ... }:
 -
 -with lib;
 -
  let
-   cfg = config.services.shadowsocks;
  
-@@ -12,10 +9,10 @@ let
-     mode = cfg.mode;
-     user = "nobody";
-     fast_open = cfg.fastOpen;
--  } // optionalAttrs (cfg.plugin != null) {
-+  } // lib.optionalAttrs (cfg.plugin != null) {
-     plugin = cfg.plugin;
-     plugin_opts = cfg.pluginOpts;
--  } // optionalAttrs (cfg.password != null) {
-+  } // lib.optionalAttrs (cfg.password != null) {
-     password = cfg.password;
-   } // cfg.extraConfig;
+   cfg = config.services.shairport-sync;
+@@ -16,8 +13,8 @@ in
  
-@@ -31,81 +28,81 @@ in
- 
-     services.shadowsocks = {
+     services.shairport-sync = {
  
 -      enable = mkOption {
 -        type = types.bool;
@@ -51,129 +38,71 @@ index 2f6f40f2b0f6..cd43dc81249f 100644
 +        type = lib.types.bool;
          default = false;
          description = ''
-           Whether to run shadowsocks-libev shadowsocks server.
-         '';
-       };
+           Enable the shairport-sync daemon.
+@@ -29,8 +26,8 @@ in
  
--      localAddress = mkOption {
--        type = types.coercedTo types.str singleton (types.listOf types.str);
-+      localAddress = lib.mkOption {
-+        type = lib.types.coercedTo lib.types.str lib.singleton (lib.types.listOf lib.types.str);
-         default = [ "[::0]" "0.0.0.0" ];
+       package = lib.options.mkPackageOption pkgs "shairport-sync" { };
+ 
+-      arguments = mkOption {
+-        type = types.str;
++      arguments = lib.mkOption {
++        type = lib.types.str;
+         default = "-v -o pa";
          description = ''
-           Local addresses to which the server binds.
+           Arguments to pass to the daemon. Defaults to a local pulseaudio
+@@ -38,16 +35,16 @@ in
          '';
        };
  
--      port = mkOption {
--        type = types.port;
-+      port = lib.mkOption {
-+        type = lib.types.port;
-         default = 8388;
-         description = ''
-           Port which the server uses.
-         '';
-       };
- 
--      password = mkOption {
--        type = types.nullOr types.str;
-+      password = lib.mkOption {
-+        type = lib.types.nullOr lib.types.str;
-         default = null;
-         description = ''
-           Password for connecting clients.
-         '';
-       };
- 
--      passwordFile = mkOption {
--        type = types.nullOr types.path;
-+      passwordFile = lib.mkOption {
-+        type = lib.types.nullOr lib.types.path;
-         default = null;
-         description = ''
-           Password file with a password for connecting clients.
-         '';
-       };
- 
--      mode = mkOption {
--        type = types.enum [ "tcp_only" "tcp_and_udp" "udp_only" ];
-+      mode = lib.mkOption {
-+        type = lib.types.enum [ "tcp_only" "tcp_and_udp" "udp_only" ];
-         default = "tcp_and_udp";
-         description = ''
-           Relay protocols.
-         '';
-       };
- 
--      fastOpen = mkOption {
+-      openFirewall = mkOption {
 -        type = types.bool;
-+      fastOpen = lib.mkOption {
++      openFirewall = lib.mkOption {
 +        type = lib.types.bool;
-         default = true;
+         default = false;
          description = ''
-           use TCP fast-open
+           Whether to automatically open ports in the firewall.
          '';
        };
  
--      encryptionMethod = mkOption {
+-      user = mkOption {
 -        type = types.str;
-+      encryptionMethod = lib.mkOption {
++      user = lib.mkOption {
 +        type = lib.types.str;
-         default = "chacha20-ietf-poly1305";
+         default = "shairport";
          description = ''
-           Encryption method. See <https://github.com/shadowsocks/shadowsocks-org/wiki/AEAD-Ciphers>.
+           User account name under which to run shairport-sync. The account
+@@ -55,8 +52,8 @@ in
          '';
        };
  
--      plugin = mkOption {
--        type = types.nullOr types.str;
-+      plugin = lib.mkOption {
-+        type = lib.types.nullOr lib.types.str;
-         default = null;
--        example = literalExpression ''"''${pkgs.shadowsocks-v2ray-plugin}/bin/v2ray-plugin"'';
-+        example = lib.literalExpression ''"''${pkgs.shadowsocks-v2ray-plugin}/bin/v2ray-plugin"'';
-         description = ''
-           SIP003 plugin for shadowsocks
-         '';
-       };
- 
--      pluginOpts = mkOption {
+-      group = mkOption {
 -        type = types.str;
-+      pluginOpts = lib.mkOption {
++      group = lib.mkOption {
 +        type = lib.types.str;
-         default = "";
-         example = "server;host=example.com";
+         default = "shairport";
          description = ''
-@@ -113,8 +110,8 @@ in
-         '';
-       };
- 
--      extraConfig = mkOption {
--        type = types.attrs;
-+      extraConfig = lib.mkOption {
-+        type = lib.types.attrs;
-         default = {};
-         example = {
-           nameserver = "8.8.8.8";
-@@ -135,7 +132,7 @@ in
+           Group account name under which to run shairport-sync. The account
+@@ -71,7 +68,7 @@ in
  
    ###### implementation
  
--  config = mkIf cfg.enable {
-+  config = lib.mkIf cfg.enable {
-     assertions = [
-       {
-         # xor, make sure either password or passwordFile be set.
-@@ -151,10 +148,10 @@ in
-       description = "shadowsocks-libev Daemon";
-       after = [ "network.target" ];
-       wantedBy = [ "multi-user.target" ];
--      path = [ pkgs.shadowsocks-libev ] ++ optional (cfg.plugin != null) cfg.plugin ++ optional (cfg.passwordFile != null) pkgs.jq;
-+      path = [ pkgs.shadowsocks-libev ] ++ lib.optional (cfg.plugin != null) cfg.plugin ++ lib.optional (cfg.passwordFile != null) pkgs.jq;
-       serviceConfig.PrivateTmp = true;
-       script = ''
--        ${optionalString (cfg.passwordFile != null) ''
-+        ${lib.optionalString (cfg.passwordFile != null) ''
-           cat ${configFile} | jq --arg password "$(cat "${cfg.passwordFile}")" '. + { password: $password }' > /tmp/shadowsocks.json
-         ''}
-         exec ss-server -c ${if cfg.passwordFile != null then "/tmp/shadowsocks.json" else configFile}
+-  config = mkIf config.services.shairport-sync.enable {
++  config = lib.mkIf config.services.shairport-sync.enable {
+ 
+     services.avahi.enable = true;
+     services.avahi.publish.enable = true;
+@@ -84,12 +81,12 @@ in
+         createHome = true;
+         home = "/var/lib/shairport-sync";
+         group = cfg.group;
+-        extraGroups = [ "audio" ] ++ optional (config.services.pulseaudio.enable || config.services.pipewire.pulse.enable) "pulse";
++        extraGroups = [ "audio" ] ++ lib.optional (config.services.pulseaudio.enable || config.services.pipewire.pulse.enable) "pulse";
+       };
+       groups.${cfg.group} = {};
+     };
+ 
+-    networking.firewall = mkIf cfg.openFirewall {
++    networking.firewall = lib.mkIf cfg.openFirewall {
+       allowedTCPPorts = [ 5000 ];
+       allowedUDPPortRanges = [ { from = 6001; to = 6011; } ];
+     };

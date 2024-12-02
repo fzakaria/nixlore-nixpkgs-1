@@ -1,15 +1,15 @@
-From: "SebRut" <SebRut@users.noreply.github.com>
+From: "baiwfg2" <baiwfg2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: tuxedo-keyboard
-Date: Tue, 26 Nov 2024 04:44:54 +0000
-Message-ID: <329383.closed.1732596294@nixpkgs.nixlore.dev>
-In-Reply-To: <329383@nixpkgs.nixlore.dev>
-References: <329383@nixpkgs.nixlore.dev>
+Subject: Re: liblldb cannot find python installation
+Date: Mon, 02 Dec 2024 12:36:07 +0000
+Message-ID: <329246.c2511426624@nixpkgs.nixlore.dev>
+In-Reply-To: <329246@nixpkgs.nixlore.dev>
+References: <329246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/329383
-X-GitHub-Login: SebRut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/329246#issuecomment-2511426624
+X-GitHub-Login: baiwfg2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@danobi Hi, I met with this problem today. What does that mean ? How to solve it ?

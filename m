@@ -1,30 +1,98 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "LuNeder" <LuNeder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Implement new haskell-updates workflow
-Date: Mon, 02 Dec 2024 16:31:12 +0000
-Message-ID: <361143@nixpkgs.nixlore.dev>
+Subject: Re: Package request: llvm/flang
+Date: Mon, 02 Dec 2024 16:32:59 +0000
+Message-ID: <361133.c2512066494@nixpkgs.nixlore.dev>
+In-Reply-To: <361133@nixpkgs.nixlore.dev>
+References: <361133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/361143
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/361133#issuecomment-2512066494
+X-GitHub-Login: LuNeder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For the discussion that led to this, see #354270.
+Welp, I [tried](https://github.com/LuNeder/nixpkgs/commit/7101d223217f62669cfcb0f3d7a5e89b28bf009e) copying #163878's derivation to see if I could make an updated PR but it gets a bunch of cmake errors (about dependencies?) compiling llvm 16/17/18/19.
+Unfortunately I never compiled LLVM in my life so I have no idea how to fix that
 
-I think an uncontroversial way forward would be to do the following going forward:
+Big list of CMAKE The dependency target "Bye"  does not exist errors
+```
+-- Configuring done (4.8s)
 
-- Base `haskell-updates` PRs on `master` for fast testing on Hydra.
-- Merge `haskell-updates` into `staging` as a general rule. When `staging-next` is in an early phase we can consider merging it into `staging-next` on a case per case basis.
+CMake Error at /nix/store/jvjdsdspxxs22hl47mlzp4kpgfc4a47n-llvm-18.1.8-dev/lib/cmake/llvm/AddLLVM.cmake:1962 (add_dependencies):
+  The dependency target "Bye" of target "check-flang" does not exist.
+Call Stack (most recent call first):
+  /nix/store/jvjdsdspxxs22hl47mlzp4kpgfc4a47n-llvm-18.1.8-dev/lib/cmake/llvm/AddLLVM.cmake:2028 (add_lit_target)
+  test/CMakeLists.txt:88 (add_lit_testsuite)
 
-Outstanding tasks to make this happen (not sure if this is exhaustive?!):
 
-- [x] Finish #354270 and the following `staging-next` rotation. Unfortunately, the PR is currently based on `staging`.
-- [x] Update the maintainer documentation, i.e. `HACKING.md`.
-- [x] Update the `merge-and-open-pr.sh` maintainer script
-- [x] Update `periodic-merge-24h.yml` to merge the merge base of `staging` and `master` into `haskell-updates` to prevent `haskell-updates` from being ahead of `staging`. This should be possible with GitHub action's outputs from jobs, but I don't know how it'd precisely work.
+CMake Error at /nix/store/jvjdsdspxxs22hl47mlzp4kpgfc4a47n-llvm-18.1.8-dev/lib/cmake/llvm/AddLLVM.cmake:1962 (add_dependencies):
+  The dependency target "Bye" of target "check-flang-cmakefiles" does not
+  exist.
+Call Stack (most recent call first):
+  /nix/store/jvjdsdspxxs22hl47mlzp4kpgfc4a47n-llvm-18.1.8-dev/lib/cmake/llvm/AddLLVM.cmake:2063 (add_lit_target)
+  test/CMakeLists.txt:97 (add_lit_testsuites)
 
-cc @NixOS/haskell @vcunat @K900
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/361143
+CMake Error at /nix/store/jvjdsdspxxs22hl47mlzp4kpgfc4a47n-llvm-18.1.8-dev/lib/cmake/llvm/AddLLVM.cmake:1962 (add_dependencies):
+  The dependency target "Bye" of target "check-flang-nongtestunit" does not
+  exist.
+Call Stack (most recent call first):
+  /nix/store/jvjdsdspxxs22hl47mlzp4kpgfc4a47n-llvm-18.1.8-dev/lib/cmake/llvm/AddLLVM.cmake:2063 (add_lit_target)
+  test/CMakeLists.txt:97 (add_lit_testsuites)
+
+
+CMake Error at /nix/store/jvjdsdspxxs22hl47mlzp4kpgfc4a47n-llvm-18.1.8-dev/lib/cmake/llvm/AddLLVM.cmake:1962 (add_dependencies):
+  The dependency target "Bye" of target "check-flang-unit" does not exist.
+Call Stack (most recent call first):
+  /nix/store/jvjdsdspxxs22hl47mlzp4kpgfc4a47n-llvm-18.1.8-dev/lib/cmake/llvm/AddLLVM.cmake:2063 (add_lit_target)
+  test/CMakeLists.txt:97 (add_lit_testsuites)
+
+
+CMake Error at /nix/store/jvjdsdspxxs22hl47mlzp4kpgfc4a47n-llvm-18.1.8-dev/lib/cmake/llvm/AddLLVM.cmake:1962 (add_dependencies):
+  The dependency target "Bye" of target "check-flang-lib" does not exist.
+Call Stack (most recent call first):
+  /nix/store/jvjdsdspxxs22hl47mlzp4kpgfc4a47n-llvm-18.1.8-dev/lib/cmake/llvm/AddLLVM.cmake:2063 (add_lit_target)
+  test/CMakeLists.txt:97 (add_lit_testsuites)
+
+
+CMake Error at /nix/store/jvjdsdspxxs22hl47mlzp4kpgfc4a47n-llvm-18.1.8-dev/lib/cmake/llvm/AddLLVM.cmake:1962 (add_dependencies):
+  The dependency target "Bye" of target "check-flang-lib-analysis" does not
+  exist.
+Call Stack (most recent call first):
+  /nix/store/jvjdsdspxxs22hl47mlzp4kpgfc4a47n-llvm-18.1.8-dev/lib/cmake/llvm/AddLLVM.cmake:2063 (add_lit_target)
+  test/CMakeLists.txt:97 (add_lit_testsuites)
+
+
+CMake Error at /nix/store/jvjdsdspxxs22hl47mlzp4kpgfc4a47n-llvm-18.1.8-dev/lib/cmake/llvm/AddLLVM.cmake:1962 (add_dependencies):
+  The dependency target "Bye" of target
+  "check-flang-lib-analysis-aliasanalysis" does not exist.
+Call Stack (most recent call first):
+  /nix/store/jvjdsdspxxs22hl47mlzp4kpgfc4a47n-llvm-18.1.8-dev/lib/cmake/llvm/AddLLVM.cmake:2063 (add_lit_target)
+  test/CMakeLists.txt:97 (add_lit_testsuites)
+
+
+CMake Error at /nix/store/jvjdsdspxxs22hl47mlzp4kpgfc4a47n-llvm-18.1.8-dev/lib/cmake/llvm/AddLLVM.cmake:1962 (add_dependencies):
+  The dependency target "Bye" of target
+  "check-flang-lib-analysis-aliasanalysis-cmakefiles" does not exist.
+Call Stack (most recent call first):
+  /nix/store/jvjdsdspxxs22hl47mlzp4kpgfc4a47n-llvm-18.1.8-dev/lib/cmake/llvm/AddLLVM.cmake:2063 (add_lit_target)
+  test/CMakeLists.txt:97 (add_lit_testsuites)
+
+
+CMake Error at /nix/store/jvjdsdspxxs22hl47mlzp4kpgfc4a47n-llvm-18.1.8-dev/lib/cmake/llvm/AddLLVM.cmake:1962 (add_dependencies):
+  The dependency target "Bye" of target "check-flang-lib-analysis-cmakefiles"
+  does not exist.
+Call Stack (most recent call first):
+  /nix/store/jvjdsdspxxs22hl47mlzp4kpgfc4a47n-llvm-18.1.8-dev/lib/cmake/llvm/AddLLVM.cmake:2063 (add_lit_target)
+  test/CMakeLists.txt:97 (add_lit_testsuites)
+
+
+CMake Error at /nix/store/jvjdsdspxxs22hl47mlzp4kpgfc4a47n-llvm-18.1.8-dev/lib/cmake/llvm/AddLLVM.cmake:1962 (add_dependencies):
+  The dependency target "Bye" of target "check-flang-lib-cmakefiles" does not
+  exist.
+Call Stack (most recent call first):
+  /nix/store/jvjdsdspxxs22hl47mlzp4kpgfc4a47n-llvm-18.1.8-dev/lib/cmake/llvm/AddLLVM.cmake:2063 (add_lit_target)
+  test/CMakeLists.txt:97 (add_lit_testsuites)
+```
+If there are any good resources out there on how to compile LLVM and stuff I'd be more than happy to try to open a PR myself! :)

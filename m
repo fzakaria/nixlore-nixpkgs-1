@@ -1,15 +1,27 @@
-From: "yl3dy" <yl3dy@users.noreply.github.com>
+From: "diniamo" <diniamo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pot: 0.9.4 -> 0.9.5
-Date: Mon, 02 Dec 2024 14:20:08 +0000
-Message-ID: <357577.c2511671215@nixpkgs.nixlore.dev>
-In-Reply-To: <357577@nixpkgs.nixlore.dev>
-References: <357577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] raylib: 5.0 -> 5.5, cleanup/fix, add diniamo as a maintainer
+Date: Mon, 02 Dec 2024 14:55:48 +0000
+Message-ID: <357729.rc1865999151@nixpkgs.nixlore.dev>
+In-Reply-To: <357729.rc1865471065@nixpkgs.nixlore.dev>
+References: <357729@nixpkgs.nixlore.dev> <357729.rc1865471065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357577#issuecomment-2511671215
-X-GitHub-Login: yl3dy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357729#discussion_r1865999151
+X-GitHub-Login: diniamo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@x123 That's surprising, nixpkgs-review reports no issues here on `x86_64-linux` (both on amd and intel hardware).
+> diff --git a/pkgs/by-name/ra/raylib/package.nix b/pkgs/by-name/ra/raylib/package.nix
+> @@ -1,85 +1,80 @@
+> [...]
+> +      inherit pname;
+> +      version = "5.5";
+>  
+> -  propagatedBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [ libGLU libX11 ]
+> -    ++ lib.optionals stdenv.hostPlatform.isDarwin [ OpenGL ];
+> +      src = fetchFromGitHub {
+> +        owner = "raysan5";
+> +        repo = pname;
+
+Good to know, thanks

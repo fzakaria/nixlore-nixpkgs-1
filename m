@@ -1,43 +1,15 @@
 From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] trafficserver: 9.2.5 -> 9.2.6
-Date: Mon, 02 Dec 2024 20:54:47 +0000
-Message-ID: <355733.c2512808891@nixpkgs.nixlore.dev>
+Date: Mon, 02 Dec 2024 20:55:12 +0000
+Message-ID: <355733.c2512809947@nixpkgs.nixlore.dev>
 In-Reply-To: <355733@nixpkgs.nixlore.dev>
 References: <355733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355733#issuecomment-2512808891
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355733#issuecomment-2512809947
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 355733`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- trafficserver
-- trafficserver.man
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- trafficserver
-- trafficserver.man
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- trafficserver
-- trafficserver.man
+@ofborg test trafficserver

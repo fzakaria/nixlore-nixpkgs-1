@@ -1,41 +1,15 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lowdown: 1.2.0 -> 1.3.0
-Date: Mon, 02 Dec 2024 06:31:48 +0000
-Message-ID: <360988.patch.d8ff8ae8002c@nixpkgs.nixlore.dev>
-In-Reply-To: <360988@nixpkgs.nixlore.dev>
-References: <360988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dashy-ui: fix uncalled settings override phase
+Date: Mon, 02 Dec 2024 06:33:23 +0000
+Message-ID: <360933.merged.1733121203@nixpkgs.nixlore.dev>
+In-Reply-To: <360933@nixpkgs.nixlore.dev>
+References: <360933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360988/commits/d8ff8ae8002cde3c017ced8359def49d7c3c6325
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360933
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes:
-- https://github.com/kristapsdz/lowdown/releases/tag/VERSION_1_3_0
-- https://github.com/kristapsdz/lowdown/releases/tag/VERSION_1_3_1
----
- pkgs/by-name/lo/lowdown/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/lo/lowdown/package.nix b/pkgs/by-name/lo/lowdown/package.nix
-index 5477be8743c4..9a35c1aead22 100644
---- a/pkgs/by-name/lo/lowdown/package.nix
-+++ b/pkgs/by-name/lo/lowdown/package.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "lowdown${lib.optionalString (stdenv.hostPlatform.isDarwin && !enableDarwinSandbox) "-unsandboxed"}";
--  version = "1.2.0";
-+  version = "1.3.1";
- 
-   outputs = [ "out" "lib" "dev" "man" ];
- 
-   src = fetchurl {
-     url = "https://kristaps.bsd.lv/lowdown/snapshots/lowdown-${version}.tar.gz";
--    hash = "sha512-D50eoU95ref2Q6jfRCktgiL8j7143Kuv3RxUWbzBZl9aWjyh0nKnjgl709dMM/YQwCl9PDnmYHhYH6J3ULsnXg==";
-+    hash = "sha512-hzkQE+i39HNQF0Vn/RfoVaipt8XYCSy5XVD7i7b21WfPLmY4t/2k+yXQ7btZkmAav3t5iuWrV79xpCooZTnsaQ==";
-   };
- 
-   nativeBuildInputs = [ which dieHook ]
+Merged into master as 415ef7a355794f38951a0baeb104b9b145f3ca67.

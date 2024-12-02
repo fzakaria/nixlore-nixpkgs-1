@@ -1,46 +1,60 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_osm2pgsql:_2.0.0_=E2=86=92_2.0.1?=
-Date: Mon, 02 Dec 2024 19:40:03 +0000
-Message-ID: <361187@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_osm2pgsql:_2.0.0_=E2=86=92_2.0.1?=
+Date: Mon, 02 Dec 2024 19:40:04 +0000
+Message-ID: <361187.patch.299dc0eb68d1@nixpkgs.nixlore.dev>
+In-Reply-To: <361187@nixpkgs.nixlore.dev>
+References: <361187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361187
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361187/commits/299dc0eb68d134434d12dee07346b05109df25cc
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/osm2pgsql-dev/osm2pgsql/releases/tag/2.0.1
-
-## Things done
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/os/osm2pgsql/package.nix | 14 ++++++--------
+ 1 file changed, 6 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/361187
-base-commit: cba792e13db4b271499dd3a92986d6b1d40fdd67
+diff --git a/pkgs/by-name/os/osm2pgsql/package.nix b/pkgs/by-name/os/osm2pgsql/package.nix
+index 85bd3dcac2e7..f05da20d3687 100644
+--- a/pkgs/by-name/os/osm2pgsql/package.nix
++++ b/pkgs/by-name/os/osm2pgsql/package.nix
+@@ -23,13 +23,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "osm2pgsql";
+-  version = "2.0.0";
++  version = "2.0.1";
+ 
+   src = fetchFromGitHub {
+     owner = "osm2pgsql-dev";
+     repo = "osm2pgsql";
+     rev = finalAttrs.version;
+-    hash = "sha256-YtG/cwEyCIsNjoEhDikMoI/SUqx8fEtPuolpNkLGTlE=";
++    hash = "sha256-+EFvYloLm/cDOflqj6ZIgjFoljKhYBVIKxD8L9j2Hj4=";
+   };
+ 
+   postPatch = ''
+@@ -64,17 +64,15 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.cmakeBool "WITH_LUAJIT" withLuaJIT)
+   ];
+ 
+-  installFlags = [ "install-gen" ];
+-
+   passthru.tests.version = testers.testVersion {
+     package = finalAttrs.finalPackage;
+   };
+ 
+-  meta = with lib; {
++  meta = {
+     description = "OpenStreetMap data to PostgreSQL converter";
+     homepage = "https://osm2pgsql.org";
+-    license = licenses.gpl2Plus;
+-    platforms = platforms.unix;
+-    maintainers = with maintainers; teams.geospatial.members ++ [ jglukasik das-g ];
++    license = lib.licenses.gpl2Plus;
++    platforms = lib.platforms.unix;
++    maintainers = lib.teams.geospatial.members ++ (with lib.maintainers; [ jglukasik das-g ]);
+   };
+ })

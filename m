@@ -1,25 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "geraldwuhoo" <geraldwuhoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesa: enable freedreno virtio kernel mode driver
-Date: Mon, 02 Dec 2024 08:41:52 +0000
-Message-ID: <360572.rc1865441742@nixpkgs.nixlore.dev>
-In-Reply-To: <360572.rc1864896714@nixpkgs.nixlore.dev>
-References: <360572@nixpkgs.nixlore.dev> <360572.rc1864896714@nixpkgs.nixlore.dev>
+Subject: Re: KDE Plasma freezes after entering password on NixOS 24.11
+Date: Mon, 02 Dec 2024 08:46:48 +0000
+Message-ID: <360678.c2510909588@nixpkgs.nixlore.dev>
+In-Reply-To: <360678@nixpkgs.nixlore.dev>
+References: <360678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360572#discussion_r1865441742
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/360678#issuecomment-2510909588
+X-GitHub-Login: geraldwuhoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
-> @@ -92,6 +92,11 @@
->      "overlay"
->      "intel-nullhw"
->    ]
-> +
-> +# This is ignored when freedreno is not being built. (e.g. on x86_64)
-> +# virtio is needed for a guest to use DRM native context.
-> +, freedrenoKernelModeDrivers ? ["msm" "virtio"]
-
-I guess next question then: will this break with Mesa 24.3?
+I am seeing the same behavior with sddm on plasma5 with Xorg.

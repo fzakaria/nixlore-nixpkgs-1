@@ -1,15 +1,15 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nerdctl: 1.7.7 -> 2.0.0
-Date: Mon, 02 Dec 2024 19:00:03 +0000
-Message-ID: <354002.r2473654710@nixpkgs.nixlore.dev>
-In-Reply-To: <354002@nixpkgs.nixlore.dev>
-References: <354002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildEnv: support ignoreSingleFileOutputs (resumed)
+Date: Mon, 02 Dec 2024 20:28:11 +0000
+Message-ID: <353752.c2512742780@nixpkgs.nixlore.dev>
+In-Reply-To: <353752@nixpkgs.nixlore.dev>
+References: <353752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354002#pullrequestreview-2473654710
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353752#issuecomment-2512742780
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+I'm amenable to both, but `ignoreSingleFileOutputs` does more clearly say what it's doing.

@@ -1,15 +1,15 @@
-From: "MFlossmann" <MFlossmann@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ALVR: Steam crash or pitch black view in headset (nixpkgs stable branch)
-Date: Sun, 01 Dec 2024 23:57:07 +0000
-Message-ID: <359680.c2510314075@nixpkgs.nixlore.dev>
-In-Reply-To: <359680@nixpkgs.nixlore.dev>
-References: <359680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zvbi: propagate libiconv and libintl
+Date: Mon, 02 Dec 2024 00:56:29 +0000
+Message-ID: <359999.merged.1733100989@nixpkgs.nixlore.dev>
+In-Reply-To: <359999@nixpkgs.nixlore.dev>
+References: <359999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/359680#issuecomment-2510314075
-X-GitHub-Login: MFlossmann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359999
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, sorry. @aboglioli added their error message, which is the result of nvidia HW encoding currently not working. But that issue has nothing to do with what you're struggling with.
+Merged into staging as 0f3daaf877f75a6030352ffdfd13076da461bacd.

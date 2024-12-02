@@ -1,69 +1,23 @@
-From: "TheAwesome98-Real" <TheAwesome98-Real@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: hyfetch: specify `pciutils` as a dependency
-Date: Mon, 02 Dec 2024 23:12:40 +0000
-Message-ID: <361249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] writableDirWrapper: init
+Date: Mon, 02 Dec 2024 23:17:16 +0000
+Message-ID: <361114.r2474102193@nixpkgs.nixlore.dev>
+In-Reply-To: <361114@nixpkgs.nixlore.dev>
+References: <361114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/361249
-X-GitHub-Login: TheAwesome98-Real
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361114#pullrequestreview-2474102193
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Describe the bug
+Changes requested.
 
-hyfetch does not show the gpu if `lspci` is not available on `$PATH`. most users would expect the gpu to show up, so `pciutils` should be a dependency.
+Overall the current implementation is good, but I think we could take this a step further
 
-## Steps To Reproduce
+The way this is actually a function (and even takes arguments like `name` and `version`) lead me to believe this was more akin to `symlinkJoin` or `linkFarm`, where it would just create a store path with the specified folder structure + extra commands; but obviously this isn't the case
 
-Steps to reproduce the behavior:
+I think a much better approach here would be to base this off other application wrappers, using CLI arguments and environment variables over a traditional Nix function -- sorta like [wrapGAppsHook](https://github.com/NixOS/nixpkgs/tree/f5308303dd77929fedee7dcf0c65a50b09eba67c/pkgs/build-support/setup-hooks/wrap-gapps-hook). This would hopefully make things a bit less confusing (as you would no longer be dealing with a Nix function to create a script wrapper that will also have it's own arguments), composable, and be a bit more efficient by allowing all derivations to use one `writable-dir-wrapper` rather than building a new one each time
 
-1. create an installation of nixos where `pciutils` is not in the configuration.nix
-2. add hyfetch to it
-3. build
-4. run hyfetch
-5. observe - mysteriously, your gpu has vanished from within your computer
-
-## Expected behavior
-
-the gpu should always show up, no matter if `pciutils` is in the `configuration.nix` or not.
-
-## Screenshots
-
-![it's not in the thing and then i install it then it is](https://github.com/user-attachments/assets/1e0ab37b-2c0e-4246-90cf-f32e4a9bc6a2)
-
-## Additional context
-
-i'm gay
-
-## Metadata
-
-```console
-[lily@dawn:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.58, NixOS, 24.05 (Uakari), 24.05.6122.080166c15633`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.8`
- - channels(root): `"nixos-24.05, nixos-unstable"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
-## Notify maintainers
-
-@YisuiDenghua
-@isabelroses
-
----
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/361249
+I'm not going to block on a complete rework like this though, as the actual reviews I left would make this Good Enough ™️ IMO, but I would really encourage giving it a try. Let me know if I can help :)

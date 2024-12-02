@@ -1,13 +1,13 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] scarab: .NET 6 -> 8
-Date: Mon, 02 Dec 2024 23:42:26 +0000
-Message-ID: <361251.c2513205898@nixpkgs.nixlore.dev>
-In-Reply-To: <361251@nixpkgs.nixlore.dev>
-References: <361251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Added dotnet-ef - the core tool of .NET Entity Framework
+Date: Mon, 02 Dec 2024 23:43:33 +0000
+Message-ID: <361198.c2513207153@nixpkgs.nixlore.dev>
+In-Reply-To: <361198@nixpkgs.nixlore.dev>
+References: <361198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361251#issuecomment-2513205898
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361198#issuecomment-2513207153
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 361251`
+Command: `nixpkgs-review pr 361198`
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- scarab
+- dotnet-ef

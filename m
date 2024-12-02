@@ -1,19 +1,19 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "redxtech" <redxtech@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add warning for configuration file copy in flake systems
-Date: Mon, 02 Dec 2024 01:47:20 +0000
-Message-ID: <357824.r2471603675@nixpkgs.nixlore.dev>
-In-Reply-To: <357824@nixpkgs.nixlore.dev>
-References: <357824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vuetorrent: init at 2.18.0
+Date: Mon, 02 Dec 2024 04:13:51 +0000
+Message-ID: <358030.c2510540619@nixpkgs.nixlore.dev>
+In-Reply-To: <358030@nixpkgs.nixlore.dev>
+References: <358030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357824#pullrequestreview-2471603675
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358030#issuecomment-2510540619
+X-GitHub-Login: redxtech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Comments have been implemented, only one question:
 
-Looks like a fine improvement to the description. Please merge the commits.
+Since the initial PR was download a zip file and packaging the contents, I had the platforms set to `platforms.all`, but now that it's using `buildNpmPackage`, I'm not sure what platform to put.
 
-Reviewed-by: tomberek <tomberek@users.noreply.github.com>
+Should I leave it as `all`? Or is there a subset that `buildNpmPackage` works with?

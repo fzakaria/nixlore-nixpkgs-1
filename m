@@ -1,17 +1,17 @@
-From: "bastaynav" <bastaynav@users.noreply.github.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] catppuccin-kvantum: 0-unstable-2024-10-10 -> 0-unstable-2024-10-25
-Date: Mon, 02 Dec 2024 18:33:47 +0000
-Message-ID: <360555.r2473563786@nixpkgs.nixlore.dev>
-In-Reply-To: <360555@nixpkgs.nixlore.dev>
-References: <360555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mixxx: 2.4.1 -> 2.4.2
+Date: Mon, 02 Dec 2024 18:38:33 +0000
+Message-ID: <360507.r2473572949@nixpkgs.nixlore.dev>
+In-Reply-To: <360507@nixpkgs.nixlore.dev>
+References: <360507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360555#pullrequestreview-2473563786
-X-GitHub-Login: bastaynav
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360507#pullrequestreview-2473572949
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: bastaynav <bastaynav@users.noreply.github.com>
+Reviewed-by: benley <benley@users.noreply.github.com>

@@ -1,26 +1,26 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 52/53] nixos/services.r53-ddns: remove `with lib;`
-Date: Mon, 02 Dec 2024 23:42:07 +0000
-Message-ID: <361256.patch.2acc35c14db6@nixpkgs.nixlore.dev>
+Subject: [PATCH 53/53] nixos/services.radicale: remove `with lib;`
+Date: Mon, 02 Dec 2024 23:42:08 +0000
+Message-ID: <361256.patch.6b8142508e75@nixpkgs.nixlore.dev>
 In-Reply-To: <361256@nixpkgs.nixlore.dev>
 References: <361256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361256/commits/2acc35c14db6e1ac92d2c32bcc73284339df28e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361256/commits/6b8142508e75621afa57e059a8fbfa172e7ea6fa
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../modules/services/networking/r53-ddns.nix  | 27 +++++++++----------
- 1 file changed, 12 insertions(+), 15 deletions(-)
+ .../modules/services/networking/radicale.nix  | 51 +++++++++----------
+ 1 file changed, 24 insertions(+), 27 deletions(-)
 
-diff --git a/nixos/modules/services/networking/r53-ddns.nix b/nixos/modules/services/networking/r53-ddns.nix
-index 9b4fa4c52672..d7911d0e16a7 100644
---- a/nixos/modules/services/networking/r53-ddns.nix
-+++ b/nixos/modules/services/networking/r53-ddns.nix
-@@ -4,9 +4,6 @@
+diff --git a/nixos/modules/services/networking/radicale.nix b/nixos/modules/services/networking/radicale.nix
+index d210efe14b3c..5d6e80bca46a 100644
+--- a/nixos/modules/services/networking/radicale.nix
++++ b/nixos/modules/services/networking/radicale.nix
+@@ -4,14 +4,11 @@
    pkgs,
    ...
  }:
@@ -28,60 +28,163 @@ index 9b4fa4c52672..d7911d0e16a7 100644
 -with lib;
 -
  let
-   cfg = config.services.r53-ddns;
-   pkg = pkgs.r53-ddns;
-@@ -15,34 +12,34 @@ in
-   options = {
-     services.r53-ddns = {
+   cfg = config.services.radicale;
  
--      enable = mkEnableOption "r53-ddyns";
-+      enable = lib.mkEnableOption "r53-ddyns";
+   format = pkgs.formats.ini {
+-    listToValue = concatMapStringsSep ", " (generators.mkValueStringDefault { });
++    listToValue = lib.concatMapStringsSep ", " (lib.generators.mkValueStringDefault { });
+   };
  
--      interval = mkOption {
--        type = types.str;
-+      interval = lib.mkOption {
-+        type = lib.types.str;
-         default = "15min";
-         description = "How often to update the entry";
-       };
+   pkg = if cfg.package == null then pkgs.radicale else cfg.package;
+@@ -24,24 +21,24 @@ let
  
--      zoneID = mkOption {
--        type = types.str;
-+      zoneID = lib.mkOption {
-+        type = lib.types.str;
-         description = "The ID of your zone in Route53";
-       };
+   rightsFile = format.generate "radicale.rights" cfg.rights;
  
--      domain = mkOption {
--        type = types.str;
-+      domain = lib.mkOption {
-+        type = lib.types.str;
-         description = "The name of your domain in Route53";
-       };
+-  bindLocalhost = cfg.settings != { } && !hasAttrByPath [ "server" "hosts" ] cfg.settings;
++  bindLocalhost = cfg.settings != { } && !lib.hasAttrByPath [ "server" "hosts" ] cfg.settings;
  
--      hostname = mkOption {
--        type = types.str;
-+      hostname = lib.mkOption {
-+        type = lib.types.str;
-         description = ''
-           Manually specify the hostname. Otherwise the tool will try to use the name
-           returned by the OS (Call to gethostname)
-         '';
-       };
+ in
+ {
+   options.services.radicale = {
+-    enable = mkEnableOption "Radicale CalDAV and CardDAV server";
++    enable = lib.mkEnableOption "Radicale CalDAV and CardDAV server";
  
--      environmentFile = mkOption {
--        type = types.str;
-+      environmentFile = lib.mkOption {
-+        type = lib.types.str;
-         description = ''
-           File containing the AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY
-           in the format of an EnvironmentFile as described by systemd.exec(5)
-@@ -52,7 +49,7 @@ in
+-    package = mkOption {
++    package = lib.mkOption {
+       description = "Radicale package to use.";
+       # Default cannot be pkgs.radicale because non-null values suppress
+       # warnings about incompatible configuration and storage formats.
+-      type = with types; nullOr package // { inherit (package) description; };
++      type = with lib.types; nullOr package // { inherit (package) description; };
+       default = null;
+-      defaultText = literalExpression "pkgs.radicale";
++      defaultText = lib.literalExpression "pkgs.radicale";
+     };
+ 
+-    config = mkOption {
+-      type = types.str;
++    config = lib.mkOption {
++      type = lib.types.str;
+       default = "";
+       description = ''
+         Radicale configuration, this will set the service
+@@ -51,7 +48,7 @@ in
+       '';
+     };
+ 
+-    settings = mkOption {
++    settings = lib.mkOption {
+       type = format.type;
+       default = { };
+       description = ''
+@@ -59,7 +56,7 @@ in
+         <https://radicale.org/v3.html#configuration>.
+         This option is mutually exclusive with {option}`config`.
+       '';
+-      example = literalExpression ''
++      example = lib.literalExpression ''
+         server = {
+           hosts = [ "0.0.0.0:5232" "[::]:5232" ];
+         };
+@@ -74,7 +71,7 @@ in
+       '';
+     };
+ 
+-    rights = mkOption {
++    rights = lib.mkOption {
+       type = format.type;
+       description = ''
+         Configuration for Radicale's rights file. See
+@@ -84,7 +81,7 @@ in
+         {option}`settings.rights.file` to appropriate values.
+       '';
+       default = { };
+-      example = literalExpression ''
++      example = lib.literalExpression ''
+         root = {
+           user = ".+";
+           collection = "";
+@@ -103,14 +100,14 @@ in
+       '';
+     };
+ 
+-    extraArgs = mkOption {
+-      type = types.listOf types.str;
++    extraArgs = lib.mkOption {
++      type = lib.types.listOf lib.types.str;
+       default = [ ];
+       description = "Extra arguments passed to the Radicale daemon.";
      };
    };
  
 -  config = mkIf cfg.enable {
 +  config = lib.mkIf cfg.enable {
+     assertions = [
+       {
+         assertion = cfg.settings == { } || cfg.config == "";
+@@ -122,25 +119,25 @@ in
+     ];
  
-     systemd.timers.r53-ddns = {
-       description = "r53-ddns timer";
+     warnings =
+-      optional (cfg.package == null && versionOlder config.system.stateVersion "17.09") ''
++      lib.optional (cfg.package == null && lib.versionOlder config.system.stateVersion "17.09") ''
+         The configuration and storage formats of your existing Radicale
+         installation might be incompatible with the newest version.
+         For upgrade instructions see
+         https://radicale.org/2.1.html#documentation/migration-from-1xx-to-2xx.
+         Set services.radicale.package to suppress this warning.
+       ''
+-      ++ optional (cfg.package == null && versionOlder config.system.stateVersion "20.09") ''
++      ++ lib.optional (cfg.package == null && lib.versionOlder config.system.stateVersion "20.09") ''
+         The configuration format of your existing Radicale installation might be
+         incompatible with the newest version.  For upgrade instructions see
+         https://github.com/Kozea/Radicale/blob/3.0.6/NEWS.md#upgrade-checklist.
+         Set services.radicale.package to suppress this warning.
+       ''
+-      ++ optional (cfg.config != "") ''
++      ++ lib.optional (cfg.config != "") ''
+         The option services.radicale.config is deprecated.
+         Use services.radicale.settings instead.
+       '';
+ 
+-    services.radicale.settings.rights = mkIf (cfg.rights != { }) {
++    services.radicale.settings.rights = lib.mkIf (cfg.rights != { }) {
+       type = "from_file";
+       file = toString rightsFile;
+     };
+@@ -160,13 +157,13 @@ in
+       requires = [ "network.target" ];
+       wantedBy = [ "multi-user.target" ];
+       serviceConfig = {
+-        ExecStart = concatStringsSep " " (
++        ExecStart = lib.concatStringsSep " " (
+           [
+             "${pkg}/bin/radicale"
+             "-C"
+             confFile
+           ]
+-          ++ (map escapeShellArg cfg.extraArgs)
++          ++ (map lib.escapeShellArg cfg.extraArgs)
+         );
+         User = "radicale";
+         Group = "radicale";
+@@ -179,8 +176,8 @@ in
+           "/dev/urandom"
+         ];
+         DevicePolicy = "strict";
+-        IPAddressAllow = mkIf bindLocalhost "localhost";
+-        IPAddressDeny = mkIf bindLocalhost "any";
++        IPAddressAllow = lib.mkIf bindLocalhost "localhost";
++        IPAddressDeny = lib.mkIf bindLocalhost "any";
+         LockPersonality = true;
+         MemoryDenyWriteExecute = true;
+         NoNewPrivileges = true;
+@@ -197,7 +194,7 @@ in
+         ProtectKernelTunables = true;
+         ProtectProc = "invisible";
+         ProtectSystem = "strict";
+-        ReadWritePaths = lib.optional (hasAttrByPath [
++        ReadWritePaths = lib.optional (lib.hasAttrByPath [
+           "storage"
+           "filesystem_folder"
+         ] cfg.settings) cfg.settings.storage.filesystem_folder;

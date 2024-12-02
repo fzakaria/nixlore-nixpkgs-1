@@ -1,15 +1,17 @@
-From: "max-ishere" <max-ishere@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gtk4 dark theme broken since upgrade to 23.11
-Date: Sun, 29 Sep 2024 16:06:51 +0000
-Message-ID: <274554.c2381410887@nixpkgs.nixlore.dev>
-In-Reply-To: <274554@nixpkgs.nixlore.dev>
-References: <274554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rescrobbled: init at 0.7.1
+Date: Mon, 02 Dec 2024 06:21:19 +0000
+Message-ID: <274553.r2471825905@nixpkgs.nixlore.dev>
+In-Reply-To: <274553@nixpkgs.nixlore.dev>
+References: <274553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/274554#issuecomment-2381410887
-X-GitHub-Login: max-ishere
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274553#pullrequestreview-2471825905
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am having issues configuring dark mode system wide (I need this to resolve https://github.com/rharish101/ReGreet/issues/45#issuecomment-2323445064) and I've only managed to get dark mode once. It just doesnt work anymore......... I am so frustrated that I dont even wanna try anything anymore...
+Approved.
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

@@ -1,97 +1,17 @@
-From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] doc/dotnet: bump .NET versions from 6, 7 to 8, 9
-Date: Mon, 02 Dec 2024 22:41:53 +0000
-Message-ID: <361243.patch.b433ca606573@nixpkgs.nixlore.dev>
-In-Reply-To: <361243@nixpkgs.nixlore.dev>
-References: <361243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Added dotnet-ef - the core tool of .NET Entity Framework
+Date: Mon, 02 Dec 2024 22:42:31 +0000
+Message-ID: <361198.c2513129098@nixpkgs.nixlore.dev>
+In-Reply-To: <361198@nixpkgs.nixlore.dev>
+References: <361198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361243/commits/b433ca606573f06e4c26595d92b323bfcf5f85a9
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361198#issuecomment-2513129098
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/languages-frameworks/dotnet.section.md | 40 +++++++++++++---------
- 1 file changed, 23 insertions(+), 17 deletions(-)
+The only problem I see here is that the commit messages are non-standard.  The new package should be `[package name]: init at [version]`, and the maintainer commit should probably be prefixed with the module name.  Take a look at the history of that file for guidance.
 
-diff --git a/doc/languages-frameworks/dotnet.section.md b/doc/languages-frameworks/dotnet.section.md
-index 3de2bafb5cf3..41f7f380f3ef 100644
---- a/doc/languages-frameworks/dotnet.section.md
-+++ b/doc/languages-frameworks/dotnet.section.md
-@@ -27,42 +27,48 @@ mkShell {
-   name = "dotnet-env";
-   packages = [
-     (with dotnetCorePackages; combinePackages [
--      sdk_6_0
--      sdk_7_0
-+      sdk_8_0
-+      sdk_9_0
-     ])
-   ];
- }
- ```
- 
--This will produce a dotnet installation that has the dotnet 6.0 7.0 sdk. The first sdk listed will have it's cli utility present in the resulting environment. Example info output:
-+This will produce a dotnet installation that has the dotnet 8.0 9.0 sdk. The first sdk listed will have it's cli utility present in the resulting environment. Example info output:
- 
- ```ShellSession
- $ dotnet --info
- .NET SDK:
-- Version:   7.0.202
-- Commit:    6c74320bc3
-+ Version:           9.0.100
-+ Commit:            59db016f11
-+ Workload version:  9.0.100-manifests.3068a692
-+ MSBuild version:   17.12.7+5b8665660
- 
- Runtime Environment:
-  OS Name:     nixos
-- OS Version:  23.05
-+ OS Version:  25.05
-  OS Platform: Linux
-  RID:         linux-x64
-- Base Path:   /nix/store/n2pm44xq20hz7ybsasgmd7p3yh31gnh4-dotnet-sdk-7.0.202/sdk/7.0.202/
-+ Base Path:   /nix/store/a03c70i7x6rjdr6vikczsp5ck3v6rixh-dotnet-sdk-9.0.100/share/dotnet/sdk/9.0.100/
-+
-+.NET workloads installed:
-+There are no installed workloads to display.
-+Configured to use loose manifests when installing new manifests.
- 
- Host:
--  Version:      7.0.4
-+  Version:      9.0.0
-   Architecture: x64
--  Commit:       0a396acafe
-+  Commit:       9d5a6a9aa4
- 
- .NET SDKs installed:
--  6.0.407 [/nix/store/3b19303vwrhv0xxz1hg355c7f2hgxxgd-dotnet-core-combined/sdk]
--  7.0.202 [/nix/store/3b19303vwrhv0xxz1hg355c7f2hgxxgd-dotnet-core-combined/sdk]
-+  8.0.404 [/nix/store/6wlrjiy10wg766490dcmp6x64zb1vc8j-dotnet-core-combined/share/dotnet/sdk]
-+  9.0.100 [/nix/store/6wlrjiy10wg766490dcmp6x64zb1vc8j-dotnet-core-combined/share/dotnet/sdk]
- 
- .NET runtimes installed:
--  Microsoft.AspNetCore.App 6.0.15 [/nix/store/3b19303vwrhv0xxz1hg355c7f2hgxxgd-dotnet-core-combined/shared/Microsoft.AspNetCore.App]
--  Microsoft.AspNetCore.App 7.0.4 [/nix/store/3b19303vwrhv0xxz1hg355c7f2hgxxgd-dotnet-core-combined/shared/Microsoft.AspNetCore.App]
--  Microsoft.NETCore.App 6.0.15 [/nix/store/3b19303vwrhv0xxz1hg355c7f2hgxxgd-dotnet-core-combined/shared/Microsoft.NETCore.App]
--  Microsoft.NETCore.App 7.0.4 [/nix/store/3b19303vwrhv0xxz1hg355c7f2hgxxgd-dotnet-core-combined/shared/Microsoft.NETCore.App]
-+  Microsoft.AspNetCore.App 8.0.11 [/nix/store/6wlrjiy10wg766490dcmp6x64zb1vc8j-dotnet-core-combined/share/dotnet/shared/Microsoft.AspNetCore.App]
-+  Microsoft.AspNetCore.App 9.0.0 [/nix/store/6wlrjiy10wg766490dcmp6x64zb1vc8j-dotnet-core-combined/share/dotnet/shared/Microsoft.AspNetCore.App]
-+  Microsoft.NETCore.App 8.0.11 [/nix/store/6wlrjiy10wg766490dcmp6x64zb1vc8j-dotnet-core-combined/share/dotnet/shared/Microsoft.NETCore.App]
-+  Microsoft.NETCore.App 9.0.0 [/nix/store/6wlrjiy10wg766490dcmp6x64zb1vc8j-dotnet-core-combined/share/dotnet/shared/Microsoft.NETCore.App]
- 
- Other architectures found:
-   None
-@@ -146,8 +152,8 @@ in buildDotnetModule rec {
- 
-   buildInputs = [ referencedProject ]; # `referencedProject` must contain `nupkg` in the folder structure.
- 
--  dotnet-sdk = dotnetCorePackages.sdk_6_0;
--  dotnet-runtime = dotnetCorePackages.runtime_6_0;
-+  dotnet-sdk = dotnetCorePackages.sdk_8_0;
-+  dotnet-runtime = dotnetCorePackages.runtime_8_0;
- 
-   executables = [ "foo" ]; # This wraps "$out/lib/$pname/foo" to `$out/bin/foo`.
-   executables = []; # Don't install any executables.
+Same goes for the other PR you mentioned, but we might as well finish one of them and rebase the other to remove the maintainer commit.

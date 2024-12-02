@@ -1,17 +1,17 @@
-From: "uncenter" <uncenter@users.noreply.github.com>
+From: "ceedubs" <ceedubs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] bottom: add gpu recognition, new apple sdk, refactor
-Date: Mon, 02 Dec 2024 17:38:51 +0000
-Message-ID: <360568.r2473441134@nixpkgs.nixlore.dev>
-In-Reply-To: <360568@nixpkgs.nixlore.dev>
-References: <360568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unison-ucm: 0.5.27 -> 0.5.28, add native aarch64-darwin support
+Date: Mon, 02 Dec 2024 17:58:05 +0000
+Message-ID: <360905.r2473484383@nixpkgs.nixlore.dev>
+In-Reply-To: <360905@nixpkgs.nixlore.dev>
+References: <360905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360568#pullrequestreview-2473441134
-X-GitHub-Login: uncenter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360905#pullrequestreview-2473484383
+X-GitHub-Login: ceedubs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: uncenter <uncenter@users.noreply.github.com>
+Reviewed-by: ceedubs <ceedubs@users.noreply.github.com>

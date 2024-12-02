@@ -1,28 +1,36 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ci: add mergify rules for nixpkgs
-Date: Sun, 01 Dec 2024 22:55:21 +0000
-Message-ID: <360340.rc1865044170@nixpkgs.nixlore.dev>
-In-Reply-To: <360340.rc1864996796@nixpkgs.nixlore.dev>
-References: <360340@nixpkgs.nixlore.dev> <360340.rc1864996796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nexusmods-app: 0.6.3 -> 0.7.0
+Date: Mon, 02 Dec 2024 00:00:26 +0000
+Message-ID: <360174.rc1865063404@nixpkgs.nixlore.dev>
+In-Reply-To: <360174.rc1863836650@nixpkgs.nixlore.dev>
+References: <360174@nixpkgs.nixlore.dev> <360174.rc1863836650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360340#discussion_r1865044170
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360174#discussion_r1865063404
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.mergify.yml b/.mergify.yml
-> @@ -0,0 +1,23 @@
+> diff --git a/pkgs/by-name/ne/nexusmods-app/package.nix b/pkgs/by-name/ne/nexusmods-app/package.nix
+> @@ -59,8 +59,14 @@ buildDotnetModule (finalAttrs: {
 > [...]
-> +      - check-success=Process
-> +      - check-success=Request
-> +      - check-success=Tag
-> +      - check-success=editorconfig-check
-> +      - check-success=label-pr
-> +      - check-success=nix-files-parseable-check
-> +      - check-success=nixfmt-check
-> +      - check-success=nixpkgs-vet
+>  
+> -  dotnet-sdk = dotnetCorePackages.sdk_8_0;
+> -  dotnet-runtime = dotnetCorePackages.runtime_8_0;
+> +  # TODO: remove SDK 8; StrawberryShake currently needs it
+> +  dotnet-sdk =
+> +    with dotnetCorePackages;
+> +    combinePackages [
+> +      sdk_8_0
 
-This is for automatic merging, should we not prefer a human looking at the pull request if `nixfmt` or the `by-name` check fails? cc @infinisil
-Afaik `nixfmt` only triggers if the file was formatted before or if it is a new file.
+Thanks for clarifying. Seems to work as intended:
+
+```nix
+dotnet-sdk =
+  with dotnetCorePackages;
+  combinePackages [
+    sdk_9_0
+    runtime_8_0
+  ];
+```

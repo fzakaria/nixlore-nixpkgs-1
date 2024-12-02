@@ -1,23 +1,22 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "nix-owners" <nix-owners@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github/PULL_REQUEST_TEMPLATE: re-think PR testing
-Date: Mon, 02 Dec 2024 16:28:12 +0000
-Message-ID: <353578.r2473184905@nixpkgs.nixlore.dev>
-In-Reply-To: <353578@nixpkgs.nixlore.dev>
-References: <353578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildEnv: support ignoreSingleFileOutputs (resumed)
+Date: Mon, 02 Dec 2024 18:01:48 +0000
+Message-ID: <353752.c2512304920@nixpkgs.nixlore.dev>
+In-Reply-To: <353752@nixpkgs.nixlore.dev>
+References: <353752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353578#pullrequestreview-2473184905
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353752#issuecomment-2512304920
+X-GitHub-Login: nix-owners
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I agree it's an intimidating amount of information to process for contributors, but I also agree it's always worth raising QA standards, and we have to balance who is going to carry the cost of that.
-
-Eventually most of that should be checked in CI and the relevant instructions conveyed via error messages on-demand.
-
-What is currently described as manual tests can naturally expressed as integration tests. Of course that's even more stuff for contributors to learn, but building patterns and infrastructure can help, and as opposed to these last-minute instructions we can teach these skills in dedicated tutorials that can take arbitrary space.
-
-Reviewed-by: fricklerhandwerk <fricklerhandwerk@users.noreply.github.com>
+The PR's base branch is set to staging, but 248 commits from the master branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the master branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to master
+- If the changes should go to the staging branch, rebase your PR onto the merge base with the staging branch:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/staging HEAD) $(git merge-base upstream/master HEAD)
+  git rebase --onto 7746ea988939fe49dfb60d917dae7ca55ba16afc cd519af995cc5fa35c594751a42a02ba6b705ee6
+  git push --force-with-lease
+  ```

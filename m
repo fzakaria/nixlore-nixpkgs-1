@@ -1,17 +1,32 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Added dotnet-ef - the core tool of .NET Entity Framework
-Date: Mon, 02 Dec 2024 22:42:31 +0000
-Message-ID: <361198.c2513129098@nixpkgs.nixlore.dev>
-In-Reply-To: <361198@nixpkgs.nixlore.dev>
-References: <361198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] writableDirWrapper: init
+Date: Mon, 02 Dec 2024 22:45:27 +0000
+Message-ID: <361114.rc1866730190@nixpkgs.nixlore.dev>
+In-Reply-To: <361114.r2474102193@nixpkgs.nixlore.dev>
+References: <361114@nixpkgs.nixlore.dev> <361114.r2474102193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361198#issuecomment-2513129098
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361114#discussion_r1866730190
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The only problem I see here is that the commit messages are non-standard.  The new package should be `[package name]: init at [version]`, and the maintainer commit should probably be prefixed with the module name.  Take a look at the history of that file for guidance.
+> diff --git a/pkgs/build-support/writable-dir-wrapper/default.nix b/pkgs/build-support/writable-dir-wrapper/default.nix
+> @@ -0,0 +1,190 @@
+> [...]
+> +{
+> +  name,
+> +  version ? null,
+> +  path,
+> +  links ? [ ],
+> +  postLink ? "",
+> +  exec,
+> +}@args:
 
-Same goes for the other PR you mentioned, but we might as well finish one of them and rebase the other to remove the maintainer commit.
+```suggestion
+  exec,
+  ...
+}@args:
+```
+Omitting this prevents us from passing more arguments

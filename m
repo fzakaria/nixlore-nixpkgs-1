@@ -1,27 +1,17 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/godns: init module
-Date: Sun, 01 Dec 2024 18:35:04 +0000
-Message-ID: <348290.rc1864978394@nixpkgs.nixlore.dev>
-In-Reply-To: <348290.rc1807086463@nixpkgs.nixlore.dev>
-References: <348290@nixpkgs.nixlore.dev> <348290.rc1807086463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] inkscape: 1.3.2 -> 1.4
+Date: Mon, 02 Dec 2024 00:22:44 +0000
+Message-ID: <348253.rc1865070038@nixpkgs.nixlore.dev>
+In-Reply-To: <348253.patch.5a072ae0ed1f@nixpkgs.nixlore.dev>
+References: <348253@nixpkgs.nixlore.dev> <348253.patch.5a072ae0ed1f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348290#discussion_r1864978394
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348253#discussion_r1865070038
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/godns.nix b/nixos/modules/services/networking/godns.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +
-> +    package = mkPackageOption pkgs "godns" { };
-> +
-> +    configPath = mkOption {
-> +      type = types.path;
-> +      description = "Path to the configuration file for godns.";
-> +      example = "/etc/godns/config.json";
-> +    };
+> diff --git a/pkgs/applications/graphics/inkscape/default.nix b/pkgs/applications/graphics/inkscape/default.nix
 
-See https://github.com/NixOS/rfcs/blob/master/rfcs/0042-config-option.md#detailed-design
+libsoup is also no longer used: https://github.com/NixOS/nixpkgs/pull/360916

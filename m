@@ -1,50 +1,71 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "Ivan Mincik" <ivan.mincik@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pdal: 2.8.1 -> 2.8.2
-Date: Mon, 02 Dec 2024 07:58:18 +0000
-Message-ID: <361010@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pdal: 2.8.1 -> 2.8.2
+Date: Mon, 02 Dec 2024 07:58:19 +0000
+Message-ID: <361010.patch.5535024a5320@nixpkgs.nixlore.dev>
+In-Reply-To: <361010@nixpkgs.nixlore.dev>
+References: <361010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361010
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361010/commits/5535024a5320a3f1cfcea7dd95b6639cae226479
 X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-Update PDAL to the latest patch version.
-
-List of changes: https://github.com/PDAL/PDAL/releases/tag/2.8.2
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/pd/pdal/package.nix | 21 ++-------------------
+ 1 file changed, 2 insertions(+), 19 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/361010
-base-commit: a92c91b46bd74c8346795f3eac79897679445a75
+diff --git a/pkgs/by-name/pd/pdal/package.nix b/pkgs/by-name/pd/pdal/package.nix
+index c4d3d758cbce..f40065a71c8d 100644
+--- a/pkgs/by-name/pd/pdal/package.nix
++++ b/pkgs/by-name/pd/pdal/package.nix
+@@ -2,7 +2,6 @@
+ , stdenv
+ , callPackage
+ , fetchFromGitHub
+-, fetchpatch
+ , fetchurl
+ , testers
+ 
+@@ -30,23 +29,15 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "pdal";
+-  version = "2.8.1";
++  version = "2.8.2";
+ 
+   src = fetchFromGitHub {
+     owner = "PDAL";
+     repo = "PDAL";
+     rev = finalAttrs.version;
+-    hash = "sha256-aRWVBCMGr/FX3g8tF7PP3sarN2DHx7AG3vvGAkQTuAM=";
++    hash = "sha256-zHy/fZ6vlgbBvYZ1olmkO4qsqW5Y2UU5fT1XQPvNmas=";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      name = "pdal-tests-gdal-3.10-compatibility.patch";
+-      url = "https://github.com/PDAL/PDAL/commit/e6df3aa21f84ea49c79c338b87fe2e2797f4e44f.patch";
+-      hash = "sha256-8AeWcMeZXth6y+Ox1rhK7cEySql//Jig46rHw7PyJh4=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     cmake
+     pkg-config
+@@ -119,14 +110,6 @@ stdenv.mkDerivation (finalAttrs: {
+     "pdal_app_plugin_test"
+   ];
+ 
+-  # Add binary test file that we can’t apply from the patch.
+-  postPatch = ''
+-    ln -s ${fetchurl {
+-      url = "https://github.com/PDAL/PDAL/raw/e6df3aa21f84ea49c79c338b87fe2e2797f4e44f/test/data/gdal/1234_red_0_green_0_blue.tif";
+-      hash = "sha256-x/jHMhZTKmQxlTkswDGszhBIfP/qgY0zJ8QIz+wR5S4=";
+-    }} test/data/gdal/1234_red_0_green_0_blue.tif
+-  '';
+-
+   checkPhase = ''
+     runHook preCheck
+     # tests are flaky and they seem to fail less often when they don't run in

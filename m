@@ -1,17 +1,22 @@
-From: "blitz" <blitz@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux/common-config: restrict access to dmesg
-Date: Thu, 28 Nov 2024 15:34:58 +0000
-Message-ID: <316161.c2506380458@nixpkgs.nixlore.dev>
-In-Reply-To: <316161@nixpkgs.nixlore.dev>
-References: <316161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] supercell-wx: init at 0.4.8
+Date: Mon, 02 Dec 2024 11:41:40 +0000
+Message-ID: <316266.rc1865703963@nixpkgs.nixlore.dev>
+In-Reply-To: <316266.patch.018cb798bda3@nixpkgs.nixlore.dev>
+References: <316266@nixpkgs.nixlore.dev> <316266.patch.018cb798bda3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316161#issuecomment-2506380458
-X-GitHub-Login: blitz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316266#discussion_r1865703963
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> AFAIK it is already the case unless you are in the `adm`, `systemd-journal` or `wheel` group.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -2221,6 +2221,11 @@
+>      githubId = 206242;
+>      name = "Andreas Wiese";
+>    };
+> +  aware70 = {
 
-Ah, I'm in wheel. Makes sense. Thanks for explaining!
+I think there is a merge conflict in this file

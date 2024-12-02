@@ -1,15 +1,21 @@
-From: "motiejus" <motiejus@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [24.05] vm-tools broken on 6.6
-Date: Mon, 02 Dec 2024 17:50:37 +0000
-Message-ID: <355369.closed.1733161837@nixpkgs.nixlore.dev>
-In-Reply-To: <355369@nixpkgs.nixlore.dev>
-References: <355369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Reduce warning spam from `nix search`
+Date: Mon, 02 Dec 2024 18:33:26 +0000
+Message-ID: <355271.r2473563001@nixpkgs.nixlore.dev>
+In-Reply-To: <355271@nixpkgs.nixlore.dev>
+References: <355271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355369
-X-GitHub-Login: motiejus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355271#pullrequestreview-2473563001
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+No need to wait for ofborg evaluation anymore, since we have the new [GitHub Action-based evaluation](https://github.com/NixOS/nixpkgs/actions/runs/12124849970/job/33803831413?pr=355271) now :)
+
+This LGTM! I say let's merge this while it's hot and do the simplification in a new PR
+
+Reviewed-by: infinisil <infinisil@users.noreply.github.com>

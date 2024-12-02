@@ -1,48 +1,20 @@
-From: "Kenichi Kamiya" <kachick1@gmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] k9s: 0.32.6 -> 0.32.7
-Date: Mon, 02 Dec 2024 07:14:32 +0000
-Message-ID: <360993.patch.2e03f7f53b9e@nixpkgs.nixlore.dev>
-In-Reply-To: <360993@nixpkgs.nixlore.dev>
-References: <360993@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] ruby_3_2: 3.2.5 -> 3.2.6
+Date: Mon, 02 Dec 2024 07:18:47 +0000
+Message-ID: <360994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360993/commits/2e03f7f53b9e2e9a2485da72658cf5952bf384a8
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360994
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release: https://github.com/derailed/k9s/releases/tag/v0.32.7
----
- pkgs/by-name/k9/k9s/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #356446.
 
-diff --git a/pkgs/by-name/k9/k9s/package.nix b/pkgs/by-name/k9/k9s/package.nix
-index db7c852048b0..79898bbab638 100644
---- a/pkgs/by-name/k9/k9s/package.nix
-+++ b/pkgs/by-name/k9/k9s/package.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "k9s";
--  version = "0.32.6";
-+  version = "0.32.7";
- 
-   src = fetchFromGitHub {
-     owner = "derailed";
-     repo = "k9s";
-     rev = "v${version}";
--    hash = "sha256-jJHlFrnyvGZ0/ykmZRbSAFwzvN0j2dqddLEQoiv3oys=";
-+    hash = "sha256-0S6FomP1WVqYl5nP0FcaElgghMcZmE0V8iLhghERF6A=";
-   };
- 
-   ldflags = [
-@@ -23,7 +23,7 @@ buildGoModule rec {
- 
-   proxyVendor = true;
- 
--  vendorHash = "sha256-/DVQghwfiPKLO0LFPFmHFO5jfActoEnlMuQP2i60R9o=";
-+  vendorHash = "sha256-ENn2BpGFEpiTNZbnNVt4hv4R6NTT3GivFd3rTy3xEH8=";
- 
-   # TODO investigate why some config tests are failing
-   doCheck = !(stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64);
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/360994
+base-commit: f9f0d5c5380be0a599b1fb54641fa99af8281539

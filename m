@@ -1,15 +1,15 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.eth-typing: 4.0.0 -> 5.0.1
-Date: Mon, 02 Dec 2024 15:39:16 +0000
-Message-ID: <360667.merged.1733153956@nixpkgs.nixlore.dev>
-In-Reply-To: <360667@nixpkgs.nixlore.dev>
-References: <360667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.pytensor: disable failing tests on darwin
+Date: Mon, 02 Dec 2024 15:39:57 +0000
+Message-ID: <360745.merged.1733153997@nixpkgs.nixlore.dev>
+In-Reply-To: <360745@nixpkgs.nixlore.dev>
+References: <360745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360667
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360745
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a2f0b1adc78bd55787caa900ec619be1ac9c7a75.
+Merged into master as 37ab9f72863bc0f67a433d6a24c219c20928d4c3.

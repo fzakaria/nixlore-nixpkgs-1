@@ -1,17 +1,29 @@
-From: "tricktron" <tricktron@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] angular-language-server: 18.2.0 -> 19.0.3
-Date: Mon, 02 Dec 2024 20:01:18 +0000
-Message-ID: <360805.r2473788105@nixpkgs.nixlore.dev>
-In-Reply-To: <360805@nixpkgs.nixlore.dev>
-References: <360805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] gopass: 1.15.14 -> 1.15.15 with added updateScript
+Date: Mon, 02 Dec 2024 20:05:36 +0000
+Message-ID: <360950.c2512672287@nixpkgs.nixlore.dev>
+In-Reply-To: <360950@nixpkgs.nixlore.dev>
+References: <360950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360805#pullrequestreview-2473788105
-X-GitHub-Login: tricktron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360950#issuecomment-2512672287
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## `nixpkgs-review` result
 
-@MarcelCoding Thank you for your contribution and sorry for the nitpicks. Otherwise it looks good to me😃.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 360950`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- git-credential-gopass
+- gopass
+- gopass-hibp
+- gopass-summon-provider

@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] netlify-cli: 17.37.1 -> 17.37.2
-Date: Mon, 02 Dec 2024 17:28:26 +0000
-Message-ID: <360743.c2512231460@nixpkgs.nixlore.dev>
+Date: Mon, 02 Dec 2024 17:28:35 +0000
+Message-ID: <360743.c2512231754@nixpkgs.nixlore.dev>
 In-Reply-To: <360743@nixpkgs.nixlore.dev>
 References: <360743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360743#issuecomment-2512231460
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360743#issuecomment-2512231754
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

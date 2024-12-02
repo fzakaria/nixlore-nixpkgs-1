@@ -1,20 +1,46 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Mikkel Jeppesen" <2756925+Duckle29@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] python3Packages.sopel: add missing packaging dependency and mainProgram
-Date: Mon, 02 Dec 2024 15:19:07 +0000
-Message-ID: <361122@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.sopel: Added missing package and missing meta.MainProgram
+Date: Mon, 02 Dec 2024 15:19:08 +0000
+Message-ID: <361122.patch.3654a2e26d08@nixpkgs.nixlore.dev>
+In-Reply-To: <361122@nixpkgs.nixlore.dev>
+References: <361122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361122
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361122/commits/3654a2e26d087c7bdcc8e402b0f41e037acb183c
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #342045.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit bc6d8e18bb21e661ad0711c4fbc3427c8cbfbb3f)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/361122
-base-commit: ac0c047a6d3dae10889676b8e979e628765beb8e
+ pkgs/development/python-modules/sopel/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/development/python-modules/sopel/default.nix b/pkgs/development/python-modules/sopel/default.nix
+index 853c2ae32cac..45f0469ea0ff 100644
+--- a/pkgs/development/python-modules/sopel/default.nix
++++ b/pkgs/development/python-modules/sopel/default.nix
+@@ -15,6 +15,7 @@
+   sqlalchemy,
+   xmltodict,
+   importlib-metadata,
++  packaging,
+ }:
+ 
+ buildPythonPackage rec {
+@@ -46,6 +47,7 @@ buildPythonPackage rec {
+     sqlalchemy
+     xmltodict
+     importlib-metadata
++    packaging
+   ];
+ 
+   pythonRemoveDeps = [ "sopel-help" ];
+@@ -78,5 +80,6 @@ buildPythonPackage rec {
+     homepage = "https://sopel.chat";
+     license = licenses.efl20;
+     maintainers = with maintainers; [ mog ];
++    mainProgram = "sopel";
+   };
+ }

@@ -1,42 +1,27 @@
-From: "Marlin Cremers" <marlinc@marlinc.nl>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jetbrains.rider: use dotnet sdk 8 as sdk 7 has been marked insecure
-Date: Mon, 02 Dec 2024 15:57:15 +0000
-Message-ID: <361131.patch.350180d0850c@nixpkgs.nixlore.dev>
-In-Reply-To: <361131@nixpkgs.nixlore.dev>
-References: <361131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] writableDirWrapper: init
+Date: Mon, 02 Dec 2024 15:58:17 +0000
+Message-ID: <361114.rc1866110888@nixpkgs.nixlore.dev>
+In-Reply-To: <361114.r2473112944@nixpkgs.nixlore.dev>
+References: <361114@nixpkgs.nixlore.dev> <361114.r2473112944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361131/commits/350180d0850cd392ca94de1c2cce9852015a6626
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361114#discussion_r1866110888
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Relates to https://github.com/NixOS/nixpkgs/pull/358533
+> diff --git a/pkgs/build-support/writable-dir-wrapper/default.nix b/pkgs/build-support/writable-dir-wrapper/default.nix
+> @@ -0,0 +1,186 @@
+> [...]
+> +    '';
+> +  }
+> +  ```
+> +
+> +  When built and run, this should output:
+> +  ```console
+> +  SGVsbG8gd29ybGQhCg==
+> +  ```
 
-(cherry picked from commit cad8b485ed3bb11cc8f217969908b45c74168a68)
----
- pkgs/applications/editors/jetbrains/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/editors/jetbrains/default.nix b/pkgs/applications/editors/jetbrains/default.nix
-index 3c75102d9298..e2552a631bec 100644
---- a/pkgs/applications/editors/jetbrains/default.nix
-+++ b/pkgs/applications/editors/jetbrains/default.nix
-@@ -14,7 +14,6 @@ in
- , zlib
- , python3
- , lldb
--, dotnet-sdk_7
- , dotnet-sdk_8
- , maven
- , openssl
-@@ -241,7 +240,7 @@ rec {
- 
-           for dir in lib/ReSharperHost/linux-*; do
-             rm -rf $dir/dotnet
--            ln -s ${dotnet-sdk_7.unwrapped}/share/dotnet $dir/dotnet
-+            ln -s ${dotnet-sdk_8.unwrapped}/share/dotnet $dir/dotnet
-           done
-         )
-       '';
+Could you add a test for this? For an example, take a look at `pkgs/test/replace-vars/` and commit b0b3172fb40939e657e02bf98b1f7e5b17f4a2e8 for when I did this for the `replaceVars` build support helper.

@@ -1,91 +1,96 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/48] nixos/services.sniproxy: remove `with lib;`
-Date: Mon, 02 Dec 2024 23:48:57 +0000
-Message-ID: <361257.patch.7096ee89a89d@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/48] nixos/services.snowflake-proxy: remove `with lib;`
+Date: Mon, 02 Dec 2024 23:48:58 +0000
+Message-ID: <361257.patch.895e7213da55@nixpkgs.nixlore.dev>
 In-Reply-To: <361257@nixpkgs.nixlore.dev>
 References: <361257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361257/commits/7096ee89a89d72af4e39b10a61cc089f44ac458d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361257/commits/895e7213da55fd52a609343569e8f3288f51a613
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../modules/services/networking/sniproxy.nix  | 25 ++++++++-----------
- 1 file changed, 11 insertions(+), 14 deletions(-)
+ .../services/networking/snowflake-proxy.nix   | 35 +++++++++----------
+ 1 file changed, 16 insertions(+), 19 deletions(-)
 
-diff --git a/nixos/modules/services/networking/sniproxy.nix b/nixos/modules/services/networking/sniproxy.nix
-index adca5398e4ab..5499a822683d 100644
---- a/nixos/modules/services/networking/sniproxy.nix
-+++ b/nixos/modules/services/networking/sniproxy.nix
-@@ -1,7 +1,4 @@
- { config, pkgs, lib, ... }:
+diff --git a/nixos/modules/services/networking/snowflake-proxy.nix b/nixos/modules/services/networking/snowflake-proxy.nix
+index 078fb382bae6..28891f847d17 100644
+--- a/nixos/modules/services/networking/snowflake-proxy.nix
++++ b/nixos/modules/services/networking/snowflake-proxy.nix
+@@ -1,51 +1,48 @@
+ { config, lib, pkgs, ... }:
 -
 -with lib;
 -
  let
- 
-   cfg = config.services.sniproxy;
-@@ -14,26 +11,26 @@ let
- 
+   cfg = config.services.snowflake-proxy;
  in
  {
--  imports = [ (mkRemovedOptionModule [ "services" "sniproxy" "logDir" ] "Now done by LogsDirectory=. Set to a custom path if you log to a different folder in your config.") ];
-+  imports = [ (lib.mkRemovedOptionModule [ "services" "sniproxy" "logDir" ] "Now done by LogsDirectory=. Set to a custom path if you log to a different folder in your config.") ];
- 
    options = {
-     services.sniproxy = {
--      enable = mkEnableOption "sniproxy server";
-+      enable = lib.mkEnableOption "sniproxy server";
+     services.snowflake-proxy = {
+-      enable = mkEnableOption "snowflake-proxy, a system to defeat internet censorship";
++      enable = lib.mkEnableOption "snowflake-proxy, a system to defeat internet censorship";
  
--      user = mkOption {
--        type = types.str;
-+      user = lib.mkOption {
-+        type = lib.types.str;
-         default = "sniproxy";
-         description = "User account under which sniproxy runs.";
+-      broker = mkOption {
++      broker = lib.mkOption {
+         description = "Broker URL (default \"https://snowflake-broker.torproject.net/\")";
+-        type = with types; nullOr str;
++        type = with lib.types; nullOr str;
+         default = null;
        };
  
--      group = mkOption {
--        type = types.str;
-+      group = lib.mkOption {
-+        type = lib.types.str;
-         default = "sniproxy";
-         description = "Group under which sniproxy runs.";
+-      capacity = mkOption {
++      capacity = lib.mkOption {
+         description = "Limits the amount of maximum concurrent clients allowed.";
+-        type = with types; nullOr int;
++        type = with lib.types; nullOr int;
+         default = null;
        };
  
--      config = mkOption {
--        type = types.lines;
-+      config = lib.mkOption {
-+        type = lib.types.lines;
-         default = "";
-         description = "sniproxy.conf configuration excluding the daemon username and pid file.";
-         example = ''
-@@ -56,7 +53,7 @@ in
+-      relay = mkOption {
++      relay = lib.mkOption {
+         description = "websocket relay URL (default \"wss://snowflake.bamsoftware.com/\")";
+-        type = with types; nullOr str;
++        type = with lib.types; nullOr str;
+         default = null;
+       };
  
+-      stun = mkOption {
++      stun = lib.mkOption {
+         description = "STUN broker URL (default \"stun:stun.stunprotocol.org:3478\")";
+-        type = with types; nullOr str;
++        type = with lib.types; nullOr str;
+         default = null;
+       };
+     };
    };
  
 -  config = mkIf cfg.enable {
 +  config = lib.mkIf cfg.enable {
-     systemd.services.sniproxy = {
-       description = "sniproxy server";
-       after = [ "network.target" ];
-@@ -71,14 +68,14 @@ in
-       };
-     };
+     systemd.services.snowflake-proxy = {
+       wantedBy = [ "network-online.target" ];
+       serviceConfig = {
+         ExecStart =
+-          "${pkgs.snowflake}/bin/proxy " + concatStringsSep " " (
+-            optional (cfg.broker != null) "-broker ${cfg.broker}"
+-            ++ optional (cfg.capacity != null) "-capacity ${builtins.toString cfg.capacity}"
+-            ++ optional (cfg.relay != null) "-relay ${cfg.relay}"
+-            ++ optional (cfg.stun != null) "-stun ${cfg.stun}"
++          "${pkgs.snowflake}/bin/proxy " + lib.concatStringsSep " " (
++            lib.optional (cfg.broker != null) "-broker ${cfg.broker}"
++            ++ lib.optional (cfg.capacity != null) "-capacity ${builtins.toString cfg.capacity}"
++            ++ lib.optional (cfg.relay != null) "-relay ${cfg.relay}"
++            ++ lib.optional (cfg.stun != null) "-stun ${cfg.stun}"
+           );
  
--    users.users = mkIf (cfg.user == "sniproxy") {
-+    users.users = lib.mkIf (cfg.user == "sniproxy") {
-       sniproxy = {
-         group = cfg.group;
-         uid = config.ids.uids.sniproxy;
-       };
+         # Security Hardening
+@@ -77,5 +74,5 @@ in
      };
+   };
  
--    users.groups = mkIf (cfg.group == "sniproxy") {
-+    users.groups = lib.mkIf (cfg.group == "sniproxy") {
-       sniproxy = {
-         gid = config.ids.gids.sniproxy;
-       };
+-  meta.maintainers = with maintainers; [ yayayayaka ];
++  meta.maintainers = with lib.maintainers; [ yayayayaka ];
+ }

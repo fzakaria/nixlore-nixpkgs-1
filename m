@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.x-wr-timezone: 1.0.1 -> 2.0.0
-Date: Mon, 02 Dec 2024 03:03:28 +0000
-Message-ID: <359646.merged.1733108608@nixpkgs.nixlore.dev>
-In-Reply-To: <359646@nixpkgs.nixlore.dev>
-References: <359646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] botan{2,3}: always set --cpu, fix cross compilation
+Date: Mon, 02 Dec 2024 04:46:02 +0000
+Message-ID: <359883.merged.1733114762@nixpkgs.nixlore.dev>
+In-Reply-To: <359883@nixpkgs.nixlore.dev>
+References: <359883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359646
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359883
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 274e92547fb8df49ab0e2376b50a5e1397822995.
+Merged into master as f53eb6bded477dbfc4f070bd5c3251cb386a1168.

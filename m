@@ -1,20 +1,40 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Eli Hedges" <ehedges03@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] shotcut: fix reference to ffmpeg in patch
-Date: Mon, 02 Dec 2024 11:18:17 +0000
-Message-ID: <361055@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] shotcut: fix reference to ffmpeg in patch
+Date: Mon, 02 Dec 2024 11:18:18 +0000
+Message-ID: <361055.patch.7c310bd122f5@nixpkgs.nixlore.dev>
+In-Reply-To: <361055@nixpkgs.nixlore.dev>
+References: <361055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361055
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361055/commits/7c310bd122f5be8ce441eb8425be57c122e181c8
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #354862.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 025394c3f67caab255ac69ae2fe8195b0e478664)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/361055
-base-commit: ba003920772c9fe1adcc3cfafb8f5cadaeb73e80
+ pkgs/by-name/sh/shotcut/package.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/sh/shotcut/package.nix b/pkgs/by-name/sh/shotcut/package.nix
+index 293f000a09ba..b19dd9422f06 100644
+--- a/pkgs/by-name/sh/shotcut/package.nix
++++ b/pkgs/by-name/sh/shotcut/package.nix
+@@ -15,6 +15,7 @@
+   cmake,
+   darwin,
+   gitUpdater,
++  ffmpeg,
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "shotcut";
+@@ -52,7 +53,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   patches = [
+     (substituteAll {
+-      inherit mlt;
++      inherit mlt ffmpeg;
+       src = ./fix-mlt-ffmpeg-path.patch;
+     })
+   ];

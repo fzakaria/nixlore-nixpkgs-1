@@ -1,17 +1,29 @@
-From: "jwillikers" <jwillikers@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Kindle Comic Converter (kcc) : 5.5.1 -> 7.3.3
-Date: Mon, 02 Dec 2024 01:13:36 +0000
-Message-ID: <323382.r2471577949@nixpkgs.nixlore.dev>
-In-Reply-To: <323382@nixpkgs.nixlore.dev>
-References: <323382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] swap-keys: init at 1.0.0
+Date: Mon, 02 Dec 2024 11:19:25 +0000
+Message-ID: <323070.rc1865676088@nixpkgs.nixlore.dev>
+In-Reply-To: <323070.patch.0e22feba9dce@nixpkgs.nixlore.dev>
+References: <323070@nixpkgs.nixlore.dev> <323070.patch.0e22feba9dce@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323382#pullrequestreview-2471577949
-X-GitHub-Login: jwillikers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323070#discussion_r1865676088
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/inputmethods/interception-tools/swap-keys.nix b/pkgs/tools/inputmethods/interception-tools/swap-keys.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +  cmake,
+> +  pkg-config,
+> +  libevdev,
+> +}:
+> +
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "swap-keys";
+> +  version = "v1.0";
 
-Reviewed-by: jwillikers <jwillikers@users.noreply.github.com>
+```suggestion
+  version = "1.0";
+```

@@ -1,47 +1,55 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dxvk_1: fix build compatibility with GCC 14
-Date: Mon, 02 Dec 2024 00:25:49 +0000
-Message-ID: <360918@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dxvk_1: fix build compatibility with GCC 14
+Date: Mon, 02 Dec 2024 00:25:50 +0000
+Message-ID: <360918.patch.06bffcd1a310@nixpkgs.nixlore.dev>
+In-Reply-To: <360918@nixpkgs.nixlore.dev>
+References: <360918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360918
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360918/commits/06bffcd1a3102c3245de5cf00c83c92458a87f42
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes `redefinition of 'struct __mingw_uuidof_s<ID3D10StateBlock>'` when building DXVK 1.10.3 with GCC 14.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Fixes `redefinition of 'struct __mingw_uuidof_s<ID3D10StateBlock>'` when
+building DXVK 1.10.3 with GCC 14.
 ---
+ pkgs/by-name/dx/dxvk_1/gcc14-compat.patch | 14 ++++++++++++++
+ pkgs/by-name/dx/dxvk_1/package.nix        |  2 ++
+ 2 files changed, 16 insertions(+)
+ create mode 100644 pkgs/by-name/dx/dxvk_1/gcc14-compat.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/360918
-base-commit: 2c15aa59df0017ca140d9ba302412298ab4bf22a
+diff --git a/pkgs/by-name/dx/dxvk_1/gcc14-compat.patch b/pkgs/by-name/dx/dxvk_1/gcc14-compat.patch
+new file mode 100644
+index 000000000000..917f437fdcc3
+--- /dev/null
++++ b/pkgs/by-name/dx/dxvk_1/gcc14-compat.patch
+@@ -0,0 +1,14 @@
++diff --git a/src/d3d10/d3d10_interfaces.h b/src/d3d10/d3d10_interfaces.h
++index aa028ab575..99f1dc4567 100644
++--- a/src/d3d10/d3d10_interfaces.h
+++++ b/src/d3d10/d3d10_interfaces.h
++@@ -1,9 +1,3 @@
++ #pragma once
++ 
++ #include "d3d10_include.h"
++-
++-#ifdef _MSC_VER
++-struct __declspec(uuid("0803425a-57f5-4dd6-9465-a87570834a08")) ID3D10StateBlock;
++-#else
++-__CRT_UUID_DECL(ID3D10StateBlock, 0x0803425a,0x57f5,0x4dd6,0x94,0x65,0xa8,0x75,0x70,0x83,0x4a,0x08);
++-#endif
+diff --git a/pkgs/by-name/dx/dxvk_1/package.nix b/pkgs/by-name/dx/dxvk_1/package.nix
+index 6d24af612e3c..ace6746f3f2a 100644
+--- a/pkgs/by-name/dx/dxvk_1/package.nix
++++ b/pkgs/by-name/dx/dxvk_1/package.nix
+@@ -29,6 +29,8 @@ stdenv.mkDerivation (finalAttrs: {
+         url = "https://github.com/doitsujin/dxvk/commit/1a5afc77b1859e6c7e31b55e11ece899e3b5295a.patch";
+         hash = "sha256-tTAsQOMAazgH/6laLNTuG2lki257VUR9EBivnD4vCuY=";
+       })
++      # Fixes errors building with GCC 14.
++      ./gcc14-compat.patch
+     ]
+     ++ lib.optionals enableMoltenVKCompat [
+       # Patch DXVK to work with MoltenVK even though it doesn’t support some required features.

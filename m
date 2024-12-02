@@ -1,88 +1,48 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] invidious: format
-Date: Mon, 02 Dec 2024 12:54:04 +0000
-Message-ID: <361075.patch.66667c3fa7cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] invidious: clean derivation
+Date: Mon, 02 Dec 2024 12:54:05 +0000
+Message-ID: <361075.patch.9c2b00707f4b@nixpkgs.nixlore.dev>
 In-Reply-To: <361075@nixpkgs.nixlore.dev>
 References: <361075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361075/commits/66667c3fa7cd1603fb3f23fff477f915a61adcc7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361075/commits/9c2b00707f4baf6ef05c569cc7e59223b338285b
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 33021e5d338d1c5117582959a4c2cbcd5fab6f0a)
+(cherry picked from commit 6e266cd41623dc3f72a589c6474fbb652ecca15d)
 ---
- pkgs/by-name/in/invidious/package.nix | 40 +++++++++++++++++----------
- 1 file changed, 25 insertions(+), 15 deletions(-)
+ pkgs/by-name/in/invidious/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/in/invidious/package.nix b/pkgs/by-name/in/invidious/package.nix
-index a52d431a1ce9..4a7d9de5d579 100644
+index 4a7d9de5d579..6157e59d01da 100644
 --- a/pkgs/by-name/in/invidious/package.nix
 +++ b/pkgs/by-name/in/invidious/package.nix
-@@ -1,14 +1,15 @@
--{ lib
--, callPackage
--, crystal
--, fetchFromGitHub
--, librsvg
--, pkg-config
--, libxml2
--, openssl
--, shards
--, sqlite
--, nixosTests
-+{
-+  lib,
-+  callPackage,
-+  crystal,
-+  fetchFromGitHub,
-+  librsvg,
-+  pkg-config,
-+  libxml2,
-+  openssl,
-+  shards,
-+  sqlite,
-+  nixosTests,
+@@ -34,7 +34,7 @@ crystal.buildCrystalPackage rec {
+     owner = "iv-org";
+     repo = "invidious";
+     fetchSubmodules = true;
+-    rev = versions.invidious.rev or "v${version}";
++    rev = versions.invidious.rev or "refs/tags/v${version}";
+     inherit (versions.invidious) hash;
+   };
  
-   # All versions, revisions, and checksums are stored in ./versions.json.
-   # The update process is the following:
-@@ -19,7 +20,7 @@
-   #     but nix's sandboxing does not allow that)
-   #   * if shard.lock changed
-   #     * recreate shards.nix by running crystal2nix
--, versions ? lib.importJSON ./versions.json
-+  versions ? lib.importJSON ./versions.json,
- }:
- let
-   # normally video.js is downloaded at build time
-@@ -75,8 +76,15 @@ crystal.buildCrystalPackage rec {
-           --replace-fail 'Process.run(%(rsvg-convert' 'Process.run(%(${lib.getBin librsvg}/bin/rsvg-convert'
-     '';
- 
--  nativeBuildInputs = [ pkg-config shards ];
--  buildInputs = [ libxml2 openssl sqlite ];
-+  nativeBuildInputs = [
-+    pkg-config
-+    shards
-+  ];
-+  buildInputs = [
-+    libxml2
-+    openssl
-+    sqlite
-+  ];
- 
-   format = "crystal";
-   shardsFile = ./shards.nix;
-@@ -114,7 +122,9 @@ crystal.buildCrystalPackage rec {
-   '';
- 
-   passthru = {
--    tests = { inherit (nixosTests) invidious; };
-+    tests = {
-+      inherit (nixosTests) invidious;
-+    };
+@@ -128,12 +128,12 @@ crystal.buildCrystalPackage rec {
      updateScript = ./update.sh;
    };
  
+-  meta = with lib; {
++  meta = {
+     description = "Open source alternative front-end to YouTube";
+     mainProgram = "invidious";
+     homepage = "https://invidious.io/";
+-    license = licenses.agpl3Plus;
+-    maintainers = with maintainers; [
++    license = lib.licenses.agpl3Plus;
++    maintainers = with lib.maintainers; [
+       _999eagle
+       GaetanLepage
+       sbruder

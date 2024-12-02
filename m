@@ -1,13 +1,13 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libkiwix: 13.1.0 -> 14.0.0
-Date: Mon, 02 Dec 2024 23:19:05 +0000
-Message-ID: <360244.closed.1733181545@nixpkgs.nixlore.dev>
-In-Reply-To: <360244@nixpkgs.nixlore.dev>
-References: <360244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pysigma: 0.11.17 -> 0.11.18
+Date: Mon, 02 Dec 2024 23:36:27 +0000
+Message-ID: <360549.closed.1733182587@nixpkgs.nixlore.dev>
+In-Reply-To: <360549@nixpkgs.nixlore.dev>
+References: <360549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360244
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360549
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit

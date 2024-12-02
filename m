@@ -1,15 +1,26 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] qemu_full: remove unavailable buildInputs
-Date: Sun, 01 Dec 2024 16:33:30 +0000
-Message-ID: <334796.merged.1733070810@nixpkgs.nixlore.dev>
-In-Reply-To: <334796@nixpkgs.nixlore.dev>
-References: <334796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/metabase: add package option
+Date: Mon, 02 Dec 2024 11:39:06 +0000
+Message-ID: <334804.rc1865700671@nixpkgs.nixlore.dev>
+In-Reply-To: <334804.patch.d6683b666755@nixpkgs.nixlore.dev>
+References: <334804@nixpkgs.nixlore.dev> <334804.patch.d6683b666755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334796
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334804#discussion_r1865700671
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 3e2e3a9026aea7ad4a5e0982f937744ab42a2fbf.
+> diff --git a/nixos/modules/services/misc/metabase.nix b/nixos/modules/services/misc/metabase.nix
+> @@ -92,7 +94,7 @@ in {
+>        serviceConfig = {
+>          DynamicUser = true;
+>          StateDirectory = baseNameOf dataDir;
+> -        ExecStart = "${pkgs.metabase}/bin/metabase";
+> +        ExecStart = "${cfg.package}/bin/metabase";
+
+```suggestion
+        ExecStart = lib.getExe cfg.package;
+```
+LGTM otherwise

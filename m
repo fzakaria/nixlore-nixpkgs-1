@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obs-studio: fix lossless audio support
-Date: Mon, 02 Dec 2024 22:59:57 +0000
-Message-ID: <360925.c2513155454@nixpkgs.nixlore.dev>
-In-Reply-To: <360925@nixpkgs.nixlore.dev>
-References: <360925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fsautocomplete: 0.73.2 -> 0.75.0
+Date: Mon, 02 Dec 2024 23:02:38 +0000
+Message-ID: <360986.c2513159049@nixpkgs.nixlore.dev>
+In-Reply-To: <360986@nixpkgs.nixlore.dev>
+References: <360986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360925#issuecomment-2513155454
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360986#issuecomment-2513159049
+X-GitHub-Login: MikaelFangel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased due to unrelated eval failure reported by ofborg.
+Fixes #340194 and supersedes #341231

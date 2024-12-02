@@ -1,15 +1,16 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] pythonPackages.pyspark: fix calling wrapped python script
-Date: Sun, 01 Dec 2024 16:09:02 +0000
-Message-ID: <325455.merged.1733069342@nixpkgs.nixlore.dev>
-In-Reply-To: <325455@nixpkgs.nixlore.dev>
-References: <325455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/installation-cd-base: add git & rsync
+Date: Mon, 02 Dec 2024 03:20:47 +0000
+Message-ID: <325511.c2510481904@nixpkgs.nixlore.dev>
+In-Reply-To: <325511@nixpkgs.nixlore.dev>
+References: <325511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325455
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325511#issuecomment-2510481904
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 2a932b0a33e666b959cde8a6e4443d2bf4b77123.
+Successfully created backport PR for `release-24.11`:
+- #360958

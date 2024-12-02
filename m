@@ -1,36 +1,15 @@
-From: "Petr Portnov" <mrjarviscraft+nix@gmail.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chatzone-desktop: 5.2.1 -> 5.2.3
-Date: Mon, 02 Dec 2024 02:02:23 +0000
-Message-ID: <360941.patch.4ba53df99319@nixpkgs.nixlore.dev>
-In-Reply-To: <360941@nixpkgs.nixlore.dev>
-References: <360941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] folio: 24.13 -> 24.14
+Date: Mon, 02 Dec 2024 02:05:23 +0000
+Message-ID: <360931.merged.1733105123@nixpkgs.nixlore.dev>
+In-Reply-To: <360931@nixpkgs.nixlore.dev>
+References: <360931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360941/commits/4ba53df99319cf149aa6e3fa999db0cc0e892b17
-X-GitHub-Login: JarvisCraft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360931
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ch/chatzone-desktop/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ch/chatzone-desktop/package.nix b/pkgs/by-name/ch/chatzone-desktop/package.nix
-index 06e2fdb90c23..56406f63b4f7 100644
---- a/pkgs/by-name/ch/chatzone-desktop/package.nix
-+++ b/pkgs/by-name/ch/chatzone-desktop/package.nix
-@@ -10,10 +10,10 @@
- 
- let
-   pname = "chatzone-desktop";
--  version = "5.2.1";
-+  version = "5.2.3";
-   src = fetchurl {
--    url = "https://cdn1.ozone.ru/s3/chatzone-clients/ci/31072024-1/407/chatzone-desktop-linux-5.2.1.AppImage";
--    hash = "sha256-IXn7mAY3+2q+/PKcNQbRVW+wbAPMWLUh/DGAic6M898=";
-+    url = "https://cdn1.ozone.ru/s3/chatzone-clients/ci/5.2.3/466/chatzone-desktop-linux-5.2.3.AppImage";
-+    hash = "sha256-/1xAMtw1SgYge4b9RngBFQjb+rOUkvOalZPC+GtnvSA=";
-   };
-   appimageContents = appimageTools.extract { inherit pname version src; };
- in
+Merged into master as 434447f72429ceea349350ca728667f9fa03471d.

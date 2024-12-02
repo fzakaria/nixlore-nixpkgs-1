@@ -1,17 +1,23 @@
 From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] luarocks-bootstrap: cmake and zip should be propagatedNativeBuildInputs
-Date: Mon, 02 Dec 2024 22:30:59 +0000
-Message-ID: <359822.c2513101442@nixpkgs.nixlore.dev>
-In-Reply-To: <359822@nixpkgs.nixlore.dev>
-References: <359822@nixpkgs.nixlore.dev>
+Date: Mon, 02 Dec 2024 22:56:33 +0000
+Message-ID: <359822.rc1866738627@nixpkgs.nixlore.dev>
+In-Reply-To: <359822.rc1863321609@nixpkgs.nixlore.dev>
+References: <359822@nixpkgs.nixlore.dev> <359822.rc1863321609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359822#issuecomment-2513101442
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359822#discussion_r1866738627
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> the issue just now is that cmake is build for arm64 when cross compiling from an x86 machine. But I am also wondering why does this need to be a propagating build input? If a build system is required for an ecosystem than either a builder or a build hook should be used
+> diff --git a/pkgs/development/tools/misc/luarocks/luarocks-nix.nix b/pkgs/development/tools/misc/luarocks/luarocks-nix.nix
+> @@ -16,7 +16,7 @@ luarocks_bootstrap.overrideAttrs (old: {
+>      hash = "sha256-hsjv+jlLsoIDM4gB/0mFeoVu1YZ1I9ELDALLTEnlCF0=";
+>    };
+>  
+> -  propagatedBuildInputs = old.propagatedBuildInputs ++ [
+> +  propagatedNativeBuildInputs = old.propagatedNativeBuildInputs ++ [
 
-luarocks accepts "cmake" as a build format https://github.com/luarocks/luarocks/wiki/Rockspec-format#cmake so luarocks might decide to run cmake at runtime. Asking the luarocks maintainer, he thought this was actually not a good idea/advised and I think we only had one package (luv) which used to relied on it and then we worked around that because it was not practical. So if that helps you/we could drop cmake from the propagatedNativeBuildInputs
+they should just be in the wrapper. proabaly for me to fix though.

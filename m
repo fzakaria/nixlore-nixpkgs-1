@@ -1,51 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dvc: 3.57.0 -> 3.58.0
-Date: Mon, 02 Dec 2024 20:51:33 +0000
-Message-ID: <361027.c2512801626@nixpkgs.nixlore.dev>
-In-Reply-To: <361027@nixpkgs.nixlore.dev>
-References: <361027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] envision-unwrapped: 0-unstable-2024-10-20 -> 1.1.1
+Date: Mon, 02 Dec 2024 20:52:49 +0000
+Message-ID: <360652.r2473894571@nixpkgs.nixlore.dev>
+In-Reply-To: <360652@nixpkgs.nixlore.dev>
+References: <360652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361027#issuecomment-2512801626
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360652#pullrequestreview-2473894571
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 361027`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 26 packages built:
-
-- dvc (python312Packages.dvc)
-- dvc-with-remotes
-- dvc-with-remotes.dist
-- dvc.dist (python312Packages.dvc.dist)
-- python311Packages.dvc
-- python311Packages.dvc-gdrive
-- python311Packages.dvc-gdrive.dist
-- python311Packages.dvc-hdfs
-- python311Packages.dvc-hdfs.dist
-- python311Packages.dvc.dist
-- python311Packages.dvclive
-- python311Packages.dvclive.dist
-- python311Packages.mmcv
-- python311Packages.mmcv.dist
-- python311Packages.mmengine
-- python311Packages.mmengine.dist
-- python312Packages.dvc-gdrive
-- python312Packages.dvc-gdrive.dist
-- python312Packages.dvc-hdfs
-- python312Packages.dvc-hdfs.dist
-- python312Packages.dvclive
-- python312Packages.dvclive.dist
-- python312Packages.mmcv
-- python312Packages.mmcv.dist
-- python312Packages.mmengine
-- python312Packages.mmengine.dist
+Reviewed-by: Pandapip1 <Pandapip1@users.noreply.github.com>

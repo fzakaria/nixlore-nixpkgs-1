@@ -1,27 +1,17 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lib.packagesFromDirectoryRecursive: Improved documentation
-Date: Mon, 02 Dec 2024 16:11:52 +0000
-Message-ID: <359898.rc1866135350@nixpkgs.nixlore.dev>
-In-Reply-To: <359898.rc1864196859@nixpkgs.nixlore.dev>
-References: <359898@nixpkgs.nixlore.dev> <359898.rc1864196859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tiny-cuda-nn: fix a couple of build issues
+Date: Mon, 02 Dec 2024 16:14:06 +0000
+Message-ID: <359664.r2473164874@nixpkgs.nixlore.dev>
+In-Reply-To: <359664@nixpkgs.nixlore.dev>
+References: <359664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359898#discussion_r1866135350
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359664#pullrequestreview-2473164874
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/filesystem.nix b/lib/filesystem.nix
-> @@ -306,52 +306,65 @@ in
-> [...]
-> +        inherit (self) callPackage;
->          directory = ./my-packages;
->        }
->      )
->      => { ... }
->      ```
->  
-> +    Here, if `directory` contains `awoo.nix` and `owo/uwu.nix`, with the latter expecting `{ awoo }` as a parameter,
+Approved.
 
-Done!  Please re-review and approve (if there's no other feedback to address)
+Reviewed-by: ConnorBaker <ConnorBaker@users.noreply.github.com>

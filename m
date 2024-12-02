@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxPackages_latest.prl-tools: 20.1.1-55740 -> 20.1.2-55742
-Date: Mon, 02 Dec 2024 14:08:37 +0000
-Message-ID: <360709.c2511643874@nixpkgs.nixlore.dev>
-In-Reply-To: <360709@nixpkgs.nixlore.dev>
-References: <360709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/k3s: add nftables to Path of k3s service
+Date: Mon, 02 Dec 2024 14:08:43 +0000
+Message-ID: <360796.c2511644109@nixpkgs.nixlore.dev>
+In-Reply-To: <360796@nixpkgs.nixlore.dev>
+References: <360796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360709#issuecomment-2511643874
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360796#issuecomment-2511644109
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, that's a known issue. On my machine, I've made and applied [a quick patch](https://github.com/wegank/nixos-config/blob/main/hardware/parallels/linux-6.12.patch) for that, but I'd still wait for an official (and more correct) fix.
+Please, to follow up with nixpkgs guidelines, properly scope the NixOS module name and rename title of this PR and commits. Such as:
+
+> nixos/k3s: add nftables to path of k3s service
+
+(Note: It is in lowercase.)

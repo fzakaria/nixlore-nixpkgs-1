@@ -1,108 +1,99 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/48] nixos/services.shairport-sync: remove `with lib;`
-Date: Mon, 02 Dec 2024 23:48:52 +0000
-Message-ID: <361257.patch.1f08f283306d@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/48] nixos/services.shellhub-agent: remove `with lib;`
+Date: Mon, 02 Dec 2024 23:48:53 +0000
+Message-ID: <361257.patch.7e7c504db7c6@nixpkgs.nixlore.dev>
 In-Reply-To: <361257@nixpkgs.nixlore.dev>
 References: <361257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361257/commits/1f08f283306da44490f05c6bc93b060c9312944a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361257/commits/7e7c504db7c6084d5276954d1670ea9a5bfbf082
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../services/networking/shairport-sync.nix    | 29 +++++++++----------
+ .../services/networking/shellhub-agent.nix    | 29 +++++++++----------
  1 file changed, 13 insertions(+), 16 deletions(-)
 
-diff --git a/nixos/modules/services/networking/shairport-sync.nix b/nixos/modules/services/networking/shairport-sync.nix
-index aeb5ba6d8160..ded358ef95aa 100644
---- a/nixos/modules/services/networking/shairport-sync.nix
-+++ b/nixos/modules/services/networking/shairport-sync.nix
+diff --git a/nixos/modules/services/networking/shellhub-agent.nix b/nixos/modules/services/networking/shellhub-agent.nix
+index 57825945d9f7..2f20ef5031be 100644
+--- a/nixos/modules/services/networking/shellhub-agent.nix
++++ b/nixos/modules/services/networking/shellhub-agent.nix
 @@ -1,7 +1,4 @@
  { config, lib, pkgs, ... }:
 -
 -with lib;
 -
  let
+   cfg = config.services.shellhub-agent;
+ in
+@@ -12,12 +9,12 @@ in
  
-   cfg = config.services.shairport-sync;
-@@ -16,8 +13,8 @@ in
+     services.shellhub-agent = {
  
-     services.shairport-sync = {
+-      enable = mkEnableOption "ShellHub Agent daemon";
++      enable = lib.mkEnableOption "ShellHub Agent daemon";
  
--      enable = mkOption {
--        type = types.bool;
-+      enable = lib.mkOption {
-+        type = lib.types.bool;
-         default = false;
-         description = ''
-           Enable the shairport-sync daemon.
-@@ -29,8 +26,8 @@ in
+-      package = mkPackageOption pkgs "shellhub-agent" { };
++      package = lib.mkPackageOption pkgs "shellhub-agent" { };
  
-       package = lib.options.mkPackageOption pkgs "shairport-sync" { };
- 
--      arguments = mkOption {
+-      preferredHostname = mkOption {
 -        type = types.str;
-+      arguments = lib.mkOption {
++      preferredHostname = lib.mkOption {
 +        type = lib.types.str;
-         default = "-v -o pa";
+         default = "";
          description = ''
-           Arguments to pass to the daemon. Defaults to a local pulseaudio
-@@ -38,16 +35,16 @@ in
+           Set the device preferred hostname. This provides a hint to
+@@ -25,8 +22,8 @@ in
          '';
        };
  
--      openFirewall = mkOption {
--        type = types.bool;
-+      openFirewall = lib.mkOption {
-+        type = lib.types.bool;
-         default = false;
+-      keepAliveInterval = mkOption {
+-        type = types.int;
++      keepAliveInterval = lib.mkOption {
++        type = lib.types.int;
+         default = 30;
          description = ''
-           Whether to automatically open ports in the firewall.
+           Determine the interval to send the keep alive message to
+@@ -35,8 +32,8 @@ in
          '';
        };
  
--      user = mkOption {
+-      tenantId = mkOption {
 -        type = types.str;
-+      user = lib.mkOption {
++      tenantId = lib.mkOption {
 +        type = lib.types.str;
-         default = "shairport";
+         example = "ba0a880c-2ada-11eb-a35e-17266ef329d6";
          description = ''
-           User account name under which to run shairport-sync. The account
-@@ -55,8 +52,8 @@ in
+           The tenant ID to use when connecting to the ShellHub
+@@ -44,16 +41,16 @@ in
          '';
        };
  
--      group = mkOption {
+-      server = mkOption {
 -        type = types.str;
-+      group = lib.mkOption {
++      server = lib.mkOption {
 +        type = lib.types.str;
-         default = "shairport";
+         default = "https://cloud.shellhub.io";
          description = ''
-           Group account name under which to run shairport-sync. The account
-@@ -71,7 +68,7 @@ in
+           Server address of ShellHub Gateway to connect.
+         '';
+       };
+ 
+-      privateKey = mkOption {
+-        type = types.path;
++      privateKey = lib.mkOption {
++        type = lib.types.path;
+         default = "/var/lib/shellhub-agent/private.key";
+         description = ''
+           Location where to store the ShellHub Agent private
+@@ -65,7 +62,7 @@ in
  
    ###### implementation
  
--  config = mkIf config.services.shairport-sync.enable {
-+  config = lib.mkIf config.services.shairport-sync.enable {
+-  config = mkIf cfg.enable {
++  config = lib.mkIf cfg.enable {
  
-     services.avahi.enable = true;
-     services.avahi.publish.enable = true;
-@@ -84,12 +81,12 @@ in
-         createHome = true;
-         home = "/var/lib/shairport-sync";
-         group = cfg.group;
--        extraGroups = [ "audio" ] ++ optional (config.services.pulseaudio.enable || config.services.pipewire.pulse.enable) "pulse";
-+        extraGroups = [ "audio" ] ++ lib.optional (config.services.pulseaudio.enable || config.services.pipewire.pulse.enable) "pulse";
-       };
-       groups.${cfg.group} = {};
-     };
- 
--    networking.firewall = mkIf cfg.openFirewall {
-+    networking.firewall = lib.mkIf cfg.openFirewall {
-       allowedTCPPorts = [ 5000 ];
-       allowedUDPPortRanges = [ { from = 6001; to = 6011; } ];
-     };
+     systemd.services.shellhub-agent = {
+       description = "ShellHub Agent";

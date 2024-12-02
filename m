@@ -1,32 +1,47 @@
-From: "TheRealGramdalf" <79593869+TheRealGramdalf@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dashy-ui: fix uncalled settings override phase (#360933)
-Date: Mon, 02 Dec 2024 22:07:20 +0000
-Message-ID: <361234.patch.03a1d1f093a1@nixpkgs.nixlore.dev>
-In-Reply-To: <361234@nixpkgs.nixlore.dev>
-References: <361234@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zed-editor: 0.163.2 -> 0.163.3
+Date: Mon, 02 Dec 2024 22:09:21 +0000
+Message-ID: <361235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361234/commits/03a1d1f093a17c4db1b811ead8c3929dc9a1b201
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361235
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 415ef7a355794f38951a0baeb104b9b145f3ca67)
----
- pkgs/by-name/da/dashy-ui/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+https://github.com/zed-industries/zed/releases/tag/v0.163.3
 
-diff --git a/pkgs/by-name/da/dashy-ui/package.nix b/pkgs/by-name/da/dashy-ui/package.nix
-index dafb76a7c8ef..d7245ad19b33 100644
---- a/pkgs/by-name/da/dashy-ui/package.nix
-+++ b/pkgs/by-name/da/dashy-ui/package.nix
-@@ -30,7 +30,7 @@ stdenv.mkDerivation (finalAttrs: {
-   # the way the client parses things
-   # - Instead, we use `yq-go` to convert it to yaml
-   # Config validation needs to happen after yarnConfigHook, since it's what sets the yarn offline cache
--  postYarnConfigHook = lib.optional (settings != { }) ''
-+  preBuild = lib.optional (settings != { }) ''
-     echo "Writing settings override..."
-     yq --output-format yml '${builtins.toFile "conf.json" ''${builtins.toJSON settings}''}' > user-data/conf.yml
-     yarn validate-config --offline
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/361235
+base-commit: 53f3c92b4d1f5f297258954c5026e39c45afd180

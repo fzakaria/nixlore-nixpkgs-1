@@ -1,29 +1,28 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "luxus" <luxus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ci: add github action to evaluate nixos options
-Date: Mon, 02 Dec 2024 19:00:15 +0000
-Message-ID: <360876.rc1866450451@nixpkgs.nixlore.dev>
-In-Reply-To: <360876.rc1865871860@nixpkgs.nixlore.dev>
-References: <360876@nixpkgs.nixlore.dev> <360876.rc1865871860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aider-chat: 0.65.0 -> 0.66.0
+Date: Mon, 02 Dec 2024 19:00:23 +0000
+Message-ID: <360917.c2512473515@nixpkgs.nixlore.dev>
+In-Reply-To: <360917@nixpkgs.nixlore.dev>
+References: <360917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360876#discussion_r1866450451
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360917#issuecomment-2512473515
+X-GitHub-Login: luxus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/nixos-options.yml b/.github/workflows/nixos-options.yml
-> @@ -0,0 +1,30 @@
-> [...]
-> +          extra_nix_config: sandbox = true
-> +      - name: Building NixOS options
-> +        run: |
-> +           nix-build ./nixos/release.nix \
-> +             -I ./. \
-> +             --option restrict-eval true \
-> +             --option allow-import-from-derivation false \
-> +             -A options
+## `nixpkgs-review` result
 
-> NixOS manual's JSON representation as a proxy
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Isn't that practically the same as building the nixos manual? We already have a gh action for it I believe.
+Command: `nixpkgs-review pr 360917`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- aider-chat
+- aider-chat.dist
+- vimPlugins.aider-nvim

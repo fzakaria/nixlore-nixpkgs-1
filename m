@@ -1,26 +1,26 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/53] nixos/services.nextdns: remove `with lib;`
-Date: Mon, 02 Dec 2024 23:41:38 +0000
-Message-ID: <361256.patch.732c79d286dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/53] nixos/services.ngircd: remove `with lib;`
+Date: Mon, 02 Dec 2024 23:41:39 +0000
+Message-ID: <361256.patch.e73668525d21@nixpkgs.nixlore.dev>
 In-Reply-To: <361256@nixpkgs.nixlore.dev>
 References: <361256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361256/commits/732c79d286dcccecddcd7eee5b26a9c6b26ce4e8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361256/commits/e73668525d210195f2f6def66de0d8e6edfc250b
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/networking/nextdns.nix | 15 ++++++---------
- 1 file changed, 6 insertions(+), 9 deletions(-)
+ nixos/modules/services/networking/ngircd.nix | 13 +++++--------
+ 1 file changed, 5 insertions(+), 8 deletions(-)
 
-diff --git a/nixos/modules/services/networking/nextdns.nix b/nixos/modules/services/networking/nextdns.nix
-index d8ba2930446c..d0b89d7b5d91 100644
---- a/nixos/modules/services/networking/nextdns.nix
-+++ b/nixos/modules/services/networking/nextdns.nix
-@@ -4,22 +4,19 @@
+diff --git a/nixos/modules/services/networking/ngircd.nix b/nixos/modules/services/networking/ngircd.nix
+index 5b2009e04915..0b578f2db6b0 100644
+--- a/nixos/modules/services/networking/ngircd.nix
++++ b/nixos/modules/services/networking/ngircd.nix
+@@ -4,9 +4,6 @@
    pkgs,
    ...
  }:
@@ -28,40 +28,30 @@ index d8ba2930446c..d0b89d7b5d91 100644
 -with lib;
 -
  let
-   cfg = config.services.nextdns;
- in
+   cfg = config.services.ngircd;
+ 
+@@ -26,19 +23,19 @@ in
  {
    options = {
-     services.nextdns = {
--      enable = mkOption {
--        type = types.bool;
-+      enable = lib.mkOption {
-+        type = lib.types.bool;
-         default = false;
-         description = "Whether to enable the NextDNS DNS/53 to DoH Proxy service.";
+     services.ngircd = {
+-      enable = mkEnableOption "the ngircd IRC server";
++      enable = lib.mkEnableOption "the ngircd IRC server";
+ 
+-      config = mkOption {
++      config = lib.mkOption {
+         description = "The ngircd configuration (see ngircd.conf(5)).";
+ 
+-        type = types.lines;
++        type = lib.types.lines;
        };
--      arguments = mkOption {
--        type = types.listOf types.str;
-+      arguments = lib.mkOption {
-+        type = lib.types.listOf lib.types.str;
-         default = [ ];
-         example = [
-           "-config"
-@@ -31,7 +28,7 @@ in
+ 
+-      package = mkPackageOption pkgs "ngircd" { };
++      package = lib.mkPackageOption pkgs "ngircd" { };
+     };
    };
  
-   # https://github.com/nextdns/nextdns/blob/628ea509eaaccd27adb66337db03e5b56f6f38a8/host/service/systemd/service.go
 -  config = mkIf cfg.enable {
 +  config = lib.mkIf cfg.enable {
-     systemd.services.nextdns = {
-       description = "NextDNS DNS/53 to DoH Proxy";
-       environment = {
-@@ -40,7 +37,7 @@ in
-       startLimitIntervalSec = 5;
-       startLimitBurst = 10;
-       serviceConfig = {
--        ExecStart = "${pkgs.nextdns}/bin/nextdns run ${escapeShellArgs config.services.nextdns.arguments}";
-+        ExecStart = "${pkgs.nextdns}/bin/nextdns run ${lib.escapeShellArgs config.services.nextdns.arguments}";
-         RestartSec = 120;
-         LimitMEMLOCK = "infinity";
-       };
+     #!!! TODO: Use ExecReload (see https://github.com/NixOS/nixpkgs/issues/1988)
+     systemd.services.ngircd = {
+       description = "The ngircd IRC server";

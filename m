@@ -1,39 +1,20 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] linux/hardened/patches/6.6: v6.6.62-hardened1 -> v6.6.63-hardened1
-Date: Mon, 02 Dec 2024 17:35:58 +0000
-Message-ID: <361159.patch.609b25dfa683@nixpkgs.nixlore.dev>
-In-Reply-To: <361159@nixpkgs.nixlore.dev>
-References: <361159@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] netlify-cli: 12.2.4 -> 17.37.1, migrate to buildNpmPackage
+Date: Mon, 02 Dec 2024 17:36:02 +0000
+Message-ID: <361160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361159/commits/609b25dfa683d121d91792fa9e5f7dd008f6f671
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361160
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/hardened/patches.json | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #350891.
 
-diff --git a/pkgs/os-specific/linux/kernel/hardened/patches.json b/pkgs/os-specific/linux/kernel/hardened/patches.json
-index 6f3f98880ae8..947eb036a655 100644
---- a/pkgs/os-specific/linux/kernel/hardened/patches.json
-+++ b/pkgs/os-specific/linux/kernel/hardened/patches.json
-@@ -52,11 +52,11 @@
-     "6.6": {
-         "patch": {
-             "extra": "-hardened1",
--            "name": "linux-hardened-v6.6.62-hardened1.patch",
--            "sha256": "1rk6plakzwa4bsi0cibl1l3g13bzry65533wk2khbgsikqnyi9fq",
--            "url": "https://github.com/anthraxx/linux-hardened/releases/download/v6.6.62-hardened1/linux-hardened-v6.6.62-hardened1.patch"
-+            "name": "linux-hardened-v6.6.63-hardened1.patch",
-+            "sha256": "1nsg9f6fgh1yfa95gwrdh8g8kwywbczl2rv8j06qsk0y6b79kmw1",
-+            "url": "https://github.com/anthraxx/linux-hardened/releases/download/v6.6.63-hardened1/linux-hardened-v6.6.63-hardened1.patch"
-         },
--        "sha256": "0dlkgph6chvqrask746wjijqp62vmvrp3n2dkldr8d2mfw8mdhz2",
--        "version": "6.6.62"
-+        "sha256": "0d8q0vwv3lcix3wiq2n53rir3h298flg2l0ghpify4rlh2s4l1fi",
-+        "version": "6.6.63"
-     }
- }
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/361160
+base-commit: 88b018ad401e040c0a33420077d86b20aea177c7

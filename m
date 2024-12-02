@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.cloudsmith-api: 2.0.13 -> 2.0.16
-Date: Mon, 02 Dec 2024 07:56:44 +0000
-Message-ID: <361009.patch.2a2527f59b6e@nixpkgs.nixlore.dev>
-In-Reply-To: <361009@nixpkgs.nixlore.dev>
-References: <361009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.pysigma: 0.11.17 -> 0.11.18, python312Packages.pysigma-backend-elasticsearch: 1.1.3 -> 1.1.5
+Date: Mon, 02 Dec 2024 07:57:19 +0000
+Message-ID: <360586.merged.1733126239@nixpkgs.nixlore.dev>
+In-Reply-To: <360586@nixpkgs.nixlore.dev>
+References: <360586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361009/commits/2a2527f59b6e3da964d7823c9ed40977a49fbe2b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360586
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/cloudsmith-api/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/cloudsmith-api/default.nix b/pkgs/development/python-modules/cloudsmith-api/default.nix
-index 8fd6f490f042..57a790c3326c 100644
---- a/pkgs/development/python-modules/cloudsmith-api/default.nix
-+++ b/pkgs/development/python-modules/cloudsmith-api/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "cloudsmith-api";
--  version = "2.0.13";
-+  version = "2.0.16";
-   format = "wheel";
- 
-   disabled = pythonOlder "3.7";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "cloudsmith_api";
-     inherit format version;
--    hash = "sha256-xPPARaxclTRy7thJXtXaMK0F5/91q7o35LyzSmx1HPU=";
-+    hash = "sha256-Hgg2mwBdUwW26h0mkgTIFLyigefAENDItQ0EvPGAOc0=";
-   };
- 
-   propagatedBuildInputs = [
+Merged into master as 79632371f69ea96299999f4e4d3c610656c95869.

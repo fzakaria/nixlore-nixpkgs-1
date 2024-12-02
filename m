@@ -1,81 +1,96 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "2403772980ygy" <2403772980ygy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] onetun: 0.3.7 -> 0.3.10
-Date: Mon, 02 Dec 2024 01:41:39 +0000
-Message-ID: <360935.patch.dd7d5a8ee41d@nixpkgs.nixlore.dev>
-In-Reply-To: <360935@nixpkgs.nixlore.dev>
-References: <360935@nixpkgs.nixlore.dev>
+Subject: XMonad failed to start with sddm
+Date: Mon, 02 Dec 2024 01:43:14 +0000
+Message-ID: <360936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360935/commits/dd7d5a8ee41d0239440b82a771ded3f3aa954fa0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/360936
+X-GitHub-Login: 2403772980ygy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/onetun/default.nix | 25 ++++++++++--------------
- pkgs/top-level/all-packages.nix          |  4 +---
- 2 files changed, 11 insertions(+), 18 deletions(-)
+## Describe the bug
 
-diff --git a/pkgs/tools/networking/onetun/default.nix b/pkgs/tools/networking/onetun/default.nix
-index 61f2ce7f3f45..fc288c3abab2 100644
---- a/pkgs/tools/networking/onetun/default.nix
-+++ b/pkgs/tools/networking/onetun/default.nix
-@@ -1,32 +1,27 @@
--{ lib
--, rustPlatform
--, fetchFromGitHub
--, stdenv
--, Security
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
- }:
- 
- rustPlatform.buildRustPackage rec {
-   pname = "onetun";
--  version = "0.3.7";
-+  version = "0.3.10";
- 
-   src = fetchFromGitHub {
-     owner = "aramperes";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-GVIRCMeuuhUA8lqQ1oI/Xcuf90QIlwhqYeU+HhbGWXQ=";
-+    sha256 = "sha256-bggBBl2YQUncfOYIDsPgrHPwznCJQOlIOY3bbiZz7Rw=";
-   };
- 
--  cargoHash = "sha256-TRfr4riMzR/MbsV2RiQNlPoPLhHK5EScNBCeyyamfgE=";
-+  cargoHash = "sha256-Il/jwaQ4nu93R1fC3r6haSSF5ATSrgkv4uZmAA/RZBI=";
- 
--  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
--    Security
--  ];
--
--  meta = with lib; {
-+  meta = {
-     description = "Cross-platform, user-space WireGuard port-forwarder that requires no root-access or system network configurations";
-     homepage = "https://github.com/aramperes/onetun";
--    license = licenses.mit;
--    maintainers = with maintainers; [ dit7ya ];
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ dit7ya ];
-     mainProgram = "onetun";
-   };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 74a5c473a4ba..9273b42edc75 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4611,9 +4611,7 @@ with pkgs;
-     inherit (darwin.apple_sdk.frameworks) Security;
-   };
- 
--  onetun = callPackage ../tools/networking/onetun {
--    inherit (darwin.apple_sdk.frameworks) Security;
--  };
-+  onetun = callPackage ../tools/networking/onetun { };
- 
-   openobserve = darwin.apple_sdk_11_0.callPackage ../servers/monitoring/openobserve {
-     apple_sdk = darwin.apple_sdk_11_0;
+After a recent update, xmonad failed to start with sddm.
+
+## Steps To Reproduce
+
+Actually I don't know if using startx normally works with NixOS......
+
+Steps to reproduce the behavior:
+
+Path 1:
+1. Try to start xmonad with sddm
+
+Path 2:
+1. run `xmonad --recompile`
+2. Try to start xmonad with xinit (I haven't tried this approach ever before, so I have no idea if this works. I'm executing this mainly to get logs.)
+
+## Expected behavior
+
+Xmonad starts like before.
+
+## Screenshots
+
+Sorry I can't take photos with my setup, I'll try my best to explain the things happened with the two approaches.
+
+With Path 1, When it starts, the xmobar loads up with squares instead of normal font. After 1 second, the WM exits.
+
+**I highly suspect the square thing is a direct result of the nerd-font upgrade, however, fc-match still matches the config in my .xmobarrc**
+
+However, despite I don't think this is the major driving cause of the break, these coincided so well......
+
+With Path 2, it gives me a black screen, with no xmobar entries. The last line log shows:
+```
+  61   │ [  1209.658] (II) LoadModule: "nv"
+  62   │ [  1209.658] (WW) Warning, couldn't open module nv
+  63   │ [  1209.658] (EE) Failed to load module "nv" (module does not exist, 0)
+  64   │ [  1209.658] (II) LoadModule: "modesetting"
+  65   │ [  1209.658] (II) Loading /nix/store/cwa9ihrzv9zcg6rci26g5kxj7lgm3110-xorg-server-21.1.14/lib/xorg/modu
+       │ les/drivers/modesetting_drv.so
+  66   │ [  1209.658] (II) Module modesetting: vendor="X.Org Foundation"
+  67   │ [  1209.658]    compiled for 1.21.1.14, module version = 1.21.1
+  68   │ [  1209.658]    Module class: X.Org Video Driver
+  69   │ [  1209.658]    ABI class: X.Org Video Driver, version 25.2
+  70   │ [  1209.658] (II) LoadModule: "fbdev"
+  71   │ [  1209.658] (WW) Warning, couldn't open module fbdev
+  72   │ [  1209.658] (EE) Failed to load module "fbdev" (module does not exist, 0)
+  73   │ [  1209.658] (II) LoadModule: "vesa"
+  74   │ [  1209.658] (WW) Warning, couldn't open module vesa
+  75   │ [  1209.658] (EE) Failed to load module "vesa" (module does not exist, 0)
+
+
+ 183   │ [  1209.733] (EE) modeset(0): Failed to create pixmap
+ 184   │ [  1209.733] (EE) 
+ 185   │ Fatal server error:
+ 186   │ [  1209.733] (EE) failed to create screen resources(EE) 
+ 187   │ [  1209.733] (EE) 
+
+```
+I don't think the log above represent what is happening with Path 1, since Path 1 is started but crashed instantly after.
+
+## Additional context
+
+Nvidia drivers is fine, from outputs from lsmod and glxinfo when I'm running a Plasma DE.
+
+I'm finding if there is a way to get the logs from the Path 1 exit. I may need to do some restarts so this may be in an comment.
+
+## Metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.63, NixOS, 25.05 (Warbler), 25.05.20241201.2c27ab2`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.10`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/store/sgbj0n22b3p8rfvmp46c6qha0qax4wyd-source`
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/360936

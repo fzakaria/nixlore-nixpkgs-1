@@ -1,76 +1,32 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.mtcnn: 0.1.1 -> 1.0.0; fix build
-Date: Mon, 02 Dec 2024 17:51:25 +0000
-Message-ID: <361156.c2512281096@nixpkgs.nixlore.dev>
-In-Reply-To: <361156@nixpkgs.nixlore.dev>
-References: <361156@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ci: Update pinned Nixpkgs
+Date: Mon, 02 Dec 2024 17:52:53 +0000
+Message-ID: <361165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361156#issuecomment-2512281096
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361165
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+From the nixpkgs-unstable channel: https://hydra.nixos.org/eval/1810238#tabs-inputs
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Needed for https://github.com/NixOS/nixpkgs/pull/322537
 
-Command: `nixpkgs-review pr 361156`
+Ran `ci/update-pinned-nixpkgs.sh`, which updated it to the version from this nixpkgs-unstable Hydra eval: https://hydra.nixos.org/eval/1810238#tabs-inputs
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 12 packages built:
-
-- python311Packages.deepface
-- python311Packages.deepface.dist
-- python311Packages.mtcnn
-- python311Packages.mtcnn.dist
-- python311Packages.retinaface
-- python311Packages.retinaface.dist
-- python312Packages.deepface
-- python312Packages.deepface.dist
-- python312Packages.mtcnn
-- python312Packages.mtcnn.dist
-- python312Packages.retinaface
-- python312Packages.retinaface.dist
+Includes https://github.com/NixOS/nixpkgs/pull/359904, ping @NixOS/nix-formatting 
 
 ---
-### `aarch64-linux`
 
-  :white_check_mark: 12 packages built:
+This work is funded by [Tweag](https://tweag.io) and [Antithesis](https://antithesis.com/) :sparkles:
 
-- python311Packages.deepface
-- python311Packages.deepface.dist
-- python311Packages.mtcnn
-- python311Packages.mtcnn.dist
-- python311Packages.retinaface
-- python311Packages.retinaface.dist
-- python312Packages.deepface
-- python312Packages.deepface.dist
-- python312Packages.mtcnn
-- python312Packages.mtcnn.dist
-- python312Packages.retinaface
-- python312Packages.retinaface.dist
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-darwin`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 12 packages built:
-
-- python311Packages.deepface
-- python311Packages.deepface.dist
-- python311Packages.mtcnn
-- python311Packages.mtcnn.dist
-- python311Packages.retinaface
-- python311Packages.retinaface.dist
-- python312Packages.deepface
-- python312Packages.deepface.dist
-- python312Packages.mtcnn
-- python312Packages.mtcnn.dist
-- python312Packages.retinaface
-- python312Packages.retinaface.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/361165
+base-commit: cd519af995cc5fa35c594751a42a02ba6b705ee6

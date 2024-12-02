@@ -1,17 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "rypervenche" <rypervenche@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mqttx-cli: init at 1.11.0
-Date: Mon, 25 Nov 2024 21:29:44 +0000
-Message-ID: <337730.r2459674674@nixpkgs.nixlore.dev>
-In-Reply-To: <337730@nixpkgs.nixlore.dev>
-References: <337730@nixpkgs.nixlore.dev>
+Subject: Re: imagemagic "label" option doesn't produce text
+Date: Mon, 02 Dec 2024 02:00:37 +0000
+Message-ID: <337834.c2510406083@nixpkgs.nixlore.dev>
+In-Reply-To: <337834@nixpkgs.nixlore.dev>
+References: <337834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337730#pullrequestreview-2459674674
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/337834#issuecomment-2510406083
+X-GitHub-Login: rypervenche
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+This looks to have been a local issue. Closing.

@@ -1,33 +1,26 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/53] nixos/networking.nat: remove `with lib;`
-Date: Mon, 02 Dec 2024 23:41:32 +0000
-Message-ID: <361256.patch.67d5229a5928@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/53] nixos/services.nats: remove `with lib;`
+Date: Mon, 02 Dec 2024 23:41:33 +0000
+Message-ID: <361256.patch.b531c785f1d5@nixpkgs.nixlore.dev>
 In-Reply-To: <361256@nixpkgs.nixlore.dev>
 References: <361256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361256/commits/67d5229a5928197ef20f26fab15e73a4980de171
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361256/commits/b531c785f1d50437e1739cc5fe81d109e6826910
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/networking/nat.nix | 70 +++++++++++------------
- 1 file changed, 33 insertions(+), 37 deletions(-)
+ nixos/modules/services/networking/nats.nix | 43 ++++++++++------------
+ 1 file changed, 20 insertions(+), 23 deletions(-)
 
-diff --git a/nixos/modules/services/networking/nat.nix b/nixos/modules/services/networking/nat.nix
-index 71a719d6d8db..2c7eceacc7b8 100644
---- a/nixos/modules/services/networking/nat.nix
-+++ b/nixos/modules/services/networking/nat.nix
-@@ -1,16 +1,12 @@
- # This module enables Network Address Translation (NAT).
- # XXX: todo: support multiple upstream links
- # see http://yesican.chsoft.biz/lartc/MultihomedLinuxNetworking.html
--
- {
-   config,
-   lib,
+diff --git a/nixos/modules/services/networking/nats.nix b/nixos/modules/services/networking/nats.nix
+index 0ab9d9f015c2..85bd1fe7ff53 100644
+--- a/nixos/modules/services/networking/nats.nix
++++ b/nixos/modules/services/networking/nats.nix
+@@ -4,9 +4,6 @@
    pkgs,
    ...
  }:
@@ -36,179 +29,115 @@ index 71a719d6d8db..2c7eceacc7b8 100644
 -
  let
  
-   cfg = config.networking.nat;
-@@ -21,8 +17,8 @@ in
+   cfg = config.services.nats;
+@@ -32,42 +29,42 @@ in
  
    options = {
+     services.nats = {
+-      enable = mkEnableOption "NATS messaging system";
++      enable = lib.mkEnableOption "NATS messaging system";
  
--    networking.nat.enable = mkOption {
--      type = types.bool;
-+    networking.nat.enable = lib.mkOption {
-+      type = lib.types.bool;
-       default = false;
-       description = ''
-         Whether to enable Network Address Translation (NAT). A
-@@ -32,16 +28,16 @@ in
-       '';
+-      user = mkOption {
+-        type = types.str;
++      user = lib.mkOption {
++        type = lib.types.str;
+         default = "nats";
+         description = "User account under which NATS runs.";
+       };
+ 
+-      group = mkOption {
+-        type = types.str;
++      group = lib.mkOption {
++        type = lib.types.str;
+         default = "nats";
+         description = "Group under which NATS runs.";
+       };
+ 
+-      serverName = mkOption {
++      serverName = lib.mkOption {
+         default = "nats";
+         example = "n1-c3";
+-        type = types.str;
++        type = lib.types.str;
+         description = ''
+           Name of the NATS server, must be unique if clustered.
+         '';
+       };
+ 
+-      jetstream = mkEnableOption "JetStream";
++      jetstream = lib.mkEnableOption "JetStream";
+ 
+-      port = mkOption {
++      port = lib.mkOption {
+         default = 4222;
+-        type = types.port;
++        type = lib.types.port;
+         description = ''
+           Port on which to listen.
+         '';
+       };
+ 
+-      dataDir = mkOption {
++      dataDir = lib.mkOption {
+         default = "/var/lib/nats";
+-        type = types.path;
++        type = lib.types.path;
+         description = ''
+           The NATS data directory. Only used if JetStream is enabled, for
+           storing stream metadata and messages.
+@@ -79,10 +76,10 @@ in
+         '';
+       };
+ 
+-      settings = mkOption {
++      settings = lib.mkOption {
+         default = { };
+         type = format.type;
+-        example = literalExpression ''
++        example = lib.literalExpression ''
+           {
+             jetstream = {
+               max_mem = "1G";
+@@ -101,11 +98,11 @@ in
+ 
+   ### Implementation
+ 
+-  config = mkIf cfg.enable {
++  config = lib.mkIf cfg.enable {
+     services.nats.settings = {
+       server_name = cfg.serverName;
+       port = cfg.port;
+-      jetstream = optionalAttrs cfg.jetstream { store_dir = cfg.dataDir; };
++      jetstream = lib.optionalAttrs cfg.jetstream { store_dir = cfg.dataDir; };
      };
  
--    networking.nat.enableIPv6 = mkOption {
--      type = types.bool;
-+    networking.nat.enableIPv6 = lib.mkOption {
-+      type = lib.types.bool;
-       default = false;
-       description = ''
-         Whether to enable IPv6 NAT.
-       '';
+     systemd.services.nats = {
+@@ -113,8 +110,8 @@ in
+       wantedBy = [ "multi-user.target" ];
+       after = [ "network.target" ];
+ 
+-      serviceConfig = mkMerge [
+-        (mkIf (cfg.dataDir == "/var/lib/nats") {
++      serviceConfig = lib.mkMerge [
++        (lib.mkIf (cfg.dataDir == "/var/lib/nats") {
+           StateDirectory = "nats";
+           StateDirectoryMode = "0750";
+         })
+@@ -165,7 +162,7 @@ in
+       ];
      };
  
--    networking.nat.internalInterfaces = mkOption {
--      type = types.listOf types.str;
-+    networking.nat.internalInterfaces = lib.mkOption {
-+      type = lib.types.listOf lib.types.str;
-       default = [ ];
-       example = [ "eth0" ];
-       description = ''
-@@ -51,8 +47,8 @@ in
-       '';
+-    users.users = mkIf (cfg.user == "nats") {
++    users.users = lib.mkIf (cfg.user == "nats") {
+       nats = {
+         description = "NATS daemon user";
+         isSystemUser = true;
+@@ -174,7 +171,7 @@ in
+       };
      };
  
--    networking.nat.internalIPs = mkOption {
--      type = types.listOf types.str;
-+    networking.nat.internalIPs = lib.mkOption {
-+      type = lib.types.listOf lib.types.str;
-       default = [ ];
-       example = [ "192.168.1.0/24" ];
-       description = ''
-@@ -62,8 +58,8 @@ in
-       '';
-     };
- 
--    networking.nat.internalIPv6s = mkOption {
--      type = types.listOf types.str;
-+    networking.nat.internalIPv6s = lib.mkOption {
-+      type = lib.types.listOf lib.types.str;
-       default = [ ];
-       example = [ "fc00::/64" ];
-       description = ''
-@@ -73,8 +69,8 @@ in
-       '';
-     };
- 
--    networking.nat.externalInterface = mkOption {
--      type = types.nullOr types.str;
-+    networking.nat.externalInterface = lib.mkOption {
-+      type = lib.types.nullOr lib.types.str;
-       default = null;
-       example = "eth1";
-       description = ''
-@@ -82,8 +78,8 @@ in
-       '';
-     };
- 
--    networking.nat.externalIP = mkOption {
--      type = types.nullOr types.str;
-+    networking.nat.externalIP = lib.mkOption {
-+      type = lib.types.nullOr lib.types.str;
-       default = null;
-       example = "203.0.113.123";
-       description = ''
-@@ -95,8 +91,8 @@ in
-       '';
-     };
- 
--    networking.nat.externalIPv6 = mkOption {
--      type = types.nullOr types.str;
-+    networking.nat.externalIPv6 = lib.mkOption {
-+      type = lib.types.nullOr lib.types.str;
-       default = null;
-       example = "2001:dc0:2001:11::175";
-       description = ''
-@@ -108,34 +104,34 @@ in
-       '';
-     };
- 
--    networking.nat.forwardPorts = mkOption {
-+    networking.nat.forwardPorts = lib.mkOption {
-       type =
--        with types;
-+        with lib.types;
-         listOf (submodule {
-           options = {
--            sourcePort = mkOption {
-+            sourcePort = lib.mkOption {
-               type = types.either types.int (types.strMatching "[[:digit:]]+:[[:digit:]]+");
-               example = 8080;
-               description = "Source port of the external interface; to specify a port range, use a string with a colon (e.g. \"60000:61000\")";
-             };
- 
--            destination = mkOption {
-+            destination = lib.mkOption {
-               type = types.str;
-               example = "10.0.0.1:80";
-               description = "Forward connection to destination ip:port (or [ipv6]:port); to specify a port range, use ip:start-end";
-             };
- 
--            proto = mkOption {
-+            proto = lib.mkOption {
-               type = types.str;
-               default = "tcp";
-               example = "udp";
-               description = "Protocol of forwarded connection";
-             };
- 
--            loopbackIPs = mkOption {
-+            loopbackIPs = lib.mkOption {
-               type = types.listOf types.str;
-               default = [ ];
--              example = literalExpression ''[ "55.1.2.3" ]'';
-+              example = lib.literalExpression ''[ "55.1.2.3" ]'';
-               description = "Public IPs for NAT reflection; for connections to `loopbackip:sourcePort` from the host itself and from other hosts behind NAT";
-             };
-           };
-@@ -160,8 +156,8 @@ in
-       '';
-     };
- 
--    networking.nat.dmzHost = mkOption {
--      type = types.nullOr types.str;
-+    networking.nat.dmzHost = lib.mkOption {
-+      type = lib.types.nullOr lib.types.str;
-       default = null;
-       example = "10.0.0.1";
-       description = ''
-@@ -172,7 +168,7 @@ in
- 
+-    users.groups = mkIf (cfg.group == "nats") { nats = { }; };
++    users.groups = lib.mkIf (cfg.group == "nats") { nats = { }; };
    };
  
--  config = mkIf config.networking.nat.enable {
-+  config = lib.mkIf config.networking.nat.enable {
- 
-     assertions = [
-       {
-@@ -198,18 +194,18 @@ in
-       kernelModules = [ "nf_nat_ftp" ];
-       kernel.sysctl =
-         {
--          "net.ipv4.conf.all.forwarding" = mkOverride 99 true;
--          "net.ipv4.conf.default.forwarding" = mkOverride 99 true;
-+          "net.ipv4.conf.all.forwarding" = lib.mkOverride 99 true;
-+          "net.ipv4.conf.default.forwarding" = lib.mkOverride 99 true;
-         }
--        // optionalAttrs cfg.enableIPv6 {
-+        // lib.optionalAttrs cfg.enableIPv6 {
-           # Do not prevent IPv6 autoconfiguration.
-           # See <http://strugglers.net/~andy/blog/2011/09/04/linux-ipv6-router-advertisements-and-forwarding/>.
--          "net.ipv6.conf.all.accept_ra" = mkOverride 99 2;
--          "net.ipv6.conf.default.accept_ra" = mkOverride 99 2;
-+          "net.ipv6.conf.all.accept_ra" = lib.mkOverride 99 2;
-+          "net.ipv6.conf.default.accept_ra" = lib.mkOverride 99 2;
- 
-           # Forward IPv6 packets.
--          "net.ipv6.conf.all.forwarding" = mkOverride 99 true;
--          "net.ipv6.conf.default.forwarding" = mkOverride 99 true;
-+          "net.ipv6.conf.all.forwarding" = lib.mkOverride 99 true;
-+          "net.ipv6.conf.default.forwarding" = lib.mkOverride 99 true;
-         };
-     };
- 
+ }

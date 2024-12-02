@@ -1,15 +1,17 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bbox-services: init at 0.6.0
-Date: Mon, 02 Dec 2024 06:19:48 +0000
-Message-ID: <335821.r2471823502@nixpkgs.nixlore.dev>
-In-Reply-To: <335821@nixpkgs.nixlore.dev>
-References: <335821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.hebg: init 0.2.4
+Date: Mon, 02 Dec 2024 10:41:14 +0000
+Message-ID: <335566.r2472344198@nixpkgs.nixlore.dev>
+In-Reply-To: <335566@nixpkgs.nixlore.dev>
+References: <335566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335821#pullrequestreview-2471823502
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335566#pullrequestreview-2472344198
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

@@ -1,56 +1,44 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "Silvan Mosberger" <contact@infinisil.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] ci/eval: don't allow IFD
-Date: Mon, 02 Dec 2024 18:09:39 +0000
-Message-ID: <361168.patch.e4e9f713cb50@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] workflows/eval: Make sure to compare against the push run
+Date: Mon, 02 Dec 2024 18:09:40 +0000
+Message-ID: <361168.patch.9f8839dcaec2@nixpkgs.nixlore.dev>
 In-Reply-To: <361168@nixpkgs.nixlore.dev>
 References: <361168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361168/commits/e4e9f713cb501775d6c21e2e739d0ac7bb8c6044
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361168/commits/9f8839dcaec2d4d23b5c1bca366bea5d194d9250
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5978e7fa2fbec36ba253fb78e5ffaab13f7192bc)
----
- ci/eval/default.nix | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+For PRs whose commits end up as HEAD of master like
+https://github.com/NixOS/nixpkgs/commit/bcc5c141bf43460909b83740e96ceeea6d0f7e12,
+there might be workflow runs associated with both PRs and pushes.
 
-diff --git a/ci/eval/default.nix b/ci/eval/default.nix
-index 1855efc79f5e..efd8d6637a2d 100644
---- a/ci/eval/default.nix
-+++ b/ci/eval/default.nix
-@@ -50,8 +50,12 @@ let
-         export GC_INITIAL_HEAP_SIZE=4g
-         command time -v \
-           nix-instantiate --eval --strict --json --show-trace \
--          $src/pkgs/top-level/release-attrpaths-superset.nix -A paths \
--          --arg enableWarnings false > $out/paths.json
-+            "$src/pkgs/top-level/release-attrpaths-superset.nix" \
-+            -A paths \
-+            -I "$src" \
-+            --option restrict-eval true \
-+            --option allow-import-from-derivation false \
-+            --arg enableWarnings false > $out/paths.json
-         mv "$supportedSystemsPath" $out/systems.json
-       '';
- 
-@@ -84,6 +88,8 @@ let
-         set +e
-         command time -f "Chunk $myChunk on $system done [%MKB max resident, %Es elapsed] %C" \
-           nix-env -f "${nixpkgs}/pkgs/top-level/release-attrpaths-parallel.nix" \
-+          --option restrict-eval true \
-+          --option allow-import-from-derivation false \
-           --query --available \
-           --no-name --attr-path --out-path \
-           --show-trace \
-@@ -93,6 +99,8 @@ let
-           --arg systems "[ \"$system\" ]" \
-           --arg checkMeta ${lib.boolToString checkMeta} \
-           --arg includeBroken ${lib.boolToString includeBroken} \
-+          -I ${nixpkgs} \
-+          -I ${attrpathFile} \
-           > "$outputDir/result/$myChunk"
-         exitCode=$?
-         set -e
+Only the push event is the one that will run fully and should be used to compare against.
+So far it didn't distinguish between the two events, causing it to
+sometimes pick the wrong one and then fail to download non-existent
+artifacts: https://github.com/NixOS/nixpkgs/actions/runs/12092053414/job/33721377179
+
+This commit fixes that by ensuring that the push event result is
+compared against
+
+(cherry picked from commit b3e8e251f3087eaa971a087f9948bbf21ae3d14d)
+---
+ .github/workflows/eval.yml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
+index 90be4670e414..1494d97141bb 100644
+--- a/.github/workflows/eval.yml
++++ b/.github/workflows/eval.yml
+@@ -168,7 +168,7 @@ jobs:
+         run: |
+           # Get the latest eval.yml workflow run for the PR's base commit
+           if ! run=$(gh api --method GET /repos/"$REPOSITORY"/actions/workflows/eval.yml/runs \
+-            -f head_sha="$BASE_SHA" \
++            -f head_sha="$BASE_SHA" -f event=push \
+             --jq '.workflow_runs | sort_by(.run_started_at) | .[-1]') \
+             || [[ -z "$run" ]]; then
+             echo "Could not find an eval.yml workflow run for $BASE_SHA, cannot make comparison"

@@ -1,48 +1,47 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] invidious: clean derivation
-Date: Mon, 02 Dec 2024 12:54:05 +0000
-Message-ID: <361075.patch.9c2b00707f4b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] invidious: fix playback for proxied video streaming
+Date: Mon, 02 Dec 2024 12:54:06 +0000
+Message-ID: <361075.patch.368521271ade@nixpkgs.nixlore.dev>
 In-Reply-To: <361075@nixpkgs.nixlore.dev>
 References: <361075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361075/commits/9c2b00707f4baf6ef05c569cc7e59223b338285b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361075/commits/368521271adeb56306ac9a29aeb6601ef6039cc9
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6e266cd41623dc3f72a589c6474fbb652ecca15d)
+(cherry picked from commit 0cc514472fac619bf4634e99963a474ab628847a)
 ---
- pkgs/by-name/in/invidious/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/in/invidious/package.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
 diff --git a/pkgs/by-name/in/invidious/package.nix b/pkgs/by-name/in/invidious/package.nix
-index 4a7d9de5d579..6157e59d01da 100644
+index 6157e59d01da..17ef1504e805 100644
 --- a/pkgs/by-name/in/invidious/package.nix
 +++ b/pkgs/by-name/in/invidious/package.nix
-@@ -34,7 +34,7 @@ crystal.buildCrystalPackage rec {
-     owner = "iv-org";
-     repo = "invidious";
-     fetchSubmodules = true;
--    rev = versions.invidious.rev or "v${version}";
-+    rev = versions.invidious.rev or "refs/tags/v${version}";
-     inherit (versions.invidious) hash;
-   };
+@@ -3,6 +3,7 @@
+   callPackage,
+   crystal,
+   fetchFromGitHub,
++  fetchpatch,
+   librsvg,
+   pkg-config,
+   libxml2,
+@@ -86,6 +87,15 @@ crystal.buildCrystalPackage rec {
+     sqlite
+   ];
  
-@@ -128,12 +128,12 @@ crystal.buildCrystalPackage rec {
-     updateScript = ./update.sh;
-   };
- 
--  meta = with lib; {
-+  meta = {
-     description = "Open source alternative front-end to YouTube";
-     mainProgram = "invidious";
-     homepage = "https://invidious.io/";
--    license = licenses.agpl3Plus;
--    maintainers = with maintainers; [
-+    license = lib.licenses.agpl3Plus;
-+    maintainers = with lib.maintainers; [
-       _999eagle
-       GaetanLepage
-       sbruder
++  patches = [
++    # Fix proxied video streaming: https://github.com/iv-org/invidious/pull/4992
++    (fetchpatch {
++      name = "invidious-fix-video-proxy.patch";
++      url = "https://github.com/iv-org/invidious/compare/aa33d9b7ec5a41867c256542653ad8465fe22e7f~1...3ac8978e96069e58a02e91fc29bf52b8fc651d5c.patch";
++      hash = "sha256-xENsVRfEE9ACLiniOgGMDfdC0ZtJge1e1Lak2orLJro=";
++    })
++  ];
++
+   format = "crystal";
+   shardsFile = ./shards.nix;
+   crystalBinaries.invidious = {

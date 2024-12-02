@@ -1,30 +1,17 @@
-From: "David McFarland" <corngood@gmail.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python312Packages.pythonnet: use correct dotnet sdk in fetch-deps
-Date: Mon, 02 Dec 2024 00:41:06 +0000
-Message-ID: <360923.patch.58c00ebdac71@nixpkgs.nixlore.dev>
-In-Reply-To: <360923@nixpkgs.nixlore.dev>
-References: <360923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.tiny-devicons-auto-colors-nvim: init at 2024-08-23
+Date: Mon, 02 Dec 2024 00:41:37 +0000
+Message-ID: <360919.c2510342681@nixpkgs.nixlore.dev>
+In-Reply-To: <360919@nixpkgs.nixlore.dev>
+References: <360919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360923/commits/58c00ebdac710f9bf3d5bfad931dbc46c1f4dcb8
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360919#issuecomment-2510342681
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pythonnet/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+> It dependents on `nvim-web-devicons` https://github.com/rachartier/tiny-devicons-auto-colors.nvim/blob/a39fa4c92268832f6034306793b8acbfec2a7549/lua/tiny-devicons-auto-colors/config.lua#L125
 
-diff --git a/pkgs/development/python-modules/pythonnet/default.nix b/pkgs/development/python-modules/pythonnet/default.nix
-index ef97c0e1c477..2cadb7777415 100644
---- a/pkgs/development/python-modules/pythonnet/default.nix
-+++ b/pkgs/development/python-modules/pythonnet/default.nix
-@@ -28,6 +28,7 @@ let
-     projectFile = "src/runtime/Python.Runtime.csproj";
-     testProjectFile = "src/testing/Python.Test.csproj";
-     nugetDeps = ./deps.nix;
-+    dotnet-sdk = dotnet-sdk_6;
-   };
- in
- buildPythonPackage {
+We're not bundling that dependency anymore in vimPlugins. That's going to be a nativeCheckInput in https://github.com/NixOS/nixpkgs/pull/352277. But, since it's a pcall in an apply function it doesn't even matter there. Context: https://github.com/NixOS/nixpkgs/pull/358809 and https://github.com/NixOS/nixpkgs/pull/359307#discussion_r1858701487, pulling in certain dependencies that can be mocked by other plugins can cause issues for users so in matrix we talked about not including these automatically.

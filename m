@@ -1,40 +1,52 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zoom-us: 6.2.10 -> 6.2.11
-Date: Mon, 02 Dec 2024 13:57:19 +0000
-Message-ID: <361097@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zoom-us: 6.2.10 -> 6.2.11
+Date: Mon, 02 Dec 2024 13:57:20 +0000
+Message-ID: <361097.patch.aeccc55bcb45@nixpkgs.nixlore.dev>
+In-Reply-To: <361097@nixpkgs.nixlore.dev>
+References: <361097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361097
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361097/commits/aeccc55bcb4563abb6c5985ee105a7acaf181e4d
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Release notes for the Zoom Workplace app](https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0061222)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/361097
-base-commit: 5b1ae7b5fa40d62dc3b254a718668445a45ec9e5
+ pkgs/by-name/zo/zoom-us/package.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/zo/zoom-us/package.nix b/pkgs/by-name/zo/zoom-us/package.nix
+index 3e30acbd820f..8cc0e23c6a8c 100644
+--- a/pkgs/by-name/zo/zoom-us/package.nix
++++ b/pkgs/by-name/zo/zoom-us/package.nix
+@@ -49,23 +49,23 @@ let
+   # and often with different versions.  We write them on three lines
+   # like this (rather than using {}) so that the updater script can
+   # find where to edit them.
+-  versions.aarch64-darwin = "6.2.10.43047";
+-  versions.x86_64-darwin = "6.2.10.43047";
+-  versions.x86_64-linux = "6.2.10.4983";
++  versions.aarch64-darwin = "6.2.11.43613";
++  versions.x86_64-darwin = "6.2.11.43613";
++  versions.x86_64-linux = "6.2.11.5069";
+ 
+   srcs = {
+     aarch64-darwin = fetchurl {
+       url = "https://zoom.us/client/${versions.aarch64-darwin}/zoomusInstallerFull.pkg?archType=arm64";
+       name = "zoomusInstallerFull.pkg";
+-      hash = "sha256-i6ZO6Gp0PL200oklp7NJ56jGKF/nvuo54EazyfBU0Eo=";
++      hash = "sha256-3W0ohT62vn6vdzGq4YVcaM1kEe9oRxWOavGP/+1fhZc=";
+     };
+     x86_64-darwin = fetchurl {
+       url = "https://zoom.us/client/${versions.x86_64-darwin}/zoomusInstallerFull.pkg";
+-      hash = "sha256-lqmRjIre20VG9gkd7ISosABwYdLaHQDnSPYFKJZKh4Q=";
++      hash = "sha256-NnnY31fj0Bl1DLEghajf1bH2/bCewzzWZGP4bvIvvyk=";
+     };
+     x86_64-linux = fetchurl {
+       url = "https://zoom.us/client/${versions.x86_64-linux}/zoom_x86_64.pkg.tar.xz";
+-      hash = "sha256-lPUKxkXI3yB/fCY05kQSJhTGSsU6v+t8nq5H6FLwhrk=";
++      hash = "sha256-k8T/lmfgAFxW1nwEyh61lagrlHP5geT2tA7e5j61+qw=";
+     };
+   };
+ 

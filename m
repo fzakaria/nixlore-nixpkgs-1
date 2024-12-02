@@ -1,50 +1,161 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "Alexis Hildebrandt" <afh@surryhill.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] got: 0.106 -> 0.108, format, use nix-update-script, fix darwin build
-Date: Mon, 02 Dec 2024 04:25:11 +0000
-Message-ID: <360965@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] got: format
+Date: Mon, 02 Dec 2024 04:25:12 +0000
+Message-ID: <360965.patch.36cb620fb6ec@nixpkgs.nixlore.dev>
+In-Reply-To: <360965@nixpkgs.nixlore.dev>
+References: <360965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360965
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360965/commits/36cb620fb6ece5bf2f8ec521fdedb72a94f4d2e8
 X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* Update to 0.108
-* Format using [nixfmt](https://github.com/NixOS/nixfmt)
-* Use `nix-update-script` for automated updates using [r-ryantm](https://github.com/r-ryantm)
-* Fix darwin build by using `apple-sdk_15` as a buildInput instead of using `overrideSDK`
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/go/got/package.nix | 110 +++++++++++++++++++-------------
+ 1 file changed, 66 insertions(+), 44 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/360965
-base-commit: 92621ce0bd8b7ba311bdb00f2b35cbcb187d6438
+diff --git a/pkgs/by-name/go/got/package.nix b/pkgs/by-name/go/got/package.nix
+index 3259ce5711e6..a9b873a9dcae 100644
+--- a/pkgs/by-name/go/got/package.nix
++++ b/pkgs/by-name/go/got/package.nix
+@@ -1,29 +1,34 @@
+-{ lib
+-, stdenv
+-, fetchurl
+-, pkg-config
+-, libressl
+-, libbsd
+-, libevent
+-, libuuid
+-, libossp_uuid
+-, libmd
+-, zlib
+-, ncurses
+-, bison
+-, autoPatchelfHook
+-, testers
+-, signify
+-, overrideSDK
+-, withSsh ? true, openssh
+-# Default editor to use when neither VISUAL nor EDITOR are defined
+-, defaultEditor ? null
++{
++  lib,
++  stdenv,
++  fetchurl,
++  pkg-config,
++  libressl,
++  libbsd,
++  libevent,
++  libuuid,
++  libossp_uuid,
++  libmd,
++  zlib,
++  ncurses,
++  bison,
++  autoPatchelfHook,
++  testers,
++  signify,
++  overrideSDK,
++  nix-update-script,
++  withSsh ? true,
++  openssh,
++  # Default editor to use when neither VISUAL nor EDITOR are defined
++  defaultEditor ? null,
+ }:
+ 
+ let
+-  stdenv' = if stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64
+-    then overrideSDK stdenv "11.0"
+-    else stdenv;
++  stdenv' =
++    if stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64 then
++      overrideSDK stdenv "11.0"
++    else
++      stdenv;
+ in
+ stdenv'.mkDerivation (finalAttrs: {
+   pname = "got";
+@@ -34,11 +39,20 @@ stdenv'.mkDerivation (finalAttrs: {
+     hash = "sha256-MHnXQsElBH3jOd2SPXXQuWCZWjpLVn7QjvNtESvbB8w=";
+   };
+ 
+-  nativeBuildInputs = [ pkg-config bison ]
+-    ++ lib.optionals stdenv.hostPlatform.isLinux [ autoPatchelfHook ];
++  nativeBuildInputs = [
++    pkg-config
++    bison
++  ] ++ lib.optionals stdenv.hostPlatform.isLinux [ autoPatchelfHook ];
+ 
+-  buildInputs = [ libressl libbsd libevent libuuid libmd zlib ncurses ]
+-    ++ lib.optionals stdenv.hostPlatform.isDarwin [ libossp_uuid ];
++  buildInputs = [
++    libressl
++    libbsd
++    libevent
++    libuuid
++    libmd
++    zlib
++    ncurses
++  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ libossp_uuid ];
+ 
+   preConfigure = lib.optionalString stdenv.hostPlatform.isDarwin ''
+     # The configure script assumes dependencies on Darwin are installed via
+@@ -48,22 +62,27 @@ stdenv'.mkDerivation (finalAttrs: {
+   '';
+ 
+   env.NIX_CFLAGS_COMPILE = toString (
+-  lib.optionals (defaultEditor != null) [
+-    ''-DGOT_DEFAULT_EDITOR="${lib.getExe defaultEditor}"''
+-  ] ++ lib.optionals withSsh [
+-    ''-DGOT_DIAL_PATH_SSH="${lib.getExe openssh}"''
+-    ''-DGOT_TAG_PATH_SSH_KEYGEN="${lib.getExe' openssh "ssh-keygen"}"''
+-  ] ++ lib.optionals stdenv.hostPlatform.isLinux [
+-    ''-DGOT_TAG_PATH_SIGNIFY="${lib.getExe signify}"''
+-  ] ++ lib.optionals stdenv.cc.isClang [
+-    "-Wno-error=implicit-function-declaration"
+-    "-Wno-error=int-conversion"
+-  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-    # error: conflicting types for 'strmode'
+-    "-DHAVE_STRMODE=1"
+-    # Undefined symbols for architecture arm64: "_bsd_getopt"
+-    "-include getopt.h"
+-  ]);
++    lib.optionals (defaultEditor != null) [
++      ''-DGOT_DEFAULT_EDITOR="${lib.getExe defaultEditor}"''
++    ]
++    ++ lib.optionals withSsh [
++      ''-DGOT_DIAL_PATH_SSH="${lib.getExe openssh}"''
++      ''-DGOT_TAG_PATH_SSH_KEYGEN="${lib.getExe' openssh "ssh-keygen"}"''
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isLinux [
++      ''-DGOT_TAG_PATH_SIGNIFY="${lib.getExe signify}"''
++    ]
++    ++ lib.optionals stdenv.cc.isClang [
++      "-Wno-error=implicit-function-declaration"
++      "-Wno-error=int-conversion"
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isDarwin [
++      # error: conflicting types for 'strmode'
++      "-DHAVE_STRMODE=1"
++      # Undefined symbols for architecture arm64: "_bsd_getopt"
++      "-include getopt.h"
++    ]
++  );
+ 
+   passthru.tests.version = testers.testVersion {
+     package = finalAttrs.finalPackage;
+@@ -83,7 +102,10 @@ stdenv'.mkDerivation (finalAttrs: {
+     '';
+     homepage = "https://gameoftrees.org";
+     license = lib.licenses.isc;
+-    maintainers = with lib.maintainers; [ abbe afh ];
++    maintainers = with lib.maintainers; [
++      abbe
++      afh
++    ];
+     mainProgram = "got";
+     platforms = with lib.platforms; darwin ++ linux;
+   };

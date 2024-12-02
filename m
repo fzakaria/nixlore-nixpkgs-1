@@ -1,42 +1,74 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "selkie-diligent" <selkie-diligent@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] protolint: 0.50.5 -> 0.51.0
-Date: Mon, 02 Dec 2024 01:52:27 +0000
-Message-ID: <360938.patch.354d805e270c@nixpkgs.nixlore.dev>
-In-Reply-To: <360938@nixpkgs.nixlore.dev>
-References: <360938@nixpkgs.nixlore.dev>
+Subject: sourcehut: gitsrht produces errors due to deprecated usage of pygit2.Oid.hex
+Date: Mon, 02 Dec 2024 01:52:49 +0000
+Message-ID: <360939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360938/commits/354d805e270c326897ce60072a75d21e56fe0ead
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/360939
+X-GitHub-Login: selkie-diligent
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/protolint/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Describe the bug
 
-diff --git a/pkgs/by-name/pr/protolint/package.nix b/pkgs/by-name/pr/protolint/package.nix
-index 7f58ceab0dba..1df3383d1530 100644
---- a/pkgs/by-name/pr/protolint/package.nix
-+++ b/pkgs/by-name/pr/protolint/package.nix
-@@ -1,16 +1,16 @@
- { lib, buildGoModule, fetchFromGitHub }:
- buildGoModule rec {
-   pname = "protolint";
--  version = "0.50.5";
-+  version = "0.51.0";
- 
-   src = fetchFromGitHub {
-     owner = "yoheimuta";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-dJurnM+AXdAd0/WBfnGT8KfpLmKHd5YAIZvMj5HHibI=";
-+    hash = "sha256-q5Ck9p4UXmOur4mtQZ8nbBeXKCi5F++N5JU+E+sSHFk=";
-   };
- 
--  vendorHash = "sha256-pjDVOD6McJdER+BbUckKt4WW/AXsCxdA2nNn8iWSlGE=";
-+  vendorHash = "sha256-u4KLYzM1A3t7qdIdbOw6rYPIBnO7TXKjxSgSUNB+Pcg=";
- 
-   # Something about the way we run tests causes issues. It doesn't happen
-   # when using "go test" directly:
+On https://github.com/NixOS/nixpkgs/commit/62c435d93bf046a5396f3016472e8f7c8e2aed65 (nixos-24.11) the gitsrht service reports several tracebacks with the same error ` AttributeError: '_pygit2.Oid' object has no attribute 'hex'`
+
+Here an excerpt from the journal:
+```
+Traceback (most recent call last):
+  File "/nix/store/43w1n2hfdq4p88bh0f379w4dlddqlgmf-python3-3.12.7-env/lib/python3.12/site-packages/flask/app.py", line 2190, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/43w1n2hfdq4p88bh0f379w4dlddqlgmf-python3-3.12.7-env/lib/python3.12/site-packages/flask/app.py", line 1486, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/43w1n2hfdq4p88bh0f379w4dlddqlgmf-python3-3.12.7-env/lib/python3.12/site-packages/flask/app.py", line 1484, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/43w1n2hfdq4p88bh0f379w4dlddqlgmf-python3-3.12.7-env/lib/python3.12/site-packages/flask/app.py", line 1469, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/43w1n2hfdq4p88bh0f379w4dlddqlgmf-python3-3.12.7-env/lib/python3.12/site-packages/gitsrht/blueprints/repo.py", line 146, in summary
+    readme = get_readme(repo, git_repo, tip,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/43w1n2hfdq4p88bh0f379w4dlddqlgmf-python3-3.12.7-env/lib/python3.12/site-packages/gitsrht/blueprints/repo.py", line 90, in get_readme
+    return get_formatted_readme("git.sr.ht:git", file_finder, content_getter,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/43w1n2hfdq4p88bh0f379w4dlddqlgmf-python3-3.12.7-env/lib/python3.12/site-packages/scmsrht/formatting.py", line 27, in get_formatted_readme
+    content_hash, user_obj = file_finder(name)
+                             ^^^^^^^^^^^^^^^^^
+  File "/nix/store/43w1n2hfdq4p88bh0f379w4dlddqlgmf-python3-3.12.7-env/lib/python3.12/site-packages/gitsrht/blueprints/repo.py", line 84, in file_finder
+    return blob.id.hex, blob
+           ^^^^^^^^^^^
+AttributeError: '_pygit2.Oid' object has no attribute 'hex'
+```
+## Steps To Reproduce
+
+Steps to reproduce the behavior:
+
+1. Setup sourcehut with gitsrht
+2. Create a repository
+3. Try accessing created repository on the web-frontend
+
+## Additional context
+
+It seems like this is fixed upstream https://git.sr.ht/~sircmpwn/git.sr.ht/commit/478457affd15f760c59944e0d73736ebfeaa2f4c and the gitsrht package just needs an update?
+
+## Notify maintainers
+
+@christoph-heiss @eadwu
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/360939

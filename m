@@ -1,38 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.flask-allowed-hosts: 1.1.2 -> 1.2.0
-Date: Mon, 02 Dec 2024 16:02:22 +0000
-Message-ID: <361132.patch.2596f0e21c13@nixpkgs.nixlore.dev>
-In-Reply-To: <361132@nixpkgs.nixlore.dev>
-References: <361132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] writableDirWrapper: init
+Date: Mon, 02 Dec 2024 16:02:30 +0000
+Message-ID: <361114.rc1866117631@nixpkgs.nixlore.dev>
+In-Reply-To: <361114.r2473112944@nixpkgs.nixlore.dev>
+References: <361114@nixpkgs.nixlore.dev> <361114.r2473112944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361132/commits/2596f0e21c134c219c70b059684275b052778789
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361114#discussion_r1866117631
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/flask-allowed-hosts/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/build-support/writable-dir-wrapper/default.nix b/pkgs/build-support/writable-dir-wrapper/default.nix
+> @@ -0,0 +1,186 @@
+> [...]
+> +    "exec"
+> +  ];
+> +
+> +  unlinkCommand = link: ''find "${path}/${link.dst or ""}" -type l -lname "${link.src}" -delete'';
+> +  linkCommand = link: ''
+> +    mkdir -p ./${link.dst or ""};
+> +    lndir -silent ${link.src} "./${link.dst or ""}"
+> +  '';
 
-diff --git a/pkgs/development/python-modules/flask-allowed-hosts/default.nix b/pkgs/development/python-modules/flask-allowed-hosts/default.nix
-index 0d50d9fda344..f621ee2b81fc 100644
---- a/pkgs/development/python-modules/flask-allowed-hosts/default.nix
-+++ b/pkgs/development/python-modules/flask-allowed-hosts/default.nix
-@@ -8,13 +8,13 @@
- 
- buildPythonPackage rec {
-   pname = "flask-allowed-hosts";
--  version = "1.1.2";
-+  version = "1.2.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit version;
-     pname = "flask_allowed_hosts";
--    hash = "sha256-l25bZlJkOVI+S+HtAK22ZGULP95evx2NASA9ViIax7Q=";
-+    hash = "sha256-LL0Vm33R0BYo8IKyjAzpvO7ls4EfcPx3cx3OU6OsE6s=";
-   };
- 
-   build-system = [ setuptools ];
+```suggestion
+  linkCommand = { src, dst ? ""}: ''
+    mkdir -p ./${dst}; 
+    ${lndir} -silent ${src} "./${dst}"
+  '';
+```

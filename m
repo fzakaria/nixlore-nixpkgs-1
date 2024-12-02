@@ -1,221 +1,185 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/48] nixos/services.tailscale: remove `with lib;`
-Date: Mon, 02 Dec 2024 23:49:11 +0000
-Message-ID: <361257.patch.382850477a22@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/48] nixos/services.tayga: remove `with lib;`
+Date: Mon, 02 Dec 2024 23:49:12 +0000
+Message-ID: <361257.patch.88ce095b32ee@nixpkgs.nixlore.dev>
 In-Reply-To: <361257@nixpkgs.nixlore.dev>
 References: <361257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361257/commits/382850477a226a54d9d11abaf4e1ee99477d65ca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361257/commits/88ce095b32eeabb0e24eb8f24abc03eb2b926581
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../modules/services/networking/tailscale.nix | 85 +++++++++----------
- 1 file changed, 41 insertions(+), 44 deletions(-)
+ nixos/modules/services/networking/tayga.nix | 64 ++++++++++-----------
+ 1 file changed, 31 insertions(+), 33 deletions(-)
 
-diff --git a/nixos/modules/services/networking/tailscale.nix b/nixos/modules/services/networking/tailscale.nix
-index d30193ecc129..349b970b4e96 100644
---- a/nixos/modules/services/networking/tailscale.nix
-+++ b/nixos/modules/services/networking/tailscale.nix
-@@ -1,50 +1,47 @@
+diff --git a/nixos/modules/services/networking/tayga.nix b/nixos/modules/services/networking/tayga.nix
+index 9f118b243e90..8151a4073231 100644
+--- a/nixos/modules/services/networking/tayga.nix
++++ b/nixos/modules/services/networking/tayga.nix
+@@ -1,6 +1,4 @@
  { config, lib, pkgs, ... }:
 -
 -with lib;
--
  let
-   cfg = config.services.tailscale;
-   isNetworkd = config.networking.useNetworkd;
- in {
--  meta.maintainers = with maintainers; [ mbaillie mfrw ];
-+  meta.maintainers = with lib.maintainers; [ mbaillie mfrw ];
+   cfg = config.services.tayga;
  
-   options.services.tailscale = {
--    enable = mkEnableOption "Tailscale client daemon";
-+    enable = lib.mkEnableOption "Tailscale client daemon";
+@@ -11,26 +9,26 @@ let
+     tun-device ${cfg.tunDevice}
  
--    port = mkOption {
--      type = types.port;
-+    port = lib.mkOption {
-+      type = lib.types.port;
-       default = 41641;
-       description = "The port to listen on for tunnel traffic (0=autoselect).";
+     ipv4-addr ${cfg.ipv4.address}
+-    ${optionalString (cfg.ipv6.address != null) "ipv6-addr ${cfg.ipv6.address}"}
++    ${lib.optionalString (cfg.ipv6.address != null) "ipv6-addr ${cfg.ipv6.address}"}
+ 
+     prefix ${strAddr cfg.ipv6.pool}
+     dynamic-pool ${strAddr cfg.ipv4.pool}
+     data-dir ${cfg.dataDir}
+ 
+-    ${concatStringsSep "\n" (mapAttrsToList (ipv4: ipv6: "map " + ipv4 + " " + ipv6) cfg.mappings)}
++    ${lib.concatStringsSep "\n" (lib.mapAttrsToList (ipv4: ipv6: "map " + ipv4 + " " + ipv6) cfg.mappings)}
+   '';
+ 
+   addrOpts = v:
+     assert v == 4 || v == 6;
+     {
+       options = {
+-        address = mkOption {
+-          type = types.str;
++        address = lib.mkOption {
++          type = lib.types.str;
+           description = "IPv${toString v} address.";
+         };
+ 
+-        prefixLength = mkOption {
+-          type = types.addCheck types.int (n: n >= 0 && n <= (if v == 4 then 32 else 128));
++        prefixLength = lib.mkOption {
++          type = lib.types.addCheck lib.types.int (n: n >= 0 && n <= (if v == 4 then 32 else 128));
+           description = ''
+             Subnet mask of the interface, specified as the number of
+             bits in the prefix ("${if v == 4 then "24" else "64"}").
+@@ -42,20 +40,20 @@ let
+   versionOpts = v: {
+     options = {
+       router = {
+-        address = mkOption {
+-          type = types.str;
++        address = lib.mkOption {
++          type = lib.types.str;
+           description = "The IPv${toString v} address of the router.";
+         };
+       };
+ 
+-      address = mkOption {
+-        type = types.nullOr types.str;
++      address = lib.mkOption {
++        type = lib.types.nullOr lib.types.str;
+         default = null;
+         description = "The source IPv${toString v} address of the TAYGA server.";
+       };
+ 
+-      pool = mkOption {
+-        type = with types; nullOr (submodule (addrOpts v));
++      pool = lib.mkOption {
++        type = with lib.types; nullOr (submodule (addrOpts v));
+         description = "The pool of IPv${toString v} addresses which are used for translation.";
+       };
      };
+@@ -64,14 +62,14 @@ in
+ {
+   options = {
+     services.tayga = {
+-      enable = mkEnableOption "Tayga";
++      enable = lib.mkEnableOption "Tayga";
  
--    interfaceName = mkOption {
--      type = types.str;
-+    interfaceName = lib.mkOption {
-+      type = lib.types.str;
-       default = "tailscale0";
-       description = ''The interface name for tunnel traffic. Use "userspace-networking" (beta) to not use TUN.'';
-     };
+-      package = mkPackageOption pkgs "tayga" { };
++      package = lib.mkPackageOption pkgs "tayga" { };
  
--    permitCertUid = mkOption {
--      type = types.nullOr types.nonEmptyStr;
-+    permitCertUid = lib.mkOption {
-+      type = lib.types.nullOr lib.types.nonEmptyStr;
-       default = null;
-       description = "Username or user ID of the user allowed to to fetch Tailscale TLS certificates for the node.";
-     };
+-      ipv4 = mkOption {
+-        type = types.submodule (versionOpts 4);
++      ipv4 = lib.mkOption {
++        type = lib.types.submodule (versionOpts 4);
+         description = "IPv4-specific configuration.";
+-        example = literalExpression ''
++        example = lib.literalExpression ''
+           {
+             address = "192.0.2.0";
+             router = {
+@@ -85,10 +83,10 @@ in
+         '';
+       };
  
--    disableTaildrop = mkOption {
-+    disableTaildrop = lib.mkOption {
-       default = false;
--      type = types.bool;
-+      type = lib.types.bool;
-       description = "Whether to disable the Taildrop feature for sending files between nodes.";
-     };
+-      ipv6 = mkOption {
+-        type = types.submodule (versionOpts 6);
++      ipv6 = lib.mkOption {
++        type = lib.types.submodule (versionOpts 6);
+         description = "IPv6-specific configuration.";
+-        example = literalExpression ''
++        example = lib.literalExpression ''
+           {
+             address = "2001:db8::1";
+             router = {
+@@ -102,23 +100,23 @@ in
+         '';
+       };
  
-     package = lib.mkPackageOption pkgs "tailscale" {};
+-      dataDir = mkOption {
+-        type = types.path;
++      dataDir = lib.mkOption {
++        type = lib.types.path;
+         default = "/var/lib/tayga";
+         description = "Directory for persistent data.";
+       };
  
--    openFirewall = mkOption {
-+    openFirewall = lib.mkOption {
-       default = false;
--      type = types.bool;
-+      type = lib.types.bool;
-       description = "Whether to open the firewall for the specified port.";
-     };
+-      tunDevice = mkOption {
+-        type = types.str;
++      tunDevice = lib.mkOption {
++        type = lib.types.str;
+         default = "nat64";
+         description = "Name of the nat64 tun device.";
+       };
  
--    useRoutingFeatures = mkOption {
--      type = types.enum [ "none" "client" "server" "both" ];
-+    useRoutingFeatures = lib.mkOption {
-+      type = lib.types.enum [ "none" "client" "server" "both" ];
-       default = "none";
-       example = "server";
-       description = ''
-@@ -57,8 +54,8 @@ in {
-       '';
-     };
- 
--    authKeyFile = mkOption {
--      type = types.nullOr types.path;
-+    authKeyFile = lib.mkOption {
-+      type = lib.types.nullOr lib.types.path;
-       default = null;
-       example = "/run/secrets/tailscale_key";
-       description = ''
-@@ -67,21 +64,21 @@ in {
-       '';
-     };
- 
--    authKeyParameters = mkOption {
--      type = types.submodule {
-+    authKeyParameters = lib.mkOption {
-+      type = lib.types.submodule {
-         options = {
--          ephemeral = mkOption {
--            type = types.nullOr types.bool;
-+          ephemeral = lib.mkOption {
-+            type = lib.types.nullOr lib.types.bool;
-             default = null;
-             description = "Whether to register as an ephemeral node.";
-           };
--          preauthorized = mkOption {
--            type = types.nullOr types.bool;
-+          preauthorized = lib.mkOption {
-+            type = lib.types.nullOr lib.types.bool;
-             default = null;
-             description = "Whether to skip manual device approval.";
-           };
--          baseURL = mkOption {
--            type = types.nullOr types.str;
-+          baseURL = lib.mkOption {
-+            type = lib.types.nullOr lib.types.str;
-             default = null;
-             description = "Base URL for the Tailscale API.";
-           };
-@@ -94,31 +91,31 @@ in {
-       '';
-     };
- 
--    extraUpFlags = mkOption {
-+    extraUpFlags = lib.mkOption {
-       description = ''
-         Extra flags to pass to {command}`tailscale up`. Only applied if `authKeyFile` is specified.";
-       '';
--      type = types.listOf types.str;
-+      type = lib.types.listOf lib.types.str;
-       default = [];
-       example = ["--ssh"];
-     };
- 
--    extraSetFlags = mkOption {
-+    extraSetFlags = lib.mkOption {
-       description = "Extra flags to pass to {command}`tailscale set`.";
--      type = types.listOf types.str;
-+      type = lib.types.listOf lib.types.str;
-       default = [];
-       example = ["--advertise-exit-node"];
-     };
- 
--    extraDaemonFlags = mkOption {
-+    extraDaemonFlags = lib.mkOption {
-       description = "Extra flags to pass to {command}`tailscaled`.";
--      type = types.listOf types.str;
-+      type = lib.types.listOf lib.types.str;
-       default = [];
-       example = ["--no-logs-no-support"];
+-      mappings = mkOption {
+-        type = types.attrsOf types.str;
++      mappings = lib.mkOption {
++        type = lib.types.attrsOf lib.types.str;
+         default = {};
+         description = "Static IPv4 -> IPv6 host mappings.";
+-        example = literalExpression ''
++        example = lib.literalExpression ''
+           {
+             "192.168.5.42" = "2001:db8:1:4444::1";
+             "192.168.5.43" = "2001:db8:1:4444::2";
+@@ -129,10 +127,10 @@ in
      };
    };
  
 -  config = mkIf cfg.enable {
 +  config = lib.mkIf cfg.enable {
-     environment.systemPackages = [ cfg.package ]; # for the CLI
-     systemd.packages = [ cfg.package ];
-     systemd.services.tailscaled = {
-@@ -152,7 +149,7 @@ in {
-       stopIfChanged = false;
-     };
- 
--    systemd.services.tailscaled-autoconnect = mkIf (cfg.authKeyFile != null) {
-+    systemd.services.tailscaled-autoconnect = lib.mkIf (cfg.authKeyFile != null) {
-       after = ["tailscaled.service"];
-       wants = ["tailscaled.service"];
-       wantedBy = [ "multi-user.target" ];
-@@ -177,12 +174,12 @@ in {
-         done
-         status=$(${statusCommand})
-         if [[ "$status" == "NeedsLogin" || "$status" == "NeedsMachineAuth" ]]; then
--          ${lib.getExe cfg.package} up --auth-key "$(cat ${cfg.authKeyFile})${params}" ${escapeShellArgs cfg.extraUpFlags}
-+          ${lib.getExe cfg.package} up --auth-key "$(cat ${cfg.authKeyFile})${params}" ${lib.escapeShellArgs cfg.extraUpFlags}
-         fi
-       '';
-     };
- 
--    systemd.services.tailscaled-set = mkIf (cfg.extraSetFlags != []) {
-+    systemd.services.tailscaled-set = lib.mkIf (cfg.extraSetFlags != []) {
-       after = ["tailscaled.service"];
-       wants = ["tailscaled.service"];
-       wantedBy = [ "multi-user.target" ];
-@@ -190,22 +187,22 @@ in {
-         Type = "oneshot";
-       };
-       script = ''
--        ${lib.getExe cfg.package} set ${escapeShellArgs cfg.extraSetFlags}
-+        ${lib.getExe cfg.package} set ${lib.escapeShellArgs cfg.extraSetFlags}
-       '';
-     };
- 
--    boot.kernel.sysctl = mkIf (cfg.useRoutingFeatures == "server" || cfg.useRoutingFeatures == "both") {
--      "net.ipv4.conf.all.forwarding" = mkOverride 97 true;
--      "net.ipv6.conf.all.forwarding" = mkOverride 97 true;
-+    boot.kernel.sysctl = lib.mkIf (cfg.useRoutingFeatures == "server" || cfg.useRoutingFeatures == "both") {
-+      "net.ipv4.conf.all.forwarding" = lib.mkOverride 97 true;
-+      "net.ipv6.conf.all.forwarding" = lib.mkOverride 97 true;
-     };
- 
--    networking.firewall.allowedUDPPorts = mkIf cfg.openFirewall [ cfg.port ];
-+    networking.firewall.allowedUDPPorts = lib.mkIf cfg.openFirewall [ cfg.port ];
- 
--    networking.firewall.checkReversePath = mkIf (cfg.useRoutingFeatures == "client" || cfg.useRoutingFeatures == "both") "loose";
-+    networking.firewall.checkReversePath = lib.mkIf (cfg.useRoutingFeatures == "client" || cfg.useRoutingFeatures == "both") "loose";
- 
-     networking.dhcpcd.denyInterfaces = [ cfg.interfaceName ];
- 
--    systemd.network.networks."50-tailscale" = mkIf isNetworkd {
-+    systemd.network.networks."50-tailscale" = lib.mkIf isNetworkd {
-       matchConfig = {
-         Name = cfg.interfaceName;
-       };
+     assertions = [
+       {
+-        assertion = allUnique (attrValues cfg.mappings);
++        assertion = lib.allUnique (lib.attrValues cfg.mappings);
+         message = "Neither the IPv4 nor the IPv6 addresses must be entered twice in the mappings.";
+       }
+     ];
+@@ -140,7 +138,7 @@ in
+     networking.interfaces."${cfg.tunDevice}" = {
+       virtual = true;
+       virtualType = "tun";
+-      virtualOwner = mkIf config.networking.useNetworkd "";
++      virtualOwner = lib.mkIf config.networking.useNetworkd "";
+       ipv4 = {
+         addresses = [
+           { address = cfg.ipv4.router.address; prefixLength = 32; }
+@@ -190,7 +188,7 @@ in
+           "AF_NETLINK"
+         ];
+         StateDirectory = "tayga";
+-        DynamicUser = mkIf config.networking.useNetworkd true;
++        DynamicUser = lib.mkIf config.networking.useNetworkd true;
+         MemoryDenyWriteExecute = true;
+         RestrictRealtime = true;
+         RestrictSUIDSGID = true;

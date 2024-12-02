@@ -1,15 +1,17 @@
-From: "moni-dz" <moni-dz@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elf2uf2-rs: 2.0.0 -> 2.1.1
-Date: Mon, 02 Dec 2024 20:36:02 +0000
-Message-ID: <361173.closed.1733171762@nixpkgs.nixlore.dev>
-In-Reply-To: <361173@nixpkgs.nixlore.dev>
-References: <361173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildFHSEnv: fix cross compilation
+Date: Mon, 02 Dec 2024 20:36:17 +0000
+Message-ID: <361195.r2473856997@nixpkgs.nixlore.dev>
+In-Reply-To: <361195@nixpkgs.nixlore.dev>
+References: <361195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361173
-X-GitHub-Login: moni-dz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361195#pullrequestreview-2473856997
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>

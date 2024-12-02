@@ -1,27 +1,19 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "hauskens" <hauskens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jazz2: 2.9.1 -> 3.0.0
-Date: Mon, 02 Dec 2024 16:33:47 +0000
-Message-ID: <360909.c2512068722@nixpkgs.nixlore.dev>
-In-Reply-To: <360909@nixpkgs.nixlore.dev>
-References: <360909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] infisical: 0.31.8 -> 0.32.0
+Date: Mon, 02 Dec 2024 16:37:11 +0000
+Message-ID: <360944.r2473240603@nixpkgs.nixlore.dev>
+In-Reply-To: <360944@nixpkgs.nixlore.dev>
+References: <360944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360909#issuecomment-2512068722
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360944#pullrequestreview-2473240603
+X-GitHub-Login: hauskens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Tested OK, login and export
 
-Command: `nixpkgs-review pr 360909`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- jazz2
-- jazz2-content
+Reviewed-by: hauskens <hauskens@users.noreply.github.com>

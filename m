@@ -1,58 +1,40 @@
 From: =?utf-8?q?=C2=B7=F0=90=91=91=F0=90=91=B4=F0=90=91=95=F0=90=91=91?= =?utf-8?q?=F0=90=91=A9=F0=90=91=A4?= <toastal@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] nixos/ejabberd: remove imagemagick option
-Date: Mon, 02 Dec 2024 19:00:59 +0000
-Message-ID: <361174.patch.f374b5d48a21@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_5/5]_ejabberd:_imagemagick_=E2=86=92_imagemagickBig?=
+Date: Mon, 02 Dec 2024 19:01:00 +0000
+Message-ID: <361174.patch.5411e28e3dd4@nixpkgs.nixlore.dev>
 In-Reply-To: <361174@nixpkgs.nixlore.dev>
 References: <361174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361174/commits/f374b5d48a21eb33d4d7e51c473b1470809c378c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361174/commits/5411e28e3dd4971d75a3b35cd911d9398afc53f1
 X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/networking/ejabberd.nix | 15 ++++++++-------
- 1 file changed, 8 insertions(+), 7 deletions(-)
+ pkgs/by-name/ej/ejabberd/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/networking/ejabberd.nix b/nixos/modules/services/networking/ejabberd.nix
-index 2935d917e9f2..cbc7e455a846 100644
---- a/nixos/modules/services/networking/ejabberd.nix
-+++ b/nixos/modules/services/networking/ejabberd.nix
-@@ -23,6 +23,13 @@ let
+diff --git a/pkgs/by-name/ej/ejabberd/package.nix b/pkgs/by-name/ej/ejabberd/package.nix
+index d22d8c866e61..30c9e9bf8110 100644
+--- a/pkgs/by-name/ej/ejabberd/package.nix
++++ b/pkgs/by-name/ej/ejabberd/package.nix
+@@ -35,7 +35,7 @@
+   withTools ? false,
+   withRedis ? false,
+   withImageMagick ? false,
+-  imagemagick,
++  imagemagickBig,
+ }:
  
- in
- {
-+  imports = [
-+    (lib.mkRemovedOptionModule [
-+      "services"
-+      "ejabberd"
-+      "imagemagick"
-+    ] "Instead use `services.ejabberd.package = pkgs.ejabberd.override { withImageMagick = true; };`")
-+  ];
+ let
+@@ -206,7 +206,7 @@ stdenv.mkDerivation (finalAttrs: {
+       -e "s,\(^ *ERL_LIBS=.*\),\1:$ERL_LIBS," \
+       $out/sbin/ejabberdctl
+     ${lib.optionalString withImageMagick ''wrapProgram $out/lib/ejabberd-*/priv/bin/captcha.sh --prefix PATH : "${
+-      lib.makeBinPath [ imagemagick ]
++      lib.makeBinPath [ imagemagickBig ]
+     }"''}
+   '';
  
-   ###### interface
- 
-@@ -100,12 +107,6 @@ in
-         description = "Configuration dumps that should be loaded on the first startup";
-         example = lib.literalExpression "[ ./myejabberd.dump ]";
-       };
--
--      imagemagick = lib.mkOption {
--        type = lib.types.bool;
--        default = false;
--        description = "Add ImageMagick to server's path; allows for image thumbnailing";
--      };
-     };
- 
-   };
-@@ -135,7 +136,7 @@ in
-       path = [
-         pkgs.findutils
-         pkgs.coreutils
--      ] ++ lib.optional cfg.imagemagick pkgs.imagemagick;
-+      ];
- 
-       serviceConfig = {
-         User = cfg.user;

@@ -1,17 +1,20 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-render-docs: Parsing error when nesting blocks without ::::
-Date: Mon, 02 Dec 2024 16:22:04 +0000
-Message-ID: <360750.c2512036762@nixpkgs.nixlore.dev>
-In-Reply-To: <360750@nixpkgs.nixlore.dev>
-References: <360750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qt6: 6.8.0 -> 6.8.1, reorganize everything
+Date: Mon, 02 Dec 2024 16:26:05 +0000
+Message-ID: <361047.rc1866161884@nixpkgs.nixlore.dev>
+In-Reply-To: <361047.rc1866048854@nixpkgs.nixlore.dev>
+References: <361047@nixpkgs.nixlore.dev> <361047.rc1866048854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/360750#issuecomment-2512036762
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361047#discussion_r1866161884
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Do you have some error log as a reference?
+> diff --git a/pkgs/development/libraries/qt-6/hooks/qtbase-setup-hook.sh b/pkgs/development/libraries/qt-6/hooks/qtbase-setup-hook.sh
+> @@ -35,16 +35,18 @@ else # Only set up Qt once.
+>      }
+>      envBuildHostHooks+=(qmakePathHook)
 
-I didn't see any error or warning during `nix-build doc`, this was simply accepted (like syntactically-valid input) and rendered, with the last `:::` appearing in the output as plain text.
+Maybe in a different change? This one is already way too big for comfort.

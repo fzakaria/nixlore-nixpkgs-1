@@ -1,50 +1,53 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] protobuf: add versionCheckHook; enable tests on darwin
-Date: Mon, 02 Dec 2024 17:50:04 +0000
-Message-ID: <361164@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] protobuf: add versionCheckHook
+Date: Mon, 02 Dec 2024 17:50:05 +0000
+Message-ID: <361164.patch.22924b6cbd78@nixpkgs.nixlore.dev>
+In-Reply-To: <361164@nixpkgs.nixlore.dev>
+References: <361164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361164
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361164/commits/22924b6cbd7813ff722ee7a8a73f90e30c345606
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- **protobuf: add versionCheckHook**
-- **protobuf: enable tests on darwin**
-
 ---
+ pkgs/development/libraries/protobuf/generic.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
----
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/361164
-base-commit: 17e1b9dfda93f23d8835fa8e691090933e2cb370
+diff --git a/pkgs/development/libraries/protobuf/generic.nix b/pkgs/development/libraries/protobuf/generic.nix
+index 447202dff539..89d86bd2b20d 100644
+--- a/pkgs/development/libraries/protobuf/generic.nix
++++ b/pkgs/development/libraries/protobuf/generic.nix
+@@ -13,6 +13,7 @@
+   zlib,
+   version,
+   hash,
++  versionCheckHook,
+ 
+   # downstream dependencies
+   python3,
+@@ -31,7 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
+   src = fetchFromGitHub {
+     owner = "protocolbuffers";
+     repo = "protobuf";
+-    rev = "refs/tags/v${version}";
++    tag = "v${version}";
+     inherit hash;
+   };
+ 
+@@ -94,6 +95,13 @@ stdenv.mkDerivation (finalAttrs: {
+     # https://github.com/protocolbuffers/protobuf/issues/8460
+     && !stdenv.hostPlatform.is32bit;
+ 
++  nativeInstallCheckInputs = [
++    versionCheckHook
++  ];
++  versionCheckProgram = [ "${placeholder "out"}/bin/protoc" ];
++  versionCheckProgramArg = [ "--version" ];
++  doInstallCheck = true;
++
+   passthru = {
+     tests = {
+       pythonProtobuf = python3.pkgs.protobuf;

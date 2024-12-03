@@ -1,56 +1,217 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] materialize: fix on darwin + various improvements
-Date: Tue, 03 Dec 2024 18:04:52 +0000
-Message-ID: <361500@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] materialize: format
+Date: Tue, 03 Dec 2024 18:04:53 +0000
+Message-ID: <361500.patch.162733d9a274@nixpkgs.nixlore.dev>
+In-Reply-To: <361500@nixpkgs.nixlore.dev>
+References: <361500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361500
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361500/commits/162733d9a2740b5a319484f0ffb8cc5a1cac9fc8
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- **materialize: format**
-- **materialize: move to by-name**
-- **materialize: clean**
-- **materialize: switch to fetchCargoVendor**
-- **materialize: fix build on darwin**
-- **materialize: drop useless libclang**
-- **materialize: add versionCheckHook**
-- **materialize: add nix-update-script**
-
-cc @petrosagg @sodiboo
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/sql/materialize/default.nix | 159 +++++++++++++++--------
+ 1 file changed, 107 insertions(+), 52 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/361500
-base-commit: d203c28b8ada521a617c64b11c1e7c5cd550de48
+diff --git a/pkgs/servers/sql/materialize/default.nix b/pkgs/servers/sql/materialize/default.nix
+index 1738b4fb92d6..1f7b35927b3b 100644
+--- a/pkgs/servers/sql/materialize/default.nix
++++ b/pkgs/servers/sql/materialize/default.nix
+@@ -1,47 +1,88 @@
+-{ stdenv
+-, lib
+-, fetchFromGitHub
+-, fetchzip
+-, rustPlatform
+-, bootstrap_cmds
+-, DiskArbitration
+-, Foundation
+-, cmake
+-, libiconv
+-, openssl
+-, perl
+-, pkg-config
+-, protobuf
+-, libclang
+-, rdkafka
++{
++  stdenv,
++  lib,
++  fetchFromGitHub,
++  fetchzip,
++  rustPlatform,
++  bootstrap_cmds,
++  DiskArbitration,
++  Foundation,
++  cmake,
++  libiconv,
++  openssl,
++  perl,
++  pkg-config,
++  protobuf,
++  libclang,
++  rdkafka,
+ }:
+ 
+ let
+-  fetchNpmPackage = {name, version, hash, js_prod_file, js_dev_file, ...} @ args:
+-  let
+-    package = fetchzip {
+-      url = "https://registry.npmjs.org/${name}/-/${baseNameOf name}-${version}.tgz";
+-      inherit hash;
+-    };
++  fetchNpmPackage =
++    {
++      name,
++      version,
++      hash,
++      js_prod_file,
++      js_dev_file,
++      ...
++    }@args:
++    let
++      package = fetchzip {
++        url = "https://registry.npmjs.org/${name}/-/${baseNameOf name}-${version}.tgz";
++        inherit hash;
++      };
+ 
+-    files = with args; [
+-      { src = js_prod_file; dst = "./src/environmentd/src/http/static/js/vendor/${name}.js"; }
+-      { src = js_prod_file; dst = "./src/prof-http/src/http/static/js/vendor/${name}.js"; }
+-      { src = js_dev_file;  dst = "./src/environmentd/src/http/static-dev/js/vendor/${name}.js"; }
+-      { src = js_dev_file;  dst = "./src/prof-http/src/http/static-dev/js/vendor/${name}.js"; }
+-    ] ++ lib.optionals (args ? css_file) [
+-     { src = css_file; dst = "./src/environmentd/src/http/static/css/vendor/${name}.css"; }
+-     { src = css_file; dst = "./src/prof-http/src/http/static/css/vendor/${name}.css"; }
+-    ]
+-      ++ lib.optionals (args ? extra_file) [
+-      { src = extra_file.src; dst = "./src/environmentd/src/http/static/${extra_file.dst}";}
+-      { src = extra_file.src; dst = "./src/prof-http/src/http/static/${extra_file.dst}";}
+-    ];
+-  in
+-    lib.concatStringsSep "\n" (lib.forEach files ({src, dst}: ''
+-      mkdir -p "${dirOf dst}"
+-      cp "${package}/${src}" "${dst}"
+-    ''));
++      files =
++        with args;
++        [
++          {
++            src = js_prod_file;
++            dst = "./src/environmentd/src/http/static/js/vendor/${name}.js";
++          }
++          {
++            src = js_prod_file;
++            dst = "./src/prof-http/src/http/static/js/vendor/${name}.js";
++          }
++          {
++            src = js_dev_file;
++            dst = "./src/environmentd/src/http/static-dev/js/vendor/${name}.js";
++          }
++          {
++            src = js_dev_file;
++            dst = "./src/prof-http/src/http/static-dev/js/vendor/${name}.js";
++          }
++        ]
++        ++ lib.optionals (args ? css_file) [
++          {
++            src = css_file;
++            dst = "./src/environmentd/src/http/static/css/vendor/${name}.css";
++          }
++          {
++            src = css_file;
++            dst = "./src/prof-http/src/http/static/css/vendor/${name}.css";
++          }
++        ]
++        ++ lib.optionals (args ? extra_file) [
++          {
++            src = extra_file.src;
++            dst = "./src/environmentd/src/http/static/${extra_file.dst}";
++          }
++          {
++            src = extra_file.src;
++            dst = "./src/prof-http/src/http/static/${extra_file.dst}";
++          }
++        ];
++    in
++    lib.concatStringsSep "\n" (
++      lib.forEach files (
++        { src, dst }:
++        ''
++          mkdir -p "${dirOf dst}"
++          cp "${package}/${src}" "${dst}"
++        ''
++      )
++    );
+ 
+   npmPackages = import ./npm_deps.nix;
+ in
+@@ -71,7 +112,7 @@ rustPlatform.buildRustPackage rec {
+   env.PROTOC = "${protobuf}/bin/protoc";
+   env.PROTOC_INCLUDE = "${protobuf}/include";
+   # needed to dynamically link rdkafka
+-  env.CARGO_FEATURE_DYNAMIC_LINKING=1;
++  env.CARGO_FEATURE_DYNAMIC_LINKING = 1;
+ 
+   cargoLock = {
+     lockFile = ./Cargo.lock;
+@@ -94,20 +135,30 @@ rustPlatform.buildRustPackage rec {
+     };
+   };
+ 
+-  nativeBuildInputs = [
+-    cmake
+-    perl
+-    pkg-config
+-    rustPlatform.bindgenHook
+-  ]
++  nativeBuildInputs =
++    [
++      cmake
++      perl
++      pkg-config
++      rustPlatform.bindgenHook
++    ]
+     # Provides the mig command used by the krb5-src build script
+     ++ lib.optional stdenv.hostPlatform.isDarwin bootstrap_cmds;
+ 
+   # Needed to get openssl-sys to use pkg-config.
+   OPENSSL_NO_VENDOR = 1;
+ 
+-  buildInputs = [ openssl rdkafka libclang ]
+-    ++ lib.optionals stdenv.hostPlatform.isDarwin [ libiconv DiskArbitration Foundation ];
++  buildInputs =
++    [
++      openssl
++      rdkafka
++      libclang
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isDarwin [
++      libiconv
++      DiskArbitration
++      Foundation
++    ];
+ 
+   # the check phase requires linking with rocksdb which can be a problem since
+   # the rust rocksdb crate is not updated very often.
+@@ -132,10 +183,14 @@ rustPlatform.buildRustPackage rec {
+   '';
+ 
+   meta = with lib; {
+-    homepage    = "https://materialize.com";
++    homepage = "https://materialize.com";
+     description = "Streaming SQL materialized view engine for real-time applications";
+-    license     = licenses.bsl11;
+-    platforms   = [ "x86_64-linux" "x86_64-darwin" "aarch64-linux" ];
++    license = licenses.bsl11;
++    platforms = [
++      "x86_64-linux"
++      "x86_64-darwin"
++      "aarch64-linux"
++    ];
+     maintainers = [ maintainers.petrosagg ];
+   };
+ }

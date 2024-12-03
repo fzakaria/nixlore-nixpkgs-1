@@ -1,10 +1,12 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] koboldcpp: 1.78 -> 1.79.1
-Date: Tue, 03 Dec 2024 14:07:53 +0000
-Message-ID: <361463@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] koboldcpp: 1.78 -> 1.79.1
+Date: Tue, 03 Dec 2024 14:07:54 +0000
+Message-ID: <361463.patch.bf9afe0e85aa@nixpkgs.nixlore.dev>
+In-Reply-To: <361463@nixpkgs.nixlore.dev>
+References: <361463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361463
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361463/commits/bf9afe0e85aacce5336c14fb56d3bcba24ccfcde
 X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,37 +14,27 @@ Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/LostRuins/koboldcpp/releases/tag/v1.79.1
 Diff: https://github.com/LostRuins/koboldcpp/compare/v1.78...v1.79.1
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ko/koboldcpp/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/361463
-base-commit: 005ccd9876650c22c20c593b6fd49015c8738f14
+diff --git a/pkgs/by-name/ko/koboldcpp/package.nix b/pkgs/by-name/ko/koboldcpp/package.nix
+index b3b16042acbb..499c5ddd3fe1 100644
+--- a/pkgs/by-name/ko/koboldcpp/package.nix
++++ b/pkgs/by-name/ko/koboldcpp/package.nix
+@@ -44,13 +44,13 @@ let
+ in
+ effectiveStdenv.mkDerivation (finalAttrs: {
+   pname = "koboldcpp";
+-  version = "1.78";
++  version = "1.79.1";
+ 
+   src = fetchFromGitHub {
+     owner = "LostRuins";
+     repo = "koboldcpp";
+     rev = "refs/tags/v${finalAttrs.version}";
+-    hash = "sha256-6RvodNWO/IVGlKxC/zt0itYDzymhk+hEBpbmQ1jHigU=";
++    hash = "sha256-RHeEI6mJklGF7BQXxLwxSr1xD6GsI9+fio888UxKru0=";
+   };
+ 
+   enableParallelBuilding = true;

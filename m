@@ -1,23 +1,27 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uiua: 0.13.0 -> 0.14.0-dev.5
-Date: Tue, 03 Dec 2024 14:17:18 +0000
-Message-ID: <361273.r2475820644@nixpkgs.nixlore.dev>
-In-Reply-To: <361273@nixpkgs.nixlore.dev>
-References: <361273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ci: add Nixpkgs lib-tests workflow
+Date: Tue, 03 Dec 2024 14:17:36 +0000
+Message-ID: <361447.rc1867806368@nixpkgs.nixlore.dev>
+In-Reply-To: <361447.patch.6da0724cf33c@nixpkgs.nixlore.dev>
+References: <361447@nixpkgs.nixlore.dev> <361447.patch.6da0724cf33c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361273#pullrequestreview-2475820644
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361447#discussion_r1867806368
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/.github/workflows/eval-lib-tests.yml b/.github/workflows/eval-lib-tests.yml
+> @@ -0,0 +1,27 @@
+> [...]
+> +          ref: refs/pull/${{ github.event.pull_request.number }}/merge
+> +      - uses: cachix/install-nix-action@08dcb3a5e62fa31e2da3d490afc4176ef55ecd72 # v30
+> +        with:
+> +          # explicitly enable sandbox
+> +          extra_nix_config: sandbox = true
+> +      - name: Building Nixpkgs lib-tests
+> +        run: |
+> +           nix-build --arg pkgs "import ./. {}" ./lib/tests/release.nix
 
-> While I agree that the new features are useful, the `-dev` versions are coming out so fast that by the time it gets cached on master a new version is already out. Also, many new symbols added in a `-dev` version get removed by the time there's a stable version.
-> 
-> My personal opinion is that you should just override your local uiua version until a stable release.
-> 
-> I probably won't merge it, but I won't stop others from deciding to do it, though.
-
-I agree, this shouldn't be merged, but if someone wanted to make an `uiua-unstable` package I'd probably support it, as long as we always have a stable version.
+If you use the pinned Nixpkgs version from the ci directory for `pkgs`, there's no need to exclude certain branches, because no dependencies should come from the Nixpkgs being tested.

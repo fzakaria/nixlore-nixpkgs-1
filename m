@@ -1,22 +1,27 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ladybird: Update darwin sdk version
-Date: Tue, 03 Dec 2024 18:45:12 +0000
-Message-ID: <361319.rc1868230601@nixpkgs.nixlore.dev>
-In-Reply-To: <361319.patch.9dfb922a3577@nixpkgs.nixlore.dev>
-References: <361319@nixpkgs.nixlore.dev> <361319.patch.9dfb922a3577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] icloudpd: 1.24.4 -> 1.25.0
+Date: Tue, 03 Dec 2024 18:47:19 +0000
+Message-ID: <361517.c2515332806@nixpkgs.nixlore.dev>
+In-Reply-To: <361517@nixpkgs.nixlore.dev>
+References: <361517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361319#discussion_r1868230601
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361517#issuecomment-2515332806
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/ladybird/default.nix b/pkgs/applications/networking/browsers/ladybird/default.nix
-> @@ -107,6 +105,7 @@ stdenv.mkDerivation (finalAttrs: {
->    buildInputs = with qt6Packages; [
->      curl
->      ffmpeg
-> +    fontconfig
+## `nixpkgs-review` result
 
-Will this make the `programs.ladybird.enable` option obsolete?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 361517`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- icloudpd
+- icloudpd.dist

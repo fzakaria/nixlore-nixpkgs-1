@@ -1,19 +1,15 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotnetCorePackages.patchNupkgs: fix patchelf usage
-Date: Tue, 03 Dec 2024 20:11:58 +0000
-Message-ID: <361450.c2515457134@nixpkgs.nixlore.dev>
-In-Reply-To: <361450@nixpkgs.nixlore.dev>
-References: <361450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/fireqos: fix service not being enabled
+Date: Tue, 03 Dec 2024 20:12:39 +0000
+Message-ID: <361402.merged.1733256759@nixpkgs.nixlore.dev>
+In-Reply-To: <361402@nixpkgs.nixlore.dev>
+References: <361402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361450#issuecomment-2515457134
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361402
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm unsure, I think it'd require testing honestly. To me it doesn't make sense to distribute a nuget package that people will use the SDK to install and make it self-contained, but technically there's nothing preventing it from happening in practice.
-
-I guess I was thinking about things like crossgen2, ilc, etc.
-
-We do have the 'override' mechanism now, so maybe we could be smarter about how we patch packages.
+Merged into master as b9867333b63300fb2890619fc1f518b152289ed0.

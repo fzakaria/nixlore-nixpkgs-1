@@ -1,13 +1,13 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.holidays: 0.61 -> 0.62
-Date: Tue, 03 Dec 2024 00:02:10 +0000
-Message-ID: <361260.c2513228134@nixpkgs.nixlore.dev>
-In-Reply-To: <361260@nixpkgs.nixlore.dev>
-References: <361260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 0.163.2 -> 0.163.3
+Date: Tue, 03 Dec 2024 00:03:04 +0000
+Message-ID: <361235.c2513229199@nixpkgs.nixlore.dev>
+In-Reply-To: <361235@nixpkgs.nixlore.dev>
+References: <361235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361260#issuecomment-2513228134
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361235#issuecomment-2513229199
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,34 +16,32 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 361260`
+Command: `nixpkgs-review pr 361235`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 24 packages built:
+  :white_check_mark: 1 package built:
 
-- arelle (python312Packages.arelle)
-- arelle.dist (python312Packages.arelle.dist)
-- arelle.doc (python312Packages.arelle.doc)
-- calcure
-- calcure.dist
-- home-assistant-component-tests.holiday
-- home-assistant-component-tests.workday
-- python311Packages.arelle
-- python311Packages.arelle-headless
-- python311Packages.arelle-headless.dist
-- python311Packages.arelle-headless.doc
-- python311Packages.arelle.dist
-- python311Packages.arelle.doc
-- python311Packages.holidays
-- python311Packages.holidays.dist
-- python311Packages.prophet
-- python311Packages.prophet.dist
-- python312Packages.arelle-headless
-- python312Packages.arelle-headless.dist
-- python312Packages.arelle-headless.doc
-- python312Packages.holidays
-- python312Packages.holidays.dist
-- python312Packages.prophet
-- python312Packages.prophet.dist
+- zed-editor
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- zed-editor
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- zed-editor
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- zed-editor

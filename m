@@ -1,50 +1,56 @@
-From: "Sam" <30577766+Samasaur1@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ton: fix build on Darwin
-Date: Tue, 03 Dec 2024 18:35:49 +0000
-Message-ID: <361514.patch.b27ac6e75fe3@nixpkgs.nixlore.dev>
-In-Reply-To: <361514@nixpkgs.nixlore.dev>
-References: <361514@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] nezha: 0.20.3 -> 1.9.5; nezha-agent: 0.20.5 -> 1.9.2; nixos/nezha-agent: refactor
+Date: Tue, 03 Dec 2024 18:38:48 +0000
+Message-ID: <361515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361514/commits/b27ac6e75fe3e9bb907c0b1487c0e2389bbbc67e
-X-GitHub-Login: Samasaur1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361515
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/to/ton/package.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+BREAKING CHANGE: Incompatible Configuration Changes
+- The upgrade includes significant architectural changes, resulting in a complete incompatibility with previous configurations.
+- Users will need to reconfigure their setups as the old configuration is no longer supported.
+- Please review the updated documentation for the new configuration format and features.
+Docs: https://nezha.wiki
 
-diff --git a/pkgs/by-name/to/ton/package.nix b/pkgs/by-name/to/ton/package.nix
-index f929c0b618b0..bccdd713aaff 100644
---- a/pkgs/by-name/to/ton/package.nix
-+++ b/pkgs/by-name/to/ton/package.nix
-@@ -13,6 +13,8 @@
- , secp256k1
- , zlib
- , nix-update-script
-+, darwinMinVersionHook
-+, apple-sdk_11
- }:
- 
- stdenv.mkDerivation rec {
-@@ -44,14 +46,15 @@ stdenv.mkDerivation rec {
-     readline
-     secp256k1
-     zlib
-+  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    # error: aligned allocation function of type 'void *(std::size_t, std::align_val_t)' is only available on macOS 10.13 or newer
-+    (darwinMinVersionHook "10.13")
-+    apple-sdk_11
-   ];
- 
-   passthru.updateScript = nix-update-script { };
- 
-   meta = with lib; {
--    # The build fails on darwin as:
--    #   error: aligned allocation function of type 'void *(std::size_t, std::align_val_t)' is only available on macOS 10.13 or newer
--    broken = stdenv.hostPlatform.isDarwin;
-     description = "Fully decentralized layer-1 blockchain designed by Telegram";
-     homepage = "https://ton.org/";
-     changelog = "https://github.com/ton-blockchain/ton/blob/v${version}/Changelog.md";
+Due to changes in the communication protocol between the client and server, the agent‘s upgrade also be included in this PR.
+
+~~Must be merged after #374097~~(Done)
+~~Must be merged after #364131 and #364145~~(Done)
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [x] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/361515
+base-commit: 4db3723321fdbf621dbb97f9a5998f2c1fdde09c

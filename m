@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cargo-shuttle: 0.47.0 -> 0.49.0
-Date: Tue, 03 Dec 2024 13:02:28 +0000
-Message-ID: <361278.c2514502802@nixpkgs.nixlore.dev>
-In-Reply-To: <361278@nixpkgs.nixlore.dev>
-References: <361278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-24.11] dotnet: fixes
+Date: Tue, 03 Dec 2024 13:02:32 +0000
+Message-ID: <361438.c2514502941@nixpkgs.nixlore.dev>
+In-Reply-To: <361438@nixpkgs.nixlore.dev>
+References: <361438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361278#issuecomment-2514502802
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361438#issuecomment-2514502941
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+I'm backporting the new aliases because I think it's unintuitive for them to not exist in the release branch.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4913
+I'm backporting the fetch fixes because they may be required for (security) updates.

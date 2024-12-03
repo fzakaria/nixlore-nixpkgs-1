@@ -1,8 +1,8 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: hyfetch: specify `pciutils` as a dependency
-Date: Tue, 03 Dec 2024 13:09:50 +0000
-Message-ID: <361249.closed.1733231390@nixpkgs.nixlore.dev>
+Date: Tue, 03 Dec 2024 13:09:51 +0000
+Message-ID: <361249.closed.1733231391@nixpkgs.nixlore.dev>
 In-Reply-To: <361249@nixpkgs.nixlore.dev>
 References: <361249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>

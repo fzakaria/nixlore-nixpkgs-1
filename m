@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qt6: 6.8.0 -> 6.8.1, reorganize everything
-Date: Tue, 03 Dec 2024 17:54:51 +0000
-Message-ID: <361047.merged.1733248491@nixpkgs.nixlore.dev>
-In-Reply-To: <361047@nixpkgs.nixlore.dev>
-References: <361047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] homebox: 0.15.2 -> 0.16.0
+Date: Tue, 03 Dec 2024 17:55:02 +0000
+Message-ID: <360803.r2476427574@nixpkgs.nixlore.dev>
+In-Reply-To: <360803@nixpkgs.nixlore.dev>
+References: <360803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361047
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360803#pullrequestreview-2476427574
+X-GitHub-Login: PatrickDaG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 54db69e96ee6e316131af48800258cb9f37d70e5.
+Approved.
+
+Reviewed-by: PatrickDaG <PatrickDaG@users.noreply.github.com>

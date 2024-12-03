@@ -1,15 +1,19 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] wasabibackend: 2.0.2.1 -> 2.3.1
-Date: Tue, 03 Dec 2024 08:26:50 +0000
-Message-ID: <361232.c2513848475@nixpkgs.nixlore.dev>
-In-Reply-To: <361232@nixpkgs.nixlore.dev>
-References: <361232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] workflows/eval: Add the eval summary as a comment
+Date: Tue, 03 Dec 2024 08:28:57 +0000
+Message-ID: <361061.c2513852756@nixpkgs.nixlore.dev>
+In-Reply-To: <361061@nixpkgs.nixlore.dev>
+References: <361061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361232#issuecomment-2513848475
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361061#issuecomment-2513852756
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @Zoriot for testing
+Is this going to be posted on every force push?
+
+If yes: strong :-1:
+
+Edit: I see `--edit-last` is used. That should work.

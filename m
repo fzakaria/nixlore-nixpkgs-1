@@ -1,38 +1,39 @@
 From: "sodiboo" <git@sodi.boo>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] stratovirt: remove unused libclang from build closure
-Date: Tue, 03 Dec 2024 02:23:49 +0000
-Message-ID: <361298.patch.ae045ab274b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] solana-validator: remove unused libclang from build closure
+Date: Tue, 03 Dec 2024 02:23:50 +0000
+Message-ID: <361298.patch.ab01eb037095@nixpkgs.nixlore.dev>
 In-Reply-To: <361298@nixpkgs.nixlore.dev>
 References: <361298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361298/commits/ae045ab274b0aa5e1fa4fb7dd697e96b93e04a7c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361298/commits/ab01eb03709541a7e5dbdf5c7a73c0b366a2665a
 X-GitHub-Login: sodiboo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/st/stratovirt/package.nix | 3 +--
+ pkgs/applications/blockchains/solana-validator/default.nix | 3 +--
  1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/st/stratovirt/package.nix b/pkgs/by-name/st/stratovirt/package.nix
-index a1f3fb53e043..695a021a26da 100644
---- a/pkgs/by-name/st/stratovirt/package.nix
-+++ b/pkgs/by-name/st/stratovirt/package.nix
-@@ -1,6 +1,6 @@
- { lib, rustPlatform, fetchgit
- , pkg-config, pixman, libcap_ng, cyrus_sasl
--, libpulseaudio, libclang, gtk3, libusbgx, alsa-lib
-+, libpulseaudio, gtk3, libusbgx, alsa-lib
- , linuxHeaders, libseccomp
- }:
+diff --git a/pkgs/applications/blockchains/solana-validator/default.nix b/pkgs/applications/blockchains/solana-validator/default.nix
+index 5b18f5fc4cc4..de66bc1c6d57 100644
+--- a/pkgs/applications/blockchains/solana-validator/default.nix
++++ b/pkgs/applications/blockchains/solana-validator/default.nix
+@@ -10,7 +10,6 @@
+ , zlib
+ , protobuf
+ , openssl
+-, libclang
+ , libcxx
+ , rocksdb_8_3
+ , rustfmt
+@@ -75,7 +74,7 @@ rustPlatform.buildRustPackage rec {
  
-@@ -29,7 +29,6 @@ rustPlatform.buildRustPackage rec {
-     gtk3
-     libusbgx
-     alsa-lib
--    libclang
-     linuxHeaders
-     libseccomp
-   ];
+   nativeBuildInputs = [ pkg-config protobuf rustfmt perl rustPlatform.bindgenHook ];
+   buildInputs =
+-    [ openssl zlib libclang hidapi ] ++ (lib.optionals stdenv.hostPlatform.isLinux [ udev ])
++    [ openssl zlib hidapi ] ++ (lib.optionals stdenv.hostPlatform.isLinux [ udev ])
+     ++ lib.optionals stdenv.hostPlatform.isDarwin [ Security System Libsystem libcxx ];
+   strictDeps = true;
+ 

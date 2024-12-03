@@ -1,76 +1,55 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wafw00f: refactor
-Date: Tue, 03 Dec 2024 12:12:59 +0000
-Message-ID: <361433.patch.f97c2cfddf2d@nixpkgs.nixlore.dev>
-In-Reply-To: <361433@nixpkgs.nixlore.dev>
-References: <361433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tinymist: 0.12.4 -> 0.12.8
+Date: Tue, 03 Dec 2024 12:14:17 +0000
+Message-ID: <361429.c2514399271@nixpkgs.nixlore.dev>
+In-Reply-To: <361429@nixpkgs.nixlore.dev>
+References: <361429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361433/commits/f97c2cfddf2d1d7feb054d11db19ef6c6508be02
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361429#issuecomment-2514399271
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- format with nixfmt
-- add changelog to meta
----
- pkgs/by-name/wa/wafw00f/package.nix | 26 ++++++++++++++------------
- 1 file changed, 14 insertions(+), 12 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/wa/wafw00f/package.nix b/pkgs/by-name/wa/wafw00f/package.nix
-index d8d89a3e325a..11925b7afd6d 100644
---- a/pkgs/by-name/wa/wafw00f/package.nix
-+++ b/pkgs/by-name/wa/wafw00f/package.nix
-@@ -1,21 +1,24 @@
--{ lib
--, fetchFromGitHub
--, python3
-+{
-+  lib,
-+  fetchFromGitHub,
-+  python3,
- }:
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "wafw00f";
-   version = "2.2.0";
--  format = "setuptools";
-+  pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "EnableSecurity";
--    repo = pname;
-+    repo = "wafw00f";
-     rev = "refs/tags/v${version}";
--    sha256 = "sha256-wJZ1/aRMFpE6Q5YAtGxXwxe2G9H/de+l3l0C5rwEWA8=";
-+    hash = "sha256-wJZ1/aRMFpE6Q5YAtGxXwxe2G9H/de+l3l0C5rwEWA8=";
-   };
- 
--  propagatedBuildInputs = with python3.pkgs; [
-+  build-system = with python3.pkgs; [ setuptools ];
-+
-+  dependencies = with python3.pkgs; [
-     requests
-     pluginbase
-   ];
-@@ -23,15 +26,14 @@ python3.pkgs.buildPythonApplication rec {
-   # Project has no tests
-   doCheck = false;
- 
--  pythonImportsCheck = [
--    "wafw00f"
--  ];
-+  pythonImportsCheck = [ "wafw00f" ];
- 
-   meta = with lib; {
-     description = "Tool to identify and fingerprint Web Application Firewalls (WAF)";
--    mainProgram = "wafw00f";
-     homepage = "https://github.com/EnableSecurity/wafw00f";
--    license = with licenses; [ bsd3 ];
-+    changelog = "https://github.com/EnableSecurity/wafw00f/releases/tag/v${version}";
-+    license = licenses.bsd3;
-     maintainers = with maintainers; [ fab ];
-+    mainProgram = "wafw00f";
-   };
- }
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 361429`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- tinymist
+- vimPlugins.typst-preview-nvim
+- vscode-extensions.myriad-dreamin.tinymist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- tinymist
+- vimPlugins.typst-preview-nvim
+- vscode-extensions.myriad-dreamin.tinymist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- tinymist
+- vimPlugins.typst-preview-nvim
+- vscode-extensions.myriad-dreamin.tinymist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- tinymist
+- vimPlugins.typst-preview-nvim
+- vscode-extensions.myriad-dreamin.tinymist

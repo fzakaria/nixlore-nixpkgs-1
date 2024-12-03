@@ -1,52 +1,29 @@
-From: "573" <573@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nix-info builds multiuser.drv and fails on a single user installation
-Date: Tue, 03 Dec 2024 09:29:02 +0000
-Message-ID: <361396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.avwx-engine: 1.9.1 -> 1.9.2
+Date: Tue, 03 Dec 2024 09:32:11 +0000
+Message-ID: <361387.c2513992804@nixpkgs.nixlore.dev>
+In-Reply-To: <361387@nixpkgs.nixlore.dev>
+References: <361387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/361396
-X-GitHub-Login: 573
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361387#issuecomment-2513992804
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Describe the bug
+## `nixpkgs-review` result
 
-Running `nix-info -m` times out on a nix-on-droid setup.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-## Steps To Reproduce
-
-Steps to reproduce the behavior:
-
-1. nix shell nixpkgs#nix-info
-2. nix-info -m -d
-
-## Expected behavior
-
-Output for that platform
-
-## Screenshots
-
-## Additional context
-
-The process hangs indefinitly trying to build /ni/store/...-diagnostics-multiuser.drv
-
-https://github.com/nix-community/nix-on-droid/discussions/428
-
-## Metadata
-
-## Notify maintainers
+Command: `nixpkgs-review pr 361387`
 
 ---
+### `x86_64-linux`
 
-Note for maintainers: Please tag this issue in your PR.
+  :white_check_mark: 4 packages built:
 
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/361396
+- python311Packages.avwx-engine
+- python311Packages.avwx-engine.dist
+- python312Packages.avwx-engine
+- python312Packages.avwx-engine.dist

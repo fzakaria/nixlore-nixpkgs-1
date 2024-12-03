@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shairport-sync-airplay2: 4.3.4 -> 4.3.5
-Date: Tue, 03 Dec 2024 03:07:20 +0000
-Message-ID: <361119.c2513451922@nixpkgs.nixlore.dev>
-In-Reply-To: <361119@nixpkgs.nixlore.dev>
-References: <361119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] dashy-ui: fix uncalled settings override phase
+Date: Tue, 03 Dec 2024 04:10:49 +0000
+Message-ID: <361234.closed.1733199049@nixpkgs.nixlore.dev>
+In-Reply-To: <361234@nixpkgs.nixlore.dev>
+References: <361234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361119#issuecomment-2513451922
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361234
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #361309
+Closed without merging.

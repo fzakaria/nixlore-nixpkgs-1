@@ -1,17 +1,20 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "nyanmisaka" <nyanmisaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mitra: Init at 3.9.0
-Date: Tue, 03 Dec 2024 13:52:24 +0000
-Message-ID: <356298.r2475743906@nixpkgs.nixlore.dev>
-In-Reply-To: <356298@nixpkgs.nixlore.dev>
-References: <356298@nixpkgs.nixlore.dev>
+Subject: Re: Jellyfin hardware acceleration crashes after update
+Date: Tue, 03 Dec 2024 15:14:53 +0000
+Message-ID: <356535.c2514848566@nixpkgs.nixlore.dev>
+In-Reply-To: <356535@nixpkgs.nixlore.dev>
+References: <356535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356298#pullrequestreview-2475743906
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356535#issuecomment-2514848566
+X-GitHub-Login: nyanmisaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+My suggestion is to wait for the next release of intel compute-runtime and switch to depend on `libigc2`. Then add a `-legacy` package for legacy hardware and depend on legacy `libigc1`. This way there will be no dependency conflicts.
 
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+https://github.com/intel/compute-runtime/issues/770
+https://github.com/intel/intel-graphics-compiler/releases/tag/v2.1.12
+
+BTW the OpenCL runtime is only used for tonemapping in Jellyfin, it has nothing to do with subtitles.

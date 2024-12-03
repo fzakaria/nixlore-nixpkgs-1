@@ -1,27 +1,29 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.compiler.ghc984: init at 9.8.4
-Date: Tue, 03 Dec 2024 23:14:34 +0000
-Message-ID: <361586.rc1868488011@nixpkgs.nixlore.dev>
-In-Reply-To: <361586.patch.aa4b4ab2277f@nixpkgs.nixlore.dev>
-References: <361586@nixpkgs.nixlore.dev> <361586.patch.aa4b4ab2277f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.gehomesdk: 0.5.29 -> 0.5.30
+Date: Tue, 03 Dec 2024 23:14:53 +0000
+Message-ID: <361583.c2515776505@nixpkgs.nixlore.dev>
+In-Reply-To: <361583@nixpkgs.nixlore.dev>
+References: <361583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361586#discussion_r1868488011
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361583#issuecomment-2515776505
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
-> @@ -400,6 +400,24 @@ in {
-> [...]
-> +      bootPkgs =
-> +        # For GHC 9.6 no armv7l bindists are available.
-> +        if stdenv.buildPlatform.isAarch32 then
-> +          bb.packages.ghc963
-> +        else if stdenv.buildPlatform.isPower64 && stdenv.buildPlatform.isLittleEndian then
-> +          bb.packages.ghc963
-> +        else
-> +          bb.packages.ghc963Binary;
+## `nixpkgs-review` result
 
-Two branches with the same expression. Is there a reason not to simplify this?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 361583`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python311Packages.gehomesdk
+- python311Packages.gehomesdk.dist
+- python312Packages.gehomesdk
+- python312Packages.gehomesdk.dist

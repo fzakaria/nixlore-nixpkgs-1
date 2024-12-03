@@ -1,17 +1,21 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bloomeetunes: init at 2.10.9
-Date: Tue, 03 Dec 2024 19:00:34 +0000
-Message-ID: <360306.c2515356122@nixpkgs.nixlore.dev>
-In-Reply-To: <360306@nixpkgs.nixlore.dev>
-References: <360306@nixpkgs.nixlore.dev>
+Subject: Re: Emacs fails with libgccjit.so: error invoking gcc driver
+Date: Tue, 03 Dec 2024 19:04:33 +0000
+Message-ID: <360412.c2515362926@nixpkgs.nixlore.dev>
+In-Reply-To: <360412@nixpkgs.nixlore.dev>
+References: <360412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360306#issuecomment-2515356122
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/360412#issuecomment-2515362926
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+edit: fixed links
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4917
+This issue is introduced in this staging cycle: https://github.com/NixOS/nixpkgs/pull/354201.
+
+The [commit](https://github.com/NixOS/nixpkgs/commit/3400d5e942d29a7382b40f43632c631df9de7d3d) before the merge of that PR does not have this issue while the merge [commit](https://github.com/NixOS/nixpkgs/commit/7f2d3d2febedabd8f5c9761373c99b9dcfa917e1) of that PR does have this issue.
+
+CC darwin experts @reckenrode @emilazy

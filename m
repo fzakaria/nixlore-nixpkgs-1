@@ -1,62 +1,40 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_05/13]_file-roller:_44.3_=E2=86=92_44.4?=
-Date: Tue, 03 Dec 2024 21:51:48 +0000
-Message-ID: <361570.patch.13af6124f0ee@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_06/13]_ghex:_46.0_=E2=86=92_46.1?=
+Date: Tue, 03 Dec 2024 21:51:49 +0000
+Message-ID: <361570.patch.bff7cc94c098@nixpkgs.nixlore.dev>
 In-Reply-To: <361570@nixpkgs.nixlore.dev>
 References: <361570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361570/commits/13af6124f0ee670d6f7b5782830138b443b59aad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361570/commits/bff7cc94c09882b47633a50acf1d05ac471b2a76
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/file-roller/-/compare/44.3...44.4
-
-* use_native_appchooser is disabled by default.
-* libhandy is for GTK 3.
-
-(cherry picked from commit af6f153f5495725b57f4eea65495598c365abdc4)
+https://gitlab.gnome.org/GNOME/ghex/-/compare/46.0...46.1
+(cherry picked from commit 9f9b49e2aa866d91dec04a8779a2b1a15e135a3c)
 ---
- pkgs/by-name/fi/file-roller/package.nix | 8 ++------
- 1 file changed, 2 insertions(+), 6 deletions(-)
+ pkgs/by-name/gh/ghex/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/fi/file-roller/package.nix b/pkgs/by-name/fi/file-roller/package.nix
-index 91c463802353..5de8f9f14f46 100644
---- a/pkgs/by-name/fi/file-roller/package.nix
-+++ b/pkgs/by-name/fi/file-roller/package.nix
-@@ -16,20 +16,18 @@
- , gnome
- , gtk4
- , libadwaita
--, libhandy
- , json-glib
- , libarchive
--, libportal-gtk4
- , nautilus
- }:
+diff --git a/pkgs/by-name/gh/ghex/package.nix b/pkgs/by-name/gh/ghex/package.nix
+index 69e4c0f94ff0..b4fd1da04ff0 100644
+--- a/pkgs/by-name/gh/ghex/package.nix
++++ b/pkgs/by-name/gh/ghex/package.nix
+@@ -21,13 +21,13 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "file-roller";
--  version = "44.3";
-+  version = "44.4";
+ stdenv.mkDerivation rec {
+   pname = "ghex";
+-  version = "46.0";
++  version = "46.1";
+ 
+   outputs = [ "out" "dev" "devdoc" ];
  
    src = fetchurl {
-     url = "mirror://gnome/sources/file-roller/${lib.versions.major finalAttrs.version}/file-roller-${finalAttrs.version}.tar.xz";
--    hash = "sha256-BMinRiX+yEJn/exAMGr7QQS9My2FBh4NNtSrBTOt+ko=";
-+    hash = "sha256-uMMJ2jqnhMcZVYw0ZkAjePSj1sro7XfPaEmqzVbOuew=";
+     url = "mirror://gnome/sources/ghex/${lib.versions.major version}/ghex-${version}.tar.xz";
+-    hash = "sha256-ocRvMCDLNYuDIwJds6U5yX2ZSkxG9wH0jtxjV/f7y9E=";
++    hash = "sha256-ihOXVHTu4ncZsprXY/GyR2Chrt5tfaS2I3AwcLwm6f0=";
    };
  
    nativeBuildInputs = [
-@@ -50,10 +48,8 @@ stdenv.mkDerivation (finalAttrs: {
-     glib
-     gtk4
-     libadwaita
--    libhandy
-     json-glib
-     libarchive
--    libportal-gtk4
-     nautilus
-   ];
- 

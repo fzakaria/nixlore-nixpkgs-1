@@ -1,51 +1,50 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] python312Packages.yarl: 1.17.3 -> 1.18.3
-Date: Tue, 03 Dec 2024 20:36:15 +0000
-Message-ID: <361548.patch.534b9a983f43@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] python312Packages.pyjwt: 2.9.0 -> 2.10.1
+Date: Tue, 03 Dec 2024 20:36:16 +0000
+Message-ID: <361548.patch.4a9cb54aab87@nixpkgs.nixlore.dev>
 In-Reply-To: <361548@nixpkgs.nixlore.dev>
 References: <361548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361548/commits/534b9a983f43ac582fbb039047192aca5ae14ff8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361548/commits/4a9cb54aab87faec422a096148b5cf25ca0217c6
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/aio-libs/yarl/blob/v1.18.3/CHANGES.rst
+https://github.com/jpadilla/pyjwt/blob/2.10.1/CHANGELOG.rst
 ---
- pkgs/development/python-modules/yarl/default.nix | 8 ++------
- 1 file changed, 2 insertions(+), 6 deletions(-)
+ pkgs/development/python-modules/pyjwt/default.nix | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/yarl/default.nix b/pkgs/development/python-modules/yarl/default.nix
-index c44b11693176..2bbc77852c8e 100644
---- a/pkgs/development/python-modules/yarl/default.nix
-+++ b/pkgs/development/python-modules/yarl/default.nix
-@@ -2,7 +2,6 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  pythonOlder,
-   cython,
-   expandvars,
+diff --git a/pkgs/development/python-modules/pyjwt/default.nix b/pkgs/development/python-modules/pyjwt/default.nix
+index daffbcb6d70c..7488891a717e 100644
+--- a/pkgs/development/python-modules/pyjwt/default.nix
++++ b/pkgs/development/python-modules/pyjwt/default.nix
+@@ -5,7 +5,6 @@
    setuptools,
-@@ -18,17 +17,14 @@
+   cryptography,
+   pytestCheckHook,
+-  pythonOlder,
+   sphinxHook,
+   sphinx-rtd-theme,
+   zope-interface,
+@@ -14,16 +13,14 @@
  
  buildPythonPackage rec {
-   pname = "yarl";
--  version = "1.17.1";
--
--  disabled = pythonOlder "3.8";
--
-+  version = "1.18.3";
+   pname = "pyjwt";
+-  version = "2.9.0";
++  version = "2.10.1";
    pyproject = true;
  
+-  disabled = pythonOlder "3.8";
+-
    src = fetchFromGitHub {
-     owner = "aio-libs";
-     repo = "yarl";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-0/3hyx0n4UHlqZyGLGfdNlm04gCYiBjYYbaqRPoSfgA=";
-+    hash = "sha256-j2z6YAFbQe26YUQGLBwLr9ztUoxMDJJGS9qYeVqSob0=";
+     owner = "jpadilla";
+     repo = "pyjwt";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-z1sqaSeign0ZDFcg94cli0fIVBxcK14VUlgP+mSaxRA=";
++    hash = "sha256-BPVythRLpglYtpLEoaC7+Q4l9izYXH2M9JEbxdyQZqU=";
    };
  
-   build-system = [
+   outputs = [

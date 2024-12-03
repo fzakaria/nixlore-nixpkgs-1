@@ -1,15 +1,16 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Replacing ofBorg with GitHub Actions
-Date: Tue, 03 Dec 2024 17:31:25 +0000
-Message-ID: <355847.c2515180455@nixpkgs.nixlore.dev>
-In-Reply-To: <355847@nixpkgs.nixlore.dev>
-References: <355847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] deltachat-desktop: 1.46.8 -> 1.48.0
+Date: Tue, 03 Dec 2024 19:21:01 +0000
+Message-ID: <355575.c2515393697@nixpkgs.nixlore.dev>
+In-Reply-To: <355575@nixpkgs.nixlore.dev>
+References: <355575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355847#issuecomment-2515180455
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355575#issuecomment-2515393697
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since we will be using `get-merge-commit.sh` a lot, let's make it a reusable workflow: https://github.com/NixOS/nixpkgs/pull/361494
+Successfully created backport PR for `release-24.11`:
+- #361532

@@ -1,17 +1,17 @@
-From: "keysmashes" <keysmashes@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] xivlauncher 1.1.0 -> 1.1.1
-Date: Tue, 03 Dec 2024 17:38:12 +0000
-Message-ID: <361130.r2476389408@nixpkgs.nixlore.dev>
-In-Reply-To: <361130@nixpkgs.nixlore.dev>
-References: <361130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pytorch-pfn-extras: 0.7.7 -> 0.8.1; fix build
+Date: Tue, 03 Dec 2024 17:48:47 +0000
+Message-ID: <361147.c2515221840@nixpkgs.nixlore.dev>
+In-Reply-To: <361147@nixpkgs.nixlore.dev>
+References: <361147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361130#pullrequestreview-2476389408
-X-GitHub-Login: keysmashes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361147#issuecomment-2515221840
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> LGTM, but can we do a rebase to retry ofborg eval, some other PR broke it.
 
-Reviewed-by: keysmashes <keysmashes@users.noreply.github.com>
+Sure done !

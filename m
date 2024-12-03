@@ -1,45 +1,83 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] websocat: add versionCheckHook
-Date: Tue, 03 Dec 2024 10:42:16 +0000
-Message-ID: <361419@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] websocat: format with nixfmt
+Date: Tue, 03 Dec 2024 10:42:17 +0000
+Message-ID: <361419.patch.e331bd9a9200@nixpkgs.nixlore.dev>
+In-Reply-To: <361419@nixpkgs.nixlore.dev>
+References: <361419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361419
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361419/commits/e331bd9a9200f27f58ebd68612a0d8e383ba23f6
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/websocat/default.nix | 36 +++++++++++++++++++++-------
+ 1 file changed, 28 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/361419
-base-commit: 6d8ddd87dc098ac9fb0468a80d2d94c400c5f856
+diff --git a/pkgs/tools/misc/websocat/default.nix b/pkgs/tools/misc/websocat/default.nix
+index 19196355558e..7127b48af2e6 100644
+--- a/pkgs/tools/misc/websocat/default.nix
++++ b/pkgs/tools/misc/websocat/default.nix
+@@ -1,5 +1,15 @@
+-{ lib, stdenv, fetchFromGitHub, pkg-config, openssl, rustPlatform, libiconv
+-, Security, makeWrapper, bash }:
++{
++  lib,
++  stdenv,
++  bash,
++  fetchFromGitHub,
++  libiconv,
++  makeWrapper,
++  openssl,
++  pkg-config,
++  rustPlatform,
++  Security,
++}:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "websocat";
+@@ -14,14 +24,21 @@ rustPlatform.buildRustPackage rec {
+ 
+   cargoHash = "sha256-2THUFcaM4niB7YiQiRXJQuaQu02fpgZKPWrejfhmRQ0=";
+ 
+-  nativeBuildInputs = [ pkg-config makeWrapper ];
+-  buildInputs = [ openssl ]
+-    ++ lib.optionals stdenv.hostPlatform.isDarwin [ libiconv Security ];
++  nativeBuildInputs = [
++    pkg-config
++    makeWrapper
++  ];
++  buildInputs =
++    [ openssl ]
++    ++ lib.optionals stdenv.hostPlatform.isDarwin [
++      libiconv
++      Security
++    ];
+ 
+   buildFeatures = [ "ssl" ];
+ 
+   # Needed to get openssl-sys to use pkg-config.
+-  OPENSSL_NO_VENDOR=1;
++  OPENSSL_NO_VENDOR = 1;
+ 
+   # The wrapping is required so that the "sh-c" option of websocat works even
+   # if sh is not in the PATH (as can happen, for instance, when websocat is
+@@ -32,11 +49,14 @@ rustPlatform.buildRustPackage rec {
+   '';
+ 
+   meta = with lib; {
+-    homepage = "https://github.com/vi/websocat";
+     description = "Command-line client for WebSockets (like netcat/socat)";
++    homepage = "https://github.com/vi/websocat";
+     changelog = "https://github.com/vi/websocat/releases/tag/v${version}";
+     license = licenses.mit;
+-    maintainers = with maintainers; [ thoughtpolice Br1ght0ne ];
++    maintainers = with maintainers; [
++      thoughtpolice
++      Br1ght0ne
++    ];
+     mainProgram = "websocat";
+   };
+ }

@@ -1,20 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Volker Diels-Grabsch" <v@njh.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-24.11] ocamlPackages.melange: init at 4.0.1-52 + 4.0.0-51 + 4.0.0-414
-Date: Tue, 03 Dec 2024 16:32:49 +0000
-Message-ID: <361484@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add vog
+Date: Tue, 03 Dec 2024 16:32:50 +0000
+Message-ID: <361484.patch.d66183512430@nixpkgs.nixlore.dev>
+In-Reply-To: <361484@nixpkgs.nixlore.dev>
+References: <361484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361484
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361484/commits/d6618351243060d14a01e9e08473b802b2c909fd
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #359923.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit ac0c0e1c33742a4d10ccd6e1bdb26c4b46768815)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/361484
-base-commit: a811ce241d6ee4742afe4f488498fad0d254fa09
+ maintainers/maintainer-list.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index c486edb1ec53..486e818cd82f 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -23244,6 +23244,13 @@
+     name = "Vinicius Bernardino";
+     keys = [ { fingerprint = "F0D3 920C 722A 541F 0CCD  66E3 A7BA BA05 3D78 E7CA"; } ];
+   };
++  vog = {
++    email = "v@njh.eu";
++    github = "vog";
++    githubId = 412749;
++    name = "Volker Diels-Grabsch";
++    keys = [ { fingerprint = "A7E6 9C4F 69DC 5D6C FC84  EE34 A29F BD51 5F89 90AF"; } ];
++  };
+   voidless = {
+     email = "julius.schmitt@yahoo.de";
+     github = "voidIess";

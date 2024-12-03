@@ -1,17 +1,20 @@
-From: "appsforartists" <appsforartists@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] handheld-daemon: 3.6.1 -> 3.7.0
-Date: Tue, 03 Dec 2024 15:30:47 +0000
-Message-ID: <361364.c2514889413@nixpkgs.nixlore.dev>
-In-Reply-To: <361364@nixpkgs.nixlore.dev>
-References: <361364@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] nixos/frr: make runtime directory world-readable
+Date: Tue, 03 Dec 2024 15:35:35 +0000
+Message-ID: <361475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361364#issuecomment-2514889413
-X-GitHub-Login: appsforartists
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361475
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As long as we're cleaning stuff up, can you please change the license from MIT to GPL 3, to reflect changes made upstream?  I've been meaning to send one for that. 
+Bot-based backport to `release-24.11`, triggered by a label in #358930.
 
-Also, how do you decide when it's okay to use `with`?  I see one case in this PR where you're using it, and another where you've decomposed one into `lib.` calls.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/361475
+base-commit: 360e3ace47a6335af022bad89235c19233c03686

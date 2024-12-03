@@ -1,49 +1,47 @@
-From: "Sumner Evans" <me@sumnerevans.com>
+From: "karstx" <karstx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matrix-synapse: 1.120.0 -> 1.120.2
-Date: Tue, 03 Dec 2024 17:24:39 +0000
-Message-ID: <361495.patch.ab2d31a4d4f9@nixpkgs.nixlore.dev>
-In-Reply-To: <361495@nixpkgs.nixlore.dev>
-References: <361495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uhubctl: fix darwin build
+Date: Tue, 03 Dec 2024 17:31:37 +0000
+Message-ID: <361491.c2515180838@nixpkgs.nixlore.dev>
+In-Reply-To: <361491@nixpkgs.nixlore.dev>
+References: <361491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361495/commits/ab2d31a4d4f996faf3577d74fa46400a0475d25b
-X-GitHub-Login: sumnerevans
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361491#issuecomment-2515180838
+X-GitHub-Login: karstx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/element-hq/synapse/releases/tag/v1.120.2
+## `nixpkgs-review` result
 
-Signed-off-by: Sumner Evans <me@sumnerevans.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 361491`
+
 ---
- pkgs/servers/matrix-synapse/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/servers/matrix-synapse/default.nix b/pkgs/servers/matrix-synapse/default.nix
-index 5ac40de5e569..1f56420e72c0 100644
---- a/pkgs/servers/matrix-synapse/default.nix
-+++ b/pkgs/servers/matrix-synapse/default.nix
-@@ -17,20 +17,20 @@ let
- in
- python3.pkgs.buildPythonApplication rec {
-   pname = "matrix-synapse";
--  version = "1.120.0";
-+  version = "1.120.2";
-   format = "pyproject";
- 
-   src = fetchFromGitHub {
-     owner = "element-hq";
-     repo = "synapse";
-     rev = "v${version}";
--    hash = "sha256-3gPeit2r3q1WF72WUINS7gD8X9/DGQBmZYlUnaU7mvc=";
-+    hash = "sha256-GW5ZcrVLLR2dPADHasdqhtV8HF+X+N4W3/OZCFBd2uI=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoTarball {
-     inherit src;
-     name = "${pname}-${version}";
--    hash = "sha256-ceIRDYHKpkw/H+ts5dXb5s4Eb8btbt/yHqOYqepWG/s=";
-+    hash = "sha256-5x64eKFuiTWuzwbuhfJ38rksYowq9Nq3LTYCMwuXKzc=";
-   };
- 
-   postPatch = ''
+  :white_check_mark: 1 package built:
+
+- uhubctl
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- uhubctl
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- uhubctl
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- uhubctl

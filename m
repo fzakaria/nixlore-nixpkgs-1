@@ -1,21 +1,30 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildFHSEnv: implement overriding
-Date: Tue, 03 Dec 2024 08:04:50 +0000
-Message-ID: <358977.c2513807117@nixpkgs.nixlore.dev>
-In-Reply-To: <358977@nixpkgs.nixlore.dev>
-References: <358977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libmediainfo: add curl support
+Date: Tue, 03 Dec 2024 12:31:25 +0000
+Message-ID: <358992.rc1867643257@nixpkgs.nixlore.dev>
+In-Reply-To: <358992.patch.be632e89e66b@nixpkgs.nixlore.dev>
+References: <358992@nixpkgs.nixlore.dev> <358992.patch.be632e89e66b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358977#issuecomment-2513807117
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358992#discussion_r1867643257
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## [Eval summary](https://github.com/NixOS/nixpkgs/actions/runs/12135263146?pr=358977)
+> diff --git a/pkgs/by-name/li/libmediainfo/package.nix b/pkgs/by-name/li/libmediainfo/package.nix
+> @@ -10,7 +14,7 @@ stdenv.mkDerivation rec {
+>    };
+>  
+>    nativeBuildInputs = [ autoreconfHook pkg-config ];
+> -  buildInputs = [ zlib ];
+> +  buildInputs = [ zlib curl ];
 
-- Added packages: 0
-- Removed packages: 222
-- Changed packages: 3
-- Rebuild Linux: 0
-- Rebuild Darwin: 0
+```suggestion
+  buildInputs = [
+      zlib
+  ] ++ lib.optionals curlSupport [
+      curl
+  ];
+```
+Maybe it would be better to use `lib.optionals`

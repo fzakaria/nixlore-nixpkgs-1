@@ -1,17 +1,36 @@
-From: "ARizzo35" <ARizzo35@users.noreply.github.com>
+From: "Petrusion" <Petrusion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix dt overlay filter globbing
-Date: Tue, 03 Dec 2024 13:24:51 +0000
-Message-ID: <361336.c2514551499@nixpkgs.nixlore.dev>
-In-Reply-To: <361336@nixpkgs.nixlore.dev>
-References: <361336@nixpkgs.nixlore.dev>
+Subject: Package request: wgsl-analyzer
+Date: Tue, 03 Dec 2024 13:25:15 +0000
+Message-ID: <361449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361336#issuecomment-2514551499
-X-GitHub-Login: ARizzo35
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/361449
+X-GitHub-Login: Petrusion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm not sure what a good solution is, to be honest. The old solution relied on a bash `"${dtb/$filter/}" == "$dtb"` check, which works in _really_ funky ways.
+## Project description
 
-After thinking on it some more, the old matching seems broken and shouldn't be supported. If I use "bar.dtb" without wildcards, I'd expect it to only match "bar.dtb" instead of also matching anything that contains that pattern, e.g. "foobar.dtb" would also match which is wrong.
+wgsl-analyzer is a [language server](https://microsoft.github.io/language-server-protocol/) plugin for the [WGSL Shading language](https://gpuweb.github.io/gpuweb/wgsl/).
+
+## Metadata
+
+* homepage URL: https://github.com/wgsl-analyzer/wgsl-analyzer
+* source URL: https://github.com/wgsl-analyzer/wgsl-analyzer
+* license: mit, apache 2.0
+* platforms: unix, linux, darwin, ...
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/361449

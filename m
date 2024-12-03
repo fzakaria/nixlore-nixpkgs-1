@@ -1,15 +1,15 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] libadwaita: 1.6.1 -> 1.6.2
-Date: Tue, 03 Dec 2024 21:50:47 +0000
-Message-ID: <360903.c2515622802@nixpkgs.nixlore.dev>
-In-Reply-To: <360903@nixpkgs.nixlore.dev>
-References: <360903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] GNOME updates 2024-12-01
+Date: Tue, 03 Dec 2024 21:51:14 +0000
+Message-ID: <360787.merged.1733262674@nixpkgs.nixlore.dev>
+In-Reply-To: <360787@nixpkgs.nixlore.dev>
+References: <360787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360903#issuecomment-2515622802
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360787
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I do not think it matters much. It's only 669 packages and most of them are just small leaf programs.
+Merged into master as 53886667eef40b52a425d2a2a7351540d24a8260.

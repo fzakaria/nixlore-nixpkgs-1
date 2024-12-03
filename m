@@ -1,15 +1,17 @@
-From: "szlend" <szlend@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] busybox-sandbox-shell: fix eval for musl
-Date: Tue, 03 Dec 2024 18:15:46 +0000
-Message-ID: <361265.c2515272697@nixpkgs.nixlore.dev>
-In-Reply-To: <361265@nixpkgs.nixlore.dev>
-References: <361265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] vimPlugins: update on 2024-12-03
+Date: Tue, 03 Dec 2024 18:16:11 +0000
+Message-ID: <361493.r2476472561@nixpkgs.nixlore.dev>
+In-Reply-To: <361493@nixpkgs.nixlore.dev>
+References: <361493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361265#issuecomment-2515272697
-X-GitHub-Login: szlend
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361493#pullrequestreview-2476472561
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Probably safer to re-eval, or is that a last resort thing? It should only break `pkgsStatic`/`pkgsMusl`, but that's still pretty popular.
+Approved.
+
+Reviewed-by: mrcjkb <mrcjkb@users.noreply.github.com>

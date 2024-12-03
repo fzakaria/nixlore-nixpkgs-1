@@ -1,111 +1,49 @@
-From: "Yury Shvedov" <yury.shvedov@kaspersky.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/gitwatch: fix module accounting
-Date: Tue, 03 Dec 2024 06:54:26 +0000
-Message-ID: <361346.patch.bc678b289269@nixpkgs.nixlore.dev>
-In-Reply-To: <361346@nixpkgs.nixlore.dev>
-References: <361346@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] open-webui: add missing `emoji` dependency
+Date: Tue, 03 Dec 2024 06:54:28 +0000
+Message-ID: <361347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361346/commits/bc678b2892694cdfb5167ff87156ba7fc6d07fd1
-X-GitHub-Login: ein-shved
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361347
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With initial commit I missed the `module-list.nix` file and maintainers
-field.
+fix: https://github.com/NixOS/nixpkgs/issues/361295
 
-Change-Id: If0af670b11370b3634dd7fb89c9707a8fb51c91e
+cc @tjbck
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- nixos/modules/module-list.nix                 |  1 +
- .../modules/services/monitoring/gitwatch.nix  | 30 ++++++++++++-------
- 2 files changed, 21 insertions(+), 10 deletions(-)
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 1d6f11953e46..3b31c12df77a 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -896,6 +896,7 @@
-   ./services/monitoring/do-agent.nix
-   ./services/monitoring/fusion-inventory.nix
-   ./services/monitoring/gatus.nix
-+  ./services/monitoring/gitwatch.nix
-   ./services/monitoring/glances.nix
-   ./services/monitoring/goss.nix
-   ./services/monitoring/grafana-agent.nix
-diff --git a/nixos/modules/services/monitoring/gitwatch.nix b/nixos/modules/services/monitoring/gitwatch.nix
-index 80b5f8f7c80a..076114a6ef11 100644
---- a/nixos/modules/services/monitoring/gitwatch.nix
-+++ b/nixos/modules/services/monitoring/gitwatch.nix
-@@ -5,11 +5,20 @@
-   ...
- }:
- let
-+  inherit (lib)
-+    maintainers
-+    mapAttrs'
-+    mkEnableOption
-+    mkOption
-+    nameValuePair
-+    optionalString
-+    types
-+    ;
-   mkSystemdService =
-     name: cfg:
--    lib.nameValuePair "gitwatch-${name}" (
-+    nameValuePair "gitwatch-${name}" (
-       let
--        getvar = flag: var: lib.optionalString (cfg."${var}" != null) "${flag} ${cfg."${var}"}";
-+        getvar = flag: var: optionalString (cfg."${var}" != null) "${flag} ${cfg."${var}"}";
-         branch = getvar "-b" "branch";
-         remote = getvar "-r" "remote";
-       in
-@@ -35,7 +44,7 @@ let
-     );
- in
- {
--  options.services.gitwatch = lib.mkOption {
-+  options.services.gitwatch = mkOption {
-     description = ''
-       A set of git repositories to watch for. See
-       [gitwatch](https://github.com/gitwatch/gitwatch) for more.
-@@ -57,25 +66,25 @@ in
-       };
-     };
-     type =
--      with lib.types;
-+      with types;
-       attrsOf (submodule {
-         options = {
--          enable = lib.mkEnableOption "watching for repo";
--          path = lib.mkOption {
-+          enable = mkEnableOption "watching for repo";
-+          path = mkOption {
-             description = "The path to repo in local machine";
-             type = str;
-           };
--          user = lib.mkOption {
-+          user = mkOption {
-             description = "The name of services's user";
-             type = str;
-             default = "root";
-           };
--          remote = lib.mkOption {
-+          remote = mkOption {
-             description = "Optional url of remote repository";
-             type = nullOr str;
-             default = null;
-           };
--          branch = lib.mkOption {
-+          branch = mkOption {
-             description = "Optional branch in remote repository";
-             type = nullOr str;
-             default = null;
-@@ -83,5 +92,6 @@ in
-         };
-       });
-   };
--  config.systemd.services = lib.mapAttrs' mkSystemdService config.services.gitwatch;
-+  config.systemd.services = mapAttrs' mkSystemdService config.services.gitwatch;
-+  meta.maintainers = with maintainers; [ shved ];
- }
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/361347
+base-commit: 81662274a0a606732e352b9dccf92088bcb27df4

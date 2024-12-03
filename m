@@ -1,21 +1,30 @@
-From: "travgm" <travgm@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dclock: init at 0.1.0
-Date: Tue, 03 Dec 2024 22:57:30 +0000
-Message-ID: <361576.rc1868469984@nixpkgs.nixlore.dev>
-In-Reply-To: <361576.rc1868461983@nixpkgs.nixlore.dev>
-References: <361576@nixpkgs.nixlore.dev> <361576.rc1868461983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dotnet: nixfmt output of nuget-to-nix
+Date: Tue, 03 Dec 2024 22:57:36 +0000
+Message-ID: <361579.c2515720616@nixpkgs.nixlore.dev>
+In-Reply-To: <361579@nixpkgs.nixlore.dev>
+References: <361579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361576#discussion_r1868469984
-X-GitHub-Login: travgm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361579#issuecomment-2515720616
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/dclock/default.nix b/pkgs/applications/misc/dclock/default.nix
-> @@ -0,0 +1,41 @@
-> +{ lib, stdenv, fetchFromGitHub, haskellPackages }:
-> +
-> +with lib;
+## `nixpkgs-review` result
 
-Removed in most recent update
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 361579`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- dotnet-outdated
+- juniper
+- netcoredbg
+- tagger
+- yafc-ce

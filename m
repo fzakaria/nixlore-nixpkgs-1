@@ -1,31 +1,69 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyfetch: include pciutils as a dependency
-Date: Tue, 03 Dec 2024 12:06:16 +0000
-Message-ID: <361261.rc1867605342@nixpkgs.nixlore.dev>
-In-Reply-To: <361261.patch.143952b7d307@nixpkgs.nixlore.dev>
-References: <361261@nixpkgs.nixlore.dev> <361261.patch.143952b7d307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.moderngl-window: 3.0.2 -> 3.0.3
+Date: Tue, 03 Dec 2024 12:07:04 +0000
+Message-ID: <361427.c2514379641@nixpkgs.nixlore.dev>
+In-Reply-To: <361427@nixpkgs.nixlore.dev>
+References: <361427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361261#discussion_r1867605342
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361427#issuecomment-2514379641
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/hy/hyfetch/package.nix b/pkgs/by-name/hy/hyfetch/package.nix
-> @@ -30,6 +31,13 @@ python3Packages.buildPythonApplication rec {
->      "hyfetch"
->    ];
->  
-> +  postFixup = ''
-> +    mv $out/bin/neowofetch $out/bin/neowofetch-unwrapped
-> +
-> +    makeWrapper $out/bin/neowofetch-unwrapped $out/bin/neowofetch \
-> +      --prefix PATH : ${lib.makeBinPath [ pciutils ]}
+## `nixpkgs-review` result
 
-```suggestion
-    wrapProgram $out/bin/neowofetch \
-      --prefix PATH : ${lib.makeBinPath [ pciutils ]}
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Not sure why is that
+Command: `nixpkgs-review pr 361427`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 16 packages built:
+
+- git-sim
+- git-sim.dist
+- manim (python312Packages.manim)
+- manim-slides
+- manim-slides.dist
+- manim.dist (python312Packages.manim.dist)
+- python311Packages.manim
+- python311Packages.manim-slides
+- python311Packages.manim-slides.dist
+- python311Packages.manim.dist
+- python311Packages.moderngl-window
+- python311Packages.moderngl-window.dist
+- python312Packages.manim-slides
+- python312Packages.manim-slides.dist
+- python312Packages.moderngl-window
+- python312Packages.moderngl-window.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 16 packages built:
+
+- git-sim
+- git-sim.dist
+- manim (python312Packages.manim)
+- manim-slides
+- manim-slides.dist
+- manim.dist (python312Packages.manim.dist)
+- python311Packages.manim
+- python311Packages.manim-slides
+- python311Packages.manim-slides.dist
+- python311Packages.manim.dist
+- python311Packages.moderngl-window
+- python311Packages.moderngl-window.dist
+- python312Packages.manim-slides
+- python312Packages.manim-slides.dist
+- python312Packages.moderngl-window
+- python312Packages.moderngl-window.dist
+
+---
+### `x86_64-darwin`
+
+---
+### `aarch64-darwin`

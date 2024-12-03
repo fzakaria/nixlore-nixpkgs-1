@@ -1,30 +1,47 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "ophestra" <ophestra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fetch-cargo-{tarball,vendor}: make cargoRoot argument explicit
-Date: Tue, 03 Dec 2024 12:49:21 +0000
-Message-ID: <361437.r2475591071@nixpkgs.nixlore.dev>
-In-Reply-To: <361437@nixpkgs.nixlore.dev>
-References: <361437@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [staging-next] dev86: unstable-2022-07-19 -> unstable-2024-03-28
+Date: Tue, 03 Dec 2024 12:50:05 +0000
+Message-ID: <361439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361437#pullrequestreview-2475591071
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361439
+X-GitHub-Login: ophestra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I really dislike default parameters combined with `@args`.
+Fixes build failure.
 
-Those "defaults" do literally nothing, even if one would expect them to be defaults values always passed, they are not present in `@args`.
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-I know I added a default `cargoRoot` to `buildRustPackage`, but that was because the value was needed to be sent over to the fetchers.
-(Note that that PR caused 0 rebuilds, because `@args` didn't contain `cargoRoot` and we only passed `cargoRoot` to FODs, which don't rebuild by default)
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-
-In my opinion this pattern is much more optimal:
-https://github.com/TomaSajt/nixpkgs/blob/975a1c1601ea3977f8b1593cedeb9d19b6eafab5/pkgs/build-support/rust/build-rust-package/default.nix#L28
-https://github.com/TomaSajt/nixpkgs/blob/975a1c1601ea3977f8b1593cedeb9d19b6eafab5/pkgs/build-support/rust/build-rust-package/default.nix#L92-L99
-
-since it doesn't need a default value if unset.
+GitHub: https://github.com/NixOS/nixpkgs/pull/361439
+base-commit: 5995859e1c5f07575327b5fd40df2b176eba728a

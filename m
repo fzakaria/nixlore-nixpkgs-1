@@ -1,34 +1,15 @@
-From: "David McFarland" <corngood@gmail.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] upgrade-assistant: 0.5.820 -> 0.5.829
-Date: Tue, 03 Dec 2024 14:14:28 +0000
-Message-ID: <361464.patch.8e497c4232fd@nixpkgs.nixlore.dev>
-In-Reply-To: <361464@nixpkgs.nixlore.dev>
-References: <361464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eintopf: 0.14.2 -> 0.14.3; eintopf.frontend: 0.14.2 -> 0.14.3
+Date: Tue, 03 Dec 2024 14:15:49 +0000
+Message-ID: <361453.c2514689325@nixpkgs.nixlore.dev>
+In-Reply-To: <361453@nixpkgs.nixlore.dev>
+References: <361453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361464/commits/8e497c4232fd2ce640046203e441f3ce64f3b45a
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361453#issuecomment-2514689325
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/up/upgrade-assistant/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/up/upgrade-assistant/package.nix b/pkgs/by-name/up/upgrade-assistant/package.nix
-index 4550a3f7b71e..06e361d74267 100644
---- a/pkgs/by-name/up/upgrade-assistant/package.nix
-+++ b/pkgs/by-name/up/upgrade-assistant/package.nix
-@@ -1,9 +1,9 @@
- { lib, buildDotnetGlobalTool }:
- buildDotnetGlobalTool {
-   pname = "upgrade-assistant";
--  version = "0.5.820";
-+  version = "0.5.829";
- 
--  nugetHash = "sha256-GB+q5aZRkBTeXUbIPjkPsll6pSI/H6Iyh5mY53uT284=";
-+  nugetHash = "sha256-N0xEmPQ88jfirGPLJykeAJQYGwELFzKwUWdFxIgiwhY=";
- 
-   meta = {
-     homepage = "https://github.com/dotnet/upgrade-assistant";
+builds and tests work as expected

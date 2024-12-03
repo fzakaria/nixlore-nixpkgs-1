@@ -1,15 +1,29 @@
-From: "Person1873" <Person1873@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] dwlmsg: init at 0-unstable-YYYY-MM-DD
-Date: Tue, 03 Dec 2024 21:08:29 +0000
-Message-ID: <354700.c2515554346@nixpkgs.nixlore.dev>
-In-Reply-To: <354700@nixpkgs.nixlore.dev>
-References: <354700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] traccar: init at 6.5
+Date: Tue, 03 Dec 2024 21:49:52 +0000
+Message-ID: <354732.rc1868411538@nixpkgs.nixlore.dev>
+In-Reply-To: <354732.patch.9293bc7d55ae@nixpkgs.nixlore.dev>
+References: <354732@nixpkgs.nixlore.dev> <354732.patch.9293bc7d55ae@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354700#issuecomment-2515554346
-X-GitHub-Login: Person1873
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354732#discussion_r1868411538
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not totally sure, but it looks like the ofborg is failing for some reason unrelated to my package? If not, could someone take a look? As I don't understand what I need to fix.
+> diff --git a/nixos/modules/services/monitoring/traccar.nix b/nixos/modules/services/monitoring/traccar.nix
+> @@ -0,0 +1,125 @@
+> [...]
+> +          # Copy new templates into our state directory.
+> +          cp -a --update=none ${pkgs.traccar}/templates ${stateDirectory}
+> +          test -f '${configFilePath}' && rm -f '${configFilePath}'
+> +
+> +          # Substitute the configFile from Envvars read from EnvironmentFile
+> +          old_umask=$(umask)
+> +          umask 0177
+> +          ${pkgs.envsubst}/bin/envsubst \
+
+```suggestion
+          ${lib.getExe pkgs.envsubst} \
+```

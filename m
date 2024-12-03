@@ -1,42 +1,93 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pantheon.elementary-screenshot: 8.0.0 -> 8.0.1
-Date: Tue, 03 Dec 2024 13:47:26 +0000
-Message-ID: <361456@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pantheon.elementary-screenshot: 8.0.0 -> 8.0.1
+Date: Tue, 03 Dec 2024 13:47:27 +0000
+Message-ID: <361456.patch.fa530e029f1a@nixpkgs.nixlore.dev>
+In-Reply-To: <361456@nixpkgs.nixlore.dev>
+References: <361456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361456
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361456/commits/fa530e029f1a01020102e483c17641e1e976e7e1
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/elementary/screenshot/compare/8.0.0...8.0.1
-
-cc #312449
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/361456
-base-commit: 584bee16c00e42be976d8c9aae35c8b792c9768d
+ .../apps/elementary-screenshot/default.nix    | 47 +++++++++----------
+ 1 file changed, 23 insertions(+), 24 deletions(-)
+
+diff --git a/pkgs/desktops/pantheon/apps/elementary-screenshot/default.nix b/pkgs/desktops/pantheon/apps/elementary-screenshot/default.nix
+index 9325f5740bcb..536362efa0a1 100644
+--- a/pkgs/desktops/pantheon/apps/elementary-screenshot/default.nix
++++ b/pkgs/desktops/pantheon/apps/elementary-screenshot/default.nix
+@@ -1,46 +1,45 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-, nix-update-script
+-, pkg-config
+-, meson
+-, ninja
+-, vala
+-, desktop-file-utils
+-, gtk3
+-, granite
+-, libgee
+-, libhandy
+-, libcanberra
+-, wrapGAppsHook3
++{
++  stdenv,
++  lib,
++  fetchFromGitHub,
++  meson,
++  ninja,
++  pkg-config,
++  vala,
++  wrapGAppsHook4,
++  gdk-pixbuf,
++  glib,
++  granite7,
++  gtk4,
++  libportal,
++  nix-update-script,
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "elementary-screenshot";
+-  version = "8.0.0";
++  version = "8.0.1";
+ 
+   src = fetchFromGitHub {
+     owner = "elementary";
+     repo = "screenshot";
+     rev = version;
+-    sha256 = "sha256-z7FP+OZYF/9YLXYCQF/ElihKjKHVfeHc38RHdPb2aIE=";
++    hash = "sha256-qhXTOdxMpiCPJR0Gp65itr6Em9e6OzMn3m/OyS7YfcA=";
+   };
+ 
+   nativeBuildInputs = [
+-    desktop-file-utils
+     meson
+     ninja
+     pkg-config
+     vala
+-    wrapGAppsHook3
++    wrapGAppsHook4
+   ];
+ 
+   buildInputs = [
+-    granite
+-    gtk3
+-    libcanberra
+-    libgee
+-    libhandy
++    gdk-pixbuf
++    glib
++    granite7
++    gtk4
++    libportal
+   ];
+ 
+   passthru = {

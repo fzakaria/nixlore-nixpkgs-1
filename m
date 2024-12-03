@@ -1,13 +1,13 @@
-From: "newAM" <newAM@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cargo-spellcheck: move to pkgs/by-name
-Date: Tue, 03 Dec 2024 02:43:26 +0000
-Message-ID: <356513.rc1866940854@nixpkgs.nixlore.dev>
+Date: Tue, 03 Dec 2024 04:37:51 +0000
+Message-ID: <356513.rc1867038961@nixpkgs.nixlore.dev>
 In-Reply-To: <356513.rc1845315118@nixpkgs.nixlore.dev>
 References: <356513@nixpkgs.nixlore.dev> <356513.rc1845315118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356513#discussion_r1866940854
-X-GitHub-Login: newAM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356513#discussion_r1867038961
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +    darwin.apple_sdk.frameworks.SystemConfiguration
 > +  ];
 
-Sorry if I am missing something :sweat_smile: I did a rebase and changed `darwin.apple_sdk.frameworks.` to `darwin.apple_sdk_11_0.frameworks.`, was there more to it than that?
+The new Darwin SDK actually removes the need for these individual frameworks entirely. This line should be able to become `buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ apple-sdk_11 ]` (the issue linked above also provides some other examples)

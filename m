@@ -1,8 +1,8 @@
 From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [Backport release-24.11] dashy-ui: fix uncalled settings override phase
-Date: Tue, 03 Dec 2024 04:10:49 +0000
-Message-ID: <361234.closed.1733199049@nixpkgs.nixlore.dev>
+Date: Tue, 03 Dec 2024 04:10:51 +0000
+Message-ID: <361234.reopened.1733199051@nixpkgs.nixlore.dev>
 In-Reply-To: <361234@nixpkgs.nixlore.dev>
 References: <361234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

@@ -1,17 +1,15 @@
-From: "scraptux" <scraptux@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grpcurl: 1.9.1 -> 1.9.2
-Date: Tue, 03 Dec 2024 07:41:44 +0000
-Message-ID: <360026.c2513769638@nixpkgs.nixlore.dev>
-In-Reply-To: <360026@nixpkgs.nixlore.dev>
-References: <360026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] luarocks-bootstrap: cmake and zip should be propagatedNativeBuildInputs
+Date: Tue, 03 Dec 2024 07:45:13 +0000
+Message-ID: <359822.c2513774991@nixpkgs.nixlore.dev>
+In-Reply-To: <359822@nixpkgs.nixlore.dev>
+References: <359822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360026#issuecomment-2513769638
-X-GitHub-Login: scraptux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359822#issuecomment-2513774991
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh sorry, didn't know that it was only available for maintainers of the package.
-
-I tested the functionality of the package and think it is ready to merge.
+In which cases do we need `zip`. Should we maybe only populated the wrapper instead of using `propgatedNativeBuildInputs`? Propagating dependencies this way always feels a bit of a hack.

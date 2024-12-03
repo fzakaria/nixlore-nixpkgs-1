@@ -1,15 +1,118 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: atuin postgresql collation error after upgrade
-Date: Tue, 03 Dec 2024 23:22:03 +0000
-Message-ID: <361481.closed.1733268123@nixpkgs.nixlore.dev>
-In-Reply-To: <361481@nixpkgs.nixlore.dev>
-References: <361481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotnetCorePackages.patchNupkgs: fix patchelf usage
+Date: Tue, 03 Dec 2024 23:24:16 +0000
+Message-ID: <361450.c2515794058@nixpkgs.nixlore.dev>
+In-Reply-To: <361450@nixpkgs.nixlore.dev>
+References: <361450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/361481
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361450#issuecomment-2515794058
+X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 361450`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- openutau
+
+  :white_check_mark: 89 packages built:
+
+- ArchiSteamFarm
+- alcom
+- bicep
+- btcpayserver
+- btcpayserver-altcoins
+- cavalier
+- celeste64
+- certdump
+- clps2c-compiler
+- csharp-ls
+- csharpier
+- csharprepl
+- cyclonedx-cli
+- denaro
+- dependency-track
+- depotdownloader
+- discordchatexporter-cli
+- dotnet-outdated
+- dotnet-repl
+- dotnetCorePackages.dotnet_8.aspnetcore
+- dotnetCorePackages.dotnet_8.aspnetcore.man
+- dotnetCorePackages.dotnet_8.runtime
+- dotnetCorePackages.dotnet_8.runtime.man
+- dotnetCorePackages.dotnet_8.sdk
+- dotnetCorePackages.dotnet_8.sdk.man
+- dotnetCorePackages.dotnet_8.vmr
+- dotnetCorePackages.dotnet_8.vmr.man
+- dotnetCorePackages.dotnet_9.aspnetcore
+- dotnetCorePackages.dotnet_9.aspnetcore.man
+- dotnetCorePackages.dotnet_9.runtime
+- dotnetCorePackages.dotnet_9.runtime.man
+- dotnetCorePackages.dotnet_9.sdk
+- dotnetCorePackages.dotnet_9.sdk.man
+- dotnetCorePackages.dotnet_9.vmr
+- dotnetCorePackages.dotnet_9.vmr.man
+- dotnetCorePackages.patchNupkgs
+- fable
+- fantomas
+- galaxy-buds-client
+- git-credential-manager
+- github-runner
+- gitversion
+- godot3-mono
+- godot3-mono-debug-server
+- godot3-mono-export-templates
+- godot3-mono-headless
+- godot3-mono-headless.dev
+- godot3-mono-headless.man
+- godot3-mono-server
+- godot3-mono.dev
+- godot3-mono.man
+- godot_4-mono
+- godot_4-mono.debug
+- godot_4-mono.man
+- imewlconverter
+- jackett
+- jellyfin
+- juniper
+- kavita
+- libation
+- lubelogger
+- marksman
+- mqttmultimeter
+- nbxplorer
+- netcoredbg
+- nexusmods-app
+- nexusmods-app-unfree
+- omnisharp-roslyn
+- opentabletdriver
+- osu-lazer
+- parabolic
+- pbm
+- pinta
+- pupdate
+- recyclarr
+- retrospy
+- ryujinx
+- seq-cli
+- skeditor
+- slskd
+- smtp4dev
+- tagger
+- technitium-dns-server
+- technitium-dns-server-library
+- torrentstream
+- upgrade-assistant
+- wiseunpacker
+- xivlauncher
+- yafc-ce

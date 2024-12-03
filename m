@@ -1,227 +1,148 @@
-From: "David McFarland" <corngood@gmail.com>
+From: "js6pak" <me@6pak.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/10] dotnet: enable strictDeps
-Date: Tue, 03 Dec 2024 21:27:48 +0000
-Message-ID: <361563.patch.70bf01ca94c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/10] dotnet: make wrappers usable as DOTNET_ROOT
+Date: Tue, 03 Dec 2024 21:27:49 +0000
+Message-ID: <361563.patch.81dd644d96fe@nixpkgs.nixlore.dev>
 In-Reply-To: <361563@nixpkgs.nixlore.dev>
 References: <361563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361563/commits/70bf01ca94c238dae5a7e2908a66994464546fc0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361563/commits/81dd644d96fec8967a699a43cb2685e0a3bb3c20
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This simplifies the code a bit and makes it possible to use dotnetCorePackages.combinePackages as dotnet-runtime again.
+Partial revert of ddd08e404f21d39ae6592ae359f416e7b0fd8462.
 ---
- .../build-support/dotnet/fetch-nupkg/default.nix |  2 ++
- .../dotnet/make-nuget-source/default.nix         |  2 ++
- .../compilers/dotnet/build-dotnet.nix            |  5 +++--
- pkgs/development/compilers/dotnet/dotnet.nix     |  2 ++
- pkgs/development/compilers/dotnet/packages.nix   |  3 +++
- pkgs/development/compilers/dotnet/update.nix     |  2 ++
- pkgs/development/compilers/dotnet/vmr.nix        | 16 +++++++++-------
- pkgs/development/compilers/dotnet/wrapper.nix    | 10 ++++++++--
- 8 files changed, 31 insertions(+), 11 deletions(-)
+ .../dotnet/build-dotnet-module/hooks/default.nix            | 3 +--
+ pkgs/by-name/dy/dyalog/package.nix                          | 2 +-
+ pkgs/by-name/ne/netcoredbg/package.nix                      | 2 +-
+ pkgs/by-name/pr/pre-commit/package.nix                      | 2 +-
+ pkgs/development/compilers/dotnet/combine-packages.nix      | 4 ++--
+ pkgs/development/compilers/dotnet/wrapper.nix               | 6 +++---
+ pkgs/test/dotnet/use-dotnet-from-env/default.nix            | 4 ++--
+ 7 files changed, 11 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/build-support/dotnet/fetch-nupkg/default.nix b/pkgs/build-support/dotnet/fetch-nupkg/default.nix
-index e653bbb0376c..dc80fac2f860 100644
---- a/pkgs/build-support/dotnet/fetch-nupkg/default.nix
-+++ b/pkgs/build-support/dotnet/fetch-nupkg/default.nix
-@@ -35,6 +35,8 @@ lib.makeOverridable (
-           ;
+diff --git a/pkgs/build-support/dotnet/build-dotnet-module/hooks/default.nix b/pkgs/build-support/dotnet/build-dotnet-module/hooks/default.nix
+index e589804fbe32..1110e01f7dd9 100644
+--- a/pkgs/build-support/dotnet/build-dotnet-module/hooks/default.nix
++++ b/pkgs/build-support/dotnet/build-dotnet-module/hooks/default.nix
+@@ -52,8 +52,7 @@
+     {
+       name = "dotnet-fixup-hook";
+       substitutions = {
+-        # this is used for DOTNET_ROOT, so we need unwrapped
+-        dotnetRuntime = if (dotnet-runtime != null) then dotnet-runtime.unwrapped else null;
++        dotnetRuntime = if (dotnet-runtime != null) then dotnet-runtime else null;
+         wrapperPath = lib.makeBinPath [ which coreutils ];
        };
+     }
+diff --git a/pkgs/by-name/dy/dyalog/package.nix b/pkgs/by-name/dy/dyalog/package.nix
+index 310ec6a8bc34..a0c7be275547 100644
+--- a/pkgs/by-name/dy/dyalog/package.nix
++++ b/pkgs/by-name/dy/dyalog/package.nix
+@@ -32,7 +32,7 @@
+ let
+   dyalogHome = "$out/lib/dyalog";
  
-+      strictDeps = true;
-+
-       nativeBuildInputs = [
-         unzip
-         patchNupkgs
-diff --git a/pkgs/build-support/dotnet/make-nuget-source/default.nix b/pkgs/build-support/dotnet/make-nuget-source/default.nix
-index 4cf9c1a7412a..a4a837941760 100644
---- a/pkgs/build-support/dotnet/make-nuget-source/default.nix
-+++ b/pkgs/build-support/dotnet/make-nuget-source/default.nix
-@@ -9,6 +9,8 @@
- stdenvNoCC.mkDerivation (lib.recursiveUpdate {
-   inherit name;
+-  makeWrapperArgs = lib.optional dotnetSupport "--set DOTNET_ROOT ${dotnet-sdk_8.unwrapped}/share/dotnet";
++  makeWrapperArgs = lib.optional dotnetSupport "--set DOTNET_ROOT ${dotnet-sdk_8}/share/dotnet";
  
-+  strictDeps = true;
-+
-   nativeBuildInputs = [ python3 ];
+   licenseUrl = "https://www.dyalog.com/uploads/documents/Developer_Software_Licence.pdf";
  
-   buildCommand = ''
-diff --git a/pkgs/development/compilers/dotnet/build-dotnet.nix b/pkgs/development/compilers/dotnet/build-dotnet.nix
-index ede86ad04eb4..5b24e2d58cb0 100644
---- a/pkgs/development/compilers/dotnet/build-dotnet.nix
-+++ b/pkgs/development/compilers/dotnet/build-dotnet.nix
-@@ -101,14 +101,16 @@ mkWrapper type (
-   stdenv.mkDerivation rec {
-     inherit pname version;
+diff --git a/pkgs/by-name/ne/netcoredbg/package.nix b/pkgs/by-name/ne/netcoredbg/package.nix
+index 48d62500e116..6b9773cb60db 100644
+--- a/pkgs/by-name/ne/netcoredbg/package.nix
++++ b/pkgs/by-name/ne/netcoredbg/package.nix
+@@ -36,7 +36,7 @@ let
  
-+    strictDeps = true;
-+
-     # Some of these dependencies are `dlopen()`ed.
-     nativeBuildInputs =
-       [
-         makeWrapper
-       ]
-+      ++ lib.optional (type == "sdk") xmlstarlet
-       ++ lib.optional stdenv.hostPlatform.isLinux autoPatchelfHook
-       ++ lib.optionals (type == "sdk" && stdenv.hostPlatform.isDarwin) [
--        xmlstarlet
-         sigtool
-       ];
- 
-@@ -118,7 +120,6 @@ mkWrapper type (
-       icu
-       libkrb5
-       curl
--      xmlstarlet
-     ] ++ lib.optional stdenv.hostPlatform.isLinux lttng-ust_2_12;
- 
-     src = fetchurl (
-diff --git a/pkgs/development/compilers/dotnet/dotnet.nix b/pkgs/development/compilers/dotnet/dotnet.nix
-index 2a61a5cb01ed..3c748ee0eee5 100644
---- a/pkgs/development/compilers/dotnet/dotnet.nix
-+++ b/pkgs/development/compilers/dotnet/dotnet.nix
-@@ -36,6 +36,8 @@ let
-             hash = artifactsHash;
-           };
- 
-+          strictDeps = true;
-+
-           sourceRoot = ".";
- 
-           installPhase = ''
-diff --git a/pkgs/development/compilers/dotnet/packages.nix b/pkgs/development/compilers/dotnet/packages.nix
-index e8819a14611c..25129a9fb3ba 100644
---- a/pkgs/development/compilers/dotnet/packages.nix
-+++ b/pkgs/development/compilers/dotnet/packages.nix
-@@ -19,6 +19,7 @@ let
-       stdenvNoCC.mkDerivation (
-         args
-         // {
-+          strictDeps = true;
-           outputs = args.outputs or [ "out" ] ++ [ "man" ];
-           postFixup =
-             args.postFixup or ""
-@@ -41,6 +42,8 @@ let
-       src = vmr;
-       dontUnpack = true;
- 
-+      strictDeps = true;
-+
-       nativeBuildInputs = [
-         xmlstarlet
-         nugetPackageHook
-diff --git a/pkgs/development/compilers/dotnet/update.nix b/pkgs/development/compilers/dotnet/update.nix
-index 4fa837a4a274..a5b19b48c2e1 100644
---- a/pkgs/development/compilers/dotnet/update.nix
-+++ b/pkgs/development/compilers/dotnet/update.nix
-@@ -23,6 +23,8 @@ let
-   pkg = stdenvNoCC.mkDerivation {
-     name = "update-dotnet-vmr-env";
- 
-+    strictDeps = true;
-+
-     nativeBuildInputs = [
-       nix
-       curl
-diff --git a/pkgs/development/compilers/dotnet/vmr.nix b/pkgs/development/compilers/dotnet/vmr.nix
-index 45c10ebd3b39..6a3d5ee6c4d2 100644
---- a/pkgs/development/compilers/dotnet/vmr.nix
-+++ b/pkgs/development/compilers/dotnet/vmr.nix
-@@ -73,8 +73,14 @@ stdenv.mkDerivation rec {
-     hash = tarballHash;
-   };
- 
-+  strictDeps = true;
-+
-   nativeBuildInputs =
-     [
-+      # this gets copied into the tree, but we still need the sandbox profile
-+      bootstrapSdk
-+      # the propagated build inputs in llvm.dev break swift compilation
-+      llvm.out
-       ensureNewerSourcesForZipFilesHook
-       jq
-       curl.bin
-@@ -91,15 +97,14 @@ stdenv.mkDerivation rec {
-       nodejs
-     ]
-     ++ lib.optionals isDarwin [
-+      xcbuild
-+      swift
-       getconf
-+      sigtool
+     cmakeFlags = [
+       "-DCORECLR_DIR=${coreclr-src}/src/coreclr"
+-      "-DDOTNET_DIR=${dotnet-sdk.unwrapped}/share/dotnet"
++      "-DDOTNET_DIR=${dotnet-sdk}/share/dotnet"
+       "-DBUILD_MANAGED=0"
      ];
+   };
+diff --git a/pkgs/by-name/pr/pre-commit/package.nix b/pkgs/by-name/pr/pre-commit/package.nix
+index c5c62a54499f..a35ffa3072dd 100644
+--- a/pkgs/by-name/pr/pre-commit/package.nix
++++ b/pkgs/by-name/pr/pre-commit/package.nix
+@@ -93,7 +93,7 @@ buildPythonApplication rec {
+              VIRTUALENV_NO_DOWNLOAD=1 PRE_COMMIT_NO_CONCURRENCY=1 LANG=en_US.UTF-8
  
-   buildInputs =
-     [
--      # this gets copied into the tree, but we still need the sandbox profile
--      bootstrapSdk
--      # the propagated build inputs in llvm.dev break swift compilation
--      llvm.out
-       zlib
-       _icu
-       openssl
-@@ -111,14 +116,11 @@ stdenv.mkDerivation rec {
-     ++ lib.optionals isDarwin (
-       with apple_sdk.frameworks;
-       [
--        xcbuild
--        swift
-         (krb5.overrideAttrs (old: {
-           # the propagated build inputs break swift compilation
-           buildInputs = old.buildInputs ++ old.propagatedBuildInputs;
-           propagatedBuildInputs = [ ];
-         }))
--        sigtool
-         Foundation
-         CoreFoundation
-         CryptoKit
+       # Resolve `.NET location: Not found` errors for dotnet tests
+-      export DOTNET_ROOT="${dotnet-sdk.unwrapped}/share/dotnet"
++      export DOTNET_ROOT="${dotnet-sdk}/share/dotnet"
+ 
+       export HOME=$(mktemp -d)
+ 
+diff --git a/pkgs/development/compilers/dotnet/combine-packages.nix b/pkgs/development/compilers/dotnet/combine-packages.nix
+index 2b5554b2eb94..aefc77906974 100644
+--- a/pkgs/development/compilers/dotnet/combine-packages.nix
++++ b/pkgs/development/compilers/dotnet/combine-packages.nix
+@@ -20,7 +20,7 @@ assert lib.assertMsg ((builtins.length dotnetPackages) > 0) ''
+          ];`'';
+ (buildEnv {
+   name = "dotnet-core-combined";
+-  paths = map (x: x.unwrapped) dotnetPackages;
++  paths = dotnetPackages;
+   pathsToLink = map (x: "/share/dotnet/${x}") [
+     "host"
+     "packs"
+@@ -34,7 +34,7 @@ assert lib.assertMsg ((builtins.length dotnetPackages) > 0) ''
+   postBuild =
+     ''
+       mkdir -p "$out"/share/dotnet
+-      cp "${cli.unwrapped}"/share/dotnet/dotnet $out/share/dotnet
++      cp "${cli}"/share/dotnet/dotnet $out/share/dotnet
+       cp -R "${cli}"/nix-support "$out"/
+       mkdir "$out"/bin
+       ln -s "$out"/share/dotnet/dotnet "$out"/bin/dotnet
 diff --git a/pkgs/development/compilers/dotnet/wrapper.nix b/pkgs/development/compilers/dotnet/wrapper.nix
-index 3e492491afd7..49f165be117b 100644
+index 49f165be117b..705273772262 100644
 --- a/pkgs/development/compilers/dotnet/wrapper.nix
 +++ b/pkgs/development/compilers/dotnet/wrapper.nix
-@@ -38,6 +38,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+@@ -48,8 +48,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
  
-   propagatedSandboxProfile = toString unwrapped.__propagatedSandboxProfile;
+   installPhase = ''
+     runHook preInstall
+-    mkdir -p "$out"/bin "$out"/share/dotnet
++    mkdir -p "$out"/bin "$out"/share
+     ln -s "$src"/bin/* "$out"/bin
++    ln -s "$src"/share/dotnet "$out"/share
+     runHook postInstall
+   '';
  
-+  strictDeps = true;
-+
-   propagatedBuildInputs = lib.optional (type == "sdk") nugetPackageHook;
+@@ -130,8 +131,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+               )
+               (
+                 lib.optionalString (runtime != null) ''
+-                  # TODO: use runtime here
+-                  export DOTNET_ROOT=${runtime.unwrapped}/share/dotnet
++                  export DOTNET_ROOT=${runtime}/share/dotnet
+                 ''
+                 + run
+               );
+diff --git a/pkgs/test/dotnet/use-dotnet-from-env/default.nix b/pkgs/test/dotnet/use-dotnet-from-env/default.nix
+index 2fedc633b176..6aa3d3bab590 100644
+--- a/pkgs/test/dotnet/use-dotnet-from-env/default.nix
++++ b/pkgs/test/dotnet/use-dotnet-from-env/default.nix
+@@ -21,7 +21,7 @@ let
+       removeReferencesTo
+     ];
+     postFixup = (oldAttrs.postFixup or "") + ''
+-      remove-references-to -t ${dotnet-runtime.unwrapped} "$out/bin/Application"
++      remove-references-to -t ${dotnet-runtime} "$out/bin/Application"
+     '';
+   });
  
-   nativeBuildInputs = [ installShellFiles ];
-@@ -81,6 +83,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-             template,
-             usePackageSource ? false,
-             build,
-+            nativeBuildInputs ? [ ],
-             buildInputs ? [ ],
-             runtime ? finalAttrs.finalPackage.runtime,
-             runInputs ? [ ],
-@@ -91,7 +94,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-             sdk = finalAttrs.finalPackage;
-             built = stdenv.mkDerivation {
-               name = "dotnet-test-${name}";
--              buildInputs = [ sdk ] ++ buildInputs ++ lib.optional (usePackageSource) sdk.packages;
-+              strictDeps = true;
-+              nativeBuildInputs = [ sdk ] ++ nativeBuildInputs;
-+              buildInputs = buildInputs ++ lib.optional (usePackageSource) sdk.packages;
-               # make sure ICU works in a sandbox
-               propagatedSandboxProfile = toString sdk.__propagatedSandboxProfile;
-               unpackPhase = ''
-@@ -224,11 +229,12 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-             stdenv = if stdenv.hostPlatform.isDarwin then swiftPackages.stdenv else stdenv;
-             template = "console";
-             usePackageSource = true;
-+            nativeBuildInputs = lib.optional stdenv.hostPlatform.isDarwin swiftPackages.swift;
-             buildInputs =
-               [
-                 zlib
-               ]
--              ++ lib.optional stdenv.hostPlatform.isDarwin (
-+              ++ lib.optionals stdenv.hostPlatform.isDarwin (
-                 with darwin;
-                 with apple_sdk.frameworks;
-                 [
+@@ -46,7 +46,7 @@ in
+   use-dotnet-root-env = testers.testEqualContents {
+     assertion = "buildDotnetModule uses DOTNET_ROOT from environment in wrapper";
+     expected = runtimeVersionFile;
+-    actual = runCommand "use-dotnet-from-env-root-test" { env.DOTNET_ROOT = "${dotnet-runtime.unwrapped}/share/dotnet"; } ''
++    actual = runCommand "use-dotnet-from-env-root-test" { env.DOTNET_ROOT = "${dotnet-runtime}/share/dotnet"; } ''
+       ${appWithoutFallback}/bin/Application >"$out"
+     '';
+   };

@@ -1,36 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libgpiod: 2.1.3 -> 2.2
-Date: Tue, 03 Dec 2024 07:43:14 +0000
-Message-ID: <361361.patch.69c6d0f4a739@nixpkgs.nixlore.dev>
-In-Reply-To: <361361@nixpkgs.nixlore.dev>
-References: <361361@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] vscode-extensions.streetsidesoftware.code-spell-checker: 4.0.16 -> 4.0.21
+Date: Tue, 03 Dec 2024 07:43:52 +0000
+Message-ID: <361362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361361/commits/69c6d0f4a739b4d19de986e73ca0bf2467543000
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361362
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libgpiod/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #361001.
 
-diff --git a/pkgs/by-name/li/libgpiod/package.nix b/pkgs/by-name/li/libgpiod/package.nix
-index e52a0f83ad3c..be5b15dc0ef2 100644
---- a/pkgs/by-name/li/libgpiod/package.nix
-+++ b/pkgs/by-name/li/libgpiod/package.nix
-@@ -3,11 +3,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libgpiod";
--  version = "2.1.3";
-+  version = "2.2";
- 
-   src = fetchurl {
-     url = "https://git.kernel.org/pub/scm/libs/libgpiod/libgpiod.git/snapshot/libgpiod-${version}.tar.gz";
--    hash = "sha256-jYDqAirngSKqUlMI50I7gwZL/yePzZzQRblLT4H4BX0=";
-+    hash = "sha256-rjUynbcCfHQOkMiDuvJ8JjEfBhTmp7EVdxsoGIuZKuw=";
-   };
- 
-   nativeBuildInputs = [
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/361362
+base-commit: 981531221d76224113bb044bddf9e26e60f40325

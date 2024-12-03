@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Antares0982" <Antares0982@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plocate: 1.1.22 -> 1.1.23
-Date: Tue, 03 Dec 2024 15:36:20 +0000
-Message-ID: <361140.merged.1733240180@nixpkgs.nixlore.dev>
-In-Reply-To: <361140@nixpkgs.nixlore.dev>
-References: <361140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.mypy: 1.11.2 -> 1.13.0
+Date: Tue, 03 Dec 2024 16:17:38 +0000
+Message-ID: <361064.c2515005756@nixpkgs.nixlore.dev>
+In-Reply-To: <361064@nixpkgs.nixlore.dev>
+References: <361064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361140
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361064#issuecomment-2515005756
+X-GitHub-Login: Antares0982
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7461c476f3d88a9f76c85f69525204b6986a46c0.
+I didn't expect that 5k+ packages depend on mypy, @dotlambda could you please check if we really should update it? Or if we should update it only for python3.13

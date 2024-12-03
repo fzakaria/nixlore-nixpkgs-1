@@ -1,23 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] scarab: .NET 6 -> 8
-Date: Tue, 03 Dec 2024 15:28:33 +0000
-Message-ID: <361251.c2514883828@nixpkgs.nixlore.dev>
-In-Reply-To: <361251@nixpkgs.nixlore.dev>
-References: <361251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plocate: 1.1.22 -> 1.1.23
+Date: Tue, 03 Dec 2024 15:36:03 +0000
+Message-ID: <361140.c2514902626@nixpkgs.nixlore.dev>
+In-Reply-To: <361140@nixpkgs.nixlore.dev>
+References: <361140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361251#issuecomment-2514883828
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361140#issuecomment-2514902626
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@huantianad 
-
-> Diff looks good to me, I probably should go test it with the game just to make sure, but I don't expect anything to go wrong.
-
-Proper testing would be very much appreciated, I only checked that the GUI opens.
-
-> Might be worth bothering upstream to make a new release with dotnet 8, might do that later.
-
-https://github.com/fifty-six/Scarab/pull/234
+Going to create a 2nd PR with the service changes.

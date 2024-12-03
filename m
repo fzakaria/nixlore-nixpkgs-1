@@ -1,17 +1,31 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deepin: do not install infrequently used apps by default
-Date: Tue, 03 Dec 2024 12:04:52 +0000
-Message-ID: <361425.c2514370933@nixpkgs.nixlore.dev>
-In-Reply-To: <361425@nixpkgs.nixlore.dev>
-References: <361425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyfetch: include pciutils as a dependency
+Date: Tue, 03 Dec 2024 12:06:16 +0000
+Message-ID: <361261.rc1867605342@nixpkgs.nixlore.dev>
+In-Reply-To: <361261.patch.143952b7d307@nixpkgs.nixlore.dev>
+References: <361261@nixpkgs.nixlore.dev> <361261.patch.143952b7d307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361425#issuecomment-2514370933
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361261#discussion_r1867605342
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/blob/ac35b104800bff9028425fec3b6e8a41de2bbfff/nixos/modules/services/x11/desktop-managers/deepin.nix#L137-L140
+> diff --git a/pkgs/by-name/hy/hyfetch/package.nix b/pkgs/by-name/hy/hyfetch/package.nix
+> @@ -30,6 +31,13 @@ python3Packages.buildPythonApplication rec {
+>      "hyfetch"
+>    ];
+>  
+> +  postFixup = ''
+> +    mv $out/bin/neowofetch $out/bin/neowofetch-unwrapped
+> +
+> +    makeWrapper $out/bin/neowofetch-unwrapped $out/bin/neowofetch \
+> +      --prefix PATH : ${lib.makeBinPath [ pciutils ]}
 
-I'm not sure of these, if removed, will any components be broken? Adding library to top-level closure doesn't feel like a good solution (and they are already included in dependencies of other apps?)
+```suggestion
+    wrapProgram $out/bin/neowofetch \
+      --prefix PATH : ${lib.makeBinPath [ pciutils ]}
+```
+
+Not sure why is that

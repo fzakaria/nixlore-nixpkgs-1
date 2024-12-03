@@ -1,39 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.croniter: 3.0.3 -> 6.0.0
-Date: Tue, 03 Dec 2024 07:47:38 +0000
-Message-ID: <361363.patch.5c165277e629@nixpkgs.nixlore.dev>
-In-Reply-To: <361363@nixpkgs.nixlore.dev>
-References: <361363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gitwatch: fix module accounting
+Date: Tue, 03 Dec 2024 07:48:23 +0000
+Message-ID: <361346.c2513779908@nixpkgs.nixlore.dev>
+In-Reply-To: <361346@nixpkgs.nixlore.dev>
+References: <361346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361363/commits/5c165277e629e5f0f9bf26eba488b7e2ecd7965b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361346#issuecomment-2513779908
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/croniter/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/croniter/default.nix b/pkgs/development/python-modules/croniter/default.nix
-index 2437785db5b2..5492e118943f 100644
---- a/pkgs/development/python-modules/croniter/default.nix
-+++ b/pkgs/development/python-modules/croniter/default.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage rec {
-   pname = "croniter";
--  version = "3.0.3";
-+  version = "6.0.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-NBF+wXQfEKe9DsOtfY8OuPpFei/rm+MuaiJQ4ViVdmg=";
-+    hash = "sha256-N8UEsxOVYRSpg+ziwrB3kLHxCU/p2BzJRzkhR0glVXc=";
-   };
- 
-   nativeBuildInputs = [ setuptools ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 361346`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package blacklisted:
+
+- nixos-install-tools
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 1 package blacklisted:
+
+- nixos-install-tools
+
+---
+### `x86_64-darwin`
+
+---
+### `aarch64-darwin`

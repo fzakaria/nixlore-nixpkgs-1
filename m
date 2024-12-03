@@ -1,47 +1,108 @@
-From: "thenonameguy" <thenonameguy@users.noreply.github.com>
+From: "Krisztian Szabo" <thenonameguy24@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] graphql-inspector: init at 5.0.7
-Date: Tue, 03 Dec 2024 22:21:36 +0000
-Message-ID: <361574@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] graphql-inspector: init at 5.0.7
+Date: Tue, 03 Dec 2024 22:21:37 +0000
+Message-ID: <361574.patch.568972716244@nixpkgs.nixlore.dev>
+In-Reply-To: <361574@nixpkgs.nixlore.dev>
+References: <361574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361574
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361574/commits/568972716244e03727a29da0d889a14c4238f4bc
 X-GitHub-Login: thenonameguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add [graphql-inspector](https://the-guild.dev/graphql/inspector) to nixpkgs.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/gr/graphql-inspector/package.nix | 70 +++++++++++++++++++
+ pkgs/development/node-packages/aliases.nix    |  1 +
+ 2 files changed, 71 insertions(+)
+ create mode 100644 pkgs/by-name/gr/graphql-inspector/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/361574
-base-commit: 32e51a5303e20a054673e84bd9e3934fb15ee233
+diff --git a/pkgs/by-name/gr/graphql-inspector/package.nix b/pkgs/by-name/gr/graphql-inspector/package.nix
+new file mode 100644
+index 000000000000..2bdd8e3837fa
+--- /dev/null
++++ b/pkgs/by-name/gr/graphql-inspector/package.nix
+@@ -0,0 +1,70 @@
++{
++  stdenv,
++  nodejs,
++  fetchFromGitHub,
++  makeWrapper,
++  lib,
++  pnpm_9,
++  nix-update-script,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "graphql-inspector";
++  version = "5.0.7";
++
++  src = fetchFromGitHub {
++    owner = "kamilkisiela";
++    repo = "graphql-inspector";
++    rev = "release-1731490071726";
++    hash = "sha256-/wM00N5fJGbCXAP+RCJokAYoc33JXIl5dBX00jIV7/k=";
++  };
++
++  nativeBuildInputs = [
++    nodejs
++    pnpm_9.configHook
++    makeWrapper
++  ];
++
++  buildInputs = [ nodejs ];
++
++  pnpmDeps = pnpm_9.fetchDeps {
++    inherit (finalAttrs) pname version src;
++    hash = "sha256-NAuzQsFoiAtG5J+7lJq3ESbiEWOjsbZw7/7UhoL5tBc=";
++  };
++
++  buildPhase = ''
++    runHook preBuild
++    pnpm build
++    runHook postBuild
++  '';
++
++  preInstall = ''
++    rm node_modules/.modules.yaml
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/{bin,lib/graphql-inspector}
++    mv {packages,node_modules} $out/lib/graphql-inspector
++
++    makeWrapper $out/lib/graphql-inspector/packages/cli/dist/cjs/index.js $out/bin/graphql-inspector
++
++    runHook postInstall
++  '';
++
++  passthru = {
++    updateScript = nix-update-script { };
++  };
++
++  dontStrip = true;
++
++  meta = {
++    description = "Tooling for GraphQL. Compare GraphQL Schemas, check documents, find breaking changes, find similar types.";
++    homepage = "https://github.com/kamilkisiela/graphql-inspector";
++    changelog = "https://github.com/kamilkisiela/graphql-inspector/releases/tag/${finalAttrs.src.rev}";
++    license = lib.licenses.mit;
++    mainProgram = "graphql-inspector";
++    maintainers = with lib.maintainers; [ thenonameguy ];
++  };
++})
+diff --git a/pkgs/development/node-packages/aliases.nix b/pkgs/development/node-packages/aliases.nix
+index a65be6e33ae7..0212b06da61c 100644
+--- a/pkgs/development/node-packages/aliases.nix
++++ b/pkgs/development/node-packages/aliases.nix
+@@ -109,6 +109,7 @@ mapAliases {
+   grammarly-languageserver = throw "grammarly-languageserver was removed because it requires EOL Node.js 16"; # added 2024-07-15
+   inherit (pkgs) graphite-cli; # added 2024-01-25
+   inherit (pkgs) graphqurl; # added 2023-08-19
++  inherit (pkgs) graphql-inspector; # added 2024-12-03
+   gtop = pkgs.gtop; # added 2023-07-31
+   hs-client = pkgs.hsd; # added 2023-08-20
+   inherit (pkgs) hsd; # added 2023-08-19

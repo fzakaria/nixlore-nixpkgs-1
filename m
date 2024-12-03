@@ -1,15 +1,15 @@
-From: "cbmdk" <cbmdk@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dotnet: fixes
-Date: Tue, 03 Dec 2024 09:12:41 +0000
-Message-ID: <360923.c2513948938@nixpkgs.nixlore.dev>
-In-Reply-To: <360923@nixpkgs.nixlore.dev>
-References: <360923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.tencentcloud-sdk-python: 3.0.1274 -> 3.0.1275
+Date: Tue, 03 Dec 2024 09:12:53 +0000
+Message-ID: <361037.merged.1733217173@nixpkgs.nixlore.dev>
+In-Reply-To: <361037@nixpkgs.nixlore.dev>
+References: <361037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360923#issuecomment-2513948938
-X-GitHub-Login: cbmdk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361037
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-been waiting for this since .net 9 release! 👍 thanks
+Merged into master as 5389ec5e9cac7665c34dbc35343327f8637cfafd.

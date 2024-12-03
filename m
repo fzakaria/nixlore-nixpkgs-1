@@ -1,51 +1,45 @@
-From: "szlend" <szlend@users.noreply.github.com>
+From: =?utf-8?q?Simon_=C5=BDlender?= <pub.git@zlender.si>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] release-cross: replace x86_64-darwin with aarch64-darwin
-Date: Tue, 03 Dec 2024 18:48:06 +0000
-Message-ID: <361521@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] release-cross: replace x86_64-darwin with aarch64-darwin
+Date: Tue, 03 Dec 2024 18:48:07 +0000
+Message-ID: <361521.patch.4a61ef63764f@nixpkgs.nixlore.dev>
+In-Reply-To: <361521@nixpkgs.nixlore.dev>
+References: <361521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361521
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361521/commits/4a61ef63764fbb80e8bbbd6c27ed91d58adbe75a
 X-GitHub-Login: szlend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I propose trading `x86_64-darwin` for `aarch64-darwin` as the main darwin cross-compiling build platform. ARM Macs have been introduced in 2020 and the last Intel MacBooks have been discontinued in 2023 so I think _most_ people would find `aarch64-darwin` more useful here.
-
-See #284465
-
-I guess the main question here is whether the `aarch64-darwin` builders are numerous enough to support this without slowing down native builds too much (relative to `x86_64-darwin`).
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ doc/stdenv/cross-compilation.chapter.md | 2 +-
+ pkgs/top-level/release-cross.nix        | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/361521
-base-commit: fdd294bc8fb594b6f9f5978671421f5647a47c65
+diff --git a/doc/stdenv/cross-compilation.chapter.md b/doc/stdenv/cross-compilation.chapter.md
+index 071358b994dd..b06a8ab93a70 100644
+--- a/doc/stdenv/cross-compilation.chapter.md
++++ b/doc/stdenv/cross-compilation.chapter.md
+@@ -135,7 +135,7 @@ Many packages assume that an unprefixed binutils (`cc`/`ar`/`ld` etc.) is availa
+ ```
+ 
+ #### How do I avoid compiling a GCC cross-compiler from source? {#cross-qa-avoid-compiling-gcc-cross-compiler}
+-On less powerful machines, it can be inconvenient to cross-compile a package only to find out that GCC has to be compiled from source, which could take up to several hours. Nixpkgs maintains a limited [cross-related jobset on Hydra](https://hydra.nixos.org/jobset/nixpkgs/cross-trunk), which tests cross-compilation to various platforms from build platforms "x86\_64-darwin", "x86\_64-linux", and "aarch64-linux".  See `pkgs/top-level/release-cross.nix` for the full list of target platforms and packages.  For instance, the following invocation fetches the pre-built cross-compiled GCC for `armv6l-unknown-linux-gnueabihf` and builds GNU Hello from source.
++On less powerful machines, it can be inconvenient to cross-compile a package only to find out that GCC has to be compiled from source, which could take up to several hours. Nixpkgs maintains a limited [cross-related jobset on Hydra](https://hydra.nixos.org/jobset/nixpkgs/cross-trunk), which tests cross-compilation to various platforms from build platforms "x86\_64-linux", "aarch64-linux", and "aarch64-darwin".  See `pkgs/top-level/release-cross.nix` for the full list of target platforms and packages.  For instance, the following invocation fetches the pre-built cross-compiled GCC for `armv6l-unknown-linux-gnueabihf` and builds GNU Hello from source.
+ 
+ ```ShellSession
+ $ nix-build '<nixpkgs>' -A pkgsCross.raspberryPi.hello
+diff --git a/pkgs/top-level/release-cross.nix b/pkgs/top-level/release-cross.nix
+index 1ce8f8f709e2..6dfda4f39c7b 100644
+--- a/pkgs/top-level/release-cross.nix
++++ b/pkgs/top-level/release-cross.nix
+@@ -13,7 +13,7 @@
+ */
+ 
+ { # The platforms *from* which we cross compile.
+-  supportedSystems ? [ "x86_64-linux" "x86_64-darwin" "aarch64-linux" ]
++  supportedSystems ? [ "x86_64-linux" "aarch64-linux" "aarch64-darwin" ]
+ , # Strip most of attributes when evaluating to spare memory usage
+   scrubJobs ? true
+ , # Attributes passed to nixpkgs. Don't build packages marked as unfree.

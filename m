@@ -1,25 +1,22 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "xanderio" <xanderio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ci: init get-merge-commit workflow
-Date: Tue, 03 Dec 2024 17:53:25 +0000
-Message-ID: <361494.rc1868169288@nixpkgs.nixlore.dev>
-In-Reply-To: <361494.rc1868162827@nixpkgs.nixlore.dev>
-References: <361494@nixpkgs.nixlore.dev> <361494.rc1868162827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/tzupdate: make enabled module actually be enabled
+Date: Tue, 03 Dec 2024 17:58:16 +0000
+Message-ID: <361373.rc1868176204@nixpkgs.nixlore.dev>
+In-Reply-To: <361373.rc1868001298@nixpkgs.nixlore.dev>
+References: <361373@nixpkgs.nixlore.dev> <361373.rc1868001298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361494#discussion_r1868169288
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361373#discussion_r1868176204
+X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/nixpkgs-vet.yml b/.github/workflows/nixpkgs-vet.yml
-> @@ -19,46 +19,34 @@ permissions: {}
->  # There is a feature request for suppressing notifications on concurrency-canceled runs: https://github.com/orgs/community/discussions/13015
->  
->  jobs:
-> +  get-merge-commit:
-> +    uses: ./.github/workflows/get-merge-commit.yml
+> diff --git a/nixos/modules/services/misc/tzupdate.nix b/nixos/modules/services/misc/tzupdate.nix
+> @@ -25,6 +25,7 @@ in {
+>      # a service to run after you have *internet* access.
+>      systemd.services.tzupdate = {
+>        description = "tzupdate timezone update service";
+> +      wantedBy = [ "multi-user.target" ];
 
-I just followed https://docs.github.com/en/actions/sharing-automations/reusing-workflows#calling-a-reusable-workflow
-
-But let's try to implement this.
+That still holds true, as you haven't removed the `after` options :)

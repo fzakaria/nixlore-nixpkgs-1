@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lftp: 4.9.2 -> 4.9.3
-Date: Tue, 03 Dec 2024 18:43:16 +0000
-Message-ID: <361035.c2515325318@nixpkgs.nixlore.dev>
-In-Reply-To: <361035@nixpkgs.nixlore.dev>
-References: <361035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] simple-live-app: init at 1.7.5
+Date: Tue, 03 Dec 2024 19:00:35 +0000
+Message-ID: <360620.c2515356148@nixpkgs.nixlore.dev>
+In-Reply-To: <360620@nixpkgs.nixlore.dev>
+References: <360620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361035#issuecomment-2515325318
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360620#issuecomment-2515356148
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #361518
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4917

@@ -1,31 +1,21 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] open-webui: add missing `emoji` dependency
-Date: Tue, 03 Dec 2024 06:54:29 +0000
-Message-ID: <361347.patch.78c8bf61e0eb@nixpkgs.nixlore.dev>
-In-Reply-To: <361347@nixpkgs.nixlore.dev>
-References: <361347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mmsd-tng: 2.6.1 -> 2.6.2
+Date: Tue, 03 Dec 2024 06:55:07 +0000
+Message-ID: <361344.c2513701701@nixpkgs.nixlore.dev>
+In-Reply-To: <361344@nixpkgs.nixlore.dev>
+References: <361344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361347/commits/78c8bf61e0eb5aac926ac2095aa54e1deeb76295
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361344#issuecomment-2513701701
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fix: https://github.com/NixOS/nixpkgs/issues/361295
----
- pkgs/by-name/op/open-webui/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+## [Eval summary](https://github.com/NixOS/nixpkgs/actions/runs/12134402334?pr=361344)
 
-diff --git a/pkgs/by-name/op/open-webui/package.nix b/pkgs/by-name/op/open-webui/package.nix
-index ba449c3bb7dd..3523f578d8d1 100644
---- a/pkgs/by-name/op/open-webui/package.nix
-+++ b/pkgs/by-name/op/open-webui/package.nix
-@@ -81,6 +81,7 @@ python312.pkgs.buildPythonApplication rec {
-     docx2txt
-     duckduckgo-search
-     einops
-+    emoji # This dependency is missing in upstream's pyproject.toml
-     extract-msg
-     fake-useragent
-     fastapi
+- Added packages: 0
+- Removed packages: 0
+- Changed packages: 1
+- Rebuild Linux: 1
+- Rebuild Darwin: 0

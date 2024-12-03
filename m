@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] detect-it-easy: 3.09 -> 3.10
-Date: Tue, 03 Dec 2024 21:18:00 +0000
-Message-ID: <361207.merged.1733260680@nixpkgs.nixlore.dev>
-In-Reply-To: <361207@nixpkgs.nixlore.dev>
-References: <361207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.cattrs: cosmetic changes
+Date: Tue, 03 Dec 2024 21:38:49 +0000
+Message-ID: <361150.r2476807257@nixpkgs.nixlore.dev>
+In-Reply-To: <361150@nixpkgs.nixlore.dev>
+References: <361150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361207
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361150#pullrequestreview-2476807257
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as a3bbaf93cc394c1ed34b6690ceba9c3b692496a4.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

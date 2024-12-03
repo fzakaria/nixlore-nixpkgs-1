@@ -1,30 +1,47 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ci: add Nixpkgs lib-tests workflow
-Date: Tue, 03 Dec 2024 15:39:52 +0000
-Message-ID: <361447.rc1867961542@nixpkgs.nixlore.dev>
-In-Reply-To: <361447.patch.6da0724cf33c@nixpkgs.nixlore.dev>
-References: <361447@nixpkgs.nixlore.dev> <361447.patch.6da0724cf33c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.xone: 0.3-unstable-2024-03-16 -> 0.3-unstable-2024-04-25
+Date: Tue, 03 Dec 2024 15:40:23 +0000
+Message-ID: <361474.c2514913796@nixpkgs.nixlore.dev>
+In-Reply-To: <361474@nixpkgs.nixlore.dev>
+References: <361474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361447#discussion_r1867961542
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361474#issuecomment-2514913796
+X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/eval-lib-tests.yml b/.github/workflows/eval-lib-tests.yml
-> @@ -0,0 +1,25 @@
-> [...]
-> +        with:
-> +          # pull_request_target checks out the base branch by default
-> +          ref: refs/pull/${{ github.event.pull_request.number }}/merge
-> +      - uses: cachix/install-nix-action@08dcb3a5e62fa31e2da3d490afc4176ef55ecd72 # v30
-> +        with:
-> +          # explicitly enable sandbox
-> +          extra_nix_config: sandbox = true
-> +      - name: Building Nixpkgs lib-tests
+## `nixpkgs-review` result
 
-```suggestion
-      - name: Building Nixpkgs lib-tests
-        if: env.mergedSha
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 361474 --checkout commit`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- linuxKernel.packages.linux_5_10.xone
+- linuxKernel.packages.linux_5_10_hardened.xone
+- linuxKernel.packages.linux_5_4.xone
+- linuxKernel.packages.linux_5_4_hardened.xone
+
+  :white_check_mark: 15 packages built:
+
+- linuxKernel.packages.linux_5_15.xone
+- linuxKernel.packages.linux_5_15_hardened.xone
+- linuxKernel.packages.linux_6_1.xone
+- linuxKernel.packages.linux_6_11.xone
+- linuxKernel.packages.linux_6_11_hardened.xone
+- linuxKernel.packages.linux_6_12.xone
+- linuxKernel.packages.linux_6_1_hardened.xone
+- linuxKernel.packages.linux_6_6.xone
+- linuxKernel.packages.linux_hardened.xone (linuxKernel.packages.linux_6_6_hardened.xone)
+- linuxKernel.packages.linux_latest_libre.xone
+- linuxKernel.packages.linux_libre.xone
+- linuxKernel.packages.linux_lqx.xone
+- linuxKernel.packages.linux_xanmod.xone
+- linuxKernel.packages.linux_xanmod_latest.xone (linuxKernel.packages.linux_xanmod_stable.xone)
+- linuxKernel.packages.linux_zen.xone

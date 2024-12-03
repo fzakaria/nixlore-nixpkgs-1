@@ -1,17 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "lambdajon" <lambdajon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bitbox: init at 4.46.3
-Date: Fri, 29 Nov 2024 11:33:00 +0000
-Message-ID: <267064.r2469717462@nixpkgs.nixlore.dev>
-In-Reply-To: <267064@nixpkgs.nixlore.dev>
-References: <267064@nixpkgs.nixlore.dev>
+Subject: Re: Package request: forticlient
+Date: Tue, 03 Dec 2024 11:57:08 +0000
+Message-ID: <267158.c2514350095@nixpkgs.nixlore.dev>
+In-Reply-To: <267158@nixpkgs.nixlore.dev>
+References: <267158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267064#pullrequestreview-2469717462
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267158#issuecomment-2514350095
+X-GitHub-Login: lambdajon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+Has anyone solved this problem? Unfortunately, I can't switch from Fedora either.

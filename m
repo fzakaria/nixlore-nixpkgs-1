@@ -1,26 +1,27 @@
-From: "massix" <massix@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] protonmail-desktop: 1.0.6 -> 1.5.1 / fix update-script
-Date: Tue, 03 Dec 2024 20:34:02 +0000
-Message-ID: <356737.c2515497186@nixpkgs.nixlore.dev>
-In-Reply-To: <356737@nixpkgs.nixlore.dev>
-References: <356737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/apparmor: policy activation tristate and policy path support
+Date: Tue, 03 Dec 2024 21:17:07 +0000
+Message-ID: <356796.rc1868378387@nixpkgs.nixlore.dev>
+In-Reply-To: <356796.rc1866590670@nixpkgs.nixlore.dev>
+References: <356796@nixpkgs.nixlore.dev> <356796.rc1866590670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356737#issuecomment-2515497186
-X-GitHub-Login: massix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356796#discussion_r1868378387
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/security/apparmor.nix b/nixos/modules/security/apparmor.nix
+> @@ -42,22 +51,55 @@ in
+> [...]
+> +                  type = types.enum [
+> +                    "disable"
+> +                    "complain"
+> +                    "enforce"
+> +                  ];
+> +                  # should enforce really be the default?
+> +                  # the docs state that this should only be used once one is REALLY sure nothing's gonna break
+> +                  default = "enforce";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 356737`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- protonmail-desktop
+makes sense

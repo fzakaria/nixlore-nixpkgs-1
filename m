@@ -1,8 +1,8 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python312Packages.boto3-stubs: 1.35.71 -> 1.35.72, python312Packages.botocore-stubs: 1.35.71 -> 1.35.72
-Date: Tue, 03 Dec 2024 08:50:26 +0000
-Message-ID: <361028.closed.1733215826@nixpkgs.nixlore.dev>
+Date: Tue, 03 Dec 2024 08:50:32 +0000
+Message-ID: <361028.reopened.1733215832@nixpkgs.nixlore.dev>
 In-Reply-To: <361028@nixpkgs.nixlore.dev>
 References: <361028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

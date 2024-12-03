@@ -1,29 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.django-axes: 7.0.0 -> 7.0.1
-Date: Tue, 03 Dec 2024 07:37:06 +0000
-Message-ID: <361301.c2513762674@nixpkgs.nixlore.dev>
-In-Reply-To: <361301@nixpkgs.nixlore.dev>
-References: <361301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] virt-manager: Add back gstreamer plugins
+Date: Tue, 03 Dec 2024 07:37:45 +0000
+Message-ID: <361355.merged.1733211465@nixpkgs.nixlore.dev>
+In-Reply-To: <361355@nixpkgs.nixlore.dev>
+References: <361355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361301#issuecomment-2513762674
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361355
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 361301`
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python311Packages.django-axes
-- python311Packages.django-axes.dist
-- python312Packages.django-axes
-- python312Packages.django-axes.dist
+Merged into release-24.11 as 981531221d76224113bb044bddf9e26e60f40325.

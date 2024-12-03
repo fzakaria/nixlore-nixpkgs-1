@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] matrix-synapse: 1.120.0 -> 1.120.2
-Date: Tue, 03 Dec 2024 18:23:49 +0000
-Message-ID: <361498.merged.1733250229@nixpkgs.nixlore.dev>
-In-Reply-To: <361498@nixpkgs.nixlore.dev>
-References: <361498@nixpkgs.nixlore.dev>
+Subject: Re: Emacs hang in unstable: need to disable XIM
+Date: Tue, 03 Dec 2024 18:25:12 +0000
+Message-ID: <361457.c2515290822@nixpkgs.nixlore.dev>
+In-Reply-To: <361457@nixpkgs.nixlore.dev>
+References: <361457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361498
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/361457#issuecomment-2515290822
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as e571a3a07b76b7203f90b1a7b6c133f8ebb24270.
+> when an input method crashes for some reason
+
+Presumably, the root cause is the crash of your input method ibus.  We should fix that instead.

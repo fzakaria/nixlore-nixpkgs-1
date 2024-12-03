@@ -1,15 +1,15 @@
-From: "huantianad" <huantianad@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] jellyfin-ffmpeg: use regular ffmpeg
-Date: Mon, 02 Dec 2024 20:59:58 +0000
-Message-ID: <354936.c2512823080@nixpkgs.nixlore.dev>
-In-Reply-To: <354936@nixpkgs.nixlore.dev>
-References: <354936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs: fix build on 32 bit platforms
+Date: Tue, 03 Dec 2024 04:12:18 +0000
+Message-ID: <354842.merged.1733199138@nixpkgs.nixlore.dev>
+In-Reply-To: <354842@nixpkgs.nixlore.dev>
+References: <354842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354936#issuecomment-2512823080
-X-GitHub-Login: huantianad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354842
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You mentioned you needed to add `intel-media-sdk` at the start of your message. Does it also work if you add `intel-vpl-rt` instead? Iirc the former should be completely superseded by the latter.
+Merged into master as fed5bcc9eb6078bc33ab831fd15e7051190ac42c.

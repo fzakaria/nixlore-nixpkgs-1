@@ -1,15 +1,15 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "mmlb" <mmlb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyalsaaudio: init at 0.11.0
-Date: Tue, 03 Dec 2024 21:22:39 +0000
-Message-ID: <351536.merged.1733260959@nixpkgs.nixlore.dev>
-In-Reply-To: <351536@nixpkgs.nixlore.dev>
-References: <351536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] flent: fix build
+Date: Tue, 03 Dec 2024 22:23:19 +0000
+Message-ID: <351169.c2515672752@nixpkgs.nixlore.dev>
+In-Reply-To: <351169@nixpkgs.nixlore.dev>
+References: <351169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351536
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351169#issuecomment-2515672752
+X-GitHub-Login: mmlb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 59af35ec546257b1397c3d4a581a1347bf6a3bd4.
+I could not for the life of me figure out how to get past the test failures thanks for doing this! I've got a tiny follow up PR that I'm going to open up now to drop xvfb-run all together and just use unittestChechHook!

@@ -1,15 +1,15 @@
-From: "Steinhagen" <Steinhagen@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lutris: 0.5.17 -> 0.5.18
-Date: Tue, 03 Dec 2024 15:49:29 +0000
-Message-ID: <361017.c2514936646@nixpkgs.nixlore.dev>
-In-Reply-To: <361017@nixpkgs.nixlore.dev>
-References: <361017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] modules/avahi: Enable IPv6 by default
+Date: Tue, 03 Dec 2024 15:55:14 +0000
+Message-ID: <361016.c2514950698@nixpkgs.nixlore.dev>
+In-Reply-To: <361016@nixpkgs.nixlore.dev>
+References: <361016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361017#issuecomment-2514936646
-X-GitHub-Login: Steinhagen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361016#issuecomment-2514950698
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+oh, true, not sure how this could be related or not to avahi itself 🤔

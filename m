@@ -1,15 +1,16 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] WIP gollama: init at v1.0.0
-Date: Mon, 02 Dec 2024 11:45:11 +0000
-Message-ID: <344252.c2511313403@nixpkgs.nixlore.dev>
-In-Reply-To: <344252@nixpkgs.nixlore.dev>
-References: <344252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.types: attrsWith named placeholder
+Date: Tue, 03 Dec 2024 07:42:44 +0000
+Message-ID: <344216.c2513771206@nixpkgs.nixlore.dev>
+In-Reply-To: <344216@nixpkgs.nixlore.dev>
+References: <344216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344252#issuecomment-2511313403
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344216#issuecomment-2513771206
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You need to move your package, gollama has since been packaged #355405
+@roberth @infinisil #354738 introduced `attrsWith` itself.
+I'll rebase this; So the scope is to only allow customizing the placeholder itself.

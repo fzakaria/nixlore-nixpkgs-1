@@ -1,38 +1,20 @@
-From: "revuwa" <revuwa@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: keeperfx (open source remake of the game: Dungeon Keeper)
-Date: Tue, 03 Dec 2024 18:31:12 +0000
-Message-ID: <361510@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.11] cyclonedx-cli: 0.25.1 -> 0.27.2
+Date: Tue, 03 Dec 2024 18:31:57 +0000
+Message-ID: <361511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/361510
-X-GitHub-Login: revuwa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361511
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Project description
+Bot-based backport to `release-24.11`, triggered by a label in #359842.
 
-KeeperFX (Dungeon Keeper Fan eXpansion) is an open-source project that aims to fix up, enhance and modernize the classic dungeon management game, Dungeon Keeper. This project is dedicated to providing an improved and customizable gaming experience while staying true to the spirit of the original game.
-
-KeeperFX is a standalone game but requires a copy of the original game files as proof of ownership. These files can be automatically copied from your old CDs, or from a digital edition like the ones from EA or GOG.
-
-## Metadata
-
-* homepage URL: https://keeperfx.net/
-* source URL: https://github.com/dkfans/keeperfx
-* license: [gpl2](https://github.com/dkfans/keeperfx?tab=GPL-2.0-1-ov-file#readme)
-* platforms: [linux](https://github.com/dkfans/keeperfx/wiki/Building-KeeperFX)
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
 ---
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/361510
+GitHub: https://github.com/NixOS/nixpkgs/pull/361511
+base-commit: cbc37ccc919535a997abd850147e514d646b5ee0

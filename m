@@ -1,17 +1,25 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hiddify-app: 2.5.7-unstable-2024-10-30 -> 2.5.7-unstable-2024-11-18
-Date: Tue, 03 Dec 2024 13:02:27 +0000
-Message-ID: <360605.c2514502755@nixpkgs.nixlore.dev>
-In-Reply-To: <360605@nixpkgs.nixlore.dev>
-References: <360605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa: enable freedreno virtio kernel mode driver
+Date: Tue, 03 Dec 2024 13:06:26 +0000
+Message-ID: <360572.rc1867691822@nixpkgs.nixlore.dev>
+In-Reply-To: <360572.rc1864896714@nixpkgs.nixlore.dev>
+References: <360572@nixpkgs.nixlore.dev> <360572.rc1864896714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360605#issuecomment-2514502755
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360572#discussion_r1867691822
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
+> @@ -92,6 +92,11 @@
+>      "overlay"
+>      "intel-nullhw"
+>    ]
+> +
+> +# This is ignored when freedreno is not being built. (e.g. on x86_64)
+> +# virtio is needed for a guest to use DRM native context.
+> +, freedrenoKernelModeDrivers ? ["msm" "virtio"]
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4913
+Next time, please just check the build files. https://gitlab.freedesktop.org/mesa/mesa/-/blob/main/meson_options.txt?ref_type=heads#L222

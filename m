@@ -1,39 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.osqp: 0.6.7.post1 -> 0.6.7.post3
-Date: Tue, 03 Dec 2024 10:03:14 +0000
-Message-ID: <361405.patch.8f132b64862e@nixpkgs.nixlore.dev>
-In-Reply-To: <361405@nixpkgs.nixlore.dev>
-References: <361405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] saga: 9.6.0 -> 9.6.2
+Date: Tue, 03 Dec 2024 10:04:05 +0000
+Message-ID: <361316.c2514092515@nixpkgs.nixlore.dev>
+In-Reply-To: <361316@nixpkgs.nixlore.dev>
+References: <361316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361405/commits/8f132b64862eb60f32d3237f930c97791aeb8f32
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361316#issuecomment-2514092515
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/osqp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/osqp/default.nix b/pkgs/development/python-modules/osqp/default.nix
-index ef8db9f8b297..83fd6645cde7 100644
---- a/pkgs/development/python-modules/osqp/default.nix
-+++ b/pkgs/development/python-modules/osqp/default.nix
-@@ -16,14 +16,14 @@
- 
- buildPythonPackage rec {
-   pname = "osqp";
--  version = "0.6.7.post1";
-+  version = "0.6.7.post3";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-VUqhDcqEgZeLTTNOKCAfJO0Y8pTFqENQziAiqLePTXI=";
-+    hash = "sha256-sMXgpyHyHJckCXpP1QEIME0pZGjRJOFvNKxnBG9wIOE=";
-   };
- 
-   postPatch = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 361316`
+
+---
+### `x86_64-darwin`
+
+  :x: 1 package failed to build:
+
+- saga

@@ -1,57 +1,45 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ci/eval: evaluate pkgsStatic in Github Actions
-Date: Tue, 03 Dec 2024 19:13:00 +0000
-Message-ID: <361529.patch.5f87446c66c7@nixpkgs.nixlore.dev>
-In-Reply-To: <361529@nixpkgs.nixlore.dev>
-References: <361529@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chromium,chromedriver: 131.0.6778.85 -> 131.0.6778.108
+Date: Tue, 03 Dec 2024 19:14:00 +0000
+Message-ID: <361530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361529/commits/5f87446c66c7e3a6d37a305bd64dcd18854f3b7c
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361530
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- ci/supportedSystems.nix        | 9 +++++++--
- pkgs/top-level/release-lib.nix | 2 ++
- 2 files changed, 9 insertions(+), 2 deletions(-)
+https://chromereleases.googleblog.com/2024/12/stable-channel-update-for-desktop.html
 
-diff --git a/ci/supportedSystems.nix b/ci/supportedSystems.nix
-index 471f84b92fc2..c97832a94feb 100644
---- a/ci/supportedSystems.nix
-+++ b/ci/supportedSystems.nix
-@@ -1,6 +1,11 @@
- [
--  "aarch64-linux"
-   "aarch64-darwin"
--  "x86_64-linux"
-+  "aarch64-linux"
-   "x86_64-darwin"
-+  "x86_64-linux"
-+
-+  # The only thing "supported" here is preventing eval failures
-+  # "x86_64-cygwin"
-+  # "x86_64-freebsd"
-+  "x86_64-musl"
- ]
-diff --git a/pkgs/top-level/release-lib.nix b/pkgs/top-level/release-lib.nix
-index c7581c47d341..5bbaaf68bfc3 100644
---- a/pkgs/top-level/release-lib.nix
-+++ b/pkgs/top-level/release-lib.nix
-@@ -57,6 +57,7 @@ let
-     pkgs_i686_freebsd = packageSet' { system = "i686-freebsd"; };
-     pkgs_i686_cygwin = packageSet' { system = "i686-cygwin"; };
-     pkgs_x86_64_cygwin = packageSet' { system = "x86_64-cygwin"; };
-+    pkgs_x86_64_musl = packageSet' { config = "x86_64-unknown-linux-musl"; isStatic = true; };
- 
-     in system:
-       if system == "x86_64-linux" then pkgs_x86_64_linux
-@@ -71,6 +72,7 @@ let
-       else if system == "i686-freebsd" then pkgs_i686_freebsd
-       else if system == "i686-cygwin" then pkgs_i686_cygwin
-       else if system == "x86_64-cygwin" then pkgs_x86_64_cygwin
-+      else if system == "x86_64-musl" then pkgs_x86_64_musl
-       else abort "unsupported system type: ${system}";
- 
-   pkgsFor = pkgsForCross null;
+This update includes 4 security fixes.
+
+CVEs:
+CVE-2024-12053
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/361530
+base-commit: fc0a7fe9c0757d8941d6f239c71135d1db64302d

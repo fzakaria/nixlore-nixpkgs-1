@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tkrzw: 1.0.31 -> 1.0.32
-Date: Tue, 03 Dec 2024 10:58:59 +0000
-Message-ID: <361271.c2514221382@nixpkgs.nixlore.dev>
-In-Reply-To: <361271@nixpkgs.nixlore.dev>
-References: <361271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyfetch: include pciutils as a dependency
+Date: Tue, 03 Dec 2024 11:14:21 +0000
+Message-ID: <361261.c2514254552@nixpkgs.nixlore.dev>
+In-Reply-To: <361261@nixpkgs.nixlore.dev>
+References: <361261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361271#issuecomment-2514221382
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361261#issuecomment-2514254552
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog confirms that this is a bugfix release.
+Sorry, I thought we could package neowofetch separately to help removing neofetch later, but hyfetch will drop neofetch in the next release (https://github.com/hykilpikonna/hyfetch?tab=readme-ov-file#1990). We'd better just wrap it.

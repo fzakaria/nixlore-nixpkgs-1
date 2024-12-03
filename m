@@ -1,17 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [backport release-24.05] bpftrace: 0.20.4 -> 0.21.2
-Date: Mon, 02 Dec 2024 07:06:55 +0000
-Message-ID: <328438.c2510734071@nixpkgs.nixlore.dev>
-In-Reply-To: <328438@nixpkgs.nixlore.dev>
-References: <328438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.05] ci: update tooling
+Date: Tue, 03 Dec 2024 22:12:41 +0000
+Message-ID: <328270.merged.1733263961@nixpkgs.nixlore.dev>
+In-Reply-To: <328270@nixpkgs.nixlore.dev>
+References: <328270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328438#issuecomment-2510734071
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328270
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> and I don't know how to do that with the various nixos automatons
-
-I think the canonical way to do this would be to cherry-pick all commits in `git log <the file>` that you need.
+Merged into release-24.05 as 7f3d68156a80e253d2e5fa45997ab06c7c407410.

@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.xone: 0.3-unstable-2024-03-16 -> 0.3-unstable-2024-04-25
-Date: Tue, 03 Dec 2024 16:40:57 +0000
-Message-ID: <361474.r2476239044@nixpkgs.nixlore.dev>
-In-Reply-To: <361474@nixpkgs.nixlore.dev>
-References: <361474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lkrg: 0.9.5 -> 0.9.9
+Date: Tue, 03 Dec 2024 16:41:57 +0000
+Message-ID: <361465.r2476242914@nixpkgs.nixlore.dev>
+In-Reply-To: <361465@nixpkgs.nixlore.dev>
+References: <361465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361474#pullrequestreview-2476239044
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361465#pullrequestreview-2476242914
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

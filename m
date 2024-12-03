@@ -1,55 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tinymist: 0.12.4 -> 0.12.8
-Date: Tue, 03 Dec 2024 19:04:06 +0000
-Message-ID: <361429.c2515362181@nixpkgs.nixlore.dev>
-In-Reply-To: <361429@nixpkgs.nixlore.dev>
-References: <361429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] ton: fix build on Darwin
+Date: Tue, 03 Dec 2024 19:05:21 +0000
+Message-ID: <361523.merged.1733252721@nixpkgs.nixlore.dev>
+In-Reply-To: <361523@nixpkgs.nixlore.dev>
+References: <361523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361429#issuecomment-2515362181
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361523
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 361429`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- tinymist
-- vimPlugins.typst-preview-nvim
-- vscode-extensions.myriad-dreamin.tinymist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- tinymist
-- vimPlugins.typst-preview-nvim
-- vscode-extensions.myriad-dreamin.tinymist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 3 packages built:
-
-- tinymist
-- vimPlugins.typst-preview-nvim
-- vscode-extensions.myriad-dreamin.tinymist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 3 packages built:
-
-- tinymist
-- vimPlugins.typst-preview-nvim
-- vscode-extensions.myriad-dreamin.tinymist
+Merged into release-24.11 as 04332dccdebe11f68175b31a816c8f0ca80f6bc5.

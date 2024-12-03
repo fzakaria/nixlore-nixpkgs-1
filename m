@@ -1,15 +1,15 @@
-From: "JerrySM64" <JerrySM64@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxKernel.kernels.linux_zen: 6.11.5-zen1 -> v6.12.1-zen1; linuxKernel.kernels.linux_lqx: 6.11.5-lqx1 -> v6.12.1-lqx1
-Date: Tue, 03 Dec 2024 21:18:07 +0000
-Message-ID: <361041.c2515570371@nixpkgs.nixlore.dev>
-In-Reply-To: <361041@nixpkgs.nixlore.dev>
-References: <361041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.eth-utils: 4.0.0 -> 5.1.0
+Date: Tue, 03 Dec 2024 21:19:22 +0000
+Message-ID: <360668.c2515572415@nixpkgs.nixlore.dev>
+In-Reply-To: <360668@nixpkgs.nixlore.dev>
+References: <360668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361041#issuecomment-2515570371
-X-GitHub-Login: JerrySM64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360668#issuecomment-2515572415
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you take a look at it, please @thiagokokada? I don't find the issue that leads to the deprecated warning.
+@ofborg eval

@@ -1,15 +1,17 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Question: Why are some Nerd Font packages separate from the namespace?
-Date: Tue, 03 Dec 2024 15:53:54 +0000
-Message-ID: <361462.closed.1733241234@nixpkgs.nixlore.dev>
-In-Reply-To: <361462@nixpkgs.nixlore.dev>
-References: <361462@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: steam.fontPackages
+Date: Tue, 03 Dec 2024 15:58:37 +0000
+Message-ID: <361328.c2514958791@nixpkgs.nixlore.dev>
+In-Reply-To: <361328@nixpkgs.nixlore.dev>
+References: <361328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/361462
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/361328#issuecomment-2514958791
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+nerd-fonts has been refactored. Please search for nerd-fonts on search.nixos.org to get the corresponding font package.
+
+steam.fontPackages does not reference nerd fonts by default, so this is not an issue. Also, expect breaking changes on unstable channel.

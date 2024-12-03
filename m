@@ -1,10 +1,12 @@
-From: "yajo" <yajo@users.noreply.github.com>
+From: "Jairo Llopis" <yajo.sk8@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/tzupdate: make enabled module actually be enabled
-Date: Tue, 03 Dec 2024 08:31:27 +0000
-Message-ID: <361373@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/tzupdate: make enabled module actually be enabled
+Date: Tue, 03 Dec 2024 08:31:28 +0000
+Message-ID: <361373.patch.e2b65c023983@nixpkgs.nixlore.dev>
+In-Reply-To: <361373@nixpkgs.nixlore.dev>
+References: <361373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361373
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361373/commits/e2b65c023983cd579e1f9eb050504fd5959ecb41
 X-GitHub-Login: yajo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,37 +17,27 @@ Without this fix, when setting `services.tzupdate.enable = true`, the service wo
 Now, it's actually enabled in systemd and it actually gets executed.
 
 Still, it could be improved with a timer as explained in https://github.com/NixOS/nixpkgs/issues/127984#issuecomment-2512059143, but this makes it at least work out of the box when rebooting the system.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/misc/tzupdate.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/361373
-base-commit: ce3ac173cfca919127671b3405186c259ea7c37e
+diff --git a/nixos/modules/services/misc/tzupdate.nix b/nixos/modules/services/misc/tzupdate.nix
+index 18fee37ddd1b..65a6f7d72098 100644
+--- a/nixos/modules/services/misc/tzupdate.nix
++++ b/nixos/modules/services/misc/tzupdate.nix
+@@ -26,11 +26,12 @@ in
+     # zone, which is better than silently overriding it.
+     time.timeZone = null;
+ 
+-    # We provide a one-shot service which can be manually run. We could
+-    # provide a service that runs on startup, but it's tricky to get
+-    # a service to run after you have *internet* access.
++    # We provide a one-shot service that runs at startup once network
++    # interfaces are up, but we can’t ensure we actually have Internet access
++    # at that point. It can also be run manually with `systemctl start tzupdate`.
+     systemd.services.tzupdate = {
+       description = "tzupdate timezone update service";
++      wantedBy = [ "multi-user.target" ];
+       wants = [ "network-online.target" ];
+       after = [ "network-online.target" ];
+       script = ''

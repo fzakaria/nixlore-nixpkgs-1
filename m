@@ -1,47 +1,63 @@
-From: "Julow" <Julow@users.noreply.github.com>
+From: "Jules Aguillon" <jules@j3s.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlformat_0_27_0: init
-Date: Tue, 03 Dec 2024 10:06:01 +0000
-Message-ID: <361406@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlformat_0_27_0: init
+Date: Tue, 03 Dec 2024 10:06:02 +0000
+Message-ID: <361406.patch.f2dc12ade5ce@nixpkgs.nixlore.dev>
+In-Reply-To: <361406@nixpkgs.nixlore.dev>
+References: <361406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361406
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361406/commits/f2dc12ade5ce205ce15b7a2328c5696d1e72de40
 X-GitHub-Login: Julow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-New version of OCamlformat was just released. This also contains the commit from https://github.com/NixOS/nixpkgs/pull/361404 fixing the build for the older versions.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/ocaml-modules/ocamlformat/generic.nix | 3 ++-
+ pkgs/top-level/all-packages.nix                        | 2 +-
+ pkgs/top-level/ocaml-packages.nix                      | 1 +
+ 3 files changed, 4 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/361406
-base-commit: 3e7643aad5fe3c8fb205af36b2e1db09c7492c49
+diff --git a/pkgs/development/ocaml-modules/ocamlformat/generic.nix b/pkgs/development/ocaml-modules/ocamlformat/generic.nix
+index d9dfd6dc1b1e..6e6f39630239 100644
+--- a/pkgs/development/ocaml-modules/ocamlformat/generic.nix
++++ b/pkgs/development/ocaml-modules/ocamlformat/generic.nix
+@@ -1,4 +1,4 @@
+-{ lib, fetchurl, version ? "0.26.2", astring, base, camlp-streams, cmdliner_1_0
++{ lib, fetchurl, version ? "0.27.0", astring, base, camlp-streams, cmdliner_1_0
+ , cmdliner_1_1, csexp, dune-build-info, either, fix, fpath, menhirLib, menhirSdk
+ , ocaml-version, ocp-indent, odoc-parser, result, stdio, uuseg, uutf
+ , janeStreet_0_15, ... }:
+@@ -26,6 +26,7 @@ rec {
+       "0.26.0" = "sha256-AxSUq3cM7xCo9qocvrVmDkbDqmwM1FexEP7IWadeh30=";
+       "0.26.1" = "sha256-2gBuQn8VuexhL7gI1EZZm9m3w+4lq+s9VVdHpw10xtc=";
+       "0.26.2" = "sha256-Lk9Za/eqNnqET+g7oPawvxSyplF53cCCNj/peT0DdcU=";
++      "0.27.0" = "sha256-3b9ITAdtCPmUAO6Et5DsIx9cj8vV0zJKZADVOI6EbRU=";
+     }."${version}";
+   };
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index fb7d56216dbf..f06c2a6e70f4 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6789,7 +6789,7 @@ with pkgs;
+ 
+   inherit (ocamlPackages)
+     ocamlformat # latest version
+-    ocamlformat_0_26_2;
++    ocamlformat_0_26_2 ocamlformat_0_27_0;
+ 
+   inherit (ocamlPackages) odig;
+ 
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index 35cb14aff535..5691515d8ba5 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -1339,6 +1339,7 @@ let
+     ocamlformat_0_26_0 = ocamlformat.override { version = "0.26.0"; };
+     ocamlformat_0_26_1 = ocamlformat.override { version = "0.26.1"; };
+     ocamlformat_0_26_2 = ocamlformat.override { version = "0.26.2"; };
++    ocamlformat_0_27_0 = ocamlformat.override { version = "0.27.0"; };
+ 
+     ocamlformat = callPackage ../development/ocaml-modules/ocamlformat/ocamlformat.nix {};
+ 

@@ -1,84 +1,49 @@
-From: "Caleb Norton" <n0603919@outlook.com>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ladybird: Update darwin sdk version
-Date: Tue, 03 Dec 2024 04:22:13 +0000
-Message-ID: <361319.patch.9dfb922a3577@nixpkgs.nixlore.dev>
-In-Reply-To: <361319@nixpkgs.nixlore.dev>
-References: <361319@nixpkgs.nixlore.dev>
+Subject: Build failure: openvswitch
+Date: Tue, 03 Dec 2024 04:23:18 +0000
+Message-ID: <361320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361319/commits/9dfb922a3577cab1e283c8e815163e546c463f7e
-X-GitHub-Login: gigamonster256
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/361320
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/ladybird/default.nix       | 14 ++++----------
- pkgs/top-level/all-packages.nix                    |  5 +----
- 2 files changed, 5 insertions(+), 14 deletions(-)
+## Steps To Reproduce
 
-diff --git a/pkgs/applications/networking/browsers/ladybird/default.nix b/pkgs/applications/networking/browsers/ladybird/default.nix
-index 1d80cfc82b67..87a8b1bb5bb6 100644
---- a/pkgs/applications/networking/browsers/ladybird/default.nix
-+++ b/pkgs/applications/networking/browsers/ladybird/default.nix
-@@ -19,14 +19,12 @@
- , qt6Packages
- , woff2
- , ffmpeg
-+, fontconfig
- , simdutf
- , skia
- , nixosTests
--, AppKit
--, Cocoa
--, Foundation
--, OpenGL
- , unstableGitUpdater
-+, apple-sdk_14
- }:
- 
- let
-@@ -107,6 +105,7 @@ stdenv.mkDerivation (finalAttrs: {
-   buildInputs = with qt6Packages; [
-     curl
-     ffmpeg
-+    fontconfig
-     libavif
-     libjxl
-     libwebp
-@@ -120,10 +119,7 @@ stdenv.mkDerivation (finalAttrs: {
-     libpulseaudio.dev
-     qtwayland
-   ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
--    AppKit
--    Cocoa
--    Foundation
--    OpenGL
-+    apple-sdk_14
-   ];
- 
-   cmakeFlags = [
-@@ -158,7 +154,5 @@ stdenv.mkDerivation (finalAttrs: {
-     maintainers = with maintainers; [ fgaz ];
-     platforms = [ "x86_64-linux" "aarch64-linux" "x86_64-darwin" "aarch64-darwin" ];
-     mainProgram = "Ladybird";
--    # use of undeclared identifier 'NSBezelStyleAccessoryBarAction'
--    broken = stdenv.hostPlatform.isDarwin;
-   };
- })
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9a2b20cba661..786e47d1235a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -14499,10 +14499,7 @@ with pkgs;
- 
-   ladspa-sdk = callPackage ../applications/audio/ladspa-sdk { };
- 
--  ladybird = callPackage ../applications/networking/browsers/ladybird {
--    stdenv = if stdenv.hostPlatform.isDarwin then overrideSDK stdenv "11.0" else stdenv;
--    inherit (darwin.apple_sdk_11_0.frameworks) AppKit Cocoa Foundation OpenGL;
--  };
-+  ladybird = callPackage ../applications/networking/browsers/ladybird { };
- 
-   lemonbar = callPackage ../applications/window-managers/lemonbar { };
- 
+Steps to reproduce the behavior:
+
+1. build *openvswitch*
+
+## Build log
+
+https://gist.github.com/MisileLab/a1ffbbdc25ccaa5d09c995e9f4d39fcd
+
+## Metadata
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.1, NixOS, 25.05 (Warbler), 25.05.20241202.7df3282`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.10`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/store/l8q3a8b82f4mjfh97k9vn1nhqmwxycyq-source`
+```
+## Notify maintainers
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+@adamcstephens @kmcopper @netixx @xddxdd
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/361320

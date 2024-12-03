@@ -1,12 +1,12 @@
 From: "adfaure" <adfaure@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] python3Packages.tree-sitter-grammars: init at 0.22.5
-Date: Tue, 03 Dec 2024 13:19:51 +0000
-Message-ID: <320783.rc1867710885@nixpkgs.nixlore.dev>
-In-Reply-To: <320783.rc1662867323@nixpkgs.nixlore.dev>
-References: <320783@nixpkgs.nixlore.dev> <320783.rc1662867323@nixpkgs.nixlore.dev>
+Date: Tue, 03 Dec 2024 13:24:35 +0000
+Message-ID: <320783.rc1867717662@nixpkgs.nixlore.dev>
+In-Reply-To: <320783.rc1662883053@nixpkgs.nixlore.dev>
+References: <320783@nixpkgs.nixlore.dev> <320783.rc1662883053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320783#discussion_r1867710885
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320783#discussion_r1867717662
 X-GitHub-Login: adfaure
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/python-modules/tree-sitter-grammars/default.nix b/pkgs/development/python-modules/tree-sitter-grammars/default.nix
 > @@ -0,0 +1,128 @@
 > [...]
-> +      )
-> +      (writeTextDir "setup.py"
-> +        ''
-> +          from platform import system
-> +          from setuptools import Extension, setup
+> +  As of this writing, ${grammarDrv.pname} surprisingly doesn't have a license.
+> +  This trap is set here to guarantee that if it ever does have a license, this package will inherit the license.
+> +'');
+> +buildPythonPackage {
+> +  inherit version;
+> +  pname = drvPrefix;
 > +
-> +
-> +          setup(
+> +  src = symlinkJoin {
 
-Hi, thanks for the suggestion. Indeed, the file is present upstream and I added it.
+Hi, that is indeed a solution. However, note that two files are generated from the variable: ${snakeCaseName}/__init__.py and ${snakeCaseName}/binding.c.
 
-However, since everything is generated, I am not sure if it is really helpful for us now?
+This may require some file movement. Perhaps a hybrid solution could work as well.

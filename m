@@ -1,15 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tatl: init at 1.0
-Date: Tue, 03 Dec 2024 12:21:25 +0000
-Message-ID: <345648.c2514414305@nixpkgs.nixlore.dev>
-In-Reply-To: <345648@nixpkgs.nixlore.dev>
-References: <345648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/komga: introduce 'settings' option
+Date: Tue, 03 Dec 2024 12:58:20 +0000
+Message-ID: <345594.c2514493961@nixpkgs.nixlore.dev>
+In-Reply-To: <345594@nixpkgs.nixlore.dev>
+References: <345594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345648#issuecomment-2514414305
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345594#issuecomment-2514493961
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build tatl
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4912

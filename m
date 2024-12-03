@@ -1,47 +1,50 @@
-From: "Samasaur1" <Samasaur1@users.noreply.github.com>
+From: "Sam" <30577766+Samasaur1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ton: fix build on Darwin
-Date: Tue, 03 Dec 2024 18:35:48 +0000
-Message-ID: <361514@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ton: fix build on Darwin
+Date: Tue, 03 Dec 2024 18:35:49 +0000
+Message-ID: <361514.patch.b27ac6e75fe3@nixpkgs.nixlore.dev>
+In-Reply-To: <361514@nixpkgs.nixlore.dev>
+References: <361514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361514/commits/b27ac6e75fe3e9bb907c0b1487c0e2389bbbc67e
 X-GitHub-Login: Samasaur1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix the package build on Darwin. I'm pretty sure that it should have worked on aarch64-darwin before this change anyway, but I've fixed the build on x86_64-darwin as well.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/to/ton/package.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/361514
-base-commit: 1cfd028b3e5dcc3add30b43f3db0b20c656d928f
+diff --git a/pkgs/by-name/to/ton/package.nix b/pkgs/by-name/to/ton/package.nix
+index f929c0b618b0..bccdd713aaff 100644
+--- a/pkgs/by-name/to/ton/package.nix
++++ b/pkgs/by-name/to/ton/package.nix
+@@ -13,6 +13,8 @@
+ , secp256k1
+ , zlib
+ , nix-update-script
++, darwinMinVersionHook
++, apple-sdk_11
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -44,14 +46,15 @@ stdenv.mkDerivation rec {
+     readline
+     secp256k1
+     zlib
++  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    # error: aligned allocation function of type 'void *(std::size_t, std::align_val_t)' is only available on macOS 10.13 or newer
++    (darwinMinVersionHook "10.13")
++    apple-sdk_11
+   ];
+ 
+   passthru.updateScript = nix-update-script { };
+ 
+   meta = with lib; {
+-    # The build fails on darwin as:
+-    #   error: aligned allocation function of type 'void *(std::size_t, std::align_val_t)' is only available on macOS 10.13 or newer
+-    broken = stdenv.hostPlatform.isDarwin;
+     description = "Fully decentralized layer-1 blockchain designed by Telegram";
+     homepage = "https://ton.org/";
+     changelog = "https://github.com/ton-blockchain/ton/blob/v${version}/Changelog.md";

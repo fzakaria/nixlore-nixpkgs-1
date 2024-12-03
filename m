@@ -1,19 +1,16 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] chocolate-doom: 3.0.1 -> 3.1.0; adopt; modernize
-Date: Tue, 03 Dec 2024 22:50:06 +0000
-Message-ID: <361411.r2476907751@nixpkgs.nixlore.dev>
-In-Reply-To: <361411@nixpkgs.nixlore.dev>
-References: <361411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] grpc: 1.67.0 -> 1.68.1
+Date: Tue, 03 Dec 2024 22:56:35 +0000
+Message-ID: <361357.c2515719346@nixpkgs.nixlore.dev>
+In-Reply-To: <361357@nixpkgs.nixlore.dev>
+References: <361357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361411#pullrequestreview-2476907751
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361357#issuecomment-2515719346
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Working great. Thanks for bumping it and taking ownership!
-
-Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
+You marked this as draft, feel free to ping again when ready.
+I dont see any problems with the changes so far.

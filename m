@@ -1,17 +1,35 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "ThinkChaos" <ThinkChaos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] i3status-rust: add optional support for pipewire driver
-Date: Sun, 01 Dec 2024 18:21:03 +0000
-Message-ID: <316940.r2471477151@nixpkgs.nixlore.dev>
-In-Reply-To: <316940@nixpkgs.nixlore.dev>
-References: <316940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/grub: add new implementation of `install-grub.pl`
+Date: Tue, 03 Dec 2024 00:15:54 +0000
+Message-ID: <317026.rc1866792202@nixpkgs.nixlore.dev>
+In-Reply-To: <317026.patch.26a858c1c37c@nixpkgs.nixlore.dev>
+References: <317026@nixpkgs.nixlore.dev> <317026.patch.26a858c1c37c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316940#pullrequestreview-2471477151
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317026#discussion_r1866792202
+X-GitHub-Login: ThinkChaos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/in/install-grub-ng/package.nix b/pkgs/by-name/in/install-grub-ng/package.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +  btrfs-progs,
+> +  util-linux,
+> +
+> +  distroName ? "NixOS",
+> +}:
+> +rustPlatform.buildRustPackage {
+> +  pname = "install-grub";
+> +  version = "0.1.0";
 
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+I generally like to do this without duplicating the info:
+```suggestion
+let
+  inherit (lib.importTOML ./Cargo.toml) package;
+in
+rustPlatform.buildRustPackage {
+  pname = package.name;
+  inherit (package) version;
+```

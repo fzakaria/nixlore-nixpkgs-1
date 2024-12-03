@@ -1,17 +1,15 @@
-From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] homebox: 0.15.2 -> 0.16.0
-Date: Tue, 03 Dec 2024 17:55:02 +0000
-Message-ID: <360803.r2476427574@nixpkgs.nixlore.dev>
-In-Reply-To: <360803@nixpkgs.nixlore.dev>
-References: <360803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsoup_3: 3.6.0 -> 3.6.1
+Date: Tue, 03 Dec 2024 17:58:47 +0000
+Message-ID: <360874.c2515240910@nixpkgs.nixlore.dev>
+In-Reply-To: <360874@nixpkgs.nixlore.dev>
+References: <360874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360803#pullrequestreview-2476427574
-X-GitHub-Login: PatrickDaG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360874#issuecomment-2515240910
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: PatrickDaG <PatrickDaG@users.noreply.github.com>
+Done #358904.

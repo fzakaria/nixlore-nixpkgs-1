@@ -1,40 +1,20 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_dragonflydb_0.1.0_=E2=86=92_1.25.4?=
-Date: Tue, 03 Dec 2024 13:44:18 +0000
-Message-ID: <361454@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport staging-24.11] python3Packages.tornado: 6.4.1 -> 6.4.2
+Date: Tue, 03 Dec 2024 13:44:52 +0000
+Message-ID: <361455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/361454
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361455
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Package Information
+Bot-based backport to `staging-24.11`, triggered by a label in #358574.
 
-- Package name: dragonflydb
-- Latest released version: 1.25.4
-- Current version on the unstable channel: 0.1.0
-- Current version on the stable/release channel: 0.1.0
-
-## Checklist
-
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-## Notify maintainers
-
-@Yureien
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
 ---
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/361454
+GitHub: https://github.com/NixOS/nixpkgs/pull/361455
+base-commit: afe6799f3833578366e33d4aff1dc0c9d2b77242

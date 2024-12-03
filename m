@@ -1,12 +1,12 @@
 From: "ThinkChaos" <ThinkChaos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/grub: add new implementation of `install-grub.pl`
-Date: Tue, 03 Dec 2024 00:21:26 +0000
-Message-ID: <317026.rc1866795461@nixpkgs.nixlore.dev>
+Date: Tue, 03 Dec 2024 00:23:14 +0000
+Message-ID: <317026.rc1866796469@nixpkgs.nixlore.dev>
 In-Reply-To: <317026.patch.26a858c1c37c@nixpkgs.nixlore.dev>
 References: <317026@nixpkgs.nixlore.dev> <317026.patch.26a858c1c37c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317026#discussion_r1866795461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317026#discussion_r1866796469
 X-GitHub-Login: ThinkChaos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,16 +15,16 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/in/install-grub-ng/src/builder.rs b/pkgs/by-name/in/install-grub-ng/src/builder.rs
 > @@ -0,0 +1,153 @@
 > [...]
-> +                }
-> +                Password::Plain(password) => {
-> +                    writeln!(&mut self.inner, "password {name} {password}")?
-> +                }
-> +            }
+> +                &mut self.inner,
+> +                r#"set superusers="{}""#,
+> +                usernames.join(" ")
+> +            )?;
 > +        }
 > +
-> +        let usernames = self.config.users.0.keys().copied().collect::<Vec<_>>();
+> +        if let Some(store) = &self.grub_store {
+> +            writeln!(&mut self.inner, r"{}", store.search)?;
 
-style nit: IMO Turbofish is best left alone in its natural habitat (this seems more common as a pattern to me):
+style nit:
 ```suggestion
-        let usernames: Vec<_> = self.config.users.0.keys().copied().collect();
+            writeln!(&mut self.inner, "{}", store.search)?;
 ```

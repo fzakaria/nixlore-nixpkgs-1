@@ -1,37 +1,61 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "mavericm1" <mavericm1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] python312Packages.eliot: disable failing tests
-Date: Tue, 03 Dec 2024 23:49:50 +0000
-Message-ID: <361602.patch.434bed5e1590@nixpkgs.nixlore.dev>
-In-Reply-To: <361602@nixpkgs.nixlore.dev>
-References: <361602@nixpkgs.nixlore.dev>
+Subject: hardcoded /bin/bash in gnomeExtensions.custom-command-list
+Date: Tue, 03 Dec 2024 23:50:09 +0000
+Message-ID: <361603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361602/commits/434bed5e15909369ce8a5f5b4d52cdebfb932094
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/361603
+X-GitHub-Login: mavericm1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/eliot/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+## Describe the bug
 
-diff --git a/pkgs/development/python-modules/eliot/default.nix b/pkgs/development/python-modules/eliot/default.nix
-index fedbca7e913b..0904882f0d3e 100644
---- a/pkgs/development/python-modules/eliot/default.nix
-+++ b/pkgs/development/python-modules/eliot/default.nix
-@@ -65,6 +65,14 @@ buildPythonPackage rec {
-     export PATH=$out/bin:$PATH
-   '';
- 
-+  disabledTests = [
-+    # Fails since dask's bump to 2024.12.2
-+    # Reported upstream: https://github.com/itamarst/eliot/issues/507
-+    "test_compute_logging"
-+    "test_future"
-+    "test_persist_logging"
-+  ];
-+
-   meta = {
-     homepage = "https://eliot.readthedocs.io";
-     description = "Logging library that tells you why it happened";
+gnomeExtensions.custom-command-list
+
+Has a hardcoded /bin/bash path which fails to run on nixos
+
+https://github.com/StorageB/custom-command-menu/blob/85791bc212be4a598b79a720744ce93d63760ad0/extension.js#L91
+
+## Steps To Reproduce
+
+Steps to reproduce the behavior:
+
+1. install gnomeExtensions.custom-command-list
+2. enable the extension and add any command
+3. look at journalctl
+
+## Expected behavior
+
+should not be using a hardcoded path to bash
+
+## Screenshots
+
+n/a
+
+## Additional context
+
+n/a
+
+## Metadata
+
+will add when i can 
+
+## Notify maintainers
+
+@honnip 
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/361603

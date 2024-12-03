@@ -1,27 +1,17 @@
-From: "DOD-101" <DOD-101@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] backlight-control-rs: init at 1.0.0
-Date: Tue, 03 Dec 2024 11:57:29 +0000
-Message-ID: <360810.rc1867588280@nixpkgs.nixlore.dev>
-In-Reply-To: <360810.rc1867561562@nixpkgs.nixlore.dev>
-References: <360810@nixpkgs.nixlore.dev> <360810.rc1867561562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ciscoPacketTracer7: fix fhsenv version
+Date: Tue, 03 Dec 2024 12:21:35 +0000
+Message-ID: <360887.r2475525148@nixpkgs.nixlore.dev>
+In-Reply-To: <360887@nixpkgs.nixlore.dev>
+References: <360887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360810#discussion_r1867588280
-X-GitHub-Login: DOD-101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360887#pullrequestreview-2475525148
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ba/backlight-control-rs/package.nix b/pkgs/by-name/ba/backlight-control-rs/package.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +}:
-> +rustPlatform.buildRustPackage rec {
-> +  pname = "backlight_control_rs";
-> +  version = "1.0.0";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "DOD-101";
-> +    repo = pname;
+Approved.
 
-Why do this rather than using the pname variable?
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>

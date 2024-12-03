@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: windsurf
-Date: Tue, 03 Dec 2024 18:26:14 +0000
-Message-ID: <360073.closed.1733250374@nixpkgs.nixlore.dev>
-In-Reply-To: <360073@nixpkgs.nixlore.dev>
-References: <360073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] harmony-music: init at 1.10.31
+Date: Tue, 03 Dec 2024 19:00:34 +0000
+Message-ID: <360298.c2515356105@nixpkgs.nixlore.dev>
+In-Reply-To: <360298@nixpkgs.nixlore.dev>
+References: <360298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/360073
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360298#issuecomment-2515356105
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4917

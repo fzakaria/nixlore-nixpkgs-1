@@ -1,15 +1,19 @@
-From: "Titaniumtown" <Titaniumtown@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Jellyfin IPv6 Incompatibility
-Date: Tue, 03 Dec 2024 08:06:54 +0000
-Message-ID: <361204.c2513810997@nixpkgs.nixlore.dev>
-In-Reply-To: <361204@nixpkgs.nixlore.dev>
-References: <361204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] fishPlugins: init multiple fish shell plugins
+Date: Tue, 03 Dec 2024 08:11:35 +0000
+Message-ID: <361183.r2474866908@nixpkgs.nixlore.dev>
+In-Reply-To: <361183@nixpkgs.nixlore.dev>
+References: <361183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/361204#issuecomment-2513810997
-X-GitHub-Login: Titaniumtown
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361183#pullrequestreview-2474866908
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Really? No http requests succeed for me and multiple errors are shown in the jellyfin logs (see the linked jellyfin issue). I'm very confused now.
+Approved.
+
+Don't forget to undraft this PR
+
+Reviewed-by: pluiedev <pluiedev@users.noreply.github.com>

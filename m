@@ -1,87 +1,51 @@
-From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
+From: "sumnerevans" <sumnerevans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] ci/nixpkgs-vet: use the get-merge-commit workflow
-Date: Tue, 03 Dec 2024 17:23:29 +0000
-Message-ID: <361494.patch.52acf63da445@nixpkgs.nixlore.dev>
-In-Reply-To: <361494@nixpkgs.nixlore.dev>
-References: <361494@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] matrix-synapse: 1.120.0 -> 1.120.2
+Date: Tue, 03 Dec 2024 17:24:38 +0000
+Message-ID: <361495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361494/commits/52acf63da445e81198a77b07591d02ce62826f6c
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361495
+X-GitHub-Login: sumnerevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .github/workflows/nixpkgs-vet.yml | 32 ++++++++++---------------------
- 1 file changed, 10 insertions(+), 22 deletions(-)
+https://github.com/element-hq/synapse/releases/tag/v1.120.2
 
-diff --git a/.github/workflows/nixpkgs-vet.yml b/.github/workflows/nixpkgs-vet.yml
-index a7eb1b0eedae..6d39efc3e26a 100644
---- a/.github/workflows/nixpkgs-vet.yml
-+++ b/.github/workflows/nixpkgs-vet.yml
-@@ -19,46 +19,34 @@ permissions: {}
- # There is a feature request for suppressing notifications on concurrency-canceled runs: https://github.com/orgs/community/discussions/13015
- 
- jobs:
-+  get-merge-commit:
-+    uses: ./.github/workflows/get-merge-commit.yml
-+
-   check:
-     name: nixpkgs-vet
-     # This needs to be x86_64-linux, because we depend on the tooling being pre-built in the GitHub releases.
-     runs-on: ubuntu-latest
-     # This should take 1 minute at most, but let's be generous. The default of 6 hours is definitely too long.
-     timeout-minutes: 10
-+    needs: get-merge-commit
-     steps:
--      # This checks out the base branch because of pull_request_target
--      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
--        with:
--          path: base
--          sparse-checkout: ci
--      - name: Resolving the merge commit
--        env:
--          GH_TOKEN: ${{ github.token }}
--        run: |
--          if mergedSha=$(base/ci/get-merge-commit.sh ${{ github.repository }} ${{ github.event.number }}); then
--            echo "Checking the merge commit $mergedSha"
--            echo "mergedSha=$mergedSha" >> "$GITHUB_ENV"
--          else
--            echo "Skipping the rest..."
--          fi
--          rm -rf base
-       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
--        if: env.mergedSha
-+        if: needs.get-merge-commit.outputs.mergedSha
-         with:
-           # pull_request_target checks out the base branch by default
--          ref: ${{ env.mergedSha }}
-+          ref: ${{ needs.get-merge-commit.outputs.mergedSha }}
-           # Fetches the merge commit and its parents
-           fetch-depth: 2
-       - name: Checking out base branch
--        if: env.mergedSha
-+        if: needs.get-merge-commit.outputs.mergedSha
-         run: |
-           base=$(mktemp -d)
-           git worktree add "$base" "$(git rev-parse HEAD^1)"
-           echo "base=$base" >> "$GITHUB_ENV"
-       - uses: cachix/install-nix-action@08dcb3a5e62fa31e2da3d490afc4176ef55ecd72 # v30
--        if: env.mergedSha
-+        if: needs.get-merge-commit.outputs.mergedSha
-       - name: Fetching the pinned tool
--        if: env.mergedSha
-+        if: needs.get-merge-commit.outputs.mergedSha
-         # Update the pinned version using ci/nixpkgs-vet/update-pinned-tool.sh
-         run: |
-           # The pinned version of the tooling to use.
-@@ -71,7 +59,7 @@ jobs:
-           # Adds a result symlink as a GC root.
-           nix-store --realise "$toolPath" --add-root result
-       - name: Running nixpkgs-vet
--        if: env.mergedSha
-+        if: needs.get-merge-commit.outputs.mergedSha
-         env:
-           # Force terminal colors to be enabled. The library that `nixpkgs-vet` uses respects https://bixense.com/clicolors/
-           CLICOLOR_FORCE: 1
+Signed-off-by: Sumner Evans <me@sumnerevans.com>
+
+## Things done
+
+- [x] Running on my homeserver with workers
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/361495
+base-commit: 93e8ab64beb9e32702c5eee3959740b31daeb2c9

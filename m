@@ -1,58 +1,46 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] {nixf,nixt,nixd}: unpin Boost
-Date: Tue, 03 Dec 2024 12:16:12 +0000
-Message-ID: <361434.patch.4b3e26348014@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] zcash: unpin Boost
+Date: Tue, 03 Dec 2024 12:16:13 +0000
+Message-ID: <361434.patch.06b0d5172594@nixpkgs.nixlore.dev>
 In-Reply-To: <361434@nixpkgs.nixlore.dev>
 References: <361434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361434/commits/4b3e26348014280fc39272fb665146f4dd6b2262
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361434/commits/06b0d517259494f846af667671e126fa9168f1f6
 X-GitHub-Login: ophestra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/language-servers/nixd/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/applications/blockchains/zcash/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/language-servers/nixd/default.nix b/pkgs/development/tools/language-servers/nixd/default.nix
-index 5a2956984eae..59ff96a3f42f 100644
---- a/pkgs/development/tools/language-servers/nixd/default.nix
-+++ b/pkgs/development/tools/language-servers/nixd/default.nix
-@@ -3,7 +3,7 @@
-   stdenv,
-   fetchFromGitHub,
-   cmake,
--  boost182,
-+  boost,
-   gtest,
-   llvmPackages,
-   meson,
-@@ -72,7 +72,7 @@ in
+diff --git a/pkgs/applications/blockchains/zcash/default.nix b/pkgs/applications/blockchains/zcash/default.nix
+index f2c3cc7a065f..d1764ee8f78a 100644
+--- a/pkgs/applications/blockchains/zcash/default.nix
++++ b/pkgs/applications/blockchains/zcash/default.nix
+@@ -1,4 +1,4 @@
+-{ autoreconfHook, boost180, cargo, coreutils, curl, cxx-rs, db62, fetchFromGitHub
++{ autoreconfHook, boost, cargo, coreutils, curl, cxx-rs, db62, fetchFromGitHub
+ , git, hexdump, lib, libevent, libsodium, makeWrapper, rustPlatform
+ , pkg-config, Security, stdenv, testers, tl-expected, utf8cpp, util-linux, zcash, zeromq
+ }:
+@@ -25,7 +25,7 @@ rustPlatform.buildRustPackage.override { inherit stdenv; } rec {
+   nativeBuildInputs = [ autoreconfHook cargo cxx-rs git hexdump makeWrapper pkg-config ];
  
-       buildInputs = [
-         gtest
--        boost182
-+        boost
-         nlohmann_json
-       ];
+   buildInputs = [
+-    boost180
++    boost
+     db62
+     libevent
+     libsodium
+@@ -56,7 +56,7 @@ rustPlatform.buildRustPackage.override { inherit stdenv; } rec {
  
-@@ -103,7 +103,7 @@ in
-       buildInputs = [
-         nix
-         gtest
--        boost182
-+        boost
-       ];
+   configureFlags = [
+     "--disable-tests"
+-    "--with-boost-libdir=${lib.getLib boost180}/lib"
++    "--with-boost-libdir=${lib.getLib boost}/lib"
+     "RUST_TARGET=${stdenv.hostPlatform.rust.rustcTargetSpec}"
+   ];
  
-       env.CXXFLAGS = "-include ${nix.dev}/include/nix/config.h";
-@@ -132,7 +132,7 @@ in
-         nixt
-         llvmPackages.llvm
-         gtest
--        boost182
-+        boost
-       ];
- 
-       nativeBuildInputs = common.nativeBuildInputs ++ [ cmake ];

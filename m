@@ -1,40 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.nettigo-air-monitor: 3.3.0 -> 4.0.0
-Date: Tue, 03 Dec 2024 08:44:09 +0000
-Message-ID: <361377.patch.fab6e8c185ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.nettigo-air-monitor: update disabled
+Date: Tue, 03 Dec 2024 08:44:10 +0000
+Message-ID: <361377.patch.49eaa25bc6f4@nixpkgs.nixlore.dev>
 In-Reply-To: <361377@nixpkgs.nixlore.dev>
 References: <361377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361377/commits/fab6e8c185aefc1142e90fd4813d9e3069060eec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361377/commits/49eaa25bc6f473bb011d4277e02e12a1d2ed2ab3
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/nettigo-air-monitor/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/nettigo-air-monitor/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/nettigo-air-monitor/default.nix b/pkgs/development/python-modules/nettigo-air-monitor/default.nix
-index 347f256921dd..0bea91a93f2b 100644
+index 0bea91a93f2b..bfde33e30aa7 100644
 --- a/pkgs/development/python-modules/nettigo-air-monitor/default.nix
 +++ b/pkgs/development/python-modules/nettigo-air-monitor/default.nix
-@@ -17,7 +17,7 @@
- 
- buildPythonPackage rec {
-   pname = "nettigo-air-monitor";
--  version = "3.3.0";
-+  version = "4.0.0";
+@@ -20,7 +20,7 @@ buildPythonPackage rec {
+   version = "4.0.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.11";
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-     owner = "bieniu";
-     repo = "nettigo-air-monitor";
-     rev = "refs/tags/${version}";
--    hash = "sha256-u4BfmdSP7UbwuS04MzsKRTWIsztBoNawcLXwhy4P4YA=";
-+    hash = "sha256-aYlnaFim4ezZ/nOAf1m6iIfE4NGswtEmPsslfrTd5tI=";
-   };
+-  disabled = pythonOlder "3.11";
++  disabled = pythonOlder "3.12";
  
-   build-system = [ setuptools ];
+   src = fetchFromGitHub {
+     owner = "bieniu";

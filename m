@@ -1,123 +1,106 @@
 From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] ci: init get-merge-commit workflow
-Date: Tue, 03 Dec 2024 17:23:27 +0000
-Message-ID: <361494.patch.b5a6aeb5df0e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] ci/eval: use the get-merge-commit workflow
+Date: Tue, 03 Dec 2024 17:23:28 +0000
+Message-ID: <361494.patch.5ddb63fe13c2@nixpkgs.nixlore.dev>
 In-Reply-To: <361494@nixpkgs.nixlore.dev>
 References: <361494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361494/commits/b5a6aeb5df0e0bbfc505c9f9a9760bd08f98acc8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361494/commits/5ddb63fe13c213a7cd1e0866186cbed933fbfbc1
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: John Titor <50095635+JohnRTitor@users.noreply.github.com>
 ---
- .github/workflows/get-merge-commit.yml | 43 ++++++++++++++++++++++++++
- ci/README.md                           | 29 +++++------------
- 2 files changed, 51 insertions(+), 21 deletions(-)
- create mode 100644 .github/workflows/get-merge-commit.yml
+ .github/workflows/eval.yml | 46 +++++++++-----------------------------
+ 1 file changed, 11 insertions(+), 35 deletions(-)
 
-diff --git a/.github/workflows/get-merge-commit.yml b/.github/workflows/get-merge-commit.yml
-new file mode 100644
-index 000000000000..63154d73ed9d
---- /dev/null
-+++ b/.github/workflows/get-merge-commit.yml
-@@ -0,0 +1,43 @@
-+name: Get merge commit
-+
-+on:
-+  workflow_call:
-+    outputs:
-+      mergedSha:
-+        description: "The merge commit SHA"
-+        value: ${{ jobs.resolve-merge-commit.outputs.mergedSha }}
-+
-+# We need a token to query the API, but it doesn't need any special permissions
-+permissions: {}
-+
-+jobs:
-+  resolve-merge-commit:
-+    runs-on: ubuntu-latest
-+    outputs:
-+      mergedSha: ${{ steps.merged.outputs.mergedSha }}
-+    steps:
-+    - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
-+      with:
-+        path: base
-+        sparse-checkout: ci
-+    - name: Check if the PR can be merged and get the test merge commit
-+      id: merged
-+      env:
-+        GH_TOKEN: ${{ github.token }}
-+        GH_EVENT: ${{ github.event_name }}
-+      run: |
-+        case "$GH_EVENT" in
-+          push)
-+            echo "mergedSha=${{ github.sha }}" >> "$GITHUB_OUTPUT"
-+            ;;
-+          pull_request_target)
-+            if mergedSha=$(base/ci/get-merge-commit.sh ${{ github.repository }} ${{ github.event.number }}); then
-+              echo "Checking the merge commit $mergedSha"
-+              echo "mergedSha=$mergedSha" >> "$GITHUB_OUTPUT"
-+            else
-+              # Skipping so that no notifications are sent
-+              echo "Skipping the rest..."
-+            fi
-+            ;;
-+        esac
-+        rm -rf base
-diff --git a/ci/README.md b/ci/README.md
-index 11b53c6095e6..7aa49eb82c70 100644
---- a/ci/README.md
-+++ b/ci/README.md
-@@ -58,7 +58,7 @@ Exit codes:
- 
- ### Usage
- 
--This script can be used in GitHub Actions workflows as follows:
-+This script is implemented as a reusable GitHub Actions workflow, and can be used as follows:
- 
- ```yaml
- on: pull_request_target
-@@ -67,32 +67,19 @@ on: pull_request_target
- permissions: {}
+diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
+index f291e288c434..fe3262295e2e 100644
+--- a/.github/workflows/eval.yml
++++ b/.github/workflows/eval.yml
+@@ -16,53 +16,29 @@ permissions:
+   contents: read
  
  jobs:
 +  get-merge-commit:
-+    # use the relative path of the get-merge-commit workflow yaml here
 +    uses: ./.github/workflows/get-merge-commit.yml
 +
-   build:
-     name: Build
+   attrs:
+     name: Attributes
      runs-on: ubuntu-latest
 +    needs: get-merge-commit
+     outputs:
+-      mergedSha: ${{ steps.merged.outputs.mergedSha }}
++      mergedSha: ${{ needs.get-merge-commit.outputs.mergedSha }}
+       baseSha: ${{ steps.baseSha.outputs.baseSha }}
+       systems: ${{ steps.systems.outputs.systems }}
      steps:
 -      # Important: Because of `pull_request_target`, this doesn't check out the PR,
 -      # but rather the base branch of the PR, which is needed so we don't run untrusted code
--      - uses: actions/checkout@<VERSION>
+-      - name: Check out the ci directory of the base branch
+-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
 -        with:
 -          path: base
 -          sparse-checkout: ci
--      - name: Resolving the merge commit
+-      - name: Check if the PR can be merged and get the test merge commit
+-        id: merged
 -        env:
 -          GH_TOKEN: ${{ github.token }}
+-          GH_EVENT: ${{ github.event_name }}
 -        run: |
--          if mergedSha=$(base/ci/get-merge-commit.sh ${{ github.repository }} ${{ github.event.number }}); then
--            echo "Checking the merge commit $mergedSha"
--            echo "mergedSha=$mergedSha" >> "$GITHUB_ENV"
--          else
--            # Skipping so that no notifications are sent
--            echo "Skipping the rest..."
--          fi
+-          case "$GH_EVENT" in
+-            push)
+-              echo "mergedSha=${{ github.sha }}" >> "$GITHUB_OUTPUT"
+-              ;;
+-            pull_request_target)
+-              if mergedSha=$(base/ci/get-merge-commit.sh ${{ github.repository }} ${{ github.event.number }}); then
+-                echo "Checking the merge commit $mergedSha"
+-                echo "mergedSha=$mergedSha" >> "$GITHUB_OUTPUT"
+-              else
+-                # Skipping so that no notifications are sent
+-                echo "Skipping the rest..."
+-              fi
+-              ;;
+-          esac
 -          rm -rf base
-       - uses: actions/checkout@<VERSION>
+       - name: Check out the PR at the test merge commit
+         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
          # Add this to _all_ subsequent steps to skip them
--        if: env.mergedSha
+-        if: steps.merged.outputs.mergedSha
 +        if: needs.get-merge-commit.outputs.mergedSha
          with:
--          ref: ${{ env.mergedSha }}
+-          ref: ${{ steps.merged.outputs.mergedSha }}
 +          ref: ${{ needs.get-merge-commit.outputs.mergedSha }}
-       - ...
- ```
+           fetch-depth: 2
+           path: nixpkgs
+ 
+       - name: Determine base commit
+-        if: github.event_name == 'pull_request_target' && steps.merged.outputs.mergedSha
++        if: github.event_name == 'pull_request_target' && needs.get-merge-commit.outputs.mergedSha
+         id: baseSha
+         run: |
+           baseSha=$(git -C nixpkgs rev-parse HEAD^1)
+@@ -70,18 +46,18 @@ jobs:
+ 
+       - name: Install Nix
+         uses: cachix/install-nix-action@08dcb3a5e62fa31e2da3d490afc4176ef55ecd72 # v30
+-        if: steps.merged.outputs.mergedSha
++        if: needs.get-merge-commit.outputs.mergedSha
+ 
+       - name: Evaluate the list of all attributes and get the systems matrix
+         id: systems
+-        if: steps.merged.outputs.mergedSha
++        if: needs.get-merge-commit.outputs.mergedSha
+         run: |
+           nix-build nixpkgs/ci -A eval.attrpathsSuperset
+           echo "systems=$(<result/systems.json)" >> "$GITHUB_OUTPUT"
+ 
+       - name: Upload the list of all attributes
+         uses: actions/upload-artifact@b4b15b8c7c6ac21ea08fcf65892d2ee8f75cf882 # v4.4.3
+-        if: steps.merged.outputs.mergedSha
++        if: needs.get-merge-commit.outputs.mergedSha
+         with:
+           name: paths
+           path: result/*

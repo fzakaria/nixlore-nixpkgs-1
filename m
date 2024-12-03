@@ -1,15 +1,22 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] check-jsonschema: 0.29.2 -> 0.29.4
-Date: Tue, 03 Dec 2024 11:05:37 +0000
-Message-ID: <360020.c2514235874@nixpkgs.nixlore.dev>
-In-Reply-To: <360020@nixpkgs.nixlore.dev>
-References: <360020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.filesystem.packagesFromDirectoryRecursive: refactor
+Date: Tue, 03 Dec 2024 11:10:07 +0000
+Message-ID: <359941.rc1867521883@nixpkgs.nixlore.dev>
+In-Reply-To: <359941.rc1866507965@nixpkgs.nixlore.dev>
+References: <359941@nixpkgs.nixlore.dev> <359941.rc1866507965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360020#issuecomment-2514235874
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359941#discussion_r1867521883
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+> diff --git a/lib/filesystem.nix b/lib/filesystem.nix
+> @@ -360,52 +363,30 @@ in
+>        directory,
+>        ...
+>      }:
+> +    assert pathIsDirectory directory;
+
+Thanks for debugging it!  :heart:

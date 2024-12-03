@@ -1,28 +1,55 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotnetCorePackages.patchNupkgs: fix patchelf usage
-Date: Tue, 03 Dec 2024 19:20:40 +0000
-Message-ID: <361450.c2515393053@nixpkgs.nixlore.dev>
-In-Reply-To: <361450@nixpkgs.nixlore.dev>
-References: <361450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tinymist: 0.12.4 -> 0.12.8
+Date: Tue, 03 Dec 2024 19:20:46 +0000
+Message-ID: <361429.c2515393229@nixpkgs.nixlore.dev>
+In-Reply-To: <361429@nixpkgs.nixlore.dev>
+References: <361429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361450#issuecomment-2515393053
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361429#issuecomment-2515393229
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> So technically we do not need to patchelf the apphosts themselves, but we could instead patch them on the SDKs/runtimes and not need to patch any apphost at all unless if it's a self-contained deployment.
+## `nixpkgs-review` result
 
-This sounds fine, but there are things patched here that are self contained, right?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-> another thing I was considering is why we don't use autoPatchelfHook on the nuget packages instead
+Command: `nixpkgs-review pr 361429`
 
-This also sounds good, but would we still need `--add-needed`?  I think things are currently patched before +x is set on them.  Is that a problem?  Does it help solve this problem?
+---
+### `x86_64-linux`
 
-There are a couple of issues related to this:
+  :white_check_mark: 3 packages built:
 
-https://github.com/NixOS/nixpkgs/issues/91946
-https://github.com/NixOS/patchelf/issues/373
+- tinymist
+- vimPlugins.typst-preview-nvim
+- vscode-extensions.myriad-dreamin.tinymist
 
-But neither seems to have a solution.
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- tinymist
+- vimPlugins.typst-preview-nvim
+- vscode-extensions.myriad-dreamin.tinymist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- tinymist
+- vimPlugins.typst-preview-nvim
+- vscode-extensions.myriad-dreamin.tinymist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- tinymist
+- vimPlugins.typst-preview-nvim
+- vscode-extensions.myriad-dreamin.tinymist

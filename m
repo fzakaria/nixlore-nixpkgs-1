@@ -1,15 +1,21 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mandown: 0.1.4 -> 0.1.5
-Date: Tue, 03 Dec 2024 15:03:18 +0000
-Message-ID: <361291.merged.1733238198@nixpkgs.nixlore.dev>
-In-Reply-To: <361291@nixpkgs.nixlore.dev>
-References: <361291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] dotnet: improve buildDotnetGlobalTool
+Date: Tue, 03 Dec 2024 15:04:11 +0000
+Message-ID: <361464.c2514821805@nixpkgs.nixlore.dev>
+In-Reply-To: <361464@nixpkgs.nixlore.dev>
+References: <361464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361291
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361464#issuecomment-2514821805
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 033cfb36247a1c5825c9a2f1179f53c9391174ba.
+> Can we actually backport these changes?
+
+I was going off this:
+
+https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases
+
+So the infrastructure and patch version updates should be fine.  The minor version updates depend on "Minor versions with new functionality, but no breaking changes", which might need more investigation.

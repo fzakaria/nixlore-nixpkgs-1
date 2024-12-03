@@ -1,23 +1,15 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] workflows/eval: Add the eval summary as a comment
-Date: Tue, 03 Dec 2024 06:40:33 +0000
-Message-ID: <361061.rc1867133243@nixpkgs.nixlore.dev>
-In-Reply-To: <361061.rc1867132050@nixpkgs.nixlore.dev>
-References: <361061@nixpkgs.nixlore.dev> <361061.rc1867132050@nixpkgs.nixlore.dev>
+Date: Tue, 03 Dec 2024 06:40:46 +0000
+Message-ID: <361061.merged.1733208046@nixpkgs.nixlore.dev>
+In-Reply-To: <361061@nixpkgs.nixlore.dev>
+References: <361061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361061#discussion_r1867133243
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361061
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
-> @@ -267,3 +267,21 @@ jobs:
->            GH_TOKEN: ${{ github.token }}
->            REPOSITORY: ${{ github.repository }}
->            NUMBER: ${{ github.event.number }}
-> +
-> +      - name: Adding comments
-
-Ok. But looks like it's enough.
+Merged into master as 260aa262b88429ac4a8f66b1f408b628cd312442.

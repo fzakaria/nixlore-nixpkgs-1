@@ -1,17 +1,15 @@
 From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.pyalsaaudio: init at 0.11.0
-Date: Tue, 03 Dec 2024 21:22:32 +0000
-Message-ID: <351536.r2476780151@nixpkgs.nixlore.dev>
+Date: Tue, 03 Dec 2024 21:22:39 +0000
+Message-ID: <351536.merged.1733260959@nixpkgs.nixlore.dev>
 In-Reply-To: <351536@nixpkgs.nixlore.dev>
 References: <351536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351536#pullrequestreview-2476780151
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351536
 X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: misuzu <misuzu@users.noreply.github.com>
+Merged into master as 59af35ec546257b1397c3d4a581a1347bf6a3bd4.

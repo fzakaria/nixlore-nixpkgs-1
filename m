@@ -1,26 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "matko" <matko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/metabase: add package option
-Date: Mon, 02 Dec 2024 11:39:06 +0000
-Message-ID: <334804.rc1865700671@nixpkgs.nixlore.dev>
-In-Reply-To: <334804.patch.d6683b666755@nixpkgs.nixlore.dev>
-References: <334804@nixpkgs.nixlore.dev> <334804.patch.d6683b666755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gperftools: split output
+Date: Tue, 03 Dec 2024 12:40:16 +0000
+Message-ID: <334825.c2514455253@nixpkgs.nixlore.dev>
+In-Reply-To: <334825@nixpkgs.nixlore.dev>
+References: <334825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334804#discussion_r1865700671
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334825#issuecomment-2514455253
+X-GitHub-Login: matko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/metabase.nix b/nixos/modules/services/misc/metabase.nix
-> @@ -92,7 +94,7 @@ in {
->        serviceConfig = {
->          DynamicUser = true;
->          StateDirectory = baseNameOf dataDir;
-> -        ExecStart = "${pkgs.metabase}/bin/metabase";
-> +        ExecStart = "${cfg.package}/bin/metabase";
-
-```suggestion
-        ExecStart = lib.getExe cfg.package;
-```
-LGTM otherwise
+Another two months passed and a new version of NixOS was released in the meantime. is there any chance of this getting merged or should I just close?

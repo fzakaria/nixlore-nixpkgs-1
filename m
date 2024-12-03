@@ -1,38 +1,15 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] keycloak: 26.0.6 -> 26.0.7
-Date: Tue, 03 Dec 2024 13:08:06 +0000
-Message-ID: <361443.patch.2c1b30762bda@nixpkgs.nixlore.dev>
-In-Reply-To: <361443@nixpkgs.nixlore.dev>
-References: <361443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyfetch: include pciutils as a dependency
+Date: Tue, 03 Dec 2024 13:09:49 +0000
+Message-ID: <361261.merged.1733231389@nixpkgs.nixlore.dev>
+In-Reply-To: <361261@nixpkgs.nixlore.dev>
+References: <361261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361443/commits/2c1b30762bda29c16002758485879f6713bfead9
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361261
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/keycloak/keycloak/compare/26.0.6...26.0.7
-Upgrading: https://www.keycloak.org/docs/latest/upgrading/index.html#migrating-to-26-0-7
----
- pkgs/by-name/ke/keycloak/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ke/keycloak/package.nix b/pkgs/by-name/ke/keycloak/package.nix
-index a4dcae4dfc24..dbda52736c8d 100644
---- a/pkgs/by-name/ke/keycloak/package.nix
-+++ b/pkgs/by-name/ke/keycloak/package.nix
-@@ -18,11 +18,11 @@ let
-   '';
- in stdenv.mkDerivation rec {
-   pname = "keycloak";
--  version = "26.0.6";
-+  version = "26.0.7";
- 
-   src = fetchzip {
-     url = "https://github.com/keycloak/keycloak/releases/download/${version}/keycloak-${version}.zip";
--    hash = "sha256-c5f2fxba2VlgRG1kPluWmHgZsokj3MTiZM96lul9GV8=";
-+    hash = "sha256-yIv9gAjCfzjWDLZHQbgGEjhMefY1idzZTEbqVyXjFdw=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper jre ];
+Merged into master as d4b904d30d32a76b246de2b9264caf95b0e6619b.

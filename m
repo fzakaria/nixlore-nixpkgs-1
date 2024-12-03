@@ -1,44 +1,49 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gpu-viewer: 3.08 -> 3.10
-Date: Tue, 03 Dec 2024 23:36:03 +0000
-Message-ID: <361594.patch.351f10f88d73@nixpkgs.nixlore.dev>
-In-Reply-To: <361594@nixpkgs.nixlore.dev>
-References: <361594@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.pytensor: 2.26.3 -> 2.26.4
+Date: Tue, 03 Dec 2024 23:40:21 +0000
+Message-ID: <361595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361594/commits/351f10f88d73ba7f330ed029dc195ae1e7a4d024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361595
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/arunsivaramanneo/gpu-viewer/compare/refs/tags/v3.08...v3.10
+## Things done
 
-Changelog: https://github.com/arunsivaramanneo/GPU-Viewer/releases/tag/v3.10
+Changelog: https://github.com/pymc-devs/pytensor/releases/tag/rel-2.26.4
+
+cc @bcdarwin @ferrine
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/by-name/gp/gpu-viewer/package.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/gp/gpu-viewer/package.nix b/pkgs/by-name/gp/gpu-viewer/package.nix
-index 7e3420a68396..79c26a10bf64 100644
---- a/pkgs/by-name/gp/gpu-viewer/package.nix
-+++ b/pkgs/by-name/gp/gpu-viewer/package.nix
-@@ -29,15 +29,14 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "gpu-viewer";
--  version = "3.08";
--
--  format = "other";
-+  version = "3.10";
-+  pyproject = false;
- 
-   src = fetchFromGitHub {
-     owner = "arunsivaramanneo";
-     repo = "gpu-viewer";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-P1zA/sjE4w2pdRDtJ8pGi4Rf8o4EmiRo6j17BRNu0IA=";
-+    hash = "sha256-0rbg3T9OXnSZ5+2cjgfNitAv1LgdO0N90wWJifzHcsg=";
-   };
- 
-   nativeBuildInputs = [
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/361595
+base-commit: 71baaa67dd1de3cd9ffba20f7f881a2fc8c8df07

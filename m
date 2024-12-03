@@ -1,49 +1,17 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kind: enable doCheck and add passthru.tests
-Date: Tue, 03 Dec 2024 14:59:27 +0000
-Message-ID: <361466.c2514809163@nixpkgs.nixlore.dev>
-In-Reply-To: <361466@nixpkgs.nixlore.dev>
-References: <361466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] dotnet: improve buildDotnetGlobalTool
+Date: Tue, 03 Dec 2024 15:00:00 +0000
+Message-ID: <361464.c2514810692@nixpkgs.nixlore.dev>
+In-Reply-To: <361464@nixpkgs.nixlore.dev>
+References: <361464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361466#issuecomment-2514809163
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361464#issuecomment-2514810692
+X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Can we actually backport these changes?
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 361466`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- airlift
-- airlift.dist
-- kind
-- nuv
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- airlift
-- airlift.dist
-- kind
-- nuv
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- airlift
-- airlift.dist
-- kind
-- nuv
+I thought only critical changes could be backported, or is that only when the next release starts being prepared?

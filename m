@@ -1,37 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mentalblock" <mentalblock@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.streamdeck: 0.9.5 -> 0.9.6
-Date: Tue, 03 Dec 2024 21:49:59 +0000
-Message-ID: <361569.patch.641d29d17269@nixpkgs.nixlore.dev>
-In-Reply-To: <361569@nixpkgs.nixlore.dev>
-References: <361569@nixpkgs.nixlore.dev>
+Subject: Re: open-webui and NLTK problems
+Date: Tue, 03 Dec 2024 21:50:33 +0000
+Message-ID: <361566.c2515622461@nixpkgs.nixlore.dev>
+In-Reply-To: <361566@nixpkgs.nixlore.dev>
+References: <361566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361569/commits/641d29d1726944072ef473d287f4a8609bce1bb5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/361566#issuecomment-2515622461
+X-GitHub-Login: mentalblock
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/streamdeck/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I think you replied to the wrong issue. I do not explicitly mention any missing dependencies here. Perhaps you meant to reply on https://github.com/NixOS/nixpkgs/issues/361550?
 
-diff --git a/pkgs/development/python-modules/streamdeck/default.nix b/pkgs/development/python-modules/streamdeck/default.nix
-index ba23f550e0c2..e921659e2284 100644
---- a/pkgs/development/python-modules/streamdeck/default.nix
-+++ b/pkgs/development/python-modules/streamdeck/default.nix
-@@ -9,12 +9,12 @@
- 
- buildPythonPackage rec {
-   pname = "streamdeck";
--  version = "0.9.5";
-+  version = "0.9.6";
-   format = "setuptools";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-BHliZrRFd64D+UD1xcpp2HAH4D0Z7tibawJobAMM65E=";
-+    hash = "sha256-7ELZtxGzUuonStMFputI7OHu06W//nC5KOCC3OD3iPA=";
-   };
- 
-   patches = [
+I do not know the correct solution for this specific issue. I was hoping someone with more Nix experience could help here.

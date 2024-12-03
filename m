@@ -1,45 +1,44 @@
 From: "Kenichi Kamiya" <kachick1@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] lima: add passthru.tests.version
-Date: Tue, 03 Dec 2024 08:46:01 +0000
-Message-ID: <361378.patch.2b5db6273584@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] lima: 1.0.1 -> 1.0.2
+Date: Tue, 03 Dec 2024 08:46:02 +0000
+Message-ID: <361378.patch.3bef6979b259@nixpkgs.nixlore.dev>
 In-Reply-To: <361378@nixpkgs.nixlore.dev>
 References: <361378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361378/commits/2b5db6273584eba44a8b20783f4630c700aafbec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361378/commits/3bef6979b2592cafd88b9b2de05fb62f3a55d978
 X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Release: https://github.com/lima-vm/lima/releases/tag/v1.0.2
+Diff: https://github.com/lima-vm/lima/compare/v1.0.1...v1.0.2
 ---
- pkgs/applications/virtualization/lima/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ pkgs/applications/virtualization/lima/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/virtualization/lima/default.nix b/pkgs/applications/virtualization/lima/default.nix
-index cd6ed327fbc1..5869fa6bb3b5 100644
+index 5869fa6bb3b5..a9a297ced97d 100644
 --- a/pkgs/applications/virtualization/lima/default.nix
 +++ b/pkgs/applications/virtualization/lima/default.nix
-@@ -7,8 +7,10 @@
-   qemu,
-   sigtool,
-   makeWrapper,
-+  testers,
-   nix-update-script,
-   apple-sdk_15,
-+  lima,
- }:
+@@ -15,16 +15,16 @@
  
  buildGoModule rec {
-@@ -74,7 +76,10 @@ buildGoModule rec {
-     USER=nix $out/bin/limactl validate templates/default.yaml
-   '';
+   pname = "lima";
+-  version = "1.0.1";
++  version = "1.0.2";
  
--  passthru.updateScript = nix-update-script { };
-+  passthru = {
-+    tests.version = testers.testVersion { package = lima; };
-+    updateScript = nix-update-script { };
-+  };
+   src = fetchFromGitHub {
+     owner = "lima-vm";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-XYB8Nxbs76xmiiZ7IYfgn+UgUr6CLOalQrl6Ibo+DRc=";
++    sha256 = "sha256-LNsxMrbEgdosGDDUNvMZq/hpP5azNiIHjKTp0Iw/PC0=";
+   };
  
-   meta = with lib; {
-     homepage = "https://github.com/lima-vm/lima";
+-  vendorHash = "sha256-nNSBwvhKSWs6to37+RLziYQqVOYfvjYib3fRRALACho=";
++  vendorHash = "sha256-taozyQBJvkCsJAaOHg1gFK4qOnepRbzIn4jHzxfAn6A=";
+ 
+   nativeBuildInputs = [
+     makeWrapper

@@ -1,8 +1,8 @@
 From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kanidmWithSecretProvisioning: 1.4.3 -> 1.4.4
-Date: Tue, 03 Dec 2024 14:10:04 +0000
-Message-ID: <361458.closed.1733235004@nixpkgs.nixlore.dev>
+Date: Tue, 03 Dec 2024 14:10:11 +0000
+Message-ID: <361458.reopened.1733235011@nixpkgs.nixlore.dev>
 In-Reply-To: <361458@nixpkgs.nixlore.dev>
 References: <361458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

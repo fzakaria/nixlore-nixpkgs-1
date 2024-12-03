@@ -1,21 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "boldikoller" <boldikoller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.types: attrsWith named placeholder
-Date: Tue, 03 Dec 2024 08:02:27 +0000
-Message-ID: <344216.c2513802800@nixpkgs.nixlore.dev>
-In-Reply-To: <344216@nixpkgs.nixlore.dev>
-References: <344216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dbvisualizer: init at 24.2.4
+Date: Tue, 03 Dec 2024 12:07:37 +0000
+Message-ID: <344225.rc1867608030@nixpkgs.nixlore.dev>
+In-Reply-To: <344225.rc1852972920@nixpkgs.nixlore.dev>
+References: <344225@nixpkgs.nixlore.dev> <344225.rc1852972920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344216#issuecomment-2513802800
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344225#discussion_r1867608030
+X-GitHub-Login: boldikoller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## [Eval summary](https://github.com/NixOS/nixpkgs/actions/runs/12135238996?pr=344216)
+> diff --git a/pkgs/by-name/db/dbvisualizer/package.nix b/pkgs/by-name/db/dbvisualizer/package.nix
+> @@ -0,0 +1,73 @@
+> [...]
+> +    cp -a . $out
+> +
+> +    mkdir -p $out/share/icons/hicolor/128x128/apps
+> +    ln -s $out/resources/images/tool/dbvis-icon128x128.png \
+> +      $out/share/icons/hicolor/128x128/apps/dbvisualizer.png
+> +
+> +    ln -s $out/dbvis $out/bin/
+> +    wrapProgram $out/bin/dbvis --set INSTALL4J_JAVA_HOME ${temurin-jre-bin-17}
 
-- Added packages: 0
-- Removed packages: 11
-- Changed packages: 1
-- Rebuild Linux: 1
-- Rebuild Darwin: 1
+Is this something I should change or was that more so just asking in general?

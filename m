@@ -1,15 +1,17 @@
-From: "petrzjunior" <petrzjunior@users.noreply.github.com>
+From: "ceedubs" <ceedubs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: spamassassin
-Date: Tue, 03 Dec 2024 10:30:54 +0000
-Message-ID: <361245.closed.1733221854@nixpkgs.nixlore.dev>
-In-Reply-To: <361245@nixpkgs.nixlore.dev>
-References: <361245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unison-ucm: 0.5.28 -> 0.5.29
+Date: Tue, 03 Dec 2024 10:31:51 +0000
+Message-ID: <361221.r2475241934@nixpkgs.nixlore.dev>
+In-Reply-To: <361221@nixpkgs.nixlore.dev>
+References: <361221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/361245
-X-GitHub-Login: petrzjunior
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361221#pullrequestreview-2475241934
+X-GitHub-Login: ceedubs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: ceedubs <ceedubs@users.noreply.github.com>

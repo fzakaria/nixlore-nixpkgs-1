@@ -1,15 +1,19 @@
-From: "kubukoz" <kubukoz@users.noreply.github.com>
+From: "ilsubyeega" <ilsubyeega@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scala-cli: 1.5.1 -> 1.5.4
-Date: Tue, 03 Dec 2024 11:02:02 +0000
-Message-ID: <361225.merged.1733223722@nixpkgs.nixlore.dev>
-In-Reply-To: <361225@nixpkgs.nixlore.dev>
-References: <361225@nixpkgs.nixlore.dev>
+Subject: Re: Unstable intel graphics on NixOS 24.11 Plasma 6
+Date: Tue, 03 Dec 2024 11:23:44 +0000
+Message-ID: <361067.c2514275388@nixpkgs.nixlore.dev>
+In-Reply-To: <361067@nixpkgs.nixlore.dev>
+References: <361067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361225
-X-GitHub-Login: kubukoz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/361067#issuecomment-2514275388
+X-GitHub-Login: ilsubyeega
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 930a52aacc76711f6cfa677b7a4cf0daf5389d9a.
+> Additionally, when playing osu-lazer, the screen glitches on that screen, which makes me think it's a graphics driver issue.
+
+For that one, I tested it and came back and it was fixed suprisingly. The only thing I remember that changed was using `common-cpu-intel` from `nixos-hardware`, adding intel-media-driver, `intel-media-sdk` to `hardware.graphics.extraPackages`, and updating flake.
+
+Now that I've solved the above issue, We are now only having issue(a qt bug) with plasma 6. Perhaps we could change the title. Thanks for your help.

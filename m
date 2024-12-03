@@ -1,33 +1,59 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ci: add Nixpkgs lib-tests workflow
-Date: Tue, 03 Dec 2024 13:19:19 +0000
-Message-ID: <361447@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ci: add Nixpkgs lib-tests workflow
+Date: Tue, 03 Dec 2024 13:19:20 +0000
+Message-ID: <361447.patch.6da0724cf33c@nixpkgs.nixlore.dev>
+In-Reply-To: <361447@nixpkgs.nixlore.dev>
+References: <361447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361447
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361447/commits/6da0724cf33c0c7215920d7513fb47777d002f34
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Ofborg also does this.
+Should be run on `lib/*` dirs
 
-https://github.com/JohnRTitor/nixpkgs/pull/1
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: John Titor <50095635+JohnRTitor@users.noreply.github.com>
 ---
+ .github/workflows/eval-lib-tests.yml | 30 ++++++++++++++++++++++++++++
+ 1 file changed, 30 insertions(+)
+ create mode 100644 .github/workflows/eval-lib-tests.yml
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/361447
-base-commit: 1ddf4cbe9feade51048bd0bc831ec7e797c24d62
+diff --git a/.github/workflows/eval-lib-tests.yml b/.github/workflows/eval-lib-tests.yml
+new file mode 100644
+index 000000000000..3ca5707e09b4
+--- /dev/null
++++ b/.github/workflows/eval-lib-tests.yml
+@@ -0,0 +1,30 @@
++name: "Building Nixpkgs lib-tests"
++
++permissions:
++  contents: read
++
++on:
++  pull_request_target:
++    paths:
++      - 'lib/**'
++jobs:
++  get-merge-commit:
++    uses: ./.github/workflows/get-merge-commit.yml
++
++  nixpkgs-lib-tests:
++    name: nixpkgs-lib-tests
++    runs-on: ubuntu-latest
++    needs: get-merge-commit
++    steps:
++      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
++        if: needs.get-merge-commit.outputs.mergedSha
++        with:
++          # pull_request_target checks out the base branch by default
++          ref: ${{ needs.get-merge-commit.outputs.mergedSha }}
++      - uses: cachix/install-nix-action@08dcb3a5e62fa31e2da3d490afc4176ef55ecd72 # v30
++        with:
++          # explicitly enable sandbox
++          extra_nix_config: sandbox = true
++      - name: Building Nixpkgs lib-tests
++        run: |
++          nix-build --arg pkgs "(import ./ci/. {}).pkgs" ./lib/tests/release.nix

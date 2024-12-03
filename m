@@ -1,15 +1,21 @@
-From: "hermann-p" <hermann-p@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zed editor ldconfig issue
-Date: Tue, 03 Dec 2024 08:05:02 +0000
-Message-ID: <350810.c2513807450@nixpkgs.nixlore.dev>
-In-Reply-To: <350810@nixpkgs.nixlore.dev>
-References: <350810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Remove libxml http workaround from geospatial packages
+Date: Tue, 03 Dec 2024 08:25:58 +0000
+Message-ID: <350694.c2513846861@nixpkgs.nixlore.dev>
+In-Reply-To: <350694@nixpkgs.nixlore.dev>
+References: <350694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350810#issuecomment-2513807450
-X-GitHub-Login: hermann-p
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350694#issuecomment-2513846861
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm. I had been using `zed-editor` from unstable. A couple of weeks ago it started showing the gl-errors and would no longer start. After updating yesterday it shows the `bwrap: Creating new namespace failed: nesting depth or /proc/sys/user/max_*_namespaces exceeded (ENOSPC)`, without opening up. Did anyone ever get it to start recently?
+## [Eval summary](https://github.com/NixOS/nixpkgs/actions/runs/12135565223?pr=350694)
+
+- Added packages: 0
+- Removed packages: 0
+- Changed packages: 6951
+- Rebuild Linux: 6946
+- Rebuild Darwin: 3486

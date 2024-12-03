@@ -1,24 +1,33 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] zfs: warnIf kernel is not LTS, add LTS flag to kernels
-Date: Tue, 03 Dec 2024 23:15:56 +0000
-Message-ID: <361573.rc1868488982@nixpkgs.nixlore.dev>
-In-Reply-To: <361573.rc1868472005@nixpkgs.nixlore.dev>
-References: <361573@nixpkgs.nixlore.dev> <361573.rc1868472005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.elmax-api: 0.0.6.2 -> 0.0.6.3
+Date: Tue, 03 Dec 2024 23:16:13 +0000
+Message-ID: <361582.c2515780901@nixpkgs.nixlore.dev>
+In-Reply-To: <361582@nixpkgs.nixlore.dev>
+References: <361582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361573#discussion_r1868488982
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361582#issuecomment-2515780901
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/configuration/linux-kernel.chapter.md b/nixos/doc/manual/configuration/linux-kernel.chapter.md
-> @@ -133,3 +133,8 @@ This section was moved to the [Nixpkgs manual](https://nixos.org/nixpkgs/manual#
->  It's a common issue that the latest stable version of ZFS doesn't support the latest
->  available Linux kernel. It is recommended to use the latest available LTS that's compatible
->  with ZFS. Usually this is the default kernel provided by nixpkgs (i.e. `pkgs.linuxPackages`).
-> +
-> +:::{.note}
-> +Using non-LTS releases with ZFS is *not supported* because it is likely to break.
+## `nixpkgs-review` result
 
-"support" generally implies that it can be expected to keep working, and in this case that's not true.  Somebody could have hardware that's too new for the LTS kernel, but the only newer kernels supported by ZFS might have gone EOL and been removed from Nixpkgs.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 361582`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- home-assistant-component-tests.elmax
+
+  :white_check_mark: 4 packages built:
+
+- python311Packages.elmax-api
+- python311Packages.elmax-api.dist
+- python312Packages.elmax-api
+- python312Packages.elmax-api.dist

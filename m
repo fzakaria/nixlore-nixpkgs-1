@@ -1,29 +1,23 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "oxzi" <oxzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] geminicommit: init at 0.1.0, minipom: init at 0.9.4
-Date: Tue, 03 Dec 2024 05:48:06 +0000
-Message-ID: <331478.rc1867090040@nixpkgs.nixlore.dev>
-In-Reply-To: <331478.rc1865636682@nixpkgs.nixlore.dev>
-References: <331478@nixpkgs.nixlore.dev> <331478.rc1865636682@nixpkgs.nixlore.dev>
+Subject: Re: JetBrains GoLand: Delve Debugger Segfaults
+Date: Tue, 03 Dec 2024 07:57:47 +0000
+Message-ID: <331479.c2513794813@nixpkgs.nixlore.dev>
+In-Reply-To: <331479@nixpkgs.nixlore.dev>
+References: <331479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331478#discussion_r1867090040
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331479#issuecomment-2513794813
+X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mi/minipom/package.nix b/pkgs/by-name/mi/minipom/package.nix
-> @@ -0,0 +1,101 @@
-> [...]
-> +    repo = pname;
-> +    rev = "v${version}";
-> +    hash = "sha256-hUhGU2w4ndmU7KpFr+E4tTWkvpI8PuglPXRkyf1Q2Ys=";
-> +  };
-> +
-> +  cargoLock = {
-> +    lockFile = ./Cargo.lock;
-> +  };
+I have just tested the current GoLand version from unstable where this issue seems to be resolved. Executing the shipped `dlv` binary does not segfault anymore and after removing the `-Ddlv.path` configuration, GoLand was still able to debug after restarting the IDE.
 
-> This is another Tauri app in nixpkgs that does the same thing regarding importing Cargo.lock:
-
-That is because it hasn't been updated to the new fetcher, I believe.
+```
+readlink $(which goland)
+/nix/store/50d662bdxqqhj7nzqljbr528ga3c9mzi-goland-2024.3/bin/goland
+$ goland --version
+GoLand 2024.3
+Build #GO-243.21565.208
+```

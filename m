@@ -1,31 +1,23 @@
-From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] dotnet: improve buildDotnetGlobalTool
-Date: Tue, 03 Dec 2024 14:17:05 +0000
-Message-ID: <361464.rc1867805471@nixpkgs.nixlore.dev>
-In-Reply-To: <361464.patch.04f1c8b4eab2@nixpkgs.nixlore.dev>
-References: <361464@nixpkgs.nixlore.dev> <361464.patch.04f1c8b4eab2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uiua: 0.13.0 -> 0.14.0-dev.5
+Date: Tue, 03 Dec 2024 14:17:18 +0000
+Message-ID: <361273.r2475820644@nixpkgs.nixlore.dev>
+In-Reply-To: <361273@nixpkgs.nixlore.dev>
+References: <361273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361464#discussion_r1867805471
-X-GitHub-Login: GGG-KILLER
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361273#pullrequestreview-2475820644
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/dotnet/build-dotnet-global-tool/default.nix b/pkgs/build-support/dotnet/build-dotnet-global-tool/default.nix
-> @@ -1,53 +1,79 @@
-> [...]
-> +      useDotnetFromEnv = true;
-> +
-> +      dontBuild = true;
-> +
-> +      installPhase = ''
-> +        runHook preInstall
-> +
-> +        dotnet tool install --tool-path $out/lib/${pname} ${nugetName}
+Changes requested.
 
-It'd be nice to include the `--version` flag, because pre-release packages don't work with the current global tools builder.
-Up to you if you want to do so in this PR or not though.
-```suggestion
-        dotnet tool install --tool-path $out/lib/${pname} --version ${version} ${nugetName}
-```
+> While I agree that the new features are useful, the `-dev` versions are coming out so fast that by the time it gets cached on master a new version is already out. Also, many new symbols added in a `-dev` version get removed by the time there's a stable version.
+> 
+> My personal opinion is that you should just override your local uiua version until a stable release.
+> 
+> I probably won't merge it, but I won't stop others from deciding to do it, though.
+
+I agree, this shouldn't be merged, but if someone wanted to make an `uiua-unstable` package I'd probably support it, as long as we always have a stable version.

@@ -1,29 +1,19 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Package.lifxlan: init at 1.2.8-unstable-2025-01-07
-Date: Sun, 01 Dec 2024 20:22:35 +0000
-Message-ID: <335445.rc1865004501@nixpkgs.nixlore.dev>
-In-Reply-To: <335445.patch.4c39e5d8f37e@nixpkgs.nixlore.dev>
-References: <335445@nixpkgs.nixlore.dev> <335445.patch.4c39e5d8f37e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.marqo: init at 3.11.0
+Date: Tue, 03 Dec 2024 13:24:01 +0000
+Message-ID: <335519.r2475671955@nixpkgs.nixlore.dev>
+In-Reply-To: <335519@nixpkgs.nixlore.dev>
+References: <335519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335445#discussion_r1865004501
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335519#pullrequestreview-2475671955
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/lifxlan/default.nix b/pkgs/development/python-modules/lifxlan/default.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +  setuptools,
-> +  bitstring,
-> +  ifaddr,
-> +}:
-> +
-> +buildPythonPackage {
-> +  pname = "lifxlan";
-> +  version = "1.2.7-unstable-2023-10-16";
+Approved.
 
-There have been a few commits lately and master is now at 1.2.8.
+Tests pass
 
-Shall we bump that before merge?
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

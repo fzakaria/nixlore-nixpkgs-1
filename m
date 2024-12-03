@@ -1,110 +1,32 @@
 From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.torchtnt: init at v0.2.4
-Date: Tue, 03 Dec 2024 14:57:54 +0000
-Message-ID: <361470.patch.db447cab67b8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Update pkgs/development/python-modules/torchtnt/default.nix
+Date: Tue, 03 Dec 2024 14:57:55 +0000
+Message-ID: <361470.patch.07d388a43bf4@nixpkgs.nixlore.dev>
 In-Reply-To: <361470@nixpkgs.nixlore.dev>
 References: <361470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361470/commits/db447cab67b88f9ac0b8125117fe2a5fed460b37
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361470/commits/07d388a43bf4823500753041a459d49527b0a487
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: OTABI Tomoya <tomoya.otabi@gmail.com>
 ---
- .../python-modules/torchtnt/default.nix       | 71 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 73 insertions(+)
- create mode 100644 pkgs/development/python-modules/torchtnt/default.nix
+ pkgs/development/python-modules/torchtnt/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/torchtnt/default.nix b/pkgs/development/python-modules/torchtnt/default.nix
-new file mode 100644
-index 000000000000..78c948823c77
---- /dev/null
+index 78c948823c77..0b1520d50e95 100644
+--- a/pkgs/development/python-modules/torchtnt/default.nix
 +++ b/pkgs/development/python-modules/torchtnt/default.nix
-@@ -0,0 +1,71 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchPypi,
-+
-+  # build-system
-+  setuptools,
-+
-+  # dependencies
-+  fsspec,
-+  numpy,
-+  packaging,
-+  psutil,
-+  pyre-extensions,
-+  tabulate,
-+  tensorboard,
-+  torch,
-+  tqdm,
-+  typing-extensions,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "torchtnt";
-+  version = "0.2.4";
-+  pyproject = true;
-+
-+  # no tag / releases on github
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-Js9OcYllr8KT52FYtHKDciBVvPeelNDmfnC12/YcDJs=";
-+  };
-+
-+  # requirements.txt is not included in Pypi archive
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace-fail 'read_requirements("requirements.txt")' "[]" \
-+      --replace-fail 'read_requirements("dev-requirements.txt")' "[]"
-+  '';
-+
-+  build-system = [
-+    setuptools
-+  ];
-+
-+  dependencies = [
-+    fsspec
-+    numpy
-+    packaging
-+    psutil
-+    pyre-extensions
-+    setuptools
-+    tabulate
-+    tensorboard
-+    torch
-+    tqdm
-+    typing-extensions
-+  ];
-+
-+  pythonImportsCheck = [
-+    "torchtnt"
-+  ];
-+
-+  # Tests are not included in Pypi archive
-+  doCheck = false;
-+
-+  meta = {
-+    description = "lightweight library for PyTorch training tools and utilities";
-+    homepage = "https://github.com/pytorch/tnt";
-+    license = lib.licenses.bsd3;
-+    maintainers = with lib.maintainers; [ nim65s ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ba43430e48c1..fd8b6c4a5ba6 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -16152,6 +16152,8 @@ self: super: with self; {
+@@ -63,7 +63,7 @@ buildPythonPackage rec {
+   doCheck = false;
  
-   torchsummary = callPackage ../development/python-modules/torchsummary { };
- 
-+  torchtnt = callPackage ../development/python-modules/torchtnt { };
-+
-   torchvision = callPackage ../development/python-modules/torchvision { };
- 
-   torchvision-bin = callPackage ../development/python-modules/torchvision/bin.nix {
+   meta = {
+-    description = "lightweight library for PyTorch training tools and utilities";
++    description = "Lightweight library for PyTorch training tools and utilities";
+     homepage = "https://github.com/pytorch/tnt";
+     license = lib.licenses.bsd3;
+     maintainers = with lib.maintainers; [ nim65s ];

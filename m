@@ -1,10 +1,12 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] authentik: flag with `knownVulnerabilities`
-Date: Tue, 03 Dec 2024 21:45:58 +0000
-Message-ID: <361567@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] authentik: flag with `knownVulnerabilities`
+Date: Tue, 03 Dec 2024 21:45:59 +0000
+Message-ID: <361567.patch.384f6f592b99@nixpkgs.nixlore.dev>
+In-Reply-To: <361567@nixpkgs.nixlore.dev>
+References: <361567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361567
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361567/commits/384f6f592b99f7ed384da7282d6aa6166eae075b
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,40 +14,30 @@ Content-Transfer-Encoding: 8bit
 
 The bump to 2024.10.x is currently stalled in #345940.
 
-The fix for CVE-2024-52289 involves a backward incompatible API and DB change so it is also not great for a backport even if we cherry-picks the security fixes.
+The fix for CVE-2024-52289 involves a backward incompatible
+API and DB change so it is also not great for a backport even
+if we cherry-picks the security fixes.
 
-Given no NixOS module is available in nixpkgs marking the package with `knownVulnerabilities` should have a limited impact.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Given no NixOS module is available in nixpkgs marking the package
+with `knownVulnerabilities` should have a limited impact.
 ---
+ pkgs/by-name/au/authentik/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/361567
-base-commit: 7dc4b25deaa517870270998bb74a820587c51698
+diff --git a/pkgs/by-name/au/authentik/package.nix b/pkgs/by-name/au/authentik/package.nix
+index ed1da779fb23..4915cc4a1fbc 100644
+--- a/pkgs/by-name/au/authentik/package.nix
++++ b/pkgs/by-name/au/authentik/package.nix
+@@ -30,6 +30,12 @@ let
+     license = licenses.mit;
+     platforms = platforms.linux;
+     maintainers = with maintainers; [ jvanbruegge risson ];
++    knownVulnerabilities = [
++      "CVE-2024-52307"
++      "CVE-2024-52287"
++      "CVE-2024-52289"
++      "Authentik 2024.6.x is end-of-life, consider using https://github.com/nix-community/authentik-nix for an up-to-date alternative"
++    ];
+   };
+ 
+   website = buildNpmPackage {

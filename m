@@ -1,27 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "notpeelz" <notpeelz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ci: add Nixpkgs lib-tests workflow
-Date: Tue, 03 Dec 2024 17:09:03 +0000
-Message-ID: <361447.rc1868103197@nixpkgs.nixlore.dev>
-In-Reply-To: <361447.rc1867960244@nixpkgs.nixlore.dev>
-References: <361447@nixpkgs.nixlore.dev> <361447.rc1867960244@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_r8125_9.013.02_=E2=86=92_9.014.01?=
+Date: Tue, 03 Dec 2024 17:09:25 +0000
+Message-ID: <361324.c2515129624@nixpkgs.nixlore.dev>
+In-Reply-To: <361324@nixpkgs.nixlore.dev>
+References: <361324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361447#discussion_r1868103197
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/361324#issuecomment-2515129624
+X-GitHub-Login: notpeelz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/eval-lib-tests.yml b/.github/workflows/eval-lib-tests.yml
-> @@ -0,0 +1,25 @@
-> [...]
-> +  nixpkgs:
-> +    name: nixpkgs-lib-tests
-> +    runs-on: ubuntu-latest
-> +    steps:
-> +      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
-> +        with:
-> +          # pull_request_target checks out the base branch by default
-> +          ref: refs/pull/${{ github.event.pull_request.number }}/merge
-
-Let's make this a reusable workflow (DRY)
+I don't use NixOS anymore so it's a bit hard for me to test this package.

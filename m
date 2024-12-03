@@ -1,15 +1,27 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-rebuild-ng: make sure to copy the new closure when doing test or build
-Date: Tue, 03 Dec 2024 14:28:35 +0000
-Message-ID: <360491.closed.1733236115@nixpkgs.nixlore.dev>
-In-Reply-To: <360491@nixpkgs.nixlore.dev>
-References: <360491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ci: add mergify rules for nixpkgs
+Date: Tue, 03 Dec 2024 14:36:26 +0000
+Message-ID: <360340.rc1867840574@nixpkgs.nixlore.dev>
+In-Reply-To: <360340.rc1864996796@nixpkgs.nixlore.dev>
+References: <360340@nixpkgs.nixlore.dev> <360340.rc1864996796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360491
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360340#discussion_r1867840574
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/.mergify.yml b/.mergify.yml
+> @@ -0,0 +1,23 @@
+> [...]
+> +      - check-success=Process
+> +      - check-success=Request
+> +      - check-success=Tag
+> +      - check-success=editorconfig-check
+> +      - check-success=label-pr
+> +      - check-success=nix-files-parseable-check
+> +      - check-success=nixfmt-check
+> +      - check-success=nixpkgs-vet
+
+Ok, I have no problem with these tests being a requirement.

@@ -1,12 +1,12 @@
 From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/18] lib.packagesFromDirectoryRecursive: use explicit recursion, support nested scopes
-Date: Tue, 03 Dec 2024 14:29:08 +0000
-Message-ID: <359984.rc1867826392@nixpkgs.nixlore.dev>
-In-Reply-To: <359984.patch.168b2ab6838a@nixpkgs.nixlore.dev>
-References: <359984@nixpkgs.nixlore.dev> <359984.patch.168b2ab6838a@nixpkgs.nixlore.dev>
+Date: Tue, 03 Dec 2024 14:39:13 +0000
+Message-ID: <359984.rc1867845418@nixpkgs.nixlore.dev>
+In-Reply-To: <359984.rc1867826392@nixpkgs.nixlore.dev>
+References: <359984@nixpkgs.nixlore.dev> <359984.rc1867826392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359984#discussion_r1867826392
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359984#discussion_r1867845418
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    else let
 > +      processDir = { callPackage, ... }@newArgs:
 
-The documentation and documentation don't agree: `recurseIntoDirectory` cannot modify the `directory` argument, as `processDir` captures it from the `packagesFromDirectory` call.  I can't see a reason to modify it, but for consistency's sake:
-
-```suggestion
-      processDir = { callPackage, directory, ... }@newArgs:
-```
+Fixed in a more future-proof way by aeaafe1daeba

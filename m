@@ -1,46 +1,17 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "mitchallain" <mitchallain@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] stdenv: `runPhase` returns status
-Date: Tue, 03 Dec 2024 18:56:12 +0000
-Message-ID: <330751.c2515348370@nixpkgs.nixlore.dev>
+Date: Tue, 03 Dec 2024 19:13:54 +0000
+Message-ID: <330751.c2515380882@nixpkgs.nixlore.dev>
 In-Reply-To: <330751@nixpkgs.nixlore.dev>
 References: <330751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330751#issuecomment-2515348370
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330751#issuecomment-2515380882
+X-GitHub-Login: mitchallain
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-$ rg -F 'set +e' -l --sort=path
-ci/eval/default.nix
-nixos/modules/services/backup/btrbk.nix
-nixos/modules/services/mail/spamassassin.nix
-nixos/modules/services/misc/ollama.nix
-nixos/modules/services/networking/jibri/default.nix
-nixos/modules/system/activation/lib/test.sh
-nixos/modules/virtualisation/nixos-containers.nix
-pkgs/build-support/checkpoint-build.nix
-pkgs/build-support/docker/default.nix
-pkgs/build-support/fetchpatch/default.nix
-pkgs/build-support/rust/build-rust-crate/configure-crate.nix
-pkgs/build-support/testers/hasPkgConfigModules/tester.nix
-pkgs/by-name/ax/ax25ms/package.nix
-pkgs/by-name/da/darling/package.nix
-pkgs/by-name/de/devmode/package.nix
-pkgs/by-name/fl/fluxcd/update.sh
-pkgs/by-name/ni/nixos-install/nixos-install.sh
-pkgs/by-name/sc/scion/package.nix
-pkgs/development/compilers/factor-lang/factor99.nix
-pkgs/development/python-modules/invisible-watermark/tests/cli.nix
-pkgs/development/python-modules/semgrep/update.sh
-pkgs/misc/my-env/default.nix
-pkgs/os-specific/bsd/netbsd/pkgs/mkDerivation.nix
-pkgs/os-specific/linux/systemd/default.nix
-pkgs/test/build-environment-info/default.nix
-pkgs/test/texlive/default.nix
-pkgs/top-level/nixpkgs-basic-release-checks.nix
-```
+I am more concerned that the expectation of the community is roughly "stdenv invokes the default builder (i.e., `genericBuild`) with the `-e` shell option, and therefore I can suppress the option to suppress failing commands." I think this is roughly consistent with how CI pipelines invoke shells, so there's probably value in that consistency (even if it promotes the brittle `set +x` pattern)
 
-It's a list, but not that bad.
+Studying this a little more closely after several months, it may be better to make a change which exclusively affects devshells making the runPhase behavior more consistent with `nix build` (which uses `set -e`). I can't work on this immediately, but would suggest a rollback of this commit for now. Let me know if/how you'd like me to initiate that.

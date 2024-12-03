@@ -1,50 +1,98 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "Kenichi Kamiya" <kachick1@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] lima: 1.0.1 -> 1.0.2 and add version test
-Date: Tue, 03 Dec 2024 08:45:59 +0000
-Message-ID: <361378@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] lima: format with nixfmt-rfc-style
+Date: Tue, 03 Dec 2024 08:46:00 +0000
+Message-ID: <361378.patch.ee19f3a3648a@nixpkgs.nixlore.dev>
+In-Reply-To: <361378@nixpkgs.nixlore.dev>
+References: <361378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361378
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361378/commits/ee19f3a3648a5b4248dce07bfc9d3258fd2d80d5
 X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release: https://github.com/lima-vm/lima/releases/tag/v1.0.2
-Diff: https://github.com/lima-vm/lima/compare/v1.0.1...v1.0.2
-
-I'm using Lima on both NixOS and macOS. Without this change, start-at-login subcommand does not work for NixOS. https://github.com/lima-vm/lima/pull/2943
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../virtualization/lima/default.nix           | 58 ++++++++++---------
+ 1 file changed, 32 insertions(+), 26 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/361378
-base-commit: 0c053dfc7c53d71836568f0687f4d40a2557cf5c
+diff --git a/pkgs/applications/virtualization/lima/default.nix b/pkgs/applications/virtualization/lima/default.nix
+index 9878b425329b..cd6ed327fbc1 100644
+--- a/pkgs/applications/virtualization/lima/default.nix
++++ b/pkgs/applications/virtualization/lima/default.nix
+@@ -1,13 +1,14 @@
+-{ lib
+-, stdenv
+-, buildGoModule
+-, fetchFromGitHub
+-, installShellFiles
+-, qemu
+-, sigtool
+-, makeWrapper
+-, nix-update-script
+-, apple-sdk_15
++{
++  lib,
++  stdenv,
++  buildGoModule,
++  fetchFromGitHub,
++  installShellFiles,
++  qemu,
++  sigtool,
++  makeWrapper,
++  nix-update-script,
++  apple-sdk_15,
+ }:
+ 
+ buildGoModule rec {
+@@ -23,8 +24,10 @@ buildGoModule rec {
+ 
+   vendorHash = "sha256-nNSBwvhKSWs6to37+RLziYQqVOYfvjYib3fRRALACho=";
+ 
+-  nativeBuildInputs = [ makeWrapper installShellFiles ]
+-    ++ lib.optionals stdenv.hostPlatform.isDarwin [ sigtool ];
++  nativeBuildInputs = [
++    makeWrapper
++    installShellFiles
++  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ sigtool ];
+ 
+   buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ apple-sdk_15 ];
+ 
+@@ -48,20 +51,23 @@ buildGoModule rec {
+     export LIMA_HOME="$(mktemp -d)"
+   '';
+ 
+-  installPhase = ''
+-    runHook preInstall
+-    mkdir -p $out
+-    cp -r _output/* $out
+-    wrapProgram $out/bin/limactl \
+-      --prefix PATH : ${lib.makeBinPath [ qemu ]}
+-  '' + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+-    installShellCompletion --cmd limactl \
+-      --bash <($out/bin/limactl completion bash) \
+-      --fish <($out/bin/limactl completion fish) \
+-      --zsh <($out/bin/limactl completion zsh)
+-  '' + ''
+-    runHook postInstall
+-  '';
++  installPhase =
++    ''
++      runHook preInstall
++      mkdir -p $out
++      cp -r _output/* $out
++      wrapProgram $out/bin/limactl \
++        --prefix PATH : ${lib.makeBinPath [ qemu ]}
++    ''
++    + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
++      installShellCompletion --cmd limactl \
++        --bash <($out/bin/limactl completion bash) \
++        --fish <($out/bin/limactl completion fish) \
++        --zsh <($out/bin/limactl completion zsh)
++    ''
++    + ''
++      runHook postInstall
++    '';
+ 
+   doInstallCheck = true;
+   installCheckPhase = ''

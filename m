@@ -1,15 +1,27 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 24.11 keepassxc secret service integration using pinentry-gtk2 broken due to package upgrade
-Date: Tue, 03 Dec 2024 07:27:19 +0000
-Message-ID: <361151.c2513748262@nixpkgs.nixlore.dev>
-In-Reply-To: <361151@nixpkgs.nixlore.dev>
-References: <361151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] fishPlugins: init multiple fish shell plugins
+Date: Tue, 03 Dec 2024 07:35:09 +0000
+Message-ID: <361183.rc1867185456@nixpkgs.nixlore.dev>
+In-Reply-To: <361183.patch.dc2c4a939f00@nixpkgs.nixlore.dev>
+References: <361183@nixpkgs.nixlore.dev> <361183.patch.dc2c4a939f00@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/361151#issuecomment-2513748262
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361183#discussion_r1867185456
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think libsecret is used for this kind of integration. We are still building all pinentry variants with libsecret support. I also think this is probably an upstream issue.
+> diff --git a/pkgs/shells/fish/plugins/editor-updater.nix b/pkgs/shells/fish/plugins/editor-updater.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +    rev = "refs/tags/v${version}";
+> +    hash = "sha256-B7Ze0a5Zp+5JVsQUOv97mKHh5wiv3ejsDhJMrK7YOx4=";
+> +  };
+> +
+> +  meta = {
+> +    description = "Fish shell plugin to set your EDITOR if you're in an IDE's integrated terminal";
+> +    homepage = "https://github.com/dudeofawesome/fish-plugin-editor-updater";
+> +    license = lib.licenses.gpl3;
+
+gpl3Only or gpl3Plus?

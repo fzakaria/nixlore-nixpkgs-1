@@ -1,38 +1,62 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_04/13]_evolution-ews:_3.54.1_=E2=86=92_3.54.2?=
-Date: Tue, 03 Dec 2024 21:51:47 +0000
-Message-ID: <361570.patch.b2d4815985e9@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_05/13]_file-roller:_44.3_=E2=86=92_44.4?=
+Date: Tue, 03 Dec 2024 21:51:48 +0000
+Message-ID: <361570.patch.13af6124f0ee@nixpkgs.nixlore.dev>
 In-Reply-To: <361570@nixpkgs.nixlore.dev>
 References: <361570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361570/commits/b2d4815985e9d29970c030e84330b44aa6ee1ff6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361570/commits/13af6124f0ee670d6f7b5782830138b443b59aad
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/evolution-ews/-/compare/3.54.1...3.54.2
-(cherry picked from commit e9bbe484dc3af380bc00030d8e1ad653809467ee)
----
- .../mailreaders/evolution/evolution-ews/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+https://gitlab.gnome.org/GNOME/file-roller/-/compare/44.3...44.4
 
-diff --git a/pkgs/applications/networking/mailreaders/evolution/evolution-ews/default.nix b/pkgs/applications/networking/mailreaders/evolution/evolution-ews/default.nix
-index ccdef5cb3df9..74d2d776643c 100644
---- a/pkgs/applications/networking/mailreaders/evolution/evolution-ews/default.nix
-+++ b/pkgs/applications/networking/mailreaders/evolution/evolution-ews/default.nix
-@@ -22,11 +22,11 @@
+* use_native_appchooser is disabled by default.
+* libhandy is for GTK 3.
+
+(cherry picked from commit af6f153f5495725b57f4eea65495598c365abdc4)
+---
+ pkgs/by-name/fi/file-roller/package.nix | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/fi/file-roller/package.nix b/pkgs/by-name/fi/file-roller/package.nix
+index 91c463802353..5de8f9f14f46 100644
+--- a/pkgs/by-name/fi/file-roller/package.nix
++++ b/pkgs/by-name/fi/file-roller/package.nix
+@@ -16,20 +16,18 @@
+ , gnome
+ , gtk4
+ , libadwaita
+-, libhandy
+ , json-glib
+ , libarchive
+-, libportal-gtk4
+ , nautilus
+ }:
  
- stdenv.mkDerivation rec {
-   pname = "evolution-ews";
--  version = "3.54.1";
-+  version = "3.54.2";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "file-roller";
+-  version = "44.3";
++  version = "44.4";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    hash = "sha256-oeM9aED4GLdLv+iafb2jcpXdgUWn30JlrS2yQUU4kDo=";
-+    hash = "sha256-77UZ2inoIX58t3dNQ9BGJiSMO+WKGUbIpjwyDl2IPNQ=";
+     url = "mirror://gnome/sources/file-roller/${lib.versions.major finalAttrs.version}/file-roller-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-BMinRiX+yEJn/exAMGr7QQS9My2FBh4NNtSrBTOt+ko=";
++    hash = "sha256-uMMJ2jqnhMcZVYw0ZkAjePSj1sro7XfPaEmqzVbOuew=";
    };
  
-   patches = [
+   nativeBuildInputs = [
+@@ -50,10 +48,8 @@ stdenv.mkDerivation (finalAttrs: {
+     glib
+     gtk4
+     libadwaita
+-    libhandy
+     json-glib
+     libarchive
+-    libportal-gtk4
+     nautilus
+   ];
+ 

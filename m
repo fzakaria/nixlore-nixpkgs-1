@@ -1,15 +1,21 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "revuwa" <revuwa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox{,-beta,-devedition,-esr-128}-unwrapped: split into separated files
-Date: Sat, 16 Nov 2024 22:26:02 +0000
-Message-ID: <289404.c2480831689@nixpkgs.nixlore.dev>
-In-Reply-To: <289404@nixpkgs.nixlore.dev>
-References: <289404@nixpkgs.nixlore.dev>
+Subject: Re: Package request: TRX (run Tomb Raider 1/2 games)
+Date: Tue, 03 Dec 2024 17:45:58 +0000
+Message-ID: <289219.c2515216148@nixpkgs.nixlore.dev>
+In-Reply-To: <289219@nixpkgs.nixlore.dev>
+References: <289219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289404#issuecomment-2480831689
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/289219#issuecomment-2515216148
+X-GitHub-Login: revuwa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed in #356575
+UPDATE: 
+The project renamed to [TRX](https://github.com/LostArtefacts/TRX?tab=readme-ov-file#trx--tomb-raider-i--ii-community-edition) in the meanwhile, (and supports Tomb Raider 1+2 now).
+So I updated this issue with new links and information.
+
+In the issues, someone seems to get the project compiled under NixOS: https://github.com/LostArtefacts/TRX/issues/716#issuecomment-1454816051 while the compiling "instruction" still seems not that helpful: https://github.com/LostArtefacts/TRX/blob/develop/docs/CONTRIBUTING.md#compiling
+
+Hope to see this project sometime on NixOS, anyway 🤞

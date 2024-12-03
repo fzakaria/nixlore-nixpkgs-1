@@ -1,106 +1,87 @@
 From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] ci/eval: use the get-merge-commit workflow
-Date: Tue, 03 Dec 2024 17:23:28 +0000
-Message-ID: <361494.patch.5ddb63fe13c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] ci/nixpkgs-vet: use the get-merge-commit workflow
+Date: Tue, 03 Dec 2024 17:23:29 +0000
+Message-ID: <361494.patch.52acf63da445@nixpkgs.nixlore.dev>
 In-Reply-To: <361494@nixpkgs.nixlore.dev>
 References: <361494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361494/commits/5ddb63fe13c213a7cd1e0866186cbed933fbfbc1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361494/commits/52acf63da445e81198a77b07591d02ce62826f6c
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .github/workflows/eval.yml | 46 +++++++++-----------------------------
- 1 file changed, 11 insertions(+), 35 deletions(-)
+ .github/workflows/nixpkgs-vet.yml | 32 ++++++++++---------------------
+ 1 file changed, 10 insertions(+), 22 deletions(-)
 
-diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
-index f291e288c434..fe3262295e2e 100644
---- a/.github/workflows/eval.yml
-+++ b/.github/workflows/eval.yml
-@@ -16,53 +16,29 @@ permissions:
-   contents: read
+diff --git a/.github/workflows/nixpkgs-vet.yml b/.github/workflows/nixpkgs-vet.yml
+index a7eb1b0eedae..6d39efc3e26a 100644
+--- a/.github/workflows/nixpkgs-vet.yml
++++ b/.github/workflows/nixpkgs-vet.yml
+@@ -19,46 +19,34 @@ permissions: {}
+ # There is a feature request for suppressing notifications on concurrency-canceled runs: https://github.com/orgs/community/discussions/13015
  
  jobs:
 +  get-merge-commit:
 +    uses: ./.github/workflows/get-merge-commit.yml
 +
-   attrs:
-     name: Attributes
+   check:
+     name: nixpkgs-vet
+     # This needs to be x86_64-linux, because we depend on the tooling being pre-built in the GitHub releases.
      runs-on: ubuntu-latest
+     # This should take 1 minute at most, but let's be generous. The default of 6 hours is definitely too long.
+     timeout-minutes: 10
 +    needs: get-merge-commit
-     outputs:
--      mergedSha: ${{ steps.merged.outputs.mergedSha }}
-+      mergedSha: ${{ needs.get-merge-commit.outputs.mergedSha }}
-       baseSha: ${{ steps.baseSha.outputs.baseSha }}
-       systems: ${{ steps.systems.outputs.systems }}
      steps:
--      # Important: Because of `pull_request_target`, this doesn't check out the PR,
--      # but rather the base branch of the PR, which is needed so we don't run untrusted code
--      - name: Check out the ci directory of the base branch
--        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+-      # This checks out the base branch because of pull_request_target
+-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
 -        with:
 -          path: base
 -          sparse-checkout: ci
--      - name: Check if the PR can be merged and get the test merge commit
--        id: merged
+-      - name: Resolving the merge commit
 -        env:
 -          GH_TOKEN: ${{ github.token }}
--          GH_EVENT: ${{ github.event_name }}
 -        run: |
--          case "$GH_EVENT" in
--            push)
--              echo "mergedSha=${{ github.sha }}" >> "$GITHUB_OUTPUT"
--              ;;
--            pull_request_target)
--              if mergedSha=$(base/ci/get-merge-commit.sh ${{ github.repository }} ${{ github.event.number }}); then
--                echo "Checking the merge commit $mergedSha"
--                echo "mergedSha=$mergedSha" >> "$GITHUB_OUTPUT"
--              else
--                # Skipping so that no notifications are sent
--                echo "Skipping the rest..."
--              fi
--              ;;
--          esac
+-          if mergedSha=$(base/ci/get-merge-commit.sh ${{ github.repository }} ${{ github.event.number }}); then
+-            echo "Checking the merge commit $mergedSha"
+-            echo "mergedSha=$mergedSha" >> "$GITHUB_ENV"
+-          else
+-            echo "Skipping the rest..."
+-          fi
 -          rm -rf base
-       - name: Check out the PR at the test merge commit
-         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
-         # Add this to _all_ subsequent steps to skip them
--        if: steps.merged.outputs.mergedSha
+       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+-        if: env.mergedSha
 +        if: needs.get-merge-commit.outputs.mergedSha
          with:
--          ref: ${{ steps.merged.outputs.mergedSha }}
+           # pull_request_target checks out the base branch by default
+-          ref: ${{ env.mergedSha }}
 +          ref: ${{ needs.get-merge-commit.outputs.mergedSha }}
+           # Fetches the merge commit and its parents
            fetch-depth: 2
-           path: nixpkgs
- 
-       - name: Determine base commit
--        if: github.event_name == 'pull_request_target' && steps.merged.outputs.mergedSha
-+        if: github.event_name == 'pull_request_target' && needs.get-merge-commit.outputs.mergedSha
-         id: baseSha
-         run: |
-           baseSha=$(git -C nixpkgs rev-parse HEAD^1)
-@@ -70,18 +46,18 @@ jobs:
- 
-       - name: Install Nix
-         uses: cachix/install-nix-action@08dcb3a5e62fa31e2da3d490afc4176ef55ecd72 # v30
--        if: steps.merged.outputs.mergedSha
-+        if: needs.get-merge-commit.outputs.mergedSha
- 
-       - name: Evaluate the list of all attributes and get the systems matrix
-         id: systems
--        if: steps.merged.outputs.mergedSha
+       - name: Checking out base branch
+-        if: env.mergedSha
 +        if: needs.get-merge-commit.outputs.mergedSha
          run: |
-           nix-build nixpkgs/ci -A eval.attrpathsSuperset
-           echo "systems=$(<result/systems.json)" >> "$GITHUB_OUTPUT"
- 
-       - name: Upload the list of all attributes
-         uses: actions/upload-artifact@b4b15b8c7c6ac21ea08fcf65892d2ee8f75cf882 # v4.4.3
--        if: steps.merged.outputs.mergedSha
+           base=$(mktemp -d)
+           git worktree add "$base" "$(git rev-parse HEAD^1)"
+           echo "base=$base" >> "$GITHUB_ENV"
+       - uses: cachix/install-nix-action@08dcb3a5e62fa31e2da3d490afc4176ef55ecd72 # v30
+-        if: env.mergedSha
 +        if: needs.get-merge-commit.outputs.mergedSha
-         with:
-           name: paths
-           path: result/*
+       - name: Fetching the pinned tool
+-        if: env.mergedSha
++        if: needs.get-merge-commit.outputs.mergedSha
+         # Update the pinned version using ci/nixpkgs-vet/update-pinned-tool.sh
+         run: |
+           # The pinned version of the tooling to use.
+@@ -71,7 +59,7 @@ jobs:
+           # Adds a result symlink as a GC root.
+           nix-store --realise "$toolPath" --add-root result
+       - name: Running nixpkgs-vet
+-        if: env.mergedSha
++        if: needs.get-merge-commit.outputs.mergedSha
+         env:
+           # Force terminal colors to be enabled. The library that `nixpkgs-vet` uses respects https://bixense.com/clicolors/
+           CLICOLOR_FORCE: 1

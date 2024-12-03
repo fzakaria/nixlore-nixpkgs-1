@@ -1,52 +1,37 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] python312Packages.dask-histogram: 2024.9.1 -> 2024.12.0
-Date: Tue, 03 Dec 2024 23:49:49 +0000
-Message-ID: <361602.patch.21789e5defb8@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] python312Packages.eliot: disable failing tests
+Date: Tue, 03 Dec 2024 23:49:50 +0000
+Message-ID: <361602.patch.434bed5e1590@nixpkgs.nixlore.dev>
 In-Reply-To: <361602@nixpkgs.nixlore.dev>
 References: <361602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361602/commits/21789e5defb80239f0837abeede1114700432708
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361602/commits/434bed5e15909369ce8a5f5b4d52cdebfb932094
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/dask-contrib/dask-histogram/compare/refs/tags/2024.9.1...2024.12.0
-
-Changelog: https://github.com/dask-contrib/dask-histogram/releases/tag/2024.12.0
 ---
- .../development/python-modules/dask-histogram/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/eliot/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/pkgs/development/python-modules/dask-histogram/default.nix b/pkgs/development/python-modules/dask-histogram/default.nix
-index 032f978cdef9..fc6af4c39c6b 100644
---- a/pkgs/development/python-modules/dask-histogram/default.nix
-+++ b/pkgs/development/python-modules/dask-histogram/default.nix
-@@ -17,14 +17,14 @@
+diff --git a/pkgs/development/python-modules/eliot/default.nix b/pkgs/development/python-modules/eliot/default.nix
+index fedbca7e913b..0904882f0d3e 100644
+--- a/pkgs/development/python-modules/eliot/default.nix
++++ b/pkgs/development/python-modules/eliot/default.nix
+@@ -65,6 +65,14 @@ buildPythonPackage rec {
+     export PATH=$out/bin:$PATH
+   '';
  
- buildPythonPackage rec {
-   pname = "dask-histogram";
--  version = "2024.9.1";
-+  version = "2024.12.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "dask-contrib";
-     repo = "dask-histogram";
--    rev = "refs/tags/${version}";
--    hash = "sha256-k+hD5y9K6Jsm++H+IAWJ/Z3wlCN4fV8RIcyAnvOvem0=";
-+    tag = version;
-+    hash = "sha256-chznfEsMFuIioIlTz6uNpVAkjMMoMXjS62R4luKxVZQ=";
-   };
- 
-   build-system = [
-@@ -44,7 +44,7 @@ buildPythonPackage rec {
++  disabledTests = [
++    # Fails since dask's bump to 2024.12.2
++    # Reported upstream: https://github.com/itamarst/eliot/issues/507
++    "test_compute_logging"
++    "test_future"
++    "test_persist_logging"
++  ];
++
    meta = {
-     description = "Histograms with task scheduling";
-     homepage = "https://dask-histogram.readthedocs.io/";
--    changelog = "https://github.com/dask-contrib/dask-histogram/releases/tag/${version}";
-+    changelog = "https://github.com/dask-contrib/dask-histogram/releases/tag/${src.tag}";
-     license = with lib.licenses; [ bsd3 ];
-     maintainers = with lib.maintainers; [ veprbl ];
-   };
+     homepage = "https://eliot.readthedocs.io";
+     description = "Logging library that tells you why it happened";

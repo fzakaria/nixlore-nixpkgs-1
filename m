@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/bazecor: init
-Date: Tue, 03 Dec 2024 16:35:11 +0000
-Message-ID: <359143.c2515047357@nixpkgs.nixlore.dev>
-In-Reply-To: <359143@nixpkgs.nixlore.dev>
-References: <359143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ant: use upstream launcher script
+Date: Tue, 03 Dec 2024 18:21:07 +0000
+Message-ID: <359451.c2515283231@nixpkgs.nixlore.dev>
+In-Reply-To: <359451@nixpkgs.nixlore.dev>
+References: <359451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359143#issuecomment-2515047357
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359451#issuecomment-2515283231
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4914
+CI failures look unrelated.

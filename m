@@ -1,26 +1,24 @@
-From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
+From: "shelvacu" <shelvacu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotnetCorePackages.patchNupkgs: fix patchelf usage
-Date: Tue, 03 Dec 2024 20:01:24 +0000
-Message-ID: <361450.c2515436607@nixpkgs.nixlore.dev>
-In-Reply-To: <361450@nixpkgs.nixlore.dev>
-References: <361450@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] CONTRIBUTING.md: Add info about PR labels
+Date: Tue, 03 Dec 2024 20:02:24 +0000
+Message-ID: <361539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361450#issuecomment-2515436607
-X-GitHub-Login: GGG-KILLER
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361539
+X-GitHub-Login: shelvacu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > So technically we do not need to patchelf the apphosts themselves, but we could instead patch them on the SDKs/runtimes and not need to patch any apphost at all unless if it's a self-contained deployment.
-> 
-> This sounds fine, but there are things patched here that are self contained, right?
+I had to stumble across the [needs_reviewer](https://github.com/NixOS/nixpkgs/labels/needs_reviewer) and [needs_merger](https://github.com/NixOS/nixpkgs/labels/needs_merger) labels but it seems they're actively used, so put them in the docs about how to get a PR merged.
 
-I'm unsure, I think it'd require testing honestly. To me it doesn't make sense to distribute a nuget package that people will use the SDK to install and make it self-contained, but technically there's nothing preventing it from happening in practice.
+---
 
-> 
-> > another thing I was considering is why we don't use autoPatchelfHook on the nuget packages instead
-> 
-> This also sounds good, but would we still need `--add-needed`? I think things are currently patched before +x is set on them. Is that a problem? Does it help solve this problem?
+Add a :+1: [reaction] to [pull requests you find important].
 
-Well, we could still have the `--add-needed` since it'll be required for self-contained binaries, but I think allowing users to provide extra libraries for the nuget patch step to use would be helpful by making the build error out instead of passing by undetected when there are native libraries inside the packages.
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/361539
+base-commit: 9dd73db76f3a403763f35eae8a60a7cb196b8824

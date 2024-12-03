@@ -1,17 +1,19 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib.packagesFromDirectoryRecursive: refactor (v2)
-Date: Tue, 03 Dec 2024 14:50:35 +0000
-Message-ID: <361424.c2514787204@nixpkgs.nixlore.dev>
-In-Reply-To: <361424@nixpkgs.nixlore.dev>
-References: <361424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: replace `--enable-wayland-ime` with `--enable-wayland-ime=true` for the arguments to properly work
+Date: Tue, 03 Dec 2024 14:51:18 +0000
+Message-ID: <361341.r2475933408@nixpkgs.nixlore.dev>
+In-Reply-To: <361341@nixpkgs.nixlore.dev>
+References: <361341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361424#issuecomment-2514787204
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361341#pullrequestreview-2475933408
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> You want to run `lib/tests/release.nix`.
+Approved.
 
-Thanks for the pointer, and that passes too.
+LGTM otherwise, tested a few packages
+
+Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>

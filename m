@@ -1,15 +1,29 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nb: 7.14.4 -> 7.14.6
-Date: Tue, 03 Dec 2024 19:10:38 +0000
-Message-ID: <356336.c2515374608@nixpkgs.nixlore.dev>
-In-Reply-To: <356336@nixpkgs.nixlore.dev>
-References: <356336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.kubernetes-validate: init at 1.31.0
+Date: Tue, 03 Dec 2024 23:09:23 +0000
+Message-ID: <356174.rc1868484320@nixpkgs.nixlore.dev>
+In-Reply-To: <356174@nixpkgs.nixlore.dev>
+References: <356174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356336#issuecomment-2515374608
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356174#discussion_r1868484320
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+> diff --git a/pkgs/development/python-modules/kubernetes-validate/default.nix b/pkgs/development/python-modules/kubernetes-validate/default.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +buildPythonPackage rec {
+> +  pname = "kubernetes-validate";
+> +  version = "1.31.0";
+> +  pyproject = true;
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "willthames";
+> +    repo = pname;
+
+```suggestion
+    repo = "kubernetes-validate";
+```

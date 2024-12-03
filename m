@@ -1,27 +1,27 @@
-From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
+From: "toast003" <toast003@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotnetCorePackages.patchNupkgs: fix patchelf usage
-Date: Tue, 03 Dec 2024 20:23:18 +0000
-Message-ID: <361450.rc1868320021@nixpkgs.nixlore.dev>
-In-Reply-To: <361450.rc1868312773@nixpkgs.nixlore.dev>
-References: <361450@nixpkgs.nixlore.dev> <361450.rc1868312773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] handheld-daemon: 3.6.1 -> 3.7.0
+Date: Tue, 03 Dec 2024 20:23:33 +0000
+Message-ID: <361364.rc1868320423@nixpkgs.nixlore.dev>
+In-Reply-To: <361364.rc1868219054@nixpkgs.nixlore.dev>
+References: <361364@nixpkgs.nixlore.dev> <361364.rc1868219054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361450#discussion_r1868320021
-X-GitHub-Login: GGG-KILLER
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361364#discussion_r1868320423
+X-GitHub-Login: toast003
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/dotnet/patch-nupkgs.nix b/pkgs/development/compilers/dotnet/patch-nupkgs.nix
-> @@ -31,34 +31,42 @@ writeShellScriptBin "patch-nupkgs" (
+> diff --git a/pkgs/by-name/ha/handheld-daemon/package.nix b/pkgs/by-name/ha/handheld-daemon/package.nix
+> @@ -1,35 +1,41 @@
 > [...]
-> +            ${patchelf}/bin/patchelf \
-> +              --set-interpreter "${stdenv.cc.bintools.dynamicLinker}" \
-> +              "$tmp" ||:
-> +          fi
-> +
->            # This makes sure that if the binary requires some specific runtime dependencies, it can find it.
->            # This fixes dotnet-built binaries like crossgen2
->            ${patchelf}/bin/patchelf \
+>      kmod
+> +    lsof
+> +    pyserial
+>      pyyaml
+>      rich
+>      setuptools
+>      toybox
+>      xlib
 
-Nevermind, it seems it was a coincidence with the weird debug symbols that are in the other PR's package, reverting this change as well.
+Upstream's arch linux pkgbuild has lsof listed as a dependency (https://github.com/hhd-dev/hhd/commit/7e233a11227f40632755dda0d9a97e0c96d5decc)

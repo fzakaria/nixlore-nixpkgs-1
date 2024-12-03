@@ -1,36 +1,20 @@
-From: "Petrusion" <Petrusion@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: wgsl-analyzer
-Date: Tue, 03 Dec 2024 13:25:15 +0000
-Message-ID: <361449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uiua: 0.13.0 -> 0.14.0-dev.5
+Date: Tue, 03 Dec 2024 13:25:28 +0000
+Message-ID: <361273.c2514552814@nixpkgs.nixlore.dev>
+In-Reply-To: <361273@nixpkgs.nixlore.dev>
+References: <361273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/361449
-X-GitHub-Login: Petrusion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361273#issuecomment-2514552814
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Project description
+While I agree that the new features are useful, the `-dev` versions are coming out so fast that by the time it gets cached on master a new version is already out.
+Also, many new symbols added in a `-dev` version get removed by the time there's a stable version.
 
-wgsl-analyzer is a [language server](https://microsoft.github.io/language-server-protocol/) plugin for the [WGSL Shading language](https://gpuweb.github.io/gpuweb/wgsl/).
+My personal opinion is that you should just override your local uiua version until a stable release.
 
-## Metadata
-
-* homepage URL: https://github.com/wgsl-analyzer/wgsl-analyzer
-* source URL: https://github.com/wgsl-analyzer/wgsl-analyzer
-* license: mit, apache 2.0
-* platforms: unix, linux, darwin, ...
-
----
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/361449
+I probably won't merge it, but I won't stop others from deciding to do it, though.

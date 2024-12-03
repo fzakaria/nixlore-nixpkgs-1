@@ -1,17 +1,26 @@
-From: "jiegec" <jiegec@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] darwin.iproute2mac: 1.4.1 -> 1.5.4
-Date: Tue, 03 Dec 2024 15:08:31 +0000
-Message-ID: <361283.r2475984348@nixpkgs.nixlore.dev>
-In-Reply-To: <361283@nixpkgs.nixlore.dev>
-References: <361283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] dotnet-outdated: don't build for EOL sdks
+Date: Tue, 03 Dec 2024 15:10:50 +0000
+Message-ID: <361471.c2514838673@nixpkgs.nixlore.dev>
+In-Reply-To: <361471@nixpkgs.nixlore.dev>
+References: <361471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361283#pullrequestreview-2475984348
-X-GitHub-Login: jiegec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361471#issuecomment-2514838673
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: jiegec <jiegec@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 361471`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dotnet-outdated

@@ -1,24 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: sonarr
-Date: Tue, 03 Dec 2024 03:52:01 +0000
-Message-ID: <360592.c2513490613@nixpkgs.nixlore.dev>
-In-Reply-To: <360592@nixpkgs.nixlore.dev>
-References: <360592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode: fix fhsenv version
+Date: Tue, 03 Dec 2024 04:09:22 +0000
+Message-ID: <360888.merged.1733198962@nixpkgs.nixlore.dev>
+In-Reply-To: <360888@nixpkgs.nixlore.dev>
+References: <360888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/360592#issuecomment-2513490613
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360888
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i'll include this snippet here as well, citing [discourse](https://discourse.nixos.org/t/solved-sonarr-is-broken-in-24-11-unstable-aka-how-the-hell-do-i-use-nixpkgs-config-permittedinsecurepackages/56828/3?u=aanderse):
-
-```
-  nixpkgs.config.permittedInsecurePackages = [
-    "aspnetcore-runtime-6.0.36"
-    "aspnetcore-runtime-wrapped-6.0.36"
-    "dotnet-sdk-6.0.428"
-    "dotnet-sdk-wrapped-6.0.428"
-  ];
-```
+Merged into master as d38d4226c64865eefacb8ecdae5286a536fd11ff.

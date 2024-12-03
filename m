@@ -1,36 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xmedcon: 0.24.0 -> 0.24.1
-Date: Tue, 03 Dec 2024 00:05:09 +0000
-Message-ID: <361269.patch.903e726bccc1@nixpkgs.nixlore.dev>
-In-Reply-To: <361269@nixpkgs.nixlore.dev>
-References: <361269@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_haruna_1.1.2_=E2=86=92_1.2.1?=
+Date: Tue, 03 Dec 2024 00:05:36 +0000
+Message-ID: <361270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361269/commits/903e726bccc1663f077944497e438de14cc86b72
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/361270
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xm/xmedcon/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Package Information
 
-diff --git a/pkgs/by-name/xm/xmedcon/package.nix b/pkgs/by-name/xm/xmedcon/package.nix
-index b4170dfa228a..80be61e6ce26 100644
---- a/pkgs/by-name/xm/xmedcon/package.nix
-+++ b/pkgs/by-name/xm/xmedcon/package.nix
-@@ -11,11 +11,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "xmedcon";
--  version = "0.24.0";
-+  version = "0.24.1";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/${pname}/${pname}-${version}.tar.bz2";
--    sha256 = "sha256-9NAAXGEVgpVPS7MB8FubnYUpkihE3lET/gep8QfPhB0=";
-+    sha256 = "sha256-VIZRRSIesH0KzgzoPgonRRX8qilcb5cR8HcMNd1UbFg=";
-   };
- 
-   buildInputs = [
+- Package name: Haruna
+- Latest released version: 1.2.1
+- Current version on the unstable channel: 1.1.2
+- Current version on the stable/release channel: 1.1.2
+
+## Checklist
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+## Notify maintainers
+
+@jojosch @kashw2
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/361270

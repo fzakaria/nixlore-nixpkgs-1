@@ -1,23 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] modules/avahi: Sync module defaults with upstream
-Date: Tue, 03 Dec 2024 15:13:30 +0000
-Message-ID: <361191.rc1867914684@nixpkgs.nixlore.dev>
-In-Reply-To: <361191.patch.12c3e679d6e3@nixpkgs.nixlore.dev>
-References: <361191@nixpkgs.nixlore.dev> <361191.patch.12c3e679d6e3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] scarab: .NET 6 -> 8
+Date: Tue, 03 Dec 2024 15:28:33 +0000
+Message-ID: <361251.c2514883828@nixpkgs.nixlore.dev>
+In-Reply-To: <361251@nixpkgs.nixlore.dev>
+References: <361251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361191#discussion_r1867914684
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361251#issuecomment-2514883828
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/avahi-daemon.nix b/nixos/modules/services/networking/avahi-daemon.nix
-> @@ -175,25 +175,25 @@ in
->      publish = {
->        enable = lib.mkOption {
->          type = lib.types.bool;
-> -        default = false;
-> +        default = true;
+@huantianad 
 
-and this I only ever enabled on machines like audio or print servers.
+> Diff looks good to me, I probably should go test it with the game just to make sure, but I don't expect anything to go wrong.
+
+Proper testing would be very much appreciated, I only checked that the GUI opens.
+
+> Might be worth bothering upstream to make a new release with dotnet 8, might do that later.
+
+https://github.com/fifty-six/Scarab/pull/234

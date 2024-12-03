@@ -1,19 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "MakiseKurisu" <MakiseKurisu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: open-webui missing emoji dependency
-Date: Tue, 03 Dec 2024 05:27:34 +0000
-Message-ID: <361295.c2513590045@nixpkgs.nixlore.dev>
-In-Reply-To: <361295@nixpkgs.nixlore.dev>
-References: <361295@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_r8125_9.013.02_=E2=86=92_9.014.01?=
+Date: Tue, 03 Dec 2024 05:28:18 +0000
+Message-ID: <361324.c2513590733@nixpkgs.nixlore.dev>
+In-Reply-To: <361324@nixpkgs.nixlore.dev>
+References: <361324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/361295#issuecomment-2513590045
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/361324#issuecomment-2513590733
+X-GitHub-Login: MakiseKurisu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the report.
-
-The module is also missing from upstream's pyproject.toml. (cc @tjbck).
-
-Ideally 2 PRs needs to be made, one in nixpkgs (done in #361347), the other in open-webui (to be done).
+Ummm maybe my issue is fixed in [6.12](https://github.com/torvalds/linux/commit/b9c7ac4fe22c608acf6153a3329df2b6b6cd416c). Gonna try that kernel without r8125. I was on 6.11 with 24.05.

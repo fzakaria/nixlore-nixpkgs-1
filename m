@@ -1,107 +1,51 @@
-From: "obsoleszenz" <obsoleszenz@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: deltachat-desktop
-Date: Tue, 03 Dec 2024 10:15:51 +0000
-Message-ID: <361410@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/9] chocolate-doom: 3.0.1 -> 3.1.0; adopt; modernize
+Date: Tue, 03 Dec 2024 10:18:14 +0000
+Message-ID: <361411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/361410
-X-GitHub-Login: obsoleszenz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361411
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Steps To Reproduce
+https://github.com/chocolate-doom/chocolate-doom/releases/tag/chocolate-doom-3.1.0
 
-Steps to reproduce the behavior:
+I removed `hydraPlatforms`, but I do not have a `darwin` machine to test if it builds, I will revert this if CI fails.
 
-1. build deltachat-desktop
+I also updated the url, as it was outdated, used `http` and was leading nowhere.
 
-## Build log
-```
-error:
-       … while calling the 'derivationStrict' builtin
-         at <nix/derivation-internal.nix>:34:12:
-           33|
-           34|   strict = derivationStrict drvAttrs;
-             |            ^
-           35|
+## Things done
 
-       … while evaluating derivation 'shell'
-         whose name attribute is located at /nix/store/bm4ga8rzxqcydd16i39admpjwc01x94a-source/pkgs/stdenv/generic/make-derivation.nix:336:7
-
-       … while evaluating attribute 'buildInputs' of derivation 'shell'
-         at /nix/store/bm4ga8rzxqcydd16i39admpjwc01x94a-source/pkgs/stdenv/generic/make-derivation.nix:383:7:
-          382|       depsHostHost                = elemAt (elemAt dependencies 1) 0;
-          383|       buildInputs                 = elemAt (elemAt dependencies 1) 1;
-             |       ^
-          384|       depsTargetTarget            = elemAt (elemAt dependencies 2) 0;
-
-       (stack trace truncated; use '--show-trace' to show the full, detailed trace)
-
-       error: Package ‘electron-30.5.1’ in /nix/store/bm4ga8rzxqcydd16i39admpjwc01x94a-source/pkgs/development/tools/electron/binary/generic.nix:36 is marked as insecure, refusing to evaluate.
-
-
-       Known issues:
-        - Electron version 30.5.1 is EOL
-
-       You can install it anyway by allowing this package, using the
-       following methods:
-
-       a) To temporarily allow all insecure packages, you can use an environment
-          variable for a single invocation of the nix tools:
-
-            $ export NIXPKGS_ALLOW_INSECURE=1
-
-          Note: When using `nix shell`, `nix build`, `nix develop`, etc with a flake,
-                then pass `--impure` in order to allow use of environment variables.
-
-       b) for `nixos-rebuild` you can add ‘electron-30.5.1’ to
-          `nixpkgs.config.permittedInsecurePackages` in the configuration.nix,
-          like so:
-
-            {
-              nixpkgs.config.permittedInsecurePackages = [
-                "electron-30.5.1"
-              ];
-            }
-
-       c) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-          ‘electron-30.5.1’ to `permittedInsecurePackages` in
-          ~/.config/nixpkgs/config.nix, like so:
-
-            {
-              permittedInsecurePackages = [
-                "electron-30.5.1"
-              ];
-            }
-```
-Build Log
-```
-```
-## Additional context
-
-## Metadata
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.58-rt45, NixOS, 24.11 (Vicuna), 24.11.20241128.c71ad5c`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.24.10`
- - channels(root): `"home-manager-23.11.tar.gz, nixos, unstable"`
- - nixpkgs: `/nix/store/bm4ga8rzxqcydd16i39admpjwc01x94a-source`
-```
-## Notify maintainers
-
-@dotlambda
-
-Note for maintainers: Please tag this issue in your PR.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/361410
+GitHub: https://github.com/NixOS/nixpkgs/pull/361411
+base-commit: 6d8ddd87dc098ac9fb0468a80d2d94c400c5f856

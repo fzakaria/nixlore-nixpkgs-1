@@ -1,15 +1,27 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: openvswitch
-Date: Tue, 03 Dec 2024 12:18:28 +0000
-Message-ID: <361320.c2514407898@nixpkgs.nixlore.dev>
-In-Reply-To: <361320@nixpkgs.nixlore.dev>
-References: <361320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wafw00f: refactor
+Date: Tue, 03 Dec 2024 12:23:45 +0000
+Message-ID: <361433.c2514419472@nixpkgs.nixlore.dev>
+In-Reply-To: <361433@nixpkgs.nixlore.dev>
+References: <361433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/361320#issuecomment-2514407898
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361433#issuecomment-2514419472
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This version built successfully by ofborg and hydra on both systems. Is this just a flaky test? Did you try more than once?
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 361433`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- wafw00f
+- wafw00f.dist

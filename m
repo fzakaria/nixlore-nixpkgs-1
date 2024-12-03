@@ -1,15 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "Steinhagen" <Steinhagen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/k3s: add nftables to Path of k3s service
-Date: Tue, 03 Dec 2024 15:47:29 +0000
-Message-ID: <360796.c2514931764@nixpkgs.nixlore.dev>
-In-Reply-To: <360796@nixpkgs.nixlore.dev>
-References: <360796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lutris: 0.5.17 -> 0.5.18
+Date: Tue, 03 Dec 2024 15:49:29 +0000
+Message-ID: <361017.c2514936646@nixpkgs.nixlore.dev>
+In-Reply-To: <361017@nixpkgs.nixlore.dev>
+References: <361017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360796#issuecomment-2514931764
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361017#issuecomment-2514936646
+X-GitHub-Login: Steinhagen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All git commits should have a scoped title (like, `nixos/k3s: xxxx`). Since nixpkgs is a monorepo.
+@ofborg eval

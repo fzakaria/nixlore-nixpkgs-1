@@ -1,15 +1,25 @@
-From: "reedriley" <reedriley@users.noreply.github.com>
+From: "armijnhemel" <armijnhemel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: KDE Plasma freezes after entering password on NixOS 24.11
-Date: Tue, 03 Dec 2024 19:25:57 +0000
-Message-ID: <360678.c2515403644@nixpkgs.nixlore.dev>
-In-Reply-To: <360678@nixpkgs.nixlore.dev>
-References: <360678@nixpkgs.nixlore.dev>
+Subject: Re: toolong crashes on startup
+Date: Tue, 03 Dec 2024 19:57:23 +0000
+Message-ID: <360671.c2515428041@nixpkgs.nixlore.dev>
+In-Reply-To: <360671@nixpkgs.nixlore.dev>
+References: <360671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/360678#issuecomment-2515403644
-X-GitHub-Login: reedriley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/360671#issuecomment-2515428041
+X-GitHub-Login: armijnhemel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think I'm seeing this as well, on nixos-unstable (ac35b104800bff9028425fec3b6e8a41de2bbfff).  sddm + plasma6 + wayland.
+Probably this is because toolong requires an older version of textual. In 0.61.0 `namespace_bindings` was removed:
+
+https://github.com/Textualize/textual/blob/main/CHANGELOG.md
+
+```
+Breaking change: Renamed App.namespace_bindings to active_bindings
+```
+
+toolong hasn't been updated for a while it seems, but there is a PR that should fix it:
+
+https://github.com/Textualize/toolong/pull/63

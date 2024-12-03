@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qgroundcontrol: 4.4.2 -> 4.4.3
-Date: Tue, 03 Dec 2024 14:50:48 +0000
-Message-ID: <360956.merged.1733237448@nixpkgs.nixlore.dev>
-In-Reply-To: <360956@nixpkgs.nixlore.dev>
-References: <360956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotnet-outdated: don't build for EOL sdks
+Date: Tue, 03 Dec 2024 15:00:08 +0000
+Message-ID: <361048.merged.1733238008@nixpkgs.nixlore.dev>
+In-Reply-To: <361048@nixpkgs.nixlore.dev>
+References: <361048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360956
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361048
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 142d4941196ac9d771716e891d566691f3c0d114.
+Merged into master as 397d6eb8c68e8030c5e4c684219b515ebb563ca1.

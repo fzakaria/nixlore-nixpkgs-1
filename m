@@ -1,28 +1,23 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] testers.hasPkgConfigModules: Shorten derivation name
-Date: Tue, 03 Dec 2024 22:26:27 +0000
-Message-ID: <361479.rc1868444904@nixpkgs.nixlore.dev>
-In-Reply-To: <361479.rc1868298747@nixpkgs.nixlore.dev>
-References: <361479@nixpkgs.nixlore.dev> <361479.rc1868298747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ci: init get-merge-commit workflow
+Date: Tue, 03 Dec 2024 22:28:50 +0000
+Message-ID: <361494.rc1868446876@nixpkgs.nixlore.dev>
+In-Reply-To: <361494.rc1868162827@nixpkgs.nixlore.dev>
+References: <361494@nixpkgs.nixlore.dev> <361494.rc1868162827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361479#discussion_r1868444904
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361494#discussion_r1868446876
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/testers/hasPkgConfigModules/tester.nix b/pkgs/build-support/testers/hasPkgConfigModules/tester.nix
-> @@ -1,10 +1,20 @@
-> [...]
->  { lib, runCommand, pkg-config }:
+> diff --git a/.github/workflows/nixpkgs-vet.yml b/.github/workflows/nixpkgs-vet.yml
+> @@ -19,46 +19,34 @@ permissions: {}
+>  # There is a feature request for suppressing notifications on concurrency-canceled runs: https://github.com/orgs/community/discussions/13015
 >  
-> +let
-> +  genTestName = moduleNames:
-> +    # An overly long name made the progress bar weird and distraction, and same
-> +    # for the build log prefix.
-> +    if lib.length moduleNames > 1 then
-> +      "modules"
+>  jobs:
+> +  get-merge-commit:
+> +    uses: ./.github/workflows/get-merge-commit.yml
 
-Good idea. I guess actually `package.pname or package.name` is all we need.
-Simplifies things.
+Looks like that works best with a separate repository though, which we could totally do by [requesting it](https://github.com/NixOS/org/issues), won't be as local anymore though.

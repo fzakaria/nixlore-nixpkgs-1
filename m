@@ -1,15 +1,25 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse: 1.120.0 -> 1.120.2
-Date: Tue, 03 Dec 2024 17:51:02 +0000
-Message-ID: <361495.c2515226059@nixpkgs.nixlore.dev>
-In-Reply-To: <361495@nixpkgs.nixlore.dev>
-References: <361495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ci: init get-merge-commit workflow
+Date: Tue, 03 Dec 2024 17:53:25 +0000
+Message-ID: <361494.rc1868169288@nixpkgs.nixlore.dev>
+In-Reply-To: <361494.rc1868162827@nixpkgs.nixlore.dev>
+References: <361494@nixpkgs.nixlore.dev> <361494.rc1868162827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361495#issuecomment-2515226059
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361494#discussion_r1868169288
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test matrix-synapse
+> diff --git a/.github/workflows/nixpkgs-vet.yml b/.github/workflows/nixpkgs-vet.yml
+> @@ -19,46 +19,34 @@ permissions: {}
+>  # There is a feature request for suppressing notifications on concurrency-canceled runs: https://github.com/orgs/community/discussions/13015
+>  
+>  jobs:
+> +  get-merge-commit:
+> +    uses: ./.github/workflows/get-merge-commit.yml
+
+I just followed https://docs.github.com/en/actions/sharing-automations/reusing-workflows#calling-a-reusable-workflow
+
+But let's try to implement this.

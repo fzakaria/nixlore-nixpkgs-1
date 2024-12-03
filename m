@@ -1,47 +1,36 @@
-From: "karstx" <karstx@users.noreply.github.com>
+From: "meirisoda" <meirisoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uhubctl: fix darwin build
-Date: Tue, 03 Dec 2024 17:31:37 +0000
-Message-ID: <361491.c2515180838@nixpkgs.nixlore.dev>
-In-Reply-To: <361491@nixpkgs.nixlore.dev>
-References: <361491@nixpkgs.nixlore.dev>
+Subject: Package request: Ronin
+Date: Tue, 03 Dec 2024 17:33:32 +0000
+Message-ID: <361496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361491#issuecomment-2515180838
-X-GitHub-Login: karstx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/361496
+X-GitHub-Login: meirisoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Project description
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Ronin is a procedural graphics tool designed to automate simple graphical tasks, like resizing, cropping, coloring, and generating algorithmic images. 
 
-Command: `nixpkgs-review pr 361491`
+## Metadata
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- uhubctl
+* homepage URL: https://100r.co/site/ronin.html
+* source URL: https://github.com/hundredrabbits/Ronin
+* license: MIT
+* platforms: Linux, OSX, Windows, Android, iOS
 
 ---
-### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
-
-- uhubctl
+Note for maintainers: Please tag this issue in your PR.
 
 ---
-### `x86_64-darwin`
 
-  :white_check_mark: 1 package built:
+Add a :+1: [reaction] to [issues you find important].
 
-- uhubctl
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- uhubctl
+GitHub: https://github.com/NixOS/nixpkgs/issues/361496

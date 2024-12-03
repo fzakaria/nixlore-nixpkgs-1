@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxPackages.drbd: 9.2.8 -> 9.2.9
-Date: Tue, 03 Dec 2024 16:44:31 +0000
-Message-ID: <312011.closed.1733244271@nixpkgs.nixlore.dev>
-In-Reply-To: <312011@nixpkgs.nixlore.dev>
-References: <312011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/loki: Start Loki after the network comes online
+Date: Tue, 03 Dec 2024 20:22:42 +0000
+Message-ID: <311991.merged.1733257362@nixpkgs.nixlore.dev>
+In-Reply-To: <311991@nixpkgs.nixlore.dev>
+References: <311991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312011
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311991
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as ccaf4694a0ea752e33d70942d9ee06a18c3da805.

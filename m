@@ -1,30 +1,22 @@
-From: "jnsgruk" <jnsgruk@users.noreply.github.com>
+From: "hlad" <hlad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pytouchlinesl: 0.2.0 -> 0.3.0
-Date: Tue, 03 Dec 2024 10:44:40 +0000
-Message-ID: <361417.c2514189263@nixpkgs.nixlore.dev>
-In-Reply-To: <361417@nixpkgs.nixlore.dev>
-References: <361417@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] audiobookshelf: 2.17.2 -> 2.17.4
+Date: Tue, 03 Dec 2024 10:44:50 +0000
+Message-ID: <361422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361417#issuecomment-2514189263
-X-GitHub-Login: jnsgruk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361422
+X-GitHub-Login: hlad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 361417`
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- home-assistant-component-tests.touchline_sl
-- python311Packages.pytouchlinesl
-- python311Packages.pytouchlinesl.dist
-- python312Packages.pytouchlinesl
-- python312Packages.pytouchlinesl.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/361422
+base-commit: 63a6762cdfe75bb2033c1d9641d82080b8fe5487

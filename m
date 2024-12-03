@@ -1,53 +1,125 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "David McFarland" <corngood@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] dotnet: improve buildDotnetGlobalTool
-Date: Tue, 03 Dec 2024 14:14:20 +0000
-Message-ID: <361464@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] buildDotnetGlobalTool: format with nixfmt
+Date: Tue, 03 Dec 2024 14:14:21 +0000
+Message-ID: <361464.patch.3463d22cd84e@nixpkgs.nixlore.dev>
+In-Reply-To: <361464@nixpkgs.nixlore.dev>
+References: <361464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361464
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361464/commits/3463d22cd84e38697e9d43a4953ff84c3ce9074a
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This adds a default `updateScript` for things using `buildDotnetGlobalTool` and includes all the updates it found.
-
-It also adds `finalAttrs` support, and has an example of using it for tests in `fable`.
-
-Cc: @NixOS/dotnet
-
-Closes https://github.com/NixOS/nixpkgs/issues/360971
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../build-dotnet-global-tool/default.nix      | 84 +++++++++++--------
+ 1 file changed, 49 insertions(+), 35 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/361464
-base-commit: 4cd88e9f5635e232874af6c5ce8778d6d3ca3deb
+diff --git a/pkgs/build-support/dotnet/build-dotnet-global-tool/default.nix b/pkgs/build-support/dotnet/build-dotnet-global-tool/default.nix
+index 2177000c3627..9d199a6d0a4e 100644
+--- a/pkgs/build-support/dotnet/build-dotnet-global-tool/default.nix
++++ b/pkgs/build-support/dotnet/build-dotnet-global-tool/default.nix
+@@ -1,53 +1,67 @@
+-{ buildDotnetModule, emptyDirectory, fetchNupkg, dotnet-sdk }:
++{
++  buildDotnetModule,
++  emptyDirectory,
++  fetchNupkg,
++  dotnet-sdk,
++}:
+ 
+-{ pname
+-, version
++{
++  pname,
++  version,
+   # Name of the nuget package to install, if different from pname
+-, nugetName ? pname
++  nugetName ? pname,
+   # Hash of the nuget package to install, will be given on first build
+   # nugetHash uses SRI hash and should be preferred
+-, nugetHash ? ""
+-, nugetSha256 ? ""
++  nugetHash ? "",
++  nugetSha256 ? "",
+   # Additional nuget deps needed by the tool package
+-, nugetDeps ? (_: [])
++  nugetDeps ? (_: [ ]),
+   # Executables to wrap into `$out/bin`, same as in `buildDotnetModule`, but with
+   # a default of `pname` instead of null, to avoid auto-wrapping everything
+-, executables ? pname
++  executables ? pname,
+   # The dotnet runtime to use, dotnet tools need a full SDK to function
+-, dotnet-runtime ? dotnet-sdk
+-, ...
+-} @ args:
++  dotnet-runtime ? dotnet-sdk,
++  ...
++}@args:
+ 
+-buildDotnetModule (args // {
+-  inherit pname version dotnet-runtime executables;
++buildDotnetModule (
++  args
++  // {
++    inherit
++      pname
++      version
++      dotnet-runtime
++      executables
++      ;
+ 
+-  src = emptyDirectory;
++    src = emptyDirectory;
+ 
+-  buildInputs = [
+-    (fetchNupkg {
+-      pname = nugetName;
+-      inherit version;
+-      sha256 = nugetSha256;
+-      hash = nugetHash;
+-      installable = true;
+-    })
+-  ];
++    buildInputs = [
++      (fetchNupkg {
++        pname = nugetName;
++        inherit version;
++        sha256 = nugetSha256;
++        hash = nugetHash;
++        installable = true;
++      })
++    ];
+ 
+-  dotnetGlobalTool = true;
++    dotnetGlobalTool = true;
+ 
+-  useDotnetFromEnv = true;
++    useDotnetFromEnv = true;
+ 
+-  dontBuild = true;
++    dontBuild = true;
+ 
+-  installPhase = ''
+-    runHook preInstall
++    installPhase = ''
++      runHook preInstall
+ 
+-    dotnet tool install --tool-path $out/lib/${pname} ${nugetName}
++      dotnet tool install --tool-path $out/lib/${pname} ${nugetName}
+ 
+-    # remove files that contain nix store paths to temp nuget sources we made
+-    find $out -name 'project.assets.json' -delete
+-    find $out -name '.nupkg.metadata' -delete
++      # remove files that contain nix store paths to temp nuget sources we made
++      find $out -name 'project.assets.json' -delete
++      find $out -name '.nupkg.metadata' -delete
+ 
+-    runHook postInstall
+-  '';
+-})
++      runHook postInstall
++    '';
++  }
++)

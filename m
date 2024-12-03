@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] armadillo: 14.0.3 -> 14.2.1
-Date: Tue, 03 Dec 2024 20:54:10 +0000
-Message-ID: <360416.merged.1733259250@nixpkgs.nixlore.dev>
-In-Reply-To: <360416@nixpkgs.nixlore.dev>
-References: <360416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] catppuccin-kvantum: 0-unstable-2024-10-10 -> 0-unstable-2024-10-25
+Date: Tue, 03 Dec 2024 21:13:29 +0000
+Message-ID: <360555.merged.1733260409@nixpkgs.nixlore.dev>
+In-Reply-To: <360555@nixpkgs.nixlore.dev>
+References: <360555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360416
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360555
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0fe78ee9eb147144f327ca6fdc8b77b2b8556b90.
+Merged into master as 689a9ea7c6351b91bfeec219e3d332be0c1cfb4a.

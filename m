@@ -1,15 +1,20 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] busybox-sandbox-shell: fix eval for musl
-Date: Tue, 03 Dec 2024 18:27:03 +0000
-Message-ID: <361265.c2515294998@nixpkgs.nixlore.dev>
-In-Reply-To: <361265@nixpkgs.nixlore.dev>
-References: <361265@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] ntpd-rs: 1.3.0 -> 1.3.1
+Date: Tue, 03 Dec 2024 18:28:37 +0000
+Message-ID: <361508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361265#issuecomment-2515294998
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361508
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The channel update is activating already now.
+Bot-based backport to `release-24.11`, triggered by a label in #361213.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/361508
+base-commit: cbc37ccc919535a997abd850147e514d646b5ee0

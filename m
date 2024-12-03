@@ -1,19 +1,17 @@
-From: "MrQubo" <MrQubo@users.noreply.github.com>
+From: "hraban" <hraban@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ananicy: fix eval when hardened kernel is used with ananicy-cpp
-Date: Tue, 03 Dec 2024 13:35:55 +0000
-Message-ID: <361172.c2514576845@nixpkgs.nixlore.dev>
-In-Reply-To: <361172@nixpkgs.nixlore.dev>
-References: <361172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sbcl: fix check phase for darwin 24.05 only
+Date: Tue, 03 Dec 2024 13:42:27 +0000
+Message-ID: <361072.c2514591834@nixpkgs.nixlore.dev>
+In-Reply-To: <361072@nixpkgs.nixlore.dev>
+References: <361072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361172#issuecomment-2514576845
-X-GitHub-Login: MrQubo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361072#issuecomment-2514591834
+X-GitHub-Login: hraban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @MrQubo [JohnRTitor/nix-conf@d5b1cfa](https://github.com/JohnRTitor/nix-conf/commit/d5b1cfa026137cb16637cf82e4e39e33d542560e) you can test it like this . I have seen your tracefs solution (but I should probably ask @Artturin as I don't know much about it). I would prefer getting this fix merged first.
+no it's fine to include somewhere directly I just don't know what the proper target branch is. What's the 24.05 equivalent of `master`?
 
-I'm using channels though. I just replaced whole `nixos` channel and rebuilt my own configuration.
-
-But thanks for the idea of just importing one module, as replacing whole channel sometimes breaks other parts of configuration (especially because my configuration is for stable channel).
+Although I _am_ surprised at the low rebuild count... maybe because it fixes a previously broken package? On master, changing sbcl causes an avalanche of >1k lisp package rebuilds.

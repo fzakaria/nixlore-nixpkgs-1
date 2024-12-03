@@ -1,51 +1,87 @@
-From: "pogoba" <pogoba@users.noreply.github.com>
+From: "Pogobanane" <aenderboy@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] gnomeExtensions: auto-update
-Date: Tue, 03 Dec 2024 09:49:19 +0000
-Message-ID: <361400@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] gnomeExtensions: fault tolerance for update-extensions.py
+Date: Tue, 03 Dec 2024 09:49:20 +0000
+Message-ID: <361400.patch.8292dad52850@nixpkgs.nixlore.dev>
+In-Reply-To: <361400@nixpkgs.nixlore.dev>
+References: <361400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361400
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361400/commits/8292dad528503e8c27077c0b0d4838ff30b9fdde
 X-GitHub-Login: pogoba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Auto-update gnomeExtensions, hopefully pulling in many extension updates to bring in support for gnome 47 which is in use since nixos 24.11.
-
-Since gnome extension servers are quite brittle currently, i had to make the update script more resilient to overloaded servers.
-
-I tested these changes with my gnome and `nix-build -A nixosTests.gnome-extensions`.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Recently, gnome extension servers/infrastructure is a bit brittle and
+sometimes returns HTTP 500 errors. We retry more agressively to mitigate
+that.
 ---
+ .../gnome/extensions/update-extensions.py     | 34 ++++++++++++++++---
+ 1 file changed, 30 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/361400
-base-commit: 74f7df7e20fd12caa9b354c549cd9dcca1232bce
+diff --git a/pkgs/desktops/gnome/extensions/update-extensions.py b/pkgs/desktops/gnome/extensions/update-extensions.py
+index 2d44c130e951..ec24a8a878d7 100755
+--- a/pkgs/desktops/gnome/extensions/update-extensions.py
++++ b/pkgs/desktops/gnome/extensions/update-extensions.py
+@@ -7,6 +7,7 @@ import logging
+ import subprocess
+ import urllib.error
+ import urllib.request
++from contextlib import contextmanager
+ from operator import itemgetter
+ from pathlib import Path
+ from typing import List, Dict, Optional, Any, Tuple, Set
+@@ -53,9 +54,19 @@ def fetch_extension_data(uuid: str, version: str) -> Tuple[str, str]:
+     url: str = f"https://extensions.gnome.org/extension-data/{uuid}.v{version}.shell-extension.zip"
+ 
+     # Download extension and add the zip content to nix-store
+-    process = subprocess.run(
+-        ["nix-prefetch-url", "--unpack", "--print-path", url], capture_output=True, text=True
+-    )
++    for _ in range(0, 10):
++        process = subprocess.run(
++            ["nix-prefetch-url", "--unpack", "--print-path", url], capture_output=True, text=True
++        )
++        if process.returncode == 0:
++            break
++        else:
++            logging.warning(f"Nix-prefetch-url failed for {url}:")
++            logging.warning(f"Stderr: {process.stderr}")
++            logging.warning(f"Retrying")
++
++    if process.returncode != 0:
++        raise Exception("Retried 10 times, but still failed to download the extension. Exiting.")
+ 
+     lines = process.stdout.splitlines()
+ 
+@@ -215,6 +226,20 @@ def process_extension(extension: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+     }
+ 
+ 
++@contextmanager
++def request(url: str, retries: int = 5, retry_codes: List[int] = [ 500, 502, 503, 504 ]):
++    for attempt in range(retries + 1):
++        try:
++            with urllib.request.urlopen(url) as response:
++                yield response
++                break
++        except urllib.error.HTTPError as e:
++            if e.code in retry_codes and attempt < retries:
++                logging.warning(f"Error while fetching {url}. Retrying: {e}")
++            else:
++                raise e
++
++
+ def scrape_extensions_index() -> List[Dict[str, Any]]:
+     """
+     Scrape the list of extensions by sending search queries to the API. We simply go over it
+@@ -228,7 +253,8 @@ def scrape_extensions_index() -> List[Dict[str, Any]]:
+         page += 1
+         logging.info("Scraping page " + str(page))
+         try:
+-            with urllib.request.urlopen(
++
++            with request(
+                     f"https://extensions.gnome.org/extension-query/?n_per_page=25&page={page}"
+             ) as response:
+                 data = json.loads(response.read().decode())["extensions"]

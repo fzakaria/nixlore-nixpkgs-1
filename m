@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dotnet: fixes
-Date: Tue, 03 Dec 2024 12:47:06 +0000
-Message-ID: <360923.c2514470196@nixpkgs.nixlore.dev>
-In-Reply-To: <360923@nixpkgs.nixlore.dev>
-References: <360923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotnet-outdated: don't build for EOL sdks
+Date: Tue, 03 Dec 2024 12:47:09 +0000
+Message-ID: <361048.r2475586094@nixpkgs.nixlore.dev>
+In-Reply-To: <361048@nixpkgs.nixlore.dev>
+References: <361048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360923#issuecomment-2514470196
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361048#pullrequestreview-2475586094
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #361438
+Approved.
+
+Reviewed-by: corngood <corngood@users.noreply.github.com>

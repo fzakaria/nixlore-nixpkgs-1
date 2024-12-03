@@ -1,17 +1,15 @@
-From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotnetCorePackages.patchNupkgs: fix patchelf usage
-Date: Tue, 03 Dec 2024 21:08:45 +0000
-Message-ID: <361450.c2515554747@nixpkgs.nixlore.dev>
-In-Reply-To: <361450@nixpkgs.nixlore.dev>
-References: <361450@nixpkgs.nixlore.dev>
+Subject: Re: Package request: keeperfx (open source remake of the game: Dungeon Keeper)
+Date: Tue, 03 Dec 2024 21:11:44 +0000
+Message-ID: <361510.c2515559639@nixpkgs.nixlore.dev>
+In-Reply-To: <361510@nixpkgs.nixlore.dev>
+References: <361510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361450#issuecomment-2515554747
-X-GitHub-Login: GGG-KILLER
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/361510#issuecomment-2515559639
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I usually prefer separate PRs grouped by logical change, so if something goes wrong it's easier to pinpoint the change that broke something.
-
-I also am not fond of the last 2 commits which just use nixfmt to format the deps files since that's still under discussion on that other issue, with valid points against doing it.
+I haven't tried to compile it, but last I checked KeeperFX was Windows-only. I think these instructions might be just for compiling the Windows version on Linux.

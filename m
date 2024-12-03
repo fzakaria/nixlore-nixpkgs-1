@@ -1,57 +1,51 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] python312Packages.propcache: 0.2.0 -> 0.2.1
-Date: Tue, 03 Dec 2024 20:36:14 +0000
-Message-ID: <361548.patch.5f1e58c37265@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] python312Packages.yarl: 1.17.3 -> 1.18.3
+Date: Tue, 03 Dec 2024 20:36:15 +0000
+Message-ID: <361548.patch.534b9a983f43@nixpkgs.nixlore.dev>
 In-Reply-To: <361548@nixpkgs.nixlore.dev>
 References: <361548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361548/commits/5f1e58c37265ce0bb61bc6b89e81b4ae3f114756
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361548/commits/534b9a983f43ac582fbb039047192aca5ae14ff8
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/aio-libs/propcache/blob/refs/tags/v0.2.1/CHANGES.rst
+https://github.com/aio-libs/yarl/blob/v1.18.3/CHANGES.rst
 ---
- pkgs/development/python-modules/propcache/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/yarl/default.nix | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/propcache/default.nix b/pkgs/development/python-modules/propcache/default.nix
-index 7dc515ef6fee..143b27953077 100644
---- a/pkgs/development/python-modules/propcache/default.nix
-+++ b/pkgs/development/python-modules/propcache/default.nix
-@@ -4,6 +4,7 @@
+diff --git a/pkgs/development/python-modules/yarl/default.nix b/pkgs/development/python-modules/yarl/default.nix
+index c44b11693176..2bbc77852c8e 100644
+--- a/pkgs/development/python-modules/yarl/default.nix
++++ b/pkgs/development/python-modules/yarl/default.nix
+@@ -2,7 +2,6 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  pythonOlder,
    cython,
    expandvars,
-   fetchFromGitHub,
-+  pytest-codspeed,
-   pytest-cov-stub,
-   pytest-xdist,
-   pytestCheckHook,
-@@ -13,7 +14,7 @@
+   setuptools,
+@@ -18,17 +17,14 @@
  
  buildPythonPackage rec {
-   pname = "propcache";
--  version = "0.2.0";
-+  version = "0.2.1";
+   pname = "yarl";
+-  version = "1.17.1";
+-
+-  disabled = pythonOlder "3.8";
+-
++  version = "1.18.3";
    pyproject = true;
  
-   disabled = pythonOlder "3.11";
-@@ -22,7 +23,7 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
      owner = "aio-libs";
-     repo = "propcache";
+     repo = "yarl";
      rev = "refs/tags/v${version}";
--    hash = "sha256-S0u5/HJYtZCWB9X+Nlnz+oSFb3o98mGWWwsNLodzS9g=";
-+    hash = "sha256-j2PjSaOx0IKijoMjhtYVNrpqEwRjVFsON5OU/Fv5idc=";
+-    hash = "sha256-0/3hyx0n4UHlqZyGLGfdNlm04gCYiBjYYbaqRPoSfgA=";
++    hash = "sha256-j2z6YAFbQe26YUQGLBwLr9ztUoxMDJJGS9qYeVqSob0=";
    };
  
    build-system = [
-@@ -32,6 +33,7 @@ buildPythonPackage rec {
-   ];
- 
-   nativeCheckInputs = [
-+    pytest-codspeed
-     pytest-cov-stub
-     pytest-xdist
-     pytestCheckHook

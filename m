@@ -1,27 +1,15 @@
 From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kanboard: init at 1.2.42
-Date: Tue, 03 Dec 2024 11:53:26 +0000
-Message-ID: <357229.rc1867581888@nixpkgs.nixlore.dev>
-In-Reply-To: <357229.rc1866513322@nixpkgs.nixlore.dev>
-References: <357229@nixpkgs.nixlore.dev> <357229.rc1866513322@nixpkgs.nixlore.dev>
+Date: Tue, 03 Dec 2024 12:06:54 +0000
+Message-ID: <357229.c2514378310@nixpkgs.nixlore.dev>
+In-Reply-To: <357229@nixpkgs.nixlore.dev>
+References: <357229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357229#discussion_r1867581888
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357229#issuecomment-2514378310
 X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/kanboard.nix b/nixos/modules/services/web-apps/kanboard.nix
-> @@ -0,0 +1,158 @@
-> [...]
-> +        "listen.owner" = "nginx";
-> +        "catch_workers_output" = true;
-> +        "pm.max_children" = "32";
-> +        "pm.start_servers" = "2";
-> +        "pm.min_spare_servers" = "2";
-> +        "pm.max_spare_servers" = "4";
-> +        "pm.max_requests" = "500";
-> +      };
-
-Thanks for your further explanation, which helped me escape from my previous misunderstanding.
+@getchoo I have updated this PR. Please review it again. I’ve pushed a commit to facilitate the review, and I will squash it after approval. I hope I haven't misunderstood you this time.

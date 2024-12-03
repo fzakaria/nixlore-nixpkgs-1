@@ -1,15 +1,17 @@
-From: "SebTM" <SebTM@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] protonmail-desktop: 1.0.6 -> 1.5.1 / fix update-script
-Date: Tue, 03 Dec 2024 09:34:22 +0000
-Message-ID: <356737.c2513997691@nixpkgs.nixlore.dev>
-In-Reply-To: <356737@nixpkgs.nixlore.dev>
-References: <356737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nginx: fix X-Forwarded-Server
+Date: Tue, 03 Dec 2024 13:08:47 +0000
+Message-ID: <356799.r2475635839@nixpkgs.nixlore.dev>
+In-Reply-To: <356799@nixpkgs.nixlore.dev>
+References: <356799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356737#issuecomment-2513997691
-X-GitHub-Login: SebTM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356799#pullrequestreview-2475635839
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated to latest release, rebased due to treewide change on master, dropped darwin-support in derivation temporary until readded (please also add the update-script for darwin if you do so)
+In order to get this right this time around, I did a bit of research. There seems to be no real "standard" or convention for `X-Forwarded-Server` like there is for `X-Forwarded-Host`. Most sites I found claim `X-Forwarded-Server` should be the hostname of the proxy - but fail to indicate if this should be its primary FQDN (i.e. what the `hostname -f` command returns) or, like this PR does, the primary hostname of the virtual host where the proxy and this reverse proxy configuration can be reached.
+
+While I think this change provides a better experience than just sending the same information as `X-Forwarded-Host`, I'm not sure if the change is 100% correct and if users are expecting `$server_name` or `$hostname`. Either way, this change definitely needs a mention in the release notes.

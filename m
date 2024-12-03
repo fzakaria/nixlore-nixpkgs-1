@@ -1,17 +1,17 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "Raroh73" <Raroh73@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] chocolate-doom: 3.0.1 -> 3.1.0; adopt; modernize
-Date: Tue, 03 Dec 2024 17:00:16 +0000
-Message-ID: <361411.c2515109215@nixpkgs.nixlore.dev>
-In-Reply-To: <361411@nixpkgs.nixlore.dev>
-References: <361411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.xone: 0.3-unstable-2024-03-16 -> 0.3-unstable-2024-04-25
+Date: Tue, 03 Dec 2024 17:01:27 +0000
+Message-ID: <361474.r2476293502@nixpkgs.nixlore.dev>
+In-Reply-To: <361474@nixpkgs.nixlore.dev>
+References: <361474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361411#issuecomment-2515109215
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361474#pullrequestreview-2476293502
+X-GitHub-Login: Raroh73
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the head up!
+Approved.
 
-I just added both package to my config (with this updated version), no collision and both work as expected.
+Reviewed-by: Raroh73 <Raroh73@users.noreply.github.com>

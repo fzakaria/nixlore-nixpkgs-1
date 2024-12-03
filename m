@@ -1,20 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] matrix-synapse: 1.120.0 -> 1.120.2
-Date: Tue, 03 Dec 2024 18:01:41 +0000
-Message-ID: <361499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-synapse: 1.120.0 -> 1.120.2
+Date: Tue, 03 Dec 2024 18:01:42 +0000
+Message-ID: <361495.c2515246740@nixpkgs.nixlore.dev>
+In-Reply-To: <361495@nixpkgs.nixlore.dev>
+References: <361495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361499
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361495#issuecomment-2515246740
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #361495.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/361499
-base-commit: a92b87d336a56eddb2c8772c30578b4256e34dc5
+Git push to origin failed for release-24.11 with exitcode 1

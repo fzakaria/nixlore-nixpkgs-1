@@ -1,15 +1,17 @@
-From: "chuangzhu" <chuangzhu@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/ejabberd: configDir, other tweaks
-Date: Tue, 03 Dec 2024 01:59:16 +0000
-Message-ID: <361174.c2513373055@nixpkgs.nixlore.dev>
-In-Reply-To: <361174@nixpkgs.nixlore.dev>
-References: <361174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] envision-unwrapped: 0-unstable-2024-10-20 -> 1.1.1
+Date: Tue, 03 Dec 2024 02:09:00 +0000
+Message-ID: <361222.r2474337807@nixpkgs.nixlore.dev>
+In-Reply-To: <361222@nixpkgs.nixlore.dev>
+References: <361222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361174#issuecomment-2513373055
-X-GitHub-Login: chuangzhu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361222#pullrequestreview-2474337807
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also your commit messages should be prefixed with `nixos/ejabberd:` instead of `ejabberd:`
+Approved.
+
+Reviewed-by: Pandapip1 <Pandapip1@users.noreply.github.com>

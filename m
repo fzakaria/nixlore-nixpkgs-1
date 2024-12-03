@@ -1,17 +1,38 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Feature request] add `--system` argument support to `nixos-rebuild`
-Date: Tue, 03 Dec 2024 11:37:24 +0000
-Message-ID: <360406.c2514311054@nixpkgs.nixlore.dev>
-In-Reply-To: <360406@nixpkgs.nixlore.dev>
-References: <360406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/41] nixos-rebuild-ng: implement the remaining missing features
+Date: Tue, 03 Dec 2024 12:09:43 +0000
+Message-ID: <360215.c2514388669@nixpkgs.nixlore.dev>
+In-Reply-To: <360215@nixpkgs.nixlore.dev>
+References: <360215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/360406#issuecomment-2514311054
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360215#issuecomment-2514388669
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is basically what the new `activate` script will be. CC @roberth.
+@thiagokokada I noticed that currently when doing `build` or `test` the profile gets registered, which I don't think is correct. Especially for `build`.
 
-For `nixos-rebuild-ng` it should be trivial to add, but I don't want to add features until we get it to a releasable state. After we get it shipped we can add it.
+Below patch fixes this:
+```patch
+commit ced49e2a09dbf12621df21b25af72bc2d07fe6aa
+Author: r-vdp <ramses@well-founded.dev>
+Date:   Tue Dec 3 13:05:06 2024 +0100
+
+    nixos-rebuild-ng: don't try to register the profile when doing build or test
+
+diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py
+index 043aa9a3e157..270014f04952 100644
+--- a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py
++++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py
+@@ -322,6 +322,7 @@ def execute(argv: list[str]) -> None:
+                     from_host=build_host,
+                     **copy_flags,
+                 )
++            if action in (Action.SWITCH, Action.BOOT):
+                 nix.set_profile(
+                     profile,
+                     path_to_config,
+
+```

@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] etesync-dav: 0.32.1-unstable-2024-09-02 -> 0.33.4
-Date: Tue, 03 Dec 2024 13:02:27 +0000
-Message-ID: <361272.c2514502782@nixpkgs.nixlore.dev>
-In-Reply-To: <361272@nixpkgs.nixlore.dev>
-References: <361272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cargo-shuttle: 0.47.0 -> 0.49.0
+Date: Tue, 03 Dec 2024 13:02:28 +0000
+Message-ID: <361278.c2514502802@nixpkgs.nixlore.dev>
+In-Reply-To: <361278@nixpkgs.nixlore.dev>
+References: <361278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361272#issuecomment-2514502782
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361278#issuecomment-2514502802
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

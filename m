@@ -1,15 +1,19 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-24.05] openldap: 2.6.8 -> 2.6.9
-Date: Tue, 03 Dec 2024 21:31:09 +0000
-Message-ID: <359580.merged.1733261469@nixpkgs.nixlore.dev>
-In-Reply-To: <359580@nixpkgs.nixlore.dev>
-References: <359580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] Cinnamon 6.4
+Date: Tue, 03 Dec 2024 22:24:57 +0000
+Message-ID: <359855.r2476875881@nixpkgs.nixlore.dev>
+In-Reply-To: <359855@nixpkgs.nixlore.dev>
+References: <359855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359580
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359855#pullrequestreview-2476875881
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-24.05 as c9c7390d851381b4a840600da2746d8ff2d71e0c.
+Approved.
+
+Played around with some XApps and themes. All seems well :)
+
+Reviewed-by: getchoo <getchoo@users.noreply.github.com>

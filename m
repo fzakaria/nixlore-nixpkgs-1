@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "alkeryn" <alkeryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.uproot: 5.5.0 -> 5.5.1; fix build
-Date: Mon, 02 Dec 2024 23:06:18 +0000
-Message-ID: <357938.merged.1733180778@nixpkgs.nixlore.dev>
-In-Reply-To: <357938@nixpkgs.nixlore.dev>
-References: <357938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sdrangel: 7.22.2 -> 7.22.4
+Date: Tue, 03 Dec 2024 05:10:50 +0000
+Message-ID: <357768.r2474595636@nixpkgs.nixlore.dev>
+In-Reply-To: <357768@nixpkgs.nixlore.dev>
+References: <357768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357938
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357768#pullrequestreview-2474595636
+X-GitHub-Login: alkeryn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f5308303dd77929fedee7dcf0c65a50b09eba67c.
+Approved.
+
+Reviewed-by: alkeryn <alkeryn@users.noreply.github.com>

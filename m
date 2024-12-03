@@ -1,17 +1,15 @@
-From: "aloop" <aloop@users.noreply.github.com>
+From: "xanderio" <xanderio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Jellyfin hardware acceleration crashes after update
-Date: Tue, 03 Dec 2024 18:06:25 +0000
-Message-ID: <356535.c2515255313@nixpkgs.nixlore.dev>
-In-Reply-To: <356535@nixpkgs.nixlore.dev>
-References: <356535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pcloud: 1.14.7 -> 1.14.8
+Date: Tue, 03 Dec 2024 18:06:33 +0000
+Message-ID: <356202.merged.1733249193@nixpkgs.nixlore.dev>
+In-Reply-To: <356202@nixpkgs.nixlore.dev>
+References: <356202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356535#issuecomment-2515255313
-X-GitHub-Login: aloop
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356202
+X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> BTW the OpenCL runtime is only used for tonemapping in Jellyfin, it has nothing to do with subtitles.
-
-Thanks for the clarification. I Could have sworn I had read that it was used to accelerate subtitle burn-in somewhere, but I must have it mixed up with some other software or something.
+Merged into master as 206cc199fcc174e297d6114b3d3b18443902df3d.

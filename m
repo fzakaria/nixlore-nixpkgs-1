@@ -1,17 +1,17 @@
-From: "Phr0stByte" <Phr0stByte@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] protonmail-bridge-gui: patch source to support Qt 6.8
-Date: Tue, 03 Dec 2024 11:02:54 +0000
-Message-ID: <350283.c2514229866@nixpkgs.nixlore.dev>
-In-Reply-To: <350283@nixpkgs.nixlore.dev>
-References: <350283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] {buildRustPackage,fetchCargoTarball,fetchCargoVendor}: respect cargoRoot
+Date: Tue, 03 Dec 2024 11:48:51 +0000
+Message-ID: <350541.r2475425048@nixpkgs.nixlore.dev>
+In-Reply-To: <350541@nixpkgs.nixlore.dev>
+References: <350541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350283#issuecomment-2514229866
-X-GitHub-Login: Phr0stByte
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350541#pullrequestreview-2475425048
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It's just reached `nixos-24.11`
+Approved.
 
-Confirmed - and working perfectly! Thanks!!!
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>

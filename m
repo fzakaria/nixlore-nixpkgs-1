@@ -1,45 +1,109 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "David McFarland" <corngood@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] dotnet: nixfmt output of nuget-to-nix
-Date: Tue, 03 Dec 2024 22:42:30 +0000
-Message-ID: <361579@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] dotnet: nixfmt output of nuget-to-nix
+Date: Tue, 03 Dec 2024 22:42:31 +0000
+Message-ID: <361579.patch.597474a8f184@nixpkgs.nixlore.dev>
+In-Reply-To: <361579@nixpkgs.nixlore.dev>
+References: <361579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361579
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361579/commits/597474a8f184e9be781e0509f8a85dceb378c327
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/build-support/dotnet/add-nuget-deps/default.nix   | 2 ++
+ pkgs/build-support/dotnet/add-nuget-deps/fetch-deps.sh | 2 ++
+ pkgs/development/compilers/dotnet/stage0.nix           | 7 ++++++-
+ pkgs/development/tools/godot/3/mono/make-deps.nix      | 5 +++--
+ 4 files changed, 13 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/361579
-base-commit: 5f5310b145379699303c2c276fcb87b28202a4fc
+diff --git a/pkgs/build-support/dotnet/add-nuget-deps/default.nix b/pkgs/build-support/dotnet/add-nuget-deps/default.nix
+index bf3df815af8a..fb349679e579 100644
+--- a/pkgs/build-support/dotnet/add-nuget-deps/default.nix
++++ b/pkgs/build-support/dotnet/add-nuget-deps/default.nix
+@@ -5,6 +5,7 @@
+   lib,
+   substituteAll,
+   nuget-to-nix,
++  nixfmt-rfc-style,
+   cacert,
+   fetchNupkg,
+   callPackage,
+@@ -67,6 +68,7 @@ attrs
+             isExecutable = true;
+             inherit cacert;
+             nugetToNix = nuget-to-nix;
++            nixfmt = nixfmt-rfc-style;
+           };
+ 
+           defaultDepsFile =
+diff --git a/pkgs/build-support/dotnet/add-nuget-deps/fetch-deps.sh b/pkgs/build-support/dotnet/add-nuget-deps/fetch-deps.sh
+index af560b96fcd5..4ffba4783677 100644
+--- a/pkgs/build-support/dotnet/add-nuget-deps/fetch-deps.sh
++++ b/pkgs/build-support/dotnet/add-nuget-deps/fetch-deps.sh
+@@ -7,5 +7,7 @@ genericBuild
+     @nugetToNix@/bin/nuget-to-nix "${NUGET_PACKAGES%/}"
+ ) > deps.nix
+ 
++@nixfmt@/bin/nixfmt deps.nix
++
+ mv deps.nix "$1"
+ echo "Succesfully wrote lockfile to $1"
+diff --git a/pkgs/development/compilers/dotnet/stage0.nix b/pkgs/development/compilers/dotnet/stage0.nix
+index e8be69d1f038..0a8a2b4a7b5c 100644
+--- a/pkgs/development/compilers/dotnet/stage0.nix
++++ b/pkgs/development/compilers/dotnet/stage0.nix
+@@ -7,6 +7,7 @@
+   nix,
+   cacert,
+   nuget-to-nix,
++  nixfmt-rfc-style,
+   dotnetCorePackages,
+   xmlstarlet,
+   patchNupkgs,
+@@ -94,6 +95,7 @@ let
+                   nix
+                   cacert
+                   nuget-to-nix
++                  nixfmt-rfc-style
+                 ];
+                 postPatch =
+                   old.postPatch or ""
+@@ -138,7 +140,10 @@ let
+                 --arg list "[ ''${depsFiles[*]} ]" \
+                 --argstr baseRid ${targetRid} \
+                 --arg otherRids '${lib.generators.toPretty { multiline = false; } otherRids}' \
+-                ) > "${toString prebuiltPackages.sourceFile}"
++                ) > deps.nix
++              nixfmt deps.nix
++
++              mv deps.nix "${toString prebuiltPackages.sourceFile}"
+               EOF
+             '';
+         };
+diff --git a/pkgs/development/tools/godot/3/mono/make-deps.nix b/pkgs/development/tools/godot/3/mono/make-deps.nix
+index 553b125dc635..b654576daced 100644
+--- a/pkgs/development/tools/godot/3/mono/make-deps.nix
++++ b/pkgs/development/tools/godot/3/mono/make-deps.nix
+@@ -1,9 +1,9 @@
+-{ godot3-mono, nuget-to-nix }:
++{ godot3-mono, nuget-to-nix, nixfmt-rfc-style }:
+ 
+ godot3-mono.overrideAttrs (self: base: {
+   pname = "godot3-mono-make-deps";
+ 
+-  nativeBuildInputs = base.nativeBuildInputs ++ [ nuget-to-nix ];
++  nativeBuildInputs = base.nativeBuildInputs ++ [ nuget-to-nix nixfmt-rfc-style ];
+ 
+   nugetDeps = null;
+   nugetSource = null;
+@@ -50,6 +50,7 @@ godot3-mono.overrideAttrs (self: base: {
+       nugetRestore modules/mono/editor/GodotTools/GodotTools.sln
+ 
+       nuget-to-nix nugetPackages > "$outdir"/deps.nix
++      nixfmt "$outdir"/deps.nix
+     popd > /dev/null
+   '';
+ 

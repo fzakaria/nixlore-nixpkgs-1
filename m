@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libevdevc: fix cross compilation, format with nixfmt
-Date: Tue, 03 Dec 2024 05:15:29 +0000
-Message-ID: <360169.merged.1733202929@nixpkgs.nixlore.dev>
-In-Reply-To: <360169@nixpkgs.nixlore.dev>
-References: <360169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Run GitHub Actions on automatic backport PRs
+Date: Tue, 03 Dec 2024 06:28:44 +0000
+Message-ID: <360260.merged.1733207324@nixpkgs.nixlore.dev>
+In-Reply-To: <360260@nixpkgs.nixlore.dev>
+References: <360260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360169
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360260
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as be8d39928e3c95d4adfc5119e18c8b6746e17916.
+Merged into master as dc19a018eecdcdf3d6b94fa43a8a1e131fa0fb12.

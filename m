@@ -1,66 +1,45 @@
-From: "genga" <genga898@gmail.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wgsl-analyzer: init at 0.8.1
-Date: Tue, 03 Dec 2024 22:42:22 +0000
-Message-ID: <361578.patch.740d2fb5ada2@nixpkgs.nixlore.dev>
-In-Reply-To: <361578@nixpkgs.nixlore.dev>
-References: <361578@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] dotnet: nixfmt output of nuget-to-nix
+Date: Tue, 03 Dec 2024 22:42:30 +0000
+Message-ID: <361579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361578/commits/740d2fb5ada22320273c20d78b51c64c6bcae44c
-X-GitHub-Login: genga898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361579
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-wgsl-analyzer: update meta
----
- pkgs/by-name/wg/wgsl-analyzer/package.nix | 40 +++++++++++++++++++++++
- 1 file changed, 40 insertions(+)
- create mode 100644 pkgs/by-name/wg/wgsl-analyzer/package.nix
+## Things done
 
-diff --git a/pkgs/by-name/wg/wgsl-analyzer/package.nix b/pkgs/by-name/wg/wgsl-analyzer/package.nix
-new file mode 100644
-index 000000000000..f432e31bdd9f
---- /dev/null
-+++ b/pkgs/by-name/wg/wgsl-analyzer/package.nix
-@@ -0,0 +1,40 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  rustPlatform,
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "wgsl-analyzer";
-+  version = "0.8.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "wgsl-analyzer";
-+    repo = "wgsl-analyzer";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-bhosTihbW89vkqp1ua0C1HGLJJdCNfRde98z4+IjkOc=";
-+  };
-+
-+  useFetchCargoVendor = true;
-+  cargoHash = "sha256-+SeVxobUh2o2xNVBgXf1AgGI6hpNkoDNzXcKfabKEVc=";
-+
-+  checkFlags = [
-+    # Imports failures
-+    "--skip=tests::parse_import"
-+    "--skip=tests::parse_import_colon"
-+    "--skip=tests::parse_string_import"
-+    "--skip=tests::struct_recover_3"
-+  ];
-+
-+  meta = {
-+    description = "Language server implementation for the WGSL shading language";
-+    homepage = "https://github.com/wgsl-analyzer/wgsl-analyzer";
-+    changelog = "https://github.com/wgsl-analyzer/wgsl-analyzer/releases/tag/v${version}";
-+    license = with lib.licenses; [
-+      asl20
-+      mit
-+    ];
-+    maintainers = with lib.maintainers; [ genga898 ];
-+    mainProgram = "wgsl-analyzer";
-+  };
-+}
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/361579
+base-commit: 5f5310b145379699303c2c276fcb87b28202a4fc

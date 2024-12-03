@@ -1,26 +1,18 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.blink-cmp: add updateScript
-Date: Tue, 03 Dec 2024 10:31:05 +0000
-Message-ID: <358078.rc1867460340@nixpkgs.nixlore.dev>
-In-Reply-To: <358078.rc1867277837@nixpkgs.nixlore.dev>
-References: <358078@nixpkgs.nixlore.dev> <358078.rc1867277837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotnet-{sdk,runtime,aspnetcore}_{6,7}: mark as EOL
+Date: Tue, 03 Dec 2024 12:54:41 +0000
+Message-ID: <358533.c2514486072@nixpkgs.nixlore.dev>
+In-Reply-To: <358533@nixpkgs.nixlore.dev>
+References: <358533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358078#discussion_r1867460340
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358533#issuecomment-2514486072
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/blink-cmp/default.nix b/pkgs/applications/editors/vim/plugins/blink-cmp/default.nix
-> @@ -32,6 +35,16 @@ vimUtils.buildVimPlugin {
->      mkdir -p target/release
->      ln -s ${blink-fuzzy-lib}/lib/libblink_cmp_fuzzy.${libExt} target/release/libblink_cmp_fuzzy.${libExt}
->    '';
-> +
-> +  passthru = {
-> +    updateScript = nix-update-script {
-> +      attrPath = "vimPlugins.blink-cmp.blink-fuzzy-lib";
-> +    };
+> But I am met with error: Package ‘dotnet-core-combined’ in /nix/store/ab78nf3ad8ly49zfyd3igw3f2n5q7fz4-source/pkgs/development/compilers/dotnet/build-dotnet.nix:212 is marked as insecure, refusing to evaluate..
+So far I've had to either:
 
-You're right. I usually use `nix-shell maintainers/scripts/update.nix`, but I though `nix-update` does the same by default, which turns out you also need to specify the `--use-update-script` flag for that. Thanks a lot for the info!
+You shouldn't be seeing this after removing all references to 6/7.  Maybe I don't understand exactly what you're doing.  Could you share the command used to reproduce it?

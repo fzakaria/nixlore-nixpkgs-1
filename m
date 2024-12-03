@@ -1,49 +1,52 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "573" <573@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] lima: 1.0.1 -> 1.0.2 and add version test
-Date: Tue, 03 Dec 2024 09:27:26 +0000
-Message-ID: <361378.c2513982089@nixpkgs.nixlore.dev>
-In-Reply-To: <361378@nixpkgs.nixlore.dev>
-References: <361378@nixpkgs.nixlore.dev>
+Subject: nix-info builds multiuser.drv and fails on a single user installation
+Date: Tue, 03 Dec 2024 09:29:02 +0000
+Message-ID: <361396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361378#issuecomment-2513982089
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/361396
+X-GitHub-Login: 573
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Describe the bug
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Running `nix-info -m` times out on a nix-on-droid setup.
 
-Command: `nixpkgs-review pr 361378`
+## Steps To Reproduce
+
+Steps to reproduce the behavior:
+
+1. nix shell nixpkgs#nix-info
+2. nix-info -m -d
+
+## Expected behavior
+
+Output for that platform
+
+## Screenshots
+
+## Additional context
+
+The process hangs indefinitly trying to build /ni/store/...-diagnostics-multiuser.drv
+
+https://github.com/nix-community/nix-on-droid/discussions/428
+
+## Metadata
+
+## Notify maintainers
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 4 packages built:
-
-- colima
-- lima
-- wapiti
-- wapiti.dist
+Note for maintainers: Please tag this issue in your PR.
 
 ---
-### `x86_64-darwin`
 
-  :white_check_mark: 6 packages built:
+Add a :+1: [reaction] to [issues you find important].
 
-- kubescape
-- lima
-- python311Packages.pyezviz
-- python311Packages.pyezviz.dist
-- python312Packages.pyezviz
-- python312Packages.pyezviz.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- httpx
-- lima
+GitHub: https://github.com/NixOS/nixpkgs/issues/361396

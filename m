@@ -1,27 +1,19 @@
 From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] chocolate-doom: 3.0.1 -> 3.1.0; adopt; modernize
-Date: Tue, 03 Dec 2024 22:49:25 +0000
-Message-ID: <361411.c2515710480@nixpkgs.nixlore.dev>
+Date: Tue, 03 Dec 2024 22:50:06 +0000
+Message-ID: <361411.r2476907751@nixpkgs.nixlore.dev>
 In-Reply-To: <361411@nixpkgs.nixlore.dev>
 References: <361411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361411#issuecomment-2515710480
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361411#pullrequestreview-2476907751
 X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Working great. Thanks for bumping it and taking ownership!
 
-Command: `nixpkgs-review pr 361411`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- chocolate-doom
-- chocolate-doom.man
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>

@@ -1,15 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "SebTM" <SebTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/apparmor: policy activation tristate and policy path support
-Date: Mon, 02 Dec 2024 20:56:54 +0000
-Message-ID: <356796.r2473882961@nixpkgs.nixlore.dev>
-In-Reply-To: <356796@nixpkgs.nixlore.dev>
-References: <356796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] protonmail-desktop: 1.0.6 -> 1.5.1 / fix update-script
+Date: Tue, 03 Dec 2024 09:34:22 +0000
+Message-ID: <356737.c2513997691@nixpkgs.nixlore.dev>
+In-Reply-To: <356737@nixpkgs.nixlore.dev>
+References: <356737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356796#pullrequestreview-2473882961
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356737#issuecomment-2513997691
+X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-do you think you could test your options in the nixos test?
+Updated to latest release, rebased due to treewide change on master, dropped darwin-support in derivation temporary until readded (please also add the update-script for darwin if you do so)

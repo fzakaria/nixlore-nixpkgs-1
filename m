@@ -1,15 +1,17 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: keeperfx (open source remake of the game: Dungeon Keeper)
-Date: Tue, 03 Dec 2024 21:11:44 +0000
-Message-ID: <361510.c2515559639@nixpkgs.nixlore.dev>
-In-Reply-To: <361510@nixpkgs.nixlore.dev>
-References: <361510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] ntpd-rs: 1.3.0 -> 1.3.1
+Date: Tue, 03 Dec 2024 21:12:21 +0000
+Message-ID: <361508.r2476763053@nixpkgs.nixlore.dev>
+In-Reply-To: <361508@nixpkgs.nixlore.dev>
+References: <361508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/361510#issuecomment-2515559639
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361508#pullrequestreview-2476763053
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I haven't tried to compile it, but last I checked KeeperFX was Windows-only. I think these instructions might be just for compiling the Windows version on Linux.
+Approved.
+
+Reviewed-by: getchoo <getchoo@users.noreply.github.com>

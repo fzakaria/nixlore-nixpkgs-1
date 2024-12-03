@@ -1,49 +1,58 @@
-From: "blitz" <blitz@users.noreply.github.com>
+From: "Julian Stecklina" <julian.stecklina@cyberus-technology.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lkrg: 0.9.5 -> 0.9.9
-Date: Tue, 03 Dec 2024 14:17:36 +0000
-Message-ID: <361465@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] linuxPackages.lkrg: use finalAttrs pattern
+Date: Tue, 03 Dec 2024 14:17:37 +0000
+Message-ID: <361465.patch.3398fff9b8ae@nixpkgs.nixlore.dev>
+In-Reply-To: <361465@nixpkgs.nixlore.dev>
+References: <361465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361465
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361465/commits/3398fff9b8aee3baf962d195a21c91e89d37b6c3
 X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-This PR supersedes #263950. It updates lkrg to its latest version and unbreaks it on newer kernels.
-
-The previous PR disabled some features by default: https://github.com/NixOS/nixpkgs/pull/263950#pullrequestreview-1716143424 Since these are also configurable via module parameters, this doesn't seem sensible and the user needs to do the right thing here.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/lkrg/default.nix | 20 ++++++++++++++------
+ 1 file changed, 14 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/361465
-base-commit: 322f2e45a59765a37140e1a5b76e438acc6f2504
+diff --git a/pkgs/os-specific/linux/lkrg/default.nix b/pkgs/os-specific/linux/lkrg/default.nix
+index 4d6118f8b9f8..4057b125f7fd 100644
+--- a/pkgs/os-specific/linux/lkrg/default.nix
++++ b/pkgs/os-specific/linux/lkrg/default.nix
+@@ -1,16 +1,24 @@
+-{ lib, stdenv, fetchpatch, fetchFromGitHub, kernel }:
++{
++  lib,
++  stdenv,
++  fetchpatch,
++  fetchFromGitHub,
++  kernel,
++}:
+ let
+-  isKernelRT = (kernel.structuredExtraConfig ? PREEMPT_RT) && (kernel.structuredExtraConfig.PREEMPT_RT == lib.kernel.yes);
++  isKernelRT =
++    (kernel.structuredExtraConfig ? PREEMPT_RT)
++    && (kernel.structuredExtraConfig.PREEMPT_RT == lib.kernel.yes);
+ in
+-stdenv.mkDerivation rec {
+-  name = "${pname}-${version}-${kernel.version}";
++stdenv.mkDerivation (finalAttrs: {
++  name = "${finalAttrs.pname}-${finalAttrs.version}-${kernel.version}";
+   pname = "lkrg";
+   version = "0.9.5";
+ 
+   src = fetchFromGitHub {
+     owner = "lkrg-org";
+     repo = "lkrg";
+-    rev = "v${version}";
++    rev = "v${finalAttrs.version}";
+     sha256 = "sha256-+yIKkTvfVbLnFBoXSKGebB1A8KqpaRmsLh8SsNuI9Dc=";
+   };
+   patches = [
+@@ -50,4 +58,4 @@ stdenv.mkDerivation rec {
+     platforms = platforms.linux;
+     broken = kernel.kernelOlder "5.10" || kernel.kernelAtLeast "6.1" || isKernelRT;
+   };
+-}
++})

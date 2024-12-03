@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "detroyejr" <detroyejr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] jetbrains.rider: use dotnet sdk 8 as sdk 7 has been marked insecure
-Date: Tue, 03 Dec 2024 21:43:36 +0000
-Message-ID: <361131.merged.1733262216@nixpkgs.nixlore.dev>
-In-Reply-To: <361131@nixpkgs.nixlore.dev>
-References: <361131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-24.11] qsv: 0.131.1 -> 0.138.0, build simplification
+Date: Tue, 03 Dec 2024 21:48:07 +0000
+Message-ID: <361116.c2515618832@nixpkgs.nixlore.dev>
+In-Reply-To: <361116@nixpkgs.nixlore.dev>
+References: <361116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361131
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361116#issuecomment-2515618832
+X-GitHub-Login: detroyejr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 605cadef9a347b3050beff4902aac0a2e39108f5.
+My guess is this has to do with switching to `useFetchCargoVendor` and this or some other change in the rust tooling hasn't made it into to 24.11?

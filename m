@@ -1,73 +1,23 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] eintopf.frontend: cleanup and modernize
-Date: Tue, 03 Dec 2024 13:34:22 +0000
-Message-ID: <361451.patch.1c91a0a70d0a@nixpkgs.nixlore.dev>
-In-Reply-To: <361451@nixpkgs.nixlore.dev>
-References: <361451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotnetCorePackages.patchNupkgs: fix patchelf usage
+Date: Tue, 03 Dec 2024 13:34:56 +0000
+Message-ID: <361450.c2514574520@nixpkgs.nixlore.dev>
+In-Reply-To: <361450@nixpkgs.nixlore.dev>
+References: <361450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361451/commits/1c91a0a70d0ae86c4c99d065511eee8aeab70487
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361450#issuecomment-2514574520
+X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b6176b5fd2941ddf40563bef9c1a4a7359b3102b)
----
- pkgs/by-name/ei/eintopf/frontend.nix | 29 +++++-----------------------
- 1 file changed, 5 insertions(+), 24 deletions(-)
+@corngood after discussing with a few .NET maintainers on discord, they pointed out that:
 
-diff --git a/pkgs/by-name/ei/eintopf/frontend.nix b/pkgs/by-name/ei/eintopf/frontend.nix
-index 17b12546abe1..08108d97081a 100644
---- a/pkgs/by-name/ei/eintopf/frontend.nix
-+++ b/pkgs/by-name/ei/eintopf/frontend.nix
-@@ -1,12 +1,12 @@
- {
-   stdenv,
-   fetchYarnDeps,
--  fixup-yarn-lock,
--  yarn,
-   src,
-   version,
-   nodejs,
-   eintopf,
-+  yarnConfigHook,
-+  yarnBuildHook,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -21,31 +21,12 @@ stdenv.mkDerivation (finalAttrs: {
-   };
- 
-   nativeBuildInputs = [
--    fixup-yarn-lock
-+    yarnConfigHook
-+    yarnBuildHook
-+    # Needed for executing package.json scripts
-     nodejs
--    yarn
-   ];
- 
--  configurePhase = ''
--    runHook preConfigure
--
--    export HOME=$(mktemp -d)
--    yarn config --offline set yarn-offline-mirror $offlineCache
--    fixup-yarn-lock yarn.lock
--    yarn --offline --frozen-lockfile --ignore-platform --ignore-scripts --no-progress --non-interactive install
--    patchShebangs node_modules
--
--    runHook postConfigure
--  '';
--
--  buildPhase = ''
--    runHook preBuild
--
--    yarn --offline build
--
--    runHook postBuild
--  '';
--
-   installPhase = ''
-     runHook preInstall
- 
+- `libicui18n.so` and `libicuuc.so` are dynamically loaded by `libSystem.Globalization.Native.so`;
+- `libz.so` was only loaded by .NET 8, in .NET 9 they've switched to a statically built version of `zlib-ng`;
+- `libssl.so.3` is dynamically loaded by `libSystem.Security.Cryptography.Native.OpenSsl.so`.
+
+So technically we do not need to `patchelf` the apphosts themselves, but we could instead patch them on the SDKs/runtimes and not need to patch any apphost at all unless if it's a self-contained deployment.
+
+What do you think about this?

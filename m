@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "reedriley" <reedriley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] simple-live-app: init at 1.7.5
-Date: Tue, 03 Dec 2024 19:00:35 +0000
-Message-ID: <360620.c2515356148@nixpkgs.nixlore.dev>
-In-Reply-To: <360620@nixpkgs.nixlore.dev>
-References: <360620@nixpkgs.nixlore.dev>
+Subject: Re: KDE Plasma freezes after entering password on NixOS 24.11
+Date: Tue, 03 Dec 2024 19:25:57 +0000
+Message-ID: <360678.c2515403644@nixpkgs.nixlore.dev>
+In-Reply-To: <360678@nixpkgs.nixlore.dev>
+References: <360678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360620#issuecomment-2515356148
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/360678#issuecomment-2515403644
+X-GitHub-Login: reedriley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4917
+I think I'm seeing this as well, on nixos-unstable (ac35b104800bff9028425fec3b6e8a41de2bbfff).  sddm + plasma6 + wayland.

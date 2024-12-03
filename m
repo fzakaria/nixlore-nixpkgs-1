@@ -1,17 +1,15 @@
-From: "tricktron" <tricktron@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] angular-language-server: 18.2.0 -> 19.0.3
-Date: Tue, 03 Dec 2024 09:25:25 +0000
-Message-ID: <360805.r2475050874@nixpkgs.nixlore.dev>
-In-Reply-To: <360805@nixpkgs.nixlore.dev>
-References: <360805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] thunderbird-bin-unwrapped: 128.4.3esr -> 128.5.0esr
+Date: Tue, 03 Dec 2024 10:02:18 +0000
+Message-ID: <360776.merged.1733220138@nixpkgs.nixlore.dev>
+In-Reply-To: <360776@nixpkgs.nixlore.dev>
+References: <360776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360805#pullrequestreview-2475050874
-X-GitHub-Login: tricktron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360776
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: tricktron <tricktron@users.noreply.github.com>
+Merged into release-24.05 as bcb68885668cccec12276bbb379f8f2557aa06ce.

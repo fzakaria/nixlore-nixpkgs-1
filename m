@@ -1,26 +1,37 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "Freed-Wu" <Freed-Wu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] dotnet-outdated: don't build for EOL sdks
-Date: Tue, 03 Dec 2024 15:10:50 +0000
-Message-ID: <361471.c2514838673@nixpkgs.nixlore.dev>
-In-Reply-To: <361471@nixpkgs.nixlore.dev>
-References: <361471@nixpkgs.nixlore.dev>
+Subject: Package request: wemeet
+Date: Tue, 03 Dec 2024 15:17:22 +0000
+Message-ID: <361472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361471#issuecomment-2514838673
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/361472
+X-GitHub-Login: Freed-Wu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Project description
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Tencent Video Conferencing, tencent meeting
 
-Command: `nixpkgs-review pr 361471`
+## Metadata
+
+* homepage URL: https://meeting.tencent.com
+* source URL: https://updatecdn.meeting.qq.com/cos/bb4001c715553579a8b3e496233331d4/TencentMeeting_0300000000_3.19.0.401_x86_64_default.publish.deb
+https://updatecdn.meeting.qq.com/cos/0f96a97b0aaea9b9d5d2c2b912ede656/TencentMeeting_0300000000_3.19.0.401_arm64_default.publish.deb
+* license: unfree
+* platforms: unix, linux, darwin, ...
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+Note for maintainers: Please tag this issue in your PR.
 
-- dotnet-outdated
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/361472

@@ -1,77 +1,47 @@
-From: "ninelore" <ninelore@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: systemd-run0: PAM failure after successful auth
-Date: Tue, 03 Dec 2024 23:21:36 +0000
-Message-ID: <361592@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.timm: 1.0.11 -> 1.0.12
+Date: Tue, 03 Dec 2024 23:27:13 +0000
+Message-ID: <361593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/361592
-X-GitHub-Login: ninelore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361593
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Describe the bug
+## Things done
 
-Ive encountered a weird issue with systemd-run0 after todays unstable update
+Changelog: https://github.com/huggingface/pytorch-image-models/blob/v1.0.12/README.md#whats-new
 
-it authenticated successfully, but fails afterwards for an unknown reason
-```
-# journal
-Dez 03 23:14:05 9l-zephyr polkitd[10673]: Registered Authentication Agent for unix-process:13230:124666 (system bus name :1.164 [/run/current-system/sw/bin/pkttyagent --notify-fd 10 --fallback], object path /org/freedesktop/PolicyKit1/AuthenticationAgent, locale en_GB.UTF-8)
-Dez 03 23:14:05 9l-zephyr polkitd[10673]: 23:14:05.334: Registered Authentication Agent for unix-process:13230:124666 (system bus name :1.164 [/run/current-system/sw/bin/pkttyagent --notify-fd 10 --fallback], object path /org/freedesktop/PolicyKit1/AuthenticationAgent, locale en_GB.UTF-8)
-Dez 03 23:14:05 9l-zephyr .gnome-shell-wr[4881]: polkitAuthenticationAgent: Received 2 identities that can be used for authentication. Only considering one.
-Dez 03 23:14:08 9l-zephyr polkitd[10673]: Operator of unix-session:2 successfully authenticated as unix-user:9l to gain TEMPORARY authorization for action org.freedesktop.systemd1.manage-units for system-bus-name::1.163 [/etc/profiles/per-user/9l/bin/run0 echo] (owned by unix-user:9l)
-Dez 03 23:14:08 9l-zephyr polkitd[10673]: 23:14:08.007: Operator of unix-session:2 successfully authenticated as unix-user:9l to gain TEMPORARY authorization for action org.freedesktop.systemd1.manage-units for system-bus-name::1.163 [/etc/profiles/per-user/9l/bin/run0 echo] (owned by unix-user:9l)
-Dez 03 23:14:08 9l-zephyr systemd[1]: Starting /nix/store/b1wvkjx96i3s7wblz38ya0zr8i93zbc5-coreutils-9.5/bin/echo...
-Dez 03 23:14:08 9l-zephyr (echo)[13252]: pam_warn(systemd-run0:account): function=[pam_sm_acct_mgmt] flags=0x8000 service=[systemd-run0] terminal=[/dev/pts/3] user=[root] ruser=[<unknown>] rhost=[<unknown>]
-Dez 03 23:14:08 9l-zephyr (echo)[13252]: PAM failed: Authentication failure
-Dez 03 23:14:08 9l-zephyr (echo)[13252]: run-u163.service: Failed to set up PAM session: Operation not permitted
-Dez 03 23:14:08 9l-zephyr (echo)[13252]: run-u163.service: Failed at step PAM spawning /nix/store/b1wvkjx96i3s7wblz38ya0zr8i93zbc5-coreutils-9.5/bin/echo: Operation not permitted
-Dez 03 23:14:08 9l-zephyr systemd[1]: run-u163.service: Main process exited, code=exited, status=224/PAM
-Dez 03 23:14:08 9l-zephyr systemd[1]: run-u163.service: Failed with result 'exit-code'.
-Dez 03 23:14:08 9l-zephyr systemd[1]: Failed to start /nix/store/b1wvkjx96i3s7wblz38ya0zr8i93zbc5-coreutils-9.5/bin/echo.
-```
-## Steps To Reproduce
-
-Steps to reproduce the behavior:
-
-1. use nixos-unstable @ 55d15ad12a74eb7d4646254e13638ad0c4128776
-2. run `run0`
-
-## Expected behavior
-
-run command elevated
-
-## Screenshots
-
-![image](https://github.com/user-attachments/assets/796af3c6-73cf-46c1-9949-6964d49a4872)
-
-## Additional context
-
-## Metadata
-```
-❯ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.12.1-cachyos, NixOS, 25.05 (Warbler), 25.05.20241203.55d15ad`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.25.2`
- - nixpkgs: `/nix/store/vqhkmj60457j8nrw9vb94ln40rkic1p6-source`
-```
-## Notify maintainers
-
-@flokli @kloenk
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/361592
+GitHub: https://github.com/NixOS/nixpkgs/pull/361593
+base-commit: 929a9fd3dc4b0fbe48d133a8237fd3620bee2599

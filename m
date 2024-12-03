@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.aiortm: 0.9.37 -> 0.9.38
-Date: Tue, 03 Dec 2024 09:09:59 +0000
-Message-ID: <361030.merged.1733216999@nixpkgs.nixlore.dev>
-In-Reply-To: <361030@nixpkgs.nixlore.dev>
-References: <361030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.boto3-stubs: 1.35.71 -> 1.35.72, python312Packages.botocore-stubs: 1.35.71 -> 1.35.72
+Date: Tue, 03 Dec 2024 09:11:47 +0000
+Message-ID: <361028.merged.1733217107@nixpkgs.nixlore.dev>
+In-Reply-To: <361028@nixpkgs.nixlore.dev>
+References: <361028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361030
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361028
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 73e858617d13b01243d498e8750f3762db62558e.
+Merged into master as d5088bef28d048ef9a98455765dbbb9ba1340954.

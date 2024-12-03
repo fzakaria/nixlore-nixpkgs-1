@@ -1,44 +1,38 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/13] gnome.updateScript: Fetch cache.json from download.gnome.org/sources
-Date: Tue, 03 Dec 2024 21:51:44 +0000
-Message-ID: <361570.patch.768870130db9@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_02/13]_evolution:_3.54.1_=E2=86=92_3.54.2?=
+Date: Tue, 03 Dec 2024 21:51:45 +0000
+Message-ID: <361570.patch.8509fad1ca24@nixpkgs.nixlore.dev>
 In-Reply-To: <361570@nixpkgs.nixlore.dev>
 References: <361570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361570/commits/768870130db92326f0fbe28181778e34ff61ba69
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361570/commits/8509fad1ca241d15ab5d0bc9c72c7557c7b7988f
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ftp.gnome.org/pub/GNOME/sources already redirects to download.gnome.org/sources. For some reason sometimes
-I get "Application is not available" when using the former link but this does not happen with the latter.
-
-(cherry picked from commit 3bc8b401c1137084aff0041b9ab657f9f2969cd0)
+https://gitlab.gnome.org/GNOME/evolution/-/compare/3.54.1...3.54.2
+(cherry picked from commit dceede07386180883ae5f948dbe15e82739a6ef9)
 ---
- pkgs/desktops/gnome/find-latest-version.py | 4 ++--
+ .../networking/mailreaders/evolution/evolution/default.nix    | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome/find-latest-version.py b/pkgs/desktops/gnome/find-latest-version.py
-index 1cc2b55fadb3..d921fd7366cb 100644
---- a/pkgs/desktops/gnome/find-latest-version.py
-+++ b/pkgs/desktops/gnome/find-latest-version.py
-@@ -102,7 +102,7 @@ def make_version_policy(
+diff --git a/pkgs/applications/networking/mailreaders/evolution/evolution/default.nix b/pkgs/applications/networking/mailreaders/evolution/evolution/default.nix
+index 7b948ccdddf0..b8d1c3740e44 100644
+--- a/pkgs/applications/networking/mailreaders/evolution/evolution/default.nix
++++ b/pkgs/applications/networking/mailreaders/evolution/evolution/default.nix
+@@ -45,11 +45,11 @@
  
- def find_versions(package_name: str, version_policy: VersionPolicy) -> List[Version]:
-     # The structure of cache.json: https://gitlab.gnome.org/Infrastructure/sysadmin-bin/blob/master/ftpadmin#L762
--    cache = json.loads(requests.get(f"https://ftp.gnome.org/pub/GNOME/sources/{package_name}/cache.json").text)
-+    cache = json.loads(requests.get(f"https://download.gnome.org/sources/{package_name}/cache.json").text)
-     if type(cache) != list or cache[0] != 4:
-         raise Exception("Unknown format of cache.json file.")
+ stdenv.mkDerivation rec {
+   pname = "evolution";
+-  version = "3.54.1";
++  version = "3.54.2";
  
-@@ -117,7 +117,7 @@ parser = argparse.ArgumentParser(
- )
- parser.add_argument(
-     "package-name",
--    help="Name of the directory in https://ftp.gnome.org/pub/GNOME/sources/ containing the package.",
-+    help="Name of the directory in https://download.gnome.org/sources/ containing the package.",
- )
- parser.add_argument(
-     "version-policy",
+   src = fetchurl {
+     url = "mirror://gnome/sources/evolution/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    hash = "sha256-qEQzdJd6AcY70Dr9tcY+c6SOZ0XX1Fm08mgj3Vz5lxs=";
++    hash = "sha256-7eopEv/bZZnA6gKJw6muIBe/43oI14IjWEUhqlaGtXY=";
+   };
+ 
+   nativeBuildInputs = [

@@ -1,30 +1,17 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] dotnet: improve buildDotnetGlobalTool
-Date: Tue, 03 Dec 2024 14:20:35 +0000
-Message-ID: <361464.c2514701824@nixpkgs.nixlore.dev>
-In-Reply-To: <361464@nixpkgs.nixlore.dev>
-References: <361464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/doc/rl-2505: document retroarch refactoring changes
+Date: Tue, 03 Dec 2024 14:21:02 +0000
+Message-ID: <361421.r2475830968@nixpkgs.nixlore.dev>
+In-Reply-To: <361421@nixpkgs.nixlore.dev>
+References: <361421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361464#issuecomment-2514701824
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361421#pullrequestreview-2475830968
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 361464`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- csharpier
-- fable
-- gitversion
-- pbm
-- upgrade-assistant
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>

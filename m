@@ -1,15 +1,17 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "tricktron" <tricktron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fsautocomplete: 0.73.2 -> 0.75.0
-Date: Tue, 03 Dec 2024 09:24:20 +0000
-Message-ID: <360986.c2513975362@nixpkgs.nixlore.dev>
-In-Reply-To: <360986@nixpkgs.nixlore.dev>
-References: <360986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] angular-language-server: 18.2.0 -> 19.0.3
+Date: Tue, 03 Dec 2024 09:25:25 +0000
+Message-ID: <360805.r2475050874@nixpkgs.nixlore.dev>
+In-Reply-To: <360805@nixpkgs.nixlore.dev>
+References: <360805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360986#issuecomment-2513975362
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360805#pullrequestreview-2475050874
+X-GitHub-Login: tricktron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build fsautocomplete
+Approved.
+
+Reviewed-by: tricktron <tricktron@users.noreply.github.com>

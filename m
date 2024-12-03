@@ -1,17 +1,15 @@
-From: "Titaniumtown" <Titaniumtown@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/conduit: add global.registration_token option
-Date: Mon, 02 Dec 2024 15:18:05 +0000
-Message-ID: <267930.r2472999393@nixpkgs.nixlore.dev>
-In-Reply-To: <267930@nixpkgs.nixlore.dev>
-References: <267930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qgis: enable tests
+Date: Tue, 03 Dec 2024 07:30:30 +0000
+Message-ID: <267919.c2513752678@nixpkgs.nixlore.dev>
+In-Reply-To: <267919@nixpkgs.nixlore.dev>
+References: <267919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267930#pullrequestreview-2472999393
-X-GitHub-Login: Titaniumtown
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267919#issuecomment-2513752678
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Titaniumtown <Titaniumtown@users.noreply.github.com>
+PR is rebased on latest master.

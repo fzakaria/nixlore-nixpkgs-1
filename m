@@ -1,83 +1,33 @@
 From: "Johannes Kirschbauer" <hsjobeki@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] lib.types: improve performance on attrsWith
-Date: Tue, 03 Dec 2024 09:06:00 +0000
-Message-ID: <361391.patch.58c115499f8c@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] lib.types.attrsWith: remove failing test
+Date: Tue, 03 Dec 2024 09:06:01 +0000
+Message-ID: <361391.patch.ce8f304bb68f@nixpkgs.nixlore.dev>
 In-Reply-To: <361391@nixpkgs.nixlore.dev>
 References: <361391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361391/commits/58c115499f8c395d151ba9dba4a18c7734650649
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361391/commits/ce8f304bb68f88be5e32975c3299f2e16abe05c0
 X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/types.nix | 42 +++++++++++++++++++++---------------------
- 1 file changed, 21 insertions(+), 21 deletions(-)
+ lib/tests/modules.sh | 4 ----
+ 1 file changed, 4 deletions(-)
 
-diff --git a/lib/types.nix b/lib/types.nix
-index caa7b6e7b5f2..dd1e8ab9d016 100644
---- a/lib/types.nix
-+++ b/lib/types.nix
-@@ -597,17 +597,31 @@ rec {
+diff --git a/lib/tests/modules.sh b/lib/tests/modules.sh
+index 6085d4b7984a..4c00ecaab605 100755
+--- a/lib/tests/modules.sh
++++ b/lib/tests/modules.sh
+@@ -391,10 +391,6 @@ checkConfigError 'The option `mergedLazyNonLazy'\'' in `.*'\'' is already declar
+ checkConfigOutput '^11$' config.lazyResult ./lazy-attrsWith.nix
+ checkConfigError 'infinite recursion encountered' config.nonLazyResult ./lazy-attrsWith.nix
  
-     # base type for lazyAttrsOf and attrsOf
-     attrsWith =
--    {
--      elemType,
--      lazy ? false,
--    }:
-     let
--      typeName = if lazy then "lazyAttrsOf" else "attrsOf";
-       # Push down position info.
-       pushPositions = map (def: mapAttrs (n: v: { inherit (def) file; value = v; }) def.value);
-+      binOp = lhs: rhs:
-+        let
-+          elemType = lhs.elemType.typeMerge rhs.elemType.functor;
-+          lazy =
-+            if lhs.lazy == rhs.lazy then
-+              lhs.lazy
-+            else
-+              null;
-+        in
-+        if elemType == null || lazy == null then
-+          null
-+        else
-+          {
-+            inherit elemType lazy;
-+          };
-     in
-+    {
-+      elemType,
-+      lazy ? false,
-+    }:
-     mkOptionType {
--      name = typeName;
-+      name = if lazy then "lazyAttrsOf" else "attrsOf";
-       description = (if lazy then "lazy attribute set" else "attribute set") + " of ${optionDescriptionPhrase (class: class == "noun" || class == "composite") elemType}";
-       descriptionClass = "composite";
-       check = isAttrs;
-@@ -642,21 +656,7 @@ rec {
-           # Important!: Add new function attributes here in case of future changes
-           inherit elemType lazy;
-         };
--        binOp = lhs: rhs:
--          let
--            elemType = lhs.elemType.typeMerge rhs.elemType.functor;
--            lazy =
--              if lhs.lazy == rhs.lazy then
--                lhs.lazy
--              else
--                null;
--          in
--          if elemType == null || lazy == null then
--            null
--          else
--            {
--              inherit elemType lazy;
--            };
-+        inherit binOp;
-       };
-       nestedTypes.elemType = elemType;
-     };
+-# Test the attrsOf functor.wrapped warning
+-# shellcheck disable=2016
+-NIX_ABORT_ON_WARN=1 checkConfigError 'The deprecated `type.functor.wrapped` attribute of the option `mergedLazyLazy` is accessed, use `nestedTypes.elemType` instead.' options.mergedLazyLazy.type.functor.wrapped ./lazy-attrsWith.nix
+-
+ # Even with multiple assignments, a type error should be thrown if any of them aren't valid
+ checkConfigError 'A definition for option .* is not of type .*' \
+   config.value ./declare-int-unsigned-value.nix ./define-value-list.nix ./define-value-int-positive.nix

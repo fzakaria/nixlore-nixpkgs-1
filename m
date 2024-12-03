@@ -1,17 +1,49 @@
-From: "tmplt" <tmplt@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mujoco: 3.2.5 -> 3.2.6
-Date: Tue, 03 Dec 2024 00:02:07 +0000
-Message-ID: <361252.r2474184444@nixpkgs.nixlore.dev>
-In-Reply-To: <361252@nixpkgs.nixlore.dev>
-References: <361252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.holidays: 0.61 -> 0.62
+Date: Tue, 03 Dec 2024 00:02:10 +0000
+Message-ID: <361260.c2513228134@nixpkgs.nixlore.dev>
+In-Reply-To: <361260@nixpkgs.nixlore.dev>
+References: <361260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361252#pullrequestreview-2474184444
-X-GitHub-Login: tmplt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361260#issuecomment-2513228134
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: tmplt <tmplt@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 361260`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 24 packages built:
+
+- arelle (python312Packages.arelle)
+- arelle.dist (python312Packages.arelle.dist)
+- arelle.doc (python312Packages.arelle.doc)
+- calcure
+- calcure.dist
+- home-assistant-component-tests.holiday
+- home-assistant-component-tests.workday
+- python311Packages.arelle
+- python311Packages.arelle-headless
+- python311Packages.arelle-headless.dist
+- python311Packages.arelle-headless.doc
+- python311Packages.arelle.dist
+- python311Packages.arelle.doc
+- python311Packages.holidays
+- python311Packages.holidays.dist
+- python311Packages.prophet
+- python311Packages.prophet.dist
+- python312Packages.arelle-headless
+- python312Packages.arelle-headless.dist
+- python312Packages.arelle-headless.doc
+- python312Packages.holidays
+- python312Packages.holidays.dist
+- python312Packages.prophet
+- python312Packages.prophet.dist

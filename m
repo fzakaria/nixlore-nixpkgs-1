@@ -1,17 +1,29 @@
-From: "Cadair" <Cadair@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Klipper flash script is broken
-Date: Tue, 03 Dec 2024 10:44:09 +0000
-Message-ID: <279552.c2514188168@nixpkgs.nixlore.dev>
-In-Reply-To: <279552@nixpkgs.nixlore.dev>
-References: <279552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zulip: build package from source
+Date: Tue, 03 Dec 2024 15:32:42 +0000
+Message-ID: <279545.rc1867949826@nixpkgs.nixlore.dev>
+In-Reply-To: <279545.patch.0b129ef14b86@nixpkgs.nixlore.dev>
+References: <279545@nixpkgs.nixlore.dev> <279545.patch.0b129ef14b86@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279552#issuecomment-2514188168
-X-GitHub-Login: Cadair
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279545#discussion_r1867949826
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> That said, I'm not exactly sure whether we should fix klipper-firmware or klipper-flash in this case.
+> diff --git a/pkgs/by-name/zu/zulip/package.nix b/pkgs/by-name/zu/zulip/package.nix
+> @@ -1,35 +1,72 @@
+> [...]
+>  
+> -  extraInstallCommands = ''
+> -    install -m 444 -D ${appimageContents}/zulip.desktop $out/share/applications/zulip.desktop
+> -    install -m 444 -D ${appimageContents}/usr/share/icons/hicolor/512x512/apps/zulip.png \
+> -      $out/share/icons/hicolor/512x512/apps/zulip.png
+> -    substituteInPlace $out/share/applications/zulip.desktop \
+> -      --replace-fail 'Exec=AppRun' 'Exec=${pname}'
+> +    makeShellWrapper '${electron_32}/bin/electron' "$out/bin/zulip" \
 
-I have just ran into this, it would be nice to have a way to flash the pre-compiled binary. I am building my nixos derivation on a much more powerful machine than the pi, so having a way to not have to compile the firmware (even if it's quite small) on the pi would be nice.
+```suggestion
+    makeShellWrapper '${lib.getExe electron_32}' "$out/bin/zulip" \
+```

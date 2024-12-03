@@ -1,40 +1,112 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "nicoo" <nicoo@mur.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lib.packagesFromDirectoryRecursive: refactor (v2)
-Date: Tue, 03 Dec 2024 11:18:24 +0000
-Message-ID: <361424@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lib.packagesFromDirectoryRecursive: refactor, again
+Date: Tue, 03 Dec 2024 11:18:25 +0000
+Message-ID: <361424.patch.1db8650fb467@nixpkgs.nixlore.dev>
+In-Reply-To: <361424@nixpkgs.nixlore.dev>
+References: <361424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361424/commits/1db8650fb4671b1495064d3fb2e99ca3457c1ff8
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Second go at #359941
+This is a second take on #359941, which was reverted by
+  940db5766a966b5586b53359bb785badac6c5662.
 
-An assertion was too restrictive and broke the installer's tests, due to `directory` being a symlink.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS test](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) `installer`
-  - [x] `nix-instantiate --eval --strict lib/tests/misc.nix`
-  - [x] `nix-build lib/tests/release.nix`
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Silvan Mosberger <github@infinisil.com>
 ---
+ lib/filesystem.nix | 72 +++++++++++++++++-----------------------------
+ 1 file changed, 26 insertions(+), 46 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/361424
-base-commit: 42b2d9e78979c3df637916721e6373d99016503d
+diff --git a/lib/filesystem.nix b/lib/filesystem.nix
+index 5a78bcca4ebd..753088f7542d 100644
+--- a/lib/filesystem.nix
++++ b/lib/filesystem.nix
+@@ -18,7 +18,10 @@ let
+     ;
+ 
+   inherit (lib.filesystem)
++    pathIsDirectory
++    pathIsRegularFile
+     pathType
++    packagesFromDirectoryRecursive
+     ;
+ 
+   inherit (lib.strings)
+@@ -361,51 +364,28 @@ in
+       ...
+     }:
+     let
+-      # Determine if a directory entry from `readDir` indicates a package or
+-      # directory of packages.
+-      directoryEntryIsPackage = basename: type:
+-        type == "directory" || hasSuffix ".nix" basename;
+-
+-      # List directory entries that indicate packages in the given `path`.
+-      packageDirectoryEntries = path:
+-        filterAttrs directoryEntryIsPackage (readDir path);
+-
+-      # Transform a directory entry (a `basename` and `type` pair) into a
+-      # package.
+-      directoryEntryToAttrPair = subdirectory: basename: type:
+-        let
+-          path = subdirectory + "/${basename}";
+-        in
+-        if type == "regular"
+-        then
+-        {
+-          name = removeSuffix ".nix" basename;
+-          value = callPackage path { };
+-        }
+-        else
+-        if type == "directory"
+-        then
+-        {
+-          name = basename;
+-          value = packagesFromDirectory path;
+-        }
+-        else
+-        throw
+-          ''
+-            lib.filesystem.packagesFromDirectoryRecursive: Unsupported file type ${type} at path ${toString subdirectory}
+-          '';
+-
+-      # Transform a directory into a package (if there's a `package.nix`) or
+-      # set of packages (otherwise).
+-      packagesFromDirectory = path:
+-        let
+-          defaultPackagePath = path + "/package.nix";
+-        in
+-        if pathExists defaultPackagePath
+-        then callPackage defaultPackagePath { }
+-        else mapAttrs'
+-          (directoryEntryToAttrPair path)
+-          (packageDirectoryEntries path);
++      inherit (lib.path) append;
++      defaultPath = append directory "package.nix";
+     in
+-    packagesFromDirectory directory;
++    if pathExists defaultPath then
++      # if `${directory}/package.nix` exists, call it directly
++      callPackage defaultPath {}
++    else lib.concatMapAttrs (name: type:
++      # otherwise, for each directory entry
++      let path = append directory name; in
++      if type == "directory" then {
++        # recurse into directories
++        "${name}" = packagesFromDirectoryRecursive {
++          inherit callPackage;
++          directory = path;
++        };
++      } else if type == "regular" && hasSuffix ".nix" name then {
++        # call .nix files
++        "${lib.removeSuffix ".nix" name}" = callPackage path {};
++      } else if type == "regular" then {
++        # ignore non-nix files
++      } else throw ''
++        lib.filesystem.packagesFromDirectoryRecursive: Unsupported file type ${type} at path ${toString path}
++      ''
++    ) (builtins.readDir directory);
+ }

@@ -1,17 +1,19 @@
-From: "sodiboo" <sodiboo@users.noreply.github.com>
+From: "petrosagg" <petrosagg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] treewide: remove unused {lib,}clang from more build closures
-Date: Tue, 03 Dec 2024 20:55:32 +0000
-Message-ID: <361298.c2515533191@nixpkgs.nixlore.dev>
-In-Reply-To: <361298@nixpkgs.nixlore.dev>
-References: <361298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] materialize: fix on darwin + various improvements
+Date: Tue, 03 Dec 2024 20:56:27 +0000
+Message-ID: <361500.r2476736178@nixpkgs.nixlore.dev>
+In-Reply-To: <361500@nixpkgs.nixlore.dev>
+References: <361500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361298#issuecomment-2515533191
-X-GitHub-Login: sodiboo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361500#pullrequestreview-2476736178
+X-GitHub-Login: petrosagg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I am handling the `materialize` case in #361500 (along with the `libclang` removal).
+Approved.
 
-i've dropped the commit for `materialize` from this one, then.
+changes look good, thanks for handling this!
+
+Reviewed-by: petrosagg <petrosagg@users.noreply.github.com>

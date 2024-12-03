@@ -1,15 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gerrit: 3.10.3 -> 3.11.0
-Date: Tue, 03 Dec 2024 18:20:52 +0000
-Message-ID: <361332.merged.1733250052@nixpkgs.nixlore.dev>
-In-Reply-To: <361332@nixpkgs.nixlore.dev>
-References: <361332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.moderngl-window: 3.0.2 -> 3.0.3
+Date: Tue, 03 Dec 2024 18:21:20 +0000
+Message-ID: <361427.r2476482376@nixpkgs.nixlore.dev>
+In-Reply-To: <361427@nixpkgs.nixlore.dev>
+References: <361427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361332
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361427#pullrequestreview-2476482376
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c1081926c8c620a7a10a6e886a9d2a00d8c0235f.
+New optional dependency `av`.

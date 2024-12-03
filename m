@@ -1,15 +1,55 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] chrpath: 0.17 -> 0.18
-Date: Tue, 03 Dec 2024 19:03:15 +0000
-Message-ID: <361519.merged.1733252595@nixpkgs.nixlore.dev>
-In-Reply-To: <361519@nixpkgs.nixlore.dev>
-References: <361519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tinymist: 0.12.4 -> 0.12.8
+Date: Tue, 03 Dec 2024 19:04:06 +0000
+Message-ID: <361429.c2515362181@nixpkgs.nixlore.dev>
+In-Reply-To: <361429@nixpkgs.nixlore.dev>
+References: <361429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361519
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361429#issuecomment-2515362181
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 12fddc422a4caa0b64d013fec95a2ea9e0c3bcd5.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 361429`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- tinymist
+- vimPlugins.typst-preview-nvim
+- vscode-extensions.myriad-dreamin.tinymist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- tinymist
+- vimPlugins.typst-preview-nvim
+- vscode-extensions.myriad-dreamin.tinymist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- tinymist
+- vimPlugins.typst-preview-nvim
+- vscode-extensions.myriad-dreamin.tinymist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- tinymist
+- vimPlugins.typst-preview-nvim
+- vscode-extensions.myriad-dreamin.tinymist

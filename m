@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] godot_4: compile with BuildID
-Date: Tue, 03 Dec 2024 14:30:10 +0000
-Message-ID: <351246.merged.1733236210@nixpkgs.nixlore.dev>
-In-Reply-To: <351246@nixpkgs.nixlore.dev>
-References: <351246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glaze: init at 4.0.0
+Date: Tue, 03 Dec 2024 19:05:44 +0000
+Message-ID: <351455.c2515365174@nixpkgs.nixlore.dev>
+In-Reply-To: <351455@nixpkgs.nixlore.dev>
+References: <351455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351246
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351455#issuecomment-2515365174
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 66f69bdbdec603454173ed340642bf3d13989d1e.
+Superseded by https://github.com/NixOS/nixpkgs/pull/353255

@@ -1,123 +1,47 @@
-From: "Volker Diels-Grabsch" <v@njh.eu>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ocamlPackages.melange: init at 4.0.1-52 + 4.0.0-51 + 4.0.0-414
-Date: Tue, 03 Dec 2024 16:32:51 +0000
-Message-ID: <361484.patch.3161c72d6142@nixpkgs.nixlore.dev>
-In-Reply-To: <361484@nixpkgs.nixlore.dev>
-References: <361484@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] oneanime: init at 1.3.6
+Date: Tue, 03 Dec 2024 16:33:22 +0000
+Message-ID: <361485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361484/commits/3161c72d6142564351ab81dec6ac208ca53cff51
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361485
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 97d45f98f22f39d6af400a45028221feda64c56e)
----
- .../tools/ocaml/melange/default.nix           | 83 +++++++++++++++++++
- pkgs/top-level/ocaml-packages.nix             |  2 +
- 2 files changed, 85 insertions(+)
- create mode 100644 pkgs/development/tools/ocaml/melange/default.nix
+oneanime: Anime1 third-party client with bullet screen. https://github.com/Predidit/oneAnime
 
-diff --git a/pkgs/development/tools/ocaml/melange/default.nix b/pkgs/development/tools/ocaml/melange/default.nix
-new file mode 100644
-index 000000000000..c81ca2a6cf56
---- /dev/null
-+++ b/pkgs/development/tools/ocaml/melange/default.nix
-@@ -0,0 +1,83 @@
-+{
-+  buildDunePackage,
-+  cmdliner,
-+  cppo,
-+  dune-build-info,
-+  fetchurl,
-+  jq,
-+  lib,
-+  makeWrapper,
-+  menhirLib,
-+  merlin,
-+  nodejs,
-+  ocaml,
-+  ounit2,
-+  ppxlib,
-+  reason,
-+  stdenv,
-+  tree,
-+}:
-+
-+let
-+  pname = "melange";
-+  versionHash =
-+    if lib.versionAtLeast ocaml.version "5.2" then
-+      {
-+        version = "4.0.1-52";
-+        hash = "sha256-kUlChqQtLX7zh90GK23ibMqyI/MIp0sMYLjkPX9vdTc=";
-+      }
-+    else if lib.versionAtLeast ocaml.version "5.1" then
-+      {
-+        version = "4.0.0-51";
-+        hash = "sha256-940Yzp1ZXnN6mKVWY+nqKjn4qtBUJR5eHE55OTjGvdU=";
-+      }
-+    else
-+      {
-+        version = "4.0.0-414";
-+        hash = "sha256-PILDOXYIyLvfv1sSwP6WSdCiXfpYdnct7WMw3jHBLJM=";
-+      };
-+  version = versionHash.version;
-+  hash = versionHash.hash;
-+in
-+buildDunePackage {
-+  inherit pname;
-+  inherit version;
-+  minimalOCamlVersion = "4.14";
-+  src = fetchurl {
-+    url = "https://github.com/melange-re/${pname}/releases/download/${version}/${pname}-${version}.tbz";
-+    inherit hash;
-+  };
-+  nativeBuildInputs = [
-+    cppo
-+    makeWrapper
-+  ];
-+  propagatedBuildInputs = [
-+    cmdliner
-+    dune-build-info
-+    menhirLib
-+    ppxlib
-+  ];
-+  doCheck = true;
-+  nativeCheckInputs = [
-+    jq
-+    merlin
-+    nodejs
-+    reason
-+    tree
-+  ];
-+  checkInputs = [
-+    ounit2
-+  ];
-+  postInstall = ''
-+    wrapProgram "$out/bin/melc" --set MELANGELIB "$OCAMLFIND_DESTDIR/melange/melange:$OCAMLFIND_DESTDIR/melange/js/melange"
-+  '';
-+  meta = {
-+    description = "Toolchain to produce JS from Reason/OCaml";
-+    homepage = "https://melange.re/";
-+    mainProgram = "melc";
-+    license = lib.licenses.lgpl3;
-+    maintainers = [
-+      lib.maintainers.vog
-+    ];
-+  };
-+}
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 6f244496f514..35cb14aff535 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -1070,6 +1070,8 @@ let
- 
-     mec = callPackage ../development/ocaml-modules/mec { };
- 
-+    melange = callPackage ../development/tools/ocaml/melange { };
-+
-     memprof-limits = callPackage ../development/ocaml-modules/memprof-limits { };
- 
-     memtrace = callPackage ../development/ocaml-modules/memtrace { };
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/361485
+base-commit: 958bee59f416db0b4fd2fa00e9765ed2af9f74d0

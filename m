@@ -1,56 +1,17 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fetch-cargo-{tarball,vendor}: make cargoRoot argument explicit
-Date: Tue, 03 Dec 2024 12:58:50 +0000
-Message-ID: <361437.c2514495037@nixpkgs.nixlore.dev>
-In-Reply-To: <361437@nixpkgs.nixlore.dev>
-References: <361437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] etesync-dav: 0.32.1-unstable-2024-09-02 -> 0.33.4
+Date: Tue, 03 Dec 2024 13:02:27 +0000
+Message-ID: <361272.c2514502782@nixpkgs.nixlore.dev>
+In-Reply-To: <361272@nixpkgs.nixlore.dev>
+References: <361272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361437#issuecomment-2514495037
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361272#issuecomment-2514502782
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I really dislike default parameters combined with `@args`.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-While I truly empathize with that dislike, I got over it by imagining the following rewrite in my head each time:
-
-```nix
-{
-  name ? if args ? pname && args ? version then "${args.pname}-${args.version}" else "cargo-deps",
-  pname ? null,
-  version ? null,
-  hash ? (throw "fetchCargoVendor requires a `hash` value to be set for ${name}"),
-  src ? null,
-  srcs ? [ ],
-  patches ? [ ],
-  sourceRoot ? "",
-  cargoRoot ? "",
-  nativeBuildInputs ? [ ],
-  ...
-}@args:
-```
-
-turns into:
-
-```nix
-args:
-
-let
-  name = args.name or (if args ? pname && args ? version then "${args.pname}-${args.version}" else "cargo-deps");
-  pname = args.pname or null;
-  version = args.version or null;
-  hash = args.hash or throw "fetchCargoVendor requires a `hash` value to be set for ${name}";
-  src = args.src or null;
-  srcs = args.srcs or [ ];
-  patches = args.patches or [ ];
-  sourceRoot = args.sourceRoot or "";
-  cargoRoot = args.cargoRoot or "";
-  nativeBuildInputs = args.nativeBuildInputs or [ ];
-in
-```
-
-Somehow, having the defaults be "just" name bindings in a `let` block satisfies me in a way that the alternate model (actual values in an attrset) does not.
-
-That being said, the value is only low to moderate making `builtins.functionArgs` work a certain way.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4913

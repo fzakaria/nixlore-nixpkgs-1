@@ -1,38 +1,47 @@
-From: "Kenichi Kamiya" <kachick1@gmail.com>
+From: "MakiseKurisu" <MakiseKurisu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] podman-desktop: skip to install playwright
-Date: Tue, 03 Dec 2024 14:01:04 +0000
-Message-ID: <361460.patch.1eaf324be190@nixpkgs.nixlore.dev>
-In-Reply-To: <361460@nixpkgs.nixlore.dev>
-References: <361460@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixos/profiles/base: support bcachefs
+Date: Tue, 03 Dec 2024 14:02:05 +0000
+Message-ID: <361461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361460/commits/1eaf324be19044d664e94ee192fed23fab13fa37
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361461
+X-GitHub-Login: MakiseKurisu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../applications/virtualization/podman-desktop/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+Add bcachefs support in the base profile.
 
-diff --git a/pkgs/applications/virtualization/podman-desktop/default.nix b/pkgs/applications/virtualization/podman-desktop/default.nix
-index 56c02d02486d..4911148f8bb8 100644
---- a/pkgs/applications/virtualization/podman-desktop/default.nix
-+++ b/pkgs/applications/virtualization/podman-desktop/default.nix
-@@ -43,9 +43,14 @@ stdenv.mkDerivation (finalAttrs: {
-       --replace-fail 'process.resourcesPath' "'$out/share/lib/podman-desktop/resources'"
-     substituteInPlace "extensions/podman/packages/extension/src/util.ts" \
-       --replace-fail '(process as any).resourcesPath' "'$out/share/lib/podman-desktop/resources'"
-+    substituteInPlace 'package.json' \
-+      --replace-fail 'playwright install' 'true'
-   '';
- 
--  env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
-+  env = {
-+    ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
-+    PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD = "1";
-+  };
- 
-   nativeBuildInputs = [
-     makeWrapper nodejs pnpm_9.configHook
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [x] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/361461
+base-commit: 32e152a7525a5fc2304c95b6f589a2925907e9b7

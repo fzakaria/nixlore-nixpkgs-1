@@ -1,27 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "albertchae" <albertchae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wafw00f: refactor
-Date: Tue, 03 Dec 2024 12:23:45 +0000
-Message-ID: <361433.c2514419472@nixpkgs.nixlore.dev>
-In-Reply-To: <361433@nixpkgs.nixlore.dev>
-References: <361433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lcrq: 0.2.1 -> 0.2.3
+Date: Tue, 03 Dec 2024 12:26:12 +0000
+Message-ID: <361307.c2514425453@nixpkgs.nixlore.dev>
+In-Reply-To: <361307@nixpkgs.nixlore.dev>
+References: <361307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361433#issuecomment-2514419472
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361307#issuecomment-2514425453
+X-GitHub-Login: albertchae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 361433`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- wafw00f
-- wafw00f.dist
+@NixOS/nixpkgs-merge-bot merge

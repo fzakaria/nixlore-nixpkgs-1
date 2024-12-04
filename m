@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "TheGiraffe3" <TheGiraffe3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] [Backport release-24.05] nvidia-container-toolkit: only mount existing paths in the host
-Date: Tue, 03 Dec 2024 21:27:04 +0000
-Message-ID: <337685.merged.1733261224@nixpkgs.nixlore.dev>
-In-Reply-To: <337685@nixpkgs.nixlore.dev>
-References: <337685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] workflows/check-nix-format: Improve error message
+Date: Wed, 04 Dec 2024 08:45:55 +0000
+Message-ID: <337577.r2477706241@nixpkgs.nixlore.dev>
+In-Reply-To: <337577@nixpkgs.nixlore.dev>
+References: <337577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337685
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337577#pullrequestreview-2477706241
+X-GitHub-Login: TheGiraffe3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 8167f3e68b86c7a39531df9b5f725f514504df6b.
+Approved.
+
+Reviewed-by: TheGiraffe3 <TheGiraffe3@users.noreply.github.com>

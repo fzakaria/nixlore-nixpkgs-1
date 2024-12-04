@@ -1,19 +1,23 @@
-From: "PaulGrandperrin" <PaulGrandperrin@users.noreply.github.com>
+From: "MostAwesomeDude" <MostAwesomeDude@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/fileSystems: add enable option
-Date: Wed, 27 Nov 2024 18:08:49 +0000
-Message-ID: <301915.c2504520840@nixpkgs.nixlore.dev>
-In-Reply-To: <301915@nixpkgs.nixlore.dev>
-References: <301915@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: diffutils-3.10 armv6l-linux linux on qemu
+Date: Wed, 04 Dec 2024 06:17:39 +0000
+Message-ID: <302050.c2516295404@nixpkgs.nixlore.dev>
+In-Reply-To: <302050@nixpkgs.nixlore.dev>
+References: <302050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301915#issuecomment-2504520840
-X-GitHub-Login: PaulGrandperrin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/302050#issuecomment-2516295404
+X-GitHub-Login: MostAwesomeDude
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think there's any technical blockers.
+I just ran into this (or #300550, whichever) targeting `armv7l-linux` from a `x86_64-linux` host. Hacking an overlay to not `doCheck` is sufficient to unbreak the build at that point:
 
-There's also no workarounds that I'm aware of.
+        (final: prev: {
+          diffutils = prev.diffutils.overrideAttrs (_: {
+            doCheck = !prev.stdenv.buildPlatform.isArmv7;
+          });
+        })
 
-Here's how I patch my nixpkgs with this PR to be able to have NixOS in a nspawn container: https://github.com/PaulGrandperrin/nix-systems/blob/main/nixosModules%2Fshared%2Fnspawns.nix#L182
+Given that all three failures are related to C-style stack handling and stack overflow, that QEMU emulates that stack, and that this is a multi-architectural issue, it seems rather obvious that this is a bug in QEMU's arch-independent stack code. The main question is whether this is a regression, and I don't have the patience to `bisect` nixpkgs tonight.

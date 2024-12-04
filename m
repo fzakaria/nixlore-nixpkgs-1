@@ -1,15 +1,20 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] nixos/espanso: remove unused wayland option
-Date: Wed, 04 Dec 2024 21:42:25 +0000
-Message-ID: <361874.merged.1733348545@nixpkgs.nixlore.dev>
-In-Reply-To: <361874@nixpkgs.nixlore.dev>
-References: <361874@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] warp-terminal: 0.2024.11.19.08.02.stable_01 -> 0.2024.11.19.08.02.stable_03
+Date: Wed, 04 Dec 2024 21:44:13 +0000
+Message-ID: <361887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361874
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361887
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 9ecb50d2fae8680be74c08bb0a995c5383747f89.
+Bot-based backport to `release-24.05`, triggered by a label in #359940.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/361887
+base-commit: 7bda898d9ce7a6c3da4c1b1c9321576e7782d93a

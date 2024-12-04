@@ -1,70 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] python312Packages.mypy-boto3-*: updates
-Date: Wed, 04 Dec 2024 15:01:48 +0000
-Message-ID: <361771.c2517685742@nixpkgs.nixlore.dev>
-In-Reply-To: <361771@nixpkgs.nixlore.dev>
-References: <361771@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/11] [Backport release-24.11] various packages: use new darwin sdk pattern
+Date: Wed, 04 Dec 2024 15:02:35 +0000
+Message-ID: <361784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361771#issuecomment-2517685742
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361784
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-24.11`, triggered by a label in #358263.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 361771`
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-linux`
-
-  :fast_forward: 4 packages marked as broken and skipped:
-
-- python311Packages.dependency-injector
-- python311Packages.dependency-injector.dist
-- python312Packages.dependency-injector
-- python312Packages.dependency-injector.dist
-
-  :white_check_mark: 38 packages built:
-
-- aws-sam-cli
-- aws-sam-cli.dist
-- python311Packages.mypy-boto3-athena
-- python311Packages.mypy-boto3-athena.dist
-- python311Packages.mypy-boto3-cloudwatch
-- python311Packages.mypy-boto3-cloudwatch.dist
-- python311Packages.mypy-boto3-dynamodb
-- python311Packages.mypy-boto3-dynamodb.dist
-- python311Packages.mypy-boto3-glue
-- python311Packages.mypy-boto3-glue.dist
-- python311Packages.mypy-boto3-lakeformation
-- python311Packages.mypy-boto3-lakeformation.dist
-- python311Packages.mypy-boto3-quicksight
-- python311Packages.mypy-boto3-quicksight.dist
-- python311Packages.mypy-boto3-redshift
-- python311Packages.mypy-boto3-redshift-serverless
-- python311Packages.mypy-boto3-redshift-serverless.dist
-- python311Packages.mypy-boto3-redshift.dist
-- python311Packages.mypy-boto3-s3
-- python311Packages.mypy-boto3-s3.dist
-- python312Packages.mypy-boto3-athena
-- python312Packages.mypy-boto3-athena.dist
-- python312Packages.mypy-boto3-cloudwatch
-- python312Packages.mypy-boto3-cloudwatch.dist
-- python312Packages.mypy-boto3-dynamodb
-- python312Packages.mypy-boto3-dynamodb.dist
-- python312Packages.mypy-boto3-glue
-- python312Packages.mypy-boto3-glue.dist
-- python312Packages.mypy-boto3-lakeformation
-- python312Packages.mypy-boto3-lakeformation.dist
-- python312Packages.mypy-boto3-quicksight
-- python312Packages.mypy-boto3-quicksight.dist
-- python312Packages.mypy-boto3-redshift
-- python312Packages.mypy-boto3-redshift-serverless
-- python312Packages.mypy-boto3-redshift-serverless.dist
-- python312Packages.mypy-boto3-redshift.dist
-- python312Packages.mypy-boto3-s3
-- python312Packages.mypy-boto3-s3.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/361784
+base-commit: 451c0c05f72594436b4dadcfc382175415dce9af

@@ -1,199 +1,27 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_19: 19.1.4 -> 19.1.5
-Date: Wed, 04 Dec 2024 09:13:53 +0000
-Message-ID: <361678.c2516643710@nixpkgs.nixlore.dev>
-In-Reply-To: <361678@nixpkgs.nixlore.dev>
-References: <361678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] copy-tarballs: drop perl bindings
+Date: Wed, 04 Dec 2024 09:16:02 +0000
+Message-ID: <361700.rc1869034117@nixpkgs.nixlore.dev>
+In-Reply-To: <361700.rc1868990637@nixpkgs.nixlore.dev>
+References: <361700@nixpkgs.nixlore.dev> <361700.rc1868990637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361678#issuecomment-2516643710
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361700#discussion_r1869034117
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/maintainers/scripts/copy-tarballs.pl b/maintainers/scripts/copy-tarballs.pl
+> @@ -20,14 +20,46 @@
+> [...]
+>  
+>  sub usage {
+>      die "Syntax: $0 [--dry-run] [--exclude REGEXP] [--expr EXPR | --file FILES...]\n";
+>  }
+>  
+> +sub isValidPath {
+> +    my ($path) = @_;
+> +    my $isValid = system("nix-store", "--verify-path", $path) == 0;
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 361678`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 1 package marked as broken and skipped:
-
-- magnetophonDSP.ConstantDetuneChorus
-
-  :x: 6 packages failed to build:
-
-- emscriptenPackages.libxml2
-- emscriptenPackages.libxml2.bin
-- emscriptenPackages.libxml2.dev
-- emscriptenPackages.libxml2.devdoc
-- emscriptenPackages.xmlmirror
-- emscriptenPackages.xmlmirror.doc
-
-  :white_check_mark: 81 packages built:
-
-- bolt_19
-- bolt_19.dev
-- bpf-linker
-- cargo-llvm-cov
-- clang_19
-- emscripten
-- emscriptenPackages.json_c
-- emscriptenPackages.json_c.dev
-- emscriptenPackages.zlib
-- faust
-- faust2alqt
-- faust2alsa
-- faust2csound
-- faust2firefox
-- faust2jack
-- faust2jackrust
-- faust2jaqt
-- faust2ladspa
-- faust2lv2
-- faust2sc
-- faustPhysicalModeling
-- faustlive
-- guitarix
-- kapitonov-plugins-pack
-- lld_19
-- lld_19.dev
-- lld_19.lib
-- lldb_19
-- lldb_19.dev
-- lldb_19.lib
-- llvmPackages_19.bintools
-- llvmPackages_19.bintools-unwrapped
-- llvmPackages_19.bintoolsNoLibc
-- llvmPackages_19.clang-manpages
-- llvmPackages_19.clang-tools
-- llvmPackages_19.clang-unwrapped
-- llvmPackages_19.clang-unwrapped.dev
-- llvmPackages_19.clang-unwrapped.lib
-- llvmPackages_19.clang-unwrapped.python
-- llvmPackages_19.clangNoCompilerRt
-- llvmPackages_19.clangNoCompilerRtWithLibc
-- llvmPackages_19.clangNoLibc
-- llvmPackages_19.clangNoLibcxx
-- llvmPackages_19.clangUseLLVM
-- llvmPackages_19.clangWithLibcAndBasicRtAndLibcxx
-- llvmPackages_19.compiler-rt
-- llvmPackages_19.compiler-rt-no-libc
-- llvmPackages_19.compiler-rt-no-libc.dev
-- llvmPackages_19.compiler-rt.dev
-- llvmPackages_19.libclc
-- llvmPackages_19.libclc.dev
-- llvmPackages_19.libcxx
-- llvmPackages_19.libcxx.dev
-- llvmPackages_19.libcxxClang
-- llvmPackages_19.libcxxStdenv
-- llvmPackages_19.libllvm
-- llvmPackages_19.libllvm.dev
-- llvmPackages_19.libllvm.lib
-- llvmPackages_19.libllvm.python
-- llvmPackages_19.libunwind
-- llvmPackages_19.libunwind.dev
-- llvmPackages_19.lldb-manpages
-- llvmPackages_19.lldbPlugins.llef
-- llvmPackages_19.llvm-manpages
-- llvmPackages_19.mlir
-- llvmPackages_19.mlir.dev
-- llvmPackages_19.openmp
-- llvmPackages_19.openmp.dev
-- llvmPackages_19.stdenv
-- magnetophonDSP.CharacterCompressor
-- magnetophonDSP.CompBus
-- magnetophonDSP.LazyLimiter
-- magnetophonDSP.MBdistortion
-- magnetophonDSP.RhythmDelay
-- magnetophonDSP.VoiceOfFaust
-- magnetophonDSP.faustCompressors
-- magnetophonDSP.pluginUtils
-- magnetophonDSP.shelfMultiBand
-- mooSpace
-- open-music-kontrollers.mephisto
-- tambura
-
----
-### `aarch64-darwin`
-
-  :fast_forward: 1 package marked as broken and skipped:
-
-- cargo-llvm-cov
-
-  :x: 6 packages failed to build:
-
-- emscriptenPackages.libxml2
-- emscriptenPackages.libxml2.bin
-- emscriptenPackages.libxml2.dev
-- emscriptenPackages.libxml2.devdoc
-- emscriptenPackages.xmlmirror
-- emscriptenPackages.xmlmirror.doc
-
-  :white_check_mark: 61 packages built:
-
-- _64gram
-- bolt_19
-- bolt_19.dev
-- bpf-linker
-- clang_19
-- emscripten
-- emscriptenPackages.json_c
-- emscriptenPackages.json_c.dev
-- emscriptenPackages.zlib
-- faust
-- faust2csound
-- faust2firefox
-- faust2jackrust
-- faust2ladspa
-- faust2lv2
-- lld_19
-- lld_19.dev
-- lld_19.lib
-- lldb_19
-- lldb_19.dev
-- llvmPackages_19.bintools
-- llvmPackages_19.bintools-unwrapped
-- llvmPackages_19.bintoolsNoLibc
-- llvmPackages_19.clang-manpages
-- llvmPackages_19.clang-tools
-- llvmPackages_19.clang-unwrapped
-- llvmPackages_19.clang-unwrapped.dev
-- llvmPackages_19.clang-unwrapped.lib
-- llvmPackages_19.clang-unwrapped.python
-- llvmPackages_19.clangNoCompilerRt
-- llvmPackages_19.clangNoCompilerRtWithLibc
-- llvmPackages_19.clangNoLibc
-- llvmPackages_19.clangNoLibcxx
-- llvmPackages_19.clangUseLLVM
-- llvmPackages_19.clangWithLibcAndBasicRtAndLibcxx
-- llvmPackages_19.compiler-rt
-- llvmPackages_19.compiler-rt-no-libc
-- llvmPackages_19.compiler-rt-no-libc.dev
-- llvmPackages_19.compiler-rt.dev
-- llvmPackages_19.libclc
-- llvmPackages_19.libclc.dev
-- llvmPackages_19.libcxx
-- llvmPackages_19.libcxx.dev
-- llvmPackages_19.stdenv (llvmPackages_19.libcxxStdenv)
-- llvmPackages_19.libllvm
-- llvmPackages_19.libllvm.dev
-- llvmPackages_19.libllvm.lib
-- llvmPackages_19.libllvm.python
-- llvmPackages_19.libstdcxxClang
-- llvmPackages_19.libunwind
-- llvmPackages_19.libunwind.dev
-- llvmPackages_19.lldb-manpages
-- llvmPackages_19.lldbPlugins.llef
-- llvmPackages_19.llvm-manpages
-- llvmPackages_19.mlir
-- llvmPackages_19.mlir.dev
-- llvmPackages_19.openmp
-- llvmPackages_19.openmp.dev
-- materialgram
-- mesonlsp
-- telegram-desktop
+We can actually always just call nix-store -r.

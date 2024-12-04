@@ -1,41 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vault-tasks: 0.4.0 -> 0.5.0
-Date: Wed, 04 Dec 2024 08:16:41 +0000
-Message-ID: <361693.patch.a670d9a6b237@nixpkgs.nixlore.dev>
-In-Reply-To: <361693@nixpkgs.nixlore.dev>
-References: <361693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go_1_23: 1.23.3 -> 1.23.4
+Date: Wed, 04 Dec 2024 08:20:33 +0000
+Message-ID: <361606.r2477633754@nixpkgs.nixlore.dev>
+In-Reply-To: <361606@nixpkgs.nixlore.dev>
+References: <361606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361693/commits/a670d9a6b237eca30ea48e655da8a3ccc55dfca0
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361606#pullrequestreview-2477633754
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 72809add269e95f4b6391cd0ae106575b5d9fc0d)
----
- pkgs/by-name/va/vault-tasks/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/va/vault-tasks/package.nix b/pkgs/by-name/va/vault-tasks/package.nix
-index a2fe3177c89e..be421e722585 100644
---- a/pkgs/by-name/va/vault-tasks/package.nix
-+++ b/pkgs/by-name/va/vault-tasks/package.nix
-@@ -5,14 +5,14 @@
- }:
- rustPlatform.buildRustPackage rec {
-   pname = "vault-tasks";
--  version = "0.4.0";
-+  version = "0.5.0";
-   src = fetchFromGitHub {
-     owner = "louis-thevenet";
-     repo = "vault-tasks";
-     rev = "v${version}";
--    hash = "sha256-owpdBkJwSTLtRhPdQMybZpfrZyww1zwFIydFdZb76Uo=";
-+    hash = "sha256-Ygc19Up/lWLE7eK6AHYbW/+Ddx6om+1cSJB2bxjcf38=";
-   };
--  cargoHash = "sha256-7AZItl459Gsqd6I5MNhJm6cH7Oze3wCsejJGztPSICw=";
-+  cargoHash = "sha256-MgyKiK+JQsiWMDHQDZ/OTxUvXn2sbZmzqZGzRFkgY4o=";
- 
-   postInstall = "install -Dm444 desktop/vault-tasks.desktop -t $out/share/applications";
- 
+Reviewed-by: katexochen <katexochen@users.noreply.github.com>

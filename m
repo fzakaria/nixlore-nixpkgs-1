@@ -1,17 +1,20 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] Remove rane as maintainer and member of Xen team
-Date: Wed, 04 Dec 2024 15:15:51 +0000
-Message-ID: <361787.r2479049235@nixpkgs.nixlore.dev>
-In-Reply-To: <361787@nixpkgs.nixlore.dev>
-References: <361787@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-24.05] emacs30: init
+Date: Wed, 04 Dec 2024 15:15:58 +0000
+Message-ID: <361788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361787#pullrequestreview-2479049235
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361788
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-24.05`, triggered by a label in #342408.
 
-Reviewed-by: SigmaSquadron <SigmaSquadron@users.noreply.github.com>
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/361788
+base-commit: 75108c3af47ed905a54272cb9b8d176e3102869f

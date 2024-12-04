@@ -1,45 +1,30 @@
-From: "wucke13" <wucke13@users.noreply.github.com>
+From: "wucke13" <wucke13+github@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] {open,edge}tx: add meta.mainProgram
-Date: Wed, 04 Dec 2024 23:09:43 +0000
-Message-ID: <361901@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] opentx: add meta.mainProgram
+Date: Wed, 04 Dec 2024 23:09:44 +0000
+Message-ID: <361901.patch.b2e88ebdded3@nixpkgs.nixlore.dev>
+In-Reply-To: <361901@nixpkgs.nixlore.dev>
+References: <361901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361901/commits/b2e88ebdded3aa501289e991b804a361b86fdde3
 X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/opentx/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/361901
-base-commit: 34ac189bedc90c595a62cf29f05271961cc77bbb
+diff --git a/pkgs/applications/misc/opentx/default.nix b/pkgs/applications/misc/opentx/default.nix
+index 0634c03e7bd7..52d53c44cf3a 100644
+--- a/pkgs/applications/misc/opentx/default.nix
++++ b/pkgs/applications/misc/opentx/default.nix
+@@ -42,6 +42,7 @@ mkDerivation rec {
+       firmware to the radio, backing up model settings, editing settings and
+       running radio simulators.
+     '';
++    mainProgram = "companion" + lib.concatStrings (lib.take 2 (lib.splitVersion version));
+     homepage = "https://www.open-tx.org/";
+     license = licenses.gpl2Only;
+     platforms = [ "i686-linux" "x86_64-linux" "aarch64-linux" ];

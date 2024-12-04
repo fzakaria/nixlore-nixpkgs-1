@@ -1,34 +1,19 @@
-From: "hadron13" <hadron13@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: Radeon Developer Tool Suite
-Date: Wed, 04 Dec 2024 14:39:42 +0000
-Message-ID: <361776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] ripasso-cursive: cosmetic changes
+Date: Wed, 04 Dec 2024 14:42:38 +0000
+Message-ID: <361736.r2478908732@nixpkgs.nixlore.dev>
+In-Reply-To: <361736@nixpkgs.nixlore.dev>
+References: <361736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/361776
-X-GitHub-Login: hadron13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361736#pullrequestreview-2478908732
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Project description
+Hi @GaetanLepage
 
-The Radeon™ Developer Tool Suite provides a simple, convenient package including all the Radeon developer tools in one place.
+Could you squash these to one commit?
 
-These tools rely on driver support, this _may_ require another package with **amdgpu pro**.
-
-## Metadata
-
-* homepage URL: https://gpuopen.com/tools/
-* source URL: (this is a bundle of multiple programs)
-
-https://github.com/GPUOpen-Tools/radeon_developer_panel (docs only)
-https://github.com/GPUOpen-Tools/radeon_gpu_profiler
-https://github.com/GPUOpen-Tools/radeon_memory_visualizer
-https://github.com/GPUOpen-Tools/radeon_gpu_detective
-https://github.com/GPUOpen-Tools/radeon_raytracing_analyzer
-
-* license: mit
-* platforms: Windows, Linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/361776
+Apart from that, looks good to me. Waiting for OK test results on darwin before merging.

@@ -1,50 +1,20 @@
-From: "Karolis Stasaitis" <contact@carlossless.io>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uhubctl: fix darwin build
-Date: Wed, 04 Dec 2024 10:47:40 +0000
-Message-ID: <361726.patch.203f6438e003@nixpkgs.nixlore.dev>
-In-Reply-To: <361726@nixpkgs.nixlore.dev>
-References: <361726@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.11] linuxKernel.kernels.linux_zen: 6.11.5-zen1 -> v6.12.1-zen1; linuxKernel.kernels.linux_lqx: 6.11.5-lqx1 -> v6.12.1-lqx1
+Date: Wed, 04 Dec 2024 10:55:47 +0000
+Message-ID: <361727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361726/commits/203f6438e0033148d4ef3d4b4c31cbee14b41d01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361727
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c496490561595887b8b237ee5d45a7a2e1680137)
----
- pkgs/by-name/uh/uhubctl/package.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+Bot-based backport to `release-24.11`, triggered by a label in #361041.
 
-diff --git a/pkgs/by-name/uh/uhubctl/package.nix b/pkgs/by-name/uh/uhubctl/package.nix
-index c4ea65eebd97..8feda34f2ad3 100644
---- a/pkgs/by-name/uh/uhubctl/package.nix
-+++ b/pkgs/by-name/uh/uhubctl/package.nix
-@@ -1,6 +1,8 @@
- { lib
- , stdenv
- , fetchFromGitHub
-+, which
-+, pkg-config
- , libusb1
- }:
- 
-@@ -15,6 +17,8 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-mpeDePHLsa4sGe2+8X9KQ8AYn7wtybDnaZzxnf4oETQ=";
-   };
- 
-+  nativeBuildInputs = [ which pkg-config ];
-+
-   buildInputs = [ libusb1 ];
- 
-   installFlags = [ "prefix=${placeholder "out"}" ];
-@@ -23,7 +27,7 @@ stdenv.mkDerivation rec {
-     homepage = "https://github.com/mvp/uhubctl";
-     description = "Utility to control USB power per-port on smart USB hubs";
-     license = licenses.gpl2Only;
--    maintainers = with maintainers; [ prusnak ];
-+    maintainers = with maintainers; [ prusnak carlossless ];
-     platforms = with platforms; linux ++ darwin;
-     mainProgram = "uhubctl";
-   };
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/361727
+base-commit: c3b08708334cca32db70df24516608e73f645136

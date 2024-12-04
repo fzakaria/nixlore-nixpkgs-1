@@ -1,37 +1,31 @@
-From: "Nathan Henrie" <nate@n8henrie.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/espanso: remove unused wayland option
-Date: Wed, 04 Dec 2024 21:08:09 +0000
-Message-ID: <361874.patch.59211dc6df38@nixpkgs.nixlore.dev>
-In-Reply-To: <361874@nixpkgs.nixlore.dev>
-References: <361874@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixfmt-rfc-style: 2024-11-26 -> 2024-12-04
+Date: Wed, 04 Dec 2024 21:09:21 +0000
+Message-ID: <361875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361874/commits/59211dc6df38ae0898649e7c03f329402a7114a7
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361875
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This option is unused in the module.
+Includes final polish (https://github.com/NixOS/nixfmt/pull/269 by @piegamesde) before the treewide reformat next week: https://discourse.nixos.org/c/announcements/8
 
-As discussed in https://github.com/NixOS/nixpkgs/pull/317457 and
-https://github.com/NixOS/nixpkgs/pull/285138#discussion_r1478367044
-users should just set the `package` option.
+Ping @NixOS/nix-formatting 
 
-(cherry picked from commit 526239b118321e06811ac05848e4256f00fd6086)
+Needs to be merged fairly soon to get the nixpkgs-unstable channel updated with the new version before next week.
+
+## Things done
+- [x] Built successfully on `x86_64-linux`
+
 ---
- nixos/modules/services/desktops/espanso.nix | 1 -
- 1 file changed, 1 deletion(-)
 
-diff --git a/nixos/modules/services/desktops/espanso.nix b/nixos/modules/services/desktops/espanso.nix
-index 4a9bff9267a4..a1f0b441e0d7 100644
---- a/nixos/modules/services/desktops/espanso.nix
-+++ b/nixos/modules/services/desktops/espanso.nix
-@@ -8,7 +8,6 @@ in {
-   options = {
-     services.espanso = {
-       enable = mkEnableOption "Espanso";
--      wayland = mkEnableOption "use the Wayland compatible espanso package";
-       package = mkPackageOption pkgs "espanso" {
-         example = "pkgs.espanso-wayland";
-       };
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/361875
+base-commit: dcf8bcf0b5c89bb44eefb527bdfd93b4d38c48be

@@ -1,19 +1,16 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rubyPackages.rexml: 3.3.6 -> 3.3.9
-Date: Wed, 04 Dec 2024 00:56:07 +0000
-Message-ID: <361513.r2477039852@nixpkgs.nixlore.dev>
-In-Reply-To: <361513@nixpkgs.nixlore.dev>
-References: <361513@nixpkgs.nixlore.dev>
+Subject: Re: open-webui missing additional dependencies
+Date: Wed, 04 Dec 2024 01:26:56 +0000
+Message-ID: <361550.c2515963307@nixpkgs.nixlore.dev>
+In-Reply-To: <361550@nixpkgs.nixlore.dev>
+References: <361550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361513#pullrequestreview-2477039852
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/361550#issuecomment-2515963307
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM :+1:
-
-Reviewed-by: kachick <kachick@users.noreply.github.com>
+Ive had it on my list to fix the dependencies for some time. I made a PR some time ago that was sloppy and never got around to cleaning it up.
+If you have time to make a PR id be happy to review it. Otherwise ill try to fit it this weekend

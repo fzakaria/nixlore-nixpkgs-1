@@ -1,29 +1,55 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "C0D3-M4513R" <C0D3-M4513R@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pkgs/README.md: minor refactor to patch section to improve readability
-Date: Wed, 04 Dec 2024 08:54:37 +0000
-Message-ID: <361688.rc1868993746@nixpkgs.nixlore.dev>
-In-Reply-To: <361688.patch.800a736bad98@nixpkgs.nixlore.dev>
-References: <361688@nixpkgs.nixlore.dev> <361688.patch.800a736bad98@nixpkgs.nixlore.dev>
+Subject: Hash mismatch on Mixxx
+Date: Wed, 04 Dec 2024 08:54:42 +0000
+Message-ID: <361702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361688#discussion_r1868993746
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/361702
+X-GitHub-Login: C0D3-M4513R
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/README.md b/pkgs/README.md
-> @@ -506,15 +508,22 @@ Patches already merged upstream or published elsewhere should be retrieved using
-> [...]
-> +In the following cases, a `.patch` file _should_ be added to `nixpkgs` repository, instead of retrieved:
-> +
-> +- solves problems unique to packaging in `nixpkgs`
-> +- is already proposed upstream but not merged yet
-> +- cannot be fetched easily
-> +- has a high chance to disappear in the future due to unstable or unreliable URLs
-> +
-> +The latter avoid link rot when the upstream abandons, squashes or rebases their change, in which case the commit may get garbage-collected.
+## Describe the bug
 
-```suggestion
-The latter avoids link rot when the upstream abandons, squashes or rebases their change, in which case the commit may get garbage-collected.
+## Steps To Reproduce
+
+Steps to reproduce the behavior:
+
+1. add mixxx from unstable to your system flake
+
+## Expected behavior
+
+Mixxx is built without issues
+
+## Screenshots
 ```
+error: hash mismatch in fixed-output derivation '/nix/store/5s1fzkr0wlcdl91n2bl8vmjsxnxk0q1p-source.drv':
+         specified: sha256-foY4K1rSth0GUjM1xpctI3fpavVjGoPMnRN2tT4Lsqg=
+            got:    sha256-YfpFRLosIIND+HnZN+76ZY0dQqEJaFkWZS84gZOCdfc=
+error: 1 dependencies of derivation '/nix/store/gq7d6ppnh9vkqziqly7b6x9klmjp24zb-mixxx-2.4.2.drv' failed to build
+```
+(I can't seem to find any build logs, so I cannot provide them here)
+
+## Additional context
+
+## Metadata
+
+## Notify maintainers
+
+@benley
+@bfortz
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/361702

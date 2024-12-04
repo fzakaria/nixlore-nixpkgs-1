@@ -1,15 +1,17 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k9s: 0.32.6 -> 0.32.7
-Date: Wed, 04 Dec 2024 00:27:32 +0000
-Message-ID: <360993.c2515865853@nixpkgs.nixlore.dev>
-In-Reply-To: <360993@nixpkgs.nixlore.dev>
-References: <360993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] libsoup_2_4: Rename from libsoup
+Date: Wed, 04 Dec 2024 00:46:06 +0000
+Message-ID: <360908.c2515889389@nixpkgs.nixlore.dev>
+In-Reply-To: <360908@nixpkgs.nixlore.dev>
+References: <360908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360993#issuecomment-2515865853
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360908#issuecomment-2515889389
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failed `ofborg-eval-lib-tests — nix-build --arg pkgs import ./. {} ./lib/tests/release.nix` from https://github.com/NixOS/nixpkgs/pull/354738, I'll rebase to avoid it.
+Opened https://github.com/NixOS/cabal2nix/pull/635
+
+**Edit:** Rebased and added `lib.warnOnInstantiate` to the alias.

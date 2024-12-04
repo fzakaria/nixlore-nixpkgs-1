@@ -1,79 +1,47 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "Builditluc" <Builditluc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] caprine: disable autoUpdate functionality
-Date: Wed, 04 Dec 2024 19:02:46 +0000
-Message-ID: <361842.patch.624f1f34f93d@nixpkgs.nixlore.dev>
-In-Reply-To: <361842@nixpkgs.nixlore.dev>
-References: <361842@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wiki-tui: 0.8.2 -> 0.9.1
+Date: Wed, 04 Dec 2024 19:03:08 +0000
+Message-ID: <361843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361842/commits/624f1f34f93d49af20b96aefb66ece3e50833664
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361843
+X-GitHub-Login: Builditluc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We can't auto update so just disable that functionality.
----
- .../ca/caprine/001-disable-auto-update.patch  | 39 +++++++++++++++++++
- pkgs/by-name/ca/caprine/package.nix           |  2 +
- 2 files changed, 41 insertions(+)
- create mode 100644 pkgs/by-name/ca/caprine/001-disable-auto-update.patch
+Release notes can be found [here for v0.9.0](https://github.com/Builditluc/wiki-tui/releases/tag/v0.9.0) and [here for v0.9.1](https://github.com/Builditluc/wiki-tui/releases/tag/v0.9.1)
 
-diff --git a/pkgs/by-name/ca/caprine/001-disable-auto-update.patch b/pkgs/by-name/ca/caprine/001-disable-auto-update.patch
-new file mode 100644
-index 000000000000..f26fc35690c0
---- /dev/null
-+++ b/pkgs/by-name/ca/caprine/001-disable-auto-update.patch
-@@ -0,0 +1,39 @@
-+From 5da393e32336534222c77659ff138a4e512e6a1f Mon Sep 17 00:00:00 2001
-+From: Austin Horstman <khaneliman12@gmail.com>
-+Date: Wed, 4 Dec 2024 13:23:15 -0600
-+Subject: [PATCH] Disable autoUpdate
-+
-+---
-+ source/index.ts | 12 ------------
-+ 1 file changed, 12 deletions(-)
-+
-+diff --git a/source/index.ts b/source/index.ts
-+index b8511949a..205c513fe 100644
-+--- a/source/index.ts
-++++ b/source/index.ts
-+@@ -14,7 +14,6 @@ import {
-+ 	nativeTheme,
-+ } from 'electron';
-+ import {ipcMain as ipc} from 'electron-better-ipc';
-+-import {autoUpdater} from 'electron-updater';
-+ import electronDl from 'electron-dl';
-+ import electronContextMenu from 'electron-context-menu';
-+ import electronLocalshortcut from 'electron-localshortcut';
-+@@ -65,17 +64,6 @@ if (!config.get('hardwareAcceleration')) {
-+ 	app.disableHardwareAcceleration();
-+ }
-+
-+-if (!is.development && config.get('autoUpdate')) {
-+-	(async () => {
-+-		const FOUR_HOURS = 1000 * 60 * 60 * 4;
-+-		setInterval(async () => {
-+-			await autoUpdater.checkForUpdatesAndNotify();
-+-		}, FOUR_HOURS);
-+-
-+-		await autoUpdater.checkForUpdatesAndNotify();
-+-	})();
-+-}
-+-
-+ let mainWindow: BrowserWindow;
-+ let isQuitting = false;
-+ let previousMessageCount = 0;
-diff --git a/pkgs/by-name/ca/caprine/package.nix b/pkgs/by-name/ca/caprine/package.nix
-index 7efa27ec3aaa..17d78ba28d9b 100644
---- a/pkgs/by-name/ca/caprine/package.nix
-+++ b/pkgs/by-name/ca/caprine/package.nix
-@@ -38,6 +38,8 @@ buildNpmPackage rec {
-         -c.electronVersion=${electron.version}
-   '';
- 
-+  patches = [ ./001-disable-auto-update.patch ];
-+
-   installPhase = ''
-     runHook preInstall
- 
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/361843
+base-commit: 7822cb34f86bcdd0b9f31f2955062216857a6757

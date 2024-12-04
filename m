@@ -1,31 +1,27 @@
 From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] dotnet: infrastructure updates
-Date: Wed, 04 Dec 2024 20:30:14 +0000
-Message-ID: <361563.rc1870241555@nixpkgs.nixlore.dev>
-In-Reply-To: <361563.rc1870196006@nixpkgs.nixlore.dev>
-References: <361563@nixpkgs.nixlore.dev> <361563.rc1870196006@nixpkgs.nixlore.dev>
+Date: Wed, 04 Dec 2024 20:30:56 +0000
+Message-ID: <361563.rc1870242264@nixpkgs.nixlore.dev>
+In-Reply-To: <361563.rc1870205960@nixpkgs.nixlore.dev>
+References: <361563@nixpkgs.nixlore.dev> <361563.rc1870205960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361563#discussion_r1870241555
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361563#discussion_r1870242264
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/dotnet/update.sh b/pkgs/development/compilers/dotnet/update.sh
-> @@ -220,6 +220,29 @@ netcore_target_packages () {
+> diff --git a/pkgs/games/space-station-14-launcher/space-station-14-launcher.nix b/pkgs/games/space-station-14-launcher/space-station-14-launcher.nix
+> @@ -56,7 +56,12 @@ buildDotnetModule rec {
 > [...]
-> +        pkgs+=(
-> +            "Microsoft.WindowsDesktop.App.Runtime.$rid"
-> +        )
-> +    fi
-> +
-> +    generate_package_list "$version" '      ' "${pkgs[@]}"
-> +}
-> +
+>    # SDK 6.0 required for Robust.LoaderApi
+> -  dotnet-sdk = with dotnetCorePackages; combinePackages [ sdk_8_0 sdk_6_0 ];
+> +  dotnet-sdk =
+> +    with dotnetCorePackages;
+> +    sdk_8_0
+> +    // {
+> +      inherit (sdk_8_0) packages targetPackages;
+> +    };
 
-This came from:
-
-https://github.com/NixOS/nixpkgs/pull/348390
-
-Which cross-compiles something and runs it under wine.
+Yeah, that's a mistake.  I must have switched it from 6 -> 8.

@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wemeet: init at 3.19.2.400
-Date: Wed, 04 Dec 2024 14:02:40 +0000
-Message-ID: <360662.c2517499158@nixpkgs.nixlore.dev>
-In-Reply-To: <360662@nixpkgs.nixlore.dev>
-References: <360662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] t-rex: broken with rust 1.80, won't be fixed upstream
+Date: Wed, 04 Dec 2024 14:43:31 +0000
+Message-ID: <360974.merged.1733323411@nixpkgs.nixlore.dev>
+In-Reply-To: <360974@nixpkgs.nixlore.dev>
+References: <360974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360662#issuecomment-2517499158
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360974
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4920
+Merged into release-24.11 as d063be9c9bb9e240cda554a1401c42066a952d1e.

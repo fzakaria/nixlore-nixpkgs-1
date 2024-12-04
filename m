@@ -1,40 +1,17 @@
-From: "jaudiger" <jaudiger@users.noreply.github.com>
+From: "fractal-l" <fractal-l@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_terraform_1.10.0_=E2=86=92_1.10.1?=
-Date: Wed, 04 Dec 2024 20:01:03 +0000
-Message-ID: <361861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zapret: 67 -> 69.5
+Date: Wed, 04 Dec 2024 20:02:36 +0000
+Message-ID: <361681.c2518448244@nixpkgs.nixlore.dev>
+In-Reply-To: <361681@nixpkgs.nixlore.dev>
+References: <361681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/361861
-X-GitHub-Login: jaudiger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361681#issuecomment-2518448244
+X-GitHub-Login: fractal-l
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Package Information
+> @kaeeraa thx but i think your approval will be more significant after you join our maintainers team 👀 still thx
 
-- Package name: terraform
-- Latest released version: 1.10.1
-- Current version on the unstable channel: 1.10.0
-- Current version on the stable/release channel: 1.9.8
-
-## Checklist
-
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-## Notify maintainers
-
-@r-ryantm @Chili-Man @kalbasit @timstott @zimbatm @zowoq @techknowlogick @qjoly
-
----
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/361861
+maybe sometime

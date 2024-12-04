@@ -1,23 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/couchdb: Add support for additional config files
-Date: Wed, 04 Dec 2024 07:32:42 +0000
-Message-ID: <358006.rc1868851541@nixpkgs.nixlore.dev>
-In-Reply-To: <358006.patch.aed11df8a5bf@nixpkgs.nixlore.dev>
-References: <358006@nixpkgs.nixlore.dev> <358006.patch.aed11df8a5bf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] strawberry: 1.1.3 -> 1.2.2
+Date: Wed, 04 Dec 2024 07:41:47 +0000
+Message-ID: <358024.r2477520131@nixpkgs.nixlore.dev>
+In-Reply-To: <358024@nixpkgs.nixlore.dev>
+References: <358024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358006#discussion_r1868851541
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358024#pullrequestreview-2477520131
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/databases/couchdb.nix b/nixos/modules/services/databases/couchdb.nix
-> @@ -173,7 +193,7 @@ in {
->  
->      systemd.services.couchdb = {
->        description = "CouchDB Server";
-> -      wantedBy = [ "multi-user.target" ];
-> +      wantedBy = ["multi-user.target"];
+Approved.
 
-Please drop the formatting changes (or use nixfmt-rfc-style)
+Reviewed-by: getchoo <getchoo@users.noreply.github.com>

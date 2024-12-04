@@ -1,44 +1,20 @@
-From: "RodEsp" <1084688+RodEsp@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] warp-terminal: 0.2024.11.19.08.02.stable_01 -> 0.2024.11.19.08.02.stable_03
-Date: Wed, 04 Dec 2024 21:44:30 +0000
-Message-ID: <361888.patch.c864281140a9@nixpkgs.nixlore.dev>
-In-Reply-To: <361888@nixpkgs.nixlore.dev>
-References: <361888@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] gnomeExtensions.argos: Update to more recent revision for GNOME 47
+Date: Wed, 04 Dec 2024 21:44:36 +0000
+Message-ID: <361889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361888/commits/c864281140a954289d4189075b968601d3e61214
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361889
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7a294f6ffb7b95a0109cc2611e5703139e899427)
----
- pkgs/by-name/wa/warp-terminal/versions.json | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #360723.
 
-diff --git a/pkgs/by-name/wa/warp-terminal/versions.json b/pkgs/by-name/wa/warp-terminal/versions.json
-index 7edef151703d..48a4a92c919f 100644
---- a/pkgs/by-name/wa/warp-terminal/versions.json
-+++ b/pkgs/by-name/wa/warp-terminal/versions.json
-@@ -1,14 +1,14 @@
- {
-   "darwin": {
--    "hash": "sha256-zvM7CcWYFXMN9dLoJqXnQlENmWDGYRKXQACtUQnXmmE=",
--    "version": "0.2024.11.19.08.02.stable_01"
-+    "hash": "sha256-N1CvHYWhwi75+eelp3UPrqnigRTg1LWKhmVDNXv96LA=",
-+    "version": "0.2024.11.19.08.02.stable_03"
-   },
-   "linux_x86_64": {
--    "hash": "sha256-4uYVA+6NI11X/rYwEzHeTiPnDyntpZcBBBCiZkc9ik8=",
--    "version": "0.2024.11.19.08.02.stable_01"
-+    "hash": "sha256-vxK9GFYYFZK3NIIejh6dAK3sKkpAR4cyOSC/t2Aodg8=",
-+    "version": "0.2024.11.19.08.02.stable_03"
-   },
-   "linux_aarch64": {
--    "hash": "sha256-3Tx/NcWV0zyTRp5FVqWTfnhXoxrW3ph/Ytc2tjfNhcs=",
--    "version": "0.2024.11.19.08.02.stable_01"
-+    "hash": "sha256-eADShsB0/kKNMzBP1/JZ0Kofh2iTQtsxFz2N1H+hxY0=",
-+    "version": "0.2024.11.19.08.02.stable_03"
-   }
- }
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/361889
+base-commit: 9ecb50d2fae8680be74c08bb0a995c5383747f89

@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/netboot: Fix netbootRamdisk build
-Date: Wed, 04 Dec 2024 16:03:40 +0000
-Message-ID: <331220.c2517877402@nixpkgs.nixlore.dev>
+Date: Wed, 04 Dec 2024 16:03:51 +0000
+Message-ID: <331220.c2517877844@nixpkgs.nixlore.dev>
 In-Reply-To: <331220@nixpkgs.nixlore.dev>
 References: <331220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331220#issuecomment-2517877402
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331220#issuecomment-2517877844
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

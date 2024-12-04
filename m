@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "cafrays" <cafrays@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.yarl: 1.13.1 -> 1.18.0
-Date: Wed, 04 Dec 2024 01:35:19 +0000
-Message-ID: <359444.closed.1733276119@nixpkgs.nixlore.dev>
-In-Reply-To: <359444@nixpkgs.nixlore.dev>
-References: <359444@nixpkgs.nixlore.dev>
+Subject: Re: Step-CA systemd is using wrong user
+Date: Wed, 04 Dec 2024 01:46:35 +0000
+Message-ID: <359076.c2515982582@nixpkgs.nixlore.dev>
+In-Reply-To: <359076@nixpkgs.nixlore.dev>
+References: <359076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359444
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/359076#issuecomment-2515982582
+X-GitHub-Login: cafrays
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Is any more information needed? I don't see any updates at all

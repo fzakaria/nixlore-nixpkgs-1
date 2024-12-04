@@ -1,27 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpu-viewer: 3.08 -> 3.10
-Date: Wed, 04 Dec 2024 12:39:24 +0000
-Message-ID: <361594.rc1869420054@nixpkgs.nixlore.dev>
-In-Reply-To: <361594.patch.351f10f88d73@nixpkgs.nixlore.dev>
-References: <361594@nixpkgs.nixlore.dev> <361594.patch.351f10f88d73@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] ocamlformat_0_27_0: init
+Date: Wed, 04 Dec 2024 12:40:37 +0000
+Message-ID: <361723.merged.1733316037@nixpkgs.nixlore.dev>
+In-Reply-To: <361723@nixpkgs.nixlore.dev>
+References: <361723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361594#discussion_r1869420054
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361723
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gp/gpu-viewer/package.nix b/pkgs/by-name/gp/gpu-viewer/package.nix
-> @@ -29,15 +29,15 @@
->  
->  python3Packages.buildPythonApplication rec {
->    pname = "gpu-viewer";
-> -  version = "3.08";
-> +  version = "3.10";
->  
->    format = "other";
-
-```suggestion
-  pyproject = false;
-```
+Merged into release-24.11 as 63067550b02e26357acaf3ad5edab590b63194cf.

@@ -1,42 +1,54 @@
-From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixfmt-rfc-style: 2024-11-26 -> 2024-12-04
-Date: Wed, 04 Dec 2024 21:09:22 +0000
-Message-ID: <361875.patch.cb3de3579d9b@nixpkgs.nixlore.dev>
-In-Reply-To: <361875@nixpkgs.nixlore.dev>
-References: <361875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] python3Packages.django_5: 5.1.3 -> 5.1.4
+Date: Wed, 04 Dec 2024 21:10:13 +0000
+Message-ID: <361856.r2479912031@nixpkgs.nixlore.dev>
+In-Reply-To: <361856@nixpkgs.nixlore.dev>
+References: <361856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361875/commits/cb3de3579d9b1c0a7934dc0f96e33cde2bccad40
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361856#pullrequestreview-2479912031
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Final polish: https://github.com/NixOS/nixfmt/pull/269
----
- pkgs/by-name/ni/nixfmt-rfc-style/date.txt              | 2 +-
- pkgs/by-name/ni/nixfmt-rfc-style/generated-package.nix | 4 ++--
- 2 files changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ni/nixfmt-rfc-style/date.txt b/pkgs/by-name/ni/nixfmt-rfc-style/date.txt
-index 3dad4f57ae5d..f10b48d26d34 100644
---- a/pkgs/by-name/ni/nixfmt-rfc-style/date.txt
-+++ b/pkgs/by-name/ni/nixfmt-rfc-style/date.txt
-@@ -1 +1 @@
--2024-11-26
-+2024-12-04
-diff --git a/pkgs/by-name/ni/nixfmt-rfc-style/generated-package.nix b/pkgs/by-name/ni/nixfmt-rfc-style/generated-package.nix
-index 8383170af553..80ed05f6a11e 100644
---- a/pkgs/by-name/ni/nixfmt-rfc-style/generated-package.nix
-+++ b/pkgs/by-name/ni/nixfmt-rfc-style/generated-package.nix
-@@ -9,8 +9,8 @@ mkDerivation {
-   pname = "nixfmt";
-   version = "0.6.0";
-   src = fetchzip {
--    url = "https://github.com/nixos/nixfmt/archive/cb92834560306868e4020dd643f09482587c6e7a.tar.gz";
--    sha256 = "0fg2mdjny6i90bivw5d4wxl522azmcmikcak2ffgrq69qhjv21f6";
-+    url = "https://github.com/nixos/nixfmt/archive/a4639036723e510d8331124c80d9ca14dd7aba02.tar.gz";
-+    sha256 = "0zpkljcvfnwn1ik5cgvq396xkpp053k4lh62a24c4g434n2vz0rj";
-   };
-   isLibrary = true;
-   isExecutable = true;
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 361856`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 25 packages built:
+
+- healthchecks
+- netbox
+- paperless-ngx
+- pretalx
+- pretalx.dist
+- pretalx.static
+- python311Packages.django_5
+- python311Packages.django_5.dist
+- python311Packages.netbox-bgp
+- python311Packages.netbox-bgp.dist
+- python311Packages.netbox-documents
+- python311Packages.netbox-documents.dist
+- python311Packages.netbox-reorder-rack
+- python311Packages.netbox-reorder-rack.dist
+- python312Packages.django_5
+- python312Packages.django_5.dist
+- python312Packages.netbox-bgp
+- python312Packages.netbox-bgp.dist
+- python312Packages.netbox-documents
+- python312Packages.netbox-documents.dist
+- python312Packages.netbox-reorder-rack
+- python312Packages.netbox-reorder-rack.dist
+- weblate
+- weblate.dist
+- weblate.static
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>

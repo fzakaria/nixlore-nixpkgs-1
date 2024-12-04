@@ -1,22 +1,32 @@
-From: "travgm" <travgm@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dclock: init at 0.1.0
-Date: Wed, 04 Dec 2024 00:14:54 +0000
-Message-ID: <361576.c2515851243@nixpkgs.nixlore.dev>
-In-Reply-To: <361576@nixpkgs.nixlore.dev>
-References: <361576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-24.11] treewide: remove unused clang from build closure
+Date: Wed, 04 Dec 2024 00:16:58 +0000
+Message-ID: <361601.r2477004091@nixpkgs.nixlore.dev>
+In-Reply-To: <361601@nixpkgs.nixlore.dev>
+References: <361601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361576#issuecomment-2515851243
-X-GitHub-Login: travgm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361601#pullrequestreview-2477004091
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > > You weren't supposed to squash the add maintainers commit, it is seperate from the init one
-> > 
-> > 
-> > Should be fixed now, my apologies.
-> 
-> Apologies, made an error with the maintainers commit, it's supposed to take the format as update in the above comment
+Approved.
 
-No problem, updated now
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 361601`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- helvum
+- niri
+- stardust-xr-kiara
+
+Reviewed-by: getchoo <getchoo@users.noreply.github.com>

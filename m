@@ -1,17 +1,20 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] copy-tarballs: drop perl bindings
-Date: Wed, 04 Dec 2024 10:10:51 +0000
-Message-ID: <361700.c2516816147@nixpkgs.nixlore.dev>
-In-Reply-To: <361700@nixpkgs.nixlore.dev>
-References: <361700@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] chromium,chromedriver: 131.0.6778.85 -> 131.0.6778.108
+Date: Wed, 04 Dec 2024 10:17:36 +0000
+Message-ID: <361720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361700#issuecomment-2516816147
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361720
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Nit: is it worth using `--argstr` when you can directly anti-quote the values into the nix expression? (at least I do assume that it's at least as easy in Perl as in Bash)
+Bot-based backport to `release-24.05`, triggered by a label in #361530.
 
-It's less mental overhead for me to have to think about potential escaping issues, so I find it easier to read this way.
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/361720
+base-commit: 75108c3af47ed905a54272cb9b8d176e3102869f

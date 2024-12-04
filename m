@@ -1,15 +1,17 @@
-From: "samualtnorman" <samualtnorman@users.noreply.github.com>
+From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python3Packages.certbot-dns-{cloudflare,ovh,rfc2136,route53}
-Date: Wed, 04 Dec 2024 10:21:16 +0000
-Message-ID: <354054.c2516866093@nixpkgs.nixlore.dev>
-In-Reply-To: <354054@nixpkgs.nixlore.dev>
-References: <354054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xeus-cling: update logo hash from wikipedia
+Date: Wed, 04 Dec 2024 11:13:45 +0000
+Message-ID: <353757.r2478192741@nixpkgs.nixlore.dev>
+In-Reply-To: <353757@nixpkgs.nixlore.dev>
+References: <353757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354054#issuecomment-2516866093
-X-GitHub-Login: samualtnorman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353757#pullrequestreview-2478192741
+X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-any workarounds?
+Changes requested.
+
+Addressed with temporary fix in https://github.com/NixOS/nixpkgs/pull/351130, and fully fixed by https://github.com/NixOS/nixpkgs/pull/361730.

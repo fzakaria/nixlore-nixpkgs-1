@@ -1,27 +1,18 @@
-From: "azuwis" <azuwis@users.noreply.github.com>
+From: "scraptux" <scraptux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ci: init get-merge-commit workflow
-Date: Wed, 04 Dec 2024 06:58:53 +0000
-Message-ID: <361494.rc1868814983@nixpkgs.nixlore.dev>
-In-Reply-To: <361494.rc1868162827@nixpkgs.nixlore.dev>
-References: <361494@nixpkgs.nixlore.dev> <361494.rc1868162827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] grpc: 1.67.0 -> 1.68.1
+Date: Wed, 04 Dec 2024 07:10:13 +0000
+Message-ID: <361357.c2516374460@nixpkgs.nixlore.dev>
+In-Reply-To: <361357@nixpkgs.nixlore.dev>
+References: <361357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361494#discussion_r1868814983
-X-GitHub-Login: azuwis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361357#issuecomment-2516374460
+X-GitHub-Login: scraptux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/nixpkgs-vet.yml b/.github/workflows/nixpkgs-vet.yml
-> @@ -19,46 +19,34 @@ permissions: {}
->  # There is a feature request for suppressing notifications on concurrency-canceled runs: https://github.com/orgs/community/discussions/13015
->  
->  jobs:
-> +  get-merge-commit:
-> +    uses: ./.github/workflows/get-merge-commit.yml
+I marked this as draft since a few hours after opening the pull request version _1.68.2_ was released.
+_grpc_ can be updated already, however the python packages are not there yet since they haven't been updated on _pypi_.
 
-Composite actions does not need a separate repo, I use them in both in-repo and out-of-repo.
-
-In-repo example https://github.com/azuwis/nix-config/blob/dd9650cce55ca08d1304fb49e850a4ddaeb42f8d/.github/workflows/package.yml#L53
-
-We can totally put them in the `ci/` dir.
+Will update this PR once _pypi_ catches up and mark it as ready to review.

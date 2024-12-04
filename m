@@ -1,15 +1,17 @@
-From: "proux01" <proux01@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] coqPackages.mathcomp-analysis: 1.5.0 -> 1.7.0
-Date: Wed, 04 Dec 2024 14:01:33 +0000
-Message-ID: <361371.c2517495667@nixpkgs.nixlore.dev>
-In-Reply-To: <361371@nixpkgs.nixlore.dev>
-References: <361371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] handbrake: 1.8.2 -> 1.9.0
+Date: Wed, 04 Dec 2024 14:02:39 +0000
+Message-ID: <361345.c2517499129@nixpkgs.nixlore.dev>
+In-Reply-To: <361345@nixpkgs.nixlore.dev>
+References: <361345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361371#issuecomment-2517495667
-X-GitHub-Login: proux01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361345#issuecomment-2517499129
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4920

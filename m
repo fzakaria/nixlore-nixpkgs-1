@@ -1,47 +1,96 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "seth" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] spot: 0.4.1 -> 0.5.0
-Date: Wed, 04 Dec 2024 06:37:47 +0000
-Message-ID: <361676@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] spot: 0.4.1 -> 0.5.0
+Date: Wed, 04 Dec 2024 06:37:48 +0000
+Message-ID: <361676.patch.2e40d6ddeb7d@nixpkgs.nixlore.dev>
+In-Reply-To: <361676@nixpkgs.nixlore.dev>
+References: <361676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361676
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361676/commits/2e40d6ddeb7d71f46075fee163203d3a86164133
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/xou816/spot/compare/0.4.1...0.5.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/sp/spot/package.nix | 27 +++++++++++++--------------
+ 1 file changed, 13 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/361676
-base-commit: 73ba95d2d7c57ec667b6f3d2b1e9c09b92ccd9e7
+diff --git a/pkgs/by-name/sp/spot/package.nix b/pkgs/by-name/sp/spot/package.nix
+index 8415da2f07a3..8e40e70a51ad 100644
+--- a/pkgs/by-name/sp/spot/package.nix
++++ b/pkgs/by-name/sp/spot/package.nix
+@@ -1,59 +1,58 @@
+ {
+   lib,
+   stdenv,
+-  fetchFromGitHub,
+-  rustPlatform,
+-  cargo,
+-  rustc,
+   alsa-lib,
+   appstream-glib,
+   blueprint-compiler,
++  cargo,
+   desktop-file-utils,
++  fetchFromGitHub,
+   gettext,
+   glib,
+   gst_all_1,
+   gtk4,
+   libadwaita,
+-  libpulseaudio,
+   libhandy,
++  libpulseaudio,
+   meson,
+   ninja,
+   nix-update-script,
+   openssl,
+   pkg-config,
++  rustPlatform,
++  rustc,
+   wrapGAppsHook4,
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "spot";
+-  version = "0.4.1";
++  version = "0.5.0";
+ 
+   src = fetchFromGitHub {
+     owner = "xou816";
+     repo = "spot";
+-    rev = version;
+-    hash = "sha256-F875e/VZyN8mTfe9lgjtILNxMqn+66XoPCdaEUagHyU=";
++    rev = "refs/tags/${version}";
++    hash = "sha256-7zWK0wkh53ojnoznv4T/X//JeyKJVKOrfYF0IkvciIY=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoTarball {
+-    inherit src;
+-    name = "${pname}-${version}";
+-    hash = "sha256-45Rqs2/tSWoyZVjFuygR5SxldjoqpprtOKEnMqJK+p8=";
++    inherit pname version src;
++    hash = "sha256-AaRmTOgFmBi0s1zdIVHc6bLjrUopy9YuB3GJOCnbjU4=";
+   };
+ 
+   nativeBuildInputs = [
+-    cargo
+-    rustc
+     appstream-glib
+     blueprint-compiler
++    cargo
+     desktop-file-utils
+     gettext
+-    gtk4 # for gtk-update-icon-cache
+     glib # for glib-compile-schemas
++    gtk4 # for gtk-update-icon-cache
+     meson
+     ninja
+     pkg-config
+     rustPlatform.cargoSetupHook
++    rustc
+     wrapGAppsHook4
+   ];
+ 

@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "rypervenche" <rypervenche@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnomeExtensions.argos: Update to more recent revision for GNOME 47
-Date: Wed, 04 Dec 2024 21:44:37 +0000
-Message-ID: <360723.c2518623288@nixpkgs.nixlore.dev>
-In-Reply-To: <360723@nixpkgs.nixlore.dev>
-References: <360723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: add rypervenche
+Date: Wed, 04 Dec 2024 22:03:05 +0000
+Message-ID: <360980.c2518651998@nixpkgs.nixlore.dev>
+In-Reply-To: <360980@nixpkgs.nixlore.dev>
+References: <360980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360723#issuecomment-2518623288
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360980#issuecomment-2518651998
+X-GitHub-Login: rypervenche
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #361889
+Understood. I misinterpreted "in a separate commit"  [in the wiki](https://wiki.nixos.org/wiki/Nixpkgs/Create_and_debug_packages#Both_source_code_packages_and_binary_packages) as "in a separate PR". I'll go ahead and close this and do it properly.
+
+Thanks!

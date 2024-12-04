@@ -1,40 +1,20 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.utop:_2.14.0_=E2=86=92_2.15.0?=
-Date: Wed, 04 Dec 2024 07:11:24 +0000
-Message-ID: <361679.patch.5486f5842711@nixpkgs.nixlore.dev>
-In-Reply-To: <361679@nixpkgs.nixlore.dev>
-References: <361679@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] ocamlformat: Build on OCaml 4.14
+Date: Wed, 04 Dec 2024 07:12:30 +0000
+Message-ID: <361680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361679/commits/5486f5842711b83b9894a096b7e1476868170480
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361680
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/ocaml/utop/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #361404.
 
-diff --git a/pkgs/development/tools/ocaml/utop/default.nix b/pkgs/development/tools/ocaml/utop/default.nix
-index 7c92c1acdd22..29c44bb08bbc 100644
---- a/pkgs/development/tools/ocaml/utop/default.nix
-+++ b/pkgs/development/tools/ocaml/utop/default.nix
-@@ -6,14 +6,14 @@
- buildDunePackage rec {
-   pname = "utop";
- 
--  version = "2.14.0";
-+  version = "2.15.0";
-   propagatedBuildInputs = [ findlib lambda-term xdg zed logs ];
- 
-   minimalOCamlVersion = "4.11";
- 
-   src = fetchurl {
--    url = "https://github.com/ocaml-community/utop/releases/download/${version}/utop-${version}.tbz";
--    sha256 = "sha256-D9WpvFtFhSSnFGOh/gzRb5t74TZzrjAxGLchbg0nO6k=";
-+    url = "https://github.com/ocaml-community/utop/releases/download/${version}/utop-${version}.tar.gz";
-+    hash = "sha256-dlneoKf3pbFuMAJO5oFEUXn4wPh2MOXNrlVCgNrNb6w=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper cppo ];
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/361680
+base-commit: f3510bb7ae66cfb3543f1813b55ed89c045083b1

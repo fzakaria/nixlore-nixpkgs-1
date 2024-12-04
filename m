@@ -1,27 +1,15 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] 010editor: init at 15.0.1
-Date: Wed, 04 Dec 2024 12:56:39 +0000
-Message-ID: <331313.rc1869445127@nixpkgs.nixlore.dev>
-In-Reply-To: <331313.rc1869326722@nixpkgs.nixlore.dev>
-References: <331313@nixpkgs.nixlore.dev> <331313.rc1869326722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/netboot: Fix netbootRamdisk build
+Date: Wed, 04 Dec 2024 16:03:09 +0000
+Message-ID: <331220.merged.1733328189@nixpkgs.nixlore.dev>
+In-Reply-To: <331220@nixpkgs.nixlore.dev>
+References: <331220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331313#discussion_r1869445127
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331220
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/_0/_010editor/package.nix b/pkgs/by-name/_0/_010editor/package.nix
-> @@ -0,0 +1,114 @@
-> [...]
-> +
-> +        # Unset wrapped QT plugins since they're already included in the package,
-> +        # else the program crashes because of the conflict
-> +        makeWrapper $out/opt/010editor $out/bin/010editor \
-> +          --unset QT_PLUGIN_PATH
-> +
-> +        # Copy the icon and generated desktop file
-> +        install -D $out/opt/010_icon_128x128.png -t $out/share/icons/hicolor/128x128/apps/
-
-This is better, thanks!
+Merged into master as c37067f877b2d9ef9a6248db5b1914adbfbcc902.

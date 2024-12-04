@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bpftrace: Source from "bpftrace" instead of "iovisor"
-Date: Tue, 03 Dec 2024 14:32:21 +0000
-Message-ID: <333030.merged.1733236341@nixpkgs.nixlore.dev>
-In-Reply-To: <333030@nixpkgs.nixlore.dev>
-References: <333030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wordpressPackages.plugins.wp-fail2ban: init at 5.3.2
+Date: Wed, 04 Dec 2024 08:23:39 +0000
+Message-ID: <332805.r2477643684@nixpkgs.nixlore.dev>
+In-Reply-To: <332805@nixpkgs.nixlore.dev>
+References: <332805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333030
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332805#pullrequestreview-2477643684
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f58592aed5d20daa49c1441604d7e7d501645541.
+Approved.
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

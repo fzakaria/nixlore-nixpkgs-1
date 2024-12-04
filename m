@@ -1,15 +1,17 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] kanidm: 1.4.3 -> 1.4.4
-Date: Wed, 04 Dec 2024 14:09:57 +0000
-Message-ID: <361742.merged.1733321397@nixpkgs.nixlore.dev>
-In-Reply-To: <361742@nixpkgs.nixlore.dev>
-References: <361742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.vmm_clock: 0.2.0 -> 0.2.1
+Date: Wed, 04 Dec 2024 14:10:32 +0000
+Message-ID: <361631.r2478800974@nixpkgs.nixlore.dev>
+In-Reply-To: <361631@nixpkgs.nixlore.dev>
+References: <361631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361742
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361631#pullrequestreview-2478800974
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 31727ef3b0dabc0edc6544272d111deab81243ec.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

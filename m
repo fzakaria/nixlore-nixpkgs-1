@@ -1,13 +1,13 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "GasInfinity" <GasInfinity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pkgs/build-support: cc-wrapper.sh not detecting c++ files by extension
-Date: Wed, 04 Dec 2024 07:36:06 +0000
-Message-ID: <357527.rc1868855674@nixpkgs.nixlore.dev>
-In-Reply-To: <357527.patch.8e3b8e080571@nixpkgs.nixlore.dev>
-References: <357527@nixpkgs.nixlore.dev> <357527.patch.8e3b8e080571@nixpkgs.nixlore.dev>
+Date: Wed, 04 Dec 2024 09:25:29 +0000
+Message-ID: <357527.rc1869049523@nixpkgs.nixlore.dev>
+In-Reply-To: <357527.rc1868855674@nixpkgs.nixlore.dev>
+References: <357527@nixpkgs.nixlore.dev> <357527.rc1868855674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357527#discussion_r1868855674
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357527#discussion_r1869049523
+X-GitHub-Login: GasInfinity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +        # taken from clang: https://github.com/llvm/llvm-project/blob/4d6a5fc702e568b0456c4d8f9e2307eb6d81e955/clang/lib/Driver/Types.cpp#L299-L369
 > +        *.C|*.H|*.cc|*.CC|*.cp|*.hh|*.ccm|*.cpp|*.CPP|*.c++|*.C++|*.cxx|*.CXX|*.hpp|*.hxx|*.c++m|*.cppm|*.cxxm) isCxx=1 ;;
 
-If these are supposed to be for C++, why are *.c, *.h included?
+Uppercase *.c and *.h are (uncommon) C++ file extensions, and clang also checks for them.

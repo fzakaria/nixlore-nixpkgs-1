@@ -1,23 +1,27 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] CONTRIBUTING.md: Add info about PR labels
-Date: Wed, 04 Dec 2024 01:50:50 +0000
-Message-ID: <361539.rc1868585964@nixpkgs.nixlore.dev>
-In-Reply-To: <361539.patch.4e58ca41aada@nixpkgs.nixlore.dev>
-References: <361539@nixpkgs.nixlore.dev> <361539.patch.4e58ca41aada@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python312Packages: aiohttp: 3.11.2 -> 3.11.9, yarl 1.17.3 -> 1.18.3, cryptography 43.0.1 -> 44.0.0, pyopenssl 24.2.1 -> 24.3.0
+Date: Wed, 04 Dec 2024 02:23:04 +0000
+Message-ID: <361548.rc1868627369@nixpkgs.nixlore.dev>
+In-Reply-To: <361548.patch.534b9a983f43@nixpkgs.nixlore.dev>
+References: <361548@nixpkgs.nixlore.dev> <361548.patch.534b9a983f43@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361539#discussion_r1868585964
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361548#discussion_r1868627369
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
-> @@ -690,6 +690,9 @@ Ask them nicely whether they still intend to review your PR and find yourself an
+> diff --git a/pkgs/development/python-modules/yarl/default.nix b/pkgs/development/python-modules/yarl/default.nix
+> @@ -18,7 +18,7 @@
 >  
->  - Improve skimmability: use a simple descriptive PR title (details go in commit titles) outlining _what_ is done and _why_.
->  - Improve discoverability: apply all relevant labels, tick all relevant PR body checkboxes.
-> +- Add labels:
-> +  - If your PR needs a review, add the `needs_reviewer` label
+>  buildPythonPackage rec {
+>    pname = "yarl";
+> -  version = "1.17.1";
+> +  version = "1.18.3";
+>  
+>    disabled = pythonOlder "3.8";
 
-You could link to those labels, so people can see all the items with these labels. One caveat is that renaming the label will break the link.
+```suggestion
+  disabled = pythonOlder "3.9";
+```

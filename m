@@ -1,25 +1,38 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] zfs: warnIf kernel is not LTS, add LTS flag to kernels
-Date: Wed, 04 Dec 2024 02:48:01 +0000
-Message-ID: <361573.c2516052586@nixpkgs.nixlore.dev>
-In-Reply-To: <361573@nixpkgs.nixlore.dev>
-References: <361573@nixpkgs.nixlore.dev>
+Date: Wed, 04 Dec 2024 02:51:53 +0000
+Message-ID: <361573.rc1868645532@nixpkgs.nixlore.dev>
+In-Reply-To: <361573.rc1868472005@nixpkgs.nixlore.dev>
+References: <361573@nixpkgs.nixlore.dev> <361573.rc1868472005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361573#issuecomment-2516052586
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361573#discussion_r1868645532
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think this is over the top. A trace warning that the combination is fragile in certain circumstances is fine, making people set an option that they'll behave well borders on bad parenting practices.
+> diff --git a/nixos/doc/manual/configuration/linux-kernel.chapter.md b/nixos/doc/manual/configuration/linux-kernel.chapter.md
+> @@ -133,3 +133,8 @@ This section was moved to the [Nixpkgs manual](https://nixos.org/nixpkgs/manual#
+>  It's a common issue that the latest stable version of ZFS doesn't support the latest
+>  available Linux kernel. It is recommended to use the latest available LTS that's compatible
+>  with ZFS. Usually this is the default kernel provided by nixpkgs (i.e. `pkgs.linuxPackages`).
+> +
+> +:::{.note}
+> +Using non-LTS releases with ZFS is *not supported* because it is likely to break.
 
-Without the option, though, there’s no way to turn off the warning (and it is just a warning) (and that’s all the option really does: disable the warning). Unless I’m missing something.
+> this line makes me think that using ZFS with a non-LTS kernel could cause crashes or data corruption on NixOS
 
-I do think there is a bit much duplication of the documentation of “no really, you probably don’t want to do this”, and the language a bit strong, where we only need to nudge.
+Right, now I get it. Yes, that's indeed not the intention but I also didn't want to re-iterate the entire eval warning here.
 
----
+We should find a wording that captures the kind of breakage that is to be expected here.
 
-In general I’m in favor of nudges away from non-LTS Kernels with ZFS (shouldn’t be surprising to many). Others seem to not like this, though. I wonder if it’s simpler to just add a warning or trace (including perhaps reference to docs) when the existing `broken = false` gets triggered, so that at least when it *does* break, then folks are pointed to why rather than simply a generic “it’s broken” that gives not-so-great advice for the situation. That doesn’t nudge away from getting into that state earlier, but does at least provide context when in it (and also no need for options to suppress it).
+> My question is: what does this statement add that isn’t already said in the previous paragraph plus the new eval warning (plus the NixOS wiki)?
 
-I do agree that old Kernels getting marked insecure for a short time would be nice for folks that want that trade-off.
+Nothing. I only added it to the manual for completeness' sake.
+
+While the Wiki is sort of official now, I feel like the manual is the more appropriate place to say "this is how it is" whereas the Wiki is more of a "this is how you do x"/"this is how you work with x".
+
+> Have there been a lot of issues getting opened? If so, I haven’t seen too many. More so that folks are confused, rather than demanding that it works.
+
+Preventing said confusion pre-emptively is the one and only purpose.

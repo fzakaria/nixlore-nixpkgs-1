@@ -1,15 +1,27 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ci: init get-merge-commit workflow
-Date: Wed, 04 Dec 2024 19:42:48 +0000
-Message-ID: <361494.merged.1733341368@nixpkgs.nixlore.dev>
-In-Reply-To: <361494@nixpkgs.nixlore.dev>
-References: <361494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] cplay-ng: 5.2.0 -> 5.3.1
+Date: Wed, 04 Dec 2024 19:46:32 +0000
+Message-ID: <361531.c2518419899@nixpkgs.nixlore.dev>
+In-Reply-To: <361531@nixpkgs.nixlore.dev>
+References: <361531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361494
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361531#issuecomment-2518419899
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 93ef5416570aface8a7dae13e5aef1f50e210c7f.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 361531`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- cplay-ng
+- cplay-ng.dist

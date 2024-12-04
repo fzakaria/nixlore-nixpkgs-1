@@ -1,29 +1,73 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python312Packages.mtcnn: 0.1.1 -> 1.0.0; fix build
-Date: Wed, 04 Dec 2024 12:44:05 +0000
-Message-ID: <361156.rc1869426691@nixpkgs.nixlore.dev>
-In-Reply-To: <361156.patch.62478f38fd57@nixpkgs.nixlore.dev>
-References: <361156@nixpkgs.nixlore.dev> <361156.patch.62478f38fd57@nixpkgs.nixlore.dev>
+Date: Wed, 04 Dec 2024 12:47:12 +0000
+Message-ID: <361156.c2517254491@nixpkgs.nixlore.dev>
+In-Reply-To: <361156@nixpkgs.nixlore.dev>
+References: <361156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361156#discussion_r1869426691
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361156#issuecomment-2517254491
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mtcnn/default.nix b/pkgs/development/python-modules/mtcnn/default.nix
-> @@ -2,50 +2,57 @@
-> [...]
-> +    keras
-> +    pytestCheckHook
-> +  ];
->  
->    meta = {
->      description = "MTCNN face detection implementation for TensorFlow";
->      homepage = "https://github.com/ipazc/mtcnn";
-> +    changelog = "https://github.com/ipazc/mtcnn/releases/tag/v1.0.0";
+## `nixpkgs-review` result
 
-```suggestion
-    changelog = "https://github.com/ipazc/mtcnn/releases/tag/v${version}";
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 361156`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- python311Packages.deepface
+- python311Packages.deepface.dist
+- python311Packages.mtcnn
+- python311Packages.mtcnn.dist
+- python311Packages.retinaface
+- python311Packages.retinaface.dist
+- python312Packages.deepface
+- python312Packages.deepface.dist
+- python312Packages.mtcnn
+- python312Packages.mtcnn.dist
+- python312Packages.retinaface
+- python312Packages.retinaface.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- python311Packages.deepface
+- python311Packages.deepface.dist
+- python311Packages.mtcnn
+- python311Packages.mtcnn.dist
+- python311Packages.retinaface
+- python311Packages.retinaface.dist
+- python312Packages.deepface
+- python312Packages.deepface.dist
+- python312Packages.mtcnn
+- python312Packages.mtcnn.dist
+- python312Packages.retinaface
+- python312Packages.retinaface.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 12 packages built:
+
+- python311Packages.deepface
+- python311Packages.deepface.dist
+- python311Packages.mtcnn
+- python311Packages.mtcnn.dist
+- python311Packages.retinaface
+- python311Packages.retinaface.dist
+- python312Packages.deepface
+- python312Packages.deepface.dist
+- python312Packages.mtcnn
+- python312Packages.mtcnn.dist
+- python312Packages.retinaface
+- python312Packages.retinaface.dist

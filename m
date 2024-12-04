@@ -1,20 +1,36 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "stanleyj-edsn" <stanley.jaddoe@edsn.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-24.11] nixos/exwm: fix services.xserver.windowManager.exwm.enable option
-Date: Wed, 04 Dec 2024 19:08:12 +0000
-Message-ID: <361846@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/exwm: rename emacsWithPackages
+Date: Wed, 04 Dec 2024 19:08:13 +0000
+Message-ID: <361846.patch.feed52b6089c@nixpkgs.nixlore.dev>
+In-Reply-To: <361846@nixpkgs.nixlore.dev>
+References: <361846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361846
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361846/commits/feed52b6089c8de153b3fde1eb271a040dda2bcf
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #361714.
+Fix error: 'emacsWithPackages' has been renamed to/replaced by 'emacs.pkgs.withPackages'
 
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+Fix: #361706
+(cherry picked from commit 0f64286316d4cf0edd7ac84c89c7d778f6d918cd)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/361846
-base-commit: fb9a8b9a52a479a1b9a18cdfad2f83508995e2b0
+ nixos/modules/services/x11/window-managers/exwm.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/x11/window-managers/exwm.nix b/nixos/modules/services/x11/window-managers/exwm.nix
+index 406b6be5b92c..923a554b2d96 100644
+--- a/nixos/modules/services/x11/window-managers/exwm.nix
++++ b/nixos/modules/services/x11/window-managers/exwm.nix
+@@ -12,7 +12,8 @@ let
+     ''}
+   '';
+   packages = epkgs: cfg.extraPackages epkgs ++ [ epkgs.exwm ];
+-  exwm-emacs = pkgs.emacsWithPackages packages;
++  exwm-emacs = pkgs.emacs.pkgs.withPackages packages;
++
+ in
+ 
+ {

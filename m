@@ -1,13 +1,13 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] qhexedit2: init at 0.8.9
-Date: Wed, 04 Dec 2024 07:44:01 +0000
-Message-ID: <343340.rc1868865264@nixpkgs.nixlore.dev>
+Date: Wed, 04 Dec 2024 10:47:57 +0000
+Message-ID: <343340.rc1869205149@nixpkgs.nixlore.dev>
 In-Reply-To: <343340.rc1865001640@nixpkgs.nixlore.dev>
 References: <343340@nixpkgs.nixlore.dev> <343340.rc1865001640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343340#discussion_r1868865264
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343340#discussion_r1869205149
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      cp $file $out/include
 > +    done
 
->  and since qhexedit2 can be used as a library
-
-I don't understand why we'd need .cpp files for that. In my understanding, we need a header (.h) and the shared library (.so) to do that.
+That's a good point, and I can't remember either. I'll remove that too. I wonder why the other packages do it.

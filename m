@@ -1,27 +1,29 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] update to freeoffice/softmaker-office 2024
-Date: Tue, 03 Dec 2024 13:48:36 +0000
-Message-ID: <335639.rc1867753244@nixpkgs.nixlore.dev>
-In-Reply-To: <335639.rc1867752356@nixpkgs.nixlore.dev>
-References: <335639@nixpkgs.nixlore.dev> <335639.rc1867752356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.sphinxcontrib-jinjadomain: init at 0.5.1
+Date: Wed, 04 Dec 2024 09:42:39 +0000
+Message-ID: <335822.rc1869079694@nixpkgs.nixlore.dev>
+In-Reply-To: <335822.patch.08ffc80b0b2d@nixpkgs.nixlore.dev>
+References: <335822@nixpkgs.nixlore.dev> <335822.patch.08ffc80b0b2d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335639#discussion_r1867753244
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335822#discussion_r1869079694
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/softmaker/freeoffice.nix b/pkgs/applications/office/softmaker/freeoffice.nix
-> @@ -5,9 +5,9 @@
+> diff --git a/pkgs/development/python-modules/sphinxcontrib-jinjadomain/default.nix b/pkgs/development/python-modules/sphinxcontrib-jinjadomain/default.nix
+> @@ -0,0 +1,38 @@
 > [...]
->    # and nixpkgs is not in sync yet.
->  , officeVersion ? {
-> -  version = "1054";
-> -  edition = "2021";
-> -  hash = "sha256-dqmJUm0Qi1/GzGrI4OCHo1LwQ5KxMwZZw5EsYTMF6XU=";
-> +  version = "1220";
-> +  edition = "2024";
-> +  hash = "sha256-F1Srm3/4UPifYls21MhjbpxSyLaT0gEVzEMQF0gIzi0=";
+> +  dependencies = [ sphinx ];
+> +
+> +  nativeCheckInputs = [ pytestCheckHook ];
+> +
+> +  #no test
+> +  doCheck = false;
+> +
+> +  pythonImportsCheck = [ "sphinxcontrib" ];
 
-Perhaps they sneakily hot-fixed a bug without updating the version number...
+```suggestion
+  pythonImportsCheck = [ "sphinxcontrib.jinjadomain" ];
+```

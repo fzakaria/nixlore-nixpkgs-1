@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/doc/rl-2505: document retroarch refactoring changes
-Date: Wed, 04 Dec 2024 06:12:58 +0000
-Message-ID: <361421.merged.1733292778@nixpkgs.nixlore.dev>
-In-Reply-To: <361421@nixpkgs.nixlore.dev>
-References: <361421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages.stackdriver-statsd-backend: drop
+Date: Wed, 04 Dec 2024 06:19:26 +0000
+Message-ID: <361304.r2477390010@nixpkgs.nixlore.dev>
+In-Reply-To: <361304@nixpkgs.nixlore.dev>
+References: <361304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361421
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361304#pullrequestreview-2477390010
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 66056e11e31ec407bb6ae0dc779562f69ff249fe.
+Approved.
+
+Reviewed-by: getchoo <getchoo@users.noreply.github.com>

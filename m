@@ -1,15 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "stephank" <stephank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] gopass: 1.15.14 -> 1.15.15 with added updateScript
-Date: Wed, 04 Dec 2024 20:38:42 +0000
-Message-ID: <360950.merged.1733344722@nixpkgs.nixlore.dev>
-In-Reply-To: <360950@nixpkgs.nixlore.dev>
-References: <360950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mailpit: 1.21.0 -> 1.21.5
+Date: Wed, 04 Dec 2024 20:45:43 +0000
+Message-ID: <360646.r2479866389@nixpkgs.nixlore.dev>
+In-Reply-To: <360646@nixpkgs.nixlore.dev>
+References: <360646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360950
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360646#pullrequestreview-2479866389
+X-GitHub-Login: stephank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0d7ab66420cdc1bbd370e0b44bab24e91d70309b.
+Approved.
+
+Reviewed-by: stephank <stephank@users.noreply.github.com>

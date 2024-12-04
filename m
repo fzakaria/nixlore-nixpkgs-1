@@ -1,39 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.gnureadline: 8.2.10 -> 8.2.13
-Date: Wed, 04 Dec 2024 11:09:22 +0000
-Message-ID: <361729.patch.85af71061185@nixpkgs.nixlore.dev>
-In-Reply-To: <361729@nixpkgs.nixlore.dev>
-References: <361729@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xeus-cling: use locally available logos to remove fragile wikimedia dep
+Date: Wed, 04 Dec 2024 11:12:29 +0000
+Message-ID: <361730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361729/commits/85af71061185bd0b4570eec2ff2ab1772ecd9f52
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361730
+X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/gnureadline/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+`xeus-cling` currently has a fragile dependency where it downloads C++ logos from Wikimedia. This has recently caused a breakage due to a hash mismatch (see https://github.com/NixOS/nixpkgs/pull/353757, also addressed in https://github.com/NixOS/nixpkgs/pull/351130).
 
-diff --git a/pkgs/development/python-modules/gnureadline/default.nix b/pkgs/development/python-modules/gnureadline/default.nix
-index f0db91f45cc0..0770f6264304 100644
---- a/pkgs/development/python-modules/gnureadline/default.nix
-+++ b/pkgs/development/python-modules/gnureadline/default.nix
-@@ -7,14 +7,14 @@
- }:
- 
- buildPythonPackage rec {
--  version = "8.2.10";
-+  version = "8.2.13";
-   format = "setuptools";
-   pname = "gnureadline";
-   disabled = isPyPy;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-p0a6mNTeN7B55C2Um3BMM8FoswvR+QcaHSXJ2ppEmZc=";
-+    hash = "sha256-ybnh57qZqAu1DBICfWzmkldPd6Zb9XvJcEHPgcD0m9E=";
-   };
- 
-   buildInputs = [ pkgs.ncurses ];
+As it turns out, the logos we need are already in the `xeus-cling` repo and installed alongside it, so we can just update the references to point to those!
+
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/361730
+base-commit: 65b194bc40982e7dc8d99a56983fddad405ba757

@@ -1,17 +1,15 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sc-im: aligning a selection of cells cause crash
-Date: Tue, 03 Dec 2024 22:16:31 +0000
-Message-ID: <335133.r2476864591@nixpkgs.nixlore.dev>
-In-Reply-To: <335133@nixpkgs.nixlore.dev>
-References: <335133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.pym3u8downloader: init at 0.1.5
+Date: Wed, 04 Dec 2024 09:34:49 +0000
+Message-ID: <335463.c2516693337@nixpkgs.nixlore.dev>
+In-Reply-To: <335463@nixpkgs.nixlore.dev>
+References: <335463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335133#pullrequestreview-2476864591
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335463#issuecomment-2516693337
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+@ofborg build python312Packages.pym3u8downloader

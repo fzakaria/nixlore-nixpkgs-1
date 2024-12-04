@@ -1,16 +1,29 @@
-From: "s0me1newithhand7s" <s0me1newithhand7s@users.noreply.github.com>
+From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zapret: 67 -> 69.5
-Date: Wed, 04 Dec 2024 19:47:17 +0000
-Message-ID: <361681.c2518421403@nixpkgs.nixlore.dev>
-In-Reply-To: <361681@nixpkgs.nixlore.dev>
-References: <361681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] dotnet: infrastructure updates
+Date: Wed, 04 Dec 2024 19:47:37 +0000
+Message-ID: <361563.rc1870189599@nixpkgs.nixlore.dev>
+In-Reply-To: <361563.patch.abd7695ad57b@nixpkgs.nixlore.dev>
+References: <361563@nixpkgs.nixlore.dev> <361563.patch.abd7695ad57b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361681#issuecomment-2518421403
-X-GitHub-Login: s0me1newithhand7s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361563#discussion_r1870189599
+X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kaeeraa thx but i think your approval will be more significant after you join our maintainers team 👀 
-still thx
+> diff --git a/pkgs/by-name/fs/fsautocomplete/package.nix b/pkgs/by-name/fs/fsautocomplete/package.nix
+> @@ -36,11 +36,10 @@ buildDotnetModule (finalAttrs: rec {
+> [...]
+> -      sdk_6_0
+> -      sdk_7_0
+> -      sdk_8_0
+> -    ];
+> +    sdk_8_0
+> +    // {
+> +      inherit (sdk_6_0) packages targetPackages;
+> +    };
+
+I think this is more confusing than the earlier `combinePackages`. I have no idea what it does nor why it is needed.
+
+Should probably create a helper function that does this and documents its behavior and when to use if we do decide to move forward with this pattern.

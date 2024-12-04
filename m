@@ -1,41 +1,19 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/glpi-agent: init
-Date: Wed, 04 Dec 2024 14:47:24 +0000
-Message-ID: <361759.c2517648736@nixpkgs.nixlore.dev>
-In-Reply-To: <361759@nixpkgs.nixlore.dev>
-References: <361759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] zfs: warnIf kernel is not LTS, add LTS flag to kernels
+Date: Wed, 04 Dec 2024 14:47:54 +0000
+Message-ID: <361573.c2517650019@nixpkgs.nixlore.dev>
+In-Reply-To: <361573@nixpkgs.nixlore.dev>
+References: <361573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361759#issuecomment-2517648736
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361573#issuecomment-2517650019
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-# How to work : 
+> I'll kindly ask again, can we mark kernels as deprecated/insecure for a short time prior to tree removal?
 
-```
-# Enable GLPI Agent
-  services.glpiAgent = {
-    enable = true;    
-    servers = [ "https://server.com" ];
-    extraConfig = ''
-      delaytime = 3600
-      lazy = 0
-      scan-homedirs = 0
-      scan-profiles = 0
-      html = 0
-      backend-collect-timeout = 30
-      force = 1
-      no-p2p = 0
-      user = USER
-      password = PASSWORD
-      timeout = 180
-      no-httpd = 0
-      logger = stderr
-      logfacility = LOG_USER
-      color = 0
-      debug = 0
-    '';
-  };
-```
+So, I think this is the result of a longer discussion at the past NixOS Darmstadt meetup this Monday.
+GIven that discussion and a bunch of others, I'm re-evaluating my original stance on the whole topic.
+I'll try to get back to you soonish on that.

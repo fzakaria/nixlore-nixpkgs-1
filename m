@@ -1,38 +1,15 @@
-From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/11] nixos-rebuild-ng: enable shell files by default
-Date: Wed, 04 Dec 2024 13:04:22 +0000
-Message-ID: <361750.patch.da566994eac6@nixpkgs.nixlore.dev>
-In-Reply-To: <361750@nixpkgs.nixlore.dev>
-References: <361750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] cldr-annotations: fix hash
+Date: Wed, 04 Dec 2024 13:04:23 +0000
+Message-ID: <361749.merged.1733317463@nixpkgs.nixlore.dev>
+In-Reply-To: <361749@nixpkgs.nixlore.dev>
+References: <361749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361750/commits/da566994eac60d23e9be0c9dc3116722e9f0a5a8
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361749
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ni/nixos-rebuild-ng/package.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/package.nix b/pkgs/by-name/ni/nixos-rebuild-ng/package.nix
-index 51449ea3289a..4df882fc176a 100644
---- a/pkgs/by-name/ni/nixos-rebuild-ng/package.nix
-+++ b/pkgs/by-name/ni/nixos-rebuild-ng/package.nix
-@@ -1,6 +1,5 @@
- {
-   lib,
--  stdenv,
-   installShellFiles,
-   mkShell,
-   nix,
-@@ -9,7 +8,7 @@
-   runCommand,
-   scdoc,
-   withNgSuffix ? true,
--  withShellFiles ? (stdenv.buildPlatform.canExecute stdenv.hostPlatform),
-+  withShellFiles ? true,
- }:
- let
-   executable = if withNgSuffix then "nixos-rebuild-ng" else "nixos-rebuild";
+Merged into release-24.11 as 1fec38130f87307a903a9160edc84c6989703a91.

@@ -1,38 +1,19 @@
-From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stats: 2.11.18 -> 2.11.19
-Date: Wed, 04 Dec 2024 21:48:30 +0000
-Message-ID: <361891.patch.bb0c302eaee0@nixpkgs.nixlore.dev>
-In-Reply-To: <361891@nixpkgs.nixlore.dev>
-References: <361891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] zfs: warnIf kernel is not LTS, add LTS flag to kernels
+Date: Wed, 04 Dec 2024 21:48:59 +0000
+Message-ID: <361573.c2518630051@nixpkgs.nixlore.dev>
+In-Reply-To: <361573@nixpkgs.nixlore.dev>
+References: <361573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361891/commits/bb0c302eaee043c5bf0968b85bd190fcd8ae12a9
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361573#issuecomment-2518630051
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/exelban/stats/releases/tag/v2.11.19
-Diff: https://github.com/exelban/stats/compare/v2.11.18...v2.11.19
----
- pkgs/by-name/st/stats/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> I'll kindly ask again, can we mark kernels as deprecated/insecure for a short time prior to tree removal?
 
-diff --git a/pkgs/by-name/st/stats/package.nix b/pkgs/by-name/st/stats/package.nix
-index 5c1a821795f9..533e2a4922f4 100644
---- a/pkgs/by-name/st/stats/package.nix
-+++ b/pkgs/by-name/st/stats/package.nix
-@@ -8,11 +8,11 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "stats";
--  version = "2.11.18";
-+  version = "2.11.19";
- 
-   src = fetchurl {
-     url = "https://github.com/exelban/stats/releases/download/v${finalAttrs.version}/Stats.dmg";
--    hash = "sha256-xEU897PE8LniQJijp83oSbHllck3pyediMqz/bzgFyE=";
-+    hash = "sha256-aJ9b8/mWZmYPbS9Er6sMoMAIS7G0AoPT/7gnEx7SsGw=";
-   };
- 
-   sourceRoot = ".";
+I don't see how this helps.  ZFS can take arbitrarily long to support a new kernel, and often takes a long time indeed.  Keeping an old kernel around for some pre-agreed amount of time is still likely to result in having no kernel newer than LTS that works with ZFS.
+
+Also, insecure stuff isn't built on Hydra.  `buildLinux` is right there — all you need to pass it is a source tarball and a version number.  If you absolutely _need_ to run an EOL kernel there's nothing stopping you.  There's no point continuing to maintain it in Nixpkgs given it'll never be updated again.  You might as well hardcode the version / source in your configuration.

@@ -1,16 +1,17 @@
-From: "s0me1newithhand7s" <s0me1newithhand7s@users.noreply.github.com>
+From: "flintflump" <flintflump@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zapret: 67 -> 69.3
-Date: Wed, 04 Dec 2024 07:49:43 +0000
-Message-ID: <355303.c2516439919@nixpkgs.nixlore.dev>
-In-Reply-To: <355303@nixpkgs.nixlore.dev>
-References: <355303@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: `python312Packages.pyhanko`
+Date: Wed, 04 Dec 2024 11:41:34 +0000
+Message-ID: <355162.c2517092037@nixpkgs.nixlore.dev>
+In-Reply-To: <355162@nixpkgs.nixlore.dev>
+References: <355162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355303#issuecomment-2516439919
-X-GitHub-Login: s0me1newithhand7s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355162#issuecomment-2517092037
+X-GitHub-Login: flintflump
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i did new - https://github.com/NixOS/nixpkgs/pull/361681
-closing?
+Thank you for your answer anyways :blush:  
+
+It was mainly addressed to someone familiar with the NixOS release/packaging process for python packages. :slightly_smiling_face:

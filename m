@@ -1,27 +1,15 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nexusmods-app: fix passthru tests
-Date: Wed, 04 Dec 2024 14:05:27 +0000
-Message-ID: <354018.rc1869592850@nixpkgs.nixlore.dev>
-In-Reply-To: <354018.rc1869568179@nixpkgs.nixlore.dev>
-References: <354018@nixpkgs.nixlore.dev> <354018.rc1869568179@nixpkgs.nixlore.dev>
+Subject: Re: Package kanidm minor versions separately
+Date: Wed, 04 Dec 2024 14:29:36 +0000
+Message-ID: <353889.closed.1733322576@nixpkgs.nixlore.dev>
+In-Reply-To: <353889@nixpkgs.nixlore.dev>
+References: <353889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354018#discussion_r1869592850
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353889
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ne/nexusmods-app/package.nix b/pkgs/by-name/ne/nexusmods-app/package.nix
-> @@ -140,10 +141,22 @@ buildDotnetModule (finalAttrs: {
-> [...]
-> +            {
-> +              nativeBuildInputs = [ finalAttrs.finalPackage ];
-> +              FONTCONFIG_FILE = makeFontsConf {
-> +                fontDirectories = [ ];
-> +              };
-> +            }
-> +            ''
-> +              export XDG_DATA_HOME="$(pwd)/data"
-
-Yep, that works. Thanks
+Closed.

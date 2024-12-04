@@ -1,15 +1,26 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3.apt-repo: init at 0-unstable-2023-09-27
-Date: Wed, 04 Dec 2024 20:39:48 +0000
-Message-ID: <332292.c2518515176@nixpkgs.nixlore.dev>
-In-Reply-To: <332292@nixpkgs.nixlore.dev>
-References: <332292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] canon-cups-ufr2: fix color printing issues
+Date: Wed, 04 Dec 2024 21:40:27 +0000
+Message-ID: <332213.c2518616539@nixpkgs.nixlore.dev>
+In-Reply-To: <332213@nixpkgs.nixlore.dev>
+References: <332213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332292#issuecomment-2518515176
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332213#issuecomment-2518616539
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Addressed feedback, ran `nixfmt`
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 332213`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- canon-cups-ufr2

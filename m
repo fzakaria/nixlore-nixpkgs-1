@@ -1,19 +1,26 @@
-From: "kilyanni" <kilyanni@users.noreply.github.com>
+From: "tarantoj" <tarantoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] adaptivecpp: init at 24.06.0
-Date: Wed, 04 Dec 2024 22:47:57 +0000
-Message-ID: <360893.c2518714397@nixpkgs.nixlore.dev>
-In-Reply-To: <360893@nixpkgs.nixlore.dev>
-References: <360893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] csharpier: 0.29.1 -> 0.30.2
+Date: Wed, 04 Dec 2024 23:15:11 +0000
+Message-ID: <361036.c2518750067@nixpkgs.nixlore.dev>
+In-Reply-To: <361036@nixpkgs.nixlore.dev>
+References: <361036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360893#issuecomment-2518714397
-X-GitHub-Login: kilyanni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361036#issuecomment-2518750067
+X-GitHub-Login: tarantoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As it turns out, the issue was caused by Nix' default hardening options (specifically [zerocallusedregs](https://nixos.org/manual/nixpkgs/stable/#zerocallusedregs))
+## `nixpkgs-review` result
 
-- Updated to use LLVM 17 (latest version that should work with our ROCm (see [here](https://rocm.docs.amd.com/en/docs-6.2.0/compatibility/compatibility-matrix.html)), though I can't verify if this plays nice with CUDA and others as I am on AMD)
-- Updated to use ROCm 6
-- Fixed formatting
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 361036`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- csharpier

@@ -1,40 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.mecab-python3: 1.0.9 -> 1.0.10
-Date: Wed, 04 Dec 2024 04:35:25 +0000
-Message-ID: <361645.patch.31c61b198472@nixpkgs.nixlore.dev>
-In-Reply-To: <361645@nixpkgs.nixlore.dev>
-References: <361645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] zfs: warnIf kernel is not LTS, add LTS flag to kernels
+Date: Wed, 04 Dec 2024 04:35:55 +0000
+Message-ID: <361573.rc1868706731@nixpkgs.nixlore.dev>
+In-Reply-To: <361573.patch.084db7468f94@nixpkgs.nixlore.dev>
+References: <361573@nixpkgs.nixlore.dev> <361573.patch.084db7468f94@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361645/commits/31c61b198472ab806447fd755fed04802a7672b3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361573#discussion_r1868706731
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mecab-python3/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/os-specific/linux/zfs/generic.nix b/pkgs/os-specific/linux/zfs/generic.nix
+> @@ -50,9 +51,37 @@ let
+> [...]
+> +    Please use the latest LTS kernel (`pkgs.linuxPackages`) instead if you wish
+> +    to continue to use ZFS in the future in a way that NixOS/Nixpkgs supports.
+> +
+> +    The ZFS package can be overridden with `allowNonLTS = true` to hide this
+> +    warning if you are willing to risk running into the described issue. The
+> +    NixOS option `boot.zfs.allowNonLTS` also exists for convenience. **Do not
+> +    create issues regarding to ZFS kernel support if you enable this flag; it is
+> +    not supported and will not be supported.
 
-diff --git a/pkgs/development/python-modules/mecab-python3/default.nix b/pkgs/development/python-modules/mecab-python3/default.nix
-index 5eebd19f53cf..d25a2a7f34fa 100644
---- a/pkgs/development/python-modules/mecab-python3/default.nix
-+++ b/pkgs/development/python-modules/mecab-python3/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "mecab-python3";
--  version = "1.0.9";
-+  version = "1.0.10";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "mecab_python3";
-     inherit version;
--    hash = "sha256-LYkfSgEZ+3Zvp5bijYgaVXk6DDVE5EbP9k3JRq1yJ8w=";
-+    hash = "sha256-Ic1EFgQ+mpk/z7mG3ek+Q2agdUPdlYSbXvLlDJqa/M4=";
-   };
- 
-   nativeBuildInputs = [
+```suggestion
+    You have enabled the ZFS kernel module in combination with a non-LTS kernel, 
+    which could prevent you from upgrading for days or weeks due to misalignment
+    in upstream release cycles. This configuration may received limited support
+    accordingly.
+
+    Please use the latest LTS kernel (`pkgs.linuxPackages`), remove zfs, set the 
+    NixOS option `boot.zfs.allowNonLTS`, or see more options at
+    https://wiki.nixos.org/wiki/ZFS
+```
+
+Here's a shorter version that I think is still much too long. Let's keep it short and to the point if we're going to warn users.
+
+I'm still not convinced about this constant warning, and may prefer users opt in explicitly.

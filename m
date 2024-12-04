@@ -1,20 +1,45 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] python3Packages.django_5: 5.1.3 -> 5.1.4
-Date: Wed, 04 Dec 2024 19:48:54 +0000
-Message-ID: <361856@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.django_5: 5.1.3 -> 5.1.4
+Date: Wed, 04 Dec 2024 19:48:55 +0000
+Message-ID: <361856.patch.624963ad36c2@nixpkgs.nixlore.dev>
+In-Reply-To: <361856@nixpkgs.nixlore.dev>
+References: <361856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361856
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361856/commits/624963ad36c2c1ee6fa2eff9572c298b6acab8c2
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #361835.
+Fixes CVE-2024-53907 and CVE-2024-53908.
 
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+Changes:
+https://docs.djangoproject.com/en/dev/releases/5.1.4/
+(cherry picked from commit 00bcf5cb457368df62bd1448e6f34b3c8f9792ff)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/361856
-base-commit: af133f8adcffb8e9213bb2da6447ae908ea68deb
+ pkgs/development/python-modules/django/5.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/django/5.nix b/pkgs/development/python-modules/django/5.nix
+index 456cae7155a9..01393258dbef 100644
+--- a/pkgs/development/python-modules/django/5.nix
++++ b/pkgs/development/python-modules/django/5.nix
+@@ -43,7 +43,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "django";
+-  version = "5.1.3";
++  version = "5.1.4";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.10";
+@@ -52,7 +52,7 @@ buildPythonPackage rec {
+     owner = "django";
+     repo = "django";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-TqOVe+QkwNx/SpI/6X/AQaqLHk3LDSupoRl3RKL6kac=";
++    hash = "sha256-rE/aErydql5UjS/IiLpDtA3YOsAa+0uRyo40RsjCGLc=";
+   };
+ 
+   patches =

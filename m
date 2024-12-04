@@ -1,17 +1,27 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] 010editor: init at 15.0.1
-Date: Wed, 04 Dec 2024 21:18:13 +0000
-Message-ID: <331313.r2479921958@nixpkgs.nixlore.dev>
-In-Reply-To: <331313@nixpkgs.nixlore.dev>
-References: <331313@nixpkgs.nixlore.dev>
+Date: Wed, 04 Dec 2024 21:21:08 +0000
+Message-ID: <331313.rc1870295197@nixpkgs.nixlore.dev>
+In-Reply-To: <331313.rc1870289904@nixpkgs.nixlore.dev>
+References: <331313@nixpkgs.nixlore.dev> <331313.rc1870289904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331313#pullrequestreview-2479921958
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331313#discussion_r1870295197
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks fine to me, with only 1 question remaining. (plus the description, but I won't nitpick it if you are set on that one)
+> diff --git a/pkgs/by-name/_0/_010editor/package.nix b/pkgs/by-name/_0/_010editor/package.nix
+> @@ -0,0 +1,114 @@
+> [...]
+> +  dontConfigure = true;
+> +
+> +  nativeBuildInputs =
+> +    lib.optionals stdenv.hostPlatform.isLinux [
+> +      autoPatchelfHook
+> +      makeWrapper
+> +      qt5.wrapQtAppsHook
+> +      stdenv.cc.cc
 
-Sorry it took me so long to get back to your PR  >_>'
+It is required by some Electron applications, for example. But you are right, I don't see why it belongs in the `nativeBuildInputs`. If at all, it should go in `buildInputs`. But since it is mentioned explicitly, I don't see why it should be included in either list.

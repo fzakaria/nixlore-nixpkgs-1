@@ -1,53 +1,39 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Shawn8901" <shawn8901@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] python312Packages.astropy-iers-data: 0.2024.9.23.0.31.43 -> 0.2024.12.9.0.36.21
-Date: Wed, 04 Dec 2024 21:19:56 +0000
-Message-ID: <361878.patch.ee5fabe3d259@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] epson-escpr2: fix gcc14 compilation
+Date: Wed, 04 Dec 2024 21:19:57 +0000
+Message-ID: <361878.patch.e6269eaa81d7@nixpkgs.nixlore.dev>
 In-Reply-To: <361878@nixpkgs.nixlore.dev>
 References: <361878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361878/commits/ee5fabe3d259fd43d75ffe5f5d80b51011a4f08a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361878/commits/e6269eaa81d746b220c20265df39c3037ac61e2f
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/astropy/astropy-iers-data/compare/refs/tags/v0.2024.9.23.0.31.43...v0.2024.12.9.0.36.21
+Apply AUR patch on escpr2 source to add function declarations
 ---
- .../python-modules/astropy-iers-data/default.nix          | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+ pkgs/by-name/ep/epson-escpr2/package.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/development/python-modules/astropy-iers-data/default.nix b/pkgs/development/python-modules/astropy-iers-data/default.nix
-index 62c728f2f931..633ebaec21ca 100644
---- a/pkgs/development/python-modules/astropy-iers-data/default.nix
-+++ b/pkgs/development/python-modules/astropy-iers-data/default.nix
-@@ -5,12 +5,11 @@
-   pythonOlder,
-   setuptools,
-   setuptools-scm,
--  wheel,
- }:
- 
- buildPythonPackage rec {
-   pname = "astropy-iers-data";
--  version = "0.2024.9.23.0.31.43";
-+  version = "0.2024.12.9.0.36.21";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -19,13 +18,12 @@ buildPythonPackage rec {
-     owner = "astropy";
-     repo = "astropy-iers-data";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-PGr8meqVs9l15+k5DHmcPcGK96ydN0nRUOBVfvCtRUg=";
-+    hash = "sha256-SN4qDBY3hi0Gj+AH3SSDi5+hKrHMNgPR/Y6HR2Vid0A=";
-   };
- 
--  nativeBuildInputs = [
-+  build-system = [
-     setuptools
-     setuptools-scm
--    wheel
+diff --git a/pkgs/by-name/ep/epson-escpr2/package.nix b/pkgs/by-name/ep/epson-escpr2/package.nix
+index d08cada43628..91db9ed6f5be 100644
+--- a/pkgs/by-name/ep/epson-escpr2/package.nix
++++ b/pkgs/by-name/ep/epson-escpr2/package.nix
+@@ -37,6 +37,15 @@ stdenv.mkDerivation rec {
+     cpio
    ];
  
-   pythonImportsCheck = [ "astropy_iers_data" ];
++  patches = [
++    # Fixes "implicit declaration of function" errors
++    # source of patch: https://aur.archlinux.org/packages/epson-inkjet-printer-escpr2
++    (fetchurl {
++      url = "https://aur.archlinux.org/cgit/aur.git/plain/bug_x86_64.patch?h=epson-inkjet-printer-escpr2";
++      sha256 = "sha256-G6/3oj25FUT+xv9aJ7qP5PBZWLfy+V8MCHUYucDhtzM=";
++    })
++  ];
++
+   configureFlags = [
+     "--with-cupsfilterdir=${builtins.placeholder "out"}/lib/cups/filter"
+     "--with-cupsppddir=${builtins.placeholder "out"}/share/cups/model"

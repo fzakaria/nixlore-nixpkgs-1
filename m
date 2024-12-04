@@ -1,87 +1,48 @@
-From: "waltermin" <waltermin@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: rofi-wayland-unwrapped
-Date: Wed, 04 Dec 2024 06:25:25 +0000
-Message-ID: <361673@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] television: 0.5.1 -> 0.5.3
+Date: Wed, 04 Dec 2024 06:26:46 +0000
+Message-ID: <361674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/361673
-X-GitHub-Login: waltermin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361674
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Steps To Reproduce
+Changelog: https://github.com/alexpasmantier/television/releases/tag/0.5.3
+Diff: https://github.com/alexpasmantier/television/compare/0.5.1...0.5.3
 
-Steps to reproduce the behavior:
+## Things done
 
-1. build `/nix/store/br6s0wc3fls0qhd4yj2qgjf9ijly44wf-rofi-wayland-unwrapped-1.7.5+wayland3.drv`
-
-## Build log
-
-Build Log
-```
-$ nix-build /nix/store/br6s0wc3fls0qhd4yj2qgjf9ijly44wf-rofi-wayland-unwrapped-1.7.5+wayland3.drv
-this derivation will be built:
-  /nix/store/br6s0wc3fls0qhd4yj2qgjf9ijly44wf-rofi-wayland-unwrapped-1.7.5+wayland3.drv
-building '/nix/store/br6s0wc3fls0qhd4yj2qgjf9ijly44wf-rofi-wayland-unwrapped-1.7.5+wayland3.drv'...
-Running phase: unpackPhase
-unpacking source archive /nix/store/9gsj18gzahwqj83abh58y4g5m411zhxz-source
-source root is source
-Running phase: patchPhase
-applying patch /nix/store/kiq1hj5ph478incqkvvzxbn8ngl2mg9w-55425f72ff913eb72f5ba5f5d422b905d87577d0.patch
-patching file source/wayland/display.c
-Hunk #1 succeeded at 343 (offset -4 lines).
-applying patch /nix/store/kiq1hj5ph478incqkvvzxbn8ngl2mg9w-55425f72ff913eb72f5ba5f5d422b905d87577d0.patch
-patching file source/wayland/display.c
-Reversed (or previously applied) patch detected!  Assume -R? [n] 
-Apply anyway? [n] 
-Skipping patch.
-1 out of 1 hunk ignored -- saving rejects to file source/wayland/display.c.rej
-error: builder for '/nix/store/br6s0wc3fls0qhd4yj2qgjf9ijly44wf-rofi-wayland-unwrapped-1.7.5+wayland3.drv' failed with exit code 1;
-       last 13 log lines:
-       > Running phase: unpackPhase
-       > unpacking source archive /nix/store/9gsj18gzahwqj83abh58y4g5m411zhxz-source
-       > source root is source
-       > Running phase: patchPhase
-       > applying patch /nix/store/kiq1hj5ph478incqkvvzxbn8ngl2mg9w-55425f72ff913eb72f5ba5f5d422b905d87577d0.patch
-       > patching file source/wayland/display.c
-       > Hunk #1 succeeded at 343 (offset -4 lines).
-       > applying patch /nix/store/kiq1hj5ph478incqkvvzxbn8ngl2mg9w-55425f72ff913eb72f5ba5f5d422b905d87577d0.patch
-       > patching file source/wayland/display.c
-       > Reversed (or previously applied) patch detected!  Assume -R? [n]
-       > Apply anyway? [n]
-       > Skipping patch.
-       > 1 out of 1 hunk ignored -- saving rejects to file source/wayland/display.c.rej
-       For full logs, run 'nix log /nix/store/br6s0wc3fls0qhd4yj2qgjf9ijly44wf-rofi-wayland-unwrapped-1.7.5+wayland3.drv'.
-```
-## Additional context
-
-N/A
-
-## Metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.10.14, NixOS, 25.05 (Warbler), 25.05beta710087.23e89b7da85c`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.24.10`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-## Notify maintainers
-
-@bew
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/361673
+GitHub: https://github.com/NixOS/nixpkgs/pull/361674
+base-commit: 848552e1191cfe4f637483903770c788ee564411

@@ -1,26 +1,25 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] famistudio: .NET 7 -> 8
-Date: Wed, 04 Dec 2024 20:44:44 +0000
-Message-ID: <361867.c2518524096@nixpkgs.nixlore.dev>
-In-Reply-To: <361867@nixpkgs.nixlore.dev>
-References: <361867@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nix-prefetch-scripts: add bash to inputs
+Date: Wed, 04 Dec 2024 20:47:23 +0000
+Message-ID: <361870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361867#issuecomment-2518524096
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361870
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+These scripts depend on bash via `/bin/sh` or `/usr/bin/env bash`.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I believe this change is only required because I enabled `strictDepsByDefault` in my checkout (#178468).
 
-Command: `nixpkgs-review pr 361867`
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- famistudio
+GitHub: https://github.com/NixOS/nixpkgs/pull/361870
+base-commit: d7873e29680db77753a1293bc3ab960762896ad0

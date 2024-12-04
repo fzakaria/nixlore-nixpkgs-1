@@ -1,15 +1,17 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: quickgui
-Date: Wed, 04 Dec 2024 14:50:37 +0000
-Message-ID: <341893.c2517657049@nixpkgs.nixlore.dev>
-In-Reply-To: <341893@nixpkgs.nixlore.dev>
-References: <341893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wrapQemuBinfmtP: don't use pkgsStatic
+Date: Wed, 04 Dec 2024 16:45:57 +0000
+Message-ID: <341779.r2479324491@nixpkgs.nixlore.dev>
+In-Reply-To: <341779@nixpkgs.nixlore.dev>
+References: <341779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341893#issuecomment-2517657049
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341779#pullrequestreview-2479324491
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/quickemu-project/quickgui/pull/242 will fix this upstream and then we can bump.
+Approved.
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

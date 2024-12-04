@@ -1,12 +1,12 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.beanquery: init at 0.1.0
-Date: Wed, 04 Dec 2024 08:18:44 +0000
-Message-ID: <325917.r2477629243@nixpkgs.nixlore.dev>
-In-Reply-To: <325917@nixpkgs.nixlore.dev>
-References: <325917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beanprice: init at 20240619
+Date: Wed, 04 Dec 2024 09:28:19 +0000
+Message-ID: <325901.r2477830410@nixpkgs.nixlore.dev>
+In-Reply-To: <325901@nixpkgs.nixlore.dev>
+References: <325901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325917#pullrequestreview-2477629243
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325901#pullrequestreview-2477830410
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

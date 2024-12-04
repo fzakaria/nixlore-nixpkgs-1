@@ -1,98 +1,97 @@
-From: "emilylange" <git@emilylange.de>
+From: "mhkarimi1383" <mhkarimi1383@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chromium,chromedriver: 131.0.6778.85 -> 131.0.6778.108
-Date: Wed, 04 Dec 2024 10:17:51 +0000
-Message-ID: <361721.patch.00756c37c2b9@nixpkgs.nixlore.dev>
-In-Reply-To: <361721@nixpkgs.nixlore.dev>
-References: <361721@nixpkgs.nixlore.dev>
+Subject: Build failure: cava
+Date: Wed, 04 Dec 2024 10:24:52 +0000
+Message-ID: <361722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361721/commits/00756c37c2b9aacbc220f5aa11ecd6c737a2dabe
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/361722
+X-GitHub-Login: mhkarimi1383
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://chromereleases.googleblog.com/2024/12/stable-channel-update-for-desktop.html
+## Steps To Reproduce
 
-This update includes 4 security fixes.
+Steps to reproduce the behavior:
 
-CVEs:
-CVE-2024-12053
+1. run `nix-shell -p cava`
 
-(cherry picked from commit eb48ff562196c485af75879bc81ef99bf52cd231)
+## Build log
+
+Build Log
+```
+nix-shell -p cava
+this derivation will be built:
+  /nix/store/g0mjcanixacvsvn7zqlm4x9fvl30q0i9-cava-0.10.2.drv
+building '/nix/store/g0mjcanixacvsvn7zqlm4x9fvl30q0i9-cava-0.10.2.drv'...
+Using versionCheckHook
+Running phase: unpackPhase
+unpacking source archive /nix/store/7n3i4i7mf29fwap22m4srqy73c8vv55n-source
+source root is source
+Running phase: patchPhase
+Running phase: autoreconfPhase
+autoreconf: export WARNINGS=
+autoreconf: Entering directory '.'
+autoreconf: configure.ac: not using Gettext
+autoreconf: running: aclocal --force -I m4
+aclocal: warning: couldn't open directory 'm4': No such file or directory
+configure.ac:306: error: _AX_CHECK_GL_MANUAL_LIBS_GENERIC: argument must not be empty
+lib/m4sugar/m4sh.m4:690: _AS_IF_ELSE is expanded from...
+lib/m4sugar/m4sh.m4:697: AS_IF is expanded from...
+/nix/store/fvdsb9i4vb8ca77s8lh60cil33m36dmk-autoconf-archive-2024.10.16/share/aclocal/ax_check_gl.m4:187: _AX_CHECK_GL_MANUAL_LIBS_GENERIC is expanded from...
+lib/m4sugar/m4sh.m4:595: AS_CASE is expanded from...
+/nix/store/fvdsb9i4vb8ca77s8lh60cil33m36dmk-autoconf-archive-2024.10.16/share/aclocal/ax_check_gl.m4:253: AX_CHECK_GL is expanded from...
+lib/m4sugar/m4sh.m4:697: AS_IF is expanded from...
+lib/m4sugar/m4sh.m4:697: AS_IF is expanded from...
+configure.ac:306: the top level
+autom4te: error: /nix/store/ab13djpkv4pyii8lvz4106bimy62db59-gnum4-1.4.19/bin/m4 failed with exit status: 1
+aclocal: error: /nix/store/wky99hgy2w2nb3a6hzgk96yqdbi95zsj-autoconf-2.72/bin/autom4te failed with exit status: 1
+autoreconf: error: aclocal failed with exit status: 1
+error: builder for '/nix/store/g0mjcanixacvsvn7zqlm4x9fvl30q0i9-cava-0.10.2.drv' failed with exit code 1;
+       last 23 log lines:
+       > Using versionCheckHook
+       > Running phase: unpackPhase
+       > unpacking source archive /nix/store/7n3i4i7mf29fwap22m4srqy73c8vv55n-source
+       > source root is source
+       > Running phase: patchPhase
+       > Running phase: autoreconfPhase
+       > autoreconf: export WARNINGS=
+       > autoreconf: Entering directory '.'
+       > autoreconf: configure.ac: not using Gettext
+       > autoreconf: running: aclocal --force -I m4
+       > aclocal: warning: couldn't open directory 'm4': No such file or directory
+       > configure.ac:306: error: _AX_CHECK_GL_MANUAL_LIBS_GENERIC: argument must not be empty
+       > lib/m4sugar/m4sh.m4:690: _AS_IF_ELSE is expanded from...
+       > lib/m4sugar/m4sh.m4:697: AS_IF is expanded from...
+       > /nix/store/fvdsb9i4vb8ca77s8lh60cil33m36dmk-autoconf-archive-2024.10.16/share/aclocal/ax_check_gl.m4:187: _AX_CHECK_GL_MANUAL_LIBS_GENERIC is expanded from...
+       > lib/m4sugar/m4sh.m4:595: AS_CASE is expanded from...
+       > /nix/store/fvdsb9i4vb8ca77s8lh60cil33m36dmk-autoconf-archive-2024.10.16/share/aclocal/ax_check_gl.m4:253: AX_CHECK_GL is expanded from...
+       > lib/m4sugar/m4sh.m4:697: AS_IF is expanded from...
+       > lib/m4sugar/m4sh.m4:697: AS_IF is expanded from...
+       > configure.ac:306: the top level
+       > autom4te: error: /nix/store/ab13djpkv4pyii8lvz4106bimy62db59-gnum4-1.4.19/bin/m4 failed with exit status: 1
+       > aclocal: error: /nix/store/wky99hgy2w2nb3a6hzgk96yqdbi95zsj-autoconf-2.72/bin/autom4te failed with exit status: 1
+       > autoreconf: error: aclocal failed with exit status: 1
+       For full logs, run 'nix log /nix/store/g0mjcanixacvsvn7zqlm4x9fvl30q0i9-cava-0.10.2.drv'.
+```
+## Additional context
+
+## Metadata
+
+## Notify maintainers
+
+@offline @mirrexagon
+
 ---
- .../networking/browsers/chromium/info.json    | 26 +++++++++----------
- 1 file changed, 13 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/chromium/info.json b/pkgs/applications/networking/browsers/chromium/info.json
-index b1f96ef6c89b..618730284074 100644
---- a/pkgs/applications/networking/browsers/chromium/info.json
-+++ b/pkgs/applications/networking/browsers/chromium/info.json
-@@ -1,9 +1,9 @@
- {
-   "chromium": {
--    "version": "131.0.6778.85",
-+    "version": "131.0.6778.108",
-     "chromedriver": {
--      "hash_darwin": "sha256-li9wQkcgh5ORPu2kjdyfwvvuykRz1gTL3b8UVQs+MY4=",
--      "hash_darwin_aarch64": "sha256-r/C6QpmkVzovLJKfMTjUome9nL5WoEvPGRFB+AJJFqk="
-+      "hash_darwin": "sha256-X0kzihCQsICn5SRdU+THdthov0EPxsmMcrm6YJ6hMhs=",
-+      "hash_darwin_aarch64": "sha256-3Qdj44cZD4wQTzkBx47ZCfqHE2HckkLuqYKpJxxfESk="
-     },
-     "deps": {
-       "depot_tools": {
-@@ -19,8 +19,8 @@
-     "DEPS": {
-       "src": {
-         "url": "https://chromium.googlesource.com/chromium/src.git",
--        "rev": "3d81e41b6f3ac8bcae63b32e8145c9eb0cd60a2d",
--        "hash": "sha256-fREToEHVbTD0IVGx/sn7csSju4BYajWZ+LDCiKWV4cI=",
-+        "rev": "3b014839fbc4fb688b2f5af512d6ce312ad208b1",
-+        "hash": "sha256-ypzu3LveMFcOFm7+JlaERjzs3SK/n9+sfm5wOKB8/zw=",
-         "recompress": true
-       },
-       "src/third_party/clang-format/script": {
-@@ -120,8 +120,8 @@
-       },
-       "src/third_party/dawn": {
-         "url": "https://dawn.googlesource.com/dawn.git",
--        "rev": "7e742cac42c29a14ab7f54b134b2f17592711267",
--        "hash": "sha256-K2gwKNwonzCIu4hnlYuOaYyKaRV11hwDzF4oykiKsl0="
-+        "rev": "740d2502dbbd719a76c5a8d3fb4dac1b5363f42e",
-+        "hash": "sha256-R41YVv4uWCU6SsACXPRppeCDguTs+/NVJckvMGGTgJE="
-       },
-       "src/third_party/dawn/third_party/glfw": {
-         "url": "https://chromium.googlesource.com/external/github.com/glfw/glfw",
-@@ -600,8 +600,8 @@
-       },
-       "src/third_party/skia": {
-         "url": "https://skia.googlesource.com/skia.git",
--        "rev": "94631d9b9a10697325589e1642af63a0137cac94",
--        "hash": "sha256-SKKLOxjimQWt8W+Q3wlCJaUC/lxw6EIZDFBuVQKmnVY="
-+        "rev": "f14f6b1ab7cf544c0190074488d17821281cfa4d",
-+        "hash": "sha256-0p57otDuIShl6MngYs22XA1QYxptDVa3vCwJsH59H34="
-       },
-       "src/third_party/smhasher/src": {
-         "url": "https://chromium.googlesource.com/external/smhasher.git",
-@@ -725,8 +725,8 @@
-       },
-       "src/third_party/webrtc": {
-         "url": "https://webrtc.googlesource.com/src.git",
--        "rev": "8445abdf8069cadcbd134369b70d0ebd436ef477",
--        "hash": "sha256-EitEjXNtm0gB9wtAwIYHBHkU7paHg5zvsTz171hRmK4="
-+        "rev": "79aff54b0fa9238ce3518dd9eaf9610cd6f22e82",
-+        "hash": "sha256-xkMnUduSG88EWiwq6PITN0KgAKjFd4QOis3dgxedK30="
-       },
-       "src/third_party/wuffs/src": {
-         "url": "https://skia.googlesource.com/external/github.com/google/wuffs-mirror-release-c.git",
-@@ -760,8 +760,8 @@
-       },
-       "src/v8": {
-         "url": "https://chromium.googlesource.com/v8/v8.git",
--        "rev": "bd2671b973062afc614b852ec190524b80aaef8a",
--        "hash": "sha256-uq0CE7Chqzy2d+iifC3hV9RTnDVinpwjl1pOzyNGbSo="
-+        "rev": "e38771cb283b9689683c5ac0b5831dd89f8ec690",
-+        "hash": "sha256-csSDnepYxil0R3PD/LVxW7JBcasOKG4l6q6vj8zHV/I="
-       }
-     }
-   },
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/361722

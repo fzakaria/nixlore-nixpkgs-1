@@ -1,19 +1,49 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: "nix-shell -p emacs30-nox" errors out
-Date: Wed, 04 Dec 2024 15:27:12 +0000
-Message-ID: <361611.c2517776865@nixpkgs.nixlore.dev>
-In-Reply-To: <361611@nixpkgs.nixlore.dev>
-References: <361611@nixpkgs.nixlore.dev>
+Subject: Sunshine module - tray icon not loading and apps.json created as read-only.
+Date: Wed, 04 Dec 2024 15:28:20 +0000
+Message-ID: <361790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/361611#issuecomment-2517776865
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/361790
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nixos-24.11` and `nixos-unstable` have `emacs30-nox` while `nixos-24.05` does not.  
+## Describe the bug
 
-Presumably you are using `nixos-24.05`.  I just backported `emacs30-nox` (and other variants) to `nixos-24.05`.  It takes a few days for it to reach users.  You can check the progress here: https://nixpk.gs/pr-tracker.html?pr=361788.
+Using NixOS 24.11 and GNOME as the DE. When enabling the Sunshine module with `capSysAdmin = true;` the tray icon does not load. The service does start though. Just the tray icon is not present. The tray icon does load if you omit `capSysAdmin = true;` but this causes the application to fail on Wayland.
 
-Feel free to re-open this if you have further questions.
+Another oddity is that the `apps.json` file gets created in `.config/sunshine` as read-only, so no apps can be added to Sunshine by default. Manually marking the file as read-write works. This issue is irrespective of `capSysAdmin = true;` being set or not.
+
+## Steps To Reproduce
+
+Enable Sunshine in the NixOS config as below and perform a `nixos-rebuild switch`. The `apps.json` file is created as read-only and the tray icon is not present, despite the service running.
+
+```
+services.sunshine = {
+      enable = true;
+      autoStart = true;
+      capSysAdmin = true;
+      openFirewall = true;
+};
+```
+## Expected behavior
+
+The tray icon is present while the service is running, and the `apps.json` file is created with read-write permissions so it can be edited through the GUI.
+
+## Notify maintainers
+
+@devusb 
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/361790

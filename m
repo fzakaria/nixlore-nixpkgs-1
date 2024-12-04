@@ -1,15 +1,29 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.tiny-devicons-auto-colors-nvim: init at 2024-08-23
-Date: Wed, 04 Dec 2024 19:36:01 +0000
-Message-ID: <360919.merged.1733340961@nixpkgs.nixlore.dev>
-In-Reply-To: <360919@nixpkgs.nixlore.dev>
-References: <360919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.11] python312Packages.py3status: Fix typelib
+Date: Wed, 04 Dec 2024 19:37:29 +0000
+Message-ID: <360864.c2518400580@nixpkgs.nixlore.dev>
+In-Reply-To: <360864@nixpkgs.nixlore.dev>
+References: <360864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360919
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360864#issuecomment-2518400580
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 874d76b78b193dca77eb2d658626fe6e9223d298.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 360864`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python311Packages.py3status
+- python311Packages.py3status.dist
+- python312Packages.py3status
+- python312Packages.py3status.dist

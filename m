@@ -1,27 +1,17 @@
-From: "spacefrogg" <spacefrogg@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] factor-lang: Restructure package for easier extension
-Date: Mon, 02 Dec 2024 17:13:56 +0000
-Message-ID: <287852.rc1866270341@nixpkgs.nixlore.dev>
-In-Reply-To: <287852.rc1862790021@nixpkgs.nixlore.dev>
-References: <287852@nixpkgs.nixlore.dev> <287852.rc1862790021@nixpkgs.nixlore.dev>
+Date: Wed, 04 Dec 2024 09:22:01 +0000
+Message-ID: <287852.c2516662609@nixpkgs.nixlore.dev>
+In-Reply-To: <287852@nixpkgs.nixlore.dev>
+References: <287852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287852#discussion_r1866270341
-X-GitHub-Login: spacefrogg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287852#issuecomment-2516662609
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/factor.section.md b/doc/languages-frameworks/factor.section.md
-> @@ -0,0 +1,191 @@
-> [...]
-> +- `extraPaths` adds additional binaries to the runtime PATH environment variable (without adding their libraries, as well).
-> +  Defaults to `[]` and is concatenated with `defaultBins` and `binPackages` from the used factor-lang package.
-> +  Use `factor-minimal` to minimize the closure of runtime libraries.
-> +- `deployScriptText` is the actual deploy Factor file that is executed to deploy the application.
-> +  You can change it if you need to perform additional computation during deployment.
-> +- `factor-lang` overrides the Factor package to use to deploy this application, which also affects the default library bindings and programs in the runtime PATH.
-> +  It defaults to `factor-lang` when `enableUI` is turned on and `factor-no-gui` when it is turned off.
-> +  Applications that use only Factor libraries without external bindings or programs may set this to `factor-minimal` or `factor-minimal-gui`.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Thanks, I addressed your comments.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4919

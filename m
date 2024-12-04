@@ -1,27 +1,15 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nexusmods-app: 0.6.3 -> 0.7.0
-Date: Wed, 04 Dec 2024 12:58:03 +0000
-Message-ID: <360174.c2517278764@nixpkgs.nixlore.dev>
-In-Reply-To: <360174@nixpkgs.nixlore.dev>
-References: <360174@nixpkgs.nixlore.dev>
+Subject: Re: Emacs fails with libgccjit.so: error invoking gcc driver
+Date: Wed, 04 Dec 2024 13:13:49 +0000
+Message-ID: <360412.c2517313700@nixpkgs.nixlore.dev>
+In-Reply-To: <360412@nixpkgs.nixlore.dev>
+References: <360412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360174#issuecomment-2517278764
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/360412#issuecomment-2517313700
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 360174`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- nexusmods-app
-- nexusmods-app-unfree
+https://github.com/NixOS/nixpkgs/pull/361752 should fix the issue. Please test and let me know if it does not.

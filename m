@@ -1,52 +1,15 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] ruff: 0.8.2 -> 0.8.3
-Date: Wed, 04 Dec 2024 21:20:03 +0000
-Message-ID: <361878.patch.2db180896348@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] Merge remote-tracking branch 'origin/master' into staging-next
+Date: Wed, 04 Dec 2024 21:20:04 +0000
+Message-ID: <361878.patch.81eb6d64abce@nixpkgs.nixlore.dev>
 In-Reply-To: <361878@nixpkgs.nixlore.dev>
 References: <361878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361878/commits/2db1808963480e19d145faf1b5663cba5bfa5e2d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361878/commits/81eb6d64abce8b80209ebf1aa110f60ecc3c4926
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/astral-sh/ruff/compare/None...0.8.3
-
-Changelog: https://github.com/astral-sh/ruff/releases/tag/0.8.3
----
- pkgs/by-name/ru/ruff/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ru/ruff/package.nix b/pkgs/by-name/ru/ruff/package.nix
-index df10f15fff71..407d9ce584b7 100644
---- a/pkgs/by-name/ru/ruff/package.nix
-+++ b/pkgs/by-name/ru/ruff/package.nix
-@@ -16,7 +16,7 @@
- 
- python3Packages.buildPythonPackage rec {
-   pname = "ruff";
--  version = "0.8.2";
-+  version = "0.8.3";
-   pyproject = true;
- 
-   outputs = [
-@@ -28,7 +28,7 @@ python3Packages.buildPythonPackage rec {
-     owner = "astral-sh";
-     repo = "ruff";
-     tag = version;
--    hash = "sha256-rAIedDjJ1OajxrHS9cgP9sdcTbT7JFbA16jeVsaoEEY=";
-+    hash = "sha256-WCLt8t3T3S91Gim+OtvVXbdajsdoXiKBau3pNyBcexY=";
-   };
- 
-   # Do not rely on path lookup at runtime to find the ruff binary
-@@ -41,7 +41,7 @@ python3Packages.buildPythonPackage rec {
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit pname version src;
--    hash = "sha256-aT1qF7RYytUTLVIM0QDgPesiJPCLwKoARWcIBgwN7C8=";
-+    hash = "sha256-DN+Y7EAQ09aqJ3btdTP4rInzs3NN3b2wwreOvXULpOQ=";
-   };
- 
-   nativeBuildInputs =
+[nixlore: commit 81eb6d64abce8b80209ebf1aa110f60ecc3c4926 is a merge and has no patch of its own.]

@@ -1,26 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] trufflehog: 3.84.1 -> 3.84.2
-Date: Wed, 04 Dec 2024 14:57:02 +0000
-Message-ID: <361777.c2517673550@nixpkgs.nixlore.dev>
-In-Reply-To: <361777@nixpkgs.nixlore.dev>
-References: <361777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313: 3.13.0 -> 3.13.1
+Date: Wed, 04 Dec 2024 14:57:27 +0000
+Message-ID: <361632.merged.1733324247@nixpkgs.nixlore.dev>
+In-Reply-To: <361632@nixpkgs.nixlore.dev>
+References: <361632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361777#issuecomment-2517673550
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361632
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 361777`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- trufflehog
+Merged into master as bf52f47f1d695f82d970f6b72da126437c69b52a.

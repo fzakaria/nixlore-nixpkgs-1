@@ -1,17 +1,17 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] libsoup_2_4: Rename from libsoup
-Date: Wed, 04 Dec 2024 00:46:06 +0000
-Message-ID: <360908.c2515889389@nixpkgs.nixlore.dev>
-In-Reply-To: <360908@nixpkgs.nixlore.dev>
-References: <360908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/{gnome,pantheon,cinnamon,budgie}: Standardize notExcluded
+Date: Wed, 04 Dec 2024 01:13:07 +0000
+Message-ID: <360817.c2515924620@nixpkgs.nixlore.dev>
+In-Reply-To: <360817@nixpkgs.nixlore.dev>
+References: <360817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360908#issuecomment-2515889389
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360817#issuecomment-2515924620
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Opened https://github.com/NixOS/cabal2nix/pull/635
+Fixed the negation and renamed the function to `disablePackageByName`.
 
-**Edit:** Rebased and added `lib.warnOnInstantiate` to the alias.
+Now `nix-build -A nixosTests.gnome -A nixosTests.cinnamon -A nixosTests.pantheon -A nixosTests.budgie` pass successfully.

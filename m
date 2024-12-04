@@ -1,13 +1,13 @@
-From: "ThinkChaos" <ThinkChaos@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/grub: add new implementation of `install-grub.pl`
-Date: Wed, 04 Dec 2024 17:10:03 +0000
-Message-ID: <317026.rc1869963861@nixpkgs.nixlore.dev>
+Date: Wed, 04 Dec 2024 21:03:28 +0000
+Message-ID: <317026.rc1870276236@nixpkgs.nixlore.dev>
 In-Reply-To: <317026.rc1866869022@nixpkgs.nixlore.dev>
 References: <317026@nixpkgs.nixlore.dev> <317026.rc1866869022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317026#discussion_r1869963861
-X-GitHub-Login: ThinkChaos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317026#discussion_r1870276236
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +        // FIXME: $confName
 
-It seems to date back to https://github.com/NixOS/nixpkgs/commit/f07f221f0ee46e64bb8a51e04dec6bade8645cfa. I say we just remove it. If it still makes sense, I'm sure we'll figure it out again at some point, no use keeping a 12 year old FIXME no one understands :stuck_out_tongue:
+Geez it's *that* old? ...Guess the Perl parts of Nixpkgs are the most ancient after all

@@ -1,35 +1,42 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] dtc: backport fix for SWIG 4.3
-Date: Wed, 04 Dec 2024 21:21:22 +0000
-Message-ID: <361878.patch.6cbb162ec808@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] folly: skip overlay precise timing tests
+Date: Wed, 04 Dec 2024 21:21:23 +0000
+Message-ID: <361878.patch.0a18d86b9a22@nixpkgs.nixlore.dev>
 In-Reply-To: <361878@nixpkgs.nixlore.dev>
 References: <361878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361878/commits/6cbb162ec80852c9464b31a0b399378e7eb494ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361878/commits/0a18d86b9a2286fef502e1304bf34ccc58aaa425
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes pylibfdt to actually work again.
 ---
- pkgs/by-name/dt/dtc/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/fo/folly/package.nix | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
-diff --git a/pkgs/by-name/dt/dtc/package.nix b/pkgs/by-name/dt/dtc/package.nix
-index 9eaf13b6a7c6..9cd30c0dbba6 100644
---- a/pkgs/by-name/dt/dtc/package.nix
-+++ b/pkgs/by-name/dt/dtc/package.nix
-@@ -30,6 +30,11 @@ stdenv.mkDerivation (finalAttrs: {
-       url = "https://github.com/dgibson/dtc/commit/56a7d0cb3be5f2f7604bc42299e24d13a39c72d8.patch";
-       hash = "sha256-GmAyk/K2OolH/Z8SsgwCcq3/GOlFuSpnVPr7jsy8Cs0=";
-     })
-+    # backport fix for SWIG 4.3
-+    (fetchpatch2 {
-+      url = "https://github.com/dgibson/dtc/commit/9a969f3b70b07bbf1c9df44a38d7f8d1d3a6e2a5.patch";
-+      hash = "sha256-YrRzc3ATNmU6LYNHEQeU8wtjt1Ap7/gNFvtRR14PQEE=";
-+    })
-   ];
- 
-   env.SETUPTOOLS_SCM_PRETEND_VERSION = finalAttrs.version;
+diff --git a/pkgs/by-name/fo/folly/package.nix b/pkgs/by-name/fo/folly/package.nix
+index 3d84de4ea5c7..f7fa09d254db 100644
+--- a/pkgs/by-name/fo/folly/package.nix
++++ b/pkgs/by-name/fo/folly/package.nix
+@@ -147,6 +147,19 @@ stdenv.mkDerivation (finalAttrs: {
+             "io_async_ssl_session_test.SSLSessionTest.BasicTest"
+             "io_async_ssl_session_test.SSLSessionTest.NullSessionResumptionTest"
+             "singleton_thread_local_test.SingletonThreadLocalDeathTest.Overload"
++
++            # very strict timing constraints, will fail under load
++            "io_async_hh_wheel_timer_test.HHWheelTimerTest.CancelTimeout"
++            "io_async_hh_wheel_timer_test.HHWheelTimerTest.DefaultTimeout"
++            "io_async_hh_wheel_timer_test.HHWheelTimerTest.DeleteWheelInTimeout"
++            "io_async_hh_wheel_timer_test.HHWheelTimerTest.DestroyTimeoutSet"
++            "io_async_hh_wheel_timer_test.HHWheelTimerTest.FireOnce"
++            "io_async_hh_wheel_timer_test.HHWheelTimerTest.GetTimeRemaining"
++            "io_async_hh_wheel_timer_test.HHWheelTimerTest.IntrusivePtr"
++            "io_async_hh_wheel_timer_test.HHWheelTimerTest.Level1"
++            "io_async_hh_wheel_timer_test.HHWheelTimerTest.NegativeTimeout"
++            "io_async_hh_wheel_timer_test.HHWheelTimerTest.ReschedTest"
++            "io_async_hh_wheel_timer_test.HHWheelTimerTest.SlowFast"
+           ]
+           ++ lib.optionals stdenv.hostPlatform.isLinux [
+             "concurrency_cache_locality_test.CacheLocality.BenchmarkSysfs"

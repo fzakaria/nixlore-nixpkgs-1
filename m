@@ -1,28 +1,21 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: steam: pressure-vessel does not detect pre-generated locales
-Date: Wed, 04 Dec 2024 16:06:41 +0000
-Message-ID: <354887.c2517885061@nixpkgs.nixlore.dev>
-In-Reply-To: <354887@nixpkgs.nixlore.dev>
-References: <354887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kikoplay: init at 1.0.3
+Date: Wed, 04 Dec 2024 17:01:46 +0000
+Message-ID: <354929.c2518034344@nixpkgs.nixlore.dev>
+In-Reply-To: <354929@nixpkgs.nixlore.dev>
+References: <354929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354887#issuecomment-2517885061
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354929#issuecomment-2518034344
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems like this is still happening on nixos-unstable though [the PR has landed](https://nixpkgs-tracker.ocfox.me/?pr=354899)
-
+Build fails on Darwin:
 ```
-$ printenv LOCALE_ARCHIVE
-/run/current-system/sw/lib/locale/locale-archive
+       > ld: warning: directory not found for option '-L/private/tmp/nix-build-kikoplay-1.0.3.drv-0/source/lib/mac'
+       > ld: library not found for -llua5.3
+       > clang-16: error: linker command failed with exit code 1 (use -v to see invocation)
 ```
-
-```
-setlocale "en_US.UTF-8": No such file or directory
-pressure-vessel-locale-gen: Missing locale en_US.UTF-8 (found in $LANG)
-pressure-vessel-locale-gen: Generating locale en_US.UTF-8...
-pressure-vessel-locale-gen: Generated locale en_US.UTF-8 successfully
-pressure-vessel-adverb[680525]: W: Container startup will be faster if missing locales are created at OS level
-```
+Please mark as broken or fix.

@@ -1,19 +1,59 @@
-From: "JerrySM64" <JerrySM64@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.11] linuxKernel.kernels.linux_zen: 6.11.5-zen1 -> v6.12.1-zen1; linuxKernel.kernels.linux_lqx: 6.11.5-lqx1 -> v6.12.1-lqx1
-Date: Wed, 04 Dec 2024 12:18:32 +0000
-Message-ID: <361727.r2478414862@nixpkgs.nixlore.dev>
-In-Reply-To: <361727@nixpkgs.nixlore.dev>
-References: <361727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.cyipopt: add numpy to build-system
+Date: Wed, 04 Dec 2024 12:18:38 +0000
+Message-ID: <361738.c2517192973@nixpkgs.nixlore.dev>
+In-Reply-To: <361738@nixpkgs.nixlore.dev>
+References: <361738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361727#pullrequestreview-2478414862
-X-GitHub-Login: JerrySM64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361738#issuecomment-2517192973
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-LGTM
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: JerrySM64 <JerrySM64@users.noreply.github.com>
+Command: `nixpkgs-review pr 361738`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python311Packages.cyipopt
+- python311Packages.cyipopt.dist
+- python312Packages.cyipopt
+- python312Packages.cyipopt.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python311Packages.cyipopt
+- python311Packages.cyipopt.dist
+- python312Packages.cyipopt
+- python312Packages.cyipopt.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python311Packages.cyipopt
+- python311Packages.cyipopt.dist
+- python312Packages.cyipopt
+- python312Packages.cyipopt.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python311Packages.cyipopt
+- python311Packages.cyipopt.dist
+- python312Packages.cyipopt
+- python312Packages.cyipopt.dist

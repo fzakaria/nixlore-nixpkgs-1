@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "jshcmpbll" <jshcmpbll@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.11] archivebox: fix build and add singlefile
-Date: Wed, 04 Dec 2024 02:27:58 +0000
-Message-ID: <361180.merged.1733279278@nixpkgs.nixlore.dev>
-In-Reply-To: <361180@nixpkgs.nixlore.dev>
-References: <361180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] davinci-resolve-studio: 19.0.2 -> 19.1.1
+Date: Wed, 04 Dec 2024 06:54:52 +0000
+Message-ID: <361190.r2477438903@nixpkgs.nixlore.dev>
+In-Reply-To: <361190@nixpkgs.nixlore.dev>
+References: <361190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361180
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361190#pullrequestreview-2477438903
+X-GitHub-Login: jshcmpbll
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as f3510bb7ae66cfb3543f1813b55ed89c045083b1.
+Changes requested.
+
+LGTM but we should merge the [19.1 version bump](https://github.com/NixOS/nixpkgs/pull/359934) first and this PR should be renamed. I forget the process for @r-ryantm but I think we are supposed to close this PR and it will make a new one next time it runs.

@@ -1,15 +1,17 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] lnav: add prql support
-Date: Wed, 04 Dec 2024 20:44:14 +0000
-Message-ID: <349284.c2518523199@nixpkgs.nixlore.dev>
-In-Reply-To: <349284@nixpkgs.nixlore.dev>
-References: <349284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sogo: 5.11.0 -> 5.11.2
+Date: Wed, 04 Dec 2024 20:44:33 +0000
+Message-ID: <349490.r2479864549@nixpkgs.nixlore.dev>
+In-Reply-To: <349490@nixpkgs.nixlore.dev>
+References: <349490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349284#issuecomment-2518523199
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349490#pullrequestreview-2479864549
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does bumping the sdk mean that we cannot backport this PR to 24.11 as it's a breaking change (and we should only backport the commit making gpm optional)?
+Approved.
+
+Reviewed-by: misuzu <misuzu@users.noreply.github.com>

@@ -1,15 +1,16 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/hot-resize: init
-Date: Wed, 04 Dec 2024 21:37:33 +0000
-Message-ID: <357523.c2518612070@nixpkgs.nixlore.dev>
-In-Reply-To: <357523@nixpkgs.nixlore.dev>
-References: <357523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] plasticity: 24.2.4 -> 24.2.6
+Date: Wed, 04 Dec 2024 23:33:51 +0000
+Message-ID: <357411.c2518771180@nixpkgs.nixlore.dev>
+In-Reply-To: <357411@nixpkgs.nixlore.dev>
+References: <357411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357523#issuecomment-2518612070
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357411#issuecomment-2518771180
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Has you want im just asking.
+Please include a link to the diff and changelog in the update commit.
+Example: https://github.com/NixOS/nixpkgs/pull/358120/commits/d403617d1876593375ab1f438470eb88590cab71

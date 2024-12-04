@@ -1,111 +1,52 @@
-From: "Reno Dakota" <paparodeo@proton.me>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] guile: workaround for libunistring / darwin libiconv
-Date: Wed, 04 Dec 2024 21:20:02 +0000
-Message-ID: <361878.patch.76cca7e72cdc@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] ruff: 0.8.2 -> 0.8.3
+Date: Wed, 04 Dec 2024 21:20:03 +0000
+Message-ID: <361878.patch.2db180896348@nixpkgs.nixlore.dev>
 In-Reply-To: <361878@nixpkgs.nixlore.dev>
 References: <361878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361878/commits/76cca7e72cdc966615f3c157c2c230c640d29c27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361878/commits/2db1808963480e19d145faf1b5663cba5bfa5e2d
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-guile will fail in the configure phase on darwin due to libunistring not
-building with libiconv as libunistring 1.3 rejects darwin's libiconv
-implementation. Work around this by using the gnu libiconv.
+Diff: https://github.com/astral-sh/ruff/compare/None...0.8.3
 
-https://lists.gnu.org/archive/html/bug-gnulib/2024-05/msg00375.html
+Changelog: https://github.com/astral-sh/ruff/releases/tag/0.8.3
 ---
- pkgs/development/interpreters/guile/2.0.nix | 9 ++++++++-
- pkgs/development/interpreters/guile/2.2.nix | 9 ++++++++-
- pkgs/development/interpreters/guile/3.0.nix | 9 ++++++++-
- 3 files changed, 24 insertions(+), 3 deletions(-)
+ pkgs/by-name/ru/ruff/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/interpreters/guile/2.0.nix b/pkgs/development/interpreters/guile/2.0.nix
-index ad542da64325..73b813c6b003 100644
---- a/pkgs/development/interpreters/guile/2.0.nix
-+++ b/pkgs/development/interpreters/guile/2.0.nix
-@@ -11,15 +11,22 @@
-   libffi,
-   libtool,
-   libunistring,
-+  libiconvReal,
-   makeWrapper,
-   pkg-config,
-   pkgsBuildBuild,
-   readline,
--}:
-+}@args:
+diff --git a/pkgs/by-name/ru/ruff/package.nix b/pkgs/by-name/ru/ruff/package.nix
+index df10f15fff71..407d9ce584b7 100644
+--- a/pkgs/by-name/ru/ruff/package.nix
++++ b/pkgs/by-name/ru/ruff/package.nix
+@@ -16,7 +16,7 @@
  
- let
-   # Do either a coverage analysis build or a standard build.
-   builder = if coverageAnalysis != null then coverageAnalysis else stdenv.mkDerivation;
-+  # workaround for libiconv bug in macOS 14/15
-+  libunistring =
-+    if stdenv.hostPlatform.isDarwin then
-+      args.libunistring.override { libiconv = libiconvReal; }
-+    else
-+      args.libunistring;
- in
- builder rec {
-   pname = "guile";
-diff --git a/pkgs/development/interpreters/guile/2.2.nix b/pkgs/development/interpreters/guile/2.2.nix
-index deb74210bdb7..1e027408ef67 100644
---- a/pkgs/development/interpreters/guile/2.2.nix
-+++ b/pkgs/development/interpreters/guile/2.2.nix
-@@ -11,15 +11,22 @@
-   libffi,
-   libtool,
-   libunistring,
-+  libiconvReal,
-   makeWrapper,
-   pkg-config,
-   pkgsBuildBuild,
-   readline,
--}:
-+}@args:
+ python3Packages.buildPythonPackage rec {
+   pname = "ruff";
+-  version = "0.8.2";
++  version = "0.8.3";
+   pyproject = true;
  
- let
-   # Do either a coverage analysis build or a standard build.
-   builder = if coverageAnalysis != null then coverageAnalysis else stdenv.mkDerivation;
-+  # workaround for libiconv bug in macOS 14/15
-+  libunistring =
-+    if stdenv.hostPlatform.isDarwin then
-+      args.libunistring.override { libiconv = libiconvReal; }
-+    else
-+      args.libunistring;
- in
- builder rec {
-   pname = "guile";
-diff --git a/pkgs/development/interpreters/guile/3.0.nix b/pkgs/development/interpreters/guile/3.0.nix
-index 473c05ea8383..a1227d1774c9 100644
---- a/pkgs/development/interpreters/guile/3.0.nix
-+++ b/pkgs/development/interpreters/guile/3.0.nix
-@@ -11,17 +11,24 @@
-   libffi,
-   libtool,
-   libunistring,
-+  libiconvReal,
-   libxcrypt,
-   makeWrapper,
-   pkg-config,
-   pkgsBuildBuild,
-   readline,
-   writeScript,
--}:
-+}@args:
+   outputs = [
+@@ -28,7 +28,7 @@ python3Packages.buildPythonPackage rec {
+     owner = "astral-sh";
+     repo = "ruff";
+     tag = version;
+-    hash = "sha256-rAIedDjJ1OajxrHS9cgP9sdcTbT7JFbA16jeVsaoEEY=";
++    hash = "sha256-WCLt8t3T3S91Gim+OtvVXbdajsdoXiKBau3pNyBcexY=";
+   };
  
- let
-   # Do either a coverage analysis build or a standard build.
-   builder = if coverageAnalysis != null then coverageAnalysis else stdenv.mkDerivation;
-+  # workaround for libiconv bug in macOS 14/15
-+  libunistring =
-+    if stdenv.hostPlatform.isDarwin then
-+      args.libunistring.override { libiconv = libiconvReal; }
-+    else
-+      args.libunistring;
- in
- builder rec {
-   pname = "guile";
+   # Do not rely on path lookup at runtime to find the ruff binary
+@@ -41,7 +41,7 @@ python3Packages.buildPythonPackage rec {
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit pname version src;
+-    hash = "sha256-aT1qF7RYytUTLVIM0QDgPesiJPCLwKoARWcIBgwN7C8=";
++    hash = "sha256-DN+Y7EAQ09aqJ3btdTP4rInzs3NN3b2wwreOvXULpOQ=";
+   };
+ 
+   nativeBuildInputs =

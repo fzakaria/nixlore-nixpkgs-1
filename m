@@ -1,27 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cyipopt: init at 1.5.0
-Date: Wed, 04 Dec 2024 11:26:49 +0000
-Message-ID: <349036.rc1869288192@nixpkgs.nixlore.dev>
-In-Reply-To: <349036.rc1826345293@nixpkgs.nixlore.dev>
-References: <349036@nixpkgs.nixlore.dev> <349036.rc1826345293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vmlinux-to-elf: init at 0-unstable-2024-07-20
+Date: Wed, 04 Dec 2024 18:02:00 +0000
+Message-ID: <349055.r2479506312@nixpkgs.nixlore.dev>
+In-Reply-To: <349055@nixpkgs.nixlore.dev>
+References: <349055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349036#discussion_r1869288192
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349055#pullrequestreview-2479506312
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cyipopt/default.nix b/pkgs/development/python-modules/cyipopt/default.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +    pytestCheckHook
-> +  ];
-> +
-> +  buildInputs = [ ipopt ];
-> +
-> +  build-system = [
-> +    cython
-> +    numpy
+Approved.
 
-I'm not sure why this conversation was marked as resolved, but please add `numpy` to `build-system`.
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

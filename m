@@ -1,10 +1,12 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "seth" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] systemd-netlogd: 1.4.2 -> 1.4.3
-Date: Wed, 04 Dec 2024 06:07:19 +0000
-Message-ID: <361665@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] systemd-netlogd: 1.4.2 -> 1.4.3
+Date: Wed, 04 Dec 2024 06:07:20 +0000
+Message-ID: <361665.patch.9b5546a02f01@nixpkgs.nixlore.dev>
+In-Reply-To: <361665@nixpkgs.nixlore.dev>
+References: <361665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361665
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361665/commits/9b5546a02f0129eb03a1447f28ef1a307a1e93ac
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,37 +14,61 @@ Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/systemd/systemd-netlogd/releases/tag/v1.4.3
 Diff: https://github.com/systemd/systemd-netlogd/compare/v1.4.2...v1.4.3
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/sy/systemd-netlogd/package.nix | 17 +++++++++--------
+ 1 file changed, 9 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/361665
-base-commit: 1e536d5ebeac5e94701f4b4dbb1bd5da4af69efd
+diff --git a/pkgs/by-name/sy/systemd-netlogd/package.nix b/pkgs/by-name/sy/systemd-netlogd/package.nix
+index 177994c04c53..8f5d5d18f890 100644
+--- a/pkgs/by-name/sy/systemd-netlogd/package.nix
++++ b/pkgs/by-name/sy/systemd-netlogd/package.nix
+@@ -18,13 +18,18 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "systemd-netlogd";
+-  version = "1.4.2";
++  version = "1.4.3";
++
++  outputs = [
++    "out"
++    "man"
++  ];
+ 
+   src = fetchFromGitHub {
+     owner = "systemd";
+     repo = "systemd-netlogd";
+     rev = "refs/tags/v${finalAttrs.version}";
+-    hash = "sha256-FwBwhsnVathlRQjKyrsPpZZlCb2rIpVuHGq9mG3mNsw=";
++    hash = "sha256-NwDmNrq2rLing5BQrSXoNDErcLK0Q8go9TN9zLSW5rE=";
+   };
+ 
+   # Fixup a few installation paths
+@@ -40,11 +45,6 @@ stdenv.mkDerivation (finalAttrs: {
+       --replace-fail '@PKGPREFIX@/systemd-netlogd' '${placeholder "out"}/bin/systemd-netlogd'
+   '';
+ 
+-  outputs = [
+-    "out"
+-    "man"
+-  ];
+-
+   strictDeps = true;
+ 
+   nativeBuildInputs = [
+@@ -72,6 +72,7 @@ stdenv.mkDerivation (finalAttrs: {
+     tests = lib.optionalAttrs (stdenv.buildPlatform.system == "x86_64-linux") {
+       aarch64-cross = pkgsCross.aarch64-multiplatform.systemd-netlogd;
+     };
++
+     updateScript = nix-update-script { };
+   };
+ 
+@@ -81,7 +82,7 @@ stdenv.mkDerivation (finalAttrs: {
+     changelog = "https://github.com/systemd/systemd-netlogd/releases/tag/${finalAttrs.version}";
+     license = lib.licenses.gpl2Plus;
+     maintainers = with lib.maintainers; [ getchoo ];
+-    inherit (systemd.meta) platforms;
+     mainProgram = "systemd-netlogd";
++    inherit (systemd.meta) platforms;
+   };
+ })

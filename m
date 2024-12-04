@@ -1,38 +1,199 @@
-From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] element-desktop: 1.11.86 -> 1.11.87
-Date: Wed, 04 Dec 2024 09:10:21 +0000
-Message-ID: <361707.patch.3834a03dee11@nixpkgs.nixlore.dev>
-In-Reply-To: <361707@nixpkgs.nixlore.dev>
-References: <361707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_19: 19.1.4 -> 19.1.5
+Date: Wed, 04 Dec 2024 09:13:53 +0000
+Message-ID: <361678.c2516643710@nixpkgs.nixlore.dev>
+In-Reply-To: <361678@nixpkgs.nixlore.dev>
+References: <361678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361707/commits/3834a03dee11ead822054a0c364e2af0a6966f25
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361678#issuecomment-2516643710
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/element-hq/element-desktop/releases/tag/v1.11.87
----
- .../networking/instant-messengers/element/pin.nix      | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/networking/instant-messengers/element/pin.nix b/pkgs/applications/networking/instant-messengers/element/pin.nix
-index d8ffd2b40a77..2f12882e5ef0 100644
---- a/pkgs/applications/networking/instant-messengers/element/pin.nix
-+++ b/pkgs/applications/networking/instant-messengers/element/pin.nix
-@@ -1,9 +1,9 @@
- {
--  "version" = "1.11.86";
-+  "version" = "1.11.87";
-   "hashes" = {
--    "desktopSrcHash" = "sha256-GP5KnXL63J0076cVu0OpodlNT7Ypeso4iGrQNKq/17M=";
--    "desktopYarnHash" = "0bcq89nmx03h106hp875mv482d4r1xahdsimw3cs5c592zl50kx2";
--    "webSrcHash" = "sha256-cqB77ffTbFLoNsGjXUOb2tdlXhSIS3X1/oDXOzOn99s=";
--    "webYarnHash" = "1cwj77a997lb4229ngry0b6kip1ggs82b9v126rzfgzavvwh9k1v";
-+    "desktopSrcHash" = "sha256-rIxuXMHQVJrbfWibpiIBmTkXKHrBqnTMiBYIP8VOIH4=";
-+    "desktopYarnHash" = "05qs1an3mbqsfn1nmgwagp564lqvyrbkyj58z5h2cbczqbavnxxz";
-+    "webSrcHash" = "sha256-FcXYwYCx//fqWuUKRqTTntlT7jVBD1Heayg4T7ACHmc=";
-+    "webYarnHash" = "0anamnfm5g4nj7wp18byi49x38aia490qfard2d34myzjgiby8v3";
-   };
- }
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 361678`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- magnetophonDSP.ConstantDetuneChorus
+
+  :x: 6 packages failed to build:
+
+- emscriptenPackages.libxml2
+- emscriptenPackages.libxml2.bin
+- emscriptenPackages.libxml2.dev
+- emscriptenPackages.libxml2.devdoc
+- emscriptenPackages.xmlmirror
+- emscriptenPackages.xmlmirror.doc
+
+  :white_check_mark: 81 packages built:
+
+- bolt_19
+- bolt_19.dev
+- bpf-linker
+- cargo-llvm-cov
+- clang_19
+- emscripten
+- emscriptenPackages.json_c
+- emscriptenPackages.json_c.dev
+- emscriptenPackages.zlib
+- faust
+- faust2alqt
+- faust2alsa
+- faust2csound
+- faust2firefox
+- faust2jack
+- faust2jackrust
+- faust2jaqt
+- faust2ladspa
+- faust2lv2
+- faust2sc
+- faustPhysicalModeling
+- faustlive
+- guitarix
+- kapitonov-plugins-pack
+- lld_19
+- lld_19.dev
+- lld_19.lib
+- lldb_19
+- lldb_19.dev
+- lldb_19.lib
+- llvmPackages_19.bintools
+- llvmPackages_19.bintools-unwrapped
+- llvmPackages_19.bintoolsNoLibc
+- llvmPackages_19.clang-manpages
+- llvmPackages_19.clang-tools
+- llvmPackages_19.clang-unwrapped
+- llvmPackages_19.clang-unwrapped.dev
+- llvmPackages_19.clang-unwrapped.lib
+- llvmPackages_19.clang-unwrapped.python
+- llvmPackages_19.clangNoCompilerRt
+- llvmPackages_19.clangNoCompilerRtWithLibc
+- llvmPackages_19.clangNoLibc
+- llvmPackages_19.clangNoLibcxx
+- llvmPackages_19.clangUseLLVM
+- llvmPackages_19.clangWithLibcAndBasicRtAndLibcxx
+- llvmPackages_19.compiler-rt
+- llvmPackages_19.compiler-rt-no-libc
+- llvmPackages_19.compiler-rt-no-libc.dev
+- llvmPackages_19.compiler-rt.dev
+- llvmPackages_19.libclc
+- llvmPackages_19.libclc.dev
+- llvmPackages_19.libcxx
+- llvmPackages_19.libcxx.dev
+- llvmPackages_19.libcxxClang
+- llvmPackages_19.libcxxStdenv
+- llvmPackages_19.libllvm
+- llvmPackages_19.libllvm.dev
+- llvmPackages_19.libllvm.lib
+- llvmPackages_19.libllvm.python
+- llvmPackages_19.libunwind
+- llvmPackages_19.libunwind.dev
+- llvmPackages_19.lldb-manpages
+- llvmPackages_19.lldbPlugins.llef
+- llvmPackages_19.llvm-manpages
+- llvmPackages_19.mlir
+- llvmPackages_19.mlir.dev
+- llvmPackages_19.openmp
+- llvmPackages_19.openmp.dev
+- llvmPackages_19.stdenv
+- magnetophonDSP.CharacterCompressor
+- magnetophonDSP.CompBus
+- magnetophonDSP.LazyLimiter
+- magnetophonDSP.MBdistortion
+- magnetophonDSP.RhythmDelay
+- magnetophonDSP.VoiceOfFaust
+- magnetophonDSP.faustCompressors
+- magnetophonDSP.pluginUtils
+- magnetophonDSP.shelfMultiBand
+- mooSpace
+- open-music-kontrollers.mephisto
+- tambura
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- cargo-llvm-cov
+
+  :x: 6 packages failed to build:
+
+- emscriptenPackages.libxml2
+- emscriptenPackages.libxml2.bin
+- emscriptenPackages.libxml2.dev
+- emscriptenPackages.libxml2.devdoc
+- emscriptenPackages.xmlmirror
+- emscriptenPackages.xmlmirror.doc
+
+  :white_check_mark: 61 packages built:
+
+- _64gram
+- bolt_19
+- bolt_19.dev
+- bpf-linker
+- clang_19
+- emscripten
+- emscriptenPackages.json_c
+- emscriptenPackages.json_c.dev
+- emscriptenPackages.zlib
+- faust
+- faust2csound
+- faust2firefox
+- faust2jackrust
+- faust2ladspa
+- faust2lv2
+- lld_19
+- lld_19.dev
+- lld_19.lib
+- lldb_19
+- lldb_19.dev
+- llvmPackages_19.bintools
+- llvmPackages_19.bintools-unwrapped
+- llvmPackages_19.bintoolsNoLibc
+- llvmPackages_19.clang-manpages
+- llvmPackages_19.clang-tools
+- llvmPackages_19.clang-unwrapped
+- llvmPackages_19.clang-unwrapped.dev
+- llvmPackages_19.clang-unwrapped.lib
+- llvmPackages_19.clang-unwrapped.python
+- llvmPackages_19.clangNoCompilerRt
+- llvmPackages_19.clangNoCompilerRtWithLibc
+- llvmPackages_19.clangNoLibc
+- llvmPackages_19.clangNoLibcxx
+- llvmPackages_19.clangUseLLVM
+- llvmPackages_19.clangWithLibcAndBasicRtAndLibcxx
+- llvmPackages_19.compiler-rt
+- llvmPackages_19.compiler-rt-no-libc
+- llvmPackages_19.compiler-rt-no-libc.dev
+- llvmPackages_19.compiler-rt.dev
+- llvmPackages_19.libclc
+- llvmPackages_19.libclc.dev
+- llvmPackages_19.libcxx
+- llvmPackages_19.libcxx.dev
+- llvmPackages_19.stdenv (llvmPackages_19.libcxxStdenv)
+- llvmPackages_19.libllvm
+- llvmPackages_19.libllvm.dev
+- llvmPackages_19.libllvm.lib
+- llvmPackages_19.libllvm.python
+- llvmPackages_19.libstdcxxClang
+- llvmPackages_19.libunwind
+- llvmPackages_19.libunwind.dev
+- llvmPackages_19.lldb-manpages
+- llvmPackages_19.lldbPlugins.llef
+- llvmPackages_19.llvm-manpages
+- llvmPackages_19.mlir
+- llvmPackages_19.mlir.dev
+- llvmPackages_19.openmp
+- llvmPackages_19.openmp.dev
+- materialgram
+- mesonlsp
+- telegram-desktop

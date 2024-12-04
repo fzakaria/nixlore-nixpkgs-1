@@ -1,15 +1,26 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "BashBandito" <BashBandito@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pulsectl: 24.8.0 -> 24.11.0
-Date: Wed, 04 Dec 2024 17:33:47 +0000
-Message-ID: <361816.merged.1733333627@nixpkgs.nixlore.dev>
-In-Reply-To: <361816@nixpkgs.nixlore.dev>
-References: <361816@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_onlyoffice-desktopeditors_8.2.0_=E2=86=92_8.2.2?=
+Date: Wed, 04 Dec 2024 17:35:05 +0000
+Message-ID: <361819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361816
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/361819
+X-GitHub-Login: BashBandito
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f8665357907931ccc7b1ba76d5830d772c3fbac1.
+## Package Information
+
+- Package name: onlyoffice-desktopeditors
+- Latest released version: 8.2.2
+- Current version on the unstable channel: 8.2.0
+- Current version on the stable/release channel: 8.2.0
+
+
+## Notify maintainers
+@nh2 
+@GTrunSec
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/361819

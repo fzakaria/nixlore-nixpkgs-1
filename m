@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] cplay-ng: 5.2.0 -> 5.3.1
-Date: Wed, 04 Dec 2024 19:50:10 +0000
-Message-ID: <361531.merged.1733341810@nixpkgs.nixlore.dev>
-In-Reply-To: <361531@nixpkgs.nixlore.dev>
-References: <361531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] lib/types: init {types.attrsWith}
+Date: Wed, 04 Dec 2024 19:51:29 +0000
+Message-ID: <361391.merged.1733341889@nixpkgs.nixlore.dev>
+In-Reply-To: <361391@nixpkgs.nixlore.dev>
+References: <361391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361531
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361391
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 9eaf63320b44415a7ad2f8107f63ea49a284cc8a.
+Merged into master as 5adee31c1187fb4504f30d3d94b801f2ca79bdb0.

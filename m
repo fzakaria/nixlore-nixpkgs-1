@@ -1,76 +1,49 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "AndrewKvalheim" <AndrewKvalheim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.zope-exceptions: modernize, add nickcao to maintainers
-Date: Wed, 04 Dec 2024 03:36:25 +0000
-Message-ID: <361639.patch.4874736329f1@nixpkgs.nixlore.dev>
-In-Reply-To: <361639@nixpkgs.nixlore.dev>
-References: <361639@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] minecraft-server: 1.21.3 -> 1.21.4
+Date: Wed, 04 Dec 2024 03:37:55 +0000
+Message-ID: <361640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361639/commits/4874736329f1fabd0c2817b6eed2a3c802f5bc6e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361640
+X-GitHub-Login: AndrewKvalheim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../zope-exceptions/default.nix               | 28 +++++++++++--------
- 1 file changed, 17 insertions(+), 11 deletions(-)
+Updates:
 
-diff --git a/pkgs/development/python-modules/zope-exceptions/default.nix b/pkgs/development/python-modules/zope-exceptions/default.nix
-index 2576bc4bd688..e95bf9d05aea 100644
---- a/pkgs/development/python-modules/zope-exceptions/default.nix
-+++ b/pkgs/development/python-modules/zope-exceptions/default.nix
-@@ -1,7 +1,7 @@
- {
-   lib,
-   buildPythonPackage,
--  fetchPypi,
-+  fetchFromGitHub,
-   pythonOlder,
-   setuptools,
-   zope-interface,
-@@ -12,28 +12,34 @@ buildPythonPackage rec {
-   version = "5.2";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.7";
-+  disabled = pythonOlder "3.8";
- 
--  src = fetchPypi {
--    pname = "zope.exceptions";
--    inherit version;
--    hash = "sha256-TLoySGeHc7usb6o641N98JqEOIG4n7noGsooLzuSsvM=";
-+  src = fetchFromGitHub {
-+    owner = "zopefoundation";
-+    repo = "zope.exceptions";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-jbzUUB6ifTfxiGEiyAmsDoDLyRVuZPgIsN8mCNJkv4Q=";
-   };
- 
--  nativeBuildInputs = [ setuptools ];
-+  build-system = [
-+    setuptools
-+  ];
- 
--  propagatedBuildInputs = [ zope-interface ];
-+  dependencies = [
-+    setuptools
-+    zope-interface
-+  ];
- 
-   # circular deps
-   doCheck = false;
- 
-   pythonImportsCheck = [ "zope.exceptions" ];
- 
--  meta = with lib; {
-+  meta = {
-     description = "Exception interfaces and implementations";
-     homepage = "https://pypi.python.org/pypi/zope.exceptions";
-     changelog = "https://github.com/zopefoundation/zope.exceptions/blob/${version}/CHANGES.rst";
--    license = licenses.zpl21;
--    maintainers = [ ];
-+    license = lib.licenses.zpl21;
-+    maintainers = with lib.maintainers; [ nickcao ];
-   };
- }
+- [1.21.4 “The Garden Awakens”](https://feedback.minecraft.net/hc/en-us/articles/32385811139085)
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/361640
+base-commit: 7422541d0c4cea14d5f63cd746165f6769dfc709

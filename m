@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxKernel.kernels.linux_zen: 6.11.5-zen1 -> v6.12.1-zen1; linuxKernel.kernels.linux_lqx: 6.11.5-lqx1 -> v6.12.1-lqx1
-Date: Wed, 04 Dec 2024 10:55:47 +0000
-Message-ID: <361041.c2516969617@nixpkgs.nixlore.dev>
-In-Reply-To: <361041@nixpkgs.nixlore.dev>
-References: <361041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] libsoup_2_4: Rename from libsoup
+Date: Wed, 04 Dec 2024 12:58:27 +0000
+Message-ID: <360908.c2517279666@nixpkgs.nixlore.dev>
+In-Reply-To: <360908@nixpkgs.nixlore.dev>
+References: <360908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361041#issuecomment-2516969617
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360908#issuecomment-2517279666
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #361727
+I've added the `cabal2nix-unstable` update to 2476dd6, so `hackage-packages.nix` should be reproducible using the generation script again.

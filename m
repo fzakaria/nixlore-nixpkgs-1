@@ -1,15 +1,15 @@
-From: "guitargeek" <guitargeek@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] root: 6.32.08 -> 6.34.00
-Date: Sun, 01 Dec 2024 16:38:12 +0000
-Message-ID: <342062.c2509972471@nixpkgs.nixlore.dev>
-In-Reply-To: <342062@nixpkgs.nixlore.dev>
-References: <342062@nixpkgs.nixlore.dev>
+Subject: Re: azure-cli-extensions: refactor update script of auto-generated extensions
+Date: Wed, 04 Dec 2024 13:37:27 +0000
+Message-ID: <342214.c2517425507@nixpkgs.nixlore.dev>
+In-Reply-To: <342214@nixpkgs.nixlore.dev>
+References: <342214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342062#issuecomment-2509972471
-X-GitHub-Login: guitargeek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342214#issuecomment-2517425507
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+There are still a some tasks open on this one, ping me if you'd like to work on this. :)

@@ -1,61 +1,27 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go_1_22: 1.22.9 -> 1.22.10
-Date: Wed, 04 Dec 2024 08:46:20 +0000
-Message-ID: <361605.r2477707324@nixpkgs.nixlore.dev>
-In-Reply-To: <361605@nixpkgs.nixlore.dev>
-References: <361605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pkgs/README.md: minor refactor to patch section to improve readability
+Date: Wed, 04 Dec 2024 08:50:49 +0000
+Message-ID: <361688.rc1868988171@nixpkgs.nixlore.dev>
+In-Reply-To: <361688.patch.800a736bad98@nixpkgs.nixlore.dev>
+References: <361688@nixpkgs.nixlore.dev> <361688.patch.800a736bad98@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361605#pullrequestreview-2477707324
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361688#discussion_r1868988171
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/README.md b/pkgs/README.md
+> @@ -492,7 +492,9 @@ Examples going from bad to best practices:
+>  Sometimes, changes are needed to the source to allow building a derivation in nixpkgs, or to get earlier access to an upstream fix or improvement.
+>  When using the `patches` parameter to `mkDerivation`, make sure the patch name clearly describes the reason for the patch, or add a comment.
+>  
+> -Patches already merged upstream or published elsewhere should be retrieved using `fetchpatch`.
+> +### Fetching patches
+> +
+> +In the interest of keeping our maintenance burden and the size of nixpkgs to a minimum, patches already merged upstream or published elsewhere _should_ be retrieved using `fetchpatch`:
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 361605`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 32 packages built:
-
-- acme-dns
-- ali
-- baidupcs-go
-- bettercap
-- bitmagnet
-- devdash
-- gitmux
-- go_1_22
-- grafana-agent
-- hof
-- honeytrap
-- ivpn
-- ivpn-service
-- juicefs
-- nomad (nomad_1_8)
-- nomad_1_7
-- peroxide
-- phlare
-- photofield
-- pingu
-- prometheus-dnsmasq-exporter
-- sensu-go-agent
-- sensu-go-backend
-- sensu-go-cli
-- teleport (teleport_16)
-- teleport.client (teleport_16.client)
-- teleport_15
-- teleport_15.client
-- tempo
-- warp-plus
-- wireguard-go
-- zincsearch
-
-Reviewed-by: katexochen <katexochen@users.noreply.github.com>
+```suggestion
+In the interest of keeping our maintenance burden and the size of Nixpkgs to a minimum, patches already merged upstream or published elsewhere _should_ be retrieved using `fetchpatch`:
+```

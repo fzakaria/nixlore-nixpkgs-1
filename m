@@ -1,15 +1,16 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: azure-cli-extensions: refactor update script of auto-generated extensions
-Date: Wed, 04 Dec 2024 13:37:27 +0000
-Message-ID: <342214.c2517425507@nixpkgs.nixlore.dev>
-In-Reply-To: <342214@nixpkgs.nixlore.dev>
-References: <342214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] emacs30: init
+Date: Wed, 04 Dec 2024 15:15:59 +0000
+Message-ID: <342408.c2517730608@nixpkgs.nixlore.dev>
+In-Reply-To: <342408@nixpkgs.nixlore.dev>
+References: <342408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342214#issuecomment-2517425507
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342408#issuecomment-2517730608
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There are still a some tasks open on this one, ping me if you'd like to work on this. :)
+Successfully created backport PR for `release-24.05`:
+- #361788

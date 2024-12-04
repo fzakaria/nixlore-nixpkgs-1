@@ -1,27 +1,22 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] passhole: init at 1.10.0
-Date: Wed, 04 Dec 2024 17:04:10 +0000
-Message-ID: <338373.rc1869955516@nixpkgs.nixlore.dev>
-In-Reply-To: <338373.rc1740946158@nixpkgs.nixlore.dev>
-References: <338373@nixpkgs.nixlore.dev> <338373.rc1740946158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] quakejs: init at 0-unstable-2019-03-26
+Date: Wed, 04 Dec 2024 17:52:16 +0000
+Message-ID: <338177.rc1870024282@nixpkgs.nixlore.dev>
+In-Reply-To: <338177@nixpkgs.nixlore.dev>
+References: <338177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338373#discussion_r1869955516
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338177#discussion_r1870024282
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pa/passhole/package.nix b/pkgs/by-name/pa/passhole/package.nix
-> @@ -0,0 +1,68 @@
-> [...]
-> +  installPhase = ''
-> +    mkdir $out
-> +    cp -rv ${passhole}/bin $out
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "A secure hole for your passwords (KeePass CLI)";
-> +    homepage = "https://github.com/Evidlo/passhole";
+> diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
+> @@ -77,6 +77,8 @@
+>  
+>  - [Quickwit](https://quickwit.io), sub-second search & analytics engine on cloud storage. Available as [services.quickwit](options.html#opt-services.quickwit).
+>  
+> +- [QuakeJS](http://www.quakejs.com), port of ioquake3 to JavaScript. Available as [services.quakejs](options.html#opt-services.quakejs).
 
-This also got lost in a rebase, I think
+Should go in 25.05 unless we want to backport this.

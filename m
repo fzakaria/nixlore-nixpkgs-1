@@ -1,41 +1,19 @@
-From: "FliegendeWurst" <2012gdwu+github@posteo.de>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nix-prefetch-scripts: add bash to inputs
-Date: Wed, 04 Dec 2024 20:47:24 +0000
-Message-ID: <361870.patch.0eb2a979033e@nixpkgs.nixlore.dev>
-In-Reply-To: <361870@nixpkgs.nixlore.dev>
-References: <361870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hck: 0.10.1 -> 0.11.0
+Date: Wed, 04 Dec 2024 20:49:44 +0000
+Message-ID: <361869.r2479872805@nixpkgs.nixlore.dev>
+In-Reply-To: <361869@nixpkgs.nixlore.dev>
+References: <361869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361870/commits/0eb2a979033ed093e53bb0f4d25dc88daee27639
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361869#pullrequestreview-2479872805
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These scripts depend on bash via /bin/sh or /usr/bin/env bash.
+Approved.
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
----
- .../tools/package-management/nix-prefetch-scripts/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Tested on x86_64-linux, works well!
 
-diff --git a/pkgs/tools/package-management/nix-prefetch-scripts/default.nix b/pkgs/tools/package-management/nix-prefetch-scripts/default.nix
-index aca8c2fbb4de..03694728a6e8 100644
---- a/pkgs/tools/package-management/nix-prefetch-scripts/default.nix
-+++ b/pkgs/tools/package-management/nix-prefetch-scripts/default.nix
-@@ -1,12 +1,14 @@
- { lib, stdenv, makeWrapper, buildEnv
--, breezy, coreutils, cvs, findutils, gawk, git, git-lfs, gnused, mercurial, nix, subversion
-+, bash, breezy, coreutils, cvs, findutils, gawk, git, git-lfs, gnused, mercurial, nix, subversion
- }:
- 
- let mkPrefetchScript = tool: src: deps:
-   stdenv.mkDerivation {
-     name = "nix-prefetch-${tool}";
- 
-+    strictDeps = true;
-     nativeBuildInputs = [ makeWrapper ];
-+    buildInputs = [ bash ];
- 
-     dontUnpack = true;
- 
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>

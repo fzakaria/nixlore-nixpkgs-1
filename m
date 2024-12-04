@@ -1,32 +1,26 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python312Packages.crewai: init at 0.80.0
-Date: Wed, 04 Dec 2024 13:30:41 +0000
-Message-ID: <359718.rc1869501831@nixpkgs.nixlore.dev>
-In-Reply-To: <359718.patch.1d597d43aaa6@nixpkgs.nixlore.dev>
-References: <359718@nixpkgs.nixlore.dev> <359718.patch.1d597d43aaa6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cockpit: 328 -> 329.1
+Date: Wed, 04 Dec 2024 13:31:08 +0000
+Message-ID: <360017.c2517390625@nixpkgs.nixlore.dev>
+In-Reply-To: <360017@nixpkgs.nixlore.dev>
+References: <360017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359718#discussion_r1869501831
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360017#issuecomment-2517390625
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/agentops/default.nix b/pkgs/development/python-modules/agentops/default.nix
-> @@ -0,0 +1,63 @@
-> [...]
-> +    "packaging"
-> +  ];
-> +
-> +  build-system = [ setuptools ];
-> +
-> +  enableParallelBuilding = true;
-> +
-> +  doCheck = true;
+## `nixpkgs-review` result
 
-```suggestion
-  nativeCheckInputs = [ pytestCheckHook ];
-```
-`buildPythonPackage/buildPythonApplication` sets `doCheck = true` by default.
-Instead, please add `pytestCheckHook` or provide checkPhase.
-Same for other derivations.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 360017`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cockpit

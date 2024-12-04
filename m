@@ -1,45 +1,95 @@
-From: "smorimoto" <smorimoto@users.noreply.github.com>
+From: "Sora Morimoto" <sora@morimoto.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dune_3: 3.16.1 -> 3.17.0
-Date: Wed, 04 Dec 2024 19:38:33 +0000
-Message-ID: <361854@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dune_3: 3.16.1 -> 3.17.0
+Date: Wed, 04 Dec 2024 19:38:34 +0000
+Message-ID: <361854.patch.f537a6a1ace8@nixpkgs.nixlore.dev>
+In-Reply-To: <361854@nixpkgs.nixlore.dev>
+References: <361854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361854
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361854/commits/f537a6a1ace804275edf4aa9f6f0173c16e5cd28
 X-GitHub-Login: smorimoto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Vincent Laporte <Vincent.Laporte@gmail.com>
 ---
+ pkgs/development/ocaml-modules/hxd/default.nix           | 4 ++++
+ .../development/ocaml-modules/ocplib-simplex/default.nix | 9 ++++++++-
+ pkgs/development/ocaml-modules/reason-react/default.nix  | 5 +++++
+ pkgs/development/tools/ocaml/dune/3.nix                  | 4 ++--
+ 4 files changed, 19 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/361854
-base-commit: 2c8e6aef5b03d96266356e2a77fed6414452c797
+diff --git a/pkgs/development/ocaml-modules/hxd/default.nix b/pkgs/development/ocaml-modules/hxd/default.nix
+index d3a8ce7a85bd..de60667327b4 100644
+--- a/pkgs/development/ocaml-modules/hxd/default.nix
++++ b/pkgs/development/ocaml-modules/hxd/default.nix
+@@ -23,6 +23,10 @@ buildDunePackage rec {
+ 
+   doCheck = true;
+ 
++  preCheck = ''
++    export DUNE_CACHE=disabled
++  '';
++
+   meta = with lib; {
+     description = "Hexdump in OCaml";
+     homepage = "https://github.com/dinosaure/hxd";
+diff --git a/pkgs/development/ocaml-modules/ocplib-simplex/default.nix b/pkgs/development/ocaml-modules/ocplib-simplex/default.nix
+index 74ca96b18661..7d1c2d49d778 100644
+--- a/pkgs/development/ocaml-modules/ocplib-simplex/default.nix
++++ b/pkgs/development/ocaml-modules/ocplib-simplex/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, fetchFromGitHub, buildDunePackage, logs, zarith }:
++{ lib, fetchFromGitHub, fetchpatch, buildDunePackage, logs, zarith }:
+ 
+ buildDunePackage rec {
+   pname = "ocplib-simplex";
+@@ -11,6 +11,13 @@ buildDunePackage rec {
+     hash = "sha256-fLTht+TlyJIsIAsRLmmkFKsnbSeW3BgyAyURFdnGfko=";
+   };
+ 
++  # Fix tests with dune 3.17.0
++  # See https://github.com/OCamlPro/ocplib-simplex/issues/35
++  patches = (fetchpatch {
++    url = "https://github.com/OCamlPro/ocplib-simplex/commit/456a744bddd397daade7959d4a49cfadafdadd33.patch";
++    hash = "sha256-tQUXOoRGe1AIzHcm6j2MopROxn75OE9YUP+CwcKUbVg=";
++  });
++
+   propagatedBuildInputs = [ logs zarith ];
+ 
+   doCheck = true;
+diff --git a/pkgs/development/ocaml-modules/reason-react/default.nix b/pkgs/development/ocaml-modules/reason-react/default.nix
+index 340b0c1c27b1..a447c3172d60 100644
+--- a/pkgs/development/ocaml-modules/reason-react/default.nix
++++ b/pkgs/development/ocaml-modules/reason-react/default.nix
+@@ -17,6 +17,11 @@ buildDunePackage {
+     melange
+   ];
+   doCheck = true;
++  # Fix tests with dune 3.17.0
++  # See https://github.com/reasonml/reason-react/issues/870
++  preCheck = ''
++    export DUNE_CACHE=disabled
++  '';
+   meta = reason-react-ppx.meta // {
+     description = "Reason bindings for React.js";
+   };
+diff --git a/pkgs/development/tools/ocaml/dune/3.nix b/pkgs/development/tools/ocaml/dune/3.nix
+index 289f81af5702..0cadd4fb20e0 100644
+--- a/pkgs/development/tools/ocaml/dune/3.nix
++++ b/pkgs/development/tools/ocaml/dune/3.nix
+@@ -6,11 +6,11 @@ else
+ 
+ stdenv.mkDerivation rec {
+   pname = "dune";
+-  version = "3.16.1";
++  version = "3.17.0";
+ 
+   src = fetchurl {
+     url = "https://github.com/ocaml/dune/releases/download/${version}/dune-${version}.tbz";
+-    hash = "sha256-t4GuIPh2E8KhG9BxeAngBHDILWFeFSZPmmTgMwUaw94=";
++    hash = "sha256-LDqmxB7Tnj1sGiktdfSAa9gDEIQa/FFnOqWc6cgWUHw=";
+   };
+ 
+   nativeBuildInputs = [ ocaml findlib ];

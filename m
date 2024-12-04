@@ -1,38 +1,27 @@
-From: "Manuel Mendez" <github@i.m.mmlb.dev>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] flent: Add passthru.updateScript
-Date: Wed, 04 Dec 2024 02:55:36 +0000
-Message-ID: <361633.patch.f9224197450f@nixpkgs.nixlore.dev>
-In-Reply-To: <361633@nixpkgs.nixlore.dev>
-References: <361633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] zfs: warnIf kernel is not LTS, add LTS flag to kernels
+Date: Wed, 04 Dec 2024 03:02:20 +0000
+Message-ID: <361573.c2516066591@nixpkgs.nixlore.dev>
+In-Reply-To: <361573@nixpkgs.nixlore.dev>
+References: <361573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361633/commits/f9224197450fa4a29c8ee2721d2d8c36cbaef3cf
-X-GitHub-Login: mmlb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361573#issuecomment-2516066591
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fl/flent/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> making people set an option that they'll behave well borders on bad parenting practices.
 
-diff --git a/pkgs/by-name/fl/flent/package.nix b/pkgs/by-name/fl/flent/package.nix
-index b585dc0aa8d6..9157d4cf28ba 100644
---- a/pkgs/by-name/fl/flent/package.nix
-+++ b/pkgs/by-name/fl/flent/package.nix
-@@ -4,6 +4,7 @@
-   fetchPypi,
-   procps,
-   qt5,
-+  nix-update-script,
- }:
- python3Packages.buildPythonApplication rec {
-   pname = "flent";
-@@ -42,6 +43,7 @@ python3Packages.buildPythonApplication rec {
-     )
-   '';
- 
-+  passthru.updateScript = nix-update-script { };
-   meta = {
-     description = "FLExible Network Tester";
-     homepage = "https://flent.org";
+Yeah, perhaps it should just say something more to the effect of "Don't expect upstream support, you're on you're own if you choose to ignore this warning.".
+
+The intention of this is twofold though; it's also to accentuate the fact that doing this is a really bad idea.
+
+> Instead of telling people what not to do it would help to link people to descriptions of what they can do from where they are.
+
+Note that the entire purpose of this is to prevent people from getting into that situation in the first place by informing them of the pitfall.
+
+This doesn't change anything about what happens after someone fell into the pitfall; it doesn't apply to that case at all. It merely documents the fact that maintainers won't be able to help them out of it.
+
+That'd be for another PR to improve.

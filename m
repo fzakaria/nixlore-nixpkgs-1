@@ -1,17 +1,16 @@
-From: "9999years" <9999years@users.noreply.github.com>
+From: "makuru-org" <makuru-org@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lib.packagesFromDirectoryRecursive: Improved documentation
-Date: Wed, 04 Dec 2024 19:01:41 +0000
-Message-ID: <359898.c2518321870@nixpkgs.nixlore.dev>
-In-Reply-To: <359898@nixpkgs.nixlore.dev>
-References: <359898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/modules/image: added the option to compress to qcow2
+Date: Wed, 04 Dec 2024 19:11:16 +0000
+Message-ID: <359588.c2518343141@nixpkgs.nixlore.dev>
+In-Reply-To: <359588@nixpkgs.nixlore.dev>
+References: <359588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359898#issuecomment-2518321870
-X-GitHub-Login: 9999years
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359588#issuecomment-2518343141
+X-GitHub-Login: makuru-org
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Yes, there's a significant documentation refactor going on.
-
-Awesome, this looks a lot better so I'm really glad to see that! Thanks again for writing & submitting this
+specifically, the below function is weird.
+https://github.com/NixOS/nixpkgs/blob/d9ad7e2c75fd8057d23ebe8a91cf0f035c879305/nixos/modules/image/repart-image.nix#L177-L181

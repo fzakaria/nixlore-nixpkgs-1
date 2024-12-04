@@ -1,23 +1,19 @@
-From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: nuget-to-nix: Generated file not formatted
-Date: Wed, 04 Dec 2024 19:41:48 +0000
-Message-ID: <358025.c2518408069@nixpkgs.nixlore.dev>
+Date: Wed, 04 Dec 2024 20:07:31 +0000
+Message-ID: <358025.c2518457960@nixpkgs.nixlore.dev>
 In-Reply-To: <358025@nixpkgs.nixlore.dev>
 References: <358025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358025#issuecomment-2518408069
-X-GitHub-Login: GGG-KILLER
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358025#issuecomment-2518457960
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Perhaps `nuget-to-nix` can stick around as a deprecated tool and a new `nuget-to-json` can be introduced to replace it?
+One possible approach would be to detect if a `deps.nix` file exists as a sibling to `$1` when doing the [final installation](https://github.com/NixOS/nixpkgs/blob/8254cef69de8ae2860ebbf19795a34439d213016/pkgs/build-support/dotnet/add-nuget-deps/fetch-deps.sh#L10) of the generated json lockfile...
 
-I think we could just rename `nuget-to-nix` to `nuget-to-json` and instead make a new `nuget-to-nix` that just converts the JSON file to a nix file.
+With something like `[ -f "$(dirname "$1")/deps.nix" ]` we could a) convert json -> nix (using jq?) and b) print a deprecation warning.
 
-> I guess this still has potential for breaking changes for out-of-tree users of `buildDotnetModule`, since `passthru.fetch-deps` could have an unexpected change in behaviour if it switches from using `nuget-to-nix` to `nuget-to-json`...
-> 
-> Maybe `fetch-deps` could also decide which to use based on file extension, at least for some transition period?
-
-I think we instead could add a flag to the script `fetch-deps` generates to use `nuget-to-nix` instead of `nuget-to-json` and document this change. Caring about out-of-tree users is good but I don't think we should break our backs maintaining 100% compatibility if the way out is easy enough as adding an extra flag to the command (even more so when it'll reduce complexity on our side for something we plan to deprecate anyways).
+This would only cover updating, rather than attempting to create the _initial_ lockfile having declared `nugetDeps = ./deps.nix` in buildDotnetModule, however the docs recommend that the initial generation be done without `fetch-deps` anyway and I think it's fine for _new_ code to have less support for deprecated stuff anyway.

@@ -1,13 +1,13 @@
-From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] dnspy: init at 6.5.1
-Date: Wed, 04 Dec 2024 20:40:53 +0000
-Message-ID: <348390.rc1870252064@nixpkgs.nixlore.dev>
+Date: Wed, 04 Dec 2024 21:27:27 +0000
+Message-ID: <348390.rc1870301549@nixpkgs.nixlore.dev>
 In-Reply-To: <348390.rc1798653232@nixpkgs.nixlore.dev>
 References: <348390@nixpkgs.nixlore.dev> <348390.rc1798653232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348390#discussion_r1870252064
-X-GitHub-Login: GGG-KILLER
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348390#discussion_r1870301549
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  (fetchNuGet { pname = "Microsoft.NETCore.App.Host.win-x64"; version = "8.0.8"; hash = "sha256-pkfKvNeb779TUp9jp19peJjCXK3NGpexaFjWwc3dSBo="; })
 > +  (fetchNuGet { pname = "Microsoft.NETCore.App.Runtime.win-x64"; version = "8.0.8"; hash = "sha256-C0zUiMMAQ9nd1n7PDVoBhCShHzdGI67YFySTpeFH8uE="; })
 
-Yeah, a dotnet channel in the nixos matrix would be a good idea, I wanted to discuss with other dotnet team members the changes in another PR and couldn't find a way to contact them 😅 
-
-I'll see what the process is for doing that.
+Sorry, I should have mentioned it here, but someone pointed me at an existing one: https://matrix.to/#/#dotnet:nixos.org

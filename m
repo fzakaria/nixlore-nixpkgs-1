@@ -1,22 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] git-lfs: fix build on darwin
-Date: Wed, 04 Dec 2024 17:24:08 +0000
-Message-ID: <361797.rc1869984967@nixpkgs.nixlore.dev>
-In-Reply-To: <361797.rc1869981499@nixpkgs.nixlore.dev>
-References: <361797@nixpkgs.nixlore.dev> <361797.rc1869981499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.stevedore: 5.3.0 -> 5.4.0
+Date: Wed, 04 Dec 2024 17:24:39 +0000
+Message-ID: <361758.r2479413585@nixpkgs.nixlore.dev>
+In-Reply-To: <361758@nixpkgs.nixlore.dev>
+References: <361758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361797#discussion_r1869984967
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361758#pullrequestreview-2479413585
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gi/git-lfs/package.nix b/pkgs/by-name/gi/git-lfs/package.nix
-> @@ -71,6 +102,8 @@ buildGoModule rec {
->      updateScript = nix-update-script { };
->    };
->  
-> +  __darwinAllowLocalNetworking = true;
+Looking at upstream changes, I only found one thing needing to be actioned in the package, the rest being cleanups and such.
 
-Yes, it fails with another error if I remove it.
+This will be good to merge IMO, with the proposed change (or equivalent)

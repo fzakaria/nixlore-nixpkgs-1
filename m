@@ -1,32 +1,29 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] copy-tarballs: drop perl bindings
-Date: Wed, 04 Dec 2024 08:52:34 +0000
-Message-ID: <361700.rc1868990637@nixpkgs.nixlore.dev>
-In-Reply-To: <361700.patch.e6146272ea97@nixpkgs.nixlore.dev>
-References: <361700@nixpkgs.nixlore.dev> <361700.patch.e6146272ea97@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pkgs/README.md: minor refactor to patch section to improve readability
+Date: Wed, 04 Dec 2024 08:54:37 +0000
+Message-ID: <361688.rc1868993746@nixpkgs.nixlore.dev>
+In-Reply-To: <361688.patch.800a736bad98@nixpkgs.nixlore.dev>
+References: <361688@nixpkgs.nixlore.dev> <361688.patch.800a736bad98@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361700#discussion_r1868990637
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361688#discussion_r1868993746
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/scripts/copy-tarballs.pl b/maintainers/scripts/copy-tarballs.pl
-> @@ -20,14 +20,46 @@
+> diff --git a/pkgs/README.md b/pkgs/README.md
+> @@ -506,15 +508,22 @@ Patches already merged upstream or published elsewhere should be retrieved using
 > [...]
->  
->  sub usage {
->      die "Syntax: $0 [--dry-run] [--exclude REGEXP] [--expr EXPR | --file FILES...]\n";
->  }
->  
-> +sub isValidPath {
-> +    my ($path) = @_;
-> +    my $isValid = system("nix-store", "--verify-path", $path) == 0;
-
-The original call did not check the contents, and that seems to be ok.
-I don't think we have an exact command line equivalent except `nix path-info`, but that's experimental.
+> +In the following cases, a `.patch` file _should_ be added to `nixpkgs` repository, instead of retrieved:
+> +
+> +- solves problems unique to packaging in `nixpkgs`
+> +- is already proposed upstream but not merged yet
+> +- cannot be fetched easily
+> +- has a high chance to disappear in the future due to unstable or unreliable URLs
+> +
+> +The latter avoid link rot when the upstream abandons, squashes or rebases their change, in which case the commit may get garbage-collected.
 
 ```suggestion
-    my $isValid = system("nix-store", "--size", $path) == 0;
+The latter avoids link rot when the upstream abandons, squashes or rebases their change, in which case the commit may get garbage-collected.
 ```

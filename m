@@ -1,39 +1,165 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.trytond: 7.2.9 -> 7.4.1
-Date: Wed, 04 Dec 2024 16:27:28 +0000
-Message-ID: <361806.patch.622043a25d41@nixpkgs.nixlore.dev>
-In-Reply-To: <361806@nixpkgs.nixlore.dev>
-References: <361806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] git-lfs: fix build on darwin
+Date: Wed, 04 Dec 2024 16:34:05 +0000
+Message-ID: <361797.c2517968098@nixpkgs.nixlore.dev>
+In-Reply-To: <361797@nixpkgs.nixlore.dev>
+References: <361797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361806/commits/622043a25d41a2101750e33623dfea82f6d096aa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361797#issuecomment-2517968098
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/trytond/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/trytond/default.nix b/pkgs/development/python-modules/trytond/default.nix
-index c51766df6c90..fdcba87cef61 100644
---- a/pkgs/development/python-modules/trytond/default.nix
-+++ b/pkgs/development/python-modules/trytond/default.nix
-@@ -27,14 +27,14 @@
- 
- buildPythonPackage rec {
-   pname = "trytond";
--  version = "7.2.9";
-+  version = "7.4.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-Bzt9m7oqjJXlGdaHaMfIEi1fkwRjkT9sT4+U1FCwaAE=";
-+    hash = "sha256-yXDrwEijXW2UqyQhki7o6zZdIfa8dw5kSEkYhU/SCBI=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 361797`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 31 packages built:
+
+- bundix
+- cabal2nix
+- chirpstack-concentratord
+- crate2nix
+- crystal2nix
+- dub-to-nix
+- envision
+- git-lfs
+- github-backup
+- github-backup.dist
+- kcl
+- luarocks-packages-updater
+- luarocks-packages-updater.dist
+- makehuman
+- nim_lk
+- nix-prefetch-git
+- nix-prefetch-scripts
+- nix-update
+- nix-update-source
+- nix-update-source.dist
+- nix-update.dist
+- npins
+- nvfetcher
+- outline
+- prefetch-yarn-deps
+- sparkleshare
+- typescript-language-server
+- update-nix-fetchgit
+- update-python-libraries
+- vimPluginsUpdater
+- yarn2nix
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 31 packages built:
+
+- bundix
+- cabal2nix
+- chirpstack-concentratord
+- crate2nix
+- crystal2nix
+- dub-to-nix
+- envision
+- git-lfs
+- github-backup
+- github-backup.dist
+- kcl
+- luarocks-packages-updater
+- luarocks-packages-updater.dist
+- makehuman
+- nim_lk
+- nix-prefetch-git
+- nix-prefetch-scripts
+- nix-update
+- nix-update-source
+- nix-update-source.dist
+- nix-update.dist
+- npins
+- nvfetcher
+- outline
+- prefetch-yarn-deps
+- sparkleshare
+- typescript-language-server
+- update-nix-fetchgit
+- update-python-libraries
+- vimPluginsUpdater
+- yarn2nix
+
+---
+### `x86_64-darwin`
+
+  :x: 1 package failed to build:
+
+- update-python-libraries
+
+  :white_check_mark: 26 packages built:
+
+- bundix
+- cabal2nix
+- crate2nix
+- crystal2nix
+- dub-to-nix
+- git-lfs
+- github-backup
+- github-backup.dist
+- kcl
+- luarocks-packages-updater
+- luarocks-packages-updater.dist
+- makehuman
+- nim_lk
+- nix-prefetch-git
+- nix-prefetch-scripts
+- nix-update
+- nix-update-source
+- nix-update-source.dist
+- nix-update.dist
+- npins
+- nvfetcher
+- prefetch-yarn-deps
+- typescript-language-server
+- update-nix-fetchgit
+- vimPluginsUpdater
+- yarn2nix
+
+---
+### `aarch64-darwin`
+
+  :x: 1 package failed to build:
+
+- update-python-libraries
+
+  :white_check_mark: 26 packages built:
+
+- bundix
+- cabal2nix
+- crate2nix
+- crystal2nix
+- dub-to-nix
+- git-lfs
+- github-backup
+- github-backup.dist
+- kcl
+- luarocks-packages-updater
+- luarocks-packages-updater.dist
+- makehuman
+- nim_lk
+- nix-prefetch-git
+- nix-prefetch-scripts
+- nix-update
+- nix-update-source
+- nix-update-source.dist
+- nix-update.dist
+- npins
+- nvfetcher
+- prefetch-yarn-deps
+- typescript-language-server
+- update-nix-fetchgit
+- vimPluginsUpdater
+- yarn2nix

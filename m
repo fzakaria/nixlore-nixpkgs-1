@@ -1,17 +1,16 @@
-From: "griffi-gh" <griffi-gh@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] ciscoPacketTracer8: fix script modules
-Date: Wed, 04 Dec 2024 10:15:29 +0000
-Message-ID: <356289.r2477977721@nixpkgs.nixlore.dev>
-In-Reply-To: <356289@nixpkgs.nixlore.dev>
-References: <356289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Remove rane as maintainer and member of Xen team
+Date: Wed, 04 Dec 2024 15:15:11 +0000
+Message-ID: <356074.c2517728327@nixpkgs.nixlore.dev>
+In-Reply-To: <356074@nixpkgs.nixlore.dev>
+References: <356074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356289#pullrequestreview-2477977721
-X-GitHub-Login: griffi-gh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356074#issuecomment-2517728327
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: griffi-gh <griffi-gh@users.noreply.github.com>
+Successfully created backport PR for `release-24.11`:
+- #361787

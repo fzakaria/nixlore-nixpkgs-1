@@ -1,13 +1,13 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] blendfarm: update to net8, apply upstream fixes
-Date: Wed, 04 Dec 2024 10:08:52 +0000
-Message-ID: <359357.rc1869123673@nixpkgs.nixlore.dev>
+Date: Wed, 04 Dec 2024 10:17:54 +0000
+Message-ID: <359357.rc1869141780@nixpkgs.nixlore.dev>
 In-Reply-To: <359357.rc1863270245@nixpkgs.nixlore.dev>
 References: <359357@nixpkgs.nixlore.dev> <359357.rc1863270245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359357#discussion_r1869123673
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359357#discussion_r1869141780
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      hash = "sha256-F4XW79fAMmdmDpUC0Ktt1YRpzUuMcRQp+48ryZFkSi4=";
 > +    })
 
-I've refactored the documentation as people may not read it correctly. You can check it again: https://github.com/NixOS/nixpkgs/tree/master/pkgs#patches
+Ok. So this PR can be merged then, right? Or where does it not conform to the documentation? I wouldn't create a PR, since upstream is fine with net6 and we (as in nixpkgs) choose net8. So this falls iMHO under nixpkgs specific patch.

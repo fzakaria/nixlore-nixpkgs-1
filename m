@@ -1,51 +1,19 @@
 From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.beancount-plugin-utils: init at 0.0.4
-Date: Wed, 04 Dec 2024 12:00:25 +0000
-Message-ID: <325902.c2517146068@nixpkgs.nixlore.dev>
+Date: Wed, 04 Dec 2024 12:59:55 +0000
+Message-ID: <325902.r2478523126@nixpkgs.nixlore.dev>
 In-Reply-To: <325902@nixpkgs.nixlore.dev>
 References: <325902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325902#issuecomment-2517146068
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325902#pullrequestreview-2478523126
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Apologies for the late response, LGTM
 
-Command: `nixpkgs-review pr 325902`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python311Packages.beancount-plugin-utils
-- python312Packages.beancount-plugin-utils
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python311Packages.beancount-plugin-utils
-- python312Packages.beancount-plugin-utils
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- python311Packages.beancount-plugin-utils
-- python312Packages.beancount-plugin-utils
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- python311Packages.beancount-plugin-utils
-- python312Packages.beancount-plugin-utils
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

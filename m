@@ -1,36 +1,17 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313: 3.13.0 -> 3.13.1
-Date: Wed, 04 Dec 2024 02:29:57 +0000
-Message-ID: <361632.patch.1ec7e4eb52f0@nixpkgs.nixlore.dev>
-In-Reply-To: <361632@nixpkgs.nixlore.dev>
-References: <361632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] zfs: warnIf kernel is not LTS, add LTS flag to kernels
+Date: Wed, 04 Dec 2024 02:37:30 +0000
+Message-ID: <361573.c2516041531@nixpkgs.nixlore.dev>
+In-Reply-To: <361573@nixpkgs.nixlore.dev>
+References: <361573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361632/commits/1ec7e4eb52f097eaf65e4c6c94bd7fdced865944
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361573#issuecomment-2516041531
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://docs.python.org/release/3.13.1/whatsnew/changelog.html
----
- pkgs/development/interpreters/python/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I don't really see the benefit in this. It would be cool to have metadata about which kernels are LTS or not. Otherwise I consider this fixing the symptom not the problem, and users will continue to have issues. Throughout the years various people have tried multiple options to solve the kernel support being removed for the latest zfs compatible version, and yet we have only a history of awkward workarounds and footguns.
 
-diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
-index 04b6a60ce5e4..abed1fe0a685 100644
---- a/pkgs/development/interpreters/python/default.nix
-+++ b/pkgs/development/interpreters/python/default.nix
-@@ -87,10 +87,10 @@ in {
-     sourceVersion = {
-       major = "3";
-       minor = "13";
--      patch = "0";
-+      patch = "1";
-       suffix = "";
-     };
--    hash = "sha256-CG3liC48sxDU3KSEV1IuLkgBjs1D2pzfgn9qB1nvsH0=";
-+    hash = "sha256-nPlCe+6eIkLjh33Q9rZBwYU8pGHznWUDziYKWcgL8Nk=";
-     inherit passthruFun;
-   };
- 
+I'll kindly ask again, can we mark kernels as deprecated/insecure for a short time prior to tree removal? I'll even offer to remove the kernel from the tree once we have a zfs package that can move past it.

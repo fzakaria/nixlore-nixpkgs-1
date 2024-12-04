@@ -1,85 +1,106 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] home-assistant: 2024.12.1 -> 2024.12.2
-Date: Wed, 04 Dec 2024 21:19:52 +0000
-Message-ID: <361878.patch.e0b6e1eda1e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] treewide: format new/changed Nix files
+Date: Wed, 04 Dec 2024 21:19:53 +0000
+Message-ID: <361878.patch.210f2e6346d2@nixpkgs.nixlore.dev>
 In-Reply-To: <361878@nixpkgs.nixlore.dev>
 References: <361878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361878/commits/e0b6e1eda1e0923ee1e6d589b1895929a4667b92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361878/commits/210f2e6346d20a6c46690a7c28ae15c09ccbe556
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/home-assistant/core/releases/tag/2024.12.2
 ---
- pkgs/servers/home-assistant/component-packages.nix | 2 +-
- pkgs/servers/home-assistant/default.nix            | 6 +++---
- pkgs/servers/home-assistant/frontend.nix           | 4 ++--
- 3 files changed, 6 insertions(+), 6 deletions(-)
+ .../qt-6/modules/qtdeclarative/default.nix    | 43 +++++++++++--------
+ .../python-modules/watchdog/default.nix       | 15 ++++---
+ 2 files changed, 34 insertions(+), 24 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index aace85eb8f89..6ee9f8c63b7f 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -2,7 +2,7 @@
- # Do not edit!
+diff --git a/pkgs/development/libraries/qt-6/modules/qtdeclarative/default.nix b/pkgs/development/libraries/qt-6/modules/qtdeclarative/default.nix
+index 196f3d782fcd..66bda00fe566 100644
+--- a/pkgs/development/libraries/qt-6/modules/qtdeclarative/default.nix
++++ b/pkgs/development/libraries/qt-6/modules/qtdeclarative/default.nix
+@@ -1,17 +1,23 @@
+-{ qtModule
+-, qtbase
+-, qtlanguageserver
+-, qtshadertools
+-, openssl
+-, stdenv
+-, lib
+-, pkgsBuildBuild
++{
++  qtModule,
++  qtbase,
++  qtlanguageserver,
++  qtshadertools,
++  openssl,
++  stdenv,
++  lib,
++  pkgsBuildBuild,
+ }:
  
- {
--  version = "2024.12.1";
-+  version = "2024.12.2";
-   components = {
-     "3_day_blinds" =
-       ps: with ps; [
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index b7cffa9d6272..1fdbde26cd73 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -461,7 +461,7 @@ let
-   extraBuildInputs = extraPackages python.pkgs;
+ qtModule {
+   pname = "qtdeclarative";
  
-   # Don't forget to run update-component-packages.py after updating
--  hassVersion = "2024.12.1";
-+  hassVersion = "2024.12.2";
+-  propagatedBuildInputs = [ qtbase qtlanguageserver qtshadertools openssl ];
++  propagatedBuildInputs = [
++    qtbase
++    qtlanguageserver
++    qtshadertools
++    openssl
++  ];
+   strictDeps = true;
  
- in
- python.pkgs.buildPythonApplication rec {
-@@ -482,13 +482,13 @@ python.pkgs.buildPythonApplication rec {
-     owner = "home-assistant";
-     repo = "core";
-     rev = "refs/tags/${version}";
--    hash = "sha256-Gmm8PfgxJYlTEGYKcteSMFbxDWFqmZ/Gt0qbuMe7oHg=";
-+    hash = "sha256-jkIXvU5mPNp/sWtbVVN+SwydiHAkfkhjQ9s0SoqZhYY=";
-   };
+   patches = [
+@@ -21,13 +27,14 @@ qtModule {
+     ./use-versioned-import-path.patch
+   ];
  
-   # Secondary source is pypi sdist for translations
-   sdist = fetchPypi {
-     inherit pname version;
--    hash = "sha256-oQ53syzdVjd8HiO83YloDczDXDweZY4muAFB4HR8SJQ=";
-+    hash = "sha256-72f40oVVgjf6XDCwkcZteuPjm/seoN651+wv3AlZDec=";
-   };
+-  cmakeFlags = [
+-    "-DQt6ShaderToolsTools_DIR=${pkgsBuildBuild.qt6.qtshadertools}/lib/cmake/Qt6ShaderTools"
+-    # for some reason doesn't get found automatically on Darwin
+-    "-DPython_EXECUTABLE=${lib.getExe pkgsBuildBuild.python3}"
+-  ]
+-  # Conditional is required to prevent infinite recursion during a cross build
+-  ++ lib.optionals (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
+-    "-DQt6QmlTools_DIR=${pkgsBuildBuild.qt6.qtdeclarative}/lib/cmake/Qt6QmlTools"
+-  ];
++  cmakeFlags =
++    [
++      "-DQt6ShaderToolsTools_DIR=${pkgsBuildBuild.qt6.qtshadertools}/lib/cmake/Qt6ShaderTools"
++      # for some reason doesn't get found automatically on Darwin
++      "-DPython_EXECUTABLE=${lib.getExe pkgsBuildBuild.python3}"
++    ]
++    # Conditional is required to prevent infinite recursion during a cross build
++    ++ lib.optionals (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
++      "-DQt6QmlTools_DIR=${pkgsBuildBuild.qt6.qtdeclarative}/lib/cmake/Qt6QmlTools"
++    ];
+ }
+diff --git a/pkgs/development/python-modules/watchdog/default.nix b/pkgs/development/python-modules/watchdog/default.nix
+index f12797a153c0..fa744d03ede9 100644
+--- a/pkgs/development/python-modules/watchdog/default.nix
++++ b/pkgs/development/python-modules/watchdog/default.nix
+@@ -30,12 +30,15 @@ buildPythonPackage rec {
  
-   build-system = with python.pkgs; [
-diff --git a/pkgs/servers/home-assistant/frontend.nix b/pkgs/servers/home-assistant/frontend.nix
-index 8eca6cd446e7..9004847c457c 100644
---- a/pkgs/servers/home-assistant/frontend.nix
-+++ b/pkgs/servers/home-assistant/frontend.nix
-@@ -8,7 +8,7 @@ buildPythonPackage rec {
-   # the frontend version corresponding to a specific home-assistant version can be found here
-   # https://github.com/home-assistant/home-assistant/blob/master/homeassistant/components/frontend/manifest.json
-   pname = "home-assistant-frontend";
--  version = "20241127.6";
-+  version = "20241127.7";
-   format = "wheel";
+   optional-dependencies.watchmedo = [ pyyaml ];
  
-   src = fetchPypi {
-@@ -16,7 +16,7 @@ buildPythonPackage rec {
-     pname = "home_assistant_frontend";
-     dist = "py3";
-     python = "py3";
--    hash = "sha256-wNIkAuedlgHO05rGnxJHFOH2W5eQ45yGWK+tjLRLERo=";
-+    hash = "sha256-kK47PO8RrDwslEY6l41fqi7/Uuym6YiBl4E5VpGrg80=";
-   };
+-  nativeCheckInputs = [
+-    flaky
+-    pytest-cov-stub
+-    pytest-timeout
+-    pytestCheckHook
+-  ] ++ optional-dependencies.watchmedo ++ lib.optionals (pythonOlder "3.13") [ eventlet ];
++  nativeCheckInputs =
++    [
++      flaky
++      pytest-cov-stub
++      pytest-timeout
++      pytestCheckHook
++    ]
++    ++ optional-dependencies.watchmedo
++    ++ lib.optionals (pythonOlder "3.13") [ eventlet ];
  
-   # there is nothing to strip in this package
+   postPatch = ''
+     substituteInPlace setup.cfg \

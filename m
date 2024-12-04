@@ -1,20 +1,66 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-24.05] libsoup: apply patches for CVE-2024-52532, CVE-2024-52531 and CVE-2024-52530
-Date: Wed, 04 Dec 2024 01:29:11 +0000
-Message-ID: <361621@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libsoup: apply patches for CVE-2024-52532, CVE-2024-52531 and CVE-2024-52530
+Date: Wed, 04 Dec 2024 01:29:12 +0000
+Message-ID: <361621.patch.61f406acd671@nixpkgs.nixlore.dev>
+In-Reply-To: <361621@nixpkgs.nixlore.dev>
+References: <361621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361621
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361621/commits/61f406acd6713990e069198c89aba82c68b9f9ab
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-24.05`, triggered by a label in #360878.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit fc064c62cab15594b99cb395edb87928b1b4fbd8)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/361621
-base-commit: cd256507eccc7ab49acaf349bbab5dba68996241
+ .../development/libraries/libsoup/default.nix | 29 +++++++++++++++++++
+ 1 file changed, 29 insertions(+)
+
+diff --git a/pkgs/development/libraries/libsoup/default.nix b/pkgs/development/libraries/libsoup/default.nix
+index e92c59bc2f2c..7ca5721c90c4 100644
+--- a/pkgs/development/libraries/libsoup/default.nix
++++ b/pkgs/development/libraries/libsoup/default.nix
+@@ -1,6 +1,7 @@
+ { stdenv
+ , lib
+ , fetchurl
++, fetchpatch
+ , glib
+ , libxml2
+ , meson
+@@ -29,6 +30,34 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-5Ld8Qc/EyMWgNfzcMgx7xs+3XvfFoDQVPfFBP6HZLxM=";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      name = "CVE-2024-52530.patch";
++      url = "https://gitlab.gnome.org/GNOME/libsoup/-/commit/04df03bc092ac20607f3e150936624d4f536e68b.patch";
++      hash = "sha256-WRLiW2B/xxr3hW0nmeRNrXtZL44S0nTptPRdTqBV8Iw=";
++    })
++    (fetchpatch {
++      name = "CVE-2024-52531_1.patch";
++      url = "https://git.launchpad.net/ubuntu/+source/libsoup2.4/patch/?id=4ce2f2dc8ba0c458edce0f039a087fb3ac57787e";
++      hash = "sha256-wg1qz8xHcnTiinBTF0ECMkrsD8W6M4IbiKGgbJ1gp9o=";
++    })
++    (fetchpatch {
++      name = "CVE-2024-52531_2.patch";
++      url = "https://git.launchpad.net/ubuntu/+source/libsoup2.4/patch/?id=5866d63aed3500700c5f1d2868ff689bb2ba8b82";
++      hash = "sha256-e/VXtKX+agCw+ESGbgQ83NaVNbB3jLTxL7+VgNGbZ7U=";
++    })
++    (fetchpatch {
++      name = "CVE-2024-52532_1.patch";
++      url = "https://git.launchpad.net/ubuntu/+source/libsoup2.4/patch/?id=98e096a0d2142e3c63de2cca7d4023f9c52ed2c6";
++      hash = "sha256-h7k+HpcKlsVYlAONxTOiupMhsMkf2v246ouxLejurcY=";
++    })
++    (fetchpatch {
++      name = "CVE-2024-52532_2.patch";
++      url = "https://git.launchpad.net/ubuntu/+source/libsoup2.4/patch/?id=030e72420e8271299c324273f393d92f6d4bb53e";
++      hash = "sha256-0BEJpEKgjmKACf53lHMglxhmevKsSXR4ejEoTtr4wII=";
++    })
++  ];
++
+   depsBuildBuild = [
+     pkg-config
+   ];

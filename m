@@ -1,20 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] vault-tasks: 0.4.0 -> 0.5.0
-Date: Wed, 04 Dec 2024 08:16:40 +0000
-Message-ID: <361693@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vault-tasks: 0.4.0 -> 0.5.0
+Date: Wed, 04 Dec 2024 08:16:41 +0000
+Message-ID: <361693.patch.a670d9a6b237@nixpkgs.nixlore.dev>
+In-Reply-To: <361693@nixpkgs.nixlore.dev>
+References: <361693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361693
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361693/commits/a670d9a6b237eca30ea48e655da8a3ccc55dfca0
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #358758.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 72809add269e95f4b6391cd0ae106575b5d9fc0d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/361693
-base-commit: d0bafbc4309deb1420eacaf7387c5fc140aae09d
+ pkgs/by-name/va/vault-tasks/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/va/vault-tasks/package.nix b/pkgs/by-name/va/vault-tasks/package.nix
+index a2fe3177c89e..be421e722585 100644
+--- a/pkgs/by-name/va/vault-tasks/package.nix
++++ b/pkgs/by-name/va/vault-tasks/package.nix
+@@ -5,14 +5,14 @@
+ }:
+ rustPlatform.buildRustPackage rec {
+   pname = "vault-tasks";
+-  version = "0.4.0";
++  version = "0.5.0";
+   src = fetchFromGitHub {
+     owner = "louis-thevenet";
+     repo = "vault-tasks";
+     rev = "v${version}";
+-    hash = "sha256-owpdBkJwSTLtRhPdQMybZpfrZyww1zwFIydFdZb76Uo=";
++    hash = "sha256-Ygc19Up/lWLE7eK6AHYbW/+Ddx6om+1cSJB2bxjcf38=";
+   };
+-  cargoHash = "sha256-7AZItl459Gsqd6I5MNhJm6cH7Oze3wCsejJGztPSICw=";
++  cargoHash = "sha256-MgyKiK+JQsiWMDHQDZ/OTxUvXn2sbZmzqZGzRFkgY4o=";
+ 
+   postInstall = "install -Dm444 desktop/vault-tasks.desktop -t $out/share/applications";
+ 

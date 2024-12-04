@@ -1,27 +1,15 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] scarab: .NET 6 -> 8
-Date: Wed, 04 Dec 2024 13:33:15 +0000
-Message-ID: <361251.rc1869507209@nixpkgs.nixlore.dev>
-In-Reply-To: <361251.patch.492818a9e38e@nixpkgs.nixlore.dev>
-References: <361251@nixpkgs.nixlore.dev> <361251.patch.492818a9e38e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] writableDirWrapper: init
+Date: Wed, 04 Dec 2024 13:48:18 +0000
+Message-ID: <361114.c2517454683@nixpkgs.nixlore.dev>
+In-Reply-To: <361114@nixpkgs.nixlore.dev>
+References: <361114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361251#discussion_r1869507209
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361114#issuecomment-2517454683
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sc/scarab/package.nix b/pkgs/by-name/sc/scarab/package.nix
-> @@ -15,21 +15,20 @@ buildDotnetModule rec {
-> [...]
->  
-> -  preConfigureNuGet = ''
-> -    # This should really be in the upstream nuget.config
-> -    dotnet nuget add source https://api.nuget.org/v3/index.json \
-> -      -n nuget.org --configfile NuGet.Config
-> +  postPatch = ''
-> +    substituteInPlace Scarab/Scarab.csproj Scarab.Tests/Scarab.Tests.csproj \
-> +      --replace-fail 'net6.0' 'net8.0'
-
-could this be done with `dotnetFlags = [ "-p:TargetFramework=net8.0" ];` ?
+I've made it more akin to a wrapProgram-style hook (it actually has the same API as `makeWrapper`/`wrapProgram` now, with some added flags). I still have to write some tests and revise the docs but honestly I'm kind of burnt out from working on this one PR (and its dependents) for 3 days straight and I'll come back to this a bit later

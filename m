@@ -1,47 +1,72 @@
-From: "junglerobba" <junglerobba@users.noreply.github.com>
+From: "Tobias Langendorf" <junglerobba@jngl.one>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jujutsu: 0.23.0 -> 0.24.0
-Date: Wed, 04 Dec 2024 21:15:35 +0000
-Message-ID: <361877@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jujutsu: 0.23.0 -> 0.24.0
+Date: Wed, 04 Dec 2024 21:15:36 +0000
+Message-ID: <361877.patch.33e805a362d7@nixpkgs.nixlore.dev>
+In-Reply-To: <361877@nixpkgs.nixlore.dev>
+References: <361877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361877
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361877/commits/33e805a362d7160b46ab65f947371c2da1ecd679
 X-GitHub-Login: junglerobba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Uses new dynamic shell completions as described here: https://martinvonz.github.io/jj/latest/install-and-setup/#command-line-completion
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ju/jujutsu/package.nix | 20 ++++++--------------
+ 1 file changed, 6 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/361877
-base-commit: 302d3d791cb61d1618f1555bf84f26eacd69f9c8
+diff --git a/pkgs/by-name/ju/jujutsu/package.nix b/pkgs/by-name/ju/jujutsu/package.nix
+index 7c9d024cecd3..9e51be435988 100644
+--- a/pkgs/by-name/ju/jujutsu/package.nix
++++ b/pkgs/by-name/ju/jujutsu/package.nix
+@@ -21,7 +21,7 @@
+ }:
+ 
+ let
+-  version = "0.23.0";
++  version = "0.24.0";
+ in
+ 
+ rustPlatform.buildRustPackage {
+@@ -32,10 +32,10 @@ rustPlatform.buildRustPackage {
+     owner = "martinvonz";
+     repo = "jj";
+     rev = "v${version}";
+-    hash = "sha256-NCeD+WA3uVl4l/KKFDtdG8+vpm10Y3rEAf8kY6SP0yo=";
++    hash = "sha256-XsD4P2UygZFcnlV2o3E/hRRgsGjwKw1r9zniEeAk758";
+   };
+ 
+-  cargoHash = "sha256-lnfh9zMMZfHhYY7kgmxuqZwoEQxiInjmHjzLabbUijU=";
++  cargoHash = "sha256-9JwRdeHo8JkwRQwPA+UsIEWar4gYQS4SIM/uj1TU2yg";
+ 
+   nativeBuildInputs = [
+     installShellFiles
+@@ -77,14 +77,6 @@ rustPlatform.buildRustPackage {
+     "jj-cli"
+   ];
+ 
+-  checkFlags = [
+-    # flaky test fixed upstream in 0.24+; the actual feature works reliably,
+-    # it's just a false caching issue inside the test. skip it to allow the
+-    # binary cache to be populated. https://github.com/martinvonz/jj/issues/4784
+-    "--skip"
+-    "test_shallow_commits_lack_parents"
+-  ];
+-
+   env = {
+     # Disable vendored libraries.
+     ZSTD_SYS_USE_PKG_CONFIG = "1";
+@@ -101,9 +93,9 @@ rustPlatform.buildRustPackage {
+       installManPage ./jj.1
+ 
+       installShellCompletion --cmd jj \
+-        --bash <(${jj} util completion bash) \
+-        --fish <(${jj} util completion fish) \
+-        --zsh <(${jj} util completion zsh)
++        --bash <(COMPLETE=bash ${jj}) \
++        --fish <(COMPLETE=fish ${jj}) \
++        --zsh <(COMPLETE=zsh ${jj})
+     '';
+ 
+   passthru = {

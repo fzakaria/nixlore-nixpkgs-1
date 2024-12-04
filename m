@@ -1,36 +1,20 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: glpi-agent
-Date: Wed, 04 Dec 2024 12:24:21 +0000
-Message-ID: <361741@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] kanidm: 1.4.3 -> 1.4.4
+Date: Wed, 04 Dec 2024 12:24:25 +0000
+Message-ID: <361742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/361741
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361742
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Project description
+Bot-based backport to `release-24.11`, triggered by a label in #361445.
 
-The GLPI Agent is a generic management agent. It can perform a certain number of tasks, according to its own execution plan, or on behalf of a GLPI server acting as a control point.
-
-## Metadata
-
-* homepage URL: https://glpi-project.org/
-* source URL: https://github.com/glpi-project/glpi-agent
-* license: gpl2+
-* platforms: windows, linux, darwin
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
 ---
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/361741
+GitHub: https://github.com/NixOS/nixpkgs/pull/361742
+base-commit: 0db1ca6d15e56f65f36dc362681a65d1e8033120

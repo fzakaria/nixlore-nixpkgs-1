@@ -1,12 +1,12 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/rtkit: Add option for rtkit-daemon command-line args
-Date: Wed, 04 Dec 2024 08:45:48 +0000
-Message-ID: <299696.rc1868979222@nixpkgs.nixlore.dev>
-In-Reply-To: <299696.patch.e2139b903b78@nixpkgs.nixlore.dev>
-References: <299696@nixpkgs.nixlore.dev> <299696.patch.e2139b903b78@nixpkgs.nixlore.dev>
+Date: Wed, 04 Dec 2024 11:28:01 +0000
+Message-ID: <299696.rc1869291496@nixpkgs.nixlore.dev>
+In-Reply-To: <299696.rc1868979222@nixpkgs.nixlore.dev>
+References: <299696@nixpkgs.nixlore.dev> <299696.rc1868979222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299696#discussion_r1868979222
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299696#discussion_r1869291496
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      serviceConfig.ExecStart = [
 > +        ""
 
-Why is there an empty string here?
+Nevermind, I figured it out. It is to override the default.

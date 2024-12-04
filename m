@@ -1,16 +1,20 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sage: 10.5.rc0 -> 10.5
+Subject: [PATCH 0/1] [Backport release-24.11] sage: 10.5.rc0 -> 10.5
 Date: Wed, 04 Dec 2024 17:21:24 +0000
-Message-ID: <361803.c2518079450@nixpkgs.nixlore.dev>
-In-Reply-To: <361803@nixpkgs.nixlore.dev>
-References: <361803@nixpkgs.nixlore.dev>
+Message-ID: <361817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361803#issuecomment-2518079450
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361817
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #361817
+Bot-based backport to `release-24.11`, triggered by a label in #361803.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/361817
+base-commit: 8bba08c5a61e50cf30b3740ebdc250681f94540c

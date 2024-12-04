@@ -1,15 +1,15 @@
-From: "zimward" <zimward@users.noreply.github.com>
+From: "charludo" <charludo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildFHSEnv: implement overriding
-Date: Wed, 04 Dec 2024 08:29:43 +0000
-Message-ID: <358977.c2516535588@nixpkgs.nixlore.dev>
-In-Reply-To: <358977@nixpkgs.nixlore.dev>
-References: <358977@nixpkgs.nixlore.dev>
+Subject: Re: wyoming-openwakeword terminated by signal SIGILL (Illegal instruction)
+Date: Wed, 04 Dec 2024 11:27:21 +0000
+Message-ID: <358973.c2517052254@nixpkgs.nixlore.dev>
+In-Reply-To: <358973@nixpkgs.nixlore.dev>
+References: <358973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358977#issuecomment-2516535588
-X-GitHub-Login: zimward
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358973#issuecomment-2517052254
+X-GitHub-Login: charludo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Typical case of ending up re-implementing something in the same way as the original, apart from some cleanups and completely separating the building of the `fhsenv` and the runscript.
+Same issue here. On my desktop (new-ish AMD CPU), works without problems; on an AMD Epyc 3251 from 2019, `Illegal Instruction (core dumped)`

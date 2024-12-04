@@ -1,39 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.rpy2: 3.5.16 -> 3.5.17
-Date: Wed, 04 Dec 2024 15:39:22 +0000
-Message-ID: <361796.patch.e77ace0bd378@nixpkgs.nixlore.dev>
-In-Reply-To: <361796@nixpkgs.nixlore.dev>
-References: <361796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.pg_partman: 5.1.0 -> 5.2.1
+Date: Wed, 04 Dec 2024 15:39:43 +0000
+Message-ID: <361698.c2517810879@nixpkgs.nixlore.dev>
+In-Reply-To: <361698@nixpkgs.nixlore.dev>
+References: <361698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361796/commits/e77ace0bd3783cf076d5f50747f10aa916aa16d4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361698#issuecomment-2517810879
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/rpy2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 361698` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/rpy2/default.nix b/pkgs/development/python-modules/rpy2/default.nix
-index 582e35508502..d97bcc995a6d 100644
---- a/pkgs/development/python-modules/rpy2/default.nix
-+++ b/pkgs/development/python-modules/rpy2/default.nix
-@@ -26,14 +26,14 @@
- }:
- 
- buildPythonPackage rec {
--  version = "3.5.16";
-+  version = "3.5.17";
-   format = "setuptools";
-   pname = "rpy2";
- 
-   disabled = isPyPy;
-   src = fetchPypi {
-     inherit version pname;
--    hash = "sha256-g34vdFg2WKXEwzl2GnP5Q08z75ztPjDGTadWIWXCgBs=";
-+    hash = "sha256-2/8Iww89eRYZImI4WKWztoo/uo7hdH1q9BvEumjz1YI=";
-   };
- 
-   patches = [
+  2 packages marked as broken and skipped:
+
+- postgresql13JitPackages.pg_partman
+- postgresql13Packages.pg_partman
+
+  8 packages built:
+
+- postgresql14JitPackages.pg_partman
+- postgresql14Packages.pg_partman
+- postgresql15JitPackages.pg_partman
+- postgresql15Packages.pg_partman
+- postgresql16JitPackages.pg_partman
+- postgresql16Packages.pg_partman
+- postgresql17JitPackages.pg_partman
+- postgresql17Packages.pg_partman

@@ -1,12 +1,12 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 096/100] paperless-ngx: pin nodejs_20
-Date: Wed, 04 Dec 2024 21:21:20 +0000
-Message-ID: <361878.patch.bd485fc80609@nixpkgs.nixlore.dev>
+Subject: [PATCH 097/100] jellyfin-web: pin nodejs_20
+Date: Wed, 04 Dec 2024 21:21:21 +0000
+Message-ID: <361878.patch.d39d69e211ea@nixpkgs.nixlore.dev>
 In-Reply-To: <361878@nixpkgs.nixlore.dev>
 References: <361878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361878/commits/bd485fc80609c3d1ce06dc5c6af4b0013449504d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361878/commits/d39d69e211eaffa85bec705c5da31bc42034c8cd
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,27 +14,27 @@ Content-Transfer-Encoding: 8bit
 
 Doesn't build with 22
 ---
- pkgs/by-name/pa/paperless-ngx/package.nix | 3 +++
+ pkgs/by-name/je/jellyfin-web/package.nix | 3 +++
  1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/by-name/pa/paperless-ngx/package.nix b/pkgs/by-name/pa/paperless-ngx/package.nix
-index 4005d852a895..bb43fbf8cb24 100644
---- a/pkgs/by-name/pa/paperless-ngx/package.nix
-+++ b/pkgs/by-name/pa/paperless-ngx/package.nix
-@@ -4,6 +4,7 @@
+diff --git a/pkgs/by-name/je/jellyfin-web/package.nix b/pkgs/by-name/je/jellyfin-web/package.nix
+index 92551ba9df55..a8fc62c33780 100644
+--- a/pkgs/by-name/je/jellyfin-web/package.nix
++++ b/pkgs/by-name/je/jellyfin-web/package.nix
+@@ -3,6 +3,7 @@
+   stdenv,
    fetchFromGitHub,
-   fetchpatch2,
    buildNpmPackage,
 +  nodejs_20,
-   nixosTests,
-   gettext,
-   python3,
-@@ -98,6 +99,8 @@ let
-     pname = "paperless-ngx-frontend";
-     inherit version src;
+   nix-update-script,
+   pkg-config,
+   xcbuild,
+@@ -25,6 +26,8 @@ buildNpmPackage rec {
+       hash = "sha256-xmy2cr6MJSen6Pok3Wde4mBcu5pM4qtGEBfqMpGdAxY=";
+     };
  
-+    nodejs = nodejs_20;  # does not build with 22
++  nodejs = nodejs_20;  # does not build with 22
 +
-     postPatch = ''
-       cd src-ui
-     '';
+   postPatch = ''
+     substituteInPlace webpack.common.js \
+       --replace-fail "git describe --always --dirty" "echo ${src.rev}" \

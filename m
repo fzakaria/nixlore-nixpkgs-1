@@ -1,15 +1,29 @@
-From: "makuru-org" <makuru-org@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosModules.MooseFS: Improve
-Date: Wed, 04 Dec 2024 19:49:50 +0000
-Message-ID: <360140.r2479760164@nixpkgs.nixlore.dev>
-In-Reply-To: <360140@nixpkgs.nixlore.dev>
-References: <360140@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_python312Packages.osmnx:_1.9.3_=E2=86=92_2.0.0?=
+Date: Wed, 04 Dec 2024 20:29:44 +0000
+Message-ID: <360529.c2518497953@nixpkgs.nixlore.dev>
+In-Reply-To: <360529@nixpkgs.nixlore.dev>
+References: <360529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360140#pullrequestreview-2479760164
-X-GitHub-Login: makuru-org
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360529#issuecomment-2518497953
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 360529`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python311Packages.osmnx
+- python311Packages.osmnx.dist
+- python312Packages.osmnx
+- python312Packages.osmnx.dist

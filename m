@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uhubctl: fix darwin build
-Date: Wed, 04 Dec 2024 10:47:40 +0000
-Message-ID: <361491.c2516934718@nixpkgs.nixlore.dev>
-In-Reply-To: <361491@nixpkgs.nixlore.dev>
-References: <361491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.recipe-scrapers: 15.2.1 -> 15.3.2
+Date: Wed, 04 Dec 2024 11:11:02 +0000
+Message-ID: <361399.r2478186755@nixpkgs.nixlore.dev>
+In-Reply-To: <361399@nixpkgs.nixlore.dev>
+References: <361399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361491#issuecomment-2516934718
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361399#pullrequestreview-2478186755
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #361726
+Approved.
+
+Reviewed-by: ambroisie <ambroisie@users.noreply.github.com>

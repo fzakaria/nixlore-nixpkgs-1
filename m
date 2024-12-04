@@ -1,16 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] warp-terminal: 0.2024.11.19.08.02.stable_01 -> 0.2024.11.19.08.02.stable_03
-Date: Wed, 04 Dec 2024 21:44:14 +0000
-Message-ID: <359940.c2518622659@nixpkgs.nixlore.dev>
+Date: Wed, 04 Dec 2024 21:44:31 +0000
+Message-ID: <359940.c2518623114@nixpkgs.nixlore.dev>
 In-Reply-To: <359940@nixpkgs.nixlore.dev>
 References: <359940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359940#issuecomment-2518622659
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359940#issuecomment-2518623114
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #361887
+Successfully created backport PR for `release-24.11`:
+- #361888

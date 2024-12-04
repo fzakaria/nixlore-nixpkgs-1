@@ -1,47 +1,61 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pkgs/README.md: minor refactor to patch section to improve readability
-Date: Wed, 04 Dec 2024 08:03:20 +0000
-Message-ID: <361688@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pkgs/README.md: minor refactor to patch section to improve readability
+Date: Wed, 04 Dec 2024 08:03:21 +0000
+Message-ID: <361688.patch.111b92df40ca@nixpkgs.nixlore.dev>
+In-Reply-To: <361688@nixpkgs.nixlore.dev>
+References: <361688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361688/commits/111b92df40ca8e1403867970f6d4c0faadfcf87d
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[shortcut](https://github.com/Aleksanaa/nixpkgs/blob/readme/pkgs/README.md#patches)
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/README.md | 21 +++++++++++++++------
+ 1 file changed, 15 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/361688
-base-commit: 56d2a40058d658d410aa9fc0689776f183a62a68
+diff --git a/pkgs/README.md b/pkgs/README.md
+index f907d79ef348..05b561d2721f 100644
+--- a/pkgs/README.md
++++ b/pkgs/README.md
+@@ -492,7 +492,9 @@ Examples going from bad to best practices:
+ Sometimes, changes are needed to the source to allow building a derivation in nixpkgs, or to get earlier access to an upstream fix or improvement.
+ When using the `patches` parameter to `mkDerivation`, make sure the patch name clearly describes the reason for the patch, or add a comment.
+ 
+-Patches already merged upstream or published elsewhere should be retrieved using `fetchpatch`.
++### Fetching patches
++
++In the interest of keeping our maintenance burden and the size of nixpkgs to a minimum, patches already merged upstream or published elsewhere _should_ be retrieved using `fetchpatch`:
+ 
+ ```nix
+ {
+@@ -506,15 +508,22 @@ Patches already merged upstream or published elsewhere should be retrieved using
+ }
+ ```
+ 
+-Otherwise, you can add a `.patch` file to the `nixpkgs` repository.
+-In the interest of keeping our maintenance burden and the size of nixpkgs to a minimum, only do this for patches that are unique to `nixpkgs` or that have been proposed upstream but are not merged yet, cannot be easily fetched or have a high chance to disappear in the future due to unstable or unreliable URLs.
+-The latter avoids link rot when the upstream abandons, squashes or rebases their change, in which case the commit may get garbage-collected.
+-
+ If a patch is available online but does not cleanly apply, it can be modified in some fixed ways by using additional optional arguments for `fetchpatch`. Check [the `fetchpatch` reference](https://nixos.org/manual/nixpkgs/unstable/#fetchpatch) for details.
+ 
++### Vendoring patches
++
++In the following cases, a `.patch` file _should_ be added to `nixpkgs` repository, instead of retrieved:
++
++- solves problems unique to packaging in `nixpkgs`
++- is already proposed upstream but not merged yet
++- cannot be fetched easily
++- has a high chance to disappear in the future due to unstable or unreliable URLs
++
++The latter avoid link rot when the upstream abandons, squashes or rebases their change, in which case the commit may get garbage-collected.
++
+ ```nix
+ {
+-  patches = [ ./0001-changes.patch ];
++  patches = [ ./0001-add-missing-include.patch ];
+ }
+ ```
+ 

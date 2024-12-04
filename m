@@ -1,41 +1,41 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/11] sequoia-chameleon-gnupg: use new darwin sdk pattern
-Date: Wed, 04 Dec 2024 15:02:39 +0000
-Message-ID: <361784.patch.9067aec267e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/11] ostree-rs-ext: use new darwin sdk pattern
+Date: Wed, 04 Dec 2024 15:02:40 +0000
+Message-ID: <361784.patch.d93c443f896f@nixpkgs.nixlore.dev>
 In-Reply-To: <361784@nixpkgs.nixlore.dev>
 References: <361784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361784/commits/9067aec267e23dc4f7c61ba6202fcefbd9ab7b0f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361784/commits/d93c443f896f4f9d2e34b629f51444b693508edc
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit fa0ec055fb3b7155b4c0de478b5030f52bd6c609)
+(cherry picked from commit 14aee1533f32ec9711a6fca947fb90e92a5476a3)
 ---
- pkgs/by-name/se/sequoia-chameleon-gnupg/package.nix | 4 ----
+ pkgs/by-name/os/ostree-rs-ext/package.nix | 4 ----
  1 file changed, 4 deletions(-)
 
-diff --git a/pkgs/by-name/se/sequoia-chameleon-gnupg/package.nix b/pkgs/by-name/se/sequoia-chameleon-gnupg/package.nix
-index 372749941cb4..4546923a0a3d 100644
---- a/pkgs/by-name/se/sequoia-chameleon-gnupg/package.nix
-+++ b/pkgs/by-name/se/sequoia-chameleon-gnupg/package.nix
-@@ -6,7 +6,6 @@
- , nettle
- , openssl
- , sqlite
+diff --git a/pkgs/by-name/os/ostree-rs-ext/package.nix b/pkgs/by-name/os/ostree-rs-ext/package.nix
+index ece63fe6768a..542dfd11cfcf 100644
+--- a/pkgs/by-name/os/ostree-rs-ext/package.nix
++++ b/pkgs/by-name/os/ostree-rs-ext/package.nix
+@@ -8,7 +8,6 @@
+ , zlib
+ , ostree
+ , stdenv
 -, darwin
- }:
- 
- rustPlatform.buildRustPackage rec {
-@@ -31,9 +30,6 @@ rustPlatform.buildRustPackage rec {
-     nettle
+ , util-linux
+ , skopeo
+ , gnutar
+@@ -44,9 +43,6 @@ rustPlatform.buildRustPackage rec {
      openssl
-     sqlite
+     zlib
+     ostree
 -  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-    darwin.apple_sdk.frameworks.CoreFoundation
 -    darwin.apple_sdk.frameworks.Security
--    darwin.apple_sdk.frameworks.SystemConfiguration
    ];
  
-   # gpgconf: error creating socket directory
+   checkFlags = [

@@ -1,49 +1,332 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] famistudio: .NET 7 -> 8
-Date: Wed, 04 Dec 2024 20:27:49 +0000
-Message-ID: <361867@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] famistudio: nixfmt
+Date: Wed, 04 Dec 2024 20:27:50 +0000
+Message-ID: <361867.patch.a67591e4a88d@nixpkgs.nixlore.dev>
+In-Reply-To: <361867@nixpkgs.nixlore.dev>
+References: <361867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361867
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361867/commits/a67591e4a88d9974aa384f57a290a6dbc395d7ec
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tracking: https://github.com/NixOS/nixpkgs/issues/326335
-
-Upstream already upgraded to .NET 8 but it's unreleased: https://github.com/BleuBleu/FamiStudio/commit/22f1c4f74f0f139ebb48a0f1f8360c8592b4b124
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../audio/famistudio/build-native-wrapper.nix |  97 ++++++----
+ .../applications/audio/famistudio/default.nix | 177 +++++++++++-------
+ 2 files changed, 166 insertions(+), 108 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/361867
-base-commit: 50422cdcc3f4d314388d2d96f1374d2a8c2a8158
+diff --git a/pkgs/applications/audio/famistudio/build-native-wrapper.nix b/pkgs/applications/audio/famistudio/build-native-wrapper.nix
+index ddee5bf5712d..6d986ff520d9 100644
+--- a/pkgs/applications/audio/famistudio/build-native-wrapper.nix
++++ b/pkgs/applications/audio/famistudio/build-native-wrapper.nix
+@@ -1,54 +1,69 @@
+-{ depname
+-, version
+-, src
+-, sourceRoot
+-, stdenv
+-, lib
+-, patches ? []
+-, extraPostPatch ? ""
+-, buildInputs ? []
++{
++  depname,
++  version,
++  src,
++  sourceRoot,
++  stdenv,
++  lib,
++  patches ? [ ],
++  extraPostPatch ? "",
++  buildInputs ? [ ],
+ }:
+ 
+ let
+-  rebuildscriptName = if stdenv.hostPlatform.isLinux then
+-    "build_linux"
+-  else if stdenv.hostPlatform.isDarwin then
+-    "build_macos"
+-  else throw "Don't know how to rebuild FamiStudio's vendored ${depname} for ${stdenv.hostPlatform.system}";
++  rebuildscriptName =
++    if stdenv.hostPlatform.isLinux then
++      "build_linux"
++    else if stdenv.hostPlatform.isDarwin then
++      "build_macos"
++    else
++      throw "Don't know how to rebuild FamiStudio's vendored ${depname} for ${stdenv.hostPlatform.system}";
+ in
+ stdenv.mkDerivation {
+   pname = "famistudio-nativedep-${depname}";
+-  inherit version src sourceRoot patches buildInputs;
++  inherit
++    version
++    src
++    sourceRoot
++    patches
++    buildInputs
++    ;
+ 
+-  postPatch = let
+-    libnameBase = lib.optionalString stdenv.hostPlatform.isLinux "lib" + depname;
+-  in ''
+-    # Use one name for build script, eases with patching
+-    mv ${rebuildscriptName}.sh build.sh
++  postPatch =
++    let
++      libnameBase = lib.optionalString stdenv.hostPlatform.isLinux "lib" + depname;
++    in
++    ''
++      # Use one name for build script, eases with patching
++      mv ${rebuildscriptName}.sh build.sh
+ 
+-    # Scripts use hardcoded compilers and try to copy built libraries into FamiStudio's build tree
+-    # Not all scripts use the same compiler, so don't fail on replacing that
+-    substituteInPlace build.sh \
+-      --replace-fail '../../FamiStudio/' "$out/lib/" \
+-      --replace-quiet 'g++' "$CXX"
++      # Scripts use hardcoded compilers and try to copy built libraries into FamiStudio's build tree
++      # Not all scripts use the same compiler, so don't fail on replacing that
++      substituteInPlace build.sh \
++        --replace-fail '../../FamiStudio/' "$out/lib/" \
++        --replace-quiet 'g++' "$CXX"
+ 
+-    # Replacing gcc via sed, would break -static-libgcc otherwise
+-    sed -i -e "s/^gcc/$CC/g" build.sh
+-  '' + lib.optionalString stdenv.hostPlatform.isDarwin ''
+-    # Darwin rebuild scripts try to make a universal2 dylib
+-    # - build dylib for non-hostPlatform
+-    # - copy built library into special directory for later packaging script
+-    # - join two dylibs together into a universal2 dylib
+-    # Remove everything we don't need
+-    sed -ri \
+-      -e '/-target ${if stdenv.hostPlatform.isx86_64 then "arm64" else "x86_64"}/d' \
+-      -e '/..\/..\/Setup/d' \
+-      build.sh
++      # Replacing gcc via sed, would break -static-libgcc otherwise
++      sed -i -e "s/^gcc/$CC/g" build.sh
++    ''
++    + lib.optionalString stdenv.hostPlatform.isDarwin ''
++      # Darwin rebuild scripts try to make a universal2 dylib
++      # - build dylib for non-hostPlatform
++      # - copy built library into special directory for later packaging script
++      # - join two dylibs together into a universal2 dylib
++      # Remove everything we don't need
++      sed -ri \
++        -e '/-target ${if stdenv.hostPlatform.isx86_64 then "arm64" else "x86_64"}/d' \
++        -e '/..\/..\/Setup/d' \
++        build.sh
+ 
+-    # Replace joining multi-arch dylibs with copying dylib for target arch
+-    substituteInPlace build.sh \
+-      --replace-fail 'lipo -create -output ${libnameBase}.dylib' 'cp ${libnameBase}_${if stdenv.hostPlatform.isx86_64 then "x86_64" else "arm64"}.dylib ${libnameBase}.dylib #'
+-  '' + extraPostPatch;
++      # Replace joining multi-arch dylibs with copying dylib for target arch
++      substituteInPlace build.sh \
++        --replace-fail 'lipo -create -output ${libnameBase}.dylib' 'cp ${libnameBase}_${
++          if stdenv.hostPlatform.isx86_64 then "x86_64" else "arm64"
++        }.dylib ${libnameBase}.dylib #'
++    ''
++    + extraPostPatch;
+ 
+   dontConfigure = true;
+   dontInstall = true; # rebuild script automatically installs
+diff --git a/pkgs/applications/audio/famistudio/default.nix b/pkgs/applications/audio/famistudio/default.nix
+index 4e13d1aa0a5f..3cc85abfa054 100644
+--- a/pkgs/applications/audio/famistudio/default.nix
++++ b/pkgs/applications/audio/famistudio/default.nix
+@@ -1,25 +1,28 @@
+-{ stdenv
+-, lib
+-, buildDotnetModule
+-, dotnetCorePackages
+-, callPackage
+-, fetchFromGitHub
+-, ffmpeg
+-, glfw
+-, libglvnd
+-, libogg
+-, libvorbis
+-, openal
+-, portaudio
+-, rtmidi
++{
++  stdenv,
++  lib,
++  buildDotnetModule,
++  dotnetCorePackages,
++  callPackage,
++  fetchFromGitHub,
++  ffmpeg,
++  glfw,
++  libglvnd,
++  libogg,
++  libvorbis,
++  openal,
++  portaudio,
++  rtmidi,
+ }:
+ 
+ let
+-  csprojName = if stdenv.hostPlatform.isLinux then
+-    "FamiStudio.Linux"
+-  else if stdenv.hostPlatform.isDarwin then
+-    "FamiStudio.Mac"
+-  else throw "Don't know how to build FamiStudio for ${stdenv.hostPlatform.system}";
++  csprojName =
++    if stdenv.hostPlatform.isLinux then
++      "FamiStudio.Linux"
++    else if stdenv.hostPlatform.isDarwin then
++      "FamiStudio.Mac"
++    else
++      throw "Don't know how to build FamiStudio for ${stdenv.hostPlatform.system}";
+ in
+ buildDotnetModule rec {
+   pname = "famistudio";
+@@ -32,57 +35,97 @@ buildDotnetModule rec {
+     hash = "sha256-WYy/6cWQg3Ayok/eAdnvlWAvdcuhy/sdlWOVvaYcPkc=";
+   };
+ 
+-  postPatch = let
+-    libname = library: "${library}${stdenv.hostPlatform.extensions.sharedLibrary}";
+-    buildNativeWrapper = args: callPackage ./build-native-wrapper.nix (args // {
+-      inherit version src;
+-      sourceRoot = "${src.name}/ThirdParty/${args.depname}";
+-    });
+-    nativeWrapperToReplaceFormat = args: let
+-      libPrefix = lib.optionalString stdenv.hostPlatform.isLinux "lib";
+-    in {
+-      package = buildNativeWrapper args;
+-      expectedName = "${libPrefix}${args.depname}";
+-      ourName = "${libPrefix}${args.depname}";
+-    };
+-    librariesToReplace = [
+-      # Unmodified native libraries that we can fully substitute
+-      { package = glfw; expectedName = "libglfw"; ourName = "libglfw"; }
+-      { package = rtmidi; expectedName = "librtmidi"; ourName = "librtmidi"; }
+-    ] ++ lib.optionals stdenv.hostPlatform.isLinux [
+-      { package = openal; expectedName = "libopenal32"; ourName = "libopenal"; }
+-    ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-      { package = portaudio; expectedName = "libportaudio.2"; ourName = "libportaudio.2"; }
+-    ] ++ [
+-      # Native libraries, with extra code for the C# wrapping
+-      (nativeWrapperToReplaceFormat { depname = "GifDec"; })
+-      (nativeWrapperToReplaceFormat { depname = "NesSndEmu"; })
+-      (nativeWrapperToReplaceFormat { depname = "NotSoFatso"; extraPostPatch = ''
+-        # C++17 does not allow register storage class specifier
+-        substituteInPlace build.sh \
+-          --replace-fail "$CXX" "$CXX -std=c++14"
+-      ''; })
+-      (nativeWrapperToReplaceFormat { depname = "ShineMp3"; })
+-      (nativeWrapperToReplaceFormat { depname = "Stb"; })
+-      (nativeWrapperToReplaceFormat { depname = "Vorbis"; buildInputs = [ libogg libvorbis ]; })
+-    ];
+-    libraryReplaceArgs = lib.strings.concatMapStringsSep " "
+-      (library: "--replace-fail '${libname library.expectedName}' '${lib.getLib library.package}/lib/${libname library.ourName}'")
+-      librariesToReplace;
+-  in ''
+-    # Don't use any prebuilt libraries
+-    rm FamiStudio/*.{dll,dylib,so*}
++  postPatch =
++    let
++      libname = library: "${library}${stdenv.hostPlatform.extensions.sharedLibrary}";
++      buildNativeWrapper =
++        args:
++        callPackage ./build-native-wrapper.nix (
++          args
++          // {
++            inherit version src;
++            sourceRoot = "${src.name}/ThirdParty/${args.depname}";
++          }
++        );
++      nativeWrapperToReplaceFormat =
++        args:
++        let
++          libPrefix = lib.optionalString stdenv.hostPlatform.isLinux "lib";
++        in
++        {
++          package = buildNativeWrapper args;
++          expectedName = "${libPrefix}${args.depname}";
++          ourName = "${libPrefix}${args.depname}";
++        };
++      librariesToReplace =
++        [
++          # Unmodified native libraries that we can fully substitute
++          {
++            package = glfw;
++            expectedName = "libglfw";
++            ourName = "libglfw";
++          }
++          {
++            package = rtmidi;
++            expectedName = "librtmidi";
++            ourName = "librtmidi";
++          }
++        ]
++        ++ lib.optionals stdenv.hostPlatform.isLinux [
++          {
++            package = openal;
++            expectedName = "libopenal32";
++            ourName = "libopenal";
++          }
++        ]
++        ++ lib.optionals stdenv.hostPlatform.isDarwin [
++          {
++            package = portaudio;
++            expectedName = "libportaudio.2";
++            ourName = "libportaudio.2";
++          }
++        ]
++        ++ [
++          # Native libraries, with extra code for the C# wrapping
++          (nativeWrapperToReplaceFormat { depname = "GifDec"; })
++          (nativeWrapperToReplaceFormat { depname = "NesSndEmu"; })
++          (nativeWrapperToReplaceFormat {
++            depname = "NotSoFatso";
++            extraPostPatch = ''
++              # C++17 does not allow register storage class specifier
++              substituteInPlace build.sh \
++                --replace-fail "$CXX" "$CXX -std=c++14"
++            '';
++          })
++          (nativeWrapperToReplaceFormat { depname = "ShineMp3"; })
++          (nativeWrapperToReplaceFormat { depname = "Stb"; })
++          (nativeWrapperToReplaceFormat {
++            depname = "Vorbis";
++            buildInputs = [
++              libogg
++              libvorbis
++            ];
++          })
++        ];
++      libraryReplaceArgs = lib.strings.concatMapStringsSep " " (
++        library:
++        "--replace-fail '${libname library.expectedName}' '${lib.getLib library.package}/lib/${libname library.ourName}'"
++      ) librariesToReplace;
++    in
++    ''
++      # Don't use any prebuilt libraries
++      rm FamiStudio/*.{dll,dylib,so*}
+ 
+-    # Replace copying of vendored prebuilt native libraries with copying of our native libraries
+-    substituteInPlace ${projectFile} ${libraryReplaceArgs}
++      # Replace copying of vendored prebuilt native libraries with copying of our native libraries
++      substituteInPlace ${projectFile} ${libraryReplaceArgs}
+ 
+-    # Un-hardcode target platform if set
+-    sed -i -e '/PlatformTarget/d' ${projectFile}
++      # Un-hardcode target platform if set
++      sed -i -e '/PlatformTarget/d' ${projectFile}
+ 
+-    # Don't require a special name to be preserved, our OpenAL isn't 32-bit
+-    substituteInPlace FamiStudio/Source/AudioStreams/OpenALStream.cs \
+-      --replace-fail 'libopenal32' 'libopenal'
+-  '';
++      # Don't require a special name to be preserved, our OpenAL isn't 32-bit
++      substituteInPlace FamiStudio/Source/AudioStreams/OpenALStream.cs \
++        --replace-fail 'libopenal32' 'libopenal'
++    '';
+ 
+   projectFile = "FamiStudio/${csprojName}.csproj";
+   nugetDeps = ./deps.nix;

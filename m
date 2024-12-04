@@ -1,15 +1,17 @@
-From: "dr460nf1r3" <dr460nf1r3@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firedragon: init at 11.20.0-1
-Date: Mon, 02 Dec 2024 07:13:11 +0000
-Message-ID: <332242.c2510742708@nixpkgs.nixlore.dev>
-In-Reply-To: <332242@nixpkgs.nixlore.dev>
-References: <332242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/pam: replace apparmor warnings with assertions
+Date: Wed, 04 Dec 2024 09:46:36 +0000
+Message-ID: <332119.r2477884743@nixpkgs.nixlore.dev>
+In-Reply-To: <332119@nixpkgs.nixlore.dev>
+References: <332119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332242#issuecomment-2510742708
-X-GitHub-Login: dr460nf1r3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332119#pullrequestreview-2477884743
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll give it another try once I'm able to work on it. Thanks for verifying!
+Approved.
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

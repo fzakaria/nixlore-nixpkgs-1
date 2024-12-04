@@ -1,17 +1,22 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] zfs: warnIf kernel is not LTS, add LTS flag to kernels
-Date: Wed, 04 Dec 2024 02:37:30 +0000
-Message-ID: <361573.c2516041531@nixpkgs.nixlore.dev>
-In-Reply-To: <361573@nixpkgs.nixlore.dev>
-References: <361573@nixpkgs.nixlore.dev>
+Date: Wed, 04 Dec 2024 02:44:56 +0000
+Message-ID: <361573.rc1868641350@nixpkgs.nixlore.dev>
+In-Reply-To: <361573.patch.084db7468f94@nixpkgs.nixlore.dev>
+References: <361573@nixpkgs.nixlore.dev> <361573.patch.084db7468f94@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361573#issuecomment-2516041531
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361573#discussion_r1868641350
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't really see the benefit in this. It would be cool to have metadata about which kernels are LTS or not. Otherwise I consider this fixing the symptom not the problem, and users will continue to have issues. Throughout the years various people have tried multiple options to solve the kernel support being removed for the latest zfs compatible version, and yet we have only a history of awkward workarounds and footguns.
+> diff --git a/pkgs/os-specific/linux/zfs/generic.nix b/pkgs/os-specific/linux/zfs/generic.nix
+> @@ -30,6 +30,7 @@ let
+>    , extraPatches ? []
+>    , rev ? "zfs-${version}"
+>    , kernelCompatible ? null
+> +  , allowNonLTS ? false # Whether to allow usage with unsupported kernels
 
-I'll kindly ask again, can we mark kernels as deprecated/insecure for a short time prior to tree removal? I'll even offer to remove the kernel from the tree once we have a zfs package that can move past it.
+This is less *allow*, and more perhaps `warnIfNonLTS ? true`.

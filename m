@@ -1,22 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] mopidy-argos: init at version 1.15.0
-Date: Fri, 29 Nov 2024 08:09:36 +0000
-Message-ID: <273471.rc1863110507@nixpkgs.nixlore.dev>
-In-Reply-To: <273471.patch.84500a07429c@nixpkgs.nixlore.dev>
-References: <273471@nixpkgs.nixlore.dev> <273471.patch.84500a07429c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python.pkgs.trec-car-tools: init at 2.6
+Date: Wed, 04 Dec 2024 19:37:57 +0000
+Message-ID: <273185.c2518401367@nixpkgs.nixlore.dev>
+In-Reply-To: <273185@nixpkgs.nixlore.dev>
+References: <273185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273471#discussion_r1863110507
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273185#issuecomment-2518401367
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/mopidy/default.nix b/pkgs/applications/audio/mopidy/default.nix
-> @@ -7,6 +7,8 @@ lib.makeScope newScope (self: with self; {
->  
->    mopidy = callPackage ./mopidy.nix { };
->  
-> +  mopidy-argos = callPackage ./argos.nix { };
-
-If this doesn't depend on mopidy directly, put in `pkgs/by-name`. See doc there for instructions.
+Upstream project no longer actively maintained.

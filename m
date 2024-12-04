@@ -1,15 +1,27 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "Gurjaka" <Gurjaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: opentelemetry-collector-contrib
-Date: Wed, 04 Dec 2024 16:00:10 +0000
-Message-ID: <356708.c2517868498@nixpkgs.nixlore.dev>
-In-Reply-To: <356708@nixpkgs.nixlore.dev>
-References: <356708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.qtile-bonsai: init at 0.4.0
+Date: Wed, 04 Dec 2024 16:45:39 +0000
+Message-ID: <356700.rc1869925437@nixpkgs.nixlore.dev>
+In-Reply-To: <356700.rc1869412457@nixpkgs.nixlore.dev>
+References: <356700@nixpkgs.nixlore.dev> <356700.rc1869412457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356708#issuecomment-2517868498
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356700#discussion_r1869925437
+X-GitHub-Login: Gurjaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@domenkozar I saw your comment on the other PR about a broken MacOS build. Is the idea to close this issue and make a fresh one for the MacOS build failure or does it all work fine now?
+> diff --git a/pkgs/development/python-modules/qtile-bonsai/default.nix b/pkgs/development/python-modules/qtile-bonsai/default.nix
+> @@ -0,0 +1,68 @@
+> [...]
+> +  nativeCheckInputs = [
+> +    pyside6
+> +    pyvirtualdisplay
+> +    (cairocffi.override { withXcffib = true; })
+> +    cffi
+> +    xcffib
+> +    qtile
+> +  ];
+
+done

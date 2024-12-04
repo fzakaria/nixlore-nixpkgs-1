@@ -1,133 +1,20 @@
-From: "Filippos Tsimas" <filippos.tsimas@outlook.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] emulationstation-de: 2.2.1 -> 3.1.0
-Date: Wed, 04 Dec 2024 13:53:42 +0000
-Message-ID: <361762.patch.2e0947aeba34@nixpkgs.nixlore.dev>
-In-Reply-To: <361762@nixpkgs.nixlore.dev>
-References: <361762@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] kdePackages.merkuro: add missing dependency on qtlocation
+Date: Wed, 04 Dec 2024 13:55:55 +0000
+Message-ID: <361763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361762/commits/2e0947aeba34710680eabc590ed6e96d2418af97
-X-GitHub-Login: ftsimas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361763
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.com/es-de/emulationstation-de/-/blob/master/CHANGELOG.md#version-310--310-32
----
- .../001-add-nixpkgs-retroarch-cores.patch     | 22 ++++-------
- .../em/emulationstation-de/package.nix        | 37 ++++++++++++-------
- 2 files changed, 31 insertions(+), 28 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #357610.
 
-diff --git a/pkgs/by-name/em/emulationstation-de/001-add-nixpkgs-retroarch-cores.patch b/pkgs/by-name/em/emulationstation-de/001-add-nixpkgs-retroarch-cores.patch
-index 15938826ef80..5c9b3d194392 100644
---- a/pkgs/by-name/em/emulationstation-de/001-add-nixpkgs-retroarch-cores.patch
-+++ b/pkgs/by-name/em/emulationstation-de/001-add-nixpkgs-retroarch-cores.patch
-@@ -1,18 +1,12 @@
----- a/resources/systems/unix/es_find_rules.xml	2023-11-22 15:18:15.912747163 -0500
--+++ b/resources/systems/unix/es_find_rules.xml	2023-11-22 15:20:38.628250448 -0500
--@@ -45,6 +45,8 @@
--             <entry>/usr/local/lib/libretro</entry>
--             <!-- NetBSD repository -->
--             <entry>/usr/pkg/lib/libretro</entry>
--+            <!-- NixOS / Nixpkgs -->
-+--- a/resources/systems/linux/es_find_rules.xml	2024-09-13 16:19:36.000000000 +0300
-++++ b/resources/systems/linux/es_find_rules.xml	2024-11-26 23:08:49.204498848 +0200
-+@@ -41,6 +41,9 @@
-+             <entry>/usr/lib64/libretro</entry>
-+             <!-- Manjaro repository -->
-+             <entry>/usr/lib/libretro</entry>
-++            <!-- NixOS and Nixpkgs repository -->
- +            <entry>/run/current-system/sw/lib/retroarch/cores</entry>
-++            <entry>~/.nix-profile/lib/retroarch/cores</entry>
-          </rule>
-      </core>
-      <emulator name="3DSEN-WINDOWS">
--@@ -1079,4 +1081,4 @@
--             <entry>~/bin/ZEsarUX/zesarux</entry>
--         </rule>
--     </emulator>
---</ruleList>
--\ No newline at end of file
--+</ruleList>
-diff --git a/pkgs/by-name/em/emulationstation-de/package.nix b/pkgs/by-name/em/emulationstation-de/package.nix
-index 9fc0cf1f7bc3..4df66e9e257e 100644
---- a/pkgs/by-name/em/emulationstation-de/package.nix
-+++ b/pkgs/by-name/em/emulationstation-de/package.nix
-@@ -1,30 +1,40 @@
- {
-   lib,
-   stdenv,
--  cmake,
-   fetchzip,
-+  fetchpatch,
-+  cmake,
-   pkg-config,
-   alsa-lib,
-   curl,
-   ffmpeg,
-   freeimage,
-   freetype,
-+  harfbuzz,
-+  icu,
-   libgit2,
-   poppler,
-   pugixml,
--  SDL2
-+  SDL2,
- }:
- 
--stdenv.mkDerivation {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "emulationstation-de";
--  version = "2.2.1";
-+  version = "3.1.0";
- 
-   src = fetchzip {
--    url = "https://gitlab.com/es-de/emulationstation-de/-/archive/v2.2.1/emulationstation-de-v2.2.1.tar.gz";
--    hash = "sha256:1kp9p3fndnx4mapgfvy742zwisyf0y5k57xkqkis0kxyibx0z8i6";
-+    url = "https://gitlab.com/es-de/emulationstation-de/-/archive/v${finalAttrs.version}/emulationstation-de-v${finalAttrs.version}.tar.gz";
-+    hash = "sha256-v9nOY9T5VOVLBUKoDXqwYa1iYvW42iGA+3kpPUOmHkg=";
-   };
- 
--  patches = [ ./001-add-nixpkgs-retroarch-cores.patch ];
-+  patches = [
-+    (fetchpatch {
-+      name = "fix-buffer-overflow-detection-with-gcc-fortification";
-+      url = "https://gitlab.com/es-de/emulationstation-de/-/commit/41fd33fdc3dacef507b987ed316aec2b0d684317.patch";
-+      sha256 = "sha256-LHJ11mtBn8hRU97+Lz9ugPTTGUAxrPz7yvyxqNOAYKY=";
-+    })
-+    ./001-add-nixpkgs-retroarch-cores.patch
-+  ];
- 
-   nativeBuildInputs = [
-     cmake
-@@ -37,23 +47,22 @@ stdenv.mkDerivation {
-     ffmpeg
-     freeimage
-     freetype
-+    harfbuzz
-+    icu
-     libgit2
-     poppler
-     pugixml
-     SDL2
-   ];
- 
--  installPhase = ''
--    install -D ../emulationstation $out/bin/emulationstation
--    cp -r ../resources/ $out/bin/resources/
--  '';
-+  cmakeFlags = [ (lib.cmakeBool "APPLICATION_UPDATER" false) ];
- 
-   meta = {
--    description = "EmulationStation Desktop Edition is a frontend for browsing and launching games from your multi-platform game collection";
-+    description = "ES-DE (EmulationStation Desktop Edition) is a frontend for browsing and launching games from your multi-platform collection";
-     homepage = "https://es-de.org";
-     maintainers = with lib.maintainers; [ ivarmedi ];
-     license = lib.licenses.mit;
-     platforms = lib.platforms.linux;
--    mainProgram = "emulationstation";
-+    mainProgram = "es-de";
-   };
--}
-+})
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/361763
+base-commit: fbad5d5104c6d8ac91b7ac856f21e83f3ed66aba

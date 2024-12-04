@@ -1,42 +1,43 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] ripasso-cursive: add update script
-Date: Wed, 04 Dec 2024 12:04:13 +0000
-Message-ID: <361736.patch.bba37efe584e@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] ripasso-cursive: skip failing test on darwin
+Date: Wed, 04 Dec 2024 12:04:14 +0000
+Message-ID: <361736.patch.178f5f70becc@nixpkgs.nixlore.dev>
 In-Reply-To: <361736@nixpkgs.nixlore.dev>
 References: <361736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361736/commits/bba37efe584e545396a4e56fa6a32a32691af254
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361736/commits/178f5f70becc76eedf8b432d6ba2f1ce3e96d3e0
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ri/ripasso-cursive/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/ri/ripasso-cursive/package.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
 diff --git a/pkgs/by-name/ri/ripasso-cursive/package.nix b/pkgs/by-name/ri/ripasso-cursive/package.nix
-index fa75bd01726f..151a909de23d 100644
+index 151a909de23d..62d3ba3cac83 100644
 --- a/pkgs/by-name/ri/ripasso-cursive/package.nix
 +++ b/pkgs/by-name/ri/ripasso-cursive/package.nix
-@@ -14,6 +14,8 @@
-   nettle,
-   openssl,
-   xorg,
-+
-+  nix-update-script,
- }:
+@@ -1,5 +1,6 @@
+ {
+   lib,
++  stdenv,
+   rustPlatform,
+   fetchFromGitHub,
  
- rustPlatform.buildRustPackage rec {
-@@ -59,6 +61,10 @@ rustPlatform.buildRustPackage rec {
-     installManPage target/man-page/cursive/ripasso-cursive.1
+@@ -57,6 +58,13 @@ rustPlatform.buildRustPackage rec {
+     export HOME=$(mktemp -d)
    '';
  
-+  passthru = {
-+    updateScript = nix-update-script { };
-+  };
++  checkFlags = lib.optionals stdenv.hostPlatform.isDarwin [
++    # Fails in the darwin sandbox with:
++    # Attempted to create a NULL object.
++    # event loop thread panicked
++    "--skip=pass::pass_tests::test_add_recipient_not_in_key_ring"
++  ];
 +
-   meta = {
-     description = "Simple password manager written in Rust";
-     mainProgram = "ripasso-cursive";
+   postInstall = ''
+     installManPage target/man-page/cursive/ripasso-cursive.1
+   '';

@@ -1,49 +1,158 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.toggl-cli: 2.4.4 -> 3.0.2
-Date: Wed, 04 Dec 2024 17:15:30 +0000
-Message-ID: <361814@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.toggl-cli: 2.4.4 -> 3.0.2
+Date: Wed, 04 Dec 2024 17:15:31 +0000
+Message-ID: <361814.patch.161a56994bef@nixpkgs.nixlore.dev>
+In-Reply-To: <361814@nixpkgs.nixlore.dev>
+References: <361814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361814
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361814/commits/161a56994befd4659fdbd8710e80c80f9a8375bf
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Fix build on `darwin`.
-
-cc @mmahut
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/toggl-cli/default.nix      | 79 ++++++++++---------
+ 1 file changed, 40 insertions(+), 39 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/361814
-base-commit: 2f9d395f057a50f8076f633c10519035fce8d773
+diff --git a/pkgs/development/python-modules/toggl-cli/default.nix b/pkgs/development/python-modules/toggl-cli/default.nix
+index 5c0cd5a17b1c..2798c8544e0f 100644
+--- a/pkgs/development/python-modules/toggl-cli/default.nix
++++ b/pkgs/development/python-modules/toggl-cli/default.nix
+@@ -1,45 +1,45 @@
+ {
+   lib,
++  stdenv,
+   buildPythonPackage,
++  fetchFromGitHub,
++
++  # build-system
++  pbr,
++  setuptools,
++  twine,
++
++  # dependencies
+   click,
+   click-completion,
+-  factory-boy,
+-  faker,
+-  fetchPypi,
+   inquirer,
+   notify-py,
+-  pbr,
+   pendulum,
+   prettytable,
+-  pytest-mock,
+-  pytestCheckHook,
+-  pytest-cov-stub,
+-  pythonOlder,
+   requests,
+-  setuptools,
+-  twine,
+   validate-email,
++
++  # tests
++  factory-boy,
++  pytest-cov-stub,
++  pytest-mock,
++  pytestCheckHook,
++  versionCheckHook,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "toggl-cli";
+-  version = "2.4.4";
++  version = "3.0.2";
+   pyproject = true;
+ 
+-  disabled = pythonOlder "3.7";
+-
+-  src = fetchPypi {
+-    pname = "togglCli";
+-    inherit version;
+-    hash = "sha256-P4pv6LMPIWXD04IQw01yo3z3voeV4OmsBOCSJgcrZ6g=";
++  src = fetchFromGitHub {
++    owner = "AuHau";
++    repo = "toggl-cli";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-RYOnlZxg3TZQO5JpmWlnUdL2hNFu4bjkdGU4c2ysqpA=";
+   };
+ 
+-  postPatch = ''
+-    substituteInPlace requirements.txt \
+-      --replace-fail "==" ">="
+-    substituteInPlace pytest.ini \
+-      --replace-fail ' -m "not premium"' ""
+-  '';
++  env.PBR_VERSION = version;
+ 
+   build-system = [
+     pbr
+@@ -47,6 +47,8 @@ buildPythonPackage rec {
+     twine
+   ];
+ 
++  pythonRelaxDeps = true;
++
+   dependencies = [
+     click
+     click-completion
+@@ -56,42 +58,41 @@ buildPythonPackage rec {
+     pendulum
+     prettytable
+     requests
++    setuptools
+     validate-email
+   ];
+ 
+   nativeCheckInputs = [
+-    pytestCheckHook
++    factory-boy
+     pytest-cov-stub
+     pytest-mock
+-    faker
+-    factory-boy
++    pytestCheckHook
++    versionCheckHook
+   ];
+-
+-  preCheck = ''
+-    export TOGGL_API_TOKEN=your_api_token
+-    export TOGGL_PASSWORD=toggl_password
+-    export TOGGL_USERNAME=user@example.com
+-  '';
++  versionCheckProgram = "${placeholder "out"}/bin/toggl";
++  versionCheckProgramArg = [ "--version" ];
+ 
+   disabledTests = [
+     "integration"
+     "premium"
+-    "test_basic_usage"
+     "test_now"
+     "test_parsing"
+     "test_type_check"
+   ];
+ 
+-  pythonImportsCheck = [ "toggl" ];
++  disabledTestPaths = lib.optionals stdenv.hostPlatform.isDarwin [
++    # PermissionError: [Errno 1] Operation not permitted: '/etc/localtime'
++    "tests/unit/cli/test_types.py"
++  ];
+ 
+-  # updates to a bogus tag
+-  passthru.skipBulkUpdate = true;
++  pythonImportsCheck = [ "toggl" ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Command line tool and set of Python wrapper classes for interacting with toggl's API";
+     homepage = "https://toggl.uhlir.dev/";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ mmahut ];
++    changelog = "https://github.com/AuHau/toggl-cli/releases/tag/v${version}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ mmahut ];
+     mainProgram = "toggl";
+   };
+ }

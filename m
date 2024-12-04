@@ -1,25 +1,33 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "Arne Keller" <2012gdwu+github@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ytdl-sub: relax yt-dlp dependency
-Date: Wed, 04 Dec 2024 08:22:01 +0000
-Message-ID: <361694@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ytdl-sub: relax yt-dlp dependency
+Date: Wed, 04 Dec 2024 08:22:02 +0000
+Message-ID: <361694.patch.e181443fa0ef@nixpkgs.nixlore.dev>
+In-Reply-To: <361694@nixpkgs.nixlore.dev>
+References: <361694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361694
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361694/commits/e181443fa0ef28c7cb1972caa793ef249f430364
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #361692
-
-not tested, but it should work
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/361694
-base-commit: e2bf75c862be9e467975476cadc7d7ba92974647
+ pkgs/by-name/yt/ytdl-sub/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/by-name/yt/ytdl-sub/package.nix b/pkgs/by-name/yt/ytdl-sub/package.nix
+index 7e3a59cdb392..a52d5b7557e6 100644
+--- a/pkgs/by-name/yt/ytdl-sub/package.nix
++++ b/pkgs/by-name/yt/ytdl-sub/package.nix
+@@ -15,6 +15,10 @@ python3Packages.buildPythonApplication rec {
+     hash = "sha256-YMki+1rC726RtbZceoVbcpk/Gi3F81xxERQjpqLjn+A=";
+   };
+ 
++  pythonRelaxDeps = [
++    "yt-dlp"
++  ];
++
+   build-system = with python3Packages; [
+     setuptools
+     wheel

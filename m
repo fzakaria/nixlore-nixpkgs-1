@@ -1,27 +1,20 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "konradmalik" <konradmalik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zettlr: 3.2.0 -> 3.3.1 and make it possible to take commandLineArgs
-Date: Wed, 04 Dec 2024 14:54:31 +0000
-Message-ID: <357759.rc1869689785@nixpkgs.nixlore.dev>
-In-Reply-To: <357759.patch.966d72d398fe@nixpkgs.nixlore.dev>
-References: <357759@nixpkgs.nixlore.dev> <357759.patch.966d72d398fe@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] roslyn-ls: 4.12.0-3.24470.4 -> 4.13.0-3.24577.4
+Date: Wed, 04 Dec 2024 15:17:37 +0000
+Message-ID: <357963.c2517739982@nixpkgs.nixlore.dev>
+In-Reply-To: <357963@nixpkgs.nixlore.dev>
+References: <357963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357759#discussion_r1869689785
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357963#issuecomment-2517739982
+X-GitHub-Login: konradmalik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/zettlr/generic.nix b/pkgs/applications/misc/zettlr/generic.nix
-> @@ -30,13 +34,18 @@ appimageTools.wrapType2 rec {
->  
->    extraInstallCommands = ''
->      wrapProgram $out/bin/zettlr \
-> -      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime}}"
-> +      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime}}" \
+@corngood hmm, I'm not sure if I did something wrong, but see deps.nix in 7863243a0cb59db5fc053716b9a01816fcf63f8c
+looks like it now even includes deps from SDK 9.0 for some reason... 🤔 
 
-Will be changed in https://github.com/NixOS/nixpkgs/pull/361341
+Edit: ahh I think this is because `//` replaces keys, right? So we should add sdk_9 twice. First as the main SDK, second as the packages source.
 
-```suggestion
-      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}" \
-```
+Edit2: yeah, seems like it, see 9b58cf4d574192d5e205db3c98f6e1ce9d80c018

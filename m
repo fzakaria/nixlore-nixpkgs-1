@@ -1,47 +1,161 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "liberodark" <liberodark@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] glpi-agent: init at 1.11
-Date: Wed, 04 Dec 2024 12:45:59 +0000
-Message-ID: <361746@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] glpi-agent: init at 1.11
+Date: Wed, 04 Dec 2024 12:46:00 +0000
+Message-ID: <361746.patch.0cf1b130260d@nixpkgs.nixlore.dev>
+In-Reply-To: <361746@nixpkgs.nixlore.dev>
+References: <361746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361746
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361746/commits/0cf1b130260d7908f2757f434b9e1fb92cfe36c4
 X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix : https://github.com/NixOS/nixpkgs/issues/361741
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/gl/glpi-agent/package.nix | 136 +++++++++++++++++++++++++
+ 1 file changed, 136 insertions(+)
+ create mode 100644 pkgs/by-name/gl/glpi-agent/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/361746
-base-commit: 74f646b5b3b2b8f5a5937452d49be8314172f322
+diff --git a/pkgs/by-name/gl/glpi-agent/package.nix b/pkgs/by-name/gl/glpi-agent/package.nix
+new file mode 100644
+index 000000000000..a06ab0aef4e6
+--- /dev/null
++++ b/pkgs/by-name/gl/glpi-agent/package.nix
+@@ -0,0 +1,136 @@
++{
++  lib,
++  perlPackages,
++  nix,
++  dmidecode,
++  pciutils,
++  usbutils,
++  iproute2,
++  nettools,
++  fetchFromGitHub,
++  makeWrapper,
++  versionCheckHook,
++  nix-update-script,
++}:
++
++perlPackages.buildPerlPackage rec {
++  pname = "glpi-agent";
++  version = "1.11";
++
++  src = fetchFromGitHub {
++    owner = "glpi-project";
++    repo = "glpi-agent";
++    tag = version;
++    hash = "sha256-WdQ+/ZnMCRqLZK64oJNoR9dtMPq+CghsA8NUwt3EpjA=";
++  };
++
++  postPatch = ''
++    patchShebangs bin
++
++    substituteInPlace lib/GLPI/Agent/Tools/Linux.pm \
++      --replace-fail "/sbin/ip" $"{iproute2}/sbin/ip"
++    substituteInPlace lib/GLPI/Agent/Task/Inventory/Linux/Networks.pm \
++      --replace-fail "/sbin/ip" "${iproute2}/sbin/ip"
++  '';
++
++  nativeBuildInputs = [ makeWrapper ];
++  buildInputs = (
++    with perlPackages;
++    [
++      CGI
++      DataStructureUtil
++      FileCopyRecursive
++      HTTPProxy
++      HTTPServerSimple
++      HTTPServerSimpleAuthen
++      IOCapture
++      IOSocketSSL
++      IPCRun
++      JSON
++      LWPProtocolHttps
++      ModuleInstall
++      NetSNMP
++      TestCompile
++      TestDeep
++      TestException
++      TestMockModule
++      TestMockObject
++      TestNoWarnings
++      CpanelJSONXS
++      XMLLibXML
++      NetPing
++      ParallelForkManager
++      DigestSHA1
++      CryptDES
++      FileCopyRecursive
++      URIEscapeXS
++      DateTime
++      DataUUID
++      URI
++      HTTPDaemon
++      YAML
++      IOCompress
++    ]
++  );
++
++  propagatedBuildInputs = with perlPackages; [
++    FileWhich
++    LWP
++    NetIP
++    TextTemplate
++    UNIVERSALrequire
++    XMLTreePP
++    CompressRawZlib
++    HTTPDaemon
++    ProcDaemon
++    ProcPIDFile
++  ];
++
++  # Test fails due to "Argument list too long"
++  doCheck = false;
++
++  installPhase = ''
++    mkdir -p $out
++
++    cp -r bin $out
++    cp -r lib $out
++    cp -r share $out
++
++    for cur in $out/bin/*; do
++      if [ -x "$cur" ]; then
++        sed -e "s|./lib|$out/lib|" -i "$cur"
++        wrapProgram "$cur" --prefix PATH : ${
++          lib.makeBinPath [
++            nix
++            dmidecode
++            pciutils
++            usbutils
++            nettools
++            iproute2
++          ]
++        }
++      fi
++    done
++  '';
++
++  outputs = [ "out" ];
++
++  nativeInstallCheckInputs = [
++    versionCheckHook
++  ];
++  versionCheckProgramArg = [ "--version" ];
++  doInstallCheck = true;
++
++  passthru = {
++    updateScript = nix-update-script { };
++  };
++
++  meta = {
++    description = "GLPI unified Agent for UNIX, Linux, Windows and MacOSX";
++    homepage = "https://glpi-project.org/";
++    changelog = "https://github.com/glpi-project/glpi-agent/releases/tag/${src.tag}";
++    license = lib.licenses.gpl2Plus;
++    maintainers = with lib.maintainers; [ liberodark ];
++    mainProgram = "glpi-agent";
++  };
++}

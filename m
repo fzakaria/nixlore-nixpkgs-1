@@ -1,17 +1,27 @@
-From: "willcohen" <willcohen@users.noreply.github.com>
+From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_19: 19.1.4 -> 19.1.5
-Date: Wed, 04 Dec 2024 19:59:59 +0000
-Message-ID: <361678.r2479781030@nixpkgs.nixlore.dev>
-In-Reply-To: <361678@nixpkgs.nixlore.dev>
-References: <361678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] dotnet: infrastructure updates
+Date: Wed, 04 Dec 2024 20:00:18 +0000
+Message-ID: <361563.rc1870205960@nixpkgs.nixlore.dev>
+In-Reply-To: <361563.patch.abd7695ad57b@nixpkgs.nixlore.dev>
+References: <361563@nixpkgs.nixlore.dev> <361563.patch.abd7695ad57b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361678#pullrequestreview-2479781030
-X-GitHub-Login: willcohen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361563#discussion_r1870205960
+X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/games/space-station-14-launcher/space-station-14-launcher.nix b/pkgs/games/space-station-14-launcher/space-station-14-launcher.nix
+> @@ -56,7 +56,12 @@ buildDotnetModule rec {
+> [...]
+>    # SDK 6.0 required for Robust.LoaderApi
+> -  dotnet-sdk = with dotnetCorePackages; combinePackages [ sdk_8_0 sdk_6_0 ];
+> +  dotnet-sdk =
+> +    with dotnetCorePackages;
+> +    sdk_8_0
+> +    // {
+> +      inherit (sdk_8_0) packages targetPackages;
+> +    };
 
-Reviewed-by: willcohen <willcohen@users.noreply.github.com>
+Is this really needed here? it's just combining 8.0 with 8.0.

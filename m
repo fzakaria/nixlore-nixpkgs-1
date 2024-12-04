@@ -1,17 +1,23 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] git-lfs: fix build on darwin
-Date: Wed, 04 Dec 2024 17:42:36 +0000
-Message-ID: <361797.r2479465497@nixpkgs.nixlore.dev>
-In-Reply-To: <361797@nixpkgs.nixlore.dev>
-References: <361797@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wget: fix and enable strictDeps
+Date: Wed, 04 Dec 2024 17:49:42 +0000
+Message-ID: <361823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361797#pullrequestreview-2479465497
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361823
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+ref. #178468
 
-Reviewed-by: niklaskorz <niklaskorz@users.noreply.github.com>
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/361823
+base-commit: bc56516e889c2dfedd28337d01f740c522c3df74

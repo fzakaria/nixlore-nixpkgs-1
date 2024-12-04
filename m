@@ -1,19 +1,76 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python312Packages.mtcnn: 0.1.1 -> 1.0.0; fix build
-Date: Wed, 04 Dec 2024 12:55:43 +0000
-Message-ID: <361156.r2478511279@nixpkgs.nixlore.dev>
+Date: Wed, 04 Dec 2024 12:57:03 +0000
+Message-ID: <361156.c2517276338@nixpkgs.nixlore.dev>
 In-Reply-To: <361156@nixpkgs.nixlore.dev>
 References: <361156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361156#pullrequestreview-2478511279
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361156#issuecomment-2517276338
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-LGTM, thanks.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: natsukium <natsukium@users.noreply.github.com>
+Command: `nixpkgs-review pr 361156`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- python311Packages.deepface
+- python311Packages.deepface.dist
+- python311Packages.mtcnn
+- python311Packages.mtcnn.dist
+- python311Packages.retinaface
+- python311Packages.retinaface.dist
+- python312Packages.deepface
+- python312Packages.deepface.dist
+- python312Packages.mtcnn
+- python312Packages.mtcnn.dist
+- python312Packages.retinaface
+- python312Packages.retinaface.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- python311Packages.deepface
+- python311Packages.deepface.dist
+- python311Packages.mtcnn
+- python311Packages.mtcnn.dist
+- python311Packages.retinaface
+- python311Packages.retinaface.dist
+- python312Packages.deepface
+- python312Packages.deepface.dist
+- python312Packages.mtcnn
+- python312Packages.mtcnn.dist
+- python312Packages.retinaface
+- python312Packages.retinaface.dist
+
+---
+### `x86_64-darwin`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 12 packages built:
+
+- python311Packages.deepface
+- python311Packages.deepface.dist
+- python311Packages.mtcnn
+- python311Packages.mtcnn.dist
+- python311Packages.retinaface
+- python311Packages.retinaface.dist
+- python312Packages.deepface
+- python312Packages.deepface.dist
+- python312Packages.mtcnn
+- python312Packages.mtcnn.dist
+- python312Packages.retinaface
+- python312Packages.retinaface.dist

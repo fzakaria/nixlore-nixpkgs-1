@@ -1,27 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ci: init get-merge-commit workflow
-Date: Wed, 04 Dec 2024 19:17:25 +0000
-Message-ID: <361494.rc1870152796@nixpkgs.nixlore.dev>
-In-Reply-To: <361494.patch.b5a6aeb5df0e@nixpkgs.nixlore.dev>
-References: <361494@nixpkgs.nixlore.dev> <361494.patch.b5a6aeb5df0e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] neovim-node-client: init at 5.3.0
+Date: Wed, 04 Dec 2024 19:32:12 +0000
+Message-ID: <361286.c2518391005@nixpkgs.nixlore.dev>
+In-Reply-To: <361286@nixpkgs.nixlore.dev>
+References: <361286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361494#discussion_r1870152796
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361286#issuecomment-2518391005
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/README.md b/ci/README.md
-> @@ -58,7 +58,33 @@ Exit codes:
-> [...]
-> +          ref: ${{ needs.get-merge-commit.outputs.mergedSha }}
-> +      - ...
-> +```
-> +
-> +Or, if you want to manually run the script:
-> 
->  ```yaml
->  on: pull_request_target
+> This is technically a small breaking change by removing `nodePackages.neovim`
 
-We can get rid of this part.
+Is it? There is an alias in `pkgs/development/node-packages/aliases.nix` defined, so I don't see that as a breaking change.

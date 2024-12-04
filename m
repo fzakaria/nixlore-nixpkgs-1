@@ -1,41 +1,17 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "brianmcgee" <brianmcgee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python313: 3.13.0 -> 3.13.1
-Date: Wed, 04 Dec 2024 12:29:15 +0000
-Message-ID: <361744.patch.700098e0faba@nixpkgs.nixlore.dev>
-In-Reply-To: <361744@nixpkgs.nixlore.dev>
-References: <361744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos-facter: 0.2.0 -> 0.3.0
+Date: Wed, 04 Dec 2024 12:29:33 +0000
+Message-ID: <361564.r2478442012@nixpkgs.nixlore.dev>
+In-Reply-To: <361564@nixpkgs.nixlore.dev>
+References: <361564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361744/commits/700098e0fabacd6603580116b06dfcbaf4e315fb
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361564#pullrequestreview-2478442012
+X-GitHub-Login: brianmcgee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://docs.python.org/release/3.13.1/whatsnew/changelog.html
-(cherry picked from commit 1ec7e4eb52f097eaf65e4c6c94bd7fdced865944)
----
- pkgs/development/interpreters/python/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
-index 489ca4b37af9..f6976dacc030 100644
---- a/pkgs/development/interpreters/python/default.nix
-+++ b/pkgs/development/interpreters/python/default.nix
-@@ -92,13 +92,14 @@ in {
-     sourceVersion = {
-       major = "3";
-       minor = "13";
--      patch = "0";
-+      patch = "1";
-       suffix = "";
-     };
--    hash = "sha256-CG3liC48sxDU3KSEV1IuLkgBjs1D2pzfgn9qB1nvsH0=";
-+    hash = "sha256-nPlCe+6eIkLjh33Q9rZBwYU8pGHznWUDziYKWcgL8Nk=";
-     inherit (darwin) configd;
-     inherit passthruFun;
-   };
-+
-   # Minimal versions of Python (built without optional dependencies)
-   python3Minimal = (callPackage ./cpython ({
-     self = __splicedPackages.python3Minimal;
+Reviewed-by: brianmcgee <brianmcgee@users.noreply.github.com>

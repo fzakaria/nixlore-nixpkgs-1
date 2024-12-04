@@ -1,17 +1,17 @@
-From: "MatthiasValvekens" <MatthiasValvekens@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: `python312Packages.pyhanko`
-Date: Tue, 03 Dec 2024 21:42:10 +0000
-Message-ID: <355162.c2515608773@nixpkgs.nixlore.dev>
-In-Reply-To: <355162@nixpkgs.nixlore.dev>
-References: <355162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitbutler: 0.12.16 -> 0.14.4
+Date: Wed, 04 Dec 2024 02:14:11 +0000
+Message-ID: <355366.c2516015256@nixpkgs.nixlore.dev>
+In-Reply-To: <355366@nixpkgs.nixlore.dev>
+References: <355366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355162#issuecomment-2515608773
-X-GitHub-Login: MatthiasValvekens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355366#issuecomment-2516015256
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure if that question was addressed to me or to @shivaraj-bh, but I have no idea. I'm just the upstream maintainer of this package, I'm not involved with any packaging decisions in NixOS.
+The app now launches and doesn't try to update, but instead shows an error about the list of endpoints being empty. Properly patching this out will probably take me a bit, as they have actually rolled their own updater based on Tauri's APIs
 
-If you weren't talking to me, please disregard.
+Let me know if there is interest in merging this in its current form, though. Might be worth unbreaking the package and bringing it to a supported version with a warning rather than waiting

@@ -1,23 +1,30 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cockpit: 328 -> 329.1
-Date: Wed, 04 Dec 2024 12:30:11 +0000
-Message-ID: <360017.c2517217879@nixpkgs.nixlore.dev>
-In-Reply-To: <360017@nixpkgs.nixlore.dev>
-References: <360017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python312Packages.crewai: init at 0.80.0
+Date: Wed, 04 Dec 2024 13:26:34 +0000
+Message-ID: <359718.rc1869493894@nixpkgs.nixlore.dev>
+In-Reply-To: <359718.patch.1d597d43aaa6@nixpkgs.nixlore.dev>
+References: <359718@nixpkgs.nixlore.dev> <359718.patch.1d597d43aaa6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360017#issuecomment-2517217879
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359718#discussion_r1869493894
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ## `nixpkgs-review` result
-> 
-> Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-> 
-> Command: `nixpkgs-review pr 360017`
-> ### `x86_64-linux`
-> ✅ 1 package built:
+> diff --git a/pkgs/development/python-modules/agentops/default.nix b/pkgs/development/python-modules/agentops/default.nix
+> @@ -0,0 +1,63 @@
+> [...]
+> +
+> +buildPythonPackage rec {
+> +  pname = "agentops";
+> +  version = "0.3.18";
+> +
+> +  pyproject = true;
+> +
+> +  disabled = pythonOlder "3.7";
 
-Hehe https://github.com/lucasew/nixcfg/actions/runs/12159629818/job/33910165236
+```suggestion
+```
+We don't have python older than 3.9, so this is redundant.
+Same for other derivations.

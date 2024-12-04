@@ -1,50 +1,45 @@
-From: "Colin" <colin@uninsane.org>
+From: "wucke13" <wucke13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] unixtools: fix subpackages to include ALL relevant manpages
-Date: Wed, 04 Dec 2024 23:06:40 +0000
-Message-ID: <361900.patch.ec2b988672af@nixpkgs.nixlore.dev>
-In-Reply-To: <361900@nixpkgs.nixlore.dev>
-References: <361900@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] {open,edge}tx: add meta.mainProgram
+Date: Wed, 04 Dec 2024 23:09:43 +0000
+Message-ID: <361901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361900/commits/ec2b988672affc7db695c1aba96aca436d678826
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361901
+X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-some tools have man sections other than `1`, which the previous logic
-would omit. for example, `man 8 sysctl` was previously not linked into
-the `unixtools.sysctl` package but now is.
----
- pkgs/top-level/unixtools.nix | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+## Things done
 
-diff --git a/pkgs/top-level/unixtools.nix b/pkgs/top-level/unixtools.nix
-index 93bb34bba20d..a8c132c0b335 100644
---- a/pkgs/top-level/unixtools.nix
-+++ b/pkgs/top-level/unixtools.nix
-@@ -23,7 +23,7 @@ let
-   singleBinary = cmd: providers: let
-       provider = providers.${stdenv.hostPlatform.parsed.kernel.name} or providers.linux;
-       bin = "${getBin provider}/bin/${cmd}";
--      manpage = "${getOutput "man" provider}/share/man/man1/${cmd}.1.gz";
-+      manDir = "${getOutput "man" provider}/share/man";
-     in runCommand "${cmd}-${provider.name}" {
-       meta = {
-         mainProgram = cmd;
-@@ -43,9 +43,12 @@ let
-       mkdir -p $out/bin
-       ln -s ${bin} $out/bin/${cmd}
- 
--      if [ -f ${manpage} ]; then
--        mkdir -p $out/share/man/man1
--        ln -s ${manpage} $out/share/man/man1/${cmd}.1.gz
-+      if [ -d ${manDir} ]; then
-+        manpages=($(cd ${manDir} ; find . -name '${cmd}*'))
-+        for manpage in "''${manpages[@]}"; do
-+          mkdir -p $out/share/man/$(dirname $manpage)
-+          ln -s ${manDir}/$manpage $out/share/man/$manpage
-+        done
-       fi
-     '';
- 
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/361901
+base-commit: 34ac189bedc90c595a62cf29f05271961cc77bbb

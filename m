@@ -1,40 +1,22 @@
-From: "Wroclaw" <wroclaw223@outlook.com>
+From: "travgm" <travgm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnomeExtensions.custom-command-list: patch hardcoded path to bash
-Date: Wed, 04 Dec 2024 00:11:33 +0000
-Message-ID: <361607.patch.3b473a492dde@nixpkgs.nixlore.dev>
-In-Reply-To: <361607@nixpkgs.nixlore.dev>
-References: <361607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dclock: init at 0.1.0
+Date: Wed, 04 Dec 2024 00:14:54 +0000
+Message-ID: <361576.c2515851243@nixpkgs.nixlore.dev>
+In-Reply-To: <361576@nixpkgs.nixlore.dev>
+References: <361576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361607/commits/3b473a492ddecc97864b6adaf9646c37e86df9fa
-X-GitHub-Login: amozeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361576#issuecomment-2515851243
+X-GitHub-Login: travgm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/gnome/extensions/extensionOverrides.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+> > > You weren't supposed to squash the add maintainers commit, it is seperate from the init one
+> > 
+> > 
+> > Should be fixed now, my apologies.
+> 
+> Apologies, made an error with the maintainers commit, it's supposed to take the format as update in the above comment
 
-diff --git a/pkgs/desktops/gnome/extensions/extensionOverrides.nix b/pkgs/desktops/gnome/extensions/extensionOverrides.nix
-index e45aa28bd526..41b8e54cea7c 100644
---- a/pkgs/desktops/gnome/extensions/extensionOverrides.nix
-+++ b/pkgs/desktops/gnome/extensions/extensionOverrides.nix
-@@ -1,4 +1,5 @@
- { lib
-+, bash
- , ddcutil
- , easyeffects
- , gjs
-@@ -166,4 +167,11 @@ super: lib.trivial.pipe super [
-         --replace "GLib.build_filenamev([GLib.DIR_SEPARATOR_S, 'usr', 'share', 'touchegg', 'touchegg.conf'])" "'${touchegg}/share/touchegg/touchegg.conf'"
-     '';
-   }))
-+
-+  (patchExtension "custom-command-list@storageb.github.com" (old: {
-+    postPatch = ''
-+        substituteInPlace "extension.js" \
-+          --replace-fail '"/bin/bash"' '"${bash}/bin/bash"'
-+      '';
-+  }))
- ]
+No problem, updated now

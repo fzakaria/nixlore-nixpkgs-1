@@ -1,17 +1,15 @@
-From: "thomasjm" <thomasjm@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] julia_110{,-bin}: 1.10.4 -> 1.10.8
-Date: Wed, 04 Dec 2024 00:15:34 +0000
-Message-ID: <361201.c2515851950@nixpkgs.nixlore.dev>
-In-Reply-To: <361201@nixpkgs.nixlore.dev>
-References: <361201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.11] archivebox: fix build and add singlefile
+Date: Wed, 04 Dec 2024 02:27:58 +0000
+Message-ID: <361180.merged.1733279278@nixpkgs.nixlore.dev>
+In-Reply-To: <361180@nixpkgs.nixlore.dev>
+References: <361180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361201#issuecomment-2515851950
-X-GitHub-Login: thomasjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361180
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Makes sense, I can confirm that's the case by running `nix run .#clang_15 -- --print-supported-cpus`.
-
-However, doing the same with `.#clang_16` shows support for `raptorlake`. My machine is `raptorlake`, and yet `Sys.CPU_NAME` is showing `alderlake`. A bit weird but I'm satisfied about why I'm hitting this AVX bug on LLVM 15.x versions :+1:
+Merged into release-24.11 as f3510bb7ae66cfb3543f1813b55ed89c045083b1.

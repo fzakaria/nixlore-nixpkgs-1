@@ -1,40 +1,61 @@
-From: =?utf-8?q?Oliv=C3=A9r_Falvai?= <ofalvai@gmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] php84Extensions.yaml: fix build inputs after strictDeps = true
-Date: Wed, 04 Dec 2024 19:43:54 +0000
-Message-ID: <361855.patch.b383b9babdf3@nixpkgs.nixlore.dev>
-In-Reply-To: <361855@nixpkgs.nixlore.dev>
-References: <361855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django_5: 5.1.3 -> 5.1.4
+Date: Wed, 04 Dec 2024 19:46:43 +0000
+Message-ID: <361835.c2518420246@nixpkgs.nixlore.dev>
+In-Reply-To: <361835@nixpkgs.nixlore.dev>
+References: <361835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361855/commits/b383b9babdf39f7d090980330495ca274251c04a
-X-GitHub-Login: ofalvai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361835#issuecomment-2518420246
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/php-packages/yaml/default.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/php-packages/yaml/default.nix b/pkgs/development/php-packages/yaml/default.nix
-index e3fec9a5d885..bb890a7fd350 100644
---- a/pkgs/development/php-packages/yaml/default.nix
-+++ b/pkgs/development/php-packages/yaml/default.nix
-@@ -1,7 +1,6 @@
- {
-   buildPecl,
-   lib,
--  pkg-config,
-   libyaml,
- }:
- 
-@@ -13,8 +12,7 @@ buildPecl {
- 
-   configureFlags = [ "--with-yaml=${libyaml.dev}" ];
- 
--  nativeBuildInputs = [
--    pkg-config
-+  buildInputs = [
-     libyaml
-   ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 361835`
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- python311Packages.netbox-plugin-prometheus-sd
+- python311Packages.netbox-plugin-prometheus-sd.dist
+
+  :white_check_mark: 31 packages built:
+
+- healthchecks
+- netbox (netbox_4_1)
+- paperless-ngx
+- pretalx
+- pretalx.dist
+- pretalx.static
+- python311Packages.django-apscheduler
+- python311Packages.django-apscheduler.dist
+- python311Packages.django_5
+- python311Packages.django_5.dist
+- python311Packages.netbox-bgp
+- python311Packages.netbox-bgp.dist
+- python311Packages.netbox-documents
+- python311Packages.netbox-documents.dist
+- python311Packages.netbox-reorder-rack
+- python311Packages.netbox-reorder-rack.dist
+- python312Packages.django-apscheduler
+- python312Packages.django-apscheduler.dist
+- python312Packages.django_5
+- python312Packages.django_5.dist
+- python312Packages.netbox-bgp
+- python312Packages.netbox-bgp.dist
+- python312Packages.netbox-documents
+- python312Packages.netbox-documents.dist
+- python312Packages.netbox-plugin-prometheus-sd
+- python312Packages.netbox-plugin-prometheus-sd.dist
+- python312Packages.netbox-reorder-rack
+- python312Packages.netbox-reorder-rack.dist
+- weblate
+- weblate.dist
+- weblate.static

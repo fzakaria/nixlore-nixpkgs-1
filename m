@@ -1,55 +1,60 @@
-From: "Erik Giorgis" <erik.giorgis@richfox.com>
+From: "Frontear" <Frontear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] coredns: if no priority is specified, append externalPlugin at the end of plugin.cfg
-Date: Wed, 04 Dec 2024 17:40:22 +0000
-Message-ID: <361821.patch.260a5f177a7a@nixpkgs.nixlore.dev>
-In-Reply-To: <361821@nixpkgs.nixlore.dev>
-References: <361821@nixpkgs.nixlore.dev>
+Subject: Documentation: Correct way to declare a systemd units that uses a templated unit
+Date: Wed, 04 Dec 2024 17:41:47 +0000
+Message-ID: <361822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361821/commits/260a5f177a7a7db2a68589739f547bcfb54cac0f
-X-GitHub-Login: threddast
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/361822
+X-GitHub-Login: Frontear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/coredns/package.nix | 16 ++++++++++++----
- 1 file changed, 12 insertions(+), 4 deletions(-)
+## Problem
 
-diff --git a/pkgs/by-name/co/coredns/package.nix b/pkgs/by-name/co/coredns/package.nix
-index 7af619b7f5db..02d13193a8b1 100644
---- a/pkgs/by-name/co/coredns/package.nix
-+++ b/pkgs/by-name/co/coredns/package.nix
-@@ -11,11 +11,11 @@
- let
-   attrsToPlugins = attrs:
-     let
--        sortedAttrs = lib.sort (a: b: (a.priority or 1) > (b.priority or 1)) attrs;
-+        sortedAttrs = lib.sort (a: b: (a.priority or 0) > (b.priority or 0)) attrs;
-     in
--        builtins.map ({name, repo, version, priority ? 1}: "${toString priority}i${name}:${repo}") sortedAttrs;
-+        builtins.map ({name, repo, version, priority ? 0}: "${toString priority}i${name}:${repo}") sortedAttrs;
-   attrsToSources = attrs:
--    builtins.map ({name, repo, version, priority ? 1}: "${repo}@${version}") attrs;
-+    builtins.map ({name, repo, version, priority ? 0}: "${repo}@${version}") attrs;
- in buildGoModule rec {
-   pname = "coredns";
-   version = "1.11.3";
-@@ -34,8 +34,16 @@ in buildGoModule rec {
-   outputs = [ "out" "man" ];
- 
-   # Override the go-modules fetcher derivation to fetch plugins
-+  # If a priority is set, the plugin will be inserted at that line number in the plugin.cfg
-+  # otherwise it will be appended to the end of the file
-   modBuildPhase = ''
--    for plugin in ${builtins.toString (attrsToPlugins externalPlugins)}; do sed -i "$plugin" plugin.cfg; done
-+    for plugin in ${builtins.toString (attrsToPlugins externalPlugins)}; do
-+      if [[ "$plugin" == 0i* ]]; then
-+        echo "''${plugin:2}" >> plugin.cfg
-+      else
-+        sed -i "$plugin" plugin.cfg
-+      fi
-+    done
-     for src in ${builtins.toString (attrsToSources externalPlugins)}; do go get $src; done
-     GOOS= GOARCH= go generate
-     go mod vendor
+I declared a templated systemd unit named `systemd.services."foo@"` in NixOS. I wanted to re-use this template to write a handful of extra services, and tried to do so like so:
+```nix
+systemd.services."foo@bar".wantedBy = [ "multi-user.target" ];
+```
+This would fail upon restart with the journal logging the following:
+
+> systemd[1]: foo@bar.service: Service has no ExecStart=, ExecStop=, or SuccessAction. Refusing.
+
+Interestingly, running the service directly via CLI (doing `sudo systemctl start foo@foo.service`) would successfully activate it. I tried a different approach, by using the target directly:
+```nix
+systemd.targets."multi-user".wants = [ "foo@bar.service" ];
+```
+~~This worked as expected. Conceptually I understand why the former wouldn't work, though I think it should be made clearer either in the form of some documentation and/or assertions.~~ This has specific contexts where it doesn't work, I'll update with my specific use case + minimal example.
+
+## Proposal
+
+1. Perform an assertion if a unit is declared with `@` in its name following by any string.
+	a. admittedly, I don't know how big the scope of this change would be, and if it would affect innocent units.
+2. Add a description to `systemd.services.<name>` which talks about using templated units
+	a. this one is preferrable as a less invasive change, if the above is too much.
+
+## Checklist
+
+- [x] checked [latest Nixpkgs manual] \([source][nixpkgs-source]) and [latest NixOS manual] \([source][nixos-source])
+- [ ] checked [open documentation issues] for possible duplicates
+- [ ] checked [open documentation pull requests] for possible solutions
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[latest Nixpkgs manual]: https://nixos.org/manual/nixpkgs/unstable/
+[latest NixOS manual]: https://nixos.org/manual/nixos/unstable/
+[nixpkgs-source]: https://github.com/NixOS/nixpkgs/tree/master/doc
+[nixos-source]: https://github.com/NixOS/nixpkgs/tree/master/nixos/doc/manual
+[open documentation issues]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%229.needs%3A+documentation%22
+[open documentation pull requests]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+documentation%22%2C%226.topic%3A+documentation%22
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/361822

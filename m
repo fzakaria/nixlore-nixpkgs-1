@@ -1,65 +1,67 @@
 From: "xosnrdev" <successxodev@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/9] cargonode: init at 0.1.2
-Date: Wed, 04 Dec 2024 02:15:21 +0000
-Message-ID: <361628.patch.3405bec89ada@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/9] cargonode: nixfmt
+Date: Wed, 04 Dec 2024 02:15:22 +0000
+Message-ID: <361628.patch.284d5e77d5fe@nixpkgs.nixlore.dev>
 In-Reply-To: <361628@nixpkgs.nixlore.dev>
 References: <361628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361628/commits/3405bec89ada5aaa0f6c6d1241f42472221dcd58
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361628/commits/284d5e77d5fe86643a34f3cf3de388b4f3e204f9
 X-GitHub-Login: xosnrdev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add cargonode, a unified tooling for Node.js. This package provides tooling
-to manage Node.js projects using Cargo-like commands.
+Fix formatting of package.nix using nixfmt.
 ---
- pkgs/by-name/ca/cargonode/package.nix | 38 +++++++++++++++++++++++++++
- 1 file changed, 38 insertions(+)
- create mode 100644 pkgs/by-name/ca/cargonode/package.nix
+ pkgs/by-name/ca/cargonode/package.nix | 26 +++++++++++++-------------
+ 1 file changed, 13 insertions(+), 13 deletions(-)
 
 diff --git a/pkgs/by-name/ca/cargonode/package.nix b/pkgs/by-name/ca/cargonode/package.nix
-new file mode 100644
-index 000000000000..a32ae4e358a5
---- /dev/null
+index a32ae4e358a5..acdd7c11e670 100644
+--- a/pkgs/by-name/ca/cargonode/package.nix
 +++ b/pkgs/by-name/ca/cargonode/package.nix
-@@ -0,0 +1,38 @@
-+{ lib
-+, rustPlatform
-+, fetchFromGitHub
-+, pkg-config
-+, bzip2
-+, git
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "cargonode";
-+  version = "0.1.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "xosnrdev";
-+    repo = "cargonode";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-xzBLuQRyKmd9k0sbBFV5amtFWwKqXR0CEsRv8SHiJcQ=";
-+  };
-+
-+  cargoHash = "sha256-v+Fs2VJrpnIOk9nPRanYYChlR7WOfkXF1kbYOKjOUYc=";
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+  ];
-+
-+  nativeCheckInputs = [
-+    git
-+  ];
-+
-+  meta = with lib; {
-+    description = "Unified tooling for Node.js";
-+    mainProgram = "cargonode";
-+    homepage = "https://github.com/xosnrdev/cargonode";
-+    changelog = "https://github.com/xosnrdev/cargonode/blob/${version}/CHANGELOG.md";
-+    license = with licenses; [ asl20 /* or */ mit ];
-+    maintainers = with maintainers; [ xosnrdev ];
-+  };
-+}
+@@ -1,9 +1,10 @@
+-{ lib
+-, rustPlatform
+-, fetchFromGitHub
+-, pkg-config
+-, bzip2
+-, git
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  pkg-config,
++  bzip2,
++  git,
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+@@ -19,20 +20,19 @@ rustPlatform.buildRustPackage rec {
+ 
+   cargoHash = "sha256-v+Fs2VJrpnIOk9nPRanYYChlR7WOfkXF1kbYOKjOUYc=";
+ 
+-  nativeBuildInputs = [
+-    pkg-config
+-  ];
++  nativeBuildInputs = [ pkg-config ];
+ 
+-  nativeCheckInputs = [
+-    git
+-  ];
++  nativeCheckInputs = [ git ];
+ 
+   meta = with lib; {
+     description = "Unified tooling for Node.js";
+     mainProgram = "cargonode";
+     homepage = "https://github.com/xosnrdev/cargonode";
+     changelog = "https://github.com/xosnrdev/cargonode/blob/${version}/CHANGELOG.md";
+-    license = with licenses; [ asl20 /* or */ mit ];
++    license = with licenses; [
++      asl20 # or
++      mit
++    ];
+     maintainers = with maintainers; [ xosnrdev ];
+   };
+ }

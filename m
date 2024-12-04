@@ -1,40 +1,43 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] neovim-node-client: minor fixes
+Subject: [PATCH 1/1] kuttl: 0.19.0 -> 0.20.0
 Date: Wed, 04 Dec 2024 23:26:24 +0000
-Message-ID: <361905.patch.f3be6634ab1c@nixpkgs.nixlore.dev>
-In-Reply-To: <361905@nixpkgs.nixlore.dev>
-References: <361905@nixpkgs.nixlore.dev>
+Message-ID: <361906.patch.a8f2acee56f2@nixpkgs.nixlore.dev>
+In-Reply-To: <361906@nixpkgs.nixlore.dev>
+References: <361906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361905/commits/f3be6634ab1c932a2e96f3aa667102b769bc812e
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361906/commits/a8f2acee56f25fb884b8230ced0b1abc5b101a6a
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ne/neovim-node-client/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ku/kuttl/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ne/neovim-node-client/package.nix b/pkgs/by-name/ne/neovim-node-client/package.nix
-index 871c4c5b601a..6f31a82328bd 100644
---- a/pkgs/by-name/ne/neovim-node-client/package.nix
-+++ b/pkgs/by-name/ne/neovim-node-client/package.nix
-@@ -12,7 +12,7 @@ buildNpmPackage rec {
+diff --git a/pkgs/by-name/ku/kuttl/package.nix b/pkgs/by-name/ku/kuttl/package.nix
+index 88b8cfc73a33..8fcf488c4c1a 100644
+--- a/pkgs/by-name/ku/kuttl/package.nix
++++ b/pkgs/by-name/ku/kuttl/package.nix
+@@ -2,17 +2,17 @@
+ 
+ buildGoModule rec {
+   pname = "kuttl";
+-  version = "0.19.0";
++  version = "0.20.0";
+   cli = "kubectl-kuttl";
+ 
    src = fetchFromGitHub {
-     owner = "neovim";
-     repo = "node-client";
--    rev = "02a5fdef8e3ec2812d295981db38dbccf82e0728";
-+    rev = "refs/tags/v${version}";
-     hash = "sha256-0vPw2hCGUDepSpF1gp/lI71EgwGsCSnw7ePP7ElHsTQ=";
+     owner = "kudobuilder";
+     repo = "kuttl";
+     rev = "v${version}";
+-    sha256 = "sha256-7fcVmLvRbKYuWuqwqZWlQf08YEyowcTxrp5RteV8qyU=";
++    sha256 = "sha256-RZmylvf4q1JD8EAnxiFVfu9Q/ya1TXnbZhn4RguehII=";
    };
  
-@@ -29,7 +29,7 @@ buildNpmPackage rec {
-   '';
+-  vendorHash = "sha256-E6gzr9gCLbRaoJU/pYA2cAy0rv5SUVmwf0m34lchF+M=";
++  vendorHash = "sha256-XdHgPN0gE1ie4kxqmZQgxlV+RUddu6OPbqWwIHAw6Hc=";
  
-   meta = {
--    mainProgram = "node-client";
-+    mainProgram = "neovim-node-host";
-     description = "Nvim msgpack API client and remote plugin provider";
-     homepage = "https://github.com/neovim/node-client";
-     changelog = "https://github.com/neovim/node-client/releases/tag/v${version}";
+   subPackages = [ "cmd/kubectl-kuttl" ];
+ 

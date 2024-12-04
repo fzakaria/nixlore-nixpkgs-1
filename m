@@ -1,27 +1,17 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] 010editor: init at 15.0.1
-Date: Wed, 04 Dec 2024 22:34:01 +0000
-Message-ID: <331313.rc1870370313@nixpkgs.nixlore.dev>
-In-Reply-To: <331313.rc1870289904@nixpkgs.nixlore.dev>
-References: <331313@nixpkgs.nixlore.dev> <331313.rc1870289904@nixpkgs.nixlore.dev>
+Date: Wed, 04 Dec 2024 23:01:22 +0000
+Message-ID: <331313.r2480088865@nixpkgs.nixlore.dev>
+In-Reply-To: <331313@nixpkgs.nixlore.dev>
+References: <331313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331313#discussion_r1870370313
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331313#pullrequestreview-2480088865
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/_0/_010editor/package.nix b/pkgs/by-name/_0/_010editor/package.nix
-> @@ -0,0 +1,114 @@
-> [...]
-> +  dontConfigure = true;
-> +
-> +  nativeBuildInputs =
-> +    lib.optionals stdenv.hostPlatform.isLinux [
-> +      autoPatchelfHook
-> +      makeWrapper
-> +      qt5.wrapQtAppsHook
-> +      stdenv.cc.cc
+Approved.
 
-I could have sworn that it was necessary for the program to run, before, but apparently this isn't needed.
+Reviewed-by: nicoonoclaste <nicoonoclaste@users.noreply.github.com>

@@ -1,15 +1,17 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "9999years" <9999years@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grass: use default python version
-Date: Wed, 04 Dec 2024 18:41:36 +0000
-Message-ID: <359762.c2518254325@nixpkgs.nixlore.dev>
-In-Reply-To: <359762@nixpkgs.nixlore.dev>
-References: <359762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lib.packagesFromDirectoryRecursive: Improved documentation
+Date: Wed, 04 Dec 2024 19:01:41 +0000
+Message-ID: <359898.c2518321870@nixpkgs.nixlore.dev>
+In-Reply-To: <359898@nixpkgs.nixlore.dev>
+References: <359898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359762#issuecomment-2518254325
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359898#issuecomment-2518321870
+X-GitHub-Login: 9999years
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@landam , is it ok to update GRASS Python to 3.12 ?
+> Yes, there's a significant documentation refactor going on.
+
+Awesome, this looks a lot better so I'm really glad to see that! Thanks again for writing & submitting this

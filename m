@@ -1,40 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.line-profiler: 4.1.3 -> 4.2.0
-Date: Wed, 04 Dec 2024 15:32:07 +0000
-Message-ID: <361793.patch.6eceecf590a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.line-profiler: drop support for python 3.7
+Date: Wed, 04 Dec 2024 15:32:08 +0000
+Message-ID: <361793.patch.01a5cf08e5c4@nixpkgs.nixlore.dev>
 In-Reply-To: <361793@nixpkgs.nixlore.dev>
 References: <361793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361793/commits/6eceecf590a2a896b0349b7503668bc946dcac49
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361793/commits/01a5cf08e5c425c5a6d8799ef552a4d652599e06
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/line-profiler/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/line-profiler/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/line-profiler/default.nix b/pkgs/development/python-modules/line-profiler/default.nix
-index dce3a93374e0..11d65dd7c148 100644
+index 11d65dd7c148..91e77789b4b1 100644
 --- a/pkgs/development/python-modules/line-profiler/default.nix
 +++ b/pkgs/development/python-modules/line-profiler/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "line-profiler";
--  version = "4.1.3";
-+  version = "4.2.0";
+@@ -17,7 +17,7 @@ buildPythonPackage rec {
+   version = "4.2.0";
    format = "setuptools";
  
-   disabled = pythonOlder "3.6" || isPyPy;
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
+-  disabled = pythonOlder "3.6" || isPyPy;
++  disabled = pythonOlder "3.8" || isPyPy;
+ 
    src = fetchPypi {
      pname = "line_profiler";
-     inherit version;
--    hash = "sha256-5fESPDZywyGLoGPCO9ZKURWeRGSf7WeAuZPHgfte0xg=";
-+    hash = "sha256-CeEPJfh2UUOAs/rubek/sMIoq7qFgguhpZHds+tFGpY=";
-   };
- 
-   nativeBuildInputs = [

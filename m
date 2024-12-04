@@ -1,17 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] azure-artifacts-credprovider: init at 1.0.9
-Date: Sat, 09 Nov 2024 13:16:29 +0000
-Message-ID: <275285.r2425312839@nixpkgs.nixlore.dev>
-In-Reply-To: <275285@nixpkgs.nixlore.dev>
-References: <275285@nixpkgs.nixlore.dev>
+Subject: Re: Improve NixOS error messages for systemd.services config
+Date: Wed, 04 Dec 2024 21:24:54 +0000
+Message-ID: <275296.c2518592402@nixpkgs.nixlore.dev>
+In-Reply-To: <275296@nixpkgs.nixlore.dev>
+References: <275296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275285#pullrequestreview-2425312839
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/275296#issuecomment-2518592402
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+*blinks.*  Yes, better error reporting would be nice, be it on systemd options or for composed types in general.
 
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+I'm a bit confused how I ended up being in “notify maintainers” though  :joy_cat:

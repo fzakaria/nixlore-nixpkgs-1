@@ -1,21 +1,29 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] roslyn-ls: 4.12.0-3.24470.4 -> 4.13.0-3.24577.4
-Date: Wed, 04 Dec 2024 13:51:48 +0000
-Message-ID: <357963.c2517466705@nixpkgs.nixlore.dev>
-In-Reply-To: <357963@nixpkgs.nixlore.dev>
-References: <357963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] urh: 2.9.6 -> 2.9.8; install desktop file
+Date: Wed, 04 Dec 2024 14:35:14 +0000
+Message-ID: <357930.rc1869655643@nixpkgs.nixlore.dev>
+In-Reply-To: <357930.patch.ed052e8ac2f5@nixpkgs.nixlore.dev>
+References: <357930@nixpkgs.nixlore.dev> <357930.patch.ed052e8ac2f5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357963#issuecomment-2517466705
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357930#discussion_r1869655643
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Take a look at what I did here:
+> diff --git a/pkgs/by-name/ur/urh/package.nix b/pkgs/by-name/ur/urh/package.nix
+> @@ -1,22 +1,26 @@
+> [...]
+> +  version = "2.9.8";
+>  
+>    src = fetchFromGitHub {
+>      owner = "jopohl";
+>      repo = pname;
+>      rev = "refs/tags/v${version}";
+> -    sha256 = "sha256-4Fe2+BUdnVdNQHqZeftXLabn/vTzgyynOtqy0rAb0Rk=";
+> +    sha256 = "sha256-r3d80dzGwgf5Tuwt1IWGcmNbblwBNKTKKm+GGx1r2HE=";
 
-https://github.com/NixOS/nixpkgs/pull/361563/files#diff-a70a7b06dd87a3e3e5fb4233ac8418a17a8068b9ce926eb40674b28b3276d336R15
-
-Instead of combining the SDKs, we use a single SDK and pull the packages in from the others.
-
-This should fix the insecure warning without requiring the packages in the lock file.
+```suggestion
+    hash = "sha256-r3d80dzGwgf5Tuwt1IWGcmNbblwBNKTKKm+GGx1r2HE=";
+```

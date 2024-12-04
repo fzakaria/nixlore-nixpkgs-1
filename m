@@ -1,31 +1,27 @@
 From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] 010editor: init at 15.0.1
-Date: Wed, 04 Dec 2024 22:32:02 +0000
-Message-ID: <331313.rc1870368637@nixpkgs.nixlore.dev>
-In-Reply-To: <331313.rc1764596075@nixpkgs.nixlore.dev>
-References: <331313@nixpkgs.nixlore.dev> <331313.rc1764596075@nixpkgs.nixlore.dev>
+Date: Wed, 04 Dec 2024 22:34:01 +0000
+Message-ID: <331313.rc1870370313@nixpkgs.nixlore.dev>
+In-Reply-To: <331313.rc1870289904@nixpkgs.nixlore.dev>
+References: <331313@nixpkgs.nixlore.dev> <331313.rc1870289904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331313#discussion_r1870368637
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331313#discussion_r1870370313
 X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/_0/_010editor/package.nix b/pkgs/by-name/_0/_010editor/package.nix
-> @@ -0,0 +1,106 @@
+> @@ -0,0 +1,114 @@
 > [...]
-> +      "text/x-c++hdr"
-> +      "text/x-c++src"
-> +      "text/xml"
-> +    ];
-> +  };
+> +  dontConfigure = true;
 > +
-> +  meta = {
-> +    description = "Professional text and hex editor";
+> +  nativeBuildInputs =
+> +    lib.optionals stdenv.hostPlatform.isLinux [
+> +      autoPatchelfHook
+> +      makeWrapper
+> +      qt5.wrapQtAppsHook
+> +      stdenv.cc.cc
 
-Some packages have the same naming pattern, but it's really not that big of a deal for me either way.
-
-> ... but I'd be leery of listing “world's best” in a nixpkgs description, as users may perceive that as an endorsement on the part of the nixpkgs community 😅
-
-You certainly make a valid point there.
+I could have sworn that it was necessary for the program to run, before, but apparently this isn't needed.

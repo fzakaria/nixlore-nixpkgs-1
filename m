@@ -1,17 +1,43 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mariadb-galera: 26.4.20 -> 26.4.21
-Date: Wed, 04 Dec 2024 09:40:44 +0000
-Message-ID: <361467.r2477866574@nixpkgs.nixlore.dev>
-In-Reply-To: <361467@nixpkgs.nixlore.dev>
-References: <361467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] materialize: fix on darwin + various improvements
+Date: Wed, 04 Dec 2024 09:58:24 +0000
+Message-ID: <361500.c2516757120@nixpkgs.nixlore.dev>
+In-Reply-To: <361500@nixpkgs.nixlore.dev>
+References: <361500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361467#pullrequestreview-2477866574
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361500#issuecomment-2516757120
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: Izorkin <Izorkin@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 361500`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- materialize
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- materialize
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- materialize
+
+---
+### `aarch64-darwin`

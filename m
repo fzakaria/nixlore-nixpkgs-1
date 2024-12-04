@@ -1,40 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] liblouis: 3.31.0 -> 3.32.0
-Date: Wed, 04 Dec 2024 23:34:09 +0000
-Message-ID: <361909.patch.b28a0cdee116@nixpkgs.nixlore.dev>
-In-Reply-To: <361909@nixpkgs.nixlore.dev>
-References: <361909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] zfs: warnIf kernel is not LTS, add LTS flag to kernels
+Date: Wed, 04 Dec 2024 23:35:11 +0000
+Message-ID: <361573.c2518772555@nixpkgs.nixlore.dev>
+In-Reply-To: <361573@nixpkgs.nixlore.dev>
+References: <361573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361909/commits/b28a0cdee116836e933a5f205ae3a99f022335bc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361573#issuecomment-2518772555
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/liblouis/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+After rereading this I also tend to think that the wording here is too alarmistic. Essentially you are trying to do three things here
 
-diff --git a/pkgs/by-name/li/liblouis/package.nix b/pkgs/by-name/li/liblouis/package.nix
-index f0d0cc09e9c1..7cdcfdd680fc 100644
---- a/pkgs/by-name/li/liblouis/package.nix
-+++ b/pkgs/by-name/li/liblouis/package.nix
-@@ -13,7 +13,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "liblouis";
--  version = "3.31.0";
-+  version = "3.32.0";
- 
-   outputs = [ "out" "dev" "info" "doc" ]
-     # configure: WARNING: cannot generate manual pages while cross compiling
-@@ -23,7 +23,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "liblouis";
-     repo = "liblouis";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-0OnIvRwoL7GsuQPXJixA0DRf/tf8CNqwe9lHSahQbwk=";
-+    hash = "sha256-gub/XUwbM7wzeQ0eXtpqaWxPDhlksVW7xSnFB6oXNyQ=";
-   };
- 
-   strictDeps = true;
+1) tell people about the factual problem, that sometimes the LTS kernel is the only maintained zfs-compatible kernel version, at which point they will need to switch to the LTS kernel to update.
+2) scare people away from this setup
+3) hammer in the point that they should not ask for support.
+
+I would like this PR to be reduced to 1). That would also make it much less wordy.
+
+Maybe we can put one sentence into the option description. "You have been warned of this problem. nixpkgs will not keep insecure kernels around when this happens." If this is the position that the kernel maintainers have consensus on and are still getting annoyed by these requests in-spite of the warning.
+
+Words like "unsupported" and "will break" seem inappropriate to me, especially at places where they stand without 1). Using stable zfs with a stable kernel, which is officially supported by that zfs version should be supported in nixos. And telling people that their filesystem will break is very scary and while technically true if you mean "breaking eval" it is the wrong wording imo.

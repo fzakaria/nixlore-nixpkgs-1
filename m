@@ -1,27 +1,24 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "oddlama" <oddlama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] raylib: 5.0 -> 5.5, cleanup/fix, add diniamo as a maintainer
-Date: Wed, 04 Dec 2024 09:14:36 +0000
-Message-ID: <357729.rc1869031785@nixpkgs.nixlore.dev>
-In-Reply-To: <357729.rc1865448280@nixpkgs.nixlore.dev>
-References: <357729@nixpkgs.nixlore.dev> <357729.rc1865448280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kanidm: add support for multiple versions
+Date: Wed, 04 Dec 2024 11:49:48 +0000
+Message-ID: <357734.rc1869334420@nixpkgs.nixlore.dev>
+In-Reply-To: <357734.patch.dda17ad20cc3@nixpkgs.nixlore.dev>
+References: <357734@nixpkgs.nixlore.dev> <357734.patch.dda17ad20cc3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357729#discussion_r1869031785
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357734#discussion_r1869334420
+X-GitHub-Login: oddlama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ra/raylib/package.nix b/pkgs/by-name/ra/raylib/package.nix
-> @@ -1,85 +1,80 @@
-> [...]
-> -    ++ lib.optionals stdenv.hostPlatform.isLinux [ mesa libXi libXcursor libXrandr libXinerama ]
-> -    ++ lib.optionals stdenv.hostPlatform.isDarwin [ Carbon Cocoa ]
-> -    ++ lib.optional alsaSupport alsa-lib
-> -    ++ lib.optional pulseSupport libpulseaudio;
-> +      inherit pname;
-> +      version = "5.5";
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -1913,6 +1913,9 @@ with pkgs;
 >  
-> -  propagatedBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [ libGLU libX11 ]
+>    gopass-summon-provider = callPackage ../tools/security/gopass/summon.nix { };
+>  
+> +  kanidm_1_3 = callPackage ../by-name/ka/kanidm/1_3.nix { };
+> +  kanidm_1_4 = callPackage ../by-name/ka/kanidm/1_4.nix { };
+> +
 
-I'll answer your question then. Propagate those libraries because they are required for the majority, if not all, downstream consumers of Raylib. If they are not used downstream, then they are not part of the runtime closure.
+Can we move this to around line ~11700 (category 'servers')? We already have `kanidmWithSecretProvisioning` declared there

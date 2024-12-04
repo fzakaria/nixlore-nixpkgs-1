@@ -1,27 +1,19 @@
 From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] fetchgit{,hub}: add tag argument
-Date: Wed, 04 Dec 2024 20:20:20 +0000
-Message-ID: <355973.rc1870229754@nixpkgs.nixlore.dev>
-In-Reply-To: <355973.patch.e9a31f51468e@nixpkgs.nixlore.dev>
-References: <355973@nixpkgs.nixlore.dev> <355973.patch.e9a31f51468e@nixpkgs.nixlore.dev>
+Date: Wed, 04 Dec 2024 20:23:55 +0000
+Message-ID: <355973.r2479397822@nixpkgs.nixlore.dev>
+In-Reply-To: <355973@nixpkgs.nixlore.dev>
+References: <355973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355973#discussion_r1870229754
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355973#pullrequestreview-2479397822
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/fetchgithub/default.nix b/pkgs/build-support/fetchgithub/default.nix
-> @@ -11,11 +14,16 @@ lib.makeOverridable (
-> [...]
->  
->    position = (if args.meta.description or null != null
->      then builtins.unsafeGetAttrPos "description" args.meta
-> -    else builtins.unsafeGetAttrPos "rev" args
-> +    else if tag != null then
-> +      builtins.unsafeGetAttrPos "tag" args
-> +    else
-> +      builtins.unsafeGetAttrPos "rev" args
+Approved.
 
-This is tricky and excellent, nice work.
+Thank you so much for taking the time to make these fetchers work this way, @Atemu. I really appreciate it. It looks great and works great. I have a nit with the message -- take it if you want.
+
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>

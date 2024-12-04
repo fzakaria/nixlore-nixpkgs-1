@@ -1,27 +1,27 @@
-From: "lucperkins" <lucperkins@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] upbound: 0.34.0 -> 0.35.3
-Date: Wed, 04 Dec 2024 06:52:51 +0000
-Message-ID: <356864.rc1868809177@nixpkgs.nixlore.dev>
-In-Reply-To: <356864.patch.3505d1484aab@nixpkgs.nixlore.dev>
-References: <356864@nixpkgs.nixlore.dev> <356864.patch.3505d1484aab@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] knock: init at 0.8
+Date: Wed, 04 Dec 2024 07:28:45 +0000
+Message-ID: <356740.rc1868847016@nixpkgs.nixlore.dev>
+In-Reply-To: <356740.patch.bed6f9f48317@nixpkgs.nixlore.dev>
+References: <356740@nixpkgs.nixlore.dev> <356740.patch.bed6f9f48317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356864#discussion_r1868809177
-X-GitHub-Login: lucperkins
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356740#discussion_r1868847016
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/up/upbound/package.nix b/pkgs/by-name/up/upbound/package.nix
-> @@ -1,32 +1,78 @@
+> diff --git a/pkgs/by-name/kn/knock/package.nix b/pkgs/by-name/kn/knock/package.nix
+> @@ -0,0 +1,47 @@
 > [...]
-> +  nativeInstallCheckInputs = [
-> +    versionCheckHook
->    ];
-> 
-> -  meta = with lib; {
-> -    description =
-> -      "CLI for interacting with Upbound Cloud, Upbound Enterprise, and Universal Crossplane (UXP)";
-> +  system = system;
+> +
+> +  postPatch = ''
+> +    substituteInPlace Makefile.am \
+> +      --replace-fail "sbin_PROGRAMS = knockd" "bin_PROGRAMS += knockd" \
+> +      --replace-fail "dist_sbin_SCRIPTS = src/knock_helper_ipt.sh" "" \
+> +      --replace-fail "sysconf_DATA = knockd.conf" "" \
+> +      --replace-fail "dist_doc_DATA = README.md TODO ChangeLog COPYING" "" \
+> +      --replace-fail "src/knock_helper_ipt.sh" ""
 
-Using `inherit` would be more idiomatic here
+Please use patch instead, this looks painful

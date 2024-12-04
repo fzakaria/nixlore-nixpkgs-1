@@ -1,20 +1,38 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] python312Packages.lottie: 0.7.0 -> 0.7.1
-Date: Wed, 04 Dec 2024 12:04:16 +0000
-Message-ID: <361737@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.lottie: 0.7.0 -> 0.7.1
+Date: Wed, 04 Dec 2024 12:04:17 +0000
+Message-ID: <361737.patch.ef84dacd02c3@nixpkgs.nixlore.dev>
+In-Reply-To: <361737@nixpkgs.nixlore.dev>
+References: <361737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361737
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361737/commits/ef84dacd02c350c8d9fc47e0f8f2f14a0ae9789a
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #361686.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit f04f58809dab6715e460973eaae2a085474c776d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/361737
-base-commit: 0db1ca6d15e56f65f36dc362681a65d1e8033120
+ pkgs/development/python-modules/lottie/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/lottie/default.nix b/pkgs/development/python-modules/lottie/default.nix
+index a1ced236e8c8..91f375d664e3 100644
+--- a/pkgs/development/python-modules/lottie/default.nix
++++ b/pkgs/development/python-modules/lottie/default.nix
+@@ -7,12 +7,12 @@
+ }:
+ buildPythonPackage rec {
+   pname = "lottie";
+-  version = "0.7.0";
++  version = "0.7.1";
+   pyproject = true;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-oyQvi6NwUfvddQPs0WggOgjkrybxe+LsygimSvHn08E=";
++    hash = "sha256-If05yOaLsfBDvVxmnDxgxwqc3lkCjTW8YV3e+S9CU2o=";
+   };
+ 
+   build-system = [ setuptools ];

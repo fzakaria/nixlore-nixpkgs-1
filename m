@@ -1,21 +1,32 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] upscaler: 1.4.0 -> 1.4.1
-Date: Wed, 04 Dec 2024 21:16:02 +0000
-Message-ID: <361670.r2479921848@nixpkgs.nixlore.dev>
-In-Reply-To: <361670@nixpkgs.nixlore.dev>
-References: <361670@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] staging-next 2024-12-04
+Date: Wed, 04 Dec 2024 21:19:44 +0000
+Message-ID: <361878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361670#pullrequestreview-2479921848
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361878
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+We ended up containing `staging` up to 2024-12-10.
 
-Confirmed this works on x86-64_linux.
-Sadly can't run nixpkgs-review until my new ram arrives, so a run and execute will have to suffice until ofborg gets done.
-I did see this update, but wanted to see whether ryantm bot would pick it up, seems that is not the case. So i'll update when i see it in the future.
+##### Helpful links
 
-Reviewed-by: GrimmTheShrimp <GrimmTheShrimp@users.noreply.github.com>
+- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
+- important jobs:
+  https://hydra.nixos.org/job/nixpkgs/staging-next/unstable#tabs-constituents
+  https://hydra.nixos.org/job/nixos/staging-next-small/tested
+- jobsets:
+  https://hydra.nixos.org/jobset/nixpkgs/staging-next
+  https://hydra.nixos.org/jobset/nixos/staging-next-small
+- nix-review reports: https://malob.github.io/nix-review-tools-reports/
+- previous staging-next: https://github.com/NixOS/nixpkgs/pull/360437
+- next staging-next: https://github.com/NixOS/nixpkgs/pull/371501
+##### Important breakages
+_nothing notable so far_
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/361878
+base-commit: 605126dd327c1bf71411f5c0f4d2739ae641d2f9

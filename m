@@ -1,13 +1,13 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] neovim-node-client: init at 5.3.0
-Date: Wed, 04 Dec 2024 22:16:06 +0000
-Message-ID: <317333.rc1870353786@nixpkgs.nixlore.dev>
+Date: Wed, 04 Dec 2024 23:19:22 +0000
+Message-ID: <317333.rc1870406257@nixpkgs.nixlore.dev>
 In-Reply-To: <317333.rc1870308585@nixpkgs.nixlore.dev>
 References: <317333@nixpkgs.nixlore.dev> <317333.rc1870308585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317333#discussion_r1870353786
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317333#discussion_r1870406257
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  meta = {
 > +    mainProgram = "node-client";
 
-Well, this PR was merged a few days ago, so you would probably want to file a fixup PR
+I won't do that. The author of this PR or the reviewers should.

@@ -1,17 +1,17 @@
-From: "matt1432" <matt1432@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ESPHome module: Failure to compile firmware because of DynamicUsers
-Date: Mon, 02 Dec 2024 21:36:17 +0000
-Message-ID: <339557.c2512963245@nixpkgs.nixlore.dev>
-In-Reply-To: <339557@nixpkgs.nixlore.dev>
-References: <339557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] inputstream-adaptive: add symlink to libcdm_aarch64_loader, remove symlink for libssd_wv
+Date: Wed, 04 Dec 2024 11:35:10 +0000
+Message-ID: <339580.r2478273539@nixpkgs.nixlore.dev>
+In-Reply-To: <339580@nixpkgs.nixlore.dev>
+References: <339580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/339557#issuecomment-2512963245
-X-GitHub-Login: matt1432
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339580#pullrequestreview-2478273539
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @matt1432 Did you figure out this issue?
+Approved.
 
-I still have to use the workaround that is in my original message
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

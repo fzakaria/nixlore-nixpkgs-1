@@ -1,62 +1,46 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubernetes-kcp.tests: fix the eval
-Date: Wed, 04 Dec 2024 06:15:07 +0000
-Message-ID: <361669.patch.c2e85f96e629@nixpkgs.nixlore.dev>
-In-Reply-To: <361669@nixpkgs.nixlore.dev>
-References: <361669@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] upscaler: 1.4.0 -> 1.4.1
+Date: Wed, 04 Dec 2024 06:15:31 +0000
+Message-ID: <361670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361669/commits/c2e85f96e629fd4f22e23f709e6c09157bc10ccc
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361670
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change the eval fails as:
 
-    $ nix build --no-link -f. kubernetes-kcp.tests
-    error:
-       … while evaluating the attribute 'version'
-         at pkgs/by-name/ku/kubernetes-kcp/package.nix:52:3:
-           51|
-           52|   passthru.tests.version = testers.testVersion {
-             |   ^
-           53|     command = "kcp --version";
+## Things done
 
-       … from call site
-         at pkgs/by-name/ku/kubernetes-kcp/package.nix:52:28:
-           51|
-           52|   passthru.tests.version = testers.testVersion {
-             |                            ^
-           53|     command = "kcp --version";
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-       error: function 'testVersion' called without required argument 'package'
-       at pkgs/build-support/testers/default.nix:66:5:
-           65|   testVersion =
-           66|     { package,
-             |     ^
-           67|       command ? "${package.meta.mainProgram or package.pname or package.name} --version",
 ---
- pkgs/by-name/ku/kubernetes-kcp/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/by-name/ku/kubernetes-kcp/package.nix b/pkgs/by-name/ku/kubernetes-kcp/package.nix
-index 7a5ff9afea4b..fa73327a3c70 100644
---- a/pkgs/by-name/ku/kubernetes-kcp/package.nix
-+++ b/pkgs/by-name/ku/kubernetes-kcp/package.nix
-@@ -5,6 +5,7 @@
-   fetchFromGitHub,
-   installShellFiles,
-   testers,
-+  kubernetes-kcp,
- }:
- 
- buildGoModule rec {
-@@ -50,6 +51,7 @@ buildGoModule rec {
-   '';
- 
-   passthru.tests.version = testers.testVersion {
-+    package = kubernetes-kcp;
-     command = "kcp --version";
-     # NOTE: Once the go.mod version is pulled in, the version info here needs
-     # to be also updated.
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/361670
+base-commit: 66056e11e31ec407bb6ae0dc779562f69ff249fe

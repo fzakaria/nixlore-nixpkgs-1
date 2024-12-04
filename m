@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "ThinkChaos" <ThinkChaos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] filesender: FIX: missing format definition.
-Date: Tue, 03 Dec 2024 08:40:23 +0000
-Message-ID: <316885.merged.1733215223@nixpkgs.nixlore.dev>
-In-Reply-To: <316885@nixpkgs.nixlore.dev>
-References: <316885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/grub: add new implementation of `install-grub.pl`
+Date: Wed, 04 Dec 2024 00:35:10 +0000
+Message-ID: <317026.rc1868538460@nixpkgs.nixlore.dev>
+In-Reply-To: <317026.rc1866858456@nixpkgs.nixlore.dev>
+References: <317026@nixpkgs.nixlore.dev> <317026.rc1866858456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316885
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317026#discussion_r1868538460
+X-GitHub-Login: ThinkChaos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ca55ed1674785acca6a9beab9597bd21a8d3d762.
+> diff --git a/pkgs/by-name/in/install-grub-ng/src/builder.rs b/pkgs/by-name/in/install-grub-ng/src/builder.rs
+
+I forgot that part of the RFC, fine by me as is!

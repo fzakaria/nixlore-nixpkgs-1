@@ -1,19 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313: 3.13.0 -> 3.13.1
-Date: Wed, 04 Dec 2024 14:13:57 +0000
-Message-ID: <361632.r2478815384@nixpkgs.nixlore.dev>
-In-Reply-To: <361632@nixpkgs.nixlore.dev>
-References: <361632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mollysocket: 1.5.3 -> 1.5.4
+Date: Wed, 04 Dec 2024 14:14:20 +0000
+Message-ID: <361610.r2478816983@nixpkgs.nixlore.dev>
+In-Reply-To: <361610@nixpkgs.nixlore.dev>
+References: <361610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361632#pullrequestreview-2478815384
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361610#pullrequestreview-2478816983
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM
-
-Reviewed-by: natsukium <natsukium@users.noreply.github.com>
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

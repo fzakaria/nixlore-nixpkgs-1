@@ -1,27 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ci: init get-merge-commit workflow
-Date: Wed, 04 Dec 2024 17:00:50 +0000
-Message-ID: <361494.rc1869949694@nixpkgs.nixlore.dev>
-In-Reply-To: <361494.rc1869949503@nixpkgs.nixlore.dev>
-References: <361494@nixpkgs.nixlore.dev> <361494.rc1869949503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.torchtnt: init at 0.2.4
+Date: Wed, 04 Dec 2024 17:04:26 +0000
+Message-ID: <361470.c2518040729@nixpkgs.nixlore.dev>
+In-Reply-To: <361470@nixpkgs.nixlore.dev>
+References: <361470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361494#discussion_r1869949694
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361470#issuecomment-2518040729
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/actions/get-merge-commit/action.yml b/.github/actions/get-merge-commit/action.yml
-> @@ -0,0 +1,35 @@
-> [...]
-> +
-> +outputs:
-> +  mergedSha:
-> +    description: "The merge commit SHA"
-> +    value: ${{ steps.merged-sha-generator.outputs.mergedSha }}
-> +
-> +runs:
-> +  using: "composite"
-
-CC @azuwis
+thanks @GaetanLepage for the help !

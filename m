@@ -1,47 +1,132 @@
-From: "lpzimmermann" <lpzimmermann@users.noreply.github.com>
+From: "Lucien Zimmermann" <lucien.zimmermann@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jetbrains-toolbox: support aarch64-darwin and aarch64-linux
-Date: Wed, 04 Dec 2024 15:56:00 +0000
-Message-ID: <361800@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jetbrains-toolbox: support aarch64-darwin and aarch64-linux
+Date: Wed, 04 Dec 2024 15:56:01 +0000
+Message-ID: <361800.patch.d18b3b6adc8b@nixpkgs.nixlore.dev>
+In-Reply-To: <361800@nixpkgs.nixlore.dev>
+References: <361800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361800
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361800/commits/d18b3b6adc8b6875deedfa983af4875cb4879b26
 X-GitHub-Login: lpzimmermann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added support for `aarch64-darwin` and `aarch64-darwin`
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/je/jetbrains-toolbox/package.nix | 71 ++++++++++++++-----
+ 1 file changed, 54 insertions(+), 17 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/361800
-base-commit: a574f2b68d3efd056189b1359cae188e5aa32f47
+diff --git a/pkgs/by-name/je/jetbrains-toolbox/package.nix b/pkgs/by-name/je/jetbrains-toolbox/package.nix
+index 2a66577c476b..bea859c9281f 100644
+--- a/pkgs/by-name/je/jetbrains-toolbox/package.nix
++++ b/pkgs/by-name/je/jetbrains-toolbox/package.nix
+@@ -1,5 +1,6 @@
+ { stdenv
+ , lib
++, fetchurl
+ , fetchzip
+ , copyDesktopItems
+ , makeWrapper
+@@ -8,16 +9,32 @@
+ , icu
+ , genericUpdater
+ , writeShellScript
++, undmg
++, unzip
+ }:
+ let
+   pname = "jetbrains-toolbox";
+   version = "2.5.1.34629";
+ 
+-  src = fetchzip {
+-    url = "https://download.jetbrains.com/toolbox/jetbrains-toolbox-${version}.tar.gz";
+-    hash = "sha256-YaMlvgktoa738grHarJX2Uh5PZ7qHuASyJBcUhMssEI=";
+-    stripRoot = false;
+-  };
++  src =
++    if stdenv.system == "x86_64-linux" then (
++      fetchzip {
++        url = "https://download.jetbrains.com/toolbox/jetbrains-toolbox-${version}.tar.gz";
++        hash = "sha256-YaMlvgktoa738grHarJX2Uh5PZ7qHuASyJBcUhMssEI=";
++        stripRoot = false;
++      })
++    else if stdenv.system == "aarch64-linux" then (
++      fetchzip {
++        url = "https://download.jetbrains.com/toolbox/jetbrains-toolbox-${version}-arm64.tar.gz";
++        hash = "sha256-rTGzSmbm7WyKAls6Len2C27JJssGR7vZooy2qq6ZE/o=";
++        stripRoot = false;
++      })
++    else if stdenv.system == "aarch64-darwin" then (
++      fetchurl {
++        url = "https://download.jetbrains.com/toolbox/jetbrains-toolbox-${version}-arm64.dmg";
++        hash = "sha256-x5/Qeg/Ih0JDMvxI+TOk4wg6Y3xNR8x4NVoq8OXvdiE=";
++      })
++    else throw "Unsupported platform";
+ 
+   appimageContents = runCommand "${pname}-extracted"
+     {
+@@ -38,24 +55,40 @@ let
+     inherit pname version;
+     src = appimageContents;
+   };
++
++  darwinappname = "JetBrains Toolbox";
+ in
+ stdenv.mkDerivation {
+-  inherit pname version src appimage;
++  inherit pname version src;
++
++  nativeBuildInputs =
++    [ makeWrapper ]
++    ++ lib.optionals stdenv.isLinux [ copyDesktopItems ]
++    ++ lib.optionals stdenv.isDarwin [ undmg unzip ];
+ 
+-  nativeBuildInputs = [ makeWrapper copyDesktopItems ];
++  sourceRoot = lib.optionalString stdenv.isDarwin "${darwinappname}.app";
+ 
+-  installPhase = ''
+-    runHook preInstall
++  installPhase =
++    if stdenv.isLinux then ''
++      runHook preInstall
+ 
+-    install -Dm644 ${appimageContents}/.DirIcon $out/share/icons/hicolor/scalable/apps/jetbrains-toolbox.svg
+-    makeWrapper ${appimage}/bin/jetbrains-toolbox $out/bin/jetbrains-toolbox \
+-      --append-flags "--update-failed" \
+-      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [icu]}
++      install -Dm644 ${appimageContents}/.DirIcon $out/share/icons/hicolor/scalable/apps/jetbrains-toolbox.svg
++      makeWrapper ${appimage}/bin/jetbrains-toolbox $out/bin/jetbrains-toolbox \
++        --append-flags "--update-failed" \
++        --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [icu]}
+ 
+-    runHook postInstall
+-  '';
++      runHook postInstall
++    ''
++    else if stdenv.isDarwin then ''
++      runHook preInstall
++      mkdir -p $out/{Applications/'${darwinappname}.app',bin}
++      cp -R . $out/Applications/'${darwinappname}.app'
++      makeWrapper $out/Applications/'${darwinappname}.app'/Contents/MacOS/${pname} $out/bin/${pname}
++      runHook postInstall
++    ''
++    else throw "Unsupported platform";
+ 
+-  desktopItems = [ "${appimageContents}/jetbrains-toolbox.desktop" ];
++  desktopItems = lib.optional stdenv.isLinux "${appimageContents}/jetbrains-toolbox.desktop";
+ 
+   # Disabling the tests, this seems to be very difficult to test this app.
+   doCheck = false;
+@@ -72,7 +105,11 @@ stdenv.mkDerivation {
+     homepage = "https://jetbrains.com/";
+     license = licenses.unfree;
+     maintainers = with maintainers; [ AnatolyPopov ];
+-    platforms = [ "x86_64-linux" ];
++    platforms = [
++      "x86_64-linux"
++      "aarch64-linux"
++      "aarch64-darwin"
++    ];
+     mainProgram = "jetbrains-toolbox";
+   };
+ }

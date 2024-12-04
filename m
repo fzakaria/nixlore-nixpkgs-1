@@ -1,47 +1,77 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.trio: 0.26.2 -> 0.27.0
-Date: Wed, 04 Dec 2024 15:35:36 +0000
-Message-ID: <361794@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.trio: 0.26.2 -> 0.27.0
+Date: Wed, 04 Dec 2024 15:35:37 +0000
+Message-ID: <361794.patch.57824b047bd6@nixpkgs.nixlore.dev>
+In-Reply-To: <361794@nixpkgs.nixlore.dev>
+References: <361794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361794
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361794/commits/57824b047bd69e92f5cf824682a1a6922e5bf99f
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/python-trio/trio/blob/v0.27.0/docs/source/history.rst
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/trio/default.nix | 10 +++++++---
+ pkgs/top-level/python-packages.nix               |  4 +---
+ 2 files changed, 8 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/361794
-base-commit: afbe7747413c3f348073f5e84b4a6e5caa0c07f4
+diff --git a/pkgs/development/python-modules/trio/default.nix b/pkgs/development/python-modules/trio/default.nix
+index a29bcd842401..f9cc2f20e19c 100644
+--- a/pkgs/development/python-modules/trio/default.nix
++++ b/pkgs/development/python-modules/trio/default.nix
+@@ -18,7 +18,6 @@
+ 
+   # tests
+   astor,
+-  coreutils,
+   jedi,
+   pyopenssl,
+   pytestCheckHook,
+@@ -36,7 +35,7 @@ let
+ in
+ buildPythonPackage rec {
+   pname = "trio";
+-  version = "0.26.2";
++  version = "0.27.0";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.8";
+@@ -45,7 +44,7 @@ buildPythonPackage rec {
+     owner = "python-trio";
+     repo = "trio";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-Vlm6lEMKKfwmhbeefPjxm3vz1zFRUEGOCHXLcZKQcIo=";
++    hash = "sha256-VJVGMhoLISCtNh56E7ssKXBPh4/WvUbFyKUbnWvqd0s=";
+   };
+ 
+   build-system = [ setuptools ];
+@@ -77,6 +76,11 @@ buildPythonPackage rec {
+     PYTHONPATH=$PWD/src:$PYTHONPATH
+   '';
+ 
++  pytestFlagsArray = [
++    "-W"
++    "ignore::DeprecationWarning"
++  ];
++
+   # It appears that the build sandbox doesn't include /etc/services, and these tests try to use it.
+   disabledTests = [
+     "getnameinfo"
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 69f663e1473b..ef97bedb953b 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -16264,9 +16264,7 @@ self: super: with self; {
+ 
+   trino-python-client = callPackage ../development/python-modules/trino-python-client { };
+ 
+-  trio = callPackage ../development/python-modules/trio {
+-    inherit (pkgs) coreutils;
+-  };
++  trio = callPackage ../development/python-modules/trio { };
+ 
+   trio-asyncio = callPackage ../development/python-modules/trio-asyncio { };
+ 

@@ -1,38 +1,90 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dixslyf" <dixslyf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.lottie: 0.7.0 -> 0.7.1
-Date: Wed, 04 Dec 2024 12:04:17 +0000
-Message-ID: <361737.patch.ef84dacd02c3@nixpkgs.nixlore.dev>
-In-Reply-To: <361737@nixpkgs.nixlore.dev>
-References: <361737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] catppuccin-cursors: 1.0.1 -> 1.0.2
+Date: Wed, 04 Dec 2024 12:07:06 +0000
+Message-ID: <361713.c2517163170@nixpkgs.nixlore.dev>
+In-Reply-To: <361713@nixpkgs.nixlore.dev>
+References: <361713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361737/commits/ef84dacd02c350c8d9fc47e0f8f2f14a0ae9789a
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361713#issuecomment-2517163170
+X-GitHub-Login: dixslyf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f04f58809dab6715e460973eaae2a085474c776d)
----
- pkgs/development/python-modules/lottie/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/lottie/default.nix b/pkgs/development/python-modules/lottie/default.nix
-index a1ced236e8c8..91f375d664e3 100644
---- a/pkgs/development/python-modules/lottie/default.nix
-+++ b/pkgs/development/python-modules/lottie/default.nix
-@@ -7,12 +7,12 @@
- }:
- buildPythonPackage rec {
-   pname = "lottie";
--  version = "0.7.0";
-+  version = "0.7.1";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-oyQvi6NwUfvddQPs0WggOgjkrybxe+LsygimSvHn08E=";
-+    hash = "sha256-If05yOaLsfBDvVxmnDxgxwqc3lkCjTW8YV3e+S9CU2o=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 361713`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 65 packages built:
+
+- catppuccin-cursors
+- catppuccin-cursors.frappeBlue
+- catppuccin-cursors.frappeDark
+- catppuccin-cursors.frappeFlamingo
+- catppuccin-cursors.frappeGreen
+- catppuccin-cursors.frappeLavender
+- catppuccin-cursors.frappeLight
+- catppuccin-cursors.frappeMaroon
+- catppuccin-cursors.frappeMauve
+- catppuccin-cursors.frappePeach
+- catppuccin-cursors.frappePink
+- catppuccin-cursors.frappeRed
+- catppuccin-cursors.frappeRosewater
+- catppuccin-cursors.frappeSapphire
+- catppuccin-cursors.frappeSky
+- catppuccin-cursors.frappeTeal
+- catppuccin-cursors.frappeYellow
+- catppuccin-cursors.latteBlue
+- catppuccin-cursors.latteDark
+- catppuccin-cursors.latteFlamingo
+- catppuccin-cursors.latteGreen
+- catppuccin-cursors.latteLavender
+- catppuccin-cursors.latteLight
+- catppuccin-cursors.latteMaroon
+- catppuccin-cursors.latteMauve
+- catppuccin-cursors.lattePeach
+- catppuccin-cursors.lattePink
+- catppuccin-cursors.latteRed
+- catppuccin-cursors.latteRosewater
+- catppuccin-cursors.latteSapphire
+- catppuccin-cursors.latteSky
+- catppuccin-cursors.latteTeal
+- catppuccin-cursors.latteYellow
+- catppuccin-cursors.macchiatoBlue
+- catppuccin-cursors.macchiatoDark
+- catppuccin-cursors.macchiatoFlamingo
+- catppuccin-cursors.macchiatoGreen
+- catppuccin-cursors.macchiatoLavender
+- catppuccin-cursors.macchiatoLight
+- catppuccin-cursors.macchiatoMaroon
+- catppuccin-cursors.macchiatoMauve
+- catppuccin-cursors.macchiatoPeach
+- catppuccin-cursors.macchiatoPink
+- catppuccin-cursors.macchiatoRed
+- catppuccin-cursors.macchiatoRosewater
+- catppuccin-cursors.macchiatoSapphire
+- catppuccin-cursors.macchiatoSky
+- catppuccin-cursors.macchiatoTeal
+- catppuccin-cursors.macchiatoYellow
+- catppuccin-cursors.mochaBlue
+- catppuccin-cursors.mochaDark
+- catppuccin-cursors.mochaFlamingo
+- catppuccin-cursors.mochaGreen
+- catppuccin-cursors.mochaLavender
+- catppuccin-cursors.mochaLight
+- catppuccin-cursors.mochaMaroon
+- catppuccin-cursors.mochaMauve
+- catppuccin-cursors.mochaPeach
+- catppuccin-cursors.mochaPink
+- catppuccin-cursors.mochaRed
+- catppuccin-cursors.mochaRosewater
+- catppuccin-cursors.mochaSapphire
+- catppuccin-cursors.mochaSky
+- catppuccin-cursors.mochaTeal
+- catppuccin-cursors.mochaYellow

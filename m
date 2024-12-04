@@ -1,15 +1,27 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.jupyterlab-server: remove jupyterlab_server.pytest_plugin from import checks
-Date: Wed, 04 Dec 2024 11:34:07 +0000
-Message-ID: <360165.merged.1733312047@nixpkgs.nixlore.dev>
-In-Reply-To: <360165@nixpkgs.nixlore.dev>
-References: <360165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nexusmods-app: 0.6.3 -> 0.7.0
+Date: Wed, 04 Dec 2024 12:58:03 +0000
+Message-ID: <360174.c2517278764@nixpkgs.nixlore.dev>
+In-Reply-To: <360174@nixpkgs.nixlore.dev>
+References: <360174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360165
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360174#issuecomment-2517278764
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f83811b938cd4782103a40d853323d57f55475f1.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 360174`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- nexusmods-app
+- nexusmods-app-unfree

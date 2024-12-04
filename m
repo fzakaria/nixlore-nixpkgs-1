@@ -1,41 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] python312Packages.pydaikin: 2.13.7 -> 2.13.8
-Date: Wed, 04 Dec 2024 21:20:25 +0000
-Message-ID: <361878.patch.ac9f75432980@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] python312Packages.pysuez: 1.3.2 -> 1.3.5
+Date: Wed, 04 Dec 2024 21:20:26 +0000
+Message-ID: <361878.patch.5d770574c272@nixpkgs.nixlore.dev>
 In-Reply-To: <361878@nixpkgs.nixlore.dev>
 References: <361878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361878/commits/ac9f7543298030d0fcdd8c0d7c9c9bb3e4db7313
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361878/commits/5d770574c272a70f95b31754f7fa0682fb7c3509
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/fredrike/pydaikin/releases/tag/v2.13.8
+https://github.com/jb101010-2/pySuez/releases/tag/v1.3.5
 ---
- pkgs/development/python-modules/pydaikin/default.nix | 4 ++--
+ pkgs/development/python-modules/pysuez/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pydaikin/default.nix b/pkgs/development/python-modules/pydaikin/default.nix
-index 140a13f6678d..b94d55236f82 100644
---- a/pkgs/development/python-modules/pydaikin/default.nix
-+++ b/pkgs/development/python-modules/pydaikin/default.nix
-@@ -15,7 +15,7 @@
+diff --git a/pkgs/development/python-modules/pysuez/default.nix b/pkgs/development/python-modules/pysuez/default.nix
+index 51083d78558a..845f9cda0fd2 100644
+--- a/pkgs/development/python-modules/pysuez/default.nix
++++ b/pkgs/development/python-modules/pysuez/default.nix
+@@ -10,7 +10,7 @@
  
  buildPythonPackage rec {
-   pname = "pydaikin";
--  version = "2.13.7";
-+  version = "2.13.8";
+   pname = "pysuez";
+-  version = "1.3.2";
++  version = "1.3.5";
    pyproject = true;
  
-   disabled = pythonOlder "3.11";
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-     owner = "fredrike";
-     repo = "pydaikin";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-pLr878LbflRlHzDjarwDLQFHbRZjRvlAZEqP1tfVBNA=";
-+    hash = "sha256-folK2uZN2HtSXpRuhuHV42r1KrNWZX0ai/XO2OE8UFs=";
+   disabled = pythonOlder "3.8";
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
+     owner = "jb101010-2";
+     repo = "pySuez";
+     tag = version;
+-    hash = "sha256-aThZN5Ece9zzEICjLj2HmYoLwDhd7rft3Il3kM73h7M=";
++    hash = "sha256-BG5nX2S+WV0Bdwm/cvm+mGO1RUd+F312tZ4jws6A/d8=";
    };
  
-   build-system = [ setuptools ];
+   build-system = [ hatchling ];

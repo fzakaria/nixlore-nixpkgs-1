@@ -1,37 +1,36 @@
-From: "FliegendeWurst" <arne.keller@posteo.de>
+From: "AnnoyingRain5" <AnnoyingRain5@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] fcitx5-unikey: fix strictDeps build
-Date: Wed, 04 Dec 2024 08:09:26 +0000
-Message-ID: <361689.patch.9737c6a6ea8d@nixpkgs.nixlore.dev>
-In-Reply-To: <361689@nixpkgs.nixlore.dev>
-References: <361689@nixpkgs.nixlore.dev>
+Subject: Package request: blobsaver
+Date: Wed, 04 Dec 2024 08:09:46 +0000
+Message-ID: <361690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361689/commits/9737c6a6ea8d691974030f618ae21ddcd81abd0e
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/361690
+X-GitHub-Login: AnnoyingRain5
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/inputmethods/fcitx5/fcitx5-unikey.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## Project description
 
-diff --git a/pkgs/tools/inputmethods/fcitx5/fcitx5-unikey.nix b/pkgs/tools/inputmethods/fcitx5/fcitx5-unikey.nix
-index d0d4f515fafe..07ae7b36fb77 100644
---- a/pkgs/tools/inputmethods/fcitx5/fcitx5-unikey.nix
-+++ b/pkgs/tools/inputmethods/fcitx5/fcitx5-unikey.nix
-@@ -24,13 +24,13 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [
-     cmake
-     extra-cmake-modules
-+    gettext # msgfmt
-   ];
- 
-   buildInputs = [
-     qtbase
-     fcitx5
-     fcitx5-qt
--    gettext
-   ];
- 
-   cmakeFlags = [
+Blobsaver is a cross-platform application that allows saving SHSH blobs for iOS devices, allowing the user to potentially downgrade their device to unsigned (old) firmware in the future.
+
+## Metadata
+
+* homepage URL: https://github.com/airsquared/blobsaver
+* source URL: https://github.com/airsquared/blobsaver
+* license: GPL v3.0
+* platforms: Linux, Darwin
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/361690

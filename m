@@ -1,15 +1,15 @@
-From: "Nanotwerp" <Nanotwerp@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] caddy: add support for compiling with Caddy modules (plugins)
-Date: Thu, 28 Nov 2024 20:04:53 +0000
-Message-ID: <317881.closed.1732824293@nixpkgs.nixlore.dev>
-In-Reply-To: <317881@nixpkgs.nixlore.dev>
-References: <317881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildGoPackage: accept fixed-point function argument
+Date: Wed, 04 Dec 2024 19:53:04 +0000
+Message-ID: <317559.c2518431803@nixpkgs.nixlore.dev>
+In-Reply-To: <317559@nixpkgs.nixlore.dev>
+References: <317559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317881
-X-GitHub-Login: Nanotwerp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317559#issuecomment-2518431803
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+`buildGoPackage` has been dropped.

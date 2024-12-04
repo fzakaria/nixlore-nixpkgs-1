@@ -1,64 +1,27 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "travgm" <travgm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] chromium,chromedriver: 131.0.6778.85 -> 131.0.6778.108
-Date: Wed, 04 Dec 2024 20:29:02 +0000
-Message-ID: <361721.c2518496261@nixpkgs.nixlore.dev>
-In-Reply-To: <361721@nixpkgs.nixlore.dev>
-References: <361721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dclock: init at 0.1.0
+Date: Wed, 04 Dec 2024 20:30:07 +0000
+Message-ID: <361576.rc1870241419@nixpkgs.nixlore.dev>
+In-Reply-To: <361576.rc1869995230@nixpkgs.nixlore.dev>
+References: <361576@nixpkgs.nixlore.dev> <361576.rc1869995230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361721#issuecomment-2518496261
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361576#discussion_r1870241419
+X-GitHub-Login: travgm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/dc/dclock/package.nix b/pkgs/by-name/dc/dclock/package.nix
+> @@ -35,11 +35,11 @@ haskellPackages.mkDerivation {
+> [...]
+>  
+> -  meta = {
+> +  meta = with lib; {
+>      description = "Decimal clock that breaks your day into a 1000 decimal minutes";
+>      homepage = "https://github.com/travgm/dclock";
+>      license = lib.licenses.mit;
+> -    maintainers = with lib.maintainers; [ travgm ];
+> +    maintainers = with maintainers; [ travgm ];
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 361721`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 35 packages built:
-
-- aws-azure-login
-- chromedriver
-- chromium.sandbox
-- chromium
-- fast-cli
-- flaresolverr
-- gotenberg
-- grafana-kiosk
-- mermaid-cli
-- mermaid-filter
-- percollate
-- pinnwand.dist
-- pinnwand
-- playwright-test
-- puppeteer-cli
-- python311Packages.great-tables.dist
-- python311Packages.great-tables
-- python311Packages.pytest-playwright.dist
-- python311Packages.pytest-playwright
-- python311Packages.shiny.dist
-- python311Packages.shiny
-- python312Packages.great-tables.dist
-- python312Packages.great-tables
-- python312Packages.pytest-playwright.dist
-- python312Packages.pytest-playwright
-- python312Packages.shiny.dist
-- python312Packages.shiny
-- selendroid
-- selenium-server-standalone
-- sharedown
-- single-file-cli
-- sitespeed-io
-- undetected-chromedriver
-- vhs
-- wayback
-```bash
-# nix-build -A stable nixos/tests/chromium.nix
-/nix/store/9l62cd6pjg63ckfzgd8bfynmnmw08125-vm-test-run-chromium-stable
-```
+according to this for haskell packages how it is now is correct https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/haskell.section.md#chap-meta

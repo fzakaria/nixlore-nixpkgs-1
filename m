@@ -1,29 +1,20 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-24.11] treewide: remove unused clang from build closure
-Date: Wed, 04 Dec 2024 14:58:18 +0000
-Message-ID: <361601.c2517676617@nixpkgs.nixlore.dev>
-In-Reply-To: <361601@nixpkgs.nixlore.dev>
-References: <361601@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] python313: 3.13.0 -> 3.13.1
+Date: Wed, 04 Dec 2024 14:58:19 +0000
+Message-ID: <361782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361601#issuecomment-2517676617
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361782
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-24.11`, triggered by a label in #361632.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 361601`
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- helvum
-- niri
-- stardust-xr-kiara
-- xen-guest-agent
+GitHub: https://github.com/NixOS/nixpkgs/pull/361782
+base-commit: 2dde20b22dd5132488d4a021d25ee1ef59834f64

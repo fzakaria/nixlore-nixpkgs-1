@@ -1,17 +1,25 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go_1_23: 1.23.3 -> 1.23.4
-Date: Wed, 04 Dec 2024 08:20:33 +0000
-Message-ID: <361606.r2477633754@nixpkgs.nixlore.dev>
-In-Reply-To: <361606@nixpkgs.nixlore.dev>
-References: <361606@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ytdl-sub: relax yt-dlp dependency
+Date: Wed, 04 Dec 2024 08:22:01 +0000
+Message-ID: <361694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361606#pullrequestreview-2477633754
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361694
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Fixes #361692
 
-Reviewed-by: katexochen <katexochen@users.noreply.github.com>
+not tested, but it should work
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/361694
+base-commit: e2bf75c862be9e467975476cadc7d7ba92974647

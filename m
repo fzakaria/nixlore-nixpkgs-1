@@ -1,44 +1,15 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.django_4: 4.2.16-> 4.2.17
-Date: Wed, 04 Dec 2024 18:40:41 +0000
-Message-ID: <361837.patch.c6d9cd94c633@nixpkgs.nixlore.dev>
-In-Reply-To: <361837@nixpkgs.nixlore.dev>
-References: <361837@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_`hyprlandPlugins.hypr-dynamic-cursors`_`0-u?= =?utf-8?q?nstable-2024-11-10`_=E2=86=92_`0-unstable-2024-11-19`?=
+Date: Wed, 04 Dec 2024 18:41:07 +0000
+Message-ID: <361833.c2518253459@nixpkgs.nixlore.dev>
+In-Reply-To: <361833@nixpkgs.nixlore.dev>
+References: <361833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361837/commits/c6d9cd94c6334b672a28ddb7e7062ec7a04fc1a3
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/361833#issuecomment-2518253459
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2024-53907 and CVE-2024-53908.
-
-Changes:
-https://docs.djangoproject.com/en/dev/releases/4.2.17/
----
- pkgs/development/python-modules/django/4.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/django/4.nix b/pkgs/development/python-modules/django/4.nix
-index ad174e933528..88f287327066 100644
---- a/pkgs/development/python-modules/django/4.nix
-+++ b/pkgs/development/python-modules/django/4.nix
-@@ -44,7 +44,7 @@
- 
- buildPythonPackage rec {
-   pname = "django";
--  version = "4.2.16";
-+  version = "4.2.17";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.8";
-@@ -53,7 +53,7 @@ buildPythonPackage rec {
-     owner = "django";
-     repo = "django";
-     rev = "refs/tags/${version}";
--    hash = "sha256-VW/qfqOadivtU8Xg70FLqENtOV7GqJM4bR2Ik6Yag+o=";
-+    hash = "sha256-G3PAG/fe4yG55699XS8rcWigF92J0Fke1qnUxRqOUnc=";
-   };
- 
-   patches =
+PRs welcomed.

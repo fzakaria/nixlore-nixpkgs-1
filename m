@@ -1,15 +1,27 @@
-From: "oxzi" <oxzi@users.noreply.github.com>
+From: "tfkhdyt" <tfkhdyt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: JetBrains GoLand: Delve Debugger Segfaults
-Date: Tue, 03 Dec 2024 07:57:48 +0000
-Message-ID: <331479.closed.1733212668@nixpkgs.nixlore.dev>
-In-Reply-To: <331479@nixpkgs.nixlore.dev>
-References: <331479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] geminicommit: init at 0.1.0, minipom: init at 0.9.4
+Date: Wed, 04 Dec 2024 00:51:12 +0000
+Message-ID: <331478.rc1868548422@nixpkgs.nixlore.dev>
+In-Reply-To: <331478.rc1865636682@nixpkgs.nixlore.dev>
+References: <331478@nixpkgs.nixlore.dev> <331478.rc1865636682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331479
-X-GitHub-Login: oxzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331478#discussion_r1868548422
+X-GitHub-Login: tfkhdyt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/by-name/mi/minipom/package.nix b/pkgs/by-name/mi/minipom/package.nix
+> @@ -0,0 +1,101 @@
+> [...]
+> +    repo = pname;
+> +    rev = "v${version}";
+> +    hash = "sha256-hUhGU2w4ndmU7KpFr+E4tTWkvpI8PuglPXRkyf1Q2Ys=";
+> +  };
+> +
+> +  cargoLock = {
+> +    lockFile = ./Cargo.lock;
+> +  };
+
+Done, it's working now. Thank you

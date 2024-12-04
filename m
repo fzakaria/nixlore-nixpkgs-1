@@ -1,48 +1,49 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "Colin" <colin@uninsane.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/unl0kr: add a `package` option
-Date: Wed, 04 Dec 2024 20:17:42 +0000
-Message-ID: <361865@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/unl0kr: add a `package` option
+Date: Wed, 04 Dec 2024 20:17:43 +0000
+Message-ID: <361865.patch.52643c64cdce@nixpkgs.nixlore.dev>
+In-Reply-To: <361865@nixpkgs.nixlore.dev>
+References: <361865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361865
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361865/commits/52643c64cdceadb3e9bb317e6033469586c66ec4
 X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-unl0kr package bumps have been fraught in the past. exposing `package` as an option lets users more easily try out new versions, or roll back to an older version when debugging potential regressions.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-    - [x]   `nix-build -A nixosTests.systemd-initrd-luks-unl0kr`
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/system/boot/unl0kr.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/361865
-base-commit: 13594e1d9c916da247e873c70f9a050086a08faf
+diff --git a/nixos/modules/system/boot/unl0kr.nix b/nixos/modules/system/boot/unl0kr.nix
+index 30cf3ff8105e..35dbaa030cb9 100644
+--- a/nixos/modules/system/boot/unl0kr.nix
++++ b/nixos/modules/system/boot/unl0kr.nix
+@@ -15,6 +15,8 @@ in
+       description = ''Whether to enable the unl0kr on-screen keyboard in initrd to unlock LUKS.'';
+     };
+ 
++    package = lib.mkPackageOption pkgs "unl0kr" { };
++
+     allowVendorDrivers = lib.mkEnableOption "load optional drivers" // {
+       description = ''Whether to load additional drivers for certain vendors (I.E: Wacom, Intel, etc.)'';
+     };
+@@ -85,7 +87,7 @@ in
+         libinput
+         xkeyboard_config
+         "${config.boot.initrd.systemd.package}/lib/systemd/systemd-reply-password"
+-        "${pkgs.unl0kr}/bin/unl0kr"
++        (lib.getExe' cfg.package "unl0kr")
+       ];
+       services = {
+         unl0kr-ask-password = {
+@@ -112,7 +114,7 @@ in
+             do
+               for file in `ls $DIR/ask.*`; do
+                 socket="$(cat "$file" | ${pkgs.gnugrep}/bin/grep "Socket=" | cut -d= -f2)"
+-                ${pkgs.unl0kr}/bin/unl0kr -v -C "/etc/unl0kr.conf" | ${config.boot.initrd.systemd.package}/lib/systemd/systemd-reply-password 1 "$socket"
++                ${lib.getExe' cfg.package "unl0kr"} -v -C "/etc/unl0kr.conf" | ${config.boot.initrd.systemd.package}/lib/systemd/systemd-reply-password 1 "$socket"
+               done
+             done
+           '';

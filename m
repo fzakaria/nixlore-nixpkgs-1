@@ -1,42 +1,41 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] checkov: 3.2.327 -> 3.2.328
-Date: Wed, 04 Dec 2024 14:03:54 +0000
-Message-ID: <361766.patch.dd9c90a7305e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.bc-detect-secrets: 1.5.28 -> 1.5.32
+Date: Wed, 04 Dec 2024 14:03:55 +0000
+Message-ID: <361766.patch.d1d84c06853c@nixpkgs.nixlore.dev>
 In-Reply-To: <361766@nixpkgs.nixlore.dev>
 References: <361766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361766/commits/dd9c90a7305ed80e7a165e73edc867994b8ef596
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361766/commits/d1d84c06853c2af6851addaa40dd30ec1cdc7395
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bridgecrewio/checkov/compare/refs/tags/3.2.327...3.2.328
-
-Changelog: https://github.com/bridgecrewio/checkov/releases/tag/3.2.328
+Diff: https://github.com/bridgecrewio/detect-secrets/compare/refs/tags/1.5.28...1.5.32
 ---
- pkgs/development/tools/analysis/checkov/default.nix | 4 ++--
+ pkgs/development/python-modules/bc-detect-secrets/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/analysis/checkov/default.nix b/pkgs/development/tools/analysis/checkov/default.nix
-index 51c7c85358cd..d65ac33b96f2 100644
---- a/pkgs/development/tools/analysis/checkov/default.nix
-+++ b/pkgs/development/tools/analysis/checkov/default.nix
-@@ -6,14 +6,14 @@
+diff --git a/pkgs/development/python-modules/bc-detect-secrets/default.nix b/pkgs/development/python-modules/bc-detect-secrets/default.nix
+index f69b24ae22f7..ec8170eb2ac1 100644
+--- a/pkgs/development/python-modules/bc-detect-secrets/default.nix
++++ b/pkgs/development/python-modules/bc-detect-secrets/default.nix
+@@ -17,7 +17,7 @@
  
- python3.pkgs.buildPythonApplication rec {
-   pname = "checkov";
--  version = "3.2.327";
-+  version = "3.2.328";
+ buildPythonPackage rec {
+   pname = "bc-detect-secrets";
+-  version = "1.5.28";
++  version = "1.5.32";
    pyproject = true;
  
-   src = fetchFromGitHub {
+   disabled = pythonOlder "3.8";
+@@ -26,7 +26,7 @@ buildPythonPackage rec {
      owner = "bridgecrewio";
-     repo = "checkov";
+     repo = "detect-secrets";
      rev = "refs/tags/${version}";
--    hash = "sha256-a69X8V6bN+cPpHlV+E2CjQTBlqqISy1qBm7K/okHx4M=";
-+    hash = "sha256-1eQvzrYuScOLDb5ZoXN4EyUzYiOZ3LysDSQRdXBL2Iw=";
+-    hash = "sha256-lj99lcvrbBTfOu87D6LhG7Kos8SIH06tHlTuM6t1kaE=";
++    hash = "sha256-xZOoEpsYPtqeJoEuq7qsBl7TNvJYzUsI7H39P5qWHXk=";
    };
  
-   patches = [ ./flake8-compat-5.x.patch ];
+   build-system = [ setuptools ];

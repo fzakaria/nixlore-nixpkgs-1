@@ -1,50 +1,67 @@
-From: "jfchevrette" <jfchevrette@users.noreply.github.com>
+From: "Jean-Francois Chevrette" <jfchevrette@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocm: 0.1.73 -> 1.0.2
-Date: Wed, 04 Dec 2024 16:22:16 +0000
-Message-ID: <361805@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocm-cli: 0.1.73 -> 1.0.2
+Date: Wed, 04 Dec 2024 16:22:17 +0000
+Message-ID: <361805.patch.59f13f0b73a8@nixpkgs.nixlore.dev>
+In-Reply-To: <361805@nixpkgs.nixlore.dev>
+References: <361805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361805
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361805/commits/59f13f0b73a89c7e6d6ca19931da52ea460291c8
 X-GitHub-Login: jfchevrette
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* bumps version from `0.1.73 to 1.0.2`
-* skip `TestCLI` on all platforms as it now requires gnupg which has issues in the sandbox, in addition to networking related issues
-* remove `meta.platforms = platforms.all` which is redundant with [buildGoModule's default](https://github.com/NixOS/nixpkgs/blob/c37067f877b2d9ef9a6248db5b1914adbfbcc902/pkgs/build-support/go/module.nix#L328)
-* add myself as a maintainer (motivation: I use this tool daily so I have an interest in using the most up-to-date version)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/oc/ocm/package.nix | 18 ++++++++++--------
+ 1 file changed, 10 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/361805
-base-commit: c37067f877b2d9ef9a6248db5b1914adbfbcc902
+diff --git a/pkgs/by-name/oc/ocm/package.nix b/pkgs/by-name/oc/ocm/package.nix
+index 1b2b5568cdd1..1f4aedc372ea 100644
+--- a/pkgs/by-name/oc/ocm/package.nix
++++ b/pkgs/by-name/oc/ocm/package.nix
+@@ -1,17 +1,17 @@
+-{ lib, buildGoModule, fetchFromGitHub, installShellFiles, stdenv, testers, ocm }:
++{ lib, buildGoModule, fetchFromGitHub, installShellFiles, testers, ocm }:
+ 
+ buildGoModule rec {
+   pname = "ocm";
+-  version = "0.1.73";
++  version = "1.0.2";
+ 
+   src = fetchFromGitHub {
+     owner = "openshift-online";
+     repo = "ocm-cli";
+     rev = "v${version}";
+-    sha256 = "sha256-hcbCUzC+E7VHmqATw/1LQxdMLiFibgYiWrQHpm3jZLA=";
++    sha256 = "sha256-cKXC7+Hn+74ukHG7iN4QwIv9vuPXm8FKyaKPD62S5ck=";
+   };
+ 
+-  vendorHash = "sha256-NP5LLP27hn8p2gUVO/qpdu1Yp3t8iarUUKR/FjU0Qlc=";
++  vendorHash = "sha256-uj4xmNZViag+j4YavFjDvc/ClMBb99DhwlcKzvGWQ7c=";
+ 
+   # Strip the final binary.
+   ldflags = [ "-s" "-w" ];
+@@ -23,8 +23,11 @@ buildGoModule rec {
+     ln -s $GOPATH/bin/ocm ocm
+   '';
+ 
+-  # Tests fail in Darwin sandbox.
+-  doCheck = !stdenv.hostPlatform.isDarwin;
++  checkFlags = [
++    # Disable integration tests which require networking and gnupg which has issues in the sandbox
++    "-skip=^TestCLI$"
++  ];
++
+ 
+   postInstall = ''
+     installShellCompletion --cmd ocm \
+@@ -43,7 +46,6 @@ buildGoModule rec {
+     mainProgram = "ocm";
+     license = licenses.asl20;
+     homepage = "https://github.com/openshift-online/ocm-cli";
+-    maintainers = with maintainers; [ stehessel ];
+-    platforms = platforms.all;
++    maintainers = with maintainers; [ stehessel jfchevrette ];
+   };
+ }

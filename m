@@ -1,45 +1,44 @@
-From: "permahorse" <permahorse@users.noreply.github.com>
+From: "pedohorse" <13556996+pedohorse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] houdini: 20.5.370 -> 20.5.445
-Date: Wed, 04 Dec 2024 15:51:38 +0000
-Message-ID: <361799@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] houdini: make unwrapped installation an optionally fixed derivation
+Date: Wed, 04 Dec 2024 15:51:39 +0000
+Message-ID: <361799.patch.ecc79cd0821d@nixpkgs.nixlore.dev>
+In-Reply-To: <361799@nixpkgs.nixlore.dev>
+References: <361799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361799
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361799/commits/ecc79cd0821d4604711661cc5d38724afdfd4e3a
 X-GitHub-Login: permahorse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ho/houdini/runtime-build.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/361799
-base-commit: 6677684e3746913edc6047d597e43e3849ef9a90
+diff --git a/pkgs/by-name/ho/houdini/runtime-build.nix b/pkgs/by-name/ho/houdini/runtime-build.nix
+index 1c3083ebb738..aa8f9308fd80 100644
+--- a/pkgs/by-name/ho/houdini/runtime-build.nix
++++ b/pkgs/by-name/ho/houdini/runtime-build.nix
+@@ -1,5 +1,5 @@
+-{ stdenv, bc, version, src, eulaDate }:
+-stdenv.mkDerivation {
++{ stdenv, bc, version, src, eulaDate, outputHash ? null }:
++stdenv.mkDerivation ({
+   inherit version src;
+   pname = "houdini-runtime";
+ 
+@@ -16,7 +16,12 @@ stdenv.mkDerivation {
+                       --accept-EULA ${eulaDate} \
+                       $out
+     echo "licensingMode = localValidator" >> $out/houdini/Licensing.opt  # does not seem to do anything any more. not sure, official docs do not say anything about it
++    sed -i 's@'"$out"'@$HFS@g' $out/packages/package_dirs.json  # this seem to be internal houdini tools unavailable to users anyway, but they break fixed-derivation
+   '';
+ 
+   dontFixup = true;
+-}
++} // (if isNull outputHash then {} else {
++  inherit outputHash;
++  outputHashAlgo = "sha256";
++  outputHashMode = "recursive";
++}))

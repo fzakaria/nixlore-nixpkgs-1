@@ -1,54 +1,24 @@
-From: "Benjamin Saunders" <ben.e.saunders@gmail.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/immich: restrict filesystem permissions
-Date: Wed, 04 Dec 2024 02:05:52 +0000
-Message-ID: <361627.patch.fd21ef2a65f3@nixpkgs.nixlore.dev>
-In-Reply-To: <361627@nixpkgs.nixlore.dev>
-References: <361627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] zfs: warnIf kernel is not LTS, add LTS flag to kernels
+Date: Wed, 04 Dec 2024 02:10:58 +0000
+Message-ID: <361573.rc1868610938@nixpkgs.nixlore.dev>
+In-Reply-To: <361573.rc1868472005@nixpkgs.nixlore.dev>
+References: <361573@nixpkgs.nixlore.dev> <361573.rc1868472005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361627/commits/fd21ef2a65f341bbcfb0b26b4daf0ccb3ea59330
-X-GitHub-Login: Ralith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361573#discussion_r1868610938
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-immich appears to create this directory with permissions 0755 by
-default, which needlessly exposes user data to other processes.
----
- nixos/modules/services/web-apps/immich.nix | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+> diff --git a/nixos/doc/manual/configuration/linux-kernel.chapter.md b/nixos/doc/manual/configuration/linux-kernel.chapter.md
+> @@ -133,3 +133,8 @@ This section was moved to the [Nixpkgs manual](https://nixos.org/nixpkgs/manual#
+>  It's a common issue that the latest stable version of ZFS doesn't support the latest
+>  available Linux kernel. It is recommended to use the latest available LTS that's compatible
+>  with ZFS. Usually this is the default kernel provided by nixpkgs (i.e. `pkgs.linuxPackages`).
+> +
+> +:::{.note}
+> +Using non-LTS releases with ZFS is *not supported* because it is likely to break.
 
-diff --git a/nixos/modules/services/web-apps/immich.nix b/nixos/modules/services/web-apps/immich.nix
-index b81e27d245f5..fa80c47305ba 100644
---- a/nixos/modules/services/web-apps/immich.nix
-+++ b/nixos/modules/services/web-apps/immich.nix
-@@ -37,6 +37,7 @@ let
-     RestrictNamespaces = true;
-     RestrictRealtime = true;
-     RestrictSUIDSGID = true;
-+    UMask = "0077";
-   };
-   inherit (lib)
-     types
-@@ -353,6 +354,21 @@ in
-       };
-     };
- 
-+    systemd.tmpfiles.settings = {
-+      immich = {
-+        # Redundant to the `UMask` service config setting on new installs, but installs made in
-+        # early 24.11 created world-readable media storage by default, which is a privacy risk. This
-+        # fixes those installs.
-+        "${cfg.mediaLocation}" = {
-+          e = {
-+            user = cfg.user;
-+            group = cfg.group;
-+            mode = "0700";
-+          };
-+        };
-+      };
-+    };
-+
-     users.users = mkIf (cfg.user == "immich") {
-       immich = {
-         name = "immich";
+My question is: what does this statement add that isn’t already said in the previous paragraph plus the new eval warning (plus the NixOS wiki)?

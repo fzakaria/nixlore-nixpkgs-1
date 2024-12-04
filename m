@@ -1,17 +1,30 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] listmonk: 3.0.0 -> 4.1.0
-Date: Wed, 04 Dec 2024 14:02:43 +0000
-Message-ID: <360025.c2517499300@nixpkgs.nixlore.dev>
-In-Reply-To: <360025@nixpkgs.nixlore.dev>
-References: <360025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python312Packages.crewai: init at 0.80.0
+Date: Wed, 04 Dec 2024 14:04:20 +0000
+Message-ID: <359718.rc1869590839@nixpkgs.nixlore.dev>
+In-Reply-To: <359718.patch.230346aae211@nixpkgs.nixlore.dev>
+References: <359718@nixpkgs.nixlore.dev> <359718.patch.230346aae211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360025#issuecomment-2517499300
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359718#discussion_r1869590839
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/python-modules/langchain-cohere/default.nix b/pkgs/development/python-modules/langchain-cohere/default.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +  passthru = {
+> +    inherit (langchain-core) updateScript;
+> +  };
+> +
+> +  meta = {
+> +    description = "Cohere integrations with LangChain";
+> +    downloadPage = "https://github.com/langchain-ai/langchain-cohere/releases/tag/libs%2Fcohere%2Fv${version}";
+> +    homepage = "https://pypi.org/project/langchain-cohere/";
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4920
+```suggestion
+    homepage = "https://github.com/langchain-ai/langchain-cohere/tree/main/libs/cohere";
+```
+We prefer GitHub instead of PyPI. See other langchain modules.

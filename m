@@ -1,31 +1,29 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.patchpy: init at 2.0.4
-Date: Wed, 04 Dec 2024 11:55:50 +0000
-Message-ID: <317377.rc1869344094@nixpkgs.nixlore.dev>
-In-Reply-To: <317377.patch.0c3b0a27b911@nixpkgs.nixlore.dev>
-References: <317377@nixpkgs.nixlore.dev> <317377.patch.0c3b0a27b911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovim-node-client: init at 5.3.0
+Date: Wed, 04 Dec 2024 21:34:28 +0000
+Message-ID: <317333.rc1870308585@nixpkgs.nixlore.dev>
+In-Reply-To: <317333.patch.159c8401016a@nixpkgs.nixlore.dev>
+References: <317333@nixpkgs.nixlore.dev> <317333.patch.159c8401016a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317377#discussion_r1869344094
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317333#discussion_r1870308585
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/patchpy/default.nix b/pkgs/development/python-modules/patchpy/default.nix
-> @@ -0,0 +1,35 @@
+> diff --git a/pkgs/by-name/ne/neovim-node-client/package.nix b/pkgs/by-name/ne/neovim-node-client/package.nix
+> @@ -0,0 +1,39 @@
 > [...]
-> +  hatchling,
-> +  more-itertools,
-> +  pytestCheckHook,
-> +}:
+> +  postInstall = ''
+> +    mkdir -p $out/bin
+> +    # Overwrite the unwanted wrapper created by buildNpmPackage
+> +    ln -sf $out/lib/node_modules/neovim/bin/cli.js $out/bin/neovim-node-host
+> +  '';
 > +
-> +buildPythonPackage {
-> +  pname = "patchpy";
-> +  version = "2.0.4-unstable-2024-05-26";
+> +  meta = {
+> +    mainProgram = "node-client";
 
 ```suggestion
-  version = "2.0.3-unstable-2024-05-26";
+    mainProgram = "neovim-node-host";
 ```
-https://github.com/MatthewScholefield/patchpy/blob/dcd673a0c2bf3f38e2b6b02e1a968be4f4d6c267/pyproject.toml#L3
-or please pick `e00735b6a267bd8f3ed44b18a8c0cbab5c7bd0a0`

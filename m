@@ -1,15 +1,21 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python312Packages: aiohttp: 3.11.2 -> 3.11.9, yarl 1.17.3 -> 1.18.3, cryptography 43.0.1 -> 44.0.0, pyopenssl 24.2.1 -> 24.3.0
-Date: Wed, 04 Dec 2024 02:34:06 +0000
-Message-ID: <361548.c2516037698@nixpkgs.nixlore.dev>
-In-Reply-To: <361548@nixpkgs.nixlore.dev>
-References: <361548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ipmitool: fix hash
+Date: Wed, 04 Dec 2024 02:46:17 +0000
+Message-ID: <361541.rc1868642203@nixpkgs.nixlore.dev>
+In-Reply-To: <361541.patch.de0d5b399bd5@nixpkgs.nixlore.dev>
+References: <361541@nixpkgs.nixlore.dev> <361541.patch.de0d5b399bd5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361548#issuecomment-2516037698
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361541#discussion_r1868642203
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removed disabled as suggested.
+> diff --git a/pkgs/by-name/ip/ipmitool/package.nix b/pkgs/by-name/ip/ipmitool/package.nix
+> @@ -4,7 +4,7 @@ let
+>  
+>    iana-enterprise-numbers = fetchurl {
+>      url = "https://web.archive.org/web/20230312103209id_/https://www.iana.org/assignments/enterprise-numbers.txt";
+
+(How is webarchive changing hash...?)

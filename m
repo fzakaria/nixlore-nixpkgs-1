@@ -1,27 +1,27 @@
-From: "travgm" <travgm@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dclock: init at 0.1.0
-Date: Wed, 04 Dec 2024 19:40:37 +0000
-Message-ID: <361576.rc1870180768@nixpkgs.nixlore.dev>
-In-Reply-To: <361576.rc1869995230@nixpkgs.nixlore.dev>
-References: <361576@nixpkgs.nixlore.dev> <361576.rc1869995230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] [Backport release-24.11] GNOME updates 2024-12-01
+Date: Wed, 04 Dec 2024 19:41:59 +0000
+Message-ID: <361570.rc1870182310@nixpkgs.nixlore.dev>
+In-Reply-To: <361570.patch.74f55c1a7802@nixpkgs.nixlore.dev>
+References: <361570@nixpkgs.nixlore.dev> <361570.patch.74f55c1a7802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361576#discussion_r1870180768
-X-GitHub-Login: travgm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361570#discussion_r1870182310
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/dc/dclock/package.nix b/pkgs/by-name/dc/dclock/package.nix
-> @@ -35,11 +35,11 @@ haskellPackages.mkDerivation {
+> diff --git a/pkgs/by-name/gn/gnome-maps/package.nix b/pkgs/by-name/gn/gnome-maps/package.nix
+> @@ -78,6 +78,16 @@ stdenv.mkDerivation (finalAttrs: {
 > [...]
->  
-> -  meta = {
-> +  meta = with lib; {
->      description = "Decimal clock that breaks your day into a 1000 decimal minutes";
->      homepage = "https://github.com/travgm/dclock";
->      license = lib.licenses.mit;
-> -    maintainers = with lib.maintainers; [ travgm ];
-> +    maintainers = with maintainers; [ travgm ];
+> +    # so misses GIR files when started. By re-pointing from the gjs
+> +    # entry point to the wrapped binary we get back to a wrapped
+> +    # binary.
+> +    substituteInPlace "data/org.gnome.Maps.service.in" \
+> +      --replace-fail "Exec=@pkgdatadir@/@app-id@" \
+> +                     "Exec=$out/bin/gnome-maps"
+> +  '';
+> +
 
-Not sure why it is still failing, every example and package I have checked has it this way as of my last update.
+This part is already present in this file.

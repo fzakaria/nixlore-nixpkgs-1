@@ -1,43 +1,60 @@
 From: "seth" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] diesel-cli: 2.2.5 -> 2.2.6
-Date: Wed, 04 Dec 2024 05:56:58 +0000
-Message-ID: <361659.patch.f73975a6e342@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] diesel-cli: migrate to new darwin SDK pattern
+Date: Wed, 04 Dec 2024 05:56:59 +0000
+Message-ID: <361659.patch.e032f3a25862@nixpkgs.nixlore.dev>
 In-Reply-To: <361659@nixpkgs.nixlore.dev>
 References: <361659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361659/commits/f73975a6e3425905d9e409b2f41a2c3efeb69141
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361659/commits/e032f3a2586281b31dd479803bbaa9fe95528370
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/diesel-rs/diesel/releases/tag/v2.2.6
-Diff: https://github.com/diesel-rs/diesel/compare/v2.2.5...v2.2.6
+https://github.com/NixOS/nixpkgs/issues/354146
 ---
- pkgs/by-name/di/diesel-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/di/diesel-cli/package.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/by-name/di/diesel-cli/package.nix b/pkgs/by-name/di/diesel-cli/package.nix
-index b4f721c5305d..55df1b18be23 100644
+index 55df1b18be23..37b0afc49ebb 100644
 --- a/pkgs/by-name/di/diesel-cli/package.nix
 +++ b/pkgs/by-name/di/diesel-cli/package.nix
-@@ -27,15 +27,15 @@ assert lib.assertMsg (lib.elem true [
+@@ -1,24 +1,24 @@
+ {
+   lib,
+   stdenv,
++  diesel-cli,
+   fetchCrate,
+-  rustPlatform,
+   installShellFiles,
+-  darwin,
+   libiconv,
+   libmysqlclient,
+   nix-update-script,
+   openssl,
+   pkg-config,
+   postgresql,
++  rustPlatform,
+   sqlite,
+   testers,
+   zlib,
+-  diesel-cli,
+   sqliteSupport ? true,
+   postgresqlSupport ? true,
+   mysqlSupport ? true,
+ }:
++
+ assert lib.assertMsg (lib.elem true [
+   postgresqlSupport
+   mysqlSupport
+@@ -44,8 +44,6 @@ rustPlatform.buildRustPackage rec {
  
- rustPlatform.buildRustPackage rec {
-   pname = "diesel-cli";
--  version = "2.2.5";
-+  version = "2.2.6";
- 
-   src = fetchCrate {
-     inherit version;
-     crateName = "diesel_cli";
--    hash = "sha256-cMGSBZ2UexIvSWRI2LIXR7thKciM9+HTB4V8FWpP3ZU=";
-+    hash = "sha256-jKTQxlmpTlb0eITwNbnYfONknGhHsO/nzdup04ikEB0=";
-   };
- 
--  cargoHash = "sha256-Qdi9zdBiaAWS0Ao/8Z1jrb07FLE92ETd7RCMd/7J+mI=";
-+  cargoHash = "sha256-+QbCPHczxCkDOFo/PDFTK0xReCWoz8AiLNwXA3aG9N0=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+   buildInputs =
+     [ openssl ]
+-    ++ lib.optional stdenv.hostPlatform.isDarwin darwin.apple_sdk.frameworks.Security
+-    ++ lib.optional (stdenv.hostPlatform.isDarwin && mysqlSupport) libiconv
+     ++ lib.optional sqliteSupport sqlite
+     ++ lib.optional postgresqlSupport postgresql
+     ++ lib.optionals mysqlSupport [

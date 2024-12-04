@@ -2,18 +2,14 @@ From: "cything" <cything@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] anki: 24.06.3 -> 24.11
 Date: Wed, 04 Dec 2024 23:02:49 +0000
-Message-ID: <361858.c2518733684@nixpkgs.nixlore.dev>
+Message-ID: <361858.closed.1733353369@nixpkgs.nixlore.dev>
 In-Reply-To: <361858@nixpkgs.nixlore.dev>
 References: <361858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361858#issuecomment-2518733684
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361858
 X-GitHub-Login: cything
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am so sorry. I should have checked for an existing PR. I only checked if master was out-of-date.
-
-> Would you like to try updating [anki](https://github.com/NixOS/nixpkgs/blob/9ac06f06a66db7524e159c6c0b6c24418293a21a/pkgs/games/anki/default.nix) instead of anki-bin? [Example](https://github.com/NixOS/nixpkgs/pull/333602).
-
-I will give that a shot thank you!
+Closed without merging.

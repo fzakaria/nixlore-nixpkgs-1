@@ -1,13 +1,13 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] git-lfs: fix build on darwin
-Date: Wed, 04 Dec 2024 17:22:01 +0000
-Message-ID: <361797.rc1869981499@nixpkgs.nixlore.dev>
-In-Reply-To: <361797.patch.cc006aed5e75@nixpkgs.nixlore.dev>
-References: <361797@nixpkgs.nixlore.dev> <361797.patch.cc006aed5e75@nixpkgs.nixlore.dev>
+Date: Wed, 04 Dec 2024 17:24:08 +0000
+Message-ID: <361797.rc1869984967@nixpkgs.nixlore.dev>
+In-Reply-To: <361797.rc1869981499@nixpkgs.nixlore.dev>
+References: <361797@nixpkgs.nixlore.dev> <361797.rc1869981499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361797#discussion_r1869981499
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361797#discussion_r1869984967
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  __darwinAllowLocalNetworking = true;
 
-Are there any remaining tests that need this, with the networking tests being disabled above?
+Yes, it fails with another error if I remove it.

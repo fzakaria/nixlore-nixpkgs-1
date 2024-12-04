@@ -1,102 +1,20 @@
-From: "aleksana" <me@aleksana.moe>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wordbook: unstable-2022-11-02 -> 0.4.0
-Date: Wed, 04 Dec 2024 12:47:20 +0000
-Message-ID: <361748.patch.11e3270b19fb@nixpkgs.nixlore.dev>
-In-Reply-To: <361748@nixpkgs.nixlore.dev>
-References: <361748@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] cldr-annotations: fix hash
+Date: Wed, 04 Dec 2024 12:47:24 +0000
+Message-ID: <361749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361748/commits/11e3270b19fbbec68096f671c4e442f54d4494f4
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361749
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wo/wordbook/package.nix | 49 +++++++++++++---------------
- 1 file changed, 22 insertions(+), 27 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #361442.
 
-diff --git a/pkgs/by-name/wo/wordbook/package.nix b/pkgs/by-name/wo/wordbook/package.nix
-index 314ae208f9d5..870a3d762986 100644
---- a/pkgs/by-name/wo/wordbook/package.nix
-+++ b/pkgs/by-name/wo/wordbook/package.nix
-@@ -1,30 +1,28 @@
--{ lib
--, fetchFromGitHub
--, python3
--, meson
--, ninja
--, pkg-config
--, glib
--, gtk4
--, libadwaita
--, librsvg
--, espeak-ng
--, gobject-introspection
--, wrapGAppsHook4
--, appstream-glib
--, desktop-file-utils
-+{
-+  lib,
-+  fetchFromGitHub,
-+  python3,
-+  meson,
-+  ninja,
-+  pkg-config,
-+  libadwaita,
-+  espeak-ng,
-+  gobject-introspection,
-+  wrapGAppsHook4,
-+  appstream-glib,
-+  desktop-file-utils,
- }:
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "wordbook";
--  version = "unstable-2022-11-02";
--  format = "other";
-+  version = "0.4.0";
-+  pyproject = false; # Built with meson
- 
-   src = fetchFromGitHub {
-     owner = "fushinari";
-     repo = "Wordbook";
--    rev = "2d79e9e9ef21ba4b54d0b46c764a1481a06f0f1b";
--    hash = "sha256-ktusZEQ7m8P0kiH09r3XC6q9bQCWVCn543IMLKmULDo=";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-oiAXSDJJtlV6EIHzi+jFv+Ym1XHCMLx9DN1YRiXZNzc=";
-   };
- 
-   nativeBuildInputs = [
-@@ -38,13 +36,10 @@ python3.pkgs.buildPythonApplication rec {
-   ];
- 
-   buildInputs = [
--    glib
--    gtk4
--    librsvg
-     libadwaita
-   ];
- 
--  propagatedBuildInputs = with python3.pkgs; [
-+  dependencies = with python3.pkgs; [
-     pygobject3
-     wn
-   ];
-@@ -59,12 +54,12 @@ python3.pkgs.buildPythonApplication rec {
-     )
-   '';
- 
--  meta = with lib; {
-+  meta = {
-     description = "Offline English-English dictionary application built for GNOME";
-     mainProgram = "wordbook";
-     homepage = "https://github.com/fushinari/Wordbook";
--    license = licenses.gpl3Plus;
--    platforms = platforms.linux;
--    maintainers = with maintainers; [ zendo ];
-+    license = lib.licenses.gpl3Plus;
-+    platforms = lib.platforms.linux;
-+    maintainers = with lib.maintainers; [ zendo ];
-   };
- }
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/361749
+base-commit: 63067550b02e26357acaf3ad5edab590b63194cf

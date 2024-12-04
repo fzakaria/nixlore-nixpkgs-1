@@ -1,47 +1,36 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] ripasso-cursive: cosmetic changes
-Date: Wed, 04 Dec 2024 12:23:43 +0000
-Message-ID: <361736.c2517203772@nixpkgs.nixlore.dev>
-In-Reply-To: <361736@nixpkgs.nixlore.dev>
-References: <361736@nixpkgs.nixlore.dev>
+Subject: Package request: glpi-agent
+Date: Wed, 04 Dec 2024 12:24:21 +0000
+Message-ID: <361741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361736#issuecomment-2517203772
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/361741
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Project description
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+The GLPI Agent is a generic management agent. It can perform a certain number of tasks, according to its own execution plan, or on behalf of a GLPI server acting as a control point.
 
-Command: `nixpkgs-review pr 361736`
+## Metadata
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ripasso-cursive
+* homepage URL: https://glpi-project.org/
+* source URL: https://github.com/glpi-project/glpi-agent
+* license: gpl2+
+* platforms: windows, linux, darwin
 
 ---
-### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
-
-- ripasso-cursive
+Note for maintainers: Please tag this issue in your PR.
 
 ---
-### `x86_64-darwin`
 
-  :x: 1 package failed to build:
+Add a :+1: [reaction] to [issues you find important].
 
-- ripasso-cursive
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-darwin`
-
-  :x: 1 package failed to build:
-
-- ripasso-cursive
+GitHub: https://github.com/NixOS/nixpkgs/issues/361741

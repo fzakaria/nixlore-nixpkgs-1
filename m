@@ -1,70 +1,47 @@
-From: "alexvorobiev" <alexvorobiev@users.noreply.github.com>
+From: "nickdichev" <nickdichev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: J: default profile script calls /sbin/ldconfig which causes errors in jconsole
-Date: Wed, 04 Dec 2024 17:55:27 +0000
-Message-ID: <361825@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] supabase-cli: 1.210.1 -> 2.0.0
+Date: Wed, 04 Dec 2024 17:57:52 +0000
+Message-ID: <361826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/361825
-X-GitHub-Login: alexvorobiev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361826
+X-GitHub-Login: nickdichev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Describe the bug
+Bumps the supabase-cli to 2.0.0. I guess it technically has a breaking change, but to an experimental feature: https://github.com/supabase/cli/pull/2942
 
-The J standard profile scripts try to run `/sbin/ldconfig` to find shared libraries, for instance here https://github.com/jsoftware/jsource/blob/master/jlibrary/system/main/stdlib.ijs#L148. The `jconsole` runs this, fails, and shows an error. Also, the shared libraries are not loaded. Here is an example of regular expressions not working. The functionality uses `libpcre` which is one of the shared libraries the profile script tried to find/load.
-```
-$ jconsole
-/bin/sh: line 1: /sbin/ldconfig: No such file or directory
+## Things done
 
-   'abc' rxmatch 'the match is here: abc followed by def'
-|domain error: jpcre2_compile
-|   lastcomp=:0 pick rc=.    jpcre2_compile(,y);(#y);flg;msg;off;<<0
-
-```
-It looks like the relevant section can be removed from the `stdlib.ijs` and the relevant libraries added to `propagatedBuildInputs`(?). This works:
-```
-$ LD_PRELOAD=/nix/store/g3vi60zgyjsvij7xkk6dxky1hkwh0ynd-pcre2-10.43/lib/libpcre2-8.so jconsole
-/bin/sh: line 1: /sbin/ldconfig: No such file or directory
-    'abc' rxmatch 'the match is here: abc followed by def'
-19 3
-   
-```
-## Steps To Reproduce
-
-Steps to reproduce the behavior:
-
-1. Install J
-2. Launch jconsole
-
-## Expected behavior
-
-No errors, working regular expressions.
-
-## Metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.60, NixOS, 24.05 (Uakari), 24.05.20241112.689fed1`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.8`
- - channels(root): `"home-manager, nixos"`
- - nixpkgs: `/etc/channels/nixpkgs`
-
-## Notify maintainers
-
-@axelf4 @jthulhu @raskin @synthetica
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/361825
+GitHub: https://github.com/NixOS/nixpkgs/pull/361826
+base-commit: bc56516e889c2dfedd28337d01f740c522c3df74

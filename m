@@ -1,31 +1,31 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
+From: "FliegendeWurst" <2012gdwu+github@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 079/100] python312Packages.httpie: disable failing test
-Date: Wed, 04 Dec 2024 21:21:03 +0000
-Message-ID: <361878.patch.370c8389fcf5@nixpkgs.nixlore.dev>
+Subject: [PATCH 080/100] openjfx{17,21,23}: fix build with GCC 14
+Date: Wed, 04 Dec 2024 21:21:04 +0000
+Message-ID: <361878.patch.d1d0c4de1242@nixpkgs.nixlore.dev>
 In-Reply-To: <361878@nixpkgs.nixlore.dev>
 References: <361878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361878/commits/370c8389fcf53143d0ac9255bfd2c0ed2020edb2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361878/commits/d1d0c4de1242a5122248b4500b1b9a1bdd6b0b93
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/httpie/default.nix | 2 ++
+ pkgs/by-name/op/openjfx/package.nix | 2 ++
  1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/httpie/default.nix b/pkgs/development/python-modules/httpie/default.nix
-index c5d776302319..3f6acefbe5b7 100644
---- a/pkgs/development/python-modules/httpie/default.nix
-+++ b/pkgs/development/python-modules/httpie/default.nix
-@@ -94,6 +94,8 @@ buildPythonPackage rec {
+diff --git a/pkgs/by-name/op/openjfx/package.nix b/pkgs/by-name/op/openjfx/package.nix
+index e563214c9b9e..02de38b11506 100644
+--- a/pkgs/by-name/op/openjfx/package.nix
++++ b/pkgs/by-name/op/openjfx/package.nix
+@@ -115,6 +115,8 @@ stdenv.mkDerivation {
  
-   disabledTests =
-     [
-+      # argparse output changed
-+      "test_naked_invocation"
-       # Test is flaky
-       "test_stdin_read_warning"
-       # httpbin compatibility issues
+   __darwinAllowLocalNetworking = true;
+ 
++  # GCC 14 makes these errors by default
++  env.NIX_CFLAGS_COMPILE = "-Wno-error=incompatible-pointer-types -Wno-error=int-conversion";
+   env.config = writeText "gradle.properties" ''
+     CONF = Release
+     JDK_HOME = ${jdk-bootstrap.home}

@@ -1,15 +1,21 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ankama-launcher: init at 3.12.24
-Date: Tue, 03 Dec 2024 18:33:22 +0000
-Message-ID: <337438.c2515307747@nixpkgs.nixlore.dev>
-In-Reply-To: <337438@nixpkgs.nixlore.dev>
-References: <337438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mastodon: 4.2.13 -> 4.3.0
+Date: Thu, 05 Dec 2024 12:56:29 +0000
+Message-ID: <337545.c2520250340@nixpkgs.nixlore.dev>
+In-Reply-To: <337545@nixpkgs.nixlore.dev>
+References: <337545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337438#issuecomment-2515307747
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337545#issuecomment-2520250340
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oof I forgot I was running nixpkgs-review, lol.
+Somehow this update broke my Mastodon instance https://social.project-insanity.org/
+
+I'm using Caddy web server configuration https://wiki.nixos.org/wiki/Mastodon#Using_Caddy_as_a_server
+
+Is there something I need to update or run some upgrade commands?
+
+All background services run successfully

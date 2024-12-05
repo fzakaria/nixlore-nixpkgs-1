@@ -1,38 +1,15 @@
-From: "FliegendeWurst" <2012gdwu+github@posteo.de>
+From: "ofalvai" <ofalvai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] vlc: fix with strictDeps = true
-Date: Thu, 05 Dec 2024 15:38:41 +0000
-Message-ID: <362112.patch.80b53fa2ce43@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_027/100]_Merge:_postgresql:_13.17_->_13.18,_14.14_->_14.?= =?utf-8?q?15,_15.9_->_15.10,_16.=E2=80=A6?=
+Date: Thu, 05 Dec 2024 15:38:42 +0000
+Message-ID: <362112.patch.b065f1014b29@nixpkgs.nixlore.dev>
 In-Reply-To: <362112@nixpkgs.nixlore.dev>
 References: <362112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362112/commits/80b53fa2ce431b16890ebd385b4786a05e747bd9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362112/commits/b065f1014b29e0a4367d463df0b19d2ba4620910
 X-GitHub-Login: ofalvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vl/vlc/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/by-name/vl/vlc/package.nix b/pkgs/by-name/vl/vlc/package.nix
-index 2c005cbfa434..f93efd316cb5 100644
---- a/pkgs/by-name/vl/vlc/package.nix
-+++ b/pkgs/by-name/vl/vlc/package.nix
-@@ -189,6 +189,7 @@ stdenv.mkDerivation (finalAttrs: {
-     systemd
-     taglib
-     xcbutilkeysyms
-+    wayland-scanner # only required for configure script
-     zlib
-   ]
-   ++ optionals (!stdenv.hostPlatform.isAarch && !onlyLibVLC) [ live555 ]
-@@ -207,6 +208,7 @@ stdenv.mkDerivation (finalAttrs: {
-     qtx11extras
-   ])
-   ++ optionals (waylandSupport && withQt5) [ libsForQt5.qtwayland ];
-+  strictDeps = true;
- 
-   env = {
-     # vlc depends on a c11-gcc wrapper script which we don't have so we need to
+[nixlore: commit b065f1014b29e0a4367d463df0b19d2ba4620910 is a merge and has no patch of its own.]

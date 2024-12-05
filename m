@@ -1,39 +1,39 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/11] xviewer: 3.4.6 -> 3.4.7
-Date: Thu, 05 Dec 2024 14:28:10 +0000
-Message-ID: <362092.patch.389601fa7356@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/11] lightdm-slick-greeter: 2.0.7 -> 2.0.8
+Date: Thu, 05 Dec 2024 14:28:11 +0000
+Message-ID: <362092.patch.557621a10f51@nixpkgs.nixlore.dev>
 In-Reply-To: <362092@nixpkgs.nixlore.dev>
 References: <362092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362092/commits/389601fa73569d90b0966f32f1defea6bd87edce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362092/commits/557621a10f51d4ab81b1e7609399fdd3a272db8c
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/linuxmint/xviewer/compare/3.4.6...3.4.7
+https://github.com/linuxmint/slick-greeter/compare/2.0.7...2.0.8
 ---
- pkgs/by-name/xv/xviewer/package.nix | 4 ++--
+ pkgs/by-name/li/lightdm-slick-greeter/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/xv/xviewer/package.nix b/pkgs/by-name/xv/xviewer/package.nix
-index 0e04633f3c6a..7cea7ce972a9 100644
---- a/pkgs/by-name/xv/xviewer/package.nix
-+++ b/pkgs/by-name/xv/xviewer/package.nix
-@@ -27,13 +27,13 @@
+diff --git a/pkgs/by-name/li/lightdm-slick-greeter/package.nix b/pkgs/by-name/li/lightdm-slick-greeter/package.nix
+index 77e3a449ba4e..0b5b307625d5 100644
+--- a/pkgs/by-name/li/lightdm-slick-greeter/package.nix
++++ b/pkgs/by-name/li/lightdm-slick-greeter/package.nix
+@@ -22,13 +22,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "xviewer";
--  version = "3.4.6";
-+  version = "3.4.7";
+   pname = "lightdm-slick-greeter";
+-  version = "2.0.7";
++  version = "2.0.8";
  
    src = fetchFromGitHub {
      owner = "linuxmint";
-     repo = pname;
+     repo = "slick-greeter";
      rev = version;
--    hash = "sha256-J1IlgHKyNGJTn1sIU3q02eTgWqyeRm2leFIhtKPIdhg=";
-+    hash = "sha256-hRX+vSotjhoQ/fyFdCelr9IHZGUM8xaYHNfX2vD3nq0=";
+-    sha256 = "sha256-ZsbX4xB6sLpZH6vaVFlkC7hAhPLZa1T+FlPANqBQTOg=";
++    sha256 = "sha256-NkQ2oPtTN/x5uCGubcBOwOXZCwzW1RRbBwdmeytqaF4=";
    };
  
    nativeBuildInputs = [

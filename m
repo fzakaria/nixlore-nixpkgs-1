@@ -1,27 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "smorimoto" <smorimoto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] zfs: warnIf kernel is not LTS, add LTS flag to kernels
-Date: Thu, 05 Dec 2024 22:46:41 +0000
-Message-ID: <361573.rc1872261845@nixpkgs.nixlore.dev>
-In-Reply-To: <361573.rc1872214859@nixpkgs.nixlore.dev>
-References: <361573@nixpkgs.nixlore.dev> <361573.rc1872214859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dune_3: 3.16.1 -> 3.17.0
+Date: Thu, 05 Dec 2024 22:51:03 +0000
+Message-ID: <361854.c2521642844@nixpkgs.nixlore.dev>
+In-Reply-To: <361854@nixpkgs.nixlore.dev>
+References: <361854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361573#discussion_r1872261845
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361854#issuecomment-2521642844
+X-GitHub-Login: smorimoto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/tasks/filesystems/zfs.nix b/nixos/modules/tasks/filesystems/zfs.nix
-> @@ -227,10 +227,26 @@ in
-> [...]
-> +
-> +        Please see the evaluation warning of the ZFS package when using it in
-> +        such a configuration for more information. If you have never seen such a
-> +        warning, this option very likely doesn't apply to you.
-> +
-> +        :::{.warning}
-> +        This is explicitly *unsupported*. Do not create issues regarding ZFS
-> +        kernel support if you have enabled this option.
-
-Yup, forgot to adjust this actually ^^'
+@GrahamcOfBorg build ocamlPackages.hxd

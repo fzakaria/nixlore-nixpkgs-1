@@ -1,45 +1,142 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnat{13,14}: bootstrap with gnat-bootstrap{13,14}
-Date: Thu, 05 Dec 2024 02:08:02 +0000
-Message-ID: <361939@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnat{13,14}: bootstrap with gnat-bootstrap{13,14}
+Date: Thu, 05 Dec 2024 02:08:03 +0000
+Message-ID: <361939.patch.904e1f11da04@nixpkgs.nixlore.dev>
+In-Reply-To: <361939@nixpkgs.nixlore.dev>
+References: <361939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361939
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361939/commits/904e1f11da04a3957f3a20000239779a8945f3bd
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../compilers/gnat-bootstrap/default.nix      | 40 ++++++++++++++++++-
+ pkgs/top-level/all-packages.nix               | 18 +++++++--
+ 2 files changed, 53 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/361939
-base-commit: b89a821293c3872992137114d0db9a791243a41b
+diff --git a/pkgs/development/compilers/gnat-bootstrap/default.nix b/pkgs/development/compilers/gnat-bootstrap/default.nix
+index bbf1173f1b00..35c6b3e57e57 100644
+--- a/pkgs/development/compilers/gnat-bootstrap/default.nix
++++ b/pkgs/development/compilers/gnat-bootstrap/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, autoPatchelfHook, fetchzip, xz, ncurses5, readline, gmp, mpfr
++{ stdenv, lib, autoPatchelfHook, fetchzip, xz, ncurses5, ncurses, readline, gmp, mpfr
+ , expat, libipt, zlib, dejagnu, sourceHighlight, python3, elfutils, guile, glibc
+ , majorVersion
+ }:
+@@ -40,6 +40,36 @@ stdenv.mkDerivation(finalAttrs:
+         upstreamTriplet = "x86_64-pc-linux-gnu";
+       };
+     }.${stdenv.hostPlatform.system} or throwUnsupportedSystem;
++    "13" = {
++      gccVersion = "13.2.0";
++      alireRevision = "2";
++    } // {
++      x86_64-darwin = {
++        inherit url;
++        hash = "sha256-DNHcHTIi7pw0rsVtpyGTyLVElq3IoO2YX/OkDbdeQyo=";
++        upstreamTriplet = "x86_64-apple-darwin21.6.0";
++      };
++      x86_64-linux = {
++        inherit url;
++        hash = "sha256-DC95udGSzRDE22ON4UpekxTYWOSBeUdJvILbSFj6MFQ=";
++        upstreamTriplet = "x86_64-pc-linux-gnu";
++      };
++    }.${stdenv.hostPlatform.system} or throwUnsupportedSystem;
++    "14" = {
++      gccVersion = "14.2.0";
++      alireRevision = "1";
++    } // {
++      x86_64-darwin = {
++        inherit url;
++        hash = "sha256-3YOnvuI6Qq7huQcqgFSz/o+ZgY2wNkKDqHIuzNz1MVY=";
++        upstreamTriplet = "x86_64-apple-darwin21.6.0";
++      };
++      x86_64-linux = {
++        inherit url;
++        hash = "sha256-pH3IuOpCM9sY/ppTYcxBmgpsUiMrisIjmAa/rmmZXb4=";
++        upstreamTriplet = "x86_64-pc-linux-gnu";
++      };
++    }.${stdenv.hostPlatform.system} or throwUnsupportedSystem;
+   };
+   inherit (versionMap.${majorVersion}) gccVersion alireRevision upstreamTriplet;
+ in {
+@@ -71,12 +101,20 @@ in {
+ 
+   buildInputs = [
+     expat
++  ] ++ lib.optionals (lib.versionAtLeast majorVersion "13") [
++    ncurses
++  ] ++ lib.optionals (lib.versionOlder majorVersion "13") [
+     ncurses5
++  ] ++ [
+     xz
+   ];
+ 
+   strictDeps = true;
+ 
++  # https://github.com/alire-project/GNAT-FSF-builds/issues/51
++  autoPatchelfIgnoreMissingDeps =
++    if (stdenv.buildPlatform.isLinux && majorVersion == "13") then true else null;
++
+   postPatch = lib.optionalString (stdenv.hostPlatform.isDarwin) ''
+     substituteInPlace lib/gcc/${upstreamTriplet}/${gccVersion}/install-tools/mkheaders.conf \
+       --replace "SYSTEM_HEADER_DIR=\"/usr/include\"" "SYSTEM_HEADER_DIR=\"/include\""
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6262d930dfb4..15979f77d8d3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5941,14 +5941,14 @@ with pkgs;
+     gnat-bootstrap =
+       if stdenv.hostPlatform == stdenv.targetPlatform
+          && stdenv.buildPlatform == stdenv.hostPlatform
+-      then buildPackages.gnat-bootstrap12
++      then buildPackages.gnat-bootstrap13
+       else buildPackages.gnat13;
+     stdenv =
+       if stdenv.hostPlatform == stdenv.targetPlatform
+          && stdenv.buildPlatform == stdenv.hostPlatform
+          && stdenv.buildPlatform.isDarwin
+          && stdenv.buildPlatform.isx86_64
+-      then overrideCC stdenv gnat-bootstrap12
++      then overrideCC stdenv gnat-bootstrap13
+       else stdenv;
+   });
+ 
+@@ -5964,14 +5964,14 @@ with pkgs;
+     gnat-bootstrap =
+       if stdenv.hostPlatform == stdenv.targetPlatform
+          && stdenv.buildPlatform == stdenv.hostPlatform
+-      then buildPackages.gnat-bootstrap12
++      then buildPackages.gnat-bootstrap14
+       else buildPackages.gnat13;
+     stdenv =
+       if stdenv.hostPlatform == stdenv.targetPlatform
+          && stdenv.buildPlatform == stdenv.hostPlatform
+          && stdenv.buildPlatform.isDarwin
+          && stdenv.buildPlatform.isx86_64
+-      then overrideCC stdenv gnat-bootstrap12
++      then overrideCC stdenv gnat-bootstrap14
+       else stdenv;
+   });
+ 
+@@ -5982,6 +5982,16 @@ with pkgs;
+   } // lib.optionalAttrs (stdenv.hostPlatform.isDarwin) {
+     bintools = bintoolsDualAs;
+   });
++  gnat-bootstrap13 = wrapCCWith ({
++    cc = callPackage ../development/compilers/gnat-bootstrap { majorVersion = "13"; };
++  } // lib.optionalAttrs (stdenv.hostPlatform.isDarwin) {
++    bintools = bintoolsDualAs;
++  });
++  gnat-bootstrap14 = wrapCCWith ({
++    cc = callPackage ../development/compilers/gnat-bootstrap { majorVersion = "14"; };
++  } // lib.optionalAttrs (stdenv.hostPlatform.isDarwin) {
++    bintools = bintoolsDualAs;
++  });
+ 
+   gnat12Packages = recurseIntoAttrs (callPackage ./ada-packages.nix { gnat = buildPackages.gnat12; });
+   gnat13Packages = recurseIntoAttrs (callPackage ./ada-packages.nix { gnat = buildPackages.gnat13; });

@@ -1,41 +1,25 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "petrosagg" <petrosagg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] handheld-daemon: 3.6.1 -> 3.7.0
-Date: Wed, 04 Dec 2024 23:47:21 +0000
-Message-ID: <361364.c2518787527@nixpkgs.nixlore.dev>
-In-Reply-To: <361364@nixpkgs.nixlore.dev>
-References: <361364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] materialize: fix on darwin + various improvements
+Date: Thu, 05 Dec 2024 00:08:53 +0000
+Message-ID: <361500.rc1870443126@nixpkgs.nixlore.dev>
+In-Reply-To: <361500.rc1870086369@nixpkgs.nixlore.dev>
+References: <361500@nixpkgs.nixlore.dev> <361500.rc1870086369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361364#issuecomment-2518787527
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361500#discussion_r1870443126
+X-GitHub-Login: petrosagg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ma/materialize/package.nix b/pkgs/by-name/ma/materialize/package.nix
+> @@ -168,6 +170,13 @@ rustPlatform.buildRustPackage rec {
+>      install --mode=444 -D ./misc/dist/materialized.service $out/etc/systemd/system/materialized.service
+>    '';
+>  
+> +  nativeInstallCheckInputs = [
+> +    versionCheckHook
+> +  ];
+> +  versionCheckProgram = "${placeholder "out"}/bin/clusterd";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 361364`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- handheld-daemon
-- handheld-daemon.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- handheld-daemon
-- handheld-daemon.dist
-
----
-### `x86_64-darwin`
-
----
-### `aarch64-darwin`
+`environmentd` is the main program of `materialize`

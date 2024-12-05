@@ -1,48 +1,32 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "appsforartists" <appsforartists@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] super-slicer: fix build for GCC 14
-Date: Thu, 05 Dec 2024 16:36:41 +0000
-Message-ID: <361477.c2520862609@nixpkgs.nixlore.dev>
-In-Reply-To: <361477@nixpkgs.nixlore.dev>
-References: <361477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] handheld-daemon: 3.6.1 -> 3.7.0
+Date: Thu, 05 Dec 2024 16:39:00 +0000
+Message-ID: <361364.rc1871726207@nixpkgs.nixlore.dev>
+In-Reply-To: <361364.patch.2cf68f2bf376@nixpkgs.nixlore.dev>
+References: <361364@nixpkgs.nixlore.dev> <361364.patch.2cf68f2bf376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361477#issuecomment-2520862609
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361364#discussion_r1871726207
+X-GitHub-Login: appsforartists
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Getting a build error from latest master with this applied:
+> diff --git a/pkgs/by-name/ha/handheld-daemon/package.nix b/pkgs/by-name/ha/handheld-daemon/package.nix
+> @@ -1,63 +1,96 @@
+> [...]
+> -    hash = "sha256-IdpSRb66G+WzTv/BC29r2OjO1b4VdWbV6OSzOoiFAO0=";
+> +    hash = "sha256-W1Ap6yTryBDozKe3aO413Fu0RBul9kEA9ACUTdYyOKM=";
+>    };
+>  
+> -  propagatedBuildInputs = with python3.pkgs; [
+> +  postPatch =
+> +    let
+> +      udevadm = lib.getExe' systemd "udevadm";
 
-```console
-error: builder for '/nix/store/47j1v340k32jn3v46bjkzqi9k42xdzlr-super-slicer-2.4.58.5.drv' failed with exit code 1;
-       last 23 log lines:
-       > Running phase: unpackPhase
-       > unpacking source archive /nix/store/vfqwfnc0m23mlndi80amcfagyk3dddrn-source
-       > source root is source
-       > Running phase: patchPhase
-       > substituteStream() in derivation super-slicer-2.4.58.5: WARNING: '--replace' is deprecated, use --replace-{fail,warn,quiet}. (file 'src/PrusaSlicer.cpp')
-       > substituteStream() in derivation super-slicer-2.4.58.5: WARNING: pattern list\(APPEND\ wxWidgets_LIBRARIES\ libexpat\) doesn't match anything in file 'src/CMakeLists.txt'
-       > substituteStream() in derivation super-slicer-2.4.58.5: WARNING: pattern libexpat doesn't match anything in file 'src/libslic3r/CMakeLists.txt'
-       > applying patch /nix/store/a1vdclpnypig8j0n419590qjk9vgqdki-superslicer-2.4.58.3-boost-1.79-port-v2.patch
-       > patching file src/hints/HintsToPot.cpp
-       > patching file src/libslic3r/AppConfig.cpp
-       > patching file src/libslic3r/AppConfig.hpp
-       > patching file src/libslic3r/LocalesUtils.cpp
-       > patching file src/libslic3r/Preset.cpp
-       > patching file src/slic3r/GUI/CreateMMUTiledCanvas.cpp
-       > patching file src/slic3r/GUI/DesktopIntegrationDialog.cpp
-       > patching file src/slic3r/GUI/GUI_App.cpp
-       > patching file src/slic3r/GUI/HintNotification.cpp
-       > patching file src/slic3r/GUI/Preferences.cpp
-       > patching file src/slic3r/GUI/ScriptExecutor.cpp
-       > applying patch /nix/store/xgd5yzxl0ln024327ipsz2kdjmdslcwf-meshboolean-const.patch
-       > patching file src/libslic3r/MeshBoolean.cpp
-       > Hunk #1 FAILED at 147.
-       > 1 out of 1 hunk FAILED -- saving rejects to file src/libslic3r/MeshBoolean.cpp.rej
-       For full logs, run 'nix log /nix/store/47j1v340k32jn3v46bjkzqi9k42xdzlr-super-slicer-2.4.58.5.drv'.
-```
+I know you're doing this to avoid repeating yourself, but I suspect being congruent with the other calls is more valuable than saving two lookups.
 
-With an outright revert of 3c6f5c395b14e954ed1d902fe3fc90f20833c2c6, we're building.
+I suggest either:
 
-I'm wondering if we shouldn't split up prusa-slicer and super-slicer - maybe with a common base - when the build is diverging like this.
+- inline `udevadm` like the other dependencies, or
+- make variables for all the dependencies like `chmodPath = lib.getExe' toybox "chmod"` and use them (`${ chmodPath }`) for all substitutions below.

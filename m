@@ -1,29 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.plugwise: 1.6.1 -> 1.6.2
-Date: Thu, 05 Dec 2024 20:47:29 +0000
-Message-ID: <362176.c2521370049@nixpkgs.nixlore.dev>
-In-Reply-To: <362176@nixpkgs.nixlore.dev>
-References: <362176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flirt: init at 0.2
+Date: Thu, 05 Dec 2024 20:50:59 +0000
+Message-ID: <362189.r2482829159@nixpkgs.nixlore.dev>
+In-Reply-To: <362189@nixpkgs.nixlore.dev>
+References: <362189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362176#issuecomment-2521370049
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362189#pullrequestreview-2482829159
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 362176`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python311Packages.plugwise
-- python311Packages.plugwise.dist
-- python312Packages.plugwise
-- python312Packages.plugwise.dist
+Reviewed-by: misuzu <misuzu@users.noreply.github.com>

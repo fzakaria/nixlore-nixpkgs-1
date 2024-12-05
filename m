@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "MakiseKurisu" <MakiseKurisu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nerdfonts: separate into individual font packages, 3.2.1 -> 3.3.0
-Date: Wed, 04 Dec 2024 18:48:15 +0000
-Message-ID: <354543.c2518266728@nixpkgs.nixlore.dev>
-In-Reply-To: <354543@nixpkgs.nixlore.dev>
-References: <354543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ch9344: 2.0 -> 0-unstable-2024-11-15
+Date: Thu, 05 Dec 2024 04:36:36 +0000
+Message-ID: <354536.c2519076159@nixpkgs.nixlore.dev>
+In-Reply-To: <354536@nixpkgs.nixlore.dev>
+References: <354536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354543#issuecomment-2518266728
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354536#issuecomment-2519076159
+X-GitHub-Login: MakiseKurisu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/breaking-changes-announcement-for-unstable/17574/70
+@NixOS/nixpkgs-merge-bot merge

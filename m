@@ -1,17 +1,27 @@
-From: "stehessel" <stehessel@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocm: 0.1.73 -> 1.0.2
-Date: Thu, 05 Dec 2024 12:13:55 +0000
-Message-ID: <361805.r2481511227@nixpkgs.nixlore.dev>
-In-Reply-To: <361805@nixpkgs.nixlore.dev>
-References: <361805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wgpu-native: init at 22.1.0.5
+Date: Thu, 05 Dec 2024 12:17:22 +0000
+Message-ID: <362014.rc1871279108@nixpkgs.nixlore.dev>
+In-Reply-To: <362014.rc1871235428@nixpkgs.nixlore.dev>
+References: <362014@nixpkgs.nixlore.dev> <362014.rc1871235428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361805#pullrequestreview-2481511227
-X-GitHub-Login: stehessel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362014#discussion_r1871279108
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/wg/wgpu-native/examples.nix b/pkgs/by-name/wg/wgpu-native/examples.nix
+> @@ -0,0 +1,92 @@
+> [...]
+> +  '';
+> +
+> +  meta = {
+> +    description = "Examples for the native WebGPU implementation based on wgpu-core";
+> +    homepage = "https://github.com/gfx-rs/wgpu-native";
+> +    license = lib.licenses.mit;
+> +    maintainers = with lib.maintainers; [ niklaskorz ];
+> +    platforms = lib.platforms.all;
 
-Reviewed-by: stehessel <stehessel@users.noreply.github.com>
+Thx!

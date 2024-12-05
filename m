@@ -1,93 +1,91 @@
 From: "aucub" <78630225+aucub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] mdk-sdk: format
-Date: Thu, 05 Dec 2024 18:43:13 +0000
-Message-ID: <362163.patch.f968abfcfa18@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] mdk-sdk: 0.30.0 -> 0.30.1
+Date: Thu, 05 Dec 2024 18:43:14 +0000
+Message-ID: <362163.patch.0afd5fbf4018@nixpkgs.nixlore.dev>
 In-Reply-To: <362163@nixpkgs.nixlore.dev>
 References: <362163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362163/commits/f968abfcfa185cfacb7439baa87cf8c446cb571f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362163/commits/0afd5fbf4018d0ed4ea85a44a1499cf8eb242c12
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/md/mdk-sdk/package.nix | 47 +++++++++++++++++++++++------
- 1 file changed, 38 insertions(+), 9 deletions(-)
+ pkgs/by-name/md/mdk-sdk/package.nix | 37 ++++++++++++++++++++++-------
+ 1 file changed, 28 insertions(+), 9 deletions(-)
 
 diff --git a/pkgs/by-name/md/mdk-sdk/package.nix b/pkgs/by-name/md/mdk-sdk/package.nix
-index ae41f07525a6..d193633e639a 100644
+index d193633e639a..48a2de8ac6e1 100644
 --- a/pkgs/by-name/md/mdk-sdk/package.nix
 +++ b/pkgs/by-name/md/mdk-sdk/package.nix
-@@ -1,8 +1,24 @@
--{ lib, stdenv, fetchurl, autoPatchelfHook
--, alsa-lib, gcc-unwrapped, libX11, libcxx, libdrm, libglvnd, libpulseaudio, libxcb, mesa, wayland, xz, zlib
--, libva, libvdpau, addDriverRunpath
-+{
-+  lib,
-+  stdenv,
-+  fetchurl,
-+  autoPatchelfHook,
-+  alsa-lib,
-+  gcc-unwrapped,
-+  libX11,
-+  libcxx,
-+  libdrm,
-+  libglvnd,
-+  libpulseaudio,
-+  libxcb,
-+  mesa,
-+  wayland,
-+  xz,
-+  zlib,
-+  libva,
-+  libvdpau,
-+  addDriverRunpath,
+@@ -18,14 +18,26 @@
+   libva,
+   libvdpau,
+   addDriverRunpath,
++  freetype,
++  harfbuzz,
++  fontconfig,
++  fribidi,
  }:
--
++let
++  arch =
++    {
++      aarch64-linux = "arm64";
++      x86_64-linux = "amd64";
++    }
++    .${stdenv.hostPlatform.system};
++in
  stdenv.mkDerivation rec {
    pname = "mdk-sdk";
-   version = "0.30.0";
-@@ -15,11 +31,24 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ autoPatchelfHook ];
+-  version = "0.30.0";
++  version = "0.30.1";
  
-   buildInputs = [
--    alsa-lib gcc-unwrapped libX11 libcxx libdrm libglvnd libpulseaudio libxcb mesa wayland xz zlib
-+    alsa-lib
-+    gcc-unwrapped
-+    libX11
-+    libcxx
-+    libdrm
-+    libglvnd
-+    libpulseaudio
-+    libxcb
-+    mesa
-+    wayland
-+    xz
-+    zlib
+   src = fetchurl {
+-    url = "https://github.com/wang-bin/mdk-sdk/releases/download/v${version}/mdk-sdk-linux-x64.tar.xz";
+-    hash = "sha256-dZ6KS3BlJAEOifGgXKBn1jgWTp3x82xJxk8qdXyJTeg=";
++    url = "https://github.com/wang-bin/mdk-sdk/releases/download/v${version}/mdk-sdk-linux.tar.xz";
++    hash = "sha256-e0NxM+H0RWokJyAqw1SMGykrGgqOTsyqyWQKcTFVXGY=";
+   };
+ 
+   nativeBuildInputs = [ autoPatchelfHook ];
+@@ -43,6 +55,10 @@ stdenv.mkDerivation rec {
+     wayland
+     xz
+     zlib
++    freetype
++    harfbuzz
++    fontconfig
++    fribidi
    ];
  
    appendRunpaths = lib.makeLibraryPath [
--    libva libvdpau addDriverRunpath.driverLink
-+    libva
-+    libvdpau
-+    addDriverRunpath.driverLink
-   ];
- 
+@@ -54,11 +70,11 @@ stdenv.mkDerivation rec {
    installPhase = ''
-@@ -34,11 +63,11 @@ stdenv.mkDerivation rec {
+     runHook preInstall
+ 
+-    mkdir -p $out/lib
+-    cp -r include $out
+-    cp -d lib/amd64/libmdk* $out/lib
+-    ln -s . $out/lib/amd64
+-    cp -r lib/cmake $out/lib
++    mkdir $out
++    cp -r include $out/include
++    cp -r lib/${arch} $out/lib
++    cp -r lib/cmake $out/lib/cmake
++    ln -s . $out/lib/${arch}
+ 
      runHook postInstall
    '';
- 
--  meta = with lib; {
-+  meta = {
-     description = "multimedia development kit";
+@@ -68,6 +84,9 @@ stdenv.mkDerivation rec {
      homepage = "https://github.com/wang-bin/mdk-sdk";
--    license = licenses.unfree;
--    maintainers = with maintainers; [ orivej ];
-+    license = lib.licenses.unfree;
-+    maintainers = with lib.maintainers; [ orivej ];
-     platforms = [ "x86_64-linux" ];
+     license = lib.licenses.unfree;
+     maintainers = with lib.maintainers; [ orivej ];
+-    platforms = [ "x86_64-linux" ];
++    platforms = [
++      "x86_64-linux"
++      "aarch64-linux"
++    ];
    };
  }

@@ -1,70 +1,49 @@
-From: "ADKaster" <ADKaster@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: binutils+patchelf: Upcoming incompatibility that already affects Fedora
-Date: Thu, 05 Dec 2024 21:53:48 +0000
-Message-ID: <362211@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] flexget: 3.11.49 -> 3.12.1
+Date: Thu, 05 Dec 2024 21:56:34 +0000
+Message-ID: <362212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/362211
-X-GitHub-Login: ADKaster
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362212
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Describe the bug
+Diff: https://github.com/Flexget/Flexget/compare/refs/tags/v3.11.49...v3.12.1
 
-Patch [bf6d7087de0a7351fd1dfd5f41522a7f4f576180 to binutils](https://sourceware.org/git/?p=binutils-gdb.git;a=commit;h=bf6d7087de0a7351fd1dfd5f41522a7f4f576180), applied to binutils 2.43.50, exposes a bad assumption in patchelf.
+Changelog: https://github.com/Flexget/Flexget/releases/tag/v3.12.1
 
-Binaries linked with this version of binutils crash when their rpath is modified with patchelf.
+## Things done
 
-## Steps To Reproduce
-
-Steps to reproduce the behavior:
-
-Ensure that the BFD linker has the referenced patch applied.
-
-```
-g++ -o hello hello.cpp
-./hello
-Hello, World!
-patchelf --set-rpath '/usr/lib' ./hello # Any path fails
-./hello
-Segmentation fault (core dumped)
-```
-
-## Expected behavior
-
-Non-crashing binaries. The binutils maintainers have stated that they intend to keep this section re-order if possible, as it allows gdb to give more useful information when analyzing core dumps. (And there's not much activity on the patchelf bug tracker 😬 )
-
-## Screenshots
-
-N/A
-
-## Additional context
-
-https://bugzilla.redhat.com/show_bug.cgi?id=2319341
-https://bugzilla.redhat.com/show_bug.cgi?id=2321588
-https://github.com/NixOS/patchelf/issues/568
-https://github.com/microsoft/vcpkg/issues/41576
-https://github.com/LadybirdBrowser/ladybird/issues/2149
-
-## Metadata
-
-N/A
-
-## Notify maintainers
-
-@ericson2314 @lovesegfault 
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/362211
+GitHub: https://github.com/NixOS/nixpkgs/pull/362212
+base-commit: af327b3493667e489501f2170783553ebb22dc32

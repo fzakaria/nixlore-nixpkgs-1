@@ -1,53 +1,54 @@
-From: "azuwis" <azuwis@users.noreply.github.com>
+From: "Zhong Jianxin" <azuwis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] workflows/eval: add eval summary to commit statuses
-Date: Thu, 05 Dec 2024 06:33:26 +0000
-Message-ID: <361973@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] workflows/eval: add eval summary to commit statuses
+Date: Thu, 05 Dec 2024 06:33:27 +0000
+Message-ID: <361973.patch.26befe6e6ec7@nixpkgs.nixlore.dev>
+In-Reply-To: <361973@nixpkgs.nixlore.dev>
+References: <361973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361973
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361973/commits/26befe6e6ec704a838fe524da6ee8711c539ddea
 X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/NixOS/nixpkgs/pull/361388#issuecomment-2515655382
-
-Demo: https://github.com/azuwis/nixpkgs/pull/15
-
-Screenshot:
-
-https://github.com/user-attachments/assets/174cbccd-e63b-4ca4-82fe-48b14f82a41b
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .github/workflows/eval.yml | 21 +++++++++++++++++++++
+ 1 file changed, 21 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/361973
-base-commit: a772498086eac57d97065a980a21fc0f304e3192
+diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
+index f291e288c434..bd7b311675ed 100644
+--- a/.github/workflows/eval.yml
++++ b/.github/workflows/eval.yml
+@@ -246,6 +246,7 @@ jobs:
+     if: needs.process.outputs.baseRunId
+     permissions:
+       pull-requests: write
++      statuses: write
+     steps:
+       - name: Download process result
+         uses: actions/download-artifact@fa0a91b85d4f404e444e00e005971372dc801d16 # v4.1.8
+@@ -285,3 +286,23 @@ jobs:
+           GH_TOKEN: ${{ github.token }}
+           REPOSITORY: ${{ github.repository }}
+           NUMBER: ${{ github.event.number }}
++
++      - name: Add eval summary to commit statuses
++        if: ${{ github.event_name == 'pull_request_target' }}
++        run: |
++          description=$(jq -r '
++          "Package: added " + (.attrdiff.added | length | tostring) +
++          ", removed " + (.attrdiff.removed | length | tostring) +
++          ", changed " + (.attrdiff.changed | length | tostring) +
++          ", Rebuild: linux " + (.rebuildCountByKernel.linux | tostring) +
++          ", darwin " + (.rebuildCountByKernel.darwin | tostring)
++          ' <comparison/changed-paths.json)
++          target_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID?pr=$NUMBER"
++          gh api --method POST \
++            -H "Accept: application/vnd.github+json" -H "X-GitHub-Api-Version: 2022-11-28" \
++            "/repos/$GITHUB_REPOSITORY/statuses/$PR_HEAD_SHA" \
++            -f "context=Eval / Summary" -f "state=success" -f "description=$description" -f "target_url=$target_url"
++        env:
++          GH_TOKEN: ${{ github.token }}
++          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
++          NUMBER: ${{ github.event.number }}

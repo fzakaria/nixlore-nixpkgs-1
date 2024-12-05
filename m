@@ -1,37 +1,192 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] commonsCompress: 1.26.2 -> 1.27.1
-Date: Thu, 05 Dec 2024 09:01:47 +0000
-Message-ID: <362011.patch.50b1f1121fb4@nixpkgs.nixlore.dev>
-In-Reply-To: <362011@nixpkgs.nixlore.dev>
-References: <362011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] [Backport release-24.11] GNOME updates 2024-12-01
+Date: Thu, 05 Dec 2024 09:02:03 +0000
+Message-ID: <361570.c2519676572@nixpkgs.nixlore.dev>
+In-Reply-To: <361570@nixpkgs.nixlore.dev>
+References: <361570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362011/commits/50b1f1121fb4b190eebda223a65dbec052ee14ec
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361570#issuecomment-2519676572
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/commonsCompress/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/co/commonsCompress/package.nix b/pkgs/by-name/co/commonsCompress/package.nix
-index f5c5922e800a..cce498c21f53 100644
---- a/pkgs/by-name/co/commonsCompress/package.nix
-+++ b/pkgs/by-name/co/commonsCompress/package.nix
-@@ -1,12 +1,12 @@
- { lib, stdenv, fetchurl }:
- 
- stdenv.mkDerivation rec {
--  version = "1.26.2";
-+  version = "1.27.1";
-   pname = "commons-compress";
- 
-   src = fetchurl {
-     url    = "mirror://apache/commons/compress/binaries/${pname}-${version}-bin.tar.gz";
--    sha256 = "sha256-EyGbVhcsuEhLfKh0TPFjySFd9/Z8BEBhkslpfdu4er8=";
-+    sha256 = "sha256-psD9VseWxx2ovdUGjEbUCm+fjnQ/D2S70NuyZ2nsXwA=";
-   };
- 
-   installPhase = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 361570`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- tijolo
+- xmonad_log_applet
+
+  :white_check_mark: 128 packages built:
+
+- adapta-gtk-theme
+- almanah
+- alpaca
+- apostrophe
+- ayatana-indicator-datetime
+- bada-bib
+- bottles
+- bottles-unwrapped
+- bubblemail
+- bubblemail.dist
+- buffer
+- calls
+- calls.devdoc
+- cambalache
+- cartero
+- cinnamon-common
+- cinnamon-gsettings-overrides
+- cinnamon-screensaver
+- citations
+- commit
+- devtoolbox
+- dissent
+- elastic
+- endeavour
+- envision
+- envision-unwrapped
+- errands
+- escambo
+- evolution
+- evolution-data-server
+- evolution-data-server-gtk4
+- evolution-data-server-gtk4.dev
+- evolution-data-server.dev
+- evolution-ews
+- evolutionWithPlugins
+- file-roller
+- flare-signal
+- fm
+- folio
+- folks
+- folks.dev
+- folks.devdoc
+- fractal
+- gaphor
+- gaphor.dist
+- geary
+- ghex
+- ghex.dev
+- ghex.devdoc
+- giara
+- gnome-applets
+- gnome-browser-connector
+- gnome-builder
+- gnome-builder.devdoc
+- gnome-calculator
+- gnome-calendar
+- gnome-contacts
+- gnome-flashback
+- gnome-maps
+- gnome-notes
+- gnome-panel
+- gnome-panel-with-modules
+- gnome-panel.dev
+- gnome-panel.man
+- gnome-session
+- gnome-session.debug
+- gnome-session.sessions
+- gnome-shell
+- gnome-shell.debug
+- gnome-shell.devdoc
+- gnome-software
+- gnome-text-editor
+- gnome-tweaks
+- gnome.nixos-gsettings-overrides
+- gnomeExtensions.easyScreenCast
+- gnomeExtensions.gsconnect
+- gnomeExtensions.gsconnect.installedTests
+- gtksourceview5
+- gtksourceview5.dev
+- gtksourceview5.devdoc
+- gtranslator
+- icon-library
+- iotas
+- konbucase
+- libspelling
+- libspelling.dev
+- libspelling.devdoc
+- lomiri.lomiri
+- lomiri.lomiri-session
+- lomiri.lomiri-system-settings
+- lomiri.lomiri-system-settings-unwrapped
+- lomiri.lomiri-system-settings-unwrapped.dev
+- lxi-tools-gui
+- matrix-gtk-theme
+- mojave-gtk-theme
+- nemo-fileroller
+- nemo-with-extensions
+- notify-client
+- orca
+- pantheon.elementary-calendar
+- pantheon.elementary-greeter
+- pantheon.elementary-iconbrowser
+- pantheon.elementary-mail
+- pantheon.elementary-session-settings
+- pantheon.elementary-tasks
+- pantheon.file-roller-contract
+- pantheon.switchboard-plug-onlineaccounts
+- pantheon.switchboard-with-plugs
+- pantheon.wingpanel-applications-menu
+- pantheon.wingpanel-indicator-datetime
+- pantheon.wingpanel-with-indicators
+- phosh
+- phosh-mobile-settings
+- planify
+- pods
+- rhythmbox
+- schemes
+- seabird
+- setzer
+- snoop
+- textpieces
+- tokyonight-gtk-theme
+- tuba
+- vala-language-server
+- valent
+- vimix-gtk-themes
+- webfontkitgenerator
+- zrythm
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- cambalache
+- gnome-maps
+- setzer
+- tijolo
+
+  :white_check_mark: 21 packages built:
+
+- bada-bib
+- citations
+- dissent
+- elastic
+- errands
+- fm
+- folio
+- gnome-calculator
+- gnome-text-editor
+- gtksourceview5
+- gtksourceview5.dev
+- gtksourceview5.devdoc
+- icon-library
+- libspelling
+- libspelling.dev
+- libspelling.devdoc
+- lxi-tools-gui
+- seabird
+- snoop
+- tuba
+- webfontkitgenerator

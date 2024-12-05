@@ -1,73 +1,17 @@
-From: "uncenter" <uncenter@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: pkgsCross.iphone64 can't use apple-sdk
-Date: Thu, 05 Dec 2024 01:48:39 +0000
-Message-ID: <361934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.wheel: 0.44.0 -> 0.45.1, fix poetry2nix
+Date: Thu, 05 Dec 2024 01:58:31 +0000
+Message-ID: <361930.c2518919888@nixpkgs.nixlore.dev>
+In-Reply-To: <361930@nixpkgs.nixlore.dev>
+References: <361930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/361934
-X-GitHub-Login: uncenter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361930#issuecomment-2518919888
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Describe the bug
+> I believe the root cause is the update of setuptools to 75.1.1 in [6b98b10](https://github.com/NixOS/nixpkgs/commit/6b98b10a65e77b7bc2f19de33a4f93d5e88546fe).
 
-Running `nix-build '<nixpkgs>' -A pkgsCross.iphone64.hello`  (on aarch64-darwin) fails with the following error:
-```
-Unsupported sdk: 14.3
-```
-Looks like the error is thrown from: https://github.com/NixOS/nixpkgs/blob/f1e22e5f42c5d2b8321c913e229706829319168d/pkgs/top-level/darwin-packages.nix#L70-L74
-
-And the SDK version is set to 14.3 at:
-https://github.com/NixOS/nixpkgs/blob/f1e22e5f42c5d2b8321c913e229706829319168d/lib/systems/examples.nix#L256-L263
-
-Maybe a regression from the new sdk pattern?
-
-## Steps To Reproduce
-
-Steps to reproduce the behavior:
-
-1. `nix-build '<nixpkgs>' -A pkgsCross.iphone64.hello`
-
-## Expected behavior
-
-Build should succeed.
-
-## Screenshots
-
-## Additional context
-
-## Metadata
-```
- - system: `"aarch64-darwin"`
- - host os: `Darwin 24.1.0, macOS 15.1.1`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Lix, like Nix) 2.91.1
-System type: aarch64-darwin
-Additional system types: aarch64-darwin, x86_64-darwin
-Features: gc, signed-caches
-System configuration file: /etc/nix/nix.conf
-User configuration files: /Users/uncenter/.config/nix/nix.conf:/Users/uncenter/.nix-profile/etc/xdg/nix/nix.conf:/etc/profiles/per-user/uncenter/etc/xdg/nix/nix.conf:/run/current-system/sw/etc/xdg/nix/nix.conf:/nix/var/nix/profiles/default/etc/xdg/nix/nix.conf
-Store directory: /nix/store
-State directory: /nix/var/nix
-Data directory: /nix/store/0nmaq74hvqppj3kx3s9dgm0i0iq06aar-lix-2.91.1/share`
- - nixpkgs: `/nix/store/b28k4i7dss8picqr05pix5wv62qc0h8y-source`
- ```
-## Notify maintainers
-
-@NixOS/darwin-core
-
----
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/361934
+I doubt it was the update to 75.1.1. It might have been caused by the update 75.1.0 in 20d9b039377f4143d108644f0e9cd03aa9dc85fd.

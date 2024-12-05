@@ -1,19 +1,21 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.blis: 1.0.1 -> 1.0.2
-Date: Thu, 05 Dec 2024 01:39:48 +0000
-Message-ID: <361924.r2480245554@nixpkgs.nixlore.dev>
-In-Reply-To: <361924@nixpkgs.nixlore.dev>
-References: <361924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jujutsu: 0.23.0 -> 0.24.0
+Date: Thu, 05 Dec 2024 01:39:55 +0000
+Message-ID: <361877.r2480245670@nixpkgs.nixlore.dev>
+In-Reply-To: <361877@nixpkgs.nixlore.dev>
+References: <361877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361924#pullrequestreview-2480245554
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361877#pullrequestreview-2480245670
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Nop changes.
+Builds and runs, thanks!
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+And it has the new `absorb` feature! :partying_face:
+
+Reviewed-by: bbigras <bbigras@users.noreply.github.com>

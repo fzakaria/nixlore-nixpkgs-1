@@ -1,27 +1,22 @@
-From: "mmlb" <mmlb@users.noreply.github.com>
+From: "pandanz" <pandanz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flent: convert to unittestCheckHook and add passthru.updateScript
-Date: Thu, 05 Dec 2024 16:56:36 +0000
-Message-ID: <361633.rc1871758726@nixpkgs.nixlore.dev>
-In-Reply-To: <361633.rc1871333713@nixpkgs.nixlore.dev>
-References: <361633@nixpkgs.nixlore.dev> <361633.rc1871333713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] aws-signing-helper: init at 1.3.0, 1.3.0 -> 1.4.0
+Date: Thu, 05 Dec 2024 16:58:10 +0000
+Message-ID: <361907.rc1871760833@nixpkgs.nixlore.dev>
+In-Reply-To: <361907.rc1871104624@nixpkgs.nixlore.dev>
+References: <361907@nixpkgs.nixlore.dev> <361907.rc1871104624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361633#discussion_r1871758726
-X-GitHub-Login: mmlb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361907#discussion_r1871760833
+X-GitHub-Login: pandanz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fl/flent/package.nix b/pkgs/by-name/fl/flent/package.nix
-> @@ -56,11 +43,13 @@ python3Packages.buildPythonApplication rec {
-> [...]
-> +  passthru.updateScript = nix-update-script { };
->    meta = {
->      description = "FLExible Network Tester";
->      homepage = "https://flent.org";
->      license = lib.licenses.gpl3;
->      maintainers = with lib.maintainers; [ mmlb ];
->      mainProgram = "flent";
-> +    platforms = lib.platforms.linux;
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -16779,7 +16779,7 @@
+>      name = "pandaman";
+>    };
+>    pandanz = {
+> -    email = "gate.rules-5j@icloud.com;
 
-Thanks for the suggestion, updated.
+Fixed

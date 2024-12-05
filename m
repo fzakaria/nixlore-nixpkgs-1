@@ -1,45 +1,90 @@
-From: "thefloweringash" <thefloweringash@users.noreply.github.com>
+From: "Andrew Childs" <lorne@cons.org.nz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] oscar: add Darwin support
-Date: Thu, 05 Dec 2024 04:01:19 +0000
-Message-ID: <361956@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] oscar: add Darwin support
+Date: Thu, 05 Dec 2024 04:01:20 +0000
+Message-ID: <361956.patch.41ce33d95104@nixpkgs.nixlore.dev>
+In-Reply-To: <361956@nixpkgs.nixlore.dev>
+References: <361956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361956
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361956/commits/41ce33d951041d6e5bf255dff5396316684c227a
 X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/os/oscar/package.nix | 54 ++++++++++++++++++++-----------
+ 1 file changed, 35 insertions(+), 19 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/361956
-base-commit: ef4cc9cc782551a5ba1053e9a61e39458764dd94
+diff --git a/pkgs/by-name/os/oscar/package.nix b/pkgs/by-name/os/oscar/package.nix
+index b32e7e33db8f..faee6cc4b357 100644
+--- a/pkgs/by-name/os/oscar/package.nix
++++ b/pkgs/by-name/os/oscar/package.nix
+@@ -32,23 +32,39 @@ stdenv.mkDerivation rec {
+ 
+   qmakeFlags = [ "OSCAR_QT.pro" ];
+ 
+-  installPhase = ''
+-    runHook preInstall
+-    install -d $out/bin
+-    install -d $out/share/OSCAR/Help
+-    install -d $out/share/OSCAR/Html
+-    install -d $out/share/OSCAR/Translations
+-    install -d $out/share/icons/OSCAR
+-    install -d $out/share/applications
+-    install -T oscar/OSCAR $out/bin/OSCAR
+-    # help browser was removed 'temporarily' in https://gitlab.com/pholy/OSCAR-code/-/commit/57c3e4c33ccdd2d0eddedbc24c0e4f2969da3841
+-    # install oscar/Help/* $out/share/OSCAR/Help
+-    install oscar/Html/* $out/share/OSCAR/Html
+-    install oscar/Translations/* $out/share/OSCAR/Translations
+-    install -T Building/Linux/OSCAR.png $out/share/icons/OSCAR/OSCAR.png
+-    install -T Building/Linux/OSCAR.desktop $out/share/applications/OSCAR.desktop
+-    runHook postInstall
+-  '';
++  # Graphs/gGraphView.cpp:1416:9: error: variable 'pinned_graphs' set but not used [-Werror,-Wunused-but-set-variable]
++  NIX_CFLAGS_COMPILE = lib.optionals stdenv.cc.isClang [ "-Wno-error=unused-but-set-variable" ];
++
++  installPhase =
++    ''
++      runHook preInstall
++    ''
++    + (
++      if stdenv.isDarwin then
++        ''
++          install -d $out/Applications
++          mv oscar/OSCAR.app $out/Applications
++        ''
++      else
++        ''
++          install -d $out/bin
++          install -d $out/share/OSCAR/Help
++          install -d $out/share/OSCAR/Html
++          install -d $out/share/OSCAR/Translations
++          install -d $out/share/icons/OSCAR
++          install -d $out/share/applications
++          install -T oscar/OSCAR $out/bin/OSCAR
++          # help browser was removed 'temporarily' in https://gitlab.com/pholy/OSCAR-code/-/commit/57c3e4c33ccdd2d0eddedbc24c0e4f2969da3841
++          # install oscar/Help/* $out/share/OSCAR/Help
++          install oscar/Html/* $out/share/OSCAR/Html
++          install oscar/Translations/* $out/share/OSCAR/Translations
++          install -T Building/Linux/OSCAR.png $out/share/icons/OSCAR/OSCAR.png
++          install -T Building/Linux/OSCAR.desktop $out/share/applications/OSCAR.desktop
++        ''
++    )
++    + ''
++      runHook postInstall
++    '';
+ 
+   meta = with lib; {
+     homepage = "https://www.sleepfiles.com/OSCAR/";
+@@ -56,8 +72,8 @@ stdenv.mkDerivation rec {
+     mainProgram = "OSCAR";
+     license = licenses.gpl3Only;
+     maintainers = [ maintainers.roconnor ];
+-    # Someone needs to create a suitable installPhase for Darwin and Windows.
++    # Someone needs to create a suitable installPhase for Windows.
+     # See https://gitlab.com/pholy/OSCAR-code/-/tree/master/Building.
+-    platforms = platforms.linux;
++    platforms = platforms.linux ++ platforms.darwin;
+   };
+ }

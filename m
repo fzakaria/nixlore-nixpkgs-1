@@ -1,15 +1,15 @@
-From: "NetaliDev" <NetaliDev@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/librenms: use db socket when set and add package option
-Date: Thu, 05 Dec 2024 02:03:56 +0000
-Message-ID: <359182.c2518925240@nixpkgs.nixlore.dev>
-In-Reply-To: <359182@nixpkgs.nixlore.dev>
-References: <359182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blendfarm: update to net8, apply upstream fixes
+Date: Thu, 05 Dec 2024 02:44:59 +0000
+Message-ID: <359357.merged.1733366699@nixpkgs.nixlore.dev>
+In-Reply-To: <359357@nixpkgs.nixlore.dev>
+References: <359357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359182#issuecomment-2518925240
-X-GitHub-Login: NetaliDev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359357
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And please split your changes into two commits, because there are two independent things done in this PR and each independent change should be in its own commit.
+Merged into master as c9b86e5cdfcc8f14eec1544534305ea0a749c4e8.

@@ -1,23 +1,23 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dotnet: nixfmt output of nuget-to-nix
-Date: Thu, 05 Dec 2024 16:33:01 +0000
-Message-ID: <361579.c2520850214@nixpkgs.nixlore.dev>
-In-Reply-To: <361579@nixpkgs.nixlore.dev>
-References: <361579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apptainer: 1.3.5 -> 1.3.6
+Date: Thu, 05 Dec 2024 16:36:46 +0000
+Message-ID: <361914.r2482275221@nixpkgs.nixlore.dev>
+In-Reply-To: <361914@nixpkgs.nixlore.dev>
+References: <361914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361579#issuecomment-2520850214
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361914#pullrequestreview-2482275221
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We could also do this with or without actually updating the lockfiles. I have them in here now, which was useful to check the rebuild count, etc.
+Approved.
 
-I think my preference would be _not_ to do a treewide reformat yet. CI only requires formatting for new files (and already compliant files).
+Image execution tested on x86_64-linux.
 
-The [nixpkgs-review build](https://github.com/NixOS/nixpkgs/pull/361579#issuecomment-2520703524) _with_ the reformat is reassuring either way.
+Source hash checked manually using `nix-prefetch-github`.
 
-Depending on timing, there's a chance a JSON-based solution may be ready before many of these packages end up bumping their lockfiles.
+Let's also backport to the stable release to make future security updates easier. @GaetanLepage, WDYT?
 
-Not that this is important either way. I have no _objection_ to a reformat now.
+Reviewed-by: ShamrockLee <ShamrockLee@users.noreply.github.com>

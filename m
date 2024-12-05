@@ -1,15 +1,15 @@
-From: "ImUrX" <ImUrX@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] slimevr: init at 0.13.2
-Date: Wed, 04 Dec 2024 21:40:01 +0000
-Message-ID: <355597.closed.1733348401@nixpkgs.nixlore.dev>
-In-Reply-To: <355597@nixpkgs.nixlore.dev>
-References: <355597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] iosevka: 31.8.0 -> 32.0.1
+Date: Thu, 05 Dec 2024 08:15:37 +0000
+Message-ID: <356032.c2519539616@nixpkgs.nixlore.dev>
+In-Reply-To: <356032@nixpkgs.nixlore.dev>
+References: <356032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355597
-X-GitHub-Login: ImUrX
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356032#issuecomment-2519539616
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Done in https://github.com/NixOS/nixpkgs/pull/359598

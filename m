@@ -1,29 +1,33 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pytelegrambotapi: 4.23.0 -> 4.24.0
-Date: Thu, 05 Dec 2024 23:19:46 +0000
-Message-ID: <362237.c2521704387@nixpkgs.nixlore.dev>
-In-Reply-To: <362237@nixpkgs.nixlore.dev>
-References: <362237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] immich: 1.121.0 -> 1.122.1
+Date: Thu, 05 Dec 2024 23:22:04 +0000
+Message-ID: <362233.r2483215036@nixpkgs.nixlore.dev>
+In-Reply-To: <362233@nixpkgs.nixlore.dev>
+References: <362233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362237#issuecomment-2521704387
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362233#pullrequestreview-2483215036
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+
+Approved.
 
 ## `nixpkgs-review` result
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 362237`
+Command: `nixpkgs-review pr 362233`
 
 ---
-### `x86_64-linux`
+### `aarch64-linux`
 
   :white_check_mark: 4 packages built:
 
-- python311Packages.pytelegrambotapi
-- python311Packages.pytelegrambotapi.dist
-- python312Packages.pytelegrambotapi
-- python312Packages.pytelegrambotapi.dist
+- immich
+- immich-cli
+- immich-machine-learning
+- immich-machine-learning.dist
+
+Reviewed-by: getchoo <getchoo@users.noreply.github.com>

@@ -1,69 +1,49 @@
-From: "dish" <pyrox@pyrox.dev>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.azure-mgmt-servicebus: modernize
-Date: Thu, 05 Dec 2024 18:13:21 +0000
-Message-ID: <362153.patch.548c320a5ed2@nixpkgs.nixlore.dev>
-In-Reply-To: <362153@nixpkgs.nixlore.dev>
-References: <362153@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python312Packages.azure-mgmt-hdinsight: remove unused dependency
+Date: Thu, 05 Dec 2024 18:14:16 +0000
+Message-ID: <362154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362153/commits/548c320a5ed2c6d97a37ce6d304849b280b82df6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362154
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../azure-mgmt-servicebus/default.nix         | 20 +++++++++++--------
- 1 file changed, 12 insertions(+), 8 deletions(-)
+msrestazure is not used by this package, so remove that deprecated dependency. Small cleanups made as well.
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-servicebus/default.nix b/pkgs/development/python-modules/azure-mgmt-servicebus/default.nix
-index 5a65c44388ea..417528219abf 100644
---- a/pkgs/development/python-modules/azure-mgmt-servicebus/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-servicebus/default.nix
-@@ -5,15 +5,13 @@
-   msrest,
-   azure-common,
-   azure-mgmt-core,
--  pythonOlder,
-+  setuptools,
- }:
- 
- buildPythonPackage rec {
-   pname = "azure-mgmt-servicebus";
-   version = "8.2.0";
--  format = "setuptools";
--
--  disabled = pythonOlder "3.7";
-+  pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
-@@ -21,7 +19,9 @@ buildPythonPackage rec {
-     hash = "sha256-i+kgjxQdmnifaNuNIZdU/3gGn9j5OQ6fdkS7laO+nsI=";
-   };
- 
--  propagatedBuildInputs = [
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-     msrest
-     azure-common
-     azure-mgmt-core
-@@ -30,10 +30,14 @@ buildPythonPackage rec {
-   # Module has no tests
-   doCheck = false;
- 
--  meta = with lib; {
-+  pythonNamespaces = [ "azure.mgmt" ];
-+
-+  pythonImportsCheck = [ "azure.mgmt.servicebus" ];
-+
-+  meta = {
-     description = "This is the Microsoft Azure Service Bus Management Client Library";
-     homepage = "https://github.com/Azure/azure-sdk-for-python";
--    license = licenses.mit;
--    maintainers = with maintainers; [ maxwilson ];
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ maxwilson ];
-   };
- }
+part of #350657
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/362154
+base-commit: 5873ae414338dbc4aa264cf3d53c4180dc5b592d

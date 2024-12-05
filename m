@@ -1,39 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] qpwgraph: 0.7.9 -> 0.8.0
-Date: Thu, 05 Dec 2024 19:36:11 +0000
-Message-ID: <362177.patch.d84cafd3ed4e@nixpkgs.nixlore.dev>
-In-Reply-To: <362177@nixpkgs.nixlore.dev>
-References: <362177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.mypy-boto3-kendra: 1.35.0 -> 1.35.75, python312Packages.mypy-boto3-sagemaker: 1.35.68 -> 1.35.75
+Date: Thu, 05 Dec 2024 19:37:55 +0000
+Message-ID: <362175.c2521244212@nixpkgs.nixlore.dev>
+In-Reply-To: <362175@nixpkgs.nixlore.dev>
+References: <362175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362177/commits/d84cafd3ed4e152d5d5e39388ba09bee08a8ce6c
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362175#issuecomment-2521244212
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/qpwgraph/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/audio/qpwgraph/default.nix b/pkgs/applications/audio/qpwgraph/default.nix
-index 536f65799725..218148ca8fa5 100644
---- a/pkgs/applications/audio/qpwgraph/default.nix
-+++ b/pkgs/applications/audio/qpwgraph/default.nix
-@@ -13,14 +13,14 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "qpwgraph";
--  version = "0.7.9";
-+  version = "0.8.0";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.freedesktop.org";
-     owner = "rncbc";
-     repo = "qpwgraph";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-VEJbjrXSMERGUyfIo43hg7v/S7lRzzvQ4gmwlqOMgAQ=";
-+    sha256 = "sha256-jB2mMLwJ1e/fIsf1R9Wd0stwp/RQH6f9pkF1qQX72Aw=";
-   };
- 
-   nativeBuildInputs = [ cmake pkg-config wrapQtAppsHook ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 362175`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python311Packages.mypy-boto3-kendra
+- python311Packages.mypy-boto3-kendra.dist
+- python311Packages.mypy-boto3-sagemaker
+- python311Packages.mypy-boto3-sagemaker.dist
+- python312Packages.mypy-boto3-kendra
+- python312Packages.mypy-boto3-kendra.dist
+- python312Packages.mypy-boto3-sagemaker
+- python312Packages.mypy-boto3-sagemaker.dist

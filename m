@@ -1,17 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] playonlinux: add python dependency pyasyncore
-Date: Thu, 05 Dec 2024 07:40:02 +0000
-Message-ID: <349576.r2480785896@nixpkgs.nixlore.dev>
-In-Reply-To: <349576@nixpkgs.nixlore.dev>
-References: <349576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mirrord: init at 3.125.0
+Date: Thu, 05 Dec 2024 11:38:22 +0000
+Message-ID: <349722.merged.1733398702@nixpkgs.nixlore.dev>
+In-Reply-To: <349722@nixpkgs.nixlore.dev>
+References: <349722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349576#pullrequestreview-2480785896
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349722
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+Merged into master as 351fffd897ff393ac3c57299ff76289a21594ea3.

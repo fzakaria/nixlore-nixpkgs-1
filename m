@@ -1,49 +1,26 @@
-From: "Ben" <benjamin_an@yahoo.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] buildPgrxExtension: add cargoPackageFlags
-Date: Thu, 05 Dec 2024 19:24:22 +0000
-Message-ID: <362172.patch.47e7ffae7235@nixpkgs.nixlore.dev>
-In-Reply-To: <362172@nixpkgs.nixlore.dev>
-References: <362172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.azure-mgmt-relay: fix msrest dependency
+Date: Thu, 05 Dec 2024 19:26:32 +0000
+Message-ID: <362152.rc1871965158@nixpkgs.nixlore.dev>
+In-Reply-To: <362152.patch.f63243de45c1@nixpkgs.nixlore.dev>
+References: <362152@nixpkgs.nixlore.dev> <362152.patch.f63243de45c1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362172/commits/47e7ffae72353f7a7dbc0c0449cad26b32529644
-X-GitHub-Login: benan789
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362152#discussion_r1871965158
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/cargo-pgrx/buildPgrxExtension.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/azure-mgmt-relay/default.nix b/pkgs/development/python-modules/azure-mgmt-relay/default.nix
+> @@ -23,7 +23,7 @@ buildPythonPackage rec {
+>    build-system = [ setuptools ];
+>  
+>    dependencies = [
+> -    msrestazure
+> +    msrest
+>      azure-common
+>      azure-mgmt-core
+>      azure-mgmt-nspkg
 
-diff --git a/pkgs/development/tools/rust/cargo-pgrx/buildPgrxExtension.nix b/pkgs/development/tools/rust/cargo-pgrx/buildPgrxExtension.nix
-index d557e13b04ea..ff2a872716e2 100644
---- a/pkgs/development/tools/rust/cargo-pgrx/buildPgrxExtension.nix
-+++ b/pkgs/development/tools/rust/cargo-pgrx/buildPgrxExtension.nix
-@@ -51,13 +51,13 @@
- , buildType ? "release"
- , buildFeatures ? [ ]
- , cargoBuildFlags ? [ ]
-+, cargoPackageFlags ? [ ]
- , postgresql
- # cargo-pgrx calls rustfmt on generated bindings, this is not strictly necessary, so we avoid the
- # dependency here. Set to false and provide rustfmt in nativeBuildInputs, if you need it, e.g.
- # if you include the generated code in the output via postInstall.
- , useFakeRustfmt ? true
- , usePgTestCheckFeature ? true
--, member ? null
- , ...
- } @ args:
- let
-@@ -128,10 +128,10 @@ let
-       PGRX_BUILD_FLAGS="--frozen -j $NIX_BUILD_CORES ${builtins.concatStringsSep " " cargoBuildFlags}" \
-       ${lib.optionalString stdenv.hostPlatform.isDarwin ''RUSTFLAGS="''${RUSTFLAGS:+''${RUSTFLAGS} }-Clink-args=-Wl,-undefined,dynamic_lookup"''} \
-       cargo pgrx package \
--        ${lib.optionalString (member != null) "--package ${member}"} \
-         --pg-config ${lib.getDev postgresql}/bin/pg_config \
-         ${maybeDebugFlag} \
-         --features "${builtins.concatStringsSep " " buildFeatures}" \
-+        ${builtins.concatStringsSep " " cargoPackageFlags} \
-         --out-dir "$out"
- 
-       ${maybeLeaveBuildAndTestSubdir}
+No longer needed, see https://github.com/Azure/azure-sdk-for-python/blob/azure-mgmt-relay_1.1.0/sdk/relay/azure-mgmt-relay/setup.py#L86

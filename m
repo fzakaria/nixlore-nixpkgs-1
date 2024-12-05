@@ -1,15 +1,26 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opentelemetry-collector-contrib: fix darwin builds
-Date: Thu, 05 Dec 2024 20:23:42 +0000
-Message-ID: <362159.merged.1733430222@nixpkgs.nixlore.dev>
-In-Reply-To: <362159@nixpkgs.nixlore.dev>
-References: <362159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-24.11] dotnet: nixfmt output of nuget-to-nix
+Date: Thu, 05 Dec 2024 20:26:59 +0000
+Message-ID: <362190.c2521326261@nixpkgs.nixlore.dev>
+In-Reply-To: <362190@nixpkgs.nixlore.dev>
+References: <362190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362159
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362190#issuecomment-2521326261
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7cb3aa38e527a142abc286aff930c9ca11135030.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 362190`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- scarab

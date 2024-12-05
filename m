@@ -1,27 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flent: convert to unittestCheckHook and add passthru.updateScript
-Date: Thu, 05 Dec 2024 12:51:41 +0000
-Message-ID: <361633.rc1871333713@nixpkgs.nixlore.dev>
-In-Reply-To: <361633.patch.f9224197450f@nixpkgs.nixlore.dev>
-References: <361633@nixpkgs.nixlore.dev> <361633.patch.f9224197450f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/networking: fix flaky scripted.dhcpSimple test
+Date: Thu, 05 Dec 2024 12:52:48 +0000
+Message-ID: <361834.merged.1733403168@nixpkgs.nixlore.dev>
+In-Reply-To: <361834@nixpkgs.nixlore.dev>
+References: <361834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361633#discussion_r1871333713
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361834
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fl/flent/package.nix b/pkgs/by-name/fl/flent/package.nix
-> @@ -56,11 +43,13 @@ python3Packages.buildPythonApplication rec {
-> [...]
-> +  passthru.updateScript = nix-update-script { };
->    meta = {
->      description = "FLExible Network Tester";
->      homepage = "https://flent.org";
->      license = lib.licenses.gpl3;
->      maintainers = with lib.maintainers; [ mmlb ];
->      mainProgram = "flent";
-> +    platforms = lib.platforms.linux;
-
-Flent supports macOS according to https://pypi.org/project/flent . Why is this?
+Merged into master as 2f12b59f31b5b67fb8c9ad2f3d50e01bb98ea12e.

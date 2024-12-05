@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.skyboxremote: init at 0.0.6
-Date: Thu, 05 Dec 2024 23:29:15 +0000
-Message-ID: <362245@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.skyboxremote: init at 0.0.6
+Date: Thu, 05 Dec 2024 23:29:16 +0000
+Message-ID: <362245.patch.44010ed604ab@nixpkgs.nixlore.dev>
+In-Reply-To: <362245@nixpkgs.nixlore.dev>
+References: <362245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362245
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362245/commits/44010ed604ab453ab0ad908aaf46b10186cd5cfc
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,37 +15,75 @@ Content-Transfer-Encoding: 8bit
 Module for controlling a sky box
 
 https://pypi.org/project/skyboxremote/
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/skyboxremote/default.nix   | 47 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/development/python-modules/skyboxremote/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/362245
-base-commit: 092aef6491b107a45c5460fc00d0d4f9a9d6b6fa
+diff --git a/pkgs/development/python-modules/skyboxremote/default.nix b/pkgs/development/python-modules/skyboxremote/default.nix
+new file mode 100644
+index 000000000000..9fcb6ac61f9b
+--- /dev/null
++++ b/pkgs/development/python-modules/skyboxremote/default.nix
+@@ -0,0 +1,47 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchPypi,
++  flit-core,
++  pyspark,
++  pytest-cov-stub,
++  pytest-mock,
++  pytestCheckHook,
++  pythonOlder,
++}:
++
++buildPythonPackage rec {
++  pname = "skyboxremote";
++  version = "0.0.6";
++  pyproject = true;
++
++  disabled = pythonOlder "3.9";
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-GgRUMGnU91UQm9LNctYhHfRmfFujfc8fXc9KSwLrNBM=";
++  };
++
++  build-system = [ flit-core ];
++
++  optional-dependencies = {
++    spark = [
++      pyspark
++    ];
++  };
++
++  nativeCheckInputs = [
++    pytest-cov-stub
++    pytest-mock
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [ "skyboxremote" ];
++
++  meta = {
++    description = "Module for controlling a sky box";
++    homepage = "https://pypi.org/project/skyboxremote/";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index e97f3474650c..291a30d7572c 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -14728,6 +14728,8 @@ self: super: with self; {
+ 
+   skybellpy = callPackage ../development/python-modules/skybellpy { };
+ 
++  skyboxremote = callPackage ../development/python-modules/skyboxremote { };
++
+   skyfield = callPackage ../development/python-modules/skyfield { };
+ 
+   skytemple-dtef = callPackage ../development/python-modules/skytemple-dtef { };

@@ -1,15 +1,15 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: alist
-Date: Thu, 05 Dec 2024 06:18:17 +0000
-Message-ID: <341249.closed.1733379497@nixpkgs.nixlore.dev>
-In-Reply-To: <341249@nixpkgs.nixlore.dev>
-References: <341249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fsautocomplete: 0.73.2 -> 0.74.1
+Date: Thu, 05 Dec 2024 19:49:50 +0000
+Message-ID: <341231.c2521263815@nixpkgs.nixlore.dev>
+In-Reply-To: <341231@nixpkgs.nixlore.dev>
+References: <341231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341249
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341231#issuecomment-2521263815
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Superseded by https://github.com/NixOS/nixpkgs/pull/360986

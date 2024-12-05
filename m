@@ -1,48 +1,183 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "Niklas Korz" <niklas@niklaskorz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wgpu-native: init at 22.1.0.5
-Date: Thu, 05 Dec 2024 09:15:54 +0000
-Message-ID: <362014@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wgpu-native: init at 22.1.0.5
+Date: Thu, 05 Dec 2024 09:15:55 +0000
+Message-ID: <362014.patch.ae435d0bac51@nixpkgs.nixlore.dev>
+In-Reply-To: <362014@nixpkgs.nixlore.dev>
+References: <362014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362014
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362014/commits/ae435d0bac5196222a0c3f320852a998bee5b9df
 X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Another try after #345248 and #348084.
-Closes #344689.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/wg/wgpu-native/examples.nix | 88 ++++++++++++++++++++++++
+ pkgs/by-name/wg/wgpu-native/package.nix  | 62 +++++++++++++++++
+ 2 files changed, 150 insertions(+)
+ create mode 100644 pkgs/by-name/wg/wgpu-native/examples.nix
+ create mode 100644 pkgs/by-name/wg/wgpu-native/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/362014
-base-commit: 3611f5d63a19e471b92a4782b4f333f93ae5e440
+diff --git a/pkgs/by-name/wg/wgpu-native/examples.nix b/pkgs/by-name/wg/wgpu-native/examples.nix
+new file mode 100644
+index 000000000000..81d361dc4f35
+--- /dev/null
++++ b/pkgs/by-name/wg/wgpu-native/examples.nix
+@@ -0,0 +1,88 @@
++{
++  lib,
++  stdenv,
++  cmake,
++  pkg-config,
++  ninja,
++  makeWrapper,
++  wgpu-native,
++  glfw,
++  wayland,
++  xorg,
++  vulkan-loader,
++
++  version,
++  src,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  inherit version src;
++  pname = "wgpu-native-examples";
++
++  sourceRoot = "${src.name}/examples";
++
++  postPatch = ''
++    substituteInPlace ./CMakeLists.txt \
++      --replace-fail 'add_subdirectory(vendor/glfw)' 'find_package(glfw3 3.4 REQUIRED)'
++  '';
++
++  strictDeps = true;
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++    ninja
++    makeWrapper
++  ];
++
++  buildInputs =
++    [
++      wgpu-native
++      glfw
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isLinux [
++      wayland
++      xorg.libX11
++      xorg.libXrandr
++    ];
++
++  runtimeInputs = lib.optionals stdenv.hostPlatform.isLinux [
++    # Without wayland in library path, this warning is raised:
++    # "No windowing system present. Using surfaceless platform"
++    wayland
++    # Without vulkan-loader present, wgpu won't find any adapter
++    vulkan-loader
++  ];
++
++  makeWrapperArgs = lib.optionals (finalAttrs.runtimeInputs != [ ]) [
++    "--prefix LD_LIBRARY_PATH : ${builtins.toString (lib.makeLibraryPath finalAttrs.runtimeInputs)}"
++  ];
++
++  installPhase = ''
++    runHook preInstall
++
++    concatTo makeWrapperArgsArray makeWrapperArgs
++
++    # find all executables that have the same name as their directory
++    for executable in $(find . -regex '.*\(/[^/]*\)\1' -type f -executable)
++    do
++      target="$(basename "$(dirname "$executable")")"
++      install -Dm755 $executable -t $out/bin
++      mkdir -p $out/share/$target
++      wrapProgram $out/bin/$target --chdir $out/share/$target "''${makeWrapperArgsArray[@]}"
++
++      # The examples expect their shaders in the CWD, so we copy them into the store
++      # and wrap the examples to run in the directory containing the shader.
++      for shader in $(find ../$target -type f -name '*.wgsl'); do
++        install -Dm644 $shader $out/share/$target/
++      done
++    done
++
++    runHook postInstall
++  '';
++
++  meta = wgpu-native.meta // {
++    description = "Examples for the native WebGPU implementation based on wgpu-core";
++    mainProgram = "triangle";
++  };
++})
+diff --git a/pkgs/by-name/wg/wgpu-native/package.nix b/pkgs/by-name/wg/wgpu-native/package.nix
+new file mode 100644
+index 000000000000..f9705f15ea13
+--- /dev/null
++++ b/pkgs/by-name/wg/wgpu-native/package.nix
+@@ -0,0 +1,62 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  rustPlatform,
++  fixDarwinDylibNames,
++  vulkan-loader,
++  nix-update-script,
++  callPackage,
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "wgpu-native";
++  version = "22.1.0.5";
++
++  src = fetchFromGitHub {
++    owner = "gfx-rs";
++    repo = "wgpu-native";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-lEUHRU7+sFWtEYTOB2F+SmMNG8nrjro3IL7BgYuIGgM=";
++    fetchSubmodules = true;
++  };
++
++  outputs = [
++    "out"
++    "dev"
++  ];
++
++  useFetchCargoVendor = true;
++  cargoHash = "sha256-frlGlUqyKa3PTRbpLhcnUvu+SX64V/CnZGa6+ADxKCo=";
++
++  nativeBuildInputs = [
++    rustPlatform.bindgenHook
++  ] ++ lib.optional stdenv.hostPlatform.isDarwin fixDarwinDylibNames;
++
++  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
++    vulkan-loader
++  ];
++
++  postInstall = ''
++    rm $out/lib/libwgpu_native.a
++    install -Dm644 ./ffi/wgpu.h -t $dev/include/webgpu
++    install -Dm644 ./ffi/webgpu-headers/webgpu.h -t $dev/include/webgpu
++  '';
++
++  passthru = {
++    updateScript = nix-update-script { };
++    examples = callPackage ./examples.nix {
++      inherit version src;
++    };
++  };
++
++  meta = {
++    description = "Native WebGPU implementation based on wgpu-core";
++    homepage = "https://github.com/gfx-rs/wgpu-native";
++    license = with lib.licenses; [
++      mit
++      asl20
++    ];
++    maintainers = with lib.maintainers; [ niklaskorz ];
++  };
++}

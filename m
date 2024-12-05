@@ -1,53 +1,57 @@
 From: "FliegendeWurst" <2012gdwu+github@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] freerdp: fix build with GCC 14
-Date: Thu, 05 Dec 2024 15:39:22 +0000
-Message-ID: <362112.patch.f75b34cbfaf2@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] perlPackages.DBDmysql: 4.050 -> 5.010
+Date: Thu, 05 Dec 2024 15:39:23 +0000
+Message-ID: <362112.patch.6dcdf8a0fe45@nixpkgs.nixlore.dev>
 In-Reply-To: <362112@nixpkgs.nixlore.dev>
 References: <362112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362112/commits/f75b34cbfaf2ba3fd9c0e3365787534c8c570063
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362112/commits/6dcdf8a0fe45795342dfea9cfe6215de781149d8
 X-GitHub-Login: ofalvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/remote/freerdp/default.nix       | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+ pkgs/top-level/perl-packages.nix | 22 +++++++++++++++++-----
+ 1 file changed, 17 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/networking/remote/freerdp/default.nix b/pkgs/applications/networking/remote/freerdp/default.nix
-index 7490066c7327..633e0d219f60 100644
---- a/pkgs/applications/networking/remote/freerdp/default.nix
-+++ b/pkgs/applications/networking/remote/freerdp/default.nix
-@@ -8,6 +8,7 @@
- , alsa-lib
- , faac
- , faad2
-+, fetchpatch
- , ffmpeg
- , glib
- , openh264
-@@ -85,6 +86,22 @@ stdenv.mkDerivation rec {
-     hash = "sha256-w+xyMNFmKylSheK0yAGl8J6MXly/HUjjAfR9Qq3s/kA=";
-   };
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index ea5b2e8d78b1..810978657440 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -7194,17 +7194,29 @@ with self; {
  
-+  patches = [
-+    # GCC 14 compatibility
-+    (fetchpatch {
-+      url = "https://github.com/FreeRDP/FreeRDP/commit/5b14b7cbdd36414f1838047f21502654bd32ebb1.patch";
-+      hash = "sha256-EWLfmjGJGWA/sY2E2DnFKhPbzhOVbXZPCrV8i1XuSeY=";
-+    })
-+    (fetchpatch {
-+      url = "https://github.com/FreeRDP/FreeRDP/commit/efa899d3deb8595a29fabb2a2251722f9d7e0d7f.patch";
-+      hash = "sha256-hjqNexYq+3iO2L2L9wT2tWbHz0BEtl/y7jgQT4kpNIM=";
-+    })
-+    (fetchpatch {
-+      url = "https://github.com/FreeRDP/FreeRDP/commit/0c20fac8f1deeeca3df93a6619542e5d9176f0f0.patch";
-+      hash = "sha256-cEzNPteucoI5KoGEM3C6mg2kW9uWImPebZEV6nssexY=";
-+    })
-+  ];
-+
-   postPatch = ''
-     export HOME=$TMP
+   DBDmysql = buildPerlPackage {
+     pname = "DBD-mysql";
+-    version = "4.050";
++    version = "5.010";
  
+     src = fetchurl {
+-      url = "mirror://cpan/authors/id/D/DV/DVEEDEN/DBD-mysql-4.050.tar.gz";
+-      hash = "sha256-T0hUH/FaCnQF92rcEPgWJ8M5lvv1bJXCbAlERMCSjXg=";
++      url = "mirror://cpan/authors/id/D/DV/DVEEDEN/DBD-mysql-5.010.tar.gz";
++      hash = "sha256-LKL/Odk+idT3RG5fD68DgF6RZ+6bigS6fLJG4stG7uc=";
+     };
+ 
+-    buildInputs = [ pkgs.libmysqlclient DevelChecklib TestDeep TestDistManifest TestPod ];
++    nativeBuildInputs = [
++      pkgs.mysql80 # for mysql_config
++    ];
++    buildInputs = [
++      DevelChecklib
++      TestDeep
++      TestDistManifest
++      TestPod
++      pkgs.libmysqlconnectorcpp
++      pkgs.libxcrypt
++      pkgs.openssl
++      pkgs.zstd
++    ];
+     propagatedBuildInputs = [ DBI ];
+ 
+-    doCheck = false;
++    doCheck = false; # require running database
+ 
+   #  makeMakerFlags = "MYSQL_HOME=${mysql}";
+     meta = {

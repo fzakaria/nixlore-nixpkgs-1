@@ -1,42 +1,17 @@
-From: "schrobingus" <brent.monning.jr@gmail.com>
+From: "Saeverix" <Saeverix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] macmon: 0.3.3 -> 0.5.1
-Date: Thu, 05 Dec 2024 18:02:30 +0000
-Message-ID: <362144.patch.fe2048d2343b@nixpkgs.nixlore.dev>
-In-Reply-To: <362144@nixpkgs.nixlore.dev>
-References: <362144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] resources: 1.6.0 -> 1.7.0
+Date: Thu, 05 Dec 2024 18:04:10 +0000
+Message-ID: <362143.c2521077861@nixpkgs.nixlore.dev>
+In-Reply-To: <362143@nixpkgs.nixlore.dev>
+References: <362143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362144/commits/fe2048d2343b349b241573f50d73a7404f7be82c
-X-GitHub-Login: schrobingus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362143#issuecomment-2521077861
+X-GitHub-Login: Saeverix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/macmon/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Hi everyone. This is my first contribution to `nixpkgs`, and I used `nix-upgrade` to upgrade the package and create the commit message.
 
-diff --git a/pkgs/by-name/ma/macmon/package.nix b/pkgs/by-name/ma/macmon/package.nix
-index 3b63efd27bf6..a32b017c0523 100644
---- a/pkgs/by-name/ma/macmon/package.nix
-+++ b/pkgs/by-name/ma/macmon/package.nix
-@@ -6,16 +6,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "macmon";
--  version = "0.3.3";
-+  version = "0.5.1";
- 
-   src = fetchFromGitHub {
-     owner = "vladkens";
-     repo = "macmon";
-     rev = "v${version}";
--    hash = "sha256-COpEjK1LUwGzhSgD09D4gx+MtS2hT0qt06rTPT8JQiQ=";
-+    hash = "sha256-Uc+UjlCeG7W++l7d/3tSkIVbUi8IbNn3A5fqyshG+xE=";
-   };
- 
--  cargoHash = "sha256-DTkpFGl8kTWttFGKTCpny2L0IRrCgpnnXaKIFoxWrW4=";
-+  cargoHash = "sha256-mE6PGWjaCFpqVoE1zISOqwt6o5SakjJM4sPRtU90lPA=";
- 
-   meta = {
-     homepage = "https://github.com/vladkens/macmon";
+If something is wrong, please let me know. Also I am curious if the update will also be backported to the current 24.11 repository automatically, can someone confirm that?

@@ -1,19 +1,27 @@
-From: "npulidomateo" <npulidomateo@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] typora: fix
-Date: Thu, 05 Dec 2024 21:46:41 +0000
-Message-ID: <362036.c2521521068@nixpkgs.nixlore.dev>
-In-Reply-To: <362036@nixpkgs.nixlore.dev>
-References: <362036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] zfs: warnIf kernel is not LTS, add LTS flag to kernels
+Date: Thu, 05 Dec 2024 21:59:06 +0000
+Message-ID: <361573.rc1872214859@nixpkgs.nixlore.dev>
+In-Reply-To: <361573.patch.084db7468f94@nixpkgs.nixlore.dev>
+References: <361573@nixpkgs.nixlore.dev> <361573.patch.084db7468f94@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362036#issuecomment-2521521068
-X-GitHub-Login: npulidomateo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361573#discussion_r1872214859
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@liberodark Thanks a lot for looking into this.
+> diff --git a/nixos/modules/tasks/filesystems/zfs.nix b/nixos/modules/tasks/filesystems/zfs.nix
+> @@ -227,10 +227,26 @@ in
+> [...]
+> +
+> +        Please see the evaluation warning of the ZFS package when using it in
+> +        such a configuration for more information. If you have never seen such a
+> +        warning, this option very likely doesn't apply to you.
+> +
+> +        :::{.warning}
+> +        This is explicitly *unsupported*. Do not create issues regarding ZFS
+> +        kernel support if you have enabled this option.
 
-The spellcheck issue seems to be a permissions problem. Typora creates the folder `~/.config/Typora/typora-dictionaries` and then tries to download the dictionaries there. 
-
-In my system that folder is created without write permissions (only read and execute permissions for everybody). If you give it write permissions then Typora installs the dictionaries with no problem.
+Imo this part also needs toning down. At least the grammatical error in the second sentence should be fixed.

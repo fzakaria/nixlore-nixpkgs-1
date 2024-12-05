@@ -1,40 +1,45 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] ossia-score: unpin Boost
-Date: Thu, 05 Dec 2024 15:39:48 +0000
-Message-ID: <362112.patch.8cdcf95de96a@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] localproxy: unpin Boost
+Date: Thu, 05 Dec 2024 15:39:49 +0000
+Message-ID: <362112.patch.989a9e84a518@nixpkgs.nixlore.dev>
 In-Reply-To: <362112@nixpkgs.nixlore.dev>
 References: <362112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362112/commits/8cdcf95de96ab031671131eba3314f2b049e14ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362112/commits/989a9e84a518835487d8245375e3008abacda400
 X-GitHub-Login: ofalvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/os/ossia-score/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/lo/localproxy/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/os/ossia-score/package.nix b/pkgs/by-name/os/ossia-score/package.nix
-index ad4a5a731e1b..bce8a7b33fd4 100644
---- a/pkgs/by-name/os/ossia-score/package.nix
-+++ b/pkgs/by-name/os/ossia-score/package.nix
-@@ -8,7 +8,7 @@
- , avahi
- , avahi-compat
- , bluez
--, boost185
+diff --git a/pkgs/by-name/lo/localproxy/package.nix b/pkgs/by-name/lo/localproxy/package.nix
+index f693bcb12c04..895f8796fe40 100644
+--- a/pkgs/by-name/lo/localproxy/package.nix
++++ b/pkgs/by-name/lo/localproxy/package.nix
+@@ -6,11 +6,11 @@
+ , openssl
+ , protobuf_21
+ , catch2
+-, boost181
 +, boost
- , fmt
- , ffmpeg
- , fftw
-@@ -57,7 +57,7 @@ clangStdenv.mkDerivation (finalAttrs: {
+ , icu
+ }:
+ let
+-  boost = boost181.override { enableStatic = true; };
++  boost' = boost.override { enableStatic = true; };
+   protobuf = protobuf_21.override { enableShared = false; };
+ in
+ stdenv.mkDerivation (finalAttrs: {
+@@ -34,7 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
  
-   buildInputs = [
-     alsa-lib
--    boost185
-+    boost
-     avahi
-     avahi-compat
-     bluez
+   nativeBuildInputs = [ cmake ];
+ 
+-  buildInputs = [ openssl protobuf catch2 boost icu ];
++  buildInputs = [ openssl protobuf catch2 boost' icu ];
+ 
+   postPatch = ''
+     sed -i '/set(OPENSSL_USE_STATIC_LIBS TRUE)/d' CMakeLists.txt

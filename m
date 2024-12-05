@@ -1,15 +1,15 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/buffyboard: init
-Date: Wed, 04 Dec 2024 20:18:51 +0000
-Message-ID: <358941.c2518478224@nixpkgs.nixlore.dev>
-In-Reply-To: <358941@nixpkgs.nixlore.dev>
-References: <358941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfs_2_1: remove
+Date: Thu, 05 Dec 2024 00:24:59 +0000
+Message-ID: <358811.c2518829260@nixpkgs.nixlore.dev>
+In-Reply-To: <358811@nixpkgs.nixlore.dev>
+References: <358811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358941#issuecomment-2518478224
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358811#issuecomment-2518829260
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/361865 should allow people to experiment with porting the `unl0kr` service over to buffybox.
+Yet, https://github.com/openzfs/zfs/releases/tag/zfs-2.1.16

@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.django-admin-datta: 1.0.11 -> 1.0.15
-Date: Thu, 05 Dec 2024 05:52:35 +0000
-Message-ID: <361968.patch.6fa847d26697@nixpkgs.nixlore.dev>
-In-Reply-To: <361968@nixpkgs.nixlore.dev>
-References: <361968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.nct6687d: 0-unstable-2024-09-02 -> 0-unstable-2024-11-05
+Date: Thu, 05 Dec 2024 05:58:52 +0000
+Message-ID: <361739.c2519251218@nixpkgs.nixlore.dev>
+In-Reply-To: <361739@nixpkgs.nixlore.dev>
+References: <361739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361968/commits/6fa847d2669770776f466bcc7e2215831c4e88de
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361739#issuecomment-2519251218
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/django-admin-datta/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@r-ryantm runs nixpkgs-review itself; it's in the OP.
 
-diff --git a/pkgs/development/python-modules/django-admin-datta/default.nix b/pkgs/development/python-modules/django-admin-datta/default.nix
-index 35e3d880da4d..7ec5744cdc00 100644
---- a/pkgs/development/python-modules/django-admin-datta/default.nix
-+++ b/pkgs/development/python-modules/django-admin-datta/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage rec {
-   pname = "django-admin-datta";
--  version = "1.0.11";
-+  version = "1.0.15";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-jcX0PKyE2gHfaVJhXRvshJuZMfRJTloqIncNBLp3auc=";
-+    hash = "sha256-QVobNrSZyDMldrhSccPnBEfXrwphVgtJ03yBHfTpits=";
-   };
- 
-   propagatedBuildInputs = [ django ];
+@ofBorg build linuxPackages_lqx.nct6687d

@@ -1,15 +1,15 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: orca-slicer-2.2.0
-Date: Wed, 04 Dec 2024 22:13:31 +0000
-Message-ID: <360342.closed.1733350411@nixpkgs.nixlore.dev>
-In-Reply-To: <360342@nixpkgs.nixlore.dev>
-References: <360342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] graphene-hardened-malloc: add updateScript
+Date: Thu, 05 Dec 2024 01:04:52 +0000
+Message-ID: <360468.c2518867926@nixpkgs.nixlore.dev>
+In-Reply-To: <360468@nixpkgs.nixlore.dev>
+References: <360468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/360342
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360468#issuecomment-2518867926
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@ofborg build graphene-hardened-malloc

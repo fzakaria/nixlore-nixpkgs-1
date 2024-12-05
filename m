@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sbcl: fix check phase for darwin 24.05 only
-Date: Thu, 05 Dec 2024 16:09:47 +0000
-Message-ID: <361072.c2520791234@nixpkgs.nixlore.dev>
-In-Reply-To: <361072@nixpkgs.nixlore.dev>
-References: <361072@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_handbrake_1.8.2_=E2=86=92_1.9.0?=
+Date: Thu, 05 Dec 2024 16:11:59 +0000
+Message-ID: <361238.closed.1733415119@nixpkgs.nixlore.dev>
+In-Reply-To: <361238@nixpkgs.nixlore.dev>
+References: <361238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361072#issuecomment-2520791234
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/361238
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release branch of 24.05 is release-24.05
+Closed.

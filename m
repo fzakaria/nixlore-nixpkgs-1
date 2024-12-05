@@ -1,45 +1,20 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] palemoon-bin: 33.4.1 -> 33.5.0
-Date: Thu, 05 Dec 2024 17:53:33 +0000
-Message-ID: <362141.patch.9c51cc752f1e@nixpkgs.nixlore.dev>
-In-Reply-To: <362141@nixpkgs.nixlore.dev>
-References: <362141@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] ibus: fix cross compilation
+Date: Thu, 05 Dec 2024 17:55:12 +0000
+Message-ID: <362142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362141/commits/9c51cc752f1e02a45e8466efc81ece3507ff69bb
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362142
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/browsers/palemoon/bin.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #346076.
 
-diff --git a/pkgs/applications/networking/browsers/palemoon/bin.nix b/pkgs/applications/networking/browsers/palemoon/bin.nix
-index 4fa6b759929d..07b2b8049431 100644
---- a/pkgs/applications/networking/browsers/palemoon/bin.nix
-+++ b/pkgs/applications/networking/browsers/palemoon/bin.nix
-@@ -20,7 +20,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "palemoon-bin";
--  version = "33.4.1";
-+  version = "33.5.0";
- 
-   src = finalAttrs.passthru.sources."gtk${if withGTK3 then "3" else "2"}";
- 
-@@ -158,11 +158,11 @@ stdenv.mkDerivation (finalAttrs: {
-     in {
-       gtk3 = fetchzip {
-         urls = urlRegionVariants "gtk3";
--        hash = "sha256-pjOzU8atFNzYujxxoVihn0Cvq4Xvh7U2auSznE29Wpc=";
-+        hash = "sha256-TlmDsZKHolTS+y+1BymyY49+AvqUv8zmUXCGNHCRPL0=";
-       };
-       gtk2 = fetchzip {
-         urls = urlRegionVariants "gtk2";
--        hash = "sha256-ikgO0vVTySw3I6gdSu5k2e35xZ95bJY4f18Fjh+c0rA=";
-+        hash = "sha256-f6vLHbpmvVfkjZr7x0DiCFoGGvfxHfFZ3KTagq2Mwp4=";
-       };
-     };
- 
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/362142
+base-commit: 6c11c1ed8baabd75ecbd28b049ed670e104a2c31

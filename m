@@ -1,24 +1,15 @@
-From: "mksafavi" <mksafavi@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lms: 3.60.0 -> 3.61.0
-Date: Wed, 04 Dec 2024 23:23:56 +0000
-Message-ID: <360624.c2518760154@nixpkgs.nixlore.dev>
-In-Reply-To: <360624@nixpkgs.nixlore.dev>
-References: <360624@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: paperless-ngx
+Date: Thu, 05 Dec 2024 00:14:10 +0000
+Message-ID: <361006.c2518815830@nixpkgs.nixlore.dev>
+In-Reply-To: <361006@nixpkgs.nixlore.dev>
+References: <361006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360624#issuecomment-2518760154
-X-GitHub-Login: mksafavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/361006#issuecomment-2518815830
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> you still need a command :) like merge, so
-> 
-> ```
-> @nixos/nixpkgs-merge-bot merge
-> ```
-> 
-> would have been better
-
-Thank you!
-I'm sitting here wondering why it's not working this time 😁
+I saw a similar problem today with black so it could be pytest or kennel related which I don't hop it is.

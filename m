@@ -1,15 +1,19 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages.stackdriver-statsd-backend: drop
-Date: Thu, 05 Dec 2024 07:15:30 +0000
-Message-ID: <361304.c2519429341@nixpkgs.nixlore.dev>
-In-Reply-To: <361304@nixpkgs.nixlore.dev>
-References: <361304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.torchtnt: init at 0.2.4
+Date: Thu, 05 Dec 2024 07:16:02 +0000
+Message-ID: <361470.c2519430264@nixpkgs.nixlore.dev>
+In-Reply-To: <361470@nixpkgs.nixlore.dev>
+References: <361470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361304#issuecomment-2519429341
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361470#issuecomment-2519430264
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(~~Off-topic but you might be interested: There are [quite a few Stackdriver packages](https://search.nixos.org/packages?channel=unstable&from=0&size=50&sort=relevance&type=packages&query=stackdriver) if you feel like submitting PRs to drop the ones that depended on old Stackdriver, the pre-GCP one.~~ Just checked, they're all for GCP except for this one.)
+> Hum, something broke in unit tests. I'll have a look later.
+
+```
+Disabled tests path "examples/torchrec/tests/torchrec_example_test.py" does not exist. Aborting
+```

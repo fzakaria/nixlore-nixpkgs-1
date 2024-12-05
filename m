@@ -1,35 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] python312Packages.comicon: 1.2.0 -> 1.2.1
-Date: Thu, 05 Dec 2024 14:47:32 +0000
-Message-ID: <361895.c2520525149@nixpkgs.nixlore.dev>
-In-Reply-To: <361895@nixpkgs.nixlore.dev>
-References: <361895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.yattag: 1.16.0 -> 1.16.1
+Date: Thu, 05 Dec 2024 14:48:11 +0000
+Message-ID: <361969.r2481928558@nixpkgs.nixlore.dev>
+In-Reply-To: <361969@nixpkgs.nixlore.dev>
+References: <361969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361895#issuecomment-2520525149
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361969#pullrequestreview-2481928558
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 361895`
-
----
-### `x86_64-linux`
-
-  :x: 10 packages failed to build:
-
-- comic-mandown
-- comic-mandown.dist
-- python311Packages.comicon
-- python311Packages.comicon.dist
-- python311Packages.mandown
-- python311Packages.mandown.dist
-- python312Packages.comicon
-- python312Packages.comicon.dist
-- python312Packages.mandown
-- python312Packages.mandown.dist
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

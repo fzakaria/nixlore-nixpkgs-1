@@ -1,36 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] couchdb3: 3.4.1 -> 3.4.2
-Date: Thu, 05 Dec 2024 05:03:28 +0000
-Message-ID: <361961.patch.1c1cc8c0c056@nixpkgs.nixlore.dev>
-In-Reply-To: <361961@nixpkgs.nixlore.dev>
-References: <361961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oscar: add Darwin support
+Date: Thu, 05 Dec 2024 05:03:58 +0000
+Message-ID: <361956.rc1870629580@nixpkgs.nixlore.dev>
+In-Reply-To: <361956.patch.41ce33d95104@nixpkgs.nixlore.dev>
+References: <361956@nixpkgs.nixlore.dev> <361956.patch.41ce33d95104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361961/commits/1c1cc8c0c0563a0fc81bd0fc3a3f289a45b9ab1a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361956#discussion_r1870629580
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/http/couchdb/3.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/os/oscar/package.nix b/pkgs/by-name/os/oscar/package.nix
+> @@ -32,32 +32,48 @@ stdenv.mkDerivation rec {
+> [...]
+> +    ''
+> +      runHook preInstall
+> +    ''
+> +    + (
+> +      if stdenv.isDarwin then
+> +        ''
+> +          install -d $out/Applications
+> +          mv oscar/OSCAR.app $out/Applications
 
-diff --git a/pkgs/servers/http/couchdb/3.nix b/pkgs/servers/http/couchdb/3.nix
-index d7c51c08efc1..0b65c8e45d5d 100644
---- a/pkgs/servers/http/couchdb/3.nix
-+++ b/pkgs/servers/http/couchdb/3.nix
-@@ -11,11 +11,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "couchdb";
--  version = "3.4.1";
-+  version = "3.4.2";
- 
-   src = fetchurl {
-     url = "mirror://apache/couchdb/source/${version}/apache-${pname}-${version}.tar.gz";
--    hash = "sha256-qqzqG9Zs9kH9gZjc5mKjN7NZtp2P1HN+Ow4wa1ScP+U=";
-+    hash = "sha256-0n/yoTNWAAKWqYq4hMrz0XWSfPIXJ5Y/+Q+rOnR1RM8=";
-   };
- 
-   postPatch = ''
+Also link executable to `$out/bin` and test if it works. (otherwise `mainProgram` becomes invalid)

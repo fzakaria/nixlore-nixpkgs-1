@@ -1,47 +1,47 @@
-From: "anadon" <anadon@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Installer fails when shrinking partition then creating partition over freed space
-Date: Thu, 05 Dec 2024 07:22:33 +0000
-Message-ID: <361985@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gpgme: 1.24.0 -> 1.24.1
+Date: Thu, 05 Dec 2024 07:28:39 +0000
+Message-ID: <361986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/361985
-X-GitHub-Login: anadon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361986
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Describe the bug
+Changes: https://github.com/gpg/gpgme/blob/gpgme-1.24.1/NEWS
 
-When shrinking a partition so that another partition can be created over the created free space, it appears that the installer tries to create the new partition first then shrink the other partition.
+## Things done
 
-Specifically as to what I am doing tonight, I had been planning to transition away from Ubuntu on either the next system corruption or free weekend.  Well, Ubuntu wanted to upgrade, disabled some ROCm drivers tied to the prior version, yada yada yada, system corruption.  So we're doing this.  My recovery plan is to nuke the non-personal files on the root partition, shrink that partition, reuse it as `/home`, and in the free space install `/`, and reusing `/boot` since it is there and there is nothing wrong with it.
-
-## Steps To Reproduce
-
-Steps to reproduce the behavior:
-
-1. Have a prior system with a disk with partitions `/boot`, and `/`.
-2. Run the installer
-3. At the Partitioning step, select manual configuration
-4. Using the GUI, shrink the former `/` partition being mindful to adjust the amount shrunk at all in order to avoid the "default half" bug which causes a failure in case the partition is more than half full.
-5. In the created free space, create a new partition for the new `/`.
-6. Set `/home` and `/boot` as appropriate
-7. Continue with the installer
-
-## Expected behavior
-
-Ordering of partition actions seems to be the issue, but I'm not sure.  Certainly, this shouldn't be a cause for an installation failure.  When I performed these actions outside of the installer and then went through the installer, it ran without issue.
-
-## Metadata
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.63, NixOS, 24.11 (Vicuna), 24.11.710315.b681065d0919`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.24.10`
- - channels(root): `"nixos-24.11.710315.b681065d0919"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/361985
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/361986
+base-commit: d9faf59b2c68b83c7205484c72d7be070226122a

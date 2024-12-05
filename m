@@ -1,39 +1,39 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/11] lightdm-slick-greeter: 2.0.7 -> 2.0.8
-Date: Thu, 05 Dec 2024 14:28:11 +0000
-Message-ID: <362092.patch.557621a10f51@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/11] sticky: 1.22 -> 1.23
+Date: Thu, 05 Dec 2024 14:28:12 +0000
+Message-ID: <362092.patch.61c7b94dfb6c@nixpkgs.nixlore.dev>
 In-Reply-To: <362092@nixpkgs.nixlore.dev>
 References: <362092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362092/commits/557621a10f51d4ab81b1e7609399fdd3a272db8c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362092/commits/61c7b94dfb6c807f17156283188cbed6de6e63f2
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/linuxmint/slick-greeter/compare/2.0.7...2.0.8
+https://github.com/linuxmint/sticky/compare/1.22...1.23
 ---
- pkgs/by-name/li/lightdm-slick-greeter/package.nix | 4 ++--
+ pkgs/by-name/st/sticky/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/li/lightdm-slick-greeter/package.nix b/pkgs/by-name/li/lightdm-slick-greeter/package.nix
-index 77e3a449ba4e..0b5b307625d5 100644
---- a/pkgs/by-name/li/lightdm-slick-greeter/package.nix
-+++ b/pkgs/by-name/li/lightdm-slick-greeter/package.nix
-@@ -22,13 +22,13 @@
+diff --git a/pkgs/by-name/st/sticky/package.nix b/pkgs/by-name/st/sticky/package.nix
+index dd54d9c64591..293c2e46ea81 100644
+--- a/pkgs/by-name/st/sticky/package.nix
++++ b/pkgs/by-name/st/sticky/package.nix
+@@ -15,13 +15,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "lightdm-slick-greeter";
--  version = "2.0.7";
-+  version = "2.0.8";
+   pname = "sticky";
+-  version = "1.22";
++  version = "1.23";
  
    src = fetchFromGitHub {
      owner = "linuxmint";
-     repo = "slick-greeter";
+     repo = pname;
      rev = version;
--    sha256 = "sha256-ZsbX4xB6sLpZH6vaVFlkC7hAhPLZa1T+FlPANqBQTOg=";
-+    sha256 = "sha256-NkQ2oPtTN/x5uCGubcBOwOXZCwzW1RRbBwdmeytqaF4=";
+-    hash = "sha256-JrzBME1d4qvGjF2zdiqCX7h+sFadLsRQqZKnQj7elHs=";
++    hash = "sha256-vNS2p3cmuQB+wusx9VSi81ZyGmUYgVXlMjIMkrnvyrI=";
    };
  
-   nativeBuildInputs = [
+   postPatch = ''

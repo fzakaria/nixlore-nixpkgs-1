@@ -1,15 +1,24 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "boltzmannrain" <boltzmannrain@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] tailscale: 1.76.6 -> 1.78.0
-Date: Thu, 05 Dec 2024 22:58:01 +0000
-Message-ID: <362228.c2521652498@nixpkgs.nixlore.dev>
-In-Reply-To: <362228@nixpkgs.nixlore.dev>
-References: <362228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] buildBazelPackage: use same bazel for deps & build
+Date: Thu, 05 Dec 2024 22:58:18 +0000
+Message-ID: <362195.c2521653207@nixpkgs.nixlore.dev>
+In-Reply-To: <362195@nixpkgs.nixlore.dev>
+References: <362195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362228#issuecomment-2521652498
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362195#issuecomment-2521653207
+X-GitHub-Login: boltzmannrain
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build tailscale.passthru.tests
+@ofborg build bant
+@ofborg build envoy
+@ofborg build fcitx5-mozc
+@ofborg build perf_data_converter
+@ofborg build protoc-gen-js
+@ofborg build tensorflow-lite
+@ofborg build verible
+@ofborg build pythonPackages.jaxlib
+@ofborg build pythonPackages.tensorflow-probability
+@ofborg build pythonPackages.tensorflow

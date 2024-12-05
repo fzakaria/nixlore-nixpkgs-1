@@ -1,36 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolcen" <wolcen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] parallel: 20240922 -> 20241122
-Date: Thu, 05 Dec 2024 14:34:56 +0000
-Message-ID: <362098.patch.9970958d8d94@nixpkgs.nixlore.dev>
-In-Reply-To: <362098@nixpkgs.nixlore.dev>
-References: <362098@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_git-open_3.0.0_=E2=86=92_3.1.0?=
+Date: Thu, 05 Dec 2024 14:36:35 +0000
+Message-ID: <362099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362098/commits/9970958d8d94f2d5798948452d1eab18ea902dca
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/362099
+X-GitHub-Login: wolcen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/parallel/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Package Information
 
-diff --git a/pkgs/tools/misc/parallel/default.nix b/pkgs/tools/misc/parallel/default.nix
-index a5c49ca7c082..98c397cd4e2a 100644
---- a/pkgs/tools/misc/parallel/default.nix
-+++ b/pkgs/tools/misc/parallel/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "parallel";
--  version = "20240922";
-+  version = "20241122";
- 
-   src = fetchurl {
-     url = "mirror://gnu/parallel/parallel-${version}.tar.bz2";
--    hash = "sha256-YyEHFei3xeEp4JjzM8183V/HovMl6OD7ntbtup8ay8Q=";
-+    hash = "sha256-Gp51L0LBfKELwH0KY6LKbtzuUyKC5V0rNL2d0UyXilg=";
-   };
- 
-   outputs = [ "out" "man" "doc" ];
+
+- Package name: git-open
+- Latest released version: 3.1.0
+- Current version on the unstable channel: 3.0.0
+- Current version on the stable/release channel: 3.0.0
+
+## Checklist
+
+- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+## Notify maintainers
+
+@SuperSandro2000 
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/362099

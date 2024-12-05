@@ -1,34 +1,20 @@
-From: "Colin" <colin@uninsane.org>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] apacheHttpdPackages.mod_dnssd: fix cross compilation
-Date: Thu, 05 Dec 2024 12:46:13 +0000
-Message-ID: <362066.patch.8352beba6751@nixpkgs.nixlore.dev>
-In-Reply-To: <362066@nixpkgs.nixlore.dev>
-References: <362066@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] gnomeExtensions.pano: 22 -> v23-alpha3
+Date: Thu, 05 Dec 2024 12:46:48 +0000
+Message-ID: <362067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362066/commits/8352beba6751169e8b11f987a06381adfd6eb065
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362067
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/http/apache-modules/mod_dnssd/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+Bot-based backport to `release-24.11`, triggered by a label in #352899.
 
-diff --git a/pkgs/servers/http/apache-modules/mod_dnssd/default.nix b/pkgs/servers/http/apache-modules/mod_dnssd/default.nix
-index fd310504f3cc..9ba13e9e13f5 100644
---- a/pkgs/servers/http/apache-modules/mod_dnssd/default.nix
-+++ b/pkgs/servers/http/apache-modules/mod_dnssd/default.nix
-@@ -9,7 +9,10 @@ stdenv.mkDerivation rec {
-     sha256 = "2cd171d76eba398f03c1d5bcc468a1756f4801cd8ed5bd065086e4374997c5aa";
-   };
- 
--  configureFlags = [ "--disable-lynx" ];
-+  configureFlags = [
-+    "--disable-lynx"
-+    "--with-apxs=${lib.getDev apacheHttpd}/bin"
-+  ];
- 
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [ apacheHttpd avahi apr ];
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/362067
+base-commit: 5b9a64eb417dfc385dfe23b3da7245e183897391

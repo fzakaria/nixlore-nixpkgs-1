@@ -1,15 +1,39 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] msgraph-cli: init a 1.9.0
-Date: Thu, 05 Dec 2024 19:27:03 +0000
-Message-ID: <362027.merged.1733426823@nixpkgs.nixlore.dev>
-In-Reply-To: <362027@nixpkgs.nixlore.dev>
-References: <362027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] dotnet: infrastructure updates
+Date: Thu, 05 Dec 2024 19:27:40 +0000
+Message-ID: <361563.rc1871966366@nixpkgs.nixlore.dev>
+In-Reply-To: <361563.rc1870189599@nixpkgs.nixlore.dev>
+References: <361563@nixpkgs.nixlore.dev> <361563.rc1870189599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362027
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361563#discussion_r1871966366
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 443c15f6ce5e2ebea33b58ba4dda365af836ef2c.
+> diff --git a/pkgs/by-name/fs/fsautocomplete/package.nix b/pkgs/by-name/fs/fsautocomplete/package.nix
+> @@ -36,11 +36,10 @@ buildDotnetModule (finalAttrs: rec {
+> [...]
+> -      sdk_6_0
+> -      sdk_7_0
+> -      sdk_8_0
+> -    ];
+> +    sdk_8_0
+> +    // {
+> +      inherit (sdk_6_0) packages targetPackages;
+> +    };
+
+> Another question, shouldn't we keep the 8.0 packages here (and elsewhere where this is used)?
+
+They just become unused dependencies, so I don't think so.  I'd like to get to the point where you only pull in the nuget packages that are actually needed to target the frameworks/runtimes you need to target, and using the features you need (e.g. optionally ILC).
+
+>  It feels wasteful to create a whole combined SDK when we only need the packages and targeting packages from it.
+
+It shouldn't have to actually evaluate it, since it's just pulling out the passthru packages.
+
+> And if possible, I'd like to have the packages be marked as insecure before we start actually using them so this doesn't end up unmarking packages as insecure and people mistakenly think these are safe to use.
+
+There are so many old nuget packages being used all over the place.  I'm not against doing this, but I'm not sure how far to take it.
+
+Lockfiles are the worst :|

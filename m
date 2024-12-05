@@ -1,15 +1,36 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.nvidiaPackages.latest: 560.35.03 -> 565.77
-Date: Thu, 05 Dec 2024 19:48:40 +0000
-Message-ID: <362162.merged.1733428120@nixpkgs.nixlore.dev>
-In-Reply-To: <362162@nixpkgs.nixlore.dev>
-References: <362162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] raycast: 1.86.0 -> 1.87.2
+Date: Thu, 05 Dec 2024 19:48:55 +0000
+Message-ID: <362095.c2521262236@nixpkgs.nixlore.dev>
+In-Reply-To: <362095@nixpkgs.nixlore.dev>
+References: <362095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362162
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362095#issuecomment-2521262236
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b0749e8e6fbce843a674d0cdab7777b6d042002d.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 362095`
+
+---
+### `x86_64-linux`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- raycast
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- raycast

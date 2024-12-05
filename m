@@ -1,23 +1,20 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildInLinuxVM: switch from 9p to virtiofs
-Date: Thu, 05 Dec 2024 15:08:07 +0000
-Message-ID: <362081.rc1871552850@nixpkgs.nixlore.dev>
-In-Reply-To: <362081.patch.a8032f78ada7@nixpkgs.nixlore.dev>
-References: <362081@nixpkgs.nixlore.dev> <362081.patch.a8032f78ada7@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] element-desktop: 1.11.86 -> 1.11.87
+Date: Thu, 05 Dec 2024 15:09:10 +0000
+Message-ID: <362105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362081#discussion_r1871552850
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362105
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/vm/default.nix b/pkgs/build-support/vm/default.nix
-> @@ -339,7 +343,7 @@ rec {
->      args = ["-e" (vmRunCommand qemuCommandLinux)];
->      origArgs = args;
->      origBuilder = builder;
-> -    QEMU_OPTS = "${QEMU_OPTS} -m ${toString memSize}";
-> +    QEMU_OPTS = "${QEMU_OPTS} -m ${toString memSize} -object memory-backend-file,id=mem,size=${toString memSize}M,mem-path=/dev/shm,share=on -machine memory-backend=mem";
+Bot-based backport to `release-24.05`, triggered by a label in #361707.
 
-Not memfd?
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/362105
+base-commit: d916387b68a74040a3873ad2a08a559c60cedb5e

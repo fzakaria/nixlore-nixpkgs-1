@@ -1,17 +1,22 @@
-From: "MarcelCoding" <MarcelCoding@users.noreply.github.com>
+From: "luxus" <luxus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] nixos/authentik: init module, authentik: 2024.6.4 -> 2024.8.3
-Date: Wed, 04 Dec 2024 23:00:39 +0000
-Message-ID: <345940.c2518730733@nixpkgs.nixlore.dev>
-In-Reply-To: <345940@nixpkgs.nixlore.dev>
-References: <345940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.litellm: 1.53.9 -> 1.58.1
+Date: Thu, 05 Dec 2024 07:27:00 +0000
+Message-ID: <345561.c2519449278@nixpkgs.nixlore.dev>
+In-Reply-To: <345561@nixpkgs.nixlore.dev>
+References: <345561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345940#issuecomment-2518730733
-X-GitHub-Login: MarcelCoding
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345561#issuecomment-2519449278
+X-GitHub-Login: luxus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I agree with @Ma27 we should try to at least include the features of the out of tree flake. Ideally with the same (or close enough) implementation to have something "battle" tested.
+Hi @happysalada 
+thanks for the fast response
+i want actually use litellm as a proxy https://docs.litellm.ai/docs/simple_proxy to have individual keys and be able to add azure openai and track costs.
+and with the turnaround time until a package is available in unstable, it was making sense to me to use the newest release. 
+i didn't know about the fragile dependency of aider on litellm
 
-Despite the work on this module, I would appreciate splitting the update of the packages into a separate PR.
+but i think about to switch to dockers for convenience. 
+all this ai packages are moving so fast and depending on so many packages (see open-webui when u try to install functions that need some packages)

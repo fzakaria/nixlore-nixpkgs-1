@@ -1,22 +1,26 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] julia_111{,-bin}: 1.11.1 -> 1.11.2, julia_19{,-bin}: drop
-Date: Thu, 05 Dec 2024 01:28:25 +0000
-Message-ID: <361178.rc1870490166@nixpkgs.nixlore.dev>
-In-Reply-To: <361178.rc1870477000@nixpkgs.nixlore.dev>
-References: <361178@nixpkgs.nixlore.dev> <361178.rc1870477000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] utm: 4.5.4 -> 4.6.2
+Date: Thu, 05 Dec 2024 01:48:42 +0000
+Message-ID: <361170.c2518910724@nixpkgs.nixlore.dev>
+In-Reply-To: <361170@nixpkgs.nixlore.dev>
+References: <361170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361178#discussion_r1870490166
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361170#issuecomment-2518910724
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -572,6 +572,8 @@ mapAliases {
->  
->    # Julia
->    julia_16-bin = throw "'julia_16-bin' has been removed from nixpkgs as it has reached end of life"; # Added 2024-10-08
-> +  julia_19-bin = throw "'julia_19-bin' has been removed from nixpkgs as it has reached end of life"; # Added 2024-12-02
+## `nixpkgs-review` result
 
-It that case let's leave it around for a while more.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 361170`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- utm

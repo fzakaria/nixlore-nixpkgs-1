@@ -1,32 +1,19 @@
-From: "npulidomateo" <npulidomateo@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] typora: fix
-Date: Thu, 05 Dec 2024 22:36:17 +0000
-Message-ID: <362036.rc1872251693@nixpkgs.nixlore.dev>
-In-Reply-To: <362036.patch.debfc9f3bb91@nixpkgs.nixlore.dev>
-References: <362036@nixpkgs.nixlore.dev> <362036.patch.debfc9f3bb91@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] morewaita-icon-theme: 47.1-> 47.2
+Date: Thu, 05 Dec 2024 22:37:22 +0000
+Message-ID: <361807.r2483136383@nixpkgs.nixlore.dev>
+In-Reply-To: <361807@nixpkgs.nixlore.dev>
+References: <361807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362036#discussion_r1872251693
-X-GitHub-Login: npulidomateo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361807#pullrequestreview-2483136383
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ty/typora/package.nix b/pkgs/by-name/ty/typora/package.nix
-> @@ -73,7 +75,22 @@ let
-> [...]
-> +    text = ''
-> +      #!${stdenv.shell}
-> +      XDG_CONFIG_HOME=''${XDG_CONFIG_HOME:-~/.config}
-> +
-> +      if [ -f "$XDG_CONFIG_HOME/typora-flags.conf" ]; then
-> +        TYPORA_USER_FLAGS="$(sed 's/#.*//' "$XDG_CONFIG_HOME/typora-flags.conf" | tr '\n' ' ')"
-> +      fi
-> +
+Approved.
 
-We could add here:
+Feel free to ping me in a couple days if there are no other reviews :)
 
-```
-mkdir -p $XDG_CONFIG_HOME/Typora/typora-dictionaries
-chmod u+w $XDG_CONFIG_HOME/Typora/typora-dictionaries
-```
+Reviewed-by: getchoo <getchoo@users.noreply.github.com>

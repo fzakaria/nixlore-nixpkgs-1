@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkdocs-print-site-plugin: init at 2.6.0
-Date: Wed, 04 Dec 2024 17:37:21 +0000
-Message-ID: <340163.r2479418164@nixpkgs.nixlore.dev>
-In-Reply-To: <340163@nixpkgs.nixlore.dev>
-References: <340163@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_fsautocomplete_0.73.2_=E2=86=92_0.75.0?=
+Date: Thu, 05 Dec 2024 19:49:00 +0000
+Message-ID: <340194.c2521262348@nixpkgs.nixlore.dev>
+In-Reply-To: <340194@nixpkgs.nixlore.dev>
+References: <340194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340163#pullrequestreview-2479418164
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/340194#issuecomment-2521262348
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Fixed by https://github.com/NixOS/nixpkgs/pull/360986

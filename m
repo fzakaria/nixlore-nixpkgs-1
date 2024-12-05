@@ -1,45 +1,45 @@
 From: "FliegendeWurst" <2012gdwu+github@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] python312Packages.shapely: fix build with GCC 14
-Date: Thu, 05 Dec 2024 15:39:18 +0000
-Message-ID: <362112.patch.54601fdd58cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] python312Packages.xmlsec: fix build with GCC 14
+Date: Thu, 05 Dec 2024 15:39:19 +0000
+Message-ID: <362112.patch.57f6fd617558@nixpkgs.nixlore.dev>
 In-Reply-To: <362112@nixpkgs.nixlore.dev>
 References: <362112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362112/commits/54601fdd58cc3f60da574378af06ea28de59c58c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362112/commits/57f6fd617558799b60bc418adec4edd767ac10c2
 X-GitHub-Login: ofalvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/shapely/default.nix | 9 +++++++++
+ pkgs/development/python-modules/xmlsec/default.nix | 9 +++++++++
  1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/development/python-modules/shapely/default.nix b/pkgs/development/python-modules/shapely/default.nix
-index 0959a8e3e0c9..914b6deccb6c 100644
---- a/pkgs/development/python-modules/shapely/default.nix
-+++ b/pkgs/development/python-modules/shapely/default.nix
-@@ -3,6 +3,7 @@
-   stdenv,
-   buildPythonPackage,
+diff --git a/pkgs/development/python-modules/xmlsec/default.nix b/pkgs/development/python-modules/xmlsec/default.nix
+index 229fa8171371..3d6d6bc50acd 100644
+--- a/pkgs/development/python-modules/xmlsec/default.nix
++++ b/pkgs/development/python-modules/xmlsec/default.nix
+@@ -1,6 +1,7 @@
+ {
+   lib,
    fetchPypi,
 +  fetchpatch,
+   buildPythonPackage,
    pytestCheckHook,
-   pythonOlder,
- 
-@@ -26,6 +27,14 @@ buildPythonPackage rec {
-     hash = "sha256-mX9hWbFIQFnsI5ysqlNGf9i1Vk2r4YbNhKwpRGY7C/Y=";
+   libxslt,
+@@ -24,6 +25,14 @@ buildPythonPackage rec {
+     hash = "sha256-k0+ATy+JW824bx6u4ja2YQE1YO5p7BCNKc3W5fKSotk=";
    };
  
 +  patches = [
 +    # fixes build error with GCC 14
 +    (fetchpatch {
-+      url = "https://github.com/shapely/shapely/commit/05455886750680728dc751dc5888cd02086d908e.patch";
-+      hash = "sha256-YnmiWFfjHHFZCxrmabBINM4phqfLQ+6xEc30EoV5d98=";
++      url = "https://github.com/xmlsec/python-xmlsec/commit/67cd4ac73e4fceac4b4eb6a320067cad33f79213.patch";
++      hash = "sha256-zU34a2x3S48Hwvo/oDe5mfkZ3jBwdajIrKwKhTRSsko=";
 +    })
 +  ];
 +
    nativeBuildInputs = [
-     cython_0
-     geos # for geos-config
+     pkg-config
+     pkgconfig

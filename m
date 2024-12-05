@@ -1,15 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "sage-toubeau" <sage-toubeau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] plasticity: 24.2.4 -> 24.2.6
-Date: Thu, 05 Dec 2024 07:34:33 +0000
-Message-ID: <357411.merged.1733384073@nixpkgs.nixlore.dev>
-In-Reply-To: <357411@nixpkgs.nixlore.dev>
-References: <357411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] google-alloydb-auth-proxy: init at 1.11.3
+Date: Thu, 05 Dec 2024 13:52:41 +0000
+Message-ID: <357420.rc1871426616@nixpkgs.nixlore.dev>
+In-Reply-To: <357420.rc1870261938@nixpkgs.nixlore.dev>
+References: <357420@nixpkgs.nixlore.dev> <357420.rc1870261938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357411
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357420#discussion_r1871426616
+X-GitHub-Login: sage-toubeau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 13c5025b170a19e7d19d0049e05f27e040d11282.
+> diff --git a/pkgs/by-name/go/google-alloydb-auth-proxy/package.nix b/pkgs/by-name/go/google-alloydb-auth-proxy/package.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +    description = "Utility for connecting securely to your AlloyDB instances";
+> +    longDescription = ''
+> +      The AlloyDB Auth Proxy is a binary that provides IAM-based authorization and encryption when connecting to an AlloyDB instance.
+> +
+> +      See the Connecting Overview page for more information on connecting to an AlloyDB instance, or the About the proxy page for details on how the AlloyDB Auth Proxy works.
+> +    '';
+> +    homepage = "https://github.com/GoogleCloudPlatform/alloydb-auth-proxy";
+> +    license = lib.licenses.asl20;
+
+Added!

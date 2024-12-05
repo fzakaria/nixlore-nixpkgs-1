@@ -1,45 +1,34 @@
 From: "FliegendeWurst" <2012gdwu+github@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] python312Packages.xmlsec: fix build with GCC 14
-Date: Thu, 05 Dec 2024 15:39:19 +0000
-Message-ID: <362112.patch.57f6fd617558@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] cdrtools: fix build with GCC 14
+Date: Thu, 05 Dec 2024 15:39:20 +0000
+Message-ID: <362112.patch.c4f27b6a33c4@nixpkgs.nixlore.dev>
 In-Reply-To: <362112@nixpkgs.nixlore.dev>
 References: <362112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362112/commits/57f6fd617558799b60bc418adec4edd767ac10c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362112/commits/c4f27b6a33c4db2283fc4199b805ef9d24bed48d
 X-GitHub-Login: ofalvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/xmlsec/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/tools/cd-dvd/cdrtools/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/python-modules/xmlsec/default.nix b/pkgs/development/python-modules/xmlsec/default.nix
-index 229fa8171371..3d6d6bc50acd 100644
---- a/pkgs/development/python-modules/xmlsec/default.nix
-+++ b/pkgs/development/python-modules/xmlsec/default.nix
-@@ -1,6 +1,7 @@
- {
-   lib,
-   fetchPypi,
-+  fetchpatch,
-   buildPythonPackage,
-   pytestCheckHook,
-   libxslt,
-@@ -24,6 +25,14 @@ buildPythonPackage rec {
-     hash = "sha256-k0+ATy+JW824bx6u4ja2YQE1YO5p7BCNKc3W5fKSotk=";
-   };
+diff --git a/pkgs/tools/cd-dvd/cdrtools/default.nix b/pkgs/tools/cd-dvd/cdrtools/default.nix
+index d264a0f8bdb3..0d90b7c5cc2e 100644
+--- a/pkgs/tools/cd-dvd/cdrtools/default.nix
++++ b/pkgs/tools/cd-dvd/cdrtools/default.nix
+@@ -12,6 +12,11 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ m4 ];
+   buildInputs = if stdenv.hostPlatform.isDarwin then [ Carbon IOKit ] else [ acl libcap ];
  
-+  patches = [
-+    # fixes build error with GCC 14
-+    (fetchpatch {
-+      url = "https://github.com/xmlsec/python-xmlsec/commit/67cd4ac73e4fceac4b4eb6a320067cad33f79213.patch";
-+      hash = "sha256-zU34a2x3S48Hwvo/oDe5mfkZ3jBwdajIrKwKhTRSsko=";
-+    })
++  env.CFLAGS = toString [
++    "-Wno-error=implicit-int"
++    "-Wno-error=implicit-function-declaration"
 +  ];
 +
-   nativeBuildInputs = [
-     pkg-config
-     pkgconfig
+   postPatch = ''
+     sed "/\.mk3/d" -i libschily/Targets.man
+     substituteInPlace man/Makefile --replace "man4" ""

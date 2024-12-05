@@ -1,34 +1,138 @@
-From: "K900" <me@0upti.me>
+From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] termbench-pro: fix mismerge
-Date: Thu, 05 Dec 2024 15:38:48 +0000
-Message-ID: <362112.patch.9347b536d69d@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] uv: Build as a standalone without Python
+Date: Thu, 05 Dec 2024 15:38:49 +0000
+Message-ID: <362112.patch.7b67d15f0eed@nixpkgs.nixlore.dev>
 In-Reply-To: <362112@nixpkgs.nixlore.dev>
 References: <362112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362112/commits/9347b536d69d6e6865bc7b50e2bcce2ceb51d665
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362112/commits/7b67d15f0eed6551490afbdf80a37a0034d8fb1b
 X-GitHub-Login: ofalvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Using `buildPythonPackage` triggers dependency propagation, meaning that using `uv` with `nix-shell` results in a a shell with the `uv` Python input in it.
+This is problematic for development usage where you only want the one specified version.
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e30ace399f6b..7a68cfa48bcd 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11040,9 +11040,9 @@ with pkgs;
-     harfbuzz = harfbuzzFull;
+Often this design bug in the Python package builders is worked around by deleting `$out/nix-support/propagated-build-inputs`, but since `uv` is written in Rust and can be built without a Python interpreter so it's better to just build without a Python interpreter.
+---
+ pkgs/by-name/uv/uv/package.nix                | 16 +++-------
+ .../development/python-modules/uv/default.nix | 32 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  4 +--
+ 3 files changed, 38 insertions(+), 14 deletions(-)
+ create mode 100644 pkgs/development/python-modules/uv/default.nix
+
+diff --git a/pkgs/by-name/uv/uv/package.nix b/pkgs/by-name/uv/uv/package.nix
+index d8e53eb32fba..027dc511fb9b 100644
+--- a/pkgs/by-name/uv/uv/package.nix
++++ b/pkgs/by-name/uv/uv/package.nix
+@@ -4,16 +4,14 @@
+   fetchFromGitHub,
+   installShellFiles,
+   pkg-config,
+-  python3Packages,
+   rustPlatform,
+   versionCheckHook,
+   nix-update-script,
+ }:
+ 
+-python3Packages.buildPythonApplication rec {
++rustPlatform.buildRustPackage rec {
+   pname = "uv";
+   version = "0.5.4";
+-  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "astral-sh";
+@@ -22,17 +20,13 @@ python3Packages.buildPythonApplication rec {
+     hash = "sha256-Kieh76RUrDEwdL04mvCXOqbXHasMMpXRqp0LwMOIHdM=";
    };
  
--  termbench-pro = callPackage ../development/libraries/termbench-pro {
-+  termbench-pro = callPackage ../by-name/te/termbench-pro/package.nix {
-     stdenv = if stdenv.hostPlatform.isDarwin then llvmPackages_17.stdenv else stdenv;
--    fmt = fmt_8;
-+    fmt = fmt_11;
-   };
+-  cargoDeps = rustPlatform.fetchCargoVendor {
+-    inherit pname version src;
+-    hash = "sha256-ZhHUKotXVDdwJs2kqIxME5I1FitWetx7FrQtluuIUWo=";
+-  };
++  useFetchCargoVendor = true;
++  cargoHash = "sha256-ZhHUKotXVDdwJs2kqIxME5I1FitWetx7FrQtluuIUWo=";
  
-   texpresso = callPackage ../tools/typesetting/tex/texpresso {
+   nativeBuildInputs = [
+     cmake
+     installShellFiles
+     pkg-config
+-    rustPlatform.cargoSetupHook
+-    rustPlatform.maturinBuildHook
+   ];
+ 
+   dontUseCmakeConfigure = true;
+@@ -42,6 +36,8 @@ python3Packages.buildPythonApplication rec {
+     "uv"
+   ];
+ 
++  doCheck = false;
++
+   postInstall = ''
+     export HOME=$TMPDIR
+     installShellCompletion --cmd uv \
+@@ -50,8 +46,6 @@ python3Packages.buildPythonApplication rec {
+       --zsh <($out/bin/uv --generate-shell-completion zsh)
+   '';
+ 
+-  pythonImportsCheck = [ "uv" ];
+-
+   nativeCheckInputs = [
+     versionCheckHook
+   ];
+diff --git a/pkgs/development/python-modules/uv/default.nix b/pkgs/development/python-modules/uv/default.nix
+new file mode 100644
+index 000000000000..529b3b782bc9
+--- /dev/null
++++ b/pkgs/development/python-modules/uv/default.nix
+@@ -0,0 +1,32 @@
++{
++  buildPythonPackage,
++  installShellFiles,
++  pkg-config,
++  rustPlatform,
++  pkgs,
++}:
++
++buildPythonPackage {
++  inherit (pkgs.uv)
++    pname
++    version
++    src
++    cargoDeps
++    dontUseCmakeConfigure
++    meta
++    cargoBuildFlags
++    postInstall
++    versionCheckProgramArg
++    ;
++
++  nativeBuildInputs = [
++    pkgs.cmake
++    installShellFiles
++    pkg-config
++    rustPlatform.cargoSetupHook
++    rustPlatform.maturinBuildHook
++  ];
++
++  pyproject = true;
++  pythonImportsCheck = [ "uv" ];
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 86f156f8cffb..679f9e689e6b 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -17395,9 +17395,7 @@ self: super: with self; {
+ 
+   uuid6 = callPackage ../development/python-modules/uuid6 { };
+ 
+-  uv = toPythonModule (pkgs.uv.override {
+-    python3Packages = self;
+-  });
++  uv = callPackage ../development/python-modules/uv { };
+ 
+   uvcclient = callPackage ../development/python-modules/uvcclient { };
+ 

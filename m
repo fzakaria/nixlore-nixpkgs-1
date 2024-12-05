@@ -1,44 +1,29 @@
-From: "x86pup" <x86pup@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/conduwuit: init
-Date: Thu, 05 Dec 2024 16:04:38 +0000
-Message-ID: <353651.rc1871654315@nixpkgs.nixlore.dev>
-In-Reply-To: <353651.rc1871612677@nixpkgs.nixlore.dev>
-References: <353651@nixpkgs.nixlore.dev> <353651.rc1871612677@nixpkgs.nixlore.dev>
+Date: Thu, 05 Dec 2024 16:04:44 +0000
+Message-ID: <353651.rc1871654475@nixpkgs.nixlore.dev>
+In-Reply-To: <353651.patch.5161dce85569@nixpkgs.nixlore.dev>
+References: <353651@nixpkgs.nixlore.dev> <353651.patch.5161dce85569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353651#discussion_r1871654315
-X-GitHub-Login: x86pup
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353651#discussion_r1871654475
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/matrix/conduwuit.nix b/nixos/modules/services/matrix/conduwuit.nix
-> @@ -0,0 +1,299 @@
+> diff --git a/pkgs/by-name/co/conduwuit/package.nix b/pkgs/by-name/co/conduwuit/package.nix
+> @@ -84,9 +85,12 @@ rustPlatform.buildRustPackage rec {
 > [...]
-> +            default = "";
-> +            example = "example.com";
-> +            description = "The server_name is the name of this server. It is used as a suffix for user # and room ids.";
-> +          };
-> +          global.address = lib.mkOption {
-> +            type = lib.types.nullOr (
-> +              lib.types.oneOf [
-> +                lib.types.nonEmptyStr
+> -    tests.version = testers.testVersion {
+> -      package = conduwuit;
+> -      version = "${version}";
+> +    tests = {
+> +      inherit (nixosTests) conduwuit;
+> +      version = testers.testVersion {
+> +        package = conduwuit;
+> +        version = "${version}";
 
-@niklaskorz is correct; these are perfectly valid usages of the `address` and `port` config options:
-
+```suggestion
+        inherit version;
 ```
-# listen only on IPv4 localhost
-address = "127.0.0.1"
-
-# listen only on IPv4 and IPv6 localhost (the default)
-address = ["127.0.0.1", "::1"]
-
-# this is also perfectly valid to listen on only IPv4 localhost
-address = ["127.0.0.1"]
-
-(the same applies for port)
-```
-
-When setting a UNIX socket, this **must** be unset. If `null` in Nix translates to that, then it must be that.
-
-So from my understanding, this should be left as is.

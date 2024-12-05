@@ -1,26 +1,17 @@
-From: "fccapria" <fccapria@users.noreply.github.com>
+From: "szlend" <szlend@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprgui: 0.1.9 -> 0.2.0
-Date: Thu, 05 Dec 2024 18:18:53 +0000
-Message-ID: <362136.c2521105597@nixpkgs.nixlore.dev>
-In-Reply-To: <362136@nixpkgs.nixlore.dev>
-References: <362136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redocly: 1.25.9 -> 1.25.11
+Date: Thu, 05 Dec 2024 18:20:05 +0000
+Message-ID: <362058.r2482548678@nixpkgs.nixlore.dev>
+In-Reply-To: <362058@nixpkgs.nixlore.dev>
+References: <362058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362136#issuecomment-2521105597
-X-GitHub-Login: fccapria
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362058#pullrequestreview-2482548678
+X-GitHub-Login: szlend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 362136`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- hyprgui
+Reviewed-by: szlend <szlend@users.noreply.github.com>

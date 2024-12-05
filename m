@@ -1,23 +1,27 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "xinyangli" <xinyangli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ieda: init at 0-unstable-2024-10-11
-Date: Wed, 04 Dec 2024 17:56:43 +0000
-Message-ID: <338769.r2479429041@nixpkgs.nixlore.dev>
-In-Reply-To: <338769@nixpkgs.nixlore.dev>
-References: <338769@nixpkgs.nixlore.dev>
+Date: Thu, 05 Dec 2024 11:17:41 +0000
+Message-ID: <338769.rc1871187877@nixpkgs.nixlore.dev>
+In-Reply-To: <338769.rc1869998996@nixpkgs.nixlore.dev>
+References: <338769@nixpkgs.nixlore.dev> <338769.rc1869998996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338769#pullrequestreview-2479429041
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338769#discussion_r1871187877
+X-GitHub-Login: xinyangli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Build fails on x64 Linux
-```
-FAILED: /nix/store/2c6rhjq11slqxa2yblyx4fsk664hd7if-iEDA-0-unstable-2024-10-11/bin/iSTATest 
-: && /nix/store/kmp7d4mjpn67ibnmlz1w94bhlrl4j785-gcc-wrapper-13.3.0/bin/g++ -O2 -fopenmp  -O0 -Wall -g2 -ggdb -rdynamic src/operation/iSTA/test/CMakeFiles/iSTATest.dir/AIModelTest.cc.o src/operation/iSTA/test/CMakeFiles/iSTATest.dir/ArnoldiCalTest.cc.o src/operation/iSTA/test/CMakeFiles/iSTATest.dir/DBToNetlistTest.cc.o src/operation/iSTA/test/CMakeFiles/iSTATest.dir/DelayTest.cc.o src/operation/iSTA/test/CMakeFiles/iSTATest.dir/LibertyTest.cc.o src/operation/iSTA/test/CMakeFiles/iSTATest.dir/ReportTest.cc.o src/operation/iSTA/test/CMakeFiles/iSTATest.dir/SdcTest.cc.o src/operation/iSTA/test/CMakeFiles/iSTATest.dir/StaTest.cc.o src/operation/iSTA/test/CMakeFiles/iSTATest.dir/TimingEngineTest.cc.o src/operation/iSTA/test/CMakeFiles/iSTATest.dir/VerilogParserTest.cc.o src/operation/iSTA/test/CMakeFiles/iSTATest.dir/main.cc.o -o /nix/store/2c6rhjq11slqxa2yblyx4fsk664hd7if-iEDA-0-unstable-2024-10-11/bin/iSTATest -L/build/iEDA-src-2024-09-10/build/lib -Wl,-rpath,/build/iEDA-src-2024-09-10/build/lib:/nix/store/2c6rhjq11slqxa2yblyx4fsk664hd7if-iEDA-0-unstable-2024-10-11/lib  lib/libIdbBuilder.a  lib/libdef_builder.a  lib/liblef_builder.a  lib/libista-engine.a  lib/libinference.a  lib/libsdc-cmd.a  lib/libshell-cmd.a  lib/libsta.a  lib/libnetlist.a  lib/libliberty.a  lib/libdelay.a  lib/libista_utility.a  lib/libsta-solver.a  lib/libverilog.a  /nix/store/2c6rhjq11slqxa2yblyx4fsk664hd7if-iEDA-0-unstable-2024-10-11/lib/libusage.so  -lpthread  -lstdc++fs  lib/libIdbBuilder.a  -lgtest  -lonnxruntime  lib/libista-engine.a  lib/libabsl_hash.a  lib/libabsl_city.a  lib/libabsl_bad_variant_access.a  lib/libabsl_low_level_hash.a  lib/libabsl_raw_hash_set.a  lib/libabsl_hashtablez_sampler.a  lib/libsta.a  lib/libsdc-cmd.a  lib/libdelay.a  lib/libista_utility.a  /nix/store/2c6rhjq11slqxa2yblyx4fsk664hd7if-iEDA-0-unstable-2024-10-11/lib/libgraph.so  lib/libsdc.a  lib/libnetlist.a  lib/libliberty.a  lib/libsta-solver.a  lib/libIdbBuilder.a  lib/libverilog_builder.a  /nix/store/2c6rhjq11slqxa2yblyx4fsk664hd7if-iEDA-0-unstable-2024-10-11/lib/libtime.so  lib/libverilog.a  -lverilog_parser  lib/libgds_builder.a  lib/libgdsii-parser.a  lib/libjson_builder.a  lib/libjson-parser.a  lib/libdef_builder.a  /build/iEDA-src-2024-09-10/src/third_party/lefdef/def/lib/libdef.a  /build/iEDA-src-2024-09-10/src/third_party/lefdef/def/lib/libdefzlib.a  -lz  lib/liblef_builder.a  /build/iEDA-src-2024-09-10/src/third_party/lefdef/lef/lib/liblef.a  /nix/store/2c6rhjq11slqxa2yblyx4fsk664hd7if-iEDA-0-unstable-2024-10-11/lib/libdef_service.so  /nix/store/2c6rhjq11slqxa2yblyx4fsk664hd7if-iEDA-0-unstable-2024-10-11/lib/liblef_service.so  /nix/store/2c6rhjq11slqxa2yblyx4fsk664hd7if-iEDA-0-unstable-2024-10-11/lib/libidb.so  /nix/store/2c6rhjq11slqxa2yblyx4fsk664hd7if-iEDA-0-unstable-2024-10-11/lib/libgeometry_db.so  -lliberty_parser  lib/libspef.a  /nix/store/2c6rhjq11slqxa2yblyx4fsk664hd7if-iEDA-0-unstable-2024-10-11/lib/liblog.so  -lglog  -lgflags  -lunwind  -lspef_parser  -ldl  lib/libaocv-parser.a  lib/libabsl_cord.a  lib/libabsl_cordz_info.a  lib/libabsl_cord_internal.a  lib/libabsl_cordz_functions.a  lib/libabsl_exponential_biased.a  lib/libabsl_cordz_handle.a  lib/libabsl_synchronization.a  lib/libabsl_stacktrace.a  lib/libabsl_graphcycles_internal.a  lib/libabsl_time.a  lib/libabsl_civil_time.a  lib/libabsl_time_zone.a  lib/libabsl_symbolize.a  lib/libabsl_debugging_internal.a  lib/libabsl_malloc_internal.a  lib/libabsl_demangle_internal.a  lib/libabsl_crc_cord_state.a  lib/libabsl_crc32c.a  lib/libabsl_crc_internal.a  lib/libabsl_crc_cpu_detect.a  lib/libabsl_bad_optional_access.a  /nix/store/2c6rhjq11slqxa2yblyx4fsk664hd7if-iEDA-0-unstable-2024-10-11/lib/libreport_table.so  lib/libfort.a  /nix/store/2c6rhjq11slqxa2yblyx4fsk664hd7if-iEDA-0-unstable-2024-10-11/lib/libyaml-cpp.so  /nix/store/2c6rhjq11slqxa2yblyx4fsk664hd7if-iEDA-0-unstable-2024-10-11/lib/libstr.so  lib/libabsl_strings.a  lib/libabsl_strings_internal.a  lib/libabsl_base.a  lib/libabsl_spinlock_wait.a  -lrt  lib/libabsl_int128.a  /nix/store/2c6rhjq11slqxa2yblyx4fsk664hd7if-iEDA-0-unstable-2024-10-11/lib/libtcl.so  lib/libabsl_throw_delegate.a  lib/libabsl_raw_logging_internal.a  lib/libabsl_log_severity.a  -ltcl8.6  -lstdc++fs && :
-/nix/store/ydvnyf7gcasl7kvylcp0k2vycaxgdk3g-binutils-2.43.1/bin/ld: warning: libprotobuf-lite.so.32, needed by /nix/store/b7309fcasgqq12fiz4mrfzw29rfa7bjp-onnxruntime-1.18.1/lib/libonnxruntime.so, not found (try using -rpath or -rpath-link)
-/nix/store/ydvnyf7gcasl7kvylcp0k2vycaxgdk3g-binutils-2.43.1/bin/ld: /nix/store/b7309fcasgqq12fiz4mrfzw29rfa7bjp-onnxruntime-1.18.1/lib/libonnxruntime.so: undefined reference to `vtable for google::protobuf::MessageLite'
-/nix/store/ydvnyf7gcasl7kvylcp0k2vycaxgdk3g-binutils-2.43.1/bin/ld: /nix/store/b7309fcasgqq12fiz4mrfzw29rfa7bjp-onnxruntime-1.18.1/lib/libonnxruntime.so: undefined reference to `google::protobuf::io::EpsCopyOutputStream::WriteRawFallback(void const*, int, unsigned char*)'
-/nix/store/ydvnyf7gcasl7kvylcp0k2vycaxgdk3g-binutils-2.43.1/bin/ld: /nix/store/b7309fcasgqq12fiz4mrfzw29rfa7bjp-onnxruntime-1.18.1/lib/libonnxruntime.so: undefined reference to `google::protobuf::internal::GenericSwap(google::protobuf::MessageLite*, google::protobuf::MessageLite*)'
-```
+> diff --git a/pkgs/by-name/ie/ieda/package.nix b/pkgs/by-name/ie/ieda/package.nix
+> @@ -0,0 +1,112 @@
+> [...]
+> +  rustpkgs = callPackages ./rustpkgs.nix { inherit rootSrc; };
+> +in
+> +stdenv.mkDerivation {
+> +  pname = "iEDA";
+> +  version = "0-unstable-2024-10-11";
+> +
+> +  src = rootSrc;
+> +
+
+Good catch! Didn't notice that.

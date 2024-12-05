@@ -1,21 +1,40 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.wheel: 0.44.0 -> 0.45.1, fix poetry2nix
-Date: Thu, 05 Dec 2024 02:01:02 +0000
-Message-ID: <361930.r2480261951@nixpkgs.nixlore.dev>
-In-Reply-To: <361930@nixpkgs.nixlore.dev>
-References: <361930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] joplin-desktop: fix unpacking on x86_64-darwin with 7zz
+Date: Thu, 05 Dec 2024 02:02:06 +0000
+Message-ID: <361912.c2518923587@nixpkgs.nixlore.dev>
+In-Reply-To: <361912@nixpkgs.nixlore.dev>
+References: <361912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361930#pullrequestreview-2480261951
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361912#issuecomment-2518923587
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I think this breaks `joplin-desktop` on aarch64-darwin as the dmg is APFS-based, see https://hydra.nixos.org/build/279770196/nixlog/1.
 
-The [changelog](https://github.com/pypa/wheel/releases/tag/0.45.0) looks fine to me.
+I propose the following fix:
 
-It would be nice to use `build-system`.
+```nix
+  darwin = stdenv.mkDerivation {
+    inherit pname version src meta;
 
-Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>
+    nativeBuildInputs = [ _7zz ];
+
+    unpackPhase = ''
+      runHook preUnpack
+      7zz x $src || true
+      runHook postUnpack
+    '';
+
+    sourceRoot = if stdenv.hostPlatform.isx86_64 then "Joplin ${version}" else ".";
+
+    installPhase = ''
+      runHook preInstall
+      mkdir -p $out/Applications
+      cp -R Joplin.app $out/Applications
+      runHook postInstall
+    '';
+  };
+```

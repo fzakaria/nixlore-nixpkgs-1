@@ -1,32 +1,15 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zettlr: 3.2.0 -> 3.3.1 and make it possible to take commandLineArgs
-Date: Thu, 05 Dec 2024 03:04:57 +0000
-Message-ID: <357759.c2518989186@nixpkgs.nixlore.dev>
-In-Reply-To: <357759@nixpkgs.nixlore.dev>
-References: <357759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] urh: 2.9.6 -> 2.9.8; install desktop file
+Date: Thu, 05 Dec 2024 05:24:57 +0000
+Message-ID: <357930.c2519209272@nixpkgs.nixlore.dev>
+In-Reply-To: <357930@nixpkgs.nixlore.dev>
+References: <357930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357759#issuecomment-2518989186
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357930#issuecomment-2519209272
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 357759`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- zettlr
-
----
-### `x86_64-darwin`
-
----
-### `aarch64-darwin`
+@ofborg build urh

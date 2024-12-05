@@ -1,46 +1,36 @@
 From: "dish" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.azure-mgmt-relay: remove unused dependencies
-Date: Thu, 05 Dec 2024 18:11:59 +0000
-Message-ID: <362152.patch.124b22467423@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.azure-mgmt-relay: slightly modernize
+Date: Thu, 05 Dec 2024 18:12:00 +0000
+Message-ID: <362152.patch.f63243de45c1@nixpkgs.nixlore.dev>
 In-Reply-To: <362152@nixpkgs.nixlore.dev>
 References: <362152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362152/commits/124b22467423cc1aa1f5b41c7e21c0a7785ba646
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362152/commits/f63243de45c1eb03fc752c5215715bba901dbedf
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/azure-mgmt-relay/default.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ .../development/python-modules/azure-mgmt-relay/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/azure-mgmt-relay/default.nix b/pkgs/development/python-modules/azure-mgmt-relay/default.nix
-index 0086fa381973..a01f57711e20 100644
+index a01f57711e20..30837b47b0d4 100644
 --- a/pkgs/development/python-modules/azure-mgmt-relay/default.nix
 +++ b/pkgs/development/python-modules/azure-mgmt-relay/default.nix
-@@ -3,10 +3,9 @@
-   buildPythonPackage,
-   fetchPypi,
-   setuptools,
--  msrestazure,
-   azure-common,
-   azure-mgmt-core,
--  azure-mgmt-nspkg,
-+  msrest,
- }:
+@@ -37,10 +37,10 @@ buildPythonPackage rec {
+   doCheck = false;
+   pythonImportsCheck = [ "azure.mgmt.relay" ];
  
- buildPythonPackage rec {
-@@ -23,10 +22,9 @@ buildPythonPackage rec {
-   build-system = [ setuptools ];
- 
-   dependencies = [
--    msrestazure
-+    msrest
-     azure-common
-     azure-mgmt-core
--    azure-mgmt-nspkg
-   ];
- 
-   preBuild = ''
+-  meta = with lib; {
++  meta = {
+     description = "This is the Microsoft Azure Relay Client Library";
+     homepage = "https://github.com/Azure/azure-sdk-for-python";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ maxwilson ];
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ maxwilson ];
+   };
+ }

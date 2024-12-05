@@ -1,15 +1,23 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacsPackages.ebuild-mode: drop maintainership
-Date: Thu, 05 Dec 2024 15:02:36 +0000
-Message-ID: <362104.merged.1733410956@nixpkgs.nixlore.dev>
-In-Reply-To: <362104@nixpkgs.nixlore.dev>
-References: <362104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildInLinuxVM: switch from 9p to virtiofs
+Date: Thu, 05 Dec 2024 15:08:07 +0000
+Message-ID: <362081.rc1871552850@nixpkgs.nixlore.dev>
+In-Reply-To: <362081.patch.a8032f78ada7@nixpkgs.nixlore.dev>
+References: <362081@nixpkgs.nixlore.dev> <362081.patch.a8032f78ada7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362104
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362081#discussion_r1871552850
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1bfaefdc7b50f15238abfc519f0d3a86e72d55e3.
+> diff --git a/pkgs/build-support/vm/default.nix b/pkgs/build-support/vm/default.nix
+> @@ -339,7 +343,7 @@ rec {
+>      args = ["-e" (vmRunCommand qemuCommandLinux)];
+>      origArgs = args;
+>      origBuilder = builder;
+> -    QEMU_OPTS = "${QEMU_OPTS} -m ${toString memSize}";
+> +    QEMU_OPTS = "${QEMU_OPTS} -m ${toString memSize} -object memory-backend-file,id=mem,size=${toString memSize}M,mem-path=/dev/shm,share=on -machine memory-backend=mem";
+
+Not memfd?

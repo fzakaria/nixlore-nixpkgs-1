@@ -1,34 +1,32 @@
 From: "FliegendeWurst" <2012gdwu+github@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] flutter: fix build with strictDeps = true
-Date: Thu, 05 Dec 2024 15:38:34 +0000
-Message-ID: <362112.patch.5f107ee86d9c@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] appimageTools.extract: fix build with strictDeps = true
+Date: Thu, 05 Dec 2024 15:38:35 +0000
+Message-ID: <362112.patch.5d5ea9bbde04@nixpkgs.nixlore.dev>
 In-Reply-To: <362112@nixpkgs.nixlore.dev>
 References: <362112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362112/commits/5f107ee86d9cf2c103549b6e4833ea10d1aac535
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362112/commits/5d5ea9bbde04572af937fe04682bf918eb66bffc
 X-GitHub-Login: ofalvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/flutter/flutter.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/build-support/appimage/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/compilers/flutter/flutter.nix b/pkgs/development/compilers/flutter/flutter.nix
-index 0db577decce3..e6db5ef8e35b 100644
---- a/pkgs/development/compilers/flutter/flutter.nix
-+++ b/pkgs/development/compilers/flutter/flutter.nix
-@@ -55,9 +55,9 @@ let
-       name = "flutter-${version}-unwrapped";
-       inherit src patches version;
+diff --git a/pkgs/build-support/appimage/default.nix b/pkgs/build-support/appimage/default.nix
+index a6b08042db99..c65327ffbad0 100644
+--- a/pkgs/build-support/appimage/default.nix
++++ b/pkgs/build-support/appimage/default.nix
+@@ -27,7 +27,8 @@ rec {
+   };
  
--      buildInputs = [ git ];
--      nativeBuildInputs = [ makeWrapper jq ]
-+      nativeBuildInputs = [ makeWrapper jq git ]
-         ++ lib.optionals stdenv.hostPlatform.isDarwin [ darwin.DarwinTools ];
+   extract = args@{ name ? "${args.pname}-${args.version}", postExtract ? "", src, ... }: pkgs.runCommand "${name}-extracted" {
+-      buildInputs = [ appimage-exec ];
++      nativeBuildInputs = [ appimage-exec ];
 +      strictDeps = true;
- 
-       preConfigure = ''
-         if [ "$(< bin/internal/engine.version)" != '${engineVersion}' ]; then
+     } ''
+       appimage-exec.sh -x $out ${src}
+       ${postExtract}

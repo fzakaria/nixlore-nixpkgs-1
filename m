@@ -1,42 +1,32 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] postgresql: add bonjourSupport option
-Date: Thu, 05 Dec 2024 15:38:58 +0000
-Message-ID: <362112.patch.4aa1cda21f5a@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] lib/systems: ensure native `emulator` is a string
+Date: Thu, 05 Dec 2024 15:38:59 +0000
+Message-ID: <362112.patch.2b1f3bb34262@nixpkgs.nixlore.dev>
 In-Reply-To: <362112@nixpkgs.nixlore.dev>
 References: <362112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362112/commits/4aa1cda21f5a82e96f4a18d9c8c423b13ad3a3d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362112/commits/2b1f3bb3426204135e750d7967cf04859e1d4383
 X-GitHub-Login: ofalvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Fixes eval of `mesonEmulatorHook.crossFile`.
 ---
- pkgs/servers/sql/postgresql/generic.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ lib/systems/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/servers/sql/postgresql/generic.nix b/pkgs/servers/sql/postgresql/generic.nix
-index 5b90c2206327..5904cd93fc75 100644
---- a/pkgs/servers/sql/postgresql/generic.nix
-+++ b/pkgs/servers/sql/postgresql/generic.nix
-@@ -45,6 +45,9 @@ let
-       , stdenvNoCC
-       , testers
- 
-+      # bonjour
-+      , bonjourSupport ? false
-+
-       # GSSAPI
-       , gssSupport ? with stdenv.hostPlatform; !isWindows && !isStatic
-       , libkrb5
-@@ -211,7 +214,8 @@ let
-       ++ lib.optionals ldapSupport [ "--with-ldap" ]
-       ++ lib.optionals tclSupport [ "--with-tcl" ]
-       ++ lib.optionals selinuxSupport [ "--with-selinux" ]
--      ++ lib.optionals nlsSupport [ "--enable-nls" ];
-+      ++ lib.optionals nlsSupport [ "--enable-nls" ]
-+      ++ lib.optionals bonjourSupport [ "--with-bonjour" ];
- 
-     patches = [
-       (if atLeast "16" then ./patches/relative-to-symlinks-16+.patch else ./patches/relative-to-symlinks.patch)
+diff --git a/lib/systems/default.nix b/lib/systems/default.nix
+index 8c48f507bbad..edd728dcee29 100644
+--- a/lib/systems/default.nix
++++ b/lib/systems/default.nix
+@@ -283,7 +283,7 @@ let
+           # to an emulator program. That is, if an emulator requires additional
+           # arguments, a wrapper should be used.
+           if pkgs.stdenv.hostPlatform.canExecute final
+-          then pkgs.writeShellScript "exec" ''exec "$@"''
++          then lib.getExe (pkgs.writeShellScriptBin "exec" ''exec "$@"'')
+           else if final.isWindows
+           then "${wine}/bin/wine${optionalString (final.parsed.cpu.bits == 64) "64"}"
+           else if final.isLinux && pkgs.stdenv.hostPlatform.isLinux && final.qemuArch != null

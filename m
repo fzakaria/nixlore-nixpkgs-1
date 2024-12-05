@@ -1,19 +1,19 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obs-studio-plugins.obs-ndi: fix deprecation errors
-Date: Thu, 05 Dec 2024 03:42:21 +0000
-Message-ID: <361864.c2519022135@nixpkgs.nixlore.dev>
-In-Reply-To: <361864@nixpkgs.nixlore.dev>
-References: <361864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.nct6687d: 0-unstable-2024-09-02 -> 0-unstable-2024-11-05
+Date: Thu, 05 Dec 2024 03:57:48 +0000
+Message-ID: <361739.c2519035936@nixpkgs.nixlore.dev>
+In-Reply-To: <361739@nixpkgs.nixlore.dev>
+References: <361739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361864#issuecomment-2519022135
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361739#issuecomment-2519035936
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 361864` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> I'd rather you didn't merge PRs for kernel modules
 
-  1 package built:
+Exactly, I just ran a Nixpkgs-review, that's why I "approved" but did not merge this. (Was waiting for a maintainer response)
 
-- obs-studio-plugins.obs-ndi
+Also lqx build failure should probably be investigated

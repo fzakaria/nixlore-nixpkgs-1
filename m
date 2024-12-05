@@ -1,47 +1,38 @@
-From: "benan789" <benan789@users.noreply.github.com>
+From: "Ben" <benjamin_an@yahoo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] buildPgrxExtension: allow --package flag in cargo pgrx package
-Date: Thu, 05 Dec 2024 19:24:20 +0000
-Message-ID: <362172@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] buildPgrxExtension: allow --package flag in cargo pgrx package
+Date: Thu, 05 Dec 2024 19:24:21 +0000
+Message-ID: <362172.patch.1d187f767c56@nixpkgs.nixlore.dev>
+In-Reply-To: <362172@nixpkgs.nixlore.dev>
+References: <362172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362172
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362172/commits/1d187f767c5658b436e3bd4ea0af72ee080248e4
 X-GitHub-Login: benan789
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The change adds flexibility by conditionally allowing the --package argument. This is particularly useful when building Rust packages that may be part of a larger workspace or monorepo, allowing users to specify which package to target without needing to modify the command.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/rust/cargo-pgrx/buildPgrxExtension.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/362172
-base-commit: 566e53c2ad750c84f6d31f9ccb9d00f823165550
+diff --git a/pkgs/development/tools/rust/cargo-pgrx/buildPgrxExtension.nix b/pkgs/development/tools/rust/cargo-pgrx/buildPgrxExtension.nix
+index 785a500c3917..d557e13b04ea 100644
+--- a/pkgs/development/tools/rust/cargo-pgrx/buildPgrxExtension.nix
++++ b/pkgs/development/tools/rust/cargo-pgrx/buildPgrxExtension.nix
+@@ -57,6 +57,7 @@
+ # if you include the generated code in the output via postInstall.
+ , useFakeRustfmt ? true
+ , usePgTestCheckFeature ? true
++, member ? null
+ , ...
+ } @ args:
+ let
+@@ -127,6 +128,7 @@ let
+       PGRX_BUILD_FLAGS="--frozen -j $NIX_BUILD_CORES ${builtins.concatStringsSep " " cargoBuildFlags}" \
+       ${lib.optionalString stdenv.hostPlatform.isDarwin ''RUSTFLAGS="''${RUSTFLAGS:+''${RUSTFLAGS} }-Clink-args=-Wl,-undefined,dynamic_lookup"''} \
+       cargo pgrx package \
++        ${lib.optionalString (member != null) "--package ${member}"} \
+         --pg-config ${lib.getDev postgresql}/bin/pg_config \
+         ${maybeDebugFlag} \
+         --features "${builtins.concatStringsSep " " buildFeatures}" \

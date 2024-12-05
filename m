@@ -1,15 +1,35 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sakura: 3.8.7 -> 3.8.8
-Date: Thu, 05 Dec 2024 14:46:50 +0000
-Message-ID: <361970.merged.1733410010@nixpkgs.nixlore.dev>
-In-Reply-To: <361970@nixpkgs.nixlore.dev>
-References: <361970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] python312Packages.comicon: 1.2.0 -> 1.2.1
+Date: Thu, 05 Dec 2024 14:47:32 +0000
+Message-ID: <361895.c2520525149@nixpkgs.nixlore.dev>
+In-Reply-To: <361895@nixpkgs.nixlore.dev>
+References: <361895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361970
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361895#issuecomment-2520525149
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3b124c3c6233be8f16632873710337068b9ece03.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 361895`
+
+---
+### `x86_64-linux`
+
+  :x: 10 packages failed to build:
+
+- comic-mandown
+- comic-mandown.dist
+- python311Packages.comicon
+- python311Packages.comicon.dist
+- python311Packages.mandown
+- python311Packages.mandown.dist
+- python312Packages.comicon
+- python312Packages.comicon.dist
+- python312Packages.mandown
+- python312Packages.mandown.dist

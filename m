@@ -1,13 +1,13 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "2403772980ygy" <2403772980ygy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Decent Sampler VST Error
-Date: Mon, 02 Dec 2024 02:18:18 +0000
-Message-ID: <349256.closed.1733105898@nixpkgs.nixlore.dev>
-In-Reply-To: <349256@nixpkgs.nixlore.dev>
-References: <349256@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: wxpython
+Date: Thu, 05 Dec 2024 01:19:04 +0000
+Message-ID: <349248.closed.1733361544@nixpkgs.nixlore.dev>
+In-Reply-To: <349248@nixpkgs.nixlore.dev>
+References: <349248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349256
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349248
+X-GitHub-Login: 2403772980ygy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit

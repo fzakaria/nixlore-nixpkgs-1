@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] super-slicer: fix build for GCC 14
-Date: Thu, 05 Dec 2024 20:30:41 +0000
-Message-ID: <361477.c2521335182@nixpkgs.nixlore.dev>
-In-Reply-To: <361477@nixpkgs.nixlore.dev>
-References: <361477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stella: 7.0 -> 7.0b
+Date: Thu, 05 Dec 2024 20:37:41 +0000
+Message-ID: <361408.c2521347028@nixpkgs.nixlore.dev>
+In-Reply-To: <361408@nixpkgs.nixlore.dev>
+References: <361408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361477#issuecomment-2521335182
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361408#issuecomment-2521347028
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Opened #362194
+@NixOS/nixpkgs-merge-bot merge

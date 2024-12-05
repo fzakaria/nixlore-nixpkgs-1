@@ -1,47 +1,89 @@
-From: "eilvelia" <eilvelia@users.noreply.github.com>
+From: "eilvelia" <hi@eilvelia.cat>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] check-sieve: init at 0.10
-Date: Thu, 05 Dec 2024 02:10:53 +0000
-Message-ID: <361940@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] check-sieve: init at 0.10
+Date: Thu, 05 Dec 2024 02:10:54 +0000
+Message-ID: <361940.patch.83ef6e599442@nixpkgs.nixlore.dev>
+In-Reply-To: <361940@nixpkgs.nixlore.dev>
+References: <361940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361940
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361940/commits/83ef6e599442dc91f5b63be1e1482ff4c55b56e6
 X-GitHub-Login: eilvelia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-check-sieve: https://github.com/dburkart/check-sieve
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ch/check-sieve/package.nix | 64 +++++++++++++++++++++++++
+ 1 file changed, 64 insertions(+)
+ create mode 100644 pkgs/by-name/ch/check-sieve/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/361940
-base-commit: a6efb32b0e9c86f8fb7b6f50061c302217c7a736
+diff --git a/pkgs/by-name/ch/check-sieve/package.nix b/pkgs/by-name/ch/check-sieve/package.nix
+new file mode 100644
+index 000000000000..626d10774ac1
+--- /dev/null
++++ b/pkgs/by-name/ch/check-sieve/package.nix
+@@ -0,0 +1,64 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  bison,
++  diffutils,
++  flex,
++  python3,
++  nix-update-script,
++}:
++stdenv.mkDerivation rec {
++  pname = "check-sieve";
++  version = "0.10";
++
++  src = fetchFromGitHub {
++    owner = "dburkart";
++    repo = "check-sieve";
++    tag = "check-sieve-${version}";
++    hash = "sha256-UMtkiyRGX+/lL7a+c+iZHUJhg0nb4+puSPzM5W71F9o=";
++  };
++
++  nativeBuildInputs = [
++    bison
++    flex
++  ];
++
++  nativeCheckInputs = [
++    (python3.withPackages (p: [ p.setuptools ]))
++  ];
++
++  # https://github.com/dburkart/check-sieve/issues/67
++  # Remove after the next (>0.10) release
++  env.NIX_CFLAGS_COMPILE = "-Wno-error=unused-result";
++
++  installPhase = ''
++    runHook preInstall
++    install -Dm755 check-sieve -t $out/bin
++    runHook postInstall
++  '';
++
++  preCheck = ''
++    substituteInPlace test/AST/util.py \
++      --replace-fail "/usr/bin/diff" "${diffutils}/bin/diff"
++    # Disable flaky tests: https://github.com/dburkart/check-sieve/issues/68
++    # Remove after the next (>0.10) release
++    rm -rf test/{6785,7352}
++  '';
++
++  doCheck = true;
++
++  passthru.updateScript = nix-update-script {
++    extraArgs = [ "--version-regex=check-sieve-(.*)" ];
++  };
++
++  meta = {
++    description = "Syntax checker for mail sieves";
++    mainProgram = "check-sieve";
++    homepage = "https://github.com/dburkart/check-sieve";
++    changelog = "https://github.com/dburkart/check-sieve/blob/master/ChangeLog";
++    license = lib.licenses.mit;
++    platforms = lib.platforms.unix;
++    maintainers = with lib.maintainers; [ eilvelia ];
++  };
++}

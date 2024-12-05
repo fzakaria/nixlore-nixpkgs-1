@@ -1,28 +1,15 @@
-From: "ofalvai" <ofalvai@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] shogun: disable failing tests
-Date: Thu, 05 Dec 2024 16:32:30 +0000
-Message-ID: <360883.c2520848993@nixpkgs.nixlore.dev>
-In-Reply-To: <360883@nixpkgs.nixlore.dev>
-References: <360883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] element-call: 0.6.3 -> 0.7.1
+Date: Thu, 05 Dec 2024 17:01:25 +0000
+Message-ID: <361044.merged.1733418085@nixpkgs.nixlore.dev>
+In-Reply-To: <361044@nixpkgs.nixlore.dev>
+References: <361044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360883#issuecomment-2520848993
-X-GitHub-Login: ofalvai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361044
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 360883`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 3 packages built:
-
-- shogun
-- shogun.dev
-- shogun.doc
+Merged into master as 8ba7a982700b6dab4fb7b6c1da406d601b6559c8.

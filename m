@@ -1,15 +1,15 @@
-From: "npulidomateo" <npulidomateo@users.noreply.github.com>
+From: "smorimoto" <smorimoto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] typora: fix
-Date: Thu, 05 Dec 2024 22:54:45 +0000
-Message-ID: <362036.c2521647744@nixpkgs.nixlore.dev>
-In-Reply-To: <362036@nixpkgs.nixlore.dev>
-References: <362036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dune_3: 3.16.1 -> 3.17.0
+Date: Thu, 05 Dec 2024 22:54:58 +0000
+Message-ID: <361854.c2521648032@nixpkgs.nixlore.dev>
+In-Reply-To: <361854@nixpkgs.nixlore.dev>
+References: <361854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362036#issuecomment-2521647744
-X-GitHub-Login: npulidomateo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361854#issuecomment-2521648032
+X-GitHub-Login: smorimoto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@liberodark  Sorry just read this. I like your suggestion better than mine. Let's go with yours.
+@GrahamcOfBorg build ocamlPackages.ligo

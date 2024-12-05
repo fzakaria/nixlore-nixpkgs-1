@@ -1,15 +1,27 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: 256.8 -> 256.9
-Date: Thu, 05 Dec 2024 22:45:44 +0000
-Message-ID: <361862.c2521635980@nixpkgs.nixlore.dev>
-In-Reply-To: <361862@nixpkgs.nixlore.dev>
-References: <361862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] zfs: warnIf kernel is not LTS, add LTS flag to kernels
+Date: Thu, 05 Dec 2024 22:46:41 +0000
+Message-ID: <361573.rc1872261845@nixpkgs.nixlore.dev>
+In-Reply-To: <361573.rc1872214859@nixpkgs.nixlore.dev>
+References: <361573@nixpkgs.nixlore.dev> <361573.rc1872214859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361862#issuecomment-2521635980
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361573#discussion_r1872261845
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What's on the list before undrafting this, @Princemachiavelli?
+> diff --git a/nixos/modules/tasks/filesystems/zfs.nix b/nixos/modules/tasks/filesystems/zfs.nix
+> @@ -227,10 +227,26 @@ in
+> [...]
+> +
+> +        Please see the evaluation warning of the ZFS package when using it in
+> +        such a configuration for more information. If you have never seen such a
+> +        warning, this option very likely doesn't apply to you.
+> +
+> +        :::{.warning}
+> +        This is explicitly *unsupported*. Do not create issues regarding ZFS
+> +        kernel support if you have enabled this option.
+
+Yup, forgot to adjust this actually ^^'

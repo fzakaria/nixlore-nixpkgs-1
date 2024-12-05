@@ -1,39 +1,31 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "FliegendeWurst" <2012gdwu+github@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] libsoup_3: 3.6.0 -> 3.6.1
-Date: Thu, 05 Dec 2024 15:39:44 +0000
-Message-ID: <362112.patch.3656f34ea1b2@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] mariadb-server: use DBDMariaDB insteady of mysql
+Date: Thu, 05 Dec 2024 15:39:45 +0000
+Message-ID: <362112.patch.9f6ea15cc0b2@nixpkgs.nixlore.dev>
 In-Reply-To: <362112@nixpkgs.nixlore.dev>
 References: <362112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362112/commits/3656f34ea1b2893d4a14cd94247ea43f7549b5c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362112/commits/9f6ea15cc0b214dc1215be921d3cd32e81f38a48
 X-GitHub-Login: ofalvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://gitlab.gnome.org/GNOME/libsoup/-/blob/3.6.1/NEWS
 ---
- pkgs/development/libraries/libsoup/3.x.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/sql/mariadb/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/libsoup/3.x.nix b/pkgs/development/libraries/libsoup/3.x.nix
-index 2aff5ca60377..79d4fee1ef01 100644
---- a/pkgs/development/libraries/libsoup/3.x.nix
-+++ b/pkgs/development/libraries/libsoup/3.x.nix
-@@ -21,13 +21,13 @@
+diff --git a/pkgs/servers/sql/mariadb/default.nix b/pkgs/servers/sql/mariadb/default.nix
+index a178e1fa28e4..921510a07f91 100644
+--- a/pkgs/servers/sql/mariadb/default.nix
++++ b/pkgs/servers/sql/mariadb/default.nix
+@@ -26,7 +26,7 @@ let
  
- stdenv.mkDerivation rec {
-   pname = "libsoup";
--  version = "3.6.0";
-+  version = "3.6.1";
+     libExt = stdenv.hostPlatform.extensions.sharedLibrary;
  
-   outputs = [ "out" "dev" ] ++ lib.optional withIntrospection "devdoc";
+-    mytopEnv = buildPackages.perl.withPackages (p: with p; [ DBDmysql DBI TermReadKey ]);
++    mytopEnv = buildPackages.perl.withPackages (p: with p; [ DBDMariaDB DBI TermReadKey ]);
  
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "sha256-YpWfeR6OhEL4wTztrIxJGdePkSDVu1MBvmel5TMYtKM=";
-+    sha256 = "sha256-zrHxqivdc7LNgVnTmYyWxV7wl+8V5LTzYCkgn6GK+Dg=";
-   };
- 
-   depsBuildBuild = [
+     common = rec { # attributes common to both builds
+       inherit version;

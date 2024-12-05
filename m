@@ -1,32 +1,32 @@
 From: "qubitnano" <146656568+qubitnano@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/unifi: enable sd_notify
-Date: Thu, 05 Dec 2024 02:36:53 +0000
-Message-ID: <361945.patch.e5b5cf80c5d7@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/unifi: always restart service
+Date: Thu, 05 Dec 2024 02:36:54 +0000
+Message-ID: <361945.patch.5d10e2bedb74@nixpkgs.nixlore.dev>
 In-Reply-To: <361945@nixpkgs.nixlore.dev>
 References: <361945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361945/commits/e5b5cf80c5d78dc7c4921dc4725cddb2c1c3b8b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361945/commits/5d10e2bedb74e11d69acafa5823538114c346a2e
 X-GitHub-Login: qubitnano
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let's use unifi's sd_notify now that it's patched
+This allows the controller to restart when restoring from a backup
 ---
  nixos/modules/services/networking/unifi.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/nixos/modules/services/networking/unifi.nix b/nixos/modules/services/networking/unifi.nix
-index 8c5bc82ffcb1..5d302e9502b9 100644
+index 5d302e9502b9..8570d0ee377d 100644
 --- a/nixos/modules/services/networking/unifi.nix
 +++ b/nixos/modules/services/networking/unifi.nix
-@@ -143,7 +143,7 @@ in
-       restartTriggers = [ cfg.unifiPackage cfg.mongodbPackage ];
- 
-       serviceConfig = {
--        Type = "simple";
-+        Type = "notify";
+@@ -146,7 +146,7 @@ in
+         Type = "notify";
          ExecStart = "${cmd} start";
          ExecStop = "${cmd} stop";
-         Restart = "on-failure";
+-        Restart = "on-failure";
++        Restart = "always";
+         TimeoutSec = "5min";
+         User = "unifi";
+         UMask = "0077";

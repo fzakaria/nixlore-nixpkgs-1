@@ -1,22 +1,15 @@
-From: "Yethal" <Yethal@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/modules/virtualisation: additional configuration options
-Date: Thu, 05 Dec 2024 00:13:50 +0000
-Message-ID: <349537.rc1870446377@nixpkgs.nixlore.dev>
-In-Reply-To: <349537.rc1870138742@nixpkgs.nixlore.dev>
-References: <349537@nixpkgs.nixlore.dev> <349537.rc1870138742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] lnav: add prql support
+Date: Thu, 05 Dec 2024 02:15:55 +0000
+Message-ID: <349284.c2518938514@nixpkgs.nixlore.dev>
+In-Reply-To: <349284@nixpkgs.nixlore.dev>
+References: <349284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349537#discussion_r1870446377
-X-GitHub-Login: Yethal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349284#issuecomment-2518938514
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/oci-containers.nix b/nixos/modules/virtualisation/oci-containers.nix
-> @@ -7,6 +7,53 @@ let
->  
->    defaultBackend = options.virtualisation.oci-containers.backend.default;
->  
-> +  capabilities = [
-
-I removed that list
+I don't think we should backport this in any case.

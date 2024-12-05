@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] apptainer: 1.3.5 -> 1.3.6
-Date: Thu, 05 Dec 2024 17:15:31 +0000
-Message-ID: <362133.c2520958560@nixpkgs.nixlore.dev>
-In-Reply-To: <362133@nixpkgs.nixlore.dev>
-References: <362133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] kopia: 0.17.0 -> 0.18.2
+Date: Thu, 05 Dec 2024 17:19:45 +0000
+Message-ID: <362128.c2520966807@nixpkgs.nixlore.dev>
+In-Reply-To: <362128@nixpkgs.nixlore.dev>
+References: <362128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362133#issuecomment-2520958560
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362128#issuecomment-2520966807
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build apptainer apptainer.tests
+Upstream changelog (https://github.com/kopia/kopia/releases/tag/v0.18.2) mentions https://github.com/kopia/kopia/pull/3745 as a breaking change. Not sure if we should backport this regardless.

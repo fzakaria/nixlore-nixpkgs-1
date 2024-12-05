@@ -1,47 +1,31 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos-rebuild: add thiagokokada as maintainer
-Date: Thu, 05 Dec 2024 23:18:48 +0000
-Message-ID: <362244@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos-rebuild: add thiagokokada as maintainer
+Date: Thu, 05 Dec 2024 23:18:49 +0000
+Message-ID: <362244.patch.eec5a8bdb875@nixpkgs.nixlore.dev>
+In-Reply-To: <362244@nixpkgs.nixlore.dev>
+References: <362244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362244
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362244/commits/eec5a8bdb875d23a797445cac9a888ec916d0997
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Adding myself as maintainer of `nixos-rebuild`. The idea here is less that I am actually a maintainer of the code, and more to keep myself up-to-date in any changes in `nixos-rebuild`, since I need to decide if those changes needs to be implemented in `nixos-rebuild-ng` or not.
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/nixos-rebuild/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/362244
-base-commit: 61194a6d4b7dc5fb8faf8aaa4f802a7063bbe774
+diff --git a/pkgs/os-specific/linux/nixos-rebuild/default.nix b/pkgs/os-specific/linux/nixos-rebuild/default.nix
+index 12c5856edb26..ee07f6cce4f7 100644
+--- a/pkgs/os-specific/linux/nixos-rebuild/default.nix
++++ b/pkgs/os-specific/linux/nixos-rebuild/default.nix
+@@ -62,7 +62,7 @@ substitute {
+     description = "Rebuild your NixOS configuration and switch to it, on local hosts and remote";
+     homepage = "https://github.com/NixOS/nixpkgs/tree/master/pkgs/os-specific/linux/nixos-rebuild";
+     license = lib.licenses.mit;
+-    maintainers = [ lib.maintainers.Profpatsch ];
++    maintainers = with lib.maintainers; [ Profpatsch thiagokokada ];
+     mainProgram = "nixos-rebuild";
+   };
+ }

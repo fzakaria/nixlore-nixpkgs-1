@@ -1,30 +1,19 @@
-From: "lluchs" <lluchs@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.11] canon-cups-ufr2: fix color printing issues
-Date: Thu, 05 Dec 2024 17:44:41 +0000
-Message-ID: <362129.r2482449448@nixpkgs.nixlore.dev>
-In-Reply-To: <362129@nixpkgs.nixlore.dev>
-References: <362129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] apptainer: 1.3.5 -> 1.3.6
+Date: Thu, 05 Dec 2024 17:44:42 +0000
+Message-ID: <362133.r2482449485@nixpkgs.nixlore.dev>
+In-Reply-To: <362133@nixpkgs.nixlore.dev>
+References: <362133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362129#pullrequestreview-2482449448
-X-GitHub-Login: lluchs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362133#pullrequestreview-2482449485
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-## `nixpkgs-review` result
+Images built and run successfully on x86_64-linux (NixOS).
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 362129`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- canon-cups-ufr2
-
-Reviewed-by: lluchs <lluchs@users.noreply.github.com>
+Reviewed-by: ShamrockLee <ShamrockLee@users.noreply.github.com>

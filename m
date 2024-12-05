@@ -1,17 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "goffrie" <goffrie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] [Backport release-24.11] GNOME updates 2024-12-01
-Date: Thu, 05 Dec 2024 09:03:11 +0000
-Message-ID: <361570.r2480984281@nixpkgs.nixlore.dev>
-In-Reply-To: <361570@nixpkgs.nixlore.dev>
-References: <361570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-sort: revert to 1.0.9 (from 1.1.0)
+Date: Thu, 05 Dec 2024 09:03:24 +0000
+Message-ID: <361624.c2519679991@nixpkgs.nixlore.dev>
+In-Reply-To: <361624@nixpkgs.nixlore.dev>
+References: <361624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361570#pullrequestreview-2480984281
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361624#issuecomment-2519679991
+X-GitHub-Login: goffrie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>
+24.11 needs a backport, 24.05 doesn't

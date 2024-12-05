@@ -1,17 +1,15 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: 0.163.3 -> 0.164.2
-Date: Thu, 05 Dec 2024 01:41:08 +0000
-Message-ID: <361929.r2480246706@nixpkgs.nixlore.dev>
-In-Reply-To: <361929@nixpkgs.nixlore.dev>
-References: <361929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stm32cubemx: Pass arguments to Java jar
+Date: Thu, 05 Dec 2024 01:44:25 +0000
+Message-ID: <361745.merged.1733363065@nixpkgs.nixlore.dev>
+In-Reply-To: <361745@nixpkgs.nixlore.dev>
+References: <361745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361929#pullrequestreview-2480246706
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361745
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: jansol <jansol@users.noreply.github.com>
+Merged into master as 7cd591618e0831316e1bed89a4924d88fd2efb1f.

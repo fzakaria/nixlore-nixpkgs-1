@@ -1,27 +1,27 @@
 From: "zeuner" <zeuner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] luci-go: init at 0-unstable-2024-10-31
-Date: Thu, 05 Dec 2024 19:14:44 +0000
-Message-ID: <362006.rc1871952909@nixpkgs.nixlore.dev>
-In-Reply-To: <362006.rc1870923754@nixpkgs.nixlore.dev>
-References: <362006@nixpkgs.nixlore.dev> <362006.rc1870923754@nixpkgs.nixlore.dev>
+Date: Thu, 05 Dec 2024 19:15:11 +0000
+Message-ID: <362006.rc1871953342@nixpkgs.nixlore.dev>
+In-Reply-To: <362006.rc1870926184@nixpkgs.nixlore.dev>
+References: <362006@nixpkgs.nixlore.dev> <362006.rc1870926184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362006#discussion_r1871952909
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362006#discussion_r1871953342
 X-GitHub-Login: zeuner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/lu/luci-go/package.nix b/pkgs/by-name/lu/luci-go/package.nix
-> @@ -0,0 +1,44 @@
+> @@ -0,0 +1,45 @@
 > [...]
-> +        "TestPythonBasic"
-> +        "TestPythonFromPath"
-> +      ];
-> +    in
-> +    [ "-skip=^${builtins.concatStringsSep "$|^" skippedTests}$" ];
-> +
-> +  meta = with lib; {
-> +    description = "LUCI services and tools in Go";
+> +  lib,
+> +}:
+> +let
+> +  commit = "500493c154652d6986a34b341e98df244ae1ad0d";
+> +in
+> +buildGoModule rec {
+> +  pname = "luci-go";
+> +  version = "20241031";
 
-Good idea.
+Ok, changed.

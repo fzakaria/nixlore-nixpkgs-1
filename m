@@ -1,17 +1,15 @@
-From: "Hasnep" <Hasnep@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: VSCodium broken on MacOS
-Date: Thu, 05 Dec 2024 01:01:47 +0000
-Message-ID: <320494.c2518865164@nixpkgs.nixlore.dev>
-In-Reply-To: <320494@nixpkgs.nixlore.dev>
-References: <320494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/akkoma: Make imports explicit
+Date: Thu, 05 Dec 2024 12:42:54 +0000
+Message-ID: <320513.c2520218078@nixpkgs.nixlore.dev>
+In-Reply-To: <320513@nixpkgs.nixlore.dev>
+References: <320513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/320494#issuecomment-2518865164
-X-GitHub-Login: Hasnep
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320513#issuecomment-2520218078
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Does somebody else have this issue, or should we close it?
-
-I do! Each time VSCodium updates I just open it in finder, right click it and open it that way, after that it works until the next update.
+@ofborg test akkoma

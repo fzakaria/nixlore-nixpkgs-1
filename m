@@ -1,45 +1,66 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] milkytracker: 1.04.00 -> 1.05.01
-Date: Thu, 05 Dec 2024 21:37:38 +0000
-Message-ID: <362208@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] milkytracker: 1.04.00 -> 1.05.01
+Date: Thu, 05 Dec 2024 21:37:39 +0000
+Message-ID: <362208.patch.e0e69f2d7622@nixpkgs.nixlore.dev>
+In-Reply-To: <362208@nixpkgs.nixlore.dev>
+References: <362208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362208
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362208/commits/e0e69f2d76227a3706efb73dcff5b13b8a125b44
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/audio/milkytracker/default.nix | 16 +++-------------
+ 1 file changed, 3 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/362208
-base-commit: a60896307182e6503faae907e210f2f54fe48cfb
+diff --git a/pkgs/applications/audio/milkytracker/default.nix b/pkgs/applications/audio/milkytracker/default.nix
+index b792c1ad9b49..6fea98975d88 100644
+--- a/pkgs/applications/audio/milkytracker/default.nix
++++ b/pkgs/applications/audio/milkytracker/default.nix
+@@ -1,7 +1,6 @@
+ { lib
+ , stdenv
+ , fetchFromGitHub
+-, fetchpatch
+ , gitUpdater
+ , alsa-lib
+ , cmake
+@@ -21,24 +20,15 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "milkytracker";
+-  version = "1.04.00";
++  version = "1.05.01";
+ 
+   src = fetchFromGitHub {
+     owner = "milkytracker";
+     repo = "MilkyTracker";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-ta4eV/FGBfgTppJwDam0OKQ7udtlinbWly/FPCE+Qss=";
++    hash = "sha256-31Jy93bQj9wZ9vWJe5DVnBqFXfPSH1qmk8kcT/t+FY0=";
+   };
+ 
+-  patches = [
+-    # Fix crash after querying midi ports
+-    # Remove when version > 1.04.00
+-    (fetchpatch {
+-      url = "https://github.com/milkytracker/MilkyTracker/commit/7e9171488fc47ad2de646a4536794fda21e7303d.patch";
+-      hash = "sha256-CmnIwmGGnsnlRrvVAXe2zaQf1CFMB5BJPKmiwGOHgGY=";
+-    })
+-  ];
+-
+   strictDeps = true;
+ 
+   nativeBuildInputs = [
+@@ -66,7 +56,7 @@ stdenv.mkDerivation (finalAttrs: {
+   postInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
+     install -Dm644 $src/resources/milkytracker.desktop $out/share/applications/milkytracker.desktop
+     install -Dm644 $src/resources/pictures/carton.png $out/share/pixmaps/milkytracker.png
+-    install -Dm644 $src/resources/milkytracker.appdata $out/share/appdata/milkytracker.appdata.xml
++    install -Dm644 $src/resources/org.milkytracker.MilkyTracker.metainfo.xml $out/share/appdata/org.milkytracker.MilkyTracker.metainfo.xml
+   '';
+ 
+   passthru.updateScript = gitUpdater {

@@ -1,55 +1,29 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.pyqt-builder: 1.16.4 -> 1.17.0
-Date: Thu, 05 Dec 2024 19:53:16 +0000
-Message-ID: <362187.patch.716603a233d1@nixpkgs.nixlore.dev>
-In-Reply-To: <362187@nixpkgs.nixlore.dev>
-References: <362187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghostscript: support SOURCE_DATE_EPOCH for reproducible builds
+Date: Thu, 05 Dec 2024 19:53:43 +0000
+Message-ID: <362173.rc1871992439@nixpkgs.nixlore.dev>
+In-Reply-To: <362173.patch.db216f91c299@nixpkgs.nixlore.dev>
+References: <362173@nixpkgs.nixlore.dev> <362173.patch.db216f91c299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362187/commits/716603a233d1739cc31826a1a2ccacfdd776795e
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362173#discussion_r1871992439
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pyqt-builder/default.nix          | 12 +++++-------
- 1 file changed, 5 insertions(+), 7 deletions(-)
+> diff --git a/pkgs/by-name/gh/ghostscript/package.nix b/pkgs/by-name/gh/ghostscript/package.nix
+> @@ -72,6 +73,12 @@ stdenv.mkDerivation rec {
+>    patches = [
+>      ./urw-font-files.patch
+>      ./doc-no-ref.diff
+> +
+> +    # Support SOURCE_DATE_EPOCH for reproducible builds
+> +    (fetchpatch2 {
+> +      url = "https://bugs.ghostscript.com/attachment.cgi?id=19241";
 
-diff --git a/pkgs/development/python-modules/pyqt-builder/default.nix b/pkgs/development/python-modules/pyqt-builder/default.nix
-index 867d0b58c04a..f00862f8804f 100644
---- a/pkgs/development/python-modules/pyqt-builder/default.nix
-+++ b/pkgs/development/python-modules/pyqt-builder/default.nix
-@@ -6,27 +6,25 @@
-   setuptools,
-   setuptools-scm,
-   sip,
--  wheel,
- }:
- 
- buildPythonPackage rec {
-   pname = "pyqt-builder";
--  version = "1.16.4";
--  format = "pyproject";
-+  version = "1.17.0";
-+  pyproject = true;
- 
-   src = fetchPypi {
-     pname = "pyqt_builder";
-     inherit version;
--    hash = "sha256-RRXkGuN5vi5U+IqJ7PR81uTKxD6GLEq/3hg4nCZmr98=";
-+    hash = "sha256-/ODpI0bSpCllJbetnwK3TqQl8mIQOQrg0+TKCMMc9Mw=";
-   };
- 
--  nativeBuildInputs = [
-+  build-system = [
-     setuptools
-     setuptools-scm
--    wheel
-   ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     packaging
-     sip
-   ];
+I like getting the patch from Debian (the authors) better:
+
+https://salsa.debian.org/debian/ghostscript/-/blob/debian/latest/debian/patches/2010_add_build_timestamp_setting.patch?ref_type=heads
+
+I'm quite amenable to taking most of Debian's patches, as they all look sane from a quick scan.

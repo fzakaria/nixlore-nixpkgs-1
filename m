@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.yattag: 1.16.0 -> 1.16.1
-Date: Thu, 05 Dec 2024 14:48:42 +0000
-Message-ID: <361969.merged.1733410122@nixpkgs.nixlore.dev>
-In-Reply-To: <361969@nixpkgs.nixlore.dev>
-References: <361969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] timeular: 6.8.4 -> 6.8.5
+Date: Thu, 05 Dec 2024 14:50:05 +0000
+Message-ID: <362029.r2481934057@nixpkgs.nixlore.dev>
+In-Reply-To: <362029@nixpkgs.nixlore.dev>
+References: <362029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361969
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362029#pullrequestreview-2481934057
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d6c2d483f153e8c6a793e775be5968a6dc45760a.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

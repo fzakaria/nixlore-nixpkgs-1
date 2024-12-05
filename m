@@ -1,15 +1,17 @@
 From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] komac: add shell completions
-Date: Thu, 05 Dec 2024 20:44:37 +0000
-Message-ID: <362157.merged.1733431477@nixpkgs.nixlore.dev>
-In-Reply-To: <362157@nixpkgs.nixlore.dev>
-References: <362157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oh-my-posh: 23.20.3 -> 24.11.4
+Date: Thu, 05 Dec 2024 20:44:48 +0000
+Message-ID: <362171.r2482816466@nixpkgs.nixlore.dev>
+In-Reply-To: <362171@nixpkgs.nixlore.dev>
+References: <362171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362171#pullrequestreview-2482816466
 X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 14e7e223a1b91f9a6c546876df6d4d01d9412329.
+Approved.
+
+Reviewed-by: misuzu <misuzu@users.noreply.github.com>

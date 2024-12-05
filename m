@@ -1,66 +1,115 @@
 From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] milkytracker: 1.04.00 -> 1.05.01
-Date: Thu, 05 Dec 2024 21:37:39 +0000
-Message-ID: <362208.patch.e0e69f2d7622@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] milkytracker: Modernise
+Date: Thu, 05 Dec 2024 21:37:40 +0000
+Message-ID: <362208.patch.089f7815b4b1@nixpkgs.nixlore.dev>
 In-Reply-To: <362208@nixpkgs.nixlore.dev>
 References: <362208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362208/commits/e0e69f2d76227a3706efb73dcff5b13b8a125b44
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362208/commits/089f7815b4b1c1bb04b534ffe075ded242d010e5
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- nixfmt
+- Drop meta-wide "with lib"
+- Darwin frameworks are stdenv-provided now
 ---
- pkgs/applications/audio/milkytracker/default.nix | 16 +++-------------
- 1 file changed, 3 insertions(+), 13 deletions(-)
+ .../audio/milkytracker/default.nix            | 68 +++++++++----------
+ 1 file changed, 31 insertions(+), 37 deletions(-)
 
 diff --git a/pkgs/applications/audio/milkytracker/default.nix b/pkgs/applications/audio/milkytracker/default.nix
-index b792c1ad9b49..6fea98975d88 100644
+index 6fea98975d88..526756b31b8c 100644
 --- a/pkgs/applications/audio/milkytracker/default.nix
 +++ b/pkgs/applications/audio/milkytracker/default.nix
-@@ -1,7 +1,6 @@
- { lib
- , stdenv
- , fetchFromGitHub
--, fetchpatch
- , gitUpdater
- , alsa-lib
- , cmake
-@@ -21,24 +20,15 @@
+@@ -1,21 +1,18 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-, gitUpdater
+-, alsa-lib
+-, cmake
+-, Cocoa
+-, CoreAudio
+-, Foundation
+-, libjack2
+-, lhasa
+-, makeWrapper
+-, perl
+-, pkg-config
+-, rtmidi
+-, SDL2
+-, zlib
+-, zziplib
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  gitUpdater,
++  alsa-lib,
++  cmake,
++  libjack2,
++  lhasa,
++  makeWrapper,
++  pkg-config,
++  rtmidi,
++  SDL2,
++  zlib,
++  zziplib,
+ }:
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "milkytracker";
--  version = "1.04.00";
-+  version = "1.05.01";
+@@ -37,21 +34,18 @@ stdenv.mkDerivation (finalAttrs: {
+     pkg-config
+   ];
  
-   src = fetchFromGitHub {
-     owner = "milkytracker";
-     repo = "MilkyTracker";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-ta4eV/FGBfgTppJwDam0OKQ7udtlinbWly/FPCE+Qss=";
-+    hash = "sha256-31Jy93bQj9wZ9vWJe5DVnBqFXfPSH1qmk8kcT/t+FY0=";
-   };
- 
--  patches = [
--    # Fix crash after querying midi ports
--    # Remove when version > 1.04.00
--    (fetchpatch {
--      url = "https://github.com/milkytracker/MilkyTracker/commit/7e9171488fc47ad2de646a4536794fda21e7303d.patch";
--      hash = "sha256-CmnIwmGGnsnlRrvVAXe2zaQf1CFMB5BJPKmiwGOHgGY=";
--    })
+-  buildInputs = [
+-    lhasa
+-    libjack2
+-    perl
+-    rtmidi
+-    SDL2
+-    zlib
+-    zziplib
+-  ] ++ lib.optionals stdenv.hostPlatform.isLinux [
+-    alsa-lib
+-  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-    Cocoa
+-    CoreAudio
+-    Foundation
 -  ];
--
-   strictDeps = true;
++  buildInputs =
++    [
++      lhasa
++      libjack2
++      rtmidi
++      SDL2
++      zlib
++      zziplib
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isLinux [
++      alsa-lib
++    ];
  
-   nativeBuildInputs = [
-@@ -66,7 +56,7 @@ stdenv.mkDerivation (finalAttrs: {
    postInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
      install -Dm644 $src/resources/milkytracker.desktop $out/share/applications/milkytracker.desktop
-     install -Dm644 $src/resources/pictures/carton.png $out/share/pixmaps/milkytracker.png
--    install -Dm644 $src/resources/milkytracker.appdata $out/share/appdata/milkytracker.appdata.xml
-+    install -Dm644 $src/resources/org.milkytracker.MilkyTracker.metainfo.xml $out/share/appdata/org.milkytracker.MilkyTracker.metainfo.xml
-   '';
+@@ -63,14 +57,14 @@ stdenv.mkDerivation (finalAttrs: {
+     rev-prefix = "v";
+   };
  
-   passthru.updateScript = gitUpdater {
+-  meta = with lib; {
++  meta = {
+     description = "Music tracker application, similar to Fasttracker II";
+     homepage = "https://milkytracker.org/";
+-    license = licenses.gpl3Plus;
+-    platforms = platforms.unix;
++    license = lib.licenses.gpl3Plus;
++    platforms = lib.platforms.unix;
+     # ibtool -> real Xcode -> I can't get that, and Ofborg can't test that
+     broken = stdenv.hostPlatform.isDarwin;
+-    maintainers = with maintainers; [ OPNA2608 ];
++    maintainers = with lib.maintainers; [ OPNA2608 ];
+     mainProgram = "milkytracker";
+   };
+ })

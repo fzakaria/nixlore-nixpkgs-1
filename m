@@ -1,15 +1,17 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "luftmensch-luftmensch" <luftmensch-luftmensch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flutter319: drop
-Date: Thu, 05 Dec 2024 09:08:28 +0000
-Message-ID: <361667.c2519692405@nixpkgs.nixlore.dev>
-In-Reply-To: <361667@nixpkgs.nixlore.dev>
-References: <361667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lunacy: 10.0.1 -> 10.9.0
+Date: Thu, 05 Dec 2024 09:09:17 +0000
+Message-ID: <362008.r2480999354@nixpkgs.nixlore.dev>
+In-Reply-To: <362008@nixpkgs.nixlore.dev>
+References: <362008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361667#issuecomment-2519692405
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362008#pullrequestreview-2480999354
+X-GitHub-Login: luftmensch-luftmensch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I started with the Rustdesk update as well and I only came to the same issue that your build is currently facing :/
+Approved.
+
+Reviewed-by: luftmensch-luftmensch <luftmensch-luftmensch@users.noreply.github.com>

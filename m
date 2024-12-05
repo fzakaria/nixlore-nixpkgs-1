@@ -1,49 +1,61 @@
-From: "giorgiga" <giorgiga@users.noreply.github.com>
+From: "Giorgio Gallo" <giorgio.gallo@bitnic.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gotemplate: 3.11.0 -> 3.12.0
-Date: Thu, 05 Dec 2024 23:59:42 +0000
-Message-ID: <362249@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gotemplate: 3.11.0 -> 3.12.0
+Date: Thu, 05 Dec 2024 23:59:43 +0000
+Message-ID: <362249.patch.7e495fadb205@nixpkgs.nixlore.dev>
+In-Reply-To: <362249@nixpkgs.nixlore.dev>
+References: <362249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362249
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362249/commits/7e495fadb205b0b29a79746601d8d8ebc8122089
 X-GitHub-Login: giorgiga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-New version of gotemplate with minor changes. Changelog: https://github.com/coveooss/gotemplate/releases/tag/v3.12.0
-
-The nix package now uses `buildGoModule` instead of `buildGo123Module` (1.23 is the default nowadays) and it no longer uses `with lib` since I've been told it's slow.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] ***\[N/A: there are no dependents\]*** Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/go/gotemplate/package.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/362249
-base-commit: 21de726c192ca9e7cc02a376dda62070272e1046
+diff --git a/pkgs/by-name/go/gotemplate/package.nix b/pkgs/by-name/go/gotemplate/package.nix
+index 5e7fa9f94d31..0ab99a16e379 100644
+--- a/pkgs/by-name/go/gotemplate/package.nix
++++ b/pkgs/by-name/go/gotemplate/package.nix
+@@ -1,18 +1,18 @@
+ {
+   lib,
+-  buildGo123Module,
++  buildGoModule,
+   fetchFromGitHub,
+ }:
+-buildGo123Module rec {
++buildGoModule rec {
+ 
+   pname = "gotemplate";
+-  version = "3.11.0";
++  version = "3.12.0";
+ 
+   src = fetchFromGitHub {
+     owner = "coveooss";
+     repo = "gotemplate";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-ohF9NemIXTTzguQ2VfqFt9zeiE4Co+dVux9Kw5cDobs=";
++    hash = "sha256-XcSlQ0Gw+EW2sJK+M2Sp9pcSSy2wsdRZ3MeFewhx7nw=";
+   };
+ 
+   vendorHash = "sha256-iNH0YmmZ/Qlc7WDoIbORd+uVg0rbQVKL6hX7YvbL0BE=";
+@@ -21,12 +21,12 @@ buildGo123Module rec {
+   # see https://github.com/coveooss/gotemplate/issues/262
+   ldflags = [ "-X main.version=${version}" ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "CLI for go text/template";
+     mainProgram = "gotemplate";
+     changelog = "https://github.com/coveooss/gotemplate/releases/tag/v${version}";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ giorgiga ];
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.giorgiga ];
+   };
+ 
+ }

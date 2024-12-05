@@ -1,15 +1,23 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] fetchgit{,hub}: add tag argument
-Date: Thu, 05 Dec 2024 17:16:16 +0000
-Message-ID: <355973.c2520959959@nixpkgs.nixlore.dev>
+Date: Thu, 05 Dec 2024 18:09:34 +0000
+Message-ID: <355973.c2521087813@nixpkgs.nixlore.dev>
 In-Reply-To: <355973@nixpkgs.nixlore.dev>
 References: <355973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355973#issuecomment-2520959959
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355973#issuecomment-2521087813
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, let's see the uptake over the next couple of months. I expect contributors to gravitate to the `tag` parameter. It avoids nasty-looking addition and removal of `refs/tags` prefix. It's nicely declarative. So if it's well-taken-up, then, well, a tree-wide change makes a lot of sense.
+> you could argue that a very long time will go by before most people become actually aware of this if the change has not been applied widely.
+
+And I wouldn't argue against it. It's totally fine if it takes a while; as I said, it's a nice-to-have, not a necessity.
+
+> If I would give it a go, do you think it could be accepted ?
+
+I'd merge that.
+
+Though one issue you'd have to mitigate is that it'd break automatic backports because stable wouldn't have the treewide. We'd either have to do it on stable too (which I'd be apprehensive about) or coordinate this at branch-off.

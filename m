@@ -1,66 +1,47 @@
-From: "misuzu" <bakalolka@gmail.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] time: fix cross-compilation to riscv64-linux
-Date: Thu, 05 Dec 2024 22:37:10 +0000
-Message-ID: <362226.patch.4f71bc070205@nixpkgs.nixlore.dev>
-In-Reply-To: <362226@nixpkgs.nixlore.dev>
-References: <362226@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] haguichi: 1.5.0 -> 1.5.1
+Date: Thu, 05 Dec 2024 22:38:21 +0000
+Message-ID: <362227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362226/commits/4f71bc070205807bcd22c2e475a70fc832611072
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362227
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ti/time/package.nix              |  5 ++++
- .../time-1.9-implicit-func-decl-clang.patch   | 24 +++++++++++++++++++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/by-name/ti/time/time-1.9-implicit-func-decl-clang.patch
+https://haguichi.net/news/release151/
 
-diff --git a/pkgs/by-name/ti/time/package.nix b/pkgs/by-name/ti/time/package.nix
-index 1df89b323838..2328d03e1870 100644
---- a/pkgs/by-name/ti/time/package.nix
-+++ b/pkgs/by-name/ti/time/package.nix
-@@ -9,6 +9,11 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-+6zwyB5iQp3z4zvaTO44dWYE8Y4B2XczjiMwaj47Uh4=";
-   };
- 
-+  patches = [
-+    # fixes cross-compilation to riscv64-linux
-+    ./time-1.9-implicit-func-decl-clang.patch
-+  ];
-+
-   meta = {
-     description = "Tool that runs programs and summarizes the system resources they use";
-     longDescription = ''
-diff --git a/pkgs/by-name/ti/time/time-1.9-implicit-func-decl-clang.patch b/pkgs/by-name/ti/time/time-1.9-implicit-func-decl-clang.patch
-new file mode 100644
-index 000000000000..ca76b5a50050
---- /dev/null
-+++ b/pkgs/by-name/ti/time/time-1.9-implicit-func-decl-clang.patch
-@@ -0,0 +1,24 @@
-+https://lists.gnu.org/archive/html/bug-time/2022-08/msg00001.html
-+
-+From c8deae54f92d636878097063b411af9fb5262ad3 Mon Sep 17 00:00:00 2001
-+From: Khem Raj <raj.khem@gmail.com>
-+Date: Mon, 15 Aug 2022 07:24:24 -0700
-+Subject: [PATCH] include string.h for memset()
-+
-+Fixes implicit function declaration warning e.g.
-+
-+resuse.c:103:3: error: call to undeclared library function 'memset' with type 'void *(void *, int, unsigned long)'
-+
-+Upstream-Status: Submitted [https://lists.gnu.org/archive/html/bug-time/2022-08/msg00001.html]
-+Signed-off-by: Khem Raj <raj.khem@gmail.com>
-+--- a/src/resuse.c
-++++ b/src/resuse.c
-+@@ -22,6 +22,7 @@
-+ */ 
-+ 
-+ #include "config.h"
-++#include <string.h>
-+ #include <sys/time.h>
-+ #include <sys/wait.h>
-+ #include <sys/resource.h>
-+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/362227
+base-commit: e4b06f587ee4317ed44d4ebc1a4e9c6f3022f07c

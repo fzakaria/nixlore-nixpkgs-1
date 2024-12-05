@@ -1,60 +1,47 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "wahjava" <wahjava@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pipewire: disable webrtc-audio-processing if unavailable
-Date: Thu, 05 Dec 2024 22:30:05 +0000
-Message-ID: <362224.patch.fb23700129a7@nixpkgs.nixlore.dev>
-In-Reply-To: <362224@nixpkgs.nixlore.dev>
-References: <362224@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tailscale: 1.76.6 -> 1.78.0
+Date: Thu, 05 Dec 2024 22:30:29 +0000
+Message-ID: <362225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362224/commits/fb23700129a781fb18938c5ec573bf47cc1470d9
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362225
+X-GitHub-Login: wahjava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-webrtc-audio-processing only supports specific architectures, so for
-unsupported architectures, we have to disable it for pipewire to
-build.
+Changes: https://tailscale.com/changelog#2024-12-05
 
-Co-authored-by: Sefa Eyeoglu <contact@scrumplex.net>
-(cherry picked from commit 437364b43456d53e0903d4cdd2afbf1e6bc09196)
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/libraries/pipewire/default.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/pipewire/default.nix b/pkgs/development/libraries/pipewire/default.nix
-index 8ddb73bb956c..c97cdea14143 100644
---- a/pkgs/development/libraries/pipewire/default.nix
-+++ b/pkgs/development/libraries/pipewire/default.nix
-@@ -57,6 +57,14 @@
- , libselinux
- }:
- 
-+let
-+  webrtc-audio-processings =
-+    lib.filter (lib.meta.availableOn stdenv.hostPlatform) [
-+      webrtc-audio-processing_1
-+      webrtc-audio-processing
-+    ];
-+in
-+
- stdenv.mkDerivation(finalAttrs: {
-   pname = "pipewire";
-   version = "1.2.7";
-@@ -122,7 +130,7 @@ stdenv.mkDerivation(finalAttrs: {
-     readline
-     sbc
-   ] ++ (if enableSystemd then [ systemd ] else [ elogind udev ])
--  ++ (if lib.meta.availableOn stdenv.hostPlatform webrtc-audio-processing_1 then [ webrtc-audio-processing_1 ] else [ webrtc-audio-processing ])
-+  ++ lib.take 1 webrtc-audio-processings
-   ++ lib.optional (lib.meta.availableOn stdenv.hostPlatform ldacbt) ldacbt
-   ++ lib.optional zeroconfSupport avahi
-   ++ lib.optional raopSupport openssl
-@@ -140,6 +148,7 @@ stdenv.mkDerivation(finalAttrs: {
-     (lib.mesonEnable "installed_tests" true)
-     (lib.mesonOption "installed_test_prefix" (placeholder "installedTests"))
-     (lib.mesonOption "libjack-path" "${placeholder "jack"}/lib")
-+    (lib.mesonEnable "echo-cancel-webrtc" (webrtc-audio-processings != []))
-     (lib.mesonEnable "libcamera" true)
-     (lib.mesonEnable "libffado" ffadoSupport)
-     (lib.mesonEnable "roc" rocSupport)
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/362225
+base-commit: 7c0fc9cf188a322f6446c57e47758eb2bceb1f5d

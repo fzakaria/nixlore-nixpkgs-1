@@ -1,34 +1,53 @@
-From: "Joshua Campbell" <me@joshuadcampbell.com>
+From: "azuwis" <azuwis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] obs-studio-plugins.obs-ndi: fix deprecation errors
-Date: Thu, 05 Dec 2024 06:32:37 +0000
-Message-ID: <361972.patch.3cf6b5e1d70a@nixpkgs.nixlore.dev>
-In-Reply-To: <361972@nixpkgs.nixlore.dev>
-References: <361972@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] workflows/eval: add eval summary to commit statuses
+Date: Thu, 05 Dec 2024 06:33:26 +0000
+Message-ID: <361973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361972/commits/3cf6b5e1d70a575290304ce32163e8aa9802c58b
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361973
+X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Deprecated functions `void QDateTime::setTimeSpec(Qt::TimeSpec)` and `void QCheckBox::stateChanged(int)` errors disabled.
+See https://github.com/NixOS/nixpkgs/pull/361388#issuecomment-2515655382
 
-(cherry picked from commit 1538a54cb06a25c296bda62c7b7e134ff2fccd79)
+Demo: https://github.com/azuwis/nixpkgs/pull/15
+
+Screenshot:
+
+https://github.com/user-attachments/assets/174cbccd-e63b-4ca4-82fe-48b14f82a41b
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/applications/video/obs-studio/plugins/obs-ndi/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/applications/video/obs-studio/plugins/obs-ndi/default.nix b/pkgs/applications/video/obs-studio/plugins/obs-ndi/default.nix
-index a2c1300520dc..e7b2784fff6e 100644
---- a/pkgs/applications/video/obs-studio/plugins/obs-ndi/default.nix
-+++ b/pkgs/applications/video/obs-studio/plugins/obs-ndi/default.nix
-@@ -47,6 +47,8 @@ stdenv.mkDerivation rec {
- 
-   cmakeFlags = [ "-DENABLE_QT=ON" ];
- 
-+  env.NIX_CFLAGS_COMPILE = "-Wno-deprecated-declarations";
-+
-   dontWrapQtApps = true;
- 
-   meta = with lib; {
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/361973
+base-commit: a772498086eac57d97065a980a21fc0f304e3192

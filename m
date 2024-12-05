@@ -1,15 +1,28 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] kopia: 0.17.0 -> 0.18.2
-Date: Thu, 05 Dec 2024 17:19:45 +0000
-Message-ID: <362128.c2520966807@nixpkgs.nixlore.dev>
-In-Reply-To: <362128@nixpkgs.nixlore.dev>
-References: <362128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.argcomplete: add patch to fix downstream issues
+Date: Thu, 05 Dec 2024 17:20:42 +0000
+Message-ID: <362121.rc1871792149@nixpkgs.nixlore.dev>
+In-Reply-To: <362121.patch.acb21107e5eb@nixpkgs.nixlore.dev>
+References: <362121@nixpkgs.nixlore.dev> <362121.patch.acb21107e5eb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362128#issuecomment-2520966807
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362121#discussion_r1871792149
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream changelog (https://github.com/kopia/kopia/releases/tag/v0.18.2) mentions https://github.com/kopia/kopia/pull/3745 as a breaking change. Not sure if we should backport this regardless.
+> diff --git a/pkgs/development/python-modules/argcomplete/default.nix b/pkgs/development/python-modules/argcomplete/default.nix
+> @@ -21,6 +21,13 @@ buildPythonPackage rec {
+>      hash = "sha256-um8iFzEHExTRV1BAl86/XKLc7vmf2Ws1dB83agfvoec=";
+>    };
+>  
+> +  patches = [
+> +    # fixes issues with python3Packages.traitlets tests
+> +    # https://git.launchpad.net/ubuntu/+source/python-argcomplete/tree/debian/patches/python-3.13-compat.patch?h=ubuntu/plucky
+> +    # https://github.com/kislyuk/argcomplete/pull/513
+> +    ./python-3.13-compat.patch
+
+Cant we use the Github patch link directly instead of reuploading it herer again?
+
+https://github.com/kislyuk/argcomplete/commit/7438d1fa962eb736af9754669f200f29c5b6025d.patch

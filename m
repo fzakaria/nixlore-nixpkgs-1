@@ -1,17 +1,15 @@
-From: "npulidomateo" <npulidomateo@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] typora: fix
-Date: Thu, 05 Dec 2024 23:08:08 +0000
-Message-ID: <362036.c2521680256@nixpkgs.nixlore.dev>
-In-Reply-To: <362036@nixpkgs.nixlore.dev>
-References: <362036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maelstrom-clj: 0.2.3 -> 0.2.4
+Date: Thu, 05 Dec 2024 23:16:50 +0000
+Message-ID: <361932.merged.1733440610@nixpkgs.nixlore.dev>
+In-Reply-To: <361932@nixpkgs.nixlore.dev>
+References: <361932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362036#issuecomment-2521680256
-X-GitHub-Login: npulidomateo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361932
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@liberodark I checked again and Typora seems to create `TYPORA_CONFIG_DIR` already with write permission, so we only need to address `TYPORA_DICT_DIR`. I just tested it and `chmod 755 "$TYPORA_DICT_DIR"` already seems to work so `777` might be overkill?
-
-Thanks again and good night!
+Merged into master as 61194a6d4b7dc5fb8faf8aaa4f802a7063bbe774.

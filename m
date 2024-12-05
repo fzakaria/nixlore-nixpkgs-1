@@ -1,48 +1,39 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/11] bulky: 3.4 -> 3.5
-Date: Thu, 05 Dec 2024 14:28:02 +0000
-Message-ID: <362092.patch.1433a8fcd99a@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/11] cinnamon-common: 6.4.1 -> 6.4.2
+Date: Thu, 05 Dec 2024 14:28:03 +0000
+Message-ID: <362092.patch.5cab70eb47be@nixpkgs.nixlore.dev>
 In-Reply-To: <362092@nixpkgs.nixlore.dev>
 References: <362092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362092/commits/1433a8fcd99aa6acc5b885689eac2ddefdf12565
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362092/commits/5cab70eb47be8dd5c156f1343543da6a8a805b5a
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/linuxmint/bulky/compare/3.4...3.5
+https://github.com/linuxmint/cinnamon/compare/6.4.1...6.4.2
 ---
- pkgs/by-name/bu/bulky/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ci/cinnamon-common/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/bu/bulky/package.nix b/pkgs/by-name/bu/bulky/package.nix
-index df9c7bb5d16f..a9510f37b916 100644
---- a/pkgs/by-name/bu/bulky/package.nix
-+++ b/pkgs/by-name/bu/bulky/package.nix
-@@ -13,13 +13,13 @@
- 
+diff --git a/pkgs/by-name/ci/cinnamon-common/package.nix b/pkgs/by-name/ci/cinnamon-common/package.nix
+index 1f9410611301..473b96380662 100644
+--- a/pkgs/by-name/ci/cinnamon-common/package.nix
++++ b/pkgs/by-name/ci/cinnamon-common/package.nix
+@@ -73,13 +73,13 @@ in
+ # TODO (after 25.05 branch-off): Rename to pkgs.cinnamon
  stdenv.mkDerivation rec {
-   pname = "bulky";
--  version = "3.4";
-+  version = "3.5";
+   pname = "cinnamon-common";
+-  version = "6.4.1";
++  version = "6.4.2";
  
    src = fetchFromGitHub {
      owner = "linuxmint";
-     repo = "bulky";
+     repo = "cinnamon";
      rev = version;
--    hash = "sha256-YByzRDL/LuI/VwBHLRZ3+S2VnttYeuMgJpRLPhR/NCA=";
-+    hash = "sha256-yGW2vEYGmd0FawbgB0lJoi5sId8MG9gNQa71wF1XupQ=";
+-    hash = "sha256-xkM6t1AiFpfAJOUEP2eeWBtYLQa36FNxrpPiRgHot3w=";
++    hash = "sha256-r5cSm/a+xtHwwAHQmdgviDAN3nnMAnXGY/p+ER1/gbk=";
    };
  
-   nativeBuildInputs = [
-@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
-   ];
- 
-   buildInputs = [
--    (python3.withPackages (p: with p; [ pygobject3 magic setproctitle ]))
-+    (python3.withPackages (p: with p; [ pygobject3 magic setproctitle unidecode ]))
-     gsettings-desktop-schemas
-     gtk3
-     glib
+   patches = [

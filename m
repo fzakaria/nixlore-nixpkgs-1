@@ -1,10 +1,12 @@
-From: "boltzmannrain" <boltzmannrain@users.noreply.github.com>
+From: "Dmitry Ivankov" <boltzmannrain@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] buildBazelPackage: use same bazel for deps & build
-Date: Thu, 05 Dec 2024 20:31:44 +0000
-Message-ID: <362195@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] buildBazelPackage: use same bazel for deps & build
+Date: Thu, 05 Dec 2024 20:31:45 +0000
+Message-ID: <362195.patch.6af3a2976f13@nixpkgs.nixlore.dev>
+In-Reply-To: <362195@nixpkgs.nixlore.dev>
+References: <362195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362195
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362195/commits/6af3a2976f13e42c4b909f5ff653714fde78a5a1
 X-GitHub-Login: boltzmannrain
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,37 +21,60 @@ Since we also start using `bazelForBuild.name` for version string it
 will invalidate the deps, which sounds like a good thing to do on
 `buildBazelPackage` changes. This will cause a rebuild but relatively
 few packages are affected.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/build-support/build-bazel-package/default.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/362195
-base-commit: 94f4b235d85ff02dd8704058021ba90f9cf5f611
+diff --git a/pkgs/build-support/build-bazel-package/default.nix b/pkgs/build-support/build-bazel-package/default.nix
+index 1131f73a1836..a669806cde6d 100644
+--- a/pkgs/build-support/build-bazel-package/default.nix
++++ b/pkgs/build-support/build-bazel-package/default.nix
+@@ -65,6 +65,8 @@ let
+   };
+   fBuildAttrs = fArgs // buildAttrs;
+   fFetchAttrs = fArgs // removeAttrs fetchAttrs [ "hash" "sha256" ];
++  # Use bazel with extra buildBazelPackage patches
++  bazelForBuild = bazel.override { enableNixHacks = true; };
+   bazelCmd = { cmd, additionalFlags, targets, targetRunFlags ? [ ] }:
+     lib.optionalString (targets != [ ]) ''
+       # See footnote called [USER and BAZEL_USE_CPP_ONLY_TOOLCHAIN variables]
+@@ -115,7 +117,7 @@ stdenv.mkDerivation (fBuildAttrs // {
+ 
+     impureEnvVars = lib.fetchers.proxyImpureEnvVars ++ fFetchAttrs.impureEnvVars or [];
+ 
+-    nativeBuildInputs = fFetchAttrs.nativeBuildInputs or [] ++ [ bazel ];
++    nativeBuildInputs = fFetchAttrs.nativeBuildInputs or [] ++ [ bazelForBuild ];
+ 
+     preHook = fFetchAttrs.preHook or "" + ''
+       export bazelOut="$(echo ''${NIX_BUILD_TOP}/output | sed -e 's,//,/,g')"
+@@ -187,7 +189,7 @@ stdenv.mkDerivation (fBuildAttrs // {
+     '' + ''
+       done
+ 
+-      echo '${bazel.name}' > $bazelOut/external/.nix-bazel-version
++      echo '${bazelForBuild.name}' > $bazelOut/external/.nix-bazel-version
+ 
+       (cd $bazelOut/ && tar czf $out --sort=name --mtime='@1' --owner=0 --group=0 --numeric-owner external/)
+ 
+@@ -203,7 +205,7 @@ stdenv.mkDerivation (fBuildAttrs // {
+     ;
+   });
+ 
+-  nativeBuildInputs = fBuildAttrs.nativeBuildInputs or [] ++ [ (bazel.override { enableNixHacks = true; }) ];
++  nativeBuildInputs = fBuildAttrs.nativeBuildInputs or [] ++ [ bazelForBuild ];
+ 
+   preHook = fBuildAttrs.preHook or "" + ''
+     export bazelOut="$NIX_BUILD_TOP/output"
+@@ -216,10 +218,10 @@ stdenv.mkDerivation (fBuildAttrs // {
+ 
+     (cd $bazelOut && tar xfz $deps)
+ 
+-    test "${bazel.name}" = "$(<$bazelOut/external/.nix-bazel-version)" || {
++    test "${bazelForBuild.name}" = "$(<$bazelOut/external/.nix-bazel-version)" || {
+       echo "fixed output derivation was built for a different bazel version" >&2
+       echo "     got: $(<$bazelOut/external/.nix-bazel-version)" >&2
+-      echo "expected: ${bazel.name}" >&2
++      echo "expected: ${bazelForBuild.name}" >&2
+       exit 1
+     }
+ 

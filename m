@@ -1,45 +1,34 @@
 From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] soundsource: refactor meta
-Date: Thu, 05 Dec 2024 14:29:26 +0000
-Message-ID: <362096.patch.e1fd97e60111@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] soundsource: quote paths
+Date: Thu, 05 Dec 2024 14:29:27 +0000
+Message-ID: <362096.patch.6ead7f1217aa@nixpkgs.nixlore.dev>
 In-Reply-To: <362096@nixpkgs.nixlore.dev>
 References: <362096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362096/commits/e1fd97e60111c34c56ab638f52389ff257235ad3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362096/commits/6ead7f1217aa0bbb7e3a177549a57a59ddaedfec
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4657c1608956fc5465d88c0d424708cd2a72ee07)
+(cherry picked from commit 4c0350d9d096a470eaa33a5022df0db6c5a388a1)
 ---
- pkgs/applications/audio/soundsource/default.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+ pkgs/applications/audio/soundsource/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/audio/soundsource/default.nix b/pkgs/applications/audio/soundsource/default.nix
-index 567ca85864e8..9fffbf0b80e8 100644
+index 9fffbf0b80e8..4fd0a8014e07 100644
 --- a/pkgs/applications/audio/soundsource/default.nix
 +++ b/pkgs/applications/audio/soundsource/default.nix
-@@ -25,15 +25,16 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+@@ -19,8 +19,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+   installPhase = ''
+     runHook preInstall
+ 
+-    mkdir -p $out/Applications
+-    unzip -d $out/Applications $src
++    mkdir -p "$out/Applications"
++    unzip -d "$out/Applications" $src
+ 
      runHook postInstall
    '';
- 
--  meta = with lib; {
-+  meta = {
-+    changelog = "https://rogueamoeba.com/support/releasenotes/?product=SoundSource";
-     description = "Sound controller for macOS";
-     homepage = "https://rogueamoeba.com/soundsource";
--    license = licenses.unfree;
--    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
--    maintainers = with maintainers; [
-+    license = lib.licenses.unfree;
-+    maintainers = with lib.maintainers; [
-       emilytrau
-       donteatoreo
-     ];
--    platforms = platforms.darwin;
-+    platforms = lib.platforms.darwin;
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-   };
- })

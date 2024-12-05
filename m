@@ -1,29 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.skyboxremote: init at 0.0.6
-Date: Thu, 05 Dec 2024 23:33:14 +0000
-Message-ID: <362245.c2521720295@nixpkgs.nixlore.dev>
-In-Reply-To: <362245@nixpkgs.nixlore.dev>
-References: <362245@nixpkgs.nixlore.dev>
+Subject: Re: Keycloak (26.0.6) start-dev fails: Failed to run 'build' command.
+Date: Thu, 05 Dec 2024 23:33:38 +0000
+Message-ID: <362240.c2521720700@nixpkgs.nixlore.dev>
+In-Reply-To: <362240@nixpkgs.nixlore.dev>
+References: <362240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362245#issuecomment-2521720295
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/362240#issuecomment-2521720700
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Two things:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+1. keycloak looks for jars in `KC_HOME_DIR`, and it's not set outside the nixos module, manifesting in the npe.
+2. Even if you correctly set `KC_HOME_DIR` pointing to the corresponding store path, it's still readonly and the optimized jars cannot be written.
 
-Command: `nixpkgs-review pr 362245`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python311Packages.skyboxremote
-- python311Packages.skyboxremote.dist
-- python312Packages.skyboxremote
-- python312Packages.skyboxremote.dist
+So I think it would be pretty hard to make `kc.sh start-dev` actually work without making code changes (making it to write the new jars to somewhere else).

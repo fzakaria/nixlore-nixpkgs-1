@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] raycast: 1.86.0 -> 1.87.2
-Date: Thu, 05 Dec 2024 14:29:09 +0000
-Message-ID: <361893.c2520479147@nixpkgs.nixlore.dev>
-In-Reply-To: <361893@nixpkgs.nixlore.dev>
-References: <361893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alt-tab-macos: 7.4.0 -> 7.7.0
+Date: Thu, 05 Dec 2024 14:29:14 +0000
+Message-ID: <361890.r2481874149@nixpkgs.nixlore.dev>
+In-Reply-To: <361890@nixpkgs.nixlore.dev>
+References: <361890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361893#issuecomment-2520479147
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361890#pullrequestreview-2481874149
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-24.05 with exitcode 1
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

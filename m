@@ -1,27 +1,15 @@
-From: "ImUrX" <ImUrX@users.noreply.github.com>
+From: "NovaViper" <NovaViper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] slimevr, slimevr-server: init at 0.13.2
-Date: Thu, 05 Dec 2024 05:17:05 +0000
-Message-ID: <356873.rc1870650050@nixpkgs.nixlore.dev>
-In-Reply-To: <356873.rc1851041323@nixpkgs.nixlore.dev>
-References: <356873@nixpkgs.nixlore.dev> <356873.rc1851041323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] digikam: add conditional cmake flag for cudaSupport
+Date: Thu, 05 Dec 2024 05:19:23 +0000
+Message-ID: <356596.c2519188733@nixpkgs.nixlore.dev>
+In-Reply-To: <356596@nixpkgs.nixlore.dev>
+References: <356596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356873#discussion_r1870650050
-X-GitHub-Login: ImUrX
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356596#issuecomment-2519188733
+X-GitHub-Login: NovaViper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sl/slimevr/default.nix b/pkgs/by-name/sl/slimevr/default.nix
-> @@ -0,0 +1,221 @@
-> [...]
-> +    inherit version pname src;
-> +
-> +    # `hyper-tls` and `rustls-pemfile` aren't in the upstream lockfile, but are in
-> +    # Tauri's. This lock file is the upstream one with both of those added.
-> +    # `hper-tls` and `rustls-pemfile` are optional dependencies of `reqwest`.
-> +    cargoLock = {
-> +      lockFile = ./Cargo.lock;
-> +    };
-
-didnt get reply yet
+@khaneliman All good! I'm thinking this change should be backported to 24.11 since the issue could also possibly affect stable users (I use unstable but I'd imagine the issue also being present for those who use cuda on stable)

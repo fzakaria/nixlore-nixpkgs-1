@@ -1,57 +1,39 @@
 From: "FliegendeWurst" <2012gdwu+github@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] perlPackages.DBDmysql: 4.050 -> 5.010
-Date: Thu, 05 Dec 2024 15:39:23 +0000
-Message-ID: <362112.patch.6dcdf8a0fe45@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] libmysqlconnectorcpp: fix strictDeps = true
+Date: Thu, 05 Dec 2024 15:39:24 +0000
+Message-ID: <362112.patch.65edc93a8681@nixpkgs.nixlore.dev>
 In-Reply-To: <362112@nixpkgs.nixlore.dev>
 References: <362112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362112/commits/6dcdf8a0fe45795342dfea9cfe6215de781149d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362112/commits/65edc93a868149e65d16c10369b882a98eaa1766
 X-GitHub-Login: ofalvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 22 +++++++++++++++++-----
- 1 file changed, 17 insertions(+), 5 deletions(-)
+ pkgs/by-name/li/libmysqlconnectorcpp/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index ea5b2e8d78b1..810978657440 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -7194,17 +7194,29 @@ with self; {
+diff --git a/pkgs/by-name/li/libmysqlconnectorcpp/package.nix b/pkgs/by-name/li/libmysqlconnectorcpp/package.nix
+index 6eb9ff06f206..7668c9576f0d 100644
+--- a/pkgs/by-name/li/libmysqlconnectorcpp/package.nix
++++ b/pkgs/by-name/li/libmysqlconnectorcpp/package.nix
+@@ -17,6 +17,7 @@ stdenv.mkDerivation rec {
  
-   DBDmysql = buildPerlPackage {
-     pname = "DBD-mysql";
--    version = "4.050";
-+    version = "5.010";
+   nativeBuildInputs = [
+     cmake
++    mysql80
+   ];
  
-     src = fetchurl {
--      url = "mirror://cpan/authors/id/D/DV/DVEEDEN/DBD-mysql-4.050.tar.gz";
--      hash = "sha256-T0hUH/FaCnQF92rcEPgWJ8M5lvv1bJXCbAlERMCSjXg=";
-+      url = "mirror://cpan/authors/id/D/DV/DVEEDEN/DBD-mysql-5.010.tar.gz";
-+      hash = "sha256-LKL/Odk+idT3RG5fD68DgF6RZ+6bigS6fLJG4stG7uc=";
-     };
+   buildInputs = [
+@@ -25,6 +26,8 @@ stdenv.mkDerivation rec {
+     mysql80
+   ];
  
--    buildInputs = [ pkgs.libmysqlclient DevelChecklib TestDeep TestDistManifest TestPod ];
-+    nativeBuildInputs = [
-+      pkgs.mysql80 # for mysql_config
-+    ];
-+    buildInputs = [
-+      DevelChecklib
-+      TestDeep
-+      TestDistManifest
-+      TestPod
-+      pkgs.libmysqlconnectorcpp
-+      pkgs.libxcrypt
-+      pkgs.openssl
-+      pkgs.zstd
-+    ];
-     propagatedBuildInputs = [ DBI ];
- 
--    doCheck = false;
-+    doCheck = false; # require running database
- 
-   #  makeMakerFlags = "MYSQL_HOME=${mysql}";
-     meta = {
++  strictDeps = true;
++
+   cmakeFlags = [
+     # libmysqlclient is shared library
+     "-DMYSQLCLIENT_STATIC_LINKING=false"

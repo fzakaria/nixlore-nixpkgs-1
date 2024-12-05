@@ -1,15 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] appimageTools: add libmpg123 to the environment
-Date: Wed, 04 Dec 2024 20:28:15 +0000
-Message-ID: <347824.merged.1733344095@nixpkgs.nixlore.dev>
-In-Reply-To: <347824@nixpkgs.nixlore.dev>
-References: <347824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ndcurves: init at 1.4.1
+Date: Thu, 05 Dec 2024 05:22:16 +0000
+Message-ID: <347703.merged.1733376136@nixpkgs.nixlore.dev>
+In-Reply-To: <347703@nixpkgs.nixlore.dev>
+References: <347703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347824
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347703
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1330ae4275a0a308cac32d819a14179462c502e3.
+Merged into master as 1d0e98f2f9976d805dd02ffe298574b2ebe7f88b.

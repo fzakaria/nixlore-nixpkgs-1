@@ -1,69 +1,15 @@
-From: "Kenichi Kamiya" <kachick1@gmail.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] komac: add shell completions
-Date: Thu, 05 Dec 2024 18:27:12 +0000
-Message-ID: <362157.patch.a8fd645b0819@nixpkgs.nixlore.dev>
-In-Reply-To: <362157@nixpkgs.nixlore.dev>
-References: <362157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.11] Added dotnet-ef - the core tool of .NET Entity Framework
+Date: Thu, 05 Dec 2024 18:27:45 +0000
+Message-ID: <362086.merged.1733423265@nixpkgs.nixlore.dev>
+In-Reply-To: <362086@nixpkgs.nixlore.dev>
+References: <362086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362157/commits/a8fd645b081993fc61264d7ba48cad748cfa39df
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362086
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The feature was introduced in version v2.4.0
-
-- https://github.com/russellbanks/Komac/releases/tag/v2.4.0
-- https://github.com/russellbanks/Komac/commit/3fb35719526c6fe22ace24f56aa261ac4a7f6626
-
-To enable cross compilation, we have to skip generating these in some cases.
-
-https://github.com/NixOS/nixpkgs/blob/e19e156796ad04a533f9bbaba27f13289783c137/doc/hooks/installShellFiles.section.md?plain=1#L87-L110
-
-Co-authored-by: Sefa Eyeoglu <contact@scrumplex.net>
----
- pkgs/by-name/ko/komac/package.nix | 16 +++++++++++++++-
- 1 file changed, 15 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/ko/komac/package.nix b/pkgs/by-name/ko/komac/package.nix
-index 93f251abdf11..c008ebf9c1b1 100644
---- a/pkgs/by-name/ko/komac/package.nix
-+++ b/pkgs/by-name/ko/komac/package.nix
-@@ -10,6 +10,7 @@
-   komac,
-   dbus,
-   zstd,
-+  installShellFiles,
-   versionCheckHook,
-   nix-update-script,
- }:
-@@ -30,7 +31,13 @@ rustPlatform.buildRustPackage {
- 
-   cargoHash = "sha256-kb18phtY5rRNUw0ZaZu2tipAaOURSy+2duf/+cOj5Y8=";
- 
--  nativeBuildInputs = [ pkg-config ];
-+  nativeBuildInputs =
-+    [
-+      pkg-config
-+    ]
-+    ++ lib.optionals (stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
-+      installShellFiles
-+    ];
- 
-   buildInputs =
-     [
-@@ -53,6 +60,13 @@ rustPlatform.buildRustPackage {
-   nativeInstallCheckInputs = [ versionCheckHook ];
-   versionCheckProgram = "${placeholder "out"}/bin/komac";
- 
-+  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-+    installShellCompletion --cmd komac \
-+      --bash <($out/bin/komac complete bash) \
-+      --zsh <($out/bin/komac complete zsh) \
-+      --fish <($out/bin/komac complete fish)
-+  '';
-+
-   passthru = {
-     tests.version = testers.testVersion {
-       inherit version;
+Merged into release-24.11 as 1b9277b6570feef2f97bbfc470c90b5e1ed18045.

@@ -1,15 +1,28 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tgt: 1.0.93 -> 1.0.94
-Date: Thu, 05 Dec 2024 00:49:46 +0000
-Message-ID: <361810.merged.1733359786@nixpkgs.nixlore.dev>
-In-Reply-To: <361810@nixpkgs.nixlore.dev>
-References: <361810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.tablib: 3.6.1 -> 3.7.0
+Date: Thu, 05 Dec 2024 00:51:10 +0000
+Message-ID: <361781.rc1870468473@nixpkgs.nixlore.dev>
+In-Reply-To: <361781.patch.b2041ab9becb@nixpkgs.nixlore.dev>
+References: <361781@nixpkgs.nixlore.dev> <361781.patch.b2041ab9becb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361810
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361781#discussion_r1870468473
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9854b54a19e265b20b419e540a4cf28646f1c7d5.
+> diff --git a/pkgs/development/python-modules/tablib/default.nix b/pkgs/development/python-modules/tablib/default.nix
+> @@ -18,14 +18,14 @@
+>  
+>  buildPythonPackage rec {
+>    pname = "tablib";
+> -  version = "3.6.1";
+> +  version = "3.7.0";
+>    format = "pyproject";
+>  
+>    disabled = pythonOlder "3.7";
+
+```suggestion
+  disabled = pythonOlder "3.9";
+```

@@ -1,40 +1,20 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] komac: add shell completions
-Date: Thu, 05 Dec 2024 20:58:08 +0000
-Message-ID: <362157.c2521396265@nixpkgs.nixlore.dev>
-In-Reply-To: <362157@nixpkgs.nixlore.dev>
-References: <362157@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] komac: add shell completions
+Date: Thu, 05 Dec 2024 20:59:00 +0000
+Message-ID: <362200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362157#issuecomment-2521396265
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362200
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-24.11`, triggered by a label in #362157.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 362157`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- komac
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- komac
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- komac
+GitHub: https://github.com/NixOS/nixpkgs/pull/362200
+base-commit: a7f57576b8db58f41f1d52012327d33359b6a7b2

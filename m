@@ -1,47 +1,45 @@
-From: "thtrf" <thtrf@users.noreply.github.com>
+From: "ReecerTV" <r3769.tv@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vscode-extensions.ltex-plus.vscode-ltex-plus: init at 15.3.0
-Date: Thu, 05 Dec 2024 13:51:51 +0000
-Message-ID: <362085@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vscode-extensions.ltex-plus.vscode-ltex-plus: init at 15.3.0
+Date: Thu, 05 Dec 2024 13:51:52 +0000
+Message-ID: <362085.patch.11bca208933f@nixpkgs.nixlore.dev>
+In-Reply-To: <362085@nixpkgs.nixlore.dev>
+References: <362085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362085
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362085/commits/11bca208933fc76a31cc4f65a28258d7e7f482c5
 X-GitHub-Login: thtrf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes #353465
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../editors/vscode/extensions/default.nix        | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/362085
-base-commit: 6cb56c519a4c45bb78a7878688405067735391b8
+diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+index 3e8eb9a0cfb5..c3b0a65a95dd 100644
+--- a/pkgs/applications/editors/vscode/extensions/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/default.nix
+@@ -3006,6 +3006,22 @@ let
+         };
+       };
+ 
++      ltex-plus.vscode-ltex-plus = buildVscodeMarketplaceExtension {
++        mktplcRef = {
++          name = "vscode-ltex-plus";
++          publisher = "ltex-plus";
++          version = "15.3.0";
++          hash = "sha256-hkHFDLeH+kJ7MJIYtXmCfi8LlCGujy/yPotwkZDrmHY=";
++        };
++        meta = {
++          description = "VS Code extension for grammar/spell checking using LanguageTool with support for LaTeX, Markdown, and others";
++          downloadPage = "https://marketplace.visualstudio.com/items?itemName=ltex-plus.vscode-ltex-plus";
++          homepage = "https://github.com/ltex-plus/vscode-ltex-plus";
++          license = lib.licenses.mpl20;
++          maintainers = with lib.maintainers; [ thtrf ];
++        };
++      };
++
+       lucperkins.vrl-vscode = buildVscodeMarketplaceExtension {
+         mktplcRef = {
+           publisher = "lucperkins";

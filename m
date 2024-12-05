@@ -1,15 +1,275 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "ofalvai" <ofalvai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nodePackages.webpack-cli: drop; webpack-cli: init at 5.1.4
-Date: Thu, 05 Dec 2024 08:34:16 +0000
-Message-ID: <361616.merged.1733387656@nixpkgs.nixlore.dev>
-In-Reply-To: <361616@nixpkgs.nixlore.dev>
-References: <361616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] build-pecl: fix strictDeps
+Date: Thu, 05 Dec 2024 08:34:38 +0000
+Message-ID: <361855.c2519618251@nixpkgs.nixlore.dev>
+In-Reply-To: <361855@nixpkgs.nixlore.dev>
+References: <361855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361616
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361855#issuecomment-2519618251
+X-GitHub-Login: ofalvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d53fb123cded7466d74439c6d0ae9b55ba85d65d.
+I ran `nixpkgs-review` with the same change on top of `master`, I think it's mostly okay. I'm not familiar with the state of PHP packages + macOS, but I randomly looked up a few of the broken packages in Hydra, and they are already broken.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review`
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 10 packages marked as broken and skipped:
+
+- php81Extensions.parallel
+- php82Extensions.parallel
+- php83Extensions.couchbase
+- php83Extensions.parallel
+- php84Extensions.couchbase
+- php84Extensions.openswoole
+- php84Extensions.parallel
+- php84Extensions.phalcon
+- php84Extensions.swoole
+- qcachegrind
+
+  :x: 15 packages failed to build:
+
+- php81Extensions.pinba
+- php81Extensions.rrd
+- php81Extensions.vld
+- php81Extensions.yaml
+- php82Extensions.pinba
+- php82Extensions.rrd
+- php82Extensions.yaml
+- php83Extensions.pinba
+- php83Extensions.rrd
+- php83Extensions.yaml
+- php84Extensions.datadog_trace
+- php84Extensions.mailparse
+- php84Extensions.pinba
+- php84Extensions.rrd
+- php84Extensions.yaml
+
+  :white_check_mark: 217 packages built:
+
+- adminer
+- adminer-pematon
+- adminerevo
+- agorakit
+- php (apacheHttpdPackages.php)
+- composer-require-checker
+- davis
+- engelsystem
+- firefly-iii
+- firefly-iii-data-importer
+- flarum
+- frankenphp
+- freshrss
+- grocy
+- icingaweb2
+- ifm-web
+- kimai
+- laravel
+- matomo
+- matomo-beta
+- matomo_5
+- movim
+- n98-magerun2
+- nagios
+- nextcloud-news-updater
+- nextcloud-news-updater.dist
+- nominatim
+- paratest
+- pdepend
+- pest
+- phel
+- phoronix-test-suite
+- php81Extensions.amqp
+- php81Extensions.apcu
+- php81Extensions.apcu.dev
+- php81Extensions.ast
+- php81Extensions.couchbase
+- php81Extensions.datadog_trace
+- php81Extensions.ds
+- php81Extensions.event
+- php81Extensions.gnupg
+- php81Extensions.grpc
+- php81Extensions.igbinary
+- php81Extensions.igbinary.dev
+- php81Extensions.imagick
+- php81Extensions.mailparse
+- php81Extensions.maxminddb
+- php81Extensions.memcache
+- php81Extensions.memcached
+- php81Extensions.meminfo
+- php81Extensions.memprof
+- php81Extensions.mongodb
+- php81Extensions.msgpack
+- php81Extensions.openswoole
+- php81Extensions.opentelemetry
+- php81Extensions.pcov
+- php81Extensions.pdlib
+- php81Extensions.pdo_sqlsrv
+- php81Extensions.phalcon
+- php81Extensions.protobuf
+- php81Extensions.pspell
+- php81Extensions.rdkafka
+- php81Extensions.redis
+- php81Extensions.smbclient
+- php81Extensions.snuffleupagus
+- php81Extensions.spx
+- php81Extensions.sqlsrv
+- php81Extensions.ssh2
+- php81Extensions.swoole
+- php81Extensions.xdebug
+- php81Extensions.zstd
+- php81Packages.phan
+- php82Extensions.amqp
+- php82Extensions.apcu
+- php82Extensions.apcu.dev
+- php82Extensions.ast
+- php82Extensions.couchbase
+- php82Extensions.datadog_trace
+- php82Extensions.ds
+- php82Extensions.event
+- php82Extensions.gnupg
+- php82Extensions.grpc
+- php82Extensions.igbinary
+- php82Extensions.igbinary.dev
+- php82Extensions.imagick
+- php82Extensions.mailparse
+- php82Extensions.maxminddb
+- php82Extensions.memcache
+- php82Extensions.memcached
+- php82Extensions.meminfo
+- php82Extensions.memprof
+- php82Extensions.mongodb
+- php82Extensions.msgpack
+- php82Extensions.openswoole
+- php82Extensions.opentelemetry
+- php82Extensions.pcov
+- php82Extensions.pdlib
+- php82Extensions.pdo_sqlsrv
+- php82Extensions.phalcon
+- php82Extensions.protobuf
+- php82Extensions.pspell
+- php82Extensions.rdkafka
+- php82Extensions.redis
+- php82Extensions.smbclient
+- php82Extensions.snuffleupagus
+- php82Extensions.spx
+- php82Extensions.sqlsrv
+- php82Extensions.ssh2
+- php82Extensions.swoole
+- php82Extensions.vld
+- php82Extensions.xdebug
+- php82Extensions.zstd
+- php82Packages.phan
+- php83Extensions.amqp
+- php83Extensions.apcu
+- php83Extensions.apcu.dev
+- php83Extensions.ast
+- php83Extensions.datadog_trace
+- php83Extensions.ds
+- php83Extensions.event
+- php83Extensions.gnupg
+- php83Extensions.grpc
+- php83Extensions.igbinary
+- php83Extensions.igbinary.dev
+- php83Extensions.imagick
+- php83Extensions.imap
+- php83Extensions.mailparse
+- php83Extensions.maxminddb
+- php83Extensions.memcache
+- php83Extensions.memcached
+- php83Extensions.meminfo
+- php83Extensions.memprof
+- php83Extensions.mongodb
+- php83Extensions.msgpack
+- php83Extensions.openswoole
+- php83Extensions.opentelemetry
+- php83Extensions.pcov
+- php83Extensions.pdlib
+- php83Extensions.pdo_sqlsrv
+- php83Extensions.phalcon
+- php83Extensions.protobuf
+- php83Extensions.pspell
+- php83Extensions.rdkafka
+- php83Extensions.redis
+- php83Extensions.smbclient
+- php83Extensions.snuffleupagus
+- php83Extensions.spx
+- php83Extensions.sqlsrv
+- php83Extensions.ssh2
+- php83Extensions.swoole
+- php83Extensions.vld
+- php83Extensions.xdebug
+- php83Extensions.zstd
+- php83Packages.castor
+- php83Packages.composer
+- php83Packages.composer-local-repo-plugin
+- php83Packages.cyclonedx-php-composer
+- php83Packages.deployer
+- php83Packages.grumphp
+- php83Packages.phan
+- php83Packages.phing
+- php83Packages.phive
+- php83Packages.php-codesniffer
+- php83Packages.php-cs-fixer
+- php83Packages.php-parallel-lint
+- php83Packages.phpinsights
+- php83Packages.phpmd
+- php83Packages.phpstan
+- php83Packages.psalm
+- php83Packages.psysh
+- php84Extensions.amqp
+- php84Extensions.apcu
+- php84Extensions.apcu.dev
+- php84Extensions.ast
+- php84Extensions.ds
+- php84Extensions.event
+- php84Extensions.gnupg
+- php84Extensions.grpc
+- php84Extensions.igbinary
+- php84Extensions.igbinary.dev
+- php84Extensions.imagick
+- php84Extensions.imap
+- php84Extensions.maxminddb
+- php84Extensions.memcache
+- php84Extensions.memcached
+- php84Extensions.meminfo
+- php84Extensions.memprof
+- php84Extensions.mongodb
+- php84Extensions.msgpack
+- php84Extensions.opentelemetry
+- php84Extensions.pcov
+- php84Extensions.pdlib
+- php84Extensions.pdo_sqlsrv
+- php84Extensions.protobuf
+- php84Extensions.pspell
+- php84Extensions.rdkafka
+- php84Extensions.redis
+- php84Extensions.smbclient
+- php84Extensions.snuffleupagus
+- php84Extensions.spx
+- php84Extensions.sqlsrv
+- php84Extensions.ssh2
+- php84Extensions.vld
+- php84Extensions.xdebug
+- php84Extensions.zstd
+- php84Packages.phan
+- phpactor
+- phpdocumentor
+- phpunit
+- pixelfed
+- roave-backward-compatibility-check
+- signaturepdf
+- simplesamlphp
+- vimPlugins.phpactor
+- wp-cli
+- yle-dl
+- yle-dl.dist

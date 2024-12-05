@@ -1,40 +1,17 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "Nishimara" <Nishimara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hugo: enable doCheck with skipping failing tests
-Date: Thu, 05 Dec 2024 07:30:00 +0000
-Message-ID: <361975.c2519454363@nixpkgs.nixlore.dev>
-In-Reply-To: <361975@nixpkgs.nixlore.dev>
-References: <361975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zapret: 67 -> 69.5
+Date: Thu, 05 Dec 2024 07:31:51 +0000
+Message-ID: <361681.r2480756763@nixpkgs.nixlore.dev>
+In-Reply-To: <361681@nixpkgs.nixlore.dev>
+References: <361681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361975#issuecomment-2519454363
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361681#pullrequestreview-2480756763
+X-GitHub-Login: Nishimara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 361975`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- hugo
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- hugo
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- hugo
+Reviewed-by: Nishimara <Nishimara@users.noreply.github.com>

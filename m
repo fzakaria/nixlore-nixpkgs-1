@@ -1,15 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] raycast: 1.86.0 -> 1.87.2
-Date: Thu, 05 Dec 2024 14:29:08 +0000
-Message-ID: <361893.c2520479114@nixpkgs.nixlore.dev>
+Date: Thu, 05 Dec 2024 14:29:09 +0000
+Message-ID: <361893.c2520479138@nixpkgs.nixlore.dev>
 In-Reply-To: <361893@nixpkgs.nixlore.dev>
 References: <361893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361893#issuecomment-2520479114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361893#issuecomment-2520479138
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-24.05 with exitcode 1
+Successfully created backport PR for `release-24.05`:
+- #362094

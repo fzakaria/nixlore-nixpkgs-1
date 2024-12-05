@@ -1,40 +1,41 @@
 From: "FliegendeWurst" <2012gdwu+github@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] mysql8: fix strictDeps = true
-Date: Thu, 05 Dec 2024 15:38:38 +0000
-Message-ID: <362112.patch.9aabeccb8c49@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] thrift: fix strictDeps = true
+Date: Thu, 05 Dec 2024 15:38:39 +0000
+Message-ID: <362112.patch.06dbae6df3b5@nixpkgs.nixlore.dev>
 In-Reply-To: <362112@nixpkgs.nixlore.dev>
 References: <362112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362112/commits/9aabeccb8c4931a46d2949d1861f427f868ca3aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362112/commits/06dbae6df3b5fe46d8a926d8757906f3f17b1a35
 X-GitHub-Login: ofalvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/sql/mysql/8.0.x.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/by-name/th/thrift/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/sql/mysql/8.0.x.nix b/pkgs/servers/sql/mysql/8.0.x.nix
-index e4427a495680..de8036a55bcc 100644
---- a/pkgs/servers/sql/mysql/8.0.x.nix
-+++ b/pkgs/servers/sql/mysql/8.0.x.nix
-@@ -12,7 +12,7 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-At/ZQ/lnQvf5zXiFWzJwjqTfVIycFK+Sc4F/O72dIrI=";
-   };
+diff --git a/pkgs/by-name/th/thrift/package.nix b/pkgs/by-name/th/thrift/package.nix
+index 589f03c68858..cbb7e5967f40 100644
+--- a/pkgs/by-name/th/thrift/package.nix
++++ b/pkgs/by-name/th/thrift/package.nix
+@@ -34,14 +34,16 @@ stdenv.mkDerivation rec {
+     pkg-config
+     python3
+     python3.pkgs.setuptools
++  ] ++ lib.optionals (!static) [
++    python3.pkgs.twisted
+   ];
  
--  nativeBuildInputs = [ bison cmake pkg-config ]
-+  nativeBuildInputs = [ bison cmake pkg-config protobuf ]
-     ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [ rpcsvc-proto ];
- 
-   patches = [
-@@ -34,6 +34,8 @@ stdenv.mkDerivation (finalAttrs: {
-     cctools CoreServices developer_cmds DarwinTools
+   buildInputs = [
+     boost
+-  ] ++ lib.optionals (!static) [
+-    (python3.withPackages (ps: [ps.twisted]))
    ];
  
 +  strictDeps = true;
 +
-   outputs = [ "out" "static" ];
- 
-   cmakeFlags = [
+   propagatedBuildInputs = [
+     libevent
+     openssl

@@ -1,51 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.import-expression: 2.1.0.post1 -> 2.2.1.post1
-Date: Thu, 05 Dec 2024 09:54:53 +0000
-Message-ID: <362026.patch.84653e6908a6@nixpkgs.nixlore.dev>
-In-Reply-To: <362026@nixpkgs.nixlore.dev>
-References: <362026@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] msgraph-cli: init a 1.9.0
+Date: Thu, 05 Dec 2024 09:58:00 +0000
+Message-ID: <362027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362026/commits/84653e6908a6537d82fe3661792281341f9f517f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362027
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/import-expression/default.nix           | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #314619.
 
-diff --git a/pkgs/development/python-modules/import-expression/default.nix b/pkgs/development/python-modules/import-expression/default.nix
-index 4bed24b4bdae..b7f9e0447007 100644
---- a/pkgs/development/python-modules/import-expression/default.nix
-+++ b/pkgs/development/python-modules/import-expression/default.nix
-@@ -5,12 +5,11 @@
-   pytestCheckHook,
-   pythonOlder,
-   setuptools,
--  typing-extensions,
- }:
- 
- buildPythonPackage rec {
-   pname = "import-expression";
--  version = "2.1.0.post1";
-+  version = "2.2.1.post1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -18,13 +17,11 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "import_expression";
-     inherit version;
--    hash = "sha256-mclYGeuISXUDrOS1mhpVgDp1439KnHAwzHKIbRtdibQ=";
-+    hash = "sha256-HIMb8mvvft82qXs0xoe5Yuer4GEWxm8A4U+aMhhiPU8=";
-   };
- 
-   build-system = [ setuptools ];
- 
--  dependencies = [ typing-extensions ];
--
-   nativeCheckInputs = [ pytestCheckHook ];
- 
-   pytestFlagsArray = [ "tests.py" ];
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/362027
+base-commit: b18c14d8bbd42f6681e6f4b862f7fe3dd0f57b75

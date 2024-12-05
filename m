@@ -1,47 +1,107 @@
-From: "terrorbyte" <terrorbyte@users.noreply.github.com>
+From: "terrorbyte" <1601039+terrorbyte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qcp: init at 0.9.2
-Date: Thu, 05 Dec 2024 00:56:44 +0000
-Message-ID: <361923@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qcp: init at 0.9.2
+Date: Thu, 05 Dec 2024 00:56:45 +0000
+Message-ID: <361923.patch.9e5a17c737d2@nixpkgs.nixlore.dev>
+In-Reply-To: <361923@nixpkgs.nixlore.dev>
+References: <361923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361923
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361923/commits/9e5a17c737d2c21ca395e6a50d1b8c275c529c33
 X-GitHub-Login: terrorbyte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds the `qcp` package. This package is an experimental high-performance remote file copy utility used for long-distance transfers.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/qc/qcp/package.nix | 82 +++++++++++++++++++++++++++++++++
+ 1 file changed, 82 insertions(+)
+ create mode 100644 pkgs/by-name/qc/qcp/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/361923
-base-commit: 8cd58ea2a3a5f28a94de32814bf69d69fa91c7c2
+diff --git a/pkgs/by-name/qc/qcp/package.nix b/pkgs/by-name/qc/qcp/package.nix
+new file mode 100644
+index 000000000000..d43e48201d69
+--- /dev/null
++++ b/pkgs/by-name/qc/qcp/package.nix
+@@ -0,0 +1,82 @@
++{
++  lib,
++  fetchFromGitHub,
++  installShellFiles,
++  nix-update-script,
++  rustPlatform,
++  stdenv,
++  versionCheckHook,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "qcp";
++  version = "0.9.2";
++
++  # Tags required to fix the binary version
++  GITHUB_REF_TYPE = "tag";
++  GITHUB_REF_NAME = finalAttrs.version;
++
++  src = fetchFromGitHub {
++    owner = "crazyscot";
++    repo = "qcp";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-ikcCBeyuhJgTXgiIdRNzP9e32oVsoLYc5k/YXe+hKec=";
++  };
++
++  cargoHash = "sha256-EV/7dAeaXYSQSf+r2G5Y7EXTC9dtNwhKXbSyc98cvAw=";
++
++  nativeBuildInputs = [ installShellFiles ];
++  __structuredAttrs = true;
++
++  postInstall = ''
++    installManPage $src/qcp/misc/generated/qcp.1 $src/qcp/misc/generated/qcp_config.5
++    install -Dm644 $src/qcp/misc/20-qcp.conf $out/etc/sysctl.d/20-qcp.conf
++    install -Dm644 $src/qcp/misc/qcp.conf $out/etc/qcp.conf
++  '';
++
++  checkFlags = [
++    # SSH home directory tests will not work in nix sandbox
++    "--skip=config::ssh::includes::test::home_dir"
++    "--skip=control::process::test::ssh_no_such_host"
++    # Attempts to reach outside of the nix sandbox
++    "--skip=os::unix::test::config_paths"
++    # Permission checks in the sandbox appear to always fail
++    "--skip=session::get::test::permission_denied"
++    # Multiple network tests will fail in sanbox
++    "--skip=client::main_loop::test::endpoint_create_close"
++    "--skip=util::dns::tests::ipv4"
++    "--skip=util::dns::tests::ipv6"
++    # Tracing attempts to access stdout and angers the sandbox
++    "--skip=util::tracing::test::test_create_layers_with_invalid_level"
++  ]
++  ++ lib.optionals stdenv.buildPlatform.isDarwin [
++    # Skip unix tests on darwin
++    "--skip=control::channel::test::happy_path"
++    "--skip=os::unix::test::test_buffers_gigantic_err"
++    "--skip=os::unix::test::test_buffers_small_ok"
++    "--skip=os::windows::test::test_buffers_gigantic_err"
++    "--skip=os::windows::test::test_buffers_small_ok"
++    "--skip=session::put::test::write_fail_dest_dir_missing"
++    "--skip=session::put::test::write_fail_io_error"
++    "--skip=session::put::test::write_fail_permissions"
++    "--skip=util::socket::test::bind_ipv6"
++    "--skip=util::socket::test::bind_range"
++    "--skip=util::socket::test::set_socket_bufsize_direct"
++    "--skip=util::socket::test::set_udp_buffer_sizes_large_fails"
++    "--skip=util::socket::test::set_udp_buffer_sizes_small_succeeds"
++  ];
++  checkType = "debug";
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = true;
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Experimental high-performance remote file copy utility for long-distance internet connections";
++    homepage = "https://github.com/crazyscot/qcp";
++    changelog = "https://github.com/crazyscot/qcp/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.agpl3Only;
++    maintainers = with lib.maintainers; [ poptart ];
++    mainProgram = "qcp";
++  };
++})

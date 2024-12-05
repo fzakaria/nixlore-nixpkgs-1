@@ -1,16 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] workflows/eval: add eval summary to commit statuses
-Date: Thu, 05 Dec 2024 08:57:10 +0000
-Message-ID: <361973.c2519665464@nixpkgs.nixlore.dev>
-In-Reply-To: <361973@nixpkgs.nixlore.dev>
-References: <361973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jay: remove `/usr` prefix from installed files
+Date: Thu, 05 Dec 2024 08:57:25 +0000
+Message-ID: <361928.merged.1733389045@nixpkgs.nixlore.dev>
+In-Reply-To: <361928@nixpkgs.nixlore.dev>
+References: <361928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361973#issuecomment-2519665464
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361928
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unfortunately it doesn't really work with the beta "merge experience". You have to click twice, scroll down, and then you don't even see the summary :(
-![image](https://github.com/user-attachments/assets/1b3e97b2-d740-4f4a-a66f-ff3b6473a709)
+Merged into master as d532c25ad2747f2ff32757749509922bba444e26.

@@ -1,37 +1,30 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.sip: 6.8.6 -> 6.9.0
-Date: Thu, 05 Dec 2024 19:50:24 +0000
-Message-ID: <362184.patch.20f7926344fa@nixpkgs.nixlore.dev>
-In-Reply-To: <362184@nixpkgs.nixlore.dev>
-References: <362184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.twilio: 9.3.7 -> 9.3.8
+Date: Thu, 05 Dec 2024 19:50:43 +0000
+Message-ID: <362180.c2521265259@nixpkgs.nixlore.dev>
+In-Reply-To: <362180@nixpkgs.nixlore.dev>
+References: <362180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362184/commits/20f7926344fafd91fd027d8013d796d71c99738f
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362180#issuecomment-2521265259
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/sip/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/sip/default.nix b/pkgs/development/python-modules/sip/default.nix
-index 8fd6240e4a51..c0a828ab39c8 100644
---- a/pkgs/development/python-modules/sip/default.nix
-+++ b/pkgs/development/python-modules/sip/default.nix
-@@ -16,12 +16,12 @@
- 
- buildPythonPackage rec {
-   pname = "sip";
--  version = "6.8.6";
-+  version = "6.9.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-f8lZ5I5uxdWvi9Am9p9eJNCLPLirs0IXb1q4AwzAfXo=";
-+    hash = "sha256-CT/Q4V2Zri+Kg91/fbqj/yUMWCp3644IRc2aytsfCTQ=";
-   };
- 
-   build-system = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 362180`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- home-assistant-component-tests.twilio
+- python311Packages.twilio
+- python311Packages.twilio.dist
+- python312Packages.twilio
+- python312Packages.twilio.dist

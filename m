@@ -1,80 +1,110 @@
 From: "Leah Amelia Chen" <hi@pluie.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python312Packages.pyalsa: init at 1.2.12
-Date: Thu, 05 Dec 2024 23:18:21 +0000
-Message-ID: <362243.patch.edaedebcd01c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] linux-show-player: init at 0.6.4
+Date: Thu, 05 Dec 2024 23:18:22 +0000
+Message-ID: <362243.patch.7ed72dd65ad4@nixpkgs.nixlore.dev>
 In-Reply-To: <362243@nixpkgs.nixlore.dev>
 References: <362243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362243/commits/edaedebcd01c3184105c0c2d239f3569efe1baaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362243/commits/7ed72dd65ad4f641b2142ce4fde33d4bce704836
 X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyalsa/default.nix         | 41 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyalsa/default.nix
+ pkgs/by-name/li/linux-show-player/package.nix | 85 +++++++++++++++++++
+ 1 file changed, 85 insertions(+)
+ create mode 100644 pkgs/by-name/li/linux-show-player/package.nix
 
-diff --git a/pkgs/development/python-modules/pyalsa/default.nix b/pkgs/development/python-modules/pyalsa/default.nix
+diff --git a/pkgs/by-name/li/linux-show-player/package.nix b/pkgs/by-name/li/linux-show-player/package.nix
 new file mode 100644
-index 000000000000..1de5531195cd
+index 000000000000..5f9ab945c946
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyalsa/default.nix
-@@ -0,0 +1,41 @@
++++ b/pkgs/by-name/li/linux-show-player/package.nix
+@@ -0,0 +1,85 @@
 +{
 +  lib,
-+  buildPythonPackage,
++  python3,
 +  fetchFromGitHub,
-+  setuptools,
-+  alsa-lib,
++  qt5,
++  wrapGAppsHook3,
++  gobject-introspection,
++  libjack2,
++  ola,
 +  nix-update-script,
 +}:
 +let
-+  version = "1.2.12";
++  version = "0.6.4";
 +in
-+buildPythonPackage {
-+  pname = "pyalsa";
++python3.pkgs.buildPythonApplication {
++  pname = "linux-show-player";
 +  inherit version;
 +  pyproject = true;
 +
++  # 3.13 is unsupported for now
++  disabled = with python3.pkgs; pythonOlder "3.8" || pythonAtLeast "3.13";
++
 +  src = fetchFromGitHub {
-+    owner = "alsa-project";
-+    repo = "alsa-python";
++    owner = "FrancescoCeruti";
++    repo = "linux-show-player";
 +    tag = "v${version}";
-+    hash = "sha256-a0hqYg4VE6L6PBPZW5aGPa5L16uI9eHGvoyZPMkqsMU=";
++    hash = "sha256-QgsgG+SeHT9bZgSkpo5AKpm/YIifn7qRfe/C3paMS5o=";
 +  };
 +
-+  build-system = [ setuptools ];
++  nativeBuildInputs = [
++    qt5.wrapQtAppsHook
++    wrapGAppsHook3
 +
-+  buildInputs = [ alsa-lib ];
++    gobject-introspection
++  ];
 +
-+  pythonImportsCheck = [ "pyalsa" ];
++  build-system = with python3.pkgs; [ poetry-core ];
 +
-+  # Checks require a working ALSA environment
-+  doCheck = false;
++  dependencies = with python3.pkgs; [
++    appdirs
++    falcon
++    jack-client
++    mido
++    pygobject3
++    pyqt5
++    python-rtmidi
++    requests
++    sortedcontainers
++    humanize
++    pyalsa
++    pyliblo
++
++    # Undocumented dependencies. *sigh*
++    gst-python
++    ola # Using Python bindings
++  ];
++
++  buildInputs = [ libjack2 ];
++
++  pythonRemoveDeps = [
++    "pyqt5-qt5"
++    "pyliblo3"
++  ];
++
++  dontWrapQtApps = true;
++  dontWrapGApps = true;
++
++  makeWrapperArgs = [
++    ''--prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ libjack2 ]}"''
++    "\${qtWrapperArgs[@]}"
++    "\${gappsWrapperArgs[@]}"
++  ];
 +
 +  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "Python bindings for the Advanced Linux Sound Architecture (ALSA)";
-+    homepage = "http://www.alsa-project.org";
-+    license = with lib.licenses; [ lgpl2Plus ];
++    description = "Cue player designed for stage productions";
++    changelog = "https://github.com/FrancescoCeruti/linux-show-player/releases/tag/v${version}";
++    homepage = "https://linux-show-player.org/";
++    license = with lib.licenses; [ gpl3Only ];
 +    maintainers = with lib.maintainers; [ pluiedev ];
++    platforms = lib.platforms.linux;
++    mainProgram = "linux-show-player";
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e43dff23c8cf..0ce918951c5b 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -10427,6 +10427,8 @@ self: super: with self; {
- 
-   pyaehw4a1 = callPackage ../development/python-modules/pyaehw4a1 { };
- 
-+  pyalsa = callPackage ../development/python-modules/pyalsa { };
-+
-   pyalsaaudio = callPackage ../development/python-modules/pyalsaaudio { };
- 
-   pyatag = callPackage ../development/python-modules/pyatag { };

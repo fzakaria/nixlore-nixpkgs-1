@@ -1,16 +1,20 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] corectrl: 1.4.2 -> 1.4.3
+Subject: [PATCH 0/1] [Backport release-24.11] corectrl: 1.4.2 -> 1.4.3
 Date: Thu, 05 Dec 2024 11:39:31 +0000
-Message-ID: <362005.c2520076471@nixpkgs.nixlore.dev>
-In-Reply-To: <362005@nixpkgs.nixlore.dev>
-References: <362005@nixpkgs.nixlore.dev>
+Message-ID: <362052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362005#issuecomment-2520076471
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362052
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #362052
+Bot-based backport to `release-24.11`, triggered by a label in #362005.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/362052
+base-commit: bb88bdf8f1b25d6c8372c7d9f12bd8a974f74ff0

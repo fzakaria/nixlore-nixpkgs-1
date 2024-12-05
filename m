@@ -1,86 +1,80 @@
 From: "Leah Amelia Chen" <hi@pluie.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python312Packages.jack-client: init at 0.5.5
-Date: Thu, 05 Dec 2024 23:18:20 +0000
-Message-ID: <362243.patch.c997b662dc42@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python312Packages.pyalsa: init at 1.2.12
+Date: Thu, 05 Dec 2024 23:18:21 +0000
+Message-ID: <362243.patch.edaedebcd01c@nixpkgs.nixlore.dev>
 In-Reply-To: <362243@nixpkgs.nixlore.dev>
 References: <362243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362243/commits/c997b662dc42f663ec45cb86dd20c81ebfd8431b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362243/commits/edaedebcd01c3184105c0c2d239f3569efe1baaa
 X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/jack-client/default.nix    | 47 +++++++++++++++++++
+ .../python-modules/pyalsa/default.nix         | 41 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 49 insertions(+)
- create mode 100644 pkgs/development/python-modules/jack-client/default.nix
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyalsa/default.nix
 
-diff --git a/pkgs/development/python-modules/jack-client/default.nix b/pkgs/development/python-modules/jack-client/default.nix
+diff --git a/pkgs/development/python-modules/pyalsa/default.nix b/pkgs/development/python-modules/pyalsa/default.nix
 new file mode 100644
-index 000000000000..2c2546a75c87
+index 000000000000..1de5531195cd
 --- /dev/null
-+++ b/pkgs/development/python-modules/jack-client/default.nix
-@@ -0,0 +1,47 @@
++++ b/pkgs/development/python-modules/pyalsa/default.nix
+@@ -0,0 +1,41 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +  setuptools,
-+  cffi,
-+  libjack2,
++  alsa-lib,
 +  nix-update-script,
 +}:
 +let
-+  version = "0.5.5";
++  version = "1.2.12";
 +in
 +buildPythonPackage {
-+  pname = "jack-client";
++  pname = "pyalsa";
 +  inherit version;
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "spatialaudio";
-+    repo = "jackclient-python";
-+    tag = version;
-+    hash = "sha256-SqDHFUlAtGbT/UJALykPvdP7+5KUlZkMpwYDjq+rU98=";
++    owner = "alsa-project";
++    repo = "alsa-python";
++    tag = "v${version}";
++    hash = "sha256-a0hqYg4VE6L6PBPZW5aGPa5L16uI9eHGvoyZPMkqsMU=";
 +  };
 +
 +  build-system = [ setuptools ];
-+  dependencies = [ cffi ];
 +
-+  # Imports check dlopens libjack :V
-+  postFixup = ''
-+    export LD_LIBRARY_PATH=${lib.makeLibraryPath [ libjack2 ]}
-+  '';
++  buildInputs = [ alsa-lib ];
 +
-+  pythonImportsCheck = [ "jack" ];
++  pythonImportsCheck = [ "pyalsa" ];
 +
-+  # No unit tests; doctests require actual running JACK environment
++  # Checks require a working ALSA environment
 +  doCheck = false;
 +
 +  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "JACK Audio Connection Kit (JACK) Client for Python";
-+    homepage = "https://jackclient-python.readthedocs.io/";
-+    changelog = "https://jackclient-python.readthedocs.io/en/${version}/version-history.html";
-+    license = with lib.licenses; [ mit ];
++    description = "Python bindings for the Advanced Linux Sound Architecture (ALSA)";
++    homepage = "http://www.alsa-project.org";
++    license = with lib.licenses; [ lgpl2Plus ];
 +    maintainers = with lib.maintainers; [ pluiedev ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b493f35e4161..e43dff23c8cf 100644
+index e43dff23c8cf..0ce918951c5b 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6491,6 +6491,8 @@ self: super: with self; {
+@@ -10427,6 +10427,8 @@ self: super: with self; {
  
-   jaconv = callPackage ../development/python-modules/jaconv { };
+   pyaehw4a1 = callPackage ../development/python-modules/pyaehw4a1 { };
  
-+  jack-client = callPackage ../development/python-modules/jack-client { };
++  pyalsa = callPackage ../development/python-modules/pyalsa { };
 +
-   jaeger-client = callPackage ../development/python-modules/jaeger-client { };
+   pyalsaaudio = callPackage ../development/python-modules/pyalsaaudio { };
  
-   jalali-core = callPackage ../development/python-modules/jalali-core { };
+   pyatag = callPackage ../development/python-modules/pyatag { };

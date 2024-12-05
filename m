@@ -1,110 +1,47 @@
-From: "Leah Amelia Chen" <hi@pluie.me>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] linux-show-player: init at 0.6.4
-Date: Thu, 05 Dec 2024 23:18:22 +0000
-Message-ID: <362243.patch.7ed72dd65ad4@nixpkgs.nixlore.dev>
-In-Reply-To: <362243@nixpkgs.nixlore.dev>
-References: <362243@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos-rebuild: add thiagokokada as maintainer
+Date: Thu, 05 Dec 2024 23:18:48 +0000
+Message-ID: <362244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362243/commits/7ed72dd65ad4f641b2142ce4fde33d4bce704836
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362244
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/linux-show-player/package.nix | 85 +++++++++++++++++++
- 1 file changed, 85 insertions(+)
- create mode 100644 pkgs/by-name/li/linux-show-player/package.nix
+## Things done
 
-diff --git a/pkgs/by-name/li/linux-show-player/package.nix b/pkgs/by-name/li/linux-show-player/package.nix
-new file mode 100644
-index 000000000000..5f9ab945c946
---- /dev/null
-+++ b/pkgs/by-name/li/linux-show-player/package.nix
-@@ -0,0 +1,85 @@
-+{
-+  lib,
-+  python3,
-+  fetchFromGitHub,
-+  qt5,
-+  wrapGAppsHook3,
-+  gobject-introspection,
-+  libjack2,
-+  ola,
-+  nix-update-script,
-+}:
-+let
-+  version = "0.6.4";
-+in
-+python3.pkgs.buildPythonApplication {
-+  pname = "linux-show-player";
-+  inherit version;
-+  pyproject = true;
-+
-+  # 3.13 is unsupported for now
-+  disabled = with python3.pkgs; pythonOlder "3.8" || pythonAtLeast "3.13";
-+
-+  src = fetchFromGitHub {
-+    owner = "FrancescoCeruti";
-+    repo = "linux-show-player";
-+    tag = "v${version}";
-+    hash = "sha256-QgsgG+SeHT9bZgSkpo5AKpm/YIifn7qRfe/C3paMS5o=";
-+  };
-+
-+  nativeBuildInputs = [
-+    qt5.wrapQtAppsHook
-+    wrapGAppsHook3
-+
-+    gobject-introspection
-+  ];
-+
-+  build-system = with python3.pkgs; [ poetry-core ];
-+
-+  dependencies = with python3.pkgs; [
-+    appdirs
-+    falcon
-+    jack-client
-+    mido
-+    pygobject3
-+    pyqt5
-+    python-rtmidi
-+    requests
-+    sortedcontainers
-+    humanize
-+    pyalsa
-+    pyliblo
-+
-+    # Undocumented dependencies. *sigh*
-+    gst-python
-+    ola # Using Python bindings
-+  ];
-+
-+  buildInputs = [ libjack2 ];
-+
-+  pythonRemoveDeps = [
-+    "pyqt5-qt5"
-+    "pyliblo3"
-+  ];
-+
-+  dontWrapQtApps = true;
-+  dontWrapGApps = true;
-+
-+  makeWrapperArgs = [
-+    ''--prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ libjack2 ]}"''
-+    "\${qtWrapperArgs[@]}"
-+    "\${gappsWrapperArgs[@]}"
-+  ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Cue player designed for stage productions";
-+    changelog = "https://github.com/FrancescoCeruti/linux-show-player/releases/tag/v${version}";
-+    homepage = "https://linux-show-player.org/";
-+    license = with lib.licenses; [ gpl3Only ];
-+    maintainers = with lib.maintainers; [ pluiedev ];
-+    platforms = lib.platforms.linux;
-+    mainProgram = "linux-show-player";
-+  };
-+}
+Adding myself as maintainer of `nixos-rebuild`. The idea here is less that I am actually a maintainer of the code, and more to keep myself up-to-date in any changes in `nixos-rebuild`, since I need to decide if those changes needs to be implemented in `nixos-rebuild-ng` or not.
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/362244
+base-commit: 61194a6d4b7dc5fb8faf8aaa4f802a7063bbe774

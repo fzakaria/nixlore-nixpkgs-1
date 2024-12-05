@@ -1,15 +1,22 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "dev-null-undefined" <dev-null-undefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdePackages.qtutilities: 6.14.3 -> 6.14.4
-Date: Thu, 05 Dec 2024 00:43:06 +0000
-Message-ID: <361911.merged.1733359386@nixpkgs.nixlore.dev>
-In-Reply-To: <361911@nixpkgs.nixlore.dev>
-References: <361911@nixpkgs.nixlore.dev>
+Subject: filebeat unussable with different output method
+Date: Thu, 05 Dec 2024 00:43:32 +0000
+Message-ID: <361920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361911
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/361920
+X-GitHub-Login: dev-null-undefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 50b84071ccee83a40906ea3cb628b1d06c89cbe6.
+Since there is default option for the outputs which I do not believe there is any way to remove. You can not use any other output method.
+
+You will get the following `error more than one namespace configured accessing 'output'`.
+
+My suggestion remove the default?
+
+https://github.com/NixOS/nixpkgs/blame/55d15ad12a74eb7d4646254e13638ad0c4128776/nixos/modules/services/logging/filebeat.nix#L135
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/361920

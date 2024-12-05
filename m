@@ -1,17 +1,17 @@
-From: "midischwarz12" <midischwarz12@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tmuxinator: 3.3.2 -> 3.3.3
-Date: Thu, 05 Dec 2024 13:10:36 +0000
-Message-ID: <361879.r2481656499@nixpkgs.nixlore.dev>
-In-Reply-To: <361879@nixpkgs.nixlore.dev>
-References: <361879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.nct6687d: 0-unstable-2024-09-02 -> 0-unstable-2024-11-05
+Date: Thu, 05 Dec 2024 13:15:59 +0000
+Message-ID: <361739.c2520300401@nixpkgs.nixlore.dev>
+In-Reply-To: <361739@nixpkgs.nixlore.dev>
+References: <361739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361879#pullrequestreview-2481656499
-X-GitHub-Login: midischwarz12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361739#issuecomment-2520300401
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+kernel module for zen compiles fine, but for lqx isn't, does `lqx` mess around with `SCHED_CLASS_EXT` implementation?
 
-Change commit message to exactly `tmuxinator: 3.3.2 -> 3.3.3`.
+CC @thiagokokada @@JerrySM64

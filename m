@@ -1,15 +1,27 @@
-From: "jee-mj" <jee-mj@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: hash mismatch in fixed-output derivation
-Date: Thu, 05 Dec 2024 01:37:13 +0000
-Message-ID: <361931.c2518899266@nixpkgs.nixlore.dev>
-In-Reply-To: <361931@nixpkgs.nixlore.dev>
-References: <361931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jujutsu: 0.23.0 -> 0.24.0
+Date: Thu, 05 Dec 2024 01:37:29 +0000
+Message-ID: <361877.c2518899544@nixpkgs.nixlore.dev>
+In-Reply-To: <361877@nixpkgs.nixlore.dev>
+References: <361877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/361931#issuecomment-2518899266
-X-GitHub-Login: jee-mj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361877#issuecomment-2518899544
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bfortz @benley
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 361877`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- jujutsu
+- lazyjj

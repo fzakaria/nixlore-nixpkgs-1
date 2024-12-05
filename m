@@ -1,22 +1,29 @@
-From: "rohanssrao" <rohanssrao@users.noreply.github.com>
+From: "kilimnik" <kilimnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lumafly: use dotnet sdk 9 as sdk 7 has been marked insecure
-Date: Thu, 05 Dec 2024 14:03:36 +0000
-Message-ID: <360640.c2520414888@nixpkgs.nixlore.dev>
-In-Reply-To: <360640@nixpkgs.nixlore.dev>
-References: <360640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] element-call: 0.6.3 -> 0.7.1
+Date: Thu, 05 Dec 2024 14:27:19 +0000
+Message-ID: <361044.c2520474435@nixpkgs.nixlore.dev>
+In-Reply-To: <361044@nixpkgs.nixlore.dev>
+References: <361044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360640#issuecomment-2520414888
-X-GitHub-Login: rohanssrao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361044#issuecomment-2520474435
+X-GitHub-Login: kilimnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@gepbird Appreciate it! I guess I shouldn't have synced the fork between my commits because I had to clone to a depth of 230 which took a while lol.
-I did `git reset --hard <first_commit>`, made my changes again, then did
-```sh
-git add pkgs/by-name/lu/lumafly/package.nix
-git commit --amend --no-edit
-git push --force
-```
-and that worked!
+1 package built:
+element-call
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 361044`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- element-call

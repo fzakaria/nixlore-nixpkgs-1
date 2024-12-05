@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] urh: 2.9.6 -> 2.9.8
-Date: Thu, 05 Dec 2024 08:37:56 +0000
-Message-ID: <360779.closed.1733387876@nixpkgs.nixlore.dev>
-In-Reply-To: <360779@nixpkgs.nixlore.dev>
-References: <360779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] angular-language-server: 18.2.0 -> 19.0.3
+Date: Thu, 05 Dec 2024 08:58:31 +0000
+Message-ID: <360805.merged.1733389111@nixpkgs.nixlore.dev>
+In-Reply-To: <360805@nixpkgs.nixlore.dev>
+References: <360805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360779
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360805
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as b0302a578d503355858927b00a856b6f38d443cc.

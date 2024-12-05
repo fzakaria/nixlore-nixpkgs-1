@@ -1,15 +1,15 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tiny-cuda-nn: fix a couple of build issues
-Date: Thu, 05 Dec 2024 07:49:12 +0000
-Message-ID: <359664.merged.1733384952@nixpkgs.nixlore.dev>
-In-Reply-To: <359664@nixpkgs.nixlore.dev>
-References: <359664@nixpkgs.nixlore.dev>
+Subject: Re: nixpkgs-24.05-darwin blocked due to capacity issues in previous staging cycle
+Date: Thu, 05 Dec 2024 11:29:56 +0000
+Message-ID: <360028.c2520048528@nixpkgs.nixlore.dev>
+In-Reply-To: <360028@nixpkgs.nixlore.dev>
+References: <360028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359664
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/360028#issuecomment-2520048528
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 833953e74105e9be14feabeeadf64d5c683c82bc.
+It's not perfect, but I'd call it solved.  People are welcome to fix builds...

@@ -1,21 +1,20 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] addNuGetDeps: support loading JSON lockfiles
-Date: Thu, 05 Dec 2024 20:09:43 +0000
-Message-ID: <362182.c2521297615@nixpkgs.nixlore.dev>
-In-Reply-To: <362182@nixpkgs.nixlore.dev>
-References: <362182@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-24.11] dotnet: nixfmt output of nuget-to-nix
+Date: Thu, 05 Dec 2024 20:15:14 +0000
+Message-ID: <362190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362182#issuecomment-2521297615
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362190
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I wouldn't merge this as a PR on its own as there's no easy way to convert a nix-based lockfile to TOML or JSON.
+Bot-based backport to `release-24.11`, triggered by a label in #361579.
 
-I guess that's reasonable. I'll mark this as a draft then.
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-> Would it be okay if I based myself on this to build the full JSON-based lockfile system?
-
-Of course!
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/362190
+base-commit: 87cdf6b95a2a1f7dc6fe93e32ff9ce0504cfa34f

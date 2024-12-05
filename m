@@ -1,34 +1,20 @@
-From: "Joshua Campbell" <me@joshuadcampbell.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] obs-studio-plugins.obs-ndi: fix deprecation errors
-Date: Thu, 05 Dec 2024 06:32:24 +0000
-Message-ID: <361971.patch.c1b848a870cc@nixpkgs.nixlore.dev>
-In-Reply-To: <361971@nixpkgs.nixlore.dev>
-References: <361971@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] obs-studio-plugins.obs-ndi: fix deprecation errors
+Date: Thu, 05 Dec 2024 06:32:36 +0000
+Message-ID: <361972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361971/commits/c1b848a870cc11377a1f5ebb8df882327a46cea4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361972
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Deprecated functions `void QDateTime::setTimeSpec(Qt::TimeSpec)` and `void QCheckBox::stateChanged(int)` errors disabled.
+Bot-based backport to `release-24.11`, triggered by a label in #361864.
 
-(cherry picked from commit 1538a54cb06a25c296bda62c7b7e134ff2fccd79)
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
 ---
- pkgs/applications/video/obs-studio/plugins/obs-ndi/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/applications/video/obs-studio/plugins/obs-ndi/default.nix b/pkgs/applications/video/obs-studio/plugins/obs-ndi/default.nix
-index f58d81e9b706..155a9d641d58 100644
---- a/pkgs/applications/video/obs-studio/plugins/obs-ndi/default.nix
-+++ b/pkgs/applications/video/obs-studio/plugins/obs-ndi/default.nix
-@@ -30,6 +30,8 @@ stdenv.mkDerivation rec {
- 
-   cmakeFlags = [ "-DENABLE_QT=ON" ];
- 
-+  env.NIX_CFLAGS_COMPILE = "-Wno-deprecated-declarations";
-+
-   dontWrapQtApps = true;
- 
-   meta = with lib; {
+GitHub: https://github.com/NixOS/nixpkgs/pull/361972
+base-commit: 3af6843b492536ee7dcd8d7f8a850837a72452e8

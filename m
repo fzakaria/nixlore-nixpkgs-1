@@ -1,17 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.nct6687d: 0-unstable-2024-09-02 -> 0-unstable-2024-11-05
-Date: Thu, 05 Dec 2024 13:15:59 +0000
-Message-ID: <361739.c2520300401@nixpkgs.nixlore.dev>
-In-Reply-To: <361739@nixpkgs.nixlore.dev>
-References: <361739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-shuttle: 0.47.0 -> 0.49.0
+Date: Thu, 05 Dec 2024 13:27:55 +0000
+Message-ID: <361827.c2520327577@nixpkgs.nixlore.dev>
+In-Reply-To: <361827@nixpkgs.nixlore.dev>
+References: <361827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361739#issuecomment-2520300401
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361827#issuecomment-2520327577
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-kernel module for zen compiles fine, but for lqx isn't, does `lqx` mess around with `SCHED_CLASS_EXT` implementation?
-
-CC @thiagokokada @@JerrySM64
+While you are at it, could you also take a look at https://github.com/NixOS/nixpkgs/issues/361954?

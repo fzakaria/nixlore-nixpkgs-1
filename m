@@ -1,29 +1,15 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flent: convert to unittestCheckHook and add passthru.updateScript
-Date: Thu, 05 Dec 2024 23:25:00 +0000
-Message-ID: <361633.rc1872301633@nixpkgs.nixlore.dev>
-In-Reply-To: <361633.patch.f9224197450f@nixpkgs.nixlore.dev>
-References: <361633@nixpkgs.nixlore.dev> <361633.patch.f9224197450f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protobuf: 29.0 -> 29.1
+Date: Thu, 05 Dec 2024 23:35:37 +0000
+Message-ID: <361908.merged.1733441737@nixpkgs.nixlore.dev>
+In-Reply-To: <361908@nixpkgs.nixlore.dev>
+References: <361908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361633#discussion_r1872301633
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361908
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fl/flent/package.nix b/pkgs/by-name/fl/flent/package.nix
-> @@ -56,11 +43,14 @@ python3Packages.buildPythonApplication rec {
-> [...]
-> +  passthru.updateScript = nix-update-script { };
->    meta = {
->      description = "FLExible Network Tester";
->      homepage = "https://flent.org";
->      license = lib.licenses.gpl3;
->      maintainers = with lib.maintainers; [ mmlb ];
->      mainProgram = "flent";
-> +    platforms = lib.platforms.all;
-
-```suggestion
-```
-`buildPythonApplication` already [sets](https://github.com/NixOS/nixpkgs/blob/61194a6d4b7dc5fb8faf8aaa4f802a7063bbe774/pkgs/development/interpreters/python/mk-python-derivation.nix#L328) a proper default
+Merged into staging-next as 9e37dcaa584091534b4347c118bfae151d00d5fa.

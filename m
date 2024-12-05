@@ -1,107 +1,32 @@
-From: "terrorbyte" <1601039+terrorbyte@users.noreply.github.com>
+From: "goffrie" <goffrie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qcp: init at 0.9.2
-Date: Thu, 05 Dec 2024 00:56:45 +0000
-Message-ID: <361923.patch.9e5a17c737d2@nixpkgs.nixlore.dev>
-In-Reply-To: <361923@nixpkgs.nixlore.dev>
-References: <361923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jujutsu: 0.23.0 -> 0.24.0
+Date: Thu, 05 Dec 2024 00:57:51 +0000
+Message-ID: <361877.r2480210752@nixpkgs.nixlore.dev>
+In-Reply-To: <361877@nixpkgs.nixlore.dev>
+References: <361877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361923/commits/9e5a17c737d2c21ca395e6a50d1b8c275c529c33
-X-GitHub-Login: terrorbyte
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361877#pullrequestreview-2480210752
+X-GitHub-Login: goffrie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/qc/qcp/package.nix | 82 +++++++++++++++++++++++++++++++++
- 1 file changed, 82 insertions(+)
- create mode 100644 pkgs/by-name/qc/qcp/package.nix
+Approved.
 
-diff --git a/pkgs/by-name/qc/qcp/package.nix b/pkgs/by-name/qc/qcp/package.nix
-new file mode 100644
-index 000000000000..d43e48201d69
---- /dev/null
-+++ b/pkgs/by-name/qc/qcp/package.nix
-@@ -0,0 +1,82 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  installShellFiles,
-+  nix-update-script,
-+  rustPlatform,
-+  stdenv,
-+  versionCheckHook,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "qcp";
-+  version = "0.9.2";
-+
-+  # Tags required to fix the binary version
-+  GITHUB_REF_TYPE = "tag";
-+  GITHUB_REF_NAME = finalAttrs.version;
-+
-+  src = fetchFromGitHub {
-+    owner = "crazyscot";
-+    repo = "qcp";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-ikcCBeyuhJgTXgiIdRNzP9e32oVsoLYc5k/YXe+hKec=";
-+  };
-+
-+  cargoHash = "sha256-EV/7dAeaXYSQSf+r2G5Y7EXTC9dtNwhKXbSyc98cvAw=";
-+
-+  nativeBuildInputs = [ installShellFiles ];
-+  __structuredAttrs = true;
-+
-+  postInstall = ''
-+    installManPage $src/qcp/misc/generated/qcp.1 $src/qcp/misc/generated/qcp_config.5
-+    install -Dm644 $src/qcp/misc/20-qcp.conf $out/etc/sysctl.d/20-qcp.conf
-+    install -Dm644 $src/qcp/misc/qcp.conf $out/etc/qcp.conf
-+  '';
-+
-+  checkFlags = [
-+    # SSH home directory tests will not work in nix sandbox
-+    "--skip=config::ssh::includes::test::home_dir"
-+    "--skip=control::process::test::ssh_no_such_host"
-+    # Attempts to reach outside of the nix sandbox
-+    "--skip=os::unix::test::config_paths"
-+    # Permission checks in the sandbox appear to always fail
-+    "--skip=session::get::test::permission_denied"
-+    # Multiple network tests will fail in sanbox
-+    "--skip=client::main_loop::test::endpoint_create_close"
-+    "--skip=util::dns::tests::ipv4"
-+    "--skip=util::dns::tests::ipv6"
-+    # Tracing attempts to access stdout and angers the sandbox
-+    "--skip=util::tracing::test::test_create_layers_with_invalid_level"
-+  ]
-+  ++ lib.optionals stdenv.buildPlatform.isDarwin [
-+    # Skip unix tests on darwin
-+    "--skip=control::channel::test::happy_path"
-+    "--skip=os::unix::test::test_buffers_gigantic_err"
-+    "--skip=os::unix::test::test_buffers_small_ok"
-+    "--skip=os::windows::test::test_buffers_gigantic_err"
-+    "--skip=os::windows::test::test_buffers_small_ok"
-+    "--skip=session::put::test::write_fail_dest_dir_missing"
-+    "--skip=session::put::test::write_fail_io_error"
-+    "--skip=session::put::test::write_fail_permissions"
-+    "--skip=util::socket::test::bind_ipv6"
-+    "--skip=util::socket::test::bind_range"
-+    "--skip=util::socket::test::set_socket_bufsize_direct"
-+    "--skip=util::socket::test::set_udp_buffer_sizes_large_fails"
-+    "--skip=util::socket::test::set_udp_buffer_sizes_small_succeeds"
-+  ];
-+  checkType = "debug";
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Experimental high-performance remote file copy utility for long-distance internet connections";
-+    homepage = "https://github.com/crazyscot/qcp";
-+    changelog = "https://github.com/crazyscot/qcp/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.agpl3Only;
-+    maintainers = with lib.maintainers; [ poptart ];
-+    mainProgram = "qcp";
-+  };
-+})
+##### Reviewed points
+
+- [x] package name fits guidelines
+- [x] package version fits guidelines
+- [x] package builds on aarch64-darwin
+- [x] executables tested on aarch64-darwin
+- [ ] all depending packages build
+- [ ] patches have a comment describing either the upstream URL or a reason why the patch wasn't upstreamed
+- [ ] patches that are remotely available are fetched rather than vendored
+
+##### Possible improvements
+
+##### Comments
+tested zsh completions
+
+Reviewed-by: goffrie <goffrie@users.noreply.github.com>

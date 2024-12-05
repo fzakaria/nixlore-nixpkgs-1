@@ -1,27 +1,27 @@
-From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
+From: "zeuner" <zeuner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] dotnet: infrastructure updates
-Date: Thu, 05 Dec 2024 19:05:26 +0000
-Message-ID: <361563.rc1871943593@nixpkgs.nixlore.dev>
-In-Reply-To: <361563.rc1870196006@nixpkgs.nixlore.dev>
-References: <361563@nixpkgs.nixlore.dev> <361563.rc1870196006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luci-go: init at 0-unstable-2024-10-31
+Date: Thu, 05 Dec 2024 19:14:17 +0000
+Message-ID: <362006.rc1871952459@nixpkgs.nixlore.dev>
+In-Reply-To: <362006.rc1870924252@nixpkgs.nixlore.dev>
+References: <362006@nixpkgs.nixlore.dev> <362006.rc1870924252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361563#discussion_r1871943593
-X-GitHub-Login: GGG-KILLER
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362006#discussion_r1871952459
+X-GitHub-Login: zeuner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/dotnet/update.sh b/pkgs/development/compilers/dotnet/update.sh
-> @@ -220,6 +220,29 @@ netcore_target_packages () {
+> diff --git a/pkgs/by-name/lu/luci-go/package.nix b/pkgs/by-name/lu/luci-go/package.nix
+> @@ -0,0 +1,44 @@
 > [...]
-> +        pkgs+=(
-> +            "Microsoft.WindowsDesktop.App.Runtime.$rid"
-> +        )
-> +    fi
 > +
-> +    generate_package_list "$version" '      ' "${pkgs[@]}"
-> +}
-> +
+> +  meta = with lib; {
+> +    description = "LUCI services and tools in Go";
+> +    homepage = "https://chromium.googlesource.com/infra/luci/luci-go/";
+> +    changelog = "https://chromium.googlesource.com/infra/luci/luci-go/+log?s=${commit}";
+> +    license = with licenses; [ asl20 ];
+> +    platforms = platforms.all;
+> +    maintainers = with maintainers; [ gm6k ];
 
-Fair enough, I didn't know nixpkgs had support for windows cross compilation, I thought it was something that was only in the plans still.
+Good to know, thanks! Changed accordingly.

@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dependency-track: 4.12.1 -> 4.12.2
-Date: Thu, 05 Dec 2024 14:07:27 +0000
-Message-ID: <361783.c2520424579@nixpkgs.nixlore.dev>
-In-Reply-To: <361783@nixpkgs.nixlore.dev>
-References: <361783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mate.mate-notification-daemon: 1.28.1 -> 1.28.3
+Date: Thu, 05 Dec 2024 14:07:44 +0000
+Message-ID: <361798.merged.1733407664@nixpkgs.nixlore.dev>
+In-Reply-To: <361798@nixpkgs.nixlore.dev>
+References: <361798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361783#issuecomment-2520424579
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361798
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #362091
+Merged into master as ca2960ed2f72e1b08cd06361a9d36e431f27e9e4.

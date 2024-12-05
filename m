@@ -1,17 +1,23 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eza: 0.20.10 -> 0.20.11
-Date: Thu, 05 Dec 2024 12:56:16 +0000
-Message-ID: <362043.c2520249919@nixpkgs.nixlore.dev>
-In-Reply-To: <362043@nixpkgs.nixlore.dev>
-References: <362043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] coredns: assign an optional priority variable to externalPlugins
+Date: Thu, 05 Dec 2024 12:58:23 +0000
+Message-ID: <361821.rc1871343377@nixpkgs.nixlore.dev>
+In-Reply-To: <361821.rc1871315624@nixpkgs.nixlore.dev>
+References: <361821@nixpkgs.nixlore.dev> <361821.rc1871315624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362043#issuecomment-2520249919
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361821#discussion_r1871343377
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Seems good to me! Since all versions since 0.20.7 were relatively minor, would like me to backport a 0.20.7 -> 0.20.11 update to 24.11?
+> diff --git a/pkgs/by-name/co/coredns/package.nix b/pkgs/by-name/co/coredns/package.nix
+> @@ -32,7 +32,7 @@ in buildGoModule rec {
+>  
+>    # Override the go-modules fetcher derivation to fetch plugins
+>    modBuildPhase = ''
+> -    for plugin in ${builtins.toString (attrsToPlugins externalPlugins)}; do echo $plugin >> plugin.cfg; done
+> +    for plugin in ${builtins.toString (attrsToPlugins externalPlugins)}; do sed -i "$plugin" plugin.cfg; done
 
-Yes sure, feel free to do so, also if you need review/merge on that feel free to request me when the eval passes :+1:
+Great.

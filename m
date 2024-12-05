@@ -1,15 +1,19 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] vtk: switch to new sdk pattern on darwin
-Date: Thu, 05 Dec 2024 20:16:01 +0000
-Message-ID: <359457.c2521307966@nixpkgs.nixlore.dev>
-In-Reply-To: <359457@nixpkgs.nixlore.dev>
-References: <359457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maturin: 1.7.4 -> 1.7.5
+Date: Thu, 05 Dec 2024 21:09:49 +0000
+Message-ID: <359505.r2482935936@nixpkgs.nixlore.dev>
+In-Reply-To: <359505@nixpkgs.nixlore.dev>
+References: <359505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359457#issuecomment-2521307966
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359505#pullrequestreview-2482935936
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The build failures for `python311Packages.sfepy` and `python312Packages.sfepy` seem to be introduced here. The others are the same on the target branch.
+Approved.
+
+Hopefully upstream will get these issues sorted out next release
+
+Reviewed-by: getchoo <getchoo@users.noreply.github.com>

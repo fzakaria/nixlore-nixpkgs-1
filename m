@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mate.mate-notification-daemon: 1.28.1 -> 1.28.3
-Date: Thu, 05 Dec 2024 14:07:44 +0000
-Message-ID: <361798.merged.1733407664@nixpkgs.nixlore.dev>
-In-Reply-To: <361798@nixpkgs.nixlore.dev>
-References: <361798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/victoriametrics: the prometheusConfig option isn't null by default
+Date: Thu, 05 Dec 2024 14:07:48 +0000
+Message-ID: <361778.merged.1733407668@nixpkgs.nixlore.dev>
+In-Reply-To: <361778@nixpkgs.nixlore.dev>
+References: <361778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361798
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361778
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ca2960ed2f72e1b08cd06361a9d36e431f27e9e4.
+Merged into master as 65e0eebf2dd75a8b1af25da490d5da2f1e9e9fa7.

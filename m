@@ -1,48 +1,81 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] mmseqs2: 15-6f452 -> 16-747c6
-Date: Thu, 05 Dec 2024 10:50:22 +0000
-Message-ID: <362040.patch.c316132f2510@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] mmseqs2: format with nixfmt
+Date: Thu, 05 Dec 2024 10:50:23 +0000
+Message-ID: <362040.patch.8680ed927c1c@nixpkgs.nixlore.dev>
 In-Reply-To: <362040@nixpkgs.nixlore.dev>
 References: <362040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362040/commits/c316132f2510574608e87aaa0e62330d9c44024c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362040/commits/8680ed927c1c21fcf099721d9f8728d8b3b1e7a0
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/soedinglab/mmseqs2/compare/15-6f452...16-747c6
 ---
- pkgs/applications/science/biology/mmseqs2/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../science/biology/mmseqs2/default.nix       | 42 ++++++++++++-------
+ 1 file changed, 26 insertions(+), 16 deletions(-)
 
 diff --git a/pkgs/applications/science/biology/mmseqs2/default.nix b/pkgs/applications/science/biology/mmseqs2/default.nix
-index 18acee7a5f14..0dbdf30ce3ab 100644
+index 0dbdf30ce3ab..220820c27bf0 100644
 --- a/pkgs/applications/science/biology/mmseqs2/default.nix
 +++ b/pkgs/applications/science/biology/mmseqs2/default.nix
-@@ -16,13 +16,13 @@
+@@ -1,17 +1,18 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-, cmake
+-, xxd
+-, perl
+-, installShellFiles
+-, enableAvx2 ? stdenv.hostPlatform.avx2Support
+-, enableSse4_1 ? stdenv.hostPlatform.sse4_1Support
+-, enableMpi ? false
+-, mpi
+-, openmp
+-, zlib
+-, bzip2
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  cmake,
++  xxd,
++  perl,
++  installShellFiles,
++  enableAvx2 ? stdenv.hostPlatform.avx2Support,
++  enableSse4_1 ? stdenv.hostPlatform.sse4_1Support,
++  enableMpi ? false,
++  mpi,
++  openmp,
++  zlib,
++  bzip2,
+ }:
  
  stdenv.mkDerivation rec {
-   pname = "mmseqs2";
--  version = "15-6f452";
-+  version = "16-747c6";
- 
-   src = fetchFromGitHub {
-     owner = "soedinglab";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-L+zOWrGkCLz/wqpBuji8H4/93sDFpcfnDOE8FHq1j84=";
-+    sha256 = "sha256-O7tx+gdVAmZLihPnWSo9RWNVzfPjI61LGY/XeaGHrI0=";
+@@ -25,14 +26,23 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-O7tx+gdVAmZLihPnWSo9RWNVzfPjI61LGY/XeaGHrI0=";
    };
  
-   nativeBuildInputs = [ cmake xxd perl installShellFiles ];
-@@ -44,7 +44,7 @@ stdenv.mkDerivation rec {
-     description = "Ultra fast and sensitive sequence search and clustering suite";
-     mainProgram = "mmseqs";
-     homepage = "https://mmseqs.com/";
--    license = licenses.gpl3;
-+    license = licenses.mit;
-     maintainers = with maintainers; [ natsukium ];
-     platforms = platforms.unix;
-   };
+-  nativeBuildInputs = [ cmake xxd perl installShellFiles ];
++  nativeBuildInputs = [
++    cmake
++    xxd
++    perl
++    installShellFiles
++  ];
+   cmakeFlags =
+     lib.optional enableAvx2 "-DHAVE_AVX2=1"
+     ++ lib.optional enableSse4_1 "-DHAVE_SSE4_1=1"
+     ++ lib.optional enableMpi "-DHAVE_MPI=1";
+ 
+   buildInputs =
+-    lib.optionals stdenv.cc.isClang [ openmp zlib bzip2 ]
++    lib.optionals stdenv.cc.isClang [
++      openmp
++      zlib
++      bzip2
++    ]
+     ++ lib.optional enableMpi mpi;
+ 
+   postInstall = ''

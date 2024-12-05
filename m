@@ -1,13 +1,13 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prowler: 4.6.1 -> 5.0.0
-Date: Thu, 05 Dec 2024 19:15:14 +0000
-Message-ID: <362169.c2521206903@nixpkgs.nixlore.dev>
-In-Reply-To: <362169@nixpkgs.nixlore.dev>
-References: <362169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] komac: add shell completions
+Date: Thu, 05 Dec 2024 19:17:28 +0000
+Message-ID: <362157.c2521210438@nixpkgs.nixlore.dev>
+In-Reply-To: <362157@nixpkgs.nixlore.dev>
+References: <362157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362169#issuecomment-2521206903
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362157#issuecomment-2521210438
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,25 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 362169`
+Command: `nixpkgs-review pr 362157`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- prowler
-- prowler.dist
+- komac
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- komac
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- komac

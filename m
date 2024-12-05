@@ -1,33 +1,39 @@
 From: "FliegendeWurst" <2012gdwu+github@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] wayland-protocols: fix build with strictDeps = true
-Date: Thu, 05 Dec 2024 15:38:32 +0000
-Message-ID: <362112.patch.f3fd73aab79c@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] libsForQt5.qtbase: fix build with strictDeps = true
+Date: Thu, 05 Dec 2024 15:38:33 +0000
+Message-ID: <362112.patch.7819d5e37acf@nixpkgs.nixlore.dev>
 In-Reply-To: <362112@nixpkgs.nixlore.dev>
 References: <362112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362112/commits/f3fd73aab79c6fc5a200c5feb4bb4ba7494d7671
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362112/commits/7819d5e37acfe670ace9cfdddb9eeeadbacb7803
 X-GitHub-Login: ofalvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/wayland/protocols.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/qt-5/modules/qtbase.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/development/libraries/wayland/protocols.nix b/pkgs/development/libraries/wayland/protocols.nix
-index 76976be200b5..24a57957a131 100644
---- a/pkgs/development/libraries/wayland/protocols.nix
-+++ b/pkgs/development/libraries/wayland/protocols.nix
-@@ -24,8 +24,9 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/development/libraries/qt-5/modules/qtbase.nix b/pkgs/development/libraries/qt-5/modules/qtbase.nix
+index 1ed4bfc8b2c2..1ca065e94ce9 100644
+--- a/pkgs/development/libraries/qt-5/modules/qtbase.nix
++++ b/pkgs/development/libraries/qt-5/modules/qtbase.nix
+@@ -90,6 +90,7 @@ stdenv.mkDerivation (finalAttrs: ({
+     ++ lib.optional (postgresql != null) postgresql;
  
-   depsBuildBuild = [ pkg-config ];
-   nativeBuildInputs = [ meson ninja wayland-scanner ];
--  nativeCheckInputs = [ python3 ];
-+  nativeCheckInputs = [ python3 wayland ];
-   checkInputs = [ wayland ];
+   nativeBuildInputs = [ bison flex gperf lndir perl pkg-config which ]
++    ++ lib.optionals (mysqlSupport) [ libmysqlclient ]
+     ++ lib.optionals stdenv.hostPlatform.isDarwin [ xcbuild ];
+ 
+   } // lib.optionalAttrs (stdenv.buildPlatform != stdenv.hostPlatform) {
+@@ -101,6 +102,8 @@ stdenv.mkDerivation (finalAttrs: ({
+ 
+   propagatedNativeBuildInputs = [ lndir ];
+ 
 +  strictDeps = true;
- 
-   mesonFlags = [ "-Dtests=${lib.boolToString finalAttrs.doCheck}" ];
- 
++
+   # libQt5Core links calls CoreFoundation APIs that call into the system ICU. Binaries linked
+   # against it will crash during build unless they can access `/usr/share/icu/icudtXXl.dat`.
+   propagatedSandboxProfile = lib.optionalString stdenv.hostPlatform.isDarwin ''

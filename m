@@ -1,8 +1,8 @@
 From: "trim21" <trim21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rtorrent: use vendored tinyxml2 for XMLRPC
-Date: Thu, 05 Dec 2024 19:54:34 +0000
-Message-ID: <362158.closed.1733428474@nixpkgs.nixlore.dev>
+Date: Thu, 05 Dec 2024 19:54:43 +0000
+Message-ID: <362158.reopened.1733428483@nixpkgs.nixlore.dev>
 In-Reply-To: <362158@nixpkgs.nixlore.dev>
 References: <362158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

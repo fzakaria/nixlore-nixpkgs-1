@@ -1,19 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] simulide: migrate to pkgs/by-name
-Date: Fri, 06 Dec 2024 15:09:45 +0000
-Message-ID: <359552.r2485086708@nixpkgs.nixlore.dev>
+Date: Fri, 06 Dec 2024 15:10:18 +0000
+Message-ID: <359552.merged.1733497818@nixpkgs.nixlore.dev>
 In-Reply-To: <359552@nixpkgs.nixlore.dev>
 References: <359552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359552#pullrequestreview-2485086708
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359552
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Merged into master as 10f4df26129315c55aaa6d1797b4e8d8176d28aa.

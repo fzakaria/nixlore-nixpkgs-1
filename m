@@ -1,15 +1,27 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] resources: 1.6.0 -> 1.7.0
-Date: Fri, 06 Dec 2024 02:49:18 +0000
-Message-ID: <362291.c2522009331@nixpkgs.nixlore.dev>
-In-Reply-To: <362291@nixpkgs.nixlore.dev>
-References: <362291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] dotnet: migrate nuget lockfiles to JSON
+Date: Fri, 06 Dec 2024 02:50:49 +0000
+Message-ID: <362278.c2522010663@nixpkgs.nixlore.dev>
+In-Reply-To: <362278@nixpkgs.nixlore.dev>
+References: <362278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362291#issuecomment-2522009331
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362278#issuecomment-2522010663
+X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build resources
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 362278`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- nixpkgs-manual
+- nuget-to-json

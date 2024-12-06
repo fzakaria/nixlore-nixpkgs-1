@@ -1,27 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] checkov: 3.2.330 -> 3.2.332
-Date: Fri, 06 Dec 2024 18:53:51 +0000
-Message-ID: <362510.c2523955502@nixpkgs.nixlore.dev>
-In-Reply-To: <362510@nixpkgs.nixlore.dev>
-References: <362510@nixpkgs.nixlore.dev>
+Subject: Re: Steam no longer starts - complains about issue with steamwebhelper
+Date: Fri, 06 Dec 2024 18:55:03 +0000
+Message-ID: <362525.c2523957421@nixpkgs.nixlore.dev>
+In-Reply-To: <362525@nixpkgs.nixlore.dev>
+References: <362525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362510#issuecomment-2523955502
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/362525#issuecomment-2523957421
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 362510`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- checkov
-- checkov.dist
+Do you have 32-bit graphics drivers installed?

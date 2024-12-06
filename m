@@ -1,15 +1,30 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "guskovd" <guskovd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ledger-live-desktop: 2.89.1 -> 2.92.1
-Date: Fri, 06 Dec 2024 10:39:35 +0000
-Message-ID: <362315.merged.1733481575@nixpkgs.nixlore.dev>
-In-Reply-To: <362315@nixpkgs.nixlore.dev>
-References: <362315@nixpkgs.nixlore.dev>
+Subject: pkgsStatic.qemu-user package: Segmentation fault (core dumped)
+Date: Fri, 06 Dec 2024 10:39:47 +0000
+Message-ID: <362367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362315
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/362367
+X-GitHub-Login: guskovd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f883190cf10a9788c0bddbceb85265e4ba54334e.
+Host arch: arm64
+
+To reproduce:
+
+```bash
+nix build github:NixOS/nixpkgs/nixos-unstable#pkgsStatic.qemu-user
+```
+
+then
+
+```bash
+./result/bin/qemu-x86_64
+```
+
+This does not happen with a dynamically linked `qemu-user` binary.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/362367

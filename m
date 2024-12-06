@@ -1,15 +1,26 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] delly: 1.3.1 -> 1.3.2
-Date: Fri, 06 Dec 2024 15:01:52 +0000
-Message-ID: <362400.merged.1733497312@nixpkgs.nixlore.dev>
-In-Reply-To: <362400@nixpkgs.nixlore.dev>
-References: <362400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.solis-sensor: 3.7.1 -> 3.7.2
+Date: Fri, 06 Dec 2024 15:02:42 +0000
+Message-ID: <362440.c2523443907@nixpkgs.nixlore.dev>
+In-Reply-To: <362440@nixpkgs.nixlore.dev>
+References: <362440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362400
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362440#issuecomment-2523443907
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 510e9307a054a6bbcae3c7cd01f628c9acbfa050.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 362440`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- home-assistant-custom-components.solis-sensor

@@ -1,17 +1,19 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitbutler: 0.12.16 -> 0.14.4
-Date: Thu, 05 Dec 2024 23:45:49 +0000
-Message-ID: <355366.c2521733853@nixpkgs.nixlore.dev>
-In-Reply-To: <355366@nixpkgs.nixlore.dev>
-References: <355366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kind: 0.2.4 -> 0.2.5
+Date: Fri, 06 Dec 2024 01:32:25 +0000
+Message-ID: <355534.r2483421713@nixpkgs.nixlore.dev>
+In-Reply-To: <355534@nixpkgs.nixlore.dev>
+References: <355534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355366#issuecomment-2521733853
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355534#pullrequestreview-2483421713
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If everyone else is good with the warning, then so am I :D
+Approved.
 
-Feel free to merge
+(Lockfile is unchanged)
+
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>

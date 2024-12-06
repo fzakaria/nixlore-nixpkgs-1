@@ -1,26 +1,24 @@
-From: "jnsgruk" <jnsgruk@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.solis-sensor: 3.7.1 -> 3.7.2
-Date: Fri, 06 Dec 2024 15:02:42 +0000
-Message-ID: <362440.c2523443907@nixpkgs.nixlore.dev>
-In-Reply-To: <362440@nixpkgs.nixlore.dev>
-References: <362440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruff: 0.8.1 -> 0.8.2
+Date: Fri, 06 Dec 2024 15:03:18 +0000
+Message-ID: <362079.rc1873479257@nixpkgs.nixlore.dev>
+In-Reply-To: <362079.rc1872994296@nixpkgs.nixlore.dev>
+References: <362079@nixpkgs.nixlore.dev> <362079.rc1872994296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362440#issuecomment-2523443907
-X-GitHub-Login: jnsgruk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362079#discussion_r1873479257
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ru/ruff/package.nix b/pkgs/by-name/ru/ruff/package.nix
+> @@ -27,8 +27,8 @@ python3Packages.buildPythonPackage rec {
+>    src = fetchFromGitHub {
+>      owner = "astral-sh";
+>      repo = "ruff";
+> -    rev = "refs/tags/${version}";
+> -    hash = "sha256-N3TplR+vPu2r56VP/vnOfkxN3Lh2o92kE2hFZKLXO04=";
+> +    rev = version;
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 362440`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- home-assistant-custom-components.solis-sensor
+I didn't know that was a thing

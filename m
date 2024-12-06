@@ -1,30 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.velbus-aio: 2024.10.0 -> 2024.11.1
-Date: Fri, 06 Dec 2024 18:57:59 +0000
-Message-ID: <362509.c2523961893@nixpkgs.nixlore.dev>
-In-Reply-To: <362509@nixpkgs.nixlore.dev>
-References: <362509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [release-24.11] eza: 0.20.7 -> 0.20.11
+Date: Fri, 06 Dec 2024 18:59:45 +0000
+Message-ID: <362501.r2485653156@nixpkgs.nixlore.dev>
+In-Reply-To: <362501@nixpkgs.nixlore.dev>
+References: <362501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362509#issuecomment-2523961893
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362501#pullrequestreview-2485653156
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 362509`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- home-assistant-component-tests.velbus
-- python311Packages.velbus-aio
-- python311Packages.velbus-aio.dist
-- python312Packages.velbus-aio
-- python312Packages.velbus-aio.dist
+Reviewed-by: misuzu <misuzu@users.noreply.github.com>

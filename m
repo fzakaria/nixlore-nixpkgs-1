@@ -1,39 +1,19 @@
 From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] [Backport release-24.11] rustPlatform.fetchCargoVendor: init
-Date: Fri, 06 Dec 2024 13:20:02 +0000
-Message-ID: <362288.c2523243731@nixpkgs.nixlore.dev>
+Date: Fri, 06 Dec 2024 13:20:38 +0000
+Message-ID: <362288.r2484828370@nixpkgs.nixlore.dev>
 In-Reply-To: <362288@nixpkgs.nixlore.dev>
 References: <362288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362288#issuecomment-2523243731
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362288#pullrequestreview-2484828370
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+LGTM
 
-Command: `nixpkgs-review pr 362288`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 14 packages built:
-
-- cargo-shuttle
-- hieroglyphic
-- mitmproxy2swagger
-- mitmproxy2swagger.dist
-- nixpkgs-manual
-- popsicle
-- python311Packages.json-stream
-- python311Packages.json-stream-rs-tokenizer
-- python311Packages.json-stream-rs-tokenizer.dist
-- python311Packages.json-stream.dist
-- python312Packages.json-stream
-- python312Packages.json-stream-rs-tokenizer
-- python312Packages.json-stream-rs-tokenizer.dist
-- python312Packages.json-stream.dist
+Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>

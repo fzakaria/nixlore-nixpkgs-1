@@ -1,13 +1,13 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] screenconfig: init at 0.1.0
-Date: Fri, 06 Dec 2024 07:16:57 +0000
-Message-ID: <334104.rc1872706982@nixpkgs.nixlore.dev>
+Date: Fri, 06 Dec 2024 07:53:30 +0000
+Message-ID: <334104.rc1872746356@nixpkgs.nixlore.dev>
 In-Reply-To: <334104.patch.ed9d23079539@nixpkgs.nixlore.dev>
 References: <334104@nixpkgs.nixlore.dev> <334104.patch.ed9d23079539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334104#discussion_r1872706982
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334104#discussion_r1872746356
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,19 +15,24 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/sc/screenconfig/package.nix b/pkgs/by-name/sc/screenconfig/package.nix
 > @@ -0,0 +1,37 @@
 > [...]
-> +  pname = "screenconfig";
-> +  version = "0.1.0";
-> +  pyproject = true;
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "jceb";
-> +    repo = pname;
-> +    rev = "v${version}";
+> +  };
+> +  build-system = [ python3.pkgs.setuptools ];
+> +  propagatedBuildInputs = [
+> +    python3.pkgs.toml
+> +    xrandr
+> +    srandrd
+> +    feh
+> +  ];
 
+Separate python & other deps
 ```suggestion
-    repo = "screenconfig";
-    tag = "v${version}";
+  dependencies = with python3.pkgs; [
+    toml
+  ];
+  
+  buildInputs = [
+    xrandr
+    srandrd
+    feh
+  ];
 ```
-#277994
-Also please squash all commits. Then I can merge.
-(you may need to rebase your branch to get the new tag parameter)

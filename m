@@ -1,27 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] various: simplify handling of some *Phases in setup hooks
-Date: Thu, 05 Dec 2024 23:59:27 +0000
-Message-ID: <360450.rc1872348635@nixpkgs.nixlore.dev>
-In-Reply-To: <360450.rc1872324601@nixpkgs.nixlore.dev>
-References: <360450@nixpkgs.nixlore.dev> <360450.rc1872324601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jprofiler: 13.0.6 -> 14.0.5
+Date: Fri, 06 Dec 2024 00:15:51 +0000
+Message-ID: <360246.r2483325433@nixpkgs.nixlore.dev>
+In-Reply-To: <360246@nixpkgs.nixlore.dev>
+References: <360246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360450#discussion_r1872348635
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360246#pullrequestreview-2483325433
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/glib/setup-hook.sh b/pkgs/development/libraries/glib/setup-hook.sh
-> @@ -24,11 +24,4 @@ glibPreFixupPhase() {
-> [...]
-> -# Until we have dependency mechanism in generic builder, we need to use this ugly hack.
-> -if [[ " ${preFixupPhases:-} " =~ " gappsWrapperArgsHook " ]]; then
-> -    preFixupPhases+=" "
-> -    preFixupPhases="${preFixupPhases/ gappsWrapperArgsHook / glibPreFixupPhase gappsWrapperArgsHook }"
-> -else
-> -    preFixupPhases+=" glibPreFixupPhase"
-> -fi
-> +postInstallHooks+=(glibPostInstallHook)
+Approved.
 
-Oh, and also need to double check the hook does not run multiple times.
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>

@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] eza: 0.20.10 -> 0.20.11
-Date: Fri, 06 Dec 2024 04:07:12 +0000
-Message-ID: <362043.c2522078296@nixpkgs.nixlore.dev>
+Date: Fri, 06 Dec 2024 04:07:13 +0000
+Message-ID: <362043.c2522078309@nixpkgs.nixlore.dev>
 In-Reply-To: <362043@nixpkgs.nixlore.dev>
 References: <362043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362043#issuecomment-2522078296
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362043#issuecomment-2522078309
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

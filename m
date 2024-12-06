@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Patryk27" <Patryk27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uv: 0.5.5 -> 0.5.6
-Date: Fri, 06 Dec 2024 15:04:48 +0000
-Message-ID: <361652.c2523448013@nixpkgs.nixlore.dev>
-In-Reply-To: <361652@nixpkgs.nixlore.dev>
-References: <361652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] unifi-controller: patchelf unifi's sdnotify, nixos/unifi: enable sd_notify, always restart service
+Date: Fri, 06 Dec 2024 15:08:12 +0000
+Message-ID: <361945.r2485083214@nixpkgs.nixlore.dev>
+In-Reply-To: <361945@nixpkgs.nixlore.dev>
+References: <361945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361652#issuecomment-2523448013
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361945#pullrequestreview-2485083214
+X-GitHub-Login: Patryk27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build uv
+Approved.
+
+Looks nice!
+
+Reviewed-by: Patryk27 <Patryk27@users.noreply.github.com>

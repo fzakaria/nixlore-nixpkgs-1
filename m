@@ -1,15 +1,24 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] eza: 0.20.10 -> 0.20.11
-Date: Fri, 06 Dec 2024 03:43:25 +0000
-Message-ID: <362043.merged.1733456605@nixpkgs.nixlore.dev>
+Date: Fri, 06 Dec 2024 03:43:53 +0000
+Message-ID: <362043.c2522058497@nixpkgs.nixlore.dev>
 In-Reply-To: <362043@nixpkgs.nixlore.dev>
 References: <362043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362043
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362043#issuecomment-2522058497
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e4666afa18982a52c4310380007ecd7ba43f1028.
+Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.11
+git worktree add -d .worktree/backport-362043-to-release-24.11 origin/release-24.11
+cd .worktree/backport-362043-to-release-24.11
+git switch --create backport-362043-to-release-24.11
+git cherry-pick -x df46eade405436c869dd0947b9366a77e7238192
+```

@@ -1,17 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maintainers: update GitHub names
-Date: Fri, 06 Dec 2024 14:19:26 +0000
-Message-ID: <362419.r2484967638@nixpkgs.nixlore.dev>
-In-Reply-To: <362419@nixpkgs.nixlore.dev>
-References: <362419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.cvelib: 1.6.0 -> 1.7.0
+Date: Fri, 06 Dec 2024 14:21:43 +0000
+Message-ID: <362286.r2484972727@nixpkgs.nixlore.dev>
+In-Reply-To: <362286@nixpkgs.nixlore.dev>
+References: <362286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362419#pullrequestreview-2484967638
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362286#pullrequestreview-2484972727
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

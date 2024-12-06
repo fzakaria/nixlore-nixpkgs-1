@@ -1,28 +1,20 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.nidaqmx: 0.5.7 -> 1.0.2
-Date: Fri, 06 Dec 2024 05:39:01 +0000
-Message-ID: <362292.rc1872634953@nixpkgs.nixlore.dev>
-In-Reply-To: <362292.patch.9c1ac764a23b@nixpkgs.nixlore.dev>
-References: <362292@nixpkgs.nixlore.dev> <362292.patch.9c1ac764a23b@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] nixos/github-runner: use bashInteractive instead of bash
+Date: Fri, 06 Dec 2024 05:41:55 +0000
+Message-ID: <362312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362292#discussion_r1872634953
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362312
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/hightime/default.nix b/pkgs/development/python-modules/hightime/default.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +
-> +  build-system = [
-> +    setuptools
-> +  ];
-> +
-> +  nativeCheckInputs = [
-> +    pytestCheckHook
-> +    pytest-cov
+Bot-based backport to `release-24.11`, triggered by a label in #339875.
 
-**[nixpkgs-lint]** reported by [reviewdog](https://github.com/reviewdog/reviewdog) :dog:
-pytest-cov in nativeCheckInputs - remove this from nativeCheckInputs or change to pytest-cov-stub
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/362312
+base-commit: 67165d66215d6ebbedaf99357555174afc00318b

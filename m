@@ -1,31 +1,27 @@
-From: "jbgi" <jbgi@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos-container: add support for --private-users
-Date: Fri, 06 Dec 2024 12:53:36 +0000
-Message-ID: <362210.c2523183711@nixpkgs.nixlore.dev>
-In-Reply-To: <362210@nixpkgs.nixlore.dev>
-References: <362210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] dotnet: migrate nuget lockfiles to JSON
+Date: Fri, 06 Dec 2024 12:56:41 +0000
+Message-ID: <362278.rc1873294605@nixpkgs.nixlore.dev>
+In-Reply-To: <362278.patch.c94c5087cc19@nixpkgs.nixlore.dev>
+References: <362278@nixpkgs.nixlore.dev> <362278.patch.c94c5087cc19@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362210#issuecomment-2523183711
-X-GitHub-Login: jbgi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362278#discussion_r1873294605
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/build-support/dotnet/add-nuget-deps/default.nix b/pkgs/build-support/dotnet/add-nuget-deps/default.nix
+> @@ -12,24 +12,55 @@
+> [...]
+> -      [ ];
+> +      loadDeps (
+> +        if builtins.isFunction x then
+> +          lib.warn
+> +            "Nix-based NuGet lockfiles have been deprecated, migrate to JSON lockfiles. Deleting the existing lockfile and re-running fetch-deps will generate a JSON lockfile."
+> +            callPackage
+> +            x
+> +            { fetchNuGet = fetchNupkg; }
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 362210`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 1 package blacklisted:
-
-- nixos-install-tools
-
-  :white_check_mark: 2 packages built:
-
-- extra-container
-- nixos-container
+Nit: Does this do the right thing? It probably does if I think about it more but I'd quote the function call to make it clear.

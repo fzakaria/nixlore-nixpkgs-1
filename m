@@ -1,15 +1,16 @@
-From: "BatteredBunny" <BatteredBunny@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: TabbyAPI
-Date: Fri, 06 Dec 2024 07:32:25 +0000
-Message-ID: <353718.c2522344513@nixpkgs.nixlore.dev>
-In-Reply-To: <353718@nixpkgs.nixlore.dev>
-References: <353718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python312Packages.tldextract: 5.1.2 -> 5.1.3
+Date: Fri, 06 Dec 2024 10:22:44 +0000
+Message-ID: <353812.c2522756545@nixpkgs.nixlore.dev>
+In-Reply-To: <353812@nixpkgs.nixlore.dev>
+References: <353812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353718#issuecomment-2522344513
-X-GitHub-Login: BatteredBunny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353812#issuecomment-2522756545
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Packaged tabbyapi [in my own repo](https://github.com/BatteredBunny/nix-ai-stuff) temporarily, seems to work. Will look into creating a PR for nixpkgs in the coming days
+Successfully created backport PR for `release-24.11`:
+- #362363

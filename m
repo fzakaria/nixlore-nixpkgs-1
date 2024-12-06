@@ -1,34 +1,36 @@
-From: "Yueh-Shun Li" <shamrocklee@posteo.net>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] timeshift: fix meta.longDescription (the wrapper part)
-Date: Fri, 06 Dec 2024 17:22:44 +0000
-Message-ID: <362502.patch.348ad7310030@nixpkgs.nixlore.dev>
-In-Reply-To: <362502@nixpkgs.nixlore.dev>
-References: <362502@nixpkgs.nixlore.dev>
+Subject: Package request: medama
+Date: Fri, 06 Dec 2024 17:23:17 +0000
+Message-ID: <362503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362502/commits/348ad7310030c696171a05251e3055328d09efaa
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/362503
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7d4576b814746ee0395ae50f064d9c1a70989d00)
----
- pkgs/applications/backup/timeshift/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Project description
 
-diff --git a/pkgs/applications/backup/timeshift/default.nix b/pkgs/applications/backup/timeshift/default.nix
-index 85a3295fb064..53bcc5a373bf 100644
---- a/pkgs/applications/backup/timeshift/default.nix
-+++ b/pkgs/applications/backup/timeshift/default.nix
-@@ -25,8 +25,8 @@ in
-   meta = oldAttrs.meta // {
-     description = oldAttrs.meta.description;
-     longDescription = oldAttrs.meta.longDescription + ''
--      This package comes with runtime dependencies of command utilities provided by rsync, coreutils, mount, umount, psmisc, cron and (optionally) btrfs.
--      If you want to use the commands provided by the system, override the propagatedBuildInputs or use timeshift-minimal instead
-+      This package comes with runtime dependencies of command utilities provided by rsync, coreutils, mount, umount, psmisc, cron and btrfs.
-+      If you want to use the commands provided by the system, use timeshift-minimal instead.
-     '';
-   };
- })
+Medama Analytics is an open-source project dedicated to providing self-hostable, cookie-free website analytics. With a lightweight tracker of less than 1KB, it aims to offer useful analytics while prioritising user privacy.
+
+## Metadata
+
+* homepage URL: https://oss.medama.io
+* source URL: https://github.com/medama-io/medama
+* license:
+* platforms: linux, darwin
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/362503

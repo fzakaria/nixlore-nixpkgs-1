@@ -1,15 +1,15 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sonarr: 4.0.10.2544 -> 4.0.11.2680
-Date: Fri, 06 Dec 2024 21:54:20 +0000
-Message-ID: <362549.c2524244564@nixpkgs.nixlore.dev>
-In-Reply-To: <362549@nixpkgs.nixlore.dev>
-References: <362549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] vagrant: 2.4.1 -> 2.4.3
+Date: Fri, 06 Dec 2024 22:07:28 +0000
+Message-ID: <362493.merged.1733522848@nixpkgs.nixlore.dev>
+In-Reply-To: <362493@nixpkgs.nixlore.dev>
+References: <362493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362549#issuecomment-2524244564
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362493
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried updating this to dotnet 8.0, but it refused to build as it expects 6.0.
+Merged into release-24.11 as ed86e5684dd5df9ada115350ae83cad20e66cc5b.

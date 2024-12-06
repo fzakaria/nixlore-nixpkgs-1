@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] logrotate: disable acl on non-Linux platforms
-Date: Fri, 06 Dec 2024 00:21:17 +0000
-Message-ID: <283483.merged.1733444477@nixpkgs.nixlore.dev>
-In-Reply-To: <283483@nixpkgs.nixlore.dev>
-References: <283483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/vault-agent: make template value optional
+Date: Fri, 06 Dec 2024 13:33:53 +0000
+Message-ID: <283534.merged.1733492033@nixpkgs.nixlore.dev>
+In-Reply-To: <283534@nixpkgs.nixlore.dev>
+References: <283534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283483
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283534
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5e9ea2c73c14202db7f98915909f358ed52ccc98.
+Merged into master as 3c349d1ffb31e644224dcf05b61c98df99ab5982.

@@ -1,275 +1,1221 @@
-From: "Peter Waller" <p@pwaller.net>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] llvmPackages: Split tablegen into its own derivation
-Date: Fri, 06 Dec 2024 12:10:03 +0000
-Message-ID: <362384.patch.59331c3a1744@nixpkgs.nixlore.dev>
-In-Reply-To: <362384@nixpkgs.nixlore.dev>
-References: <362384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.transformers: 4.46.3 -> 4.47.0
+Date: Fri, 06 Dec 2024 12:11:07 +0000
+Message-ID: <362247.c2523084535@nixpkgs.nixlore.dev>
+In-Reply-To: <362247@nixpkgs.nixlore.dev>
+References: <362247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362384/commits/59331c3a174455ff68cdaa959dd98a5fd13a6930
-X-GitHub-Login: pwaller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362247#issuecomment-2523084535
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Background:
+## `nixpkgs-review` result
 
-LLVM has some tools that run at build time. In native builds, these are
-built as a part of the usual build, but in cross builds they need to
-come from buildPackages.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-In many scenarios this is a small problem because LLVM from
-buildPackages is already available as a build; but if cross building a
-version of LLVM which is not available (e.g. a new git commit of LLVM)
-this results in two builds of LLVM and clang, one native and one for the
-cross.
+Command: `nixpkgs-review pr 362247`
 
-Full builds of LLVM are expensive; and unnecessary in this scenario. We
-don't need a native LLVM, only a native copy of the tools which run at
-build time. This is only tablegen and related tooling, which are cheap
-to build.
-
-Implementation-wise, we introduce a derivation llvmPackages.tblgen,
-which specifies the tablegen targets which need to be built and has a
-custom installPhase to copy them to the output.
-
-A previous attempt in https://github.com/NixOS/nixpkgs/pull/359967
-dropped the use of LLVM_TABLEGEN_EXE and friends on the grounds that
-llvm can already cross build these things, but that is false since it's
-necessary in that case to wire in a cross compiler. This PR avoids that
-problem by allowing access to buildPackages.tblgen.
-
-Signed-off-by: Peter Waller <p@pwaller.net>
 ---
- .../compilers/llvm/common/bolt/default.nix    |  8 +-
- .../compilers/llvm/common/clang/default.nix   | 14 +--
- .../compilers/llvm/common/default.nix         |  2 +
- .../compilers/llvm/common/lld/default.nix     |  4 +-
- .../compilers/llvm/common/llvm/default.nix    |  2 +-
- .../compilers/llvm/common/mlir/default.nix    |  5 +-
- .../compilers/llvm/common/tblgen.nix          | 99 +++++++++++++++++++
- 7 files changed, 117 insertions(+), 17 deletions(-)
- create mode 100644 pkgs/development/compilers/llvm/common/tblgen.nix
+### `x86_64-linux`
 
-diff --git a/pkgs/development/compilers/llvm/common/bolt/default.nix b/pkgs/development/compilers/llvm/common/bolt/default.nix
-index d6a7fae48161..1d8fc25f90ee 100644
---- a/pkgs/development/compilers/llvm/common/bolt/default.nix
-+++ b/pkgs/development/compilers/llvm/common/bolt/default.nix
-@@ -52,11 +52,9 @@ stdenv.mkDerivation (finalAttrs: {
-     libxml2
-   ];
- 
--  cmakeFlags =
--    lib.optionals (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
--      (lib.cmakeFeature "LLVM_TABLEGEN_EXE" "${buildLlvmTools.llvm}/bin/llvm-tblgen")
--    ]
--    ++ devExtraCmakeFlags;
-+  cmakeFlags = [
-+    (lib.cmakeFeature "LLVM_TABLEGEN_EXE" "${buildLlvmTools.tblgen}/bin/llvm-tblgen")
-+  ] ++ devExtraCmakeFlags;
- 
-   postUnpack = ''
-     chmod -R u+w -- $sourceRoot/..
-diff --git a/pkgs/development/compilers/llvm/common/clang/default.nix b/pkgs/development/compilers/llvm/common/clang/default.nix
-index db19f8b59ea2..c855562acc12 100644
---- a/pkgs/development/compilers/llvm/common/clang/default.nix
-+++ b/pkgs/development/compilers/llvm/common/clang/default.nix
-@@ -60,16 +60,18 @@ let
-       "-DSPHINX_OUTPUT_MAN=ON"
-       "-DSPHINX_OUTPUT_HTML=OFF"
-       "-DSPHINX_WARNINGS_AS_ERRORS=OFF"
--    ] ++ lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) ([
--      "-DLLVM_TABLEGEN_EXE=${buildLlvmTools.llvm}/bin/llvm-tblgen"
--      "-DCLANG_TABLEGEN=${buildLlvmTools.libclang.dev}/bin/clang-tblgen"
-+    ] ++ [
-+      "-DLLVM_TABLEGEN_EXE=${buildLlvmTools.tblgen}/bin/llvm-tblgen"
-+      "-DCLANG_TABLEGEN=${buildLlvmTools.tblgen}/bin/clang-tblgen"
-     ] ++ lib.optionals (lib.versionAtLeast release_version "15") [
-       # Added in LLVM15:
-       # `clang-tidy-confusable-chars-gen`: https://github.com/llvm/llvm-project/commit/c3574ef739fbfcc59d405985a3a4fa6f4619ecdb
-       # `clang-pseudo-gen`: https://github.com/llvm/llvm-project/commit/cd2292ef824591cc34cc299910a3098545c840c7
--      "-DCLANG_TIDY_CONFUSABLE_CHARS_GEN=${buildLlvmTools.libclang.dev}/bin/clang-tidy-confusable-chars-gen"
--      "-DCLANG_PSEUDO_GEN=${buildLlvmTools.libclang.dev}/bin/clang-pseudo-gen"
--    ]) ++ lib.optional (lib.versionAtLeast release_version "20") "-DLLVM_DIR=${libllvm.dev}/lib/cmake/llvm"
-+      "-DCLANG_TIDY_CONFUSABLE_CHARS_GEN=${buildLlvmTools.tblgen}/bin/clang-tidy-confusable-chars-gen"
-+    ] ++ lib.optionals (lib.versionOlder release_version "20") [
-+      # clang-pseudo removed in LLVM20: https://github.com/llvm/llvm-project/commit/ed8f78827895050442f544edef2933a60d4a7935
-+      "-DCLANG_PSEUDO_GEN=${buildLlvmTools.tblgen}/bin/clang-pseudo-gen"
-+    ] ++ lib.optional (lib.versionAtLeast release_version "20") "-DLLVM_DIR=${libllvm.dev}/lib/cmake/llvm"
-       ++ devExtraCmakeFlags;
- 
-     postPatch = ''
-diff --git a/pkgs/development/compilers/llvm/common/default.nix b/pkgs/development/compilers/llvm/common/default.nix
-index 102a43161e3d..227f8db5f652 100644
---- a/pkgs/development/compilers/llvm/common/default.nix
-+++ b/pkgs/development/compilers/llvm/common/default.nix
-@@ -515,6 +515,8 @@ let
-       # we need to reintroduce `outputSpecified` to get the expected behavior e.g. of lib.get*
-       llvm = tools.libllvm;
- 
-+      tblgen = callPackage ./tblgen.nix { };
-+
-       libclang = callPackage ./clang {
-         patches =
-           [
-diff --git a/pkgs/development/compilers/llvm/common/lld/default.nix b/pkgs/development/compilers/llvm/common/lld/default.nix
-index 4008f2076d73..8257971c29cc 100644
---- a/pkgs/development/compilers/llvm/common/lld/default.nix
-+++ b/pkgs/development/compilers/llvm/common/lld/default.nix
-@@ -48,8 +48,8 @@ stdenv.mkDerivation (rec {
-     "-DLLVM_CONFIG_PATH=${libllvm.dev}/bin/llvm-config${lib.optionalString (stdenv.hostPlatform != stdenv.buildPlatform) "-native"}"
-   ] ++ lib.optionals (lib.versionAtLeast release_version "15") [
-     "-DLLD_INSTALL_PACKAGE_DIR=${placeholder "dev"}/lib/cmake/lld"
--  ] ++ lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
--    "-DLLVM_TABLEGEN_EXE=${buildLlvmTools.llvm}/bin/llvm-tblgen"
-+  ] ++ [
-+    "-DLLVM_TABLEGEN_EXE=${buildLlvmTools.tblgen}/bin/llvm-tblgen"
-   ] ++ devExtraCmakeFlags;
- 
-   # Musl's default stack size is too small for lld to be able to link Firefox.
-diff --git a/pkgs/development/compilers/llvm/common/llvm/default.nix b/pkgs/development/compilers/llvm/common/llvm/default.nix
-index ce35c039fc8c..637c47770c5f 100644
---- a/pkgs/development/compilers/llvm/common/llvm/default.nix
-+++ b/pkgs/development/compilers/llvm/common/llvm/default.nix
-@@ -346,6 +346,7 @@ stdenv.mkDerivation (finalAttrs: {
-       "-DLLVM_LINK_LLVM_DYLIB=ON"
-     ];
-   in flagsForLlvmConfig ++ [
-+    "-DLLVM_TABLEGEN=${buildLlvmTools.tblgen}/bin/llvm-tblgen"
-     "-DLLVM_INSTALL_UTILS=ON"  # Needed by rustc
-     "-DLLVM_BUILD_TESTS=${if finalAttrs.finalPackage.doCheck then "ON" else "OFF"}"
-     "-DLLVM_ENABLE_FFI=ON"
-@@ -382,7 +383,6 @@ stdenv.mkDerivation (finalAttrs: {
-     "-DCAN_TARGET_i386=false"
-   ] ++ optionals ((stdenv.hostPlatform != stdenv.buildPlatform) && !(stdenv.buildPlatform.canExecute stdenv.hostPlatform)) [
-     "-DCMAKE_CROSSCOMPILING=True"
--    "-DLLVM_TABLEGEN=${buildLlvmTools.llvm}/bin/llvm-tblgen"
-     (
-       let
-         nativeCC = pkgsBuildBuild.targetPackages.stdenv.cc;
-diff --git a/pkgs/development/compilers/llvm/common/mlir/default.nix b/pkgs/development/compilers/llvm/common/mlir/default.nix
-index 9c3c71c3b705..8dcf3937cd28 100644
---- a/pkgs/development/compilers/llvm/common/mlir/default.nix
-+++ b/pkgs/development/compilers/llvm/common/mlir/default.nix
-@@ -59,14 +59,13 @@ stdenv.mkDerivation rec {
-     "-DLLVM_HOST_TRIPLE=${stdenv.hostPlatform.config}"
-     "-DLLVM_DEFAULT_TARGET_TRIPLE=${stdenv.hostPlatform.config}"
-     "-DLLVM_ENABLE_DUMP=ON"
-+    "-DLLVM_TABLEGEN_EXE=${buildLlvmTools.tblgen}/bin/llvm-tblgen"
-+    "-DMLIR_TABLEGEN_EXE=${buildLlvmTools.tblgen}/bin/mlir-tblgen"
-   ] ++ lib.optionals stdenv.hostPlatform.isStatic [
-     # Disables building of shared libs, -fPIC is still injected by cc-wrapper
-     "-DLLVM_ENABLE_PIC=OFF"
-     "-DLLVM_BUILD_STATIC=ON"
-     "-DLLVM_LINK_LLVM_DYLIB=OFF"
--  ] ++ lib.optionals ((stdenv.hostPlatform != stdenv.buildPlatform) && !(stdenv.buildPlatform.canExecute stdenv.hostPlatform)) [
--    "-DLLVM_TABLEGEN_EXE=${buildLlvmTools.llvm}/bin/llvm-tblgen"
--    "-DMLIR_TABLEGEN_EXE=${buildLlvmTools.mlir}/bin/mlir-tblgen"
-   ] ++ devExtraCmakeFlags;
- 
-   outputs = [ "out" "dev" ];
-diff --git a/pkgs/development/compilers/llvm/common/tblgen.nix b/pkgs/development/compilers/llvm/common/tblgen.nix
-new file mode 100644
-index 000000000000..fe213e00b847
---- /dev/null
-+++ b/pkgs/development/compilers/llvm/common/tblgen.nix
-@@ -0,0 +1,99 @@
-+{
-+  cmake,
-+  devExtraCmakeFlags ? [ ],
-+  lib,
-+  llvm_meta,
-+  monorepoSrc ? null,
-+  ninja,
-+  patches ? [ ],
-+  python3,
-+  release_version,
-+  runCommand,
-+  src ? null,
-+  stdenv,
-+  version,
-+}:
-+
-+let
-+  # This is a synthetic package which is not an official part of the llvm-project.
-+  # See https://github.com/NixOS/nixpkgs/pull/362384 for discussion.
-+  #
-+  # LLVM has tools that run at build time. In native builds, these are
-+  # built as a part of the usual build, but in cross builds they need to
-+  # come from buildPackages.
-+  #
-+  # In many scenarios this is a small problem because LLVM from
-+  # buildPackages is already available as a build; but if cross building a
-+  # version of LLVM which is not available (e.g. a new git commit of LLVM)
-+  # this results in two builds of LLVM and clang, one native and one for the
-+  # cross.
-+  #
-+  # Full builds of LLVM are expensive; and unnecessary in this scenario. We
-+  # don't need a native LLVM, only a native copy of the tools which run at
-+  # build time. This is only tablegen and related tooling, which are cheap
-+  # to build.
-+  pname = "llvm-tblgen";
-+
-+  src' =
-+    if monorepoSrc != null then
-+      runCommand "${pname}-src-${version}" { } (
-+        ''
-+          mkdir -p "$out"
-+        ''
-+        + lib.optionalString (lib.versionAtLeast release_version "14") ''
-+          cp -r ${monorepoSrc}/cmake "$out"
-+          cp -r ${monorepoSrc}/third-party "$out"
-+        ''
-+        + ''
-+          cp -r ${monorepoSrc}/llvm "$out"
-+          cp -r ${monorepoSrc}/clang "$out"
-+          cp -r ${monorepoSrc}/clang-tools-extra "$out"
-+          cp -r ${monorepoSrc}/mlir "$out"
-+        ''
-+      )
-+    else
-+      src;
-+
-+  self = stdenv.mkDerivation (finalAttrs: rec {
-+    inherit pname version patches;
-+
-+    src = src';
-+    sourceRoot = "${src.name}/llvm";
-+
-+    nativeBuildInputs = [
-+      cmake
-+      ninja
-+      python3
-+    ];
-+
-+    cmakeFlags = [
-+      # Projects with tablegen-like tools.
-+      "-DLLVM_ENABLE_PROJECTS=${
-+        lib.concatStringsSep ";" [
-+          "llvm"
-+          "clang"
-+          "clang-tools-extra"
-+          "mlir"
-+        ]
-+      }"
-+    ] ++ devExtraCmakeFlags;
-+
-+    # List of tablegen targets.
-+    ninjaFlags =
-+      [
-+        "clang-tblgen"
-+        "clang-tidy-confusable-chars-gen"
-+        "llvm-tblgen"
-+        "mlir-tblgen"
-+      ]
-+      ++ lib.optionals (lib.versionOlder release_version "20") [
-+        "clang-pseudo-gen" # Removed in LLVM 20 @ ed8f78827895050442f544edef2933a60d4a7935.
-+      ];
-+
-+    installPhase = ''
-+      mkdir -p $out
-+      cp -ar bin $out/bin
-+    '';
-+  });
-+in
-+self
+  :fast_forward: 18 packages marked as broken and skipped:
+
+- dbx
+- dbx.dist
+- khoj
+- khoj.dist
+- python311Packages.haystack-ai
+- python311Packages.haystack-ai.dist
+- python311Packages.mamba-ssm
+- python311Packages.mamba-ssm.dist
+- python311Packages.vllm
+- python311Packages.vllm.dist
+- python312Packages.haystack-ai
+- python312Packages.haystack-ai.dist
+- python312Packages.mamba-ssm
+- python312Packages.mamba-ssm.dist
+- python312Packages.vllm
+- python312Packages.vllm.dist
+- tts
+- tts.dist
+
+  :x: 2 packages failed to build:
+
+- openllm
+- openllm.dist
+
+  :white_check_mark: 284 packages built:
+
+- aider-chat
+- aider-chat.dist
+- datatrove
+- datatrove.dist
+- exo
+- exo.dist
+- home-assistant-component-tests.anthropic
+- immich-machine-learning
+- immich-machine-learning.dist
+- libretranslate (python312Packages.libretranslate)
+- libretranslate.dist (python312Packages.libretranslate.dist)
+- mlflow-server
+- mlflow-server.dist
+- mokuro
+- mokuro.dist
+- open-interpreter (python312Packages.open-interpreter)
+- open-interpreter.dist (python312Packages.open-interpreter.dist)
+- open-webui
+- open-webui.dist
+- pentestgpt
+- pentestgpt.dist
+- private-gpt
+- private-gpt.dist
+- python311Packages.accelerate
+- python311Packages.accelerate.dist
+- python311Packages.anthropic
+- python311Packages.anthropic.dist
+- python311Packages.argos-translate-files
+- python311Packages.argos-translate-files.dist
+- python311Packages.argostranslate
+- python311Packages.argostranslate.dist
+- python311Packages.chromadb
+- python311Packages.chromadb.dist
+- python311Packages.cltk
+- python311Packages.cltk.dist
+- python311Packages.cohere
+- python311Packages.cohere.dist
+- python311Packages.colbert-ai
+- python311Packages.colbert-ai.dist
+- python311Packages.ctranslate2
+- python311Packages.ctranslate2.dist
+- python311Packages.dalle-mini
+- python311Packages.dalle-mini.dist
+- python311Packages.databricks-sdk
+- python311Packages.databricks-sdk.dist
+- python311Packages.fastembed
+- python311Packages.fastembed.dist
+- python311Packages.faster-whisper
+- python311Packages.faster-whisper.dist
+- python311Packages.gradio
+- python311Packages.gradio.dist
+- python311Packages.instructor
+- python311Packages.instructor.dist
+- python311Packages.k-diffusion
+- python311Packages.k-diffusion.dist
+- python311Packages.langchain
+- python311Packages.langchain-aws
+- python311Packages.langchain-aws.dist
+- python311Packages.langchain-azure-dynamic-sessions
+- python311Packages.langchain-azure-dynamic-sessions.dist
+- python311Packages.langchain-chroma
+- python311Packages.langchain-chroma.dist
+- python311Packages.langchain-community
+- python311Packages.langchain-community.dist
+- python311Packages.langchain-core
+- python311Packages.langchain-core.dist
+- python311Packages.langchain-huggingface
+- python311Packages.langchain-huggingface.dist
+- python311Packages.langchain-mongodb
+- python311Packages.langchain-mongodb.dist
+- python311Packages.langchain-ollama
+- python311Packages.langchain-ollama.dist
+- python311Packages.langchain-openai
+- python311Packages.langchain-openai.dist
+- python311Packages.langchain-standard-tests
+- python311Packages.langchain-standard-tests.dist
+- python311Packages.langchain-text-splitters
+- python311Packages.langchain-text-splitters.dist
+- python311Packages.langchain.dist
+- python311Packages.langgraph
+- python311Packages.langgraph-checkpoint
+- python311Packages.langgraph-checkpoint-duckdb
+- python311Packages.langgraph-checkpoint-duckdb.dist
+- python311Packages.langgraph-checkpoint-postgres
+- python311Packages.langgraph-checkpoint-postgres.dist
+- python311Packages.langgraph-checkpoint-sqlite
+- python311Packages.langgraph-checkpoint-sqlite.dist
+- python311Packages.langgraph-checkpoint.dist
+- python311Packages.langgraph.dist
+- python311Packages.langsmith
+- python311Packages.langsmith.dist
+- python311Packages.libretranslate
+- python311Packages.libretranslate.dist
+- python311Packages.litellm
+- python311Packages.litellm.dist
+- python311Packages.llama-index
+- python311Packages.llama-index-cli
+- python311Packages.llama-index-cli.dist
+- python311Packages.llama-index-embeddings-huggingface
+- python311Packages.llama-index-embeddings-huggingface.dist
+- python311Packages.llama-index-llms-openai-like
+- python311Packages.llama-index-llms-openai-like.dist
+- python311Packages.llama-index-vector-stores-chroma
+- python311Packages.llama-index-vector-stores-chroma.dist
+- python311Packages.llama-index.dist
+- python311Packages.llmx
+- python311Packages.llmx.dist
+- python311Packages.manifest-ml
+- python311Packages.manifest-ml.dist
+- python311Packages.mlflow
+- python311Packages.mlflow.dist
+- python311Packages.mmcv
+- python311Packages.mmcv.dist
+- python311Packages.mmengine
+- python311Packages.mmengine.dist
+- python311Packages.open-clip-torch
+- python311Packages.open-clip-torch.dist
+- python311Packages.open-interpreter
+- python311Packages.open-interpreter.dist
+- python311Packages.optimum
+- python311Packages.optimum.dist
+- python311Packages.outlines
+- python311Packages.outlines.dist
+- python311Packages.peft
+- python311Packages.peft.dist
+- python311Packages.private-gpt
+- python311Packages.private-gpt.dist
+- python311Packages.sagemaker
+- python311Packages.sagemaker-mlflow
+- python311Packages.sagemaker-mlflow.dist
+- python311Packages.sagemaker.dist
+- python311Packages.sentence-transformers
+- python311Packages.sentence-transformers.dist
+- python311Packages.spacy-transformers
+- python311Packages.spacy-transformers.dist
+- python311Packages.stanza
+- python311Packages.stanza.dist
+- python311Packages.tinygrad
+- python311Packages.tinygrad.dist
+- python311Packages.tokenizers
+- python311Packages.tokenizers.dist
+- python311Packages.torchinfo
+- python311Packages.torchinfo.dist
+- python311Packages.transformers
+- python311Packages.transformers.dist
+- python311Packages.translatehtml
+- python311Packages.translatehtml.dist
+- python311Packages.txtai
+- python311Packages.txtai.dist
+- python311Packages.vqgan-jax
+- python311Packages.vqgan-jax.dist
+- python312Packages.accelerate
+- python312Packages.accelerate.dist
+- python312Packages.anthropic
+- python312Packages.anthropic.dist
+- python312Packages.argos-translate-files
+- python312Packages.argos-translate-files.dist
+- python312Packages.argostranslate
+- python312Packages.argostranslate.dist
+- python312Packages.chromadb
+- python312Packages.chromadb.dist
+- python312Packages.cohere
+- python312Packages.cohere.dist
+- python312Packages.colbert-ai
+- python312Packages.colbert-ai.dist
+- python312Packages.ctranslate2
+- python312Packages.ctranslate2.dist
+- python312Packages.dalle-mini
+- python312Packages.dalle-mini.dist
+- python312Packages.databricks-sdk
+- python312Packages.databricks-sdk.dist
+- python312Packages.fastembed
+- python312Packages.fastembed.dist
+- python312Packages.faster-whisper
+- python312Packages.faster-whisper.dist
+- python312Packages.gradio
+- python312Packages.gradio.dist
+- python312Packages.instructor
+- python312Packages.instructor.dist
+- python312Packages.k-diffusion
+- python312Packages.k-diffusion.dist
+- python312Packages.langchain
+- python312Packages.langchain-aws
+- python312Packages.langchain-aws.dist
+- python312Packages.langchain-azure-dynamic-sessions
+- python312Packages.langchain-azure-dynamic-sessions.dist
+- python312Packages.langchain-chroma
+- python312Packages.langchain-chroma.dist
+- python312Packages.langchain-community
+- python312Packages.langchain-community.dist
+- python312Packages.langchain-core
+- python312Packages.langchain-core.dist
+- python312Packages.langchain-huggingface
+- python312Packages.langchain-huggingface.dist
+- python312Packages.langchain-mongodb
+- python312Packages.langchain-mongodb.dist
+- python312Packages.langchain-ollama
+- python312Packages.langchain-ollama.dist
+- python312Packages.langchain-openai
+- python312Packages.langchain-openai.dist
+- python312Packages.langchain-standard-tests
+- python312Packages.langchain-standard-tests.dist
+- python312Packages.langchain-text-splitters
+- python312Packages.langchain-text-splitters.dist
+- python312Packages.langchain.dist
+- python312Packages.langgraph
+- python312Packages.langgraph-checkpoint
+- python312Packages.langgraph-checkpoint-duckdb
+- python312Packages.langgraph-checkpoint-duckdb.dist
+- python312Packages.langgraph-checkpoint-postgres
+- python312Packages.langgraph-checkpoint-postgres.dist
+- python312Packages.langgraph-checkpoint-sqlite
+- python312Packages.langgraph-checkpoint-sqlite.dist
+- python312Packages.langgraph-checkpoint.dist
+- python312Packages.langgraph.dist
+- python312Packages.langsmith
+- python312Packages.langsmith.dist
+- python312Packages.litellm
+- python312Packages.litellm.dist
+- python312Packages.llama-index
+- python312Packages.llama-index-cli
+- python312Packages.llama-index-cli.dist
+- python312Packages.llama-index-embeddings-huggingface
+- python312Packages.llama-index-embeddings-huggingface.dist
+- python312Packages.llama-index-llms-openai-like
+- python312Packages.llama-index-llms-openai-like.dist
+- python312Packages.llama-index-vector-stores-chroma
+- python312Packages.llama-index-vector-stores-chroma.dist
+- python312Packages.llama-index.dist
+- python312Packages.llmx
+- python312Packages.llmx.dist
+- python312Packages.manga-ocr
+- python312Packages.manga-ocr.dist
+- python312Packages.manifest-ml
+- python312Packages.manifest-ml.dist
+- python312Packages.mlflow
+- python312Packages.mlflow.dist
+- python312Packages.mmcv
+- python312Packages.mmcv.dist
+- python312Packages.mmengine
+- python312Packages.mmengine.dist
+- python312Packages.open-clip-torch
+- python312Packages.open-clip-torch.dist
+- python312Packages.optimum
+- python312Packages.optimum.dist
+- python312Packages.outlines
+- python312Packages.outlines.dist
+- python312Packages.peft
+- python312Packages.peft.dist
+- python312Packages.private-gpt
+- python312Packages.private-gpt.dist
+- python312Packages.sagemaker
+- python312Packages.sagemaker-mlflow
+- python312Packages.sagemaker-mlflow.dist
+- python312Packages.sagemaker.dist
+- python312Packages.sentence-transformers
+- python312Packages.sentence-transformers.dist
+- python312Packages.spacy-transformers
+- python312Packages.spacy-transformers.dist
+- python312Packages.stanza
+- python312Packages.stanza.dist
+- python312Packages.tinygrad
+- python312Packages.tinygrad.dist
+- python312Packages.tokenizers
+- python312Packages.tokenizers.dist
+- python312Packages.torchinfo
+- python312Packages.torchinfo.dist
+- python312Packages.transformers
+- python312Packages.transformers.dist
+- python312Packages.translatehtml
+- python312Packages.translatehtml.dist
+- python312Packages.txtai
+- python312Packages.txtai.dist
+- python312Packages.vqgan-jax
+- python312Packages.vqgan-jax.dist
+- rclip
+- rclip.dist
+- shell-gpt
+- shell-gpt.dist
+- vimPlugins.aider-nvim
+- whisper-ctranslate2
+- whisper-ctranslate2.dist
+- wyoming-faster-whisper
+- wyoming-faster-whisper.dist
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 50 packages marked as broken and skipped:
+
+- dbx
+- dbx.dist
+- khoj
+- khoj.dist
+- open-webui
+- open-webui.dist
+- private-gpt
+- private-gpt.dist
+- python311Packages.chromadb
+- python311Packages.chromadb.dist
+- python311Packages.haystack-ai
+- python311Packages.haystack-ai.dist
+- python311Packages.langchain-chroma
+- python311Packages.langchain-chroma.dist
+- python311Packages.llama-index
+- python311Packages.llama-index-cli
+- python311Packages.llama-index-cli.dist
+- python311Packages.llama-index-vector-stores-chroma
+- python311Packages.llama-index-vector-stores-chroma.dist
+- python311Packages.llama-index.dist
+- python311Packages.mamba-ssm
+- python311Packages.mamba-ssm.dist
+- python311Packages.mmcv
+- python311Packages.mmcv.dist
+- python311Packages.mmengine
+- python311Packages.mmengine.dist
+- python311Packages.private-gpt
+- python311Packages.private-gpt.dist
+- python312Packages.chromadb
+- python312Packages.chromadb.dist
+- python312Packages.haystack-ai
+- python312Packages.haystack-ai.dist
+- python312Packages.langchain-chroma
+- python312Packages.langchain-chroma.dist
+- python312Packages.llama-index
+- python312Packages.llama-index-cli
+- python312Packages.llama-index-cli.dist
+- python312Packages.llama-index-vector-stores-chroma
+- python312Packages.llama-index-vector-stores-chroma.dist
+- python312Packages.llama-index.dist
+- python312Packages.mamba-ssm
+- python312Packages.mamba-ssm.dist
+- python312Packages.mmcv
+- python312Packages.mmcv.dist
+- python312Packages.mmengine
+- python312Packages.mmengine.dist
+- python312Packages.private-gpt
+- python312Packages.private-gpt.dist
+- tts
+- tts.dist
+
+  :x: 2 packages failed to build:
+
+- openllm
+- openllm.dist
+
+  :white_check_mark: 244 packages built:
+
+- aider-chat
+- aider-chat.dist
+- datatrove
+- datatrove.dist
+- exo
+- exo.dist
+- home-assistant-component-tests.anthropic
+- immich-machine-learning
+- immich-machine-learning.dist
+- libretranslate (python312Packages.libretranslate)
+- libretranslate.dist (python312Packages.libretranslate.dist)
+- mlflow-server
+- mlflow-server.dist
+- mokuro
+- mokuro.dist
+- open-interpreter (python312Packages.open-interpreter)
+- open-interpreter.dist (python312Packages.open-interpreter.dist)
+- pentestgpt
+- pentestgpt.dist
+- python311Packages.accelerate
+- python311Packages.accelerate.dist
+- python311Packages.anthropic
+- python311Packages.anthropic.dist
+- python311Packages.argos-translate-files
+- python311Packages.argos-translate-files.dist
+- python311Packages.argostranslate
+- python311Packages.argostranslate.dist
+- python311Packages.cltk
+- python311Packages.cltk.dist
+- python311Packages.cohere
+- python311Packages.cohere.dist
+- python311Packages.colbert-ai
+- python311Packages.colbert-ai.dist
+- python311Packages.ctranslate2
+- python311Packages.ctranslate2.dist
+- python311Packages.dalle-mini
+- python311Packages.dalle-mini.dist
+- python311Packages.databricks-sdk
+- python311Packages.databricks-sdk.dist
+- python311Packages.faster-whisper
+- python311Packages.faster-whisper.dist
+- python311Packages.gradio
+- python311Packages.gradio.dist
+- python311Packages.instructor
+- python311Packages.instructor.dist
+- python311Packages.k-diffusion
+- python311Packages.k-diffusion.dist
+- python311Packages.langchain
+- python311Packages.langchain-aws
+- python311Packages.langchain-aws.dist
+- python311Packages.langchain-azure-dynamic-sessions
+- python311Packages.langchain-azure-dynamic-sessions.dist
+- python311Packages.langchain-community
+- python311Packages.langchain-community.dist
+- python311Packages.langchain-core
+- python311Packages.langchain-core.dist
+- python311Packages.langchain-huggingface
+- python311Packages.langchain-huggingface.dist
+- python311Packages.langchain-mongodb
+- python311Packages.langchain-mongodb.dist
+- python311Packages.langchain-ollama
+- python311Packages.langchain-ollama.dist
+- python311Packages.langchain-openai
+- python311Packages.langchain-openai.dist
+- python311Packages.langchain-standard-tests
+- python311Packages.langchain-standard-tests.dist
+- python311Packages.langchain-text-splitters
+- python311Packages.langchain-text-splitters.dist
+- python311Packages.langchain.dist
+- python311Packages.langgraph
+- python311Packages.langgraph-checkpoint
+- python311Packages.langgraph-checkpoint-duckdb
+- python311Packages.langgraph-checkpoint-duckdb.dist
+- python311Packages.langgraph-checkpoint-postgres
+- python311Packages.langgraph-checkpoint-postgres.dist
+- python311Packages.langgraph-checkpoint-sqlite
+- python311Packages.langgraph-checkpoint-sqlite.dist
+- python311Packages.langgraph-checkpoint.dist
+- python311Packages.langgraph.dist
+- python311Packages.langsmith
+- python311Packages.langsmith.dist
+- python311Packages.libretranslate
+- python311Packages.libretranslate.dist
+- python311Packages.litellm
+- python311Packages.litellm.dist
+- python311Packages.llama-index-embeddings-huggingface
+- python311Packages.llama-index-embeddings-huggingface.dist
+- python311Packages.llama-index-llms-openai-like
+- python311Packages.llama-index-llms-openai-like.dist
+- python311Packages.llmx
+- python311Packages.llmx.dist
+- python311Packages.manifest-ml
+- python311Packages.manifest-ml.dist
+- python311Packages.mlflow
+- python311Packages.mlflow.dist
+- python311Packages.open-clip-torch
+- python311Packages.open-clip-torch.dist
+- python311Packages.open-interpreter
+- python311Packages.open-interpreter.dist
+- python311Packages.optimum
+- python311Packages.optimum.dist
+- python311Packages.outlines
+- python311Packages.outlines.dist
+- python311Packages.peft
+- python311Packages.peft.dist
+- python311Packages.sagemaker
+- python311Packages.sagemaker-mlflow
+- python311Packages.sagemaker-mlflow.dist
+- python311Packages.sagemaker.dist
+- python311Packages.sentence-transformers
+- python311Packages.sentence-transformers.dist
+- python311Packages.spacy-transformers
+- python311Packages.spacy-transformers.dist
+- python311Packages.stanza
+- python311Packages.stanza.dist
+- python311Packages.tinygrad
+- python311Packages.tinygrad.dist
+- python311Packages.tokenizers
+- python311Packages.tokenizers.dist
+- python311Packages.torchinfo
+- python311Packages.torchinfo.dist
+- python311Packages.transformers
+- python311Packages.transformers.dist
+- python311Packages.translatehtml
+- python311Packages.translatehtml.dist
+- python311Packages.txtai
+- python311Packages.txtai.dist
+- python311Packages.vqgan-jax
+- python311Packages.vqgan-jax.dist
+- python312Packages.accelerate
+- python312Packages.accelerate.dist
+- python312Packages.anthropic
+- python312Packages.anthropic.dist
+- python312Packages.argos-translate-files
+- python312Packages.argos-translate-files.dist
+- python312Packages.argostranslate
+- python312Packages.argostranslate.dist
+- python312Packages.cohere
+- python312Packages.cohere.dist
+- python312Packages.colbert-ai
+- python312Packages.colbert-ai.dist
+- python312Packages.ctranslate2
+- python312Packages.ctranslate2.dist
+- python312Packages.dalle-mini
+- python312Packages.dalle-mini.dist
+- python312Packages.databricks-sdk
+- python312Packages.databricks-sdk.dist
+- python312Packages.faster-whisper
+- python312Packages.faster-whisper.dist
+- python312Packages.gradio
+- python312Packages.gradio.dist
+- python312Packages.instructor
+- python312Packages.instructor.dist
+- python312Packages.k-diffusion
+- python312Packages.k-diffusion.dist
+- python312Packages.langchain
+- python312Packages.langchain-aws
+- python312Packages.langchain-aws.dist
+- python312Packages.langchain-azure-dynamic-sessions
+- python312Packages.langchain-azure-dynamic-sessions.dist
+- python312Packages.langchain-community
+- python312Packages.langchain-community.dist
+- python312Packages.langchain-core
+- python312Packages.langchain-core.dist
+- python312Packages.langchain-huggingface
+- python312Packages.langchain-huggingface.dist
+- python312Packages.langchain-mongodb
+- python312Packages.langchain-mongodb.dist
+- python312Packages.langchain-ollama
+- python312Packages.langchain-ollama.dist
+- python312Packages.langchain-openai
+- python312Packages.langchain-openai.dist
+- python312Packages.langchain-standard-tests
+- python312Packages.langchain-standard-tests.dist
+- python312Packages.langchain-text-splitters
+- python312Packages.langchain-text-splitters.dist
+- python312Packages.langchain.dist
+- python312Packages.langgraph
+- python312Packages.langgraph-checkpoint
+- python312Packages.langgraph-checkpoint-duckdb
+- python312Packages.langgraph-checkpoint-duckdb.dist
+- python312Packages.langgraph-checkpoint-postgres
+- python312Packages.langgraph-checkpoint-postgres.dist
+- python312Packages.langgraph-checkpoint-sqlite
+- python312Packages.langgraph-checkpoint-sqlite.dist
+- python312Packages.langgraph-checkpoint.dist
+- python312Packages.langgraph.dist
+- python312Packages.langsmith
+- python312Packages.langsmith.dist
+- python312Packages.litellm
+- python312Packages.litellm.dist
+- python312Packages.llama-index-embeddings-huggingface
+- python312Packages.llama-index-embeddings-huggingface.dist
+- python312Packages.llama-index-llms-openai-like
+- python312Packages.llama-index-llms-openai-like.dist
+- python312Packages.llmx
+- python312Packages.llmx.dist
+- python312Packages.manga-ocr
+- python312Packages.manga-ocr.dist
+- python312Packages.manifest-ml
+- python312Packages.manifest-ml.dist
+- python312Packages.mlflow
+- python312Packages.mlflow.dist
+- python312Packages.open-clip-torch
+- python312Packages.open-clip-torch.dist
+- python312Packages.optimum
+- python312Packages.optimum.dist
+- python312Packages.outlines
+- python312Packages.outlines.dist
+- python312Packages.peft
+- python312Packages.peft.dist
+- python312Packages.sagemaker
+- python312Packages.sagemaker-mlflow
+- python312Packages.sagemaker-mlflow.dist
+- python312Packages.sagemaker.dist
+- python312Packages.sentence-transformers
+- python312Packages.sentence-transformers.dist
+- python312Packages.spacy-transformers
+- python312Packages.spacy-transformers.dist
+- python312Packages.stanza
+- python312Packages.stanza.dist
+- python312Packages.tinygrad
+- python312Packages.tinygrad.dist
+- python312Packages.tokenizers
+- python312Packages.tokenizers.dist
+- python312Packages.torchinfo
+- python312Packages.torchinfo.dist
+- python312Packages.transformers
+- python312Packages.transformers.dist
+- python312Packages.translatehtml
+- python312Packages.translatehtml.dist
+- python312Packages.txtai
+- python312Packages.txtai.dist
+- python312Packages.vqgan-jax
+- python312Packages.vqgan-jax.dist
+- rclip
+- rclip.dist
+- shell-gpt
+- shell-gpt.dist
+- vimPlugins.aider-nvim
+- whisper-ctranslate2
+- whisper-ctranslate2.dist
+- wyoming-faster-whisper
+- wyoming-faster-whisper.dist
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 66 packages marked as broken and skipped:
+
+- dbx
+- dbx.dist
+- khoj
+- khoj.dist
+- libretranslate
+- libretranslate.dist
+- open-interpreter
+- open-interpreter.dist
+- open-webui
+- open-webui.dist
+- private-gpt
+- private-gpt.dist
+- python311Packages.argos-translate-files
+- python311Packages.argos-translate-files.dist
+- python311Packages.argostranslate
+- python311Packages.argostranslate.dist
+- python311Packages.haystack-ai
+- python311Packages.haystack-ai.dist
+- python311Packages.langchain-huggingface
+- python311Packages.langchain-huggingface.dist
+- python311Packages.libretranslate
+- python311Packages.libretranslate.dist
+- python311Packages.llama-index-embeddings-huggingface
+- python311Packages.llama-index-embeddings-huggingface.dist
+- python311Packages.manifest-ml
+- python311Packages.manifest-ml.dist
+- python311Packages.open-clip-torch
+- python311Packages.open-clip-torch.dist
+- python311Packages.open-interpreter
+- python311Packages.open-interpreter.dist
+- python311Packages.private-gpt
+- python311Packages.private-gpt.dist
+- python311Packages.sentence-transformers
+- python311Packages.sentence-transformers.dist
+- python311Packages.translatehtml
+- python311Packages.translatehtml.dist
+- python311Packages.txtai
+- python311Packages.txtai.dist
+- python312Packages.argos-translate-files
+- python312Packages.argos-translate-files.dist
+- python312Packages.argostranslate
+- python312Packages.argostranslate.dist
+- python312Packages.haystack-ai
+- python312Packages.haystack-ai.dist
+- python312Packages.langchain-huggingface
+- python312Packages.langchain-huggingface.dist
+- python312Packages.libretranslate
+- python312Packages.libretranslate.dist
+- python312Packages.llama-index-embeddings-huggingface
+- python312Packages.llama-index-embeddings-huggingface.dist
+- python312Packages.manifest-ml
+- python312Packages.manifest-ml.dist
+- python312Packages.open-clip-torch
+- python312Packages.open-clip-torch.dist
+- python312Packages.open-interpreter
+- python312Packages.open-interpreter.dist
+- python312Packages.private-gpt
+- python312Packages.private-gpt.dist
+- python312Packages.sentence-transformers
+- python312Packages.sentence-transformers.dist
+- python312Packages.translatehtml
+- python312Packages.translatehtml.dist
+- python312Packages.txtai
+- python312Packages.txtai.dist
+- rclip
+- rclip.dist
+
+  :x: 32 packages failed to build:
+
+- openllm
+- openllm.dist
+- python311Packages.accelerate
+- python311Packages.accelerate.dist
+- python311Packages.cltk
+- python311Packages.cltk.dist
+- python311Packages.colbert-ai
+- python311Packages.colbert-ai.dist
+- python311Packages.gradio
+- python311Packages.gradio.dist
+- python311Packages.k-diffusion
+- python311Packages.k-diffusion.dist
+- python311Packages.peft
+- python311Packages.peft.dist
+- python311Packages.spacy-transformers
+- python311Packages.spacy-transformers.dist
+- python311Packages.stanza
+- python311Packages.stanza.dist
+- python312Packages.accelerate
+- python312Packages.accelerate.dist
+- python312Packages.colbert-ai
+- python312Packages.colbert-ai.dist
+- python312Packages.gradio
+- python312Packages.gradio.dist
+- python312Packages.k-diffusion
+- python312Packages.k-diffusion.dist
+- python312Packages.peft
+- python312Packages.peft.dist
+- python312Packages.spacy-transformers
+- python312Packages.spacy-transformers.dist
+- python312Packages.stanza
+- python312Packages.stanza.dist
+
+  :white_check_mark: 173 packages built:
+
+- aider-chat
+- aider-chat.dist
+- datatrove
+- datatrove.dist
+- mlflow-server
+- mlflow-server.dist
+- mokuro
+- mokuro.dist
+- pentestgpt
+- pentestgpt.dist
+- python311Packages.anthropic
+- python311Packages.anthropic.dist
+- python311Packages.chromadb
+- python311Packages.chromadb.dist
+- python311Packages.cohere
+- python311Packages.cohere.dist
+- python311Packages.ctranslate2
+- python311Packages.ctranslate2.dist
+- python311Packages.databricks-sdk
+- python311Packages.databricks-sdk.dist
+- python311Packages.fastembed
+- python311Packages.fastembed.dist
+- python311Packages.faster-whisper
+- python311Packages.faster-whisper.dist
+- python311Packages.instructor
+- python311Packages.instructor.dist
+- python311Packages.langchain
+- python311Packages.langchain-aws
+- python311Packages.langchain-aws.dist
+- python311Packages.langchain-azure-dynamic-sessions
+- python311Packages.langchain-azure-dynamic-sessions.dist
+- python311Packages.langchain-chroma
+- python311Packages.langchain-chroma.dist
+- python311Packages.langchain-community
+- python311Packages.langchain-community.dist
+- python311Packages.langchain-core
+- python311Packages.langchain-core.dist
+- python311Packages.langchain-mongodb
+- python311Packages.langchain-mongodb.dist
+- python311Packages.langchain-ollama
+- python311Packages.langchain-ollama.dist
+- python311Packages.langchain-openai
+- python311Packages.langchain-openai.dist
+- python311Packages.langchain-standard-tests
+- python311Packages.langchain-standard-tests.dist
+- python311Packages.langchain-text-splitters
+- python311Packages.langchain-text-splitters.dist
+- python311Packages.langchain.dist
+- python311Packages.langgraph
+- python311Packages.langgraph-checkpoint
+- python311Packages.langgraph-checkpoint-duckdb
+- python311Packages.langgraph-checkpoint-duckdb.dist
+- python311Packages.langgraph-checkpoint-postgres
+- python311Packages.langgraph-checkpoint-postgres.dist
+- python311Packages.langgraph-checkpoint-sqlite
+- python311Packages.langgraph-checkpoint-sqlite.dist
+- python311Packages.langgraph-checkpoint.dist
+- python311Packages.langgraph.dist
+- python311Packages.langsmith
+- python311Packages.langsmith.dist
+- python311Packages.litellm
+- python311Packages.litellm.dist
+- python311Packages.llama-index
+- python311Packages.llama-index-cli
+- python311Packages.llama-index-cli.dist
+- python311Packages.llama-index-llms-openai-like
+- python311Packages.llama-index-llms-openai-like.dist
+- python311Packages.llama-index-vector-stores-chroma
+- python311Packages.llama-index-vector-stores-chroma.dist
+- python311Packages.llama-index.dist
+- python311Packages.llmx
+- python311Packages.llmx.dist
+- python311Packages.mlflow
+- python311Packages.mlflow.dist
+- python311Packages.optimum
+- python311Packages.optimum.dist
+- python311Packages.outlines
+- python311Packages.outlines.dist
+- python311Packages.sagemaker
+- python311Packages.sagemaker-mlflow
+- python311Packages.sagemaker-mlflow.dist
+- python311Packages.sagemaker.dist
+- python311Packages.tokenizers
+- python311Packages.tokenizers.dist
+- python311Packages.torchinfo
+- python311Packages.torchinfo.dist
+- python311Packages.transformers
+- python311Packages.transformers.dist
+- python312Packages.anthropic
+- python312Packages.anthropic.dist
+- python312Packages.chromadb
+- python312Packages.chromadb.dist
+- python312Packages.cohere
+- python312Packages.cohere.dist
+- python312Packages.ctranslate2
+- python312Packages.ctranslate2.dist
+- python312Packages.databricks-sdk
+- python312Packages.databricks-sdk.dist
+- python312Packages.fastembed
+- python312Packages.fastembed.dist
+- python312Packages.faster-whisper
+- python312Packages.faster-whisper.dist
+- python312Packages.instructor
+- python312Packages.instructor.dist
+- python312Packages.langchain
+- python312Packages.langchain-aws
+- python312Packages.langchain-aws.dist
+- python312Packages.langchain-azure-dynamic-sessions
+- python312Packages.langchain-azure-dynamic-sessions.dist
+- python312Packages.langchain-chroma
+- python312Packages.langchain-chroma.dist
+- python312Packages.langchain-community
+- python312Packages.langchain-community.dist
+- python312Packages.langchain-core
+- python312Packages.langchain-core.dist
+- python312Packages.langchain-mongodb
+- python312Packages.langchain-mongodb.dist
+- python312Packages.langchain-ollama
+- python312Packages.langchain-ollama.dist
+- python312Packages.langchain-openai
+- python312Packages.langchain-openai.dist
+- python312Packages.langchain-standard-tests
+- python312Packages.langchain-standard-tests.dist
+- python312Packages.langchain-text-splitters
+- python312Packages.langchain-text-splitters.dist
+- python312Packages.langchain.dist
+- python312Packages.langgraph
+- python312Packages.langgraph-checkpoint
+- python312Packages.langgraph-checkpoint-duckdb
+- python312Packages.langgraph-checkpoint-duckdb.dist
+- python312Packages.langgraph-checkpoint-postgres
+- python312Packages.langgraph-checkpoint-postgres.dist
+- python312Packages.langgraph-checkpoint-sqlite
+- python312Packages.langgraph-checkpoint-sqlite.dist
+- python312Packages.langgraph-checkpoint.dist
+- python312Packages.langgraph.dist
+- python312Packages.langsmith
+- python312Packages.langsmith.dist
+- python312Packages.litellm
+- python312Packages.litellm.dist
+- python312Packages.llama-index
+- python312Packages.llama-index-cli
+- python312Packages.llama-index-cli.dist
+- python312Packages.llama-index-llms-openai-like
+- python312Packages.llama-index-llms-openai-like.dist
+- python312Packages.llama-index-vector-stores-chroma
+- python312Packages.llama-index-vector-stores-chroma.dist
+- python312Packages.llama-index.dist
+- python312Packages.llmx
+- python312Packages.llmx.dist
+- python312Packages.manga-ocr
+- python312Packages.manga-ocr.dist
+- python312Packages.mlflow
+- python312Packages.mlflow.dist
+- python312Packages.optimum
+- python312Packages.optimum.dist
+- python312Packages.outlines
+- python312Packages.outlines.dist
+- python312Packages.sagemaker
+- python312Packages.sagemaker-mlflow
+- python312Packages.sagemaker-mlflow.dist
+- python312Packages.sagemaker.dist
+- python312Packages.tokenizers
+- python312Packages.tokenizers.dist
+- python312Packages.torchinfo
+- python312Packages.torchinfo.dist
+- python312Packages.transformers
+- python312Packages.transformers.dist
+- shell-gpt
+- shell-gpt.dist
+- vimPlugins.aider-nvim
+- wyoming-faster-whisper
+- wyoming-faster-whisper.dist
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 62 packages marked as broken and skipped:
+
+- dbx
+- dbx.dist
+- khoj
+- khoj.dist
+- libretranslate
+- libretranslate.dist
+- open-interpreter
+- open-interpreter.dist
+- private-gpt
+- private-gpt.dist
+- python311Packages.cltk
+- python311Packages.cltk.dist
+- python311Packages.dalle-mini
+- python311Packages.dalle-mini.dist
+- python311Packages.haystack-ai
+- python311Packages.haystack-ai.dist
+- python311Packages.k-diffusion
+- python311Packages.k-diffusion.dist
+- python311Packages.libretranslate
+- python311Packages.libretranslate.dist
+- python311Packages.llama-index
+- python311Packages.llama-index-cli
+- python311Packages.llama-index-cli.dist
+- python311Packages.llama-index-embeddings-huggingface
+- python311Packages.llama-index-embeddings-huggingface.dist
+- python311Packages.llama-index-llms-openai-like
+- python311Packages.llama-index-llms-openai-like.dist
+- python311Packages.llama-index-vector-stores-chroma
+- python311Packages.llama-index-vector-stores-chroma.dist
+- python311Packages.llama-index.dist
+- python311Packages.open-interpreter
+- python311Packages.open-interpreter.dist
+- python311Packages.private-gpt
+- python311Packages.private-gpt.dist
+- python311Packages.spacy-transformers
+- python311Packages.spacy-transformers.dist
+- python312Packages.dalle-mini
+- python312Packages.dalle-mini.dist
+- python312Packages.haystack-ai
+- python312Packages.haystack-ai.dist
+- python312Packages.k-diffusion
+- python312Packages.k-diffusion.dist
+- python312Packages.libretranslate
+- python312Packages.libretranslate.dist
+- python312Packages.llama-index
+- python312Packages.llama-index-cli
+- python312Packages.llama-index-cli.dist
+- python312Packages.llama-index-embeddings-huggingface
+- python312Packages.llama-index-embeddings-huggingface.dist
+- python312Packages.llama-index-llms-openai-like
+- python312Packages.llama-index-llms-openai-like.dist
+- python312Packages.llama-index-vector-stores-chroma
+- python312Packages.llama-index-vector-stores-chroma.dist
+- python312Packages.llama-index.dist
+- python312Packages.open-interpreter
+- python312Packages.open-interpreter.dist
+- python312Packages.private-gpt
+- python312Packages.private-gpt.dist
+- python312Packages.spacy-transformers
+- python312Packages.spacy-transformers.dist
+- tts
+- tts.dist
+
+  :x: 58 packages failed to build:
+
+- open-webui
+- open-webui.dist
+- openllm
+- openllm.dist
+- python311Packages.accelerate
+- python311Packages.accelerate.dist
+- python311Packages.argos-translate-files
+- python311Packages.argos-translate-files.dist
+- python311Packages.argostranslate
+- python311Packages.argostranslate.dist
+- python311Packages.colbert-ai
+- python311Packages.colbert-ai.dist
+- python311Packages.gradio
+- python311Packages.gradio.dist
+- python311Packages.langchain-huggingface
+- python311Packages.langchain-huggingface.dist
+- python311Packages.manifest-ml
+- python311Packages.manifest-ml.dist
+- python311Packages.open-clip-torch
+- python311Packages.open-clip-torch.dist
+- python311Packages.peft
+- python311Packages.peft.dist
+- python311Packages.sentence-transformers
+- python311Packages.sentence-transformers.dist
+- python311Packages.stanza
+- python311Packages.stanza.dist
+- python311Packages.translatehtml
+- python311Packages.translatehtml.dist
+- python311Packages.txtai
+- python311Packages.txtai.dist
+- python312Packages.accelerate
+- python312Packages.accelerate.dist
+- python312Packages.argos-translate-files
+- python312Packages.argos-translate-files.dist
+- python312Packages.argostranslate
+- python312Packages.argostranslate.dist
+- python312Packages.colbert-ai
+- python312Packages.colbert-ai.dist
+- python312Packages.gradio
+- python312Packages.gradio.dist
+- python312Packages.langchain-huggingface
+- python312Packages.langchain-huggingface.dist
+- python312Packages.manifest-ml
+- python312Packages.manifest-ml.dist
+- python312Packages.open-clip-torch
+- python312Packages.open-clip-torch.dist
+- python312Packages.peft
+- python312Packages.peft.dist
+- python312Packages.sentence-transformers
+- python312Packages.sentence-transformers.dist
+- python312Packages.stanza
+- python312Packages.stanza.dist
+- python312Packages.translatehtml
+- python312Packages.translatehtml.dist
+- python312Packages.txtai
+- python312Packages.txtai.dist
+- rclip
+- rclip.dist
+
+  :white_check_mark: 163 packages built:
+
+- aider-chat
+- aider-chat.dist
+- datatrove
+- datatrove.dist
+- mlflow-server
+- mlflow-server.dist
+- mokuro
+- mokuro.dist
+- pentestgpt
+- pentestgpt.dist
+- python311Packages.anthropic
+- python311Packages.anthropic.dist
+- python311Packages.chromadb
+- python311Packages.chromadb.dist
+- python311Packages.cohere
+- python311Packages.cohere.dist
+- python311Packages.ctranslate2
+- python311Packages.ctranslate2.dist
+- python311Packages.databricks-sdk
+- python311Packages.databricks-sdk.dist
+- python311Packages.fastembed
+- python311Packages.fastembed.dist
+- python311Packages.faster-whisper
+- python311Packages.faster-whisper.dist
+- python311Packages.instructor
+- python311Packages.instructor.dist
+- python311Packages.langchain
+- python311Packages.langchain-aws
+- python311Packages.langchain-aws.dist
+- python311Packages.langchain-azure-dynamic-sessions
+- python311Packages.langchain-azure-dynamic-sessions.dist
+- python311Packages.langchain-chroma
+- python311Packages.langchain-chroma.dist
+- python311Packages.langchain-community
+- python311Packages.langchain-community.dist
+- python311Packages.langchain-core
+- python311Packages.langchain-core.dist
+- python311Packages.langchain-mongodb
+- python311Packages.langchain-mongodb.dist
+- python311Packages.langchain-ollama
+- python311Packages.langchain-ollama.dist
+- python311Packages.langchain-openai
+- python311Packages.langchain-openai.dist
+- python311Packages.langchain-standard-tests
+- python311Packages.langchain-standard-tests.dist
+- python311Packages.langchain-text-splitters
+- python311Packages.langchain-text-splitters.dist
+- python311Packages.langchain.dist
+- python311Packages.langgraph
+- python311Packages.langgraph-checkpoint
+- python311Packages.langgraph-checkpoint-duckdb
+- python311Packages.langgraph-checkpoint-duckdb.dist
+- python311Packages.langgraph-checkpoint-postgres
+- python311Packages.langgraph-checkpoint-postgres.dist
+- python311Packages.langgraph-checkpoint-sqlite
+- python311Packages.langgraph-checkpoint-sqlite.dist
+- python311Packages.langgraph-checkpoint.dist
+- python311Packages.langgraph.dist
+- python311Packages.langsmith
+- python311Packages.langsmith.dist
+- python311Packages.litellm
+- python311Packages.litellm.dist
+- python311Packages.llmx
+- python311Packages.llmx.dist
+- python311Packages.mlflow
+- python311Packages.mlflow.dist
+- python311Packages.optimum
+- python311Packages.optimum.dist
+- python311Packages.outlines
+- python311Packages.outlines.dist
+- python311Packages.sagemaker
+- python311Packages.sagemaker-mlflow
+- python311Packages.sagemaker-mlflow.dist
+- python311Packages.sagemaker.dist
+- python311Packages.tokenizers
+- python311Packages.tokenizers.dist
+- python311Packages.torchinfo
+- python311Packages.torchinfo.dist
+- python311Packages.transformers
+- python311Packages.transformers.dist
+- python311Packages.vqgan-jax
+- python311Packages.vqgan-jax.dist
+- python312Packages.anthropic
+- python312Packages.anthropic.dist
+- python312Packages.chromadb
+- python312Packages.chromadb.dist
+- python312Packages.cohere
+- python312Packages.cohere.dist
+- python312Packages.ctranslate2
+- python312Packages.ctranslate2.dist
+- python312Packages.databricks-sdk
+- python312Packages.databricks-sdk.dist
+- python312Packages.fastembed
+- python312Packages.fastembed.dist
+- python312Packages.faster-whisper
+- python312Packages.faster-whisper.dist
+- python312Packages.instructor
+- python312Packages.instructor.dist
+- python312Packages.langchain
+- python312Packages.langchain-aws
+- python312Packages.langchain-aws.dist
+- python312Packages.langchain-azure-dynamic-sessions
+- python312Packages.langchain-azure-dynamic-sessions.dist
+- python312Packages.langchain-chroma
+- python312Packages.langchain-chroma.dist
+- python312Packages.langchain-community
+- python312Packages.langchain-community.dist
+- python312Packages.langchain-core
+- python312Packages.langchain-core.dist
+- python312Packages.langchain-mongodb
+- python312Packages.langchain-mongodb.dist
+- python312Packages.langchain-ollama
+- python312Packages.langchain-ollama.dist
+- python312Packages.langchain-openai
+- python312Packages.langchain-openai.dist
+- python312Packages.langchain-standard-tests
+- python312Packages.langchain-standard-tests.dist
+- python312Packages.langchain-text-splitters
+- python312Packages.langchain-text-splitters.dist
+- python312Packages.langchain.dist
+- python312Packages.langgraph
+- python312Packages.langgraph-checkpoint
+- python312Packages.langgraph-checkpoint-duckdb
+- python312Packages.langgraph-checkpoint-duckdb.dist
+- python312Packages.langgraph-checkpoint-postgres
+- python312Packages.langgraph-checkpoint-postgres.dist
+- python312Packages.langgraph-checkpoint-sqlite
+- python312Packages.langgraph-checkpoint-sqlite.dist
+- python312Packages.langgraph-checkpoint.dist
+- python312Packages.langgraph.dist
+- python312Packages.langsmith
+- python312Packages.langsmith.dist
+- python312Packages.litellm
+- python312Packages.litellm.dist
+- python312Packages.llmx
+- python312Packages.llmx.dist
+- python312Packages.manga-ocr
+- python312Packages.manga-ocr.dist
+- python312Packages.mlflow
+- python312Packages.mlflow.dist
+- python312Packages.optimum
+- python312Packages.optimum.dist
+- python312Packages.outlines
+- python312Packages.outlines.dist
+- python312Packages.sagemaker
+- python312Packages.sagemaker-mlflow
+- python312Packages.sagemaker-mlflow.dist
+- python312Packages.sagemaker.dist
+- python312Packages.tokenizers
+- python312Packages.tokenizers.dist
+- python312Packages.torchinfo
+- python312Packages.torchinfo.dist
+- python312Packages.transformers
+- python312Packages.transformers.dist
+- python312Packages.vqgan-jax
+- python312Packages.vqgan-jax.dist
+- shell-gpt
+- shell-gpt.dist
+- vimPlugins.aider-nvim
+- whisper-ctranslate2
+- whisper-ctranslate2.dist
+- wyoming-faster-whisper
+- wyoming-faster-whisper.dist

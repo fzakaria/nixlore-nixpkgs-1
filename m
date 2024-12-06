@@ -1,13 +1,13 @@
-From: "ajgon" <ajgon@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libinput-three-finger-drag: init at 0.1
-Date: Fri, 06 Dec 2024 20:50:05 +0000
-Message-ID: <362559.rc1873973899@nixpkgs.nixlore.dev>
+Date: Fri, 06 Dec 2024 20:56:25 +0000
+Message-ID: <362559.rc1873983573@nixpkgs.nixlore.dev>
 In-Reply-To: <362559.rc1873969534@nixpkgs.nixlore.dev>
 References: <362559@nixpkgs.nixlore.dev> <362559.rc1873969534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362559#discussion_r1873973899
-X-GitHub-Login: ajgon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362559#discussion_r1873983573
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    repo = "libinput-three-finger-drag";
 > +    rev = "master";
 
-The version tag in the original repository is unfortunately broken. What I can do, is to use commit hash instead of master - does it make more sense here?
+Yup — do `rev = "<commit SHA>"` and rename the version to `0.1-unstable-YYYY-MM-DD`, where YYYY-MM-DD is the date of the commit

@@ -1,25 +1,123 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] parallel: fix strictDeps
-Date: Fri, 06 Dec 2024 17:12:22 +0000
-Message-ID: <362116.rc1873723995@nixpkgs.nixlore.dev>
-In-Reply-To: <362116.rc1873649847@nixpkgs.nixlore.dev>
-References: <362116@nixpkgs.nixlore.dev> <362116.rc1873649847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pycrdt: 0.10.7 -> 0.10.8
+Date: Fri, 06 Dec 2024 17:13:16 +0000
+Message-ID: <362488.c2523770160@nixpkgs.nixlore.dev>
+In-Reply-To: <362488@nixpkgs.nixlore.dev>
+References: <362488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362116#discussion_r1873723995
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362488#issuecomment-2523770160
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/parallel/default.nix b/pkgs/tools/misc/parallel/default.nix
-> @@ -11,7 +11,8 @@ stdenv.mkDerivation rec {
->  
->    outputs = [ "out" "man" "doc" ];
->  
-> -  nativeBuildInputs = [ makeWrapper ];
-> +  strictDeps = true;
-> +  nativeBuildInputs = [ makeWrapper perl ];
->    buildInputs = [ perl procps ];
+## `nixpkgs-review` result
 
-yep, for the patched shebangs
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 362488`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 20 packages built:
+
+- python311Packages.jupyter-collaboration
+- python311Packages.jupyter-collaboration.dist
+- python311Packages.jupyter-server-ydoc
+- python311Packages.jupyter-server-ydoc.dist
+- python311Packages.jupyter-ydoc
+- python311Packages.jupyter-ydoc.dist
+- python311Packages.pycrdt
+- python311Packages.pycrdt-websocket
+- python311Packages.pycrdt-websocket.dist
+- python311Packages.pycrdt.dist
+- python312Packages.jupyter-collaboration
+- python312Packages.jupyter-collaboration.dist
+- python312Packages.jupyter-server-ydoc
+- python312Packages.jupyter-server-ydoc.dist
+- python312Packages.jupyter-ydoc
+- python312Packages.jupyter-ydoc.dist
+- python312Packages.pycrdt
+- python312Packages.pycrdt-websocket
+- python312Packages.pycrdt-websocket.dist
+- python312Packages.pycrdt.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 20 packages built:
+
+- python311Packages.jupyter-collaboration
+- python311Packages.jupyter-collaboration.dist
+- python311Packages.jupyter-server-ydoc
+- python311Packages.jupyter-server-ydoc.dist
+- python311Packages.jupyter-ydoc
+- python311Packages.jupyter-ydoc.dist
+- python311Packages.pycrdt
+- python311Packages.pycrdt-websocket
+- python311Packages.pycrdt-websocket.dist
+- python311Packages.pycrdt.dist
+- python312Packages.jupyter-collaboration
+- python312Packages.jupyter-collaboration.dist
+- python312Packages.jupyter-server-ydoc
+- python312Packages.jupyter-server-ydoc.dist
+- python312Packages.jupyter-ydoc
+- python312Packages.jupyter-ydoc.dist
+- python312Packages.pycrdt
+- python312Packages.pycrdt-websocket
+- python312Packages.pycrdt-websocket.dist
+- python312Packages.pycrdt.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 20 packages built:
+
+- python311Packages.jupyter-collaboration
+- python311Packages.jupyter-collaboration.dist
+- python311Packages.jupyter-server-ydoc
+- python311Packages.jupyter-server-ydoc.dist
+- python311Packages.jupyter-ydoc
+- python311Packages.jupyter-ydoc.dist
+- python311Packages.pycrdt
+- python311Packages.pycrdt-websocket
+- python311Packages.pycrdt-websocket.dist
+- python311Packages.pycrdt.dist
+- python312Packages.jupyter-collaboration
+- python312Packages.jupyter-collaboration.dist
+- python312Packages.jupyter-server-ydoc
+- python312Packages.jupyter-server-ydoc.dist
+- python312Packages.jupyter-ydoc
+- python312Packages.jupyter-ydoc.dist
+- python312Packages.pycrdt
+- python312Packages.pycrdt-websocket
+- python312Packages.pycrdt-websocket.dist
+- python312Packages.pycrdt.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 20 packages built:
+
+- python311Packages.jupyter-collaboration
+- python311Packages.jupyter-collaboration.dist
+- python311Packages.jupyter-server-ydoc
+- python311Packages.jupyter-server-ydoc.dist
+- python311Packages.jupyter-ydoc
+- python311Packages.jupyter-ydoc.dist
+- python311Packages.pycrdt
+- python311Packages.pycrdt-websocket
+- python311Packages.pycrdt-websocket.dist
+- python311Packages.pycrdt.dist
+- python312Packages.jupyter-collaboration
+- python312Packages.jupyter-collaboration.dist
+- python312Packages.jupyter-server-ydoc
+- python312Packages.jupyter-server-ydoc.dist
+- python312Packages.jupyter-ydoc
+- python312Packages.jupyter-ydoc.dist
+- python312Packages.pycrdt
+- python312Packages.pycrdt-websocket
+- python312Packages.pycrdt-websocket.dist
+- python312Packages.pycrdt.dist

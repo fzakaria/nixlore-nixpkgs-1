@@ -1,26 +1,29 @@
-From: "mitchallain" <mitchallain@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stdenv: `runPhase` returns status
-Date: Thu, 05 Dec 2024 23:49:45 +0000
-Message-ID: <330751.c2521740883@nixpkgs.nixlore.dev>
-In-Reply-To: <330751@nixpkgs.nixlore.dev>
-References: <330751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] k3s: add airgap images to passthru attributes
+Date: Fri, 06 Dec 2024 01:57:07 +0000
+Message-ID: <330838.rc1872462024@nixpkgs.nixlore.dev>
+In-Reply-To: <330838.patch.eeacf85fb9e4@nixpkgs.nixlore.dev>
+References: <330838@nixpkgs.nixlore.dev> <330838.patch.eeacf85fb9e4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330751#issuecomment-2521740883
-X-GitHub-Login: mitchallain
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330838#discussion_r1872462024
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To further characterize the two options that I proposed here:
+> diff --git a/pkgs/applications/networking/cluster/k3s/builder.nix b/pkgs/applications/networking/cluster/k3s/builder.nix
+> @@ -122,6 +125,39 @@ let
+> [...]
+> +  # aarch64 (arm64) and x86_64 (amd64), aborts on other architectures.
+> +  airgapImages = fetchurl (
+> +    if stdenv.isAarch64 then
+> +      imagesVersions.${findImagesArchive "arm64"}
+> +    else if stdenv.isx86_64 then
+> +      imagesVersions.${findImagesArchive "amd64"}
+> +    else
+> +      abort "k3s: airgap images cannot be found automatically for architecture ${stdenv.hostPlatform.linuxArch}, consider using an image archive with an explicit architecture."
 
-Option A: ERR trap handler
-- Any pipeline, list, or compound command with a non-zero exit status will trigger the trap handler and set retval nonzero
-- Remaining commands in the stdenv phase variable / function may be executed
+FYI don't use abort in nixpkgs unless absolutely needed, use throw instead because that doesn't abort evaluation when evaluating the whole set.
 
-Option B: subshell with errexit option ([see above reply](https://github.com/NixOS/nixpkgs/pull/330751#issuecomment-2515440734))
-- Any pipeline, list, or compound command with a non-zero exit status will cause the subshell to exit (but not the devshell)
-- runPhase function can capture the subshell exit status and return that val
-- Remaining commands in the phase var / function will _not_ be executed
-
-On further reflection, I'm partial to option B. It's more consistent with [popular CI execution environments](https://circleci.com/docs/configuration-reference/#default-shell-options) and achieves the goal of making runPhase more useful in the devshell.
+I'll fix it https://www.github.com/NixOS/nixpkgs/pull/341067

@@ -1,40 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "luzpaz" <luzpaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] librealsense-gui: 2.56.2 -> 2.56.3
-Date: Fri, 06 Dec 2024 09:59:41 +0000
-Message-ID: <362358.patch.5dfd070f2b63@nixpkgs.nixlore.dev>
-In-Reply-To: <362358@nixpkgs.nixlore.dev>
-References: <362358@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_rosegarden_22.12.1_=E2=86=92_24.12?=
+Date: Fri, 06 Dec 2024 10:07:53 +0000
+Message-ID: <362359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362358/commits/5dfd070f2b63f50362922120f24102a9a2427737
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/362359
+X-GitHub-Login: luzpaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/librealsense/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Package Information
 
-diff --git a/pkgs/development/libraries/librealsense/default.nix b/pkgs/development/libraries/librealsense/default.nix
-index ef311bdd0246..55c9e865ac65 100644
---- a/pkgs/development/libraries/librealsense/default.nix
-+++ b/pkgs/development/libraries/librealsense/default.nix
-@@ -23,7 +23,7 @@ assert enablePython -> pythonPackages != null;
- 
- stdenv.mkDerivation rec {
-   pname = "librealsense";
--  version = "2.56.2";
-+  version = "2.56.3";
- 
-   outputs = [ "out" "dev" ];
- 
-@@ -31,7 +31,7 @@ stdenv.mkDerivation rec {
-     owner = "IntelRealSense";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-7DO+AC9R6mnSs52ex/uIzEv7q+fS7FQ5FGYe5niap4Q=";
-+    sha256 = "sha256-Stx337mGcpMCg9DlZmvX4LPQmCSzLRFcUQPxaD/Y0Ds=";
-   };
- 
-   buildInputs = [
+- Package name: rosegarden
+- Latest released version: 24.12
+- Current version on the unstable channel: 22.12.1
+- Current version on the stable/release channel: 22.12.1
+
+## Checklist
+
+- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+## Notify maintainers
+
+@lebastr
+
+https://sourceforge.net/p/rosegarden/git/ci/master/tree/CHANGELOG
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/362359

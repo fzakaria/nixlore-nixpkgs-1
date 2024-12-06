@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "msgilligan" <msgilligan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitu: 0.26.0 -> 0.27.0
-Date: Fri, 06 Dec 2024 19:31:46 +0000
-Message-ID: <362478.c2524013769@nixpkgs.nixlore.dev>
-In-Reply-To: <362478@nixpkgs.nixlore.dev>
-References: <362478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Add optee-os, opted-client, tee-supplicant (untested rebase of PR #237613)
+Date: Fri, 06 Dec 2024 19:32:04 +0000
+Message-ID: <362293.c2524014196@nixpkgs.nixlore.dev>
+In-Reply-To: <362293@nixpkgs.nixlore.dev>
+References: <362293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362478#issuecomment-2524013769
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362293#issuecomment-2524014196
+X-GitHub-Login: msgilligan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+The conflicts have been resolved in PR #237613. Closing.

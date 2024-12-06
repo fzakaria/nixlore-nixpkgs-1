@@ -1,17 +1,17 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "Kamillaova" <Kamillaova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.minio: 7.2.10 -> 7.2.12
-Date: Fri, 06 Dec 2024 17:09:11 +0000
-Message-ID: <362485.r2485436210@nixpkgs.nixlore.dev>
-In-Reply-To: <362485@nixpkgs.nixlore.dev>
-References: <362485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] splice.nix: make pkgs splicedPackages when required
+Date: Fri, 06 Dec 2024 17:10:03 +0000
+Message-ID: <362499.c2523764161@nixpkgs.nixlore.dev>
+In-Reply-To: <362499@nixpkgs.nixlore.dev>
+References: <362499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362485#pullrequestreview-2485436210
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362499#issuecomment-2523764161
+X-GitHub-Login: Kamillaova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Can we add a `__splicedPackages = pkgs` alias (with warning?)
 
-Reviewed-by: techknowlogick <techknowlogick@users.noreply.github.com>
+AFAIK currently `__splicedPackages == pkgs` for non-cross targets

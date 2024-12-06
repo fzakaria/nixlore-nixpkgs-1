@@ -1,46 +1,25 @@
-From: "nicoo" <nicoo@mur.at>
+From: "layus" <layus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] fixup! doc: include nixdoc for `lib.fetchers`
-Date: Fri, 06 Dec 2024 15:16:00 +0000
-Message-ID: <362453.patch.ac754efeeb91@nixpkgs.nixlore.dev>
-In-Reply-To: <362453@nixpkgs.nixlore.dev>
-References: <362453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dotnet: fix packages that fail to build with strictDeps
+Date: Fri, 06 Dec 2024 15:16:23 +0000
+Message-ID: <362420.c2523471435@nixpkgs.nixlore.dev>
+In-Reply-To: <362420@nixpkgs.nixlore.dev>
+References: <362420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362453/commits/ac754efeeb91a0f14c4c0266debec95700d6e405
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362420#issuecomment-2523471435
+X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/doc-support/lib-function-docs.nix | 2 +-
- doc/redirects.json                    | 3 +++
- 2 files changed, 4 insertions(+), 1 deletion(-)
+Looks good to me, thanks !
 
-diff --git a/doc/doc-support/lib-function-docs.nix b/doc/doc-support/lib-function-docs.nix
-index ac71539ac262..0ffd8302a5a2 100644
---- a/doc/doc-support/lib-function-docs.nix
-+++ b/doc/doc-support/lib-function-docs.nix
-@@ -50,7 +50,7 @@
-     }
-     {
-       name = "fetchers";
--      description = "functions which can be reused across [fetchers](#chap-pkgs-fetchers)";
-+      description = "functions which can be reused across fetchers";
-     }
-     {
-       name = "filesystem";
-diff --git a/doc/redirects.json b/doc/redirects.json
-index 311ca1ff4af7..e35630d50c81 100644
---- a/doc/redirects.json
-+++ b/doc/redirects.json
-@@ -155,6 +155,9 @@
-   "sec-functions-library-cli": [
-     "index.html#sec-functions-library-cli"
-   ],
-+  "sec-functions-library-fetchers": [
-+    "index.html#sec-functions-library-fetchers"
-+  ],
-   "sec-functions-library-generators": [
-     "index.html#sec-functions-library-generators"
-   ],
+Le 6 décembre 2024 15:17:47 GMT+01:00, David McFarland ***@***.***> a écrit :
+>@corngood requested your review on: NixOS/nixpkgs#362420 dotnet: fix packages that fail to build with strictDeps.
+>
+>-- 
+>Reply to this email directly or view it on GitHub:
+>https://github.com/NixOS/nixpkgs/pull/362420#event-15561046639
+>You are receiving this because your review was requested.
+>
+>Message ID: ***@***.***>

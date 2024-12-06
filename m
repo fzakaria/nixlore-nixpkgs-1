@@ -1,27 +1,17 @@
-From: "NateEag" <NateEag@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] mighty-mike: init at 3.0.2-unstable
-Date: Fri, 06 Dec 2024 03:59:09 +0000
-Message-ID: <355139.rc1872536919@nixpkgs.nixlore.dev>
-In-Reply-To: <355139.rc1850341279@nixpkgs.nixlore.dev>
-References: <355139@nixpkgs.nixlore.dev> <355139.rc1850341279@nixpkgs.nixlore.dev>
+Date: Fri, 06 Dec 2024 12:39:58 +0000
+Message-ID: <355139.r2484734626@nixpkgs.nixlore.dev>
+In-Reply-To: <355139@nixpkgs.nixlore.dev>
+References: <355139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355139#discussion_r1872536919
-X-GitHub-Login: NateEag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355139#pullrequestreview-2484734626
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mi/mighty-mike/package.nix b/pkgs/by-name/mi/mighty-mike/package.nix
-> @@ -0,0 +1,59 @@
-> [...]
-> +    fetchSubmodules = true;
-> +  };
-> +
-> +  nativeBuildInputs = [
-> +    cmake
-> +    makeWrapper
-> +  ];
-> +  buildInputs = [ SDL2 ];
+Approved.
 
-@AndersonTorres Thanks! I've applied these changes and re-tested the build locally.
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>

@@ -1,53 +1,67 @@
-From: "boltzmannrain" <boltzmannrain@users.noreply.github.com>
+From: "Dmitry Ivankov" <boltzmannrain@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lib: add randomHash helper
-Date: Fri, 06 Dec 2024 23:07:46 +0000
-Message-ID: <362599@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lib: add randomHash helper
+Date: Fri, 06 Dec 2024 23:07:47 +0000
+Message-ID: <362599.patch.893351cc6b75@nixpkgs.nixlore.dev>
+In-Reply-To: <362599@nixpkgs.nixlore.dev>
+References: <362599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362599
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362599/commits/893351cc6b753290ca6d95ca32d7de77332108b4
 X-GitHub-Login: boltzmannrain
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Similar to `lib.fakeHash` but value is different each time. This is useful to avoid locking when rebuilding multiple packages and/or for multiple architectures.
+Similar to `lib.fakeHash` but value is different each time. This is
+useful to avoid locking when rebuilding multiple packages and/or for
+multiple architectures.
 
-With `lib.fakeHash` multiple `FOD` builds on same machine would assume that output with `fakeHash` can be produced so only one `FOD` build at a time would be allowed to save efforts `_if_` all those builds would produce same output with `fakeHash`. But actual reason to use `fakeHash` is letting the build fail and produce hash mismatch error with real hash value, so it makes more sense to let all fake hash FODs be different
+With `lib.fakeHash` multiple `FOD` builds on same machine would assume
+that output with `fakeHash` can be produced so only one `FOD` build at
+a time would be allowed to save efforts `_if_` all those builds would
+produce same output with `fakeHash`. But actual reason to use `fakeHash`
+is letting the build fail and produce hash mismatch error with real
+hash value, so it makes more sense to let all fake hash FODs be different
 
 Randomness code is partially borrowed from https://github.com/figsoda/rand-nix/blob/main/default.nix
 
-Admittedly this is a little ugly, but if only used during local rebuilds might be good enough.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Admittedly this is a little ugly, but if only used during local rebuilds
+might be good enough.
 ---
+ lib/default.nix         | 2 +-
+ lib/deprecated/misc.nix | 2 ++
+ 2 files changed, 3 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/362599
-base-commit: 2a5ea0028078f17849a06f95eecc79bbf4047272
+diff --git a/lib/default.nix b/lib/default.nix
+index 5b742b195d34..22906e53d55c 100644
+--- a/lib/default.nix
++++ b/lib/default.nix
+@@ -169,7 +169,7 @@ let
+       mergeAttrsWithFunc mergeAttrsConcatenateValues
+       mergeAttrsNoOverride mergeAttrByFunc mergeAttrsByFuncDefaults
+       mergeAttrsByFuncDefaultsClean mergeAttrBy
+-      fakeHash fakeSha256 fakeSha512
++      fakeHash fakeSha256 fakeSha512 randomHash
+       nixType imap;
+     inherit (self.versions)
+       splitVersion;
+diff --git a/lib/deprecated/misc.nix b/lib/deprecated/misc.nix
+index 34d1c01ce811..a4c5b9d4bfb8 100644
+--- a/lib/deprecated/misc.nix
++++ b/lib/deprecated/misc.nix
+@@ -329,6 +329,7 @@ let
+   fakeHash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+   fakeSha256 = "0000000000000000000000000000000000000000000000000000000000000000";
+   fakeSha512 = "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000";
++  randomHash = builtins.hashString "sha256" (builtins.readFile /proc/sys/kernel/random/uuid);
+ 
+ in
+ 
+@@ -346,6 +347,7 @@ in
+     fakeHash
+     fakeSha256
+     fakeSha512
++    randomHash
+     foldArgs
+     getValue
+     ifEnable

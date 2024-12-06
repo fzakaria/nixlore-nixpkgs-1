@@ -1,15 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/locate: update hardening from upstream
-Date: Fri, 06 Dec 2024 19:49:32 +0000
-Message-ID: <362126.c2524041202@nixpkgs.nixlore.dev>
-In-Reply-To: <362126@nixpkgs.nixlore.dev>
-References: <362126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.argcomplete: add patch to fix downstream issues
+Date: Fri, 06 Dec 2024 19:50:11 +0000
+Message-ID: <362121.c2524042391@nixpkgs.nixlore.dev>
+In-Reply-To: <362121@nixpkgs.nixlore.dev>
+References: <362121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362126#issuecomment-2524041202
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362121#issuecomment-2524042391
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What's the upstream commit or configuration you're referencing @SuperSandro2000?
+upstream fixed issue. updated and dropped patch for staging https://github.com/NixOS/nixpkgs/pull/362545

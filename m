@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "jwillikers" <jwillikers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] knot-dns: 3.4.2 -> 3.4.3
-Date: Fri, 06 Dec 2024 16:38:33 +0000
-Message-ID: <362403.merged.1733503113@nixpkgs.nixlore.dev>
-In-Reply-To: <362403@nixpkgs.nixlore.dev>
-References: <362403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rygel: remove unused gtk3 buildInputs
+Date: Fri, 06 Dec 2024 16:38:40 +0000
+Message-ID: <362483.r2485365110@nixpkgs.nixlore.dev>
+In-Reply-To: <362483@nixpkgs.nixlore.dev>
+References: <362483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362403
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362483#pullrequestreview-2485365110
+X-GitHub-Login: jwillikers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d871680fc446512151f14e7f0f0e2516ecfcf6f7.
+Approved.
+
+Reviewed-by: jwillikers <jwillikers@users.noreply.github.com>

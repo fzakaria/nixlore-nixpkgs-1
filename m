@@ -1,24 +1,31 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "jbgi" <jbgi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] crystal: add fish completions
-Date: Fri, 06 Dec 2024 12:52:32 +0000
-Message-ID: <362279.rc1873289300@nixpkgs.nixlore.dev>
-In-Reply-To: <362279.rc1872465084@nixpkgs.nixlore.dev>
-References: <362279@nixpkgs.nixlore.dev> <362279.rc1872465084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos-container: add support for --private-users
+Date: Fri, 06 Dec 2024 12:53:36 +0000
+Message-ID: <362210.c2523183711@nixpkgs.nixlore.dev>
+In-Reply-To: <362210@nixpkgs.nixlore.dev>
+References: <362210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362279#discussion_r1873289300
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362210#issuecomment-2523183711
+X-GitHub-Login: jbgi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/crystal/default.nix b/pkgs/development/compilers/crystal/default.nix
-> @@ -220,6 +220,8 @@ let
->  
->          install -Dm644 etc/completion.bash $out/share/bash-completion/completions/crystal
->          install -Dm644 etc/completion.zsh $out/share/zsh/site-functions/_crystal
-> +        # fish completion was introduced since 1.6.0
-> +        test -f etc/completion.fish && install -Dm644 etc/completion.fish $out/share/fish/vendor_completions.d/crystal.fish
+## `nixpkgs-review` result
 
-Simply replacing with `installShellCompletion` drops current files from `pkgs.crystal`. So added 
- `ln` after it. https://github.com/NixOS/nixpkgs/commit/7ad1c658a7057813b1058aa33c8e2d9f74604da8#diff-1205fbe1629d11896d8a36ee90fed97d79b6dbdf568bf4201483cdcf62a88318R230-R233
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 362210`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package blacklisted:
+
+- nixos-install-tools
+
+  :white_check_mark: 2 packages built:
+
+- extra-container
+- nixos-container

@@ -1,20 +1,25 @@
-From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: sparrow aarch64
-Date: Fri, 06 Dec 2024 20:47:01 +0000
-Message-ID: <362516.c2524147998@nixpkgs.nixlore.dev>
-In-Reply-To: <362516@nixpkgs.nixlore.dev>
-References: <362516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: remove uneccessary uses of dotnetCorePackages.combinePackages
+Date: Fri, 06 Dec 2024 20:48:20 +0000
+Message-ID: <362431.rc1873972417@nixpkgs.nixlore.dev>
+In-Reply-To: <362431@nixpkgs.nixlore.dev>
+References: <362431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/362516#issuecomment-2524147998
-X-GitHub-Login: emmanuelrosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362431#discussion_r1873972417
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adding aarch64-linux support is doable, but:
+> diff --git a/pkgs/by-name/be/beatsabermodmanager/package.nix b/pkgs/by-name/be/beatsabermodmanager/package.nix
+> @@ -20,10 +20,7 @@ buildDotnetModule rec {
+>      fetchSubmodules = true; # It vendors BSIPA-Linux
+>    };
+>  
+> -  dotnet-sdk = with dotnetCorePackages; combinePackages [
+> -    sdk_7_0
+> -    sdk_6_0
+> -  ];
 
-- I don't have a good way to test the build other than by using QEMU.
-- The required cross-compiling is a load that I don't want to put my laptop through, on an on-going basis.
-
-I'll consider taking on the effort, but only if I get a committed co-maintainer to maintain and test the aarch64-linux build.
+To my knowledge this is necessary but will be fixed with the next update. Please just keep this for now.

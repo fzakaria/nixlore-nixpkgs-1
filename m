@@ -1,47 +1,118 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xournal: drop
-Date: Fri, 06 Dec 2024 11:20:36 +0000
-Message-ID: <362376@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xournal: drop
+Date: Fri, 06 Dec 2024 11:20:37 +0000
+Message-ID: <362376.patch.8f1894ffd301@nixpkgs.nixlore.dev>
+In-Reply-To: <362376@nixpkgs.nixlore.dev>
+References: <362376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362376
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362376/commits/8f1894ffd3018f6225e9133f01e15c12fe4b1538
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Only two fixing build commits upstream since 2021. I'm not sure if this can be fully replaced by xournal++, but I think so.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../applications/graphics/xournal/default.nix | 64 -------------------
+ pkgs/top-level/aliases.nix                    |  1 +
+ pkgs/top-level/all-packages.nix               |  4 --
+ 3 files changed, 1 insertion(+), 68 deletions(-)
+ delete mode 100644 pkgs/applications/graphics/xournal/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/362376
-base-commit: 5011a2c53c009618138293b28f7cd800bb262e83
+diff --git a/pkgs/applications/graphics/xournal/default.nix b/pkgs/applications/graphics/xournal/default.nix
+deleted file mode 100644
+index 7f618b257387..000000000000
+--- a/pkgs/applications/graphics/xournal/default.nix
++++ /dev/null
+@@ -1,64 +0,0 @@
+-{ lib, stdenv, fetchurl, makeDesktopItem
+-, ghostscript, atk, gtk2, glib, fontconfig, freetype
+-, libgnomecanvas
+-, pango, libX11, xorgproto, zlib, poppler
+-, autoconf, automake, libtool, pkg-config}:
+-
+-let
+-  isGdkQuartzBackend = (gtk2.gdktarget == "quartz");
+-in
+-
+-stdenv.mkDerivation rec {
+-  version = "0.4.8.2016";
+-  pname = "xournal";
+-  src = fetchurl {
+-    url = "mirror://sourceforge/xournal/xournal-${version}.tar.gz";
+-    sha256 = "09i88v3wacmx7f96dmq0l3afpyv95lh6jrx16xzm0jd1szdrhn5j";
+-  };
+-
+-  buildInputs = [
+-    ghostscript atk gtk2 glib fontconfig freetype
+-    libgnomecanvas
+-    pango libX11 xorgproto zlib poppler
+-  ];
+-
+-  nativeBuildInputs = [ autoconf automake libtool pkg-config ];
+-
+-  NIX_LDFLAGS = "-lz"
+-    + lib.optionalString (!isGdkQuartzBackend) " -lX11";
+-
+-  desktopItem = makeDesktopItem {
+-    name = "xournal-${version}";
+-    exec = "xournal";
+-    icon = "xournal";
+-    desktopName = "Xournal";
+-    comment = meta.description;
+-    categories = [ "Office" "Graphics" ];
+-    mimeTypes = [ "application/pdf" "application/x-xoj" ];
+-    genericName = "PDF Editor";
+-  };
+-
+-  postInstall=''
+-      mkdir --parents $out/share/mime/packages
+-      cat << EOF > $out/share/mime/packages/xournal.xml
+-      <mime-info xmlns='http://www.freedesktop.org/standards/shared-mime-info'>
+-         <mime-type type="application/x-xoj">
+-          <comment>Xournal Document</comment>
+-          <glob pattern="*.xoj"/>
+-         </mime-type>
+-      </mime-info>
+-      EOF
+-      cp --recursive ${desktopItem}/share/applications $out/share
+-      mkdir --parents $out/share/icons
+-      cp $out/share/xournal/pixmaps/xournal.png $out/share/icons
+-  '';
+-
+-  meta = with lib; {
+-    homepage = "https://xournal.sourceforge.net/";
+-    description = "Note-taking application (supposes stylus)";
+-    maintainers = [ maintainers.guibert ];
+-    license = licenses.gpl2;
+-    platforms = with platforms; linux ++ darwin;
+-    mainProgram = "xournal";
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 026bbad72d20..19c5aa402725 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1394,6 +1394,7 @@ mapAliases {
+   xmlada = gnatPackages.xmlada; # Added 2024-02-25
+   xmr-stak = throw "xmr-stak has been removed from nixpkgs because it was broken"; # Added 2024-07-15
+   xmake-core-sv = throw "'xmake-core-sv' has been removed, use 'libsv' instead"; # Added 2024-10-10
++  xournal = throw "'xournal' has been removed due to lack of activity upstream and depending on gnome2. Consider using 'xournalpp' instead."; # Added 2024-12-06
+   xonsh-unwrapped = python3Packages.xonsh; # Added 2024-06-18
+   xprite-editor = throw "'xprite-editor' has been removed due to lack of maintenance upstream. Consider using 'pablodraw' or 'aseprite' instead"; # Added 2024-09-14
+   xulrunner = firefox-unwrapped; # Added 2023-11-03
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index fb418e73c0b0..aa68352f3f2c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16250,10 +16250,6 @@ with pkgs;
+     inherit (gnome2) libglade GConf;
+   };
+ 
+-  xournal = callPackage ../applications/graphics/xournal {
+-    inherit (gnome2) libgnomecanvas;
+-  };
+-
+   xournalpp = darwin.apple_sdk_11_0.callPackage ../applications/graphics/xournalpp {
+     lua = lua5_3;
+   };

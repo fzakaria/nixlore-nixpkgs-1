@@ -1,39 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] collector: 0-unstable-2024-08-02 -> 0-unstable-2024-11-11
-Date: Fri, 06 Dec 2024 23:44:04 +0000
-Message-ID: <362618.patch.cd580da23a41@nixpkgs.nixlore.dev>
-In-Reply-To: <362618@nixpkgs.nixlore.dev>
-References: <362618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.weconnect: 0.60.5 -> 0.60.6
+Date: Fri, 06 Dec 2024 23:44:56 +0000
+Message-ID: <362615.c2524647860@nixpkgs.nixlore.dev>
+In-Reply-To: <362615@nixpkgs.nixlore.dev>
+References: <362615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362618/commits/cd580da23a41788d0ad2ab1dd302fa9e6fcadd4d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362615#issuecomment-2524647860
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/collector/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/co/collector/package.nix b/pkgs/by-name/co/collector/package.nix
-index 61f6f2e07a8b..51efca694fa3 100644
---- a/pkgs/by-name/co/collector/package.nix
-+++ b/pkgs/by-name/co/collector/package.nix
-@@ -19,13 +19,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "collector";
--  version = "0-unstable-2024-08-02";
-+  version = "0-unstable-2024-11-11";
- 
-   src = fetchFromGitHub {
-     owner = "mijorus";
-     repo = "collector";
--    rev = "7c83ef15ec6189005e63a036f00699adf1cb7132";
--    hash = "sha256-WTNisQuwtyjZ73cVPhuCQkf7FkpAvNx3BrxjpzKc1/s=";
-+    rev = "54cf58e79066284e6c62fdabca2a4b444131ee09";
-+    hash = "sha256-V+FMpmI4vcqfBwgxnSxRm1RJ8If19yvSKAqrf+mI604=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 362615`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 11 packages built:
+
+- home-assistant-custom-components.volkswagen_we_connect_id
+- python311Packages.weconnect
+- python311Packages.weconnect-mqtt
+- python311Packages.weconnect-mqtt.dist
+- python311Packages.weconnect.dist
+- python312Packages.weconnect
+- python312Packages.weconnect-mqtt
+- python312Packages.weconnect-mqtt.dist
+- python312Packages.weconnect.dist
+- vwsfriend
+- vwsfriend.dist

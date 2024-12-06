@@ -1,19 +1,27 @@
-From: "networkException" <networkException@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium: remove ofborg maintainer ping workaround, use CODEOWNERS
-Date: Fri, 06 Dec 2024 21:10:11 +0000
-Message-ID: <362543.r2485900493@nixpkgs.nixlore.dev>
-In-Reply-To: <362543@nixpkgs.nixlore.dev>
-References: <362543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] dotnet: migrate nuget lockfiles to JSON
+Date: Fri, 06 Dec 2024 21:11:25 +0000
+Message-ID: <362278.rc1873997568@nixpkgs.nixlore.dev>
+In-Reply-To: <362278.rc1873301378@nixpkgs.nixlore.dev>
+References: <362278@nixpkgs.nixlore.dev> <362278.rc1873301378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362543#pullrequestreview-2485900493
-X-GitHub-Login: networkException
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362278#discussion_r1873997568
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/build-support/dotnet/add-nuget-deps/default.nix b/pkgs/build-support/dotnet/add-nuget-deps/default.nix
+> @@ -12,24 +12,55 @@
+> [...]
+> +  loadDeps =
+> +    x:
+> +    if x == null then
+> +      [ ]
+> +    else if lib.isDerivation x then
+> +      [ x ]
+> +    else if builtins.isList x then
+> +      builtins.map callNupkg x
 
-Thanks for adding me
-
-Reviewed-by: networkException <networkException@users.noreply.github.com>
+Maybe a better name for `callNupkg` would be `coerceDepToDrv`, `coerceToPkg`, or similar?

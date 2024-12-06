@@ -1,30 +1,34 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] arrpc: 3.4.0 -> 3.5.0; add systemd user service
-Date: Thu, 05 Dec 2024 16:35:32 +0000
-Message-ID: <351774.rc1871717180@nixpkgs.nixlore.dev>
-In-Reply-To: <351774.patch.a611045f3df0@nixpkgs.nixlore.dev>
-References: <351774@nixpkgs.nixlore.dev> <351774.patch.a611045f3df0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.hebi-py: init at 2.7.9
+Date: Fri, 06 Dec 2024 06:00:53 +0000
+Message-ID: <351799.rc1872648904@nixpkgs.nixlore.dev>
+In-Reply-To: <351799@nixpkgs.nixlore.dev>
+References: <351799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351774#discussion_r1871717180
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351799#discussion_r1872648904
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ar/arrpc/package.nix b/pkgs/by-name/ar/arrpc/package.nix
-> @@ -1,31 +1,39 @@
+> diff --git a/pkgs/development/python-modules/hebi/default.nix b/pkgs/development/python-modules/hebi/default.nix
+> @@ -0,0 +1,37 @@
 > [...]
->    src = fetchFromGitHub {
->      owner = "OpenAsar";
->      repo = "arrpc";
-> -    # Release commits are not tagged
-> -    # release: 3.4.0
-> -    rev = "cca93db585dedf8acc1423f5e2db215de95c4c3b";
-> -    hash = "sha256-SeegrCgbjfVxG/9xfOcdfbVdDssZOhjBRnDipu6L7Wg=";
-> +    rev = version;
+> +  fetchPypi,
+> +  setuptools,
+> +  numpy,
+> +  pyyaml,
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "hebi";
 
 ```suggestion
-    tag = version;
+  pname = "hebi-py";
 ```
-This does the "refs/tags" thing automatically. #355973
+https://pypi.org/project/hebi-py/
+
+> Attribute names in python-packages.nix as well as pnames should match the library's name on PyPI, but be normalized according to [PEP 0503](https://www.python.org/dev/peps/pep-0503/#normalized-names). This means that characters should be converted to lowercase and . and _ should be replaced by a single - (foo-bar-baz instead of Foo__Bar.baz). If necessary, pname has to be given a different value within fetchPypi.
+
+https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md#contributing-guidelines-contributing-guidelines

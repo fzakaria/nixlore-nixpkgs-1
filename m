@@ -1,46 +1,54 @@
-From: "pinpox" <pinpox@users.noreply.github.com>
+From: "Pablo Ovelleiro Corral" <mail@pablo.tools>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.lazy-nvim, vimPlugins.LazyVim: update on 2024-12-06
-Date: Fri, 06 Dec 2024 10:42:09 +0000
-Message-ID: <362369@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.lazy-nvim, vimPlugins.LazyVim: update on 2024-12-06
+Date: Fri, 06 Dec 2024 10:42:10 +0000
+Message-ID: <362369.patch.0c657ff63389@nixpkgs.nixlore.dev>
+In-Reply-To: <362369@nixpkgs.nixlore.dev>
+References: <362369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362369
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362369/commits/0c657ff633897bd8be5e29b45a00d48b577bf8ce
 X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-Updated the plugins named above to incorporate the fix https://github.com/folke/lazy.nvim/issues/1773
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/362369
-base-commit: f883190cf10a9788c0bddbceb85265e4ba54334e
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 87de33eff6ef..a6b06aa7dc53 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -185,12 +185,12 @@ final: prev:
+ 
+   LazyVim = buildVimPlugin {
+     pname = "LazyVim";
+-    version = "2024-12-02";
++    version = "2024-12-05";
+     src = fetchFromGitHub {
+       owner = "LazyVim";
+       repo = "LazyVim";
+-      rev = "4a626a81372df74c3ea33b435e91b127ef55a796";
+-      sha256 = "0y0569j9yiqk08paa5ic58r2gvk06iy3211sgl41fkfg00dk362v";
++      rev = "b2f750558a3737879f8151e741e7a3988886e37f";
++      sha256 = "0jz611zvsvilvf8gb9wky70jcp7pnla5yf48qfcn9sa3arm7666h";
+     };
+     meta.homepage = "https://github.com/LazyVim/LazyVim/";
+   };
+@@ -5764,12 +5764,12 @@ final: prev:
+ 
+   lazy-nvim = buildVimPlugin {
+     pname = "lazy.nvim";
+-    version = "2024-11-20";
++    version = "2024-12-05";
+     src = fetchFromGitHub {
+       owner = "folke";
+       repo = "lazy.nvim";
+-      rev = "56ead98e05bb37a4ec28930a54d836d033cf00f2";
+-      sha256 = "0fcb6zrxbrj0nnkbb7cilqsjr500rv43r5w9nbk9apvjcjx8rkg0";
++      rev = "3388a26417c48b15d5266d954f62a4d47fe99490";
++      sha256 = "15is61zfs4nkhjcdcg036fvv6rdd1kgyr6k704rcn77717m6ix6s";
+     };
+     meta.homepage = "https://github.com/folke/lazy.nvim/";
+   };

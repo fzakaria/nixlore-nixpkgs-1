@@ -1,15 +1,15 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "codgician" <codgician@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Systemd functions changed or broken running networkd and NixOS 23.11
-Date: Fri, 06 Dec 2024 12:10:55 +0000
-Message-ID: <272426.c2523084183@nixpkgs.nixlore.dev>
-In-Reply-To: <272426@nixpkgs.nixlore.dev>
-References: <272426@nixpkgs.nixlore.dev>
+Subject: Re: azure-agent: waagent.conf is hardcoded
+Date: Fri, 06 Dec 2024 15:25:08 +0000
+Message-ID: <272460.c2523489275@nixpkgs.nixlore.dev>
+In-Reply-To: <272460@nixpkgs.nixlore.dev>
+References: <272460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272426#issuecomment-2523084183
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272460#issuecomment-2523489275
+X-GitHub-Login: codgician
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Almost certainly when ipv6 is enabled :)
+I created PR #362101 as an attempt to fix this issue. Feel free to review and please let me know your thoughts.

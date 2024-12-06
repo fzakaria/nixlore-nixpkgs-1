@@ -1,15 +1,42 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "Juul-Mc-Goa" <Juul-Mc-Goa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ci: add mergify rules for nixpkgs
-Date: Fri, 06 Dec 2024 16:27:44 +0000
-Message-ID: <360340.merged.1733502464@nixpkgs.nixlore.dev>
-In-Reply-To: <360340@nixpkgs.nixlore.dev>
-References: <360340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mixxx: 2.4.1 -> 2.4.2
+Date: Fri, 06 Dec 2024 16:44:20 +0000
+Message-ID: <360507.c2523710506@nixpkgs.nixlore.dev>
+In-Reply-To: <360507@nixpkgs.nixlore.dev>
+References: <360507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360340
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360507#issuecomment-2523710506
+X-GitHub-Login: Juul-Mc-Goa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1becf6e0dabfa7c71cbb18cd9c0367e664f2b27b.
+Can confirm that the problem is in `libdjinterop` version.
+```
+CMake Warning at CMakeLists.txt:2266 (find_package):
+  Could not find a configuration file for package "DjInterop" that exactly
+  matches requested version "0.22.1".
+
+  The following configuration files were considered but not accepted:
+
+    /nix/store/pb36pxwg9g84g5vrdl5dpjzxnbzqa0gh-libdjinterop-dev/lib/cmake/DjInterop/DjInteropConfig.cmake, version: 0.20.2
+```
+
+Currently trying to build mixxx with the following:
+```nix
+  home.packages = with pkgs;
+    let
+      libdjinteropLatest = libdjinterop.overrideAttrs {
+        src = fetchFromGitHub {
+          owner = "xsco";
+          repo = "libdjinterop";
+          rev = "0.22.1";
+          hash = "sha256-x0GbuUDmx8ooiaD/8J5VvIG239d5uDdK5H1tnwHd62c=";
+        };
+      };
+      mixxxLocal = mixxx.override { libdjinterop = libdjinteropLatest; };
+    in [ ... ];
+```
+
+EDIT: mixxx built without errors, and running it seems to work.

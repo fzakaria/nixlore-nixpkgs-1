@@ -1,12 +1,12 @@
 From: "ThinkChaos" <ThinkChaos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] {apache,caddy,nginx}: not "before" ACME certs using DNS validation
-Date: Mon, 02 Dec 2024 03:54:12 +0000
-Message-ID: <336412.rc1865190586@nixpkgs.nixlore.dev>
+Date: Fri, 06 Dec 2024 03:18:37 +0000
+Message-ID: <336412.rc1872515362@nixpkgs.nixlore.dev>
 In-Reply-To: <336412.rc1864246934@nixpkgs.nixlore.dev>
 References: <336412@nixpkgs.nixlore.dev> <336412.rc1864246934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336412#discussion_r1865190586
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336412#discussion_r1872515362
 X-GitHub-Login: ThinkChaos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,5 +23,6 @@ Content-Transfer-Encoding: 8bit
 > -    }) dependentCertNames;
 > +      services = [ config.systemd.services.httpd ] ++ lib.optional (vhostCertNames != []) config.systemd.services.httpd-config-reload;
 
-Thanks! I also have a local change to fix the assert code itself.  
-Unfortunately, there's no easy way to test asserts since the NixOS test config must build to be ran as a VM. I did play with a workaround, but not sure if it's worth doing that now. I'll think about it more and make a PR later.
+I opened a simple PR to fix just the assert message: https://github.com/NixOS/nixpkgs/pull/362271
+
+I didn't take your commit, instead made a PR to go a step further and remove the `*-config-reload` services: https://github.com/NixOS/nixpkgs/pull/362296

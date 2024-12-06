@@ -1,15 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/locate: update hardening from upstream
-Date: Fri, 06 Dec 2024 20:22:05 +0000
-Message-ID: <362126.c2524089218@nixpkgs.nixlore.dev>
-In-Reply-To: <362126@nixpkgs.nixlore.dev>
-References: <362126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] dotnet: migrate nuget lockfiles to JSON
+Date: Fri, 06 Dec 2024 20:23:14 +0000
+Message-ID: <362278.rc1873935722@nixpkgs.nixlore.dev>
+In-Reply-To: <362278.rc1873307186@nixpkgs.nixlore.dev>
+References: <362278@nixpkgs.nixlore.dev> <362278.rc1873307186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362126#issuecomment-2524089218
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362278#discussion_r1873935722
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://git.sesse.net/?p=plocate;a=blob;f=plocate-updatedb.service.in;h=8649d7991bf16154e97209bc7469c7516ed1886d;hb=HEAD
+> diff --git a/pkgs/by-name/nu/nuget-to-json/nuget-to-json.sh b/pkgs/by-name/nu/nuget-to-json/nuget-to-json.sh
+> @@ -0,0 +1,119 @@
+> +#!@runtimeShell@
+
+I still don't think that's a good argument for duplicating code.  We can always add backwards compatibility to the new implementation and strip it out later, or if it becomes a pain to maintain/test.
+
+Forking it like this just means one will rot.

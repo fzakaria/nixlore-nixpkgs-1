@@ -1,15 +1,20 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] linux_6_12: 6.12.2 -> 6.12.3
-Date: Fri, 06 Dec 2024 07:41:48 +0000
-Message-ID: <362331.merged.1733470908@nixpkgs.nixlore.dev>
-In-Reply-To: <362331@nixpkgs.nixlore.dev>
-References: <362331@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] linux_6_12: 6.12.2 -> 6.12.3
+Date: Fri, 06 Dec 2024 07:41:52 +0000
+Message-ID: <362332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362331
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362332
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 000e437bbc65b0d45dd8473d8685f1d01bb2e54f.
+Bot-based backport to `release-24.11`, triggered by a label in #362325.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/362332
+base-commit: 7314c6b5c5d5fbb83d07db52787a4510d15d222c

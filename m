@@ -1,15 +1,26 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.binance-connector: 3.9.0 -> 3.10.0
-Date: Fri, 06 Dec 2024 01:20:38 +0000
-Message-ID: <360162.merged.1733448038@nixpkgs.nixlore.dev>
-In-Reply-To: <360162@nixpkgs.nixlore.dev>
-References: <360162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] kopia: add shell completion scripts
+Date: Fri, 06 Dec 2024 01:40:16 +0000
+Message-ID: <360216.rc1872448818@nixpkgs.nixlore.dev>
+In-Reply-To: <360216.patch.c2ef9474675e@nixpkgs.nixlore.dev>
+References: <360216@nixpkgs.nixlore.dev> <360216.patch.c2ef9474675e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360162
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360216#discussion_r1872448818
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 02e0bf0e6ec91bd74edc37a540fe6c8102c263fd.
+> diff --git a/pkgs/by-name/ko/kopia/package.nix b/pkgs/by-name/ko/kopia/package.nix
+> @@ -22,6 +22,14 @@ buildGoModule rec {
+>      "-X github.com/kopia/kopia/repo.BuildInfo=${src.rev}"
+>    ];
+>  
+> +  nativeBuildInputs = [ installShellFiles ];
+> +
+> +  postInstall = ''
+
+```suggestion
+  postInstall = lib.optionals stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+```

@@ -1,31 +1,27 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] lima: 1.0.1 -> 1.0.2 and add version test
-Date: Fri, 06 Dec 2024 06:33:13 +0000
-Message-ID: <361378.rc1872670776@nixpkgs.nixlore.dev>
-In-Reply-To: <361378.rc1872510294@nixpkgs.nixlore.dev>
-References: <361378@nixpkgs.nixlore.dev> <361378.rc1872510294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] handheld-daemon: 3.6.1 -> 3.7.0
+Date: Fri, 06 Dec 2024 06:37:25 +0000
+Message-ID: <361364.rc1872673682@nixpkgs.nixlore.dev>
+In-Reply-To: <361364.rc1871735100@nixpkgs.nixlore.dev>
+References: <361364@nixpkgs.nixlore.dev> <361364.rc1871735100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361378#discussion_r1872670776
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361364#discussion_r1872673682
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/lima/default.nix b/pkgs/applications/virtualization/lima/default.nix
-> @@ -48,27 +53,33 @@ buildGoModule rec {
+> diff --git a/pkgs/by-name/ha/handheld-daemon/package.nix b/pkgs/by-name/ha/handheld-daemon/package.nix
+> @@ -1,63 +1,96 @@
 > [...]
->    doInstallCheck = true;
->    installCheckPhase = ''
->      USER=nix $out/bin/limactl validate templates/default.yaml
->    '';
-> 
-> -  passthru.updateScript = nix-update-script { };
-> +  passthru = {
-> +    tests.version = testers.testVersion { package = lima; };
+> +      # handheld-daemon contains a fork of the python module `hid`, so this hook
+> +      # is borrowed from the `hid` derivation.
+> +      hidapi=${lib.getLib hidapi}/lib/
+> +      test -d $hidapi || { echo "ERROR: $hidapi doesn't exist, please update/fix this build expression."; exit 1; }
+> +      substituteInPlace src/hhd/controller/lib/hid.py \
+> +        --replace-fail "libhidapi" "$hidapi/libhidapi"
+> +
+> +      # The generated udev rules point to /bin/chmod, which does not exist in NixOS
 
-Thank you for reviewing! I had learned versionCheckHook yesterday at https://github.com/NixOS/nixpkgs/pull/358956#discussion_r1871002548.
-
-However, versionCheckHook ignores environment variables even if they are defined in `preVersionCheck`. So, I don't know how to resolve the [`panic: $HOME is not defined`](https://github.com/lima-vm/lima/blob/v1.0.2/pkg/limayaml/defaults.go#L52) in this package...
-
-I've tried creating special test code with writeShellApplication, but I don't know how to inject lima's `placeholder "out"` in that. 🙇‍♂️
+Done.

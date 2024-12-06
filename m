@@ -1,20 +1,27 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.sip: 6.8.6 -> 6.9.0
-Date: Fri, 06 Dec 2024 14:14:19 +0000
-Message-ID: <362184.r2484953308@nixpkgs.nixlore.dev>
-In-Reply-To: <362184@nixpkgs.nixlore.dev>
-References: <362184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dotnet: fix packages that fail to build with strictDeps
+Date: Fri, 06 Dec 2024 14:14:36 +0000
+Message-ID: <362420.c2523342753@nixpkgs.nixlore.dev>
+In-Reply-To: <362420@nixpkgs.nixlore.dev>
+References: <362420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362184#pullrequestreview-2484953308
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362420#issuecomment-2523342753
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Diff LGTM
-https://github.com/Python-SIP/sip/compare/6.8.6...6.9.0
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: natsukium <natsukium@users.noreply.github.com>
+Command: `nixpkgs-review pr 362420`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- github-runner
+- tagger

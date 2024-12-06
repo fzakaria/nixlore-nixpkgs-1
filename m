@@ -1,31 +1,17 @@
-From: "Gary Guo" <gary@garyguo.net>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zulip: expand platforms to all Linux
-Date: Fri, 06 Dec 2024 16:02:18 +0000
-Message-ID: <362474.patch.29d7565e1bf5@nixpkgs.nixlore.dev>
-In-Reply-To: <362474@nixpkgs.nixlore.dev>
-References: <362474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] timeshift: 24.06.3 -> 24.06.5
+Date: Fri, 06 Dec 2024 16:03:50 +0000
+Message-ID: <362439.c2523584140@nixpkgs.nixlore.dev>
+In-Reply-To: <362439@nixpkgs.nixlore.dev>
+References: <362439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362474/commits/29d7565e1bf51275ec74db901f24008cf56c03ea
-X-GitHub-Login: nbdd0121
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362439#issuecomment-2523584140
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/zu/zulip/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+I tried the button on a Xfce setup and a Cinnamon setup and both works (a plain `sudo xdg-open /home` also works for me too) :shrug:
 
-diff --git a/pkgs/by-name/zu/zulip/package.nix b/pkgs/by-name/zu/zulip/package.nix
-index 453a0caa999c..24676f81c7c3 100644
---- a/pkgs/by-name/zu/zulip/package.nix
-+++ b/pkgs/by-name/zu/zulip/package.nix
-@@ -35,7 +35,7 @@ in appimageTools.wrapType2 {
-     homepage = "https://zulip.com";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ andersk ];
--    platforms = [ "x86_64-linux" ];
-+    platforms = lib.platforms.linux;
-     mainProgram = "zulip";
-   };
- }
+https://github.com/user-attachments/assets/f90b7fa6-fce8-4938-99d2-db5716793ba0 https://github.com/user-attachments/assets/ba7a4dba-9fbd-41ba-807b-5d0e8cf9d8e2

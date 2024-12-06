@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clash-rs: 0.7.1 -> 0.7.3
-Date: Fri, 06 Dec 2024 05:47:19 +0000
-Message-ID: <359917.merged.1733464039@nixpkgs.nixlore.dev>
-In-Reply-To: <359917@nixpkgs.nixlore.dev>
-References: <359917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.openai: 1.54.5 -> 1.56.1
+Date: Fri, 06 Dec 2024 08:01:31 +0000
+Message-ID: <359638.r2483924275@nixpkgs.nixlore.dev>
+In-Reply-To: <359638@nixpkgs.nixlore.dev>
+References: <359638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359917
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359638#pullrequestreview-2483924275
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e47ca1c49b39f1cc4cd233ef99f62421f90633a8.
+Approved.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>

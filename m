@@ -1,27 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] zfs: warnIf kernel is not LTS, add LTS flag to kernels
-Date: Fri, 06 Dec 2024 14:33:55 +0000
-Message-ID: <361573.rc1873435272@nixpkgs.nixlore.dev>
-In-Reply-To: <361573.rc1872278605@nixpkgs.nixlore.dev>
-References: <361573@nixpkgs.nixlore.dev> <361573.rc1872278605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.django-admin-datta: 1.0.11 -> 1.0.15
+Date: Fri, 06 Dec 2024 14:34:15 +0000
+Message-ID: <361968.merged.1733495655@nixpkgs.nixlore.dev>
+In-Reply-To: <361968@nixpkgs.nixlore.dev>
+References: <361968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361573#discussion_r1873435272
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361968
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-> @@ -1,34 +1,42 @@
-> [...]
-> +        "hash": "sha256:0xzynjyyr16my0wrla4ggpjbh4g7nsqixaimz5hrsqlhaa8q9hab",
-> +        "lts": false
->      },
->      "6.12": {
->          "version": "6.12.1",
-> -        "hash": "sha256:06f6y37fi7galj001wwrq5pz3vhdl9nryydf3f4yqwnkdpcb34q1"
-> +        "hash": "sha256:06f6y37fi7galj001wwrq5pz3vhdl9nryydf3f4yqwnkdpcb34q1",
-> +        "lts": false
-
-That'll update itself when updating to the next 6.12 release.
+Merged into master as fe04f12dd0840a36a4b9c9196160cbc4fb0ac718.

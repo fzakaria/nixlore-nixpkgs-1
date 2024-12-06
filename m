@@ -1,13 +1,13 @@
-From: "aviallon" <aviallon@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [Backport staging-24.11] python312Packages.tldextract: 5.1.2 -> 5.1.3
-Date: Fri, 06 Dec 2024 10:26:40 +0000
-Message-ID: <360097.closed.1733480800@nixpkgs.nixlore.dev>
-In-Reply-To: <360097@nixpkgs.nixlore.dev>
-References: <360097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clash-rs: enable build on Darwin
+Date: Fri, 06 Dec 2024 12:05:35 +0000
+Message-ID: <360126.closed.1733486735@nixpkgs.nixlore.dev>
+In-Reply-To: <360126@nixpkgs.nixlore.dev>
+References: <360126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360097
-X-GitHub-Login: aviallon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360126
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit

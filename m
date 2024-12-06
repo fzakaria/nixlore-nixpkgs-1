@@ -1,44 +1,38 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yara-x: 0.11.0 -> 0.11.1
-Date: Fri, 06 Dec 2024 22:58:53 +0000
-Message-ID: <362596.patch.7e48fbbcad45@nixpkgs.nixlore.dev>
-In-Reply-To: <362596@nixpkgs.nixlore.dev>
-References: <362596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pyiceberg: init at 0.8.1
+Date: Fri, 06 Dec 2024 23:00:01 +0000
+Message-ID: <362591.c2524566622@nixpkgs.nixlore.dev>
+In-Reply-To: <362591@nixpkgs.nixlore.dev>
+References: <362591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362596/commits/7e48fbbcad4538a1732d50f377a07ade7dc15314
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362591#issuecomment-2524566622
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes:
-https://github.com/VirusTotal/yara-x/releases/tag/v0.11.1
----
- pkgs/by-name/ya/yara-x/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ya/yara-x/package.nix b/pkgs/by-name/ya/yara-x/package.nix
-index 9c7f8affe29e..88d9b32bcf16 100644
---- a/pkgs/by-name/ya/yara-x/package.nix
-+++ b/pkgs/by-name/ya/yara-x/package.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "yara-x";
--  version = "0.11.0";
-+  version = "0.11.1";
- 
-   src = fetchFromGitHub {
-     owner = "VirusTotal";
-     repo = "yara-x";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-14YHaaZpqB8448MGdKsYqxZ4N/+p92khQWRov3cO/eU=";
-+    hash = "sha256-eRA1Vov+K7nLOkvcC8KS0S2eNSSDn++UcQqDFVJOhME=";
-   };
- 
--  cargoHash = "sha256-gcRLnPlNVzA5nxdviWz8dDzblFujytYPrt7eyFgm5Lc=";
-+  cargoHash = "sha256-iWgfI5jiEbBHkew82Ej7Ku17JDVI4O0iiOxs9lxEJS4=";
- 
-   nativeBuildInputs = [ cmake installShellFiles ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 362591`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python311Packages.pyiceberg
+- python311Packages.pyiceberg.dist
+- python312Packages.pyiceberg
+- python312Packages.pyiceberg.dist
+
+---
+### `aarch64-linux`
+
+---
+### `x86_64-darwin`
+
+---
+### `aarch64-darwin`

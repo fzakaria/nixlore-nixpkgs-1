@@ -1,40 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vips: 8.15.5 -> 8.16.0
-Date: Fri, 06 Dec 2024 14:57:45 +0000
-Message-ID: <362444.patch.d2de853317bf@nixpkgs.nixlore.dev>
-In-Reply-To: <362444@nixpkgs.nixlore.dev>
-References: <362444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.bottleneck: 1.4.0 -> 1.4.2
+Date: Fri, 06 Dec 2024 14:57:57 +0000
+Message-ID: <362383.rc1873471863@nixpkgs.nixlore.dev>
+In-Reply-To: <362383.patch.498e1d12d265@nixpkgs.nixlore.dev>
+References: <362383@nixpkgs.nixlore.dev> <362383.patch.498e1d12d265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362444/commits/d2de853317bf109e572ddbd77542b7098a07cb62
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362383#discussion_r1873471863
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vi/vips/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/bottleneck/default.nix b/pkgs/development/python-modules/bottleneck/default.nix
+> @@ -10,14 +10,14 @@
+>  
+>  buildPythonPackage rec {
+>    pname = "bottleneck";
+> -  version = "1.4.0";
+> +  version = "1.4.2";
+>    format = "setuptools";
+>  
+>    disabled = pythonOlder "3.7";
 
-diff --git a/pkgs/by-name/vi/vips/package.nix b/pkgs/by-name/vi/vips/package.nix
-index ca866f148441..141fd14b00d4 100644
---- a/pkgs/by-name/vi/vips/package.nix
-+++ b/pkgs/by-name/vi/vips/package.nix
-@@ -50,7 +50,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "vips";
--  version = "8.15.5";
-+  version = "8.16.0";
- 
-   outputs = [
-     "bin"
-@@ -63,7 +63,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "libvips";
-     repo = "libvips";
-     rev = "refs/tags/v${finalAttrs.version}";
--    hash = "sha256-Lwe4lu3kS1WxgbM0eRfrMf/UIpDebvooHKvyVv7lq24=";
-+    hash = "sha256-Cx657BEZecPeB9rCeVym3C/d+/u+YLJn9vwxfe8b0dM=";
-     # Remove unicode file names which leads to different checksums on HFS+
-     # vs. other filesystems because of unicode normalisation.
-     postFetch = ''
+```suggestion
+  disabled = pythonOlder "3.9";
+```

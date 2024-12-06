@@ -1,50 +1,69 @@
-From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/13] rustPlatform.fetchCargoVendor: retry fetching tarballs
-Date: Fri, 06 Dec 2024 02:25:33 +0000
-Message-ID: <362288.patch.11cf000ad624@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/13] rustPlatform.buildRustPackage: allow specifying cargoDeps
+Date: Fri, 06 Dec 2024 02:25:34 +0000
+Message-ID: <362288.patch.fbce9ea74a09@nixpkgs.nixlore.dev>
 In-Reply-To: <362288@nixpkgs.nixlore.dev>
 References: <362288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362288/commits/11cf000ad624a4d9ba9834b9e0f37f01477ab25f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362288/commits/fbce9ea74a09d90adb48435b76c1710abc41a375
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 63565778a296b535ee4e6a60e76176988a0f614d)
+(cherry picked from commit 6c4d710b94524c2b2c55adf79b571a8a42964a06)
 ---
- pkgs/build-support/rust/fetch-cargo-vendor-util.py | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+ .../rust/build-rust-package/default.nix             | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/build-support/rust/fetch-cargo-vendor-util.py b/pkgs/build-support/rust/fetch-cargo-vendor-util.py
-index 0c1c3ba9f79c..697387f292ba 100644
---- a/pkgs/build-support/rust/fetch-cargo-vendor-util.py
-+++ b/pkgs/build-support/rust/fetch-cargo-vendor-util.py
-@@ -11,6 +11,7 @@ from pathlib import Path
- from typing import Any, TypedDict, cast
+diff --git a/pkgs/build-support/rust/build-rust-package/default.nix b/pkgs/build-support/rust/build-rust-package/default.nix
+index 6e8d13415dea..8fda358ee012 100644
+--- a/pkgs/build-support/rust/build-rust-package/default.nix
++++ b/pkgs/build-support/rust/build-rust-package/default.nix
+@@ -38,6 +38,7 @@
+ , buildType ? "release"
+ , meta ? {}
+ , useFetchCargoVendor ? false
++, cargoDeps ? null
+ , cargoLock ? null
+ , cargoVendorDir ? null
+ , checkType ? buildType
+@@ -60,14 +61,15 @@
+ , buildAndTestSubdir ? null
+ , ... } @ args:
  
- import requests
-+from requests.adapters import HTTPAdapter, Retry
+-assert cargoVendorDir == null && cargoLock == null
++assert cargoVendorDir == null && cargoDeps == null && cargoLock == null
+     -> !(args ? cargoSha256 && args.cargoSha256 != null) && !(args ? cargoHash && args.cargoHash != null)
+-    -> throw "cargoHash, cargoVendorDir, or cargoLock must be set";
++    -> throw "cargoHash, cargoVendorDir, cargoDeps, or cargoLock must be set";
  
- eprint = functools.partial(print, file=sys.stderr)
+ let
  
-@@ -21,8 +22,17 @@ def load_toml(path: Path) -> dict[str, Any]:
+-  cargoDeps =
++  cargoDeps' =
+     if cargoVendorDir != null then null
++    else if cargoDeps != null then cargoDeps
+     else if cargoLock != null then importCargoLock cargoLock
+     else if useFetchCargoVendor then (fetchCargoVendor {
+       inherit src srcs sourceRoot preUnpack unpackPhase postUnpack;
+@@ -102,7 +104,7 @@ in
+ # See https://os.phil-opp.com/testing/ for more information.
+ assert useSysroot -> !(args.doCheck or true);
  
+-stdenv.mkDerivation ((removeAttrs args [ "depsExtraArgs" "cargoUpdateHook" "cargoLock" ]) // lib.optionalAttrs useSysroot {
++stdenv.mkDerivation ((removeAttrs args [ "depsExtraArgs" "cargoUpdateHook" "cargoDeps" "cargoLock" ]) // lib.optionalAttrs useSysroot {
+   RUSTFLAGS = "--sysroot ${sysroot} " + (args.RUSTFLAGS or "");
+ } // lib.optionalAttrs (stdenv.isDarwin && buildType == "debug") {
+   RUSTFLAGS =
+@@ -110,7 +112,8 @@ stdenv.mkDerivation ((removeAttrs args [ "depsExtraArgs" "cargoUpdateHook" "carg
+     + lib.optionalString useSysroot "--sysroot ${sysroot} "
+     + (args.RUSTFLAGS or "");
+ } // {
+-  inherit buildAndTestSubdir cargoDeps;
++  cargoDeps = cargoDeps';
++  inherit buildAndTestSubdir;
  
- def download_file_with_checksum(url: str, destination_path: Path) -> str:
-+    retries = Retry(
-+        total=5,
-+        backoff_factor=0.5,
-+        status_forcelist=[500, 502, 503, 504]
-+    )
-+    session = requests.Session()
-+    session.mount('http://', HTTPAdapter(max_retries=retries))
-+    session.mount('https://', HTTPAdapter(max_retries=retries))
-+
-     sha256_hash = hashlib.sha256()
--    with requests.get(url, stream=True) as response:
-+    with session.get(url, stream=True) as response:
-         if not response.ok:
-             raise Exception(f"Failed to fetch file from {url}. Status code: {response.status_code}")
-         with open(destination_path, "wb") as file:
+   cargoBuildType = buildType;
+ 

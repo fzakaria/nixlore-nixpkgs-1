@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "unode" <unode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libmysofa: 1.3.2 -> 1.3.3
-Date: Mon, 02 Dec 2024 23:00:46 +0000
-Message-ID: <349927.c2513156631@nixpkgs.nixlore.dev>
-In-Reply-To: <349927@nixpkgs.nixlore.dev>
-References: <349927@nixpkgs.nixlore.dev>
+Subject: Re: /etc/nixos symlink no longer works on nixos-unstable-small
+Date: Fri, 06 Dec 2024 11:38:19 +0000
+Message-ID: <350036.c2522985039@nixpkgs.nixlore.dev>
+In-Reply-To: <350036@nixpkgs.nixlore.dev>
+References: <350036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349927#issuecomment-2513156631
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350036#issuecomment-2522985039
+X-GitHub-Login: unode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Hitting a similar `error: path '/var/nixpkgs-channels/nixos' is a symlink` due to the symlink `/var/nixpkgs-channels/nixos -> nixos-24.11` which is used as `nix.nixPath = ["nixpkgs=/var/nixpkgs-channels/nixos" ...];`
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4909
+In my case, setting `system.nixos.revision = "24.11";` seems to workaround the error.

@@ -1,13 +1,13 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] dotnet: december 2024 update
-Date: Fri, 06 Dec 2024 13:08:55 +0000
-Message-ID: <362191.c2523223426@nixpkgs.nixlore.dev>
-In-Reply-To: <362191@nixpkgs.nixlore.dev>
-References: <362191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] [Backport release-24.11] rustPlatform.fetchCargoVendor: init
+Date: Fri, 06 Dec 2024 13:09:16 +0000
+Message-ID: <362288.c2523224018@nixpkgs.nixlore.dev>
+In-Reply-To: <362288@nixpkgs.nixlore.dev>
+References: <362288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362191#issuecomment-2523223426
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362288#issuecomment-2523224018
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,22 +16,28 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 362191`
+Command: `nixpkgs-review pr 362288`
 
 ---
-### `aarch64-darwin`
+### `x86_64-linux`
 
-  :white_check_mark: 12 packages built:
+  :x: 1 package failed to build:
 
-- depotdownloader
-- dotnet-sdk_9
-- dotnetCorePackages.dotnet_9.aspnetcore
-- dotnetCorePackages.dotnet_9.aspnetcore.man
-- dotnetCorePackages.dotnet_9.runtime
-- dotnetCorePackages.dotnet_9.runtime.man
-- dotnetCorePackages.dotnet_9.sdk
-- dotnetCorePackages.dotnet_9.sdk.man
-- dotnetCorePackages.dotnet_9.vmr
-- dotnetCorePackages.dotnet_9.vmr.man
-- fsautocomplete
-- roslyn-ls
+- nostui
+
+  :white_check_mark: 14 packages built:
+
+- cargo-shuttle
+- hieroglyphic
+- mitmproxy2swagger
+- mitmproxy2swagger.dist
+- nixpkgs-manual
+- popsicle
+- python311Packages.json-stream
+- python311Packages.json-stream-rs-tokenizer
+- python311Packages.json-stream-rs-tokenizer.dist
+- python311Packages.json-stream.dist
+- python312Packages.json-stream
+- python312Packages.json-stream-rs-tokenizer
+- python312Packages.json-stream-rs-tokenizer.dist
+- python312Packages.json-stream.dist

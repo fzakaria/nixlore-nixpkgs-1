@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mutagen-compose: 0.18.0 -> 0.18.0-1
-Date: Fri, 06 Dec 2024 15:56:06 +0000
-Message-ID: <362470.patch.ca9a6381a7c0@nixpkgs.nixlore.dev>
-In-Reply-To: <362470@nixpkgs.nixlore.dev>
-References: <362470@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [WIP]: turn eval and nixpkgs-vet into reusable workflow
+Date: Fri, 06 Dec 2024 15:56:13 +0000
+Message-ID: <362471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362470/commits/ca9a6381a7c038c75d84952c2764d98d92f8838b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362471
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mu/mutagen-compose/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+As proposed in https://github.com/NixOS/nixpkgs/pull/361494#discussion_r1870143388, this will reduce the noise caused by having separate get-merge-commit workflow calls.
 
-diff --git a/pkgs/by-name/mu/mutagen-compose/package.nix b/pkgs/by-name/mu/mutagen-compose/package.nix
-index ad6e236f04e1..db81ca96d5e2 100644
---- a/pkgs/by-name/mu/mutagen-compose/package.nix
-+++ b/pkgs/by-name/mu/mutagen-compose/package.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "mutagen-compose";
--  version = "0.18.0";
-+  version = "0.18.0-1";
- 
-   src = fetchFromGitHub {
-     owner = "mutagen-io";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-Y81m3kUu8R1uFLA+IRXP0llB6iC0uHeSW0SjTBGLmUc=";
-+    hash = "sha256-awnRQVoqIISB3ksDlr3ZtzUCuAMAtEts5JX29oM45wI=";
-   };
- 
-   vendorHash = "sha256-2+1PTUvhAS28lMXMLockLvX6aJyZsjuXZq8kIx4un8E=";
+Can be tested in https://github.com/JohnRTitor/nixpkgs/pull/2
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/362471
+base-commit: db607a647be643176332ce1946e05ee3789757e8

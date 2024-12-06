@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] knot-dns: 3.4.2 -> 3.4.3
-Date: Fri, 06 Dec 2024 14:49:22 +0000
-Message-ID: <362403.c2523417050@nixpkgs.nixlore.dev>
-In-Reply-To: <362403@nixpkgs.nixlore.dev>
-References: <362403@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_timeshift_24.06.3_=E2=86=92_24.06.5?=
+Date: Fri, 06 Dec 2024 14:52:24 +0000
+Message-ID: <362404.c2523423092@nixpkgs.nixlore.dev>
+In-Reply-To: <362404@nixpkgs.nixlore.dev>
+References: <362404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362403#issuecomment-2523417050
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/362404#issuecomment-2523423092
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nah, we are not heathens. We run on python3.12 :stuck_out_tongue_closed_eyes:
+I created a PR (#362439) to update it. Could you help me test it?
+
+BTW, glad to know that people are using the Timeshift package. Does it work well on your system?

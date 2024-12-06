@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "mohe2015" <mohe2015@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlline: init at 1.12
-Date: Fri, 06 Dec 2024 09:08:01 +0000
-Message-ID: <359236.c2522588832@nixpkgs.nixlore.dev>
-In-Reply-To: <359236@nixpkgs.nixlore.dev>
-References: <359236@nixpkgs.nixlore.dev>
+Subject: Re: Step-CA systemd is using wrong user
+Date: Fri, 06 Dec 2024 11:23:59 +0000
+Message-ID: <359076.c2522942729@nixpkgs.nixlore.dev>
+In-Reply-To: <359076@nixpkgs.nixlore.dev>
+References: <359076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359236#issuecomment-2522588832
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/359076#issuecomment-2522942729
+X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build sqlline
+@cafrays  Does /home/step/.step/config/ca.json contain a path to the database? Because our tests https://github.com/NixOS/nixpkgs/blob/bcb68885668cccec12276bbb379f8f2557aa06ce/nixos/tests/step-ca.nix#L28C17-L31C19 set this explicitly so this probably needs to be correct at least.

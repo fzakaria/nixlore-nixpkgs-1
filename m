@@ -1,15 +1,24 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] linux_6_12: 6.12.2 -> 6.12.3
-Date: Fri, 06 Dec 2024 07:42:03 +0000
-Message-ID: <362332.merged.1733470923@nixpkgs.nixlore.dev>
-In-Reply-To: <362332@nixpkgs.nixlore.dev>
-References: <362332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fluxus, racket_7_9: drop
+Date: Fri, 06 Dec 2024 07:44:27 +0000
+Message-ID: <362330.r2483882357@nixpkgs.nixlore.dev>
+In-Reply-To: <362330@nixpkgs.nixlore.dev>
+References: <362330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362332
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362330#pullrequestreview-2483882357
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as e27f6137cc74813d2db321f2f4ef824456af4b51.
+Changes requested.
+
+~~Please add entries to `pkgs/top-level/aliases.nix` in the form:~~
+```nix
+~~packagename = throw "packagename was removed due to being unmaintained/insecure/etc. List replacements here.";~~
+```
+
+(Ignore me, I should learn how to read.)
+
+Additionally, please add an entry to the changelog at `nixos/doc/manual/release-notes/rl-2505.section.md`.

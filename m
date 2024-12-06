@@ -1,26 +1,15 @@
-From: "boltzmannrain" <boltzmannrain@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] buildBazelPackage: use same bazel for deps & build
-Date: Fri, 06 Dec 2024 22:48:47 +0000
-Message-ID: <362195.c2524504822@nixpkgs.nixlore.dev>
-In-Reply-To: <362195@nixpkgs.nixlore.dev>
-References: <362195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pnpm: 9.14.4 -> 9.15.0
+Date: Fri, 06 Dec 2024 22:55:17 +0000
+Message-ID: <362450.merged.1733525717@nixpkgs.nixlore.dev>
+In-Reply-To: <362450@nixpkgs.nixlore.dev>
+References: <362450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362195#issuecomment-2524504822
-X-GitHub-Login: boltzmannrain
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362450
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build bant
-@ofborg build envoy
-@ofborg build fcitx5-mozc
-@ofborg build perf_data_converter
-@ofborg build protoc-gen-js
-@ofborg build tensorflow-lite
-@ofborg build verible
-@ofborg build python3Packages.jaxlib
-@ofborg build python3Packages.jaxlibWithCuda
-@ofborg build python3Packages.tensorflow-probability
-@ofborg build python3Packages.tensorflow
-@ofborg build python3Packages.tensorflowWithCuda
+Merged into master as 2a5ea0028078f17849a06f95eecc79bbf4047272.

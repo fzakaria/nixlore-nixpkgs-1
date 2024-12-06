@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.fastcore: 1.7.22 -> 1.7.23
-Date: Fri, 06 Dec 2024 23:47:02 +0000
-Message-ID: <362608.c2524650107@nixpkgs.nixlore.dev>
-In-Reply-To: <362608@nixpkgs.nixlore.dev>
-References: <362608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.id: 1.4.0 -> 1.5.0
+Date: Fri, 06 Dec 2024 23:49:11 +0000
+Message-ID: <362612.c2524652295@nixpkgs.nixlore.dev>
+In-Reply-To: <362612@nixpkgs.nixlore.dev>
+References: <362612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362608#issuecomment-2524650107
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362612#issuecomment-2524652295
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,36 +16,18 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 362608`
+Command: `nixpkgs-review pr 362612`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 26 packages built:
+  :white_check_mark: 8 packages built:
 
-- ghdorker
-- ghdorker.dist
-- python311Packages.execnb
-- python311Packages.execnb.dist
-- python311Packages.fastai
-- python311Packages.fastai.dist
-- python311Packages.fastcore
-- python311Packages.fastcore.dist
-- python311Packages.fastdownload
-- python311Packages.fastdownload.dist
-- python311Packages.ghapi
-- python311Packages.ghapi.dist
-- python311Packages.nbdev
-- python311Packages.nbdev.dist
-- python312Packages.execnb
-- python312Packages.execnb.dist
-- python312Packages.fastai
-- python312Packages.fastai.dist
-- python312Packages.fastcore
-- python312Packages.fastcore.dist
-- python312Packages.fastdownload
-- python312Packages.fastdownload.dist
-- python312Packages.ghapi
-- python312Packages.ghapi.dist
-- python312Packages.nbdev
-- python312Packages.nbdev.dist
+- python311Packages.id
+- python311Packages.id.dist
+- python311Packages.sigstore
+- python311Packages.sigstore.dist
+- python312Packages.id
+- python312Packages.id.dist
+- python312Packages.sigstore
+- python312Packages.sigstore.dist

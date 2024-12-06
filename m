@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "medv" <medv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] davinci-resolve: 19.0.2 -> 19.1
-Date: Fri, 06 Dec 2024 01:14:50 +0000
-Message-ID: <359934.c2521871536@nixpkgs.nixlore.dev>
-In-Reply-To: <359934@nixpkgs.nixlore.dev>
-References: <359934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bun: 1.1.34 -> 1.1.37
+Date: Fri, 06 Dec 2024 01:31:22 +0000
+Message-ID: <359733.c2521892876@nixpkgs.nixlore.dev>
+In-Reply-To: <359733@nixpkgs.nixlore.dev>
+References: <359733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359934#issuecomment-2521871536
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359733#issuecomment-2521892876
+X-GitHub-Login: medv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-24.11 with exitcode 1
+superseded by https://github.com/NixOS/nixpkgs/pull/360759

@@ -1,49 +1,92 @@
-From: "maevii" <maevii@users.noreply.github.com>
+From: "romner-set" <admin@cynosure.red>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] materialious-desktop: init at 1.6.23
-Date: Fri, 06 Dec 2024 15:05:07 +0000
-Message-ID: <362445@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] materialious-desktop: init at 1.6.23
+Date: Fri, 06 Dec 2024 15:05:08 +0000
+Message-ID: <362445.patch.5d3f4c2a9c8d@nixpkgs.nixlore.dev>
+In-Reply-To: <362445@nixpkgs.nixlore.dev>
+References: <362445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362445
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362445/commits/5d3f4c2a9c8dc58f8c52bced41f3c792852ca8ea
 X-GitHub-Login: maevii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A privacy respecting frontend for YouTube built on top of Invidious.
-
-https://materialio.us/
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../ma/materialious-desktop/package.nix       | 67 +++++++++++++++++++
+ 1 file changed, 67 insertions(+)
+ create mode 100644 pkgs/by-name/ma/materialious-desktop/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/362445
-base-commit: 7534f2428edb4588da17c17959868d0a3c6daf9a
+diff --git a/pkgs/by-name/ma/materialious-desktop/package.nix b/pkgs/by-name/ma/materialious-desktop/package.nix
+new file mode 100644
+index 000000000000..5e34896b658d
+--- /dev/null
++++ b/pkgs/by-name/ma/materialious-desktop/package.nix
+@@ -0,0 +1,67 @@
++{
++  lib,
++  stdenv,
++  appimageTools,
++  fetchurl,
++  makeDesktopItem,
++  nix-update-script,
++}:
++
++let
++  pname = "materialious-desktop";
++  version = "1.6.23";
++
++  icon = fetchurl {
++    url = "https://raw.githubusercontent.com/Materialious/Materialious/${version}/branding/Materialious.png";
++    sha256 = "sha256-VmuBAfhpNO3UdhdEQ7cZV/FI8jJgg4mNyLvIY3slIoY=";
++  };
++
++  desktopItem = makeDesktopItem {
++    inherit icon;
++    name = pname;
++    exec = pname;
++    desktopName = "Materialious";
++    genericName = "Invidious Frontend";
++  };
++
++  dist =
++    {
++      aarch64-linux = {
++        arch = "arm64";
++        sha256 = "sha256-1qwJWrRJLdKAKTSDq7m0OWgQ3I1/aBJJwi1rW3TxhQM=";
++      };
++
++      x86_64-linux = {
++        arch = "x86_64";
++        sha256 = "sha256-2a75l7/aVkyi0NXkyGYZiRTKGvzQ9evk7hC+JTBgPZk=";
++      };
++    }
++    .${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
++in
++appimageTools.wrapType2 {
++  inherit pname version;
++
++  src = fetchurl {
++    url = "https://github.com/Materialious/Materialious/releases/download/${version}/Materialious-${version}-linux-${dist.arch}.AppImage";
++    hash = dist.sha256;
++  };
++
++  extraInstallCommands = ''
++    mkdir "$out/share"
++    ln -s "${desktopItem}/share/applications" "$out/share/"
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Modern material design desktop app for Invidious";
++    homepage = "https://materialio.us";
++    license = [ lib.licenses.agpl3Plus ];
++    maintainers = with lib.maintainers; [ romner-set ];
++    mainProgram = "materialious-desktop";
++    platforms = [
++      "aarch64-linux"
++      "x86_64-linux"
++    ];
++  };
++}

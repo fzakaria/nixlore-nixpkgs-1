@@ -1,23 +1,15 @@
-From: "tylerjl" <tylerjl@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vagrant: 2.4.1 -> 2.4.3
-Date: Fri, 06 Dec 2024 04:29:07 +0000
-Message-ID: <362117.rc1872554682@nixpkgs.nixlore.dev>
-In-Reply-To: <362117.rc1872408122@nixpkgs.nixlore.dev>
-References: <362117@nixpkgs.nixlore.dev> <362117.rc1872408122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-open: 3.0.0 -> 3.1.0
+Date: Fri, 06 Dec 2024 04:35:59 +0000
+Message-ID: <362111.merged.1733459759@nixpkgs.nixlore.dev>
+In-Reply-To: <362111@nixpkgs.nixlore.dev>
+References: <362111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362117#discussion_r1872554682
-X-GitHub-Login: tylerjl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362111
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/va/vagrant/package.nix b/pkgs/by-name/va/vagrant/package.nix
-> @@ -118,6 +118,6 @@ in buildRubyGem rec {
->      license = licenses.bsl11;
->      maintainers = with maintainers; [ tylerjl ];
->      platforms = with platforms; linux ++ darwin;
-> -    broken = true; # build fails on darwin and linux
-> +    broken = stdenv.hostPlatform.isDarwin;
-
-Thank you! I'll remove the `broken` stanza.
+Merged into master as c8f8a39a901ea805776f212cce5533a1350032bd.

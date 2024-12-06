@@ -1,68 +1,20 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] crystal: add fish completions
-Date: Fri, 06 Dec 2024 05:58:02 +0000
-Message-ID: <362279.c2522201938@nixpkgs.nixlore.dev>
-In-Reply-To: <362279@nixpkgs.nixlore.dev>
-References: <362279@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-24.11]_ocamlPackages.js=5Fof=5Foc?= =?utf-8?q?aml:_5.8.2_=E2=86=92_5.9.1?=
+Date: Fri, 06 Dec 2024 05:58:30 +0000
+Message-ID: <362316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362279#issuecomment-2522201938
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362316
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-24.11`, triggered by a label in #360137.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review`
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-linux`
-
-  :fast_forward: 1 package marked as broken and skipped:
-
-- tijolo
-
-  :white_check_mark: 39 packages built:
-
-- ameba
-- amqpcat
-- blahaj
-- collision
-- crystal
-- crystal.bin
-- crystal.lib
-- crystal2nix
-- crystal_1_11
-- crystal_1_11.bin
-- crystal_1_11.lib
-- crystal_1_12
-- crystal_1_12.bin
-- crystal_1_12.lib
-- crystal_1_2
-- crystal_1_2.bin
-- crystal_1_2.lib
-- crystal_1_7
-- crystal_1_7.bin
-- crystal_1_7.lib
-- crystal_1_8
-- crystal_1_8.bin
-- crystal_1_8.lib
-- crystal_1_9
-- crystal_1_9.bin
-- crystal_1_9.lib
-- crystalline
-- gi-crystal
-- icr
-- invidious
-- kakoune-cr
-- lucky-cli
-- mint
-- oq
-- rtfm
-- scry
-- shards
-- thicket
-- tmuxPlugins.fingers
+GitHub: https://github.com/NixOS/nixpkgs/pull/362316
+base-commit: 67165d66215d6ebbedaf99357555174afc00318b

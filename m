@@ -1,19 +1,15 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpd: 0.23.15 -> 0.23.16
-Date: Fri, 06 Dec 2024 18:28:24 +0000
-Message-ID: <361649.r2485600945@nixpkgs.nixlore.dev>
-In-Reply-To: <361649@nixpkgs.nixlore.dev>
-References: <361649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] signal-desktop: 7.34.0 -> 7.35.0; signal-desktop(darwin): 7.34.0 -> 7.35.0
+Date: Fri, 06 Dec 2024 18:46:58 +0000
+Message-ID: <361881.merged.1733510818@nixpkgs.nixlore.dev>
+In-Reply-To: <361881@nixpkgs.nixlore.dev>
+References: <361881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361649#pullrequestreview-2485600945
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361881
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Works as expected.
-
-Reviewed-by: tobim <tobim@users.noreply.github.com>
+Merged into master as 88f9f6f54e6788004a12bb7d2905d4fd1d880584.

@@ -1,59 +1,64 @@
-From: "Christoph Heiss" <christoph@c8h4.io>
+From: "pinpox" <pinpox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openresty: fix build with nginx modules
-Date: Fri, 06 Dec 2024 09:19:19 +0000
-Message-ID: <362348.patch.c57e67ff81fd@nixpkgs.nixlore.dev>
-In-Reply-To: <362348@nixpkgs.nixlore.dev>
-References: <362348@nixpkgs.nixlore.dev>
+Subject: Update instructions for individual vimPlugins are broken
+Date: Fri, 06 Dec 2024 09:21:08 +0000
+Message-ID: <362349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362348/commits/c57e67ff81fdd02edf20a43c595e431372943808
-X-GitHub-Login: christoph-heiss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/362349
+X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When adding modules to openresty, by either
+## Describe the bug
 
-- using `.override { modules = [ ..]; }` directly
-- adding them to `services.nginx.additionalModules` or
-- enabling e.g. something like `services.nginx.recommendedZstdSettings`
+I was trying to update a single plugin (`lazy.nvim`) in nixpkgs and followed [these instructions](https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/vim.section.md#updating-plugins-in-nixpkgs-updating-plugins-in-nixpkgs)
 
-the build will then fail, as the actual `nginx` binary lands in
-`nginx/bin/nginx` for openresty, and is only symlinked to `bin/nginx`
-(and `bin/openresty`, for that matter).
+To update individual plugins it tells me to run:
+```sh
+nix-shell -p vimPluginsUpdater --run 'vim-plugins-updater update "nvim-treesitter" "LazyVim"'
+```
+This command does not work, it errors with:
+```
+❯ nix-shell -p vimPluginsUpdater --run 'vim-plugins-updater update "nvim-treesitter" "LazyVim"'
+usage: vim-plugins-updater [-h] [--nixpkgs NIXPKGS] [--input-names INPUT_FILE] [--out OUTFILE] [--proc PROC]
+                           [--github-token GITHUB_TOKEN] [--no-commit] [--debug {DEBUG,INFO,WARNING,ERROR}]
+                           {add,update} ...
+vim-plugins-updater: error: unrecognized arguments: nvim-treesitter LazyVim
+```
+The arguments of the script might have diverged form it's documentation or the documented command might be incomplete. Is there still an option to update individual plugins? If so let me know and I'll send a PR to update or clarify the documentation.
 
-This breaks the post-install script for nginx when removing references
-to the aforementioned modules, since `remove-references-to` skips
-symlinks. Thus, just read the symlink before in this case.
+## Steps To Reproduce
 
-`readlink -fn` will read the symlink if it is one, otherwise just
-returns the path itself.
+Steps to reproduce the behavior:
 
-The phase is also moved after the package-specific postInstall phase, at
-that might move binaries around or create symlinks - as is the case for
-openresty.
+1. run `nix-shell -p vimPluginsUpdater --run 'vim-plugins-updater update "nvim-treesitter" "LazyVim"'`
+2. see error
 
-Can be easily reproduced using e.g.:
+## Expected behavior
 
-$ nix build --impure -E 'with import ./. {}; openresty.override { modules = [ nginxModules.zstd ]; }' -L
+plugin is updated
 
-Signed-off-by: Christoph Heiss <christoph@c8h4.io>
+## Screenshots
+
+## Additional context
+
+## Metadata
+
+## Notify maintainers
+
+@PerchunPak I think you implemented the functionality
+
 ---
- pkgs/servers/http/nginx/generic.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/http/nginx/generic.nix b/pkgs/servers/http/nginx/generic.nix
-index 0d38e49d6276..23f42fa49df4 100644
---- a/pkgs/servers/http/nginx/generic.nix
-+++ b/pkgs/servers/http/nginx/generic.nix
-@@ -206,8 +206,8 @@ stdenv.mkDerivation {
- 
-   postInstall =
-     let
--      noSourceRefs = lib.concatMapStrings (m: "remove-references-to -t ${m.src} $out/bin/nginx\n") modules;
--    in noSourceRefs + postInstall;
-+      noSourceRefs = lib.concatMapStrings (m: "remove-references-to -t ${m.src} $(readlink -fn $out/bin/nginx)\n") modules;
-+    in postInstall + noSourceRefs;
- 
-   passthru = {
-     inherit modules;
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/362349

@@ -1,24 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruff: 0.8.1 -> 0.8.2
-Date: Fri, 06 Dec 2024 15:03:18 +0000
-Message-ID: <362079.rc1873479257@nixpkgs.nixlore.dev>
-In-Reply-To: <362079.rc1872994296@nixpkgs.nixlore.dev>
-References: <362079@nixpkgs.nixlore.dev> <362079.rc1872994296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maintainers: update GitHub names
+Date: Fri, 06 Dec 2024 15:03:26 +0000
+Message-ID: <362419.r2485072873@nixpkgs.nixlore.dev>
+In-Reply-To: <362419@nixpkgs.nixlore.dev>
+References: <362419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362079#discussion_r1873479257
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362419#pullrequestreview-2485072873
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ru/ruff/package.nix b/pkgs/by-name/ru/ruff/package.nix
-> @@ -27,8 +27,8 @@ python3Packages.buildPythonPackage rec {
->    src = fetchFromGitHub {
->      owner = "astral-sh";
->      repo = "ruff";
-> -    rev = "refs/tags/${version}";
-> -    hash = "sha256-N3TplR+vPu2r56VP/vnOfkxN3Lh2o92kE2hFZKLXO04=";
-> +    rev = version;
+Approved.
 
-I didn't know that was a thing
+Reviewed-by: Atemu <Atemu@users.noreply.github.com>

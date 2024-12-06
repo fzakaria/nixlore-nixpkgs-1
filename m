@@ -1,15 +1,15 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.DBDMariaDB: fix strictDeps = true
-Date: Fri, 06 Dec 2024 04:12:57 +0000
-Message-ID: <359874.merged.1733458377@nixpkgs.nixlore.dev>
-In-Reply-To: <359874@nixpkgs.nixlore.dev>
-References: <359874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bash-completion: hack around a release bug impacting BSDs
+Date: Fri, 06 Dec 2024 05:34:35 +0000
+Message-ID: <360045.merged.1733463275@nixpkgs.nixlore.dev>
+In-Reply-To: <360045@nixpkgs.nixlore.dev>
+References: <360045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359874
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360045
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 102ad463591c127667467d1244f45223043e96e3.
+Merged into master as 3848cb1761b1493ab9aaa231ad8d1c4fb1695a49.

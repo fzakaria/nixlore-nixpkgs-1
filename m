@@ -1,15 +1,19 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vagrant: 2.4.1 -> 2.4.3
-Date: Fri, 06 Dec 2024 07:56:23 +0000
-Message-ID: <362117.c2522415072@nixpkgs.nixlore.dev>
-In-Reply-To: <362117@nixpkgs.nixlore.dev>
-References: <362117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fluxus, racket_7_9: drop
+Date: Fri, 06 Dec 2024 07:57:04 +0000
+Message-ID: <362330.r2483910086@nixpkgs.nixlore.dev>
+In-Reply-To: <362330@nixpkgs.nixlore.dev>
+References: <362330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362117#issuecomment-2522415072
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362330#pullrequestreview-2483910086
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-An update script would be great, but we should merge this first to solve the build failure.
+Approved.
+
+Lgtm, thanks for the cleanup :)
+
+Reviewed-by: tomodachi94 <tomodachi94@users.noreply.github.com>

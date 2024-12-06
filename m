@@ -1,45 +1,143 @@
-From: "Kamillaova" <Kamillaova@users.noreply.github.com>
+From: "Kamillaova" <me@kamillaova.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] nixos/postfixadmin: refactor, replace use of deprecated postgresql port option with new one, `set -o pipefail`
-Date: Fri, 06 Dec 2024 15:37:15 +0000
-Message-ID: <362463@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] nixos/postfixadmin: format with nixfmt-rfc-style
+Date: Fri, 06 Dec 2024 15:37:16 +0000
+Message-ID: <362463.patch.c0c3fa6a7883@nixpkgs.nixlore.dev>
+In-Reply-To: <362463@nixpkgs.nixlore.dev>
+References: <362463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362463
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362463/commits/c0c3fa6a7883e53d80e257e300116c0a5d478ef5
 X-GitHub-Login: Kamillaova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/mail/postfixadmin.nix | 91 +++++++++++---------
+ 1 file changed, 52 insertions(+), 39 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/362463
-base-commit: e318dabd6397aee8ef35f656c929762ccc373c86
+diff --git a/nixos/modules/services/mail/postfixadmin.nix b/nixos/modules/services/mail/postfixadmin.nix
+index 7523fa4930ab..34c22b4f7b71 100644
+--- a/nixos/modules/services/mail/postfixadmin.nix
++++ b/nixos/modules/services/mail/postfixadmin.nix
+@@ -1,4 +1,9 @@
+-{ lib, config, pkgs, ... }:
++{
++  lib,
++  config,
++  pkgs,
++  ...
++}:
+ let
+   cfg = config.services.postfixadmin;
+   fpm = config.services.phpfpm.pools.postfixadmin;
+@@ -89,7 +94,9 @@ in
+       $CONF['database_type'] = 'pgsql';
+       $CONF['database_host'] = ${if localDB then "null" else "'${cfg.database.host}'"};
+       ${lib.optionalString localDB "$CONF['database_user'] = '${cfg.database.username}';"}
+-      $CONF['database_password'] = ${if localDB then "'dummy'" else "file_get_contents('${cfg.database.passwordFile}')"};
++      $CONF['database_password'] = ${
++        if localDB then "'dummy'" else "file_get_contents('${cfg.database.passwordFile}')"
++      };
+       $CONF['database_name'] = '${cfg.database.dbname}';
+       $CONF['configured'] = true;
+ 
+@@ -126,55 +133,61 @@ in
+ 
+     services.postgresql = lib.mkIf localDB {
+       enable = true;
+-      ensureUsers = [ {
+-        name = cfg.database.username;
+-      } ];
++      ensureUsers = [
++        {
++          name = cfg.database.username;
++        }
++      ];
+     };
+     # The postgresql module doesn't currently support concepts like
+     # objects owners and extensions; for now we tack on what's needed
+     # here.
+-    systemd.services.postfixadmin-postgres = let pgsql = config.services.postgresql; in lib.mkIf localDB {
+-      after = [ "postgresql.service" ];
+-      bindsTo = [ "postgresql.service" ];
+-      wantedBy = [ "multi-user.target" ];
+-      path = [
+-        pgsql.package
+-        pkgs.util-linux
+-      ];
+-      script = ''
+-        set -eu
+-
+-        PSQL() {
+-            psql --port=${toString pgsql.port} "$@"
+-        }
+-
+-        PSQL -tAc "SELECT 1 FROM pg_database WHERE datname = '${cfg.database.dbname}'" | grep -q 1 || PSQL -tAc 'CREATE DATABASE "${cfg.database.dbname}" OWNER "${cfg.database.username}"'
+-        current_owner=$(PSQL -tAc "SELECT pg_catalog.pg_get_userbyid(datdba) FROM pg_catalog.pg_database WHERE datname = '${cfg.database.dbname}'")
+-        if [[ "$current_owner" != "${cfg.database.username}" ]]; then
+-            PSQL -tAc 'ALTER DATABASE "${cfg.database.dbname}" OWNER TO "${cfg.database.username}"'
+-            if [[ -e "${config.services.postgresql.dataDir}/.reassigning_${cfg.database.dbname}" ]]; then
+-                echo "Reassigning ownership of database ${cfg.database.dbname} to user ${cfg.database.username} failed on last boot. Failing..."
+-                exit 1
+-            fi
+-            touch "${config.services.postgresql.dataDir}/.reassigning_${cfg.database.dbname}"
+-            PSQL "${cfg.database.dbname}" -tAc "REASSIGN OWNED BY \"$current_owner\" TO \"${cfg.database.username}\""
+-            rm "${config.services.postgresql.dataDir}/.reassigning_${cfg.database.dbname}"
+-        fi
+-      '';
++    systemd.services.postfixadmin-postgres =
++      let
++        pgsql = config.services.postgresql;
++      in
++      lib.mkIf localDB {
++        after = [ "postgresql.service" ];
++        bindsTo = [ "postgresql.service" ];
++        wantedBy = [ "multi-user.target" ];
++        path = [
++          pgsql.package
++          pkgs.util-linux
++        ];
++        script = ''
++          set -eu
++
++          PSQL() {
++              psql --port=${toString pgsql.port} "$@"
++          }
++
++          PSQL -tAc "SELECT 1 FROM pg_database WHERE datname = '${cfg.database.dbname}'" | grep -q 1 || PSQL -tAc 'CREATE DATABASE "${cfg.database.dbname}" OWNER "${cfg.database.username}"'
++          current_owner=$(PSQL -tAc "SELECT pg_catalog.pg_get_userbyid(datdba) FROM pg_catalog.pg_database WHERE datname = '${cfg.database.dbname}'")
++          if [[ "$current_owner" != "${cfg.database.username}" ]]; then
++              PSQL -tAc 'ALTER DATABASE "${cfg.database.dbname}" OWNER TO "${cfg.database.username}"'
++              if [[ -e "${config.services.postgresql.dataDir}/.reassigning_${cfg.database.dbname}" ]]; then
++                  echo "Reassigning ownership of database ${cfg.database.dbname} to user ${cfg.database.username} failed on last boot. Failing..."
++                  exit 1
++              fi
++              touch "${config.services.postgresql.dataDir}/.reassigning_${cfg.database.dbname}"
++              PSQL "${cfg.database.dbname}" -tAc "REASSIGN OWNED BY \"$current_owner\" TO \"${cfg.database.username}\""
++              rm "${config.services.postgresql.dataDir}/.reassigning_${cfg.database.dbname}"
++          fi
++        '';
+ 
+-      serviceConfig = {
+-        User = pgsql.superUser;
+-        Type = "oneshot";
+-        RemainAfterExit = true;
++        serviceConfig = {
++          User = pgsql.superUser;
++          Type = "oneshot";
++          RemainAfterExit = true;
++        };
+       };
+-    };
+ 
+     users.users.${user} = lib.mkIf localDB {
+       group = user;
+       isSystemUser = true;
+       createHome = false;
+     };
+-    users.groups.${user} = lib.mkIf localDB {};
++    users.groups.${user} = lib.mkIf localDB { };
+ 
+     services.phpfpm.pools.postfixadmin = {
+       user = user;

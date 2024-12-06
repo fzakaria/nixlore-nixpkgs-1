@@ -1,38 +1,15 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] prometheus-knot-exporter: 3.4.2 -> 3.4.3
-Date: Fri, 06 Dec 2024 13:07:22 +0000
-Message-ID: <362403.patch.deb0f4238b31@nixpkgs.nixlore.dev>
-In-Reply-To: <362403@nixpkgs.nixlore.dev>
-References: <362403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Upgrade `dotnet-sdk 9.0.100 -> 9.0.101`
+Date: Fri, 06 Dec 2024 13:07:39 +0000
+Message-ID: <362340.c2523221240@nixpkgs.nixlore.dev>
+In-Reply-To: <362340@nixpkgs.nixlore.dev>
+References: <362340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362403/commits/deb0f4238b313b4a01c8fd8cb2429797cba3d7f5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362340#issuecomment-2523221240
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/monitoring/prometheus/knot-exporter.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/monitoring/prometheus/knot-exporter.nix b/pkgs/servers/monitoring/prometheus/knot-exporter.nix
-index cbd46b2cd143..55c62327a0df 100644
---- a/pkgs/servers/monitoring/prometheus/knot-exporter.nix
-+++ b/pkgs/servers/monitoring/prometheus/knot-exporter.nix
-@@ -6,13 +6,13 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "knot-exporter";
--  version = "3.4.2";
-+  version = "3.4.3";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "knot_exporter";
-     inherit version;
--    hash = "sha256-oZYBojtP4h/cl2YkKJ54JT8PTZpzvbZVbaFAEL1sAE8=";
-+    hash = "sha256-wMUVxhYFZzMUGijyS6sPWxSofqO6qvTt9i2hI+gwlwU=";
-   };
- 
-   nativeBuildInputs = [
+I'm going to close this in favour of #362191, since it has the source-built SDK as well.

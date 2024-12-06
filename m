@@ -1,15 +1,15 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "MakiseKurisu" <MakiseKurisu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/filesystems: don't silently ignore label when device is set
-Date: Fri, 06 Dec 2024 13:31:01 +0000
-Message-ID: <361418.c2523263074@nixpkgs.nixlore.dev>
-In-Reply-To: <361418@nixpkgs.nixlore.dev>
-References: <361418@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_r8125_9.013.02_=E2=86=92_9.014.01?=
+Date: Fri, 06 Dec 2024 13:52:48 +0000
+Message-ID: <361324.c2523301651@nixpkgs.nixlore.dev>
+In-Reply-To: <361324@nixpkgs.nixlore.dev>
+References: <361324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361418#issuecomment-2523263074
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/361324#issuecomment-2523301651
+X-GitHub-Login: MakiseKurisu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah sure, I think an assertion is probably the way to go here, because `mkDefault` would probably get us the silent overriding behaviour again.
+Fixed by #361615

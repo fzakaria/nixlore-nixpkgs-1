@@ -1,25 +1,19 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] dotnet: migrate nuget lockfiles to JSON
-Date: Fri, 06 Dec 2024 09:38:25 +0000
-Message-ID: <362278.rc1872937598@nixpkgs.nixlore.dev>
-In-Reply-To: <362278.patch.c94c5087cc19@nixpkgs.nixlore.dev>
-References: <362278@nixpkgs.nixlore.dev> <362278.patch.c94c5087cc19@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] abseil-cpp_202[301,401]: fix build on aarch64_darwin
+Date: Fri, 06 Dec 2024 09:39:39 +0000
+Message-ID: <362350.r2484197788@nixpkgs.nixlore.dev>
+In-Reply-To: <362350@nixpkgs.nixlore.dev>
+References: <362350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362278#discussion_r1872937598
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362350#pullrequestreview-2484197788
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/dotnet/add-nuget-deps/default.nix b/pkgs/build-support/dotnet/add-nuget-deps/default.nix
-> @@ -68,6 +101,8 @@ attrs
->              isExecutable = true;
->              inherit cacert;
->              nugetToNix = nuget-to-nix;
-> +            nugetToJson = nuget-to-json;
-> +            jq = jq;
->              nixfmt = nixfmt-rfc-style;
->            };
+Approved.
 
-General cleanup idea: Could we pass the exes in via a bin-path instead of explicitly substituting them? Like how its done in `nuget-to-json`.
+built both packages on x64 linux and aarch64 darwin
+
+Reviewed-by: paparodeo <paparodeo@users.noreply.github.com>

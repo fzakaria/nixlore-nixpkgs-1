@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildNodePackage: enable strictDeps, unbreak some packages on Darwin
-Date: Fri, 06 Dec 2024 17:10:57 +0000
-Message-ID: <362151.r2485439431@nixpkgs.nixlore.dev>
-In-Reply-To: <362151@nixpkgs.nixlore.dev>
-References: <362151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.blink-cmp: 0.7.1 -> 0.7.3
+Date: Fri, 06 Dec 2024 17:11:07 +0000
+Message-ID: <362468.c2523766078@nixpkgs.nixlore.dev>
+In-Reply-To: <362468@nixpkgs.nixlore.dev>
+References: <362468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362151#pullrequestreview-2485439431
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362468#issuecomment-2523766078
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We definitely want to run nixpkgs-review on this to catch potential regressions.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 362468`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- vimPlugins.blink-cmp
+- vimPluginsUpdater

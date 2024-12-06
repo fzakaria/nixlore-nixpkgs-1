@@ -1,16 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] palemoon-bin: 33.4.1 -> 33.5.0
-Date: Fri, 06 Dec 2024 21:43:08 +0000
-Message-ID: <362141.c2524229324@nixpkgs.nixlore.dev>
-In-Reply-To: <362141@nixpkgs.nixlore.dev>
-References: <362141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Fix cross eval issues
+Date: Fri, 06 Dec 2024 21:45:32 +0000
+Message-ID: <362546.r2485953044@nixpkgs.nixlore.dev>
+In-Reply-To: <362546@nixpkgs.nixlore.dev>
+References: <362546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362141#issuecomment-2524229324
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362546#pullrequestreview-2485953044
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #362583
+Approved.
+
+Python changes look fine. Could use python27 for one less indirection.
+
+Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>

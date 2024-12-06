@@ -1,27 +1,27 @@
-From: "Daru-san" <Daru-san@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elia: init at 1.10.0
-Date: Fri, 06 Dec 2024 07:22:24 +0000
-Message-ID: <357585.rc1872712013@nixpkgs.nixlore.dev>
-In-Reply-To: <357585.rc1872255074@nixpkgs.nixlore.dev>
-References: <357585@nixpkgs.nixlore.dev> <357585.rc1872255074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cloudquery: init at 6.11.2
+Date: Fri, 06 Dec 2024 12:53:45 +0000
+Message-ID: <357718.rc1873291151@nixpkgs.nixlore.dev>
+In-Reply-To: <357718.rc1867536888@nixpkgs.nixlore.dev>
+References: <357718@nixpkgs.nixlore.dev> <357718.rc1867536888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357585#discussion_r1872712013
-X-GitHub-Login: Daru-san
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357718#discussion_r1873291151
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/el/elia/package.nix b/pkgs/by-name/el/elia/package.nix
-> @@ -0,0 +1,50 @@
+> diff --git a/pkgs/by-name/cl/cloudquery/package.nix b/pkgs/by-name/cl/cloudquery/package.nix
+> @@ -0,0 +1,52 @@
 > [...]
-> +  version = "1.10.0";
-> +  pyproject = true;
+> +  vendorHash = "sha256-9YvsVflHr4QSVCYCcWg1Okmncc1sNteMJEAdz92BIgI=";
 > +
-> +  src = fetchFromGitHub {
-> +    owner = "darrenburns";
-> +    repo = "elia";
-> +    rev = "refs/tags/${version}";
-> +    hash = "sha256-FCdY2mS80ZQFLPlcJyT0CGP4dyo766CJUg+10MGFPeU=";
+> +  CGO_ENABLED = 0;
+> +
+> +  modRoot = "cli";
+> +
+> +  # Some checks fail to download deps
+> +  doCheck = false;
 
-Actually, after a bit of digging it seems that is an issue in the commit on the `1.10.0` tag where the version is not changed in the pyproject.toml file.
+Please add it back. It seems the test is a part of their workflow to publish something. (comment should be added)

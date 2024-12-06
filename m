@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] chromium: libgbm -> mesa
-Date: Fri, 06 Dec 2024 08:33:18 +0000
-Message-ID: <362338.c2522507725@nixpkgs.nixlore.dev>
-In-Reply-To: <362338@nixpkgs.nixlore.dev>
-References: <362338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vdr: 2.6.9 -> 2.7.3
+Date: Fri, 06 Dec 2024 08:34:04 +0000
+Message-ID: <362108.c2522508968@nixpkgs.nixlore.dev>
+In-Reply-To: <362108@nixpkgs.nixlore.dev>
+References: <362108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362338#issuecomment-2522507725
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362108#issuecomment-2522508968
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do you have a full build log?
+Version 2.7.x is a development branch of VDR.

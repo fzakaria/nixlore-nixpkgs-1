@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] various: simplify handling of some *Phases in setup hooks
-Date: Fri, 06 Dec 2024 07:14:51 +0000
-Message-ID: <360450.rc1872705226@nixpkgs.nixlore.dev>
+Date: Fri, 06 Dec 2024 07:16:32 +0000
+Message-ID: <360450.rc1872706651@nixpkgs.nixlore.dev>
 In-Reply-To: <360450.rc1872324601@nixpkgs.nixlore.dev>
 References: <360450@nixpkgs.nixlore.dev> <360450.rc1872324601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360450#discussion_r1872705226
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360450#discussion_r1872706651
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,6 @@ Content-Transfer-Encoding: 8bit
 > -fi
 > +postInstallHooks+=(glibPostInstallHook)
 
-> Is it guaranteed that glibPostInstallHook will run after the postInstall passed to mkDerivation?
+> Oh, and also need to double check the hook does not run multiple times.
 
-Yes. The derivation's `postInstall` always runs first.
+How do you see that potentially be different from before? Is there a different between phases and hooks that I am not aware of?

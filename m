@@ -1,16 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lock: 1.2.0 -> 1.3.0
-Date: Fri, 06 Dec 2024 14:33:52 +0000
-Message-ID: <361663.c2523382071@nixpkgs.nixlore.dev>
-In-Reply-To: <361663@nixpkgs.nixlore.dev>
-References: <361663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] zfs: warnIf kernel is not LTS, add LTS flag to kernels
+Date: Fri, 06 Dec 2024 14:33:55 +0000
+Message-ID: <361573.rc1873435272@nixpkgs.nixlore.dev>
+In-Reply-To: <361573.rc1872278605@nixpkgs.nixlore.dev>
+References: <361573@nixpkgs.nixlore.dev> <361573.rc1872278605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361663#issuecomment-2523382071
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361573#discussion_r1873435272
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #362433
+> diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
+> @@ -1,34 +1,42 @@
+> [...]
+> +        "hash": "sha256:0xzynjyyr16my0wrla4ggpjbh4g7nsqixaimz5hrsqlhaa8q9hab",
+> +        "lts": false
+>      },
+>      "6.12": {
+>          "version": "6.12.1",
+> -        "hash": "sha256:06f6y37fi7galj001wwrq5pz3vhdl9nryydf3f4yqwnkdpcb34q1"
+> +        "hash": "sha256:06f6y37fi7galj001wwrq5pz3vhdl9nryydf3f4yqwnkdpcb34q1",
+> +        "lts": false
+
+That'll update itself when updating to the next 6.12 release.

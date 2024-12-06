@@ -1,15 +1,27 @@
-From: "mattpolzin" <mattpolzin@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] idris2Packages.pack: init at 2024-02-07
-Date: Fri, 06 Dec 2024 00:01:18 +0000
-Message-ID: <344109.c2521760177@nixpkgs.nixlore.dev>
-In-Reply-To: <344109@nixpkgs.nixlore.dev>
-References: <344109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.ultralytics_thop: init at 2.0.8
+Date: Fri, 06 Dec 2024 12:45:21 +0000
+Message-ID: <344322.rc1873278589@nixpkgs.nixlore.dev>
+In-Reply-To: <344322.patch.15ac7325ab8a@nixpkgs.nixlore.dev>
+References: <344322@nixpkgs.nixlore.dev> <344322.patch.15ac7325ab8a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344109#issuecomment-2521760177
-X-GitHub-Login: mattpolzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344322#discussion_r1873278589
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kaelte `pack update` is a self-update command. I haven’t thought on how we might support it because you cannot of course write to the location where nix installs pack so self updating feels out of scope for a nix installation of pack. I think if you want to use pack’s self update then there is no reason to install pack via nix since you aren’t managing the install via nix once you self update — pack can be installed on a nix machine using pack’s install instructions if you’d like it installed to pack’s default location in your home folder where it supports self updating.
+> diff --git a/pkgs/development/python-modules/ultralytics_thop/default.nix b/pkgs/development/python-modules/ultralytics_thop/default.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +buildPythonPackage rec {
+> +  pname = "ultralytics_thop";
+> +  version = "2.0.8";
+> +  format = "pyproject";
+> +
+> +  disabled = pythonOlder "3.8";
+> +
+> +  src = fetchPypi {
+
+You'd better fetch from their GitHub repo, to avoid future risk of problems similar to https://github.com/ultralytics/ultralytics/issues/18027 / https://github.com/advisories/GHSA-7x29-qqmq-v6qc

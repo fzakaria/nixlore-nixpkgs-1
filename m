@@ -1,12 +1,12 @@
 From: "NovaViper" <NovaViper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] wivrn: 0.19 -> 0.22
-Date: Fri, 06 Dec 2024 22:45:15 +0000
-Message-ID: <350069.rc1874086966@nixpkgs.nixlore.dev>
+Date: Fri, 06 Dec 2024 22:56:52 +0000
+Message-ID: <350069.rc1874100415@nixpkgs.nixlore.dev>
 In-Reply-To: <350069.rc1874071545@nixpkgs.nixlore.dev>
 References: <350069@nixpkgs.nixlore.dev> <350069.rc1874071545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350069#discussion_r1874086966
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350069#discussion_r1874100415
 X-GitHub-Login: NovaViper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    (lib.cmakeFeature "GIT_DESC" "${finalAttrs.version}")
 >      (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_MONADO" "${finalAttrs.monado}")
 
-I used the overlay that Mistyttm's overlay too and it still requires that flag to be set (CMake itself ends the build saying `CMake Error  Specify CUDA_TOOLKIT_ROOT_DIR`".. I've had other packages do similarly explicitly because I enabled the `cudaSupport` flag via `nixpkgs.config.cudaSupport = true`
+Did some more testing to confirm my suspistion. Yeah we do in fact need that cuda flag, I try to run WiVRN without the flag and without the override and it starts complaining about not having the monado nvidia layers installed (despite I have it added into the extraPackages) aswell as NVENC not being enabled for the build. In fact the server **crashes** when I try to connect with the logs saying "NVENC support not enabled"

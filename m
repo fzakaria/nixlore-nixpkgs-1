@@ -1,15 +1,25 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maintainers: update GitHub names
-Date: Fri, 06 Dec 2024 15:03:45 +0000
-Message-ID: <362419.merged.1733497425@nixpkgs.nixlore.dev>
-In-Reply-To: <362419@nixpkgs.nixlore.dev>
-References: <362419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruff: 0.8.1 -> 0.8.2
+Date: Fri, 06 Dec 2024 15:04:57 +0000
+Message-ID: <362079.rc1873481370@nixpkgs.nixlore.dev>
+In-Reply-To: <362079.rc1872994296@nixpkgs.nixlore.dev>
+References: <362079@nixpkgs.nixlore.dev> <362079.rc1872994296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362419
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362079#discussion_r1873481370
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d22e55da7ee5cbe9a659e73f325e159f28cf43e4.
+> diff --git a/pkgs/by-name/ru/ruff/package.nix b/pkgs/by-name/ru/ruff/package.nix
+> @@ -27,8 +27,8 @@ python3Packages.buildPythonPackage rec {
+>    src = fetchFromGitHub {
+>      owner = "astral-sh";
+>      repo = "ruff";
+> -    rev = "refs/tags/${version}";
+> -    hash = "sha256-N3TplR+vPu2r56VP/vnOfkxN3Lh2o92kE2hFZKLXO04=";
+> +    rev = version;
+
+Literally from yesterday ;)
+https://github.com/NixOS/nixpkgs/pull/355973

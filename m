@@ -1,129 +1,187 @@
 From: "Ulysses Zhan" <UlyssesZhan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] megacmd: fix build with ffmpeg; add option to build with freeimage
-Date: Fri, 06 Dec 2024 05:04:01 +0000
-Message-ID: <362308.patch.4211063dc865@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] megacmd: add darwin support
+Date: Fri, 06 Dec 2024 05:04:02 +0000
+Message-ID: <362308.patch.7c87ea18820b@nixpkgs.nixlore.dev>
 In-Reply-To: <362308@nixpkgs.nixlore.dev>
 References: <362308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362308/commits/4211063dc86534794842e8dfb88c597d774d4d62
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362308/commits/7c87ea18820bfa3b65e9d883cc843206e2c53e60
 X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/me/megacmd/fix-ffmpeg.patch | 29 ++++++++++++++++++++++++
- pkgs/by-name/me/megacmd/package.nix      | 22 +++++++++++-------
- 2 files changed, 43 insertions(+), 8 deletions(-)
- create mode 100644 pkgs/by-name/me/megacmd/fix-ffmpeg.patch
+ pkgs/by-name/me/megacmd/fix-darwin.patch | 49 ++++++++++++++++
+ pkgs/by-name/me/megacmd/package.nix      | 72 +++++++++++++++---------
+ 2 files changed, 93 insertions(+), 28 deletions(-)
+ create mode 100644 pkgs/by-name/me/megacmd/fix-darwin.patch
 
-diff --git a/pkgs/by-name/me/megacmd/fix-ffmpeg.patch b/pkgs/by-name/me/megacmd/fix-ffmpeg.patch
+diff --git a/pkgs/by-name/me/megacmd/fix-darwin.patch b/pkgs/by-name/me/megacmd/fix-darwin.patch
 new file mode 100644
-index 000000000000..45d6e85b373c
+index 000000000000..7fa87b43163a
 --- /dev/null
-+++ b/pkgs/by-name/me/megacmd/fix-ffmpeg.patch
-@@ -0,0 +1,29 @@
-+--- a/sdk/src/gfx/freeimage.cpp
-++++ b/sdk/src/gfx/freeimage.cpp
-+@@ -216,11 +216,13 @@ bool GfxProviderFreeImage::readbitmapFreeimage(const LocalPath& imagePath, int s
++++ b/pkgs/by-name/me/megacmd/fix-darwin.patch
+@@ -0,0 +1,49 @@
++--- a/Makefile.am
+++++ b/Makefile.am
++@@ -25,6 +25,11 @@ AM_CPPFLAGS = \
 + 
-+ #ifdef HAVE_FFMPEG
++ AM_CPPFLAGS+=-I$(top_srcdir)/src -I$(top_srcdir)/sdk/include
 + 
-++#if LIBAVCODEC_VERSION_MAJOR < 60
-+ #ifdef AV_CODEC_CAP_TRUNCATED
-+ #define CAP_TRUNCATED AV_CODEC_CAP_TRUNCATED
-+ #else
-+ #define CAP_TRUNCATED CODEC_CAP_TRUNCATED
-+ #endif
-++#endif
+++if DARWIN
+++AM_LIBTOOLFLAGS="--tag=CXX"
+++AM_CPPFLAGS+=-I$(top_srcdir)/include/mega/osx -I$(top_srcdir)/sdk/include/mega/osx
+++endif
+++
++ if WIN32
++ AM_CPPFLAGS+=-I$(top_srcdir)/sdk/include/mega/win32
++ else
++--- a/src/megacmdshell/megacmdshellcommunications.cpp
+++++ b/src/megacmdshell/megacmdshellcommunications.cpp
++@@ -306,10 +306,6 @@ SOCKET MegaCmdShellCommunications::createSocket(int number, bool initializeserve
++         #endif
++                     const char executable2[] = "./mega-cmd-server";
++     #else
++-        #ifdef __MACH__
++-                    const char executable[] = "/Applications/MEGAcmd.app/Contents/MacOS/mega-cmd";
++-                    const char executable2[] = "./mega-cmd";
++-        #else
++                     const char executable[] = "mega-cmd-server";
++             #ifdef __linux__
++                     char executable2[PATH_MAX];
++@@ -317,7 +313,6 @@ SOCKET MegaCmdShellCommunications::createSocket(int number, bool initializeserve
++             #else
++                     const char executable2[] = "./mega-cmd-server";
++             #endif
++-        #endif
++     #endif
 + 
-+ const char *GfxProviderFreeImage::supportedformatsFfmpeg()
-+ {
-+@@ -323,10 +325,12 @@ bool GfxProviderFreeImage::readbitmapFfmpeg(const LocalPath& imagePath, int size
++                     std::vector<char*> argsVector{
++--- a/sdk/Makefile.am
+++++ b/sdk/Makefile.am
++@@ -27,6 +27,11 @@ AM_CPPFLAGS = \
 + 
-+     // Force seeking to key frames
-+     formatContext->seek2any = false;
-++#if LIBAVCODEC_VERSION_MAJOR < 60
-+     if (decoder->capabilities & CAP_TRUNCATED)
-+     {
-+         codecContext->flags |= CAP_TRUNCATED;
-+     }
-++#endif
++ include m4/aminclude.am
 + 
-+     AVPixelFormat sourcePixelFormat = static_cast<AVPixelFormat>(codecParm->format);
-+     AVPixelFormat targetPixelFormat = AV_PIX_FMT_BGR24; //raw data expected by freeimage is in this format
+++if DARWIN
+++AM_LIBTOOLFLAGS="--tag=CXX"
+++AM_CPPFLAGS+=-I$(top_srcdir)/include/mega/osx
+++endif
+++
++ if WIN32
++ AM_CPPFLAGS+=-I$(top_srcdir)/include/mega/win32
++ else
 diff --git a/pkgs/by-name/me/megacmd/package.nix b/pkgs/by-name/me/megacmd/package.nix
-index c773fe5ccf1f..42ac1284fa7d 100644
+index 42ac1284fa7d..ea68f8fa84ce 100644
 --- a/pkgs/by-name/me/megacmd/package.nix
 +++ b/pkgs/by-name/me/megacmd/package.nix
-@@ -6,9 +6,8 @@
-   cryptopp,
-   curl,
-   fetchFromGitHub,
--  # build fails with latest ffmpeg, see https://github.com/meganz/MEGAcmd/issues/523.
--  # to be re-enabled when patch available
--  # ffmpeg,
-+  ffmpeg,
-+  freeimage,
-   gcc-unwrapped,
-   icu,
-   libmediainfo,
-@@ -20,6 +19,7 @@
-   pkg-config,
-   readline,
-   sqlite,
-+  withFreeImage ? false, # default to false because freeimage is insecure
- }:
- 
+@@ -25,17 +25,29 @@
  let
-@@ -47,7 +47,7 @@ stdenv.mkDerivation {
-     c-ares
-     cryptopp
-     curl
--    # ffmpeg
-+    ffmpeg
-     icu
-     gcc-unwrapped
-     libmediainfo
-@@ -58,7 +58,7 @@ stdenv.mkDerivation {
-     pcre-cpp
-     readline
-     sqlite
--  ];
-+  ] ++ lib.optionals withFreeImage [ freeimage ];
+   pname = "megacmd";
+   version = "1.7.0";
++  srcOptions =
++    if stdenv.isLinux then
++      {
++        tag = "${version}_Linux";
++        hash = "sha256-UlSqwM8GQKeG8/K0t5DbM034NQOeBg+ujNi/MMsVCuM=";
++      }
++    else
++      {
++        tag = "${version}_macOS";
++        hash = "sha256-UlSqwM8GQKeG8/K0t5DbM034NQOeBg+ujNi/MMsVCuM=";
++      };
+ in
+ stdenv.mkDerivation {
+   inherit pname version;
+ 
+-  src = fetchFromGitHub {
+-    owner = "meganz";
+-    repo = "MEGAcmd";
+-    rev = "${version}_Linux";
+-    hash = "sha256-UlSqwM8GQKeG8/K0t5DbM034NQOeBg+ujNi/MMsVCuM=";
+-    fetchSubmodules = true;
+-  };
++  src = fetchFromGitHub (
++    srcOptions
++    // {
++      owner = "meganz";
++      repo = "MEGAcmd";
++      fetchSubmodules = true;
++    }
++  );
+ 
+   enableParallelBuilding = true;
+   nativeBuildInputs = [
+@@ -43,25 +55,26 @@ stdenv.mkDerivation {
+     pkg-config
+   ];
+ 
+-  buildInputs = [
+-    c-ares
+-    cryptopp
+-    curl
+-    ffmpeg
+-    icu
+-    gcc-unwrapped
+-    libmediainfo
+-    libraw
+-    libsodium
+-    libuv
+-    libzen
+-    pcre-cpp
+-    readline
+-    sqlite
+-  ] ++ lib.optionals withFreeImage [ freeimage ];
++  buildInputs =
++    lib.optionals stdenv.isLinux [ gcc-unwrapped ] # fix: ld: cannot find lib64/libstdc++fs.a
++    ++ [
++      c-ares
++      cryptopp
++      curl
++      ffmpeg
++      icu
++      libmediainfo
++      libraw
++      libsodium
++      libuv
++      libzen
++      pcre-cpp
++      readline
++      sqlite
++    ]
++    ++ lib.optionals withFreeImage [ freeimage ];
  
    configureFlags = [
-     "--disable-curl-checks"
-@@ -66,8 +66,7 @@ stdenv.mkDerivation {
+-    "--disable-curl-checks"
+     "--disable-examples"
      "--with-cares"
      "--with-cryptopp"
-     "--with-curl"
--    # "--with-ffmpeg"
--    "--without-freeimage" # disabled as freeimage is insecure
-+    "--with-ffmpeg"
-     "--with-icu"
-     "--with-libmediainfo"
-     "--with-libuv"
-@@ -76,6 +75,10 @@ stdenv.mkDerivation {
-     "--with-readline"
-     "--with-sodium"
+@@ -77,8 +90,14 @@ stdenv.mkDerivation {
      "--with-termcap"
-+  ] ++ (if withFreeImage then [ "--with-freeimage" ] else [ "--without-freeimage" ]);
+   ] ++ (if withFreeImage then [ "--with-freeimage" ] else [ "--without-freeimage" ]);
+ 
++  # On darwin, some macros defined in AssertMacros.h (from apple-sdk) are conflicting.
++  postConfigure = ''
++    echo '#define __ASSERT_MACROS_DEFINE_VERSIONS_WITHOUT_UNDERSCORES 0' >> sdk/include/mega/config.h
++  '';
 +
-+  patches = [
-+    ./fix-ffmpeg.patch # https://github.com/meganz/sdk/issues/2635#issuecomment-1495405085
+   patches = [
+     ./fix-ffmpeg.patch # https://github.com/meganz/sdk/issues/2635#issuecomment-1495405085
++    ./fix-darwin.patch # fix: libtool tag not found; MacFileSystemAccess not declared; server cannot init
    ];
  
    meta = {
-@@ -89,6 +92,9 @@ stdenv.mkDerivation {
-       "i686-linux"
-       "x86_64-linux"
+@@ -88,10 +107,7 @@ stdenv.mkDerivation {
+       bsd2
+       gpl3Only
      ];
--    maintainers = with lib.maintainers; [ lunik1 ];
-+    maintainers = with lib.maintainers; [
-+      lunik1
-+      ulysseszhan
-+    ];
-   };
- }
+-    platforms = [
+-      "i686-linux"
+-      "x86_64-linux"
+-    ];
++    platforms = lib.platforms.linux ++ lib.platforms.darwin;
+     maintainers = with lib.maintainers; [
+       lunik1
+       ulysseszhan

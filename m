@@ -1,58 +1,15 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.django-mfa3: Enable failing test
-Date: Fri, 06 Dec 2024 19:20:24 +0000
-Message-ID: <362537.patch.23211d6b59d8@nixpkgs.nixlore.dev>
-In-Reply-To: <362537@nixpkgs.nixlore.dev>
-References: <362537@nixpkgs.nixlore.dev>
+Subject: Re: Steam no longer starts - complains about issue with steamwebhelper
+Date: Fri, 06 Dec 2024 19:23:42 +0000
+Message-ID: <362525.c2524001416@nixpkgs.nixlore.dev>
+In-Reply-To: <362525@nixpkgs.nixlore.dev>
+References: <362525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362537/commits/23211d6b59d897f4d6686e139269de0a8c002848
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/362525#issuecomment-2524001416
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/django-mfa3/default.nix        | 15 ++++++++++++---
- 1 file changed, 12 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/python-modules/django-mfa3/default.nix b/pkgs/development/python-modules/django-mfa3/default.nix
-index f93f543bf58d..3dc2ccc3d932 100644
---- a/pkgs/development/python-modules/django-mfa3/default.nix
-+++ b/pkgs/development/python-modules/django-mfa3/default.nix
-@@ -8,6 +8,7 @@
-   fido2,
-   qrcode,
-   python,
-+  fetchpatch,
- }:
- 
- buildPythonPackage rec {
-@@ -22,6 +23,16 @@ buildPythonPackage rec {
-     hash = "sha256-O8po7VevqyHlP2isnNnLbpgfs1p4sFezxIZKMTgnwuY=";
-   };
- 
-+  patches = [
-+    # Fix for tests.tests.FIDO2Test.test_origin_https
-+    # https://github.com/xi/django-mfa3/issues/24
-+    (fetchpatch {
-+      url = "https://github.com/xi/django-mfa3/commit/49003746783e32cd60e55c4593bef5d7e709c4bd.patch";
-+      hash = "sha256-D3fPURAB+RC16fSd2COpCIcmjZW/1h92GOOhRczSVec=";
-+      name = "test_origin_https_fix.patch";
-+    })
-+  ];
-+
-   build-system = [ setuptools ];
- 
-   dependencies = [
-@@ -36,9 +47,7 @@ buildPythonPackage rec {
-   pythonRelaxDeps = [ "qrcode" ];
- 
-   checkPhase = ''
--    # Disable failing test test_origin_https
--    # https://github.com/xi/django-mfa3/issues/24
--    ${python.interpreter} -m django test --settings tests.settings -k "not test_origin_https"
-+    ${python.interpreter} -m django test --settings tests.settings
-   '';
- 
-   meta = {
+`hardware.graphics.enable32Bit` is the option to install 32-bit drivers.

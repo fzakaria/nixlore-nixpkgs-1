@@ -1,12 +1,12 @@
 From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] [Backport release-24.05] Linux kernels 2024-12-05
-Date: Fri, 06 Dec 2024 07:15:45 +0000
-Message-ID: <362327.merged.1733469345@nixpkgs.nixlore.dev>
-In-Reply-To: <362327@nixpkgs.nixlore.dev>
-References: <362327@nixpkgs.nixlore.dev>
+Date: Fri, 06 Dec 2024 07:15:47 +0000
+Message-ID: <362326.merged.1733469347@nixpkgs.nixlore.dev>
+In-Reply-To: <362326@nixpkgs.nixlore.dev>
+References: <362326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362327
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362326
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

@@ -1,15 +1,36 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruff: 0.8.1 -> 0.8.2
-Date: Fri, 06 Dec 2024 17:16:53 +0000
-Message-ID: <362079.merged.1733505413@nixpkgs.nixlore.dev>
-In-Reply-To: <362079@nixpkgs.nixlore.dev>
-References: <362079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] chsrc: init at 0.1.9
+Date: Fri, 06 Dec 2024 17:17:36 +0000
+Message-ID: <362373.rc1873729339@nixpkgs.nixlore.dev>
+In-Reply-To: <362373.patch.ff1502b97d89@nixpkgs.nixlore.dev>
+References: <362373@nixpkgs.nixlore.dev> <362373.patch.ff1502b97d89@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362079
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362373#discussion_r1873729339
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 0d42623b92348d113ca18799e0efdba92e56e35b.
+> diff --git a/pkgs/by-name/ch/chsrc/package.nix b/pkgs/by-name/ch/chsrc/package.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +  ];
+> +
+> +  installPhase = ''
+> +    install -Dm755 chsrc $out/bin/chsrc
+> +    install -Dm644 doc/chsrc.1 -t $out/share/man/man1/
+> +    makeinfo doc/chsrc.texi --output=chsrc.info
+> +    install -Dm 644 chsrc.info -t $out/share/info/
+> +  '';
+
+```suggestion
+  installPhase = ''
+    runHook preInstall
+    install -Dm755 chsrc $out/bin/chsrc
+    install -Dm644 doc/chsrc.1 -t $out/share/man/man1/
+    makeinfo doc/chsrc.texi --output=chsrc.info
+    install -Dm 644 chsrc.info -t $out/share/info/
+    runHook postInstall
+  '';
+```

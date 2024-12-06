@@ -1,27 +1,29 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] checkov: use default python (3.12)
-Date: Fri, 06 Dec 2024 12:47:22 +0000
-Message-ID: <361733.c2523144990@nixpkgs.nixlore.dev>
-In-Reply-To: <361733@nixpkgs.nixlore.dev>
-References: <361733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] dotnet: infrastructure updates
+Date: Fri, 06 Dec 2024 12:56:26 +0000
+Message-ID: <361563.rc1873294355@nixpkgs.nixlore.dev>
+In-Reply-To: <361563.rc1870189599@nixpkgs.nixlore.dev>
+References: <361563@nixpkgs.nixlore.dev> <361563.rc1870189599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361733#issuecomment-2523144990
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361563#discussion_r1873294355
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/fs/fsautocomplete/package.nix b/pkgs/by-name/fs/fsautocomplete/package.nix
+> @@ -36,11 +36,10 @@ buildDotnetModule (finalAttrs: rec {
+> [...]
+> -      sdk_6_0
+> -      sdk_7_0
+> -      sdk_8_0
+> -    ];
+> +    sdk_8_0
+> +    // {
+> +      inherit (sdk_6_0) packages targetPackages;
+> +    };
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+> Sounds like too much work for something we plan to remove in the long term, but it would make the deprecation process easier perhaps. If it's easy enough we could do it to make it easier on us to deprecate them as well.
 
-Command: `nixpkgs-review pr 361733`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- checkov
-- checkov.dist
+I actually don't think it would work anyway.  I know you need to add the wrapper packages to `permittedInsecurePackages`, so I assume you'd still have to add everything that's transiently insecure.

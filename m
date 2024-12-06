@@ -1,16 +1,33 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Linux kernels 2024-12-05
+Subject: [PATCH 1/2] linux_6_12: 6.12.1 -> 6.12.2
 Date: Fri, 06 Dec 2024 07:15:06 +0000
-Message-ID: <362160.c2522297410@nixpkgs.nixlore.dev>
-In-Reply-To: <362160@nixpkgs.nixlore.dev>
-References: <362160@nixpkgs.nixlore.dev>
+Message-ID: <362328.patch.cc1ae798741f@nixpkgs.nixlore.dev>
+In-Reply-To: <362328@nixpkgs.nixlore.dev>
+References: <362328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362160#issuecomment-2522297410
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362328/commits/cc1ae798741f77155c013eefe78de68ecb3a8fc3
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #362328
+(cherry picked from commit 2cc3ff02022b89a6c2bc2394c2cb45e70a602658)
+---
+ pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
+index 735218caa3f1..5880ab2b471b 100644
+--- a/pkgs/os-specific/linux/kernel/kernels-org.json
++++ b/pkgs/os-specific/linux/kernel/kernels-org.json
+@@ -28,7 +28,7 @@
+         "hash": "sha256:0xzynjyyr16my0wrla4ggpjbh4g7nsqixaimz5hrsqlhaa8q9hab"
+     },
+     "6.12": {
+-        "version": "6.12.1",
+-        "hash": "sha256:06f6y37fi7galj001wwrq5pz3vhdl9nryydf3f4yqwnkdpcb34q1"
++        "version": "6.12.2",
++        "hash": "sha256:12rx83ryh1i1n79h05zgx1mn60s9fc0p7gh560gpp1ryqw80f7mv"
+     }
+ }

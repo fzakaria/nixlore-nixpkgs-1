@@ -1,17 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "pitkling" <pitkling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/plymouth: add support for logo in catppuccin (two-step) theme
-Date: Sun, 01 Dec 2024 10:32:28 +0000
-Message-ID: <304045.r2471360907@nixpkgs.nixlore.dev>
-In-Reply-To: <304045@nixpkgs.nixlore.dev>
-References: <304045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sourcegit: init at 2025.1
+Date: Fri, 06 Dec 2024 10:01:12 +0000
+Message-ID: <303865.c2522712059@nixpkgs.nixlore.dev>
+In-Reply-To: <303865@nixpkgs.nixlore.dev>
+References: <303865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304045#pullrequestreview-2471360907
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303865#issuecomment-2522712059
+X-GitHub-Login: pitkling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Thanks for the PR! Just a note here: I tested this on Darwin. SourceGit builds fine and starts without problems. However, it does not show the differences introduced by current changes or when selecting two different commits (it just says `NO CHANGES OR ONLY EOL CHANGES`).
 
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+It seems that is an upstream problem of version 8.30.1, since I got the same behavior with the upstream release from their GitHub page. The current upstream release (8.41) shows the diffs correctly. So it might be worth bumping the version used in this PR (in the hope that it's just a simple version bump).

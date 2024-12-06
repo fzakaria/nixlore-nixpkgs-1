@@ -1,58 +1,45 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitsign: 0.10.2 -> 0.11.0
-Date: Fri, 06 Dec 2024 22:47:52 +0000
-Message-ID: <362589.patch.f1a4d8828e04@nixpkgs.nixlore.dev>
-In-Reply-To: <362589@nixpkgs.nixlore.dev>
-References: <362589@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bazecor: 1.5.4 -> 1.6.1
+Date: Fri, 06 Dec 2024 22:50:11 +0000
+Message-ID: <362590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362589/commits/f1a4d8828e04164f64d306dd663b9f311543cbf6
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362590
+X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes:
-https://github.com/sigstore/gitsign/releases/tag/v0.11.0
----
- pkgs/by-name/gi/gitsign/package.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/gi/gitsign/package.nix b/pkgs/by-name/gi/gitsign/package.nix
-index abc1e6a32594..3ff679c9ae37 100644
---- a/pkgs/by-name/gi/gitsign/package.nix
-+++ b/pkgs/by-name/gi/gitsign/package.nix
-@@ -2,15 +2,15 @@
- 
- buildGoModule rec {
-   pname = "gitsign";
--  version = "0.10.2";
-+  version = "0.11.0";
- 
-   src = fetchFromGitHub {
-     owner = "sigstore";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-JNCz5MVqn8PeTfYUVowIVZwtpfD+Gx9yBckter6PfXA=";
-+    hash = "sha256-103sW7X5Bddvqat9oHfkpG2BReu7g24xGH2ia0JLAjQ=";
-   };
--  vendorHash = "sha256-QW+ZWYEXkhSQR4HvmPLENzY/VEfjEX43mBPhmhsEBMI=";
-+  vendorHash = "sha256-XzKpzEYAKQUkGT+/XQJPzEp/qYuBOnE7jWHXtmitZDI=";
- 
-   subPackages = [
-     "."
-@@ -18,6 +18,7 @@ buildGoModule rec {
-   ];
- 
-   nativeBuildInputs = [ makeWrapper ];
-+  nativeCheckInputs = [ gitMinimal ];
- 
-   ldflags = [ "-s" "-w" "-X github.com/sigstore/gitsign/pkg/version.gitVersion=${version}" ];
- 
-@@ -40,5 +41,6 @@ buildGoModule rec {
-     description = "Keyless Git signing using Sigstore";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ lesuisse developer-guy ];
-+    mainProgram = "gitsign";
-   };
- }
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/362590
+base-commit: 94f4b235d85ff02dd8704058021ba90f9cf5f611

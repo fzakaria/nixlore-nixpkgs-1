@@ -1,15 +1,18 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "chewblacka" <chewblacka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] orbiton: 2.68.2 -> 2.68.4
-Date: Fri, 06 Dec 2024 19:11:15 +0000
-Message-ID: <362518.merged.1733512275@nixpkgs.nixlore.dev>
-In-Reply-To: <362518@nixpkgs.nixlore.dev>
-References: <362518@nixpkgs.nixlore.dev>
+Subject: Re: beets: version from command is 2.1.0, while the source is obtained from a GitHub release titled 2.2.0
+Date: Fri, 06 Dec 2024 19:12:07 +0000
+Message-ID: <362527.c2523983396@nixpkgs.nixlore.dev>
+In-Reply-To: <362527@nixpkgs.nixlore.dev>
+References: <362527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362518
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/362527#issuecomment-2523983396
+X-GitHub-Login: chewblacka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c55d81a2ef622a0838d2c398ae6f8523862227af.
+Unless I'm mistaken I *think* this issue upstream may deal with it?
+https://github.com/beetbox/beets/issues/5539
+
+ If so proposed fix is in there.

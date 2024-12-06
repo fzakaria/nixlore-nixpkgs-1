@@ -1,45 +1,20 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-24.11] python312Packages.pyhanko: 0.25.1 -> 0.25.3
-Date: Fri, 06 Dec 2024 01:09:02 +0000
-Message-ID: <362257.c2521864943@nixpkgs.nixlore.dev>
-In-Reply-To: <362257@nixpkgs.nixlore.dev>
-References: <362257@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] davinci-resolve: 19.0.2 -> 19.1
+Date: Fri, 06 Dec 2024 01:14:48 +0000
+Message-ID: <362264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362257#issuecomment-2521864943
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362264
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-24.11`, triggered by a label in #359934.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 362257`
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 20 packages built:
-
-- maigret
-- maigret.dist
-- open-webui
-- open-webui.dist
-- python311Packages.certomancer
-- python311Packages.certomancer.dist
-- python311Packages.pyhanko
-- python311Packages.pyhanko-certvalidator
-- python311Packages.pyhanko-certvalidator.dist
-- python311Packages.pyhanko.dist
-- python311Packages.xhtml2pdf
-- python311Packages.xhtml2pdf.dist
-- python312Packages.certomancer
-- python312Packages.certomancer.dist
-- python312Packages.pyhanko
-- python312Packages.pyhanko-certvalidator
-- python312Packages.pyhanko-certvalidator.dist
-- python312Packages.pyhanko.dist
-- python312Packages.xhtml2pdf
-- python312Packages.xhtml2pdf.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/362264
+base-commit: 09fa75c90c164871724fa83209aa0e12dfc4da68

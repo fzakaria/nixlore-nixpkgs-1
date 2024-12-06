@@ -1,15 +1,27 @@
-From: "baloo" <baloo@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swtpm: 0.8.2 -> 0.9.0
-Date: Fri, 06 Dec 2024 20:48:37 +0000
-Message-ID: <320816.closed.1733518117@nixpkgs.nixlore.dev>
-In-Reply-To: <320816@nixpkgs.nixlore.dev>
-References: <320816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.tree-sitter-grammars: init at 0.22.5
+Date: Fri, 06 Dec 2024 23:16:48 +0000
+Message-ID: <320783.rc1874111529@nixpkgs.nixlore.dev>
+In-Reply-To: <320783.patch.ae60281ac113@nixpkgs.nixlore.dev>
+References: <320783@nixpkgs.nixlore.dev> <320783.patch.ae60281ac113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320816
-X-GitHub-Login: baloo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320783#discussion_r1874111529
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/development/python-modules/tree-sitter-grammars/default.nix b/pkgs/development/python-modules/tree-sitter-grammars/default.nix
+> @@ -0,0 +1,162 @@
+> [...]
+> +  pytestCheckHook,
+> +  tree-sitter,
+> +  symlinkJoin,
+> +  writeTextDir,
+> +  pythonOlder,
+> +  # `name`: grammar derivation pname in the format of `tree-sitter-<lang>`
+> +  name,
+> +  grammarDrv,
+
+This is rather cosmetic and maybe @jtojnar has a sharper opinion on this, but it would surprise me less if that was the argument of a nested function.

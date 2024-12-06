@@ -1,15 +1,15 @@
 From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] butt: 1.42.0 -> 1.44.0
-Date: Fri, 06 Dec 2024 04:40:20 +0000
-Message-ID: <362013.merged.1733460020@nixpkgs.nixlore.dev>
-In-Reply-To: <362013@nixpkgs.nixlore.dev>
-References: <362013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hwdata: 0.389 -> 0.390
+Date: Fri, 06 Dec 2024 04:40:58 +0000
+Message-ID: <361980.merged.1733460058@nixpkgs.nixlore.dev>
+In-Reply-To: <361980@nixpkgs.nixlore.dev>
+References: <361980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362013
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361980
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3ef08b366463a7e09116629f2c9e2e4859ec0e51.
+Merged into staging as e949d487a0f7b8aa1705fb5656ae8210523cd50a.

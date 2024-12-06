@@ -1,17 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lock: 1.2.0 -> 1.3.0
-Date: Fri, 06 Dec 2024 14:32:53 +0000
-Message-ID: <361663.r2484998615@nixpkgs.nixlore.dev>
-In-Reply-To: <361663@nixpkgs.nixlore.dev>
-References: <361663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.django-admin-datta: 1.0.11 -> 1.0.15
+Date: Fri, 06 Dec 2024 14:33:06 +0000
+Message-ID: <361968.r2484999046@nixpkgs.nixlore.dev>
+In-Reply-To: <361968@nixpkgs.nixlore.dev>
+References: <361968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361663#pullrequestreview-2484998615
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361968#pullrequestreview-2484999046
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

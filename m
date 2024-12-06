@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vulkan-caps-viewer: 3.43 -> 4.00
-Date: Fri, 06 Dec 2024 16:52:22 +0000
-Message-ID: <362459.merged.1733503942@nixpkgs.nixlore.dev>
-In-Reply-To: <362459@nixpkgs.nixlore.dev>
-References: <362459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vagrant: 2.4.1 -> 2.4.3
+Date: Fri, 06 Dec 2024 16:53:20 +0000
+Message-ID: <362117.merged.1733504000@nixpkgs.nixlore.dev>
+In-Reply-To: <362117@nixpkgs.nixlore.dev>
+References: <362117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362459
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362117
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d7f97a0223589fea0e20b4836551d1eda086f01e.
+Merged into master as 3cb2fa6e0014502d57d681d5561f2db1e2db5917.

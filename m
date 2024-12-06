@@ -1,21 +1,29 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] code-cursor: 0.43.0 -> 0.43.5
-Date: Fri, 06 Dec 2024 21:43:46 +0000
-Message-ID: <360159.c2524230148@nixpkgs.nixlore.dev>
-In-Reply-To: <360159@nixpkgs.nixlore.dev>
-References: <360159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] various: simplify handling of some *Phases in setup hooks
+Date: Fri, 06 Dec 2024 22:50:17 +0000
+Message-ID: <360450.rc1874094412@nixpkgs.nixlore.dev>
+In-Reply-To: <360450.rc1872324601@nixpkgs.nixlore.dev>
+References: <360450@nixpkgs.nixlore.dev> <360450.rc1872324601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360159#issuecomment-2524230148
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360450#discussion_r1874094412
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Two quick follow-ups:
+> diff --git a/pkgs/development/libraries/glib/setup-hook.sh b/pkgs/development/libraries/glib/setup-hook.sh
+> @@ -24,11 +24,4 @@ glibPreFixupPhase() {
+> [...]
+> -# Until we have dependency mechanism in generic builder, we need to use this ugly hack.
+> -if [[ " ${preFixupPhases:-} " =~ " gappsWrapperArgsHook " ]]; then
+> -    preFixupPhases+=" "
+> -    preFixupPhases="${preFixupPhases/ gappsWrapperArgsHook / glibPreFixupPhase gappsWrapperArgsHook }"
+> -else
+> -    preFixupPhases+=" glibPreFixupPhase"
+> -fi
+> +postInstallHooks+=(glibPostInstallHook)
 
-@LunNova You had a great idea and thankfully we will have a proper place to download updates (and rollbacks) soon. Unfortunately, the system treats open "suggestions" as mandatory -- all other approvals are ignored and this PR languished. In the future, an ordinary comment won't block a PR. (Please don't be discouraged.)
+I am not sure. There were some issues where a hook would run many times ¿for every propagated copy of g-i?
 
-@fazo96 While I was trying to get a committer to merge this, the automatic update bot came through with a later version. It takes basically no time to review and get the update merged which is why I closed this PR. (It's no reflection on your work, just that we had all had a quicker path to getting `cursor` updated.) 
-
-Please don't hesitate to create and/or review PRs in the future. We all have a learning curve and you'll find yourself becoming an expert sooner than you think.
+Though I guess it is not the case here. Or if it is, at least it would not be a regression.

@@ -1,49 +1,53 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "Sebastian Neubauer" <Sebastian.Neubauer@amd.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] umr: 1.0.8 -> 1.0.10
-Date: Fri, 06 Dec 2024 19:08:39 +0000
-Message-ID: <362535@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] umr: 1.0.8 -> 1.0.10
+Date: Fri, 06 Dec 2024 19:08:40 +0000
+Message-ID: <362535.patch.bcada687edd3@nixpkgs.nixlore.dev>
+In-Reply-To: <362535@nixpkgs.nixlore.dev>
+References: <362535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362535
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362535/commits/bcada687edd399732ad79f3e313e99a1d2529322
 X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update to 1.0.10 (latest tag: https://gitlab.freedesktop.org/tomstdenis/umr/-/tags) Static libs are not installed anymore, so remove `postInstall`.
-
-Builds and seems to work (`sudo umr -t`).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Update to 1.0.10 (latest tag: https://gitlab.freedesktop.org/tomstdenis/umr/-/tags)
+Static libs are not installed anymore, so remove `postInstall`.
 ---
+ pkgs/by-name/um/umr/package.nix | 9 ++-------
+ 1 file changed, 2 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/362535
-base-commit: 0bbfbc0b4395b02ab3e19ae23e663ab191225d5e
+diff --git a/pkgs/by-name/um/umr/package.nix b/pkgs/by-name/um/umr/package.nix
+index aa9b63c3d0d7..8325fe4f3654 100644
+--- a/pkgs/by-name/um/umr/package.nix
++++ b/pkgs/by-name/um/umr/package.nix
+@@ -20,14 +20,14 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "umr";
+-  version = "1.0.8";
++  version = "1.0.10";
+ 
+   src = fetchFromGitLab {
+     domain = "gitlab.freedesktop.org";
+     owner = "tomstdenis";
+     repo = "umr";
+     rev = version;
+-    hash = "sha256-ODkTYHDrKWNvjiEeIyfsCByf7hyr5Ps9ytbKb3253bU=";
++    hash = "sha256-i0pTcg1Y+G/nGZSbMtlg37z12gF4heitEl5L4gfVO9c=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -47,11 +47,6 @@ stdenv.mkDerivation rec {
+     bash-completion # Tries to create bash-completions in /var/empty otherwise?
+   ];
+ 
+-  # Remove static libraries (there are no dynamic libraries in there)
+-  postInstall = ''
+-    rm -r $out/lib
+-  '';
+-
+   passthru.updateScript = nix-update-script { };
+ 
+   meta = with lib; {

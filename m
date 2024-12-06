@@ -1,23 +1,15 @@
-From: "al3xtjames" <al3xtjames@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cargo: avoid using system curl on darwin
-Date: Fri, 06 Dec 2024 01:25:28 +0000
-Message-ID: <300521.rc1872439655@nixpkgs.nixlore.dev>
-In-Reply-To: <300521.rc1870706638@nixpkgs.nixlore.dev>
-References: <300521@nixpkgs.nixlore.dev> <300521.rc1870706638@nixpkgs.nixlore.dev>
+Date: Fri, 06 Dec 2024 01:29:14 +0000
+Message-ID: <300521.merged.1733448554@nixpkgs.nixlore.dev>
+In-Reply-To: <300521@nixpkgs.nixlore.dev>
+References: <300521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300521#discussion_r1872439655
-X-GitHub-Login: al3xtjames
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300521
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/rust/binary.nix b/pkgs/development/compilers/rust/binary.nix
-> @@ -92,7 +92,10 @@ rec {
->        patchShebangs ./install.sh
->        ./install.sh --prefix=$out \
->          --components=cargo
-> -
-> +    '' + lib.optionalString stdenv.isDarwin ''
-
-Thanks! I updated the commit and changed the target to the staging branch.
+Merged into staging as 662a44ff8dd8e264209b0911b00bf28cb3661000.

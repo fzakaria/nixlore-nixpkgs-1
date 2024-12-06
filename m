@@ -1,19 +1,37 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maintainers: update GitHub names
-Date: Fri, 06 Dec 2024 13:07:54 +0000
-Message-ID: <362107.c2523221662@nixpkgs.nixlore.dev>
-In-Reply-To: <362107@nixpkgs.nixlore.dev>
-References: <362107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] dotnet: december 2024 update
+Date: Fri, 06 Dec 2024 13:08:55 +0000
+Message-ID: <362191.c2523223426@nixpkgs.nixlore.dev>
+In-Reply-To: <362191@nixpkgs.nixlore.dev>
+References: <362191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362107#issuecomment-2523221662
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362191#issuecomment-2523223426
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, one last thing: Could you add the description you put into the PR message into the commit message too?
+## `nixpkgs-review` result
 
-PRs can suddenly become non-permanent quickly and this would make it more accessible if the history is queried from git too.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I'd also order the commits the other way around but that's a nit.
+Command: `nixpkgs-review pr 362191`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 12 packages built:
+
+- depotdownloader
+- dotnet-sdk_9
+- dotnetCorePackages.dotnet_9.aspnetcore
+- dotnetCorePackages.dotnet_9.aspnetcore.man
+- dotnetCorePackages.dotnet_9.runtime
+- dotnetCorePackages.dotnet_9.runtime.man
+- dotnetCorePackages.dotnet_9.sdk
+- dotnetCorePackages.dotnet_9.sdk.man
+- dotnetCorePackages.dotnet_9.vmr
+- dotnetCorePackages.dotnet_9.vmr.man
+- fsautocomplete
+- roslyn-ls

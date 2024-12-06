@@ -1,19 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zenoh: initial add 1.0.3
-Date: Fri, 06 Dec 2024 14:57:12 +0000
-Message-ID: <361087.r2485058343@nixpkgs.nixlore.dev>
-In-Reply-To: <361087@nixpkgs.nixlore.dev>
-References: <361087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-24.11] qsv: 0.131.1 -> 0.138.0, build simplification
+Date: Fri, 06 Dec 2024 16:24:39 +0000
+Message-ID: <361116.c2523673786@nixpkgs.nixlore.dev>
+In-Reply-To: <361116@nixpkgs.nixlore.dev>
+References: <361116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361087#pullrequestreview-2485058343
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361116#issuecomment-2523673786
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thanks!
-
-Reviewed-by: markuskowa <markuskowa@users.noreply.github.com>
+@ofborg build qsv qsv.passthru.tests

@@ -1,22 +1,27 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] linkding: init at 1.36.0
-Date: Fri, 06 Dec 2024 08:14:42 +0000
-Message-ID: <341963.rc1872790712@nixpkgs.nixlore.dev>
-In-Reply-To: <341963.r2483970597@nixpkgs.nixlore.dev>
-References: <341963@nixpkgs.nixlore.dev> <341963.r2483970597@nixpkgs.nixlore.dev>
+Date: Fri, 06 Dec 2024 08:15:50 +0000
+Message-ID: <341963.rc1872792480@nixpkgs.nixlore.dev>
+In-Reply-To: <341963.patch.ab7e027b6ef1@nixpkgs.nixlore.dev>
+References: <341963@nixpkgs.nixlore.dev> <341963.patch.ab7e027b6ef1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341963#discussion_r1872790712
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341963#discussion_r1872792480
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
-> @@ -108,6 +108,8 @@
->  
->  - [Eintopf](https://eintopf.info), community event and calendar web application. Available as [services.eintopf](options.html#opt-services.eintopf).
->  
-> +- [linkding](https://linkding.link/), self-hosted bookmark manager. Available as [services.linkding](options.html#opt-services.linkding).
+> diff --git a/nixos/modules/services/web-apps/linkding.nix b/nixos/modules/services/web-apps/linkding.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +
+> +    enable = lib.mkEnableOption "linkding service";
+> +
+> +    package = lib.mkPackageOption pkgs "linkding" { };
+> +
+> +    port = lib.mkOption {
+> +      default = 9090;
+> +      description = "Port on which linkding will listen for connections.";
 
-Should go in 25.05, unless you would prefer to backport.
+I think a host option would also be useful. Values could for example be "127.0.0.1" (only available on localhost), "0.0.0.0" (available elsewhere)

@@ -1,30 +1,15 @@
 From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libinput-three-finger-drag: init at 0.1
-Date: Fri, 06 Dec 2024 20:45:03 +0000
-Message-ID: <362559.rc1873969534@nixpkgs.nixlore.dev>
-In-Reply-To: <362559.patch.12e542063d69@nixpkgs.nixlore.dev>
-References: <362559@nixpkgs.nixlore.dev> <362559.patch.12e542063d69@nixpkgs.nixlore.dev>
+Date: Fri, 06 Dec 2024 20:45:08 +0000
+Message-ID: <362559.r2485852973@nixpkgs.nixlore.dev>
+In-Reply-To: <362559@nixpkgs.nixlore.dev>
+References: <362559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362559#discussion_r1873969534
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362559#pullrequestreview-2485852973
 X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libinput-three-finger-drag/package.nix b/pkgs/by-name/li/libinput-three-finger-drag/package.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +rustPlatform.buildRustPackage {
-> +  pname = "libinput-three-finger-drag";
-> +  version = "0.1";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "marsqing";
-> +    repo = "libinput-three-finger-drag";
-> +    rev = "master";
-
-Use a pinned release. 
-```suggestion
-    tag = version;
-```
+Changes requested.

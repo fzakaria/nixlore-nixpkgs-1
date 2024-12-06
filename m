@@ -1,66 +1,17 @@
-From: "oluceps" <oluceps@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shufflecake: 0.4.4 -> 0.5.1
-Date: Fri, 06 Dec 2024 02:11:53 +0000
-Message-ID: <343906.c2521934468@nixpkgs.nixlore.dev>
-In-Reply-To: <343906@nixpkgs.nixlore.dev>
-References: <343906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wsysmon: remove procps dep and dynamically link spdlog
+Date: Fri, 06 Dec 2024 05:52:30 +0000
+Message-ID: <343608.r2483717644@nixpkgs.nixlore.dev>
+In-Reply-To: <343608@nixpkgs.nixlore.dev>
+References: <343608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343906#issuecomment-2521934468
-X-GitHub-Login: oluceps
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343608#pullrequestreview-2483717644
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 343906`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 14 packages marked as broken and skipped:
-
-- linuxKernel.packages.linux_5_10.shufflecake
-- linuxKernel.packages.linux_5_10.shufflecake.bin
-- linuxKernel.packages.linux_5_10_hardened.shufflecake
-- linuxKernel.packages.linux_5_10_hardened.shufflecake.bin
-- linuxKernel.packages.linux_5_15.shufflecake
-- linuxKernel.packages.linux_5_15.shufflecake.bin
-- linuxKernel.packages.linux_5_15_hardened.shufflecake
-- linuxKernel.packages.linux_5_15_hardened.shufflecake.bin
-- linuxKernel.packages.linux_5_4.shufflecake
-- linuxKernel.packages.linux_5_4.shufflecake.bin
-- linuxKernel.packages.linux_5_4_hardened.shufflecake
-- linuxKernel.packages.linux_5_4_hardened.shufflecake.bin
-- linuxKernel.packages.linux_lqx.shufflecake
-- linuxKernel.packages.linux_lqx.shufflecake.bin
-
-  :white_check_mark: 24 packages built:
-
-- linuxKernel.packages.linux_6_1.shufflecake
-- linuxKernel.packages.linux_6_1.shufflecake.bin
-- linuxKernel.packages.linux_6_11.shufflecake
-- linuxKernel.packages.linux_6_11.shufflecake.bin
-- linuxKernel.packages.linux_6_11_hardened.shufflecake
-- linuxKernel.packages.linux_6_11_hardened.shufflecake.bin
-- linuxKernel.packages.linux_6_12.shufflecake
-- linuxKernel.packages.linux_6_12.shufflecake.bin
-- linuxKernel.packages.linux_6_1_hardened.shufflecake
-- linuxKernel.packages.linux_6_1_hardened.shufflecake.bin
-- linuxKernel.packages.linux_6_6.shufflecake
-- linuxKernel.packages.linux_6_6.shufflecake.bin
-- linuxKernel.packages.linux_hardened.shufflecake (linuxKernel.packages.linux_6_6_hardened.shufflecake)
-- linuxKernel.packages.linux_hardened.shufflecake.bin (linuxKernel.packages.linux_6_6_hardened.shufflecake.bin)
-- linuxKernel.packages.linux_latest_libre.shufflecake
-- linuxKernel.packages.linux_latest_libre.shufflecake.bin
-- linuxKernel.packages.linux_libre.shufflecake
-- linuxKernel.packages.linux_libre.shufflecake.bin
-- linuxKernel.packages.linux_xanmod.shufflecake
-- linuxKernel.packages.linux_xanmod.shufflecake.bin
-- linuxKernel.packages.linux_xanmod_latest.shufflecake (linuxKernel.packages.linux_xanmod_stable.shufflecake)
-- linuxKernel.packages.linux_xanmod_latest.shufflecake.bin (linuxKernel.packages.linux_xanmod_stable.shufflecake.bin)
-- linuxKernel.packages.linux_zen.shufflecake
-- linuxKernel.packages.linux_zen.shufflecake.bin
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

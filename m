@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] knot-dns: 3.4.2 -> 3.4.3
-Date: Fri, 06 Dec 2024 14:31:56 +0000
-Message-ID: <362403.c2523377490@nixpkgs.nixlore.dev>
-In-Reply-To: <362403@nixpkgs.nixlore.dev>
-References: <362403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] villain: 2.2.0 -> 2.2.1
+Date: Fri, 06 Dec 2024 14:33:11 +0000
+Message-ID: <362428.c2523379942@nixpkgs.nixlore.dev>
+In-Reply-To: <362428@nixpkgs.nixlore.dev>
+References: <362428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362403#issuecomment-2523377490
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362428#issuecomment-2523379942
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mweinelt: knot-exporter needs some fixup?  (in context of the upstream chat room)
+One or more checks are still pending, please retry after they are done. darwin checks can be ignored.

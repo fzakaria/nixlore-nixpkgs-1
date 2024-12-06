@@ -1,19 +1,16 @@
-From: "Patryk27" <Patryk27@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] unifi-controller: patchelf unifi's sdnotify, nixos/unifi: enable sd_notify, always restart service
-Date: Fri, 06 Dec 2024 15:08:12 +0000
-Message-ID: <361945.r2485083214@nixpkgs.nixlore.dev>
-In-Reply-To: <361945@nixpkgs.nixlore.dev>
-References: <361945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ptyxis: 47.4 -> 47.5
+Date: Fri, 06 Dec 2024 15:15:24 +0000
+Message-ID: <362055.c2523469528@nixpkgs.nixlore.dev>
+In-Reply-To: <362055@nixpkgs.nixlore.dev>
+References: <362055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361945#pullrequestreview-2485083214
-X-GitHub-Login: Patryk27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362055#issuecomment-2523469528
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks nice!
-
-Reviewed-by: Patryk27 <Patryk27@users.noreply.github.com>
+Successfully created backport PR for `release-24.11`:
+- #362452

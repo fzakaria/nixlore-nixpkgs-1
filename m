@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/networking: fix flaky scripted.dhcpSimple test
-Date: Fri, 06 Dec 2024 07:01:26 +0000
-Message-ID: <361834.c2522280255@nixpkgs.nixlore.dev>
-In-Reply-To: <361834@nixpkgs.nixlore.dev>
-References: <361834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deepin.deepin-calculator: 5.8.24 -> 6.5.2
+Date: Fri, 06 Dec 2024 08:08:43 +0000
+Message-ID: <362023.merged.1733472523@nixpkgs.nixlore.dev>
+In-Reply-To: <362023@nixpkgs.nixlore.dev>
+References: <362023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361834#issuecomment-2522280255
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362023
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #362324
+Merged into master as de5658c9e4d0d47a03c8fd91c1ff7e5a368d3ac5.

@@ -1,29 +1,22 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "kjeremy" <kjeremy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] dotnet: migrate nuget lockfiles to JSON
-Date: Fri, 06 Dec 2024 21:02:20 +0000
-Message-ID: <362278.rc1873989423@nixpkgs.nixlore.dev>
-In-Reply-To: <362278.rc1873301378@nixpkgs.nixlore.dev>
-References: <362278@nixpkgs.nixlore.dev> <362278.rc1873301378@nixpkgs.nixlore.dev>
+Subject: Re: vmware video driver crashes loading GLX if 3D acceleration is on after upgrading to 24.11
+Date: Fri, 06 Dec 2024 21:04:43 +0000
+Message-ID: <362294.c2524173145@nixpkgs.nixlore.dev>
+In-Reply-To: <362294@nixpkgs.nixlore.dev>
+References: <362294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362278#discussion_r1873989423
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/362294#issuecomment-2524173145
+X-GitHub-Login: kjeremy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/dotnet/add-nuget-deps/default.nix b/pkgs/build-support/dotnet/add-nuget-deps/default.nix
-> @@ -12,24 +12,55 @@
-> [...]
-> +  loadDeps =
-> +    x:
-> +    if x == null then
-> +      [ ]
-> +    else if lib.isDerivation x then
-> +      [ x ]
-> +    else if builtins.isList x then
-> +      builtins.map callNupkg x
+VMWare support told me to add the following to my VM's vmx file which fixed a number of graphical issues:
 
-Yes. But that's intentional, because JSON cannot contain actual derivations.
+```ini
+mks.enableDX12Renderer = "FALSE"
+mks.enableGLRenderer = "TRUE"
+```
 
-This allows the list to contain _either_ derivations or arguments passed to `fetchNupkg`.
+I'm not sure if that will fix the crash or not but it's worth a shot.

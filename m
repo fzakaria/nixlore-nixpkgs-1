@@ -1,13 +1,13 @@
-From: "diadatp" <diadatp@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] assetripper: init at 1.1.3
-Date: Fri, 06 Dec 2024 22:15:06 +0000
-Message-ID: <337548.rc1874054422@nixpkgs.nixlore.dev>
+Date: Fri, 06 Dec 2024 22:22:53 +0000
+Message-ID: <337548.rc1874058996@nixpkgs.nixlore.dev>
 In-Reply-To: <337548.rc1872656033@nixpkgs.nixlore.dev>
 References: <337548@nixpkgs.nixlore.dev> <337548.rc1872656033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337548#discussion_r1874054422
-X-GitHub-Login: diadatp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337548#discussion_r1874058996
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  executables = [ "AssetRipper.GUI.Free" ];
 
-Is the new executable name intuitive? I can resolve this conversation if it is.
+I was thinking setting `executables = [];` and linking to `$out/lib/${pname}/AssetRipper.GUI.Free` instead. Also technically this step should go in install phase instead of fixup phase. Also `meta.mainProgram` needs changing.

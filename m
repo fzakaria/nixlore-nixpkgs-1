@@ -1,40 +1,151 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.minio: 7.2.10 -> 7.2.12
-Date: Fri, 06 Dec 2024 16:29:35 +0000
-Message-ID: <362485.patch.32e4542ae619@nixpkgs.nixlore.dev>
-In-Reply-To: <362485@nixpkgs.nixlore.dev>
-References: <362485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pyqt6: 6.8.0.dev2410141303 -> 6.8.0.dev2412041050
+Date: Fri, 06 Dec 2024 16:29:51 +0000
+Message-ID: <362465.c2523683635@nixpkgs.nixlore.dev>
+In-Reply-To: <362465@nixpkgs.nixlore.dev>
+References: <362465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362485/commits/32e4542ae6197e84daf98774b45e240c64eca748
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362465#issuecomment-2523683635
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/minio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/minio/default.nix b/pkgs/development/python-modules/minio/default.nix
-index 51b70234dde1..4c086580a467 100644
---- a/pkgs/development/python-modules/minio/default.nix
-+++ b/pkgs/development/python-modules/minio/default.nix
-@@ -22,7 +22,7 @@
- 
- buildPythonPackage rec {
-   pname = "minio";
--  version = "7.2.10";
-+  version = "7.2.12";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -31,7 +31,7 @@ buildPythonPackage rec {
-     owner = "minio";
-     repo = "minio-py";
-     rev = "refs/tags/${version}";
--    hash = "sha256-vPIMYaCt2f1OXPUtaw0OXMEADHNCv4DxpueZSyJiYqA=";
-+    hash = "sha256-8CthbR62TZ7MFC3OCwtbHtGwmlQeFLgBtkyRX1P5SYU=";
-   };
- 
-   postPatch = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 362465`
+
+---
+### `x86_64-linux`
+
+  :x: 5 packages failed to build:
+
+- activitywatch
+- aw-qt
+- aw-qt.dist
+- labelle
+- labelle.dist
+
+  :white_check_mark: 118 packages built:
+
+- anki
+- anki.dist
+- anki.doc
+- anki.man
+- backintime
+- calibre
+- electrum
+- electrum.dist
+- gnss-sdr
+- gnuradio
+- gnuradioMinimal
+- gnuradioPackages.fosphor
+- gnuradioPackages.osmosdr
+- gnuradioPackages.osmosdr.dev
+- gqrx
+- gqrx-gr-audio
+- gqrx-portaudio
+- hifiscan
+- hifiscan.dist
+- hydrus
+- hydrus.doc
+- inkcut
+- inkcut.dist
+- inkscape-extensions.inkcut
+- ki
+- ki.dist
+- lenovo-legion
+- lenovo-legion.dist
+- leo-editor
+- linien-gui
+- linien-gui.dist
+- maestral-gui
+- maestral-gui.dist
+- manim-slides
+- manim-slides.dist
+- mnemosyne
+- mnemosyne.dist
+- nagstamon
+- nagstamon.dist
+- nanovna-saver
+- nanovna-saver.dist
+- opcua-client-gui
+- opcua-client-gui.dist
+- openusd
+- polychromatic
+- python311Packages.echo
+- python311Packages.echo.dist
+- python311Packages.enamlx
+- python311Packages.enamlx.dist
+- python311Packages.glueviz
+- python311Packages.glueviz.dist
+- python311Packages.guidata
+- python311Packages.guidata.dist
+- python311Packages.orange-widget-base
+- python311Packages.orange-widget-base.dist
+- python311Packages.orange3
+- python311Packages.orange3.dist
+- python311Packages.plotpy
+- python311Packages.plotpy.dist
+- python311Packages.pvextractor
+- python311Packages.pvextractor.dist
+- python311Packages.pyqt6
+- python311Packages.pyqt6-charts
+- python311Packages.pyqt6-charts.dist
+- python311Packages.pyqt6-webengine
+- python311Packages.pyqt6-webengine.dev
+- python311Packages.pyqt6-webengine.dist
+- python311Packages.pyqt6.dev
+- python311Packages.pyqt6.dist
+- python311Packages.pyqtgraph
+- python311Packages.pyqtgraph.dist
+- python311Packages.pythonqwt
+- python311Packages.pythonqwt.dist
+- python311Packages.stytra
+- python311Packages.stytra.dist
+- python312Packages.echo
+- python312Packages.echo.dist
+- python312Packages.enamlx
+- python312Packages.enamlx.dist
+- python312Packages.glueviz
+- python312Packages.glueviz.dist
+- python312Packages.guidata
+- python312Packages.guidata.dist
+- python312Packages.orange-widget-base
+- python312Packages.orange-widget-base.dist
+- python312Packages.orange3
+- python312Packages.orange3.dist
+- python312Packages.plotpy
+- python312Packages.plotpy.dist
+- python312Packages.pvextractor
+- python312Packages.pvextractor.dist
+- python312Packages.pyqt6
+- python312Packages.pyqt6-charts
+- python312Packages.pyqt6-charts.dist
+- python312Packages.pyqt6-webengine
+- python312Packages.pyqt6-webengine.dev
+- python312Packages.pyqt6-webengine.dist
+- python312Packages.pyqt6.dev
+- python312Packages.pyqt6.dist
+- python312Packages.pyqtgraph
+- python312Packages.pyqtgraph.dist
+- python312Packages.pythonqwt
+- python312Packages.pythonqwt.dist
+- python312Packages.stytra
+- python312Packages.stytra.dist
+- qutebrowser
+- qutebrowser.dist
+- retext
+- retext.dist
+- time-decode
+- time-decode.dist
+- tribler
+- trunk-recorder
+- unbook
+- vorta
+- vorta.dist
+- zapzap
+- zapzap.dist

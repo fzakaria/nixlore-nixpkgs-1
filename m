@@ -1,15 +1,27 @@
-From: "phsb5321" <phsb5321@users.noreply.github.com>
+From: "NateEag" <NateEag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: gitbutler
-Date: Wed, 04 Dec 2024 22:42:14 +0000
-Message-ID: <355157.c2518706912@nixpkgs.nixlore.dev>
-In-Reply-To: <355157@nixpkgs.nixlore.dev>
-References: <355157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mighty-mike: init at 3.0.2-unstable
+Date: Fri, 06 Dec 2024 03:59:09 +0000
+Message-ID: <355139.rc1872536919@nixpkgs.nixlore.dev>
+In-Reply-To: <355139.rc1850341279@nixpkgs.nixlore.dev>
+References: <355139@nixpkgs.nixlore.dev> <355139.rc1850341279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355157#issuecomment-2518706912
-X-GitHub-Login: phsb5321
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355139#discussion_r1872536919
+X-GitHub-Login: NateEag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there a solution for gitbutler breaking on NixOS?
+> diff --git a/pkgs/by-name/mi/mighty-mike/package.nix b/pkgs/by-name/mi/mighty-mike/package.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +    fetchSubmodules = true;
+> +  };
+> +
+> +  nativeBuildInputs = [
+> +    cmake
+> +    makeWrapper
+> +  ];
+> +  buildInputs = [ SDL2 ];
+
+@AndersonTorres Thanks! I've applied these changes and re-tested the build locally.

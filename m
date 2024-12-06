@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "aviallon" <aviallon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixosTests.networking.scripted.dhcpSimple is very flaky
-Date: Fri, 06 Dec 2024 08:20:12 +0000
-Message-ID: <360089.closed.1733473212@nixpkgs.nixlore.dev>
-In-Reply-To: <360089@nixpkgs.nixlore.dev>
-References: <360089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [Backport staging-24.11] python312Packages.tldextract: 5.1.2 -> 5.1.3
+Date: Fri, 06 Dec 2024 10:21:44 +0000
+Message-ID: <360097.c2522754791@nixpkgs.nixlore.dev>
+In-Reply-To: <360097@nixpkgs.nixlore.dev>
+References: <360097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/360089
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360097#issuecomment-2522754791
+X-GitHub-Login: aviallon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I'll update to target nixos-24.11 directly instead.

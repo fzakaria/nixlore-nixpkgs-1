@@ -1,36 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] metabase: 0.50.30 -> 0.52.3
-Date: Fri, 06 Dec 2024 05:28:20 +0000
-Message-ID: <362311.patch.7db5bd3f5b60@nixpkgs.nixlore.dev>
-In-Reply-To: <362311@nixpkgs.nixlore.dev>
-References: <362311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.nidaqmx: 0.5.7 -> 1.0.2
+Date: Fri, 06 Dec 2024 05:39:01 +0000
+Message-ID: <362292.rc1872634953@nixpkgs.nixlore.dev>
+In-Reply-To: <362292.patch.9c1ac764a23b@nixpkgs.nixlore.dev>
+References: <362292@nixpkgs.nixlore.dev> <362292.patch.9c1ac764a23b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362311/commits/7db5bd3f5b606681b3585d6cd55ba740b4e32987
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362292#discussion_r1872634953
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/metabase/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/hightime/default.nix b/pkgs/development/python-modules/hightime/default.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +
+> +  build-system = [
+> +    setuptools
+> +  ];
+> +
+> +  nativeCheckInputs = [
+> +    pytestCheckHook
+> +    pytest-cov
 
-diff --git a/pkgs/servers/metabase/default.nix b/pkgs/servers/metabase/default.nix
-index f7da4dc0eafc..b9338167bbae 100644
---- a/pkgs/servers/metabase/default.nix
-+++ b/pkgs/servers/metabase/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "metabase";
--  version = "0.50.30";
-+  version = "0.52.3";
- 
-   src = fetchurl {
-     url = "https://downloads.metabase.com/v${version}/metabase.jar";
--    hash = "sha256-55B80V6xcWVM/gSGrQ3bh97AFigwOuMQ/0zHcyDBcfE=";
-+    hash = "sha256-xtxhiC9QNHiN99iQVtOlovqIDtKcYZr3geSDbSBEKWw=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+**[nixpkgs-lint]** reported by [reviewdog](https://github.com/reviewdog/reviewdog) :dog:
+pytest-cov in nativeCheckInputs - remove this from nativeCheckInputs or change to pytest-cov-stub

@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pixelfed: 0.12.3 -> 0.12.4
-Date: Fri, 06 Dec 2024 23:31:15 +0000
-Message-ID: <362609.patch.5cc3a2b4f5bf@nixpkgs.nixlore.dev>
-In-Reply-To: <362609@nixpkgs.nixlore.dev>
-References: <362609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.python-multipart: 0.0.17 -> 0.0.19
+Date: Fri, 06 Dec 2024 23:32:13 +0000
+Message-ID: <362558.c2524620421@nixpkgs.nixlore.dev>
+In-Reply-To: <362558@nixpkgs.nixlore.dev>
+References: <362558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362609/commits/5cc3a2b4f5bf057c4bd717e1affe38703a6b8a07
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362558#issuecomment-2524620421
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pi/pixelfed/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> Yes, staging-next please.
 
-diff --git a/pkgs/by-name/pi/pixelfed/package.nix b/pkgs/by-name/pi/pixelfed/package.nix
-index 368501aa237d..5e648c685be7 100644
---- a/pkgs/by-name/pi/pixelfed/package.nix
-+++ b/pkgs/by-name/pi/pixelfed/package.nix
-@@ -9,16 +9,16 @@
- 
- php.buildComposerProject (finalAttrs: {
-   pname = "pixelfed";
--  version = "0.12.3";
-+  version = "0.12.4";
- 
-   src = fetchFromGitHub {
-     owner = "pixelfed";
-     repo = "pixelfed";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-CKjqnxp7p2z/13zfp4HQ1OAmaoUtqBKS6HFm6TV8Jwg=";
-+    hash = "sha256-HEo0BOC/AEWhCApibxo2TBQF4kbLrbPEXqDygVQlVic=";
-   };
- 
--  vendorHash = "sha256-zjIjGkR9MCnjRho/ViqZ5EbS9MJ7OQ1kkg93jBssuZU=";
-+  vendorHash = "sha256-QkkSnQb9haH8SiXyLSS58VXSD4op7Hr4Z6vUAAYLIic=";
- 
-   postInstall = ''
-     mv "$out/share/php/${finalAttrs.pname}"/* $out
+I usually base my PRs on a commit that lets me change the target branch freely.

@@ -1,15 +1,16 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elia: init at 1.10.0
-Date: Thu, 05 Dec 2024 22:38:56 +0000
-Message-ID: <357585.r2483140490@nixpkgs.nixlore.dev>
-In-Reply-To: <357585@nixpkgs.nixlore.dev>
-References: <357585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.pyhanko: 0.25.1 -> 0.25.3
+Date: Fri, 06 Dec 2024 00:48:39 +0000
+Message-ID: <357713.c2521841036@nixpkgs.nixlore.dev>
+In-Reply-To: <357713@nixpkgs.nixlore.dev>
+References: <357713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357585#pullrequestreview-2483140490
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357713#issuecomment-2521841036
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Successfully created backport PR for `release-24.11`:
+- #362257

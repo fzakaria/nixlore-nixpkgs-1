@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "simon-bueler" <simon-bueler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker-compose: 2.30.0 -> 2.30.3
-Date: Fri, 06 Dec 2024 05:22:11 +0000
-Message-ID: <356765.c2522168859@nixpkgs.nixlore.dev>
-In-Reply-To: <356765@nixpkgs.nixlore.dev>
-References: <356765@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: cava-0.10.2
+Date: Fri, 06 Dec 2024 08:56:04 +0000
+Message-ID: <356817.c2522552098@nixpkgs.nixlore.dev>
+In-Reply-To: <356817@nixpkgs.nixlore.dev>
+References: <356817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356765#issuecomment-2522168859
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356817#issuecomment-2522552098
+X-GitHub-Login: simon-bueler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #362310
+fix in unstable now, no issue for me anymore

@@ -1,29 +1,26 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] various: simplify handling of some *Phases in setup hooks
-Date: Fri, 06 Dec 2024 22:50:17 +0000
-Message-ID: <360450.rc1874094412@nixpkgs.nixlore.dev>
-In-Reply-To: <360450.rc1872324601@nixpkgs.nixlore.dev>
-References: <360450@nixpkgs.nixlore.dev> <360450.rc1872324601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] code-cursor: 0.43.0 -> 0.43.5
+Date: Fri, 06 Dec 2024 23:15:26 +0000
+Message-ID: <360159.rc1874110831@nixpkgs.nixlore.dev>
+In-Reply-To: <360159.rc1865064414@nixpkgs.nixlore.dev>
+References: <360159@nixpkgs.nixlore.dev> <360159.rc1865064414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360450#discussion_r1874094412
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360159#discussion_r1874110831
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/glib/setup-hook.sh b/pkgs/development/libraries/glib/setup-hook.sh
-> @@ -24,11 +24,4 @@ glibPreFixupPhase() {
-> [...]
-> -# Until we have dependency mechanism in generic builder, we need to use this ugly hack.
-> -if [[ " ${preFixupPhases:-} " =~ " gappsWrapperArgsHook " ]]; then
-> -    preFixupPhases+=" "
-> -    preFixupPhases="${preFixupPhases/ gappsWrapperArgsHook / glibPreFixupPhase gappsWrapperArgsHook }"
-> -else
-> -    preFixupPhases+=" glibPreFixupPhase"
-> -fi
-> +postInstallHooks+=(glibPostInstallHook)
+> diff --git a/pkgs/by-name/co/code-cursor/package.nix b/pkgs/by-name/co/code-cursor/package.nix
+> @@ -8,11 +8,11 @@
+>  }:
+>  let
+>    pname = "cursor";
+> -  version = "0.43.0";
+> +  version = "0.43.5";
+>    appKey = "230313mzl4w4u92";
+>    src = fetchurl {
+> -    url = "https://download.todesktop.com/230313mzl4w4u92/cursor-0.43.0-build-24112423a8e6ct7-x86_64.AppImage";
 
-I am not sure. There were some issues where a hook would run many times ¿for every propagated copy of g-i?
-
-Though I guess it is not the case here. Or if it is, at least it would not be a regression.
+Wait why was my ordinary comment as review blocking approval? It wasn't "needs changes" so shouldn't impact that. :confused:

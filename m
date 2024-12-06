@@ -1,15 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] intel-compute-runtime: 24.39.31294.12 -> 24.45.31740.9
-Date: Fri, 06 Dec 2024 15:34:06 +0000
-Message-ID: <362374.merged.1733499246@nixpkgs.nixlore.dev>
-In-Reply-To: <362374@nixpkgs.nixlore.dev>
-References: <362374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [24.11]: k9s: 0.32.5 -> 0.32.7
+Date: Fri, 06 Dec 2024 15:34:31 +0000
+Message-ID: <362456.r2485144824@nixpkgs.nixlore.dev>
+In-Reply-To: <362456@nixpkgs.nixlore.dev>
+References: <362456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362374
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362456#pullrequestreview-2485144824
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3aa821cdb327358e92a4e3c5cf8a2dad7594c448.
+Approved.
+
+* As far as I know, we have no reason to block merging in NixOS 24.11
+* Especially 0.32.6 have a https://github.com/advisories/GHSA-v23v-6jw2-98fq fixes
+
+LGTM 👍
+
+Reviewed-by: kachick <kachick@users.noreply.github.com>

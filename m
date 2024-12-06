@@ -1,15 +1,15 @@
-From: "yzx9" <yzx9@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kanboard: init at 1.2.42
-Date: Fri, 06 Dec 2024 02:52:20 +0000
-Message-ID: <357229.c2522012015@nixpkgs.nixlore.dev>
-In-Reply-To: <357229@nixpkgs.nixlore.dev>
-References: <357229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stylua: 0.20.0 -> 2.0.1
+Date: Fri, 06 Dec 2024 05:08:42 +0000
+Message-ID: <357129.merged.1733461722@nixpkgs.nixlore.dev>
+In-Reply-To: <357129@nixpkgs.nixlore.dev>
+References: <357129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357229#issuecomment-2522012015
-X-GitHub-Login: yzx9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357129
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have squashed the commits
+Merged into master as 5e3bd16ee85823e3a7c37a5a12fe126198f4819d.

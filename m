@@ -1,15 +1,32 @@
-From: "greg-hellings" <greg-hellings@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: pkgsCross.mingwW64.windows.mingw_w64_pthreads
-Date: Fri, 06 Dec 2024 20:23:53 +0000
-Message-ID: <362550.c2524091598@nixpkgs.nixlore.dev>
-In-Reply-To: <362550@nixpkgs.nixlore.dev>
-References: <362550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unrar: 7.1.1 -> 7.1.2
+Date: Fri, 06 Dec 2024 20:25:51 +0000
+Message-ID: <362070.c2524094556@nixpkgs.nixlore.dev>
+In-Reply-To: <362070@nixpkgs.nixlore.dev>
+References: <362070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/362550#issuecomment-2524091598
-X-GitHub-Login: greg-hellings
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362070#issuecomment-2524094556
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ericson2314 - that's the commit where you bumped mingw-w64 from 11 to 12 in addition to adding the Aarch64 Windows targets. The code looks like it *should* still work with msvcrt, unless this truly is an upstream bug. Maybe there's another dependency that we need to have when we're targeting msvcrt?
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 362070`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 7 packages built:
+
+- python311Packages.unrardll
+- python311Packages.unrardll.dist
+- python312Packages.unrardll
+- python312Packages.unrardll.dist
+- rarcrack
+- unrar
+- unrar.dev

@@ -1,49 +1,185 @@
-From: "cterence" <cterence@users.noreply.github.com>
+From: =?utf-8?q?T=C3=A9rence_Chateign=C3=A9?= <terence.chateigne@theodo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] aws-sso-util: init at 4.33.0
-Date: Fri, 06 Dec 2024 14:54:50 +0000
-Message-ID: <362442@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] aws-sso-util: init at 4.33.0
+Date: Fri, 06 Dec 2024 14:54:51 +0000
+Message-ID: <362442.patch.c2681f24852a@nixpkgs.nixlore.dev>
+In-Reply-To: <362442@nixpkgs.nixlore.dev>
+References: <362442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362442
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362442/commits/c2681f24852a34c46d86082bbd0a9f5c08244fb1
 X-GitHub-Login: cterence
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add [aws-sso-util](https://pypi.org/project/aws-sso-util/), utilities to make AWS SSO easier.
-
-Add two dependent libraries : [aws-error-utils](https://pypi.org/project/aws-error-utils/) and [aws-sso-lib](https://pypi.org/project/aws-sso-lib/).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/aw/aws-sso-util/package.nix      | 43 +++++++++++++++++++
+ .../aws-error-utils/default.nix               | 38 ++++++++++++++++
+ .../python-modules/aws-sso-lib/default.nix    | 40 +++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  4 ++
+ 4 files changed, 125 insertions(+)
+ create mode 100644 pkgs/by-name/aw/aws-sso-util/package.nix
+ create mode 100644 pkgs/development/python-modules/aws-error-utils/default.nix
+ create mode 100644 pkgs/development/python-modules/aws-sso-lib/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/362442
-base-commit: b8e97a46eb4d79fdd8147ec1039857f2771c8172
+diff --git a/pkgs/by-name/aw/aws-sso-util/package.nix b/pkgs/by-name/aw/aws-sso-util/package.nix
+new file mode 100644
+index 000000000000..c083f6254933
+--- /dev/null
++++ b/pkgs/by-name/aw/aws-sso-util/package.nix
+@@ -0,0 +1,43 @@
++{
++  lib,
++  fetchPypi,
++  python3Packages,
++}:
++
++python3Packages.buildPythonApplication rec {
++  pname = "aws-sso-util";
++  version = "4.33.0";
++  pyproject = true;
++
++  src = fetchPypi {
++    pname = "aws_sso_util";
++    inherit version;
++    hash = "sha256-5I1/WRFENFDSjhrBYT+BuaoVursbIFW0Ux34fbQ6Cd8=";
++  };
++
++  build-system = [
++    python3Packages.poetry-core
++  ];
++
++  dependencies = with python3Packages; [
++    aws-error-utils
++    aws-sso-lib
++    boto3
++    click
++    jsonschema
++    python-dateutil
++    pyyaml
++    requests
++  ];
++
++  meta = {
++    description = "Utilities to make AWS SSO easier";
++    homepage = "https://pypi.org/project/aws-sso-util/";
++    downloadPage = "https://pypi.org/project/aws-sso-util/#files";
++    changelog = "https://github.com/benkehoe/aws-sso-util/releases";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ cterence ];
++    mainProgram = "aws-sso-util";
++    platforms = lib.platforms.linux;
++  };
++}
+diff --git a/pkgs/development/python-modules/aws-error-utils/default.nix b/pkgs/development/python-modules/aws-error-utils/default.nix
+new file mode 100644
+index 000000000000..ed4de1388093
+--- /dev/null
++++ b/pkgs/development/python-modules/aws-error-utils/default.nix
+@@ -0,0 +1,38 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchPypi,
++  poetry-core,
++  botocore,
++}:
++
++buildPythonPackage rec {
++  pname = "aws-error-utils";
++  version = "2.7.0";
++  pyproject = true;
++
++  src = fetchPypi {
++    pname = "aws_error_utils";
++    inherit version;
++    hash = "sha256-BxB68qLCZwbNlSW3/77UPy0HtQ0n45+ekVbBGy6ZPJc=";
++  };
++
++  build-system = [
++    poetry-core
++  ];
++
++  dependencies = [
++    botocore
++  ];
++
++  pythonImportsCheck = [
++    "aws_error_utils"
++  ];
++
++  meta = {
++    description = "Error-handling functions for boto3/botocore";
++    homepage = "https://pypi.org/project/aws-error-utils/";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ cterence ];
++  };
++}
+diff --git a/pkgs/development/python-modules/aws-sso-lib/default.nix b/pkgs/development/python-modules/aws-sso-lib/default.nix
+new file mode 100644
+index 000000000000..21afcf8aab8f
+--- /dev/null
++++ b/pkgs/development/python-modules/aws-sso-lib/default.nix
+@@ -0,0 +1,40 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchPypi,
++  poetry-core,
++  aws-error-utils,
++  boto3,
++}:
++
++buildPythonPackage rec {
++  pname = "aws-sso-lib";
++  version = "1.14.0";
++  pyproject = true;
++
++  src = fetchPypi {
++    pname = "aws_sso_lib";
++    inherit version;
++    hash = "sha256-sCA6ZMy2a6ePme89DrZpr/57wyP2q5yqyX81whoDzqU=";
++  };
++
++  build-system = [
++    poetry-core
++  ];
++
++  dependencies = [
++    aws-error-utils
++    boto3
++  ];
++
++  pythonImportsCheck = [
++    "aws_sso_lib"
++  ];
++
++  meta = {
++    description = "Library to make AWS SSO easier";
++    homepage = "https://pypi.org/project/aws-sso-lib/";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ cterence ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index b493f35e4161..2c3975e969dc 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1105,6 +1105,8 @@ self: super: with self; {
+ 
+   aws-encryption-sdk = callPackage ../development/python-modules/aws-encryption-sdk { };
+ 
++  aws-error-utils = callPackage ../development/python-modules/aws-error-utils { };
++
+   aws-lambda-builders = callPackage ../development/python-modules/aws-lambda-builders { };
+ 
+   aws-request-signer = callPackage ../development/python-modules/aws-request-signer { };
+@@ -1113,6 +1115,8 @@ self: super: with self; {
+ 
+   aws-secretsmanager-caching = callPackage ../development/python-modules/aws-secretsmanager-caching { };
+ 
++  aws-sso-lib = callPackage ../development/python-modules/aws-sso-lib { };
++
+   aws-xray-sdk = callPackage ../development/python-modules/aws-xray-sdk { };
+ 
+   awscrt = callPackage ../development/python-modules/awscrt {

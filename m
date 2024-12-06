@@ -1,32 +1,27 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python312Packages.openstackdocstheme: allow for python 3.12
-Date: Fri, 06 Dec 2024 15:49:40 +0000
-Message-ID: <362467.patch.55a30bdb0164@nixpkgs.nixlore.dev>
-In-Reply-To: <362467@nixpkgs.nixlore.dev>
-References: <362467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-chrome: 131.0.6778.85 -> 131.0.6778.108
+Date: Fri, 06 Dec 2024 15:51:13 +0000
+Message-ID: <362451.c2523546913@nixpkgs.nixlore.dev>
+In-Reply-To: <362451@nixpkgs.nixlore.dev>
+References: <362451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362467/commits/55a30bdb016497a7ced7a4cdc7affe1539f9459a
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362451#issuecomment-2523546913
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/openstackdocstheme/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/openstackdocstheme/default.nix b/pkgs/development/python-modules/openstackdocstheme/default.nix
-index 7391fb37ba7a..c0e75fcab9b9 100644
---- a/pkgs/development/python-modules/openstackdocstheme/default.nix
-+++ b/pkgs/development/python-modules/openstackdocstheme/default.nix
-@@ -14,8 +14,7 @@ buildPythonPackage rec {
-   version = "3.4.0";
-   pyproject = true;
- 
--  # breaks on import due to distutils import through pbr.packaging
--  disabled = pythonAtLeast "3.12";
-+  disabled = pythonAtLeast "3.13";
- 
-   src = fetchPypi {
-     inherit pname version;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 362451`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- google-chrome
+- netflix

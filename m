@@ -1,15 +1,19 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] [Backport release-24.11] rustPlatform.fetchCargoVendor: init
-Date: Fri, 06 Dec 2024 02:34:56 +0000
-Message-ID: <362288.c2521959338@nixpkgs.nixlore.dev>
-In-Reply-To: <362288@nixpkgs.nixlore.dev>
-References: <362288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] resources: 1.6.0 -> 1.7.0
+Date: Fri, 06 Dec 2024 02:39:12 +0000
+Message-ID: <362143.r2483484365@nixpkgs.nixlore.dev>
+In-Reply-To: <362143@nixpkgs.nixlore.dev>
+References: <362143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362288#issuecomment-2521959338
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362143#pullrequestreview-2483484365
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build cargo-shuttle hieroglypic popsicle python312Packages.json-stream-rs-tokenizer
+Approved.
+
+Works on x86_64-linux.
+
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>

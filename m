@@ -1,19 +1,19 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "szlend" <szlend@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] splice.nix: make pkgs splicedPackages when required
-Date: Fri, 06 Dec 2024 17:13:27 +0000
-Message-ID: <362499.c2523770491@nixpkgs.nixlore.dev>
-In-Reply-To: <362499@nixpkgs.nixlore.dev>
-References: <362499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] redocly: 1.25.9 -> 1.25.11
+Date: Fri, 06 Dec 2024 17:13:38 +0000
+Message-ID: <362434.r2485444345@nixpkgs.nixlore.dev>
+In-Reply-To: <362434@nixpkgs.nixlore.dev>
+References: <362434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362499#issuecomment-2523770491
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362434#pullrequestreview-2485444345
+X-GitHub-Login: szlend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> How is intentionally referring to the unspliced current stage to avoid infinite recursions done with this?
+Approved.
 
-`pkgsHostTarget`
+Bugfix, fine to backport.
 
-Weird that the ofborg eval in https://github.com/NixOS/nixpkgs/pull/349316 didn't catch the inf rec but the actions eval did.
+Reviewed-by: szlend <szlend@users.noreply.github.com>

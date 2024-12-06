@@ -1,15 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] inputstream-adaptive: add symlink to libcdm_aarch64_loader, remove symlink for libssd_wv
-Date: Fri, 06 Dec 2024 02:37:33 +0000
-Message-ID: <339580.merged.1733452653@nixpkgs.nixlore.dev>
-In-Reply-To: <339580@nixpkgs.nixlore.dev>
-References: <339580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/qemu-vm: minor readability improvements
+Date: Fri, 06 Dec 2024 12:08:11 +0000
+Message-ID: <339681.r2484677695@nixpkgs.nixlore.dev>
+In-Reply-To: <339681@nixpkgs.nixlore.dev>
+References: <339681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339580
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339681#pullrequestreview-2484677695
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a3551324c60d8958e10c2479138fecbfa741e3d2.
+Approved.
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

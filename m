@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: qhexedit2
-Date: Thu, 05 Dec 2024 18:15:48 +0000
-Message-ID: <296166.closed.1733422548@nixpkgs.nixlore.dev>
-In-Reply-To: <296166@nixpkgs.nixlore.dev>
-References: <296166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] legends-of-equestria: init at 2024.05.01
+Date: Fri, 06 Dec 2024 05:39:36 +0000
+Message-ID: <296316.r2483704662@nixpkgs.nixlore.dev>
+In-Reply-To: <296316@nixpkgs.nixlore.dev>
+References: <296316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/296166
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296316#pullrequestreview-2483704662
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

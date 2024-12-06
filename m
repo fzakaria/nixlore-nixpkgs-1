@@ -1,13 +1,13 @@
-From: "nezia1" <nezia1@users.noreply.github.com>
+From: "tomking" <tomking@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] bolt-launcher: init at 0.9.0
-Date: Thu, 05 Dec 2024 17:25:50 +0000
-Message-ID: <338470.rc1871799656@nixpkgs.nixlore.dev>
+Date: Fri, 06 Dec 2024 00:33:08 +0000
+Message-ID: <338470.rc1872386643@nixpkgs.nixlore.dev>
 In-Reply-To: <338470.rc1870286253@nixpkgs.nixlore.dev>
 References: <338470@nixpkgs.nixlore.dev> <338470.rc1870286253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338470#discussion_r1871799656
-X-GitHub-Login: nezia1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338470#discussion_r1872386643
+X-GitHub-Login: tomking
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +      libsecret
 > +      openssl_1_1
 
-> Could we put it behind a feature flag, so that the default will not be marked as insecure immediately?
+I imagine there are many people who want to install Bolt and are fine with it not being able to launch RS3. I think the feature flag approach makes sense, it would allow people to avoid needing insecure dependencies to use the launcher for other clients.
 
-I'm not sure if that would be reasonable. As @Adamcake mentioned, those insecure packages are unfortunately needed so that RS3 can run in the first place. I don't think providing a feature flag that breaks half the app when set to false would help a lot, leaving it as insecure would be better.
+Obviously not up to me to make any decision on this -- but I took a stab at this here to use on my local if you are interested in pursuing this approach feel free to merge it in or to ignore if uninterested!
 
-Besides, the proper RS3 package in nixpkgs is also broken because of it, as is cinny and a whole lot of other apps, so this should be probably okay.
+https://github.com/nezia1/nixpkgs/pull/1

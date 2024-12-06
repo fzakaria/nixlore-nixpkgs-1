@@ -1,63 +1,47 @@
-From: "Kenichi Kamiya" <kachick1@gmail.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] crystal: prefer installShellCompletion and installManPage
-Date: Fri, 06 Dec 2024 01:59:33 +0000
-Message-ID: <362279.patch.7ad1c658a705@nixpkgs.nixlore.dev>
-In-Reply-To: <362279@nixpkgs.nixlore.dev>
-References: <362279@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tailscale: 1.78.0 -> 1.78.1
+Date: Fri, 06 Dec 2024 02:00:27 +0000
+Message-ID: <362280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362279/commits/7ad1c658a7057813b1058aa33c8e2d9f74604da8
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362280
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/crystal/default.nix | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+Hot fix: https://tailscale.com/changelog#2024-12-05
 
-diff --git a/pkgs/development/compilers/crystal/default.nix b/pkgs/development/compilers/crystal/default.nix
-index bb28612bff96..0468bca709a7 100644
---- a/pkgs/development/compilers/crystal/default.nix
-+++ b/pkgs/development/compilers/crystal/default.nix
-@@ -25,6 +25,7 @@
- , pcre2
- , pcre
- , pkg-config
-+, installShellFiles
- , readline
- , tzdata
- , which
-@@ -166,7 +167,7 @@ let
- 
- 
-       strictDeps = true;
--      nativeBuildInputs = [ binary makeWrapper which pkg-config llvmPackages.llvm ];
-+      nativeBuildInputs = [ binary makeWrapper which pkg-config llvmPackages.llvm installShellFiles ];
-       buildInputs = [
-         boehmgc
-         (if lib.versionAtLeast version "1.8" then pcre2 else pcre)
-@@ -218,17 +219,18 @@ let
-         cp -r docs/* $out/share/doc/crystal/api/
-         cp -r samples $out/share/doc/crystal/
- 
--        install -Dm644 etc/completion.bash $out/share/bash-completion/completions/crystal
--        install -Dm644 etc/completion.zsh $out/share/zsh/site-functions/_crystal
--        # fish completion was introduced since 1.6.0
--        test -f etc/completion.fish && install -Dm644 etc/completion.fish $out/share/fish/vendor_completions.d/crystal.fish
-+        installShellCompletion --cmd ${finalAttrs.meta.mainProgram} etc/completion.*
- 
--        install -Dm644 man/crystal.1 $out/share/man/man1/crystal.1
-+        installManPage man/crystal.1
- 
-         install -Dm644 -t $out/share/licenses/crystal LICENSE README.md
- 
-         mkdir -p $out
-         ln -s $bin/bin $out/bin
-+        ln -s $bin/share/bash-completion $out/share/bash-completion
-+        ln -s $bin/share/zsh $out/share/zsh
-+        # fish completion was introduced in 1.6.0
-+        test -f etc/completion.fish && ln -s $bin/share/fish $out/share/fish
-         ln -s $lib $out/lib
- 
-         runHook postInstall
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/362280
+base-commit: 4c58b47964ec568ae08f8e73697f48d03a583280

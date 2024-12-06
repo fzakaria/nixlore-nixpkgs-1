@@ -1,25 +1,49 @@
-From: "srounce" <srounce@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] super-slicer: fix build with GCC 14
-Date: Fri, 06 Dec 2024 20:59:49 +0000
-Message-ID: <362194.c2524166295@nixpkgs.nixlore.dev>
-In-Reply-To: <362194@nixpkgs.nixlore.dev>
-References: <362194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] dotnet: migrate nuget lockfiles to JSON
+Date: Fri, 06 Dec 2024 21:00:42 +0000
+Message-ID: <362278.rc1873988052@nixpkgs.nixlore.dev>
+In-Reply-To: <362278.rc1873294605@nixpkgs.nixlore.dev>
+References: <362278@nixpkgs.nixlore.dev> <362278.rc1873294605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362194#issuecomment-2524166295
-X-GitHub-Login: srounce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362278#discussion_r1873988052
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can happily confirm that `super-slicer-beta` builds again and works correctly.
+> diff --git a/pkgs/build-support/dotnet/add-nuget-deps/default.nix b/pkgs/build-support/dotnet/add-nuget-deps/default.nix
+> @@ -12,24 +12,55 @@
+> [...]
+> -      [ ];
+> +      loadDeps (
+> +        if builtins.isFunction x then
+> +          lib.warn
+> +            "Nix-based NuGet lockfiles have been deprecated, migrate to JSON lockfiles. Deleting the existing lockfile and re-running fetch-deps will generate a JSON lockfile."
+> +            callPackage
+> +            x
+> +            { fetchNuGet = fetchNupkg; }
 
-I've found that the `postInstall` is also incorrect for super-slicer packages. It should be as below, otherwise the OCCTWrapper.so that is output to the `bin` directory will fail to load. This is done in the original prusa-slicer derivation but `postInstall` is set to `null` in super-slicer. 
-```nix
-    postInstall = ''
-      mkdir -p "$out/lib"
-      mv -v $out/bin/*.so $out/lib/
-    '';
+In this case, since `lib.warn ""` is effectively an identity function, yes it does do the right thing.
+
+_Technically_, the warning is printed when evaluating `callPackage` itself, instead of when evaluating the usage of `callPackage`. So it does effectively the same thing, but it evaluates in a slightly different order.
+
+Repl example
+```sh
+nix-repl> fn = x: "hi ${x}"
+
+nix-repl> fn "there"
+"hi there"
+
+nix-repl> builtins.trace "warn!" (fn "there")
+trace: warn!
+"hi there"
+
+nix-repl> (builtins.trace "warn!" fn) "there"
+trace: warn!
+"hi there"
+
+nix-repl> builtins.trace "warn!" fn "there"
+trace: warn!
+"hi there"
 ```
-
-I'd submit a PR for this but given the build is currently broken I'll hold off until this PR is merged.

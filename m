@@ -1,21 +1,27 @@
-From: "jtrees" <jtrees@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam no longer starts - complains about issue with steamwebhelper
-Date: Fri, 06 Dec 2024 18:53:38 +0000
-Message-ID: <362525.c2523955175@nixpkgs.nixlore.dev>
-In-Reply-To: <362525@nixpkgs.nixlore.dev>
-References: <362525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] checkov: 3.2.330 -> 3.2.332
+Date: Fri, 06 Dec 2024 18:53:51 +0000
+Message-ID: <362510.c2523955502@nixpkgs.nixlore.dev>
+In-Reply-To: <362510@nixpkgs.nixlore.dev>
+References: <362510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/362525#issuecomment-2523955175
-X-GitHub-Login: jtrees
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362510#issuecomment-2523955502
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Are you using any sort of overlays, or pulling anything from another channel?
+## `nixpkgs-review` result
 
-I have a couple packages here and there that I grab from unstable. But they are unrelated applications, like helix and kitty. I don't overlay anything like hyprland, mesa or have a non-default kernel.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-> Have you tried rebooting?
+Command: `nixpkgs-review pr 362510`
 
-Yes, I tried once. Then I started compiling something that takes really long so I haven't been able to restart again since. ^^
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- checkov
+- checkov.dist

@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zulip: build package from source
-Date: Fri, 06 Dec 2024 12:16:47 +0000
-Message-ID: <279545.c2523094237@nixpkgs.nixlore.dev>
+Date: Fri, 06 Dec 2024 12:17:08 +0000
+Message-ID: <279545.c2523094819@nixpkgs.nixlore.dev>
 In-Reply-To: <279545@nixpkgs.nixlore.dev>
 References: <279545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279545#issuecomment-2523094237
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279545#issuecomment-2523094819
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

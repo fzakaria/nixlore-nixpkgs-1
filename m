@@ -1,15 +1,22 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_cargo-shuttle_v0.47.0_=E2=86=92_v0.49.0?=
-Date: Fri, 06 Dec 2024 00:14:34 +0000
-Message-ID: <361197.closed.1733444074@nixpkgs.nixlore.dev>
-In-Reply-To: <361197@nixpkgs.nixlore.dev>
-References: <361197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ci/eval: Also count added packages as rebuilds
+Date: Fri, 06 Dec 2024 00:29:39 +0000
+Message-ID: <361206.c2521813630@nixpkgs.nixlore.dev>
+In-Reply-To: <361206@nixpkgs.nixlore.dev>
+References: <361206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/361197
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361206#issuecomment-2521813630
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+https://github.com/NixOS/nixpkgs/pull/362028
+
+should have added a darwin rebuild but it did not. (the package is new for darwin as meta.platforms was previously just linux but I changed it to unix).
+
+[edit] ofborg updated the labels but can still see the results of the GHA evaluation counts.
+https://github.com/NixOS/nixpkgs/actions/runs/12178480057?pr=362028
+
+but it should look like: https://github.com/paparodeo/nixpkgs/actions/runs/12194693847

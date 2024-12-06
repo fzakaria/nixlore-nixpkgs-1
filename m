@@ -1,27 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] dotnet: migrate nuget lockfiles to JSON
-Date: Fri, 06 Dec 2024 13:02:55 +0000
-Message-ID: <362278.rc1873301378@nixpkgs.nixlore.dev>
-In-Reply-To: <362278.patch.c94c5087cc19@nixpkgs.nixlore.dev>
-References: <362278@nixpkgs.nixlore.dev> <362278.patch.c94c5087cc19@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cot: fixes for python312
+Date: Fri, 06 Dec 2024 13:03:16 +0000
+Message-ID: <362256.c2523213086@nixpkgs.nixlore.dev>
+In-Reply-To: <362256@nixpkgs.nixlore.dev>
+References: <362256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362278#discussion_r1873301378
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362256#issuecomment-2523213086
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/dotnet/add-nuget-deps/default.nix b/pkgs/build-support/dotnet/add-nuget-deps/default.nix
-> @@ -12,24 +12,55 @@
-> [...]
-> +  loadDeps =
-> +    x:
-> +    if x == null then
-> +      [ ]
-> +    else if lib.isDerivation x then
-> +      [ x ]
-> +    else if builtins.isList x then
-> +      builtins.map callNupkg x
-
-Isn't this a departure from how it worked before?
+@ofborg build python311Packages.cot python312Packages.cot

@@ -1,51 +1,148 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "js6pak" <me@6pak.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] dotnet: wrapper improvements
-Date: Fri, 06 Dec 2024 14:04:59 +0000
-Message-ID: <362425@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] dotnet: make wrappers usable as DOTNET_ROOT
+Date: Fri, 06 Dec 2024 14:05:00 +0000
+Message-ID: <362425.patch.895b69405c10@nixpkgs.nixlore.dev>
+In-Reply-To: <362425@nixpkgs.nixlore.dev>
+References: <362425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362425
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362425/commits/895b69405c103f218ca5bed47efbb0ef71bb577f
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This makes it so wrappers contain a symlink to `DOTNET_ROOT` in `/usr/share/dotnet`, so you don't have to use `unwrapped`.
-
-I think the potential for breakage is pretty low.  You'd have to depend on the symlink not existing, or use a wrapper in an environment in a way that conflicts with an unwrapped SDK.
-
-Cc: @NixOS/dotnet
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This simplifies the code a bit and makes it possible to use dotnetCorePackages.combinePackages as dotnet-runtime again.
+Partial revert of ddd08e404f21d39ae6592ae359f416e7b0fd8462.
 ---
+ .../dotnet/build-dotnet-module/hooks/default.nix            | 3 +--
+ pkgs/by-name/dy/dyalog/package.nix                          | 2 +-
+ pkgs/by-name/ne/netcoredbg/package.nix                      | 2 +-
+ pkgs/by-name/pr/pre-commit/package.nix                      | 2 +-
+ pkgs/development/compilers/dotnet/combine-packages.nix      | 4 ++--
+ pkgs/development/compilers/dotnet/wrapper.nix               | 6 +++---
+ pkgs/test/dotnet/use-dotnet-from-env/default.nix            | 4 ++--
+ 7 files changed, 11 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/362425
-base-commit: b6aa3932ce2378307f72d10cbaa80f8af1545abc
+diff --git a/pkgs/build-support/dotnet/build-dotnet-module/hooks/default.nix b/pkgs/build-support/dotnet/build-dotnet-module/hooks/default.nix
+index e589804fbe32..1110e01f7dd9 100644
+--- a/pkgs/build-support/dotnet/build-dotnet-module/hooks/default.nix
++++ b/pkgs/build-support/dotnet/build-dotnet-module/hooks/default.nix
+@@ -52,8 +52,7 @@
+     {
+       name = "dotnet-fixup-hook";
+       substitutions = {
+-        # this is used for DOTNET_ROOT, so we need unwrapped
+-        dotnetRuntime = if (dotnet-runtime != null) then dotnet-runtime.unwrapped else null;
++        dotnetRuntime = if (dotnet-runtime != null) then dotnet-runtime else null;
+         wrapperPath = lib.makeBinPath [ which coreutils ];
+       };
+     }
+diff --git a/pkgs/by-name/dy/dyalog/package.nix b/pkgs/by-name/dy/dyalog/package.nix
+index 310ec6a8bc34..a0c7be275547 100644
+--- a/pkgs/by-name/dy/dyalog/package.nix
++++ b/pkgs/by-name/dy/dyalog/package.nix
+@@ -32,7 +32,7 @@
+ let
+   dyalogHome = "$out/lib/dyalog";
+ 
+-  makeWrapperArgs = lib.optional dotnetSupport "--set DOTNET_ROOT ${dotnet-sdk_8.unwrapped}/share/dotnet";
++  makeWrapperArgs = lib.optional dotnetSupport "--set DOTNET_ROOT ${dotnet-sdk_8}/share/dotnet";
+ 
+   licenseUrl = "https://www.dyalog.com/uploads/documents/Developer_Software_Licence.pdf";
+ 
+diff --git a/pkgs/by-name/ne/netcoredbg/package.nix b/pkgs/by-name/ne/netcoredbg/package.nix
+index 48d62500e116..6b9773cb60db 100644
+--- a/pkgs/by-name/ne/netcoredbg/package.nix
++++ b/pkgs/by-name/ne/netcoredbg/package.nix
+@@ -36,7 +36,7 @@ let
+ 
+     cmakeFlags = [
+       "-DCORECLR_DIR=${coreclr-src}/src/coreclr"
+-      "-DDOTNET_DIR=${dotnet-sdk.unwrapped}/share/dotnet"
++      "-DDOTNET_DIR=${dotnet-sdk}/share/dotnet"
+       "-DBUILD_MANAGED=0"
+     ];
+   };
+diff --git a/pkgs/by-name/pr/pre-commit/package.nix b/pkgs/by-name/pr/pre-commit/package.nix
+index c5c62a54499f..a35ffa3072dd 100644
+--- a/pkgs/by-name/pr/pre-commit/package.nix
++++ b/pkgs/by-name/pr/pre-commit/package.nix
+@@ -93,7 +93,7 @@ buildPythonApplication rec {
+              VIRTUALENV_NO_DOWNLOAD=1 PRE_COMMIT_NO_CONCURRENCY=1 LANG=en_US.UTF-8
+ 
+       # Resolve `.NET location: Not found` errors for dotnet tests
+-      export DOTNET_ROOT="${dotnet-sdk.unwrapped}/share/dotnet"
++      export DOTNET_ROOT="${dotnet-sdk}/share/dotnet"
+ 
+       export HOME=$(mktemp -d)
+ 
+diff --git a/pkgs/development/compilers/dotnet/combine-packages.nix b/pkgs/development/compilers/dotnet/combine-packages.nix
+index 2b5554b2eb94..aefc77906974 100644
+--- a/pkgs/development/compilers/dotnet/combine-packages.nix
++++ b/pkgs/development/compilers/dotnet/combine-packages.nix
+@@ -20,7 +20,7 @@ assert lib.assertMsg ((builtins.length dotnetPackages) > 0) ''
+          ];`'';
+ (buildEnv {
+   name = "dotnet-core-combined";
+-  paths = map (x: x.unwrapped) dotnetPackages;
++  paths = dotnetPackages;
+   pathsToLink = map (x: "/share/dotnet/${x}") [
+     "host"
+     "packs"
+@@ -34,7 +34,7 @@ assert lib.assertMsg ((builtins.length dotnetPackages) > 0) ''
+   postBuild =
+     ''
+       mkdir -p "$out"/share/dotnet
+-      cp "${cli.unwrapped}"/share/dotnet/dotnet $out/share/dotnet
++      cp "${cli}"/share/dotnet/dotnet $out/share/dotnet
+       cp -R "${cli}"/nix-support "$out"/
+       mkdir "$out"/bin
+       ln -s "$out"/share/dotnet/dotnet "$out"/bin/dotnet
+diff --git a/pkgs/development/compilers/dotnet/wrapper.nix b/pkgs/development/compilers/dotnet/wrapper.nix
+index 3e492491afd7..fe09151fb8fe 100644
+--- a/pkgs/development/compilers/dotnet/wrapper.nix
++++ b/pkgs/development/compilers/dotnet/wrapper.nix
+@@ -46,8 +46,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+ 
+   installPhase = ''
+     runHook preInstall
+-    mkdir -p "$out"/bin "$out"/share/dotnet
++    mkdir -p "$out"/bin "$out"/share
+     ln -s "$src"/bin/* "$out"/bin
++    ln -s "$src"/share/dotnet "$out"/share
+     runHook postInstall
+   '';
+ 
+@@ -125,8 +126,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+               )
+               (
+                 lib.optionalString (runtime != null) ''
+-                  # TODO: use runtime here
+-                  export DOTNET_ROOT=${runtime.unwrapped}/share/dotnet
++                  export DOTNET_ROOT=${runtime}/share/dotnet
+                 ''
+                 + run
+               );
+diff --git a/pkgs/test/dotnet/use-dotnet-from-env/default.nix b/pkgs/test/dotnet/use-dotnet-from-env/default.nix
+index 2fedc633b176..6aa3d3bab590 100644
+--- a/pkgs/test/dotnet/use-dotnet-from-env/default.nix
++++ b/pkgs/test/dotnet/use-dotnet-from-env/default.nix
+@@ -21,7 +21,7 @@ let
+       removeReferencesTo
+     ];
+     postFixup = (oldAttrs.postFixup or "") + ''
+-      remove-references-to -t ${dotnet-runtime.unwrapped} "$out/bin/Application"
++      remove-references-to -t ${dotnet-runtime} "$out/bin/Application"
+     '';
+   });
+ 
+@@ -46,7 +46,7 @@ in
+   use-dotnet-root-env = testers.testEqualContents {
+     assertion = "buildDotnetModule uses DOTNET_ROOT from environment in wrapper";
+     expected = runtimeVersionFile;
+-    actual = runCommand "use-dotnet-from-env-root-test" { env.DOTNET_ROOT = "${dotnet-runtime.unwrapped}/share/dotnet"; } ''
++    actual = runCommand "use-dotnet-from-env-root-test" { env.DOTNET_ROOT = "${dotnet-runtime}/share/dotnet"; } ''
+       ${appWithoutFallback}/bin/Application >"$out"
+     '';
+   };

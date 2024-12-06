@@ -1,10 +1,12 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312: fix memory exhaustion vulnerability in asyncio.protocols
-Date: Fri, 06 Dec 2024 18:12:56 +0000
-Message-ID: <362523@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312: fix memory exhaustion vulnerability in asyncio.protocols
+Date: Fri, 06 Dec 2024 18:12:57 +0000
+Message-ID: <362523.patch.861d0835305e@nixpkgs.nixlore.dev>
+In-Reply-To: <362523@nixpkgs.nixlore.dev>
+References: <362523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362523
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362523/commits/861d0835305e5c15194c4c999c7365b443989b8a
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,37 +15,73 @@ Content-Transfer-Encoding: 8bit
 https://mail.python.org/archives/list/security-announce@python.org/thread/H4O3UBAOAQQXGT4RE3E4XQYR5XLROORB/
 
 Fixes:CVE-2024-12254
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux (python312, python313, python314)
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python/cpython/3.12/CVE-2024-12254.patch  | 45 +++++++++++++++++++
+ .../interpreters/python/cpython/default.nix   |  2 +
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/development/interpreters/python/cpython/3.12/CVE-2024-12254.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/362523
-base-commit: ff82d2df73b878d647afb431d535b41b63cd69ff
+diff --git a/pkgs/development/interpreters/python/cpython/3.12/CVE-2024-12254.patch b/pkgs/development/interpreters/python/cpython/3.12/CVE-2024-12254.patch
+new file mode 100644
+index 000000000000..1a19a41d8d4a
+--- /dev/null
++++ b/pkgs/development/interpreters/python/cpython/3.12/CVE-2024-12254.patch
+@@ -0,0 +1,45 @@
++From e991ac8f2037d78140e417cc9a9486223eb3e786 Mon Sep 17 00:00:00 2001
++From: "J. Nick Koston" <nick@koston.org>
++Date: Thu, 5 Dec 2024 22:33:03 -0600
++Subject: [PATCH] gh-127655: Ensure `_SelectorSocketTransport.writelines`
++ pauses the protocol if needed (#127656)
++
++Ensure `_SelectorSocketTransport.writelines` pauses the protocol if it reaches the high water mark as needed.
++
++Co-authored-by: Kumar Aditya <kumaraditya@python.org>
++
++diff --git a/Lib/asyncio/selector_events.py b/Lib/asyncio/selector_events.py
++index f94bf10b4225e7..f1ab9b12d69a5d 100644
++--- a/Lib/asyncio/selector_events.py
+++++ b/Lib/asyncio/selector_events.py
++@@ -1175,6 +1175,7 @@ def writelines(self, list_of_data):
++         # If the entire buffer couldn't be written, register a write handler
++         if self._buffer:
++             self._loop._add_writer(self._sock_fd, self._write_ready)
+++            self._maybe_pause_protocol()
++ 
++     def can_write_eof(self):
++         return True
++diff --git a/Lib/test/test_asyncio/test_selector_events.py b/Lib/test/test_asyncio/test_selector_events.py
++index aaeda33dd0c677..efca30f37414f9 100644
++--- a/Lib/test/test_asyncio/test_selector_events.py
+++++ b/Lib/test/test_asyncio/test_selector_events.py
++@@ -805,6 +805,18 @@ def test_writelines_send_partial(self):
++         self.assertTrue(self.sock.send.called)
++         self.assertTrue(self.loop.writers)
++ 
+++    def test_writelines_pauses_protocol(self):
+++        data = memoryview(b'data')
+++        self.sock.send.return_value = 2
+++        self.sock.send.fileno.return_value = 7
+++
+++        transport = self.socket_transport()
+++        transport._high_water = 1
+++        transport.writelines([data])
+++        self.assertTrue(self.protocol.pause_writing.called)
+++        self.assertTrue(self.sock.send.called)
+++        self.assertTrue(self.loop.writers)
+++
++     @unittest.skipUnless(selector_events._HAS_SENDMSG, 'no sendmsg')
++     def test_write_sendmsg_full(self):
++         data = memoryview(b'data')
+diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
+index 61bf21b99e2d..b1fb425c653a 100644
+--- a/pkgs/development/interpreters/python/cpython/default.nix
++++ b/pkgs/development/interpreters/python/cpython/default.nix
+@@ -294,6 +294,8 @@ in with passthru; stdenv.mkDerivation (finalAttrs: {
+   ] ++ optionals (pythonOlder "3.12") [
+     # https://github.com/python/cpython/issues/90656
+     ./loongarch-support.patch
++  ] ++ optionals (pythonAtLeast "3.12") [
++    ./3.12/CVE-2024-12254.patch
+   ] ++ optionals (pythonAtLeast "3.11" && pythonOlder "3.13") [
+     # backport fix for https://github.com/python/cpython/issues/95855
+     ./platform-triplet-detection.patch

@@ -1,35 +1,33 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ankama-launcher: 3.12.24 -> 3.12.26
-Date: Fri, 06 Dec 2024 17:55:30 +0000
-Message-ID: <362515.c2523856705@nixpkgs.nixlore.dev>
-In-Reply-To: <362515@nixpkgs.nixlore.dev>
-References: <362515@nixpkgs.nixlore.dev>
+Subject: Module request: factoriolab
+Date: Fri, 06 Dec 2024 17:55:58 +0000
+Message-ID: <362521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362515#issuecomment-2523856705
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/362521
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Description
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+A web server for hosting factoriolab, supporting both local and public deployments.
 
-Command: `nixpkgs-review pr 362515`
+## Notify maintainers
 
----
-### `x86_64-linux`
+@PatrickDaG
 
-  :white_check_mark: 1 package built:
+-----
 
-- ankama-launcher
-
----
-### `aarch64-linux`
+Note for maintainers: Please tag this issue in your PR.
 
 ---
-### `x86_64-darwin`
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-darwin`
+GitHub: https://github.com/NixOS/nixpkgs/issues/362521

@@ -1,15 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.check-manifest: 0.49 -> 0.50
-Date: Fri, 06 Dec 2024 12:35:06 +0000
-Message-ID: <362183.merged.1733488506@nixpkgs.nixlore.dev>
-In-Reply-To: <362183@nixpkgs.nixlore.dev>
-References: <362183@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] sqlline: init at 1.12
+Date: Fri, 06 Dec 2024 12:35:57 +0000
+Message-ID: <362391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362183
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362391
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 07fa42fef27e35a871e0217538dc6e030b0bd327.
+Bot-based backport to `release-24.11`, triggered by a label in #359236.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/362391
+base-commit: 4823b4a1f2af1429a532e680ba349480e5471652

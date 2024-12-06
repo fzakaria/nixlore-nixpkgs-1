@@ -1,42 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] k0sctl: 0.19.2 -> 0.19.4
-Date: Fri, 06 Dec 2024 13:52:09 +0000
-Message-ID: <362418.patch.3c19fbca2429@nixpkgs.nixlore.dev>
-In-Reply-To: <362418@nixpkgs.nixlore.dev>
-References: <362418@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] maintainers: update GitHub names
+Date: Fri, 06 Dec 2024 13:53:16 +0000
+Message-ID: <362419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362418/commits/3c19fbca2429a44edfca6030174be1f8665c7bd7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362419
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/k0/k0sctl/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+(continued from #362107)
 
-diff --git a/pkgs/by-name/k0/k0sctl/package.nix b/pkgs/by-name/k0/k0sctl/package.nix
-index f22d0b97e5f5..8ce83a38f217 100644
---- a/pkgs/by-name/k0/k0sctl/package.nix
-+++ b/pkgs/by-name/k0/k0sctl/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule rec {
-   pname = "k0sctl";
--  version = "0.19.2";
-+  version = "0.19.4";
- 
-   src = fetchFromGitHub {
-     owner = "k0sproject";
-     repo = "k0sctl";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-TdnZZ27j++o9I4Zup4PmM2VAHwn8BPBG/CwxTUy0BWU=";
-+    hash = "sha256-6zh5zd+EJpG7A4PLepBrzQKJekInkXq64XGnZS1xE7s=";
-   };
- 
--  vendorHash = "sha256-Hl/eSFbwFiuSaaPh5blWFfz6m4VNrS5mYL8ehQlb90I=";
-+  vendorHash = "sha256-EZ3TljEPpbpi9MZQWhmKYujXARAXawGAXez4KtRWYao=";
- 
-   ldflags = [
-     "-s"
+It is important to have a usable mapping of maintainers -> GH handles to ping maintainers for reviews or bugs.
+
+This PR updates all outdated GitHub names based on the provided ID (note: I only fixed the casing up to JanLikar). I have included the checking script.
+
+For the affected entries, I checked that the ID is correct by looking at one of their PRs.
+- nerdypepper https://github.com/NixOS/nixpkgs/pull/134110/files
+- osener https://github.com/NixOS/nixpkgs/pull/5838/files
+- oxapentane https://github.com/NixOS/nixpkgs/pull/195000/files
+- paddygord https://github.com/NixOS/nixpkgs/pull/48214/files
+- patricksjohnson https://github.com/NixOS/nixpkgs/pull/192643/files
+- pawelpacana https://github.com/NixOS/nixpkgs/pull/14980
+- realsnick https://github.com/NixOS/nixpkgs/pull/217725/files
+- sanana https://github.com/NixOS/nixpkgs/pull/341087
+- tomsiewert https://github.com/NixOS/nixpkgs/pull/179450/files
+- voidIess https://github.com/NixOS/nixpkgs/pull/95422/files
+
+The following maintainers were not found. Probably they should be removed.
+- cyewashish (account deleted)
+- galaxy (account deleted)
+- hikari (account deleted https://github.com/NixOS/nixpkgs/pull/230512)
+- infinitivewitch (account deleted?)
+- liberatys (account deleted?)
+- lw (account deleted?)
+- mjanczyk (account deleted?)
+- ne9z (account deleted https://github.com/NixOS/nixpkgs/pull/223712)
+- snowflake (account deleted? https://github.com/NixOS/nixpkgs/commit/fb8efafdea75b)
+- vector1dev (account deleted https://github.com/NixOS/nixpkgs/pull/235623)
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/362419
+base-commit: b6aa3932ce2378307f72d10cbaa80f8af1545abc

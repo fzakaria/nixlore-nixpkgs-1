@@ -1,52 +1,78 @@
-From: "con-f-use" <con-f-use@users.noreply.github.com>
+From: "con-f-use" <con-f-use@gmx.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cot: fixes for python312
-Date: Fri, 06 Dec 2024 00:48:28 +0000
-Message-ID: <362256@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] cot: fixes for python312
+Date: Fri, 06 Dec 2024 00:48:29 +0000
+Message-ID: <362256.patch.2f06449e64f4@nixpkgs.nixlore.dev>
+In-Reply-To: <362256@nixpkgs.nixlore.dev>
+References: <362256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362256
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362256/commits/2f06449e64f464887f79c457511859d41861ea82
 X-GitHub-Login: con-f-use
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #362127
-
-- distutils was removed from the CPython standard library this PR adds it as regular python package
-- `SafeConfigParser` used in "versioneer" was renamed to `ConfigParser`
-
-Marked broken in #326930
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/cot/configparser312.patch     | 16 ++++++++++++++++
+ pkgs/development/python-modules/cot/default.nix  |  5 ++++-
+ 2 files changed, 20 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/python-modules/cot/configparser312.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/362256
-base-commit: 5c9f8971713e81add916b344f688842f372859da
+diff --git a/pkgs/development/python-modules/cot/configparser312.patch b/pkgs/development/python-modules/cot/configparser312.patch
+new file mode 100644
+index 000000000000..3863b41cf185
+--- /dev/null
++++ b/pkgs/development/python-modules/cot/configparser312.patch
+@@ -0,0 +1,16 @@
++diff --git a/versioneer.py b/versioneer.py
++index f250cde..2dddf8b 100644
++--- a/versioneer.py
+++++ b/versioneer.py
++@@ -339,9 +339,9 @@ def get_config_from_root(root):
++     # configparser.NoOptionError (if it lacks "VCS="). See the docstring at
++     # the top of versioneer.py for instructions on writing your setup.cfg .
++     setup_cfg = os.path.join(root, "setup.cfg")
++-    parser = configparser.SafeConfigParser()
+++    parser = configparser.ConfigParser()
++     with open(setup_cfg, "r") as f:
++-        parser.readfp(f)
+++        parser.read_file(f)
++     VCS = parser.get("versioneer", "VCS")  # mandatory
++ 
++     def get(parser, name):
+diff --git a/pkgs/development/python-modules/cot/default.nix b/pkgs/development/python-modules/cot/default.nix
+index fb3a138627ad..02a0dc5cd5a6 100644
+--- a/pkgs/development/python-modules/cot/default.nix
++++ b/pkgs/development/python-modules/cot/default.nix
+@@ -11,6 +11,7 @@
+   pyvmomi,
+   qemu,
+   requests,
++  distutils,
+   setuptools,
+   stdenv,
+   verboselogs,
+@@ -28,6 +29,7 @@ buildPythonPackage rec {
+ 
+   propagatedBuildInputs = [
+     colorlog
++    distutils
+     pyvmomi
+     requests
+     verboselogs
+@@ -42,6 +44,8 @@ buildPythonPackage rec {
+     qemu
+   ];
+ 
++  patches = [ ./configparser312.patch ];
++
+   prePatch = ''
+     # argparse is part of the standardlib
+     substituteInPlace setup.py \
+@@ -84,6 +88,5 @@ buildPythonPackage rec {
+     '';
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ evanjs ];
+-    broken = pythonAtLeast "3.12"; # Because it requires packages removed from 3.12 onwards
+   };
+ }

@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pulumi-esc: 0.11.0 -> 0.11.1
-Date: Fri, 06 Dec 2024 13:50:48 +0000
-Message-ID: <362417.patch.4e2aca605182@nixpkgs.nixlore.dev>
-In-Reply-To: <362417@nixpkgs.nixlore.dev>
-References: <362417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [Backport release-24.11] python312Packages.tldextract: 5.1.2 -> 5.1.3
+Date: Fri, 06 Dec 2024 13:51:13 +0000
+Message-ID: <362363.c2523298946@nixpkgs.nixlore.dev>
+In-Reply-To: <362363@nixpkgs.nixlore.dev>
+References: <362363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362417/commits/4e2aca60518270c3dc9a5e337fbcdfae061cf402
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362363#issuecomment-2523298946
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pu/pulumi-esc/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/pu/pulumi-esc/package.nix b/pkgs/by-name/pu/pulumi-esc/package.nix
-index a0417b5c2ff2..d1cd8a562d46 100644
---- a/pkgs/by-name/pu/pulumi-esc/package.nix
-+++ b/pkgs/by-name/pu/pulumi-esc/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule rec {
-   pname = "pulumi-esc";
--  version = "0.11.0";
-+  version = "0.11.1";
- 
-   src = fetchFromGitHub {
-     owner = "pulumi";
-     repo = "esc";
-     rev = "v${version}";
--    hash = "sha256-/H2HFjq/CpY5/xj9tqr+1Qo1nD06joahvbIiu16DLrs=";
-+    hash = "sha256-Bzg3MFxyyu6CUvwrHSScg9aEJ7JQbL/YICRbn4Zjc3s=";
-   };
- 
-   subPackages = "cmd/esc";
+The `python3Packages.scrapy` check failure doesn't seem quite reproducible but occurs more than once on my machine. I suspect the check failure is related to some resource usage and would only happen when building a large amount of stuff simultaneously.

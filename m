@@ -1,40 +1,40 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/10] python2: Fix alias usage on cross
-Date: Fri, 06 Dec 2024 19:51:23 +0000
-Message-ID: <362546.patch.e700e52405d7@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/10] saleae-logic: Use platforms instead of assert
+Date: Fri, 06 Dec 2024 19:51:24 +0000
+Message-ID: <362546.patch.40e543da83c5@nixpkgs.nixlore.dev>
 In-Reply-To: <362546@nixpkgs.nixlore.dev>
 References: <362546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362546/commits/e700e52405d7b7a4bb26f665d9557a401f434ae4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362546/commits/40e543da83c5c123e25c7694dd3a6aa97691e985
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/interpreters/python/cpython/2.7/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/sa/saleae-logic/package.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/pkgs/development/interpreters/python/cpython/2.7/default.nix b/pkgs/development/interpreters/python/cpython/2.7/default.nix
-index 7e926d682810..063a96dea0f1 100644
---- a/pkgs/development/interpreters/python/cpython/2.7/default.nix
-+++ b/pkgs/development/interpreters/python/cpython/2.7/default.nix
-@@ -204,7 +204,7 @@ let
-   ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
-     "--disable-toolbox-glue"
-   ] ++ lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
--    "PYTHON_FOR_BUILD=${lib.getBin buildPackages.python}/bin/python"
-+    "PYTHON_FOR_BUILD=${lib.getBin buildPackages.python27}/bin/python"
-     "ac_cv_buggy_getaddrinfo=no"
-     # Assume little-endian IEEE 754 floating point when cross compiling
-     "ac_cv_little_endian_double=yes"
-@@ -239,7 +239,7 @@ let
-   nativeBuildInputs =
-     [ autoreconfHook ]
-     ++ lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform)
--      [ buildPackages.stdenv.cc buildPackages.python ];
-+      [ buildPackages.stdenv.cc buildPackages.python27 ];
+diff --git a/pkgs/by-name/sa/saleae-logic/package.nix b/pkgs/by-name/sa/saleae-logic/package.nix
+index 27b01dc5ffe1..7d1a95418e1a 100644
+--- a/pkgs/by-name/sa/saleae-logic/package.nix
++++ b/pkgs/by-name/sa/saleae-logic/package.nix
+@@ -22,8 +22,6 @@ let
  
-   mkPaths = paths: {
-     C_INCLUDE_PATH = lib.makeSearchPathOutput "dev" "include" paths;
+ in
+ 
+-assert stdenv.hostPlatform.system == "x86_64-linux";
+-
+ stdenv.mkDerivation rec {
+   pname = "saleae-logic";
+   version = "1.2.18";
+@@ -92,7 +90,7 @@ stdenv.mkDerivation rec {
+     homepage = "https://www.saleae.com/";
+     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+     license = licenses.unfree;
+-    platforms = platforms.linux;
++    platforms = intersectLists platforms.x86_64 platforms.linux;
+     maintainers = [ maintainers.bjornfor ];
+   };
+ }

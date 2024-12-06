@@ -1,15 +1,29 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "ThinkChaos" <ThinkChaos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/grub: add new implementation of `install-grub.pl`
-Date: Fri, 06 Dec 2024 00:06:52 +0000
-Message-ID: <317026.c2521769593@nixpkgs.nixlore.dev>
-In-Reply-To: <317026@nixpkgs.nixlore.dev>
-References: <317026@nixpkgs.nixlore.dev>
+Date: Fri, 06 Dec 2024 02:32:43 +0000
+Message-ID: <317026.rc1872483730@nixpkgs.nixlore.dev>
+In-Reply-To: <317026.rc1866859498@nixpkgs.nixlore.dev>
+References: <317026@nixpkgs.nixlore.dev> <317026.rc1866859498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317026#issuecomment-2521769593
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317026#discussion_r1872483730
+X-GitHub-Login: ThinkChaos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(I didn't read the PR but the os prober test passes, great!)
+> diff --git a/pkgs/by-name/in/install-grub-ng/src/builder.rs b/pkgs/by-name/in/install-grub-ng/src/builder.rs
+> @@ -0,0 +1,153 @@
+> [...]
+> +impl<'conf> Builder<'conf> {
+> +    pub fn new(mut config: Config<'conf>, default_config: &'conf Path) -> Result<Self> {
+> +        let dry_run = std::env::var("DRY_RUN").as_deref() == Ok("true");
+> +
+> +        if !dry_run {
+> +            let grub = config.boot_path.join("grub");
+> +            fs::create_dir_all(&grub)?;
+> +            fs::set_permissions(&grub, fs::Permissions::from_mode(0o700))?;
+
+If `create_dir_all` creates any parent directories, they won't use the permission we set just below.
+
+I'm not sure what's the best thing to do here.

@@ -1,24 +1,25 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ruff: 0.8.1 -> 0.8.2
-Date: Fri, 06 Dec 2024 10:26:37 +0000
-Message-ID: <362079.rc1873003857@nixpkgs.nixlore.dev>
-In-Reply-To: <362079.rc1872994296@nixpkgs.nixlore.dev>
-References: <362079@nixpkgs.nixlore.dev> <362079.rc1872994296@nixpkgs.nixlore.dev>
+Date: Fri, 06 Dec 2024 10:26:46 +0000
+Message-ID: <362079.c2522763610@nixpkgs.nixlore.dev>
+In-Reply-To: <362079@nixpkgs.nixlore.dev>
+References: <362079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362079#discussion_r1873003857
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362079#issuecomment-2522763610
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ru/ruff/package.nix b/pkgs/by-name/ru/ruff/package.nix
-> @@ -27,8 +27,8 @@ python3Packages.buildPythonPackage rec {
->    src = fetchFromGitHub {
->      owner = "astral-sh";
->      repo = "ruff";
-> -    rev = "refs/tags/${version}";
-> -    hash = "sha256-N3TplR+vPu2r56VP/vnOfkxN3Lh2o92kE2hFZKLXO04=";
-> +    rev = version;
+Fails on darwin with:
+```
+error: unable to run `/usr/bin/strip`: No such file or directory (os error 2)
 
-Indeed, my plan was to switching to the newly introduced `tag` option. Now I have fixed it.
+error: could not compile `serde` (build script) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `proc-macro2` (build script) due to 1 previous error
+error: could not compile `libc` (build script) due to 1 previous error
+error: could not compile `libc` (build script) due to 1 previous error
+💥 maturin failed
+```

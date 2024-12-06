@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.wheel: 0.44.0 -> 0.45.1, fix poetry2nix
-Date: Fri, 06 Dec 2024 04:43:34 +0000
-Message-ID: <361930.c2522114662@nixpkgs.nixlore.dev>
-In-Reply-To: <361930@nixpkgs.nixlore.dev>
-References: <361930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.six: 1.16.0 -> 1.17.0
+Date: Fri, 06 Dec 2024 04:44:23 +0000
+Message-ID: <361886.merged.1733460263@nixpkgs.nixlore.dev>
+In-Reply-To: <361886@nixpkgs.nixlore.dev>
+References: <361886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361930#issuecomment-2522114662
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361886
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-24.11`:
-- #362304
+Merged into staging as 815c92ca8952f8317e42044b988c9f23c5b4de67.

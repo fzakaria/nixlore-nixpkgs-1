@@ -1,39 +1,27 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "idlip" <idlip@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] prometheus-knot-exporter: 3.4.2 -> 3.4.3
-Date: Fri, 06 Dec 2024 16:55:52 +0000
-Message-ID: <362494.patch.f2217fa7c05f@nixpkgs.nixlore.dev>
-In-Reply-To: <362494@nixpkgs.nixlore.dev>
-References: <362494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dra-cla: 0-unstable-2024-06-07 -> 3.0.5
+Date: Fri, 06 Dec 2024 16:56:00 +0000
+Message-ID: <362130.rc1873697036@nixpkgs.nixlore.dev>
+In-Reply-To: <362130.rc1873441958@nixpkgs.nixlore.dev>
+References: <362130@nixpkgs.nixlore.dev> <362130.rc1873441958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362494/commits/f2217fa7c05fc0ceaa3255fb855beb5ccf6421f7
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362130#discussion_r1873697036
+X-GitHub-Login: idlip
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit deb0f4238b313b4a01c8fd8cb2429797cba3d7f5)
----
- pkgs/servers/monitoring/prometheus/knot-exporter.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/dr/dra-cla/package.nix b/pkgs/by-name/dr/dra-cla/package.nix
+> @@ -15,13 +15,13 @@
+> [...]
+> +  version = "3.0.5";
+>  
+>    src = fetchFromGitHub {
+>      owner = "CoolnsX";
+>      repo = "dra-cla";
+> -    rev = "24d7eaa5d433bc2cbbba4f23552cd812506fefee";
+> -    hash = "sha256-BmBQSkLSq+BaxkzXEy3hlI3qNq2NCIoGKDKt7gyDz+s=";
+> +    rev = "68e9868354bd9fefa72dbe1e7991bc1f6d184aa2";
 
-diff --git a/pkgs/servers/monitoring/prometheus/knot-exporter.nix b/pkgs/servers/monitoring/prometheus/knot-exporter.nix
-index cbd46b2cd143..55c62327a0df 100644
---- a/pkgs/servers/monitoring/prometheus/knot-exporter.nix
-+++ b/pkgs/servers/monitoring/prometheus/knot-exporter.nix
-@@ -6,13 +6,13 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "knot-exporter";
--  version = "3.4.2";
-+  version = "3.4.3";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "knot_exporter";
-     inherit version;
--    hash = "sha256-oZYBojtP4h/cl2YkKJ54JT8PTZpzvbZVbaFAEL1sAE8=";
-+    hash = "sha256-wMUVxhYFZzMUGijyS6sPWxSofqO6qvTt9i2hI+gwlwU=";
-   };
- 
-   nativeBuildInputs = [
+done, added!

@@ -1,48 +1,33 @@
-From: "Kenichi Kamiya" <kachick1@gmail.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] k9s: 0.32.6 -> 0.32.7
-Date: Fri, 06 Dec 2024 15:27:01 +0000
-Message-ID: <362456.patch.6ab1b73ddad6@nixpkgs.nixlore.dev>
-In-Reply-To: <362456@nixpkgs.nixlore.dev>
-References: <362456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pydeako: 0.5.4 -> 0.6.0
+Date: Fri, 06 Dec 2024 15:27:46 +0000
+Message-ID: <362396.c2523495155@nixpkgs.nixlore.dev>
+In-Reply-To: <362396@nixpkgs.nixlore.dev>
+References: <362396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362456/commits/6ab1b73ddad6d7fdcd220b7941a95d7cf5c98b1d
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362396#issuecomment-2523495155
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release: https://github.com/derailed/k9s/releases/tag/v0.32.7
----
- pkgs/by-name/k9/k9s/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/k9/k9s/package.nix b/pkgs/by-name/k9/k9s/package.nix
-index db7c852048b0..79898bbab638 100644
---- a/pkgs/by-name/k9/k9s/package.nix
-+++ b/pkgs/by-name/k9/k9s/package.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "k9s";
--  version = "0.32.6";
-+  version = "0.32.7";
- 
-   src = fetchFromGitHub {
-     owner = "derailed";
-     repo = "k9s";
-     rev = "v${version}";
--    hash = "sha256-jJHlFrnyvGZ0/ykmZRbSAFwzvN0j2dqddLEQoiv3oys=";
-+    hash = "sha256-0S6FomP1WVqYl5nP0FcaElgghMcZmE0V8iLhghERF6A=";
-   };
- 
-   ldflags = [
-@@ -23,7 +23,7 @@ buildGoModule rec {
- 
-   proxyVendor = true;
- 
--  vendorHash = "sha256-/DVQghwfiPKLO0LFPFmHFO5jfActoEnlMuQP2i60R9o=";
-+  vendorHash = "sha256-ENn2BpGFEpiTNZbnNVt4hv4R6NTT3GivFd3rTy3xEH8=";
- 
-   # TODO investigate why some config tests are failing
-   doCheck = !(stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64);
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 362396`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- home-assistant-component-tests.deako
+
+  :white_check_mark: 4 packages built:
+
+- python311Packages.pydeako
+- python311Packages.pydeako.dist
+- python312Packages.pydeako
+- python312Packages.pydeako.dist

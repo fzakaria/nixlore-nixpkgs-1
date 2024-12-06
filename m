@@ -1,27 +1,15 @@
-From: "BonusPlay" <BonusPlay@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mktxp: init at 1.2.9
-Date: Fri, 06 Dec 2024 14:08:45 +0000
-Message-ID: <359136.rc1873395164@nixpkgs.nixlore.dev>
-In-Reply-To: <359136.rc1862550323@nixpkgs.nixlore.dev>
-References: <359136@nixpkgs.nixlore.dev> <359136.rc1862550323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] amdvlk: 2024.Q3.3 -> 2024.Q4.1
+Date: Fri, 06 Dec 2024 14:09:45 +0000
+Message-ID: <359068.c2523333138@nixpkgs.nixlore.dev>
+In-Reply-To: <359068@nixpkgs.nixlore.dev>
+References: <359068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359136#discussion_r1873395164
-X-GitHub-Login: BonusPlay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359068#issuecomment-2523333138
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mk/mktxp/package.nix b/pkgs/by-name/mk/mktxp/package.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +    humanize
-> +    texttable
-> +    speedtest-cli
-> +    waitress
-> +    packaging
-> +  ];
-> +
-> +  doCheck = false;
-
-Force of habbit.
+Could this be bumped to [2024.Q4.2](https://github.com/GPUOpen-Drivers/AMDVLK/releases/tag/v-2024.Q4.2)?

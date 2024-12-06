@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] s2geometry: enable on unix
-Date: Fri, 06 Dec 2024 15:03:23 +0000
-Message-ID: <357688.merged.1733497403@nixpkgs.nixlore.dev>
-In-Reply-To: <357688@nixpkgs.nixlore.dev>
-References: <357688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kanidm: 1.3 is EOL
+Date: Fri, 06 Dec 2024 15:23:36 +0000
+Message-ID: <357739.c2523486076@nixpkgs.nixlore.dev>
+In-Reply-To: <357739@nixpkgs.nixlore.dev>
+References: <357739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357688
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357739#issuecomment-2523486076
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 889fd9b4c4ded0eb5a5eceb659b28b907018fa6d.
+I don't think we should touch 24.05 for this unless there is actually a vulnerability. People will upgrade to 24.11 sooner than later anyway.

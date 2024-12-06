@@ -1,15 +1,15 @@
-From: "nikolaizombie1" <nikolaizombie1@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] color-scheme-generator: init at v0.9.2
-Date: Thu, 05 Dec 2024 12:50:21 +0000
-Message-ID: <358557.closed.1733403021@nixpkgs.nixlore.dev>
-In-Reply-To: <358557@nixpkgs.nixlore.dev>
-References: <358557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.textblob: add reason for disabled checks
+Date: Fri, 06 Dec 2024 08:06:31 +0000
+Message-ID: <358687.c2522456039@nixpkgs.nixlore.dev>
+In-Reply-To: <358687@nixpkgs.nixlore.dev>
+References: <358687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358557
-X-GitHub-Login: nikolaizombie1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358687#issuecomment-2522456039
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Is the dra-cla update related? (it is okay to have multiple updates per PR, but usually they should be related)

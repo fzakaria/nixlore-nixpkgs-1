@@ -1,27 +1,21 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "diadatp" <diadatp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] assetripper: init at 1.1.3
-Date: Fri, 06 Dec 2024 19:15:34 +0000
-Message-ID: <337548.rc1873867592@nixpkgs.nixlore.dev>
-In-Reply-To: <337548.rc1872656033@nixpkgs.nixlore.dev>
-References: <337548@nixpkgs.nixlore.dev> <337548.rc1872656033@nixpkgs.nixlore.dev>
+Date: Fri, 06 Dec 2024 19:30:30 +0000
+Message-ID: <337548.c2524011771@nixpkgs.nixlore.dev>
+In-Reply-To: <337548@nixpkgs.nixlore.dev>
+References: <337548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337548#discussion_r1873867592
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337548#issuecomment-2524011771
+X-GitHub-Login: diadatp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/as/asset-ripper/package.nix b/pkgs/by-name/as/asset-ripper/package.nix
-> @@ -0,0 +1,65 @@
-> [...]
-> +  # Error: "PublishTrimmed is implied by native compilation and cannot be disabled."
-> +  # We need to override the project settings and disable native AoT compilation
-> +  # as this is incompatible with PublishTrimmed.
-> +  dotnetInstallFlags = [ "-p:PublishAot=false" ];
-> +
-> +  nugetDeps = ./deps.nix;
-> +
-> +  executables = [ "AssetRipper.GUI.Free" ];
+Took the following steps and squashed.
 
-I think you should open a PR to upstream instead. Packaging should not add new features, especially such a significant one.
+- Used tag argument instead of rev as per #355973.
+- Included cc libs for autoPatchelf. This may need more consideration as some parts of the source use `stdenv.cc.cc.libgcc or null` and others use `lib.getLib stdenv.cc.cc`.
+- Added sourceProvenance to package's meta.
+- Fixed pname to follow conventions.
+- Added a symlink named AssetRipper in bin pointing to the main executable.

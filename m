@@ -1,15 +1,15 @@
-From: "MdotAmaan" <MdotAmaan@users.noreply.github.com>
+From: "hulr" <hulr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bambu Studio / OrcaSlicer cannot find printers on local network
-Date: Fri, 06 Dec 2024 20:04:58 +0000
-Message-ID: <355821.c2524064832@nixpkgs.nixlore.dev>
-In-Reply-To: <355821@nixpkgs.nixlore.dev>
-References: <355821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome-secrets: 9.6 -> 10.3
+Date: Fri, 06 Dec 2024 22:24:57 +0000
+Message-ID: <356025.c2524293471@nixpkgs.nixlore.dev>
+In-Reply-To: <356025@nixpkgs.nixlore.dev>
+References: <356025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355821#issuecomment-2524064832
-X-GitHub-Login: MdotAmaan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356025#issuecomment-2524293471
+X-GitHub-Login: hulr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not very well versed with nix yet, but couldn't something similar to the [Sunshine](https://github.com/NixOS/nixpkgs/blob/nixos-24.11/nixos/modules/services/networking/sunshine.nix) package be done, where there's an "openFirewall" config option?
+`zxcvbn-rs-py` was in the meantime added with https://github.com/NixOS/nixpkgs/commit/6849c636b475e85e6450b53f6891e23079f16cd4

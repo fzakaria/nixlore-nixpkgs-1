@@ -1,29 +1,24 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustc: patch the path to llvm-strip instead of using `/usr/bin/strip` on darwin
-Date: Fri, 06 Dec 2024 12:51:57 +0000
-Message-ID: <362388.rc1873288459@nixpkgs.nixlore.dev>
-In-Reply-To: <362388.rc1873262853@nixpkgs.nixlore.dev>
-References: <362388@nixpkgs.nixlore.dev> <362388.rc1873262853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] crystal: add fish completions
+Date: Fri, 06 Dec 2024 12:52:32 +0000
+Message-ID: <362279.rc1873289300@nixpkgs.nixlore.dev>
+In-Reply-To: <362279.rc1872465084@nixpkgs.nixlore.dev>
+References: <362279@nixpkgs.nixlore.dev> <362279.rc1872465084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362388#discussion_r1873288459
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362279#discussion_r1873289300
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/rust/rustc.nix b/pkgs/development/compilers/rust/rustc.nix
-> @@ -227,6 +227,13 @@ in stdenv.mkDerivation (finalAttrs: {
-> [...]
->      # export VERBOSE=1
-> +  '' + lib.optionalString stdenv.targetPlatform.isDarwin ''
-> +    # Replace hardcoded path to strip with llvm-strip
-> +    # https://github.com/NixOS/nixpkgs/issues/299606
-> +    substituteInPlace compiler/rustc_codegen_ssa/src/back/link.rs \
-> +      --replace-fail \
-> +        'let stripcmd = if cfg!(target_os = "macos") { "/usr/bin/strip" } else { "strip" };' \
-> +        'let stripcmd = "${lib.getExe' llvmPackages.llvm "llvm-strip"}";'
+> diff --git a/pkgs/development/compilers/crystal/default.nix b/pkgs/development/compilers/crystal/default.nix
+> @@ -220,6 +220,8 @@ let
+>  
+>          install -Dm644 etc/completion.bash $out/share/bash-completion/completions/crystal
+>          install -Dm644 etc/completion.zsh $out/share/zsh/site-functions/_crystal
+> +        # fish completion was introduced since 1.6.0
+> +        test -f etc/completion.fish && install -Dm644 etc/completion.fish $out/share/fish/vendor_completions.d/crystal.fish
 
-> could we punt on understanding the LLVMs and just use `${lib.getExe' stdenv.cc "strip"}` ?
-
-eh, maybe that is even worse due to the symlinks. disregard.
+Simply replacing with `installShellCompletion` drops current files from `pkgs.crystal`. So added 
+ `ln` after it. https://github.com/NixOS/nixpkgs/commit/7ad1c658a7057813b1058aa33c8e2d9f74604da8#diff-1205fbe1629d11896d8a36ee90fed97d79b6dbdf568bf4201483cdcf62a88318R230-R233

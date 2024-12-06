@@ -1,28 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docbook2x: fix strictDeps
-Date: Fri, 06 Dec 2024 16:16:53 +0000
-Message-ID: <358347.rc1873638634@nixpkgs.nixlore.dev>
-In-Reply-To: <358347.patch.52cdd2a1dd6f@nixpkgs.nixlore.dev>
-References: <358347@nixpkgs.nixlore.dev> <358347.patch.52cdd2a1dd6f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] {gama-tui,gocovsh,golds,pkgsite,tcount}: init
+Date: Fri, 06 Dec 2024 17:55:39 +0000
+Message-ID: <358316.rc1873787389@nixpkgs.nixlore.dev>
+In-Reply-To: <358316.rc1873435655@nixpkgs.nixlore.dev>
+References: <358316@nixpkgs.nixlore.dev> <358316.rc1873435655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358347#discussion_r1873638634
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358316#discussion_r1873787389
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/do/docbook2x/package.nix b/pkgs/by-name/do/docbook2x/package.nix
-> @@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
->    # writes its output to stdout instead of creating a file.
->    patches = [ ./db2x_texixml-to-stdout.patch ];
->  
-> -  nativeBuildInputs = [ makeWrapper perlPackages.perl texinfo libxslt ];
-> +  nativeBuildInputs = [ makeWrapper perlPackages.perl texinfo libxslt iconv ];
->    buildInputs = [ groff libxml2 opensp libiconv iconv bash ]
+> diff --git a/pkgs/by-name/pk/pkgsite/package.nix b/pkgs/by-name/pk/pkgsite/package.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +
+> +  passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
+> +
+> +  meta = {
+> +    description = "Official tool to extract and generate documentation for Go projects like pkg.go.dev";
+> +    homepage = "https://github.com/golang/pkgsite";
+> +    license = lib.licenses.bsd3;
+> +    platforms = lib.platforms.unix;
 
-```suggestion
-  buildInputs = [ groff libxml2 opensp libiconv bash ]
-```
-
-also we should set strictDeps
+removed the `platforms` meta attribute.

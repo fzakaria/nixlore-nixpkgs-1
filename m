@@ -1,36 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flyway: 10.20.1 -> 11.0.1
-Date: Fri, 06 Dec 2024 07:52:53 +0000
-Message-ID: <362335.patch.6dcd66e0d26f@nixpkgs.nixlore.dev>
-In-Reply-To: <362335@nixpkgs.nixlore.dev>
-References: <362335@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-24.11]_ocamlPackages.js=5Fof?= =?utf-8?q?=5Focaml:_5.8.2_=E2=86=92_5.9.1?=
+Date: Fri, 06 Dec 2024 07:55:59 +0000
+Message-ID: <362316.merged.1733471759@nixpkgs.nixlore.dev>
+In-Reply-To: <362316@nixpkgs.nixlore.dev>
+References: <362316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362335/commits/6dcd66e0d26f8e53fda45b0e0a4644738ac8f06f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362316
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fl/flyway/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/fl/flyway/package.nix b/pkgs/by-name/fl/flyway/package.nix
-index c27b44f28961..471c63000313 100644
---- a/pkgs/by-name/fl/flyway/package.nix
-+++ b/pkgs/by-name/fl/flyway/package.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "flyway";
--  version = "10.20.1";
-+  version = "11.0.1";
-   src = fetchurl {
-     url =
-       "mirror://maven/org/flywaydb/flyway-commandline/${finalAttrs.version}/flyway-commandline-${finalAttrs.version}.tar.gz";
--    sha256 = "sha256-ntFaXwF3EThHxR7rpAivTRDN4bgS1l0RFFyvbs/8dxE=";
-+    sha256 = "sha256-7dyoDUx2iJWEiPNDUQiXtvmHOD3UollvELD23J5Sjt4=";
-   };
-   nativeBuildInputs = [ makeWrapper ];
-   dontBuild = true;
+Merged into release-24.11 as deac370e00880317f86869c60daebe2089f96b4b.

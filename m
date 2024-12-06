@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "eyJhb" <eyJhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] .github/ISSUE_TEMPLATE: Add an issue template for tracking
-Date: Wed, 04 Dec 2024 20:32:45 +0000
-Message-ID: <316129.merged.1733344365@nixpkgs.nixlore.dev>
-In-Reply-To: <316129@nixpkgs.nixlore.dev>
-References: <316129@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_frida-python_16.0.19_=E2=86=92_16.2.5?=
+Date: Fri, 06 Dec 2024 15:37:35 +0000
+Message-ID: <316092.c2523515762@nixpkgs.nixlore.dev>
+In-Reply-To: <316092@nixpkgs.nixlore.dev>
+References: <316092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316129
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/316092#issuecomment-2523515762
+X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 35b5046fd6c861a20e08bb30008c81d092f43471.
+I've made a PR now, that just uses wheel, since the current build system is hell'ish to use. I think so at least.

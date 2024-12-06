@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "cafrays" <cafrays@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/cage: add package option
-Date: Fri, 06 Dec 2024 15:51:05 +0000
-Message-ID: <359057.merged.1733500265@nixpkgs.nixlore.dev>
-In-Reply-To: <359057@nixpkgs.nixlore.dev>
-References: <359057@nixpkgs.nixlore.dev>
+Subject: Re: Step-CA systemd is using wrong user
+Date: Fri, 06 Dec 2024 16:01:45 +0000
+Message-ID: <359076.c2523578370@nixpkgs.nixlore.dev>
+In-Reply-To: <359076@nixpkgs.nixlore.dev>
+References: <359076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359057
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/359076#issuecomment-2523578370
+X-GitHub-Login: cafrays
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as db607a647be643176332ce1946e05ee3789757e8.
+Okay manually adding step-ca user to my config and changing ownership of the .step folder to it seem to have done the trick. Thank you for the support!

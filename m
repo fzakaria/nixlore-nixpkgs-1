@@ -1,16 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxKernel.kernels.linux_zen: 6.12.1-zen1 -> 6.12.2-zen1; linuxKernel.kernels.linux_lqx: 6.12.1-lqx1 -> 6.12.2-lqx3
-Date: Fri, 06 Dec 2024 22:11:08 +0000
-Message-ID: <362258.c2524279101@nixpkgs.nixlore.dev>
-In-Reply-To: <362258@nixpkgs.nixlore.dev>
-References: <362258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yao-pkg: init at 6.1.1
+Date: Fri, 06 Dec 2024 22:13:04 +0000
+Message-ID: <362297.rc1874052831@nixpkgs.nixlore.dev>
+In-Reply-To: <362297.patch.e66ffe99bc63@nixpkgs.nixlore.dev>
+References: <362297@nixpkgs.nixlore.dev> <362297.patch.e66ffe99bc63@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362258#issuecomment-2524279101
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362297#discussion_r1874052831
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #362587
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -16488,6 +16488,12 @@
+> [...]
+>      name = "Michael Reilly";
+>    };
+> +  onahp = {
+> +    name = "Setephano Noovao";
+> +    email = "onahp@pm.me";
+> +    github = "onahp";
+> +    githubId = 54986259;
+> +  };
+
+Please move this to a separate commit preceding the main one, titled `maintainers: add onahp`

@@ -1,15 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rdiary: init at 0.1.0
-Date: Fri, 06 Dec 2024 11:39:23 +0000
-Message-ID: <345894.r2484535889@nixpkgs.nixlore.dev>
-In-Reply-To: <345894@nixpkgs.nixlore.dev>
-References: <345894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] libratbag: 0.17 -> 0.18; piper: 0.7 -> 0.8; format with nixfmt
+Date: Fri, 06 Dec 2024 18:42:56 +0000
+Message-ID: <345782.r2485624099@nixpkgs.nixlore.dev>
+In-Reply-To: <345782@nixpkgs.nixlore.dev>
+References: <345782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345894#pullrequestreview-2484535889
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345782#pullrequestreview-2485624099
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Package LGTM, but I am not sure whether this tool has enough users to justify inclusion in nixpkgs. Perhaps it could go in the [NUR](https://github.com/nix-community/NUR) first.
+Approved.
+
+Reviewed-by: misuzu <misuzu@users.noreply.github.com>

@@ -2,11 +2,11 @@ From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
 Subject: [PATCH 2/2] linux_6_11: 6.11.10 -> 6.11.11
 Date: Fri, 06 Dec 2024 07:14:55 +0000
-Message-ID: <362326.patch.df49c21da6c6@nixpkgs.nixlore.dev>
-In-Reply-To: <362326@nixpkgs.nixlore.dev>
-References: <362326@nixpkgs.nixlore.dev>
+Message-ID: <362327.patch.df49c21da6c6@nixpkgs.nixlore.dev>
+In-Reply-To: <362327@nixpkgs.nixlore.dev>
+References: <362327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362326/commits/df49c21da6c62075fb0e7e111d77055bd1db2f22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362327/commits/df49c21da6c62075fb0e7e111d77055bd1db2f22
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

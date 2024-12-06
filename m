@@ -1,32 +1,47 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustc: patch the path to llvm-strip instead of using `/usr/bin/strip` on darwin
-Date: Fri, 06 Dec 2024 14:03:04 +0000
-Message-ID: <362388.r2484921346@nixpkgs.nixlore.dev>
-In-Reply-To: <362388@nixpkgs.nixlore.dev>
-References: <362388@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] satellite: 0.5.0 -> 0.9.0
+Date: Fri, 06 Dec 2024 14:03:42 +0000
+Message-ID: <362423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362388#pullrequestreview-2484921346
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362423
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Not tested
 
-LGTM. on `staging-next` built rustc & cargo outside sandbox on aarch64-darwin and then built `ruff` in `sandbox = relaxed;` and built fine.
+## Things done
 
-```
-$ nix-store --query -R /nix/store/swy0zgm75f6385njibppbplsxqb8x9f6-rustc-1.83.0
-/nix/store/1w5wdysl1sqnwxaa6j4j4llss93jfn5z-libiconv-107
-/nix/store/1k3h865wpr3fzi1mp0j8lndnmmcdr4wr-libxml2-2.13.4
-/nix/store/icai2b2bh2rrlhlhnasansdr0p1p7am6-zlib-1.3.1
-/nix/store/s17z21xw3p164z0nlgd4v7h4jlr30sjq-libffi-3.4.6
-/nix/store/x6xs2b06am37bx45xr59qi14bbws8s34-libcxx-19.1.4
-/nix/store/7b9pbhkcqsww1miks3zql7qnqid38qa7-llvm-19.1.4-lib
-/nix/store/ggbsv8vxj759k624wi6xvw1yfhi8j59k-bash-5.2p37
-/nix/store/px76sq9i5mx39g17bsaj379yhqhdz9w7-llvm-19.1.4
-/nix/store/swy0zgm75f6385njibppbplsxqb8x9f6-rustc-1.83.0
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Reviewed-by: paparodeo <paparodeo@users.noreply.github.com>
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/362423
+base-commit: 71f8c356843af0e2d3006c0952d3aa4a4094d0b5

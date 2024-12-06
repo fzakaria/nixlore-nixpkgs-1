@@ -1,42 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-sort: 1.0.9 -> 1.1.0
-Date: Fri, 06 Dec 2024 10:20:00 +0000
-Message-ID: <362362.patch.781e06165204@nixpkgs.nixlore.dev>
-In-Reply-To: <362362@nixpkgs.nixlore.dev>
-References: <362362@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] [Backport release-24.11] python312Packages.tldextract: 5.1.2 -> 5.1.3
+Date: Fri, 06 Dec 2024 10:22:43 +0000
+Message-ID: <362363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362362/commits/781e0616520410bd919aef1964fdfd12faf76d33
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362363
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cargo-sort/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #353812.
 
-diff --git a/pkgs/by-name/ca/cargo-sort/package.nix b/pkgs/by-name/ca/cargo-sort/package.nix
-index 53f941e788d0..51994805f3dd 100644
---- a/pkgs/by-name/ca/cargo-sort/package.nix
-+++ b/pkgs/by-name/ca/cargo-sort/package.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-sort";
--  version = "1.0.9";
-+  version = "1.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "devinr528";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-fqmyL4ZSz+nKfUIrcrfLRT9paEas5d00Y/kvEqyz2vw=";
-+    sha256 = "sha256-AUtue1xkhrhlF7PtqsCQ9rdhV0/0i85DWrp7YL9SAYk=";
-   };
- 
--  cargoHash = "sha256-JON6cE1ZHeI+0vU9AJp0e1TIbiH3AWjHyn0jd9PNqQU=";
-+  cargoHash = "sha256-y6lLwk40hmFQKDU7sYz3+QQzdn5eGoEX7izmloK22dg=";
- 
-   meta = with lib; {
-     description = "Tool to check that your Cargo.toml dependencies are sorted alphabetically";
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/362363
+base-commit: 4823b4a1f2af1429a532e680ba349480e5471652

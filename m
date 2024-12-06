@@ -1,20 +1,15 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fetchgit{,hub}: add tag argument
-Date: Fri, 06 Dec 2024 02:10:42 +0000
-Message-ID: <355973.c2521933376@nixpkgs.nixlore.dev>
-In-Reply-To: <355973@nixpkgs.nixlore.dev>
-References: <355973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] nixos/iso-image: Consolidate ISOs Using Specialisations.
+Date: Fri, 06 Dec 2024 02:11:38 +0000
+Message-ID: <355893.c2521934231@nixpkgs.nixlore.dev>
+In-Reply-To: <355893@nixpkgs.nixlore.dev>
+References: <355893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355973#issuecomment-2521933376
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355893#issuecomment-2521934231
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-> It's currently just a string search and replace, might be tricky to implement.
-
-I experimented with applying this treewide and it was as simple as `sed -i 's@rev = "refs/tags/@tag = "@'`. Though sometimes this can trigger an eval failure, because one can use `src.rev` somewhere inside the package file (see `python3Packages.pluggy`)
-
-Also this often generates `tag = "${version}";` which is not that big of an issue and can be fixed with another sed
+@vlinkz My only remaining concern with this PR before marking ready for review is that I don't think the graphical installer will automatically select the latest kernel when that specialisation is booted. Do you have any ideas for how to fix that?

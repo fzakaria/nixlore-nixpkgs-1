@@ -1,40 +1,20 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "patcher-ms" <patcher-ms@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dprint: enable doCheck with some skips
-Date: Fri, 06 Dec 2024 17:39:26 +0000
-Message-ID: <362498.c2523827011@nixpkgs.nixlore.dev>
-In-Reply-To: <362498@nixpkgs.nixlore.dev>
-References: <362498@nixpkgs.nixlore.dev>
+Subject: Package request: sparrow aarch64
+Date: Fri, 06 Dec 2024 17:41:06 +0000
+Message-ID: <362516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362498#issuecomment-2523827011
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/362516
+X-GitHub-Login: patcher-ms
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Project description
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+[Sparrow](https://github.com/NixOS/nixpkgs/tree/master/pkgs/applications/blockchains/sparrow) is currently packaged only for `x86_64_linux`. Would it be possible to also add `aarch64_linux` to the supported platforms?
 
-Command: `nixpkgs-review pr 362498`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- dprint
+@emmanuelrosa, @1000101 do you have any estimate on how much work it would require?
 
 ---
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- dprint
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- dprint
+GitHub: https://github.com/NixOS/nixpkgs/issues/362516

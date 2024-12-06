@@ -1,15 +1,27 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] amdvlk: 2024.Q3.3 -> 2024.Q4.1
-Date: Fri, 06 Dec 2024 17:01:36 +0000
-Message-ID: <359068.c2523747599@nixpkgs.nixlore.dev>
+Date: Fri, 06 Dec 2024 17:43:45 +0000
+Message-ID: <359068.c2523834251@nixpkgs.nixlore.dev>
 In-Reply-To: <359068@nixpkgs.nixlore.dev>
 References: <359068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359068#issuecomment-2523747599
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359068#issuecomment-2523834251
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumped to 2024.Q4.2. Builds and vulkaninfo still works (`eval $(nix-build -A amdvlk.impureTests)`).
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 359068`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- amdvlk
+- driversi686Linux.amdvlk

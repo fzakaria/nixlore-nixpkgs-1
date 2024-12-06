@@ -1,33 +1,34 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] linux_6_12: 6.12.1 -> 6.12.2
-Date: Fri, 06 Dec 2024 07:14:54 +0000
-Message-ID: <362327.patch.b2bb304b6e9e@nixpkgs.nixlore.dev>
-In-Reply-To: <362327@nixpkgs.nixlore.dev>
-References: <362327@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] linux_6_11: 6.11.10 -> 6.11.11
+Date: Fri, 06 Dec 2024 07:14:55 +0000
+Message-ID: <362326.patch.df49c21da6c6@nixpkgs.nixlore.dev>
+In-Reply-To: <362326@nixpkgs.nixlore.dev>
+References: <362326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362327/commits/b2bb304b6e9e530df9adcfcdbf286507121579ae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362326/commits/df49c21da6c62075fb0e7e111d77055bd1db2f22
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2cc3ff02022b89a6c2bc2394c2cb45e70a602658)
+(cherry picked from commit 4f8728c893b698b0285c57037323f783824b1e25)
 ---
  pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index b6896fa9b0b3..63e6e0ed5d5d 100644
+index 63e6e0ed5d5d..65cd10ed77be 100644
 --- a/pkgs/os-specific/linux/kernel/kernels-org.json
 +++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -32,7 +32,7 @@
-         "hash": "sha256:0xzynjyyr16my0wrla4ggpjbh4g7nsqixaimz5hrsqlhaa8q9hab"
+@@ -28,8 +28,8 @@
+         "hash": "sha256:0d8q0vwv3lcix3wiq2n53rir3h298flg2l0ghpify4rlh2s4l1fi"
+     },
+     "6.11": {
+-        "version": "6.11.10",
+-        "hash": "sha256:0xzynjyyr16my0wrla4ggpjbh4g7nsqixaimz5hrsqlhaa8q9hab"
++        "version": "6.11.11",
++        "hash": "sha256:1z2913y38clnlmhvwj49h7p4pic24s4d8np7nmd4lk7m2xz8w532"
      },
      "6.12": {
--        "version": "6.12.1",
--        "hash": "sha256:06f6y37fi7galj001wwrq5pz3vhdl9nryydf3f4yqwnkdpcb34q1"
-+        "version": "6.12.2",
-+        "hash": "sha256:12rx83ryh1i1n79h05zgx1mn60s9fc0p7gh560gpp1ryqw80f7mv"
-     }
- }
+         "version": "6.12.2",

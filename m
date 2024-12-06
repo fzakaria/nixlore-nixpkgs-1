@@ -1,15 +1,15 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] subread: 2.0.7 -> 2.0.8
-Date: Fri, 06 Dec 2024 00:45:04 +0000
-Message-ID: <361977.merged.1733445904@nixpkgs.nixlore.dev>
-In-Reply-To: <361977@nixpkgs.nixlore.dev>
-References: <361977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpgme: 1.24.0 -> 1.24.1
+Date: Fri, 06 Dec 2024 00:58:09 +0000
+Message-ID: <361986.merged.1733446689@nixpkgs.nixlore.dev>
+In-Reply-To: <361986@nixpkgs.nixlore.dev>
+References: <361986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361977
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361986
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5c9f8971713e81add916b344f688842f372859da.
+Merged into staging as feec4e94261a8d6441a29fbdd6bf42ac80fc3f38.

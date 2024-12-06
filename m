@@ -1,25 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruff: 0.8.1 -> 0.8.2
-Date: Fri, 06 Dec 2024 10:26:46 +0000
-Message-ID: <362079.c2522763610@nixpkgs.nixlore.dev>
-In-Reply-To: <362079@nixpkgs.nixlore.dev>
-References: <362079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] dotnet: migrate nuget lockfiles to JSON
+Date: Fri, 06 Dec 2024 10:27:31 +0000
+Message-ID: <362278.rc1873005068@nixpkgs.nixlore.dev>
+In-Reply-To: <362278.rc1872944100@nixpkgs.nixlore.dev>
+References: <362278@nixpkgs.nixlore.dev> <362278.rc1872944100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362079#issuecomment-2522763610
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362278#discussion_r1873005068
+X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fails on darwin with:
-```
-error: unable to run `/usr/bin/strip`: No such file or directory (os error 2)
+> diff --git a/pkgs/by-name/nu/nuget-to-json/nuget-to-json.sh b/pkgs/by-name/nu/nuget-to-json/nuget-to-json.sh
+> @@ -0,0 +1,119 @@
+> [...]
+> +        id=$(xmlstarlet sel -t -v /_:package/_:metadata/_:id "$version"/*.nuspec)
+> +
+> +        if grep -qxF "$id.$version.nupkg" "$excluded_list"; then
+> +            continue
+> +        fi
+> +
+> +        # packages in the nix store should have an empty metadata file
+> +        used_source="$(jq -r 'if has("source") then .source else "" end' "$version"/.nupkg.metadata)"
 
-error: could not compile `serde` (build script) due to 1 previous error
-warning: build failed, waiting for other jobs to finish...
-error: could not compile `proc-macro2` (build script) due to 1 previous error
-error: could not compile `libc` (build script) due to 1 previous error
-error: could not compile `libc` (build script) due to 1 previous error
-💥 maturin failed
-```
+Yeah, this is definitely an alternative, I'll test it later with the script to redo the lockfiles.

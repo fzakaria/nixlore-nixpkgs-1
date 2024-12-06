@@ -1,17 +1,27 @@
-From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/bazecor: init
-Date: Fri, 06 Dec 2024 22:50:52 +0000
-Message-ID: <359143.r2486085530@nixpkgs.nixlore.dev>
-In-Reply-To: <359143@nixpkgs.nixlore.dev>
-References: <359143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] amdvlk: 2024.Q3.3 -> 2024.Q4.1
+Date: Fri, 06 Dec 2024 22:53:53 +0000
+Message-ID: <359068.c2524544329@nixpkgs.nixlore.dev>
+In-Reply-To: <359068@nixpkgs.nixlore.dev>
+References: <359068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359143#pullrequestreview-2486085530
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359068#issuecomment-2524544329
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: rhoriguchi <rhoriguchi@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 359068`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- amdvlk
+- driversi686Linux.amdvlk

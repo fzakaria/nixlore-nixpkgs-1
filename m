@@ -1,24 +1,15 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yao-pkg: init at 6.1.1
-Date: Fri, 06 Dec 2024 22:13:20 +0000
-Message-ID: <362297.rc1874052995@nixpkgs.nixlore.dev>
-In-Reply-To: <362297.patch.7115a5f5eba8@nixpkgs.nixlore.dev>
-References: <362297@nixpkgs.nixlore.dev> <362297.patch.7115a5f5eba8@nixpkgs.nixlore.dev>
+Subject: Re: esphome: Component not found: font
+Date: Fri, 06 Dec 2024 22:13:24 +0000
+Message-ID: <362193.c2524281601@nixpkgs.nixlore.dev>
+In-Reply-To: <362193@nixpkgs.nixlore.dev>
+References: <362193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362297#discussion_r1874052995
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/362193#issuecomment-2524281601
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ya/yao-pkg/package.nix b/pkgs/by-name/ya/yao-pkg/package.nix
-> @@ -0,0 +1,106 @@
-> +{
-> +  autoPatchelfHook,
-> +  fetchFromGitHub,
-> +  fetchYarnDeps,
-> +  fixup-yarn-lock,
-> +  lib,
-
-Nit: customarily lib is placed first, then stdenv
+FWIW setting `PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION=python` at runtime does resolve.

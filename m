@@ -1,50 +1,50 @@
 From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/13] rustPlatform.fetchCargoVendor: decrease concurrency
-Date: Fri, 06 Dec 2024 02:25:32 +0000
-Message-ID: <362288.patch.23fca587e710@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/13] rustPlatform.fetchCargoVendor: retry fetching tarballs
+Date: Fri, 06 Dec 2024 02:25:33 +0000
+Message-ID: <362288.patch.11cf000ad624@nixpkgs.nixlore.dev>
 In-Reply-To: <362288@nixpkgs.nixlore.dev>
 References: <362288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362288/commits/23fca587e71008dfdbe42d05952d37f10d61f54b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362288/commits/11cf000ad624a4d9ba9834b9e0f37f01477ab25f
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9fd5a8d09d881c23f056d4573ca8be8675b1b303)
+(cherry picked from commit 63565778a296b535ee4e6a60e76176988a0f614d)
 ---
- .../rust/fetch-cargo-vendor-util.py            | 18 ++++++++----------
- 1 file changed, 8 insertions(+), 10 deletions(-)
+ pkgs/build-support/rust/fetch-cargo-vendor-util.py | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/build-support/rust/fetch-cargo-vendor-util.py b/pkgs/build-support/rust/fetch-cargo-vendor-util.py
-index d798b404a1fb..0c1c3ba9f79c 100644
+index 0c1c3ba9f79c..697387f292ba 100644
 --- a/pkgs/build-support/rust/fetch-cargo-vendor-util.py
 +++ b/pkgs/build-support/rust/fetch-cargo-vendor-util.py
-@@ -118,18 +118,16 @@ def create_vendor_staging(lockfile_path: Path, out_dir: Path) -> None:
-     out_dir.mkdir(exist_ok=True)
-     shutil.copy(lockfile_path, out_dir / "Cargo.lock")
+@@ -11,6 +11,7 @@ from pathlib import Path
+ from typing import Any, TypedDict, cast
  
--    # create a pool with at most 10 concurrent jobs
--    with mp.Pool(min(10, mp.cpu_count())) as pool:
--
--        if len(git_packages) != 0:
--            (out_dir / "git").mkdir()
--            # run download jobs in parallel
--            git_args_gen = ((url, git_sha_rev, out_dir) for git_sha_rev, url in git_sha_rev_to_url.items())
--            pool.starmap(download_git_tree, git_args_gen)
--
-+    # fetch git trees sequentially, since fetching concurrently leads to flaky behaviour
-+    if len(git_packages) != 0:
-+        (out_dir / "git").mkdir()
-+        for git_sha_rev, url in git_sha_rev_to_url.items():
-+            download_git_tree(url, git_sha_rev, out_dir)
+ import requests
++from requests.adapters import HTTPAdapter, Retry
+ 
+ eprint = functools.partial(print, file=sys.stderr)
+ 
+@@ -21,8 +22,17 @@ def load_toml(path: Path) -> dict[str, Any]:
+ 
+ 
+ def download_file_with_checksum(url: str, destination_path: Path) -> str:
++    retries = Retry(
++        total=5,
++        backoff_factor=0.5,
++        status_forcelist=[500, 502, 503, 504]
++    )
++    session = requests.Session()
++    session.mount('http://', HTTPAdapter(max_retries=retries))
++    session.mount('https://', HTTPAdapter(max_retries=retries))
 +
-+    # run tarball download jobs in parallel, with at most 5 concurrent download jobs
-+    with mp.Pool(min(5, mp.cpu_count())) as pool:
-         if len(registry_packages) != 0:
-             (out_dir / "tarballs").mkdir()
--            # run download jobs in parallel
-             tarball_args_gen = ((pkg, out_dir) for pkg in registry_packages)
-             pool.starmap(download_tarball, tarball_args_gen)
- 
+     sha256_hash = hashlib.sha256()
+-    with requests.get(url, stream=True) as response:
++    with session.get(url, stream=True) as response:
+         if not response.ok:
+             raise Exception(f"Failed to fetch file from {url}. Status code: {response.status_code}")
+         with open(destination_path, "wb") as file:

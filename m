@@ -1,13 +1,13 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dnsvalidator: init at 0.1-unstable-2023-01-17
-Date: Fri, 06 Dec 2024 21:15:17 +0000
-Message-ID: <362574.c2524187978@nixpkgs.nixlore.dev>
-In-Reply-To: <362574@nixpkgs.nixlore.dev>
-References: <362574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diffoscope: 283 -> 284
+Date: Fri, 06 Dec 2024 21:17:58 +0000
+Message-ID: <362567.c2524191732@nixpkgs.nixlore.dev>
+In-Reply-To: <362567@nixpkgs.nixlore.dev>
+References: <362567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362574#issuecomment-2524187978
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362567#issuecomment-2524191732
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,17 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 362574`
+Command: `nixpkgs-review pr 362567`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 7 packages built:
 
-- dnsvalidator
-- dnsvalidator.dist
+- diffoscope
+- diffoscope.dist
+- diffoscope.man
+- diffoscopeMinimal
+- diffoscopeMinimal.dist
+- diffoscopeMinimal.man
+- garble

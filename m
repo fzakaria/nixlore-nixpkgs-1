@@ -1,31 +1,36 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] doc: include nixdoc for `lib.fetchers`
-Date: Fri, 06 Dec 2024 15:20:18 +0000
-Message-ID: <362453.c2523479256@nixpkgs.nixlore.dev>
-In-Reply-To: <362453@nixpkgs.nixlore.dev>
-References: <362453@nixpkgs.nixlore.dev>
+Subject: Package request: Lazyjournal
+Date: Fri, 06 Dec 2024 15:21:53 +0000
+Message-ID: <362455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362453#issuecomment-2523479256
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/362455
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This currently fails to build with the following error:
+## Project description
 
-```
-Running phase: buildPhase
-Traceback (most recent call last):
-  File "/nix/store/80y31ypfqbv0qggg15n99akgs49rl8na-nixos-render-docs-0.0/lib/python3.12/site-packages/nixos_render_docs/manual.py", line 38, in convert
-    self._postprocess(infile, outfile, tokens)
-  File "/nix/store/80y31ypfqbv0qggg15n99akgs49rl8na-nixos-render-docs-0.0/lib/python3.12/site-packages/nixos_render_docs/manual.py", line 662, in _postprocess
-    raise RuntimeError(f"found duplicate id #{target.id}")
-RuntimeError: found duplicate id #sec-functions-library-fetchers
-```
+TUI for journalctl, file system logs, as well Docker and Podman containers for quick viewing and filtering with fuzzy find and regex support (like fzf and grep), written in Go with the gocui library.
 
-Confusingly, `#sec-functions-library-fetchers` does not currently exist (as an anchor) in the manual, nor could I find anything resembling it by grepping the documentation.
+## Metadata
 
-It could be something like `nixdoc`'s output being somehow included twice, but I do not currently see how that would happen.
+* homepage URL: https://github.com/Lifailon/lazyjournal
+* source URL: https://github.com/Lifailon/lazyjournal
+* license: mit
+* platforms: linux
 
-@NixOS/documentation-team, I may need some help with that.  >_>'
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/362455

@@ -1,15 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_fsautocomplete_0.73.2_=E2=86=92_0.75.0?=
-Date: Thu, 05 Dec 2024 19:49:00 +0000
-Message-ID: <340194.closed.1733428140@nixpkgs.nixlore.dev>
-In-Reply-To: <340194@nixpkgs.nixlore.dev>
-References: <340194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/minio: add TLS certificates option
+Date: Fri, 06 Dec 2024 12:06:45 +0000
+Message-ID: <340441.c2523076650@nixpkgs.nixlore.dev>
+In-Reply-To: <340441@nixpkgs.nixlore.dev>
+References: <340441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/340194
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340441#issuecomment-2523076650
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@ofborg build nixosTests.minio

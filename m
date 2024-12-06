@@ -1,51 +1,60 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "Silvan Mosberger" <contact@infinisil.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] ci/eval: test aliases
-Date: Fri, 06 Dec 2024 17:35:01 +0000
-Message-ID: <362513.patch.85ac223cdd9c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] workflows/backport: Use GitHub App to create PRs to make GHA trigger on them
+Date: Fri, 06 Dec 2024 17:35:02 +0000
+Message-ID: <362513.patch.881fc2f305b0@nixpkgs.nixlore.dev>
 In-Reply-To: <362513@nixpkgs.nixlore.dev>
 References: <362513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362513/commits/85ac223cdd9c0c905ae35d20c8be6a46e72c64e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362513/commits/881fc2f305b0f4f898c2b80a0d0623f388e37528
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Aliases do not add new packages, so basic evaluation with nix-env should
-be enough and fairly quick.
-
-(cherry picked from commit b47354725fb0cd2f0a2a132dce5b0e8f657e8174)
+(cherry picked from commit f31600fd0fc19fb3af357b140461c9afdc87af35)
 ---
- .github/workflows/eval.yml | 18 ++++++++++++++++++
- 1 file changed, 18 insertions(+)
+ .github/workflows/backport.yml | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
 
-diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
-index 3a061961a0cd..f291e288c434 100644
---- a/.github/workflows/eval.yml
-+++ b/.github/workflows/eval.yml
-@@ -86,6 +86,24 @@ jobs:
-           name: paths
-           path: result/*
+diff --git a/.github/workflows/backport.yml b/.github/workflows/backport.yml
+index bbeb72a701ef..36db5d7cf0ac 100644
+--- a/.github/workflows/backport.yml
++++ b/.github/workflows/backport.yml
+@@ -8,26 +8,31 @@ on:
+ # the GitHub repository. This means that it should not evaluate user input in a
+ # way that allows code injection.
  
-+  eval-aliases:
-+    name: Eval nixpkgs with aliases enabled
-+    runs-on: ubuntu-latest
-+    needs: attrs
-+    steps:
-+      - name: Check out the PR at the test merge commit
-+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
-+        with:
-+          ref: ${{ needs.attrs.outputs.mergedSha }}
-+          path: nixpkgs
-+
-+      - name: Install Nix
-+        uses: cachix/install-nix-action@08dcb3a5e62fa31e2da3d490afc4176ef55ecd72 # v30
-+
-+      - name: Query nixpkgs with aliases enabled to check for basic syntax errors
-+        run: |
-+          time nix-env -I ./nixpkgs -f ./nixpkgs -qa '*' --option restrict-eval true --option allow-import-from-derivation false >/dev/null
-+
-   outpaths:
-     name: Outpaths
+-permissions:
+-  contents: read
++permissions: {}
+ 
+ jobs:
+   backport:
+-    permissions:
+-      contents: write # for korthout/backport-action to create branch
+-      pull-requests: write # for korthout/backport-action to create PR to backport
+     name: Backport Pull Request
+     if: github.repository_owner == 'NixOS' && github.event.pull_request.merged == true && (github.event_name != 'labeled' || startsWith('backport', github.event.label.name))
      runs-on: ubuntu-latest
+     steps:
++      # Use a GitHub App to create the PR so that CI gets triggered
++      # The App is scoped to Repository > Contents and Pull Requests: write for Nixpkgs
++      - uses: actions/create-github-app-token@5d869da34e18e7287c1daad50e0b8ea0f506ce69 # v1.11.0
++        id: app-token
++        with:
++          app-id: ${{ vars.BACKPORT_APP_ID }}
++          private-key: ${{ secrets.BACKPORT_PRIVATE_KEY }}
+       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+         with:
+           ref: ${{ github.event.pull_request.head.sha }}
++          token: ${{ steps.app-token.outputs.token }}
+       - name: Create backport PRs
+         uses: korthout/backport-action@bd410d37cdcae80be6d969823ff5a225fe5c833f # v3.0.2
+         with:
+           # Config README: https://github.com/korthout/backport-action#backport-action
+           copy_labels_pattern: 'severity:\ssecurity'
++          github_token: ${{ steps.app-token.outputs.token }}
+           pull_description: |-
+             Bot-based backport to `${target_branch}`, triggered by a label in #${pull_number}.
+ 

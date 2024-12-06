@@ -1,27 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jtrees" <jtrees@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xmlto: use strictDeps
-Date: Fri, 06 Dec 2024 16:19:06 +0000
-Message-ID: <353329.rc1873649002@nixpkgs.nixlore.dev>
-In-Reply-To: <353329.patch.06715a236845@nixpkgs.nixlore.dev>
-References: <353329@nixpkgs.nixlore.dev> <353329.patch.06715a236845@nixpkgs.nixlore.dev>
+Subject: Re: Steam crashes
+Date: Fri, 06 Dec 2024 16:34:37 +0000
+Message-ID: <353405.c2523693161@nixpkgs.nixlore.dev>
+In-Reply-To: <353405@nixpkgs.nixlore.dev>
+References: <353405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353329#discussion_r1873649002
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/353405#issuecomment-2523693161
+X-GitHub-Login: jtrees
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/typesetting/xmlto/default.nix b/pkgs/tools/typesetting/xmlto/default.nix
-> @@ -48,18 +48,14 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->    nativeBuildInputs = [
->      autoreconfHook
->      makeWrapper
-> -    flex
->      getopt
-> -  ];
-> -
-> -  buildInputs = [
+I'm still running into this issue (or a very similar one) with an amd gpu. The suggested workarounds do not work for me.
 
-Did you verify that XSLTPROC_PATH is still set in result/bin/.xmlto-wrapped?
+I'm on b681065d0919f7eb5309a93cea2cfa84dec9aa88 (24.11), running Hyprland (wayland).

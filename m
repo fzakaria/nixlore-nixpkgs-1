@@ -1,17 +1,15 @@
-From: "Arian-D" <Arian-D@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discordo: 0-unstable-2024-10-13 -> 0-unstable-2024-11-30
-Date: Fri, 06 Dec 2024 19:34:57 +0000
-Message-ID: <360894.r2485709553@nixpkgs.nixlore.dev>
-In-Reply-To: <360894@nixpkgs.nixlore.dev>
-References: <360894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] shogun: disable failing tests
+Date: Fri, 06 Dec 2024 20:41:03 +0000
+Message-ID: <360883.c2524138739@nixpkgs.nixlore.dev>
+In-Reply-To: <360883@nixpkgs.nixlore.dev>
+References: <360883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360894#pullrequestreview-2485709553
-X-GitHub-Login: Arian-D
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360883#issuecomment-2524138739
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Arian-D <Arian-D@users.noreply.github.com>
+@ofborg build shogun

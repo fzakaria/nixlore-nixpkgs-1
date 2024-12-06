@@ -1,28 +1,26 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosModules.MooseFS: Improve
-Date: Fri, 06 Dec 2024 19:21:25 +0000
-Message-ID: <360140.rc1873872904@nixpkgs.nixlore.dev>
-In-Reply-To: <360140.rc1873486906@nixpkgs.nixlore.dev>
-References: <360140@nixpkgs.nixlore.dev> <360140.rc1873486906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] code-cursor: 0.43.0 -> 0.43.5
+Date: Fri, 06 Dec 2024 19:22:27 +0000
+Message-ID: <360159.rc1873873716@nixpkgs.nixlore.dev>
+In-Reply-To: <360159.rc1865064414@nixpkgs.nixlore.dev>
+References: <360159@nixpkgs.nixlore.dev> <360159.rc1865064414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360140#discussion_r1873872904
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360159#discussion_r1873873716
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/network-filesystems/moosefs.nix b/nixos/modules/services/network-filesystems/moosefs.nix
-> @@ -168,29 +144,61 @@ in {
-> [...]
->              };
->            };
-> +          description = "Chunkserver configuration options (mfschunkserver.cfg).";
-> +        };
-> +      };
-> +
-> +      cgiserver = {
-> +        enable = lib.mkEnableOption ("MooseFS CGI server for web interface");
+> diff --git a/pkgs/by-name/co/code-cursor/package.nix b/pkgs/by-name/co/code-cursor/package.nix
+> @@ -8,11 +8,11 @@
+>  }:
+>  let
+>    pname = "cursor";
+> -  version = "0.43.0";
+> +  version = "0.43.5";
+>    appKey = "230313mzl4w4u92";
+>    src = fetchurl {
+> -    url = "https://download.todesktop.com/230313mzl4w4u92/cursor-0.43.0-build-24112423a8e6ct7-x86_64.AppImage";
 
-Yes but the master is itself a critical server I don't see why this is more dangerous.
-The CGI is available if you don't want it by default.
+@LunNova unfortunately, your comment is blocking merging. Can you approve, please?

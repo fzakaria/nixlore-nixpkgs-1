@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] simdjson: 3.10.1 -> 3.11.0
-Date: Fri, 06 Dec 2024 12:51:06 +0000
-Message-ID: <362398.patch.6bf2358f4a11@nixpkgs.nixlore.dev>
-In-Reply-To: <362398@nixpkgs.nixlore.dev>
-References: <362398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustc: patch the path to llvm-strip instead of using `/usr/bin/strip` on darwin
+Date: Fri, 06 Dec 2024 12:51:57 +0000
+Message-ID: <362388.rc1873288459@nixpkgs.nixlore.dev>
+In-Reply-To: <362388.rc1873262853@nixpkgs.nixlore.dev>
+References: <362388@nixpkgs.nixlore.dev> <362388.rc1873262853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362398/commits/6bf2358f4a11cc89563d79a55af75ac2b81ccf8d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362388#discussion_r1873288459
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/si/simdjson/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/compilers/rust/rustc.nix b/pkgs/development/compilers/rust/rustc.nix
+> @@ -227,6 +227,13 @@ in stdenv.mkDerivation (finalAttrs: {
+> [...]
+>      # export VERBOSE=1
+> +  '' + lib.optionalString stdenv.targetPlatform.isDarwin ''
+> +    # Replace hardcoded path to strip with llvm-strip
+> +    # https://github.com/NixOS/nixpkgs/issues/299606
+> +    substituteInPlace compiler/rustc_codegen_ssa/src/back/link.rs \
+> +      --replace-fail \
+> +        'let stripcmd = if cfg!(target_os = "macos") { "/usr/bin/strip" } else { "strip" };' \
+> +        'let stripcmd = "${lib.getExe' llvmPackages.llvm "llvm-strip"}";'
 
-diff --git a/pkgs/by-name/si/simdjson/package.nix b/pkgs/by-name/si/simdjson/package.nix
-index 5adc27e7c106..3fdf54e181b3 100644
---- a/pkgs/by-name/si/simdjson/package.nix
-+++ b/pkgs/by-name/si/simdjson/package.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "simdjson";
--  version = "3.10.1";
-+  version = "3.11.0";
- 
-   src = fetchFromGitHub {
-     owner = "simdjson";
-     repo = "simdjson";
-     rev = "v${version}";
--    sha256 = "sha256-UfGt5lKmpqc21Hln4t/4KJfg+3V/hqX3UYgpCvlhkrM=";
-+    sha256 = "sha256-sS/H8nG1mZLHZvhFWl6UcsMvDcmcPh9+X0uEhEdNuic=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+> could we punt on understanding the LLVMs and just use `${lib.getExe' stdenv.cc "strip"}` ?
+
+eh, maybe that is even worse due to the symlinks. disregard.

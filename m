@@ -1,15 +1,15 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] moodle: 4.4.1 -> 4.5
-Date: Thu, 05 Dec 2024 06:12:19 +0000
-Message-ID: <348684.closed.1733379139@nixpkgs.nixlore.dev>
-In-Reply-To: <348684@nixpkgs.nixlore.dev>
-References: <348684@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_joypixels_8.0.0_=E2=86=92_9.0.0?=
+Date: Fri, 06 Dec 2024 09:59:41 +0000
+Message-ID: <348645.closed.1733479181@nixpkgs.nixlore.dev>
+In-Reply-To: <348645@nixpkgs.nixlore.dev>
+References: <348645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348684
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348645
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.

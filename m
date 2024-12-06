@@ -1,39 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pytr: 0.3.0 -> 0.3.1
-Date: Fri, 06 Dec 2024 17:34:42 +0000
-Message-ID: <362512.patch.cb51162e00db@nixpkgs.nixlore.dev>
-In-Reply-To: <362512@nixpkgs.nixlore.dev>
-References: <362512@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] [Backport release-24.11] of recent CI PRs
+Date: Fri, 06 Dec 2024 17:34:59 +0000
+Message-ID: <362513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362512/commits/cb51162e00dbc318e2c547f07df6dafc94bbf4dc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362513
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/py/pytr/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Backports https://github.com/NixOS/nixpkgs/pull/356813 https://github.com/NixOS/nixpkgs/pull/360242 https://github.com/NixOS/nixpkgs/pull/360260 https://github.com/NixOS/nixpkgs/pull/361973 https://github.com/NixOS/nixpkgs/pull/361494  https://github.com/NixOS/nixpkgs/pull/361447
 
-diff --git a/pkgs/by-name/py/pytr/package.nix b/pkgs/by-name/py/pytr/package.nix
-index 6c1e92a9419a..e4fbe4052e67 100644
---- a/pkgs/by-name/py/pytr/package.nix
-+++ b/pkgs/by-name/py/pytr/package.nix
-@@ -8,14 +8,14 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "pytr";
--  version = "0.3.0";
-+  version = "0.3.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pytr-org";
-     repo = "pytr";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-sMDWL0lA5iJ2v2dhUIhMgSZ1vk7LjkNMYZGiJRpd3XY=";
-+    hash = "sha256-OFONjJXKkfb6+bQx5fhsadjm9WG62FISznnWL9IEY7I=";
-   };
- 
-   build-system = with python3Packages; [
+So actions run smoothly on release branches.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/362513
+base-commit: 5f4ecf67e9bd4e6d2fa74707b4905d5b4c1c905a

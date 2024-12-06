@@ -2,11 +2,11 @@ From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
 Subject: [PATCH 1/2] linux_6_12: 6.12.1 -> 6.12.2
 Date: Fri, 06 Dec 2024 07:14:54 +0000
-Message-ID: <362326.patch.b2bb304b6e9e@nixpkgs.nixlore.dev>
-In-Reply-To: <362326@nixpkgs.nixlore.dev>
-References: <362326@nixpkgs.nixlore.dev>
+Message-ID: <362327.patch.b2bb304b6e9e@nixpkgs.nixlore.dev>
+In-Reply-To: <362327@nixpkgs.nixlore.dev>
+References: <362327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362326/commits/b2bb304b6e9e530df9adcfcdbf286507121579ae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362327/commits/b2bb304b6e9e530df9adcfcdbf286507121579ae
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

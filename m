@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "KarlEricsson" <KarlEricsson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] shogun: disable failing tests
-Date: Sat, 07 Dec 2024 12:57:29 +0000
-Message-ID: <360883.c2525105209@nixpkgs.nixlore.dev>
-In-Reply-To: <360883@nixpkgs.nixlore.dev>
-References: <360883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ts_query_ls: 1.0.1 -> 1.4.1
+Date: Sat, 07 Dec 2024 14:03:04 +0000
+Message-ID: <361022.c2525176154@nixpkgs.nixlore.dev>
+In-Reply-To: <361022@nixpkgs.nixlore.dev>
+References: <361022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360883#issuecomment-2525105209
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361022#issuecomment-2525176154
+X-GitHub-Login: KarlEricsson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #362802
+I noticed there is a newer version available when I was about to run nixpkgs-review, maybe bump it to 1.4.1 first?

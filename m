@@ -1,17 +1,15 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] qemu: 9.1.1 -> 9.1.2
-Date: Sat, 07 Dec 2024 15:11:57 +0000
-Message-ID: <357770.c2525200628@nixpkgs.nixlore.dev>
+Date: Sat, 07 Dec 2024 16:08:56 +0000
+Message-ID: <357770.c2525228242@nixpkgs.nixlore.dev>
 In-Reply-To: <357770@nixpkgs.nixlore.dev>
 References: <357770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357770#issuecomment-2525200628
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357770#issuecomment-2525228242
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This causes all nixos tests to rebuild. Is it okay to have this in master?
-
-It's less than 500 rebuilds no? It's probably fine.
+NixOS can't take longer than 15 minutes by default. Basically every previous QEMU has gone to master.

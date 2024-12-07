@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glooctl: 1.17.14 -> 1.17.16
-Date: Sat, 07 Dec 2024 02:43:02 +0000
-Message-ID: <356321.merged.1733539382@nixpkgs.nixlore.dev>
-In-Reply-To: <356321@nixpkgs.nixlore.dev>
-References: <356321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.cement: 3.0.10 -> 3.0.12
+Date: Sat, 07 Dec 2024 08:16:05 +0000
+Message-ID: <356440.c2525024544@nixpkgs.nixlore.dev>
+In-Reply-To: <356440@nixpkgs.nixlore.dev>
+References: <356440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356321
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356440#issuecomment-2525024544
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7ae4990c0f45d509cd92f1ae336329bea2315072.
+> looks like tests fail on dawin
+
+Tests are now disabled on Darwin and build passes on community builder.

@@ -1,24 +1,19 @@
-From: "ofalvai" <ofalvai@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] docbook2x: fix strictDeps
-Date: Sat, 07 Dec 2024 09:00:30 +0000
-Message-ID: <358347.rc1874380567@nixpkgs.nixlore.dev>
-In-Reply-To: <358347.rc1873638634@nixpkgs.nixlore.dev>
-References: <358347@nixpkgs.nixlore.dev> <358347.rc1873638634@nixpkgs.nixlore.dev>
+Date: Sat, 07 Dec 2024 11:34:57 +0000
+Message-ID: <358347.r2486483976@nixpkgs.nixlore.dev>
+In-Reply-To: <358347@nixpkgs.nixlore.dev>
+References: <358347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358347#discussion_r1874380567
-X-GitHub-Login: ofalvai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358347#pullrequestreview-2486483976
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/do/docbook2x/package.nix b/pkgs/by-name/do/docbook2x/package.nix
-> @@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
->    # writes its output to stdout instead of creating a file.
->    patches = [ ./db2x_texixml-to-stdout.patch ];
->  
-> -  nativeBuildInputs = [ makeWrapper perlPackages.perl texinfo libxslt ];
-> +  nativeBuildInputs = [ makeWrapper perlPackages.perl texinfo libxslt iconv ];
->    buildInputs = [ groff libxml2 opensp libiconv iconv bash ]
+Approved.
 
-Fixed
+Lgtm
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

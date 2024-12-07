@@ -1,19 +1,15 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ankama-launcher: 3.12.24 -> 3.12.26
-Date: Sat, 07 Dec 2024 15:14:11 +0000
-Message-ID: <362515.r2486611377@nixpkgs.nixlore.dev>
-In-Reply-To: <362515@nixpkgs.nixlore.dev>
-References: <362515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ananicy-rules-cachyos: 0-unstable-2024-10-25 -> 0-unstable-2024-11-22
+Date: Sat, 07 Dec 2024 15:47:26 +0000
+Message-ID: <362538.merged.1733586446@nixpkgs.nixlore.dev>
+In-Reply-To: <362538@nixpkgs.nixlore.dev>
+References: <362538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362515#pullrequestreview-2486611377
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362538
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks fine to me. Probably won't break `master` or do something horrible. I can't test this, so you should really request the maintainer's review instead.
-
-Reviewed-by: SigmaSquadron <SigmaSquadron@users.noreply.github.com>
+Merged into master as f25c84e18900b9569d814647dffd4bede9958a7b.

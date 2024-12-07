@@ -1,105 +1,49 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "marius851000" <marius851000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_xen:_4.19.0-unstable-2024-11-12_=E2=86=92_4.19.?= =?utf-8?q?1?=
-Date: Sat, 07 Dec 2024 16:01:46 +0000
-Message-ID: <362847.c2525224677@nixpkgs.nixlore.dev>
-In-Reply-To: <362847@nixpkgs.nixlore.dev>
-References: <362847@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] zed-open-capture: init at unstable-2023-24-19, use in rtabmap, add myself as rtabmap maintainer
+Date: Sat, 07 Dec 2024 16:02:48 +0000
+Message-ID: <362858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362847#issuecomment-2525224677
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362858
+X-GitHub-Login: marius851000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-oh no
-```console
-RPATH of binary /nix/store/dipycyfl8jp8vq8sz6n1adxmh6wajdbg-xen-4.19.1/lib/ocaml/5.2.1/site-lib/xeneventchn/dllxeneventchn_stubs.so contains a forbidden reference to /build/
-```
-```console
-$ readelf -d /nix/store/dipycyfl8jp8vq8sz6n1adxmh6wajdbg-xen-4.19.1/lib/ocaml/5.2.1/site-lib/xeneventchn/dllxeneventchn_stubs.so
- Tag                Type                 Name/Value 
- 0x000000000000001d (RUNPATH)            Library runpath: [/build/xen-ccf4008/tools/ocaml/libs/eventchn/../../../../tools/libs/evtchn:/nix/store/wn7v2vhyyyi6clcyn0s9ixvl7d4d87ic-glibc-2.40-36/lib]
-```
+I added zed-open-capture, and added it as a dependancy of rtabmap, allowing use of some ZED model of 3D camera (like the ZED Mini I just bought). I hit the rtabmap issue of https://github.com/introlab/rtabmap/issues/1400 , but that was solved by using LANG=C (I’ll submit a fix upstream later)
+
+I also added myself as a maintainers of rtabmap. I experiment with this software since a while (using data exported from a PHAB2PRO mobile phone)
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`) Only tested the main rtabmap binary.
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
 
-## `nixpkgs-review` result
+Add a :+1: [reaction] to [pull requests you find important].
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 362847`
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-linux`
-
-  :fast_forward: 1 package marked as broken and skipped:
-
-- qubes-core-vchan-xen
-
-  :x: 65 packages failed to build:
-
-- appvm
-- collectd
-- diffoscope
-- diffoscope.dist
-- diffoscope.man
-- docker-machine-kvm2
-- fdroidserver
-- fdroidserver.dist
-- garble
-- gnome-boxes
-- guestfs-tools
-- htcondor
-- libguestfs
-- libguestfs-with-appliance
-- libguestfs-with-appliance.guestfsd
-- libguestfs.guestfsd
-- librenms
-- libvirt
-- libvirt-glib
-- libvirt-glib.dev
-- libvirt-glib.devdoc
-- libvmi
-- libvmi.dev
-- libvmi.lib
-- mgmt
-- minikube
-- multipass
-- ocamlPackages.ocaml_libvirt
-- perl538Packages.SysVirt
-- perl538Packages.SysVirt.devdoc
-- perl540Packages.SysVirt
-- perl540Packages.SysVirt.devdoc
-- prometheus-libvirt-exporter
-- python311Packages.guestfs
-- python311Packages.guestfs.dist
-- python311Packages.libvirt
-- python311Packages.libvirt.dist
-- python311Packages.xen
-- python311Packages.xen.boot
-- python311Packages.xen.dev
-- python311Packages.xen.doc
-- python311Packages.xen.man
-- python312Packages.guestfs
-- python312Packages.guestfs.dist
-- python312Packages.libvirt
-- python312Packages.libvirt.dist
-- xen (python312Packages.xen)
-- xen.boot (python312Packages.xen.boot)
-- xen.dev (python312Packages.xen.dev)
-- xen.doc (python312Packages.xen.doc)
-- xen.man (python312Packages.xen.man)
-- qemu_xen
-- qemu_xen.debug
-- qemu_xen.ga
-- rubyPackages.ruby-libvirt
-- rubyPackages_3_1.ruby-libvirt
-- rubyPackages_3_2.ruby-libvirt
-- rubyPackages_3_4.ruby-libvirt
-- vagrant
-- virt-manager
-- virt-manager-qt
-- virt-top
-- virt-v2v
-- virt-viewer
-- xen-guest-agent
+GitHub: https://github.com/NixOS/nixpkgs/pull/362858
+base-commit: 4e7b5dde83eb42f0e96513aad5afa5bbeb01fb0e

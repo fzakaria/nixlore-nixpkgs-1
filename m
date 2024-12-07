@@ -1,22 +1,27 @@
-From: "ttrei" <ttrei@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging Issue: avante-nvim plugin unable to find dependencies
-Date: Sat, 07 Dec 2024 21:28:04 +0000
-Message-ID: <362833.c2525315875@nixpkgs.nixlore.dev>
-In-Reply-To: <362833@nixpkgs.nixlore.dev>
-References: <362833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] team-list: establish categorization team
+Date: Sat, 07 Dec 2024 21:28:50 +0000
+Message-ID: <362938.rc1874566632@nixpkgs.nixlore.dev>
+In-Reply-To: <362938.patch.af682f39a7dd@nixpkgs.nixlore.dev>
+References: <362938@nixpkgs.nixlore.dev> <362938.patch.af682f39a7dd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/362833#issuecomment-2525315875
-X-GitHub-Login: ttrei
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362938#discussion_r1874566632
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I suspect the issue is in the `avante` healthcheck.
+> diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
+> @@ -134,6 +134,21 @@ with lib.maintainers;
+> [...]
+> +  categorization = {
+> +    members = [
+> +      aleksana
+> +      fgaz
+> +      getpsyched
+> +      lyndeno
+> +      natsukium
+> +      pyrotelekinetic
 
-The check uses the `package.loaded` table to search for required plugin names:
-https://github.com/yetone/avante.nvim/blob/4464b7f4ae26254cd506a354284a02129941e244/lua/avante/health.lua#L10-L23
-https://github.com/yetone/avante.nvim/blob/4464b7f4ae26254cd506a354284a02129941e244/lua/avante/utils/init.lua#L28-L32
-
-For me `:lua print(vim.inspect(package.loaded, { depth = 1 }))` shows some entries from all the required packages. I guess it indicates that they are actually loaded.
-But the table doesn't contain entries with the exact names expected by `avante`.
+I could not find an entry in `maintainer-list.nix` for this person.

@@ -1,60 +1,635 @@
-From: "wxt" <3264117476@qq.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.opentelemetry-instrumentation-grpc: fix build
-Date: Sat, 07 Dec 2024 11:39:37 +0000
-Message-ID: <362781.patch.d7ac030cb7d3@nixpkgs.nixlore.dev>
-In-Reply-To: <362781@nixpkgs.nixlore.dev>
-References: <362781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.transformers: fix darwin by skipping torch.distributed import
+Date: Sat, 07 Dec 2024 11:40:18 +0000
+Message-ID: <362768.c2525081623@nixpkgs.nixlore.dev>
+In-Reply-To: <362768@nixpkgs.nixlore.dev>
+References: <362768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362781/commits/d7ac030cb7d37a889668f2fec79c2d307b908faa
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362768#issuecomment-2525081623
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../default.nix                                | 18 ++++++++----------
- 1 file changed, 8 insertions(+), 10 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/opentelemetry-instrumentation-grpc/default.nix b/pkgs/development/python-modules/opentelemetry-instrumentation-grpc/default.nix
-index 9716dbc767c2..097cddf590bf 100644
---- a/pkgs/development/python-modules/opentelemetry-instrumentation-grpc/default.nix
-+++ b/pkgs/development/python-modules/opentelemetry-instrumentation-grpc/default.nix
-@@ -21,16 +21,6 @@ buildPythonPackage {
- 
-   disabled = pythonOlder "3.8";
- 
--  patches = [
--    (fetchpatch2 {
--      name = "grpcio-compatibility.patch";
--      url = "https://github.com/open-telemetry/opentelemetry-python-contrib/commit/1c8d8ef5368c15d27c0973ce80787fd94c7b3176.patch";
--      includes = [ "src/opentelemetry/instrumentation/grpc/grpcext/_interceptor.py" ];
--      stripLen = 2;
--      hash = "sha256-FH/VubT93kwh7nWQyPfECTIayMqWIjQYSEY5TER+4vY=";
--    })
--  ];
--
-   sourceRoot = "${opentelemetry-instrumentation.src.name}/instrumentation/opentelemetry-instrumentation-grpc";
- 
-   build-system = [ hatchling ];
-@@ -46,12 +36,20 @@ buildPythonPackage {
-     instruments = [ grpcio ];
-   };
- 
-+  env = {
-+    PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION = "python";
-+  };
-+
-   nativeCheckInputs = [
-     opentelemetry-test-utils
-     grpcio
-     pytestCheckHook
-   ];
- 
-+  preBuild = ''
-+    export TMPDIR=$(mktemp -d)
-+  '';
-+
-   disabledTests = lib.optionals stdenv.hostPlatform.isDarwin [
-     # RuntimeError: Failed to bind to address
-     "TestOpenTelemetryServerInterceptorUnix"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 362768`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 16 packages marked as broken and skipped:
+
+- khoj
+- khoj.dist
+- python311Packages.haystack-ai
+- python311Packages.haystack-ai.dist
+- python311Packages.mamba-ssm
+- python311Packages.mamba-ssm.dist
+- python311Packages.vllm
+- python311Packages.vllm.dist
+- python312Packages.haystack-ai
+- python312Packages.haystack-ai.dist
+- python312Packages.mamba-ssm
+- python312Packages.mamba-ssm.dist
+- python312Packages.vllm
+- python312Packages.vllm.dist
+- tts
+- tts.dist
+
+  :x: 8 packages failed to build:
+
+- openllm
+- openllm.dist
+- python311Packages.langchain-huggingface
+- python311Packages.langchain-huggingface.dist
+- python311Packages.mmcv
+- python311Packages.mmcv.dist
+- python311Packages.mmengine
+- python311Packages.mmengine.dist
+
+  :white_check_mark: 132 packages built:
+
+- exo
+- exo.dist
+- libretranslate (python312Packages.libretranslate)
+- libretranslate.dist (python312Packages.libretranslate.dist)
+- mokuro
+- mokuro.dist
+- open-webui
+- open-webui.dist
+- private-gpt
+- private-gpt.dist
+- python311Packages.accelerate
+- python311Packages.accelerate.dist
+- python311Packages.argos-translate-files
+- python311Packages.argos-translate-files.dist
+- python311Packages.argostranslate
+- python311Packages.argostranslate.dist
+- python311Packages.cltk
+- python311Packages.cltk.dist
+- python311Packages.colbert-ai
+- python311Packages.colbert-ai.dist
+- python311Packages.ctranslate2
+- python311Packages.ctranslate2.dist
+- python311Packages.dalle-mini
+- python311Packages.dalle-mini.dist
+- python311Packages.faster-whisper
+- python311Packages.faster-whisper.dist
+- python311Packages.gradio
+- python311Packages.gradio.dist
+- python311Packages.k-diffusion
+- python311Packages.k-diffusion.dist
+- python311Packages.libretranslate
+- python311Packages.libretranslate.dist
+- python311Packages.llama-index-embeddings-huggingface
+- python311Packages.llama-index-embeddings-huggingface.dist
+- python311Packages.llama-index-llms-openai-like
+- python311Packages.llama-index-llms-openai-like.dist
+- python311Packages.manifest-ml
+- python311Packages.manifest-ml.dist
+- python311Packages.open-clip-torch
+- python311Packages.open-clip-torch.dist
+- python311Packages.optimum
+- python311Packages.optimum.dist
+- python311Packages.outlines
+- python311Packages.outlines.dist
+- python311Packages.peft
+- python311Packages.peft.dist
+- python311Packages.private-gpt
+- python311Packages.private-gpt.dist
+- python311Packages.sentence-transformers
+- python311Packages.sentence-transformers.dist
+- python311Packages.spacy-transformers
+- python311Packages.spacy-transformers.dist
+- python311Packages.stanza
+- python311Packages.stanza.dist
+- python311Packages.tinygrad
+- python311Packages.tinygrad.dist
+- python311Packages.torchinfo
+- python311Packages.torchinfo.dist
+- python311Packages.transformers
+- python311Packages.transformers.dist
+- python311Packages.translatehtml
+- python311Packages.translatehtml.dist
+- python311Packages.txtai
+- python311Packages.txtai.dist
+- python311Packages.vqgan-jax
+- python311Packages.vqgan-jax.dist
+- python312Packages.accelerate
+- python312Packages.accelerate.dist
+- python312Packages.argos-translate-files
+- python312Packages.argos-translate-files.dist
+- python312Packages.argostranslate
+- python312Packages.argostranslate.dist
+- python312Packages.colbert-ai
+- python312Packages.colbert-ai.dist
+- python312Packages.ctranslate2
+- python312Packages.ctranslate2.dist
+- python312Packages.dalle-mini
+- python312Packages.dalle-mini.dist
+- python312Packages.faster-whisper
+- python312Packages.faster-whisper.dist
+- python312Packages.gradio
+- python312Packages.gradio.dist
+- python312Packages.k-diffusion
+- python312Packages.k-diffusion.dist
+- python312Packages.langchain-huggingface
+- python312Packages.langchain-huggingface.dist
+- python312Packages.llama-index-embeddings-huggingface
+- python312Packages.llama-index-embeddings-huggingface.dist
+- python312Packages.llama-index-llms-openai-like
+- python312Packages.llama-index-llms-openai-like.dist
+- python312Packages.manga-ocr
+- python312Packages.manga-ocr.dist
+- python312Packages.manifest-ml
+- python312Packages.manifest-ml.dist
+- python312Packages.mmcv
+- python312Packages.mmcv.dist
+- python312Packages.mmengine
+- python312Packages.mmengine.dist
+- python312Packages.open-clip-torch
+- python312Packages.open-clip-torch.dist
+- python312Packages.optimum
+- python312Packages.optimum.dist
+- python312Packages.outlines
+- python312Packages.outlines.dist
+- python312Packages.peft
+- python312Packages.peft.dist
+- python312Packages.private-gpt
+- python312Packages.private-gpt.dist
+- python312Packages.sentence-transformers
+- python312Packages.sentence-transformers.dist
+- python312Packages.spacy-transformers
+- python312Packages.spacy-transformers.dist
+- python312Packages.stanza
+- python312Packages.stanza.dist
+- python312Packages.tinygrad
+- python312Packages.tinygrad.dist
+- python312Packages.torchinfo
+- python312Packages.torchinfo.dist
+- python312Packages.transformers
+- python312Packages.transformers.dist
+- python312Packages.translatehtml
+- python312Packages.translatehtml.dist
+- python312Packages.txtai
+- python312Packages.txtai.dist
+- python312Packages.vqgan-jax
+- python312Packages.vqgan-jax.dist
+- rclip
+- rclip.dist
+- whisper-ctranslate2
+- whisper-ctranslate2.dist
+- wyoming-faster-whisper
+- wyoming-faster-whisper.dist
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 28 packages marked as broken and skipped:
+
+- khoj
+- khoj.dist
+- open-webui
+- open-webui.dist
+- private-gpt
+- private-gpt.dist
+- python311Packages.haystack-ai
+- python311Packages.haystack-ai.dist
+- python311Packages.mamba-ssm
+- python311Packages.mamba-ssm.dist
+- python311Packages.mmcv
+- python311Packages.mmcv.dist
+- python311Packages.mmengine
+- python311Packages.mmengine.dist
+- python311Packages.private-gpt
+- python311Packages.private-gpt.dist
+- python312Packages.haystack-ai
+- python312Packages.haystack-ai.dist
+- python312Packages.mamba-ssm
+- python312Packages.mamba-ssm.dist
+- python312Packages.mmcv
+- python312Packages.mmcv.dist
+- python312Packages.mmengine
+- python312Packages.mmengine.dist
+- python312Packages.private-gpt
+- python312Packages.private-gpt.dist
+- tts
+- tts.dist
+
+  :x: 4 packages failed to build:
+
+- openllm
+- openllm.dist
+- python311Packages.langchain-huggingface
+- python311Packages.langchain-huggingface.dist
+
+  :white_check_mark: 120 packages built:
+
+- exo
+- exo.dist
+- libretranslate (python312Packages.libretranslate)
+- libretranslate.dist (python312Packages.libretranslate.dist)
+- mokuro
+- mokuro.dist
+- python311Packages.accelerate
+- python311Packages.accelerate.dist
+- python311Packages.argos-translate-files
+- python311Packages.argos-translate-files.dist
+- python311Packages.argostranslate
+- python311Packages.argostranslate.dist
+- python311Packages.cltk
+- python311Packages.cltk.dist
+- python311Packages.colbert-ai
+- python311Packages.colbert-ai.dist
+- python311Packages.ctranslate2
+- python311Packages.ctranslate2.dist
+- python311Packages.dalle-mini
+- python311Packages.dalle-mini.dist
+- python311Packages.faster-whisper
+- python311Packages.faster-whisper.dist
+- python311Packages.gradio
+- python311Packages.gradio.dist
+- python311Packages.k-diffusion
+- python311Packages.k-diffusion.dist
+- python311Packages.libretranslate
+- python311Packages.libretranslate.dist
+- python311Packages.llama-index-embeddings-huggingface
+- python311Packages.llama-index-embeddings-huggingface.dist
+- python311Packages.llama-index-llms-openai-like
+- python311Packages.llama-index-llms-openai-like.dist
+- python311Packages.manifest-ml
+- python311Packages.manifest-ml.dist
+- python311Packages.open-clip-torch
+- python311Packages.open-clip-torch.dist
+- python311Packages.optimum
+- python311Packages.optimum.dist
+- python311Packages.outlines
+- python311Packages.outlines.dist
+- python311Packages.peft
+- python311Packages.peft.dist
+- python311Packages.sentence-transformers
+- python311Packages.sentence-transformers.dist
+- python311Packages.spacy-transformers
+- python311Packages.spacy-transformers.dist
+- python311Packages.stanza
+- python311Packages.stanza.dist
+- python311Packages.tinygrad
+- python311Packages.tinygrad.dist
+- python311Packages.torchinfo
+- python311Packages.torchinfo.dist
+- python311Packages.transformers
+- python311Packages.transformers.dist
+- python311Packages.translatehtml
+- python311Packages.translatehtml.dist
+- python311Packages.txtai
+- python311Packages.txtai.dist
+- python311Packages.vqgan-jax
+- python311Packages.vqgan-jax.dist
+- python312Packages.accelerate
+- python312Packages.accelerate.dist
+- python312Packages.argos-translate-files
+- python312Packages.argos-translate-files.dist
+- python312Packages.argostranslate
+- python312Packages.argostranslate.dist
+- python312Packages.colbert-ai
+- python312Packages.colbert-ai.dist
+- python312Packages.ctranslate2
+- python312Packages.ctranslate2.dist
+- python312Packages.dalle-mini
+- python312Packages.dalle-mini.dist
+- python312Packages.faster-whisper
+- python312Packages.faster-whisper.dist
+- python312Packages.gradio
+- python312Packages.gradio.dist
+- python312Packages.k-diffusion
+- python312Packages.k-diffusion.dist
+- python312Packages.langchain-huggingface
+- python312Packages.langchain-huggingface.dist
+- python312Packages.llama-index-embeddings-huggingface
+- python312Packages.llama-index-embeddings-huggingface.dist
+- python312Packages.llama-index-llms-openai-like
+- python312Packages.llama-index-llms-openai-like.dist
+- python312Packages.manga-ocr
+- python312Packages.manga-ocr.dist
+- python312Packages.manifest-ml
+- python312Packages.manifest-ml.dist
+- python312Packages.open-clip-torch
+- python312Packages.open-clip-torch.dist
+- python312Packages.optimum
+- python312Packages.optimum.dist
+- python312Packages.outlines
+- python312Packages.outlines.dist
+- python312Packages.peft
+- python312Packages.peft.dist
+- python312Packages.sentence-transformers
+- python312Packages.sentence-transformers.dist
+- python312Packages.spacy-transformers
+- python312Packages.spacy-transformers.dist
+- python312Packages.stanza
+- python312Packages.stanza.dist
+- python312Packages.tinygrad
+- python312Packages.tinygrad.dist
+- python312Packages.torchinfo
+- python312Packages.torchinfo.dist
+- python312Packages.transformers
+- python312Packages.transformers.dist
+- python312Packages.translatehtml
+- python312Packages.translatehtml.dist
+- python312Packages.txtai
+- python312Packages.txtai.dist
+- python312Packages.vqgan-jax
+- python312Packages.vqgan-jax.dist
+- rclip
+- rclip.dist
+- whisper-ctranslate2
+- whisper-ctranslate2.dist
+- wyoming-faster-whisper
+- wyoming-faster-whisper.dist
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 58 packages marked as broken and skipped:
+
+- khoj
+- khoj.dist
+- libretranslate
+- libretranslate.dist
+- open-webui
+- open-webui.dist
+- private-gpt
+- private-gpt.dist
+- python311Packages.argos-translate-files
+- python311Packages.argos-translate-files.dist
+- python311Packages.argostranslate
+- python311Packages.argostranslate.dist
+- python311Packages.haystack-ai
+- python311Packages.haystack-ai.dist
+- python311Packages.langchain-huggingface
+- python311Packages.langchain-huggingface.dist
+- python311Packages.libretranslate
+- python311Packages.libretranslate.dist
+- python311Packages.llama-index-embeddings-huggingface
+- python311Packages.llama-index-embeddings-huggingface.dist
+- python311Packages.manifest-ml
+- python311Packages.manifest-ml.dist
+- python311Packages.open-clip-torch
+- python311Packages.open-clip-torch.dist
+- python311Packages.private-gpt
+- python311Packages.private-gpt.dist
+- python311Packages.sentence-transformers
+- python311Packages.sentence-transformers.dist
+- python311Packages.translatehtml
+- python311Packages.translatehtml.dist
+- python311Packages.txtai
+- python311Packages.txtai.dist
+- python312Packages.argos-translate-files
+- python312Packages.argos-translate-files.dist
+- python312Packages.argostranslate
+- python312Packages.argostranslate.dist
+- python312Packages.haystack-ai
+- python312Packages.haystack-ai.dist
+- python312Packages.langchain-huggingface
+- python312Packages.langchain-huggingface.dist
+- python312Packages.libretranslate
+- python312Packages.libretranslate.dist
+- python312Packages.llama-index-embeddings-huggingface
+- python312Packages.llama-index-embeddings-huggingface.dist
+- python312Packages.manifest-ml
+- python312Packages.manifest-ml.dist
+- python312Packages.open-clip-torch
+- python312Packages.open-clip-torch.dist
+- python312Packages.private-gpt
+- python312Packages.private-gpt.dist
+- python312Packages.sentence-transformers
+- python312Packages.sentence-transformers.dist
+- python312Packages.translatehtml
+- python312Packages.translatehtml.dist
+- python312Packages.txtai
+- python312Packages.txtai.dist
+- rclip
+- rclip.dist
+
+  :x: 2 packages failed to build:
+
+- openllm
+- openllm.dist
+
+  :white_check_mark: 64 packages built:
+
+- mokuro
+- mokuro.dist
+- python311Packages.accelerate
+- python311Packages.accelerate.dist
+- python311Packages.cltk
+- python311Packages.cltk.dist
+- python311Packages.colbert-ai
+- python311Packages.colbert-ai.dist
+- python311Packages.ctranslate2
+- python311Packages.ctranslate2.dist
+- python311Packages.faster-whisper
+- python311Packages.faster-whisper.dist
+- python311Packages.gradio
+- python311Packages.gradio.dist
+- python311Packages.k-diffusion
+- python311Packages.k-diffusion.dist
+- python311Packages.llama-index-llms-openai-like
+- python311Packages.llama-index-llms-openai-like.dist
+- python311Packages.optimum
+- python311Packages.optimum.dist
+- python311Packages.outlines
+- python311Packages.outlines.dist
+- python311Packages.peft
+- python311Packages.peft.dist
+- python311Packages.spacy-transformers
+- python311Packages.spacy-transformers.dist
+- python311Packages.stanza
+- python311Packages.stanza.dist
+- python311Packages.torchinfo
+- python311Packages.torchinfo.dist
+- python311Packages.transformers
+- python311Packages.transformers.dist
+- python312Packages.accelerate
+- python312Packages.accelerate.dist
+- python312Packages.colbert-ai
+- python312Packages.colbert-ai.dist
+- python312Packages.ctranslate2
+- python312Packages.ctranslate2.dist
+- python312Packages.faster-whisper
+- python312Packages.faster-whisper.dist
+- python312Packages.gradio
+- python312Packages.gradio.dist
+- python312Packages.k-diffusion
+- python312Packages.k-diffusion.dist
+- python312Packages.llama-index-llms-openai-like
+- python312Packages.llama-index-llms-openai-like.dist
+- python312Packages.manga-ocr
+- python312Packages.manga-ocr.dist
+- python312Packages.optimum
+- python312Packages.optimum.dist
+- python312Packages.outlines
+- python312Packages.outlines.dist
+- python312Packages.peft
+- python312Packages.peft.dist
+- python312Packages.spacy-transformers
+- python312Packages.spacy-transformers.dist
+- python312Packages.stanza
+- python312Packages.stanza.dist
+- python312Packages.torchinfo
+- python312Packages.torchinfo.dist
+- python312Packages.transformers
+- python312Packages.transformers.dist
+- wyoming-faster-whisper
+- wyoming-faster-whisper.dist
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 42 packages marked as broken and skipped:
+
+- khoj
+- khoj.dist
+- libretranslate
+- libretranslate.dist
+- private-gpt
+- private-gpt.dist
+- python311Packages.cltk
+- python311Packages.cltk.dist
+- python311Packages.dalle-mini
+- python311Packages.dalle-mini.dist
+- python311Packages.haystack-ai
+- python311Packages.haystack-ai.dist
+- python311Packages.k-diffusion
+- python311Packages.k-diffusion.dist
+- python311Packages.libretranslate
+- python311Packages.libretranslate.dist
+- python311Packages.llama-index-embeddings-huggingface
+- python311Packages.llama-index-embeddings-huggingface.dist
+- python311Packages.llama-index-llms-openai-like
+- python311Packages.llama-index-llms-openai-like.dist
+- python311Packages.private-gpt
+- python311Packages.private-gpt.dist
+- python311Packages.spacy-transformers
+- python311Packages.spacy-transformers.dist
+- python312Packages.dalle-mini
+- python312Packages.dalle-mini.dist
+- python312Packages.haystack-ai
+- python312Packages.haystack-ai.dist
+- python312Packages.k-diffusion
+- python312Packages.k-diffusion.dist
+- python312Packages.libretranslate
+- python312Packages.libretranslate.dist
+- python312Packages.llama-index-embeddings-huggingface
+- python312Packages.llama-index-embeddings-huggingface.dist
+- python312Packages.llama-index-llms-openai-like
+- python312Packages.llama-index-llms-openai-like.dist
+- python312Packages.private-gpt
+- python312Packages.private-gpt.dist
+- python312Packages.spacy-transformers
+- python312Packages.spacy-transformers.dist
+- tts
+- tts.dist
+
+  :x: 2 packages failed to build:
+
+- openllm
+- openllm.dist
+
+  :white_check_mark: 92 packages built:
+
+- mokuro
+- mokuro.dist
+- open-webui
+- open-webui.dist
+- python311Packages.accelerate
+- python311Packages.accelerate.dist
+- python311Packages.argos-translate-files
+- python311Packages.argos-translate-files.dist
+- python311Packages.argostranslate
+- python311Packages.argostranslate.dist
+- python311Packages.colbert-ai
+- python311Packages.colbert-ai.dist
+- python311Packages.ctranslate2
+- python311Packages.ctranslate2.dist
+- python311Packages.faster-whisper
+- python311Packages.faster-whisper.dist
+- python311Packages.gradio
+- python311Packages.gradio.dist
+- python311Packages.langchain-huggingface
+- python311Packages.langchain-huggingface.dist
+- python311Packages.manifest-ml
+- python311Packages.manifest-ml.dist
+- python311Packages.open-clip-torch
+- python311Packages.open-clip-torch.dist
+- python311Packages.optimum
+- python311Packages.optimum.dist
+- python311Packages.outlines
+- python311Packages.outlines.dist
+- python311Packages.peft
+- python311Packages.peft.dist
+- python311Packages.sentence-transformers
+- python311Packages.sentence-transformers.dist
+- python311Packages.stanza
+- python311Packages.stanza.dist
+- python311Packages.torchinfo
+- python311Packages.torchinfo.dist
+- python311Packages.transformers
+- python311Packages.transformers.dist
+- python311Packages.translatehtml
+- python311Packages.translatehtml.dist
+- python311Packages.txtai
+- python311Packages.txtai.dist
+- python311Packages.vqgan-jax
+- python311Packages.vqgan-jax.dist
+- python312Packages.accelerate
+- python312Packages.accelerate.dist
+- python312Packages.argos-translate-files
+- python312Packages.argos-translate-files.dist
+- python312Packages.argostranslate
+- python312Packages.argostranslate.dist
+- python312Packages.colbert-ai
+- python312Packages.colbert-ai.dist
+- python312Packages.ctranslate2
+- python312Packages.ctranslate2.dist
+- python312Packages.faster-whisper
+- python312Packages.faster-whisper.dist
+- python312Packages.gradio
+- python312Packages.gradio.dist
+- python312Packages.langchain-huggingface
+- python312Packages.langchain-huggingface.dist
+- python312Packages.manga-ocr
+- python312Packages.manga-ocr.dist
+- python312Packages.manifest-ml
+- python312Packages.manifest-ml.dist
+- python312Packages.open-clip-torch
+- python312Packages.open-clip-torch.dist
+- python312Packages.optimum
+- python312Packages.optimum.dist
+- python312Packages.outlines
+- python312Packages.outlines.dist
+- python312Packages.peft
+- python312Packages.peft.dist
+- python312Packages.sentence-transformers
+- python312Packages.sentence-transformers.dist
+- python312Packages.stanza
+- python312Packages.stanza.dist
+- python312Packages.torchinfo
+- python312Packages.torchinfo.dist
+- python312Packages.transformers
+- python312Packages.transformers.dist
+- python312Packages.translatehtml
+- python312Packages.translatehtml.dist
+- python312Packages.txtai
+- python312Packages.txtai.dist
+- python312Packages.vqgan-jax
+- python312Packages.vqgan-jax.dist
+- rclip
+- rclip.dist
+- whisper-ctranslate2
+- whisper-ctranslate2.dist
+- wyoming-faster-whisper
+- wyoming-faster-whisper.dist

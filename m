@@ -1,19 +1,27 @@
-From: "diadatp" <diadatp@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] assetripper: init at 1.1.3
-Date: Sat, 07 Dec 2024 18:15:45 +0000
-Message-ID: <337548.c2525266945@nixpkgs.nixlore.dev>
-In-Reply-To: <337548@nixpkgs.nixlore.dev>
-References: <337548@nixpkgs.nixlore.dev>
+Date: Sat, 07 Dec 2024 18:37:55 +0000
+Message-ID: <337548.rc1874545831@nixpkgs.nixlore.dev>
+In-Reply-To: <337548.rc1872656033@nixpkgs.nixlore.dev>
+References: <337548@nixpkgs.nixlore.dev> <337548.rc1872656033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337548#issuecomment-2525266945
-X-GitHub-Login: diadatp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337548#discussion_r1874545831
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Above push does the following:
+> diff --git a/pkgs/by-name/as/asset-ripper/package.nix b/pkgs/by-name/as/asset-ripper/package.nix
+> @@ -0,0 +1,65 @@
+> [...]
+> +  # Error: "PublishTrimmed is implied by native compilation and cannot be disabled."
+> +  # We need to override the project settings and disable native AoT compilation
+> +  # as this is incompatible with PublishTrimmed.
+> +  dotnetInstallFlags = [ "-p:PublishAot=false" ];
+> +
+> +  nugetDeps = ./deps.nix;
+> +
+> +  executables = [ "AssetRipper.GUI.Free" ];
 
-Updated meta.mainProgram to reflect symlink.
-Fixed bug introduced in fixup due to pname change.
-Moved symlink creation to postInstall.
+Ah sorry didn't know that you cannot just launch from `lib`. `postInstall` seems correct.

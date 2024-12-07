@@ -1,27 +1,15 @@
-From: "amadaluzia" <amadaluzia@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gruvbox-material-gtk-theme: init at 0-unstable-2024-08-09
-Date: Sat, 07 Dec 2024 14:36:58 +0000
-Message-ID: <362216.rc1874497804@nixpkgs.nixlore.dev>
-In-Reply-To: <362216.rc1874414595@nixpkgs.nixlore.dev>
-References: <362216@nixpkgs.nixlore.dev> <362216.rc1874414595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xournal: drop
+Date: Sat, 07 Dec 2024 14:40:18 +0000
+Message-ID: <362376.merged.1733582418@nixpkgs.nixlore.dev>
+In-Reply-To: <362376@nixpkgs.nixlore.dev>
+References: <362376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362216#discussion_r1874497804
-X-GitHub-Login: amadaluzia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362376
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gr/gruvbox-material-gtk-theme/package.nix b/pkgs/by-name/gr/gruvbox-material-gtk-theme/package.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +    for i in "icons" "themes"; do
-> +      cp -a "$i/"* "$out/share/$i"
-> +    done
-> +    runHook postInstall
-> +  '';
-> +
-> +  meta = {
-> +    description = "GTK Theme based off of the Gruvbox Material colour palette.";
-
-resolved!
+Merged into master as d78f5d6d1ddf9037df6dd84bacef76dc911e588f.

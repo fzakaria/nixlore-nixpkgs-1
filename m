@@ -1,15 +1,15 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "natsukagami" <natsukagami@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opentofu: patch plugins to use opentofu plugin registry
-Date: Sat, 07 Dec 2024 14:32:35 +0000
-Message-ID: <358522.c2525189793@nixpkgs.nixlore.dev>
-In-Reply-To: <358522@nixpkgs.nixlore.dev>
-References: <358522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] peertube: 6.0.4 -> 6.3.3
+Date: Sat, 07 Dec 2024 17:12:11 +0000
+Message-ID: <358194.c2525249197@nixpkgs.nixlore.dev>
+In-Reply-To: <358194@nixpkgs.nixlore.dev>
+References: <358194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358522#issuecomment-2525189793
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358194#issuecomment-2525249197
+X-GitHub-Login: natsukagami
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zowoq how might i run that to reproduce?
+Will this be backported to 24.11?

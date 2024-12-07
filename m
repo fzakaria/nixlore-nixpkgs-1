@@ -1,15 +1,19 @@
-From: "styxpilled" <styxpilled@users.noreply.github.com>
+From: "A1ca7raz" <A1ca7raz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Hauk
-Date: Wed, 04 Dec 2024 10:45:50 +0000
-Message-ID: <335425.c2516929864@nixpkgs.nixlore.dev>
-In-Reply-To: <335425@nixpkgs.nixlore.dev>
-References: <335425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plasma-panel-spacer-extended: init at 1.9.0
+Date: Sat, 07 Dec 2024 02:13:09 +0000
+Message-ID: <335447.r2486258925@nixpkgs.nixlore.dev>
+In-Reply-To: <335447@nixpkgs.nixlore.dev>
+References: <335447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335425#issuecomment-2516929864
-X-GitHub-Login: styxpilled
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335447#pullrequestreview-2486258925
+X-GitHub-Login: A1ca7raz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tuah!
+Approved.
+
+It works on my machine. LGTM
+
+Reviewed-by: A1ca7raz <A1ca7raz@users.noreply.github.com>

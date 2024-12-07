@@ -1,17 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-chrome: 131.0.6778.85 -> 131.0.6778.108
-Date: Sat, 07 Dec 2024 19:59:20 +0000
-Message-ID: <362451.c2525294309@nixpkgs.nixlore.dev>
-In-Reply-To: <362451@nixpkgs.nixlore.dev>
-References: <362451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gyroflow: 1.5.4-2024-09-05 -> 1.6.0
+Date: Sat, 07 Dec 2024 19:59:26 +0000
+Message-ID: <362262.r2486677777@nixpkgs.nixlore.dev>
+In-Reply-To: <362262@nixpkgs.nixlore.dev>
+References: <362262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362451#issuecomment-2525294309
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362262#pullrequestreview-2486677777
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @JohnRTitor seems the backport for 24.11 has failed, are you able to make the backport PR manually and I'll review?
-
-The branch was already there, PR here: #362917.
+Changes requested.

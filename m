@@ -1,15 +1,15 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minio: 2024-09-22T00-33-43Z -> 2024-11-07T00-52-20Z
-Date: Sat, 07 Dec 2024 13:36:44 +0000
-Message-ID: <351290.merged.1733578604@nixpkgs.nixlore.dev>
-In-Reply-To: <351290@nixpkgs.nixlore.dev>
-References: <351290@nixpkgs.nixlore.dev>
+Subject: Re: datadog-agent: incompatible with Go > 1.21, needs update
+Date: Sat, 07 Dec 2024 17:41:41 +0000
+Message-ID: <351119.closed.1733593301@nixpkgs.nixlore.dev>
+In-Reply-To: <351119@nixpkgs.nixlore.dev>
+References: <351119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351290
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/351119
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3b299a3c9ba649bac23402d4051b1f371102d788.
+Closed.

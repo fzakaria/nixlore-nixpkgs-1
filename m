@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Mesa 24.3.1
-Date: Thu, 05 Dec 2024 09:39:22 +0000
-Message-ID: <342794.merged.1733391562@nixpkgs.nixlore.dev>
-In-Reply-To: <342794@nixpkgs.nixlore.dev>
-References: <342794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clash: reinit at 1.18.0
+Date: Sat, 07 Dec 2024 04:07:31 +0000
+Message-ID: <342715.closed.1733544451@nixpkgs.nixlore.dev>
+In-Reply-To: <342715@nixpkgs.nixlore.dev>
+References: <342715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342794
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342715
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as e876b1e9ed63963eb4a845afd697643eb3977a75.
+Closed without merging.

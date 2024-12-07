@@ -1,15 +1,19 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] epic5: 3.0.1 -> 3.0.2
-Date: Sat, 07 Dec 2024 08:02:41 +0000
-Message-ID: <362334.c2524997028@nixpkgs.nixlore.dev>
-In-Reply-To: <362334@nixpkgs.nixlore.dev>
-References: <362334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python39: 3.9.20 -> 3.9.21; python310: 3.10.15 -> 3.10.16
+Date: Sat, 07 Dec 2024 08:04:09 +0000
+Message-ID: <362261.r2486431886@nixpkgs.nixlore.dev>
+In-Reply-To: <362261@nixpkgs.nixlore.dev>
+References: <362261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362334#issuecomment-2524997028
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362261#pullrequestreview-2486431886
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Approved.
+
+All tests passed on 4 major platforms.
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

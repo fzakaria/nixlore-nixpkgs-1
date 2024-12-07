@@ -1,49 +1,153 @@
-From: "newAM" <newAM@users.noreply.github.com>
+From: "Alex Martens" <alex@thinglab.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tealdeer: move to pkgs/by-name
-Date: Sat, 07 Dec 2024 17:03:20 +0000
-Message-ID: <362874@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tealdeer: move to pkgs/by-name
+Date: Sat, 07 Dec 2024 17:03:21 +0000
+Message-ID: <362874.patch.bffe151d3913@nixpkgs.nixlore.dev>
+In-Reply-To: <362874@nixpkgs.nixlore.dev>
+References: <362874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362874
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362874/commits/bffe151d39139cd40f933a9e30dcd645ae90e58c
 X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As titled.
-
-Reference #354146 for the new darwin SDK pattern.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/te/tealdeer/package.nix | 52 ++++++++++++++++++++++++++++
+ pkgs/tools/misc/tealdeer/default.nix | 52 ----------------------------
+ pkgs/top-level/all-packages.nix      |  4 ---
+ 3 files changed, 52 insertions(+), 56 deletions(-)
+ create mode 100644 pkgs/by-name/te/tealdeer/package.nix
+ delete mode 100644 pkgs/tools/misc/tealdeer/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/362874
-base-commit: 86b193aeae271264ad882f5f1ab8fcda61a4725d
+diff --git a/pkgs/by-name/te/tealdeer/package.nix b/pkgs/by-name/te/tealdeer/package.nix
+new file mode 100644
+index 000000000000..51d43799621e
+--- /dev/null
++++ b/pkgs/by-name/te/tealdeer/package.nix
+@@ -0,0 +1,52 @@
++{ lib
++, stdenv
++, rustPlatform
++, fetchFromGitHub
++, installShellFiles
++, apple-sdk_11
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "tealdeer";
++  version = "1.7.1";
++
++  src = fetchFromGitHub {
++    owner = "dbrgn";
++    repo = "tealdeer";
++    rev = "v${version}";
++    hash = "sha256-UYOAj6ft6FHQz06A+K2K+bK3WXQnF5U7TuN95WIXj+M=";
++  };
++
++  cargoHash = "sha256-ZKaq/JqH/Y2Cs9LLnlt1Gawe4R+kvS3vpUcNK95uujk=";
++
++  buildInputs = lib.optional stdenv.hostPlatform.isDarwin apple-sdk_11;
++
++  nativeBuildInputs = [ installShellFiles ];
++
++  postInstall = ''
++    installShellCompletion --cmd tldr \
++      --bash completion/bash_tealdeer \
++      --fish completion/fish_tealdeer \
++      --zsh completion/zsh_tealdeer
++  '';
++
++  # Disable tests that require Internet access:
++  checkFlags = [
++    "--skip test_autoupdate_cache"
++    "--skip test_create_cache_directory_path"
++    "--skip test_pager_flag_enable"
++    "--skip test_quiet_cache"
++    "--skip test_quiet_failures"
++    "--skip test_quiet_old_cache"
++    "--skip test_spaces_find_command"
++    "--skip test_update_cache"
++  ];
++
++  meta = with lib; {
++    description = "Very fast implementation of tldr in Rust";
++    homepage = "https://github.com/dbrgn/tealdeer";
++    maintainers = with maintainers; [ davidak newam mfrw ];
++    license = with licenses; [ asl20 mit ];
++    mainProgram = "tldr";
++  };
++}
+diff --git a/pkgs/tools/misc/tealdeer/default.nix b/pkgs/tools/misc/tealdeer/default.nix
+deleted file mode 100644
+index 2de33cdd09b0..000000000000
+--- a/pkgs/tools/misc/tealdeer/default.nix
++++ /dev/null
+@@ -1,52 +0,0 @@
+-{ lib
+-, stdenv
+-, rustPlatform
+-, fetchFromGitHub
+-, installShellFiles
+-, Security
+-}:
+-
+-rustPlatform.buildRustPackage rec {
+-  pname = "tealdeer";
+-  version = "1.7.1";
+-
+-  src = fetchFromGitHub {
+-    owner = "dbrgn";
+-    repo = "tealdeer";
+-    rev = "v${version}";
+-    hash = "sha256-UYOAj6ft6FHQz06A+K2K+bK3WXQnF5U7TuN95WIXj+M=";
+-  };
+-
+-  cargoHash = "sha256-ZKaq/JqH/Y2Cs9LLnlt1Gawe4R+kvS3vpUcNK95uujk=";
+-
+-  buildInputs = lib.optional stdenv.hostPlatform.isDarwin Security;
+-
+-  nativeBuildInputs = [ installShellFiles ];
+-
+-  postInstall = ''
+-    installShellCompletion --cmd tldr \
+-      --bash completion/bash_tealdeer \
+-      --fish completion/fish_tealdeer \
+-      --zsh completion/zsh_tealdeer
+-  '';
+-
+-  # Disable tests that require Internet access:
+-  checkFlags = [
+-    "--skip test_autoupdate_cache"
+-    "--skip test_create_cache_directory_path"
+-    "--skip test_pager_flag_enable"
+-    "--skip test_quiet_cache"
+-    "--skip test_quiet_failures"
+-    "--skip test_quiet_old_cache"
+-    "--skip test_spaces_find_command"
+-    "--skip test_update_cache"
+-  ];
+-
+-  meta = with lib; {
+-    description = "Very fast implementation of tldr in Rust";
+-    homepage = "https://github.com/dbrgn/tealdeer";
+-    maintainers = with maintainers; [ davidak newam mfrw ];
+-    license = with licenses; [ asl20 mit ];
+-    mainProgram = "tldr";
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ea5a92dd4be6..ac662b01aa8b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3229,10 +3229,6 @@ with pkgs;
+ 
+   schleuder-cli = callPackage ../tools/security/schleuder/cli { };
+ 
+-  tealdeer = callPackage ../tools/misc/tealdeer {
+-    inherit (darwin.apple_sdk.frameworks) Security;
+-  };
+-
+   teamocil = callPackage ../tools/misc/teamocil { };
+ 
+   tsm-client-withGui = callPackage ../by-name/ts/tsm-client/package.nix { enableGui = true; };

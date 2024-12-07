@@ -1,34 +1,27 @@
-From: "ob7" <dev@ob7.us>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] add comment about xserver autorun
-Date: Sat, 07 Dec 2024 18:49:32 +0000
-Message-ID: <362902.patch.7648a005b1d4@nixpkgs.nixlore.dev>
-In-Reply-To: <362902@nixpkgs.nixlore.dev>
-References: <362902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python312Packages.langgraph*: 20241206 update
+Date: Sat, 07 Dec 2024 18:50:18 +0000
+Message-ID: <362648.rc1874547459@nixpkgs.nixlore.dev>
+In-Reply-To: <362648.rc1874366837@nixpkgs.nixlore.dev>
+References: <362648@nixpkgs.nixlore.dev> <362648.rc1874366837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362902/commits/7648a005b1d42470341a5a65fc955cc031e799f4
-X-GitHub-Login: ob7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362648#discussion_r1874547459
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/x11/xserver.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+> diff --git a/pkgs/development/python-modules/langgraph-checkpoint-postgres/default.nix b/pkgs/development/python-modules/langgraph-checkpoint-postgres/default.nix
+> @@ -46,23 +47,41 @@ buildPythonPackage rec {
+> [...]
+> +    postgresqlTestHook
+> +    (postgresql.withPackages (p: [ p.pgvector ]))
+>    ];
+>  
+> -  passthru = {
+> -    updateScript = langgraph-sdk.updateScript;
+> +  env = {
+> +    postgresqlTestUserOptions = "LOGIN SUPERUSER";
 
-diff --git a/nixos/modules/services/x11/xserver.nix b/nixos/modules/services/x11/xserver.nix
-index e7c4d04c9d8b..71fb926123a4 100644
---- a/nixos/modules/services/x11/xserver.nix
-+++ b/nixos/modules/services/x11/xserver.nix
-@@ -220,6 +220,11 @@ in
-         default = true;
-         description = ''
-           Whether to start the X server automatically.
-+
-+          ::: {.note}
-+          If false, `systemd.defaultUnit = lib.mkForce "multi-user.target";`
-+          may need to be set for this option to take effect.
-+          :::
-         '';
-       };
- 
+This variable is only used by the postgresqlCheckHook and this is a fairly common way to use it. I could set it in `preCheck` if you like.

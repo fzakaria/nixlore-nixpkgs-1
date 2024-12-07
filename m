@@ -1,51 +1,42 @@
-From: "DOD-101" <DOD-101@users.noreply.github.com>
+From: "David Thievon" <pdkfan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] spotify-player: 0.20.1 -> 0.20.3
-Date: Sat, 07 Dec 2024 16:18:12 +0000
-Message-ID: <362864@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] spotify-player: 0.20.1 -> 0.20.3
+Date: Sat, 07 Dec 2024 16:18:13 +0000
+Message-ID: <362864.patch.299df5be191b@nixpkgs.nixlore.dev>
+In-Reply-To: <362864@nixpkgs.nixlore.dev>
+References: <362864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362864
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362864/commits/299df5be191b20ec80a5f52986298859e7419d60
 X-GitHub-Login: DOD-101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Simple bump of the version using nix-update.
-
-The biggest thing about updating the spotify-player version is that this will fix it to now work with the new Spotify API changes.
-
-Changelog: https://github.com/aome510/spotify-player/releases/tag/v0.20.3
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/sp/spotify-player/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/362864
-base-commit: 77b46b8745171e171a98d4c5520844a3de86f1e7
+diff --git a/pkgs/by-name/sp/spotify-player/package.nix b/pkgs/by-name/sp/spotify-player/package.nix
+index 55776515e809..f4c9babb9dda 100644
+--- a/pkgs/by-name/sp/spotify-player/package.nix
++++ b/pkgs/by-name/sp/spotify-player/package.nix
+@@ -48,16 +48,16 @@ assert lib.assertOneOf "withAudioBackend" withAudioBackend [
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "spotify-player";
+-  version = "0.20.1";
++  version = "0.20.3";
+ 
+   src = fetchFromGitHub {
+     owner = "aome510";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-SKlESIw8eAyAqR1HVW004yyL2nNVEnb4/xmf0ch3ZMo=";
++    hash = "sha256-9iXsZod1aLdCQYUKBjdRayQfRUz770Xw3/M85Rp/OCw=";
+   };
+ 
+-  cargoHash = "sha256-VlJ8Bz4EY2rERyOn6ifC7JAL5Mvjt0ZOzlPBOwiH6WA=";
++  cargoHash = "sha256-e9MAq31FTmukHjP5VoAuHRGf28vX9aPUWjOFfH9uY9g=";
+ 
+   nativeBuildInputs =
+     [

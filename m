@@ -1,59 +1,481 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ci/eval: re-implement compare in nix
-Date: Sat, 07 Dec 2024 15:35:40 +0000
-Message-ID: <362844@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ci/eval: re-implement compare in nix
+Date: Sat, 07 Dec 2024 15:35:41 +0000
+Message-ID: <362844.patch.f94b4bd94574@nixpkgs.nixlore.dev>
+In-Reply-To: <362844@nixpkgs.nixlore.dev>
+References: <362844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362844
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362844/commits/f94b4bd94574ee5dc59dba345e22258a6f077bd5
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-This is a reimplementation in nix of the current `compare.jq` logic.
-Later, I will add more information in the produced JSON (so that we can use this in [nixpkgs-review](https://github.com/Mic92/nixpkgs-review/issues/433)).
-For now, this is a strict equivalent of the previous jq implementation.
-
-There is one logic change that might be acceptable:
-If a package `foo` existed, but was not available on platform `aarch64-darwin` and the PR makes it available for this platform, should it be listed as an **added** package or as a **changed** one ?
-The current implementation lists it in `changed` while the new one consider puts it in `changed`.
-This should not be too hard to change.
-
-Please, feel free to criticize the implementation details and propose some refactoring.
-It might lack some commenting and also variable names could be wiser.
-
-cc @Mic92 @infinisil
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ ci/eval/compare.jq                       | 164 -----------------------
+ ci/eval/compare/default.nix              |  53 ++++++++
+ ci/eval/compare/generate-step-summary.jq |  15 +++
+ ci/eval/compare/utils.nix                | 130 ++++++++++++++++++
+ ci/eval/default.nix                      |  28 ++--
+ ci/eval/generate-step-summary.jq         |  15 ---
+ 6 files changed, 208 insertions(+), 197 deletions(-)
+ delete mode 100644 ci/eval/compare.jq
+ create mode 100644 ci/eval/compare/default.nix
+ create mode 100644 ci/eval/compare/generate-step-summary.jq
+ create mode 100644 ci/eval/compare/utils.nix
+ delete mode 100644 ci/eval/generate-step-summary.jq
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/362844
-base-commit: ad5d635772d0ebc256c383b050741d7d633bd4ac
+diff --git a/ci/eval/compare.jq b/ci/eval/compare.jq
+deleted file mode 100644
+index 9f3a032d1384..000000000000
+--- a/ci/eval/compare.jq
++++ /dev/null
+@@ -1,164 +0,0 @@
+-# Turns
+-#
+-#   {
+-#     "hello.aarch64-linux": "a",
+-#     "hello.x86_64-linux": "b",
+-#     "hello.aarch64-darwin": "c",
+-#     "hello.x86_64-darwin": "d"
+-#   }
+-#
+-# into
+-#
+-#   {
+-#     "hello": {
+-#       "linux": {
+-#         "aarch64": "a",
+-#         "x86_64": "b"
+-#       },
+-#       "darwin": {
+-#         "aarch64": "c",
+-#         "x86_64": "d"
+-#       }
+-#     }
+-#   }
+-#
+-# while filtering out any attribute paths that don't match this pattern
+-def expand_system:
+-  to_entries
+-  | map(
+-    .key |= split(".")
+-    | select(.key | length > 1)
+-    | .double = (.key[-1] | split("-"))
+-    | select(.double | length == 2)
+-  )
+-  | group_by(.key[0:-1])
+-  | map(
+-    {
+-      key: .[0].key[0:-1] | join("."),
+-      value:
+-        group_by(.double[1])
+-        | map(
+-          {
+-            key: .[0].double[1],
+-            value: map(.key = .double[0]) | from_entries
+-          }
+-        )
+-        | from_entries
+-    })
+-  | from_entries
+-  ;
+-
+-# Transposes
+-#
+-#   {
+-#     "a": [ "x", "y" ],
+-#     "b": [ "x" ],
+-#   }
+-#
+-# into
+-#
+-#   {
+-#     "x": [ "a", "b" ],
+-#     "y": [ "a" ]
+-#   }
+-def transpose:
+-  [
+-    to_entries[]
+-    | {
+-      key: .key,
+-      value: .value[]
+-    }
+-  ]
+-  | group_by(.value)
+-  | map({
+-    key: .[0].value,
+-    value: map(.key)
+-  })
+-  | from_entries
+-  ;
+-
+-# Computes the key difference for two objects:
+-# {
+-#   added: [ <keys only in the second object> ],
+-#   removed: [ <keys only in the first object> ],
+-#   changed: [ <keys with different values between the two objects> ],
+-# }
+-#
+-def diff($before; $after):
+-  {
+-    added: $after | delpaths($before | keys | map([.])) | keys,
+-    removed: $before | delpaths($after | keys | map([.])) | keys,
+-    changed:
+-      $before
+-      | to_entries
+-      | map(
+-        $after."\(.key)" as $after2
+-        | select(
+-          # Filter out attributes that don't exist anymore
+-          ($after2 != null)
+-          and
+-          # Filter out attributes that are the same as the new value
+-          (.value != $after2)
+-        )
+-        | .key
+-      )
+-  }
+-  ;
+-
+-($before[0] | expand_system) as $before
+-| ($after[0] | expand_system) as $after
+-| .attrdiff = diff($before; $after)
+-| .rebuildsByKernel = (
+-  [
+-    (
+-      .attrdiff.changed[]
+-      | {
+-        key: .,
+-        value: diff($before."\(.)"; $after."\(.)").changed
+-      }
+-    )
+-    ,
+-    (
+-      .attrdiff.added[]
+-      | {
+-        key: .,
+-        value: ($after."\(.)" | keys)
+-      }
+-    )
+-  ]
+-  | from_entries
+-  | transpose
+-)
+-| .rebuildCountByKernel = (
+-  .rebuildsByKernel
+-  | with_entries(.value |= length)
+-  | pick(.linux, .darwin)
+-  | {
+-    linux: (.linux // 0),
+-    darwin: (.darwin // 0),
+-  }
+-)
+-| .labels = (
+-  .rebuildCountByKernel
+-  | to_entries
+-  | map(
+-    "10.rebuild-\(.key): " +
+-      if .value == 0 then
+-        "0"
+-      elif .value <= 10 then
+-        "1-10"
+-      elif .value <= 100 then
+-        "11-100"
+-      elif .value <= 500 then
+-        "101-500"
+-      elif .value <= 1000 then
+-        "501-1000"
+-      elif .value <= 2500 then
+-        "1001-2500"
+-      elif .value <= 5000 then
+-        "2501-5000"
+-      else
+-        "5001+"
+-      end
+-  )
+-)
+diff --git a/ci/eval/compare/default.nix b/ci/eval/compare/default.nix
+new file mode 100644
+index 000000000000..8b5e9059cd5b
+--- /dev/null
++++ b/ci/eval/compare/default.nix
+@@ -0,0 +1,53 @@
++{
++  lib,
++  jq,
++  runCommand,
++  writeText,
++  supportedSystems,
++  ...
++}:
++{ beforeResultDir, afterResultDir }:
++let
++  inherit (import ./utils.nix { inherit lib; })
++    diff
++    groupByKernel
++    extractPackageNames
++    getLabels
++    uniqueStrings
++    ;
++
++  getAttrs = dir: builtins.fromJSON (builtins.readFile "${dir}/outpaths.json");
++  beforeAttrs = getAttrs beforeResultDir;
++  afterAttrs = getAttrs afterResultDir;
++
++  diffAttrs = diff beforeAttrs afterAttrs;
++
++  changed-paths =
++    let
++      rebuilds = uniqueStrings (diffAttrs.added ++ diffAttrs.changed);
++
++      rebuildsByKernel = groupByKernel rebuilds;
++      rebuildCountByKernel = lib.mapAttrs (
++        kernel: kernelRebuilds: lib.length kernelRebuilds
++      ) rebuildsByKernel;
++    in
++    writeText "changed-paths.json" (
++      builtins.toJSON {
++        attrdiff = lib.mapAttrs (_: v: extractPackageNames v) diffAttrs;
++        inherit rebuildsByKernel rebuildCountByKernel;
++        labels = getLabels rebuildCountByKernel;
++      }
++    );
++in
++runCommand "compare"
++  {
++    nativeBuildInputs = [ jq ];
++  }
++  ''
++    mkdir $out
++
++    cp ${changed-paths} $out/changed-paths.json
++
++    jq -r -f ${./generate-step-summary.jq} < ${changed-paths} > $out/step-summary.md
++    # TODO: Compare eval stats
++  ''
+diff --git a/ci/eval/compare/generate-step-summary.jq b/ci/eval/compare/generate-step-summary.jq
+new file mode 100644
+index 000000000000..28597eaec371
+--- /dev/null
++++ b/ci/eval/compare/generate-step-summary.jq
+@@ -0,0 +1,15 @@
++def truncate(xs; n):
++  if xs | length > n then xs[:n] + ["..."]
++  else xs
++  end;
++
++def itemize_packages(xs):
++  # we truncate the list to stay below the GitHub limit of 1MB per step summary.
++  truncate(xs; 3000) | map("- [\(.)](https://search.nixos.org/packages?channel=unstable&show=\(.)&from=0&size=50&sort=relevance&type=packages&query=\(.))") | join("\n");
++
++def section(title; xs):
++  "<details> <summary>" + title + " (" + (xs | length | tostring) + ")</summary>\n\n" + itemize_packages(xs) + "</details>";
++
++section("Added packages"; .attrdiff.added) + "\n\n" +
++section("Removed packages"; .attrdiff.removed) + "\n\n" +
++section("Changed packages"; .attrdiff.changed)
+diff --git a/ci/eval/compare/utils.nix b/ci/eval/compare/utils.nix
+new file mode 100644
+index 000000000000..22353499d699
+--- /dev/null
++++ b/ci/eval/compare/utils.nix
+@@ -0,0 +1,130 @@
++{ lib, ... }:
++rec {
++  # Borrowed from https://github.com/NixOS/nixpkgs/pull/355616
++  uniqueStrings = list: builtins.attrNames (builtins.groupBy lib.id list);
++
++  _processSystemPath =
++    packageSystemPath:
++    let
++      # python312Packages.torch.aarch64-linux -> ["python312Packages" "torch" "aarch64-linux"]
++      # splittedPath = lib.splitString "." attrName;
++      splittedPath = lib.splitString "." packageSystemPath;
++
++      # ["python312Packages" "torch" "aarch64-linux"] -> ["python312Packages" "torch"]
++      packagePath = lib.sublist 0 (lib.length splittedPath - 1) splittedPath;
++    in
++    {
++      # "python312Packages.torch"
++      name = lib.concatStringsSep "." packagePath;
++
++      # "aarch64-linux"
++      system = lib.last splittedPath;
++    };
++
++  # Turns
++  # [
++  #   "hello.aarch64-linux"
++  #   "hello.x86_64-linux"
++  #   "hello.aarch64-darwin"
++  #   "hello.x86_64-darwin"
++  #   "bye.x86_64-darwin"
++  #   "bye.aarch64-darwin"
++  # ]
++  #
++  # into
++  #
++  # [
++  #   "hello"
++  #   "bye"
++  # ]
++  extractPackageNames =
++    packageSystemPaths:
++    builtins.attrNames (
++      builtins.removeAttrs (builtins.groupBy (
++        packageSystemPath: (_processSystemPath packageSystemPath).name
++      ) packageSystemPaths) [ "" ]
++    );
++
++  # Computes a diff between two attrs
++  # {
++  #   added: [ <keys only in the second object> ],
++  #   removed: [ <keys only in the first object> ],
++  #   changed: [ <keys with different values between the two objects> ],
++  # }
++  #
++  diff =
++    let
++      filterKeys = cond: attrs: lib.attrNames (lib.filterAttrs cond attrs);
++    in
++    old: new: {
++      added = filterKeys (n: _: !(old ? ${n})) new;
++      removed = filterKeys (n: _: !(new ? ${n})) old;
++      changed = filterKeys (
++        n: v:
++        # Filter out attributes that don't exist anymore
++        (new ? ${n})
++
++        # Filter out attributes that are the same as the new value
++        && (v != (new.${n}))
++      ) old;
++    };
++
++  # Turns
++  # [
++  #   "hello.aarch64-linux"
++  #   "hello.x86_64-linux"
++  #   "hello.aarch64-darwin"
++  #   "hello.x86_64-darwin"
++  #   "bye.x86_64-darwin"
++  #   "bye.aarch64-darwin"
++  # ]
++  #
++  # into
++  #
++  # {
++  #   linux = [
++  #     "hello"
++  #   ];
++  #   darwin = [
++  #     "hello"
++  #     "bye"
++  #   ];
++  # }
++  groupByKernel =
++    systemPaths:
++    let
++      systemPaths' = builtins.map _processSystemPath systemPaths;
++
++      filterKernel =
++        kernel:
++        builtins.attrNames (
++          builtins.groupBy (systemPath: systemPath.name) (
++            builtins.filter (systemPath: lib.hasSuffix kernel systemPath.system) systemPaths'
++          )
++        );
++    in
++    lib.genAttrs [ "linux" "darwin" ] filterKernel;
++
++  getLabels = lib.mapAttrs (
++    kernel: rebuildCount:
++    let
++      number =
++        if rebuildCount == 0 then
++          "0"
++        else if rebuildCount <= 10 then
++          "1-10"
++        else if rebuildCount <= 500 then
++          "101-500"
++        else if rebuildCount <= 1000 then
++          "501-1000"
++        else if rebuildCount <= 2500 then
++          "1001-2500"
++        else if rebuildCount <= 5000 then
++          "2501-5000"
++        else
++          "5001+";
++
++    in
++    "10.rebuild-${kernel}: ${number}"
++  );
++}
+diff --git a/ci/eval/default.nix b/ci/eval/default.nix
+index ef107d4ce517..e55093be57c5 100644
+--- a/ci/eval/default.nix
++++ b/ci/eval/default.nix
+@@ -2,6 +2,7 @@
+   lib,
+   runCommand,
+   writeShellScript,
++  writeText,
+   linkFarm,
+   time,
+   procps,
+@@ -246,24 +247,15 @@ let
+           jq -s from_entries > $out/stats.json
+       '';
+ 
+-  compare =
+-    { beforeResultDir, afterResultDir }:
+-    runCommand "compare"
+-      {
+-        nativeBuildInputs = [
+-          jq
+-        ];
+-      }
+-      ''
+-        mkdir $out
+-        jq -n -f ${./compare.jq} \
+-          --slurpfile before ${beforeResultDir}/outpaths.json \
+-          --slurpfile after ${afterResultDir}/outpaths.json \
+-          > $out/changed-paths.json
+-
+-        jq -r -f ${./generate-step-summary.jq} < $out/changed-paths.json > $out/step-summary.md
+-        # TODO: Compare eval stats
+-      '';
++  compare = import ./compare {
++    inherit
++      lib
++      jq
++      runCommand
++      writeText
++      supportedSystems
++      ;
++  };
+ 
+   full =
+     {
+diff --git a/ci/eval/generate-step-summary.jq b/ci/eval/generate-step-summary.jq
+deleted file mode 100644
+index 28597eaec371..000000000000
+--- a/ci/eval/generate-step-summary.jq
++++ /dev/null
+@@ -1,15 +0,0 @@
+-def truncate(xs; n):
+-  if xs | length > n then xs[:n] + ["..."]
+-  else xs
+-  end;
+-
+-def itemize_packages(xs):
+-  # we truncate the list to stay below the GitHub limit of 1MB per step summary.
+-  truncate(xs; 3000) | map("- [\(.)](https://search.nixos.org/packages?channel=unstable&show=\(.)&from=0&size=50&sort=relevance&type=packages&query=\(.))") | join("\n");
+-
+-def section(title; xs):
+-  "<details> <summary>" + title + " (" + (xs | length | tostring) + ")</summary>\n\n" + itemize_packages(xs) + "</details>";
+-
+-section("Added packages"; .attrdiff.added) + "\n\n" +
+-section("Removed packages"; .attrdiff.removed) + "\n\n" +
+-section("Changed packages"; .attrdiff.changed)

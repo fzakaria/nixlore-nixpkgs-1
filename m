@@ -1,15 +1,16 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "DxCx" <DxCx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rutorrent: 4.2.10 -> 5.1.1
-Date: Fri, 06 Dec 2024 11:23:16 +0000
-Message-ID: <339286.c2522940754@nixpkgs.nixlore.dev>
-In-Reply-To: <339286@nixpkgs.nixlore.dev>
-References: <339286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cato-client: init at 5.2.1.1, nixos/cato-client: init
+Date: Sat, 07 Dec 2024 10:02:33 +0000
+Message-ID: <339533.c2525057151@nixpkgs.nixlore.dev>
+In-Reply-To: <339533@nixpkgs.nixlore.dev>
+References: <339533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339286#issuecomment-2522940754
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/339533#issuecomment-2525057151
+X-GitHub-Login: DxCx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Probably worth it to upgrade all the way to 5.x
+existing implementation have problem with permessions, i've fixed that and PRed against the author branch:
+https://github.com/YarekTyshchenko/nixpkgs/pull/1

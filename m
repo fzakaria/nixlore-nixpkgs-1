@@ -1,45 +1,69 @@
-From: "ofalvai" <ofalvai@users.noreply.github.com>
+From: =?utf-8?q?Oliv=C3=A9r_Falvai?= <ofalvai@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] broot: modernize
-Date: Sat, 07 Dec 2024 15:06:49 +0000
-Message-ID: <362840@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] broot: Darwin cleanups
+Date: Sat, 07 Dec 2024 15:06:50 +0000
+Message-ID: <362840.patch.a5296093431a@nixpkgs.nixlore.dev>
+In-Reply-To: <362840@nixpkgs.nixlore.dev>
+References: <362840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362840
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362840/commits/a5296093431a70c188f22b47f245a0bbaae1828f
 X-GitHub-Login: ofalvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [X] aarch64-linux
-  - [ ] x86_64-darwin
-  - [X] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+About withClipboard: the feature both compiles and works perfectly on Darwin now.
 ---
+ pkgs/tools/misc/broot/default.nix | 12 ++++--------
+ pkgs/top-level/all-packages.nix   |  4 +---
+ 2 files changed, 5 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/362840
-base-commit: f3f364ed3ea5eca4839be81709ad5145b8e0b857
+diff --git a/pkgs/tools/misc/broot/default.nix b/pkgs/tools/misc/broot/default.nix
+index 38fc65a74d6c..95d77405d6e4 100644
+--- a/pkgs/tools/misc/broot/default.nix
++++ b/pkgs/tools/misc/broot/default.nix
+@@ -7,13 +7,10 @@
+ , pkg-config
+ , libgit2
+ , oniguruma
+-, libiconv
+-, Foundation
+-, Security
+ , xorg
+ , zlib
+ , buildPackages
+-, withClipboard ? !stdenv.hostPlatform.isDarwin
++, withClipboard ? true
+ , withTrash ? !stdenv.hostPlatform.isDarwin
+ }:
+ 
+@@ -36,11 +33,10 @@ rustPlatform.buildRustPackage rec {
+     pkg-config
+   ];
+ 
+-  buildInputs = [ libgit2 oniguruma xorg.libxcb ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-    Foundation
+-    libiconv
+-    Security
++  buildInputs = [ libgit2 oniguruma ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
+     zlib
++  ] ++ lib.optionals stdenv.hostPlatform.isLinux [
++    xorg.libxcb
+   ];
+ 
+   buildFeatures = lib.optionals withTrash [ "trash" ] ++ lib.optionals withClipboard [ "clipboard" ];
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index eab95fa0321c..bdbb0607fd1a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2063,9 +2063,7 @@ with pkgs;
+ 
+   brasero = callPackage ../tools/cd-dvd/brasero/wrapper.nix { };
+ 
+-  broot = callPackage ../tools/misc/broot {
+-    inherit (darwin.apple_sdk.frameworks) Foundation Security;
+-  };
++  broot = callPackage ../tools/misc/broot { };
+ 
+   ssdfs-utils = callPackage ../tools/filesystems/ssdfs-utils { };
+ 

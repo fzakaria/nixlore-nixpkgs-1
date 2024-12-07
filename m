@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] goawk: 1.28.0 -> 1.29.1
-Date: Sat, 07 Dec 2024 11:31:10 +0000
-Message-ID: <362777.patch.e9691a451924@nixpkgs.nixlore.dev>
-In-Reply-To: <362777@nixpkgs.nixlore.dev>
-References: <362777@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] fedifetcher: 7.1.12 -> 7.1.14
+Date: Sat, 07 Dec 2024 11:35:40 +0000
+Message-ID: <362778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362777/commits/e9691a4519249037072a29d34f064511490b2331
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362778
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/goawk/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #361994.
 
-diff --git a/pkgs/by-name/go/goawk/package.nix b/pkgs/by-name/go/goawk/package.nix
-index dcd541d0bb76..7830258e1377 100644
---- a/pkgs/by-name/go/goawk/package.nix
-+++ b/pkgs/by-name/go/goawk/package.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "goawk";
--  version = "1.28.0";
-+  version = "1.29.1";
- 
-   src = fetchFromGitHub {
-     owner = "benhoyt";
-     repo = "goawk";
-     rev = "v${version}";
--    hash = "sha256-3i8czhGFk8XqYaenKTmsvXt2kRSss++rS6amLxfM2DE=";
-+    hash = "sha256-PQtayS2403ldNiE/xMQ/Oy+BsZB1ixDALuZcjhRyxLY=";
-   };
- 
-   vendorHash = null;
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/362778
+base-commit: 70954e94f52bc37f779a97cf6eb406efe9d320d0

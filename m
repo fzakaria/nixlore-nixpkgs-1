@@ -1,13 +1,13 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lix: only use LTO with GCC
-Date: Sat, 07 Dec 2024 02:23:49 +0000
-Message-ID: <353576.rc1874220882@nixpkgs.nixlore.dev>
+Date: Sat, 07 Dec 2024 07:36:08 +0000
+Message-ID: <353576.rc1874352200@nixpkgs.nixlore.dev>
 In-Reply-To: <353576.rc1827189312@nixpkgs.nixlore.dev>
 References: <353576@nixpkgs.nixlore.dev> <353576.rc1827189312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353576#discussion_r1874220882
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353576#discussion_r1874352200
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,10 +20,11 @@ Content-Transfer-Encoding: 8bit
 > -      (lib.mesonBool "b_lto" (!stdenv.hostPlatform.isStatic))
 > +      (lib.mesonBool "b_lto" (!stdenv.hostPlatform.isStatic && stdenv.cc.isGNU))
 
-> i think it's more important that lix works than that it has LTO in all configurations possible
+> if this pr is acceptable
 
-Agreed.
+I'd say it 100% is. My suggestions were by no means a blocker, just a way to hopefully get things going
 
-> I'm inclined to say we should change this to `stdenv.cc.libcxx != null` for now, as that would cover Darwin and the possibly broken (and currently un-evaluatable) libcxx Linux build -- which can always be revisited later
+> i believe there is a libcxxStdenvPackages somewhere that is a nixpkgs staged from libcxxStdenv
 
-Also agreed.
+TIL that is `pkgsLLVM`...I thought that used clangStdenv. Time to build :)
+![image](https://github.com/user-attachments/assets/9e83717e-be48-4122-8bc3-468a0334802d)

@@ -1,51 +1,58 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] platformsh: 5.0.22 -> 5.0.23
-Date: Sat, 07 Dec 2024 23:47:57 +0000
-Message-ID: <362977.patch.66fca3f8f9b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] python3Packages.django-mfa3: Enable failing test
+Date: Sat, 07 Dec 2024 23:47:58 +0000
+Message-ID: <362977.patch.cb78e1cdb032@nixpkgs.nixlore.dev>
 In-Reply-To: <362977@nixpkgs.nixlore.dev>
 References: <362977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362977/commits/66fca3f8f9b9ca0dbdc836e54c2456541dca7961
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362977/commits/cb78e1cdb032bb6f9585f518217f782dcbda2405
 X-GitHub-Login: nikolaizombie1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pl/platformsh/versions.json | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+ .../python-modules/django-mfa3/default.nix        | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/pl/platformsh/versions.json b/pkgs/by-name/pl/platformsh/versions.json
-index 967f9faf8761..4432911aeb41 100644
---- a/pkgs/by-name/pl/platformsh/versions.json
-+++ b/pkgs/by-name/pl/platformsh/versions.json
-@@ -1,19 +1,19 @@
- {
--  "version": "5.0.22",
-+  "version": "5.0.23",
-   "darwin-amd64": {
--    "hash": "sha256-2pMflIUyFWUUe7wXMawIlSqf1S/w7is75yzli26p+LM=",
--    "url": "https://github.com/platformsh/cli/releases/download/5.0.22/platform_5.0.22_darwin_all.tar.gz"
-+    "hash": "sha256-u82W5pwJQi0RqhRkQgY9SDahi4HvintFwXG6q+FlBR0=",
-+    "url": "https://github.com/platformsh/cli/releases/download/5.0.23/platform_5.0.23_darwin_all.tar.gz"
-   },
-   "darwin-arm64": {
--    "hash": "sha256-2pMflIUyFWUUe7wXMawIlSqf1S/w7is75yzli26p+LM=",
--    "url": "https://github.com/platformsh/cli/releases/download/5.0.22/platform_5.0.22_darwin_all.tar.gz"
-+    "hash": "sha256-u82W5pwJQi0RqhRkQgY9SDahi4HvintFwXG6q+FlBR0=",
-+    "url": "https://github.com/platformsh/cli/releases/download/5.0.23/platform_5.0.23_darwin_all.tar.gz"
-   },
-   "linux-amd64": {
--    "hash": "sha256-j/aInQwN3K3pfXzIkDE6pA/6nc7TSndWZkFFdqlsJW4=",
--    "url": "https://github.com/platformsh/cli/releases/download/5.0.22/platform_5.0.22_linux_amd64.tar.gz"
-+    "hash": "sha256-Yve4EeMe9j90MqeelqT6S6NwTc1PL5JlzX4aTjR5XUU=",
-+    "url": "https://github.com/platformsh/cli/releases/download/5.0.23/platform_5.0.23_linux_amd64.tar.gz"
-   },
-   "linux-arm64": {
--    "hash": "sha256-xZ3i7KG/NdoHD6kB3Mtq1jC2BufhcxWXhodD8FQvIpI=",
--    "url": "https://github.com/platformsh/cli/releases/download/5.0.22/platform_5.0.22_linux_arm64.tar.gz"
-+    "hash": "sha256-ejeWn98wCSum6SqdW6RlQ7YvF7dzDRw/vftm82uZAio=",
-+    "url": "https://github.com/platformsh/cli/releases/download/5.0.23/platform_5.0.23_linux_arm64.tar.gz"
-   }
- }
+diff --git a/pkgs/development/python-modules/django-mfa3/default.nix b/pkgs/development/python-modules/django-mfa3/default.nix
+index f93f543bf58d..3dc2ccc3d932 100644
+--- a/pkgs/development/python-modules/django-mfa3/default.nix
++++ b/pkgs/development/python-modules/django-mfa3/default.nix
+@@ -8,6 +8,7 @@
+   fido2,
+   qrcode,
+   python,
++  fetchpatch,
+ }:
+ 
+ buildPythonPackage rec {
+@@ -22,6 +23,16 @@ buildPythonPackage rec {
+     hash = "sha256-O8po7VevqyHlP2isnNnLbpgfs1p4sFezxIZKMTgnwuY=";
+   };
+ 
++  patches = [
++    # Fix for tests.tests.FIDO2Test.test_origin_https
++    # https://github.com/xi/django-mfa3/issues/24
++    (fetchpatch {
++      url = "https://github.com/xi/django-mfa3/commit/49003746783e32cd60e55c4593bef5d7e709c4bd.patch";
++      hash = "sha256-D3fPURAB+RC16fSd2COpCIcmjZW/1h92GOOhRczSVec=";
++      name = "test_origin_https_fix.patch";
++    })
++  ];
++
+   build-system = [ setuptools ];
+ 
+   dependencies = [
+@@ -36,9 +47,7 @@ buildPythonPackage rec {
+   pythonRelaxDeps = [ "qrcode" ];
+ 
+   checkPhase = ''
+-    # Disable failing test test_origin_https
+-    # https://github.com/xi/django-mfa3/issues/24
+-    ${python.interpreter} -m django test --settings tests.settings -k "not test_origin_https"
++    ${python.interpreter} -m django test --settings tests.settings
+   '';
+ 
+   meta = {

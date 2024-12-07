@@ -1,39 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Darryl Magadzika" <135046711+Daru-san@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] pkgsite: 0-unstable-2024-12-06 -> 0-unstable-2024-12-09
-Date: Sat, 07 Dec 2024 23:48:32 +0000
-Message-ID: <362977.patch.30786ddffcf0@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] qtscrcpy: 3.0.0 -> 3.0.1 (#363525)
+Date: Sat, 07 Dec 2024 23:48:33 +0000
+Message-ID: <362977.patch.b07811895400@nixpkgs.nixlore.dev>
 In-Reply-To: <362977@nixpkgs.nixlore.dev>
 References: <362977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362977/commits/30786ddffcf09b59896df8533a530c86eeb87537
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362977/commits/b0781189540037e5bf631492fa473a0d8c2f2d24
 X-GitHub-Login: nikolaizombie1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pk/pkgsite/package.nix | 6 +++---
+ pkgs/by-name/qt/qtscrcpy/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/pk/pkgsite/package.nix b/pkgs/by-name/pk/pkgsite/package.nix
-index 69862a8b2e42..abf125c13cd5 100644
---- a/pkgs/by-name/pk/pkgsite/package.nix
-+++ b/pkgs/by-name/pk/pkgsite/package.nix
-@@ -7,13 +7,13 @@
+diff --git a/pkgs/by-name/qt/qtscrcpy/package.nix b/pkgs/by-name/qt/qtscrcpy/package.nix
+index 55790a81a51f..3b93472102d7 100644
+--- a/pkgs/by-name/qt/qtscrcpy/package.nix
++++ b/pkgs/by-name/qt/qtscrcpy/package.nix
+@@ -14,14 +14,14 @@
  
- buildGoModule rec {
-   pname = "pkgsite";
--  version = "0-unstable-2024-12-06";
-+  version = "0-unstable-2024-12-09";
+ stdenv.mkDerivation rec {
+   pname = "qtscrcpy";
+-  version = "3.0.0";
++  version = "3.0.1";
  
-   src = fetchFromGitHub {
-     owner = "golang";
-     repo = "pkgsite";
--    rev = "37884bfc1a9e2aa46989ac56e671bcbd240bb4f7";
--    hash = "sha256-RZTRfB1mEM13x/vLrxu7877C7Zh/kJxpYMP9xR2OOXw=";
-+    rev = "73fd41ea89d263e617d2539ba9e73a4f46becfa5";
-+    hash = "sha256-dxtfQKzUOqAY3DIJwUNPcNcXSe5+nvfk4QtJsw/Vchc=";
-   };
- 
-   vendorHash = "sha256-Ijcj1Nq4WjXcUqmoDkpO9I4rl/4/TMXFMQVAlEK11R8=";
+   src =
+     (fetchFromGitHub {
+       owner = "barry-ran";
+       repo = "QtScrcpy";
+-      rev = "refs/tags/v${version}";
+-      hash = "sha256-RW+7aHcxFEO4H9SVKfAfuwY0IXwThxM29oVS5zhWbpY=";
++      tag = "v${version}";
++      hash = "sha256-uAWVPmULT2aK+XVZ8eAjCbP8TgDlBDTEvKs25yZktCI=";
+       fetchSubmodules = true;
+     }).overrideAttrs
+       (_: {

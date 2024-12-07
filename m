@@ -1,20 +1,27 @@
-From: "eyJhb" <eyJhb@users.noreply.github.com>
+From: "diniamo" <diniamo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: wger
-Date: Fri, 06 Dec 2024 21:52:20 +0000
-Message-ID: <357565.c2524240562@nixpkgs.nixlore.dev>
-In-Reply-To: <357565@nixpkgs.nixlore.dev>
-References: <357565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] raylib: 5.0 -> 5.5, cleanup/fix, add diniamo as a maintainer
+Date: Sat, 07 Dec 2024 06:21:01 +0000
+Message-ID: <357729.rc1874340270@nixpkgs.nixlore.dev>
+In-Reply-To: <357729.rc1865448280@nixpkgs.nixlore.dev>
+References: <357729@nixpkgs.nixlore.dev> <357729.rc1865448280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357565#issuecomment-2524240562
-X-GitHub-Login: eyJhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357729#discussion_r1874340270
+X-GitHub-Login: diniamo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've been playing around with it here https://git.fricloud.dk/fricloud/server-configs/src/branch/main/machines/gerd/services/wger
+> diff --git a/pkgs/by-name/ra/raylib/package.nix b/pkgs/by-name/ra/raylib/package.nix
+> @@ -1,85 +1,80 @@
+> [...]
+> -    ++ lib.optionals stdenv.hostPlatform.isLinux [ mesa libXi libXcursor libXrandr libXinerama ]
+> -    ++ lib.optionals stdenv.hostPlatform.isDarwin [ Carbon Cocoa ]
+> -    ++ lib.optional alsaSupport alsa-lib
+> -    ++ lib.optional pulseSupport libpulseaudio;
+> +      inherit pname;
+> +      version = "5.5";
+>  
+> -  propagatedBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [ libGLU libX11 ]
 
-There is the package, and module for using it. But it's still semi-jank, and not really good enough quality to upstream.
-The biggest issue is that when running it in not DEBUG mode, serving static/media doesn't work without nginx.
-
-As well as setting up the settings correctly is also a big hack, but it seems like most Django packages are doing the same.
+Alright, I'm fine to revert this then. Though I still don't fully agree with it.

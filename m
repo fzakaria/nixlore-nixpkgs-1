@@ -1,15 +1,27 @@
-From: "greg-hellings" <greg-hellings@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3: proper syntax for Windows patches
-Date: Fri, 06 Dec 2024 19:59:31 +0000
-Message-ID: <351010.c2524056438@nixpkgs.nixlore.dev>
-In-Reply-To: <351010@nixpkgs.nixlore.dev>
-References: <351010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zramSwap: by default disable zSwap and set sysctls
+Date: Sat, 07 Dec 2024 06:59:31 +0000
+Message-ID: <351002.rc1874346575@nixpkgs.nixlore.dev>
+In-Reply-To: <351002.rc1820439505@nixpkgs.nixlore.dev>
+References: <351002@nixpkgs.nixlore.dev> <351002.rc1820439505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351010#issuecomment-2524056438
-X-GitHub-Login: greg-hellings
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351002#discussion_r1874346575
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FliegendeWurst I opened [a new issue](https://github.com/NixOS/nixpkgs/issues/362550) to track the winpthreads failure and put my initial work into there. I have been able to work around the build failure, but it required me to change which C library all of the MinGW stack was building against. So that seems a *tad* drastic.
+> diff --git a/nixos/modules/config/zram.nix b/nixos/modules/config/zram.nix
+> @@ -92,6 +92,46 @@ in
+> [...]
+> +        '';
+> +      };
+> +
+> +      disable-zswap = lib.mkOption {
+> +        default = true;
+> +        type = lib.types.bool;
+> +        description = ''
+> +          When using zram-backed swap, it is unwise to have zswap enabled.
+
+Maybe this should be a warning instead? Also, I don't think our kernel has zswap enabled by default, does it?

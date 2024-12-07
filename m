@@ -1,49 +1,131 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/21] Humanoid Path Planner: init at 9.0.2
-Date: Sat, 07 Dec 2024 22:26:06 +0000
-Message-ID: <362956@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/21] hpp-centroidal-dynamics: init at 9.0.2
+Date: Sat, 07 Dec 2024 22:26:07 +0000
+Message-ID: <362956.patch.91cebd99c9a7@nixpkgs.nixlore.dev>
+In-Reply-To: <362956@nixpkgs.nixlore.dev>
+References: <362956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362956
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362956/commits/91cebd99c9a75933465d06a36c4f25767c48d804
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi,
-
-This add the [HPP](https://humanoid-path-planner.github.io/hpp-doc/) framework, a Software for Motion and Manipulation Planning of robots.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../hp/hpp-centroidal-dynamics/package.nix    | 87 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  7 ++
+ 2 files changed, 94 insertions(+)
+ create mode 100644 pkgs/by-name/hp/hpp-centroidal-dynamics/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/362956
-base-commit: 4ab1656553733a74c2964b0242c7b69e903e2b5f
+diff --git a/pkgs/by-name/hp/hpp-centroidal-dynamics/package.nix b/pkgs/by-name/hp/hpp-centroidal-dynamics/package.nix
+new file mode 100644
+index 000000000000..57fdcebb2656
+--- /dev/null
++++ b/pkgs/by-name/hp/hpp-centroidal-dynamics/package.nix
+@@ -0,0 +1,87 @@
++{
++  lib,
++  fetchFromGitHub,
++  stdenv,
++
++  pythonSupport ? false,
++  python3Packages,
++
++  # buildInputs
++  cddlib,
++  clp,
++  jrl-cmakemodules,
++  qpoases,
++
++  # propagatedBuildInputs
++  boost,
++  eigen,
++
++  nix-update-script,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "hpp-centroidal-dynamics";
++  version = "9.0.2";
++
++  src = fetchFromGitHub {
++    owner = "humanoid-path-planner";
++    repo = "hpp-centroidal-dynamics";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-evmvgfZpW6OHFzhQPfRZ8rmGLBsfgJ0j4oOsnfZDge0=";
++  };
++
++  outputs = [
++    "out"
++    "doc"
++  ];
++
++  nativeBuildInputs =
++    jrl-cmakemodules.docsNativeBuildInputs
++    ++ lib.optionals pythonSupport [
++      python3Packages.python
++    ];
++
++  buildInputs = [
++    cddlib
++    clp
++    jrl-cmakemodules
++    qpoases
++  ];
++
++  propagatedBuildInputs = [
++    eigen
++  ]
++  ++ lib.optionals pythonSupport [
++    python3Packages.boost
++    python3Packages.eigenpy
++  ]
++  ++ lib.optional (!pythonSupport) boost;
++
++  nativeCheckInputs = lib.optionals pythonSupport [
++    python3Packages.pythonImportsCheckHook
++  ];
++
++  cmakeFlags = jrl-cmakemodules.docsCmakeFlags ++ [
++    (lib.cmakeBool "BUILD_PYTHON_INTERFACE" pythonSupport)
++    (lib.cmakeBool "BUILD_TESTING" finalAttrs.doCheck)
++    (lib.cmakeBool "BUILD_WITH_CLP" true)
++  ];
++
++  doCheck = true;
++
++  pythonImportsCheck = [ "hpp_centroidal_dynamics" ];
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Utility classes to check the (robust) equilibrium of a system in contact with the environment.";
++    homepage = "https://github.com/humanoid-path-planner/hpp-centroidal-dynamics";
++    changelog = "https://github.com/humanoid-path-planner/hpp-centroidal-dynamics/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.bsd2;
++    maintainers = [ lib.maintainers.nim65s ];
++    platforms = lib.platforms.unix;
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index e092979777f3..4e468790c239 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7697,6 +7697,13 @@ self: super: with self; {
+ 
+   hpccm = callPackage ../development/python-modules/hpccm { };
+ 
++  hpp-centroidal-dynamics = toPythonModule (
++    pkgs.hpp-centroidal-dynamics.override {
++      pythonSupport = true;
++      python3Packages = self;
++    }
++  );
++
+   hs-dbus-signature = callPackage ../development/python-modules/hs-dbus-signature { };
+ 
+   hsaudiotag3k = callPackage ../development/python-modules/hsaudiotag3k { };

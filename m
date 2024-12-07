@@ -1,42 +1,58 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "theoparis" <theoparis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phpunit: 11.3.6 -> 11.5.0
-Date: Sat, 07 Dec 2024 03:54:44 +0000
-Message-ID: <362673.patch.f3cac64f4d78@nixpkgs.nixlore.dev>
-In-Reply-To: <362673@nixpkgs.nixlore.dev>
-References: <362673@nixpkgs.nixlore.dev>
+Subject: Build failure: python313Packages.curio
+Date: Sat, 07 Dec 2024 03:55:50 +0000
+Message-ID: <362674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362673/commits/f3cac64f4d786061008d1c5e1aa29e9092528af6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/362674
+X-GitHub-Login: theoparis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ph/phpunit/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Steps To Reproduce
 
-diff --git a/pkgs/by-name/ph/phpunit/package.nix b/pkgs/by-name/ph/phpunit/package.nix
-index dc3b9d470b2c..9bf5dc0a73c2 100644
---- a/pkgs/by-name/ph/phpunit/package.nix
-+++ b/pkgs/by-name/ph/phpunit/package.nix
-@@ -9,16 +9,16 @@
- 
- php.buildComposerProject2 (finalAttrs: {
-   pname = "phpunit";
--  version = "11.3.6";
-+  version = "11.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "sebastianbergmann";
-     repo = "phpunit";
-     rev = finalAttrs.version;
--    hash = "sha256-bJdatRBrORR7KPcpRVIPYo2picQSfh8Pa0waeOZAH8Q=";
-+    hash = "sha256-krlQu5zDxAjpM3zwaqty1p7ZJccnX8+Ru+AsXKSbcDY=";
-   };
- 
--  vendorHash = "sha256-wRgYEwbvvEGCp7/Rat+WUkvv04JqFHssHXtJjeQZo3o=";
-+  vendorHash = "sha256-kz8vSl9OO4kTSYlJa79fca5XVdhyUwVFCyvdJdbYLAQ=";
- 
-   passthru = {
-     updateScript = nix-update-script { };
+Steps to reproduce the behavior:
+
+1. build *python313Packages.yt-dlp*
+
+## Build log
+
+Build Log
+```
+       > ImportError while loading conftest '/private/tmp/nix-build-python3.13-curio-1.6.drv-0/curio-1.6/tests/conftest.py'.
+       > tests/conftest.py:5: in <module>
+       >     from curio.monitor import Monitor
+       > curio/monitor.py:58: in <module>
+       >     import telnetlib
+       > E   ModuleNotFoundError: No module named 'telnetlib'
+       For full logs, run 'nix log /nix/store/vcf3vqv5y4nsf1v5mass1xm1zgjbwpfm-python3.13-curio-1.6.drv'.
+error: 1 dependencies of derivation '/nix/store/hz2581hspvp2kx6s7vl3rxzzbx3ak648-python3.13-sniffio-1.3.1.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/1g86szsg9ag5kaj4vf4d3gp5q4hjapy4-python3.13-trio-0.26.2.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/6qy8s1vn6yzaf0gc995xv8zmabi6d8wi-python3.13-jeepney-0.8.0.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/hqhcvhdbv7n3i3bnbk7qa4vy9c1bpps2-python3.13-secretstorage-3.3.3.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/rp5m41kjmv8gk05qmq6h49jcck2g1k8b-yt-dlp-2024.12.3.drv' failed to build
+
+```
+## Additional context
+
+It seems like python-curio hasn't had a release since 2022 but commit in the master branch of curio from 2024 fixes the telnetlib issue...
+Related https://github.com/python-trio/sniffio/issues/34#issuecomment-2524851493
+
+## Metadata
+
+## Notify maintainers
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/362674

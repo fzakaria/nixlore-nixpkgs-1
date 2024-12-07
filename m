@@ -1,51 +1,60 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cargo-aoc: init at 0.3.8
-Date: Sat, 07 Dec 2024 16:05:41 +0000
-Message-ID: <362859@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cargo-aoc: init at 0.3.8
+Date: Sat, 07 Dec 2024 16:05:42 +0000
+Message-ID: <362859.patch.e07423c1c28c@nixpkgs.nixlore.dev>
+In-Reply-To: <362859@nixpkgs.nixlore.dev>
+References: <362859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362859
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362859/commits/e07423c1c28c23561d88f03f7175fbb1b3dd0169
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`cargo-aoc` is a simple CLI tool that aims to be a helper for [Advent of Code](https://adventofcode.com/).
-
-https://github.com/gobanos/cargo-aoc
-
-Closes #362526
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ca/cargo-aoc/package.nix | 35 +++++++++++++++++++++++++++
+ 1 file changed, 35 insertions(+)
+ create mode 100644 pkgs/by-name/ca/cargo-aoc/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/362859
-base-commit: afe27494fa8574f01a4024cf75ce855bf000a8e7
+diff --git a/pkgs/by-name/ca/cargo-aoc/package.nix b/pkgs/by-name/ca/cargo-aoc/package.nix
+new file mode 100644
+index 000000000000..d71415c26a68
+--- /dev/null
++++ b/pkgs/by-name/ca/cargo-aoc/package.nix
+@@ -0,0 +1,35 @@
++{
++  lib,
++  rustPlatform,
++  fetchCrate,
++  testers,
++  nix-update-script,
++  cargo-aoc,
++}:
++rustPlatform.buildRustPackage rec {
++  pname = "cargo-aoc";
++  version = "0.3.8";
++
++  src = fetchCrate {
++    inherit pname version;
++    hash = "sha256-5CjY91515GeLzmLJiGjfbBfIMPr32EA65X/rriKPWRY=";
++  };
++
++  cargoHash = "sha256-LhPsiO0Fnx9Tf+itaaVaO1XgqM00m+UQMlUJYY8isXY=";
++
++  passthru = {
++    tests.version = testers.testVersion { package = cargo-aoc; };
++    updateScript = nix-update-script { };
++  };
++
++  meta = {
++    description = "Simple CLI tool that aims to be a helper for Advent of Code";
++    homepage = "https://github.com/gobanos/cargo-aoc";
++    license = with lib.licenses; [
++      mit
++      asl20
++    ];
++    maintainers = with lib.maintainers; [ defelo ];
++    mainProgram = "cargo-aoc";
++  };
++}

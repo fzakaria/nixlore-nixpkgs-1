@@ -1,18 +1,23 @@
-From: "mirtlecn" <mirtlecn@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] rime-ice: init at 2024.05.21
-Date: Sat, 07 Dec 2024 09:00:22 +0000
-Message-ID: <342933.c2525040879@nixpkgs.nixlore.dev>
-In-Reply-To: <342933@nixpkgs.nixlore.dev>
-References: <342933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Mesa 24.3.1
+Date: Sat, 07 Dec 2024 13:29:16 +0000
+Message-ID: <342794.c2525113815@nixpkgs.nixlore.dev>
+In-Reply-To: <342794@nixpkgs.nixlore.dev>
+References: <342794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342933#issuecomment-2525040879
-X-GitHub-Login: mirtlecn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342794#issuecomment-2525113815
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, I am one of the core maintainers of rime-ice.
+Bisect claims that d209d800b7df2d4b05ea1266b14a47cba5da129b `treewide: mesa -> libgbm (where appropriate)` broke `xwayland` build in `staging` and `staging-next` as:
 
-- rime-ice uses the GPL-3.0-only license, as specified in its README.
-- I noticed that the package declaration states rime-data is a dependency of rime-ice, leading to some filename conflicts. In fact, an unmodified rime-ice does not rely on any other input method schemes. It only requires librime (version ≥ 1.85), librime-lua, and a compatible RIME frontend (e.g., ibus or fcitx5). If you choose to modify default.yaml, then rime-prelude would also be needed.
+```
+$ nix build --no-link -f. -L xwayland
+...
+xwayland> Run-time dependency dri found: NO (tried pkgconfig)
+xwayland> include/meson.build:9:10: ERROR: Dependency "dri" not found, tried pkgconfig
+xwayland> A full log can be found at /build/xwayland-24.1.4/build/meson-logs/meson-log.txt
+```

@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sudo-font: 2.0.0 -> 2.1
-Date: Sat, 07 Dec 2024 14:50:55 +0000
-Message-ID: <362664.merged.1733583055@nixpkgs.nixlore.dev>
-In-Reply-To: <362664@nixpkgs.nixlore.dev>
-References: <362664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] utm: 4.6.2 -> 4.6.3
+Date: Sat, 07 Dec 2024 14:51:47 +0000
+Message-ID: <362650.r2486608364@nixpkgs.nixlore.dev>
+In-Reply-To: <362650@nixpkgs.nixlore.dev>
+References: <362650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362664
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362650#pullrequestreview-2486608364
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f1ca3063b6fb7364980e2675fece1234e5684941.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

@@ -1,29 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "Tygo-van-den-Hurk" <Tygo-van-den-Hurk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Fix cross eval issues
-Date: Sat, 07 Dec 2024 16:45:42 +0000
-Message-ID: <362546.rc1874531438@nixpkgs.nixlore.dev>
-In-Reply-To: <362546.patch.266e22539baa@nixpkgs.nixlore.dev>
-References: <362546@nixpkgs.nixlore.dev> <362546.patch.266e22539baa@nixpkgs.nixlore.dev>
+Subject: Re: Package request: cargo-aoc
+Date: Sat, 07 Dec 2024 16:53:59 +0000
+Message-ID: <362526.c2525243980@nixpkgs.nixlore.dev>
+In-Reply-To: <362526@nixpkgs.nixlore.dev>
+References: <362526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362546#discussion_r1874531438
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/362526#issuecomment-2525243980
+X-GitHub-Login: Tygo-van-den-Hurk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
-> @@ -802,7 +802,7 @@ stdenv.mkDerivation ({
->          buildInputs =
->            otherBuildInputsSystem;
->          LANG = "en_US.UTF-8";
-> -        LOCALE_ARCHIVE = lib.optionalString (stdenv.hostPlatform.libc == "glibc") "${buildPackages.glibcLocales}/lib/locale/locale-archive";
-> +        LOCALE_ARCHIVE = lib.optionalString (stdenv.hostPlatform.libc == "glibc" && buildPackages.glibcLocales != null) "${buildPackages.glibcLocales}/lib/locale/locale-archive";
+First of all, thank you for making this!
 
-```suggestion
-        LOCALE_ARCHIVE = lib.optionalString (stdenv.buildPlatform.libc == "glibc") "${buildPackages.glibcLocales}/lib/locale/locale-archive";
-```
-
-This would make the condition the same we use in the actual builder, probably old code that never got fixed. `LOCALE_ARCHIVE` only influences the runtime so it makes no sense to set it based on host in the build environment.
-
-https://github.com/NixOS/nixpkgs/blob/e1bdae5eb8c5efd0da2ba8882c257b4a73137a58/pkgs/development/haskell-modules/generic-builder.nix#L855
+I wouldn't mind, however I'm not intimately familiar with packaging. I'd like to get better at this so if you could give me some pointers of what you usually look at to check that'd be nice and then I'll take another look. Without some hand holding I won't be of much use I'm afraid.

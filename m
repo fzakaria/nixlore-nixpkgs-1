@@ -1,58 +1,55 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.python-multipart: fix CVE-2024-53981
-Date: Sat, 07 Dec 2024 00:00:55 +0000
-Message-ID: <362621.patch.bb2a6df9771a@nixpkgs.nixlore.dev>
-In-Reply-To: <362621@nixpkgs.nixlore.dev>
-References: <362621@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] idris2Packages.pack: fix runtime building of Idris2 versions
+Date: Sat, 07 Dec 2024 00:01:29 +0000
+Message-ID: <362622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362621/commits/bb2a6df9771a4d46de694698efaf5e8b5915afca
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362622
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-multipart/default.nix              | 22 +++++++++++++++++++
- 1 file changed, 22 insertions(+)
+It was pointed out to me by someone trying to use Pack that you quickly hit problems at runtime given Pack's desire to build specific versions of the Idris2 compiler for itself -- these problems are fixed by making sure Pack has Idris2's requirements in its PATH/C_INCLUDE_PATH at runtime. We don't explicitly reference the `idris2` derivation's `nativeBuildInputs` because Pack doesn't need e.g. `makeWrapper` at runtime to build Idris2.
 
-diff --git a/pkgs/development/python-modules/python-multipart/default.nix b/pkgs/development/python-modules/python-multipart/default.nix
-index 12b1e19f2c5b..7ce47e885dac 100644
---- a/pkgs/development/python-modules/python-multipart/default.nix
-+++ b/pkgs/development/python-modules/python-multipart/default.nix
-@@ -1,6 +1,7 @@
- {
-   lib,
-   buildPythonPackage,
-+  fetchpatch2,
-   fetchPypi,
-   hatchling,
-   pytestCheckHook,
-@@ -27,6 +28,27 @@ buildPythonPackage rec {
-     hash = "sha256-BF4fmNcZwc4IXtf34e+djMyMAroCtVZtX3UhQQztWMs=";
-   };
- 
-+  patches = [
-+    (fetchpatch2 {
-+      name = "CVE-2024-53981-part1.patch";
-+      url = "https://github.com/Kludex/python-multipart/commit/9205a0ec8c646b9f705430a6bfb52bd957b76c19.patch?full_index=1";
-+      # undo the move of multipart/ to python_multipart/
-+      stripLen = 2;
-+      extraPrefix = "multipart/";
-+      includes = [ "multipart/multipart.py" ];
-+      hash = "sha256-n/b4lvHuK8pUsuanD8htnjOiUYgDhX1N7yHlqatCuAg=";
-+    })
-+    (fetchpatch2 {
-+      name = "CVE-2024-53981-part2.patch";
-+      url = "https://github.com/Kludex/python-multipart/commit/c4fe4d3cebc08c660e57dd709af1ffa7059b3177.patch?full_index=1";
-+      # undo the move of multipart/ to python_multipart/
-+      stripLen = 2;
-+      extraPrefix = "multipart/";
-+      includes = [ "multipart/multipart.py" ];
-+      hash = "sha256-k/9DwHWtv/srktCwaDUGoepIdgCk872OsZdcUKZ5bjg=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [ hatchling ];
- 
-   propagatedBuildInputs = [ six ];
+## Things done
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- idris2Packages.pack
+
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- idris2Packages.pack
+
+---
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/362622
+base-commit: a01ee2f7f3e0f33f6738b6f49d24d3653a415682

@@ -1,45 +1,89 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "karstx" <karstx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Doc: `nix-shell doc` doesn't work (only `nix develop .#nixpkgs-manual.shell` works) and the `redirects` complains `doc/build-helpers/fixed-point-arguments.chapter.md`
-Date: Sat, 07 Dec 2024 15:42:51 +0000
-Message-ID: <362850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] astyle: 3.6.4 -> 3.6.5
+Date: Sat, 07 Dec 2024 15:44:15 +0000
+Message-ID: <362653.c2525215776@nixpkgs.nixlore.dev>
+In-Reply-To: <362653@nixpkgs.nixlore.dev>
+References: <362653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/362850
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362653#issuecomment-2525215776
+X-GitHub-Login: karstx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-1. Both https://github.com/NixOS/nixpkgs/blob/master/doc/README.md and the Nixpkgs Manual build log is telling me to run `nix-shell doc` and run `redirects <identifier> <path>` after adding new documentation anchors, and doc/README.md also sais that `nix-shell doc` will provide a `devmode` command. None of the commands presented after invoking `nix-shell doc`.
-2. When I finally work around the above issue with `nix develop .#nixpkgs-manual.shell`, I typed `redirects add-content ex-build-helpers-mkLocalDerivation-migration doc/build-helpers/fixed-point-arguments.chapter.md`, and got `OSError: [Errno 30] Read-only file system: '/nix/store/nhx2zqvzxr10wzcn6zgx0y7ynzcgag7w-source/doc/redirects.json'`.
-3. Including the `redirects`-related instructions in the build error message is helpful but doesn't explain the `<path>` to use. The help message of `redirects` offers nothing but the available commands and the names of their parameters, which is not very helpful.
+## `nixpkgs-review` result
 
-Cc:
-@GetPsyched (author of #353513)
-@NixOS/documentation-team
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-### Steps to reproduce
-1. `cd` to the Nixpkgs code base.
-2. Check out my feature branch for #234651.
-3. Run `nix-shell doc` at the root of the Nixpkgs code base.
-4. Run `type redirects` and see error.
-5. Run `type devmode` and see error.
-6. Run `nix develop .#nixpkgs-manual.shell` get into the shell and get the above two commands.
-7. Run `redirects add-content ex-build-helpers-mkLocalDerivation-migration doc/build-helpers/fixed-point-arguments.chapter.md`
-8. See the following error messages:
-```
-Added new identifier: ex-build-helpers-mkLocalDerivation-migration
-Traceback (most recent call last):
-  File "/nix/store/74bkxpm7plcajxpn9ayhghwfgv0ddjhd-nixos-render-docs-redirects-0.0/bin/.redirects-wrapped", line 9, in <module>
-    sys.exit(main())
-             ^^^^^^
-  File "/nix/store/74bkxpm7plcajxpn9ayhghwfgv0ddjhd-nixos-render-docs-redirects-0.0/lib/python3.12/site-packages/nixos_render_docs_redirects/__init__.py", line 112, in main
-    with open(args.file, "w") as file:
-         ^^^^^^^^^^^^^^^^^^^^
-OSError: [Errno 30] Read-only file system: '/nix/store/nhx2zqvzxr10wzcn6zgx0y7ynzcgag7w-source/doc/redirects.json'
-```
-## Technical details
+Command: `nixpkgs-review pr 362653`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/362850
+### `x86_64-linux`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- kdePackages.umbrello
+- kdePackages.umbrello.debug
+- kdePackages.umbrello.dev
+- kdePackages.umbrello.devtools
+
+  :white_check_mark: 14 packages built:
+
+- astyle
+- kdePackages.kdev-php
+- kdePackages.kdev-php.debug
+- kdePackages.kdev-php.dev
+- kdePackages.kdev-php.devtools
+- kdePackages.kdev-python
+- kdePackages.kdev-python.debug
+- kdePackages.kdev-python.dev
+- kdePackages.kdev-python.devtools
+- kdePackages.kdevelop
+- kdePackages.kdevelop.debug
+- kdePackages.kdevelop.dev
+- kdePackages.kdevelop.devtools
+- libastyle
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- kdePackages.umbrello
+- kdePackages.umbrello.debug
+- kdePackages.umbrello.dev
+- kdePackages.umbrello.devtools
+
+  :white_check_mark: 14 packages built:
+
+- astyle
+- kdePackages.kdev-php
+- kdePackages.kdev-php.debug
+- kdePackages.kdev-php.dev
+- kdePackages.kdev-php.devtools
+- kdePackages.kdev-python
+- kdePackages.kdev-python.debug
+- kdePackages.kdev-python.dev
+- kdePackages.kdev-python.devtools
+- kdePackages.kdevelop
+- kdePackages.kdevelop.debug
+- kdePackages.kdevelop.dev
+- kdePackages.kdevelop.devtools
+- libastyle
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- astyle
+- libastyle
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- astyle
+- libastyle

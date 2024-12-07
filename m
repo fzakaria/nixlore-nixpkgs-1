@@ -1,38 +1,35 @@
 From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/21] hpp-plot: init at 9.0.2
-Date: Sat, 07 Dec 2024 22:26:21 +0000
-Message-ID: <362956.patch.f156d33390df@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/21] hpp-tutorial: init at 9.0.2
+Date: Sat, 07 Dec 2024 22:26:22 +0000
+Message-ID: <362956.patch.e0f66fc6c2ab@nixpkgs.nixlore.dev>
 In-Reply-To: <362956@nixpkgs.nixlore.dev>
 References: <362956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362956/commits/f156d33390df05c6107ffa1ad468e75b94dff315
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362956/commits/e0f66fc6c2ab2613e39bfb7365df043ed2c502bd
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/hp/hpp-plot/package.nix | 87 ++++++++++++++++++++++++++++
- pkgs/top-level/python-packages.nix   |  2 +
- 2 files changed, 89 insertions(+)
- create mode 100644 pkgs/by-name/hp/hpp-plot/package.nix
+ pkgs/by-name/hp/hpp-tutorial/package.nix | 62 ++++++++++++++++++++++++
+ pkgs/top-level/python-packages.nix       |  2 +
+ 2 files changed, 64 insertions(+)
+ create mode 100644 pkgs/by-name/hp/hpp-tutorial/package.nix
 
-diff --git a/pkgs/by-name/hp/hpp-plot/package.nix b/pkgs/by-name/hp/hpp-plot/package.nix
+diff --git a/pkgs/by-name/hp/hpp-tutorial/package.nix b/pkgs/by-name/hp/hpp-tutorial/package.nix
 new file mode 100644
-index 000000000000..c2bd6d549e8b
+index 000000000000..3181da00717b
 --- /dev/null
-+++ b/pkgs/by-name/hp/hpp-plot/package.nix
-@@ -0,0 +1,87 @@
++++ b/pkgs/by-name/hp/hpp-tutorial/package.nix
+@@ -0,0 +1,62 @@
 +{
 +  lib,
 +  fetchFromGitHub,
 +  stdenv,
 +
 +  # nativeBuildInputs
-+  fetchNpmDeps,
-+  nodejs,
-+  npmHooks,
 +  python3Packages,
 +
 +  # buildInputs
@@ -42,14 +39,14 @@ index 000000000000..c2bd6d549e8b
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "hpp-plot";
++  pname = "hpp-tutorial";
 +  version = "9.0.2";
 +
 +  src = fetchFromGitHub {
 +    owner = "humanoid-path-planner";
-+    repo = "hpp-plot";
++    repo = "hpp-tutorial";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-LSneHIYHwFT0DYFY/mS8AulXAPzlWn5csH+AWM7podA=";
++    hash = "sha256-LD+2e1vLY74i5u5sn0XUA0iyGTuRRLaYSa5q1m+Hc6Q=";
 +  };
 +
 +  outputs = [
@@ -59,41 +56,19 @@ index 000000000000..c2bd6d549e8b
 +
 +  nativeBuildInputs = jrl-cmakemodules.docsNativeBuildInputs ++ [
 +    python3Packages.python
-+    npmHooks.npmConfigHook
-+    nodejs
 +  ];
 +
 +  buildInputs = [
 +    jrl-cmakemodules
 +  ];
 +
-+  cmakeFlags = jrl-cmakemodules.docsCmakeFlags ++ [
-+    (lib.cmakeBool "BUILD_TESTING" finalAttrs.doCheck)
-+    (lib.cmakeBool "USE_JS" false) # build from nix not cmake
++  propagatedBuildInputs = [
++    python3Packages.hpp-gepetto-viewer
 +  ];
 +
-+  postPatch = ''
-+    # prepare npm offline cache
-+    mkdir -p node_modules
-+    cd src/web_app
-+    cp package.json package-lock.json ../..
-+    ln -s ../../node_modules
-+    cd -
-+  '';
-+
-+  npmDeps = fetchNpmDeps {
-+    name = "${finalAttrs.pname}-${finalAttrs.version}-npm-deps";
-+    src = finalAttrs.src + "/src/web_app/";
-+    hash = "sha256-GAYdugZFMygk0MXyXxf2wSsWRvn/aW4YeFH2v62IZjI=";
-+  };
-+  preBuild = ''
-+    cd ../src/web_app
-+    npm --offline run build
-+    cd -
-+  '';
-+  postInstall = ''
-+    cp -r ../src/web_app/dist $out/share/hpp-plot/webapp
-+  '';
++  cmakeFlags = jrl-cmakemodules.docsCmakeFlags ++ [
++    (lib.cmakeBool "BUILD_TESTING" finalAttrs.doCheck)
++  ];
 +
 +  doCheck = true;
 +
@@ -103,24 +78,24 @@ index 000000000000..c2bd6d549e8b
 +  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "Graphical utilities for constraint graphs in hpp-manipulation";
-+    homepage = "https://github.com/humanoid-path-planner/hpp-plot";
-+    changelog = "https://github.com/humanoid-path-planner/hpp-plot/releases/tag/${finalAttrs.src.tag}";
++    description = "Tutorial for humanoid path planner platform";
++    homepage = "https://github.com/humanoid-path-planner/hpp-tutorial";
++    changelog = "https://github.com/humanoid-path-planner/hpp-tutorial/releases/tag/${finalAttrs.src.tag}";
 +    license = lib.licenses.bsd2;
 +    maintainers = [ lib.maintainers.nim65s ];
 +    platforms = lib.platforms.unix;
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2855bf6fd379..df0af82b84f7 100644
+index df0af82b84f7..3969b78a56a9 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -7727,6 +7727,8 @@ self: super: with self; {
+@@ -7736,6 +7736,8 @@ self: super: with self; {
+     }
+   );
  
-   hpp-gepetto-viewer = toPythonModule (pkgs.hpp-gepetto-viewer.override { python3Packages = self; });
- 
-+  hpp-plot = toPythonModule (pkgs.hpp-plot.override { python3Packages = self; });
++  hpp-tutorial = toPythonModule (pkgs.hpp-tutorial.override { python3Packages = self; });
 +
-   hpp-romeo = toPythonModule (
-     pkgs.hpp-romeo.override {
+   hpp-universal-robot = toPythonModule (
+     pkgs.hpp-universal-robot.override {
        pythonSupport = true;

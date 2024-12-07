@@ -1,13 +1,13 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "jwillikers" <jwillikers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/rygel: add package option
-Date: Sat, 07 Dec 2024 12:09:45 +0000
-Message-ID: <355987.rc1874406366@nixpkgs.nixlore.dev>
-In-Reply-To: <355987.patch.0ba194b1a4e2@nixpkgs.nixlore.dev>
-References: <355987@nixpkgs.nixlore.dev> <355987.patch.0ba194b1a4e2@nixpkgs.nixlore.dev>
+Date: Sat, 07 Dec 2024 13:16:43 +0000
+Message-ID: <355987.rc1874414996@nixpkgs.nixlore.dev>
+In-Reply-To: <355987.rc1874406366@nixpkgs.nixlore.dev>
+References: <355987@nixpkgs.nixlore.dev> <355987.rc1874406366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355987#discussion_r1874406366
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355987#discussion_r1874414996
+X-GitHub-Login: jwillikers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 >    ###### implementation
 >    config = lib.mkIf config.services.gnome.rygel.enable {
 
-```suggestion
-  config = lib.mkIf cfg.enable {
-```
+Fixed.

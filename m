@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "chuangzhu" <chuangzhu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: sile, sile.dev sile.doc sile.man on darwin since 0.15.6
-Date: Sat, 07 Dec 2024 03:56:36 +0000
-Message-ID: <361005.closed.1733543796@nixpkgs.nixlore.dev>
-In-Reply-To: <361005@nixpkgs.nixlore.dev>
-References: <361005@nixpkgs.nixlore.dev>
+Subject: Re: GNOME does not support automatic brightness
+Date: Sat, 07 Dec 2024 04:32:46 +0000
+Message-ID: <360953.c2524866310@nixpkgs.nixlore.dev>
+In-Reply-To: <360953@nixpkgs.nixlore.dev>
+References: <360953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/361005
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/360953#issuecomment-2524866310
+X-GitHub-Login: chuangzhu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Probably need to add `hardware.sensor.iio.enable = true;` in your NixOS config

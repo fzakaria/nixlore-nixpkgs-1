@@ -1,89 +1,50 @@
-From: "spiage" <spiage@users.noreply.github.com>
+From: "Jo-Blade" <Jo-Blade@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: nixos/master after dab3496fa266e098d512accda47f2a80de40be73
-Date: Sat, 07 Dec 2024 23:51:24 +0000
-Message-ID: <362979@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] authenticator: 4.4.0 -> 4.5.0
+Date: Sat, 07 Dec 2024 23:55:11 +0000
+Message-ID: <362980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/362979
-X-GitHub-Login: spiage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362980
+X-GitHub-Login: Jo-Blade
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Steps To Reproduce
+- Upgrade authenticator to 4.5.0
+- Fixed camera not working after update to gnome 47 -> I just copied the preFixup from the "snapshot" package
 
-Steps to reproduce the behavior:
+Tested on my nixos x86/64 laptop running nixos-24.11 without issue
 
-nixos-rebuild from nixos/master
+## Things done
 
-## Build log
-```
-error:
-       … while calling the 'head' builtin
-         at /nix/store/cg1hv5zmplvj9bclk8h91ikrph4shaff-source/lib/attrsets.nix:1574:11:
-         1573|         || pred here (elemAt values 1) (head values) then
-         1574|           head values
-             |           ^
-         1575|         else
-
-       … while evaluating the attribute 'value'
-         at /nix/store/cg1hv5zmplvj9bclk8h91ikrph4shaff-source/lib/modules.nix:846:9:
-          845|     in warnDeprecation opt //
-          846|       { value = addErrorContext "while evaluating the option `${showOption loc}':" value;
-             |         ^
-          847|         inherit (res.defsFinal') highestPrio;
-
-       … while evaluating the option `system.build.toplevel':
-
-       … while evaluating definitions from `/nix/store/cg1hv5zmplvj9bclk8h91ikrph4shaff-source/nixos/modules/system/activation/top-level.nix':
-
-       … while evaluating the option `system.systemBuilderArgs':
-
-       … while evaluating definitions from `/nix/store/cg1hv5zmplvj9bclk8h91ikrph4shaff-source/nixos/modules/system/activation/activatable-system.nix':
-
-       … while evaluating the option `system.activationScripts.etc.text':
-
-       … while evaluating definitions from `/nix/store/cg1hv5zmplvj9bclk8h91ikrph4shaff-source/nixos/modules/system/etc/etc-activation.nix':
-
-       … while evaluating definitions from `/nix/store/cg1hv5zmplvj9bclk8h91ikrph4shaff-source/nixos/modules/system/etc/etc.nix':
-
-       … while evaluating the option `environment.etc.dbus-1.source':
-
-       (stack trace truncated; use '--show-trace' to show the full, detailed trace)
-
-       error: gnome2.glib has been removed, please use top-level glib
-```
-## Additional context
-
-## Metadata
-
-❯ nix-shell -p nix-info --run "nix-info -m"
-this path will be fetched (0.02 MiB download, 0.06 MiB unpacked):
-  /nix/store/m1p78gqlc0pw3sdbz3rdhklzm0g26g96-stdenv-linux
-copying path '/nix/store/m1p78gqlc0pw3sdbz3rdhklzm0g26g96-stdenv-linux' from 'https://cache.nixos.org'...
- - system: `"x86_64-linux"`
- - host os: `Linux 6.12.3, NixOS, 25.05 (Warbler), 25.05.20241207.4fbf61a`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.25.2`
- - channels(root): `""`
- - nixpkgs: `/nix/store/whm3kz1s6vrysjz58aw92d4b4aqkzzja-source`
-
-## Notify maintainers
-
-@jtojnar @maralorn @sternenseemann
-#360908
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/362979
+GitHub: https://github.com/NixOS/nixpkgs/pull/362980
+base-commit: 064ee2cb49669ddf6aa88c91cc84eb328159244a

@@ -1,49 +1,89 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "Reno Dakota" <paparodeo@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-24.11] Reapply: rav1e: remove build-time dependency on libgit2
-Date: Sat, 07 Dec 2024 06:26:38 +0000
-Message-ID: <362712@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Reapply: rav1e: remove build-time dependency on libgit2
+Date: Sat, 07 Dec 2024 06:26:39 +0000
+Message-ID: <362712.patch.fc2e1229c12a@nixpkgs.nixlore.dev>
+In-Reply-To: <362712@nixpkgs.nixlore.dev>
+References: <362712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362712
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362712/commits/fc2e1229c12a53919091a5a80da428017ac88d50
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+* rav1e: remove build-time dependency on libgit2
+
+* rav1e: use new Darwin SDK pattern
+
+* rav1e: removed unused cargo patch
+
+---------
+
+Co-authored-by: Theodore Ni <3806110+tjni@users.noreply.github.com>
 (cherry picked from commit b80ae990684936b8c84825e27929cb5b11483dec)
-
-Manual backport of https://github.com/NixOS/nixpkgs/pull/360999 as staging saw some other changes that weren't backported
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ra/rav1e/package.nix | 33 +++++++++++--------------------
+ 1 file changed, 12 insertions(+), 21 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/362712
-base-commit: 95406221afe53b5b6c2ca2018db2407a7c598f1e
+diff --git a/pkgs/by-name/ra/rav1e/package.nix b/pkgs/by-name/ra/rav1e/package.nix
+index e8834ac131e4..523b8e1de6a0 100644
+--- a/pkgs/by-name/ra/rav1e/package.nix
++++ b/pkgs/by-name/ra/rav1e/package.nix
+@@ -4,15 +4,10 @@
+   stdenv,
+   rustPlatform,
+   fetchCrate,
+-  pkg-config,
+   cargo-c,
+-  darwin,
+-  libgit2,
+-  libiconv,
+   nasm,
+   nix-update-script,
+   testers,
+-  zlib,
+   rav1e,
+ }:
+ 
+@@ -27,28 +22,24 @@ rustPlatform.buildRustPackage rec {
+ 
+   cargoHash = "sha256-VyQ6n2kIJ7OjK6Xlf0T0GNsBvgESRETzKZDZzAn8ZuY=";
+ 
+-  depsBuildBuild = [ pkg-config ];
+-
+   nativeBuildInputs = [
+     cargo-c
+-    libgit2
+     nasm
+   ];
+ 
+-  buildInputs =
+-    [ zlib ]
+-    ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-      libiconv
+-      darwin.apple_sdk.frameworks.Security
+-    ];
++  postPatch =
++    ''
++      # remove feature that requires libgit2 and is only used to print a version string
++      substituteInPlace Cargo.toml --replace-fail '"git_version",' ""
++    ''
++    + lib.optionalString (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64) ''
++      # Darwin uses `llvm-strip`, which results in link errors when using `-x` to strip the asm library
++      # and linking it with cctools ld64.
++      substituteInPlace build.rs --replace-fail '.arg("-x")' '.arg("-S")'
+ 
+-  # Darwin uses `llvm-strip`, which results in link errors when using `-x` to strip the asm library
+-  # and linking it with cctools ld64.
+-  postPatch = lib.optionalString (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64) ''
+-    substituteInPlace build.rs --replace-fail '.arg("-x")' '.arg("-S")'
+-    # Thin LTO doesn’t appear to work with Rust 1.79. rav1e fail to build when building fern.
+-    substituteInPlace Cargo.toml --replace-fail 'lto = "thin"' 'lto = "fat"'
+-  '';
++      # Thin LTO doesn’t appear to work with Rust 1.79. rav1e fail to build when building fern.
++      substituteInPlace Cargo.toml --replace-fail 'lto = "thin"' 'lto = "fat"'
++    '';
+ 
+   checkType = "debug";
+ 

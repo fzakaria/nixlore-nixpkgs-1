@@ -1,45 +1,38 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] python312Packages.django-q: use build-system/dependencies, correct used build-system
-Date: Sat, 07 Dec 2024 23:48:28 +0000
-Message-ID: <362977.patch.2d846e8b05d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] git-repo: 2.48 -> 2.49.3
+Date: Sat, 07 Dec 2024 23:48:29 +0000
+Message-ID: <362977.patch.39224b6372a5@nixpkgs.nixlore.dev>
 In-Reply-To: <362977@nixpkgs.nixlore.dev>
 References: <362977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362977/commits/2d846e8b05d94a0ffb6fc259df3136b6f222c672
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362977/commits/39224b6372a536755128376de0952c8da4cfac18
 X-GitHub-Login: nikolaizombie1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/django-q/default.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ pkgs/by-name/gi/git-repo/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/django-q/default.nix b/pkgs/development/python-modules/django-q/default.nix
-index 0cc7ea246e8c..51670368c577 100644
---- a/pkgs/development/python-modules/django-q/default.nix
-+++ b/pkgs/development/python-modules/django-q/default.nix
-@@ -17,7 +17,6 @@
-   pytestCheckHook,
-   pythonOlder,
-   redis,
--  setuptools,
- }:
+diff --git a/pkgs/by-name/gi/git-repo/package.nix b/pkgs/by-name/gi/git-repo/package.nix
+index 7a95582ee0ed..6d22522f82d5 100644
+--- a/pkgs/by-name/gi/git-repo/package.nix
++++ b/pkgs/by-name/gi/git-repo/package.nix
+@@ -4,13 +4,13 @@
  
- buildPythonPackage rec {
-@@ -38,12 +37,11 @@ buildPythonPackage rec {
-   # analog to https://github.com/NixOS/nixpkgs/pull/171200
-   patches = [ ./pep-621.patch ];
+ stdenv.mkDerivation rec {
+   pname = "git-repo";
+-  version = "2.48";
++  version = "2.49.3";
  
--  nativeBuildInputs = [
-+  build-system = [
-     poetry-core
--    setuptools
-   ];
+   src = fetchFromGitHub {
+     owner = "android";
+     repo = "tools_repo";
+     rev = "v${version}";
+-    hash = "sha256-BrdB6SqQlLRvXbfIXHqaKD+F/SBzqGru6ISkUrEnUeQ=";
++    hash = "sha256-DZtwQQg8jyanRx5JKYLTsn4v7IBJBIl9yQemVOioCPY=";
+   };
  
--  propagatedBuildInputs = [
-+  dependencies = [
-     django-picklefield
-     arrow
-     blessed
+   # Fix 'NameError: name 'ssl' is not defined'

@@ -1,47 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] materialize: 0.84.2 -> 0.87.2
-Date: Sat, 07 Dec 2024 11:33:43 +0000
-Message-ID: <362138.c2525080053@nixpkgs.nixlore.dev>
-In-Reply-To: <362138@nixpkgs.nixlore.dev>
-References: <362138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yt-dlp: 2024.12.3 -> 2024.12.6
+Date: Sat, 07 Dec 2024 11:36:07 +0000
+Message-ID: <362486.merged.1733571367@nixpkgs.nixlore.dev>
+In-Reply-To: <362486@nixpkgs.nixlore.dev>
+References: <362486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362138#issuecomment-2525080053
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362486
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 362138`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- materialize
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- materialize
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- materialize
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- materialize
+Merged into master as 4b3a232f21c74d51d8046f22e4ea8eeaf83509b0.

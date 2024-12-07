@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.psd-tools: 1.10.2 -> 1.10.4
-Date: Sat, 07 Dec 2024 17:59:25 +0000
-Message-ID: <362890.patch.22d51a3f2ce0@nixpkgs.nixlore.dev>
-In-Reply-To: <362890@nixpkgs.nixlore.dev>
-References: <362890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-aoc: init at 0.3.8
+Date: Sat, 07 Dec 2024 18:00:28 +0000
+Message-ID: <362859.rc1874541141@nixpkgs.nixlore.dev>
+In-Reply-To: <362859.patch.e07423c1c28c@nixpkgs.nixlore.dev>
+References: <362859@nixpkgs.nixlore.dev> <362859.patch.e07423c1c28c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362890/commits/22d51a3f2ce00d846232ef3f37760db5f0e03c53
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362859#discussion_r1874541141
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/psd-tools/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/ca/cargo-aoc/package.nix b/pkgs/by-name/ca/cargo-aoc/package.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +    repo = "cargo-aoc";
+> +    rev = version;
+> +    hash = "sha256-k9Lm91+Bk6EC8+KfEXhSs4ki385prZ6Vbs6W+18aZSI=";
+> +  };
+> +
+> +  cargoHash = "sha256-DKP9YMbVojK7w5pkX/gok4PG6WUjhqUdvTwSir05d0s=";
+> +
+> +  buildInputs = lib.optionals stdenv.isDarwin [
 
-diff --git a/pkgs/development/python-modules/psd-tools/default.nix b/pkgs/development/python-modules/psd-tools/default.nix
-index f196ef52a1ea..827733a8a66d 100644
---- a/pkgs/development/python-modules/psd-tools/default.nix
-+++ b/pkgs/development/python-modules/psd-tools/default.nix
-@@ -19,7 +19,7 @@
- 
- buildPythonPackage rec {
-   pname = "psd-tools";
--  version = "1.10.2";
-+  version = "1.10.4";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -27,8 +27,8 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "psd-tools";
-     repo = pname;
--    rev = "refs/tags/v${version}";
--    hash = "sha256-vBDFKWNksF8/h5Jp1VOxVWgAzPdOLhv0iDrNDVXzm54=";
-+    tag = "v${version}";
-+    hash = "sha256-62Q8eMPPW12HnoBDwAM3+48BEarEqLzEnHcG3TR5XDc=";
-   };
- 
-   build-system = [
+this shouldn't need to be included with the new darwin SDK pattern. See https://github.com/NixOS/nixpkgs/issues/354146, specifically the first migration example.

@@ -1,15 +1,17 @@
 From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.art: 6.3 -> 6.4
-Date: Sat, 07 Dec 2024 07:07:59 +0000
-Message-ID: <359512.merged.1733555279@nixpkgs.nixlore.dev>
-In-Reply-To: <359512@nixpkgs.nixlore.dev>
-References: <359512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.tinydb: 4.8.0 -> 4.8.2
+Date: Sat, 07 Dec 2024 07:08:32 +0000
+Message-ID: <359124.r2486421210@nixpkgs.nixlore.dev>
+In-Reply-To: <359124@nixpkgs.nixlore.dev>
+References: <359124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359512
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359124#pullrequestreview-2486421210
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8028c0ca4012d58e2d67ed40fec24767d8072ac1.
+Approved.
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

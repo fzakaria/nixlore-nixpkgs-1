@@ -1,15 +1,19 @@
-From: "codgician" <codgician@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] open-webui: 0.4.7 -> 0.4.8
-Date: Sat, 07 Dec 2024 16:24:16 +0000
-Message-ID: <362849.c2525235107@nixpkgs.nixlore.dev>
-In-Reply-To: <362849@nixpkgs.nixlore.dev>
-References: <362849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.11] timeshift: format expressions and sort dependencies alphabetically
+Date: Sat, 07 Dec 2024 16:27:10 +0000
+Message-ID: <362860.r2486648017@nixpkgs.nixlore.dev>
+In-Reply-To: <362860@nixpkgs.nixlore.dev>
+References: <362860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362849#issuecomment-2525235107
-X-GitHub-Login: codgician
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362860#pullrequestreview-2486648017
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build open-webui
+Approved.
+
+`timeshift-launcher` runs on my x86_64-linux NixOS system.
+
+Reviewed-by: ShamrockLee <ShamrockLee@users.noreply.github.com>

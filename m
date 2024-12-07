@@ -1,43 +1,50 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] lowdown: 1.2.0 -> 1.3.1 (#360988)
-Date: Sat, 07 Dec 2024 23:47:22 +0000
-Message-ID: <362977.patch.a747b6437e47@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] jenkins: 2.462.3 -> 2.479.2 (#360869)
+Date: Sat, 07 Dec 2024 23:47:23 +0000
+Message-ID: <362977.patch.cb0011e0eae4@nixpkgs.nixlore.dev>
 In-Reply-To: <362977@nixpkgs.nixlore.dev>
 References: <362977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362977/commits/a747b6437e4752f41a9cf9ca243bdb383557446f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362977/commits/cb0011e0eae46bd38c518d1c6421b4ee259e76da
 X-GitHub-Login: nikolaizombie1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-lowdown: 1.2.0 -> 1.3.0
+Fixes CVE-2024-47855.
+https://www.jenkins.io/security/advisory/2024-11-27/#SECURITY-3463
 
-Changes:
-- https://github.com/kristapsdz/lowdown/releases/tag/VERSION_1_3_0
-- https://github.com/kristapsdz/lowdown/releases/tag/VERSION_1_3_1
+Changelog:
+https://www.jenkins.io/changelog-stable/#v2.479.2
 ---
- pkgs/by-name/lo/lowdown/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/je/jenkins/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/lo/lowdown/package.nix b/pkgs/by-name/lo/lowdown/package.nix
-index 5477be8743c4..9a35c1aead22 100644
---- a/pkgs/by-name/lo/lowdown/package.nix
-+++ b/pkgs/by-name/lo/lowdown/package.nix
-@@ -8,13 +8,13 @@
+diff --git a/pkgs/by-name/je/jenkins/package.nix b/pkgs/by-name/je/jenkins/package.nix
+index e9cf1a7d1f11..f1632ec1482e 100644
+--- a/pkgs/by-name/je/jenkins/package.nix
++++ b/pkgs/by-name/je/jenkins/package.nix
+@@ -4,11 +4,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "lowdown${lib.optionalString (stdenv.hostPlatform.isDarwin && !enableDarwinSandbox) "-unsandboxed"}";
--  version = "1.2.0";
-+  version = "1.3.1";
- 
-   outputs = [ "out" "lib" "dev" "man" ];
+   pname = "jenkins";
+-  version = "2.462.3";
++  version = "2.479.2";
  
    src = fetchurl {
-     url = "https://kristaps.bsd.lv/lowdown/snapshots/lowdown-${version}.tar.gz";
--    hash = "sha512-D50eoU95ref2Q6jfRCktgiL8j7143Kuv3RxUWbzBZl9aWjyh0nKnjgl709dMM/YQwCl9PDnmYHhYH6J3ULsnXg==";
-+    hash = "sha512-hzkQE+i39HNQF0Vn/RfoVaipt8XYCSy5XVD7i7b21WfPLmY4t/2k+yXQ7btZkmAav3t5iuWrV79xpCooZTnsaQ==";
+     url = "https://get.jenkins.io/war-stable/${version}/jenkins.war";
+-    hash = "sha256-PlO1KoFkBeOxCtB/HEjNDLXLP4kyB+9/neKEFYBrk8E=";
++    hash = "sha256-F3wsAz8NOuQUjmAdD9raYBEtg/JQUh86Cg/ZfLsTjb0=";
    };
  
-   nativeBuildInputs = [ which dieHook ]
+   nativeBuildInputs = [ makeWrapper ];
+@@ -56,7 +56,7 @@ stdenv.mkDerivation rec {
+       if [ ! "$oldVersion" = "$version" ]; then
+         update-source-version jenkins "$version" "$hash"
+         nixpkgs="$(git rev-parse --show-toplevel)"
+-        default_nix="$nixpkgs/pkgs/development/tools/continuous-integration/jenkins/default.nix"
++        default_nix="$nixpkgs/pkgs/by-name/je/jenkins/package.nix"
+         nixfmt "$default_nix"
+       else
+         echo "jenkins is already up-to-date"

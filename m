@@ -1,13 +1,13 @@
-From: "jlamur" <jlamur@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/41] nixos-rebuild-ng: implement the remaining missing features
-Date: Sat, 07 Dec 2024 21:56:36 +0000
-Message-ID: <360215.rc1874569990@nixpkgs.nixlore.dev>
-In-Reply-To: <360215.patch.c4902dad75f9@nixpkgs.nixlore.dev>
-References: <360215@nixpkgs.nixlore.dev> <360215.patch.c4902dad75f9@nixpkgs.nixlore.dev>
+Date: Sat, 07 Dec 2024 22:06:04 +0000
+Message-ID: <360215.rc1874571209@nixpkgs.nixlore.dev>
+In-Reply-To: <360215.rc1874569990@nixpkgs.nixlore.dev>
+References: <360215@nixpkgs.nixlore.dev> <360215.rc1874569990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360215#discussion_r1874569990
-X-GitHub-Login: jlamur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360215#discussion_r1874571209
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,13 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +            "nix-instantiate",
 > +            "--raw",
 
-Is that a new flag to `nix-instantiate`?
+Almost sure that this was a brain fart, sorry. I think `--raw` is only for the new CLI.
 
-On `nixos-24.11` with nix `2.24.10` I get the following error:
-```
-$ nixos-rebuild-ng build -f ../default.nix -A bob --target-host bob --build-host bob -vv
-building the system configuration...
-debug: nixos_rebuild.process: calling run with args=['nix-instantiate', '--raw', PosixPath('../default.nix'), '--attr', 'bob.config.system.build.toplevel', '-vv'], kwargs={'stdout': -1}, extra_env=None
-error: unrecognised flag '--raw'
-Try 'nix-instantiate --help' for more information.
-```
+I will take a look once I get home and should push a fix in #361750.

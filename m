@@ -1,15 +1,17 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: traccar-server + traccar-web
-Date: Thu, 05 Dec 2024 07:56:35 +0000
-Message-ID: <261879.closed.1733385395@nixpkgs.nixlore.dev>
-In-Reply-To: <261879@nixpkgs.nixlore.dev>
-References: <261879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quakespasm: 0.96.0 -> 0.96.3
+Date: Sat, 07 Dec 2024 20:46:26 +0000
+Message-ID: <261759.c2525306041@nixpkgs.nixlore.dev>
+In-Reply-To: <261759@nixpkgs.nixlore.dev>
+References: <261759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/261879
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261759#issuecomment-2525306041
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> Launcher UI does not appear on aarch64-darwin :/
+
+Is it better by now?

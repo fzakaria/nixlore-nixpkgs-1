@@ -1,17 +1,48 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typstyle: 0.12.7 -> 0.12.8
-Date: Sat, 07 Dec 2024 11:10:01 +0000
-Message-ID: <362752.r2486480767@nixpkgs.nixlore.dev>
-In-Reply-To: <362752@nixpkgs.nixlore.dev>
-References: <362752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord: bump all versions
+Date: Sat, 07 Dec 2024 11:21:47 +0000
+Message-ID: <362751.c2525077102@nixpkgs.nixlore.dev>
+In-Reply-To: <362751@nixpkgs.nixlore.dev>
+References: <362751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362752#pullrequestreview-2486480767
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362751#issuecomment-2525077102
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 362751`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- discord-canary
+- discord-development
+- discord-ptb
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- discord
+- discord-canary
+- discord-development
+- discord-ptb
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- discord
+- discord-canary
+- discord-development
+- discord-ptb

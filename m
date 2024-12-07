@@ -1,40 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-tally: 1.0.50 -> 1.0.56
-Date: Sat, 07 Dec 2024 21:18:41 +0000
-Message-ID: <362935.patch.86c2777828df@nixpkgs.nixlore.dev>
-In-Reply-To: <362935@nixpkgs.nixlore.dev>
-References: <362935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd-resolved: add `Dns` option to allow users to use `DoT`.
+Date: Sat, 07 Dec 2024 21:18:46 +0000
+Message-ID: <362613.rc1874565517@nixpkgs.nixlore.dev>
+In-Reply-To: <362613.patch.9fbd4b2548a6@nixpkgs.nixlore.dev>
+References: <362613@nixpkgs.nixlore.dev> <362613.patch.9fbd4b2548a6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362935/commits/86c2777828df32d2fc4a1163028d034b3bc95c48
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362613#discussion_r1874565517
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cargo-tally/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/system/boot/resolved.nix b/nixos/modules/system/boot/resolved.nix
+> @@ -16,6 +16,7 @@ let
+>      ${optionalString (cfg.domains != [])
+>        "Domains=${concatStringsSep " " cfg.domains}"}
+>      LLMNR=${cfg.llmnr}
+> +    DNS=${cfg.dns}
 
-diff --git a/pkgs/by-name/ca/cargo-tally/package.nix b/pkgs/by-name/ca/cargo-tally/package.nix
-index 92127031c8a5..007ee27cdaf2 100644
---- a/pkgs/by-name/ca/cargo-tally/package.nix
-+++ b/pkgs/by-name/ca/cargo-tally/package.nix
-@@ -2,14 +2,14 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-tally";
--  version = "1.0.50";
-+  version = "1.0.56";
- 
-   src = fetchCrate {
-     inherit pname version;
--    hash = "sha256-kU2SmD51enAyRzzpPJunMKloKS1m7zwEqk2kMX94s7U=";
-+    hash = "sha256-IB1OoS9pdFHFewLfeu1cVCffLGtPvCJlVkIBZxtBkm4=";
-   };
- 
--  cargoHash = "sha256-tWMiAb50znyZS77Qcp5dUjPr7qnODjiEFunIyDOde8s=";
-+  cargoHash = "sha256-uPlilomHib10/v2HKBjU/ln0B4QkKpFJPpKf37RO7Oo=";
- 
-   buildInputs = lib.optionals stdenv.hostPlatform.isDarwin (with darwin.apple_sdk_11_0.frameworks; [
-     DiskArbitration
+I'm not sure that it will work as is, how about this instead?
+```suggestion
+    ${optionalString (cfg.dns != [])
+      "DNS=${concatStringsSep " " cfg.dns}"}
+```

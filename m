@@ -1,40 +1,49 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zvbi: 0.2.42-unstable-2024-11-29 -> 0.2.43
-Date: Sat, 07 Dec 2024 06:25:23 +0000
-Message-ID: <362711.patch.323024eee23a@nixpkgs.nixlore.dev>
-In-Reply-To: <362711@nixpkgs.nixlore.dev>
-References: <362711@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-24.11] Reapply: rav1e: remove build-time dependency on libgit2
+Date: Sat, 07 Dec 2024 06:26:38 +0000
+Message-ID: <362712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362711/commits/323024eee23a9c87b091531d30575c6bd761ea24
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362712
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/zapping-vbi/zvbi/compare/v0.2.42...v0.2.43
----
- pkgs/by-name/zv/zvbi/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+(cherry picked from commit b80ae990684936b8c84825e27929cb5b11483dec)
 
-diff --git a/pkgs/by-name/zv/zvbi/package.nix b/pkgs/by-name/zv/zvbi/package.nix
-index 97c4c54c7dab..d645c1260017 100644
---- a/pkgs/by-name/zv/zvbi/package.nix
-+++ b/pkgs/by-name/zv/zvbi/package.nix
-@@ -12,13 +12,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "zvbi";
--  version = "0.2.42-unstable-2024-11-29";
-+  version = "0.2.43";
- 
-   src = fetchFromGitHub {
-     owner = "zapping-vbi";
-     repo = "zvbi";
--    rev = "f3aca6cb9eaf2b4f1fd28e94563db4773b98dfca";
--    hash = "sha256-SG+MXauK4bZ1IMxklVt5R2y864Zs3MjGtpfN4np7xiE=";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-Pj37lJSa1spjC/xrf+yu/ecFCuajb8ingszp6ib2WC8=";
-   };
- 
-   nativeBuildInputs = [
+Manual backport of https://github.com/NixOS/nixpkgs/pull/360999 as staging saw some other changes that weren't backported
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/362712
+base-commit: 95406221afe53b5b6c2ca2018db2407a7c598f1e

@@ -1,13 +1,13 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.pymupdf: fix "mupdf not found" import error
-Date: Fri, 06 Dec 2024 09:44:24 +0000
-Message-ID: <334596.rc1872945917@nixpkgs.nixlore.dev>
+Date: Sat, 07 Dec 2024 05:37:26 +0000
+Message-ID: <334596.rc1874332633@nixpkgs.nixlore.dev>
 In-Reply-To: <334596.rc1718169415@nixpkgs.nixlore.dev>
 References: <334596@nixpkgs.nixlore.dev> <334596.rc1718169415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334596#discussion_r1872945917
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334596#discussion_r1874332633
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -  propagatedBuildInputs = [ mupdf-cxx ];
 > +  propagatedBuildInputs = [ (toPythonModule mupdf-cxx) ];
 
-Yes, `dependencies` would be best. However it is currently roughly equivalent to `propagatedBuildInputs` anyway.
+`dependencies` sounds correct to me.

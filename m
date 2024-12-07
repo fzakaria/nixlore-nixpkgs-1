@@ -1,16 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] update-python-libraries: migrate git revs to tag
-Date: Sat, 07 Dec 2024 07:46:48 +0000
-Message-ID: <362222.c2524992369@nixpkgs.nixlore.dev>
-In-Reply-To: <362222@nixpkgs.nixlore.dev>
-References: <362222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.globus-sdk: 3.48.0 -> 3.49.0
+Date: Sat, 07 Dec 2024 07:59:56 +0000
+Message-ID: <362405.c2524996129@nixpkgs.nixlore.dev>
+In-Reply-To: <362405@nixpkgs.nixlore.dev>
+References: <362405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362222#issuecomment-2524992369
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362405#issuecomment-2524996129
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for working on and reviewing this change!
-I just found [the context](https://github.com/NixOS/nixpkgs/pull/355973) for this PR. I think it's fine.
+@NixOS/nixpkgs-merge-bot merge

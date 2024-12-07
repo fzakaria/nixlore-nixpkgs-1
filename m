@@ -1,45 +1,68 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "anund" <anund@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.transformers: fix darwin by skipping torch.distributed import
-Date: Sat, 07 Dec 2024 10:59:33 +0000
-Message-ID: <362768.patch.d842a192cbe0@nixpkgs.nixlore.dev>
-In-Reply-To: <362768@nixpkgs.nixlore.dev>
-References: <362768@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nerd-fonts: improve alias throw to give example migration
+Date: Sat, 07 Dec 2024 11:04:10 +0000
+Message-ID: <362769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362768/commits/d842a192cbe0ae0d216c089412027b2698038263
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362769
+X-GitHub-Login: anund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/transformers/default.nix            | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+`nerdfonts` change to `nerd-fonts` requires users to find additional information to figure out what exactly the change required is. They can dig around in the repl for autocomplete but likely need to search for the error online. Save that time with a mechanical example migration.
 
-diff --git a/pkgs/development/python-modules/transformers/default.nix b/pkgs/development/python-modules/transformers/default.nix
-index 06508471a619..e9b312cf2c59 100644
---- a/pkgs/development/python-modules/transformers/default.nix
-+++ b/pkgs/development/python-modules/transformers/default.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  stdenv,
-   buildPythonPackage,
-   fetchFromGitHub,
- 
-@@ -68,6 +69,15 @@ buildPythonPackage rec {
-     hash = "sha256-TQQ+w+EH/KWLE7iaaAHGxfE74hCiLXcqlIr1TIBFGvo=";
-   };
- 
-+  # torch.distributed is not available on darwin
-+  # Fix submitted upstream in https://github.com/huggingface/transformers/pull/35133
-+  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
-+    substituteInPlace src/transformers/pytorch_utils.py \
-+      --replace-fail \
-+        'if is_torch_greater_or_equal("2.5"):' \
-+        'if False:'
-+  '';
-+
-   build-system = [ setuptools ];
- 
-   dependencies = [
+Changes error message from:
+```
+     error: nerdfonts has been separated into individual font packages under the namespace nerd-fonts. To list all fonts use `builtins.filter lib.attrsets.isDerivation (builtins.attrValues pkgs.nerd-fonts)`
+```
+to
+```
+     error: nerdfonts has been separated into individual font packages under the namespace nerd-fonts.
+           For example change:
+             fonts.packages = [
+               ...
+               (pkgs.nerdfonts.override { fonts = [ "0xproto" "DroidSansMono" ]; })
+             ]
+           to
+             fonts.packages = [
+               ...
+               pkgs.nerd-fonts._0xproto
+               pkgs.nerd-fonts.droid_sans_mono
+             ]
+           or for all fonts
+             font.packages = [ ... ] ++ builtins.filter lib.attrsets.isDerivation (builtins.attrValues pkgs.nerd-fonts)
+```
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/362769
+base-commit: 69590ca7f40bd8a2673067df23b8d6f87949c9e9

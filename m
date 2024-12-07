@@ -1,23 +1,17 @@
-From: "Ben9986" <Ben9986@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] onedrive: patch to fix openssl error
-Date: Sat, 07 Dec 2024 14:32:49 +0000
-Message-ID: <362601.rc1874497204@nixpkgs.nixlore.dev>
-In-Reply-To: <362601.rc1874240831@nixpkgs.nixlore.dev>
-References: <362601@nixpkgs.nixlore.dev> <362601.rc1874240831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tinymist: 0.12.8 -> 0.12.10
+Date: Sat, 07 Dec 2024 14:33:18 +0000
+Message-ID: <362756.r2486605777@nixpkgs.nixlore.dev>
+In-Reply-To: <362756@nixpkgs.nixlore.dev>
+References: <362756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362601#discussion_r1874497204
-X-GitHub-Login: Ben9986
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362756#pullrequestreview-2486605777
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/on/onedrive/package.nix b/pkgs/by-name/on/onedrive/package.nix
-> @@ -17,7 +18,7 @@
->  
->  stdenv.mkDerivation (finalAttrs: {
->    pname = "onedrive";
-> -  version = "2.5.3";
-> +  version = "2.5.3-1";
+Approved.
 
-Okay yeh that makes sense. Will I just leave as 2.5.3 anyway? Sounds like a larger discussion for nixpkgs to implement -x versions
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

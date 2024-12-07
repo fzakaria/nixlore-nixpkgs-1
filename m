@@ -1,21 +1,15 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] listmonk: 3.0.0 -> 4.1.0
-Date: Sat, 07 Dec 2024 23:34:42 +0000
-Message-ID: <360025.r2486699175@nixpkgs.nixlore.dev>
-In-Reply-To: <360025@nixpkgs.nixlore.dev>
-References: <360025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.cabal2nix-unstable: 2024-10-17 -> 2024-11-13
+Date: Sat, 07 Dec 2024 23:37:54 +0000
+Message-ID: <359831.closed.1733614674@nixpkgs.nixlore.dev>
+In-Reply-To: <359831@nixpkgs.nixlore.dev>
+References: <359831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360025#pullrequestreview-2486699175
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359831
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-I'm entirely sure if anything is breaking here, but according to upstream
-
-> v4 is a major upgrade from prior versions with significant changes to certain important features and behaviour
-
-I think this makes it worthy of a release note, probably linking to their [migration guide](https://listmonk.app/docs/upgrade/#upgrading-to-v4xx)
+Closed without merging.

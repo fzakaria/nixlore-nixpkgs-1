@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.sarif-tools: 3.0.2 -> 3.0.4
-Date: Sat, 07 Dec 2024 14:49:03 +0000
-Message-ID: <362679.closed.1733582943@nixpkgs.nixlore.dev>
-In-Reply-To: <362679@nixpkgs.nixlore.dev>
-References: <362679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-show-asm: 0.2.41 -> 0.2.42
+Date: Sat, 07 Dec 2024 14:49:43 +0000
+Message-ID: <362670.r2486608086@nixpkgs.nixlore.dev>
+In-Reply-To: <362670@nixpkgs.nixlore.dev>
+References: <362670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362679
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362670#pullrequestreview-2486608086
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

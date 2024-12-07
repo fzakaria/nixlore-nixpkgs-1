@@ -1,23 +1,17 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Fix cross eval issues
-Date: Sat, 07 Dec 2024 16:42:53 +0000
-Message-ID: <362546.rc1874531156@nixpkgs.nixlore.dev>
-In-Reply-To: <362546.rc1874530662@nixpkgs.nixlore.dev>
-References: <362546@nixpkgs.nixlore.dev> <362546.rc1874530662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] julia-bin: autoPatchelf manually to avoid mangling cache
+Date: Sat, 07 Dec 2024 16:44:16 +0000
+Message-ID: <362412.c2525241056@nixpkgs.nixlore.dev>
+In-Reply-To: <362412@nixpkgs.nixlore.dev>
+References: <362412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362546#discussion_r1874531156
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362412#issuecomment-2525241056
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/cpython/2.7/default.nix b/pkgs/development/interpreters/python/cpython/2.7/default.nix
-> @@ -204,7 +204,7 @@ let
->    ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
->      "--disable-toolbox-glue"
->    ] ++ lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
-> -    "PYTHON_FOR_BUILD=${lib.getBin buildPackages.python}/bin/python"
-> +    "PYTHON_FOR_BUILD=${lib.getBin buildPackages.python2}/bin/python"
+> `julia_19-bin` and `julia_110-bin` are both failing for me with the BLAS test we talked about before. Maybe we should disable this test?
 
-Strangely, `buildPackages.python27` doesn't have `meta.mainProgram` set, so `lib.getExe buildPackages.python27` doesn't work.
+I think we shouldn't. Since it's really failing failing, it would give out wrong computations on failing platforms, which is detrimental if you rely on it to be correct.

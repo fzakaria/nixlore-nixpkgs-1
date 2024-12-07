@@ -1,19 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/cinnamon: Add x-cinnamon-mimeapps.list
-Date: Sat, 07 Dec 2024 16:19:45 +0000
-Message-ID: <362432.r2486633374@nixpkgs.nixlore.dev>
-In-Reply-To: <362432@nixpkgs.nixlore.dev>
-References: <362432@nixpkgs.nixlore.dev>
+Subject: Re: Package request: cargo-aoc
+Date: Sat, 07 Dec 2024 16:24:19 +0000
+Message-ID: <362526.c2525235123@nixpkgs.nixlore.dev>
+In-Reply-To: <362526@nixpkgs.nixlore.dev>
+References: <362526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362432#pullrequestreview-2486633374
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/362526#issuecomment-2525235123
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM.
-
-Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
+@Tygo-van-den-Hurk I created a pull request at #362859, maybe you could have a look at it?

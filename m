@@ -1,50 +1,71 @@
-From: "Jo-Blade" <Jo-Blade@users.noreply.github.com>
+From: "Jo-Blade" <bladeur13@free.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] authenticator: 4.4.0 -> 4.5.0
-Date: Sat, 07 Dec 2024 23:55:11 +0000
-Message-ID: <362980@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] authenticator: 4.4.0 -> 4.5.0
+Date: Sat, 07 Dec 2024 23:55:12 +0000
+Message-ID: <362980.patch.a94932dd4a33@nixpkgs.nixlore.dev>
+In-Reply-To: <362980@nixpkgs.nixlore.dev>
+References: <362980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362980
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362980/commits/a94932dd4a33de1138fba6cad311040628d42715
 X-GitHub-Login: Jo-Blade
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Upgrade authenticator to 4.5.0
-- Fixed camera not working after update to gnome 47 -> I just copied the preFixup from the "snapshot" package
-
-Tested on my nixos x86/64 laptop running nixos-24.11 without issue
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/au/authenticator/package.nix | 18 +++++++++++++++---
+ 1 file changed, 15 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/362980
-base-commit: 064ee2cb49669ddf6aa88c91cc84eb328159244a
+diff --git a/pkgs/by-name/au/authenticator/package.nix b/pkgs/by-name/au/authenticator/package.nix
+index 57e8b7620731..8a4779d649a0 100644
+--- a/pkgs/by-name/au/authenticator/package.nix
++++ b/pkgs/by-name/au/authenticator/package.nix
+@@ -20,26 +20,36 @@
+ , sqlite
+ , wayland
+ , zbar
++, glycin-loaders
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "authenticator";
+-  version = "4.4.0";
++  version = "4.5.0";
+ 
+   src = fetchFromGitLab {
+     domain = "gitlab.gnome.org";
+     owner = "World";
+     repo = "Authenticator";
+     rev = version;
+-    hash = "sha256-LNYhUDV5nM46qx29xXE6aCEdBo7VnwT61YgAW0ZXW30=";
++    hash = "sha256-g4+ntBuAEH9sj61CiS5t95nMfCgaWJTgiwRXtwrUTs0=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoTarball {
+     inherit src;
+     name = "${pname}-${version}";
+-    hash = "sha256-ntkKH4P3Ui2NZSVy87hGAsRA1GDRwoK9UnA/nFjyLnA=";
++    hash = "sha256-XNAC1eA+11gAvMRu95huRM+YHdsrg5Sqpzb6F3Rgu5U=";
+   };
+ 
++  preFixup = ''
++    gappsWrapperArgs+=(
++      # vp8enc preset
++      --prefix GST_PRESET_PATH : "${gst_all_1.gst-plugins-good}/share/gstreamer-1.0/presets"
++      # See https://gitlab.gnome.org/sophie-h/glycin/-/blob/0.1.beta.2/glycin/src/config.rs#L44
++      --prefix XDG_DATA_DIRS : "${glycin-loaders}/share"
++    )
++  '';
++
+   nativeBuildInputs = [
+     appstream-glib
+     desktop-file-utils
+@@ -59,6 +69,8 @@ stdenv.mkDerivation rec {
+     gst_all_1.gstreamer
+     gst_all_1.gst-plugins-base
+     (gst_all_1.gst-plugins-bad.override { enableZbar = true; })
++    gst_all_1.gst-plugins-good
++    gst_all_1.gst-plugins-rs
+     gtk4
+     libadwaita
+     openssl

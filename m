@@ -1,15 +1,15 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] prisma,prisma-engines: 5.22.0 -> 6.0.1
-Date: Sat, 07 Dec 2024 23:10:56 +0000
-Message-ID: <359944.merged.1733613056@nixpkgs.nixlore.dev>
-In-Reply-To: <359944@nixpkgs.nixlore.dev>
-References: <359944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] listmonk: 3.0.0 -> 4.1.0
+Date: Sat, 07 Dec 2024 23:32:45 +0000
+Message-ID: <360025.c2525343687@nixpkgs.nixlore.dev>
+In-Reply-To: <360025@nixpkgs.nixlore.dev>
+References: <360025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359944
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360025#issuecomment-2525343687
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1460b3e9052d520a243224175395c3ace3526d1b.
+@ofborg build listmonk.passthru.tests

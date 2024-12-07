@@ -1,17 +1,15 @@
-From: "eureka-cpu" <eureka-cpu@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gruvbox-plus-icons: 5.5.0 -> 6.0.2
-Date: Sat, 07 Dec 2024 18:17:50 +0000
-Message-ID: <362406.r2486665269@nixpkgs.nixlore.dev>
-In-Reply-To: <362406@nixpkgs.nixlore.dev>
-References: <362406@nixpkgs.nixlore.dev>
+Subject: Re: Package request: cargo-aoc
+Date: Sat, 07 Dec 2024 18:24:17 +0000
+Message-ID: <362526.c2525269165@nixpkgs.nixlore.dev>
+In-Reply-To: <362526@nixpkgs.nixlore.dev>
+References: <362526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362406#pullrequestreview-2486665269
-X-GitHub-Login: eureka-cpu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/362526#issuecomment-2525269165
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There were some changes pushed recently that fix some breakage and some incorrect icons. The hash may have changed, not sure.
-
-See https://github.com/SylEleuth/gruvbox-plus-icon-pack/discussions/112#discussioncomment-11493420
+No problem! For starters you could verify that the package name, version, source (~~github repo~~ crates.io package), and metadata (description, homepage, license, ...) all match what you would expect. Then you could check that the package actually builds and works as intended, e.g. using `nix shell github:nixos/nixpkgs/pull/362859/merge#cargo-aoc` and then `cargo aoc ...`

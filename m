@@ -1,39 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] alacritty-theme: 0-unstable-2024-10-24 -> 0-unstable-2024-12-02
-Date: Sat, 07 Dec 2024 23:48:20 +0000
-Message-ID: <362977.patch.fb67e88a63e5@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] databricks-cli: 0.234.0 -> 0.236.0
+Date: Sat, 07 Dec 2024 23:48:21 +0000
+Message-ID: <362977.patch.82b1851172fc@nixpkgs.nixlore.dev>
 In-Reply-To: <362977@nixpkgs.nixlore.dev>
 References: <362977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362977/commits/fb67e88a63e5c6476c09fcbd00127eb896ac259f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362977/commits/82b1851172fc6d0d7290188fc9155f09424e150e
 X-GitHub-Login: nikolaizombie1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/al/alacritty-theme/package.nix | 6 +++---
+ pkgs/by-name/da/databricks-cli/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/al/alacritty-theme/package.nix b/pkgs/by-name/al/alacritty-theme/package.nix
-index cccac4656a64..9846ccbdf7f9 100644
---- a/pkgs/by-name/al/alacritty-theme/package.nix
-+++ b/pkgs/by-name/al/alacritty-theme/package.nix
-@@ -6,13 +6,13 @@
+diff --git a/pkgs/by-name/da/databricks-cli/package.nix b/pkgs/by-name/da/databricks-cli/package.nix
+index b96716525b70..876cb6b58b9e 100644
+--- a/pkgs/by-name/da/databricks-cli/package.nix
++++ b/pkgs/by-name/da/databricks-cli/package.nix
+@@ -8,16 +8,16 @@
  
- stdenvNoCC.mkDerivation (self: {
-   pname = "alacritty-theme";
--  version = "0-unstable-2024-10-24";
-+  version = "0-unstable-2024-12-02";
+ buildGoModule rec {
+   pname = "databricks-cli";
+-  version = "0.234.0";
++  version = "0.236.0";
  
    src = fetchFromGitHub {
-     owner = "alacritty";
-     repo = "alacritty-theme";
--    rev = "c424c57c8a2b6a62b6602d61ebfbc7e50f2c81d8";
--    hash = "sha256-KdjysVDs4oGU9gQwkW36aHmK30KiCdVNiREJOAETxNw=";
-+    rev = "95a7d695605863ede5b7430eb80d9e80f5f504bc";
-+    hash = "sha256-D37MQtNS20ESny5UhW1u6ELo9czP4l+q0S8neH7Wdbc=";
+     owner = "databricks";
+     repo = "cli";
+     rev = "v${version}";
+-    hash = "sha256-I1S31a1JvXFXWw4EkS40efKEE9wsQlMdjVxEJDRTzA8=";
++    hash = "sha256-ldxRPZQgbr9FHqekjYdr+puLLq4AtXZ75sVeCmrPq9k=";
    };
  
-   dontConfigure = true;
+-  vendorHash = "sha256-Zih5NftJMbtLYG0Sej1BaErJ8NnU25mwhl3pfqSOSxc=";
++  vendorHash = "sha256-S2j4cnTH9uB97v6SRnphWXBr9yWTTcoWn0OF4iiDt2g=";
+ 
+   excludedPackages = [ "bundle/internal" ];
+ 

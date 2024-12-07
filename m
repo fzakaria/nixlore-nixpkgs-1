@@ -1,40 +1,15 @@
-From: "Nadir Ishiguro" <23151917+nadir-ishiguro@users.noreply.github.com>
+From: "nadir-ishiguro" <nadir-ishiguro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] yadm: 3.2.2 -> 3.3.0
-Date: Sat, 07 Dec 2024 23:16:24 +0000
-Message-ID: <362970.patch.6e146151a5ba@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yadm: 3.2.2 -> 3.3.0
+Date: Sat, 07 Dec 2024 23:17:17 +0000
+Message-ID: <362970.closed.1733613437@nixpkgs.nixlore.dev>
 In-Reply-To: <362970@nixpkgs.nixlore.dev>
 References: <362970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362970/commits/6e146151a5ba0d7e474e8269d0d6e594d84ee367
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362970
 X-GitHub-Login: nadir-ishiguro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ya/yadm/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ya/yadm/package.nix b/pkgs/by-name/ya/yadm/package.nix
-index d9cb99fce0a1..b7bd0d18da74 100644
---- a/pkgs/by-name/ya/yadm/package.nix
-+++ b/pkgs/by-name/ya/yadm/package.nix
-@@ -30,7 +30,7 @@
- 
- resholve.mkDerivation rec {
-   pname = "yadm";
--  version = "3.2.2";
-+  version = "3.3.0";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
-@@ -38,7 +38,7 @@ resholve.mkDerivation rec {
-     owner = "TheLocehiliosan";
-     repo = "yadm";
-     rev = version;
--    hash = "sha256-GcuqMlE8oef9+LIqKoCotktU7GcgPBE9CTVrZ8bKhv4=";
-+    hash = "sha256-VQhfRtg9wtquJGjhB8fFQqHIJ5GViMfNQQep13ZH5SE=";
-   };
- 
-   dontConfigure = true;
+Closed without merging.

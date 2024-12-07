@@ -1,17 +1,27 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "sernl" <sernl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/filesystems: assert when `label` and `device` are set simultaneously
-Date: Sat, 07 Dec 2024 08:52:02 +0000
-Message-ID: <362481.c2525035677@nixpkgs.nixlore.dev>
-In-Reply-To: <362481@nixpkgs.nixlore.dev>
-References: <362481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yao-pkg: init at 6.1.1
+Date: Sat, 07 Dec 2024 09:22:02 +0000
+Message-ID: <362297.rc1874383514@nixpkgs.nixlore.dev>
+In-Reply-To: <362297.rc1874052831@nixpkgs.nixlore.dev>
+References: <362297@nixpkgs.nixlore.dev> <362297.rc1874052831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362481#issuecomment-2525035677
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362297#discussion_r1874383514
+X-GitHub-Login: sernl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In order to have an assertion, you should undo the type merging error (because type merging happens before assertions). You can assign the device from the label option using `mkDefault` for instance.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -16488,6 +16488,12 @@
+> [...]
+>      name = "Michael Reilly";
+>    };
+> +  onahp = {
+> +    name = "Setephano Noovao";
+> +    email = "onahp@pm.me";
+> +    github = "onahp";
+> +    githubId = 54986259;
+> +  };
 
-And then in the assertion you can check whether the label is set (e.g. using the `options` module argument), and if so if the device is set to `/dev/disk/label/<...>`, and if not trigger the assertion.
+Thanks! Have just made the commit

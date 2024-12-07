@@ -1,38 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Pietro Zaccarini" <148658708+Zacca007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] emiluaPlugins.this-thread: 1.0.0 -> 1.0.1
-Date: Sat, 07 Dec 2024 23:47:32 +0000
-Message-ID: <362977.patch.6969260480b6@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] lite-xl: update to version 2.1.7 (#362925)
+Date: Sat, 07 Dec 2024 23:47:33 +0000
+Message-ID: <362977.patch.ab34f9b2dad9@nixpkgs.nixlore.dev>
 In-Reply-To: <362977@nixpkgs.nixlore.dev>
 References: <362977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362977/commits/6969260480b66684c93f141d76d336e8752176ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362977/commits/ab34f9b2dad972aeb5d7a185b61f1e3f4c86a6a1
 X-GitHub-Login: nikolaizombie1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/emilua-plugins/this-thread/default.nix | 4 ++--
+ pkgs/applications/editors/lite-xl/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/emilua-plugins/this-thread/default.nix b/pkgs/development/emilua-plugins/this-thread/default.nix
-index 1430359d133c..7351ed474a87 100644
---- a/pkgs/development/emilua-plugins/this-thread/default.nix
-+++ b/pkgs/development/emilua-plugins/this-thread/default.nix
-@@ -19,13 +19,13 @@
+diff --git a/pkgs/applications/editors/lite-xl/default.nix b/pkgs/applications/editors/lite-xl/default.nix
+index 17d85c1dfef6..e38e63a4e625 100644
+--- a/pkgs/applications/editors/lite-xl/default.nix
++++ b/pkgs/applications/editors/lite-xl/default.nix
+@@ -13,13 +13,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "emilua-this-thread";
--  version = "1.0.0";
-+  version = "1.0.1";
+   pname = "lite-xl";
+-  version = "2.1.6";
++  version = "2.1.7";
  
-   src = fetchFromGitLab {
-     owner = "emilua";
-     repo = "this-thread";
+   src = fetchFromGitHub {
+     owner = "lite-xl";
+     repo = "lite-xl";
      rev = "v${version}";
--    hash = "sha256-JmAe69heZ406LE2aaSxQXJYu/iv1cS90KHecQJYoiKQ=";
-+    hash = "sha256-AvvRHy5llxkYt7aRO0KepCX032hhxhOr/c680VBrnBQ=";
+-    hash = "sha256-J0WxyDxqhIfExamOCnI1+Y6ViVbHR0wOvsY17CixbiI=";
++    hash = "sha256-Ig0XDxnll/zruAwWHwuXiqumBXgAPxuK0E1ELupvcXo=";
    };
  
-   buildInputs = [
+   nativeBuildInputs = [ meson ninja pkg-config ];

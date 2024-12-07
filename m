@@ -1,15 +1,15 @@
-From: "ribru17" <ribru17@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ts_query_ls: 1.0.1 -> 1.4.1
-Date: Sat, 07 Dec 2024 16:26:38 +0000
-Message-ID: <361022.c2525235767@nixpkgs.nixlore.dev>
-In-Reply-To: <361022@nixpkgs.nixlore.dev>
-References: <361022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pekwm: 0.3.0 -> 0.3.1
+Date: Sat, 07 Dec 2024 17:11:45 +0000
+Message-ID: <360639.c2525249089@nixpkgs.nixlore.dev>
+In-Reply-To: <360639@nixpkgs.nixlore.dev>
+References: <360639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361022#issuecomment-2525235767
-X-GitHub-Login: ribru17
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360639#issuecomment-2525249089
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Great point, thanks :)
+@NixOS/nixpkgs-merge-bot merge

@@ -1,52 +1,51 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_01/15]_glycin-loaders:_1.1.1_=E2=86=92_1.1.2?=
-Date: Sat, 07 Dec 2024 14:39:25 +0000
-Message-ID: <362830.patch.cda1b025ec85@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_02/15]_gnome-control-center:_47.1.1_=E2=86=92_47.2?=
+Date: Sat, 07 Dec 2024 14:39:26 +0000
+Message-ID: <362830.patch.c7905a153180@nixpkgs.nixlore.dev>
 In-Reply-To: <362830@nixpkgs.nixlore.dev>
 References: <362830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362830/commits/cda1b025ec85d2009f1afc97c96e1d69695aa896
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362830/commits/c7905a1531809709089e93bd06c990f3cb8260c6
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/sophie-h/glycin/-/compare/1.1.1...1.1.2
+https://gitlab.gnome.org/GNOME/gnome-control-center/-/compare/47.1.1...47.2
 
-* Disabled bindgen for libheif-rs.
+* gst-plugins-bad no longer needed:
+  https://gitlab.gnome.org/GNOME/gnome-control-center/-/commit/625f1e7a4ef87ed02e14605b567f98217f01a3e1
+  https://gitlab.gnome.org/GNOME/gnome-control-center/-/commit/dd4e25ab6983230238e923e71c6695f158fb7113
 ---
- pkgs/by-name/gl/glycin-loaders/package.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ pkgs/by-name/gn/gnome-control-center/package.nix | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/gl/glycin-loaders/package.nix b/pkgs/by-name/gl/glycin-loaders/package.nix
-index 80ea584a6389..dae6bc3fa810 100644
---- a/pkgs/by-name/gl/glycin-loaders/package.nix
-+++ b/pkgs/by-name/gl/glycin-loaders/package.nix
-@@ -18,16 +18,15 @@
- , ninja
- , pkg-config
- , rustc
--, rustPlatform
- }:
+diff --git a/pkgs/by-name/gn/gnome-control-center/package.nix b/pkgs/by-name/gn/gnome-control-center/package.nix
+index 9600b529c888..090250d0cd23 100644
+--- a/pkgs/by-name/gn/gnome-control-center/package.nix
++++ b/pkgs/by-name/gn/gnome-control-center/package.nix
+@@ -74,11 +74,11 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "glycin-loaders";
--  version = "1.1.1";
-+  version = "1.1.2";
+   pname = "gnome-control-center";
+-  version = "47.1.1";
++  version = "47.2";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/glycin/${lib.versions.majorMinor finalAttrs.version}/glycin-${finalAttrs.version}.tar.xz";
--    hash = "sha256-Vg7kIWfB7SKCZhjmHYPkkUDbW/R6Zam6js4s1z0qSqg=";
-+    hash = "sha256-Qccr4eybpV2pDIL8GFc7dC3/WCsJr8N7RWXEfpnMj/Q=";
+     url = "mirror://gnome/sources/gnome-control-center/${lib.versions.major finalAttrs.version}/gnome-control-center-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-BR/UBXFX9LIzcBP778luPRKWVOP8lg1ISdNUJSQAvnc=";
++    hash = "sha256-Q0oyLcN0OFi4nYFl2J+J3AWWi2t740AJRM7UJxJQ0+k=";
    };
  
    patches = [
-@@ -45,7 +44,6 @@ stdenv.mkDerivation (finalAttrs: {
-     ninja
-     pkg-config
-     rustc
--    rustPlatform.bindgenHook # for libheif-sys
+@@ -151,9 +151,6 @@ stdenv.mkDerivation (finalAttrs: {
+     # For animations in Mouse panel.
+     gst_all_1.gst-plugins-base
+     gst_all_1.gst-plugins-good
+-    # vp9alphadecodebin, observed from GST_DEBUG="*:3" warnings.
+-    # https://github.com/NixOS/nixpkgs/pull/333911#issuecomment-2409233470
+-    gst_all_1.gst-plugins-bad
    ];
  
-   buildInputs = [
+   nativeCheckInputs = [

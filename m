@@ -1,16 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fedifetcher: 7.1.12 -> 7.1.14
-Date: Sat, 07 Dec 2024 11:35:41 +0000
-Message-ID: <361994.c2525080489@nixpkgs.nixlore.dev>
-In-Reply-To: <361994@nixpkgs.nixlore.dev>
-References: <361994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pinentry_mac: fix strictDeps
+Date: Sat, 07 Dec 2024 11:35:44 +0000
+Message-ID: <361859.r2486484098@nixpkgs.nixlore.dev>
+In-Reply-To: <361859@nixpkgs.nixlore.dev>
+References: <361859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361994#issuecomment-2525080489
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361859#pullrequestreview-2486484098
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #362778
+Approved.
+
+Lgtm
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

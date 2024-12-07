@@ -1,64 +1,30 @@
-From: "Mathew Polzin" <matt.polzin@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] idris2Packages.pack: fix runtime building of Idris2 versions
-Date: Sat, 07 Dec 2024 00:01:30 +0000
-Message-ID: <362622.patch.f1beac4cd102@nixpkgs.nixlore.dev>
-In-Reply-To: <362622@nixpkgs.nixlore.dev>
-References: <362622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.aioopenexchangerates: 0.6.17 -> 0.6.18
+Date: Sat, 07 Dec 2024 00:02:40 +0000
+Message-ID: <362605.c2524668275@nixpkgs.nixlore.dev>
+In-Reply-To: <362605@nixpkgs.nixlore.dev>
+References: <362605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362622/commits/f1beac4cd1023cb0d81ef32264fbc781f34f7776
-X-GitHub-Login: mattpolzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362605#issuecomment-2524668275
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/idris2/pack.nix | 28 ++++++++++++++++++++++
- 1 file changed, 28 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/compilers/idris2/pack.nix b/pkgs/development/compilers/idris2/pack.nix
-index 7e65a3f73a77..f041e3bce857 100644
---- a/pkgs/development/compilers/idris2/pack.nix
-+++ b/pkgs/development/compilers/idris2/pack.nix
-@@ -2,6 +2,12 @@
-   lib,
-   idris2Packages,
-   fetchFromGitHub,
-+  clang,
-+  chez,
-+  gmp,
-+  zsh,
-+  makeBinaryWrapper,
-+  stdenv,
- }:
- let
-   inherit (idris2Packages) idris2Api buildIdris;
-@@ -42,6 +48,28 @@ let
-       filepath
-     ];
- 
-+    nativeBuildInputs = [ makeBinaryWrapper ];
-+
-+    buildInputs = [
-+      gmp
-+      clang
-+      chez
-+    ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ zsh ];
-+
-+    postInstall = ''
-+      wrapProgram $out/bin/pack \
-+        --suffix C_INCLUDE_PATH : ${lib.makeIncludePath [ gmp ]} \
-+        --suffix PATH : ${
-+          lib.makeBinPath (
-+            [
-+              clang
-+              chez
-+            ]
-+            ++ lib.optionals stdenv.hostPlatform.isDarwin [ zsh ]
-+          )
-+        }
-+    '';
-+
-     meta = {
-       description = "An Idris2 Package Manager with Curated Package Collections";
-       mainProgram = "pack";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 362605`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- home-assistant-component-tests.openexchangerates
+- python311Packages.aioopenexchangerates
+- python311Packages.aioopenexchangerates.dist
+- python312Packages.aioopenexchangerates
+- python312Packages.aioopenexchangerates.dist

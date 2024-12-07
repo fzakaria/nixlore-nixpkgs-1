@@ -1,15 +1,15 @@
-From: "nikolaizombie1" <nikolaizombie1@users.noreply.github.com>
+From: "2gn" <2gn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] color-scheme-generator: init at v0.9.2
-Date: Sat, 07 Dec 2024 22:40:21 +0000
-Message-ID: <362560.closed.1733611221@nixpkgs.nixlore.dev>
-In-Reply-To: <362560@nixpkgs.nixlore.dev>
-References: <362560@nixpkgs.nixlore.dev>
+Subject: Re: Camelot fails because of missing ghostscript dependency
+Date: Sat, 07 Dec 2024 22:42:17 +0000
+Message-ID: <362939.c2525332251@nixpkgs.nixlore.dev>
+In-Reply-To: <362939@nixpkgs.nixlore.dev>
+References: <362939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362560
-X-GitHub-Login: nikolaizombie1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/362939#issuecomment-2525332251
+X-GitHub-Login: 2gn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+We might need to package the [ghostscript Python package](https://pypi.org/project/ghostscript/) to successfully build the package—apologies for the inconvenience. In the meantime, you could consider using a tool like [devenv](https://devenv.sh/) to run your program.

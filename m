@@ -1,17 +1,15 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos-rebuild: init build-image subcommand
-Date: Fri, 06 Dec 2024 16:30:18 +0000
-Message-ID: <347275.c2523684436@nixpkgs.nixlore.dev>
-In-Reply-To: <347275@nixpkgs.nixlore.dev>
-References: <347275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/zfs: order pool sync services before final.target
+Date: Sat, 07 Dec 2024 09:16:55 +0000
+Message-ID: <347329.merged.1733563015@nixpkgs.nixlore.dev>
+In-Reply-To: <347329@nixpkgs.nixlore.dev>
+References: <347329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347275#issuecomment-2523684436
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347329
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think a `nix bundle` interface is a good idea and could be quite easy to implement! I'd prefer to do so in a separate PR and would still like to add this proposed `nixos-rebuild build-image` command.
-
-In addition to the arguments @Aleksanaa brought up, I believe current policy is not use new-style CLI commands in the manual and therefore relying on `nix bundle` would hurt discoverability.
+Merged into master as 7aad7090b7bd3b5f18e1c5788f1aa35a7b2e57bc.

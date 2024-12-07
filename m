@@ -1,33 +1,31 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] subversion: 1.14.4 -> 1.14.5 (#363461)
-Date: Sat, 07 Dec 2024 23:47:50 +0000
-Message-ID: <362977.patch.b9e165b73e9a@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] ci/eval: fix compare label assignment
+Date: Sat, 07 Dec 2024 23:47:51 +0000
+Message-ID: <362977.patch.1b4bb8e34058@nixpkgs.nixlore.dev>
 In-Reply-To: <362977@nixpkgs.nixlore.dev>
 References: <362977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362977/commits/b9e165b73e9a4cf6552bdf1e3a2a62ba95bac5bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362977/commits/1b4bb8e34058a84ace4ab584ec0bb217b69e0280
 X-GitHub-Login: nikolaizombie1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://svn.apache.org/repos/asf/subversion/trunk/CHANGES
 ---
- pkgs/applications/version-management/subversion/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ ci/eval/compare/utils.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/applications/version-management/subversion/default.nix b/pkgs/applications/version-management/subversion/default.nix
-index 39966c8c7386..07e10ae81564 100644
---- a/pkgs/applications/version-management/subversion/default.nix
-+++ b/pkgs/applications/version-management/subversion/default.nix
-@@ -136,7 +136,7 @@ let
- 
- in {
-   subversion = common {
--    version = "1.14.4";
--    sha256 = "sha256-ROrRFucuSA8Q8SPJFLtvn4wEFxHAQe16v/G4Y0oZnjw=";
-+    version = "1.14.5";
-+    sha256 = "sha256-54op53Zri3s1RJfQj3GlVkGrxTZ1zhh1WEeBquNWRKE=";
-   };
- }
+diff --git a/ci/eval/compare/utils.nix b/ci/eval/compare/utils.nix
+index 22353499d699..2794b5eda4ec 100644
+--- a/ci/eval/compare/utils.nix
++++ b/ci/eval/compare/utils.nix
+@@ -113,6 +113,8 @@ rec {
+           "0"
+         else if rebuildCount <= 10 then
+           "1-10"
++        else if rebuildCount <= 100 then
++          "11-100"
+         else if rebuildCount <= 500 then
+           "101-500"
+         else if rebuildCount <= 1000 then

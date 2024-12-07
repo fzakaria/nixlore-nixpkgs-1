@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keymapper: 4.8.2 -> 4.9.0
-Date: Sat, 07 Dec 2024 14:05:50 +0000
-Message-ID: <356380.merged.1733580350@nixpkgs.nixlore.dev>
-In-Reply-To: <356380@nixpkgs.nixlore.dev>
-References: <356380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.pytelegrambotapi: 4.23.0 -> 4.24.0
+Date: Sat, 07 Dec 2024 15:03:19 +0000
+Message-ID: <356419.c2525198348@nixpkgs.nixlore.dev>
+In-Reply-To: <356419@nixpkgs.nixlore.dev>
+References: <356419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356380
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356419#issuecomment-2525198348
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e64c86a67b9cbfc03725f5afcc87d9e42acacc40.
+Superseded by https://github.com/NixOS/nixpkgs/pull/362237

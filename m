@@ -1,27 +1,15 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] timeshift: fix string substitution during the `patchPhase`
-Date: Sat, 07 Dec 2024 13:54:04 +0000
-Message-ID: <362799.rc1874460442@nixpkgs.nixlore.dev>
-In-Reply-To: <362799.rc1874416039@nixpkgs.nixlore.dev>
-References: <362799@nixpkgs.nixlore.dev> <362799.rc1874416039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] rtkit: fix reduce logging patch URL
+Date: Sat, 07 Dec 2024 13:56:04 +0000
+Message-ID: <362806.merged.1733579764@nixpkgs.nixlore.dev>
+In-Reply-To: <362806@nixpkgs.nixlore.dev>
+References: <362806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362799#discussion_r1874460442
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362806
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/backup/timeshift/unwrapped.nix b/pkgs/applications/backup/timeshift/unwrapped.nix
-> @@ -26,17 +26,20 @@ stdenv.mkDerivation rec {
-> [...]
->      substituteInPlace ./src/Utility/IconManager.vala \
-> -      --replace "/usr/share" "$out/share"
-> +      --replace-fail "/usr/share" "$out/share"
-> +
-> +    # Substitute app_command to look for the `timeshift-gtk` in the same directory as the executed `timeshift-launcher`.
-> +    # Substitute the `pkexec ...` as a hack to run a GUI application like Timeshift as root without setting up the corresponding pkexec policy.
-> +    substituteInPlace ./src/timeshift-launcher \
-> +      --replace-fail "app_command='timeshift-gtk'" ${lib.escapeShellArg ''app_command="$(realpath "$(dirname "$0")")/timeshift-gtk"''} \
-
-I added a commit to address this suggestion.
+Merged into release-24.11 as ba3fa71b0a4442712885529f01291a084cf3f504.

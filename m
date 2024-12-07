@@ -1,74 +1,31 @@
 From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pololu-jrk-g2-software: init at 1.4.1
-Date: Sat, 07 Dec 2024 22:30:47 +0000
-Message-ID: <362957.patch.c28d56b2c471@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pololu-jrk-g2-software: rev -> tag
+Date: Sat, 07 Dec 2024 22:30:48 +0000
+Message-ID: <362957.patch.2113a4d89e42@nixpkgs.nixlore.dev>
 In-Reply-To: <362957@nixpkgs.nixlore.dev>
 References: <362957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362957/commits/c28d56b2c471ba9837cb5e41f650e4d88bef1e78
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362957/commits/2113a4d89e427da414d780d7d3a56a6c0ba3075a
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../po/pololu-jrk-g2-software/package.nix     | 49 +++++++++++++++++++
- 1 file changed, 49 insertions(+)
- create mode 100644 pkgs/by-name/po/pololu-jrk-g2-software/package.nix
+ pkgs/by-name/po/pololu-jrk-g2-software/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/po/pololu-jrk-g2-software/package.nix b/pkgs/by-name/po/pololu-jrk-g2-software/package.nix
-new file mode 100644
-index 000000000000..5ea9a5394254
---- /dev/null
+index 5ea9a5394254..7bf7a02b5e6c 100644
+--- a/pkgs/by-name/po/pololu-jrk-g2-software/package.nix
 +++ b/pkgs/by-name/po/pololu-jrk-g2-software/package.nix
-@@ -0,0 +1,49 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  cmake,
-+  libsForQt5,
-+  libusbp,
-+  pkg-config,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "pololu-jrk-g2-software";
-+  version = "1.4.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "pololu";
-+    repo = "pololu-jrk-g2-software";
-+    rev = "refs/tags/${finalAttrs.version}";
-+    hash = "sha256-CNXExdA0hKfZFCgLHQ7uNWwpHKggewwdb5shnFjM5L4=";
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+    libsForQt5.wrapQtAppsHook
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    libsForQt5.qtbase
-+    libusbp
-+  ];
-+
-+  postInstall = ''
-+    install -Dt $out/lib/udev/rules.d ../udev-rules/99-pololu.rules
-+  '';
-+
-+  meta = {
-+    description = "Software and drivers for the Pololu Jrk G2 USB Motor Controllers with Feedback";
-+    homepage = "https://github.com/pololu/pololu-jrk-g2-software";
-+    license = with lib.licenses; [
-+      zlib
-+      mit
-+      gpl3Only
-+    ];
-+    maintainers = with lib.maintainers; [ nim65s ];
-+    mainProgram = "jrk2gui";
-+    platforms = lib.platforms.linux;
-+  };
-+})
+@@ -15,7 +15,7 @@ stdenv.mkDerivation (finalAttrs: {
+   src = fetchFromGitHub {
+     owner = "pololu";
+     repo = "pololu-jrk-g2-software";
+-    rev = "refs/tags/${finalAttrs.version}";
++    tag = finalAttrs.version;
+     hash = "sha256-CNXExdA0hKfZFCgLHQ7uNWwpHKggewwdb5shnFjM5L4=";
+   };
+ 

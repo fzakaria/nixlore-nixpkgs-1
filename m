@@ -1,49 +1,197 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] timeshift: format expressions and sort dependencies alphabetically
-Date: Sat, 07 Dec 2024 09:31:47 +0000
-Message-ID: <362740@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] timeshift: format expressions
+Date: Sat, 07 Dec 2024 09:31:48 +0000
+Message-ID: <362740.patch.c6a09301bdcb@nixpkgs.nixlore.dev>
+In-Reply-To: <362740@nixpkgs.nixlore.dev>
+References: <362740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362740
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362740/commits/c6a09301bdcb2b2363c90f2e85b2bf3b5f65ff1f
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Format the Nix expressions and sort `nativeBuildInputs, `buildInputs`, `runtimeDeps`, etc., alphabetically.
-
-This makes subsequent refactoring easier.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../applications/backup/timeshift/default.nix | 42 ++++++++++---------
+ .../applications/backup/timeshift/minimal.nix | 15 ++++---
+ .../backup/timeshift/unwrapped.nix            | 36 +++++++++-------
+ .../applications/backup/timeshift/wrapper.nix | 26 +++++++-----
+ 4 files changed, 68 insertions(+), 51 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/362740
-base-commit: 7aad7090b7bd3b5f18e1c5788f1aa35a7b2e57bc
+diff --git a/pkgs/applications/backup/timeshift/default.nix b/pkgs/applications/backup/timeshift/default.nix
+index 53bcc5a373bf..9f550af44881 100644
+--- a/pkgs/applications/backup/timeshift/default.nix
++++ b/pkgs/applications/backup/timeshift/default.nix
+@@ -1,13 +1,14 @@
+-{ callPackage
+-, timeshift-unwrapped
+-, rsync
+-, coreutils
+-, mount
+-, umount
+-, psmisc
+-, cron
+-, btrfs-progs
+-, grubPackage
++{
++  callPackage,
++  timeshift-unwrapped,
++  rsync,
++  coreutils,
++  mount,
++  umount,
++  psmisc,
++  cron,
++  btrfs-progs,
++  grubPackage,
+ }:
+ let
+   timeshift-wrapper = callPackage ./wrapper.nix { };
+@@ -21,12 +22,15 @@ in
+   cron
+   btrfs-progs
+   grubPackage
+-])).overrideAttrs (oldAttrs: {
+-  meta = oldAttrs.meta // {
+-    description = oldAttrs.meta.description;
+-    longDescription = oldAttrs.meta.longDescription + ''
+-      This package comes with runtime dependencies of command utilities provided by rsync, coreutils, mount, umount, psmisc, cron and btrfs.
+-      If you want to use the commands provided by the system, use timeshift-minimal instead.
+-    '';
+-  };
+-})
++])).overrideAttrs
++  (oldAttrs: {
++    meta = oldAttrs.meta // {
++      description = oldAttrs.meta.description;
++      longDescription =
++        oldAttrs.meta.longDescription
++        + ''
++          This package comes with runtime dependencies of command utilities provided by rsync, coreutils, mount, umount, psmisc, cron and btrfs.
++          If you want to use the commands provided by the system, use timeshift-minimal instead.
++        '';
++    };
++  })
+diff --git a/pkgs/applications/backup/timeshift/minimal.nix b/pkgs/applications/backup/timeshift/minimal.nix
+index 96946fa72e05..113200c30e73 100644
+--- a/pkgs/applications/backup/timeshift/minimal.nix
++++ b/pkgs/applications/backup/timeshift/minimal.nix
+@@ -1,5 +1,6 @@
+-{ callPackage
+-, timeshift-unwrapped
++{
++  callPackage,
++  timeshift-unwrapped,
+ }:
+ let
+   timeshift-wrapper = callPackage ./wrapper.nix { };
+@@ -7,9 +8,11 @@ in
+ (timeshift-wrapper timeshift-unwrapped [ ]).overrideAttrs (oldAttrs: {
+   meta = oldAttrs.meta // {
+     description = oldAttrs.meta.description + " (without runtime dependencies)";
+-    longDescription = oldAttrs.meta.longDescription + ''
+-      This package is a wrapped version of timeshift-unwrapped
+-      without runtime dependencies of command utilities.
+-    '';
++    longDescription =
++      oldAttrs.meta.longDescription
++      + ''
++        This package is a wrapped version of timeshift-unwrapped
++        without runtime dependencies of command utilities.
++      '';
+   };
+ })
+diff --git a/pkgs/applications/backup/timeshift/unwrapped.nix b/pkgs/applications/backup/timeshift/unwrapped.nix
+index 86d6794051ef..3fbaed4b21be 100644
+--- a/pkgs/applications/backup/timeshift/unwrapped.nix
++++ b/pkgs/applications/backup/timeshift/unwrapped.nix
+@@ -1,18 +1,19 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-, gettext
+-, help2man
+-, meson
+-, ninja
+-, pkg-config
+-, vala
+-, gtk3
+-, json-glib
+-, libgee
+-, util-linux
+-, vte
+-, xapp
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  gettext,
++  help2man,
++  meson,
++  ninja,
++  pkg-config,
++  vala,
++  gtk3,
++  json-glib,
++  libgee,
++  util-linux,
++  vte,
++  xapp,
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -65,6 +66,9 @@ stdenv.mkDerivation rec {
+     homepage = "https://github.com/linuxmint/timeshift";
+     license = licenses.gpl2Plus;
+     platforms = platforms.linux;
+-    maintainers = with maintainers; [ ShamrockLee bobby285271 ];
++    maintainers = with maintainers; [
++      ShamrockLee
++      bobby285271
++    ];
+   };
+ }
+diff --git a/pkgs/applications/backup/timeshift/wrapper.nix b/pkgs/applications/backup/timeshift/wrapper.nix
+index 84b3f14ac2ff..0769ee957642 100644
+--- a/pkgs/applications/backup/timeshift/wrapper.nix
++++ b/pkgs/applications/backup/timeshift/wrapper.nix
+@@ -1,14 +1,14 @@
+-{ stdenvNoCC
+-, lib
+-, wrapGAppsHook3
+-, gdk-pixbuf
+-, librsvg
+-, xorg
+-, shared-mime-info
++{
++  stdenvNoCC,
++  lib,
++  wrapGAppsHook3,
++  gdk-pixbuf,
++  librsvg,
++  xorg,
++  shared-mime-info,
+ }:
+ 
+-timeshift-unwrapped:
+-runtimeDeps:
++timeshift-unwrapped: runtimeDeps:
+ stdenvNoCC.mkDerivation {
+   inherit (timeshift-unwrapped) pname version;
+ 
+@@ -34,7 +34,13 @@ stdenvNoCC.mkDerivation {
+     )
+     gappsWrapperArgs+=(
+       # Thumbnailers
+-      --prefix XDG_DATA_DIRS : "${lib.makeSearchPath "share" [ gdk-pixbuf librsvg shared-mime-info ]}"
++      --prefix XDG_DATA_DIRS : "${
++        lib.makeSearchPath "share" [
++          gdk-pixbuf
++          librsvg
++          shared-mime-info
++        ]
++      }"
+       "''${makeWrapperArgs[@]}"
+     )
+     wrapProgram "$out/bin/timeshift" "''${makeWrapperArgs[@]}"

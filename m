@@ -1,17 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "wchresta" <wchresta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] satellite: 0.5.0 -> 0.9.0
-Date: Sat, 07 Dec 2024 13:43:10 +0000
-Message-ID: <362423.c2525129940@nixpkgs.nixlore.dev>
-In-Reply-To: <362423@nixpkgs.nixlore.dev>
-References: <362423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xournal: drop
+Date: Sat, 07 Dec 2024 13:51:55 +0000
+Message-ID: <362376.r2486545015@nixpkgs.nixlore.dev>
+In-Reply-To: <362376@nixpkgs.nixlore.dev>
+References: <362376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362423#issuecomment-2525129940
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362376#pullrequestreview-2486545015
+X-GitHub-Login: wchresta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If you care about this package, you may also want to add yourself as a maintainer 😉.
+Approved.
 
-Sorry, I don't have such a device as of now.
+Reviewed-by: wchresta <wchresta@users.noreply.github.com>

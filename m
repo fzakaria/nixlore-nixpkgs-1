@@ -1,17 +1,15 @@
-From: "poliorcetics" <poliorcetics@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos-install: clear executable cache after entering chroot
-Date: Sat, 07 Dec 2024 15:28:34 +0000
-Message-ID: <355269.c2525208397@nixpkgs.nixlore.dev>
-In-Reply-To: <355269@nixpkgs.nixlore.dev>
-References: <355269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] minetest: 5.9.1 -> 5.10.0, rename to luanti
+Date: Sat, 07 Dec 2024 22:35:13 +0000
+Message-ID: <355231.c2525330891@nixpkgs.nixlore.dev>
+In-Reply-To: <355231@nixpkgs.nixlore.dev>
+References: <355231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355269#issuecomment-2525208397
-X-GitHub-Login: poliorcetics
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355231#issuecomment-2525330891
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@xaverdh first time I'm testing such a PR, how can I declare my nixpkgs as pointing to yours ?
-
-I'm using flakes if that helps.
+Any status on this :p

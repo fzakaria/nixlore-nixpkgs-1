@@ -1,26 +1,17 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd-resolved: add `Dns` option to allow users to use `DoT`.
-Date: Sat, 07 Dec 2024 21:18:46 +0000
-Message-ID: <362613.rc1874565517@nixpkgs.nixlore.dev>
-In-Reply-To: <362613.patch.9fbd4b2548a6@nixpkgs.nixlore.dev>
-References: <362613@nixpkgs.nixlore.dev> <362613.patch.9fbd4b2548a6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] GNOME updates 2024-12-07
+Date: Sat, 07 Dec 2024 21:20:01 +0000
+Message-ID: <362830.rc1874565672@nixpkgs.nixlore.dev>
+In-Reply-To: <362830.patch.c7905a153180@nixpkgs.nixlore.dev>
+References: <362830@nixpkgs.nixlore.dev> <362830.patch.c7905a153180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362613#discussion_r1874565517
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362830#discussion_r1874565672
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/resolved.nix b/nixos/modules/system/boot/resolved.nix
-> @@ -16,6 +16,7 @@ let
->      ${optionalString (cfg.domains != [])
->        "Domains=${concatStringsSep " " cfg.domains}"}
->      LLMNR=${cfg.llmnr}
-> +    DNS=${cfg.dns}
+> diff --git a/pkgs/by-name/gn/gnome-control-center/package.nix b/pkgs/by-name/gn/gnome-control-center/package.nix
 
-I'm not sure that it will work as is, how about this instead?
-```suggestion
-    ${optionalString (cfg.dns != [])
-      "DNS=${concatStringsSep " " cfg.dns}"}
-```
+`gst-plugins-bad` should no longer be needed https://github.com/GNOME/gnome-control-center/commit/625f1e7a4ef87ed02e14605b567f98217f01a3e1 https://github.com/GNOME/gnome-control-center/commit/dd4e25ab6983230238e923e71c6695f158fb7113

@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] python312Packages.sip: 6.8.6 -> 6.9.0
-Date: Sat, 07 Dec 2024 22:11:14 +0000
-Message-ID: <362430.c2525325779@nixpkgs.nixlore.dev>
-In-Reply-To: <362430@nixpkgs.nixlore.dev>
-References: <362430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] python312Packages.pyqt-builder: 1.16.4 -> 1.17.0
+Date: Sat, 07 Dec 2024 22:11:43 +0000
+Message-ID: <362429.c2525325892@nixpkgs.nixlore.dev>
+In-Reply-To: <362429@nixpkgs.nixlore.dev>
+References: <362429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362430#issuecomment-2525325779
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362429#issuecomment-2525325892
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,7 +16,7 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 362430`
+Command: `nixpkgs-review pr 362429`
 
 ---
 ### `x86_64-linux`
@@ -37,7 +37,7 @@ Command: `nixpkgs-review pr 362430`
 - scudcloud
 - scudcloud.dist
 
-  :x: 10 packages failed to build:
+  :x: 12 packages failed to build:
 
 - electron-cash
 - electron-cash.dist
@@ -49,8 +49,10 @@ Command: `nixpkgs-review pr 362430`
 - python311Packages.pvextractor.dist
 - python312Packages.pvextractor
 - python312Packages.pvextractor.dist
+- xyce-parallel
+- xyce-parallel.doc
 
-  :white_check_mark: 485 packages built:
+  :white_check_mark: 425 packages built:
 
 - activitywatch
 - advi
@@ -67,8 +69,6 @@ Command: `nixpkgs-review pr 362430`
 - apkleaks
 - apkleaks.dist
 - apostrophe
-- asn1editor
-- asn1editor.dist
 - asymptote
 - asymptote.doc
 - asymptote.info
@@ -87,8 +87,6 @@ Command: `nixpkgs-review pr 362430`
 - buttermanager.dist
 - calibre
 - carla
-- chirp
-- chirp.dist
 - convertall
 - corrscope
 - corrscope.dist
@@ -97,8 +95,6 @@ Command: `nixpkgs-review pr 362430`
 - diffoscope
 - diffoscope.dist
 - diffoscope.man
-- displaycal
-- displaycal.dist
 - dupeguru
 - eddy
 - eddy.dist
@@ -146,7 +142,6 @@ Command: `nixpkgs-review pr 362430`
 - gqrx-portaudio
 - graph-cli
 - graph-cli.dist
-- grass
 - hifiscan
 - hifiscan.dist
 - hplip
@@ -158,8 +153,6 @@ Command: `nixpkgs-review pr 362430`
 - inkcut
 - inkcut.dist
 - inkscape-extensions.inkcut
-- inkscape-extensions.silhouette
-- inkscape-extensions.silhouette.dist
 - jadx
 - jellyfin-mpv-shim
 - jellyfin-mpv-shim.dist
@@ -171,16 +164,6 @@ Command: `nixpkgs-review pr 362430`
 - kdePackages.kdenlive.devtools
 - ki
 - ki.dist
-- kicad
-- kicad-small
-- kicad-testing
-- kicad-testing-small
-- kicad-unstable
-- kicad-unstable-small
-- kicadAddons.kikit
-- kicadAddons.kikit-library
-- kikit
-- kikit.dist
 - klipper-firmware
 - klipper-flash
 - krita
@@ -196,25 +179,16 @@ Command: `nixpkgs-review pr 362430`
 - linien-gui
 - linien-gui.dist
 - lmms
-- loxodo
-- loxodo.dist
 - maestral-gui
 - maestral-gui.dist
 - makehuman
 - manim-slides
 - manim-slides.dist
 - manuskript
-- mavproxy
-- mavproxy.dist
-- meerk40t
-- meerk40t.dist
-- metamorphose2
 - meteo-qt
 - meteo-qt.dist
 - mnemosyne
 - mnemosyne.dist
-- mymcplus
-- mymcplus.dist
 - nagstamon
 - nagstamon.dist
 - nanovna-saver
@@ -239,12 +213,9 @@ Command: `nixpkgs-review pr 362430`
 - persepolis
 - picard
 - picard.dist
-- playonlinux
 - plover.dev
 - plover.dev.dist
 - polychromatic
-- printrun
-- printrun.dist
 - puddletag
 - puddletag.dist
 - pymol
@@ -263,17 +234,12 @@ Command: `nixpkgs-review pr 362430`
 - python311Packages.datalad-gooey.dist
 - python311Packages.echo
 - python311Packages.echo.dist
-- python311Packages.enaml
-- python311Packages.enaml.dist
 - python311Packages.enamlx
 - python311Packages.enamlx.dist
 - python311Packages.glueviz
 - python311Packages.glueviz.dist
 - python311Packages.guidata
 - python311Packages.guidata.dist
-- python311Packages.humblewx
-- python311Packages.humblewx.dist
-- python311Packages.kicad
 - python311Packages.lightparam
 - python311Packages.lightparam.dist
 - python311Packages.magicgui
@@ -294,8 +260,6 @@ Command: `nixpkgs-review pr 362430`
 - python311Packages.orange-widget-base.dist
 - python311Packages.orange3
 - python311Packages.orange3.dist
-- python311Packages.pcbnewtransition
-- python311Packages.pcbnewtransition.dist
 - python311Packages.plotpy
 - python311Packages.plotpy.dist
 - python311Packages.poppler-qt5
@@ -351,8 +315,6 @@ Command: `nixpkgs-review pr 362430`
 - python311Packages.qtawesome.dist
 - python311Packages.qtconsole
 - python311Packages.qtconsole.dist
-- python311Packages.sip
-- python311Packages.sip.dist
 - python311Packages.spyder
 - python311Packages.spyder.dist
 - python311Packages.stytra
@@ -361,24 +323,18 @@ Command: `nixpkgs-review pr 362430`
 - python311Packages.superqt.dist
 - python311Packages.uxsim
 - python311Packages.uxsim.dist
-- python311Packages.wxpython
 - python312Packages.anyqt
 - python312Packages.anyqt.dist
 - python312Packages.binwalk-full
 - python312Packages.binwalk-full.dist
 - python312Packages.echo
 - python312Packages.echo.dist
-- python312Packages.enaml
-- python312Packages.enaml.dist
 - python312Packages.enamlx
 - python312Packages.enamlx.dist
 - python312Packages.glueviz
 - python312Packages.glueviz.dist
 - python312Packages.guidata
 - python312Packages.guidata.dist
-- python312Packages.humblewx
-- python312Packages.humblewx.dist
-- python312Packages.kicad
 - python312Packages.lightparam
 - python312Packages.lightparam.dist
 - python312Packages.magicgui
@@ -397,8 +353,6 @@ Command: `nixpkgs-review pr 362430`
 - python312Packages.orange-widget-base.dist
 - python312Packages.orange3
 - python312Packages.orange3.dist
-- python312Packages.pcbnewtransition
-- python312Packages.pcbnewtransition.dist
 - python312Packages.plotpy
 - python312Packages.plotpy.dist
 - python312Packages.poppler-qt5
@@ -452,8 +406,6 @@ Command: `nixpkgs-review pr 362430`
 - python312Packages.qtawesome.dist
 - python312Packages.qtconsole
 - python312Packages.qtconsole.dist
-- python312Packages.sip
-- python312Packages.sip.dist
 - spyder (python312Packages.spyder)
 - spyder.dist (python312Packages.spyder.dist)
 - python312Packages.stytra
@@ -462,7 +414,6 @@ Command: `nixpkgs-review pr 362430`
 - python312Packages.superqt.dist
 - python312Packages.uxsim
 - python312Packages.uxsim.dist
-- python312Packages.wxpython
 - qarte
 - qgis
 - qgis-ltr
@@ -474,8 +425,6 @@ Command: `nixpkgs-review pr 362430`
 - qradiolink
 - quark-engine
 - quark-engine.dist
-- quisk
-- quisk.dist
 - qutebrowser
 - qutebrowser-qt5
 - qutebrowser-qt5.dist
@@ -500,7 +449,6 @@ Command: `nixpkgs-review pr 362430`
 - texliveMedium.man
 - time-decode
 - time-decode.dist
-- timeline
 - tinygo
 - tortoisehg
 - tortoisehg.dist
@@ -524,15 +472,9 @@ Command: `nixpkgs-review pr 362430`
 - vorta.dist
 - webmacs
 - webmacs.dist
-- woeusb-ng
-- woeusb-ng.dist
 - xyce
-- xyce-parallel
-- xyce-parallel.doc
 - xyce.doc
 - yosys-bluespec
-- yt-dlg
-- yt-dlg.dist
 - zapzap
 - zapzap.dist
 - zettlr

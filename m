@@ -1,13 +1,13 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "adfaure" <adfaure@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] python3Packages.tree-sitter-grammars: init at 0.22.5
-Date: Sat, 07 Dec 2024 16:33:39 +0000
-Message-ID: <320783.rc1874529740@nixpkgs.nixlore.dev>
+Date: Sat, 07 Dec 2024 17:25:32 +0000
+Message-ID: <320783.rc1874536737@nixpkgs.nixlore.dev>
 In-Reply-To: <320783.rc1874119897@nixpkgs.nixlore.dev>
 References: <320783@nixpkgs.nixlore.dev> <320783.rc1874119897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320783#discussion_r1874529740
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320783#discussion_r1874536737
+X-GitHub-Login: adfaure
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +    # https://github.com/NixOS/nixpkgs/issues/255262
 > +    rm -r ${snakeCaseName}
 
-Yeah so "looking at all the links" doesn't scale for readers, but regardless I don't understand the approach: this looks like we're removing the code under test entirely, so what's the point of running the test? Am I missing something?
+Sorry, I didn't mean for you to go through all the links. I was just pointing out that the solutions I found seem to involve some hacky workarounds for the `pytestCheckHook` behavior.
+
+While I don't think this is directly related to the PR at hand, **I want to better understand the issue so I can explain it more clearly.** I am investigating right now.
+
+At a high level, my current understanding, it that it is related to how `pytest` loads the tests. We want `pytest` to use the compiled version that contains the shared object, rather than the source version that is not yet ready to be used. And without removing this directory, `pytest` loads the sources.

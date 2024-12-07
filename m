@@ -1,50 +1,54 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lurk: add aarch64-linux support
-Date: Sat, 07 Dec 2024 10:33:42 +0000
-Message-ID: <362757@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lurk: refactor
+Date: Sat, 07 Dec 2024 10:33:43 +0000
+Message-ID: <362757.patch.d4568783c3cb@nixpkgs.nixlore.dev>
+In-Reply-To: <362757@nixpkgs.nixlore.dev>
+References: <362757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362757/commits/d4568783c3cb9a4bd2f72c9ab174a2ae8e918507
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From a previous release https://github.com/JakWai01/lurk/releases/tag/v0.3.7:
-- Lurk now has Aarch64 support 🚀
-
-I have not added darwin as most likely it still [doesn't work](https://github.com/JakWai01/lurk/issues/4#issuecomment-2354536756) and I can't test it.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/lu/lurk/package.nix | 16 +++++++++-------
+ 1 file changed, 9 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/362757
-base-commit: bd50ced026838647cb0c0d7c6499bf7016138952
+diff --git a/pkgs/by-name/lu/lurk/package.nix b/pkgs/by-name/lu/lurk/package.nix
+index 3f72762eec95..78220ec4f5d9 100644
+--- a/pkgs/by-name/lu/lurk/package.nix
++++ b/pkgs/by-name/lu/lurk/package.nix
+@@ -10,8 +10,8 @@ rustPlatform.buildRustPackage rec {
+ 
+   src = fetchFromGitHub {
+     owner = "jakwai01";
+-    repo = pname;
+-    rev = "v${version}";
++    repo = "lurk";
++    tag = "v${version}";
+     hash = "sha256-KiM5w0YPxEpJ4cR/8YfhWlTrffqf5Ak1eu0yxgOmqUs=";
+   };
+ 
+@@ -22,13 +22,15 @@ rustPlatform.buildRustPackage rec {
+       --replace-fail '/usr/bin/ls' 'ls'
+   '';
+ 
+-  meta = with lib; {
++  meta = {
++    changelog = "https://github.com/jakwai01/lurk/releases/tag/v${version}";
+     description = "Simple and pretty alternative to strace";
+-    mainProgram = "lurk";
+     homepage = "https://github.com/jakwai01/lurk";
+-    changelog = "https://github.com/jakwai01/lurk/releases/tag/${src.rev}";
+-    license = licenses.agpl3Only;
+-    maintainers = with maintainers; [ figsoda ];
++    license = lib.licenses.agpl3Only;
++    mainProgram = "lurk";
++    maintainers = with lib.maintainers; [
++      figsoda
++    ];
+     platforms = [
+       "i686-linux"
+       "x86_64-linux"

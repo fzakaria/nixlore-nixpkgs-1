@@ -1,17 +1,17 @@
-From: "zshipko" <zshipko@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] extism-cli: 1.6.0 -> 1.6.1
-Date: Sat, 07 Dec 2024 14:42:36 +0000
-Message-ID: <362771.r2486607141@nixpkgs.nixlore.dev>
-In-Reply-To: <362771@nixpkgs.nixlore.dev>
-References: <362771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fcitx5-mcbopomofo: 2.8 -> 2.8.1
+Date: Sat, 07 Dec 2024 14:42:56 +0000
+Message-ID: <362786.r2486607195@nixpkgs.nixlore.dev>
+In-Reply-To: <362786@nixpkgs.nixlore.dev>
+References: <362786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362771#pullrequestreview-2486607141
-X-GitHub-Login: zshipko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362786#pullrequestreview-2486607195
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: zshipko <zshipko@users.noreply.github.com>
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

@@ -1,24 +1,54 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dblsaiko" <dblsaiko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-chrome: 131.0.6778.85 -> 131.0.6778.108
-Date: Sat, 07 Dec 2024 15:53:51 +0000
-Message-ID: <362451.c2525221307@nixpkgs.nixlore.dev>
-In-Reply-To: <362451@nixpkgs.nixlore.dev>
-References: <362451@nixpkgs.nixlore.dev>
+Subject: Re: nixos/filesystems: mounting file system by label when that label contains spaces fails
+Date: Sat, 07 Dec 2024 15:55:13 +0000
+Message-ID: <362542.c2525221905@nixpkgs.nixlore.dev>
+In-Reply-To: <362542@nixpkgs.nixlore.dev>
+References: <362542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362451#issuecomment-2525221307
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/362542#issuecomment-2525221905
+X-GitHub-Login: dblsaiko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+mount -a doesn't print anything either, except for the error that the mountpoint doesn't exist.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.11
-git worktree add -d .worktree/backport-362451-to-release-24.11 origin/release-24.11
-cd .worktree/backport-362451-to-release-24.11
-git switch --create backport-362451-to-release-24.11
-git cherry-pick -x 7354b62568e2bc4f1152a28fdc7eea07f4e2c3b3
 ```
+root@spike /etc/nixos/flake (git)-[master] # mount -a -v
+/                        : ignored
+mount: /Foo Bar: mount point does not exist.
+       dmesg(1) may have more information after failed mount system call.
+/Volumes                 : already mounted
+/boot                    : already mounted
+/Volumes/Nextcloud       : already mounted
+/Volumes/vol1            : already mounted
+/Volumes/maven           : already mounted
+root@spike /etc/nixos/flake (git)-[master] # mkdir /Foo' Bar'
+root@spike /etc/nixos/flake (git)-[master] # mount -a -v
+/                        : ignored
+/Volumes                 : already mounted
+/boot                    : already mounted
+/Volumes/Nextcloud       : already mounted
+/Volumes/vol1            : already mounted
+/Volumes/maven           : already mounted
+```
+
+I figured it out though! Setting device = "LABEL=Foo Bar" (resulting in LABEL=Foo\040Bar in fstab) instead of label = "Foo Bar" works (I assume because in /dev/disk/by-label, the space is escaped in a different way, with \x20).
+
+IMO This is what the label option should do in the first place and let mount, systemd and whatever else parses fstab resolve it to the correct device path.
+
+Still, doing this causes an error during rebuild:
+
+```
+restarting sysinit-reactivation.target
+Error: Failed to get unit Foo\x5c040Bar.mount
+
+Caused by:
+    Unit Foo\x5c040Bar.mount not loaded.
+warning: error(s) occurred while switching to the new configuration
+```
+
+(the unit file is called "Foo\x20Bar.mount" as per systemctl)
+
+This has the effect that the partition isn't automatically mounted or unmounted during rebuild.

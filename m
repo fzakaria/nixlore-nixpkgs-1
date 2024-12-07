@@ -1,73 +1,42 @@
-From: "wxt" <3264117476@qq.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] python312Packages.nimfa: fix build
-Date: Sat, 07 Dec 2024 23:48:43 +0000
-Message-ID: <362977.patch.65d21d5d1b81@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] sftpgo: 2.6.3 -> 2.6.4
+Date: Sat, 07 Dec 2024 23:48:44 +0000
+Message-ID: <362977.patch.bd1a8ea30dad@nixpkgs.nixlore.dev>
 In-Reply-To: <362977@nixpkgs.nixlore.dev>
 References: <362977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362977/commits/65d21d5d1b8178c2b9f5f33394a32032a822b031
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362977/commits/bd1a8ea30dad0ed0dcbf25e9832df9b3fb301255
 X-GitHub-Login: nikolaizombie1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/nimfa/default.nix          | 25 +++++++++++++------
- 1 file changed, 17 insertions(+), 8 deletions(-)
+ pkgs/by-name/sf/sftpgo/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/nimfa/default.nix b/pkgs/development/python-modules/nimfa/default.nix
-index 53c9fd3f41f4..3715f0172775 100644
---- a/pkgs/development/python-modules/nimfa/default.nix
-+++ b/pkgs/development/python-modules/nimfa/default.nix
-@@ -6,33 +6,42 @@
-   numpy,
-   scipy,
-   matplotlib,
--  pytest,
-+  pytestCheckHook,
- }:
+diff --git a/pkgs/by-name/sf/sftpgo/package.nix b/pkgs/by-name/sf/sftpgo/package.nix
+index a8577be31592..bf7c1b8d650d 100644
+--- a/pkgs/by-name/sf/sftpgo/package.nix
++++ b/pkgs/by-name/sf/sftpgo/package.nix
+@@ -7,16 +7,16 @@
  
- buildPythonPackage rec {
-   pname = "nimfa";
-   version = "1.4.0";
--  format = "setuptools";
-+  setuptools = true;
+ buildGoModule rec {
+   pname = "sftpgo";
+-  version = "2.6.3";
++  version = "2.6.4";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "39cff2b86856d03ca8a3d9c38598034ecf1a768c325fd3a728bb9eadb8c6b919";
-+    hash = "sha256-Oc/yuGhW0Dyoo9nDhZgDTs8adowyX9OnKLuerbjGuRk=";
+   src = fetchFromGitHub {
+     owner = "drakkan";
+     repo = "sftpgo";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-wkdc6nVJgpl1zizw3WJ3y3N4KzEW6WXSt5G/kOF2su8=";
++    hash = "sha256-4TGbOoF6cpaqZ3Jh6cAI+Jyk5R35om6NnuMoNRS/LY4=";
    };
  
--  propagatedBuildInputs = [
-+  dependencies = [
-     numpy
-     scipy
-   ];
-+
-   nativeCheckInputs = [
-     matplotlib
--    pytest
-+    pytestCheckHook
-   ];
-+
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace-fail "import imp" "" \
-+      --replace-fail "os.path.exists('.git')" "True" \
-+      --replace-fail "GIT_REVISION = git_version()" "GIT_REVISION = 'v${version}'"
-+  '';
-+
-   doCheck = !isPy3k; # https://github.com/marinkaz/nimfa/issues/42
+-  vendorHash = "sha256-VConM8zvpTTIQ5FIzI7yqDdhN0UPIAoDiudqU4k+5Vo=";
++  vendorHash = "sha256-DYyRcV/QxWFgo+85iG4HW0Fp2+JM86nDQj6GpO3Z9eA=";
  
--  meta = with lib; {
-+  meta = {
-     description = "Nonnegative matrix factorization library";
-     homepage = "http://nimfa.biolab.si";
--    license = licenses.bsd3;
--    maintainers = with maintainers; [ ashgillman ];
-+    license = lib.licenses.bsd3;
-+    maintainers = with lib.maintainers; [ ashgillman ];
-   };
- }
+   ldflags = [
+     "-s"

@@ -1,15 +1,17 @@
-From: "codgician" <codgician@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] open-webui: 0.4.7 -> 0.4.8
-Date: Sat, 07 Dec 2024 16:30:42 +0000
-Message-ID: <362849.c2525237049@nixpkgs.nixlore.dev>
-In-Reply-To: <362849@nixpkgs.nixlore.dev>
-References: <362849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-24.11] dotnet: fix packages that fail to build with strictDeps
+Date: Sat, 07 Dec 2024 16:31:57 +0000
+Message-ID: <362561.r2486649383@nixpkgs.nixlore.dev>
+In-Reply-To: <362561@nixpkgs.nixlore.dev>
+References: <362561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362849#issuecomment-2525237049
-X-GitHub-Login: codgician
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362561#pullrequestreview-2486649383
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In the latest iteration I added a `update.sh` script for automatically bumping to the latest release tag and also updating npmDepsHash.
+Approved.
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

@@ -1,15 +1,17 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gyroflow: 1.5.4-2024-09-05 -> 1.6.0
-Date: Sat, 07 Dec 2024 07:05:42 +0000
-Message-ID: <362262.r2486417480@nixpkgs.nixlore.dev>
-In-Reply-To: <362262@nixpkgs.nixlore.dev>
-References: <362262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.ihm: 1.7 -> 1.8
+Date: Sat, 07 Dec 2024 07:33:58 +0000
+Message-ID: <362422.r2486425622@nixpkgs.nixlore.dev>
+In-Reply-To: <362422@nixpkgs.nixlore.dev>
+References: <362422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362262#pullrequestreview-2486417480
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362422#pullrequestreview-2486425622
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

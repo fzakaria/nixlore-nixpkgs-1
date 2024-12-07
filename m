@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: beets: version from command is 2.1.0, while the source is obtained from a GitHub release titled 2.2.0
-Date: Sat, 07 Dec 2024 17:56:10 +0000
-Message-ID: <362527.closed.1733594170@nixpkgs.nixlore.dev>
-In-Reply-To: <362527@nixpkgs.nixlore.dev>
-References: <362527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] doc: include nixdoc for `lib.fetchers`
+Date: Sat, 07 Dec 2024 17:56:25 +0000
+Message-ID: <362453.c2525261414@nixpkgs.nixlore.dev>
+In-Reply-To: <362453@nixpkgs.nixlore.dev>
+References: <362453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/362527
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362453#issuecomment-2525261414
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I'll have a look.

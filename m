@@ -1,119 +1,51 @@
-From: "Alex Martens" <alex@thinglab.org>
+From: "L-Trump" <L-Trump@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-deadlinks: move to pkgs/by-name
-Date: Sat, 07 Dec 2024 17:43:34 +0000
-Message-ID: <362888.patch.d7e811df7f8e@nixpkgs.nixlore.dev>
-In-Reply-To: <362888@nixpkgs.nixlore.dev>
-References: <362888@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] siyuan: 3.1.13 -> 3.1.16; improve updateScript
+Date: Sat, 07 Dec 2024 17:45:56 +0000
+Message-ID: <362889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362888/commits/d7e811df7f8e0385216931748807ff4489599948
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362889
+X-GitHub-Login: L-Trump
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 036a9a7224d1f742c1a678c7122e5cfac520a43e)
----
- pkgs/by-name/ca/cargo-deadlinks/package.nix   | 35 +++++++++++++++++++
- .../tools/rust/cargo-deadlinks/default.nix    | 35 -------------------
- pkgs/top-level/all-packages.nix               |  3 --
- 3 files changed, 35 insertions(+), 38 deletions(-)
- create mode 100644 pkgs/by-name/ca/cargo-deadlinks/package.nix
- delete mode 100644 pkgs/development/tools/rust/cargo-deadlinks/default.nix
+## Things done
 
-diff --git a/pkgs/by-name/ca/cargo-deadlinks/package.nix b/pkgs/by-name/ca/cargo-deadlinks/package.nix
-new file mode 100644
-index 000000000000..13cfbcced456
---- /dev/null
-+++ b/pkgs/by-name/ca/cargo-deadlinks/package.nix
-@@ -0,0 +1,35 @@
-+{ lib, stdenv, rustPlatform, fetchFromGitHub, apple-sdk_11 }:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "cargo-deadlinks";
-+  version = "0.8.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "deadlinks";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "0s5q9aghncsk9834azn5cgnn5ms3zzyjan2rq06kaqcgzhld4cjh";
-+  };
-+
-+  cargoHash = "sha256-Bs6WyeHBeZDWLSidoFBLaa2ZEr8oAQcr8JmHCtw34AE=";
-+
-+  checkFlags = [
-+    # uses internet
-+    "--skip non_existent_http_link --skip working_http_check"
-+    # makes assumption about HTML paths that changed in rust 1.82.0
-+    "--skip simple_project::it_checks_okay_project_correctly"
-+    "--skip cli_args::it_passes_arguments_through_to_cargo"
-+  ] ++ lib.optional (stdenv.hostPlatform.system != "x86_64-linux")
-+    # assumes the target is x86_64-unknown-linux-gnu
-+    "--skip simple_project::it_checks_okay_project_correctly";
-+
-+  buildInputs = lib.optional stdenv.hostPlatform.isDarwin apple-sdk_11;
-+
-+  meta = with lib; {
-+    description = "Cargo subcommand to check rust documentation for broken links";
-+    homepage = "https://github.com/deadlinks/cargo-deadlinks";
-+    changelog = "https://github.com/deadlinks/cargo-deadlinks/blob/${version}/CHANGELOG.md";
-+    license = with licenses; [ asl20 /* or */ mit ];
-+    maintainers = with maintainers; [ newam matthiasbeyer ];
-+  };
-+}
-diff --git a/pkgs/development/tools/rust/cargo-deadlinks/default.nix b/pkgs/development/tools/rust/cargo-deadlinks/default.nix
-deleted file mode 100644
-index b5e73fd9e0df..000000000000
---- a/pkgs/development/tools/rust/cargo-deadlinks/default.nix
-+++ /dev/null
-@@ -1,35 +0,0 @@
--{ lib, stdenv, rustPlatform, fetchFromGitHub, Security }:
--
--rustPlatform.buildRustPackage rec {
--  pname = "cargo-deadlinks";
--  version = "0.8.1";
--
--  src = fetchFromGitHub {
--    owner = "deadlinks";
--    repo = pname;
--    rev = version;
--    sha256 = "0s5q9aghncsk9834azn5cgnn5ms3zzyjan2rq06kaqcgzhld4cjh";
--  };
--
--  cargoHash = "sha256-Bs6WyeHBeZDWLSidoFBLaa2ZEr8oAQcr8JmHCtw34AE=";
--
--  checkFlags = [
--    # uses internet
--    "--skip non_existent_http_link --skip working_http_check"
--    # makes assumption about HTML paths that changed in rust 1.82.0
--    "--skip simple_project::it_checks_okay_project_correctly"
--    "--skip cli_args::it_passes_arguments_through_to_cargo"
--  ] ++ lib.optional (stdenv.hostPlatform.system != "x86_64-linux")
--    # assumes the target is x86_64-unknown-linux-gnu
--    "--skip simple_project::it_checks_okay_project_correctly";
--
--  buildInputs = lib.optional stdenv.hostPlatform.isDarwin Security;
--
--  meta = with lib; {
--    description = "Cargo subcommand to check rust documentation for broken links";
--    homepage = "https://github.com/deadlinks/cargo-deadlinks";
--    changelog = "https://github.com/deadlinks/cargo-deadlinks/blob/${version}/CHANGELOG.md";
--    license = with licenses; [ asl20 /* or */ mit ];
--    maintainers = with maintainers; [ newam matthiasbeyer ];
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ea518b6e4910..11b96d66c1e6 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6966,9 +6966,6 @@ with pkgs;
-   cargo-cyclonedx = callPackage ../development/tools/rust/cargo-cyclonedx {
-     inherit (darwin.apple_sdk.frameworks) Security SystemConfiguration CoreFoundation;
-   };
--  cargo-deadlinks = callPackage ../development/tools/rust/cargo-deadlinks {
--    inherit (darwin.apple_sdk.frameworks) Security;
--  };
-   cargo-edit = callPackage ../development/tools/rust/cargo-edit {
-     inherit (darwin.apple_sdk.frameworks) Security;
-   };
+Changelog: https://github.com/siyuan-note/siyuan/releases/tag/v3.1.14
+
+A custom update script (still based on nix-update) is used to avoid auto-updating to pre-release version. Hence we can update this package correctly by r-ryantm. Add myself as maintainer :D.
+
+@TomaSajt
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/362889
+base-commit: ac2874f6ee52850ee3ed7c0a62c3a11335369405

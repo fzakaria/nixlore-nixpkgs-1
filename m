@@ -1,42 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] python312Packages.django-filer: 3.3.0 -> 3.3.1
-Date: Sat, 07 Dec 2024 23:48:04 +0000
-Message-ID: <362977.patch.be6be0548fa9@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] python312Packages.pymiele: 0.1.7 -> 0.2.0
+Date: Sat, 07 Dec 2024 23:48:05 +0000
+Message-ID: <362977.patch.1f3d73c191c7@nixpkgs.nixlore.dev>
 In-Reply-To: <362977@nixpkgs.nixlore.dev>
 References: <362977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362977/commits/be6be0548fa9f75b79c72e52346b271ca78234b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362977/commits/1f3d73c191c769af7b8e65af150047cea4191754
 X-GitHub-Login: nikolaizombie1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/astrandb/pymiele/releases/tag/v0.2.0
 ---
- pkgs/development/python-modules/django-filer/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/pymiele/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/django-filer/default.nix b/pkgs/development/python-modules/django-filer/default.nix
-index 5d4b7395906f..cece652a68a8 100644
---- a/pkgs/development/python-modules/django-filer/default.nix
-+++ b/pkgs/development/python-modules/django-filer/default.nix
-@@ -16,7 +16,7 @@
+diff --git a/pkgs/development/python-modules/pymiele/default.nix b/pkgs/development/python-modules/pymiele/default.nix
+index 745b83cb7f87..06e0c107cab2 100644
+--- a/pkgs/development/python-modules/pymiele/default.nix
++++ b/pkgs/development/python-modules/pymiele/default.nix
+@@ -10,14 +10,14 @@
  
  buildPythonPackage rec {
-   pname = "django-filer";
--  version = "3.3.0";
-+  version = "3.3.1";
+   pname = "pymiele";
+-  version = "0.1.7";
++  version = "0.2.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.8";
-@@ -24,8 +24,8 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "django-cms";
-     repo = "django-filer";
--    rev = "refs/tags/${version}";
--    hash = "sha256-qtvPd0TlFNoxNgzXiRWOOmViouDq0vtVBFGWK4XrIFE=";
-+    tag = version;
-+    hash = "sha256-9Gy6yXYRCARXAqJ9+ZoDbNAEQGzhLLtJzbAevF+j/2Q=";
+   disabled = pythonOlder "3.9";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-nlilHcBdWpCIknhE/RRvcmuz1waNdmcPt++Vi3amvHg=";
++    hash = "sha256-/iUpbvD77MURTltnStm47PEqXnfVuHf4m3+h9V2cn68=";
    };
  
-   build-system = [ setuptools ];
+   nativeBuildInputs = [ setuptools ];

@@ -1,20 +1,15 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [staging-next] dri-pkgconfig-stub: init, use in Chromium
-Date: Sat, 07 Dec 2024 21:02:48 +0000
-Message-ID: <362375.c2525309675@nixpkgs.nixlore.dev>
-In-Reply-To: <362375@nixpkgs.nixlore.dev>
-References: <362375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-24.11] knot-dns: 3.4.2 -> 3.4.3
+Date: Sat, 07 Dec 2024 21:07:49 +0000
+Message-ID: <362494.c2525311039@nixpkgs.nixlore.dev>
+In-Reply-To: <362494@nixpkgs.nixlore.dev>
+References: <362494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362375#issuecomment-2525309675
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362494#issuecomment-2525311039
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm still seeing ofborg failures when evaluated with darwin.
-https://gist.github.com/GrahamcOfBorg/5a40460604eefaa3a811d8c1d2a5b4b6
-
-```
-GC_INITIAL_HEAP_SIZE=16g nix-env -f =(curl -s https://raw.githubusercontent.com/NixOS/ofborg/released/ofborg/src/outpaths.nix) -qaP --no-name --argstr path $PWD/. --arg checkMeta false --show-trace > /dev/null
-```
+I don't know darwin sandbox stuff, but my first tip would be "local" networking needed for these tests.

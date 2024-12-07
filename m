@@ -1,15 +1,19 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] cargonode: init at 0.1.2
-Date: Sat, 07 Dec 2024 11:46:48 +0000
-Message-ID: <361643.c2525083218@nixpkgs.nixlore.dev>
-In-Reply-To: <361643@nixpkgs.nixlore.dev>
-References: <361643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpd: 0.23.15 -> 0.23.16
+Date: Sat, 07 Dec 2024 11:51:02 +0000
+Message-ID: <361649.c2525084201@nixpkgs.nixlore.dev>
+In-Reply-To: <361649@nixpkgs.nixlore.dev>
+References: <361649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361643#issuecomment-2525083218
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361649#issuecomment-2525084201
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please investigate test failure and either fix or skip them. See https://logs.ofborg.org/?key=nixos/nixpkgs.361643&attempt_id=795c44b1-64d3-46fa-b106-0d0dce2f7a5b
+```
+--------- Report for 'aarch64-darwin' ---------
+5 packages built:
+mpd mpd-small mpd-small.doc mpd.doc mpd.man
+```

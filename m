@@ -1,29 +1,54 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] fetchFromGitHub: expose tag argument
-Date: Sat, 07 Dec 2024 04:59:17 +0000
-Message-ID: <362692.patch.ce33e20a03de@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.elevenlabs: fix meta.changelog
+Date: Sat, 07 Dec 2024 04:59:18 +0000
+Message-ID: <362692.patch.40bd145c4cc9@nixpkgs.nixlore.dev>
 In-Reply-To: <362692@nixpkgs.nixlore.dev>
 References: <362692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362692/commits/ce33e20a03de383dea7d04ec5680d342a8345493
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362692/commits/40bd145c4cc9b564dd6f91654969f30e3e9980df
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/fetchgithub/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../python-modules/elevenlabs/default.nix            | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/build-support/fetchgithub/default.nix b/pkgs/build-support/fetchgithub/default.nix
-index f80e01295533..ed24a6239449 100644
---- a/pkgs/build-support/fetchgithub/default.nix
-+++ b/pkgs/build-support/fetchgithub/default.nix
-@@ -73,5 +73,5 @@ let
-   ) // privateAttrs // passthruAttrs // { inherit name; };
- in
+diff --git a/pkgs/development/python-modules/elevenlabs/default.nix b/pkgs/development/python-modules/elevenlabs/default.nix
+index cd29238f4bbd..14e72f843c0b 100644
+--- a/pkgs/development/python-modules/elevenlabs/default.nix
++++ b/pkgs/development/python-modules/elevenlabs/default.nix
+@@ -11,15 +11,19 @@
+   websockets,
+ }:
  
--fetcher fetcherArgs // { meta = newMeta; inherit rev owner repo; }
-+fetcher fetcherArgs // { meta = newMeta; inherit rev owner repo tag; }
- )
+-buildPythonPackage rec {
+-  pname = "elevenlabs";
++let
+   version = "1.9.0";
++  tag = version;
++in
++buildPythonPackage {
++  pname = "elevenlabs";
++  inherit version;
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "elevenlabs";
+     repo = "elevenlabs-python";
+-    rev = "refs/tags/${version}";
++    inherit tag;
+     hash = "sha256-0fkt2Z05l95b2S+xoyyy9VGAUZDI1SM8kdcP1PCrUg8=";
+   };
+ 
+@@ -40,7 +44,7 @@ buildPythonPackage rec {
+   doCheck = false;
+ 
+   meta = {
+-    changelog = "https://github.com/elevenlabs/elevenlabs-python/releases/tag/v${version}";
++    changelog = "https://github.com/elevenlabs/elevenlabs-python/releases/tag/${tag}";
+     description = "Official Python API for ElevenLabs Text to Speech";
+     homepage = "https://github.com/elevenlabs/elevenlabs-python";
+     license = lib.licenses.mit;

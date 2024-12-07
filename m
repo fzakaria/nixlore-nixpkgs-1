@@ -1,15 +1,21 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3: proper syntax for Windows patches
-Date: Sat, 07 Dec 2024 19:31:20 +0000
-Message-ID: <351010.merged.1733599880@nixpkgs.nixlore.dev>
-In-Reply-To: <351010@nixpkgs.nixlore.dev>
-References: <351010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Remove libxml http workaround from geospatial packages
+Date: Sat, 07 Dec 2024 20:06:26 +0000
+Message-ID: <350694.r2486678839@nixpkgs.nixlore.dev>
+In-Reply-To: <350694@nixpkgs.nixlore.dev>
+References: <350694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351010
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350694#pullrequestreview-2486678839
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 59953c2b3c029845cfb878a11e7ac95d61cb35c9.
+Approved.
+
+All 8 packages build fine for me on master with this change.
+
+We'd need a rebase, though.
+
+Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>

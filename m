@@ -1,50 +1,85 @@
-From: "mitya57" <mitya57@users.noreply.github.com>
+From: "Dmitry Shachnev" <mitya57@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libpostal: Use real 1.1 release, add data files and enable tests
-Date: Sat, 07 Dec 2024 15:11:54 +0000
-Message-ID: <362841@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libpostal: Use real 1.1 release
+Date: Sat, 07 Dec 2024 15:11:55 +0000
+Message-ID: <362841.patch.7e2caa4db503@nixpkgs.nixlore.dev>
+In-Reply-To: <362841@nixpkgs.nixlore.dev>
+References: <362841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362841
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362841/commits/7e2caa4db5038371f362ca04c11f69ea5bcb5ac5
 X-GitHub-Login: mitya57
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://github.com/openvenues/libpostal/archive/v1.1.tar.gz is not a proper tarball, as GitHub returns the following response:
-  ```
-  the given path has multiple possibilities: #<Git::Ref:0x00007f626d42bf40>, #<Git::Ref:0x00007f626d42b900>
-  ```
-  It happens because that repository has both a tag and a branch named `v1.1`. I added `refs/tags/` prefix to resolve this ambiguity. It allowed me to drop both patches which are already applied in that tag.
-- Added data files, which are needed for libpostal to work properly. As suggested by @Thra11, hid them behind an option, which is false by default.
-- Enabled running the tests during build, if data files are enabled.
-
-Against this version I can build [pypostal](https://pypi.org/project/postal/) 1.1.10 successfully, against the previous version it failed to build.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-  - `osmscout-server` builds fine
-  - `haskellPackages.haskell-postal` was broken anyway
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/362841
-base-commit: 989acfe3c390f805af0d9f0373142ab003e0701c
+ ...01-test-adding-header-to-fix-warning.patch | 24 -------------------
+ pkgs/by-name/li/libpostal/package.nix         | 18 +++-----------
+ 2 files changed, 3 insertions(+), 39 deletions(-)
+ delete mode 100644 pkgs/by-name/li/libpostal/0001-test-adding-header-to-fix-warning.patch
+
+diff --git a/pkgs/by-name/li/libpostal/0001-test-adding-header-to-fix-warning.patch b/pkgs/by-name/li/libpostal/0001-test-adding-header-to-fix-warning.patch
+deleted file mode 100644
+index cddd20d29e95..000000000000
+--- a/pkgs/by-name/li/libpostal/0001-test-adding-header-to-fix-warning.patch
++++ /dev/null
+@@ -1,24 +0,0 @@
+-From bfdb6b8f87cc1cae9ba47870ff23deae0bb8ba51 Mon Sep 17 00:00:00 2001
+-From: Al <albarrentine@gmail.com>
+-Date: Sun, 17 Dec 2017 20:17:01 -0500
+-Subject: [PATCH] [test] adding header to fix warning
+-
+----
+- test/test_expand.c | 2 +-
+- 1 file changed, 1 insertion(+), 1 deletion(-)
+-
+-diff --git a/test/test_expand.c b/test/test_expand.c
+-index 59ed9af7..2b211728 100644
+---- a/test/test_expand.c
+-+++ b/test/test_expand.c
+-@@ -4,6 +4,7 @@
+- #include <stdarg.h>
+- 
+- #include "greatest.h"
+-+#include "../src/string_utils.h"
+- #include "../src/libpostal.h"
+- 
+- SUITE(libpostal_expansion_tests);
+--- 
+-2.42.0
+-
+diff --git a/pkgs/by-name/li/libpostal/package.nix b/pkgs/by-name/li/libpostal/package.nix
+index 1d0ea162d1d6..7dd0ac10a5f9 100644
+--- a/pkgs/by-name/li/libpostal/package.nix
++++ b/pkgs/by-name/li/libpostal/package.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, fetchpatch, autoreconfHook }:
++{ lib, stdenv, fetchFromGitHub, autoreconfHook }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "libpostal";
+@@ -7,22 +7,10 @@ stdenv.mkDerivation rec {
+   src = fetchFromGitHub {
+     owner = "openvenues";
+     repo = "libpostal";
+-    rev = "v${version}";
+-    sha256 = "sha256-gQTD2LQibaB2TK0SbzoILAljAGExURvDcF3C/TfDXqk=";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-7G/CjYdVzsrvUFXGODoXgXoRp8txkl5SddcPtgltrjY=";
+   };
+ 
+-  patches = [
+-    # Fix darwin compilation with XCode 12 https://github.com/openvenues/libpostal/issues/511
+-    (fetchpatch {
+-      name = "Fix-C-compilation-macOS.patch";
+-      url = "https://github.com/openvenues/libpostal/commit/9fcf066e38121b5c1439fc6bdc9a7e02234c8622.patch";
+-      hash = "sha256-VpboGK+5sc1XrxMB051KWc8vP7Eu2g7zmTirzSaerns=";
+-    })
+-    # https://github.com/openvenues/libpostal/commit/bfdb6b8f87cc1cae9ba47870ff23deae0bb8ba51.patch
+-    # with extra hunk removed so it applies
+-    ./0001-test-adding-header-to-fix-warning.patch
+-  ];
+-
+   nativeBuildInputs = [ autoreconfHook ];
+ 
+   configureFlags = [

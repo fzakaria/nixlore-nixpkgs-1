@@ -1,15 +1,17 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] GNOME updates 2024-12-07
-Date: Sat, 07 Dec 2024 20:14:14 +0000
-Message-ID: <362830.c2525298315@nixpkgs.nixlore.dev>
-In-Reply-To: <362830@nixpkgs.nixlore.dev>
-References: <362830@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: gsl, with gcc.arch and gcc.tune set to icelake-client
+Date: Sat, 07 Dec 2024 20:14:18 +0000
+Message-ID: <362759.c2525298336@nixpkgs.nixlore.dev>
+In-Reply-To: <362759@nixpkgs.nixlore.dev>
+References: <362759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362830#issuecomment-2525298315
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/362759#issuecomment-2525298336
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Need any system testers, Bobby (@bobby285271)?
+Can't test because I can't build for that arch.
+
+I'd assume this is a bug in either gsl or gcc?

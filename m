@@ -1,38 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] git-repo: 2.48 -> 2.49.3
-Date: Sat, 07 Dec 2024 23:48:29 +0000
-Message-ID: <362977.patch.39224b6372a5@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] json-schema-for-humans: fix build and update
+Date: Sat, 07 Dec 2024 23:48:30 +0000
+Message-ID: <362977.patch.1d55b626a6c2@nixpkgs.nixlore.dev>
 In-Reply-To: <362977@nixpkgs.nixlore.dev>
 References: <362977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362977/commits/39224b6372a536755128376de0952c8da4cfac18
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362977/commits/1d55b626a6c2367133b726463637e722d9d286c3
 X-GitHub-Login: nikolaizombie1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+I chose this commit as a compromise.
+Upstream has released no version that accepts the combination
+of dependency versions that we currently have in nixpkgs.
 ---
- pkgs/by-name/gi/git-repo/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/json-schema-for-humans/default.nix    | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gi/git-repo/package.nix b/pkgs/by-name/gi/git-repo/package.nix
-index 7a95582ee0ed..6d22522f82d5 100644
---- a/pkgs/by-name/gi/git-repo/package.nix
-+++ b/pkgs/by-name/gi/git-repo/package.nix
-@@ -4,13 +4,13 @@
+diff --git a/pkgs/development/python-modules/json-schema-for-humans/default.nix b/pkgs/development/python-modules/json-schema-for-humans/default.nix
+index 95edf974b777..3ddc6fce10c3 100644
+--- a/pkgs/development/python-modules/json-schema-for-humans/default.nix
++++ b/pkgs/development/python-modules/json-schema-for-humans/default.nix
+@@ -19,7 +19,7 @@
  
- stdenv.mkDerivation rec {
-   pname = "git-repo";
--  version = "2.48";
-+  version = "2.49.3";
+ buildPythonPackage rec {
+   pname = "json-schema-for-humans";
+-  version = "1.0.3";
++  version = "1.3.0";
+   pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "android";
-     repo = "tools_repo";
-     rev = "v${version}";
--    hash = "sha256-BrdB6SqQlLRvXbfIXHqaKD+F/SBzqGru6ISkUrEnUeQ=";
-+    hash = "sha256-DZtwQQg8jyanRx5JKYLTsn4v7IBJBIl9yQemVOioCPY=";
+   disabled = pythonOlder "3.7";
+@@ -28,9 +28,14 @@ buildPythonPackage rec {
+     owner = "coveooss";
+     repo = "json-schema-for-humans";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-QMDbuiHfL8JLYJwceyxGR3Zc8+ZBVlCGHOBeH5x4BmQ=";
++    hash = "sha256-0nen6oJOWdihm/EWKSGQLlD70pRxezhCHykBJxlSFHo=";
    };
  
-   # Fix 'NameError: name 'ssl' is not defined'
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail 'markdown2 = "^2.5.0"' 'markdown2 = "^2.4.1"'
++  '';
++
+   pythonRelaxDeps = [ "dataclasses-json" ];
+ 
+   build-system = [ poetry-core ];

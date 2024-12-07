@@ -1,15 +1,15 @@
-From: "psibi" <psibi@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minijinja: 2.4.0 -> 2.5.0
-Date: Sat, 07 Dec 2024 06:57:58 +0000
-Message-ID: <362666.c2524976966@nixpkgs.nixlore.dev>
-In-Reply-To: <362666@nixpkgs.nixlore.dev>
-References: <362666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] nixos/hostapd: remove HT40- from default capabilities
+Date: Sat, 07 Dec 2024 06:58:05 +0000
+Message-ID: <362716.merged.1733554685@nixpkgs.nixlore.dev>
+In-Reply-To: <362716@nixpkgs.nixlore.dev>
+References: <362716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362666#issuecomment-2524976966
-X-GitHub-Login: psibi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362716
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into release-24.11 as 76dc2369b3e62ceb694568698d57519c4bf02133.

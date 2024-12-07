@@ -1,19 +1,27 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: beets: version from command is 2.1.0, while the source is obtained from a GitHub release titled 2.2.0
-Date: Sat, 07 Dec 2024 20:21:44 +0000
-Message-ID: <362527.c2525300020@nixpkgs.nixlore.dev>
-In-Reply-To: <362527@nixpkgs.nixlore.dev>
-References: <362527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] [Backport release-24.11] dotnet: improve buildDotnetGlobalTool
+Date: Sat, 07 Dec 2024 20:22:04 +0000
+Message-ID: <362087.c2525300097@nixpkgs.nixlore.dev>
+In-Reply-To: <362087@nixpkgs.nixlore.dev>
+References: <362087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/362527#issuecomment-2525300020
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362087#issuecomment-2525300097
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, the upstream issue is still present:
+## `nixpkgs-review` result
 
-- https://github.com/beetbox/beets/issues/5539
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I've updated this issue's title to match the current state of things, but I'll keep the issue closed.
+Command: `nixpkgs-review pr 362087`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- csharpier
+- upgrade-assistant

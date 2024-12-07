@@ -1,12 +1,12 @@
 From: "sernl" <sernl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] yao-pkg: init at 6.1.1
-Date: Sat, 07 Dec 2024 09:27:48 +0000
-Message-ID: <362297.rc1874384489@nixpkgs.nixlore.dev>
-In-Reply-To: <362297.rc1874055769@nixpkgs.nixlore.dev>
-References: <362297@nixpkgs.nixlore.dev> <362297.rc1874055769@nixpkgs.nixlore.dev>
+Date: Sat, 07 Dec 2024 09:27:59 +0000
+Message-ID: <362297.rc1874384510@nixpkgs.nixlore.dev>
+In-Reply-To: <362297.rc1874053302@nixpkgs.nixlore.dev>
+References: <362297@nixpkgs.nixlore.dev> <362297.rc1874053302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362297#discussion_r1874384489
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362297#discussion_r1874384510
 X-GitHub-Login: sernl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/ya/yao-pkg/package.nix b/pkgs/by-name/ya/yao-pkg/package.nix
 > @@ -0,0 +1,106 @@
 > [...]
-> +      This is also the most active and updated fork of the original vercel/pkg project.
-> +      It packages your Node.js project into standalone executables, making it easy to
-> +      distribute without requiring Node.js to be installed on the target system.
-> +    '';
-> +    mainProgram = "pkg";
-> +    homepage = "https://github.com/yao-pkg/pkg";
-> +    license = licenses.mit;
-> +    platforms = platforms.all;
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "pkg";
+> +  version = "6.1.1";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "yao-pkg";
+> +    repo = pname;
 
 Have applied this

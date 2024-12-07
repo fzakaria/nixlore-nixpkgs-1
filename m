@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium: remove ofborg maintainer ping workaround, use CODEOWNERS
-Date: Sat, 07 Dec 2024 04:10:46 +0000
-Message-ID: <362543.c2524858348@nixpkgs.nixlore.dev>
-In-Reply-To: <362543@nixpkgs.nixlore.dev>
-References: <362543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] abcmidi: 2024.10.10 -> 2024.12.06
+Date: Sat, 07 Dec 2024 05:02:20 +0000
+Message-ID: <362402.merged.1733547740@nixpkgs.nixlore.dev>
+In-Reply-To: <362402@nixpkgs.nixlore.dev>
+References: <362402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362543#issuecomment-2524858348
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362402
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #362678
+Merged into master as 4b40dbcf8e93a19be4ef41277aca25ad0543db8f.

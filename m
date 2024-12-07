@@ -1,15 +1,24 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "ofalvai" <ofalvai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] {gama-tui,gocovsh,golds,pkgsite,tcount}: init
-Date: Fri, 06 Dec 2024 18:04:19 +0000
-Message-ID: <358316.c2523874291@nixpkgs.nixlore.dev>
-In-Reply-To: <358316@nixpkgs.nixlore.dev>
-References: <358316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docbook2x: fix strictDeps
+Date: Sat, 07 Dec 2024 09:00:30 +0000
+Message-ID: <358347.rc1874380567@nixpkgs.nixlore.dev>
+In-Reply-To: <358347.rc1873638634@nixpkgs.nixlore.dev>
+References: <358347@nixpkgs.nixlore.dev> <358347.rc1873638634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358316#issuecomment-2523874291
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358347#discussion_r1874380567
+X-GitHub-Login: ofalvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build gama-tui gocovsh golds pkgsite tcount
+> diff --git a/pkgs/by-name/do/docbook2x/package.nix b/pkgs/by-name/do/docbook2x/package.nix
+> @@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
+>    # writes its output to stdout instead of creating a file.
+>    patches = [ ./db2x_texixml-to-stdout.patch ];
+>  
+> -  nativeBuildInputs = [ makeWrapper perlPackages.perl texinfo libxslt ];
+> +  nativeBuildInputs = [ makeWrapper perlPackages.perl texinfo libxslt iconv ];
+>    buildInputs = [ groff libxml2 opensp libiconv iconv bash ]
+
+Fixed

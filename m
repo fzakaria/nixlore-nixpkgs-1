@@ -1,13 +1,13 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lix: only use LTO with GCC
-Date: Fri, 06 Dec 2024 23:29:39 +0000
-Message-ID: <353576.rc1874118745@nixpkgs.nixlore.dev>
+Date: Sat, 07 Dec 2024 02:23:49 +0000
+Message-ID: <353576.rc1874220882@nixpkgs.nixlore.dev>
 In-Reply-To: <353576.rc1827189312@nixpkgs.nixlore.dev>
 References: <353576@nixpkgs.nixlore.dev> <353576.rc1827189312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353576#discussion_r1874118745
-X-GitHub-Login: lf-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353576#discussion_r1874220882
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,6 +20,10 @@ Content-Transfer-Encoding: 8bit
 > -      (lib.mesonBool "b_lto" (!stdenv.hostPlatform.isStatic))
 > +      (lib.mesonBool "b_lto" (!stdenv.hostPlatform.isStatic && stdenv.cc.isGNU))
 
-i believe there is a libcxxStdenvPackages somewhere that is a nixpkgs staged from libcxxStdenv but yeah you can't really mix libc++ and libstdc++ in one binary at least if you're linking c++ symbols between them.
+> i think it's more important that lix works than that it has LTO in all configurations possible
 
-if this pr is acceptable i can just like, merge it. i have commit rights. i think it's more important that lix works than that it has LTO in all configurations possible (including weird ones) given that iirc LTO doesn't make that huge a difference anyway.
+Agreed.
+
+> I'm inclined to say we should change this to `stdenv.cc.libcxx != null` for now, as that would cover Darwin and the possibly broken (and currently un-evaluatable) libcxx Linux build -- which can always be revisited later
+
+Also agreed.

@@ -1,27 +1,29 @@
-From: "zeuner" <zeuner@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mplcursors: init at 0.6
-Date: Sat, 07 Dec 2024 21:23:42 +0000
-Message-ID: <361795.rc1874565999@nixpkgs.nixlore.dev>
-In-Reply-To: <361795.rc1873421581@nixpkgs.nixlore.dev>
-References: <361795@nixpkgs.nixlore.dev> <361795.rc1873421581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glpi-agent: init at 1.11
+Date: Sat, 07 Dec 2024 22:28:10 +0000
+Message-ID: <361746.rc1874573686@nixpkgs.nixlore.dev>
+In-Reply-To: <361746.patch.0cf1b130260d@nixpkgs.nixlore.dev>
+References: <361746@nixpkgs.nixlore.dev> <361746.patch.0cf1b130260d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361795#discussion_r1874565999
-X-GitHub-Login: zeuner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361746#discussion_r1874573686
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mplcursors/default.nix b/pkgs/development/python-modules/mplcursors/default.nix
-> @@ -0,0 +1,40 @@
+> diff --git a/pkgs/by-name/gl/glpi-agent/package.nix b/pkgs/by-name/gl/glpi-agent/package.nix
+> @@ -0,0 +1,124 @@
 > [...]
-> +  src = fetchFromGitHub {
-> +    owner = "anntzer";
-> +    repo = "mplcursors";
-> +    rev = "v${version}";
-> +    hash = "sha256-L5pJqRpgPRQEsRDoP10+Pi8uzH5TQNBuGRx7hIL1x7s=";
-> +  };
+> +perlPackages.buildPerlPackage rec {
+> +  pname = "GLPI-Agent";
+> +  version = "1.11";
 > +
-> +  nativeBuildInputs = [
+> +  src = fetchFromGitHub {
+> +    owner = "glpi-project";
+> +    repo = "glpi-agent";
+> +    rev = version;
 
-Thanks. Changed accordingly.
+```suggestion
+    tag = version;
+```

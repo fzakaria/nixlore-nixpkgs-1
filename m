@@ -1,41 +1,34 @@
-From: "ob7" <ob7@users.noreply.github.com>
+From: "ob7" <dev@ob7.us>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/xserver: warn about `services.xserver.autorun` needing multiple steps to take effect
-Date: Sat, 07 Dec 2024 18:49:31 +0000
-Message-ID: <362902@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] add comment about xserver autorun
+Date: Sat, 07 Dec 2024 18:49:32 +0000
+Message-ID: <362902.patch.7648a005b1d4@nixpkgs.nixlore.dev>
+In-Reply-To: <362902@nixpkgs.nixlore.dev>
+References: <362902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362902
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362902/commits/7648a005b1d42470341a5a65fc955cc031e799f4
 X-GitHub-Login: ob7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR adds a comment to the `man configuration.nix` section for the `services.xserver.autorun` option. It specifies that if the user sets this option to `false`, they may also need to set `systemd.defaultUnit = lib.mkForce "multi-user.target";` for the option to take effect. This clarification is intended to help users understand the additional configuration that might be required when disabling the X server autorun feature.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [x] Verified change appears correctly in `man configuration.nix`.
-  - [ ] [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - [ ] and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - [ ] or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - [ ] made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [ ] [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/362902
-base-commit: e8ad7bbf9fe35a87dc1e939152d75152bde85510
+ nixos/modules/services/x11/xserver.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/nixos/modules/services/x11/xserver.nix b/nixos/modules/services/x11/xserver.nix
+index e7c4d04c9d8b..71fb926123a4 100644
+--- a/nixos/modules/services/x11/xserver.nix
++++ b/nixos/modules/services/x11/xserver.nix
+@@ -220,6 +220,11 @@ in
+         default = true;
+         description = ''
+           Whether to start the X server automatically.
++
++          ::: {.note}
++          If false, `systemd.defaultUnit = lib.mkForce "multi-user.target";`
++          may need to be set for this option to take effect.
++          :::
+         '';
+       };
+ 

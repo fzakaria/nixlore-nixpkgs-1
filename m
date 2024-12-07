@@ -1,12 +1,12 @@
 From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] immich: 1.121.0 -> 1.122.1
-Date: Sat, 07 Dec 2024 23:14:19 +0000
-Message-ID: <362233.r2486697200@nixpkgs.nixlore.dev>
-In-Reply-To: <362233@nixpkgs.nixlore.dev>
-References: <362233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-24.11] maturin: 1.7.4 -> 1.7.5
+Date: Sat, 07 Dec 2024 23:16:24 +0000
+Message-ID: <362203.r2486697431@nixpkgs.nixlore.dev>
+In-Reply-To: <362203@nixpkgs.nixlore.dev>
+References: <362203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362233#pullrequestreview-2486697200
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362203#pullrequestreview-2486697431
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

@@ -1,21 +1,20 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-24.11] knot-dns: 3.4.2 -> 3.4.3
-Date: Sat, 07 Dec 2024 20:39:33 +0000
-Message-ID: <362494.c2525304331@nixpkgs.nixlore.dev>
-In-Reply-To: <362494@nixpkgs.nixlore.dev>
-References: <362494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [staging-next] dri-pkgconfig-stub: init, use in Chromium
+Date: Sat, 07 Dec 2024 21:02:48 +0000
+Message-ID: <362375.c2525309675@nixpkgs.nixlore.dev>
+In-Reply-To: <362375@nixpkgs.nixlore.dev>
+References: <362375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362494#issuecomment-2525304331
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362375#issuecomment-2525309675
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I do not reproduce these errors on an aarch64-darwin. Maybe it's about sandboxing? 
+I'm still seeing ofborg failures when evaluated with darwin.
+https://gist.github.com/GrahamcOfBorg/5a40460604eefaa3a811d8c1d2a5b4b6
 
-Very likely, yeah.
-
-> Did those tests even work for you on the previous version(s)?
-
-No, they fail on release-24.11 (3.4.2) the same way. Not a blocker.
+```
+GC_INITIAL_HEAP_SIZE=16g nix-env -f =(curl -s https://raw.githubusercontent.com/NixOS/ofborg/released/ofborg/src/outpaths.nix) -qaP --no-name --argstr path $PWD/. --arg checkMeta false --show-trace > /dev/null
+```

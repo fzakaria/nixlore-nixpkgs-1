@@ -1,38 +1,47 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] keycloak: 26.0.6 -> 26.0.7
-Date: Sat, 07 Dec 2024 23:47:13 +0000
-Message-ID: <362977.patch.366263d96fcf@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] telegraf: 1.32.3 -> 1.33.0
+Date: Sat, 07 Dec 2024 23:47:14 +0000
+Message-ID: <362977.patch.28d51b9ea25e@nixpkgs.nixlore.dev>
 In-Reply-To: <362977@nixpkgs.nixlore.dev>
 References: <362977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362977/commits/366263d96fcf69bbde01ed4a32c9de6571239846
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362977/commits/28d51b9ea25e954b182609c4142826402b69401d
 X-GitHub-Login: nikolaizombie1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/keycloak/keycloak/compare/26.0.6...26.0.7
-Upgrading: https://www.keycloak.org/docs/latest/upgrading/index.html#migrating-to-26-0-7
----
- pkgs/by-name/ke/keycloak/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: https://github.com/influxdata/telegraf/compare/v1.32.3...v1.33.0
 
-diff --git a/pkgs/by-name/ke/keycloak/package.nix b/pkgs/by-name/ke/keycloak/package.nix
-index a4dcae4dfc24..dbda52736c8d 100644
---- a/pkgs/by-name/ke/keycloak/package.nix
-+++ b/pkgs/by-name/ke/keycloak/package.nix
-@@ -18,11 +18,11 @@ let
-   '';
- in stdenv.mkDerivation rec {
-   pname = "keycloak";
--  version = "26.0.6";
-+  version = "26.0.7";
+Changelog: https://github.com/influxdata/telegraf/blob/v1.33.0/CHANGELOG.md
+---
+ pkgs/by-name/te/telegraf/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/te/telegraf/package.nix b/pkgs/by-name/te/telegraf/package.nix
+index bd8d708aae1e..63a786584b17 100644
+--- a/pkgs/by-name/te/telegraf/package.nix
++++ b/pkgs/by-name/te/telegraf/package.nix
+@@ -9,7 +9,7 @@
  
-   src = fetchzip {
-     url = "https://github.com/keycloak/keycloak/releases/download/${version}/keycloak-${version}.zip";
--    hash = "sha256-c5f2fxba2VlgRG1kPluWmHgZsokj3MTiZM96lul9GV8=";
-+    hash = "sha256-yIv9gAjCfzjWDLZHQbgGEjhMefY1idzZTEbqVyXjFdw=";
+ buildGo123Module rec {
+   pname = "telegraf";
+-  version = "1.32.3";
++  version = "1.33.0";
+ 
+   subPackages = [ "cmd/telegraf" ];
+ 
+@@ -17,10 +17,10 @@ buildGo123Module rec {
+     owner = "influxdata";
+     repo = "telegraf";
+     rev = "v${version}";
+-    hash = "sha256-H/thJ88cfl75rRByLYIjpPx6lfBSSryhYii8jBl/PBA=";
++    hash = "sha256-Psrhm854/9xywJlWKBGDbKMq6R3kVb2DGKI+c04PaLI=";
    };
  
-   nativeBuildInputs = [ makeWrapper jre ];
+-  vendorHash = "sha256-3Wcbl4DM4SHvctVvQTsqQNRkB3z+273kvM/KwypmB70=";
++  vendorHash = "sha256-QEg6vDghz6CWHsLs745kxt959+b3cj45Tjfb3moryzM=";
+   proxyVendor = true;
+ 
+   ldflags = [

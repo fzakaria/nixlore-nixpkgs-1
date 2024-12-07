@@ -1,50 +1,90 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] json-schema-for-humans: fix build and update
-Date: Sat, 07 Dec 2024 23:48:30 +0000
-Message-ID: <362977.patch.1d55b626a6c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] python3Packages.zenoh: init at 1.0.3
+Date: Sat, 07 Dec 2024 23:48:31 +0000
+Message-ID: <362977.patch.44a39c74e764@nixpkgs.nixlore.dev>
 In-Reply-To: <362977@nixpkgs.nixlore.dev>
 References: <362977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362977/commits/1d55b626a6c2367133b726463637e722d9d286c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362977/commits/44a39c74e7642964f67f18088e9066a406c7f014
 X-GitHub-Login: nikolaizombie1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I chose this commit as a compromise.
-Upstream has released no version that accepts the combination
-of dependency versions that we currently have in nixpkgs.
 ---
- .../python-modules/json-schema-for-humans/default.nix    | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ .../python-modules/zenoh/default.nix          | 51 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 53 insertions(+)
+ create mode 100644 pkgs/development/python-modules/zenoh/default.nix
 
-diff --git a/pkgs/development/python-modules/json-schema-for-humans/default.nix b/pkgs/development/python-modules/json-schema-for-humans/default.nix
-index 95edf974b777..3ddc6fce10c3 100644
---- a/pkgs/development/python-modules/json-schema-for-humans/default.nix
-+++ b/pkgs/development/python-modules/json-schema-for-humans/default.nix
-@@ -19,7 +19,7 @@
- 
- buildPythonPackage rec {
-   pname = "json-schema-for-humans";
--  version = "1.0.3";
-+  version = "1.3.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -28,9 +28,14 @@ buildPythonPackage rec {
-     owner = "coveooss";
-     repo = "json-schema-for-humans";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-QMDbuiHfL8JLYJwceyxGR3Zc8+ZBVlCGHOBeH5x4BmQ=";
-+    hash = "sha256-0nen6oJOWdihm/EWKSGQLlD70pRxezhCHykBJxlSFHo=";
-   };
- 
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail 'markdown2 = "^2.5.0"' 'markdown2 = "^2.4.1"'
-+  '';
+diff --git a/pkgs/development/python-modules/zenoh/default.nix b/pkgs/development/python-modules/zenoh/default.nix
+new file mode 100644
+index 000000000000..cacc31f4e45a
+--- /dev/null
++++ b/pkgs/development/python-modules/zenoh/default.nix
+@@ -0,0 +1,51 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  cargo,
++  rustPlatform,
++  rustc,
++  stdenv,
++  darwin,
++}:
 +
-   pythonRelaxDeps = [ "dataclasses-json" ];
++buildPythonPackage rec {
++  pname = "zenoh";
++  version = "1.0.3";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "eclipse-zenoh";
++    repo = "zenoh-python";
++    rev = version;
++    hash = "sha256-LQ6zu0yD2heprN2p6zO/ZC6uIsMlc1FyDuZ/dvOnVqU=";
++  };
++
++  cargoDeps = rustPlatform.fetchCargoVendor {
++    inherit src pname version;
++    hash = "sha256-6a2OSZLn1OYpe4tAv60uBhh/b+3QewPxVtQIDOnpk3A=";
++  };
++
++  build-system = [
++    cargo
++    rustPlatform.cargoSetupHook
++    rustPlatform.maturinBuildHook
++    rustc
++  ];
++
++  buildInputs = lib.optional stdenv.isDarwin darwin.apple_sdk.frameworks.Security;
++
++  pythonImportsCheck = [
++    "zenoh"
++  ];
++
++  meta = {
++    description = "Python API for zenoh";
++    homepage = "https://github.com/eclipse-zenoh/zenoh-python";
++    license = with lib.licenses; [
++      asl20
++      epl20
++    ];
++    maintainers = with lib.maintainers; [ markuskowa ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index caa3cb5763e6..c1682fcddad1 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -18298,6 +18298,8 @@ self: super: with self; {
+     python3 = python;
+   })).py;
  
-   build-system = [ poetry-core ];
++  zenoh = callPackage ../development/python-modules/zenoh { };
++
+   zephyr-python-api = callPackage ../development/python-modules/zephyr-python-api { };
+ 
+   zeroc-ice = callPackage ../development/python-modules/zeroc-ice { };

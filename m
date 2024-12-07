@@ -1,42 +1,44 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] cargo-about: 0.6.5 -> 0.6.6
-Date: Sat, 07 Dec 2024 23:47:41 +0000
-Message-ID: <362977.patch.257f312c50a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] meli: 0.8.9 -> 0.8.10
+Date: Sat, 07 Dec 2024 23:47:42 +0000
+Message-ID: <362977.patch.517a4fdb4614@nixpkgs.nixlore.dev>
 In-Reply-To: <362977@nixpkgs.nixlore.dev>
 References: <362977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362977/commits/257f312c50a11e87490e09b143a3560793c07f5b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362977/commits/517a4fdb4614f37eda321ba8538363860457bc38
 X-GitHub-Login: nikolaizombie1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ca/cargo-about/package.nix | 6 +++---
+ pkgs/by-name/me/meli/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ca/cargo-about/package.nix b/pkgs/by-name/ca/cargo-about/package.nix
-index 539ae8b98765..88bcb0529dad 100644
---- a/pkgs/by-name/ca/cargo-about/package.nix
-+++ b/pkgs/by-name/ca/cargo-about/package.nix
-@@ -10,16 +10,16 @@
+diff --git a/pkgs/by-name/me/meli/package.nix b/pkgs/by-name/me/meli/package.nix
+index 679a0c7326db..cbdbc795f308 100644
+--- a/pkgs/by-name/me/meli/package.nix
++++ b/pkgs/by-name/me/meli/package.nix
+@@ -24,7 +24,7 @@
  
  rustPlatform.buildRustPackage rec {
-   pname = "cargo-about";
--  version = "0.6.5";
-+  version = "0.6.6";
+   pname = "meli";
+-  version = "0.8.9";
++  version = "0.8.10";
  
-   src = fetchFromGitHub {
-     owner = "EmbarkStudios";
-     repo = "cargo-about";
-     rev = version;
--    sha256 = "sha256-HkhwSL3t++En9+cMnOjNWpBSedbnXFl8DCt9Fva69+s=";
-+    sha256 = "sha256-6jza0IHdX7vyjZt1lknoVhlu7RONF5SnTdn7EDsj2oo=";
+   src = fetchzip {
+     urls = [
+@@ -32,10 +32,10 @@ rustPlatform.buildRustPackage rec {
+       "https://codeberg.org/meli/meli/archive/v${version}.tar.gz"
+       "https://github.com/meli/meli/archive/refs/tags/v${version}.tar.gz"
+     ];
+-    hash = "sha256-zFsKL9F6PGoYjxFfFs2Bkdm2ZCeJtnTygkgCL7AXl9o=";
++    hash = "sha256-MGnCX/6pnKNxDEqCcVWTl/fteMypk+N2PrJYRMP0sL0=";
    };
  
--  cargoHash = "sha256-GdSgess8u/UG3BSCqDx8okVj5AiTKT3O28jDR+pXwvw=";
-+  cargoHash = "sha256-0qs1BDz5FIbqQCw4iw7TnetzlgNJIvJ1pJmoNN8h4qU=";
+-  cargoHash = "sha256-us/jlsRbg0Y6FwznbRZeqK1TwwgL1uBwBdyneyvdI6Q=";
++  cargoHash = "sha256-w0fxh3c54Hcczc9NW8heewrRFx7UZnQqAHiQWZ43wKw=";
  
-   nativeBuildInputs = [ pkg-config ];
- 
+   # Needed to get openssl-sys to use pkg-config
+   OPENSSL_NO_VENDOR=1;

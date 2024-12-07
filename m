@@ -1,13 +1,13 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scarab: 2.5.0.0 -> 2.6.0.0
-Date: Sat, 07 Dec 2024 08:34:02 +0000
-Message-ID: <362727.c2525029612@nixpkgs.nixlore.dev>
-In-Reply-To: <362727@nixpkgs.nixlore.dev>
-References: <362727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pylamarzocco: 1.3.2 -> 1.3.3
+Date: Sat, 07 Dec 2024 08:36:24 +0000
+Message-ID: <362728.c2525030265@nixpkgs.nixlore.dev>
+In-Reply-To: <362728@nixpkgs.nixlore.dev>
+References: <362728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362727#issuecomment-2525029612
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362728#issuecomment-2525030265
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,11 +16,14 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 362727`
+Command: `nixpkgs-review pr 362728`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 4 packages built:
 
-- scarab
+- python311Packages.pylamarzocco
+- python311Packages.pylamarzocco.dist
+- python312Packages.pylamarzocco
+- python312Packages.pylamarzocco.dist

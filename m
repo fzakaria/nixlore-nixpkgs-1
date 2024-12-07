@@ -1,45 +1,17 @@
-From: "David Reaver" <me@davidreaver.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] prowlarr: remove jdreaver as maintainer
-Date: Sat, 07 Dec 2024 22:20:31 +0000
-Message-ID: <362954.patch.1b7de0a3e7d1@nixpkgs.nixlore.dev>
-In-Reply-To: <362954@nixpkgs.nixlore.dev>
-References: <362954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openrisk: add versionCheckHook
+Date: Sat, 07 Dec 2024 22:20:46 +0000
+Message-ID: <362883.r2486692320@nixpkgs.nixlore.dev>
+In-Reply-To: <362883@nixpkgs.nixlore.dev>
+References: <362883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362954/commits/1b7de0a3e7d12cf8c15935c2b9c316b1556eb2d2
-X-GitHub-Login: jdreaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362883#pullrequestreview-2486692320
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/prowlarr.nix          | 2 +-
- pkgs/servers/prowlarr/default.nix | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/nixos/tests/prowlarr.nix b/nixos/tests/prowlarr.nix
-index 663743546459..a1450972502e 100644
---- a/nixos/tests/prowlarr.nix
-+++ b/nixos/tests/prowlarr.nix
-@@ -2,7 +2,7 @@ import ./make-test-python.nix ({ lib, ... }:
- 
- {
-   name = "prowlarr";
--  meta.maintainers = with lib.maintainers; [ jdreaver ];
-+  meta.maintainers = with lib.maintainers; [ ];
- 
-   nodes.machine =
-     { pkgs, ... }:
-diff --git a/pkgs/servers/prowlarr/default.nix b/pkgs/servers/prowlarr/default.nix
-index 60e9a0d3b11b..71deeefa1851 100644
---- a/pkgs/servers/prowlarr/default.nix
-+++ b/pkgs/servers/prowlarr/default.nix
-@@ -62,7 +62,7 @@ in stdenv.mkDerivation rec {
-     homepage = "https://wiki.servarr.com/prowlarr";
-     changelog = "https://github.com/Prowlarr/Prowlarr/releases/tag/v${version}";
-     license = licenses.gpl3Only;
--    maintainers = with maintainers; [ jdreaver ];
-+    maintainers = with maintainers; [ ];
-     mainProgram = "Prowlarr";
-     platforms = [
-       "aarch64-darwin"
+Reviewed-by: getchoo <getchoo@users.noreply.github.com>

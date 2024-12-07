@@ -1,47 +1,47 @@
-From: "hzeller" <hzeller@users.noreply.github.com>
+From: "Henner Zeller" <h.zeller@acm.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] synlig: 2024-08-07 -> 2024-11-29
-Date: Sat, 07 Dec 2024 09:50:35 +0000
-Message-ID: <362744@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] synlig: 2024-08-07 -> 2024-11-29
+Date: Sat, 07 Dec 2024 09:50:36 +0000
+Message-ID: <362744.patch.a9b459780015@nixpkgs.nixlore.dev>
+In-Reply-To: <362744@nixpkgs.nixlore.dev>
+References: <362744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362744
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362744/commits/a9b459780015dddea1eb610d4b3bfafdf5ce84fd
 X-GitHub-Login: hzeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update synlig, which also unbreaks it for current Yosys
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/yosys/plugins/synlig.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/362744
-base-commit: 00eccd43797b18d84d6c4cdcfe2c51dac2a829c8
+diff --git a/pkgs/development/compilers/yosys/plugins/synlig.nix b/pkgs/development/compilers/yosys/plugins/synlig.nix
+index 079c22aedbce..9c0f72559ff0 100644
+--- a/pkgs/development/compilers/yosys/plugins/synlig.nix
++++ b/pkgs/development/compilers/yosys/plugins/synlig.nix
+@@ -15,7 +15,7 @@ stdenv.mkDerivation (finalAttrs: {
+   plugin = "synlig";
+ 
+   # The module has automatic regular releases, with date + short git hash
+-  GIT_VERSION = "2024-08-07-fd4b2bd";
++  GIT_VERSION = "2024-11-29-10efd31";
+ 
+   # Derive our package version from GIT_VERSION, remove hash, just keep date.
+   version = builtins.concatStringsSep "-" (
+@@ -25,7 +25,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "chipsalliance";
+     repo  = "synlig";
+     rev   = "${finalAttrs.GIT_VERSION}";
+-    hash  = "sha256-yj+SBq6PqgPBcgz2zHZ9AUppllG/dqetU7lWPkFC+iE=";
++    hash  = "sha256-MsnRraAqsIkJ2PjBfoSrvUX/RHtL+FV2+iB3i7galLI=";
+     fetchSubmodules = false;  # we use all dependencies from nix
+   };
+ 
+@@ -87,6 +87,5 @@ stdenv.mkDerivation (finalAttrs: {
+     license     = licenses.asl20;
+     maintainers = with maintainers; [ hzeller ];
+     platforms   = platforms.all;
+-    broken      = versionAtLeast yosys.version "0.47";
+   };
+ })

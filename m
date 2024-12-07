@@ -1,24 +1,15 @@
-From: "sernl" <sernl@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yao-pkg: init at 6.1.1
-Date: Sat, 07 Dec 2024 09:28:52 +0000
-Message-ID: <362297.rc1874384654@nixpkgs.nixlore.dev>
-In-Reply-To: <362297.rc1874052995@nixpkgs.nixlore.dev>
-References: <362297@nixpkgs.nixlore.dev> <362297.rc1874052995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lazyjournal: init at 0.4.0
+Date: Sat, 07 Dec 2024 09:42:16 +0000
+Message-ID: <362539.merged.1733564536@nixpkgs.nixlore.dev>
+In-Reply-To: <362539@nixpkgs.nixlore.dev>
+References: <362539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362297#discussion_r1874384654
-X-GitHub-Login: sernl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362539
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ya/yao-pkg/package.nix b/pkgs/by-name/ya/yao-pkg/package.nix
-> @@ -0,0 +1,106 @@
-> +{
-> +  autoPatchelfHook,
-> +  fetchFromGitHub,
-> +  fetchYarnDeps,
-> +  fixup-yarn-lock,
-> +  lib,
-
-Thanks for letting me know on this one, I've applied this change. Good for me to note!
+Merged into master as d981560eb517f5e981ce82f6bea2b365adc3e7d7.

@@ -1,27 +1,20 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/xserver: warn about `services.xserver.autorun` needing multiple steps to take effect
-Date: Sat, 07 Dec 2024 22:46:03 +0000
-Message-ID: <362902.rc1874575593@nixpkgs.nixlore.dev>
-In-Reply-To: <362902.rc1874564122@nixpkgs.nixlore.dev>
-References: <362902@nixpkgs.nixlore.dev> <362902.rc1874564122@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.11] ungoogled-chromium: 131.0.6778.85-1 -> 131.0.6778.108-1
+Date: Sat, 07 Dec 2024 22:46:11 +0000
+Message-ID: <362961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362902#discussion_r1874575593
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362961
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/xserver.nix b/nixos/modules/services/x11/xserver.nix
-> @@ -220,6 +220,11 @@ in
->          default = true;
->          description = ''
->            Whether to start the X server automatically.
-> +
-> +          ::: {.note}
-> +          If false, `systemd.defaultUnit = lib.mkForce "multi-user.target";`
-> +          may need to be set for this option to take effect.
+Bot-based backport to `release-24.11`, triggered by a label in #362831.
 
-I guess the root of my confusion is this: what do you / others that set `services.xserver.autorun = false` actually want? A TTY? If that's the case, setting `services.displayManager.enable = lib.mkForce false;` will... likely do it?
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-I'm sort of stumbling in the dark (as it were) trying to figure out what this combination of options ought to produce.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/362961
+base-commit: e37834bf4c9ed7b98254ffab7859a8bcde37288b

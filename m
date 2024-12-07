@@ -1,42 +1,22 @@
-From: "boltzmannrain" <boltzmannrain@users.noreply.github.com>
+From: "jakehamilton" <jakehamilton@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add usrBinEnv setup hook for running scripts with `#!/usr/bin/env` shebang during build without patching them
-Date: Sat, 07 Dec 2024 13:53:10 +0000
-Message-ID: <319420.rc1874458165@nixpkgs.nixlore.dev>
-In-Reply-To: <319420.patch.b57faa0cf219@nixpkgs.nixlore.dev>
-References: <319420@nixpkgs.nixlore.dev> <319420.patch.b57faa0cf219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/writefreely: add `services.writefreely.oauth` options
+Date: Sat, 07 Dec 2024 21:36:04 +0000
+Message-ID: <319138.rc1874567379@nixpkgs.nixlore.dev>
+In-Reply-To: <319138.patch.c4081548ce83@nixpkgs.nixlore.dev>
+References: <319138@nixpkgs.nixlore.dev> <319138.patch.c4081548ce83@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319420#discussion_r1874458165
-X-GitHub-Login: boltzmannrain
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319138#discussion_r1874567379
+X-GitHub-Login: jakehamilton
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -1448,6 +1448,12 @@ with pkgs;
->    #package writers
->    writers = callPackage ../build-support/writers { };
->  
-> +  # Useful for creating /usr/bin/env in a build environment to run build scripts with #!/usr/bin/env shebang
-> +  usrBinEnv = makeSetupHook { name = "create-usr-bin-env"; } (pkgs.writeText "create-usr-bin-env.sh" ''
-> +    mkdir -m 0755 -p /usr/bin
+> diff --git a/nixos/modules/services/web-apps/writefreely.nix b/nixos/modules/services/web-apps/writefreely.nix
+> @@ -89,9 +107,14 @@ let
+>        optionalString (cfg.database.passwordFile != null)
+>        "$(head -n1 ${cfg.database.passwordFile})"
+>      }
+> +    oauth_client_secret=${
 
-I'm getting
-```
-mkdir: cannot create directory '/usr': Permission denied
-```
-and `ls -la / && id` from that hook looks like so
-```
-total 0
-drwxr-x---   1 nobody nixbld   48 Dec  7 13:51 .
-drwxr-x---   1 nobody nixbld   48 Dec  7 13:51 ..
-drwxr-xr-x   1 nobody nogroup   4 Dec  7 13:51 bin
-drwx------   1 nixbld nixbld    0 Dec  7 13:51 build
-drwxr-xr-x   1 nobody nogroup 120 Dec  7 13:51 dev
-dr-xr-xr-x   1 nobody nogroup  32 Dec  7 13:51 etc
-drwxr-xr-x   1 nobody nogroup  10 Dec  7 13:51 nix
-dr-xr-xr-x 418 nobody nogroup   0 Dec  7 13:51 proc
-drwxrwxrwt   1 nobody nogroup   0 Dec  7 13:51 tmp
-
-uid=1000(nixbld) gid=100(nixbld) groups=100(nixbld)
-```
+It may make more sense to only include the logic for writing the parity secret if the user has enabled the feature. We probably don't need to have this and the associated sed invocation in the script unless there is a secret to write.

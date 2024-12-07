@@ -1,17 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "sfatula" <sfatula@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pymupdf: fix "mupdf not found" import error
-Date: Sat, 07 Dec 2024 05:40:49 +0000
-Message-ID: <334596.c2524949083@nixpkgs.nixlore.dev>
-In-Reply-To: <334596@nixpkgs.nixlore.dev>
-References: <334596@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: qownnotes
+Date: Sat, 07 Dec 2024 19:17:04 +0000
+Message-ID: <334720.c2525283713@nixpkgs.nixlore.dev>
+In-Reply-To: <334720@nixpkgs.nixlore.dev>
+References: <334720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334596#issuecomment-2524949083
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334720#issuecomment-2525283713
+X-GitHub-Login: sfatula
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ModuleNotFoundError: No module named 'mupdf'
-
-Any idea why that's not caught by `pythonImportsCheck`?
+This still does not build on 24.11, list packages page show qownnotes is available for darwin aarch64. I think it should be removed until it actually is available.

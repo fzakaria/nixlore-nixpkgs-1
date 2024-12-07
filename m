@@ -1,36 +1,17 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nhost-cli: 1.27.1 -> 1.28.1
-Date: Sat, 07 Dec 2024 15:53:00 +0000
-Message-ID: <362856.c2525220842@nixpkgs.nixlore.dev>
-In-Reply-To: <362856@nixpkgs.nixlore.dev>
-References: <362856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] open-webui: 0.4.7 -> 0.4.8
+Date: Sat, 07 Dec 2024 15:58:01 +0000
+Message-ID: <362849.r2486624343@nixpkgs.nixlore.dev>
+In-Reply-To: <362849@nixpkgs.nixlore.dev>
+References: <362849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362856#issuecomment-2525220842
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362849#pullrequestreview-2486624343
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- fflogs
-- flent
-- flent.dist
-- nhost-cli
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- nhost-cli
+Reviewed-by: drupol <drupol@users.noreply.github.com>

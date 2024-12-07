@@ -1,26 +1,17 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] code-cursor: 0.43.0 -> 0.43.5
-Date: Fri, 06 Dec 2024 23:15:26 +0000
-Message-ID: <360159.rc1874110831@nixpkgs.nixlore.dev>
-In-Reply-To: <360159.rc1865064414@nixpkgs.nixlore.dev>
-References: <360159@nixpkgs.nixlore.dev> <360159.rc1865064414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nzbget: 24.3 -> 24.5
+Date: Sat, 07 Dec 2024 02:58:05 +0000
+Message-ID: <360130.c2524826920@nixpkgs.nixlore.dev>
+In-Reply-To: <360130@nixpkgs.nixlore.dev>
+References: <360130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360159#discussion_r1874110831
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360130#issuecomment-2524826920
+X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/code-cursor/package.nix b/pkgs/by-name/co/code-cursor/package.nix
-> @@ -8,11 +8,11 @@
->  }:
->  let
->    pname = "cursor";
-> -  version = "0.43.0";
-> +  version = "0.43.5";
->    appKey = "230313mzl4w4u92";
->    src = fetchurl {
-> -    url = "https://download.todesktop.com/230313mzl4w4u92/cursor-0.43.0-build-24112423a8e6ct7-x86_64.AppImage";
+I evaluated trying to use `par2cmdline-turbo` from nixpkgs, but the modifications nzbget made are fairly substantial, including introducing cmake for building and producing libraries as part of the output not built by upstream `par2cmdline-turbo`. Additionally, the [cmake build introduced by nzbget](https://github.com/nzbgetcom/par2cmdline-turbo/blob/aa0db7d8c78b3bd55779b299e39e95778e0f85f9/CMakeLists.txt#L122) installs to `${CMAKE_BINARY_DIR}`, not the system, so we'd also have to patch that in order for those libraries to be produced as part of the closure.
 
-Wait why was my ordinary comment as review blocking approval? It wasn't "needs changes" so shouldn't impact that. :confused:
+Ultimately, the simple change here to fetch the vendored `par2cmdline-turbo` sources from nzbget's fork and put them where the upstream build expects them to be seemed to be the most understandable and sustainable option -- anything else would require fairly intrusive patching and maintenance.

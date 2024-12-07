@@ -1,15 +1,17 @@
-From: "plebhash" <plebhash@users.noreply.github.com>
+From: "tomhoule" <tomhoule@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Module request: `libmultiprocess`
-Date: Sat, 07 Dec 2024 11:36:50 +0000
-Message-ID: <359902.c2525080746@nixpkgs.nixlore.dev>
-In-Reply-To: <359902@nixpkgs.nixlore.dev>
-References: <359902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prisma,prisma-engines: 5.22.0 -> 6.0.1
+Date: Sat, 07 Dec 2024 12:24:54 +0000
+Message-ID: <359944.r2486490953@nixpkgs.nixlore.dev>
+In-Reply-To: <359944@nixpkgs.nixlore.dev>
+References: <359944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/359902#issuecomment-2525080746
-X-GitHub-Login: plebhash
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359944#pullrequestreview-2486490953
+X-GitHub-Login: tomhoule
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @ryanofsky
+Approved.
+
+Reviewed-by: tomhoule <tomhoule@users.noreply.github.com>

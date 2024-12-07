@@ -1,38 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] raspberrypifw: 1.20241008 -> 1.20250430
-Date: Sat, 07 Dec 2024 10:46:01 +0000
-Message-ID: <362763.patch.986d13561f91@nixpkgs.nixlore.dev>
-In-Reply-To: <362763@nixpkgs.nixlore.dev>
-References: <362763@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] discord: various updates
+Date: Sat, 07 Dec 2024 10:51:44 +0000
+Message-ID: <362764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362763/commits/986d13561f914feb8ae1e4018c8581da26a53d03
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362764
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/firmware/raspberrypi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+- **discord-ptb: 0.0.118 -> 0.0.121**
+- **discord-canary: 0.0.528 -> 0.0.535**
+- **discord-development: 0.0.50 -> 0.0.53**
+- **discord: 0.0.327 -> 0.0.328**
+- **discord-ptb: 0.0.148 -> 0.0.151**
+- **discord-canary: 0.0.639 -> 0.0.647**
+- **discord-development: 0.0.65 -> 0.0.67**
 
-diff --git a/pkgs/os-specific/linux/firmware/raspberrypi/default.nix b/pkgs/os-specific/linux/firmware/raspberrypi/default.nix
-index 8f8210c65466..3844d9ca1716 100644
---- a/pkgs/os-specific/linux/firmware/raspberrypi/default.nix
-+++ b/pkgs/os-specific/linux/firmware/raspberrypi/default.nix
-@@ -7,13 +7,13 @@
- stdenvNoCC.mkDerivation rec {
-   # NOTE: this should be updated with linux_rpi
-   pname = "raspberrypi-firmware";
--  version = "1.20241008";
-+  version = "1.20250430";
- 
-   src = fetchFromGitHub {
-     owner = "raspberrypi";
-     repo = "firmware";
-     rev = version;
--    hash = "sha256-4gnK0KbqFnjBmWia9Jt2gveVWftmHrprpwBqYVqE/k0=";
-+    hash = "sha256-U41EgEDny1R+JFktSC/3CE+2Qi7GJludj929ft49Nm0=";
-   };
- 
-   installPhase = ''
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/362764
+base-commit: e321b878c90d706ba866d91dd2e0b243a6884185

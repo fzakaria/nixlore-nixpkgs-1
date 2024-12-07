@@ -1,15 +1,17 @@
-From: "pwaller" <pwaller@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rsync build varies according to kernel cmdline ipv6.disable
-Date: Sat, 07 Dec 2024 11:15:23 +0000
-Message-ID: <360152.closed.1733570123@nixpkgs.nixlore.dev>
-In-Reply-To: <360152@nixpkgs.nixlore.dev>
-References: <360152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discordchatexporter-cli: support all unix platforms
+Date: Sat, 07 Dec 2024 11:55:31 +0000
+Message-ID: <360371.r2486486801@nixpkgs.nixlore.dev>
+In-Reply-To: <360371@nixpkgs.nixlore.dev>
+References: <360371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/360152
-X-GitHub-Login: pwaller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360371#pullrequestreview-2486486801
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>

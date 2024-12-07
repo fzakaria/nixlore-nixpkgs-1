@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "wahjava" <wahjava@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Mesa 24.3.1
-Date: Sat, 07 Dec 2024 13:30:25 +0000
-Message-ID: <342794.c2525114327@nixpkgs.nixlore.dev>
-In-Reply-To: <342794@nixpkgs.nixlore.dev>
-References: <342794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goawk: 1.28.0 -> 1.29.0
+Date: Sat, 07 Dec 2024 16:51:06 +0000
+Message-ID: <342882.c2525243286@nixpkgs.nixlore.dev>
+In-Reply-To: <342882@nixpkgs.nixlore.dev>
+References: <342882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342794#issuecomment-2525114327
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342882#issuecomment-2525243286
+X-GitHub-Login: wahjava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, I think it also needs the stub. Give me a minute.
+closing in favour of #362777

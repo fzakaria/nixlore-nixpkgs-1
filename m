@@ -1,17 +1,15 @@
 From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cargo-deadlinks: move to pkgs/by-name
-Date: Sat, 07 Dec 2024 17:42:56 +0000
-Message-ID: <362879.r2486660513@nixpkgs.nixlore.dev>
+Date: Sat, 07 Dec 2024 17:43:02 +0000
+Message-ID: <362879.merged.1733593382@nixpkgs.nixlore.dev>
 In-Reply-To: <362879@nixpkgs.nixlore.dev>
 References: <362879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362879#pullrequestreview-2486660513
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362879
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
+Merged into master as c776d4b9927994b6ffa0bf07ae09c5817bb80af9.

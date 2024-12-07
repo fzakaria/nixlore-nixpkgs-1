@@ -1,15 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] lima: 1.0.1 -> 1.0.2 and add version test
-Date: Sat, 07 Dec 2024 08:01:31 +0000
-Message-ID: <361378.merged.1733558491@nixpkgs.nixlore.dev>
-In-Reply-To: <361378@nixpkgs.nixlore.dev>
-References: <361378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fetch-cargo-{tarball,vendor}: make cargoRoot argument explicit
+Date: Sat, 07 Dec 2024 12:53:46 +0000
+Message-ID: <361437.c2525104273@nixpkgs.nixlore.dev>
+In-Reply-To: <361437@nixpkgs.nixlore.dev>
+References: <361437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361378
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361437#issuecomment-2525104273
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2d036d3a649a0dc6fead370852061990ad2d07ed.
+Then as long as nobody requests I don't add it. I think we'd switch to doc-comment later so not a big deal.

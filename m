@@ -1,36 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lucc" <lucc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] crowdin-cli: 4.3.0 -> 4.4.1
-Date: Sat, 07 Dec 2024 17:06:54 +0000
-Message-ID: <362877.patch.289a490f068e@nixpkgs.nixlore.dev>
-In-Reply-To: <362877@nixpkgs.nixlore.dev>
-References: <362877@nixpkgs.nixlore.dev>
+Subject: Package request: python3Packages.standard-mailcap
+Date: Sat, 07 Dec 2024 17:07:09 +0000
+Message-ID: <362878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362877/commits/289a490f068e831054d14752f229099ffca51b14
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/362878
+X-GitHub-Login: lucc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cr/crowdin-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Project description
 
-diff --git a/pkgs/by-name/cr/crowdin-cli/package.nix b/pkgs/by-name/cr/crowdin-cli/package.nix
-index 88fe8b8c3a59..d0431f3569fa 100644
---- a/pkgs/by-name/cr/crowdin-cli/package.nix
-+++ b/pkgs/by-name/cr/crowdin-cli/package.nix
-@@ -13,11 +13,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "crowdin-cli";
--  version = "4.3.0";
-+  version = "4.4.1";
- 
-   src = fetchurl {
-     url = "https://github.com/crowdin/crowdin-cli/releases/download/${finalAttrs.version}/crowdin-cli.zip";
--    hash = "sha256-Bzh8srMKTHTaA396sPAbICXKGJ/zM+IYMD91zfPLc7I=";
-+    hash = "sha256-u1drLK/eLvNijCL3BupXyAO7yb+FD9EQwD0+9hQJsgQ=";
-   };
- 
-   nativeBuildInputs = [ installShellFiles makeWrapper unzip ];
+[standard-mailcap](https://pypi.org/project/standard-mailcap/) is a redistribution of the mailcap module from the standard lib from python <= 3.12 for future python versions.  The module was removed in the 3.13 release: https://docs.python.org/3/whatsnew/3.13.html and https://peps.python.org/pep-0594/
+
+# Context
+
+This will be needed for alot to run on python3.13, see  https://github.com/pazz/alot/issues/1632 and  https://github.com/pazz/alot/pull/1684
+
+## Metadata
+
+* homepage URL: https://pypi.org/project/standard-mailcap/
+* source URL: https://pypi.org/project/standard-mailcap/ or https://github.com/youknowone/python-deadlib
+* license: PSFL
+* platforms: same as python
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/362878

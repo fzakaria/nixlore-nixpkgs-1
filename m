@@ -1,15 +1,17 @@
-From: "Ben9986" <Ben9986@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nerd-fonts: correct typos in descriptions
-Date: Sat, 07 Dec 2024 00:44:28 +0000
-Message-ID: <361818.c2524710898@nixpkgs.nixlore.dev>
-In-Reply-To: <361818@nixpkgs.nixlore.dev>
-References: <361818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] temporal-cli: inherit version of tctl-next
+Date: Sat, 07 Dec 2024 00:52:29 +0000
+Message-ID: <361683.c2524715672@nixpkgs.nixlore.dev>
+In-Reply-To: <361683@nixpkgs.nixlore.dev>
+References: <361683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361818#issuecomment-2524710898
-X-GitHub-Login: Ben9986
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361683#issuecomment-2524715672
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So I've fixed the issue with apostrophes but I'm not good enough with python to fix the ampersand issue. Perhaps @rc-zb could attempt? I assume it would be trivial if I actually knew python 👀
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4928

@@ -1,54 +1,27 @@
-From: "dblsaiko" <dblsaiko@users.noreply.github.com>
+From: "alois31" <alois31@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/filesystems: mounting file system by label when that label contains spaces fails
-Date: Sat, 07 Dec 2024 15:55:13 +0000
-Message-ID: <362542.c2525221905@nixpkgs.nixlore.dev>
-In-Reply-To: <362542@nixpkgs.nixlore.dev>
-References: <362542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vlc4: init at 4.0.0-unstable-2024-12-06
+Date: Sat, 07 Dec 2024 16:09:58 +0000
+Message-ID: <362352.c2525228592@nixpkgs.nixlore.dev>
+In-Reply-To: <362352@nixpkgs.nixlore.dev>
+References: <362352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/362542#issuecomment-2525221905
-X-GitHub-Login: dblsaiko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362352#issuecomment-2525228592
+X-GitHub-Login: alois31
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-mount -a doesn't print anything either, except for the error that the mountpoint doesn't exist.
+Thank you for your work on this, it is much appreciated!
 
+> This is really far from perfect, but at least it builds. I am not sure if v4 so WIP or I packaged it badly
+
+Unfortunately it seems to be a combination of both. I have also tried building VLC 4 on a more traditional distro (in a VM), and while it is a bit weird, it can at least play videos. On NixOS (on bare metal) it just crashes with the following error:
 ```
-root@spike /etc/nixos/flake (git)-[master] # mount -a -v
-/                        : ignored
-mount: /Foo Bar: mount point does not exist.
-       dmesg(1) may have more information after failed mount system call.
-/Volumes                 : already mounted
-/boot                    : already mounted
-/Volumes/Nextcloud       : already mounted
-/Volumes/vol1            : already mounted
-/Volumes/maven           : already mounted
-root@spike /etc/nixos/flake (git)-[master] # mkdir /Foo' Bar'
-root@spike /etc/nixos/flake (git)-[master] # mount -a -v
-/                        : ignored
-/Volumes                 : already mounted
-/boot                    : already mounted
-/Volumes/Nextcloud       : already mounted
-/Volumes/vol1            : already mounted
-/Volumes/maven           : already mounted
+[00007dd60a5fe628] xcb generic error: window not available
+wp_viewporter#58: error 0: the specified surface already has a viewport
 ```
 
-I figured it out though! Setting device = "LABEL=Foo Bar" (resulting in LABEL=Foo\040Bar in fstab) instead of label = "Foo Bar" works (I assume because in /dev/disk/by-label, the space is escaped in a different way, with \x20).
+I should really give this a look at some point, there are also other nixpkgs-only issues in VLC 3 already that seem to be related to incorrect interaction with external libraries.
 
-IMO This is what the label option should do in the first place and let mount, systemd and whatever else parses fstab resolve it to the correct device path.
-
-Still, doing this causes an error during rebuild:
-
-```
-restarting sysinit-reactivation.target
-Error: Failed to get unit Foo\x5c040Bar.mount
-
-Caused by:
-    Unit Foo\x5c040Bar.mount not loaded.
-warning: error(s) occurred while switching to the new configuration
-```
-
-(the unit file is called "Foo\x20Bar.mount" as per systemctl)
-
-This has the effect that the partition isn't automatically mounted or unmounted during rebuild.
+A small nit at last: 4.0.0-unstable-* is not really following the version convention here, since there is no 4.0.0 release. It is probably debatable whether it should be 3.0.0-unstable-* or 0-unstable-*.

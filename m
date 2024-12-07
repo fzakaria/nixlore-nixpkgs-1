@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Golbinex" <Golbinex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atlantis: 0.28.5 -> 0.30.0
-Date: Sat, 07 Dec 2024 12:55:15 +0000
-Message-ID: <351913.merged.1733576115@nixpkgs.nixlore.dev>
-In-Reply-To: <351913@nixpkgs.nixlore.dev>
-References: <351913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] fdroidserver: Add libvirt
+Date: Sat, 07 Dec 2024 13:18:10 +0000
+Message-ID: <351909.closed.1733577490@nixpkgs.nixlore.dev>
+In-Reply-To: <351909@nixpkgs.nixlore.dev>
+References: <351909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351913
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351909
+X-GitHub-Login: Golbinex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eb60c8adf155309217b43ce47a78c032b70a590f.
+Closed without merging.

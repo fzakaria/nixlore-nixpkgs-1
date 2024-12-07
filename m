@@ -1,15 +1,17 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bilibili: 1.14.0-2 -> 1.15.2-2
-Date: Sat, 07 Dec 2024 13:46:56 +0000
-Message-ID: <362693.c2525134718@nixpkgs.nixlore.dev>
-In-Reply-To: <362693@nixpkgs.nixlore.dev>
-References: <362693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gauge-unwrapped: 1.6.9 -> 1.6.10
+Date: Sat, 07 Dec 2024 13:48:03 +0000
+Message-ID: <362793.r2486530625@nixpkgs.nixlore.dev>
+In-Reply-To: <362793@nixpkgs.nixlore.dev>
+References: <362793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362693#issuecomment-2525134718
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362793#pullrequestreview-2486530625
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Aleksanaa Yes.
+Approved.
+
+Reviewed-by: NyCodeGHG <NyCodeGHG@users.noreply.github.com>

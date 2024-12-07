@@ -1,123 +1,108 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] python312Packages.pytest-selenium: init at 4.1.0
-Date: Sat, 07 Dec 2024 23:48:12 +0000
-Message-ID: <362977.patch.5a965c12bc5b@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] python312Packages.pyecharts: init at 2.0.6
+Date: Sat, 07 Dec 2024 23:48:13 +0000
+Message-ID: <362977.patch.6f46ff88f136@nixpkgs.nixlore.dev>
 In-Reply-To: <362977@nixpkgs.nixlore.dev>
 References: <362977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362977/commits/5a965c12bc5bbe12091cd7feb46880c88da0650e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362977/commits/6f46ff88f1364f98f2fe8467d00df0fccfee2f0e
 X-GitHub-Login: nikolaizombie1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Plugin for running Selenium with pytest
+Python Echarts Plotting Library
 
-https://github.com/pytest-dev/pytest-selenium
+https://github.com/pyecharts/pyecharts
 ---
- .../pytest-selenium/default.nix               | 81 +++++++++++++++++++
+ .../python-modules/pyecharts/default.nix      | 66 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 83 insertions(+)
- create mode 100644 pkgs/development/python-modules/pytest-selenium/default.nix
+ 2 files changed, 68 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyecharts/default.nix
 
-diff --git a/pkgs/development/python-modules/pytest-selenium/default.nix b/pkgs/development/python-modules/pytest-selenium/default.nix
+diff --git a/pkgs/development/python-modules/pyecharts/default.nix b/pkgs/development/python-modules/pyecharts/default.nix
 new file mode 100644
-index 000000000000..1cfb07705b9f
+index 000000000000..72928f4d32cb
 --- /dev/null
-+++ b/pkgs/development/python-modules/pytest-selenium/default.nix
-@@ -0,0 +1,81 @@
++++ b/pkgs/development/python-modules/pyecharts/default.nix
+@@ -0,0 +1,66 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
-+  hatch-vcs,
-+  hatchling,
-+  pytest-base-url,
-+  pytest-html,
-+  pytest-mock,
-+  pytest-variables,
-+  pytest-xdist,
-+  pytest,
++  jinja2,
++  numpy,
++  pandas,
++  pillow,
++  prettytable,
 +  pytestCheckHook,
 +  pythonOlder,
 +  requests,
-+  selenium,
-+  tenacity,
++  setuptools,
++  simplejson,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pytest-selenium";
-+  version = "4.1.0";
++  pname = "pyecharts";
++  version = "2.0.6";
 +  pyproject = true;
 +
 +  disabled = pythonOlder "3.8";
 +
 +  src = fetchFromGitHub {
-+    owner = "pytest-dev";
-+    repo = "pytest-selenium";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-fIyos73haqTAgp5WVvMwJswQAtXnsnUeXKjPweXLGRM=";
++    owner = "pyecharts";
++    repo = "pyecharts";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-cD2jtiE2LDKCmhqM+qKYcsZyjDyMDpp8/Bn17csZgqo=";
 +  };
 +
-+  build-system = [
-+    hatch-vcs
-+    hatchling
-+  ];
-+
-+  buildInput = [ pytest ];
++  build-system = [ setuptools ];
 +
 +  dependencies = [
-+    pytest-base-url
-+    pytest-html
-+    pytest-variables
-+    requests
-+    selenium
-+    tenacity
++    jinja2
++    prettytable
++    simplejson
 +  ];
++
++  optional-dependencies = {
++    images = [ pillow ];
++  };
 +
 +  nativeCheckInputs = [
-+    pytest-mock
-+    pytest-xdist
++    numpy
++    pandas
 +    pytestCheckHook
-+  ];
++    requests
++  ] ++ lib.flatten (builtins.attrValues optional-dependencies);
 +
-+  pythonImportsCheck = [ "pytest_selenium" ];
++  pythonImportsCheck = [ "pyecharts" ];
 +
 +  disabledTests = [
-+    # Tests require additional setup and/or network features
-+    "test_driver_quit"
-+    "test_driver_retry_pass"
-+    "test_event_listening_webdriver"
-+    "test_invalid_credentials_env"
-+    "test_invalid_credentials_file"
-+    "test_invalid_host"
-+    "test_launch_case_insensitive"
-+    "test_launch"
-+    "test_options"
-+    "test_preferences_marker"
-+    "test_profile"
-+    "test_xdist"
++    # Tests require network access
++    "test_render_embed_js"
++    "test_display_javascript_v2"
++    "test_lines3d_base"
 +  ];
 +
 +  meta = {
-+    description = "Plugin for running Selenium with pytest";
-+    homepage = "https://github.com/pytest-dev/pytest-selenium";
-+    changelog = "https://github.com/pytest-dev/pytest-selenium/releases/tag/${version}";
-+    license = lib.licenses.mpl20;
++    description = "Python Echarts Plotting Library";
++    homepage = "https://github.com/pyecharts/pyecharts";
++    changelog = "https://github.com/pyecharts/pyecharts/releases/tag/v${version}";
++    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e7e76e85c172..740ad859827b 100644
+index 740ad859827b..51cffee20fae 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -12871,6 +12871,8 @@ self: super: with self; {
+@@ -11522,6 +11522,8 @@ self: super: with self; {
  
-   pytest-responses = callPackage ../development/python-modules/pytest-responses { };
+   pyebus = callPackage ../development/python-modules/pyebus { };
  
-+  pytest-selenium = callPackage ../development/python-modules/pytest-selenium { };
++  pyecharts = callPackage ../development/python-modules/pyecharts { };
 +
-   pytest-server-fixtures = callPackage ../development/python-modules/pytest-server-fixtures { };
+   pyechonest = callPackage ../development/python-modules/pyechonest { };
  
-   pytest-services = callPackage ../development/python-modules/pytest-services { };
+   pyeclib = callPackage ../development/python-modules/pyeclib { };

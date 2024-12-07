@@ -1,15 +1,15 @@
-From: "chuangzhu" <chuangzhu@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GNOME does not support automatic brightness
-Date: Sat, 07 Dec 2024 04:32:46 +0000
-Message-ID: <360953.c2524866310@nixpkgs.nixlore.dev>
-In-Reply-To: <360953@nixpkgs.nixlore.dev>
-References: <360953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] modules/avahi: Enable IPv6 by default
+Date: Sat, 07 Dec 2024 05:54:36 +0000
+Message-ID: <361016.merged.1733550876@nixpkgs.nixlore.dev>
+In-Reply-To: <361016@nixpkgs.nixlore.dev>
+References: <361016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/360953#issuecomment-2524866310
-X-GitHub-Login: chuangzhu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361016
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Probably need to add `hardware.sensor.iio.enable = true;` in your NixOS config
+Merged into master as be4a655cf2e32cc536898118cee5fc4424825d43.

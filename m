@@ -1,13 +1,13 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/apparmor: policy activation tristate and policy path support
-Date: Sun, 08 Dec 2024 20:46:47 +0000
-Message-ID: <356796.rc1875040861@nixpkgs.nixlore.dev>
-In-Reply-To: <356796.patch.b27f064b5418@nixpkgs.nixlore.dev>
-References: <356796@nixpkgs.nixlore.dev> <356796.patch.b27f064b5418@nixpkgs.nixlore.dev>
+Date: Sun, 08 Dec 2024 20:51:22 +0000
+Message-ID: <356796.rc1875042014@nixpkgs.nixlore.dev>
+In-Reply-To: <356796.rc1875040861@nixpkgs.nixlore.dev>
+References: <356796@nixpkgs.nixlore.dev> <356796.rc1875040861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356796#discussion_r1875040861
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356796#discussion_r1875042014
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +            machine.succeed("${getExe pkgs.hello} 1> /tmp/test-file")
 > +            machine.fail("${lib.getExe' pkgs.util-linux "hexdump"} /tmp/test-file") # no access to /etc/os-release granted by apparmor
 
-```suggestion
-            machine.fail("${lib.getExe' pkgs.util-linux "hexdump"} /tmp/test-file") # no access to /tmp/test-file granted by apparmor
-```
-unless I missed something
+Oops, good catch! This is what midnight coding does to a brain, forgot to update the comment!

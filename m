@@ -1,13 +1,13 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "kilimnik" <kilimnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] arduino-create-agent: init at 1.6.1
-Date: Fri, 06 Dec 2024 15:32:02 +0000
-Message-ID: <300694.rc1873518987@nixpkgs.nixlore.dev>
-In-Reply-To: <300694.patch.cd25e6760c27@nixpkgs.nixlore.dev>
-References: <300694@nixpkgs.nixlore.dev> <300694.patch.cd25e6760c27@nixpkgs.nixlore.dev>
+Date: Sun, 08 Dec 2024 18:05:05 +0000
+Message-ID: <300694.rc1875001354@nixpkgs.nixlore.dev>
+In-Reply-To: <300694.rc1873518987@nixpkgs.nixlore.dev>
+References: <300694@nixpkgs.nixlore.dev> <300694.rc1873518987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300694#discussion_r1873518987
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300694#discussion_r1875001354
+X-GitHub-Login: kilimnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    ]
 > +  );
 
-I think you can omit these, thanks to the recent SDK updates.
+Alright, thanks

@@ -1,49 +1,116 @@
-From: "nadir-ishiguro" <nadir-ishiguro@users.noreply.github.com>
+From: "Nadir Ishiguro" <23151917+nadir-ishiguro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] yadm: 3.2.2 -> 3.3.0
-Date: Sun, 08 Dec 2024 10:02:54 +0000
-Message-ID: <363139@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] yadm: format with nixfmt-rfs-style
+Date: Sun, 08 Dec 2024 10:02:55 +0000
+Message-ID: <363139.patch.09a632eaa025@nixpkgs.nixlore.dev>
+In-Reply-To: <363139@nixpkgs.nixlore.dev>
+References: <363139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363139
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363139/commits/09a632eaa02508e2357dfa70fba4748619bb578a
 X-GitHub-Login: nadir-ishiguro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's already https://github.com/NixOS/nixpkgs/pull/360982, but it wasn't merged and it failed to build for me with nixpkgs-review.
-
-Changelog: https://github.com/yadm-dev/yadm/blob/master/CHANGES
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ya/yadm/package.nix | 69 ++++++++++++++++----------------
+ 1 file changed, 35 insertions(+), 34 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/363139
-base-commit: 9f4ab93a012e8356460a31670a79d724b9d56a06
+diff --git a/pkgs/by-name/ya/yadm/package.nix b/pkgs/by-name/ya/yadm/package.nix
+index 2d6c0c9089af..d9cb99fce0a1 100644
+--- a/pkgs/by-name/ya/yadm/package.nix
++++ b/pkgs/by-name/ya/yadm/package.nix
+@@ -1,30 +1,31 @@
+-{ lib
+-, stdenv
+-, resholve
+-, fetchFromGitHub
+-, git
+-, bash
+-, openssl
+-, gawk
+-/*
+-TODO: yadm can use git-crypt and transcrypt
+-but it does so in a way that resholve 0.6.0
+-can't yet do anything smart about. It looks
+-like these are for interactive use, so the
+-main impact should just be that users still
+-need both of these packages in their profile
+-to support their use in yadm.
+-*/
+-# , git-crypt
+-# , transcrypt
+-, j2cli
+-, esh
+-, gnupg
+-, coreutils
+-, gnutar
+-, installShellFiles
+-, runCommand
+-, yadm
++{
++  lib,
++  stdenv,
++  resholve,
++  fetchFromGitHub,
++  git,
++  bash,
++  openssl,
++  gawk,
++  /*
++    TODO: yadm can use git-crypt and transcrypt
++    but it does so in a way that resholve 0.6.0
++    can't yet do anything smart about. It looks
++    like these are for interactive use, so the
++    main impact should just be that users still
++    need both of these packages in their profile
++    to support their use in yadm.
++  */
++  # , git-crypt
++  # , transcrypt
++  j2cli,
++  esh,
++  gnupg,
++  coreutils,
++  gnutar,
++  installShellFiles,
++  runCommand,
++  yadm,
+ }:
+ 
+ resholve.mkDerivation rec {
+@@ -34,10 +35,10 @@ resholve.mkDerivation rec {
+   nativeBuildInputs = [ installShellFiles ];
+ 
+   src = fetchFromGitHub {
+-    owner  = "TheLocehiliosan";
+-    repo   = "yadm";
+-    rev    = version;
+-    hash   = "sha256-GcuqMlE8oef9+LIqKoCotktU7GcgPBE9CTVrZ8bKhv4=";
++    owner = "TheLocehiliosan";
++    repo = "yadm";
++    rev = version;
++    hash = "sha256-GcuqMlE8oef9+LIqKoCotktU7GcgPBE9CTVrZ8bKhv4=";
+   };
+ 
+   dontConfigure = true;
+@@ -103,8 +104,8 @@ resholve.mkDerivation rec {
+         "$LSB_RELEASE_PROGRAM" = true;
+       };
+       /*
+-      TODO: these should be dropped as fast as they can be dealt
+-            with properly in binlore and/or resholve.
++        TODO: these should be dropped as fast as they can be dealt
++              with properly in binlore and/or resholve.
+       */
+       execer = [
+         "cannot:${j2cli}/bin/j2"
+@@ -116,7 +117,7 @@ resholve.mkDerivation rec {
+   };
+ 
+   passthru.tests = {
+-    minimal = runCommand "${pname}-test" {} ''
++    minimal = runCommand "${pname}-test" { } ''
+       export HOME=$out
+       ${yadm}/bin/yadm init
+     '';

@@ -1,52 +1,55 @@
-From: "pbek" <pbek@users.noreply.github.com>
+From: "Patrizio Bekerle" <patrizio@bekerle.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qownnotes: fix build for macOS
-Date: Sun, 08 Dec 2024 18:32:50 +0000
-Message-ID: <363321@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qownnotes: fix build for macOS
+Date: Sun, 08 Dec 2024 18:32:51 +0000
+Message-ID: <363321.patch.907f8ac43fe0@nixpkgs.nixlore.dev>
+In-Reply-To: <363321@nixpkgs.nixlore.dev>
+References: <363321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363321
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363321/commits/907f8ac43fe01d915522c34f53e79e049f1e95a0
 X-GitHub-Login: pbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should fix the build on macOS, where there is no `xvfb-run`. Or is this only an issue on `aarch64 darwin`, @wineee?
-(See https://github.com/pbek/QOwnNotes/issues/2912#issuecomment-2525284466)
-
-But https://github.com/NixOS/nixpkgs/blob/22c3f2cf41a0e70184334a958e6b124fb0ce3e01/pkgs/tools/misc/xvfb-run/default.nix#L60 told me there is no `xvfb-run`.
-
-@sfatula, maybe you want to test this build?
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../applications/office/qownnotes/default.nix | 19 ++++++++++---------
+ 1 file changed, 10 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/363321
-base-commit: 22c3f2cf41a0e70184334a958e6b124fb0ce3e01
+diff --git a/pkgs/applications/office/qownnotes/default.nix b/pkgs/applications/office/qownnotes/default.nix
+index 3e864b341ada..3dff40ff7f04 100644
+--- a/pkgs/applications/office/qownnotes/default.nix
++++ b/pkgs/applications/office/qownnotes/default.nix
+@@ -36,8 +36,7 @@ stdenv.mkDerivation {
+     wrapQtAppsHook
+     pkg-config
+     installShellFiles
+-    xvfb-run
+-  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ makeWrapper ];
++  ] ++ lib.optionals stdenv.isLinux [ xvfb-run ] ++ lib.optionals stdenv.isDarwin [ makeWrapper ];
+ 
+   buildInputs = [
+     qtbase
+@@ -52,13 +51,15 @@ stdenv.mkDerivation {
+     "-DBUILD_WITH_SYSTEM_BOTAN=ON"
+   ];
+ 
+-  postInstall = ''
+-    installShellCompletion --cmd ${appname} \
+-      --bash <(xvfb-run $out/bin/${appname} --completion bash) \
+-      --fish <(xvfb-run $out/bin/${appname} --completion fish)
+-    installShellCompletion --cmd ${pname} \
+-      --bash <(xvfb-run $out/bin/${appname} --completion bash) \
+-      --fish <(xvfb-run $out/bin/${appname} --completion fish)
++  postInstall = ""
++    # Install shell completion on Linux (there is no xvfb-run on macOS)
++    + lib.optionalString stdenv.isLinux ''
++      installShellCompletion --cmd ${appname} \
++        --bash <(xvfb-run $out/bin/${appname} --completion bash) \
++        --fish <(xvfb-run $out/bin/${appname} --completion fish)
++      installShellCompletion --cmd ${pname} \
++        --bash <(xvfb-run $out/bin/${appname} --completion bash) \
++        --fish <(xvfb-run $out/bin/${appname} --completion fish)
+   ''
+   # Create a lowercase symlink for Linux
+   + lib.optionalString stdenv.hostPlatform.isLinux ''

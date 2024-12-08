@@ -1,41 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/45] python312Packages.mashumaro: 3.14 -> 3.15
-Date: Sun, 08 Dec 2024 16:08:05 +0000
-Message-ID: <363268.patch.7038fcc6dc71@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/45] python312Packages.aiomealie: 0.9.3 -> 0.9.4
+Date: Sun, 08 Dec 2024 16:08:06 +0000
+Message-ID: <363268.patch.887fc9dcb042@nixpkgs.nixlore.dev>
 In-Reply-To: <363268@nixpkgs.nixlore.dev>
 References: <363268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363268/commits/7038fcc6dc71631f869a05c6cb863f77469c43ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363268/commits/887fc9dcb042655ccd090068b54f00643993eaca
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Fatal1ty/mashumaro/releases/tag/v3.15
+https://github.com/joostlek/python-mealie/releases/tag/v0.9.4
 ---
- pkgs/development/python-modules/mashumaro/default.nix | 4 ++--
+ pkgs/development/python-modules/aiomealie/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mashumaro/default.nix b/pkgs/development/python-modules/mashumaro/default.nix
-index 2b28c29da244..67cf71886726 100644
---- a/pkgs/development/python-modules/mashumaro/default.nix
-+++ b/pkgs/development/python-modules/mashumaro/default.nix
-@@ -18,7 +18,7 @@
+diff --git a/pkgs/development/python-modules/aiomealie/default.nix b/pkgs/development/python-modules/aiomealie/default.nix
+index ee4ad62a1baf..a795c97e66c4 100644
+--- a/pkgs/development/python-modules/aiomealie/default.nix
++++ b/pkgs/development/python-modules/aiomealie/default.nix
+@@ -17,7 +17,7 @@
  
  buildPythonPackage rec {
-   pname = "mashumaro";
--  version = "3.14";
-+  version = "3.15";
+   pname = "aiomealie";
+-  version = "0.9.3";
++  version = "0.9.4";
    pyproject = true;
  
-   disabled = pythonOlder "3.8";
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
-     owner = "Fatal1ty";
-     repo = "mashumaro";
+   disabled = pythonOlder "3.11";
+@@ -26,7 +26,7 @@ buildPythonPackage rec {
+     owner = "joostlek";
+     repo = "python-mealie";
      rev = "refs/tags/v${version}";
--    hash = "sha256-0THj22KdMvD5O3dNwXKxs2wRIJziPmojLo4BPa3fZ3Y=";
-+    hash = "sha256-Zv2FijxYOLGflJ3bc3udkM3SXgHHzHIeCGHlfybyLGE=";
+-    hash = "sha256-FJhmipWE3DE4PRWkEq8/j9iz9HQ7G7J5I9hwjU6e3FA=";
++    hash = "sha256-Sl2n78R/twx4+liob4k0B1pskonYD7B00lo9hz45qIs=";
    };
  
-   build-system = [ setuptools ];
+   build-system = [ poetry-core ];

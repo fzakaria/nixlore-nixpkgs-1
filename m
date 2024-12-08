@@ -1,21 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib: add randomHash helper
-Date: Sun, 08 Dec 2024 13:11:06 +0000
-Message-ID: <362599.c2525843302@nixpkgs.nixlore.dev>
-In-Reply-To: <362599@nixpkgs.nixlore.dev>
-References: <362599@nixpkgs.nixlore.dev>
+Subject: Re: steam: tray icon not visible on 24.11 (sway/waybar)
+Date: Sun, 08 Dec 2024 13:16:24 +0000
+Message-ID: <363000.c2525857145@nixpkgs.nixlore.dev>
+In-Reply-To: <363000@nixpkgs.nixlore.dev>
+References: <363000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362599#issuecomment-2525843302
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/363000#issuecomment-2525857145
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Although, having just written this, how about something like `lib.fakeHash' "<string>"` where the resulting hash depends on the given string. It's not as easy to use, but you can do `lib.fakeHash' "a"`, `lib.fakeHash' "b"`.
-
-This has the added benefit that you can know which failing hash corresponds to which source location. We can even take it a step further and require `<string>` to be hexadecimal, such that you can get
-```nix
-lib.fakeHash' "123" == "1230000000000000000000000000000000000000000000000000"
-```
-Therefore making it even easier.
+This would also be fixed if you used e.g. UWSM to launch your desktop in a way that is properly integrated w.r.t. user units.

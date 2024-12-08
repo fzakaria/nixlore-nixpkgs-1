@@ -1,15 +1,29 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.11] garnet: 1.0.36 -> 1.0.46
-Date: Sun, 08 Dec 2024 09:10:48 +0000
-Message-ID: <362715.merged.1733649048@nixpkgs.nixlore.dev>
-In-Reply-To: <362715@nixpkgs.nixlore.dev>
-References: <362715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.meilisearch: 0.32.0 -> 0.33.0
+Date: Sun, 08 Dec 2024 09:10:53 +0000
+Message-ID: <362852.c2525551521@nixpkgs.nixlore.dev>
+In-Reply-To: <362852@nixpkgs.nixlore.dev>
+References: <362852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362715
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362852#issuecomment-2525551521
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 8cbca60a9f66d9c107988372eaf6b7d532bba839.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 362852`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python311Packages.meilisearch
+- python311Packages.meilisearch.dist
+- python312Packages.meilisearch
+- python312Packages.meilisearch.dist

@@ -1,15 +1,20 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sirikali: 1.6.0 -> 1.7.2
-Date: Sun, 08 Dec 2024 20:20:50 +0000
-Message-ID: <363320.c2526362991@nixpkgs.nixlore.dev>
-In-Reply-To: <363320@nixpkgs.nixlore.dev>
-References: <363320@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] postfix: 3.9.0 -> 3.9.1
+Date: Sun, 08 Dec 2024 20:21:32 +0000
+Message-ID: <363356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363320#issuecomment-2526362991
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363356
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Bot-based backport to `release-24.11`, triggered by a label in #361965.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/363356
+base-commit: 05184c176782b03e4af74f75e61ed337fb76c0cf

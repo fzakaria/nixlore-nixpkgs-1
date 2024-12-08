@@ -1,17 +1,15 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] marytts: init at 5.2.1-unstable-2024-10-09, nixos/marytts: init
-Date: Sun, 08 Dec 2024 02:38:59 +0000
-Message-ID: <351933.r2486719734@nixpkgs.nixlore.dev>
-In-Reply-To: <351933@nixpkgs.nixlore.dev>
-References: <351933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mongodb-compass: 1.44.4 -> 1.45.0
+Date: Sun, 08 Dec 2024 12:45:47 +0000
+Message-ID: <351657.merged.1733661947@nixpkgs.nixlore.dev>
+In-Reply-To: <351657@nixpkgs.nixlore.dev>
+References: <351657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351933#pullrequestreview-2486719734
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351657
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Otherwise LGTM. Lets hopefully get this merged soon :)
+Merged into master as 1c6cf5010081ab78251c44fafaaf05b1b2791cd4.

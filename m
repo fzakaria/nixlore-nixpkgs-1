@@ -1,42 +1,52 @@
-From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
+From: "pbek" <pbek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/scx: add new schedulers
-Date: Sun, 08 Dec 2024 18:34:05 +0000
-Message-ID: <363322.patch.901bfe3b1f42@nixpkgs.nixlore.dev>
-In-Reply-To: <363322@nixpkgs.nixlore.dev>
-References: <363322@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qownnotes: fix build for macOS
+Date: Sun, 08 Dec 2024 18:34:42 +0000
+Message-ID: <363323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363322/commits/901bfe3b1f428be2624fb8a9c502cfc4ea57ac83
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363323
+X-GitHub-Login: pbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b4aacf5ab5ad39e6874cf8cb9b4a99d38c7cd694)
----
- nixos/modules/services/scheduling/scx.nix | 3 +++
- 1 file changed, 3 insertions(+)
+This should fix the build on macOS, where there is no `xvfb-run`. Or is this only an issue on `aarch64 darwin`, @wineee?
+(See https://github.com/pbek/QOwnNotes/issues/2912#issuecomment-2525284466)
 
-diff --git a/nixos/modules/services/scheduling/scx.nix b/nixos/modules/services/scheduling/scx.nix
-index aec7fc647ac5..7f92587f75e1 100644
---- a/nixos/modules/services/scheduling/scx.nix
-+++ b/nixos/modules/services/scheduling/scx.nix
-@@ -40,15 +40,18 @@ in
-       type = lib.types.enum [
-         "scx_bpfland"
-         "scx_central"
-+        "scx_flash"
-         "scx_flatcg"
-         "scx_lavd"
-         "scx_layered"
-+        "scx_mitosis"
-         "scx_nest"
-         "scx_pair"
-         "scx_qmap"
-         "scx_rlfifo"
-         "scx_rustland"
-         "scx_rusty"
-+        "scx_sdt"
-         "scx_simple"
-         "scx_userland"
-       ];
+But https://github.com/NixOS/nixpkgs/blob/22c3f2cf41a0e70184334a958e6b124fb0ce3e01/pkgs/tools/misc/xvfb-run/default.nix#L60 told me there is no `xvfb-run`.
+
+@sfatula, maybe you want to test this build?
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/363323
+base-commit: 73b9f2d20bea97d5bd6c8158f3a388ef40ac97c5

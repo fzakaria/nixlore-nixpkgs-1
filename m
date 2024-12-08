@@ -1,299 +1,90 @@
 From: "Fernando Rodrigues" <alpha@sigmasquadron.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] nixos/xen: Separate the EFI module from the main Xen module
-Date: Sun, 08 Dec 2024 22:33:41 +0000
-Message-ID: <363388.patch.e5def9466540@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] nixos/xen: simplify main module
+Date: Sun, 08 Dec 2024 22:33:42 +0000
+Message-ID: <363388.patch.1864ed20a7c2@nixpkgs.nixlore.dev>
 In-Reply-To: <363388@nixpkgs.nixlore.dev>
 References: <363388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363388/commits/e5def9466540fd40e3e34a5e3f19653e65db99b3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363388/commits/1864ed20a7c2dac72f77d295f4be6f9964b4b192
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also adds a warning for Lanzaboote users.
+- Deduplicates the removed options functions
+- Inherits everything from the top-level `lib`.
+- Clarifies that the maintainers are the xen team members, not just `members`.
+- Removes some superfluous newlines
 
 Signed-off-by: Fernando Rodrigues <alpha@sigmasquadron.net>
 ---
- nixos/modules/virtualisation/xen/boot.nix | 225 +++++++
- nixos/modules/virtualisation/xen/dom0.nix | 744 +---------------------
- 2 files changed, 226 insertions(+), 743 deletions(-)
- create mode 100644 nixos/modules/virtualisation/xen/boot.nix
+ nixos/modules/virtualisation/xen/dom0.nix | 80 ++++++-----------------
+ 1 file changed, 19 insertions(+), 61 deletions(-)
 
-diff --git a/nixos/modules/virtualisation/xen/boot.nix b/nixos/modules/virtualisation/xen/boot.nix
-new file mode 100644
-index 000000000000..ae377f340ca3
---- /dev/null
-+++ b/nixos/modules/virtualisation/xen/boot.nix
-@@ -0,0 +1,225 @@
-+# Xen Project Hypervisor EFI support.
-+{
-+  config,
-+  lib,
-+  pkgs,
-+  ...
-+}:
-+
-+let
-+  inherit (builtins) readFile;
-+  inherit (lib)
-+    getExe
-+    literalExpression
-+    mkIf
-+    mkOption
-+    mkRenamedOptionModule
-+    optionals
-+    types
-+    ;
-+  inherit (types)
-+    enum
-+    path
-+    listOf
-+    str
-+    ;
-+
-+  cfg = config.virtualisation.xen;
-+
-+  xenBootBuilder = pkgs.writeShellApplication {
-+    name = "xenBootBuilder";
-+    runtimeInputs =
-+      (with pkgs; [
-+        binutils
-+        coreutils
-+        findutils
-+        gawk
-+        gnugrep
-+        gnused
-+        jq
-+      ])
-+      ++ optionals (cfg.boot.builderVerbosity == "info") (
-+        with pkgs;
-+        [
-+          bat
-+          diffutils
-+        ]
-+      );
-+    runtimeEnv = {
-+      efiMountPoint = config.boot.loader.efi.efiSysMountPoint;
-+    };
-+
-+    # We disable SC2016 because we don't want to expand the regexes in the sed commands.
-+    excludeShellChecks = [ "SC2016" ];
-+
-+    text = readFile ./boot-builder.sh;
-+  };
-+in
-+{
-+  imports = [
-+    (mkRenamedOptionModule
-+      [
-+        "virtualisation"
-+        "xen"
-+        "efi"
-+        "bootBuilderVerbosity"
-+      ]
-+      [
-+        "virtualisation"
-+        "xen"
-+        "boot"
-+        "builderVerbosity"
-+      ]
-+    )
-+    (mkRenamedOptionModule
-+      [
-+        "virtualisation"
-+        "xen"
-+        "bootParams"
-+      ]
-+      [
-+        "virtualisation"
-+        "xen"
-+        "boot"
-+        "params"
-+      ]
-+    )
-+    (mkRenamedOptionModule
-+      [
-+        "virtualisation"
-+        "xen"
-+        "efi"
-+        "path"
-+      ]
-+      [
-+        "virtualisation"
-+        "xen"
-+        "boot"
-+        "efi"
-+        "path"
-+      ]
-+    )
-+  ];
-+
-+  ## Interface ##
-+
-+  options.virtualisation.xen.boot = {
-+    params = mkOption {
-+      default = [ ];
-+      example = ''
-+        [
-+          "iommu=force:true,qinval:true,debug:true"
-+          "noreboot=true"
-+          "vga=ask"
-+        ]
-+      '';
-+      type = listOf str;
-+      description = ''
-+        Xen Command Line parameters passed to Domain 0 at boot time.
-+        Note: these are different from `boot.kernelParams`. See
-+        the [Xen documentation](https://xenbits.xenproject.org/docs/unstable/misc/xen-command-line.html) for more information.
-+      '';
-+    };
-+    builderVerbosity = mkOption {
-+      type = enum [
-+        "default"
-+        "info"
-+        "debug"
-+        "quiet"
-+      ];
-+      default = "default";
-+      example = "info";
-+      description = ''
-+        The boot entry builder script should be called with exactly one of the following arguments in order to specify its verbosity:
-+
-+        - `quiet` supresses all messages.
-+
-+        - `default` adds a simple "Installing Xen Project Hypervisor boot entries...done." message to the script.
-+
-+        - `info` is the same as `default`, but it also prints a diff with information on which generations were altered.
-+          - This option adds two extra dependencies to the script: `diffutils` and `bat`.
-+
-+        - `debug` prints information messages for every single step of the script.
-+
-+        This option does not alter the actual functionality of the script, just the number of messages printed when rebuilding the system.
-+      '';
-+    };
-+    bios = {
-+      path = mkOption {
-+        type = path;
-+        default = "${cfg.package.boot}/${cfg.package.multiboot}";
-+        defaultText = literalExpression "\${config.virtualisation.xen.package.boot}/\${config.virtualisation.xen.package.multiboot}";
-+        example = literalExpression "\${config.virtualisation.xen.package}/boot/xen-\${config.virtualisation.xen.package.version}";
-+        description = ''
-+          Path to the Xen `multiboot` binary used for BIOS booting.
-+          Unless you're building your own Xen derivation, you should leave this
-+          option as the default value.
-+        '';
-+      };
-+    };
-+    efi = {
-+      path = mkOption {
-+        type = path;
-+        default = "${cfg.package.boot}/${cfg.package.efi}";
-+        defaultText = literalExpression "\${config.virtualisation.xen.package.boot}/\${config.virtualisation.xen.package.efi}";
-+        example = literalExpression "\${config.virtualisation.xen.package}/boot/efi/efi/nixos/xen-\${config.virtualisation.xen.package.version}.efi";
-+        description = ''
-+          Path to xen.efi. `pkgs.xen` is patched to install the xen.efi file
-+          on `$boot/boot/xen.efi`, but an unpatched Xen build may install it
-+          somewhere else, such as `$out/boot/efi/efi/nixos/xen.efi`. Unless
-+          you're building your own Xen derivation, you should leave this
-+          option as the default value.
-+        '';
-+      };
-+    };
-+  };
-+
-+  ## Implementation ##
-+
-+  config = mkIf cfg.enable {
-+    assertions = [
-+      {
-+        assertion =
-+          config.boot.loader.systemd-boot.enable
-+          || (config.boot ? lanzaboote) && config.boot.lanzaboote.enable
-+          || config.boot.loader.limine.enable;
-+        message = "Xen only supports booting on systemd-boot, Lanzaboote or Limine.";
-+      }
-+      {
-+        assertion = config.boot.initrd.systemd.enable;
-+        message = "Xen does not support the legacy script-based Stage 1 initrd.";
-+      }
-+    ];
-+    warnings = lib.optional ((config.boot ? lanzaboote) && config.boot.lanzaboote.enable) ''
-+      Xen support has not yet been merged into Lanzaboote.
-+      Ensure that your Lanzaboote configuration includes PR #387
-+      https://github.com/nix-community/lanzaboote/pull/387
-+    '';
-+    boot = {
-+      # Xen Bootspec extension. This extension allows NixOS bootloaders to
-+      # fetch the dom0 kernel paths and access the `cfg.boot.params` option.
-+      bootspec.extensions = {
-+        # Bootspec extension v1 is deprecated, and will be removed in 26.05
-+        # It is present for backwards compatibility
-+        "org.xenproject.bootspec.v1" = {
-+          xen = cfg.boot.efi.path;
-+          xenParams = cfg.boot.params;
-+        };
-+        # Bootspec extension v2 includes more detail,
-+        # including supporting multiboot, and is the current supported
-+        # bootspec extension
-+        "org.xenproject.bootspec.v2" = {
-+          efiPath = cfg.boot.efi.path;
-+          multibootPath = cfg.boot.bios.path;
-+          version = cfg.package.version;
-+          params = cfg.boot.params;
-+        };
-+      };
-+
-+      # See the `xenBootBuilder` script in the main `let...in` statement of this file.
-+      loader.systemd-boot.extraInstallCommands = ''
-+        ${getExe xenBootBuilder} ${cfg.boot.builderVerbosity}
-+      '';
-+    };
-+  };
-+}
 diff --git a/nixos/modules/virtualisation/xen/dom0.nix b/nixos/modules/virtualisation/xen/dom0.nix
-index 440a44986b8e..415a4bbb64c6 100644
+index 415a4bbb64c6..1ed1f74e0429 100644
 --- a/nixos/modules/virtualisation/xen/dom0.nix
 +++ b/nixos/modules/virtualisation/xen/dom0.nix
-@@ -39,604 +39,11 @@ let
-   inherit (lib.teams.xen) members;
+@@ -1,5 +1,4 @@
+ # Xen Project Hypervisor (Dom0) support.
+-
+ {
+   config,
+   lib,
+@@ -8,35 +7,26 @@
+ }:
+ 
+ let
+-  inherit (builtins) readFile;
+-  inherit (lib.meta) hiPrio;
+-  inherit (lib.modules) mkRemovedOptionModule mkRenamedOptionModule mkIf;
+-  inherit (lib.options)
+-    mkOption
+-    mkEnableOption
++  inherit (lib)
+     literalExpression
++    mkEnableOption
++    mkIf
++    mkOption
+     mkPackageOption
++    mkRemovedOptionModule
++    mkRenamedOptionModule
++    optional
++    optionalString
++    optionals
++    teams
++    types
++    hiPrio
+     ;
+-  inherit (lib.types)
+-    listOf
+-    str
++  inherit (types)
+     ints
+     lines
+-    enum
+     path
+-    submodule
+-    addCheck
+-    float
+-    bool
+-    int
+-    nullOr
+     ;
+-  inherit (lib.lists) optional optionals;
+-  inherit (lib.strings) hasSuffix optionalString;
+-  inherit (lib.meta) getExe;
+-  inherit (lib.attrsets) optionalAttrs;
+-  inherit (lib.trivial) boolToString;
+-  inherit (lib.teams.xen) members;
  
    cfg = config.virtualisation.xen;
--
--  xenBootBuilder = pkgs.writeShellApplication {
--    name = "xenBootBuilder";
--    runtimeInputs =
--      (with pkgs; [
--        binutils
--        coreutils
--        findutils
--        gawk
--        gnugrep
--        gnused
--        jq
--      ])
--      ++ optionals (cfg.boot.builderVerbosity == "info") (
--        with pkgs;
--        [
--          bat
--          diffutils
--        ]
--      );
--    runtimeEnv = {
--      efiMountPoint = config.boot.loader.efi.efiSysMountPoint;
--    };
--
--    # We disable SC2016 because we don't want to expand the regexes in the sed commands.
--    excludeShellChecks = [ "SC2016" ];
--
--    text = readFile ./xen-boot-builder.sh;
--  };
--in
--
--{
--  imports = [
--    ./oxenstored.nix
+ in
+@@ -44,42 +34,11 @@ in
+   imports = [
+     ./oxenstored.nix
+     ./efi.nix
 -    (mkRemovedOptionModule
 -      [
 -        "virtualisation"
@@ -330,712 +121,26 @@ index 440a44986b8e..415a4bbb64c6 100644
 -      ]
 -      "The Xen Network Bridge options are currently unavailable. Please set up your own bridge manually."
 -    )
--    (mkRenamedOptionModule
--      [
--        "virtualisation"
--        "xen"
--        "qemu-package"
--      ]
--      [
--        "virtualisation"
--        "xen"
--        "qemu"
--        "package"
--      ]
--    )
--    (mkRenamedOptionModule
--      [
--        "virtualisation"
--        "xen"
--        "package-qemu"
--      ]
--      [
--        "virtualisation"
--        "xen"
--        "qemu"
--        "package"
--      ]
--    )
--    (mkRenamedOptionModule
--      [
--        "virtualisation"
--        "xen"
--        "efi"
--        "bootBuilderVerbosity"
--      ]
--      [
--        "virtualisation"
--        "xen"
--        "boot"
--        "builderVerbosity"
--      ]
--    )
--    (mkRenamedOptionModule
--      [
--        "virtualisation"
--        "xen"
--        "bootParams"
--      ]
--      [
--        "virtualisation"
--        "xen"
--        "boot"
--        "params"
--      ]
--    )
--    (mkRenamedOptionModule
--      [
--        "virtualisation"
--        "xen"
--        "efi"
--        "path"
--      ]
--      [
--        "virtualisation"
--        "xen"
--        "boot"
--        "efi"
--        "path"
--      ]
--    )
--  ];
--
--  ## Interface ##
--
--  options.virtualisation.xen = {
--
--    enable = mkEnableOption "the Xen Project Hypervisor, a virtualisation technology defined as a *type-1 hypervisor*, which allows multiple virtual machines, known as *domains*, to run concurrently on the physical machine. NixOS runs as the privileged *Domain 0*. This option requires a reboot into a Xen kernel to take effect";
--
--    trace = mkEnableOption "Xen debug tracing and logging for Domain 0";
--
--    package = mkPackageOption pkgs "Xen Hypervisor" { default = [ "xen" ]; };
--
--    qemu = {
--      package = mkPackageOption pkgs "QEMU (with Xen Hypervisor support)" {
--        default = [ "qemu_xen" ];
--      };
--      pidFile = mkOption {
--        type = path;
--        default = "/run/xen/qemu-dom0.pid";
--        example = "/var/run/xen/qemu-dom0.pid";
--        description = "Path to the QEMU PID file.";
--      };
--    };
--
--    boot = {
--      params = mkOption {
--        default = [ ];
--        example = ''
--          [
--            "iommu=force:true,qinval:true,debug:true"
--            "noreboot=true"
--            "vga=ask"
--          ]
--        '';
--        type = listOf str;
--        description = ''
--          Xen Command Line parameters passed to Domain 0 at boot time.
--          Note: these are different from `boot.kernelParams`. See
--          the [Xen documentation](https://xenbits.xenproject.org/docs/unstable/misc/xen-command-line.html) for more information.
--        '';
--      };
--      builderVerbosity = mkOption {
--        type = enum [
--          "default"
--          "info"
--          "debug"
--          "quiet"
--        ];
--        default = "default";
--        example = "info";
--        description = ''
--          The boot entry builder script should be called with exactly one of the following arguments in order to specify its verbosity:
--
--          - `quiet` supresses all messages.
--
--          - `default` adds a simple "Installing Xen Project Hypervisor boot entries...done." message to the script.
--
--          - `info` is the same as `default`, but it also prints a diff with information on which generations were altered.
--            - This option adds two extra dependencies to the script: `diffutils` and `bat`.
--
--          - `debug` prints information messages for every single step of the script.
--
--          This option does not alter the actual functionality of the script, just the number of messages printed when rebuilding the system.
--        '';
--      };
--      bios = {
--        path = mkOption {
--          type = path;
--          default = "${cfg.package.boot}/${cfg.package.multiboot}";
--          defaultText = literalExpression "\${config.virtualisation.xen.package.boot}/\${config.virtualisation.xen.package.multiboot}";
--          example = literalExpression "\${config.virtualisation.xen.package}/boot/xen-\${config.virtualisation.xen.package.version}";
--          description = ''
--            Path to the Xen `multiboot` binary used for BIOS booting.
--            Unless you're building your own Xen derivation, you should leave this
--            option as the default value.
--          '';
--        };
--      };
--      efi = {
--        path = mkOption {
--          type = path;
--          default = "${cfg.package.boot}/${cfg.package.efi}";
--          defaultText = literalExpression "\${config.virtualisation.xen.package.boot}/\${config.virtualisation.xen.package.efi}";
--          example = literalExpression "\${config.virtualisation.xen.package}/boot/efi/efi/nixos/xen-\${config.virtualisation.xen.package.version}.efi";
--          description = ''
--            Path to xen.efi. `pkgs.xen` is patched to install the xen.efi file
--            on `$boot/boot/xen.efi`, but an unpatched Xen build may install it
--            somewhere else, such as `$out/boot/efi/efi/nixos/xen.efi`. Unless
--            you're building your own Xen derivation, you should leave this
--            option as the default value.
--          '';
--        };
--      };
--    };
--
--    dom0Resources = {
--      maxVCPUs = mkOption {
--        default = 0;
--        example = 4;
--        type = ints.unsigned;
--        description = ''
--          Amount of virtual CPU cores allocated to Domain 0 on boot.
--          If set to 0, all cores are assigned to Domain 0, and
--          unprivileged domains will compete with Domain 0 for CPU time.
--        '';
--      };
--
--      memory = mkOption {
--        default = 0;
--        example = 512;
--        type = ints.unsigned;
--        description = ''
--          Amount of memory (in MiB) allocated to Domain 0 on boot.
--          If set to 0, all memory is assigned to Domain 0, and
--          unprivileged domains will compete with Domain 0 for free RAM.
--        '';
--      };
--
--      maxMemory = mkOption {
--        default = cfg.dom0Resources.memory;
--        defaultText = literalExpression "config.virtualisation.xen.dom0Resources.memory";
--        example = 1024;
--        type = ints.unsigned;
--        description = ''
--          Maximum amount of memory (in MiB) that Domain 0 can
--          dynamically allocate to itself. Does nothing if set
--          to the same amount as virtualisation.xen.memory, or
--          if that option is set to 0.
--        '';
--      };
--    };
--
--    domains = {
--      extraConfig = mkOption {
--        type = lines;
--        default = "";
--        example = ''
--          XENDOMAINS_SAVE=/persist/xen/save
--          XENDOMAINS_RESTORE=false
--          XENDOMAINS_CREATE_USLEEP=10000000
--        '';
--        description = ''
--          Options defined here will override the defaults for xendomains.
--          The default options can be seen in the file included from
--          /etc/default/xendomains.
--        '';
--      };
--    };
--  };
--
--  ## Implementation ##
--
--  config = mkIf cfg.enable {
--    assertions = [
--      {
--        assertion = pkgs.stdenv.hostPlatform.isx86_64;
--        message = "Xen is currently not supported on ${pkgs.stdenv.hostPlatform.system}.";
--      }
--      {
--        assertion =
--          config.boot.loader.systemd-boot.enable
--          || (config.boot ? lanzaboote) && config.boot.lanzaboote.enable
--          || config.boot.loader.limine.enable;
--        message = "Xen only supports booting on systemd-boot, Lanzaboote or Limine.";
--      }
--      {
--        assertion = config.boot.initrd.systemd.enable;
--        message = "Xen does not support the legacy script-based Stage 1 initrd.";
--      }
--      {
--        assertion = cfg.dom0Resources.maxMemory >= cfg.dom0Resources.memory;
--        message = ''
--          You have allocated more memory to dom0 than virtualisation.xen.dom0Resources.maxMemory
--          allows for. Please increase the maximum memory limit, or decrease the default memory allocation.
--        '';
--      }
--    ];
--
--    virtualisation.xen.boot.params =
--      optionals cfg.trace [
--        "loglvl=all"
--        "guest_loglvl=all"
--      ]
--      ++
--        optional (cfg.dom0Resources.memory != 0)
--          "dom0_mem=${toString cfg.dom0Resources.memory}M${
--            optionalString (
--              cfg.dom0Resources.memory != cfg.dom0Resources.maxMemory
--            ) ",max:${toString cfg.dom0Resources.maxMemory}M"
--          }"
--      ++ optional (
--        cfg.dom0Resources.maxVCPUs != 0
--      ) "dom0_max_vcpus=${toString cfg.dom0Resources.maxVCPUs}";
--
--    boot = {
--      kernelModules = [
--        "xen-evtchn"
--        "xen-gntdev"
--        "xen-gntalloc"
--        "xen-blkback"
--        "xen-netback"
--        "xen-pciback"
--        "evtchn"
--        "gntdev"
--        "netbk"
--        "blkbk"
--        "xen-scsibk"
--        "usbbk"
--        "pciback"
--        "xen-acpi-processor"
--        "blktap2"
--        "tun"
--        "netxen_nic"
--        "xen_wdt"
--        "xen-acpi-processor"
--        "xen-privcmd"
--        "xen-scsiback"
--        "xenfs"
--      ];
--
--      # The xenfs module is needed to mount /proc/xen.
--      initrd.kernelModules = [ "xenfs" ];
--
--      # Increase the number of loopback devices from the default (8),
--      # which is way too small because every VM virtual disk requires a
--      # loopback device.
--      extraModprobeConfig = ''
--        options loop max_loop=64
--      '';
--
--      # Xen Bootspec extension. This extension allows NixOS bootloaders to
--      # fetch the dom0 kernel paths and access the `cfg.boot.params` option.
--      bootspec.extensions = {
--        # Bootspec extension v1 is deprecated, and will be removed in 26.05
--        # It is present for backwards compatibility
--        "org.xenproject.bootspec.v1" = {
--          xen = cfg.boot.efi.path;
--          xenParams = cfg.boot.params;
--        };
--        # Bootspec extension v2 includes more detail,
--        # including supporting multiboot, and is the current supported
--        # bootspec extension
--        "org.xenproject.bootspec.v2" = {
--          efiPath = cfg.boot.efi.path;
--          multibootPath = cfg.boot.bios.path;
--          version = cfg.package.version;
--          params = cfg.boot.params;
--        };
--      };
--
--      # See the `xenBootBuilder` script in the main `let...in` statement of this file.
--      loader.systemd-boot.extraInstallCommands = ''
--        ${getExe xenBootBuilder} ${cfg.boot.builderVerbosity}
--      '';
--    };
--
--    # Domain 0 requires a pvops-enabled kernel.
--    # All NixOS kernels come with this enabled by default; this is merely a sanity check.
--    system.requiredKernelConfig = with config.lib.kernelConfig; [
--      (isYes "XEN")
--      (isYes "X86_IO_APIC")
--      (isYes "ACPI")
--      (isYes "XEN_DOM0")
--      (isYes "PCI_XEN")
--      (isYes "XEN_DEV_EVTCHN")
--      (isYes "XENFS")
--      (isYes "XEN_COMPAT_XENFS")
--      (isYes "XEN_SYS_HYPERVISOR")
--      (isYes "XEN_GNTDEV")
--      (isYes "XEN_BACKEND")
--      (isModule "XEN_NETDEV_BACKEND")
--      (isModule "XEN_BLKDEV_BACKEND")
--      (isModule "XEN_PCIDEV_BACKEND")
--      (isYes "XEN_BALLOON")
--      (isYes "XEN_SCRUB_PAGES")
--    ];
--
--    environment = {
--      systemPackages = [
--        cfg.package
--        (hiPrio cfg.qemu.package)
--      ];
--      etc =
--        # Set up Xen Domain 0 configuration files.
--        {
--          "xen/xl.conf".source = "${cfg.package}/etc/xen/xl.conf"; # TODO: Add options to configure xl.conf declaratively. It's worth considering making a new "xl value" type, as it could be reused to produce xl.cfg (domain definition) files.
--          "xen/scripts-xen" = {
--            source = "${cfg.package}/etc/xen/scripts/*";
--            target = "xen/scripts";
--          };
--          "default/xencommons".text = ''
--            source ${cfg.package}/etc/default/xencommons
--
--            XENSTORED="${cfg.store.path}"
--            QEMU_XEN="${cfg.qemu.package}/${cfg.qemu.package.qemu-system-i386}"
--            ${optionalString cfg.trace ''
--              XENSTORED_TRACE=yes
--              XENCONSOLED_TRACE=all
--            ''}
--          '';
--          "default/xendomains".text = ''
--            source ${cfg.package}/etc/default/xendomains
--
--            ${cfg.domains.extraConfig}
--          '';
--        };
--    };
--
--    # Xen provides udev rules.
--    services.udev.packages = [ cfg.package ];
--
--    systemd = {
--      # Xen provides systemd units.
--      packages = [ cfg.package ];
--
--      mounts = [
--        {
--          description = "Mount /proc/xen files";
--          what = "xenfs";
--          where = "/proc/xen";
--          type = "xenfs";
--          unitConfig = {
--            ConditionPathExists = "/proc/xen";
--            RefuseManualStop = "true";
--          };
--        }
--      ];
--
--      services = {
--
--        # While this service is installed by the `xen` package, it shouldn't be used in dom0.
--        xendriverdomain.enable = false;
--
--        xenstored = {
--          wantedBy = [ "multi-user.target" ];
--          preStart = ''
--            export XENSTORED_ROOTDIR="/var/lib/xenstored"
--            rm -f "$XENSTORED_ROOTDIR"/tdb* &>/dev/null
--            mkdir -p /var/{run,log,lib}/xen
--          '';
--        };
--
--        xen-init-dom0 = {
--          restartIfChanged = false;
--          wantedBy = [ "multi-user.target" ];
--        };
--
--        xen-qemu-dom0-disk-backend = {
--          wantedBy = [ "multi-user.target" ];
--          serviceConfig = {
--            PIDFile = cfg.qemu.pidFile;
--            ExecStart = ''
--              ${cfg.qemu.package}/${cfg.qemu.package.qemu-system-i386} \
--              -xen-domid 0 -xen-attach -name dom0 -nographic -M xenpv \
--              -daemonize -monitor /dev/null -serial /dev/null -parallel \
--              /dev/null -nodefaults -no-user-config -pidfile \
--              ${cfg.qemu.pidFile}
--            '';
--          };
--        };
--
--        xenconsoled.wantedBy = [ "multi-user.target" ];
--
--        xen-watchdog = {
--          wantedBy = [ "multi-user.target" ];
--          serviceConfig = {
--            RestartSec = "1";
--            Restart = "on-failure";
--          };
--        };
--
--        xendomains = {
--          restartIfChanged = false;
--          path = [
--            cfg.package
--            cfg.qemu.package
--          ];
--          preStart = "mkdir -p /var/lock/subsys -m 755";
--          wantedBy = [ "multi-user.target" ];
--        };
--      };
--    };
--  };
--  meta.maintainers = members;
--}
--# Xen Project Hypervisor (Dom0) support.
--
--{
--  config,
--  lib,
--  pkgs,
--  ...
--}:
--
--let
--  inherit (builtins) readFile;
--  inherit (lib.meta) hiPrio;
--  inherit (lib.modules) mkRemovedOptionModule mkRenamedOptionModule mkIf;
--  inherit (lib.options)
--    mkOption
--    mkEnableOption
--    literalExpression
--    mkPackageOption
--    ;
--  inherit (lib.types)
--    listOf
--    str
--    ints
--    lines
--    enum
--    path
--    submodule
--    addCheck
--    float
--    bool
--    int
--    nullOr
--    ;
--  inherit (lib.lists) optional optionals;
--  inherit (lib.strings) hasSuffix optionalString;
--  inherit (lib.meta) getExe;
--  inherit (lib.attrsets) optionalAttrs;
--  inherit (lib.trivial) boolToString;
--  inherit (lib.teams.xen) members;
--
--  cfg = config.virtualisation.xen;
--
--  xenBootBuilder = pkgs.writeShellApplication {
--    name = "xenBootBuilder";
--    runtimeInputs =
--      (with pkgs; [
--        binutils
--        coreutils
--        findutils
--        gawk
--        gnugrep
--        gnused
--        jq
--      ])
--      ++ optionals (cfg.boot.builderVerbosity == "info") (
--        with pkgs;
--        [
--          bat
--          diffutils
--        ]
--      );
--    runtimeEnv = {
--      efiMountPoint = config.boot.loader.efi.efiSysMountPoint;
--    };
--
--    # We disable SC2016 because we don't want to expand the regexes in the sed commands.
--    excludeShellChecks = [ "SC2016" ];
--
--    text = readFile ./xen-boot-builder.sh;
--  };
- in
--
- {
-   imports = [
-     ./oxenstored.nix
-+    ./efi.nix
-     (mkRemovedOptionModule
++    (mkRemovedOptionModule [
++      "virtualisation"
++      "xen"
++      "bridge"
++    ] "The Xen Network Bridge options have been removed. Please set up your own bridge manually.")
+     (mkRenamedOptionModule
        [
          "virtualisation"
-@@ -699,48 +106,6 @@ in
-         "package"
-       ]
-     )
--    (mkRenamedOptionModule
--      [
--        "virtualisation"
--        "xen"
--        "efi"
--        "bootBuilderVerbosity"
--      ]
--      [
--        "virtualisation"
--        "xen"
--        "boot"
--        "builderVerbosity"
--      ]
--    )
--    (mkRenamedOptionModule
--      [
--        "virtualisation"
--        "xen"
--        "bootParams"
--      ]
--      [
--        "virtualisation"
--        "xen"
--        "boot"
--        "params"
--      ]
--    )
--    (mkRenamedOptionModule
--      [
--        "virtualisation"
--        "xen"
--        "efi"
--        "path"
--      ]
--      [
--        "virtualisation"
--        "xen"
--        "boot"
--        "efi"
--        "path"
--      ]
--    )
-   ];
+@@ -328,7 +287,6 @@ in
+       ];
  
-   ## Interface ##
-@@ -765,77 +130,6 @@ in
+       services = {
+-
+         # While this service is installed by the `xen` package, it shouldn't be used in dom0.
+         xendriverdomain.enable = false;
+ 
+@@ -382,5 +340,5 @@ in
        };
      };
- 
--    boot = {
--      params = mkOption {
--        default = [ ];
--        example = ''
--          [
--            "iommu=force:true,qinval:true,debug:true"
--            "noreboot=true"
--            "vga=ask"
--          ]
--        '';
--        type = listOf str;
--        description = ''
--          Xen Command Line parameters passed to Domain 0 at boot time.
--          Note: these are different from `boot.kernelParams`. See
--          the [Xen documentation](https://xenbits.xenproject.org/docs/unstable/misc/xen-command-line.html) for more information.
--        '';
--      };
--      builderVerbosity = mkOption {
--        type = enum [
--          "default"
--          "info"
--          "debug"
--          "quiet"
--        ];
--        default = "default";
--        example = "info";
--        description = ''
--          The boot entry builder script should be called with exactly one of the following arguments in order to specify its verbosity:
--
--          - `quiet` supresses all messages.
--
--          - `default` adds a simple "Installing Xen Project Hypervisor boot entries...done." message to the script.
--
--          - `info` is the same as `default`, but it also prints a diff with information on which generations were altered.
--            - This option adds two extra dependencies to the script: `diffutils` and `bat`.
--
--          - `debug` prints information messages for every single step of the script.
--
--          This option does not alter the actual functionality of the script, just the number of messages printed when rebuilding the system.
--        '';
--      };
--      bios = {
--        path = mkOption {
--          type = path;
--          default = "${cfg.package.boot}/${cfg.package.multiboot}";
--          defaultText = literalExpression "\${config.virtualisation.xen.package.boot}/\${config.virtualisation.xen.package.multiboot}";
--          example = literalExpression "\${config.virtualisation.xen.package}/boot/xen-\${config.virtualisation.xen.package.version}";
--          description = ''
--            Path to the Xen `multiboot` binary used for BIOS booting.
--            Unless you're building your own Xen derivation, you should leave this
--            option as the default value.
--          '';
--        };
--      };
--      efi = {
--        path = mkOption {
--          type = path;
--          default = "${cfg.package.boot}/${cfg.package.efi}";
--          defaultText = literalExpression "\${config.virtualisation.xen.package.boot}/\${config.virtualisation.xen.package.efi}";
--          example = literalExpression "\${config.virtualisation.xen.package}/boot/efi/efi/nixos/xen-\${config.virtualisation.xen.package.version}.efi";
--          description = ''
--            Path to xen.efi. `pkgs.xen` is patched to install the xen.efi file
--            on `$boot/boot/xen.efi`, but an unpatched Xen build may install it
--            somewhere else, such as `$out/boot/efi/efi/nixos/xen.efi`. Unless
--            you're building your own Xen derivation, you should leave this
--            option as the default value.
--          '';
--        };
--      };
--    };
--
-     dom0Resources = {
-       maxVCPUs = mkOption {
-         default = 0;
-@@ -899,17 +193,6 @@ in
-         assertion = pkgs.stdenv.hostPlatform.isx86_64;
-         message = "Xen is currently not supported on ${pkgs.stdenv.hostPlatform.system}.";
-       }
--      {
--        assertion =
--          config.boot.loader.systemd-boot.enable
--          || (config.boot ? lanzaboote) && config.boot.lanzaboote.enable
--          || config.boot.loader.limine.enable;
--        message = "Xen only supports booting on systemd-boot, Lanzaboote or Limine.";
--      }
--      {
--        assertion = config.boot.initrd.systemd.enable;
--        message = "Xen does not support the legacy script-based Stage 1 initrd.";
--      }
-       {
-         assertion = cfg.dom0Resources.maxMemory >= cfg.dom0Resources.memory;
-         message = ''
-@@ -970,31 +253,6 @@ in
-       extraModprobeConfig = ''
-         options loop max_loop=64
-       '';
--
--      # Xen Bootspec extension. This extension allows NixOS bootloaders to
--      # fetch the dom0 kernel paths and access the `cfg.boot.params` option.
--      bootspec.extensions = {
--        # Bootspec extension v1 is deprecated, and will be removed in 26.05
--        # It is present for backwards compatibility
--        "org.xenproject.bootspec.v1" = {
--          xen = cfg.boot.efi.path;
--          xenParams = cfg.boot.params;
--        };
--        # Bootspec extension v2 includes more detail,
--        # including supporting multiboot, and is the current supported
--        # bootspec extension
--        "org.xenproject.bootspec.v2" = {
--          efiPath = cfg.boot.efi.path;
--          multibootPath = cfg.boot.bios.path;
--          version = cfg.package.version;
--          params = cfg.boot.params;
--        };
--      };
--
--      # See the `xenBootBuilder` script in the main `let...in` statement of this file.
--      loader.systemd-boot.extraInstallCommands = ''
--        ${getExe xenBootBuilder} ${cfg.boot.builderVerbosity}
--      '';
-     };
- 
-     # Domain 0 requires a pvops-enabled kernel.
+   };
+-  meta.maintainers = members;
++  meta.maintainers = teams.xen.members;
+ }

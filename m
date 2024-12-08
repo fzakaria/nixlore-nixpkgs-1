@@ -1,51 +1,82 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] various: fix "list contains" check
-Date: Sun, 08 Dec 2024 12:13:45 +0000
-Message-ID: <363191@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] various: fix "list contains" check
+Date: Sun, 08 Dec 2024 12:13:46 +0000
+Message-ID: <363191.patch.80344cb8d5e8@nixpkgs.nixlore.dev>
+In-Reply-To: <363191@nixpkgs.nixlore.dev>
+References: <363191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363191
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363191/commits/80344cb8d5e8c74e5e84d96f01f0bd5d3bfb316d
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Testing for the presence of an item in a space separated list with this pattern needs to pad the list with spaces at the beginning and end. Otherwise the first and last element will never be matched.
+Testing for the presence of an item in a space separated list with this
+pattern needs to pad the list with spaces at the beginning and end.
+Otherwise the first and last element will never be matched.
 
 Resolves #354220
-
-@philiptaron @mutability
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/emacs/build-support/wrapper.nix   | 2 +-
+ .../qml/lomiri-ui-toolkit/2001-Mark-problematic-tests.patch | 6 +++---
+ pkgs/stdenv/generic/setup.sh                                | 2 +-
+ 3 files changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/363191
-base-commit: ff1fd874b8a2ff9f45c035fdd9b161b2c48b1ea0
+diff --git a/pkgs/applications/editors/emacs/build-support/wrapper.nix b/pkgs/applications/editors/emacs/build-support/wrapper.nix
+index 5b325f5e0a9e..409b3519f258 100644
+--- a/pkgs/applications/editors/emacs/build-support/wrapper.nix
++++ b/pkgs/applications/editors/emacs/build-support/wrapper.nix
+@@ -75,7 +75,7 @@ runCommand
+           # well :D.
+           local varSlice="$var[*]"
+           # ''${..-} to hack around old bash empty array problem
+-          case "''${!varSlice-}" in
++          case " ''${!varSlice-} " in
+               *" $pkg "*) return 0 ;;
+           esac
+           unset -v varSlice
+diff --git a/pkgs/desktops/lomiri/qml/lomiri-ui-toolkit/2001-Mark-problematic-tests.patch b/pkgs/desktops/lomiri/qml/lomiri-ui-toolkit/2001-Mark-problematic-tests.patch
+index dc1d1e2083c0..7f2a4daab565 100644
+--- a/pkgs/desktops/lomiri/qml/lomiri-ui-toolkit/2001-Mark-problematic-tests.patch
++++ b/pkgs/desktops/lomiri/qml/lomiri-ui-toolkit/2001-Mark-problematic-tests.patch
+@@ -108,7 +108,7 @@ index fc498985e..b5d204d0d 100755
+      if [ $ERRORS -ne 0 ]; then
+ -      FAILURES_FILES="${FAILURES_FILES}  ${_TESTNAME}\n"
+ -      ((FAILURES+=$ERRORS))
+-+      if [[ $ERROR_EXCEPTIONS == *" $_TESTNAME "* ]]; then
+++      if [[ " $ERROR_EXCEPTIONS " == *" $_TESTNAME "* ]]; then
+ +        EXCEPTED_FAILURES_FILES="${EXCEPTED_FAILURES_FILES}  ${_TESTNAME}\n"
+ +        ((EXCEPTED_FAILURES+=$ERRORS))
+ +      else
+@@ -117,7 +117,7 @@ index fc498985e..b5d204d0d 100755
+ +      fi
+      elif [ $WARNINGS -ne 0 ]; then
+ -      if [[ $EXCEPTIONS == *$_TESTNAME* ]]; then
+-+      if [[ $EXCEPTIONS == *" $_TESTNAME "* ]]; then
+++      if [[ " $EXCEPTIONS " == *" $_TESTNAME "* ]]; then
+          EXCEPTED_FILES="${EXCEPTED_FILES}  ${_TESTNAME}\n"
+          ((EXCEPTED+=$WARNINGS))
+        else
+@@ -125,7 +125,7 @@ index fc498985e..b5d204d0d 100755
+          ((FATAL_WARNINGS+=$WARNINGS))
+        fi
+ -    elif [[ $EXCEPTIONS == *$_TESTNAME* ]]; then
+-+    elif [[ $ERROR_EXCEPTIONS == *" $_TESTNAME "* || $EXCEPTIONS == *" $_TESTNAME "* ]]; then
+++    elif [[ " $ERROR_EXCEPTIONS " == *" $_TESTNAME "* || " $EXCEPTIONS " == *" $_TESTNAME "* ]]; then
+        WOOT_FILES="${WOOT_FILES}  ${_TESTNAME}\n"
+      fi
+  done
+diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+index 72fdbef981da..a3357822eacb 100644
+--- a/pkgs/stdenv/generic/setup.sh
++++ b/pkgs/stdenv/generic/setup.sh
+@@ -674,7 +674,7 @@ findInputs() {
+     # shellcheck disable=SC1087
+     local varSlice="$var[*]"
+     # ${..-} to hack around old bash empty array problem
+-    case "${!varSlice-}" in
++    case " ${!varSlice-} " in
+         *" $pkg "*) return 0 ;;
+     esac
+     unset -v varSlice

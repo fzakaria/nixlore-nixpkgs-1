@@ -1,16 +1,16 @@
-From: "midischwarz12" <midischwarz12@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lunarvim: fix alias neovim is still in node-packages.nix
-Date: Sat, 07 Dec 2024 16:17:32 +0000
-Message-ID: <357119.c2525232525@nixpkgs.nixlore.dev>
-In-Reply-To: <357119@nixpkgs.nixlore.dev>
-References: <357119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpris-timer: init at 1.1.1
+Date: Sun, 08 Dec 2024 02:59:35 +0000
+Message-ID: <357092.c2525393233@nixpkgs.nixlore.dev>
+In-Reply-To: <357092@nixpkgs.nixlore.dev>
+References: <357092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357119#issuecomment-2525232525
-X-GitHub-Login: midischwarz12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357092#issuecomment-2525393233
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@olafkfreund 
-Please check for existing issues if you have any further errors or create an issue if you cannot find any related issues.
+Successfully created backport PR for `release-24.11`:
+- #363030

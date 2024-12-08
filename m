@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] faudio: 24.11 -> 24.12
-Date: Sun, 08 Dec 2024 14:50:36 +0000
-Message-ID: <363123.merged.1733669436@nixpkgs.nixlore.dev>
-In-Reply-To: <363123@nixpkgs.nixlore.dev>
-References: <363123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.aiohomeconnect: 0.6.3 -> 0.6.4
+Date: Sun, 08 Dec 2024 14:50:52 +0000
+Message-ID: <363122.r2487049167@nixpkgs.nixlore.dev>
+In-Reply-To: <363122@nixpkgs.nixlore.dev>
+References: <363122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363122#pullrequestreview-2487049167
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 95f671e120c98fe4140533b678d411af1a6e4138.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

@@ -1,29 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "getreu" <getreu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.meilisearch: 0.32.0 -> 0.33.0
-Date: Sun, 08 Dec 2024 09:10:53 +0000
-Message-ID: <362852.c2525551521@nixpkgs.nixlore.dev>
-In-Reply-To: <362852@nixpkgs.nixlore.dev>
-References: <362852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tpnote: 1.24.9 -> 1.24.10
+Date: Sun, 08 Dec 2024 09:12:23 +0000
+Message-ID: <362971.c2525552011@nixpkgs.nixlore.dev>
+In-Reply-To: <362971@nixpkgs.nixlore.dev>
+References: <362971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362852#issuecomment-2525551521
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362971#issuecomment-2525552011
+X-GitHub-Login: getreu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 362852`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python311Packages.meilisearch
-- python311Packages.meilisearch.dist
-- python312Packages.meilisearch
-- python312Packages.meilisearch.dist
+@NixOS/nixpkgs-merge-bot merge

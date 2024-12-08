@@ -1,29 +1,27 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] various: simplify handling of some *Phases in setup hooks
-Date: Sun, 08 Dec 2024 11:50:13 +0000
-Message-ID: <360450.rc1874772227@nixpkgs.nixlore.dev>
-In-Reply-To: <360450.rc1872340890@nixpkgs.nixlore.dev>
-References: <360450@nixpkgs.nixlore.dev> <360450.rc1872340890@nixpkgs.nixlore.dev>
+Date: Sun, 08 Dec 2024 11:51:15 +0000
+Message-ID: <360450.rc1874772394@nixpkgs.nixlore.dev>
+In-Reply-To: <360450.rc1874325021@nixpkgs.nixlore.dev>
+References: <360450@nixpkgs.nixlore.dev> <360450.rc1874325021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360450#discussion_r1874772227
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360450#discussion_r1874772394
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gobject-introspection/setup-hook.sh b/pkgs/development/libraries/gobject-introspection/setup-hook.sh
-> @@ -18,14 +18,7 @@ giDiscoverSelf() {
+> diff --git a/pkgs/development/python-modules/pytest-forked/setup-hook.sh b/pkgs/development/python-modules/pytest-forked/setup-hook.sh
+> @@ -12,21 +12,5 @@ pytestForkedHook() {
 > [...]
-> -# Until we have dependency mechanism in generic builder, we need to use this ugly hack.
-> -if [[ " ${preFixupPhases:-} " =~ " gappsWrapperArgsHook " ]]; then
-> -    preFixupPhases+=" "
-> -    preFixupPhases="${preFixupPhases/ gappsWrapperArgsHook / giDiscoverSelf gappsWrapperArgsHook }"
-> -else
-> -    preFixupPhases+=" giDiscoverSelf"
+> -        appendToVar preDistPhases $_preDistPhases
+> -        unset _preDistPhases
+> -    else
+> -        appendToVar preDistPhases pytestForkedHook
+> -    fi
 > -fi
-> +postInstallHooks+=(giDiscoverSelf)
+> +# pytestCheckHook runs as a preDistPhase, make sure we hook **before** that.
+> +postInstallCheckHooks+=(pytestForkedHook)
 
-> I would say `preFixup` is the right place for setting variables used by `fixupPhase` so this is just changing one hack for another. Proper solution would be allowing hooks to depend on each other.
-
-I brought back the code comment regarding the dependency mechanism / hackiness.
+Oh yes, thanks for noticing. Those checks should have indeed not been removed. Added them back for forked and xdist.

@@ -1,17 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lowdown: 1.2.0 -> 1.3.1
-Date: Sun, 08 Dec 2024 00:59:11 +0000
-Message-ID: <360988.r2486706744@nixpkgs.nixlore.dev>
-In-Reply-To: <360988@nixpkgs.nixlore.dev>
-References: <360988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] coredns: allow specifying position for externalPlugins
+Date: Sun, 08 Dec 2024 01:04:20 +0000
+Message-ID: <360798.c2525365904@nixpkgs.nixlore.dev>
+In-Reply-To: <360798@nixpkgs.nixlore.dev>
+References: <360798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360988#pullrequestreview-2486706744
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360798#issuecomment-2525365904
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: sternenseemann <sternenseemann@users.noreply.github.com>
+https://discourse.nixos.org/t/coredns-externalplugins-built-success-with-error-in-run-time/54724/3

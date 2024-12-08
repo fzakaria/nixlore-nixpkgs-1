@@ -1,40 +1,15 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] weaviate: 1.26.6 -> 1.27.5
-Date: Sun, 08 Dec 2024 16:41:55 +0000
-Message-ID: <359217.c2526212783@nixpkgs.nixlore.dev>
+Date: Sun, 08 Dec 2024 16:42:01 +0000
+Message-ID: <359217.merged.1733676121@nixpkgs.nixlore.dev>
 In-Reply-To: <359217@nixpkgs.nixlore.dev>
 References: <359217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359217#issuecomment-2526212783
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359217
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 359217`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- weaviate
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- weaviate
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- weaviate
+Merged into master as 38216d3d30e156ef3329e435c25ba24bc862d843.

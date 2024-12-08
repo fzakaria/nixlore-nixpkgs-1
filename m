@@ -1,34 +1,26 @@
-From: "BeatLink" <BeatLink@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Module request: Cinnamon DE declarative way to install applets, extensions, themes, actions, etc
-Date: Sun, 08 Dec 2024 16:01:31 +0000
-Message-ID: <363264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] railway: 3.18.0 -> 3.19.1
+Date: Sun, 08 Dec 2024 16:02:43 +0000
+Message-ID: <363248.c2526196019@nixpkgs.nixlore.dev>
+In-Reply-To: <363248@nixpkgs.nixlore.dev>
+References: <363248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/363264
-X-GitHub-Login: BeatLink
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363248#issuecomment-2526196019
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description
+## `nixpkgs-review` result
 
-It would be great if the cinnamon package could provide a way to declaratively install a list of Applets, Desklets, Extensions, Actions and Themes provided by cinnamon's repositories
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-## Notify maintainers
-
-@bobby285271
-@mkg20001
-
------
-
-Note for maintainers: Please tag this issue in your PR.
+Command: `nixpkgs-review pr 363248`
 
 ---
+### `aarch64-darwin`
 
-Add a :+1: [reaction] to [issues you find important].
+  :white_check_mark: 1 package built:
 
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/363264
+- railway

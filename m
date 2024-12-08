@@ -1,26 +1,30 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.oddsprout: fix test on darwin
-Date: Sun, 08 Dec 2024 04:12:32 +0000
-Message-ID: <358547.rc1874609857@nixpkgs.nixlore.dev>
-In-Reply-To: <358547.patch.020446415171@nixpkgs.nixlore.dev>
-References: <358547@nixpkgs.nixlore.dev> <358547.patch.020446415171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] zinit: refactor and modernize; fix {manpage,_zinit} not found;
+Date: Sun, 08 Dec 2024 11:46:02 +0000
+Message-ID: <358234.rc1874771408@nixpkgs.nixlore.dev>
+In-Reply-To: <358234.patch.d8401b9b18e3@nixpkgs.nixlore.dev>
+References: <358234@nixpkgs.nixlore.dev> <358234.patch.d8401b9b18e3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358547#discussion_r1874609857
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358234#discussion_r1874771408
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/oddsprout/default.nix b/pkgs/development/python-modules/oddsprout/default.nix
-> @@ -30,6 +31,15 @@ buildPythonPackage rec {
->      ixia
->    ];
+> diff --git a/pkgs/by-name/zi/zinit/package.nix b/pkgs/by-name/zi/zinit/package.nix
+> @@ -1,48 +1,70 @@
+> [...]
+> +    # Autocompletion
+>      installShellCompletion --zsh _zinit
 >  
-> +  patches = [
-> +    # https://github.com/trag1c/oddsprout/pull/8
-> +    (fetchpatch2 {
-> +      name = "allow-periods-in-path.patch";
-> +      url = "https://github.com/trag1c/oddsprout/commit/09572ba2c2f045f2357c41b20646ce0420364758.patch";
+> -    #TODO:Zplugin-module files
+> -    # find zmodules/ -type d -exec install -dm 755 "{}" "$outdir/{}" \;
+> -    # find zmodules/ -type f -exec install -m 744 "{}" "$outdir/{}" \;
+> +    # Manpage
+> +    mkdir -p ${placeholder "man"}/share/man/man{1..9}
 
-This should be in-tree commit https://github.com/trag1c/oddsprout/commit/59713a797e7748d48f59f92397981c93a81f2c28.patch
+```suggestion
+```
+
+(Not needed)?

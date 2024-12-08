@@ -1,112 +1,106 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] python312Packages.orbax-checkpoint: 0.6.4 -> 0.10.2
-Date: Sun, 08 Dec 2024 17:48:42 +0000
-Message-ID: <363303.patch.8fcee6fad69a@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] evcc: 0.131.12 -> 0.132.0
+Date: Sun, 08 Dec 2024 17:48:43 +0000
+Message-ID: <363303.patch.ab758ef1171b@nixpkgs.nixlore.dev>
 In-Reply-To: <363303@nixpkgs.nixlore.dev>
 References: <363303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363303/commits/8fcee6fad69a4f5124deb4dfd8db6935dbf19944
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363303/commits/ab758ef1171bddbeb741bcf5b6901703016bd184
 X-GitHub-Login: uncenter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/google/orbax/compare/refs/tags/v0.6.4...v0.10.2
-
-Changelog: https://github.com/google/orbax/releases/tag/v0.10.2
+https://github.com/evcc-io/evcc/releases/tag/0.132.0
 ---
- .../orbax-checkpoint/default.nix              | 23 +++++++++++--------
- 1 file changed, 14 insertions(+), 9 deletions(-)
+ pkgs/by-name/ev/evcc/package.nix | 41 ++++++++++++++++++++++++--------
+ 1 file changed, 31 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/python-modules/orbax-checkpoint/default.nix b/pkgs/development/python-modules/orbax-checkpoint/default.nix
-index 511542d0a490..5c815f85dd80 100644
---- a/pkgs/development/python-modules/orbax-checkpoint/default.nix
-+++ b/pkgs/development/python-modules/orbax-checkpoint/default.nix
-@@ -11,14 +11,13 @@
-   # dependencies
-   etils,
-   humanize,
--  importlib-resources,
-   jax,
--  jaxlib,
-   msgpack,
-   nest-asyncio,
-   numpy,
-   protobuf,
-   pyyaml,
-+  simplejson,
-   tensorstore,
-   typing-extensions,
- 
-@@ -26,20 +25,21 @@
-   chex,
-   google-cloud-logging,
-   mock,
-+  optax,
-   pytest-xdist,
-   pytestCheckHook,
+diff --git a/pkgs/by-name/ev/evcc/package.nix b/pkgs/by-name/ev/evcc/package.nix
+index 2e0f1381cc83..a06f9fa607a9 100644
+--- a/pkgs/by-name/ev/evcc/package.nix
++++ b/pkgs/by-name/ev/evcc/package.nix
+@@ -15,18 +15,39 @@
+   nixosTests,
  }:
  
- buildPythonPackage rec {
-   pname = "orbax-checkpoint";
--  version = "0.6.4";
-+  version = "0.10.3";
-   pyproject = true;
+-buildGoModule rec {
+-  pname = "evcc";
+-  version = "0.131.12";
++let
++  version = "0.132.0";
  
    src = fetchFromGitHub {
-     owner = "google";
-     repo = "orbax";
--    rev = "refs/tags/v${version}";
--    hash = "sha256-xd75/AKBFUdA6a8sQnCB2rVbHl/Foy4LTb07jnwrTjA=";
-+    tag = "v${version}";
-+    hash = "sha256-BTg4kUz5jfoK2uR/deqqJb8PYoj+FfkuoMZAeSjKKnA=";
+     owner = "evcc-io";
+     repo = "evcc";
+-    rev = version;
+-    hash = "sha256-wctSgB5NRuS1+g+MEiHDS4oyFVNdwP2WFJF5kj9nFig=";
++    tag = version;
++    hash = "sha256-9HF9Beu2nLUoRViFluEc4kqGah2NfN/K0hqTZ4Bmo5c=";
++  };
++
++  vendorHash = "sha256-xxE/KBZvPBMd9cLE/uU74iyLaOYRd6m9HokTDi0FnRg=";
++
++  commonMeta = with lib; {
++    license = licenses.mit;
++    maintainers = with maintainers; [ hexa ];
++  };
++
++  decorate = buildGoModule {
++    pname = "evcc-decorate";
++    inherit version src vendorHash;
++
++    subPackages = "cmd/decorate";
++
++    meta = commonMeta // {
++      description = "EVCC decorate helper";
++      homepage = "https://github.com/evcc-io/evcc/tree/master/cmd/decorate";
++    };
+   };
++in
+ 
+-  vendorHash = "sha256-xravbTVzmS7loLKtzuT3Yw7FkEnDFLw+GrwnAVV36Yw=";
++buildGoModule rec {
++  pname = "evcc";
++  inherit version src vendorHash;
+ 
+   npmDeps = fetchNpmDeps {
+     inherit src;
+@@ -40,6 +61,7 @@ buildGoModule rec {
+ 
+   overrideModAttrs = _: {
+     nativeBuildInputs = [
++      decorate
+       enumer
+       go
+       git
+@@ -59,7 +81,7 @@ buildGoModule rec {
+ 
+   ldflags = [
+     "-X github.com/evcc-io/evcc/server.Version=${version}"
+-    "-X github.com/evcc-io/evcc/server.Commit=${src.rev}"
++    "-X github.com/evcc-io/evcc/server.Commit=${src.tag}"
+     "-s"
+     "-w"
+   ];
+@@ -82,17 +104,16 @@ buildGoModule rec {
+     [ "-skip=^${lib.concatStringsSep "$|^" skippedTests}$" ];
+ 
+   passthru = {
++    inherit decorate;
+     tests = {
+       inherit (nixosTests) evcc;
+     };
+     updateScript = nix-update-script { };
    };
  
-   sourceRoot = "${src.name}/checkpoint";
-@@ -50,14 +50,13 @@ buildPythonPackage rec {
-     absl-py
-     etils
-     humanize
--    importlib-resources
-     jax
--    jaxlib
-     msgpack
-     nest-asyncio
-     numpy
-     protobuf
-     pyyaml
-+    simplejson
-     tensorstore
-     typing-extensions
-   ];
-@@ -66,6 +65,7 @@ buildPythonPackage rec {
-     chex
-     google-cloud-logging
-     mock
-+    optax
-     pytest-xdist
-     pytestCheckHook
-   ];
-@@ -84,14 +84,19 @@ buildPythonPackage rec {
- 
-   disabledTestPaths = [
-     # Circular dependency flax
-+    "orbax/checkpoint/_src/metadata/empty_values_test.py"
-+    "orbax/checkpoint/_src/metadata/tree_rich_types_test.py"
-+    "orbax/checkpoint/_src/metadata/tree_test.py"
-+    "orbax/checkpoint/_src/testing/test_tree_utils.py"
-+    "orbax/checkpoint/_src/tree/utils_test.py"
-+    "orbax/checkpoint/single_host_test.py"
-     "orbax/checkpoint/transform_utils_test.py"
--    "orbax/checkpoint/utils_test.py"
-   ];
- 
-   meta = {
-     description = "Orbax provides common utility libraries for JAX users";
-     homepage = "https://github.com/google/orbax/tree/main/checkpoint";
--    changelog = "https://github.com/google/orbax/releases/tag/v${version}";
-+    changelog = "https://github.com/google/orbax/blob/v${version}/checkpoint/CHANGELOG.md";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ fab ];
+-  meta = with lib; {
++  meta = commonMeta // {
+     description = "EV Charge Controller";
+     homepage = "https://evcc.io";
+     changelog = "https://github.com/evcc-io/evcc/releases/tag/${version}";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ hexa ];
    };
+ }

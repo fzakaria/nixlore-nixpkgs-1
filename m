@@ -1,21 +1,29 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: esphome: Component not found: font
-Date: Sun, 08 Dec 2024 14:32:12 +0000
-Message-ID: <362193.c2526078636@nixpkgs.nixlore.dev>
-In-Reply-To: <362193@nixpkgs.nixlore.dev>
-References: <362193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/filesystems: assert when `label` and `device` are set simultaneously
+Date: Sun, 08 Dec 2024 14:37:58 +0000
+Message-ID: <362481.rc1874846270@nixpkgs.nixlore.dev>
+In-Reply-To: <362481.patch.b6dbf6deed81@nixpkgs.nixlore.dev>
+References: <362481@nixpkgs.nixlore.dev> <362481.patch.b6dbf6deed81@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/362193#issuecomment-2526078636
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362481#discussion_r1874846270
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is all due to gflanguages pinning to protobuf<4 for fontbakery.
+> diff --git a/nixos/modules/tasks/filesystems.nix b/nixos/modules/tasks/filesystems.nix
+> @@ -354,7 +354,16 @@ in
+> [...]
+> +    ] ++ lib.map (fs: {
+> +      assertion = fs.label != null -> fs.device == "/dev/disk/by-label/${fs.label}";
+> +      message = ''
+> +        The filesystem with mount point ${fs.mountPoint} has its label and device set to inconsistent values:
+> +          label: ${toString fs.label}
+> +          device: ${toString fs.device}
+> +        'filesystems.<name>.label' takes priority over device. To resolve this warning, either remove one of
+> +        the options, or give 'filesystems.<name>.device' a higher priority, e.g. with mkForce.
 
-This will get worse, since the next aioesphomeapi project (required by home-assistant 2024.12.1) brings aioesphomeapi==28.0.0, which wants protobuf>=4.
+It's the other way around, device takes priority over the label, since we assign the device based on the label using `mkDefault`. But it doesn't really matter in the end, since the eval will fail due to the assertion anyway.
 
-https://github.com/esphome/aioesphomeapi/commit/6a6ae4a708226ec34364877619ecaf2a6e0b61a0
-
-I guess we"ll go for the python protobuf implementation for now. Preparing a PR in a minute.
+To fix the assertion failing, you should either unset (i.e. set to null) the label or the device. It's hard to give general instructions, since it depends on where the conflicting values are coming from exactly, but just using mkForce will probably not fix it.

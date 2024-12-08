@@ -1,45 +1,90 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "wxt" <3264117476@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python312Packages.galario: fix build
-Date: Sun, 08 Dec 2024 03:48:23 +0000
-Message-ID: <363044@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] galario: nixfmt
+Date: Sun, 08 Dec 2024 03:48:24 +0000
+Message-ID: <363044.patch.7946d711304e@nixpkgs.nixlore.dev>
+In-Reply-To: <363044@nixpkgs.nixlore.dev>
+References: <363044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363044
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363044/commits/7946d711304e82baa1077687ead8b63cdb51320f
 X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ga/galario/package.nix | 43 +++++++++++++++++++----------
+ 1 file changed, 28 insertions(+), 15 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/363044
-base-commit: b08017e88db2d2a3d54be7e5eea89e4dc70b6b83
+diff --git a/pkgs/by-name/ga/galario/package.nix b/pkgs/by-name/ga/galario/package.nix
+index add2445f4462..56476ed562ea 100644
+--- a/pkgs/by-name/ga/galario/package.nix
++++ b/pkgs/by-name/ga/galario/package.nix
+@@ -1,12 +1,14 @@
+-{ lib, stdenv
+-, fetchzip
+-, fetchFromGitHub
+-, cmake
+-, fftw
+-, fftwFloat
+-, enablePython ? false
+-, pythonPackages ? null
+-, llvmPackages
++{
++  lib,
++  stdenv,
++  fetchzip,
++  fetchFromGitHub,
++  cmake,
++  fftw,
++  fftwFloat,
++  enablePython ? false,
++  pythonPackages ? null,
++  llvmPackages,
+ }:
+ let
+   # CMake recipes are needed to build galario
+@@ -29,10 +31,13 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [ cmake ];
+ 
+-  buildInputs = [ fftw fftwFloat ]
+-  ++ lib.optional enablePython pythonPackages.python
+-  ++ lib.optional stdenv.hostPlatform.isDarwin llvmPackages.openmp
+-  ;
++  buildInputs =
++    [
++      fftw
++      fftwFloat
++    ]
++    ++ lib.optional enablePython pythonPackages.python
++    ++ lib.optional stdenv.hostPlatform.isDarwin llvmPackages.openmp;
+ 
+   propagatedBuildInputs = lib.optionals enablePython [
+     pythonPackages.numpy
+@@ -40,7 +45,10 @@ stdenv.mkDerivation rec {
+     pythonPackages.pytest
+   ];
+ 
+-  nativeCheckInputs = lib.optionals enablePython [ pythonPackages.scipy pythonPackages.pytest-cov ];
++  nativeCheckInputs = lib.optionals enablePython [
++    pythonPackages.scipy
++    pythonPackages.pytest-cov
++  ];
+ 
+   preConfigure = ''
+     mkdir -p build/external/src
+@@ -49,7 +57,12 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   preCheck = ''
+-    ${if stdenv.hostPlatform.isDarwin then "export DYLD_LIBRARY_PATH=$(pwd)/src/" else "export LD_LIBRARY_PATH=$(pwd)/src/"}
++    ${
++      if stdenv.hostPlatform.isDarwin then
++        "export DYLD_LIBRARY_PATH=$(pwd)/src/"
++      else
++        "export LD_LIBRARY_PATH=$(pwd)/src/"
++    }
+     ${lib.optionalString enablePython "sed -i -e 's|^#!.*|#!${stdenv.shell}|' python/py.test.sh"}
+   '';
+ 

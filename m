@@ -1,73 +1,47 @@
-From: "Christopher Crouse" <mail@amz-x.com>
+From: "i-am-logger" <i-am-logger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] publii: 0.45.2 -> 0.46.2
-Date: Sun, 08 Dec 2024 06:49:03 +0000
-Message-ID: <363093.patch.6d25257186ae@nixpkgs.nixlore.dev>
-In-Reply-To: <363093@nixpkgs.nixlore.dev>
-References: <363093@nixpkgs.nixlore.dev>
+Subject: Package request: MySpeed
+Date: Sun, 08 Dec 2024 06:49:19 +0000
+Message-ID: <363094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363093/commits/6d25257186ae492815ec46e3bff29127a3dc0be7
-X-GitHub-Login: amz-x
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/363094
+X-GitHub-Login: i-am-logger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release:
-- https://getpublii.com/blog/release-046-2.html
-- https://getpublii.com/download/Publii-0.46.2.deb
-- https://github.com/GetPublii/Publii/releases/tag/v.0.46.2-build-16966
----
- pkgs/by-name/pu/publii/package.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+## Project description
+MySpeed is a speed test analysis software that records your internet speed for up to 30 days.
 
-diff --git a/pkgs/by-name/pu/publii/package.nix b/pkgs/by-name/pu/publii/package.nix
-index e81a7294e0cc..ff0a7228fa21 100644
---- a/pkgs/by-name/pu/publii/package.nix
-+++ b/pkgs/by-name/pu/publii/package.nix
-@@ -13,9 +13,11 @@
- , dbus
- , expat
- , glib
-+, glibc
- , gtk3
- , libsecret
- , mesa
-+, musl
- , nss
- , pango
- , udev
-@@ -25,11 +27,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "publii";
--  version = "0.45.2";
-+  version = "0.46.2";
- 
-   src = fetchurl {
-     url = "https://getpublii.com/download/Publii-${version}.deb";
--    hash = "sha256-NGS5ovaJ6XskCimN48mqvUdoA+N9eDlIpazV0GDEs3E=";
-+    hash = "sha256-evNCXIhqKi23m/J3AoAW7u21neu6+hBFzAZ9MGz4YZ4=";
-   };
- 
-   dontConfigure = true;
-@@ -52,9 +54,11 @@ stdenv.mkDerivation rec {
-     dbus
-     expat
-     glib
-+    glibc
-     gtk3
-     libsecret
-     mesa
-+    musl
-     nss
-     pango
-     xorg.libX11
-@@ -72,7 +76,7 @@ stdenv.mkDerivation rec {
- 
-     mv usr/share $out
-     substituteInPlace $out/share/applications/Publii.desktop \
--      --replace 'Exec=/opt/Publii/Publii' 'Exec=Publii'
-+      --replace-fail 'Exec=/opt/Publii/Publii' 'Exec=Publii'
- 
-     mv opt $out
- 
+⭐ Features
+📊 MySpeed generates clear statistics on speed, ping, and more
+⏰ MySpeed automates speed tests and allows you to set the time between tests using Cron expressions
+🗄️ Add multiple servers directly to a MySpeed instance
+🩺 Configure health checks to notify you via email, Signal, WhatsApp, or Telegram in case of errors or downtime
+📆 Test results can be stored for up to 30 days
+🔥 Support for Prometheus and Grafana
+🗳️ Choose between Ookla, LibreSpeed and Cloudflare speed test servers
+💁 Learn more about MySpeed on our [website](https://myspeed.dev/)
+
+![image](https://github.com/user-attachments/assets/e678b168-ba61-4398-8094-eb3869b74379)
+
+## Metadata
+
+* homepage URL: https://myspeed.dev
+* source URL: https://github.com/gnmyt/myspeed
+* license: mit
+* platforms: unix, linux, darwin, ...
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/363094

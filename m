@@ -1,39 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] nanosvg: 0-unstable-2023-12-30 -> 0-unstable-2024-12-19
+Subject: [PATCH 1/1] python312Packages.stripe: 11.2.0 -> 11.3.0
 Date: Sun, 08 Dec 2024 17:48:33 +0000
-Message-ID: <363303.patch.642e1256a399@nixpkgs.nixlore.dev>
-In-Reply-To: <363303@nixpkgs.nixlore.dev>
-References: <363303@nixpkgs.nixlore.dev>
+Message-ID: <363305.patch.368b27b00290@nixpkgs.nixlore.dev>
+In-Reply-To: <363305@nixpkgs.nixlore.dev>
+References: <363305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363303/commits/642e1256a399acf30dbc15cbce5006f4f2d73d1e
-X-GitHub-Login: uncenter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363305/commits/368b27b002908fba530c6780f3795feb27508156
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/na/nanosvg/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/stripe/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/na/nanosvg/package.nix b/pkgs/by-name/na/nanosvg/package.nix
-index 2c0f4bbc0a66..64a6ccd0f888 100644
---- a/pkgs/by-name/na/nanosvg/package.nix
-+++ b/pkgs/by-name/na/nanosvg/package.nix
-@@ -8,13 +8,13 @@
+diff --git a/pkgs/development/python-modules/stripe/default.nix b/pkgs/development/python-modules/stripe/default.nix
+index 038794ea14e4..b82d5918079b 100644
+--- a/pkgs/development/python-modules/stripe/default.nix
++++ b/pkgs/development/python-modules/stripe/default.nix
+@@ -10,14 +10,14 @@
  
- stdenv.mkDerivation {
-   pname = "nanosvg";
--  version = "0-unstable-2023-12-30";
-+  version = "0-unstable-2024-12-19";
+ buildPythonPackage rec {
+   pname = "stripe";
+-  version = "11.2.0";
++  version = "11.3.0";
+   pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "memononen";
-     repo = "nanosvg";
--    rev = "93ce879dc4c04a3ef1758428ec80083c38610b1f";
--    hash = "sha256-ZtenaXJqMZr2+BxYENG1zUoQ+Qoxlxy0m/1YfJBKAFk=";
-+    rev = "ea6a6aca009422bba0dbad4c80df6e6ba0c82183";
-+    hash = "sha256-QCjfaSm1/hstVGzkJc0gFnYhnU5I3oHSCTkAVG5gTt8=";
+   disabled = pythonOlder "3.8";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-TFPWHXtZYHAyS/pdchWEMUX+VGbkiXPYKKq0GtIJtc4=";
++    hash = "sha256-mOYl2d26vOzwJmaGcWlpbhE9nquieXn7MQp6jf1ECXw=";
    };
  
-   nativeBuildInputs = [ cmake ];
+   build-system = [ setuptools ];

@@ -1,31 +1,17 @@
-From: "seth" <getchoo@tuta.io>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] mpris-timer: restrict platforms to linux
-Date: Sun, 08 Dec 2024 23:04:14 +0000
-Message-ID: <363397.patch.ee315f6a576c@nixpkgs.nixlore.dev>
-In-Reply-To: <363397@nixpkgs.nixlore.dev>
-References: <363397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Update hyprland workspaces
+Date: Sun, 08 Dec 2024 23:04:25 +0000
+Message-ID: <363391.rc1875073924@nixpkgs.nixlore.dev>
+In-Reply-To: <363391.patch.9543e266b1d9@nixpkgs.nixlore.dev>
+References: <363391@nixpkgs.nixlore.dev> <363391.patch.9543e266b1d9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363397/commits/ee315f6a576c893c97baa1e84ec5bd464fd9ae43
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363391#discussion_r1875073924
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8e6d6fdcb8b2882933b87848c78869c7a3726e96)
----
- pkgs/by-name/mp/mpris-timer/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
 
-diff --git a/pkgs/by-name/mp/mpris-timer/package.nix b/pkgs/by-name/mp/mpris-timer/package.nix
-index 2b1af2994b70..386d54e23ad6 100644
---- a/pkgs/by-name/mp/mpris-timer/package.nix
-+++ b/pkgs/by-name/mp/mpris-timer/package.nix
-@@ -72,5 +72,7 @@ buildGoModule rec {
-       getchoo
-     ];
-     mainProgram = "mpris-timer";
-+    # Always uses ALSA
-+    platforms = lib.platforms.linux;
-   };
- }
+Please *do not* format the `maintainers-list.nix` file. A treewide PR will soon do it for you, and formatting such a massive file without prior coordination may cause multiple unintended merge conflicts in the other branches of Nixpkgs.

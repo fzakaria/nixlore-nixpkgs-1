@@ -1,15 +1,26 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pachyderm: 2.11.4 -> 2.11.5
-Date: Sun, 08 Dec 2024 17:30:50 +0000
-Message-ID: <359276.merged.1733679050@nixpkgs.nixlore.dev>
-In-Reply-To: <359276@nixpkgs.nixlore.dev>
-References: <359276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] funzzy: 1.2.0 -> 1.5.0
+Date: Sun, 08 Dec 2024 17:31:01 +0000
+Message-ID: <359398.c2526275779@nixpkgs.nixlore.dev>
+In-Reply-To: <359398@nixpkgs.nixlore.dev>
+References: <359398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359276
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359398#issuecomment-2526275779
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 85b68634c606421cbd78c0bdd45da0611e23cb01.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 359398`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- funzzy

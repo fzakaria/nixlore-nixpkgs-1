@@ -1,42 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] virter: 0.28.0 -> 0.28.1
-Date: Sun, 08 Dec 2024 12:02:29 +0000
-Message-ID: <363187.patch.c4706e1ff0af@nixpkgs.nixlore.dev>
-In-Reply-To: <363187@nixpkgs.nixlore.dev>
-References: <363187@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] obs-studio: fix lossless audio support
+Date: Sun, 08 Dec 2024 12:03:34 +0000
+Message-ID: <363188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363187/commits/c4706e1ff0afd1f742af52fb29a457e38bbcc01c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363188
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vi/virter/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #360925.
 
-diff --git a/pkgs/by-name/vi/virter/package.nix b/pkgs/by-name/vi/virter/package.nix
-index 2b172cfe3d26..0e0dc349d01f 100644
---- a/pkgs/by-name/vi/virter/package.nix
-+++ b/pkgs/by-name/vi/virter/package.nix
-@@ -5,16 +5,16 @@
- 
- buildGoModule rec {
-   pname = "virter";
--  version = "0.28.0";
-+  version = "0.28.1";
- 
-   src = fetchFromGitHub {
-     owner = "LINBIT";
-     repo = "virter";
-     rev = "v${version}";
--    hash = "sha256-/AhC7eQE9ITvXcK228ZgcIOaSs0osjdFZI/0jHL7mqc=";
-+    hash = "sha256-38qnXbOy5s0MEVyE7bZKXxQHt4xqv+cV/o40DSPxc6w=";
-   };
- 
--  vendorHash = "sha256-v3rM45hijJKNxW43VhwcL3R2heZLA70RzqBXYeOYgRY=";
-+  vendorHash = "sha256-ygmXt6AyVIN0bnXza5+epk4SYCeMBPMU76t9pTcTntE=";
- 
-   ldflags = [
-     "-s"
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/363188
+base-commit: 1b6d067c32f00c0c4ee5083a3137e9feff7009ef

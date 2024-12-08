@@ -1,87 +1,94 @@
 From: "countingbeeps" <gamedungeon@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] python312Packages.apksigtool: init at 0.1.0
-Date: Sun, 08 Dec 2024 01:58:29 +0000
-Message-ID: <363017.patch.5727d2d25972@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] python312Packages.libsast: init at 3.1.6
+Date: Sun, 08 Dec 2024 01:58:30 +0000
+Message-ID: <363017.patch.bb57c3fc8b80@nixpkgs.nixlore.dev>
 In-Reply-To: <363017@nixpkgs.nixlore.dev>
 References: <363017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363017/commits/5727d2d25972e49e7744da192ccf39a74b3dceae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363017/commits/bb57c3fc8b80909f976f85569c9d141254d83a52
 X-GitHub-Login: GameDungeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/apksigtool/default.nix     | 48 +++++++++++++++++++
+ .../python-modules/libsast/default.nix        | 55 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 50 insertions(+)
- create mode 100644 pkgs/development/python-modules/apksigtool/default.nix
+ 2 files changed, 57 insertions(+)
+ create mode 100644 pkgs/development/python-modules/libsast/default.nix
 
-diff --git a/pkgs/development/python-modules/apksigtool/default.nix b/pkgs/development/python-modules/apksigtool/default.nix
+diff --git a/pkgs/development/python-modules/libsast/default.nix b/pkgs/development/python-modules/libsast/default.nix
 new file mode 100644
-index 000000000000..0115d8cabd26
+index 000000000000..7956ac215a53
 --- /dev/null
-+++ b/pkgs/development/python-modules/apksigtool/default.nix
-@@ -0,0 +1,48 @@
++++ b/pkgs/development/python-modules/libsast/default.nix
+@@ -0,0 +1,55 @@
 +{
 +  lib,
 +  fetchFromGitHub,
 +  buildPythonPackage,
-+  setuptools,
++  poetry-core,
++  pytestCheckHook,
 +
-+  asn1crypto,
-+  click,
-+  apksigcopier,
-+  cryptography,
-+  pyasn1,
-+  pyasn1-modules,
-+  simplejson,
++  semgrep,
++
++  requests,
++  pyyaml,
++  billiard,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "apksigtool";
-+  version = "0.1.0";
++  pname = "libsast";
++  version = "3.1.6";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "obfusk";
-+    repo = "apksigtool";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-22dQLH9iMy+UqC90fGZ0STpU55+922SzQTR+dztl6R8=";
++    owner = "ajinabraham";
++    repo = "libsast";
++    rev = "refs/tags/${version}";
++    hash = "sha256-A02VcSgd58m7ZomvAz0TBEe8hRZhx29jAjYl48fwPKg=";
 +  };
 +
-+  build-system = [ setuptools ];
++  build-system = [ poetry-core ];
 +
-+  propagatedBuildInputs = [
-+    asn1crypto
-+    apksigcopier
-+    click
-+    cryptography
-+    pyasn1
-+    pyasn1-modules
-+    simplejson
++  dependencies = [
++    requests
++    pyyaml
++    billiard
 +  ];
 +
-+  pythonImportsCheck = [ "apksigtool" ];
++  pythonImportsCheck = [ "libsast" ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++
++    semgrep
++  ];
++
++  # These require an internet connection
++  disabledTests = [
++    "test_load_url"
++    "test_semgrep"
++  ];
 +
 +  meta = {
-+    description = "Parse android APK Signing Blocks and verify APK signatures";
-+    homepage = "https://github.com/obfusk/apksigtool/";
-+    license = lib.licenses.agpl3Only;
++    description = "Generic SAST for Security Engineers. Powered by regex based pattern matcher and semantic aware semgrep";
++    homepage = "https://github.com/ajinabraham/libsast";
++    license = lib.licenses.lgpl3Plus;
 +    maintainers = with lib.maintainers; [ gamedungeon ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e4a9af5b2edd..d9f5481afd34 100644
+index d9f5481afd34..2ffbf9c44f0a 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -724,6 +724,8 @@ self: super: with self; {
+@@ -7564,6 +7564,8 @@ self: super: with self; {
+     inherit (pkgs) libsass;
+   };
  
-   apkit = callPackage ../development/python-modules/apkit { };
- 
-+  apksigtool = callPackage ../development/python-modules/apksigtool { };
++  libsast = callPackage ../development/python-modules/libsast { };
 +
-   aplpy = callPackage ../development/python-modules/aplpy { };
+   libsavitar = callPackage ../development/python-modules/libsavitar { };
  
-   apollo-fpga = callPackage ../development/python-modules/apollo-fpga { };
+   libsbml = toPythonModule (pkgs.libsbml.override {

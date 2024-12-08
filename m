@@ -1,15 +1,23 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "Birdy2014" <Birdy2014@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openexr_3: 3.2.4 -> 3.3.3
-Date: Sun, 08 Dec 2024 12:34:11 +0000
-Message-ID: <352826.c2525747260@nixpkgs.nixlore.dev>
-In-Reply-To: <352826@nixpkgs.nixlore.dev>
-References: <352826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/ebusd: fix device access
+Date: Sun, 08 Dec 2024 20:42:44 +0000
+Message-ID: <352743.rc1875040082@nixpkgs.nixlore.dev>
+In-Reply-To: <352743.rc1872964559@nixpkgs.nixlore.dev>
+References: <352743@nixpkgs.nixlore.dev> <352743.rc1872964559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352826#issuecomment-2525747260
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352743#discussion_r1875040082
+X-GitHub-Login: Birdy2014
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-libjxl still fails
+> diff --git a/nixos/modules/services/home-automation/ebusd.nix b/nixos/modules/services/home-automation/ebusd.nix
+> @@ -169,7 +169,7 @@ in
+>          LockPersonality = true;
+>          MemoryDenyWriteExecute = false;
+>          NoNewPrivileges = true;
+> -        PrivateDevices = usesDev;
+> +        PrivateDevices = !usesDev;
+
+Oh, I missed that. I made some changes and it also works now with ens:DEVICE and enh:DEVICE.

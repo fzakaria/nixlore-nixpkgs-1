@@ -1,30 +1,27 @@
-From: "seth" <getchoo@tuta.io>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] mpris-timer: restrict platforms to linux
-Date: Sun, 08 Dec 2024 03:37:07 +0000
-Message-ID: <363042.patch.8e6d6fdcb8b2@nixpkgs.nixlore.dev>
-In-Reply-To: <363042@nixpkgs.nixlore.dev>
-References: <363042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k9s: Fix check on darwin with CGO_ENABLED=0
+Date: Sun, 08 Dec 2024 03:38:19 +0000
+Message-ID: <363041.rc1874605298@nixpkgs.nixlore.dev>
+In-Reply-To: <363041.patch.9ab680edd729@nixpkgs.nixlore.dev>
+References: <363041@nixpkgs.nixlore.dev> <363041.patch.9ab680edd729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363042/commits/8e6d6fdcb8b2882933b87848c78869c7a3726e96
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363041#discussion_r1874605298
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mp/mpris-timer/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/pkgs/by-name/k9/k9s/package.nix b/pkgs/by-name/k9/k9s/package.nix
+> @@ -19,14 +19,14 @@ buildGoModule rec {
+> [...]
+> +  tags = [ "netgo" ];
+>  
+>    proxyVendor = true;
+>  
+>    vendorHash = "sha256-ENn2BpGFEpiTNZbnNVt4hv4R6NTT3GivFd3rTy3xEH8=";
+>  
+> -  # TODO investigate why some config tests are failing
+> -  doCheck = !(stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64);
 
-diff --git a/pkgs/by-name/mp/mpris-timer/package.nix b/pkgs/by-name/mp/mpris-timer/package.nix
-index 2b1af2994b70..386d54e23ad6 100644
---- a/pkgs/by-name/mp/mpris-timer/package.nix
-+++ b/pkgs/by-name/mp/mpris-timer/package.nix
-@@ -72,5 +72,7 @@ buildGoModule rec {
-       getchoo
-     ];
-     mainProgram = "mpris-timer";
-+    # Always uses ALSA
-+    platforms = lib.platforms.linux;
-   };
- }
+Disabled in https://github.com/NixOS/nixpkgs/pull/164667

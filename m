@@ -1,42 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] leetgo: 1.4.11 -> 1.4.13
-Date: Sun, 08 Dec 2024 17:48:06 +0000
-Message-ID: <363303.patch.153e8634eecb@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] buildkit: 0.18.1 -> 0.18.2
+Date: Sun, 08 Dec 2024 17:48:07 +0000
+Message-ID: <363303.patch.0eb9940f4889@nixpkgs.nixlore.dev>
 In-Reply-To: <363303@nixpkgs.nixlore.dev>
 References: <363303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363303/commits/153e8634eecb1ac528c7e0aba0abe327f068ab1a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363303/commits/0eb9940f488930fc4805a642e072415311a07c57
 X-GitHub-Login: uncenter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/le/leetgo/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/bu/buildkit/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/le/leetgo/package.nix b/pkgs/by-name/le/leetgo/package.nix
-index 93cc8cd54151..8293ff5bd89a 100644
---- a/pkgs/by-name/le/leetgo/package.nix
-+++ b/pkgs/by-name/le/leetgo/package.nix
-@@ -7,16 +7,16 @@
+diff --git a/pkgs/by-name/bu/buildkit/package.nix b/pkgs/by-name/bu/buildkit/package.nix
+index bd8770577e7d..57226fa3b297 100644
+--- a/pkgs/by-name/bu/buildkit/package.nix
++++ b/pkgs/by-name/bu/buildkit/package.nix
+@@ -2,13 +2,13 @@
  
  buildGoModule rec {
-   pname = "leetgo";
--  version = "1.4.11";
-+  version = "1.4.13";
+   pname = "buildkit";
+-  version = "0.18.1";
++  version = "0.18.2";
  
    src = fetchFromGitHub {
-     owner = "j178";
-     repo = "leetgo";
+     owner = "moby";
+     repo = "buildkit";
      rev = "v${version}";
--    hash = "sha256-3euD5njhZowFOhR6sYym+qV2+ioYRXbdhSI1V4vhxxI=";
-+    hash = "sha256-KEfRsaBsMCKO66HW71gNzHzZkun1yo6a05YqAvafomM=";
+-    hash = "sha256-Rz360/cq2orr3L1hvvtftJkRqPAg1ACthU4HHiPF9PU=";
++    hash = "sha256-VjyrW2PwJ8/36V9PnLoMzAhJW9rKyg12V2KChD10XEw=";
    };
  
--  vendorHash = "sha256-VrCdDHqq1ZPyK1Izh+E4O3E/iXyAHNQ3ANiCF0PkVBo=";
-+  vendorHash = "sha256-pdGsvwEppmcsWyXxkcDut0F2Ak1nO42Hnd36tnysE9w=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+   vendorHash = null;

@@ -1,43 +1,64 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/45] python312Packages.zeroconf: 0.136.0 -> 0.136.2
-Date: Sun, 08 Dec 2024 16:08:12 +0000
-Message-ID: <363268.patch.fe76fc4b00ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/45] python312Packages.aiostreammagic: 2.8.5 -> 2.10.0
+Date: Sun, 08 Dec 2024 16:08:13 +0000
+Message-ID: <363268.patch.98d063273db4@nixpkgs.nixlore.dev>
 In-Reply-To: <363268@nixpkgs.nixlore.dev>
 References: <363268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363268/commits/fe76fc4b00ce452ac883595844ece7831eee3fee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363268/commits/98d063273db478b53ebc5529bf2f979673a24397
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/jstasiak/python-zeroconf/compare/refs/tags/0.136.0...0.136.2
-
-Changelog: https://github.com/python-zeroconf/python-zeroconf/releases/tag/0.136.2
+https://github.com/noahhusby/aiostreammagic/releases/tag/2.10.0
 ---
- pkgs/development/python-modules/zeroconf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/aiostreammagic/default.nix          | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/zeroconf/default.nix b/pkgs/development/python-modules/zeroconf/default.nix
-index e9910213140e..41319b09a348 100644
---- a/pkgs/development/python-modules/zeroconf/default.nix
-+++ b/pkgs/development/python-modules/zeroconf/default.nix
-@@ -16,7 +16,7 @@
+diff --git a/pkgs/development/python-modules/aiostreammagic/default.nix b/pkgs/development/python-modules/aiostreammagic/default.nix
+index ce01f37d6c59..3e5ebb220eac 100644
+--- a/pkgs/development/python-modules/aiostreammagic/default.nix
++++ b/pkgs/development/python-modules/aiostreammagic/default.nix
+@@ -1,18 +1,18 @@
+ {
+   lib,
++  aiohttp,
+   buildPythonPackage,
+   fetchFromGitHub,
+   mashumaro,
+   orjson,
+   poetry-core,
+   pythonOlder,
+-  websockets,
+   yarl,
+ }:
  
  buildPythonPackage rec {
-   pname = "zeroconf";
--  version = "0.136.0";
-+  version = "0.136.2";
+   pname = "aiostreammagic";
+-  version = "2.8.5";
++  version = "2.10.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.8";
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-     owner = "jstasiak";
-     repo = "python-zeroconf";
+   disabled = pythonOlder "3.11";
+@@ -21,17 +21,15 @@ buildPythonPackage rec {
+     owner = "noahhusby";
+     repo = "aiostreammagic";
      rev = "refs/tags/${version}";
--    hash = "sha256-q1Dk2lUiChjDFJeRCUqkPAIO1I+PsnvuLSx6UgXHPU4=";
-+    hash = "sha256-gSoxrG+5LCI0DCEGqrQvzFfnKhlJV5kyqLH6IrN7Zjs=";
+-    hash = "sha256-1/9cpdKRr7O4Ji34OSkbBudSedTAt50oGZBc88XNI18=";
++    hash = "sha256-CFd8/nyE3hLbmzO/MJEnllIe2MvfD/jkGIpNdYxI8N0=";
    };
  
-   build-system = [
+-  pythonRelaxDeps = [ "websockets" ];
+-
+   build-system = [ poetry-core ];
+ 
+   dependencies = [
++    aiohttp
+     mashumaro
+     orjson
+-    websockets
+     yarl
+   ];
+ 

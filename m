@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sbcl: 2.4.10 -> 2.4.11
-Date: Sun, 08 Dec 2024 11:14:34 +0000
-Message-ID: <360320.c2525654017@nixpkgs.nixlore.dev>
-In-Reply-To: <360320@nixpkgs.nixlore.dev>
-References: <360320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bleep 0.0.9 -> 0.0.11
+Date: Sun, 08 Dec 2024 11:44:21 +0000
+Message-ID: <360379.merged.1733658261@nixpkgs.nixlore.dev>
+In-Reply-To: <360379@nixpkgs.nixlore.dev>
+References: <360379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360320#issuecomment-2525654017
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360379
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+Merged into master as aa8e955336f29dd39026ff80157069d11f5eecde.

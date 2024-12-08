@@ -1,43 +1,38 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] python312Packages.cwl-upgrader: 1.2.11 -> 1.2.12
-Date: Sun, 08 Dec 2024 17:47:51 +0000
-Message-ID: <363303.patch.88e265210b1d@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] rutorrent: 5.1.4 -> 5.1.5
+Date: Sun, 08 Dec 2024 17:47:52 +0000
+Message-ID: <363303.patch.fc1e75bff9d4@nixpkgs.nixlore.dev>
 In-Reply-To: <363303@nixpkgs.nixlore.dev>
 References: <363303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363303/commits/88e265210b1de156f82c8743c46ec289ebdc46c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363303/commits/fc1e75bff9d4c2aacea0b4a6aef5f2856babd921
 X-GitHub-Login: uncenter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/common-workflow-language/cwl-upgrader/compare/refs/tags/v1.2.11...v1.2.12
-
-Changelog: https://github.com/common-workflow-language/cwl-upgrader/releases/tag/v1.2.12
 ---
- pkgs/development/python-modules/cwl-upgrader/default.nix | 4 ++--
+ pkgs/by-name/ru/rutorrent/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cwl-upgrader/default.nix b/pkgs/development/python-modules/cwl-upgrader/default.nix
-index 8e5e2d1c3d24..509c2b7eb1da 100644
---- a/pkgs/development/python-modules/cwl-upgrader/default.nix
-+++ b/pkgs/development/python-modules/cwl-upgrader/default.nix
-@@ -13,7 +13,7 @@
+diff --git a/pkgs/by-name/ru/rutorrent/package.nix b/pkgs/by-name/ru/rutorrent/package.nix
+index 2e205b96069a..774cd0bc3961 100644
+--- a/pkgs/by-name/ru/rutorrent/package.nix
++++ b/pkgs/by-name/ru/rutorrent/package.nix
+@@ -6,13 +6,13 @@
  
- buildPythonPackage rec {
-   pname = "cwl-upgrader";
--  version = "1.2.11";
-+  version = "1.2.12";
-   pyproject = true;
+ stdenv.mkDerivation rec {
+   pname = "rutorrent";
+-  version = "5.1.4";
++  version = "5.1.5";
  
-   disabled = pythonOlder "3.8";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "common-workflow-language";
-     repo = "cwl-upgrader";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-P8607Io/KIJqAnrValM+rRK59tQITcC/jyGwkge8qN0=";
-+    hash = "sha256-cfEd1XAu31u+NO27d3RNA5lhCpRpYK8NeaCxhQ/1GNU=";
+   src = fetchFromGitHub {
+     owner = "Novik";
+     repo = "ruTorrent";
+     tag = "v${version}";
+-    hash = "sha256-QjnNLXn6BVLoqZLpIMbopiGro04cRnVS9WrRY5bB7r4=";
++    hash = "sha256-si/6iZMipfm18lrwjJvuL+vQco0l+HresUEv2gj1uRw=";
    };
  
-   postPatch = ''
+   installPhase = ''

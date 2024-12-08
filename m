@@ -1,39 +1,17 @@
-From: "Shawn8901" <shawn8901@googlemail.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] epson-escpr2: fix gcc14 compilation
-Date: Sun, 08 Dec 2024 15:37:51 +0000
-Message-ID: <363259.patch.e6269eaa81d7@nixpkgs.nixlore.dev>
-In-Reply-To: <363259@nixpkgs.nixlore.dev>
-References: <363259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.django-silk: 5.3.0 -> 5.3.1
+Date: Sun, 08 Dec 2024 15:38:14 +0000
+Message-ID: <363199.r2487117765@nixpkgs.nixlore.dev>
+In-Reply-To: <363199@nixpkgs.nixlore.dev>
+References: <363199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363259/commits/e6269eaa81d746b220c20265df39c3037ac61e2f
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363199#pullrequestreview-2487117765
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apply AUR patch on escpr2 source to add function declarations
----
- pkgs/by-name/ep/epson-escpr2/package.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+Approved.
 
-diff --git a/pkgs/by-name/ep/epson-escpr2/package.nix b/pkgs/by-name/ep/epson-escpr2/package.nix
-index d08cada43628..91db9ed6f5be 100644
---- a/pkgs/by-name/ep/epson-escpr2/package.nix
-+++ b/pkgs/by-name/ep/epson-escpr2/package.nix
-@@ -37,6 +37,15 @@ stdenv.mkDerivation rec {
-     cpio
-   ];
- 
-+  patches = [
-+    # Fixes "implicit declaration of function" errors
-+    # source of patch: https://aur.archlinux.org/packages/epson-inkjet-printer-escpr2
-+    (fetchurl {
-+      url = "https://aur.archlinux.org/cgit/aur.git/plain/bug_x86_64.patch?h=epson-inkjet-printer-escpr2";
-+      sha256 = "sha256-G6/3oj25FUT+xv9aJ7qP5PBZWLfy+V8MCHUYucDhtzM=";
-+    })
-+  ];
-+
-   configureFlags = [
-     "--with-cupsfilterdir=${builtins.placeholder "out"}/lib/cups/filter"
-     "--with-cupsppddir=${builtins.placeholder "out"}/share/cups/model"
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

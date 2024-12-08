@@ -1,17 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] writeShellApplication: fix shellcheck availability check
-Date: Sun, 08 Dec 2024 18:00:53 +0000
-Message-ID: <362868.r2487222191@nixpkgs.nixlore.dev>
-In-Reply-To: <362868@nixpkgs.nixlore.dev>
-References: <362868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [24.11] python312Packages.python-multipart: fix CVE-2024-53981
+Date: Sun, 08 Dec 2024 18:06:16 +0000
+Message-ID: <362621.c2526295590@nixpkgs.nixlore.dev>
+In-Reply-To: <362621@nixpkgs.nixlore.dev>
+References: <362621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362868#pullrequestreview-2487222191
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362621#issuecomment-2526295590
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Rename import to python_multipart
 
-Reviewed-by: sternenseemann <sternenseemann@users.noreply.github.com>
+in https://github.com/Kludex/python-multipart/releases/tag/0.0.13 is a breaking change, so we need to use a patch instead.

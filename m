@@ -1,26 +1,36 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "SamuelH98" <SamuelH98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] left4gore-bin: fix fhsenv version
-Date: Sun, 08 Dec 2024 22:58:35 +0000
-Message-ID: <363171.c2526424034@nixpkgs.nixlore.dev>
-In-Reply-To: <363171@nixpkgs.nixlore.dev>
-References: <363171@nixpkgs.nixlore.dev>
+Subject: Package request: Fildem
+Date: Sun, 08 Dec 2024 23:00:45 +0000
+Message-ID: <363396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363171#issuecomment-2526424034
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/363396
+X-GitHub-Login: SamuelH98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Project description
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Global menu for Gnome
 
-Command: `nixpkgs-review pr 363171`
+## Metadata
+
+* homepage URL: https://github.com/Sominemo/Fildem-Gnome-45/tree/master
+* source URL: https://github.com/Sominemo/Fildem-Gnome-45/tree/master
+* license: GPL-3.0 license 
+* platforms: linux
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+Note for maintainers: Please tag this issue in your PR.
 
-- left4gore-bin
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/363396

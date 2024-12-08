@@ -1,27 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "t-gebauer" <t-gebauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nekoray: macos support
-Date: Sun, 01 Dec 2024 18:06:59 +0000
-Message-ID: <319825.rc1864971252@nixpkgs.nixlore.dev>
-In-Reply-To: <319825.patch.f206ae9ad255@nixpkgs.nixlore.dev>
-References: <319825@nixpkgs.nixlore.dev> <319825.patch.f206ae9ad255@nixpkgs.nixlore.dev>
+Subject: Re: bumblebee: should not depend on broken nvidia_11_legacy390
+Date: Sun, 08 Dec 2024 10:32:47 +0000
+Message-ID: <319838.c2525580233@nixpkgs.nixlore.dev>
+In-Reply-To: <319838@nixpkgs.nixlore.dev>
+References: <319838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319825#discussion_r1864971252
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/319838#issuecomment-2525580233
+X-GitHub-Login: t-gebauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ne/nekoray/package.nix b/pkgs/by-name/ne/nekoray/package.nix
-> @@ -69,11 +70,13 @@ let
-> [...]
->    installGeodata = lib.concatStringsSep "\n" (
->      lib.mapAttrsToList (filename: file: ''
-> -      install -Dm644 ${file} "$out/share/nekoray/${filename}"
-> +      install -Dm644 ${file} "$install_dir/${filename}"
->      '') geodata
->    );
-> +
-> +  stdenv' = if stdenv.isDarwin then overrideSDK stdenv "11.0" else stdenv;
-
-This should no longer be needed, I think (after the next staging cycle).
+In 24.11 bumblebee works again with the default kernel.
+legacy_390 has been patched for kernel 6.6, and is now only marked as broken for kernels >= 6.11.
+https://github.com/NixOS/nixpkgs/blob/4dc2fc4e62dbf62b84132fe526356fbac7b03541/pkgs/os-specific/linux/nvidia-x11/default.nix#L148

@@ -1,47 +1,68 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "seth" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] mpris-timer: 1.1.1 -> 1.5
-Date: Sun, 08 Dec 2024 03:37:03 +0000
-Message-ID: <363042@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] mpris-timer: add updateScript
+Date: Sun, 08 Dec 2024 03:37:04 +0000
+Message-ID: <363042.patch.dbdc1cee5bbd@nixpkgs.nixlore.dev>
+In-Reply-To: <363042@nixpkgs.nixlore.dev>
+References: <363042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363042
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363042/commits/dbdc1cee5bbd43215a1c0fafe303cf60ac84c01c
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/efogdev/mpris-timer/compare/1.1.1...1.5
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/mp/mpris-timer/package.nix | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/363042
-base-commit: 9c55cd88e3c5b2f09efe31cfa83d562d258a4a7d
+diff --git a/pkgs/by-name/mp/mpris-timer/package.nix b/pkgs/by-name/mp/mpris-timer/package.nix
+index be05cae32f6c..97545feb7285 100644
+--- a/pkgs/by-name/mp/mpris-timer/package.nix
++++ b/pkgs/by-name/mp/mpris-timer/package.nix
+@@ -1,14 +1,15 @@
+ {
+   lib,
++  alsa-lib,
+   buildGoModule,
+   fetchFromGitHub,
+-  pkg-config,
+   glib,
+-  wrapGAppsHook4,
+-  alsa-lib,
+   gobject-introspection,
+   gtk4,
+   libadwaita,
++  nix-update-script,
++  pkg-config,
++  wrapGAppsHook4,
+ }:
+ 
+ buildGoModule rec {
+@@ -21,6 +22,7 @@ buildGoModule rec {
+     rev = "refs/tags/${version}";
+     hash = "sha256-Ak9DASAfW+dOhfbQDRAZJ1YD8j5Fcpz05jlXlUG1ydo=";
+   };
++
+   vendorHash = "sha256-APcQgNEn7ULIjBk7f4q6MMSX9k58+F7vzgUDiIZ3Jxc=";
+ 
+   strictDeps = true;
+@@ -42,6 +44,7 @@ buildGoModule rec {
+     "-s"
+     "-w"
+   ];
++
+   tags = [
+     "wayland"
+   ];
+@@ -54,6 +57,10 @@ buildGoModule rec {
+     glib-compile-schemas $out/share/glib-2.0/schemas
+   '';
+ 
++  passthru = {
++    updateScript = nix-update-script { };
++  };
++
+   meta = {
+     description = "Timer app with seamless GNOME integration";
+     homepage = "https://github.com/efogdev/mpris-timer";

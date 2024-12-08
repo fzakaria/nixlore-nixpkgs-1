@@ -1,39 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] ols: 0-unstable-2024-11-30 -> 0-unstable-2024-12-28
-Date: Sun, 08 Dec 2024 17:48:08 +0000
-Message-ID: <363303.patch.da005b85b65a@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] whoogle-search: 0.9.0 -> 0.9.1
+Date: Sun, 08 Dec 2024 17:48:09 +0000
+Message-ID: <363303.patch.09272078eed4@nixpkgs.nixlore.dev>
 In-Reply-To: <363303@nixpkgs.nixlore.dev>
 References: <363303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363303/commits/da005b85b65a97ebcdefb1704136b328e4936995
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363303/commits/09272078eed4e2e80621906eb746fbd4ec41e6b1
 X-GitHub-Login: uncenter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ol/ols/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/wh/whoogle-search/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ol/ols/package.nix b/pkgs/by-name/ol/ols/package.nix
-index b15b3b3f88d6..39f11a15c51d 100644
---- a/pkgs/by-name/ol/ols/package.nix
-+++ b/pkgs/by-name/ol/ols/package.nix
-@@ -9,13 +9,13 @@
+diff --git a/pkgs/by-name/wh/whoogle-search/package.nix b/pkgs/by-name/wh/whoogle-search/package.nix
+index d08df26f7657..7f1ceb8bd801 100644
+--- a/pkgs/by-name/wh/whoogle-search/package.nix
++++ b/pkgs/by-name/wh/whoogle-search/package.nix
+@@ -7,13 +7,13 @@
  
- stdenv.mkDerivation {
-   pname = "ols";
--  version = "0-unstable-2024-11-30";
-+  version = "0-unstable-2024-12-28";
+ python3Packages.buildPythonApplication rec {
+   pname = "whoogle-search";
+-  version = "0.9.0";
++  version = "0.9.1";
+   pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "DanielGavin";
-     repo = "ols";
--    rev = "be1f51929763e3910bb89e09d035dae9fbc01862";
--    hash = "sha256-F6fcDSWZUs3vpNvcKab2dwdT1+5ASlABcQBwPEAE53g=";
-+    rev = "fded19fc8ede748d31b67686941fbe33a8f77214";
-+    hash = "sha256-KuzYkCwcQ11vLaQ3Au+2sEADe4knWu/HAls7Qe0cr2A=";
+   src = fetchPypi {
+     pname = "whoogle_search";
+     inherit version;
+-    hash = "sha256-JpTvt7A81gisijWaXu0Rh/vPwjA95hvmpzRBwjvByiI=";
++    hash = "sha256-4i/p18tu5q4yRBKQHRAyXaxYcPORbU9KyIzF2yW9VCk=";
    };
  
-   postPatch = ''
+   build-system = with python3Packages; [ setuptools ];

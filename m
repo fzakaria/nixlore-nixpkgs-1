@@ -1,40 +1,20 @@
-From: "Nadir Ishiguro" <23151917+nadir-ishiguro@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] yadm: 3.2.2 -> 3.3.0
-Date: Sun, 08 Dec 2024 10:02:56 +0000
-Message-ID: <363139.patch.b5991f08903a@nixpkgs.nixlore.dev>
-In-Reply-To: <363139@nixpkgs.nixlore.dev>
-References: <363139@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-24.11] libxml2: 2.13.4 -> 2.13.5
+Date: Sun, 08 Dec 2024 10:03:39 +0000
+Message-ID: <363140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363139/commits/b5991f08903a48374aaa0525ef20471e09d43ddc
-X-GitHub-Login: nadir-ishiguro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363140
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ya/yadm/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `staging-24.11`, triggered by a label in #356083.
 
-diff --git a/pkgs/by-name/ya/yadm/package.nix b/pkgs/by-name/ya/yadm/package.nix
-index d9cb99fce0a1..b7bd0d18da74 100644
---- a/pkgs/by-name/ya/yadm/package.nix
-+++ b/pkgs/by-name/ya/yadm/package.nix
-@@ -30,7 +30,7 @@
- 
- resholve.mkDerivation rec {
-   pname = "yadm";
--  version = "3.2.2";
-+  version = "3.3.0";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
-@@ -38,7 +38,7 @@ resholve.mkDerivation rec {
-     owner = "TheLocehiliosan";
-     repo = "yadm";
-     rev = version;
--    hash = "sha256-GcuqMlE8oef9+LIqKoCotktU7GcgPBE9CTVrZ8bKhv4=";
-+    hash = "sha256-VQhfRtg9wtquJGjhB8fFQqHIJ5GViMfNQQep13ZH5SE=";
-   };
- 
-   dontConfigure = true;
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/363140
+base-commit: 36c7e610cab2cc580ba0f4e31a5c5f2b84e35242

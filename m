@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pynecil: 1.0.1 -> 2.0.2
-Date: Sun, 08 Dec 2024 20:22:43 +0000
-Message-ID: <361553.merged.1733689363@nixpkgs.nixlore.dev>
-In-Reply-To: <361553@nixpkgs.nixlore.dev>
-References: <361553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages.expo-cli: drop
+Date: Sun, 08 Dec 2024 20:58:02 +0000
+Message-ID: <361284.c2526377283@nixpkgs.nixlore.dev>
+In-Reply-To: <361284@nixpkgs.nixlore.dev>
+References: <361284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361553
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361284#issuecomment-2526377283
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ace01cb5e78d4f592fd85bc89407502a54532d89.
+This kinda slipped through the cracks for a bit. resolved the merge conflicts!

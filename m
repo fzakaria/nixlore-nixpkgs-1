@@ -1,88 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 34/45] python312Packages.music-assistant-client: init at 1.0.8
-Date: Sun, 08 Dec 2024 16:08:36 +0000
-Message-ID: <363268.patch.9258bfa7b596@nixpkgs.nixlore.dev>
+Subject: [PATCH 35/45] python312Packages.webrtc-models: 0.2.0 -> 0.3.0
+Date: Sun, 08 Dec 2024 16:08:37 +0000
+Message-ID: <363268.patch.555314b672f3@nixpkgs.nixlore.dev>
 In-Reply-To: <363268@nixpkgs.nixlore.dev>
 References: <363268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363268/commits/9258bfa7b596f82ad8df7fc635a6766e729476d3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363268/commits/555314b672f3bb95476bdf734b1089af9d27d14b
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/home-assistant-libs/python-webrtc-models/releases/tag/0.3.0
 ---
- .../music-assistant-client/default.nix        | 49 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 51 insertions(+)
- create mode 100644 pkgs/development/python-modules/music-assistant-client/default.nix
+ pkgs/development/python-modules/webrtc-models/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/music-assistant-client/default.nix b/pkgs/development/python-modules/music-assistant-client/default.nix
-new file mode 100644
-index 000000000000..e7fbccced448
---- /dev/null
-+++ b/pkgs/development/python-modules/music-assistant-client/default.nix
-@@ -0,0 +1,49 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+
-+  # build-system
-+  setuptools,
-+
-+  # dependencies
-+  aiohttp,
-+  music-assistant-models,
-+  orjson,
-+
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "music-assistant-client";
-+  version = "1.0.8";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "music-assistant";
-+    repo = "client";
-+    rev = version;
-+    hash = "sha256-QE2PQeXCAq7+iMomCZK+UmrPUApJxwKi/pzCaLJVS/4=";
-+  };
-+
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-+    aiohttp
-+    music-assistant-models
-+    orjson
-+  ];
-+
-+  doCheck = false; # no tests
-+
-+  pythonImportsCheck = [
-+    "music_assistant_client"
-+  ];
-+
-+  meta = {
-+    description = "Python client to interact with the Music Assistant Server API";
-+    homepage = "https://github.com/music-assistant/client";
-+    changelog = "https://github.com/music-assistant/client/blob/${src.rev}/CHANGELOG.md";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index de2af5e2b6b2..9b6ff4f7f34f 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -8503,6 +8503,8 @@ self: super: with self; {
+diff --git a/pkgs/development/python-modules/webrtc-models/default.nix b/pkgs/development/python-modules/webrtc-models/default.nix
+index 5b2524dc0bc5..1dcb4066deb5 100644
+--- a/pkgs/development/python-modules/webrtc-models/default.nix
++++ b/pkgs/development/python-modules/webrtc-models/default.nix
+@@ -14,7 +14,7 @@
  
-   muscima = callPackage ../development/python-modules/muscima { };
+ buildPythonPackage rec {
+   pname = "webrtc-models";
+-  version = "0.2.0";
++  version = "0.3.0";
+   pyproject = true;
  
-+  music-assistant-client = callPackage ../development/python-modules/music-assistant-client { };
-+
-   music-assistant-models = callPackage ../development/python-modules/music-assistant-models { };
+   disabled = pythonOlder "3.12";
+@@ -23,7 +23,7 @@ buildPythonPackage rec {
+     owner = "home-assistant-libs";
+     repo = "python-webrtc-models";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-6fVcp9kWr5nV4wOKov3ObqyPJo+u3jN443qv++sJ0TQ=";
++    hash = "sha256-WZPI7vYlfsihskRtrh4XJGx0JSDwn7JIJ8CL3jlryrA=";
+   };
  
-   musicbrainzngs = callPackage ../development/python-modules/musicbrainzngs { };
+   postPatch = ''

@@ -1,113 +1,40 @@
 From: "wxt" <3264117476@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] abuild: nixfmt
-Date: Sun, 08 Dec 2024 06:20:23 +0000
-Message-ID: <363078.patch.f525181384b2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] abuild: 3.13.0 -> 3.14.1
+Date: Sun, 08 Dec 2024 06:20:24 +0000
+Message-ID: <363078.patch.b7d2f8a018e1@nixpkgs.nixlore.dev>
 In-Reply-To: <363078@nixpkgs.nixlore.dev>
 References: <363078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363078/commits/f525181384b256b66fb6ac76ed9f0d6a9c6ebd94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363078/commits/b7d2f8a018e193513a9796413e46f532f59d84e6
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a17b5209a08774e33b4221ef36ea7016f0b8a9d3)
+(cherry picked from commit 6ab2c6b578f84573226d1b548f9398be2e750b68)
 ---
- pkgs/by-name/ab/abuild/package.nix | 64 +++++++++++++++---------------
- 1 file changed, 33 insertions(+), 31 deletions(-)
+ pkgs/by-name/ab/abuild/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/ab/abuild/package.nix b/pkgs/by-name/ab/abuild/package.nix
-index 4cabeaa7d020..19a76208d52e 100644
+index 19a76208d52e..a6ad5b1f90bb 100644
 --- a/pkgs/by-name/ab/abuild/package.nix
 +++ b/pkgs/by-name/ab/abuild/package.nix
-@@ -1,29 +1,30 @@
--{ lib
--, stdenv
--, fetchFromGitLab
--, gitUpdater
--, makeWrapper
--, pkg-config
--, file
--, scdoc
--, openssl
--, zlib
--, busybox
--, apk-tools
--, perl
--, findutils
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitLab,
-+  gitUpdater,
-+  makeWrapper,
-+  pkg-config,
-+  file,
-+  scdoc,
-+  openssl,
-+  zlib,
-+  busybox,
-+  apk-tools,
-+  perl,
-+  findutils,
- }:
+@@ -17,14 +17,14 @@
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
+ stdenv.mkDerivation (finalAttrs: {
    pname = "abuild";
-   version = "3.13.0";
+-  version = "3.13.0";
++  version = "3.14.1";
  
    src = fetchFromGitLab {
      domain = "gitlab.alpinelinux.org";
      owner = "alpine";
--    repo = pname;
--    rev = version;
--    sha256 = "sha256-xVxgcBchGfeVo1cgP9iVsWjZ6SHVN6R8zWaE1k3DcXQ=";
-+    repo = "abuild";
-+    rev = finalAttrs.version;
-+    hash = "sha256-xVxgcBchGfeVo1cgP9iVsWjZ6SHVN6R8zWaE1k3DcXQ=";
+     repo = "abuild";
+     rev = finalAttrs.version;
+-    hash = "sha256-xVxgcBchGfeVo1cgP9iVsWjZ6SHVN6R8zWaE1k3DcXQ=";
++    hash = "sha256-gNmje4USaklwmsVGs4NMFoharEk2syCmDdQ/SCSMKsI=";
    };
  
    buildInputs = [
-@@ -31,13 +32,15 @@ stdenv.mkDerivation rec {
-     zlib
-     busybox
-     # for $out/bin/apkbuild-cpan and $out/bin/apkbuild-pypi
--    (perl.withPackages (ps: with ps; [
--      LWP
--      JSON
--      ModuleBuildTiny
--      LWPProtocolHttps
--      IPCSystemSimple
--    ]))
-+    (perl.withPackages (
-+      ps: with ps; [
-+        LWP
-+        JSON
-+        ModuleBuildTiny
-+        LWPProtocolHttps
-+        IPCSystemSimple
-+      ]
-+    ))
-   ];
- 
-   nativeBuildInputs = [
-@@ -82,12 +85,11 @@ stdenv.mkDerivation rec {
- 
-   passthru.updateScript = gitUpdater { };
- 
--  meta = with lib; {
-+  meta = {
-     description = "Alpine Linux build tools";
-     homepage = "https://gitlab.alpinelinux.org/alpine/abuild";
--    license = licenses.gpl2Plus;
--    maintainers = with maintainers; [ onny ];
--    platforms = platforms.unix;
-+    license = lib.licenses.gpl2Plus;
-+    maintainers = with lib.maintainers; [ onny ];
-+    platforms = lib.platforms.unix;
-   };
--
--}
-+})

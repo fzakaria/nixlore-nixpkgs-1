@@ -1,17 +1,22 @@
-From: "bertof" <bertof@users.noreply.github.com>
+From: "makuru-org" <makuru-org@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] onedrive: patch to fix openssl error
-Date: Sun, 08 Dec 2024 14:46:18 +0000
-Message-ID: <362843.r2487034310@nixpkgs.nixlore.dev>
-In-Reply-To: <362843@nixpkgs.nixlore.dev>
-References: <362843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd-resolved: add `Dns` option to allow users to use `DoT`.
+Date: Sun, 08 Dec 2024 15:13:14 +0000
+Message-ID: <362613.rc1874921093@nixpkgs.nixlore.dev>
+In-Reply-To: <362613.rc1874565517@nixpkgs.nixlore.dev>
+References: <362613@nixpkgs.nixlore.dev> <362613.rc1874565517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362843#pullrequestreview-2487034310
-X-GitHub-Login: bertof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362613#discussion_r1874921093
+X-GitHub-Login: makuru-org
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/system/boot/resolved.nix b/nixos/modules/system/boot/resolved.nix
+> @@ -16,6 +16,7 @@ let
+>      ${optionalString (cfg.domains != [])
+>        "Domains=${concatStringsSep " " cfg.domains}"}
+>      LLMNR=${cfg.llmnr}
+> +    DNS=${cfg.dns}
 
-Reviewed-by: bertof <bertof@users.noreply.github.com>
+Implemented the change, thanks for catching it.

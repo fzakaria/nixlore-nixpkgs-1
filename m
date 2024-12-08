@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] taskwarrior3: 3.1.0 -> 3.2.0
-Date: Sun, 08 Dec 2024 10:54:15 +0000
-Message-ID: <359893.c2525588460@nixpkgs.nixlore.dev>
-In-Reply-To: <359893@nixpkgs.nixlore.dev>
-References: <359893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pybids: 0.17.2 -> 0.18.1
+Date: Sun, 08 Dec 2024 11:12:58 +0000
+Message-ID: <359712.merged.1733656378@nixpkgs.nixlore.dev>
+In-Reply-To: <359712@nixpkgs.nixlore.dev>
+References: <359712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359893#issuecomment-2525588460
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359712
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/how-to-build-a-native-rust-executable-required-for-a-build-mixed-c-and-rust-project/57139/1
+Merged into master as 87848285c93c97d15722890fb3c2ce9d6fa64805.

@@ -1,15 +1,17 @@
-From: "baloo" <baloo@users.noreply.github.com>
+From: "huantianad" <huantianad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swtpm: 0.8.2 -> 0.9.0
-Date: Sun, 08 Dec 2024 05:04:52 +0000
-Message-ID: <362564.merged.1733634292@nixpkgs.nixlore.dev>
-In-Reply-To: <362564@nixpkgs.nixlore.dev>
-References: <362564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scarab: 2.5.0.0 -> 2.6.0.0
+Date: Sun, 08 Dec 2024 05:15:48 +0000
+Message-ID: <362727.r2486732762@nixpkgs.nixlore.dev>
+In-Reply-To: <362727@nixpkgs.nixlore.dev>
+References: <362727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362564
-X-GitHub-Login: baloo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362727#pullrequestreview-2486732762
+X-GitHub-Login: huantianad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 34d6d04ef0f213bf80d5cbabe55c1c023f676167.
+Approved.
+
+Reviewed-by: huantianad <huantianad@users.noreply.github.com>

@@ -1,41 +1,53 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/45] python312Packages.deebot-client: 8.4.1 -> 9.1.0
-Date: Sun, 08 Dec 2024 16:08:03 +0000
-Message-ID: <363268.patch.a70e3d6a839d@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/45] python312Packages.uiprotect: 6.4.0 -> 6.6.5
+Date: Sun, 08 Dec 2024 16:08:04 +0000
+Message-ID: <363268.patch.c850c55e8ac6@nixpkgs.nixlore.dev>
 In-Reply-To: <363268@nixpkgs.nixlore.dev>
 References: <363268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363268/commits/a70e3d6a839deb6d9acf6d75b94efec02484197f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363268/commits/c850c55e8ac65e5d89706bdfcef95d5785338a76
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/DeebotUniverse/client.py/releases/tag/9.1.0
+https://github.com/uilibs/uiprotect/blob/refs/tags/v6.6.5/CHANGELOG.md
 ---
- pkgs/development/python-modules/deebot-client/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/uiprotect/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/deebot-client/default.nix b/pkgs/development/python-modules/deebot-client/default.nix
-index 931521c97346..2d7ae545a69b 100644
---- a/pkgs/development/python-modules/deebot-client/default.nix
-+++ b/pkgs/development/python-modules/deebot-client/default.nix
-@@ -21,7 +21,7 @@
+diff --git a/pkgs/development/python-modules/uiprotect/default.nix b/pkgs/development/python-modules/uiprotect/default.nix
+index 9278ad563162..c20c2b2a624a 100644
+--- a/pkgs/development/python-modules/uiprotect/default.nix
++++ b/pkgs/development/python-modules/uiprotect/default.nix
+@@ -39,7 +39,7 @@
  
  buildPythonPackage rec {
-   pname = "deebot-client";
--  version = "8.4.1";
-+  version = "9.1.0";
+   pname = "uiprotect";
+-  version = "6.4.0";
++  version = "6.6.5";
    pyproject = true;
  
-   disabled = pythonOlder "3.12";
-@@ -30,7 +30,7 @@ buildPythonPackage rec {
-     owner = "DeebotUniverse";
-     repo = "client.py";
-     rev = "refs/tags/${version}";
--    hash = "sha256-lOKih1TzZRP4HIGzjmCkALtaz5s/lR2SjjqCnBK0G6Y=";
-+    hash = "sha256-INJE8W3xFx8KdjInN65hBTMoWHZ0agsiePJdqJOOTZI=";
+   disabled = pythonOlder "3.10";
+@@ -48,7 +48,7 @@ buildPythonPackage rec {
+     owner = "uilibs";
+     repo = "uiprotect";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-+BHxcwQhx4lOqS0ATk1PjLbyTu7xQakM3HMrydXeGUc=";
++    hash = "sha256-ZohQTXOLc2E0vfD21IUh6ECTfbAd2SZOg/73lk/UMO0=";
    };
  
-   pythonRelaxDeps = [
+   build-system = [ poetry-core ];
+@@ -97,6 +97,11 @@ buildPythonPackage rec {
+     "test_bootstrap"
+   ];
+ 
++  disabledTestPaths = [
++    # hangs the test suite
++    "tests/test_api_ws.py"
++  ];
++
+   pythonImportsCheck = [ "uiprotect" ];
+ 
+   meta = with lib; {

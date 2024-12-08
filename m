@@ -1,43 +1,159 @@
-From: "shobu13" <shobu13@users.noreply.github.com>
+From: "shobu" <shobu13@hotmail.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Update hyprland workspaces
-Date: Sun, 08 Dec 2024 22:54:13 +0000
-Message-ID: <363391@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] hyprland-workspaces: 2.0.3 -> 2.0.4
+Date: Sun, 08 Dec 2024 22:54:14 +0000
+Message-ID: <363391.patch.35c6be1092b8@nixpkgs.nixlore.dev>
+In-Reply-To: <363391@nixpkgs.nixlore.dev>
+References: <363391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363391
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363391/commits/35c6be1092b814d0cc692c6aef09a9ce7cc97ed1
 X-GitHub-Login: shobu13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hyprland-workspaces introduce a new feature to add class to workspaces actually on screen instead of just currently focused workspace.
-
-## Things done
-
-Push hyprland workspaces from 2.0.3 to 2.0.4
-add Sin Serhao as contributor
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/363391
-base-commit: 51efc5d161941d71b08965300809cf58972ffbcf
+ maintainers/maintainer-list.nix               | 42 +++++++++++++------
+ .../hy/hyprland-workspaces/package.nix        | 20 +++++----
+ 2 files changed, 42 insertions(+), 20 deletions(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index effe1f76b920..40dbd3bec868 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -2,18 +2,18 @@
+   List of NixOS maintainers.
+    ```nix
+    handle = {
+-     # Required
+-     name = "Your name";
++   # Required
++   name = "Your name";
+ 
+-     # Optional, but at least one of email, matrix or githubId must be given
+-     email = "address@example.org";
+-     matrix = "@user:example.org";
+-     github = "GithubUsername";
+-     githubId = your-github-id;
++   # Optional, but at least one of email, matrix or githubId must be given
++   email = "address@example.org";
++   matrix = "@user:example.org";
++   github = "GithubUsername";
++   githubId = your-github-id;
+ 
+-     keys = [{
++   keys = [{
+        fingerprint = "AAAA BBBB CCCC DDDD EEEE  FFFF 0000 1111 2222 3333";
+-     }];
++   }];
+    };
+    ```
+ 
+@@ -30,14 +30,14 @@
+    Specifying a GitHub account ensures that you automatically:
+    - get invited to the @NixOS/nixpkgs-maintainers team ;
+    - once you are part of the @NixOS org, OfBorg will request you review
+-     pull requests that modify a package for which you are a maintainer.
++   pull requests that modify a package for which you are a maintainer.
+ 
+    `handle == github` is strongly preferred whenever `github` is an acceptable attribute name and is short and convenient.
+ 
+    If `github` begins with a numeral, `handle` should be prefixed with an underscore.
+    ```nix
+    _1example = {
+-     github = "1example";
++   github = "1example";
+    };
+    ```
+ 
+@@ -15452,6 +15452,12 @@
+     githubId = 93013864;
+     name = "nat-418";
+   };
++  nateeag = {
++    github = "NateEag";
++    githubId = 837719;
++    name = "Nate Eagleson";
++    email = "nate@nateeag.com";
++  };
+   nathan-gs = {
+     email = "nathan@nathan.gs";
+     github = "nathan-gs";
+@@ -15712,6 +15718,12 @@
+     githubId = 7845120;
+     name = "Alex Martens";
+   };
++  nezia = {
++    email = "anthony@nezia.dev";
++    github = "nezia1";
++    githubId = 43719748;
++    name = "Anthony Rodriguez";
++  };
+   ngerstle = {
+     name = "Nicholas Gerstle";
+     email = "ngerstle@gmail.com";
+@@ -20193,6 +20205,12 @@
+     githubId = 56278796;
+     name = "Sergio Ribera";
+   };
++  serhao = {
++    name = "Sin Ser'hao";
++    email = "shobu_serhao@proton.me";
++    github = "shobu13";
++    githubId = 21972673;
++  };
+   sersorrel = {
+     email = "ash@sorrel.sh";
+     github = "sersorrel";
+@@ -25022,4 +25040,4 @@
+     name = "Mathias Zhang";
+   };
+ }
+-# Keep the list alphabetically sorted.
++# Keep the list alphabetically sorted.
+\ No newline at end of file
+diff --git a/pkgs/by-name/hy/hyprland-workspaces/package.nix b/pkgs/by-name/hy/hyprland-workspaces/package.nix
+index 6b925c199ddd..609e3d2a314b 100644
+--- a/pkgs/by-name/hy/hyprland-workspaces/package.nix
++++ b/pkgs/by-name/hy/hyprland-workspaces/package.nix
+@@ -1,28 +1,32 @@
+-{
+-  lib,
+-  rustPlatform,
+-  fetchFromGitHub,
++{ lib
++, rustPlatform
++, fetchFromGitHub
++,
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "hyprland-workspaces";
+-  version = "2.0.3";
++  version = "2.0.4";
+ 
+   src = fetchFromGitHub {
+     owner = "FieldofClay";
+     repo = "hyprland-workspaces";
+     rev = "v${version}";
+-    hash = "sha256-P+EJoZJqSlpMX1bWOkQYlKR577nTTe1luWKK5GS9Pn4=";
++    hash = "sha256-a5P99aSqhlZqClXAoaUNv/jmuM5duLDf+OzMeKGwDVI=";
+   };
+ 
+-  cargoHash = "sha256-vUlr12K/vYJE+HlSgulE2aSowU+pT9VPCaCp7Ix9ChM=";
++  cargoHash = "sha256-LkAENnk1H1p8g7KKtkkh1aBtjXyM5scOtTROUaXwJhw=";
+ 
+   meta = with lib; {
+     description = "Multi-monitor aware Hyprland workspace widget";
+     homepage = "https://github.com/FieldofClay/hyprland-workspaces";
+     license = licenses.mit;
+     platforms = platforms.linux;
+-    maintainers = with maintainers; [ kiike donovanglover ];
++    maintainers = with maintainers; [
++      kiike
++      donovanglover
++      serhao
++    ];
+     mainProgram = "hyprland-workspaces";
+   };
+ }

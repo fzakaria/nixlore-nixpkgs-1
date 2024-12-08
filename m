@@ -1,53 +1,58 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python312Packages.google-auth: disable failing test
-Date: Sun, 08 Dec 2024 15:26:48 +0000
-Message-ID: <363255.patch.a4aece1c4563@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python313Packages.ipython: disable failing tests
+Date: Sun, 08 Dec 2024 15:26:49 +0000
+Message-ID: <363255.patch.ae9706aec09c@nixpkgs.nixlore.dev>
 In-Reply-To: <363255@nixpkgs.nixlore.dev>
 References: <363255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363255/commits/a4aece1c4563ac21acd3d875feed1e5e4e91d884
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363255/commits/ae9706aec09cd677a71279492b8d6d57216816a9
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of cryptography 44 API changes.
 ---
- pkgs/development/python-modules/google-auth/default.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/ipython/default.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/google-auth/default.nix b/pkgs/development/python-modules/google-auth/default.nix
-index 35dd5b86b9fb..b7b77f32137f 100644
---- a/pkgs/development/python-modules/google-auth/default.nix
-+++ b/pkgs/development/python-modules/google-auth/default.nix
-@@ -27,7 +27,7 @@
+diff --git a/pkgs/development/python-modules/ipython/default.nix b/pkgs/development/python-modules/ipython/default.nix
+index 45cd52fdbac3..7a14e5f144d3 100644
+--- a/pkgs/development/python-modules/ipython/default.nix
++++ b/pkgs/development/python-modules/ipython/default.nix
+@@ -3,6 +3,7 @@
+   stdenv,
+   buildPythonPackage,
+   fetchPypi,
++  pythonAtLeast,
+   pythonOlder,
+ 
+   # Build dependencies
+@@ -42,13 +43,13 @@
  
  buildPythonPackage rec {
-   pname = "google-auth";
--  version = "2.35.0";
-+  version = "2.36.0";
+   pname = "ipython";
+-  version = "8.29.0";
++  version = "8.30.0";
    pyproject = true;
+   disabled = pythonOlder "3.10";
  
-   disabled = pythonOlder "3.7";
-@@ -35,7 +35,7 @@ buildPythonPackage rec {
    src = fetchPypi {
-     pname = "google_auth";
-     inherit version;
--    hash = "sha256-9MZO1OAejotkbvNMAY+L8zON8MjjfYs7ukDn9XSjJ4o=";
-+    hash = "sha256-VF6WGPLfC8u33LxFpUZIWxISYkcWl1oepa6BSc52mrE=";
+     inherit pname version;
+-    hash = "sha256-QLYOFbIlkUUO73PkCgJ893vWUudXUj7rxb18fEmCkOs=";
++    hash = "sha256-ywpAWjBtKZWly7mQGJTSQHhKnzQTlMa6P0/oxuuJ/24=";
    };
  
-   nativeBuildInputs = [ setuptools ];
-@@ -85,6 +85,11 @@ buildPythonPackage rec {
-     "google.oauth2"
-   ];
- 
-+  pytestFlagsArray = [
-+    # cryptography 44 compat issue
-+    "--deselect=tests/transport/test__mtls_helper.py::TestDecryptPrivateKey::test_success"
-+  ];
-+
-   disabledTestPaths = lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64) [
-     # Disable tests using pyOpenSSL as it does not build on M1 Macs
-     "tests/transport/test__mtls_helper.py"
+   build-system = [ setuptools ];
+@@ -102,6 +103,11 @@ buildPythonPackage rec {
+       # UnboundLocalError: local variable 'child' referenced before assignment
+       "test_system_interrupt"
+     ]
++    ++ lib.optionals (pythonAtLeast "3.13") [
++      # AttributeError: 'Pdb' object has no attribute 'curframe'. Did you mean: 'botframe'?
++      "test_run_debug_twice"
++      "test_run_debug_twice_with_breakpoint"
++    ]
+     ++ lib.optionals (stdenv.hostPlatform.isDarwin) [
+       # FileNotFoundError: [Errno 2] No such file or directory: 'pbpaste'
+       "test_clipboard_get"

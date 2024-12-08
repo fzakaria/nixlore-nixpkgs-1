@@ -1,17 +1,18 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] haguichi: 1.5.0 -> 1.5.1
-Date: Sun, 08 Dec 2024 03:46:29 +0000
-Message-ID: <362227.r2486725355@nixpkgs.nixlore.dev>
-In-Reply-To: <362227@nixpkgs.nixlore.dev>
-References: <362227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] dotnet: migrate nuget lockfiles to JSON
+Date: Sun, 08 Dec 2024 03:49:21 +0000
+Message-ID: <362278.rc1874606455@nixpkgs.nixlore.dev>
+In-Reply-To: <362278.rc1874006214@nixpkgs.nixlore.dev>
+References: <362278@nixpkgs.nixlore.dev> <362278.rc1874006214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362227#pullrequestreview-2486725355
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362278#discussion_r1874606455
+X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/doc/languages-frameworks/dotnet.section.md b/doc/languages-frameworks/dotnet.section.md
 
-Reviewed-by: donovanglover <donovanglover@users.noreply.github.com>
+Done.
+![image](https://github.com/user-attachments/assets/066d75dc-8502-41e7-a292-e7b4d9644cfd)

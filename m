@@ -1,17 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] legends-of-equestria: init at 2024.05.01
-Date: Fri, 06 Dec 2024 05:39:36 +0000
-Message-ID: <296316.r2483704662@nixpkgs.nixlore.dev>
-In-Reply-To: <296316@nixpkgs.nixlore.dev>
-References: <296316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gam: 6.58 -> 20221101.195551
+Date: Sun, 08 Dec 2024 12:45:01 +0000
+Message-ID: <296097.closed.1733661901@nixpkgs.nixlore.dev>
+In-Reply-To: <296097@nixpkgs.nixlore.dev>
+References: <296097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296316#pullrequestreview-2483704662
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296097
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+Closed without merging.

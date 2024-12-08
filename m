@@ -1,17 +1,15 @@
-From: "unrooted" <unrooted@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] godspeed: unstable-2021-08-27 -> 1.0
-Date: Sun, 08 Dec 2024 06:12:44 +0000
-Message-ID: <362810.r2486738555@nixpkgs.nixlore.dev>
-In-Reply-To: <362810@nixpkgs.nixlore.dev>
-References: <362810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] errands: 46.2.6 -> 46.2.7
+Date: Sun, 08 Dec 2024 06:19:43 +0000
+Message-ID: <362747.merged.1733638783@nixpkgs.nixlore.dev>
+In-Reply-To: <362747@nixpkgs.nixlore.dev>
+References: <362747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362810#pullrequestreview-2486738555
-X-GitHub-Login: unrooted
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362747
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: unrooted <unrooted@users.noreply.github.com>
+Merged into master as 7575daf174cd89cd739b1c1407949b59edbae44b.

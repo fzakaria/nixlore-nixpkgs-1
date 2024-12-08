@@ -1,27 +1,26 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.outlines: 0.0.46 -> 0.1.4
-Date: Sat, 07 Dec 2024 23:27:05 +0000
-Message-ID: <357313.rc1874579705@nixpkgs.nixlore.dev>
-In-Reply-To: <357313.rc1848637000@nixpkgs.nixlore.dev>
-References: <357313@nixpkgs.nixlore.dev> <357313.rc1848637000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] termius: 9.7.2 -> 9.8.5
+Date: Sun, 08 Dec 2024 12:53:52 +0000
+Message-ID: <357445.c2525797221@nixpkgs.nixlore.dev>
+In-Reply-To: <357445@nixpkgs.nixlore.dev>
+References: <357445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357313#discussion_r1874579705
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357445#issuecomment-2525797221
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/outlines-core/default.nix b/pkgs/development/python-modules/outlines-core/default.nix
-> @@ -0,0 +1,78 @@
-> [...]
-> +
-> +  build-system = [
-> +    cargo
-> +    rustPlatform.cargoSetupHook
-> +    rustc
-> +    setuptools-rust
-> +    setuptools-scm
-> +  ];
+## `nixpkgs-review` result
 
-Not sure what happened, but it's still here
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 357445`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- termius

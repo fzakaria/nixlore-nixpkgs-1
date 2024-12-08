@@ -1,25 +1,17 @@
-From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] dotnet: migrate nuget lockfiles to JSON
-Date: Sun, 08 Dec 2024 04:20:04 +0000
-Message-ID: <362278.rc1874610536@nixpkgs.nixlore.dev>
-In-Reply-To: <362278.rc1872937598@nixpkgs.nixlore.dev>
-References: <362278@nixpkgs.nixlore.dev> <362278.rc1872937598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dprint: enable doCheck with some skips
+Date: Sun, 08 Dec 2024 04:27:30 +0000
+Message-ID: <362498.r2486728562@nixpkgs.nixlore.dev>
+In-Reply-To: <362498@nixpkgs.nixlore.dev>
+References: <362498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362278#discussion_r1874610536
-X-GitHub-Login: GGG-KILLER
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362498#pullrequestreview-2486728562
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/dotnet/add-nuget-deps/default.nix b/pkgs/build-support/dotnet/add-nuget-deps/default.nix
-> @@ -68,6 +101,8 @@ attrs
->              isExecutable = true;
->              inherit cacert;
->              nugetToNix = nuget-to-nix;
-> +            nugetToJson = nuget-to-json;
-> +            jq = jq;
->              nixfmt = nixfmt-rfc-style;
->            };
+Approved.
 
-Done.
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>

@@ -1,47 +1,47 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "JarvisCraft" <JarvisCraft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] cilium-cli: 0.16.20 -> 0.16.21
-Date: Sun, 08 Dec 2024 17:40:14 +0000
-Message-ID: <363300.patch.e4627c2140e8@nixpkgs.nixlore.dev>
-In-Reply-To: <363300@nixpkgs.nixlore.dev>
-References: <363300@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] texlive: 2024.20241027 -> 2024.20241210
+Date: Sun, 08 Dec 2024 17:46:58 +0000
+Message-ID: <363301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363300/commits/e4627c2140e8bc2571f77ee7e571b1ac5ee947e6
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363301
+X-GitHub-Login: JarvisCraft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ci/cilium-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+* Update `texlive` snapshot from `2024.20241027` to `2024.20241210`.
 
-diff --git a/pkgs/by-name/ci/cilium-cli/package.nix b/pkgs/by-name/ci/cilium-cli/package.nix
-index 2d0378052acd..9fc516fba885 100644
---- a/pkgs/by-name/ci/cilium-cli/package.nix
-+++ b/pkgs/by-name/ci/cilium-cli/package.nix
-@@ -9,13 +9,13 @@
- 
- buildGoModule rec {
-   pname = "cilium-cli";
--  version = "0.16.20";
-+  version = "0.16.21";
- 
-   src = fetchFromGitHub {
-     owner = "cilium";
-     repo = "cilium-cli";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-aTCMYVvbVKhM2Nm1mYw8beEIb3sdDwjcigFvEum86s8=";
-+    hash = "sha256-CduyQeUIh+FK1yS/3uLjBKDWkVF5f6FSlRG9+A+EI/I=";
-   };
- 
-   nativeBuildInputs = [ installShellFiles ];
-@@ -27,7 +27,7 @@ buildGoModule rec {
-   ldflags = [
-     "-s"
-     "-w"
--    "-X=github.com/cilium/cilium-cli/defaults.CLIVersion=${version}"
-+    "-X=github.com/cilium/cilium/cilium-cli/defaults.CLIVersion=${version}"
-   ];
- 
-   # Required to workaround install check error:
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/363301
+base-commit: 08fc0bd4a59d8881ae82210d3c58ee847e93b633

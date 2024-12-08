@@ -1,42 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.xml2rfc: 3.24.0 -> 3.25.0
-Date: Sun, 08 Dec 2024 17:26:42 +0000
-Message-ID: <363295.patch.8d785d992a9b@nixpkgs.nixlore.dev>
-In-Reply-To: <363295@nixpkgs.nixlore.dev>
-References: <363295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/wakapi: don't merge EnvironmentFile paths
+Date: Sun, 08 Dec 2024 17:27:07 +0000
+Message-ID: <363205.rc1874991674@nixpkgs.nixlore.dev>
+In-Reply-To: <363205.rc1874926219@nixpkgs.nixlore.dev>
+References: <363205@nixpkgs.nixlore.dev> <363205.rc1874926219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363295/commits/8d785d992a9b09bcaec10afd94e653547cc60c6a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363205#discussion_r1874991674
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/xml2rfc/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/services/web-apps/wakapi.nix b/nixos/modules/services/web-apps/wakapi.nix
+> @@ -142,9 +142,10 @@ in
+>            (mkIf (cfg.passwordSalt != null) "WAKAPI_PASSWORD_SALT=${cfg.passwordSalt}")
+>            (mkIf (cfg.smtpPassword != null) "WAKAPI_MAIL_SMTP_PASS=${cfg.smtpPassword}")
+>          ];
+> +
+>          EnvironmentFile = [
+> -          (optional (cfg.passwordSaltFile != null) cfg.passwordSaltFile)
+> -          (optional (cfg.smtpPasswordFile != null) cfg.smtpPasswordFile)
+> +          (lib.optionalString (cfg.passwordSaltFile != null) cfg.passwordSaltFile)
 
-diff --git a/pkgs/development/python-modules/xml2rfc/default.nix b/pkgs/development/python-modules/xml2rfc/default.nix
-index 1119a300b541..e191168c382e 100644
---- a/pkgs/development/python-modules/xml2rfc/default.nix
-+++ b/pkgs/development/python-modules/xml2rfc/default.nix
-@@ -24,7 +24,7 @@
- 
- buildPythonPackage rec {
-   pname = "xml2rfc";
--  version = "3.24.0";
-+  version = "3.25.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -32,8 +32,8 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "ietf-tools";
-     repo = "xml2rfc";
--    rev = "refs/tags/v${version}";
--    hash = "sha256-cymClLsXPeuWsRMbFJHO55ASzEbau++XvYoBsquDv+Y=";
-+    tag = "v${version}";
-+    hash = "sha256-hBQ90OtqRWVgr9EHf2EWm1KSy7di1PcrOJ7O+5bLK6I=";
-   };
- 
-   postPatch = ''
+Should've guessed that tbh.
+
+Fixed.

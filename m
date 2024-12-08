@@ -1,17 +1,26 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages.create-react-native-app: drop
-Date: Sun, 08 Dec 2024 21:39:45 +0000
-Message-ID: <363374.r2487288293@nixpkgs.nixlore.dev>
-In-Reply-To: <363374@nixpkgs.nixlore.dev>
-References: <363374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kingstvis: fix fhsenv version
+Date: Sun, 08 Dec 2024 21:41:53 +0000
+Message-ID: <363169.c2526395246@nixpkgs.nixlore.dev>
+In-Reply-To: <363169@nixpkgs.nixlore.dev>
+References: <363169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363374#pullrequestreview-2487288293
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363169#issuecomment-2526395246
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: tomodachi94 <tomodachi94@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 363169`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- kingstvis

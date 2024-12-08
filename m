@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vulkan-cts: 1.3.9.0 -> 1.3.10.0
-Date: Sun, 08 Dec 2024 11:49:08 +0000
-Message-ID: <359554.merged.1733658548@nixpkgs.nixlore.dev>
-In-Reply-To: <359554@nixpkgs.nixlore.dev>
-References: <359554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bngblaster: 0.9.8 -> 0.9.12
+Date: Sun, 08 Dec 2024 13:02:22 +0000
+Message-ID: <359230.merged.1733662942@nixpkgs.nixlore.dev>
+In-Reply-To: <359230@nixpkgs.nixlore.dev>
+References: <359230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359554
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359230
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0eb81e0c500858da57498307812dcfa69e28ef78.
+Merged into master as 4bb333c19a0ba803806b3002e80efb87516cb210.

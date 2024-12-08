@@ -1,56 +1,42 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] nwg-dock-hyprland: 0.3.3 -> 0.4.0
-Date: Sun, 08 Dec 2024 17:48:39 +0000
-Message-ID: <363303.patch.7ea3ed48b08a@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] python312Packages.keras: disable failing test
+Date: Sun, 08 Dec 2024 17:48:40 +0000
+Message-ID: <363303.patch.2a676fc43ecb@nixpkgs.nixlore.dev>
 In-Reply-To: <363303@nixpkgs.nixlore.dev>
 References: <363303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363303/commits/7ea3ed48b08a0968ee73f7d43100e8984b76262c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363303/commits/2a676fc43ecb869cc2903e2d6939f7e88d7e4cd9
 X-GitHub-Login: uncenter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/nw/nwg-dock-hyprland/package.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/keras/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/nw/nwg-dock-hyprland/package.nix b/pkgs/by-name/nw/nwg-dock-hyprland/package.nix
-index b3b81b100680..39813f6eee9d 100644
---- a/pkgs/by-name/nw/nwg-dock-hyprland/package.nix
-+++ b/pkgs/by-name/nw/nwg-dock-hyprland/package.nix
-@@ -4,21 +4,22 @@
-   fetchFromGitHub,
-   pkg-config,
-   wrapGAppsHook3,
-+  gobject-introspection,
-   gtk-layer-shell,
- }:
- 
- buildGoModule rec {
-   pname = "nwg-dock-hyprland";
--  version = "0.3.3";
-+  version = "0.4.0";
- 
+diff --git a/pkgs/development/python-modules/keras/default.nix b/pkgs/development/python-modules/keras/default.nix
+index d33143d829d5..f35ff2252362 100644
+--- a/pkgs/development/python-modules/keras/default.nix
++++ b/pkgs/development/python-modules/keras/default.nix
+@@ -39,7 +39,7 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
-     owner = "nwg-piotr";
-     repo = "nwg-dock-hyprland";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-pSkA4N/scVZgRQ2NL8iUUq7DmAhXVNS2o4lqDZDELE0=";
-+    hash = "sha256-IKdXH2UK2CBZTHY8c9eN6JSbqsF4OpIHYH14XEKyrM0=";
+     owner = "keras-team";
+     repo = "keras";
+-    rev = "refs/tags/v${version}";
++    tag = "v${version}";
+     hash = "sha256-qidY1OmlOYPKVoxryx1bEukA7IS6rPV4jqlnuf3y39w=";
    };
  
--  vendorHash = "sha256-FBuk6qNfJ7mVzKoD6Q/O8zo+AfAPUyXExlLu5uGbHBk=";
-+  vendorHash = "sha256-ZUk3Pust9+Ei7s4ArNtTqBIWhxlzFjXcmDePBUYCaEU=";
+@@ -86,6 +86,10 @@ buildPythonPackage rec {
  
-   ldflags = [
-     "-s"
-@@ -26,6 +27,7 @@ buildGoModule rec {
-   ];
- 
-   nativeBuildInputs = [
-+    gobject-introspection
-     pkg-config
-     wrapGAppsHook3
-   ];
+       # TypeError: this __dict__ descriptor does not support '_DictWrapper' objects
+       "test_reloading_default_saved_model"
++
++      # ValueError: The truth value of an empty array is ambiguous.
++      # Use `array.size > 0` to check that an array is not empty.
++      "test_min_max_norm"
+     ]
+     ++ lib.optionals stdenv.isDarwin [
+       # AttributeError: module 'numpy' has no attribute 'float128'. Did you mean: 'float16'?

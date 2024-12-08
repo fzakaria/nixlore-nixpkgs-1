@@ -1,15 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "sestegra" <sestegra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.nct6687d: 0-unstable-2024-09-02 -> 0-unstable-2024-11-05
-Date: Sun, 08 Dec 2024 16:41:17 +0000
-Message-ID: <361739.merged.1733676077@nixpkgs.nixlore.dev>
-In-Reply-To: <361739@nixpkgs.nixlore.dev>
-References: <361739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kcl: 0.10.9 -> 0.10.10
+Date: Sun, 08 Dec 2024 17:39:19 +0000
+Message-ID: <361641.c2526278410@nixpkgs.nixlore.dev>
+In-Reply-To: <361641@nixpkgs.nixlore.dev>
+References: <361641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361739
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361641#issuecomment-2526278410
+X-GitHub-Login: sestegra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 564f029dc459a2cb424fe00900ef5bfa30d75e05.
+Same issue on `x86_64-linux` platform

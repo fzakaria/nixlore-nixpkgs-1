@@ -1,23 +1,18 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] slade, sladeUnstable: Fix and update
-Date: Sun, 08 Dec 2024 16:47:43 +0000
-Message-ID: <322061.rc1874951343@nixpkgs.nixlore.dev>
-In-Reply-To: <322061.rc1874941262@nixpkgs.nixlore.dev>
-References: <322061@nixpkgs.nixlore.dev> <322061.rc1874941262@nixpkgs.nixlore.dev>
+Date: Sun, 08 Dec 2024 16:48:42 +0000
+Message-ID: <322061.c2526215121@nixpkgs.nixlore.dev>
+In-Reply-To: <322061@nixpkgs.nixlore.dev>
+References: <322061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322061#discussion_r1874951343
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322061#issuecomment-2526215121
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/doom-ports/slade/default.nix b/pkgs/games/doom-ports/slade/default.nix
-> @@ -71,7 +65,7 @@ stdenv.mkDerivation rec {
->    meta = with lib; {
->      description = "Doom editor";
->      homepage = "http://slade.mancubus.net/";
-> -    license = licenses.gpl2Plus;
-> +    license = licenses.gpl2Only;
+LGTM overall. Please
 
-Opened https://github.com/sirjuddington/SLADE/issues/1754
+1. make sure the first commit has a conforming commit message
+2. squash all unstable updates in one commit

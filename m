@@ -1,27 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ci/eval: re-implement compare in nix
-Date: Sun, 08 Dec 2024 09:24:42 +0000
-Message-ID: <362844.rc1874718034@nixpkgs.nixlore.dev>
-In-Reply-To: <362844.rc1874626684@nixpkgs.nixlore.dev>
-References: <362844@nixpkgs.nixlore.dev> <362844.rc1874626684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] plasticity: Fix EGL
+Date: Sun, 08 Dec 2024 09:24:55 +0000
+Message-ID: <362839.merged.1733649895@nixpkgs.nixlore.dev>
+In-Reply-To: <362839@nixpkgs.nixlore.dev>
+References: <362839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362844#discussion_r1874718034
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362839
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/eval/compare/utils.nix b/ci/eval/compare/utils.nix
-> @@ -0,0 +1,125 @@
-> [...]
-> +  groupByKernel =
-> +    systemPaths:
-> +    let
-> +      systemPaths' = builtins.map _processSystemPath systemPaths;
-> +
-> +      filterKernel =
-> +        kernel:
-> +        lib.unique (
-
-Thanks for the tips. I made the proposed changes.
+Merged into release-24.11 as 97deda7f272fbdb8bef7d1268c689b5b7ede89ce.

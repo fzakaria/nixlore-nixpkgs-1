@@ -1,32 +1,43 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 39/45] python313Packages.pyzipper: disable tests
-Date: Sun, 08 Dec 2024 16:08:41 +0000
-Message-ID: <363268.patch.548fa4056bba@nixpkgs.nixlore.dev>
+Subject: [PATCH 40/45] zwave-js-server: 1.38.0 -> 1.40.2
+Date: Sun, 08 Dec 2024 16:08:42 +0000
+Message-ID: <363268.patch.0ca4b5979fbf@nixpkgs.nixlore.dev>
 In-Reply-To: <363268@nixpkgs.nixlore.dev>
 References: <363268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363268/commits/548fa4056bbaec9ee5737f482abf1d1af68b78ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363268/commits/0ca4b5979fbfd1b50a509495bd0bc96eb23d26f2
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-They depend on a removed standard library module.
+https://github.com/zwave-js/zwave-js-server/releases/tag/1.40.2
 ---
- pkgs/development/python-modules/pyzipper/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/by-name/zw/zwave-js-server/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyzipper/default.nix b/pkgs/development/python-modules/pyzipper/default.nix
-index 8112958b10c3..e292972d26d4 100644
---- a/pkgs/development/python-modules/pyzipper/default.nix
-+++ b/pkgs/development/python-modules/pyzipper/default.nix
-@@ -32,6 +32,8 @@ buildPythonPackage rec {
+diff --git a/pkgs/by-name/zw/zwave-js-server/package.nix b/pkgs/by-name/zw/zwave-js-server/package.nix
+index 711ce58bb3ea..4786d1486e36 100644
+--- a/pkgs/by-name/zw/zwave-js-server/package.nix
++++ b/pkgs/by-name/zw/zwave-js-server/package.nix
+@@ -6,16 +6,16 @@
  
-   pythonImportsCheck = [ "pyzipper" ];
+ buildNpmPackage rec {
+   pname = "zwave-js-server";
+-  version = "1.38.0";
++  version = "1.40.2";
  
-+  doCheck = pythonOlder "3.13"; # depends on removed nntplib battery
-+
-   disabledTests = [
-     # Tests are parsing CLI output
-     "test_args_from_interpreter_flags"
+   src = fetchFromGitHub {
+     owner = "zwave-js";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-rAm/IPTnMUkwU/7Jzr0OEUDoKiUWxxEKZ21FxQW8sY8=";
++    hash = "sha256-+S6sMJKmvi5P7eDEWtimArY1W/5IABl/cZkTqhDORgc=";
+   };
+ 
+-  npmDepsHash = "sha256-7dlXppXCmryxq90QI0Lq3CE6BUHSogTHmHBMCbkZWT0=";
++  npmDepsHash = "sha256-HfxYR62r0D0LTmj4Lb+dCvD4tdpE8b7nmk5wki7vEM8=";
+ 
+   # For some reason the zwave-js dependency is in devDependencies
+   npmFlags = [ "--include=dev" ];

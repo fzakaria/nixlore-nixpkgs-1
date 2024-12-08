@@ -1,20 +1,32 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] treewide: load structured attributes in all bash builders consistently
-Date: Sat, 07 Dec 2024 23:06:24 +0000
-Message-ID: <357053.r2486696380@nixpkgs.nixlore.dev>
-In-Reply-To: <357053@nixpkgs.nixlore.dev>
-References: <357053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/apparmor: policy activation tristate and policy path support
+Date: Sun, 08 Dec 2024 01:08:47 +0000
+Message-ID: <356796.rc1874589090@nixpkgs.nixlore.dev>
+In-Reply-To: <356796.patch.e87b9b1f3e4c@nixpkgs.nixlore.dev>
+References: <356796@nixpkgs.nixlore.dev> <356796.patch.e87b9b1f3e4c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357053#pullrequestreview-2486696380
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356796#discussion_r1874589090
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The change is a very good idea and I like it.
-I can run some tests tomorrow on it and see if I can backport the NIX_ATTRS_*_FILE stuff in a minimal fashion to 2.3.
+> diff --git a/nixos/modules/security/apparmor.nix b/nixos/modules/security/apparmor.nix
+> @@ -42,22 +51,55 @@ in
+> [...]
+> +                  description = "The profile file contents. Incompatible with path.";
+> +                  type = types.lines;
+> +                };
+> +
+> +                path = lib.mkOption {
+> +                  type = types.nullOr types.path;
+> +                  default = null;
+> +                  description = "A path of a profile file to include. Incompatible with profile.";
 
-Until then, we should fix up the two remaining places where we only check for NIX_ATTRS_SH_FILE I'd argue.
-
-Does this make sense?
+```suggestion
+                  description = "A path of a profile file to include. Incompatible with profile.";
+                  type = types.nullOr types.path;
+                  default = null;
+```
+Nitpick for consistency with other declarations

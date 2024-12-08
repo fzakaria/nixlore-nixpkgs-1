@@ -1,15 +1,16 @@
-From: "danielbarter" <danielbarter@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/filesystems: assert when `label` and `device` are set simultaneously
-Date: Sun, 08 Dec 2024 03:28:27 +0000
-Message-ID: <362481.c2525400065@nixpkgs.nixlore.dev>
-In-Reply-To: <362481@nixpkgs.nixlore.dev>
-References: <362481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.nvidiaPackages.vulkan_beta: 550.40.80 -> 550.40.81
+Date: Sun, 08 Dec 2024 03:32:08 +0000
+Message-ID: <362164.c2525400880@nixpkgs.nixlore.dev>
+In-Reply-To: <362164@nixpkgs.nixlore.dev>
+References: <362164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362481#issuecomment-2525400065
-X-GitHub-Login: danielbarter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362164#issuecomment-2525400880
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While we are at it, https://github.com/NixOS/nixpkgs/pull/361418 broke some images I was building in CI, because I was assigning labels to temp filesystems. We may want to also add an exception if temp file systems are given labels, or override the behaviour of setting device for temp file systems if a label is set. Not sure what the right choice is here. Do labels actually do anything for temp filesystems?
+Successfully created backport PR for `release-24.11`:
+- #363039

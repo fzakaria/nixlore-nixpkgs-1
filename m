@@ -1,62 +1,49 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] platformio: 6.1.15 -> 6.1.16
-Date: Sun, 08 Dec 2024 14:33:06 +0000
-Message-ID: <363236.patch.fe499b85a05f@nixpkgs.nixlore.dev>
-In-Reply-To: <363236@nixpkgs.nixlore.dev>
-References: <363236@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ghostscript: fix cross for armv7l
+Date: Sun, 08 Dec 2024 14:35:28 +0000
+Message-ID: <363237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363236/commits/fe499b85a05f81c4dbcd52a959b9dd738f355302
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363237
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/platformio/platformio-core/releases/tag/v6.1.16
----
- pkgs/development/embedded/platformio/core.nix               | 6 +++---
- .../embedded/platformio/use-local-spdx-license-list.patch   | 4 ++--
- 2 files changed, 5 insertions(+), 5 deletions(-)
+... and possibly others.
 
-diff --git a/pkgs/development/embedded/platformio/core.nix b/pkgs/development/embedded/platformio/core.nix
-index eb20e0f6a3e7..038efbb65bbf 100644
---- a/pkgs/development/embedded/platformio/core.nix
-+++ b/pkgs/development/embedded/platformio/core.nix
-@@ -11,15 +11,15 @@
- 
- with python3Packages; buildPythonApplication rec {
-   pname = "platformio";
--  version = "6.1.15";
-+  version = "6.1.16";
-   pyproject = true;
- 
-   # pypi tarballs don't contain tests - https://github.com/platformio/platformio-core/issues/1964
-   src = fetchFromGitHub {
-     owner = "platformio";
-     repo = "platformio-core";
--    rev = "v${version}";
--    hash = "sha256-w5JUAqQRNxq8ZrX8ffny2K7xWBkGr2H3+apYqCPXw9c=";
-+    tag = "v${version}";
-+    hash = "sha256-hZgbLUk2Krynut5uD6GMxWA+95y8ONNUmv4kaAltumk=";
-   };
- 
-   outputs = [ "out" "udev" ];
-diff --git a/pkgs/development/embedded/platformio/use-local-spdx-license-list.patch b/pkgs/development/embedded/platformio/use-local-spdx-license-list.patch
-index f2b9f5015adc..6bdc800f1ba1 100644
---- a/pkgs/development/embedded/platformio/use-local-spdx-license-list.patch
-+++ b/pkgs/development/embedded/platformio/use-local-spdx-license-list.patch
-@@ -1,12 +1,12 @@
- diff --git a/platformio/package/manifest/schema.py b/platformio/package/manifest/schema.py
--index c1d22ab5..6c2cfaed 100644
-+index 47efae59..6c2cfaed 100644
- --- a/platformio/package/manifest/schema.py
- +++ b/platformio/package/manifest/schema.py
- @@ -276,9 +276,6 @@ class ManifestSchema(BaseSchema):
-      @staticmethod
-      @memoized(expire="1h")
-      def load_spdx_licenses():
---        version = "3.23"
-+-        version = "3.24.0"
- -        spdx_data_url = (
- -            "https://raw.githubusercontent.com/spdx/license-list-data/"
- -            f"v{version}/json/licenses.json"
+Fixes #362981.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/363237
+base-commit: 7c0647e56290d3d70e4930509b05dcd6539c0e3d

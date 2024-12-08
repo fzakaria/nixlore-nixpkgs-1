@@ -1,29 +1,29 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] various: simplify handling of some *Phases in setup hooks
-Date: Sun, 08 Dec 2024 11:49:35 +0000
-Message-ID: <360450.rc1874772131@nixpkgs.nixlore.dev>
-In-Reply-To: <360450.rc1872324601@nixpkgs.nixlore.dev>
-References: <360450@nixpkgs.nixlore.dev> <360450.rc1872324601@nixpkgs.nixlore.dev>
+Date: Sun, 08 Dec 2024 11:50:13 +0000
+Message-ID: <360450.rc1874772227@nixpkgs.nixlore.dev>
+In-Reply-To: <360450.rc1872340890@nixpkgs.nixlore.dev>
+References: <360450@nixpkgs.nixlore.dev> <360450.rc1872340890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360450#discussion_r1874772131
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360450#discussion_r1874772227
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/glib/setup-hook.sh b/pkgs/development/libraries/glib/setup-hook.sh
-> @@ -24,11 +24,4 @@ glibPreFixupPhase() {
+> diff --git a/pkgs/development/libraries/gobject-introspection/setup-hook.sh b/pkgs/development/libraries/gobject-introspection/setup-hook.sh
+> @@ -18,14 +18,7 @@ giDiscoverSelf() {
 > [...]
 > -# Until we have dependency mechanism in generic builder, we need to use this ugly hack.
 > -if [[ " ${preFixupPhases:-} " =~ " gappsWrapperArgsHook " ]]; then
 > -    preFixupPhases+=" "
-> -    preFixupPhases="${preFixupPhases/ gappsWrapperArgsHook / glibPreFixupPhase gappsWrapperArgsHook }"
+> -    preFixupPhases="${preFixupPhases/ gappsWrapperArgsHook / giDiscoverSelf gappsWrapperArgsHook }"
 > -else
-> -    preFixupPhases+=" glibPreFixupPhase"
+> -    preFixupPhases+=" giDiscoverSelf"
 > -fi
-> +postInstallHooks+=(glibPostInstallHook)
+> +postInstallHooks+=(giDiscoverSelf)
 
-> Is it guaranteed that glibPostInstallHook will run after the postInstall passed to mkDerivation?
+> I would say `preFixup` is the right place for setting variables used by `fixupPhase` so this is just changing one hack for another. Proper solution would be allowing hooks to depend on each other.
 
-I mentioned this fact in a code comment, too.
+I brought back the code comment regarding the dependency mechanism / hackiness.

@@ -1,67 +1,104 @@
-From: "willat8" <willat8@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: steam: tray icon not visible on 24.11 (sway/waybar)
-Date: Sun, 08 Dec 2024 00:55:41 +0000
-Message-ID: <363000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.numpyro: 0.15.3 -> 0.16.1
+Date: Sun, 08 Dec 2024 00:56:40 +0000
+Message-ID: <362982.c2525364227@nixpkgs.nixlore.dev>
+In-Reply-To: <362982@nixpkgs.nixlore.dev>
+References: <362982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/363000
-X-GitHub-Login: willat8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362982#issuecomment-2525364227
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Describe the bug
+## `nixpkgs-review` result
 
-I'm not seeing the tray icon anymore in sway/waybar on nixos 24.11. Was working on 24.05.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-## Steps To Reproduce
-
-With steam enabled like
-```nix
-  nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) [
-    "steam"
-    "steam-original"
-    "steam-runtime"
-    "steam-run"
-    "steam-unwrapped"
-  ];
-  programs.steam.enable = true;
-```
-and sway enabled like
-```nix
-  programs.sway = {
-    enable = true;
-    wrapperFeatures.gtk = true;
-    extraPackages = with pkgs; [
-      waybar
-...
-```
-starting Steam no longer displays the tray icon.
-
-## Metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.63, NixOS, 24.11 (Vicuna), 24.11.710486.4dc2fc4e62db`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.24.10`
- - channels(root): `"nixos-24.11"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-## Notify maintainers
-
-@Atemu
+Command: `nixpkgs-review pr 362982`
 
 ---
+### `x86_64-linux`
 
-Note for maintainers: Please tag this issue in your PR.
+  :white_check_mark: 28 packages built:
+
+- python311Packages.arviz
+- python311Packages.arviz.dist
+- python311Packages.bambi
+- python311Packages.bambi.dist
+- python311Packages.corner
+- python311Packages.corner.dist
+- python311Packages.flowmc
+- python311Packages.flowmc.dist
+- python311Packages.numpyro
+- python311Packages.numpyro.dist
+- python311Packages.nutpie
+- python311Packages.nutpie.dist
+- python311Packages.pymc
+- python311Packages.pymc.dist
+- python312Packages.arviz
+- python312Packages.arviz.dist
+- python312Packages.bambi
+- python312Packages.bambi.dist
+- python312Packages.corner
+- python312Packages.corner.dist
+- python312Packages.flowmc
+- python312Packages.flowmc.dist
+- python312Packages.numpyro
+- python312Packages.numpyro.dist
+- python312Packages.nutpie
+- python312Packages.nutpie.dist
+- python312Packages.pymc
+- python312Packages.pymc.dist
 
 ---
+### `aarch64-linux`
 
-Add a :+1: [reaction] to [issues you find important].
+  :white_check_mark: 28 packages built:
 
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- python311Packages.arviz
+- python311Packages.arviz.dist
+- python311Packages.bambi
+- python311Packages.bambi.dist
+- python311Packages.corner
+- python311Packages.corner.dist
+- python311Packages.flowmc
+- python311Packages.flowmc.dist
+- python311Packages.numpyro
+- python311Packages.numpyro.dist
+- python311Packages.nutpie
+- python311Packages.nutpie.dist
+- python311Packages.pymc
+- python311Packages.pymc.dist
+- python312Packages.arviz
+- python312Packages.arviz.dist
+- python312Packages.bambi
+- python312Packages.bambi.dist
+- python312Packages.corner
+- python312Packages.corner.dist
+- python312Packages.flowmc
+- python312Packages.flowmc.dist
+- python312Packages.numpyro
+- python312Packages.numpyro.dist
+- python312Packages.nutpie
+- python312Packages.nutpie.dist
+- python312Packages.pymc
+- python312Packages.pymc.dist
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/363000
+### `x86_64-darwin`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- python311Packages.bambi
+- python311Packages.bambi.dist
+- python311Packages.numpyro
+- python311Packages.numpyro.dist
+- python312Packages.bambi
+- python312Packages.bambi.dist
+- python312Packages.numpyro
+- python312Packages.numpyro.dist

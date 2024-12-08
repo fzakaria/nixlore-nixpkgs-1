@@ -1,17 +1,17 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] epson-escpr2: add archlinux patch for gcc14 compatibility
-Date: Sun, 08 Dec 2024 23:18:53 +0000
-Message-ID: <363259.r2487320041@nixpkgs.nixlore.dev>
-In-Reply-To: <363259@nixpkgs.nixlore.dev>
-References: <363259@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Pissandshittium Browser
+Date: Sun, 08 Dec 2024 23:19:19 +0000
+Message-ID: <363362.c2526433774@nixpkgs.nixlore.dev>
+In-Reply-To: <363362@nixpkgs.nixlore.dev>
+References: <363362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363259#pullrequestreview-2487320041
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/363362#issuecomment-2526433774
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Just what Hydra needs: another chromium build!
 
-Reviewed-by: paparodeo <paparodeo@users.noreply.github.com>
+I'm not sure we should be expending builder resources on jokes.

@@ -1,15 +1,25 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ci/eval: re-implement compare in nix
-Date: Sun, 08 Dec 2024 00:25:06 +0000
-Message-ID: <362844.c2525356486@nixpkgs.nixlore.dev>
-In-Reply-To: <362844@nixpkgs.nixlore.dev>
-References: <362844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wasmer: 5.0.2 -> 5.0.3
+Date: Sun, 08 Dec 2024 00:27:16 +0000
+Message-ID: <362987.c2525357114@nixpkgs.nixlore.dev>
+In-Reply-To: <362987@nixpkgs.nixlore.dev>
+References: <362987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362844#issuecomment-2525356486
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362987#issuecomment-2525357114
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nix is probably a better cultural fit looking for the contributors than sql.
+```
+$ /nix/store/4blx4zim5cpghw0dwfb5nhcm4i7p1ad4-wasmer-5.0.3/bin/wasmer run cowsay -- test
+ ______
+< test >
+ ------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+               ||----w |
+                ||     ||
+```

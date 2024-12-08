@@ -1,17 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.camlpdf: 2.8 -> 2.8.1
-Date: Sun, 08 Dec 2024 13:29:55 +0000
-Message-ID: <361338.r2486981673@nixpkgs.nixlore.dev>
-In-Reply-To: <361338@nixpkgs.nixlore.dev>
-References: <361338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] node-gyp: 10.2.0 -> 10.3.1
+Date: Sun, 08 Dec 2024 18:19:13 +0000
+Message-ID: <361544.c2526300952@nixpkgs.nixlore.dev>
+In-Reply-To: <361544@nixpkgs.nixlore.dev>
+References: <361544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361338#pullrequestreview-2486981673
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361544#issuecomment-2526300952
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-This PR is SPAM.
+I wasn't even able to find where `gyp-mac-tool` is written. I'll merge this and hope Darwin maintainers will eventually look into it.

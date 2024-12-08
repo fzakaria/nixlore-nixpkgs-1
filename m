@@ -1,59 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/45] python312Packages.python-homewizard-energy: 6.3.0 -> 7.0.0
-Date: Sun, 08 Dec 2024 16:08:30 +0000
-Message-ID: <363268.patch.7beb7ce67a64@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/45] python312Packages.python-tado: 0.17.6 -> 0.17.7
+Date: Sun, 08 Dec 2024 16:08:31 +0000
+Message-ID: <363268.patch.fc8ab807c0b7@nixpkgs.nixlore.dev>
 In-Reply-To: <363268@nixpkgs.nixlore.dev>
 References: <363268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363268/commits/7beb7ce67a641619f96dc7b33f7c6221a9af2efd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363268/commits/fc8ab807c0b7e2cd29df73256ec05c45ad189054
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/homewizard/python-homewizard-energy/releases/tag/v7.0.0
+https://github.com/wmalgadey/PyTado/releases/tag/0.17.7
 ---
- .../python-modules/python-homewizard-energy/default.nix   | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/python-tado/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-homewizard-energy/default.nix b/pkgs/development/python-modules/python-homewizard-energy/default.nix
-index d19187bdc57d..55fa46bdee8b 100644
---- a/pkgs/development/python-modules/python-homewizard-energy/default.nix
-+++ b/pkgs/development/python-modules/python-homewizard-energy/default.nix
-@@ -9,6 +9,7 @@
-   multidict,
-   poetry-core,
-   pytest-asyncio,
-+  pytest-cov-stub,
-   pytestCheckHook,
-   pythonOlder,
-   syrupy,
-@@ -16,7 +17,7 @@
+diff --git a/pkgs/development/python-modules/python-tado/default.nix b/pkgs/development/python-modules/python-tado/default.nix
+index 6fb45f4f7282..f9f4eb6e6684 100644
+--- a/pkgs/development/python-modules/python-tado/default.nix
++++ b/pkgs/development/python-modules/python-tado/default.nix
+@@ -10,7 +10,7 @@
  
  buildPythonPackage rec {
-   pname = "python-homewizard-energy";
--  version = "6.3.0";
-+  version = "7.0.0";
+   pname = "python-tado";
+-  version = "0.17.6";
++  version = "0.17.7";
    pyproject = true;
  
-   disabled = pythonOlder "3.9";
-@@ -24,8 +25,8 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "DCSBL";
-     repo = "python-homewizard-energy";
--    rev = "refs/tags/v${version}";
--    hash = "sha256-etbYZKTNdlQCDc7LXir4D7LtRzYx9jhXZc1bJvsEb8E=";
-+    tag = "v${version}";
-+    hash = "sha256-HYfp4CSytRl46BWp5hdQFVf9avUwRcy0lqmqRK3lhdo=";
+   disabled = pythonOlder "3.5";
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
+     owner = "wmalgadey";
+     repo = "PyTado";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-KcYxUKQuO7TLS4YPg2mrBjP+DMnvZeJokGzwmeM/CvE=";
++    hash = "sha256-WpGznYNVpis1pM9PRXHnQVev3JW6baUT5J9iPxwd0Uk=";
    };
  
-   postPatch = ''
-@@ -47,6 +48,7 @@ buildPythonPackage rec {
-   nativeCheckInputs = [
-     aresponses
-     pytest-asyncio
-+    pytest-cov-stub
-     pytestCheckHook
-     syrupy
-   ];
+   build-system = [ setuptools ];

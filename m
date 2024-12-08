@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "D4ndellion" <D4ndellion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.nbmake: disable unreliable tests
-Date: Sun, 08 Dec 2024 15:31:58 +0000
-Message-ID: <359867.c2526182601@nixpkgs.nixlore.dev>
-In-Reply-To: <359867@nixpkgs.nixlore.dev>
-References: <359867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nginx: don't disable IPC
+Date: Sun, 08 Dec 2024 16:12:00 +0000
+Message-ID: <360008.c2526202290@nixpkgs.nixlore.dev>
+In-Reply-To: <360008@nixpkgs.nixlore.dev>
+References: <360008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359867#issuecomment-2526182601
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360008#issuecomment-2526202290
+X-GitHub-Login: D4ndellion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Superseded by #363255
+We also had this issue on one of our webservers when upgrading to 24.11. This is a hard to debug breakage, so we should merge and backport this ASAP.

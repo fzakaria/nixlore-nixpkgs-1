@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprls: 0.2.0 -> 0.3.0
-Date: Sun, 08 Dec 2024 11:39:02 +0000
-Message-ID: <362735.c2525675803@nixpkgs.nixlore.dev>
-In-Reply-To: <362735@nixpkgs.nixlore.dev>
-References: <362735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.psd-tools: 1.10.2 -> 1.10.4
+Date: Sun, 08 Dec 2024 11:44:30 +0000
+Message-ID: <362890.merged.1733658270@nixpkgs.nixlore.dev>
+In-Reply-To: <362890@nixpkgs.nixlore.dev>
+References: <362890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362735#issuecomment-2525675803
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362890
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Merged into master as 656cc69dffe3f619450abd34247ee271ca3a9001.

@@ -1,42 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] traefik-certs-dumper: 2.8.3 -> 2.9.3
-Date: Sun, 08 Dec 2024 16:31:36 +0000
-Message-ID: <363277.patch.9d7cad76e936@nixpkgs.nixlore.dev>
-In-Reply-To: <363277@nixpkgs.nixlore.dev>
-References: <363277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] python312Packages.logilab-common: fix build
+Date: Sun, 08 Dec 2024 16:31:42 +0000
+Message-ID: <363081.c2526209363@nixpkgs.nixlore.dev>
+In-Reply-To: <363081@nixpkgs.nixlore.dev>
+References: <363081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363277/commits/9d7cad76e9366268817ff05a8fa35984532c8728
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363081#issuecomment-2526209363
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tr/traefik-certs-dumper/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/tr/traefik-certs-dumper/package.nix b/pkgs/by-name/tr/traefik-certs-dumper/package.nix
-index 60cc47969afa..a9ff5dd7cd96 100644
---- a/pkgs/by-name/tr/traefik-certs-dumper/package.nix
-+++ b/pkgs/by-name/tr/traefik-certs-dumper/package.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "traefik-certs-dumper";
--  version = "2.8.3";
-+  version = "2.9.3";
- 
-   src = fetchFromGitHub {
-     owner = "ldez";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-dSVtowebmDA0X/PtLKktvb1+FhQ+evMoxFBXIXqZujw=";
-+    sha256 = "sha256-krJ2oPz72mqlmJxQTZaFbyDtUaprRLJGZMSS7ZuvPfA=";
-   };
- 
--  vendorHash = "sha256-a23kTtjIaMYs3+S9rYZ6ttyCyyK6Wm2wUZQw+In/hG4=";
-+  vendorHash = "sha256-CmqeIQk7lAENMDNWAG7XylnXRXvgyRN5GMt0ilwJX0U=";
-   excludedPackages = "integrationtest";
- 
-   meta = with lib; {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 363081`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python311Packages.logilab-common
+- python311Packages.logilab-common.dist
+- python311Packages.logilab-constraint
+- python311Packages.logilab-constraint.dist
+- python312Packages.logilab-common
+- python312Packages.logilab-common.dist
+- python312Packages.logilab-constraint
+- python312Packages.logilab-constraint.dist

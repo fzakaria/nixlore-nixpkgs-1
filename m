@@ -1,39 +1,20 @@
-From: "zestsystem" <zestsystem@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_eas-cli_12.4.1_=E2=86=92_14.0.2?=
-Date: Sun, 08 Dec 2024 03:59:43 +0000
-Message-ID: <363047@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.11] typora: fix
+Date: Sun, 08 Dec 2024 04:01:28 +0000
+Message-ID: <363048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/363047
-X-GitHub-Login: zestsystem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363048
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Package Information
+Bot-based backport to `release-24.11`, triggered by a label in #362036.
 
-- Package name: eas-cli
-- Latest released version: 14.0.2
-- Current version on the unstable channel: 12.4.1
-- Current version on the stable/release channel: 12.4.1
-
-## Checklist
-
-- [ X ] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-## Notify maintainers
-@pyrox0
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
 ---
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/363047
+GitHub: https://github.com/NixOS/nixpkgs/pull/363048
+base-commit: 1eaed497a53b988b07c647b0792d7b4d61daf1fc

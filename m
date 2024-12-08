@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.srt: 0.3.0 -> 0.3.1
-Date: Sun, 08 Dec 2024 22:29:28 +0000
-Message-ID: <352262.merged.1733696968@nixpkgs.nixlore.dev>
-In-Reply-To: <352262@nixpkgs.nixlore.dev>
-References: <352262@nixpkgs.nixlore.dev>
+Subject: Re: Package request: `synchrony`
+Date: Sun, 08 Dec 2024 23:29:35 +0000
+Message-ID: <352355.closed.1733700575@nixpkgs.nixlore.dev>
+In-Reply-To: <352355@nixpkgs.nixlore.dev>
+References: <352355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352262
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352355
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 18252dd3e121ea3676c9803120618abb1dd8f8c3.
+Closed.

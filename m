@@ -1,52 +1,22 @@
-From: "aucub" <78630225+aucub@users.noreply.github.com>
+From: "llakala" <llakala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flclash: 0.8.69 -> 0.8.70
-Date: Sun, 08 Dec 2024 21:56:27 +0000
-Message-ID: <363383.patch.01461c8918ac@nixpkgs.nixlore.dev>
-In-Reply-To: <363383@nixpkgs.nixlore.dev>
-References: <363383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yazi, yazi-unwrapped: 0.3.3 -> 0.4.0
+Date: Sun, 08 Dec 2024 21:56:54 +0000
+Message-ID: <363326.r2487295253@nixpkgs.nixlore.dev>
+In-Reply-To: <363326@nixpkgs.nixlore.dev>
+References: <363326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363383/commits/01461c8918acd50cd0273b4f7feb24502dffa393
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363326#pullrequestreview-2487295253
+X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fl/flclash/package.nix       | 4 ++--
- pkgs/by-name/fl/flclash/pubspec.lock.json | 2 +-
- 2 files changed, 3 insertions(+), 3 deletions(-)
+Builds and functions on my machine. I do get these warnings while building: 
+```
+warning: yazi-dds@0.4.0: not within a suitable 'git' worktree!
+warning: yazi-dds@0.4.0: VERGEN_GIT_COMMIT_DATE set to default
+warning: yazi-dds@0.4.0: VERGEN_GIT_SHA overidden
+```
 
-diff --git a/pkgs/by-name/fl/flclash/package.nix b/pkgs/by-name/fl/flclash/package.nix
-index 7c79262f6d6a..861237e7d515 100644
---- a/pkgs/by-name/fl/flclash/package.nix
-+++ b/pkgs/by-name/fl/flclash/package.nix
-@@ -13,13 +13,13 @@
- }:
- let
-   pname = "flclash";
--  version = "0.8.69";
-+  version = "0.8.70";
-   src =
-     (fetchFromGitHub {
-       owner = "chen08209";
-       repo = "FlClash";
-       tag = "v${version}";
--      hash = "sha256-T9sqHzqnOvZG95EJegqT6TqOOrAuqzjNvVQWLyeQwng=";
-+      hash = "sha256-6gDkRqbAGqwF+HCThWAHK0Jh/dxaYlnaYaAiXN48z5E=";
-       fetchSubmodules = true;
-     }).overrideAttrs
-       (_: {
-diff --git a/pkgs/by-name/fl/flclash/pubspec.lock.json b/pkgs/by-name/fl/flclash/pubspec.lock.json
-index baeda0b143b0..60c2cec1249c 100644
---- a/pkgs/by-name/fl/flclash/pubspec.lock.json
-+++ b/pkgs/by-name/fl/flclash/pubspec.lock.json
-@@ -1250,7 +1250,7 @@
-       "version": "0.28.0"
-     },
-     "screen_retriever": {
--      "dependency": "transitive",
-+      "dependency": "direct main",
-       "description": {
-         "name": "screen_retriever",
-         "sha256": "570dbc8e4f70bac451e0efc9c9bb19fa2d6799a11e6ef04f946d7886d2e23d0c",
+Probably fine, but thought I should mention it.

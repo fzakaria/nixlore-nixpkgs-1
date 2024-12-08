@@ -1,13 +1,13 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] dotnet: migrate nuget lockfiles to JSON
-Date: Sun, 08 Dec 2024 05:41:11 +0000
-Message-ID: <362278.rc1874619832@nixpkgs.nixlore.dev>
-In-Reply-To: <362278.patch.1cd951696955@nixpkgs.nixlore.dev>
-References: <362278@nixpkgs.nixlore.dev> <362278.patch.1cd951696955@nixpkgs.nixlore.dev>
+Date: Sun, 08 Dec 2024 05:43:00 +0000
+Message-ID: <362278.rc1874620030@nixpkgs.nixlore.dev>
+In-Reply-To: <362278.rc1874619832@nixpkgs.nixlore.dev>
+References: <362278@nixpkgs.nixlore.dev> <362278.rc1874619832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362278#discussion_r1874619832
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362278#discussion_r1874620030
+X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,10 +21,6 @@ Content-Transfer-Encoding: 8bit
 > +    "hash": "sha256-JQKq/U71NQTfPuUqj7z5bALe+d7G1o3GcI8kvVDxy6o="
 > +  },
 
-I haven't measured how this impacts filesize or git object size.
+I don't see why we wouldn't want it formatted. All other JSON lockfiles in nixpkgs are formatted, so if someone wants this unformatted we wouldn't be the only place to change.
 
-Just looking at line count though, the lockfiles are 5x longer. So a lockfile that had ~200 lines is now ~1000 lines.
-
-Personally, I don't see this as an issue. Especially if actual filesize is relatively unaffected.
-
-But it should probably be discussed at least: Do we want "normal" pretty formatting or do we want one line per package?
+As far as I can tell the current standard is to have them formatted looking at other JSON files in nixpkgs.

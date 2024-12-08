@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] semantic-release: 24.1.2 -> 24.2.0
-Date: Sun, 08 Dec 2024 15:03:13 +0000
-Message-ID: <363150.merged.1733670193@nixpkgs.nixlore.dev>
-In-Reply-To: <363150@nixpkgs.nixlore.dev>
-References: <363150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-cli: 0.13.9 -> 0.13.10
+Date: Sun, 08 Dec 2024 15:03:44 +0000
+Message-ID: <363146.r2487094172@nixpkgs.nixlore.dev>
+In-Reply-To: <363146@nixpkgs.nixlore.dev>
+References: <363146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363150
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363146#pullrequestreview-2487094172
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 58872406ef45b02d35ba18c5e33d961bedb4e4bc.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

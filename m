@@ -1,52 +1,103 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "Adam Dinwoodie" <adam@dinwoodie.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] linger-users: Fix strict shell checks, fix for mutable users
-Date: Sun, 08 Dec 2024 13:20:59 +0000
-Message-ID: <363209@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] linger-users: fix shellcheck warnings
+Date: Sun, 08 Dec 2024 13:21:00 +0000
+Message-ID: <363209.patch.3734842aa1c0@nixpkgs.nixlore.dev>
+In-Reply-To: <363209@nixpkgs.nixlore.dev>
+References: <363209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363209
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363209/commits/3734842aa1c0a3bd85e5a448d0b7b2bf6a24316a
 X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-NixOS 24.11 introduced `systemd.enableStrictShellChecks`, which, when enabled, complains about parsing `ls` output in the systemd unit to manage lingering users. This PR rewrites the script involved to avoid those warnings.
+Running with systemd.enableStrictShellChecks with lingering users causes
+failures due to parsing the output from `ls`.  Rewrite the script to
+avoid parsing ls, and instead rely on loginctl enable-linger and
+disable-linger commands being idempotent and run them unconditionally.
 
-While fixing this, I also noticed and fixed two bugs:
+This also fixes a bug where the systemd unit for adding and removing
+lingering user configuration is only enabled if there are users
+configured with lingering in the NixOS configuration.  This means that
+if a NixOS system is built with some lingering users, then the linger
+configuration is removed from all those users, the script to disable
+lingering won't be run, and those users will incorrectly continue to
+have lingering enabled.
 
-- One part of the tests for systemd user lingering would always pass, because it was setting up a user with UID 10001 and then checking there was no user slice for a user with UID 1001.
-- If a system had systemd config that marked users as lingering, but the NixOS configuration had no users configured to linger (perhaps because some users were previously configured to linger but that configuration was removed), the systemd configuration wouldn't get cleaned up, so those users would continue to linger.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Fixes #418101.
 ---
+ nixos/modules/config/users-groups.nix | 41 ++++++++++++++++++---------
+ 1 file changed, 28 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/363209
-base-commit: 502df9365682eeab7cc39ea7460fd8a6461b7f53
+diff --git a/nixos/modules/config/users-groups.nix b/nixos/modules/config/users-groups.nix
+index 0399962418ad..6cde632c3c52 100644
+--- a/nixos/modules/config/users-groups.nix
++++ b/nixos/modules/config/users-groups.nix
+@@ -661,8 +661,6 @@ let
+       shells = mapAttrsToList (_: u: u.shell) cfg.users;
+     in
+     filter types.shellPackage.check shells;
+-
+-  lingeringUsers = map (u: u.name) (attrValues (flip filterAttrs cfg.users (n: u: u.linger)));
+ in
+ {
+   imports = [
+@@ -894,7 +892,7 @@ in
+         else
+           ""; # keep around for backwards compatibility
+ 
+-      systemd.services.linger-users = lib.mkIf ((length lingeringUsers) > 0) {
++      systemd.services.linger-users = {
+         wantedBy = [ "multi-user.target" ];
+         after = [ "systemd-logind.service" ];
+         requires = [ "systemd-logind.service" ];
+@@ -902,21 +900,38 @@ in
+         script =
+           let
+             lingerDir = "/var/lib/systemd/linger";
+-            lingeringUsersFile = builtins.toFile "lingering-users" (
+-              concatStrings (map (s: "${s}\n") (sort (a: b: a < b) lingeringUsers))
+-            ); # this sorting is important for `comm` to work correctly
++            userPartition = lib.lists.partition (u: u.linger) (builtins.attrValues cfg.users);
++            lingeringUserNames = map (u: u.name) userPartition.right;
++            nonLingeringUserNames = map (u: u.name) userPartition.wrong;
+           in
+           ''
++            ${lib.strings.toShellVars { inherit lingeringUserNames nonLingeringUserNames; }}
++
++            user_configured () {
++                # Use `id` to check if the user exists rather than checking the
++                # NixOS configuration, as it may be that the user has been
++                # manually configured, which is permitted if users.mutableUsers
++                # is true (the default).
++                id "$1" >/dev/null
++            }
++
+             mkdir -vp ${lingerDir}
+             cd ${lingerDir}
+-            for user in $(ls); do
+-              if ! id "$user" >/dev/null; then
+-                echo "Removing linger for missing user $user"
+-                rm --force -- "$user"
+-              fi
++            shopt -s dotglob nullglob
++            for user in *; do
++                if ! user_configured "$user"; then
++                    # systemd has this user configured to linger despite them not
++                    # existing.
++                    rm -- "$user"
++                fi
+             done
+-            ls | sort | comm -3 -1 ${lingeringUsersFile} - | xargs -r ${pkgs.systemd}/bin/loginctl disable-linger
+-            ls | sort | comm -3 -2 ${lingeringUsersFile} - | xargs -r ${pkgs.systemd}/bin/loginctl  enable-linger
++
++            if (( ''${#nonLingeringUserNames[*]} > 0 )); then
++                ${pkgs.systemd}/bin/loginctl disable-linger "''${nonLingeringUserNames[@]}"
++            fi
++            if (( ''${#lingeringUserNames[*]} > 0 )); then
++                ${pkgs.systemd}/bin/loginctl enable-linger "''${lingeringUserNames[@]}"
++            fi
+           '';
+ 
+         serviceConfig.Type = "oneshot";

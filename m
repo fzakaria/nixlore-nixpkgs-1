@@ -1,15 +1,15 @@
-From: "hustlerone" <hustlerone@users.noreply.github.com>
+From: "pedorich-n" <pedorich-n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Is there a reason why NVIDIA has to be loaded on Stage 1?
-Date: Sat, 07 Dec 2024 17:36:13 +0000
-Message-ID: <340169.closed.1733592973@nixpkgs.nixlore.dev>
-In-Reply-To: <340169@nixpkgs.nixlore.dev>
-References: <340169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/netdata: fix permissions for some collectors
+Date: Sun, 08 Dec 2024 14:46:38 +0000
+Message-ID: <340073.c2526125306@nixpkgs.nixlore.dev>
+In-Reply-To: <340073@nixpkgs.nixlore.dev>
+References: <340073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/340169
-X-GitHub-Login: hustlerone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340073#issuecomment-2526125306
+X-GitHub-Login: pedorich-n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@SuperSandro2000 do you mind having a look at this PR? 👀

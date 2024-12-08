@@ -1,49 +1,79 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "Shawn8901" <shawn8901@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [staging-next] qt6.qtdeclarative: reformat with nixfmt-rfc-style
-Date: Sun, 08 Dec 2024 23:33:43 +0000
-Message-ID: <363404@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qt6.qtdeclarative: reformat with nixfmt-rfc-style
+Date: Sun, 08 Dec 2024 23:33:44 +0000
+Message-ID: <363404.patch.d5d3e6e9ec35@nixpkgs.nixlore.dev>
+In-Reply-To: <363404@nixpkgs.nixlore.dev>
+References: <363404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363404/commits/d5d3e6e9ec357b990460af4bf57963ee1f77b7ef
 X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The file was moved in https://github.com/NixOS/nixpkgs/pull/361047 and now ci sees it as a new file and complains about the file not being formatted.
-So i thought giving it a short nixfmt to make ci happy again is a good idea.
-See recent ci checks on https://github.com/NixOS/nixpkgs/pull/361878
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../qt-6/modules/qtdeclarative/default.nix    | 43 +++++++++++--------
+ 1 file changed, 25 insertions(+), 18 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/363404
-base-commit: e4020cd4cee093f88c4f73c03c72608d7747fe1d
+diff --git a/pkgs/development/libraries/qt-6/modules/qtdeclarative/default.nix b/pkgs/development/libraries/qt-6/modules/qtdeclarative/default.nix
+index 196f3d782fcd..66bda00fe566 100644
+--- a/pkgs/development/libraries/qt-6/modules/qtdeclarative/default.nix
++++ b/pkgs/development/libraries/qt-6/modules/qtdeclarative/default.nix
+@@ -1,17 +1,23 @@
+-{ qtModule
+-, qtbase
+-, qtlanguageserver
+-, qtshadertools
+-, openssl
+-, stdenv
+-, lib
+-, pkgsBuildBuild
++{
++  qtModule,
++  qtbase,
++  qtlanguageserver,
++  qtshadertools,
++  openssl,
++  stdenv,
++  lib,
++  pkgsBuildBuild,
+ }:
+ 
+ qtModule {
+   pname = "qtdeclarative";
+ 
+-  propagatedBuildInputs = [ qtbase qtlanguageserver qtshadertools openssl ];
++  propagatedBuildInputs = [
++    qtbase
++    qtlanguageserver
++    qtshadertools
++    openssl
++  ];
+   strictDeps = true;
+ 
+   patches = [
+@@ -21,13 +27,14 @@ qtModule {
+     ./use-versioned-import-path.patch
+   ];
+ 
+-  cmakeFlags = [
+-    "-DQt6ShaderToolsTools_DIR=${pkgsBuildBuild.qt6.qtshadertools}/lib/cmake/Qt6ShaderTools"
+-    # for some reason doesn't get found automatically on Darwin
+-    "-DPython_EXECUTABLE=${lib.getExe pkgsBuildBuild.python3}"
+-  ]
+-  # Conditional is required to prevent infinite recursion during a cross build
+-  ++ lib.optionals (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
+-    "-DQt6QmlTools_DIR=${pkgsBuildBuild.qt6.qtdeclarative}/lib/cmake/Qt6QmlTools"
+-  ];
++  cmakeFlags =
++    [
++      "-DQt6ShaderToolsTools_DIR=${pkgsBuildBuild.qt6.qtshadertools}/lib/cmake/Qt6ShaderTools"
++      # for some reason doesn't get found automatically on Darwin
++      "-DPython_EXECUTABLE=${lib.getExe pkgsBuildBuild.python3}"
++    ]
++    # Conditional is required to prevent infinite recursion during a cross build
++    ++ lib.optionals (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
++      "-DQt6QmlTools_DIR=${pkgsBuildBuild.qt6.qtdeclarative}/lib/cmake/Qt6QmlTools"
++    ];
+ }

@@ -1,15 +1,17 @@
 From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Update hyprland workspaces
-Date: Sun, 08 Dec 2024 23:05:18 +0000
-Message-ID: <363391.r2487315902@nixpkgs.nixlore.dev>
-In-Reply-To: <363391@nixpkgs.nixlore.dev>
-References: <363391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.bk7231tools: init at 2.0.2
+Date: Sun, 08 Dec 2024 23:06:07 +0000
+Message-ID: <363371.rc1875074229@nixpkgs.nixlore.dev>
+In-Reply-To: <363371@nixpkgs.nixlore.dev>
+References: <363371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363391#pullrequestreview-2487315902
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363371#discussion_r1875074229
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/bk/bk7231tools/package.nix b/pkgs/by-name/bk/bk7231tools/package.nix
+
+Please rename the commit to `bk7231tools: init at 2.0.2`

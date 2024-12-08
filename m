@@ -1,19 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix kodi crosscompile
-Date: Sun, 08 Dec 2024 14:28:39 +0000
-Message-ID: <362865.c2526068486@nixpkgs.nixlore.dev>
-In-Reply-To: <362865@nixpkgs.nixlore.dev>
-References: <362865@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: ghostscript crosscompile (to armv7l) is broken
+Date: Sun, 08 Dec 2024 14:37:38 +0000
+Message-ID: <362981.c2526098436@nixpkgs.nixlore.dev>
+In-Reply-To: <362981@nixpkgs.nixlore.dev>
+References: <362981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362865#issuecomment-2526068486
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/362981#issuecomment-2526098436
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you split this into two commits; one where you split the vendored deps into separate drvs and one where you use the correct JDK?
-
-Also write in the commit title what each commit does, not what they intend. You can elaborate that this fixes cross in the rest of the commit message.
-
-Also please clarify whether you have tested this on unstable.
+@gcoremans can you try the change in https://github.com/NixOS/nixpkgs/pull/363237 and test if the `gs` binary works on your arm machine?

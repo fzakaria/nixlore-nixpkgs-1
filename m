@@ -1,47 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] melange: 0.18.1 -> 0.18.2
-Date: Sun, 08 Dec 2024 17:48:03 +0000
-Message-ID: <363303.patch.61bda5816a04@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] code-minimap: 0.6.7 -> 0.6.8
+Date: Sun, 08 Dec 2024 17:48:04 +0000
+Message-ID: <363303.patch.ce5597e421f4@nixpkgs.nixlore.dev>
 In-Reply-To: <363303@nixpkgs.nixlore.dev>
 References: <363303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363303/commits/61bda5816a046a4fbf04d1c5e02df81421f8fb73
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363303/commits/ce5597e421f40d2dde13c77c5bf2354986234950
 X-GitHub-Login: uncenter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/me/melange/package.nix | 6 +++---
+ pkgs/by-name/co/code-minimap/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/me/melange/package.nix b/pkgs/by-name/me/melange/package.nix
-index 67d21b7a3726..7713aa87fb6d 100644
---- a/pkgs/by-name/me/melange/package.nix
-+++ b/pkgs/by-name/me/melange/package.nix
-@@ -6,13 +6,13 @@
+diff --git a/pkgs/by-name/co/code-minimap/package.nix b/pkgs/by-name/co/code-minimap/package.nix
+index 726989ca8a94..749e2737b65a 100644
+--- a/pkgs/by-name/co/code-minimap/package.nix
++++ b/pkgs/by-name/co/code-minimap/package.nix
+@@ -8,16 +8,16 @@
  
- buildGoModule rec {
-   pname = "melange";
--  version = "0.18.1";
-+  version = "0.18.2";
+ rustPlatform.buildRustPackage rec {
+   pname = "code-minimap";
+-  version = "0.6.7";
++  version = "0.6.8";
  
    src = fetchFromGitHub {
-     owner = "chainguard-dev";
+     owner = "wfxr";
      repo = pname;
      rev = "v${version}";
--    hash = "sha256-VVEmW2NqSqJYvBTGkfgvBzViTKgIj1uWi5F0X1ztN1E=";
-+    hash = "sha256-DlFGB0uVAPUd9EqTWEQm1AKtUbTgm1z5ftENzPMkAz4=";
-     # populate values that require us to use git. By doing this in postFetch we
-     # can delete .git afterwards and maintain better reproducibility of the src.
-     leaveDotGit = true;
-@@ -25,7 +25,7 @@ buildGoModule rec {
-     '';
+-    sha256 = "sha256-d9qcSSiRv1I7NYuLrra5ShIUXT2HVeHGD0WPb+dnQCc=";
++    sha256 = "sha256-unf7gFc/tQiUw3VqQ0KC96Srxn1E27WsmJviSggaCF4=";
    };
  
--  vendorHash = "sha256-5d6T6MUeKPypjHwe1efK8rAujz/uIxEanMWeGhYvbc0=";
-+  vendorHash = "sha256-xOsxzDIk2tuPXDtf1k0604B3AYgxEH5iQ/YdDs2Aezs=";
+-  cargoHash = "sha256-5/UgEzkJw9XDgtS1jKyWh5ijTp3L+UQLuE5CXcyIgTs=";
++  cargoHash = "sha256-7RmYVg2mOGSdwvADXtbPupoRUUpyYUwYZFM7f24GxQU=";
  
-   subPackages = [ "." ];
+   buildInputs = lib.optional stdenv.hostPlatform.isDarwin libiconv;
  

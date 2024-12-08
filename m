@@ -1,17 +1,30 @@
-From: "alyraffauf" <alyraffauf@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] picard: add libsForQt5.kio to propogatedBuildInputs
-Date: Sun, 08 Dec 2024 15:48:31 +0000
-Message-ID: <362949.c2526190289@nixpkgs.nixlore.dev>
-In-Reply-To: <362949@nixpkgs.nixlore.dev>
-References: <362949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stochas: 1.3.12 -> 1.3.13
+Date: Sun, 08 Dec 2024 15:59:44 +0000
+Message-ID: <362837.r2487126174@nixpkgs.nixlore.dev>
+In-Reply-To: <362837@nixpkgs.nixlore.dev>
+References: <362837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362949#issuecomment-2526190289
-X-GitHub-Login: alyraffauf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362837#pullrequestreview-2487126174
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just tried Plasma, and cannot reproduce the issue there. I am assuming it is because KDE includes [kdePackages.kio](https://search.nixos.org/packages?channel=24.11&show=libsForQt5.kio&from=0&size=50&sort=relevance&type=packages&query=kio) by default.
+Approved.
 
-Off KDE, it's just broken for me. I imagine if you have KDE installed but log into a GNOME session it would work, it does seem to just come down to the missing dependency. If I install KDE, the issue goes away under Hyprland.  Any desktop that doesn't install a kio (qt5 or qt6) seems to have this problem.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 362837`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- stochas
+
+Reviewed-by: magnetophon <magnetophon@users.noreply.github.com>

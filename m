@@ -1,60 +1,37 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "Tom Herbers" <mail@tomherbers.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bird: 2.15.1 -> 2.16
-Date: Sun, 08 Dec 2024 00:47:56 +0000
-Message-ID: <362997@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bird: 2.15.1 -> 2.16
+Date: Sun, 08 Dec 2024 00:47:57 +0000
+Message-ID: <362997.patch.e7cb26c6e0ab@nixpkgs.nixlore.dev>
+In-Reply-To: <362997@nixpkgs.nixlore.dev>
+References: <362997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362997
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362997/commits/e7cb26c6e0abd90e7dc0fd330bf66e33af5f5dae
 X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog:
-
-- BFD: Set password per session
-- BFD: Accept zero checksum for IPv6-UDP
-- BMP: Refactoring and optimizations
-- OSPF: Allow loopback nexthop in OSPFv3-IPv4
-- RPKI: TCP-MD5 authentication option
-- Filters: Add enum types to filter grammar
-- CLI: Configurable additional control sockets
-- CLI: Timeformat command
-- CLI: Dump commands need a target file
-- ASPA support in filters, Static and RPKI
-- Formalized contributions and credits policy
-- Many bugfixes and improvements
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Changelog: https://gitlab.nic.cz/labs/bird/-/blob/v2.16/NEWS
 ---
+ pkgs/by-name/bi/bird/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/362997
-base-commit: ffd10023d76f0b9ca889c0c7228b86bd098802fb
+diff --git a/pkgs/by-name/bi/bird/package.nix b/pkgs/by-name/bi/bird/package.nix
+index b1e3c09db214..70a55af9829d 100644
+--- a/pkgs/by-name/bi/bird/package.nix
++++ b/pkgs/by-name/bi/bird/package.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "bird";
+-  version = "2.15.1";
++  version = "2.16";
+ 
+   src = fetchurl {
+     url = "ftp://bird.network.cz/pub/bird/${pname}-${version}.tar.gz";
+-    hash = "sha256-SOhcYi3hZHVsEy6netGoqVzJ/QE3/9DYgnRlic51x10=";
++    hash = "sha256-ZikRApOvbxcnlnEh1k+cjclO1hgcTvix3FHH/dZphxw=";
+   };
+ 
+   nativeBuildInputs = [ flex bison ];

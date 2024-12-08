@@ -1,40 +1,15 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.bidsschematools: 0.11.3.post3 -> 1.0.0
-Date: Sun, 08 Dec 2024 15:37:42 +0000
-Message-ID: <363258.patch.c60404282581@nixpkgs.nixlore.dev>
-In-Reply-To: <363258@nixpkgs.nixlore.dev>
-References: <363258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnmic: 0.39.0 -> 0.39.1
+Date: Sun, 08 Dec 2024 15:37:43 +0000
+Message-ID: <363200.merged.1733672263@nixpkgs.nixlore.dev>
+In-Reply-To: <363200@nixpkgs.nixlore.dev>
+References: <363200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363258/commits/c604042825816b01aad4f012b10cb5f168172f8b
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363200
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/bidsschematools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/bidsschematools/default.nix b/pkgs/development/python-modules/bidsschematools/default.nix
-index 40567f42658f..d9e75b998db7 100644
---- a/pkgs/development/python-modules/bidsschematools/default.nix
-+++ b/pkgs/development/python-modules/bidsschematools/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "bidsschematools";
--  version = "0.11.3.post3";
-+  version = "1.0.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "bidsschematools";
-     inherit version;
--    hash = "sha256-GGMNAEW/gyBaduVuzPN5+9hmHYp+XQJwG8KQBeVkKfc=";
-+    hash = "sha256-XqtCKtg3oqLCz5KihW9yk96fJ1uDcgag6qKCU9Bdqe4=";
-   };
- 
-   build-system = [
+Merged into master as bb5b58da73b67d3eff373e59ea9f648b1a512ef7.

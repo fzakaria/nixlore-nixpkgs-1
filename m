@@ -1,17 +1,16 @@
-From: "yzx9" <yzx9@users.noreply.github.com>
+From: "akgrant43" <akgrant43@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kanboard: init at 1.2.42
-Date: Sun, 08 Dec 2024 05:43:47 +0000
-Message-ID: <357229.c2525429771@nixpkgs.nixlore.dev>
-In-Reply-To: <357229@nixpkgs.nixlore.dev>
-References: <357229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lunarvim: fix alias neovim is still in node-packages.nix
+Date: Sun, 08 Dec 2024 13:32:41 +0000
+Message-ID: <357119.c2525903333@nixpkgs.nixlore.dev>
+In-Reply-To: <357119@nixpkgs.nixlore.dev>
+References: <357119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357229#issuecomment-2525429771
-X-GitHub-Login: yzx9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357119#issuecomment-2525903333
+X-GitHub-Login: akgrant43
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello @getchoo, could you take another look at this PR? I haven’t made any changes in the latest squashed commit.
-
-https://github.com/user-attachments/assets/32d79edd-29b9-4bc6-9d72-e2ce77cfa749
+I hit the issue in 24.11, like @olafkfreund.  Given the severity, shouldn't this be submitted for backporting to 24.11?
+I guess I can create the PR if appropriate (I haven't done created a PR for a backport before).

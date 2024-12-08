@@ -1,20 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport staging-24.11] python312Packages.waitress: 3.0.0 -> 3.0.2
-Date: Sun, 08 Dec 2024 10:10:43 +0000
-Message-ID: <363141@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python312Packages.waitress: 3.0.0 -> 3.0.1
+Date: Sun, 08 Dec 2024 10:10:44 +0000
+Message-ID: <363141.patch.20d1b43b7040@nixpkgs.nixlore.dev>
+In-Reply-To: <363141@nixpkgs.nixlore.dev>
+References: <363141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363141
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363141/commits/20d1b43b7040ec73b27dee2cd17dd05966cfc33b
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-24.11`, triggered by a label in #353141.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+Diff: https://github.com/Pylons/waitress/compare/v3.0.0...v3.0.1
+(cherry picked from commit 52fa1933c05e373a38b2f3271c3d4890a9138e14)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/363141
-base-commit: 36c7e610cab2cc580ba0f4e31a5c5f2b84e35242
+ pkgs/development/python-modules/waitress/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/waitress/default.nix b/pkgs/development/python-modules/waitress/default.nix
+index 933823a748c5..85b4a1a3d6b8 100644
+--- a/pkgs/development/python-modules/waitress/default.nix
++++ b/pkgs/development/python-modules/waitress/default.nix
+@@ -6,12 +6,12 @@
+ 
+ buildPythonPackage rec {
+   pname = "waitress";
+-  version = "3.0.0";
++  version = "3.0.1";
+   format = "setuptools";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-AF2kebBBNM3Z3WAtHufEnXneBTdhDWU2dMxsveIiuKE=";
++    hash = "sha256-7wwfAg2fEqUVxOxlwHkgpwJhOvytHb/cO87CVrbAcrM=";
+   };
+ 
+   doCheck = false;

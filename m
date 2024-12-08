@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "gabyx" <gabyx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux_xanmod_latest: 6.11.10 -> 6.11.11
-Date: Sun, 08 Dec 2024 16:03:00 +0000
-Message-ID: <362536.c2526196130@nixpkgs.nixlore.dev>
-In-Reply-To: <362536@nixpkgs.nixlore.dev>
-References: <362536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-town: 16.4.1 -> 16.7.0
+Date: Sun, 08 Dec 2024 16:48:50 +0000
+Message-ID: <362522.r2487144146@nixpkgs.nixlore.dev>
+In-Reply-To: <362522@nixpkgs.nixlore.dev>
+References: <362522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362536#issuecomment-2526196130
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362522#pullrequestreview-2487144146
+X-GitHub-Login: gabyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-24.11 with exitcode 1
+Approved.
+
+Reviewed-by: gabyx <gabyx@users.noreply.github.com>

@@ -1,24 +1,20 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] dotnet: migrate nuget lockfiles to JSON
-Date: Sun, 08 Dec 2024 08:25:41 +0000
-Message-ID: <362278.rc1874706973@nixpkgs.nixlore.dev>
-In-Reply-To: <362278.rc1874619832@nixpkgs.nixlore.dev>
-References: <362278@nixpkgs.nixlore.dev> <362278.rc1874619832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/filesystems: assert when `label` and `device` are set simultaneously
+Date: Sun, 08 Dec 2024 09:02:01 +0000
+Message-ID: <362481.c2525548069@nixpkgs.nixlore.dev>
+In-Reply-To: <362481@nixpkgs.nixlore.dev>
+References: <362481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362278#discussion_r1874706973
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362481#issuecomment-2525548069
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/openutau/deps.json b/pkgs/applications/audio/openutau/deps.json
-> @@ -0,0 +1,1207 @@
-> +[
-> +  {
-> +    "pname": "AsyncIO",
-> +    "version": "0.1.69",
-> +    "hash": "sha256-JQKq/U71NQTfPuUqj7z5bALe+d7G1o3GcI8kvVDxy6o="
-> +  },
+> While we are at it, https://github.com/NixOS/nixpkgs/pull/361418 broke some images I was building in CI, because I was assigning labels to temp filesystems. We may want to also add an exception if temp file systems are given labels, or override the behaviour of setting device for temp file systems if a label is set. Not sure what the right choice is here. Do labels actually do anything for temp filesystems? 
+> 
 
-This has no impact on entropy which is the only thing we care about w.r.t. git.
+Can you elaborate? What do you mean by temp filesystems?
+
+Setting the label while the device is also set did absolutely nothing before either, so I don't see how this can break something?

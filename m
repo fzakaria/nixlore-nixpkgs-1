@@ -1,15 +1,19 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "srounce" <srounce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsidplayfp: 2.11.0 -> 2.12.0
-Date: Sun, 08 Dec 2024 11:17:15 +0000
-Message-ID: <362232.c2525656182@nixpkgs.nixlore.dev>
-In-Reply-To: <362232@nixpkgs.nixlore.dev>
-References: <362232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] super-slicer: fix build with GCC 14
+Date: Sun, 08 Dec 2024 11:30:38 +0000
+Message-ID: <362194.r2486920108@nixpkgs.nixlore.dev>
+In-Reply-To: <362194@nixpkgs.nixlore.dev>
+References: <362194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362232#issuecomment-2525656182
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362194#pullrequestreview-2486920108
+X-GitHub-Login: srounce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/libsidplayfp/libsidplayfp/compare/v2.11.0...v2.12.0
+Approved.
+
+All three attributes (`super-slicer`, `super-slicer-beta`, `super-slicer-latest`) are building and functional again.
+
+Reviewed-by: srounce <srounce@users.noreply.github.com>

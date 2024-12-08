@@ -1,49 +1,24 @@
-From: "bkp5190" <bkp5190@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitlab-runner: 17.2.0 -> 17.6.0
-Date: Sun, 08 Dec 2024 19:34:20 +0000
-Message-ID: <356040.c2526345245@nixpkgs.nixlore.dev>
-In-Reply-To: <356040@nixpkgs.nixlore.dev>
-References: <356040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] globalprotect-openconnect: Reinstate v1
+Date: Sun, 08 Dec 2024 20:01:44 +0000
+Message-ID: <355758.c2526356706@nixpkgs.nixlore.dev>
+In-Reply-To: <355758@nixpkgs.nixlore.dev>
+References: <355758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356040#issuecomment-2526345245
-X-GitHub-Login: bkp5190
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355758#issuecomment-2526356706
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @bkp5190 : Some strange test fails:
-> 
-> 
-> 
-> ```
-> 
->        >              Error Trace:    /build/source/helpers/homedir/homedir_test.go:44
-> 
->        >                                                       /build/source/helpers/homedir/homedir_test.go:82
-> 
->        >               Error:          Target error should be in err chain:
-> 
->        >                                   expected: "homedir variable is not set"
-> 
->        >                                in chain:
-> 
->        >              Test:           TestFix/HOME_variable_is_not_set_and_homedir_value_is_empty
-> 
->        > FAIL
-> 
->        > FAIL gitlab.com/gitlab-org/gitlab-runner/helpers/homedir     0.005s
-> 
->        > FAIL
-> 
->        For full logs, run 'nix-store -l /nix/store/yg45yixbwa94mql6n0jxvvyrgzk9n13d-gitlab-runner-17.6.0.drv'.
-> 
->  ```
-> 
->  
-> 
->  on linux x86... do these passthru test work on your machine?
-> 
->  
+Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
 
-Yes they do, the other run is attached from linux x86
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.11
+git worktree add -d .worktree/backport-355758-to-release-24.11 origin/release-24.11
+cd .worktree/backport-355758-to-release-24.11
+git switch --create backport-355758-to-release-24.11
+git cherry-pick -x 8f2fa04fd99a0159c902f1d42e6b1633c4811ba1 0b399eef248af7b228c9c56ab73eddbd88c13e14 b6bac07973d4599fc86f8abc5c565a8bfc58edc7
+```

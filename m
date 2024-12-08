@@ -1,68 +1,48 @@
-From: "Codeleiche" <Codeleiche@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Odoo 17 can't generate PDF for print in Manufacturing
-Date: Sun, 08 Dec 2024 22:25:17 +0000
-Message-ID: <363387@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] nixos/xen: declarative `libxenlight`, part I
+Date: Sun, 08 Dec 2024 22:33:38 +0000
+Message-ID: <363388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/363387
-X-GitHub-Login: Codeleiche
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363388
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Describe the bug
-can't print Production Orders in Manufacturing Module
-## Steps To Reproduce
+- Splits up the Xen module into smaller files.
+- Makes the `oxenstored` configuration compliant with RFC 0042.
+- Creates the `xl` format generator.
+- Makes `/etc/xl.conf` configurable.
 
-Steps to reproduce the behavior:
+No guest stuff yet. That's part II.
 
-1. Open Manufacturing
-2. select one or more Manufacturing orders
-3. select print -> Production Order
+I would like to apologise in advance to whoever reviews `formats.nix`.
 
-```
-Traceback (most recent call last):
-  File "/nix/store/8w212ka7fwibc6nzmx75big1jpgqy9r9-python3.10-reportlab-4.2.4/lib/python3.10/site-packages/reportlab/graphics/renderPM.py", line 44, in _getPMBackend
-    import rlPyCairo as M
-ModuleNotFoundError: No module named 'rlPyCairo'
+## Things done
 
-During handling of the above exception, another exception occurred: ...
-```
-## Expected behavior
-
-Display PDF
-
-
-## Additional context
-
-Possible missing dependency but printing in any other Module works as expected
-
-## Metadata
-this path will be fetched (0.02 MiB download, 0.06 MiB unpacked):
-  /nix/store/m1p78gqlc0pw3sdbz3rdhklzm0g26g96-stdenv-linux
-copying path '/nix/store/m1p78gqlc0pw3sdbz3rdhklzm0g26g96-stdenv-linux' from 'https://cache.nixos.org'...
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.60, NixOS, 25.05 (Warbler), 25.05.20241207.22c3f2c`
- - multi-user?: `yes`
- - sandbox: `relaxed`
- - version: `nix-env (Nix) 2.25.2`
- - nixpkgs: `/nix/store/avxvalb7xf8x4avmrbcvn1vr5yy46kxs-source`
-
-## Notify maintainers
-
-@mkg20001
-@siriobalmelli 
+- Built on platform(s)
+  - [x] x86_64-linux
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/363387
+GitHub: https://github.com/NixOS/nixpkgs/pull/363388
+base-commit: 3311669969d3cb070a90bccd068f2c28d793c91b

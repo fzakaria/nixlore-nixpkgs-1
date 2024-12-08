@@ -1,19 +1,15 @@
-From: "linnnus" <linnnus@users.noreply.github.com>
+From: "mitya57" <mitya57@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Request: Support building `aflplusplus` on macOS
-Date: Mon, 25 Nov 2024 12:12:19 +0000
-Message-ID: <293605.c2497849695@nixpkgs.nixlore.dev>
-In-Reply-To: <293605@nixpkgs.nixlore.dev>
-References: <293605@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_aiosql:_10.1_=E2=86=92_10.2,_run_more_tests,_re?= =?utf-8?q?move_pg8000_from_propagatedBuildInputs?=
+Date: Sun, 08 Dec 2024 15:57:59 +0000
+Message-ID: <293718.closed.1733673479@nixpkgs.nixlore.dev>
+In-Reply-To: <293718@nixpkgs.nixlore.dev>
+References: <293718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293605#issuecomment-2497849695
-X-GitHub-Login: linnnus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293718
+X-GitHub-Login: mitya57
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would be willing to help out with an M1 Mac :^)
-
-AFL++ is a pretty big project though, so I'd probably need a bit of guidance with regards to how the different components relate to each other. My initial attempt at an `aarch64-darwin` derivation  is compiling but complains about a missing  `compiler-rt.o` at runtime.
-
-@Mindavi @madsmtm
+Closed without merging.

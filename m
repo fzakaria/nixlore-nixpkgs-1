@@ -1,12 +1,12 @@
 From: "GGG" <gggkiller2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] vscode-extensions.ms-dotnettools.csdevkit: 1.8.14 -> 1.14.14
-Date: Sun, 08 Dec 2024 10:52:30 +0000
-Message-ID: <363156.patch.8f267e81fa30@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] vscode-extensions.ms-dotnettools.csharp: 2.39.29 -> 2.55.29
+Date: Sun, 08 Dec 2024 10:52:31 +0000
+Message-ID: <363156.patch.620b6a067933@nixpkgs.nixlore.dev>
 In-Reply-To: <363156@nixpkgs.nixlore.dev>
 References: <363156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363156/commits/8f267e81fa30dabcfa08d1c5c1238e0a473772c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363156/commits/620b6a067933435bd080ce6b566ce52b7d89f123
 X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,31 +14,30 @@ Content-Transfer-Encoding: 8bit
 
 Also converted the dynamic info to a JSON file and implemented an update script to automatically update it.
 ---
- .../ms-dotnettools.csdevkit/default.nix       | 135 +++++----------
- .../ms-dotnettools.csdevkit/lockfile.json     |  39 +++++
- .../ms-dotnettools.csdevkit/update.sh         | 157 ++++++++++++++++++
- 3 files changed, 238 insertions(+), 93 deletions(-)
- create mode 100644 pkgs/applications/editors/vscode/extensions/ms-dotnettools.csdevkit/lockfile.json
- create mode 100755 pkgs/applications/editors/vscode/extensions/ms-dotnettools.csdevkit/update.sh
+ .../ms-dotnettools.csharp/default.nix         | 121 ++++----------
+ .../ms-dotnettools.csharp/lockfile.json       |  46 +++++
+ .../ms-dotnettools.csharp/update.sh           | 158 ++++++++++++++++++
+ 3 files changed, 240 insertions(+), 85 deletions(-)
+ create mode 100644 pkgs/applications/editors/vscode/extensions/ms-dotnettools.csharp/lockfile.json
+ create mode 100755 pkgs/applications/editors/vscode/extensions/ms-dotnettools.csharp/update.sh
 
-diff --git a/pkgs/applications/editors/vscode/extensions/ms-dotnettools.csdevkit/default.nix b/pkgs/applications/editors/vscode/extensions/ms-dotnettools.csdevkit/default.nix
-index 68a3673134ce..1f5b3bb39bff 100644
---- a/pkgs/applications/editors/vscode/extensions/ms-dotnettools.csdevkit/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/ms-dotnettools.csdevkit/default.nix
-@@ -1,125 +1,74 @@
+diff --git a/pkgs/applications/editors/vscode/extensions/ms-dotnettools.csharp/default.nix b/pkgs/applications/editors/vscode/extensions/ms-dotnettools.csharp/default.nix
+index 3e988c627219..9b4fcddebf1b 100644
+--- a/pkgs/applications/editors/vscode/extensions/ms-dotnettools.csharp/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/ms-dotnettools.csharp/default.nix
+@@ -1,111 +1,62 @@
  {
    lib,
--  icu,
--  openssl,
--  patchelf,
-   stdenv,
++  stdenv,
    vscode-utils,
+-  patchelf,
 +  autoPatchelfHook,
-+  icu,
-+  openssl,
+   icu,
+-  stdenv,
+   openssl,
 +  libz,
 +  glibc,
-+  libxml2,
+   coreutils,
  }:
  let
    inherit (stdenv.hostPlatform) system;
@@ -46,45 +45,42 @@ index 68a3673134ce..1f5b3bb39bff 100644
  
 +  lockfile = lib.importJSON ./lockfile.json;
    extInfo =
+-    let
+-      baseBins = [
+-        ".roslyn/Microsoft.CodeAnalysis.LanguageServer"
+-        ".razor/rzls"
+-      ];
+-      linuxBins = baseBins ++ [
+-        ".debugger/vsdbg-ui"
+-        ".debugger/vsdbg"
+-      ];
+-      darwinBins = baseBins ++ [
+-        ".debugger/x86_64/vsdbg-ui"
+-        ".debugger/x86_64/vsdbg"
+-      ];
+-    in
 -    {
 -      x86_64-linux = {
 -        arch = "linux-x64";
--        hash = "sha256-yPenOk2sKt3DGmb69Ewbz8YT5KU371wizLdqfHCxBfg=";
--        binaries = [
--          "components/vs-green-server/platforms/linux-x64/node_modules/@microsoft/servicehub-controller-net60.linux-x64/Microsoft.ServiceHub.Controller"
--          "components/vs-green-server/platforms/linux-x64/node_modules/@microsoft/visualstudio-code-servicehost.linux-x64/Microsoft.VisualStudio.Code.ServiceHost"
--          "components/vs-green-server/platforms/linux-x64/node_modules/@microsoft/visualstudio-reliability-monitor.linux-x64/Microsoft.VisualStudio.Reliability.Monitor"
--          "components/vs-green-server/platforms/linux-x64/node_modules/@microsoft/visualstudio-server.linux-x64/Microsoft.VisualStudio.Code.Server"
--        ];
+-        hash = "sha256-uCayu7WU+qqiCDxxfO4j1aOypP+O49uNZMnfwq+hO4k=";
+-        binaries = linuxBins;
 -      };
 -      aarch64-linux = {
 -        arch = "linux-arm64";
--        hash = "sha256-zjGyewO5Ss0kBr2GyWa/sBPy1K21MrNsIwzDBjGKlCc=";
--        binaries = [
--          "components/vs-green-server/platforms/linux-arm64/node_modules/@microsoft/servicehub-controller-net60.linux-arm64/Microsoft.ServiceHub.Controller"
--          "components/vs-green-server/platforms/linux-arm64/node_modules/@microsoft/visualstudio-code-servicehost.linux-arm64/Microsoft.VisualStudio.Code.ServiceHost"
--          "components/vs-green-server/platforms/linux-arm64/node_modules/@microsoft/visualstudio-reliability-monitor.linux-arm64/Microsoft.VisualStudio.Reliability.Monitor"
--          "components/vs-green-server/platforms/linux-arm64/node_modules/@microsoft/visualstudio-server.linux-arm64/Microsoft.VisualStudio.Code.Server"
--        ];
+-        hash = "sha256-b4Q3JWNdZtLlgxMUBpu+5ppJDILxjPHBZeMxsQHiDa0=";
+-        binaries = linuxBins;
 -      };
 -      x86_64-darwin = {
 -        arch = "darwin-x64";
--        hash = "sha256-nhX04v+r8IbUJ5Uoryuxvthn07MAoncDr5dxptlv9GM=";
--        binaries = [
--          "components/vs-green-server/platforms/darwin-x64/node_modules/@microsoft/servicehub-controller-net60.darwin-x64/Microsoft.ServiceHub.Controller"
--          "components/vs-green-server/platforms/darwin-x64/node_modules/@microsoft/visualstudio-code-servicehost.darwin-x64/Microsoft.VisualStudio.Code.ServiceHost"
--          "components/vs-green-server/platforms/darwin-x64/node_modules/@microsoft/visualstudio-reliability-monitor.darwin-x64/Microsoft.VisualStudio.Reliability.Monitor"
--          "components/vs-green-server/platforms/darwin-x64/node_modules/@microsoft/visualstudio-server.darwin-x64/Microsoft.VisualStudio.Code.Server"
--        ];
+-        hash = "sha256-uVI2PmHfhmuQMTCbwrGuLamC1DyjeLCZf41pjT891GE=";
+-        binaries = darwinBins;
 -      };
 -      aarch64-darwin = {
 -        arch = "darwin-arm64";
--        hash = "sha256-IvH2wmaiw/TAMzuaFg+5gsKxjnp+Hi3PQnGLXp1KEHM=";
--        binaries = [
--          "components/vs-green-server/platforms/darwin-arm64/node_modules/@microsoft/servicehub-controller-net60.darwin-arm64/Microsoft.ServiceHub.Controller"
--          "components/vs-green-server/platforms/darwin-arm64/node_modules/@microsoft/visualstudio-code-servicehost.darwin-arm64/Microsoft.VisualStudio.Code.ServiceHost"
--          "components/vs-green-server/platforms/darwin-arm64/node_modules/@microsoft/visualstudio-reliability-monitor.darwin-arm64/Microsoft.VisualStudio.Reliability.Monitor"
--          "components/vs-green-server/platforms/darwin-arm64/node_modules/@microsoft/visualstudio-server.darwin-arm64/Microsoft.VisualStudio.Code.Server"
+-        hash = "sha256-zNSvznX7nYTBexlkD49t3Ne66/u3paecZJZwMuPmSf4=";
+-        binaries = darwinBins ++ [
+-          ".debugger/arm64/vsdbg-ui"
+-          ".debugger/arm64/vsdbg"
 -        ];
 -      };
 -    }
@@ -105,21 +101,17 @@ index 68a3673134ce..1f5b3bb39bff 100644
  in
  buildVscodeMarketplaceExtension {
    mktplcRef = {
-     name = "csdevkit";
+     name = "csharp";
      publisher = "ms-dotnettools";
--    version = "1.8.14";
+-    version = "2.39.29";
 +    inherit (lockfile) version;
      inherit (extInfo) hash arch;
    };
-   sourceRoot = "extension"; # This has more than one folder.
  
 -  nativeBuildInputs = [ patchelf ];
 -
 -  postPatch =
 -    ''
--      declare ext_unique_id
--      ext_unique_id="$(basename "$out" | head -c 32)"
--
 -      patchelf_add_icu_as_needed() {
 -        declare elf="''${1?}"
 -        declare icu_major_v="${lib.head (lib.splitVersion (lib.getVersion icu.name))}"
@@ -128,23 +120,20 @@ index 68a3673134ce..1f5b3bb39bff 100644
 -          patchelf --add-needed "lib''${icu_lib}.so.$icu_major_v" "$elf"
 -        done
 -      }
+-
+-      patchelf_common() {
+-        declare elf="''${1?}"
 +  nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [ autoPatchelfHook ];
 +  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
 +    (lib.getLib stdenv.cc.cc) # libstdc++.so.6
 +    (lib.getLib glibc) # libgcc_s.so.1
-+    (lib.getLib libxml2) # libxml2.so.2
++    (lib.getLib libz) # libz.so.1
 +  ];
 +  runtimeDependencies = lib.optionals stdenv.hostPlatform.isLinux [
 +    (lib.getLib openssl) # libopenssl.so.3
 +    (lib.getLib icu) # libicui18n.so libicuuc.so
 +    (lib.getLib libz) # libz.so.1
 +  ];
- 
--      patchelf_common() {
--        declare elf="''${1?}"
-+  postPatch = ''
-+    declare ext_unique_id
-+    ext_unique_id="$(basename "$out" | head -c 32)"
  
 -        patchelf_add_icu_as_needed "$elf"
 -        patchelf --add-needed "libssl.so" "$elf"
@@ -158,13 +147,12 @@ index 68a3673134ce..1f5b3bb39bff 100644
 -          }:\$ORIGIN" \
 -          "$elf"
 -      }
++  postPatch = ''
 +    substituteInPlace dist/extension.js \
-+      --replace-fail 'e.extensionPath,"cache"' 'require("os").tmpdir(),"'"$ext_unique_id"'"' \
-+      --replace-fail 't.setExecuteBit=async function(e){if("win32"!==process.platform){const t=o.join(e[a.SERVICEHUB_CONTROLLER_COMPONENT_NAME],"Microsoft.ServiceHub.Controller"),r=o.join(e[a.SERVICEHUB_HOST_COMPONENT_NAME],(0,a.getServiceHubHostEntrypointName)()),n=[(0,a.getServerPath)(e),t,r,(0,c.getReliabilityMonitorPath)(e)];await Promise.all(n.map((e=>(0,i.chmod)(e,"0755"))))}}' 't.setExecuteBit=async function(e){}'
++      --replace-fail 'uname -m' '${lib.getExe' coreutils "uname"} -m'
  
 -      substituteInPlace dist/extension.js \
--        --replace 'e.extensionPath,"cache"' 'require("os").tmpdir(),"'"$ext_unique_id"'"' \
--        --replace 't.setExecuteBit=async function(e){if("win32"!==process.platform){const t=i.join(e[a.SERVICEHUB_CONTROLLER_COMPONENT_NAME],"Microsoft.ServiceHub.Controller"),n=i.join(e[a.SERVICEHUB_HOST_COMPONENT_NAME],(0,a.getServiceHubHostEntrypointName)()),r=[(0,a.getServerPath)(e),t,n,(0,c.getReliabilityMonitorPath)(e)];await Promise.all(r.map((e=>(0,o.chmod)(e,"0755"))))}}' 't.setExecuteBit=async function(e){}'
+-        --replace 'uname -m' '${lib.getExe' coreutils "uname"} -m'
 +    chmod +x ${lib.escapeShellArgs extInfo.binaries}
 +  '';
  
@@ -184,76 +172,76 @@ index 68a3673134ce..1f5b3bb39bff 100644
 +  passthru.updateScript = ./update.sh;
  
    meta = {
-     changelog = "https://marketplace.visualstudio.com/items/ms-dotnettools.csdevkit/changelog";
-     description = "Official Visual Studio Code extension for C# from Microsoft";
-     downloadPage = "https://marketplace.visualstudio.com/items?itemName=ms-dotnettools.csdevkit";
-     license = lib.licenses.unfree;
--    maintainers = [ lib.maintainers.ggg ];
-+    maintainers = with lib.maintainers; [ ggg ];
-     platforms = [
-       "x86_64-linux"
-       "aarch64-linux"
-diff --git a/pkgs/applications/editors/vscode/extensions/ms-dotnettools.csdevkit/lockfile.json b/pkgs/applications/editors/vscode/extensions/ms-dotnettools.csdevkit/lockfile.json
+     description = "Official C# support for Visual Studio Code";
+diff --git a/pkgs/applications/editors/vscode/extensions/ms-dotnettools.csharp/lockfile.json b/pkgs/applications/editors/vscode/extensions/ms-dotnettools.csharp/lockfile.json
 new file mode 100644
-index 000000000000..18be5d2a051b
+index 000000000000..631e2520f818
 --- /dev/null
-+++ b/pkgs/applications/editors/vscode/extensions/ms-dotnettools.csdevkit/lockfile.json
-@@ -0,0 +1,39 @@
++++ b/pkgs/applications/editors/vscode/extensions/ms-dotnettools.csharp/lockfile.json
+@@ -0,0 +1,46 @@
 +{
-+  "version": "1.14.14",
++  "version": "2.55.29",
 +  "linux-x64": {
-+    "hash": "sha256-kblLJbiDSYC9uVhzKLgcdck1TJZa4vI6Rwvc9ZNSDEg=",
++    "hash": "sha256-3RQk5VNrI2sSUBCBfRTEsxjLqZkpoTELt/v+CIp94QU=",
 +    "binaries": [
-+      "components/vs-green-server/platforms/linux-x64/node_modules/@microsoft/servicehub-controller-net60.linux-x64/Microsoft.ServiceHub.Controller",
-+      "components/vs-green-server/platforms/linux-x64/node_modules/@microsoft/visualstudio-code-servicehost.linux-x64/Microsoft.VisualStudio.Code.ServiceHost",
-+      "components/vs-green-server/platforms/linux-x64/node_modules/@microsoft/visualstudio-reliability-monitor.linux-x64/Microsoft.VisualStudio.Reliability.Monitor",
-+      "components/vs-green-server/platforms/linux-x64/node_modules/@microsoft/visualstudio-server.linux-x64/Microsoft.VisualStudio.Code.Server"
++      ".debugger/createdump",
++      ".debugger/vsdbg",
++      ".debugger/vsdbg-ui",
++      ".razor/rzls",
++      ".roslyn/Microsoft.CodeAnalysis.LanguageServer"
 +    ]
 +  },
 +  "linux-arm64": {
-+    "hash": "sha256-yvmcAtb1t1jq3zLsvIrSZLBIGAy/OkOy8LabFgbl04o=",
++    "hash": "sha256-p8VbpeLtGDO3TKpjY9EuqDVyCDvZaQe9+KeAMTMulDc=",
 +    "binaries": [
-+      "components/vs-green-server/platforms/linux-arm64/node_modules/@microsoft/servicehub-controller-net60.linux-arm64/Microsoft.ServiceHub.Controller",
-+      "components/vs-green-server/platforms/linux-arm64/node_modules/@microsoft/visualstudio-code-servicehost.linux-arm64/Microsoft.VisualStudio.Code.ServiceHost",
-+      "components/vs-green-server/platforms/linux-arm64/node_modules/@microsoft/visualstudio-reliability-monitor.linux-arm64/Microsoft.VisualStudio.Reliability.Monitor",
-+      "components/vs-green-server/platforms/linux-arm64/node_modules/@microsoft/visualstudio-server.linux-arm64/Microsoft.VisualStudio.Code.Server"
++      ".debugger/createdump",
++      ".debugger/vsdbg",
++      ".debugger/vsdbg-ui",
++      ".razor/rzls",
++      ".roslyn/Microsoft.CodeAnalysis.LanguageServer"
 +    ]
 +  },
 +  "darwin-x64": {
-+    "hash": "sha256-CABphtcOMxCFYUfzRBcBx3tgL5aKTtEiZj4dikIni50=",
++    "hash": "sha256-r85BNsxIXuQD20kjgqBvCLzTof4ExYDfbKG0zHaR86o=",
 +    "binaries": [
-+      "components/vs-green-server/platforms/darwin-x64/node_modules/@microsoft/servicehub-controller-net60.darwin-x64/Microsoft.ServiceHub.Controller",
-+      "components/vs-green-server/platforms/darwin-x64/node_modules/@microsoft/visualstudio-code-servicehost.darwin-x64/Microsoft.VisualStudio.Code.ServiceHost",
-+      "components/vs-green-server/platforms/darwin-x64/node_modules/@microsoft/visualstudio-reliability-monitor.darwin-x64/Microsoft.VisualStudio.Reliability.Monitor",
-+      "components/vs-green-server/platforms/darwin-x64/node_modules/@microsoft/visualstudio-server.darwin-x64/Microsoft.VisualStudio.Code.Server"
++      ".debugger/x86_64/createdump",
++      ".debugger/x86_64/vsdbg",
++      ".debugger/x86_64/vsdbg-ui",
++      ".razor/rzls",
++      ".roslyn/Microsoft.CodeAnalysis.LanguageServer"
 +    ]
 +  },
 +  "darwin-arm64": {
-+    "hash": "sha256-dGoLB9bmEUsbF18Mp7DZfMp18BHBKmyVAGFjjKm9J58=",
++    "hash": "sha256-p56EkUDxsukTx0FCCE2OrUBk3t2zj/kU6cdUVqdpfb8=",
 +    "binaries": [
-+      "components/vs-green-server/platforms/darwin-arm64/node_modules/@microsoft/servicehub-controller-net60.darwin-arm64/Microsoft.ServiceHub.Controller",
-+      "components/vs-green-server/platforms/darwin-arm64/node_modules/@microsoft/visualstudio-code-servicehost.darwin-arm64/Microsoft.VisualStudio.Code.ServiceHost",
-+      "components/vs-green-server/platforms/darwin-arm64/node_modules/@microsoft/visualstudio-reliability-monitor.darwin-arm64/Microsoft.VisualStudio.Reliability.Monitor",
-+      "components/vs-green-server/platforms/darwin-arm64/node_modules/@microsoft/visualstudio-server.darwin-arm64/Microsoft.VisualStudio.Code.Server"
++      ".debugger/arm64/createdump",
++      ".debugger/arm64/vsdbg",
++      ".debugger/arm64/vsdbg-ui",
++      ".debugger/x86_64/createdump",
++      ".debugger/x86_64/vsdbg",
++      ".debugger/x86_64/vsdbg-ui",
++      ".razor/rzls",
++      ".roslyn/Microsoft.CodeAnalysis.LanguageServer"
 +    ]
 +  }
 +}
-diff --git a/pkgs/applications/editors/vscode/extensions/ms-dotnettools.csdevkit/update.sh b/pkgs/applications/editors/vscode/extensions/ms-dotnettools.csdevkit/update.sh
+diff --git a/pkgs/applications/editors/vscode/extensions/ms-dotnettools.csharp/update.sh b/pkgs/applications/editors/vscode/extensions/ms-dotnettools.csharp/update.sh
 new file mode 100755
-index 000000000000..650381998541
+index 000000000000..4d45e02b5b1f
 --- /dev/null
-+++ b/pkgs/applications/editors/vscode/extensions/ms-dotnettools.csdevkit/update.sh
-@@ -0,0 +1,157 @@
++++ b/pkgs/applications/editors/vscode/extensions/ms-dotnettools.csharp/update.sh
+@@ -0,0 +1,158 @@
 +#!/usr/bin/env nix-shell
 +#!nix-shell -I nixpkgs=./. -i bash -p curl coreutils jq nix unzip
 +# shellcheck shell=bash
 +set -euo pipefail
 +shopt -s globstar
++shopt -s dotglob
 +
 +export LC_ALL=C
 +
 +PUBLISHER=ms-dotnettools
-+EXTENSION=csdevkit
++EXTENSION=csharp
 +LOCKFILE=pkgs/applications/editors/vscode/extensions/$PUBLISHER.$EXTENSION/lockfile.json
 +
 +response=$(curl -s 'https://marketplace.visualstudio.com/_apis/public/gallery/extensionquery' \

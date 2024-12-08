@@ -1,41 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/45] python312Packages.zigpy: 0.72.0 -> 0.73.1
-Date: Sun, 08 Dec 2024 16:08:08 +0000
-Message-ID: <363268.patch.bfdf5ea595ba@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/45] python312Packages.zha-quirks: 0.0.124 -> 0.0.125
+Date: Sun, 08 Dec 2024 16:08:09 +0000
+Message-ID: <363268.patch.351da71282b8@nixpkgs.nixlore.dev>
 In-Reply-To: <363268@nixpkgs.nixlore.dev>
 References: <363268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363268/commits/bfdf5ea595ba0111468310753be417d530ca805f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363268/commits/351da71282b85c66d0ddc58c9391039a56df6fd4
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/zigpy/zigpy/releases/tag/0.73.1
+https://github.com/zigpy/zha-device-handlers/releases/tag/0.0.125
 ---
- pkgs/development/python-modules/zigpy/default.nix | 4 ++--
+ pkgs/development/python-modules/zha-quirks/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/zigpy/default.nix b/pkgs/development/python-modules/zigpy/default.nix
-index 62055ba30e50..018074851fc4 100644
---- a/pkgs/development/python-modules/zigpy/default.nix
-+++ b/pkgs/development/python-modules/zigpy/default.nix
-@@ -27,7 +27,7 @@
+diff --git a/pkgs/development/python-modules/zha-quirks/default.nix b/pkgs/development/python-modules/zha-quirks/default.nix
+index 8946613f81b9..0faa301aaf5c 100644
+--- a/pkgs/development/python-modules/zha-quirks/default.nix
++++ b/pkgs/development/python-modules/zha-quirks/default.nix
+@@ -12,7 +12,7 @@
  
  buildPythonPackage rec {
-   pname = "zigpy";
--  version = "0.72.0";
-+  version = "0.73.1";
+   pname = "zha-quirks";
+-  version = "0.0.124";
++  version = "0.0.125";
    pyproject = true;
  
-   disabled = pythonOlder "3.9";
-@@ -36,7 +36,7 @@ buildPythonPackage rec {
+   disabled = pythonOlder "3.12";
+@@ -21,7 +21,7 @@ buildPythonPackage rec {
      owner = "zigpy";
-     repo = "zigpy";
+     repo = "zha-device-handlers";
      rev = "refs/tags/${version}";
--    hash = "sha256-q8YyAFBhY60ZK8tHSJnTU6gbDP3ifT1MAAbpYf3EIJA=";
-+    hash = "sha256-Fb5rZhxd93QY0TYJTTLXEaqlxk3JdlIOun5FB7wJbSE=";
+-    hash = "sha256-dRO5fbvFMy3g/3wxGvVHJ5lPwyWOpnZ/0Qz5wM6Rii8=";
++    hash = "sha256-Tqt+ydp7Vr3pWBQ0T5B0CV+bfX+0yRXynEhD01afY/w=";
    };
  
    postPatch = ''

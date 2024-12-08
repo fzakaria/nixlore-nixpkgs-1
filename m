@@ -1,47 +1,62 @@
-From: "WGUNDERWOOD" <WGUNDERWOOD@users.noreply.github.com>
+From: "William G Underwood" <42812654+WGUNDERWOOD@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tex-fmt: 0.4.7 -> 0.5.1
-Date: Sun, 08 Dec 2024 13:27:59 +0000
-Message-ID: <363212@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tex-fmt: 0.4.7 -> 0.5.1
+Date: Sun, 08 Dec 2024 13:28:00 +0000
+Message-ID: <363212.patch.1a056e8bfe1d@nixpkgs.nixlore.dev>
+In-Reply-To: <363212@nixpkgs.nixlore.dev>
+References: <363212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363212
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363212/commits/1a056e8bfe1db4d3045414dc6e732a96f6579d58
 X-GitHub-Login: WGUNDERWOOD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR adds support for man pages and shell completion, as well as a package version update.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/te/tex-fmt/package.nix | 18 +++++++++++++++---
+ 1 file changed, 15 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/363212
-base-commit: a4cb0cad42ccf1b8fbe517721353e957bb314dfa
+diff --git a/pkgs/by-name/te/tex-fmt/package.nix b/pkgs/by-name/te/tex-fmt/package.nix
+index f1a44bfda5fc..8a48ffb6f6f3 100644
+--- a/pkgs/by-name/te/tex-fmt/package.nix
++++ b/pkgs/by-name/te/tex-fmt/package.nix
+@@ -2,24 +2,36 @@
+   lib,
+   fetchFromGitHub,
+   rustPlatform,
++  installShellFiles,
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "tex-fmt";
+-  version = "0.4.7";
++  version = "0.5.1";
+ 
+   src = fetchFromGitHub {
+     owner = "WGUNDERWOOD";
+     repo = "tex-fmt";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-jVrd3yZ07+ppsdt+8sNKX1rdmU+UiRCyx80EMXdoK54=";
++    hash = "sha256-LeoV500tnvnvl869NXi4b4LpBvX1FclYJzYAcC0QVRo=";
+   };
+ 
+-  cargoHash = "sha256-XQ1oEF+axp8pC6OkLlab1qI7RJeAyeSb58oChgaaS1s=";
++  cargoHash = "sha256-jjBPGrdCJ3zk/kuIImEXkZTI5+492yekt5+iNyYhHGM=";
++
++  nativeBuildInputs = [ installShellFiles ];
++
++  postInstall = ''
++    installManPage man/tex-fmt.1
++    installShellCompletion \
++      --bash completion/tex-fmt.bash \
++      --fish completion/tex-fmt.fish \
++      --zsh completion/_tex-fmt
++  '';
+ 
+   meta = {
+     description = "LaTeX formatter written in Rust";
+     homepage = "https://github.com/WGUNDERWOOD/tex-fmt";
++    changelog = "https://github.com/WGUNDERWOOD/tex-fmt/releases/tag/v${version}";
+     license = lib.licenses.mit;
+     mainProgram = "tex-fmt";
+     maintainers = with lib.maintainers; [ wgunderwood ];

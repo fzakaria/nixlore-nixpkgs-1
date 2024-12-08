@@ -1,42 +1,112 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tdl: 0.17.7 -> 0.18.3
-Date: Sun, 08 Dec 2024 10:32:20 +0000
-Message-ID: <363149.patch.259d4e3a9d8b@nixpkgs.nixlore.dev>
-In-Reply-To: <363149@nixpkgs.nixlore.dev>
-References: <363149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.equinox: 0.11.9 -> 0.11.10
+Date: Sun, 08 Dec 2024 10:33:27 +0000
+Message-ID: <363128.c2525580423@nixpkgs.nixlore.dev>
+In-Reply-To: <363128@nixpkgs.nixlore.dev>
+References: <363128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363149/commits/259d4e3a9d8b00e167a6a569f3b522eef78e083e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363128#issuecomment-2525580423
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/td/tdl/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/td/tdl/package.nix b/pkgs/by-name/td/tdl/package.nix
-index a02c113df614..3eca5012ea1f 100644
---- a/pkgs/by-name/td/tdl/package.nix
-+++ b/pkgs/by-name/td/tdl/package.nix
-@@ -5,16 +5,16 @@
- }:
- buildGoModule rec {
-   pname = "tdl";
--  version = "0.17.7";
-+  version = "0.18.3";
- 
-   src = fetchFromGitHub {
-     owner = "iyear";
-     repo = "tdl";
-     rev = "v${version}";
--    hash = "sha256-1dRZdLHSZo4d6kE8qdyyk8Va4VUVxw3LiiWaz4lGpPQ=";
-+    hash = "sha256-/aZ85FLGlNVfHG/LyfbvxBdZlne/s3ktw7RNmKeNSeI=";
-   };
- 
--  vendorHash = "sha256-4lTbDMJkABZC1Slf9YhNZHXECbRhMbck2mqeIfog/aU=";
-+  vendorHash = "sha256-o1GVra4kbjkLtFkoqK+8We/Ov+JHsEI+4jJYX5tPimM=";
- 
-   ldflags = [
-     "-s"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 363128`
+
+---
+### `x86_64-linux`
+
+  :x: 8 packages failed to build:
+
+- python311Packages.lineax
+- python311Packages.lineax.dist
+- python311Packages.optimistix
+- python311Packages.optimistix.dist
+- python312Packages.lineax
+- python312Packages.lineax.dist
+- python312Packages.optimistix
+- python312Packages.optimistix.dist
+
+  :white_check_mark: 8 packages built:
+
+- python311Packages.equinox
+- python311Packages.equinox.dist
+- python311Packages.flowmc
+- python311Packages.flowmc.dist
+- python312Packages.equinox
+- python312Packages.equinox.dist
+- python312Packages.flowmc
+- python312Packages.flowmc.dist
+
+---
+### `aarch64-linux`
+
+  :x: 8 packages failed to build:
+
+- python311Packages.lineax
+- python311Packages.lineax.dist
+- python311Packages.optimistix
+- python311Packages.optimistix.dist
+- python312Packages.lineax
+- python312Packages.lineax.dist
+- python312Packages.optimistix
+- python312Packages.optimistix.dist
+
+  :white_check_mark: 8 packages built:
+
+- python311Packages.equinox
+- python311Packages.equinox.dist
+- python311Packages.flowmc
+- python311Packages.flowmc.dist
+- python312Packages.equinox
+- python312Packages.equinox.dist
+- python312Packages.flowmc
+- python312Packages.flowmc.dist
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 12 packages marked as broken and skipped:
+
+- python311Packages.equinox
+- python311Packages.equinox.dist
+- python311Packages.lineax
+- python311Packages.lineax.dist
+- python311Packages.optimistix
+- python311Packages.optimistix.dist
+- python312Packages.equinox
+- python312Packages.equinox.dist
+- python312Packages.lineax
+- python312Packages.lineax.dist
+- python312Packages.optimistix
+- python312Packages.optimistix.dist
+
+---
+### `aarch64-darwin`
+
+  :x: 8 packages failed to build:
+
+- python311Packages.lineax
+- python311Packages.lineax.dist
+- python311Packages.optimistix
+- python311Packages.optimistix.dist
+- python312Packages.lineax
+- python312Packages.lineax.dist
+- python312Packages.optimistix
+- python312Packages.optimistix.dist
+
+  :white_check_mark: 8 packages built:
+
+- python311Packages.equinox
+- python311Packages.equinox.dist
+- python311Packages.flowmc
+- python311Packages.flowmc.dist
+- python312Packages.equinox
+- python312Packages.equinox.dist
+- python312Packages.flowmc
+- python312Packages.flowmc.dist

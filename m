@@ -1,36 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] plemoljp-hs: 1.7.1 -> 2.0.0
-Date: Sun, 08 Dec 2024 17:48:18 +0000
-Message-ID: <363303.patch.e40abd1e7335@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] opensnitch: 1.6.6 -> 1.6.7
+Date: Sun, 08 Dec 2024 17:48:19 +0000
+Message-ID: <363303.patch.d4dbec91c607@nixpkgs.nixlore.dev>
 In-Reply-To: <363303@nixpkgs.nixlore.dev>
 References: <363303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363303/commits/e40abd1e7335dc59ff24c1e1b83c511581ce7ff9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363303/commits/d4dbec91c6073e4394c992016b6702d79b100ff9
 X-GitHub-Login: uncenter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pl/plemoljp-hs/package.nix | 4 ++--
+ pkgs/by-name/op/opensnitch/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/pl/plemoljp-hs/package.nix b/pkgs/by-name/pl/plemoljp-hs/package.nix
-index c459c6a39c04..0da758e64ead 100644
---- a/pkgs/by-name/pl/plemoljp-hs/package.nix
-+++ b/pkgs/by-name/pl/plemoljp-hs/package.nix
-@@ -6,11 +6,11 @@
+diff --git a/pkgs/by-name/op/opensnitch/package.nix b/pkgs/by-name/op/opensnitch/package.nix
+index 7049120e3985..23f6590e37c4 100644
+--- a/pkgs/by-name/op/opensnitch/package.nix
++++ b/pkgs/by-name/op/opensnitch/package.nix
+@@ -31,13 +31,13 @@ let
+ in
+ buildGoModule rec {
+   pname = "opensnitch";
+-  version = "1.6.6";
++  version = "1.6.7";
  
- stdenvNoCC.mkDerivation rec {
-   pname = "plemoljp-hs";
--  version = "1.7.1";
-+  version = "2.0.0";
- 
-   src = fetchzip {
-     url = "https://github.com/yuru7/PlemolJP/releases/download/v${version}/PlemolJP_HS_v${version}.zip";
--    hash = "sha256-JbuKBU1TT0qE89N61jX+WF25PBRHo/RSAtdPa5Ni8og=";
-+    hash = "sha256-0p1orGKMKYiIZymAtbHp87DoS89ir9SbYfhs1Ki1JbE=";
+   src = fetchFromGitHub {
+     owner = "evilsocket";
+     repo = "opensnitch";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-pJPpkXRp7cby6Mvc7IzxH9u6MY4PcrRPkimTw3je6iI=";
++    hash = "sha256-2BwFCRbVvs7pAM5SnhynWws2+QthB/F9V6DYPViDICU=";
    };
  
-   installPhase = ''
+   postPatch = ''

@@ -1,12 +1,12 @@
 From: "boltzmannrain" <boltzmannrain@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bazel_8: init at 8.1.1
-Date: Sun, 08 Dec 2024 22:01:46 +0000
-Message-ID: <362414.c2526402359@nixpkgs.nixlore.dev>
+Date: Sun, 08 Dec 2024 22:20:51 +0000
+Message-ID: <362414.c2526409793@nixpkgs.nixlore.dev>
 In-Reply-To: <362414@nixpkgs.nixlore.dev>
 References: <362414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362414#issuecomment-2526402359
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362414#issuecomment-2526409793
 X-GitHub-Login: boltzmannrain
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

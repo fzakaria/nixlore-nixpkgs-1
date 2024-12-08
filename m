@@ -1,15 +1,15 @@
-From: "boltzmannrain" <boltzmannrain@users.noreply.github.com>
+From: "danielbarter" <danielbarter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel_8: init at 8.1.1
-Date: Sun, 08 Dec 2024 22:41:59 +0000
-Message-ID: <362414.c2526417978@nixpkgs.nixlore.dev>
-In-Reply-To: <362414@nixpkgs.nixlore.dev>
-References: <362414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/filesystems: assert when `label` and `device` are set simultaneously
+Date: Sun, 08 Dec 2024 23:01:35 +0000
+Message-ID: <362481.c2526425606@nixpkgs.nixlore.dev>
+In-Reply-To: <362481@nixpkgs.nixlore.dev>
+References: <362481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362414#issuecomment-2526417978
-X-GitHub-Login: boltzmannrain
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362481#issuecomment-2526425606
+X-GitHub-Login: danielbarter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build bazel_8
+@r-vdp: yep makes sense to address in a separate PR (if at all). Just wanted to bring it up so others know about it!

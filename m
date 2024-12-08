@@ -1,29 +1,19 @@
 From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] autobrr: init at 1.57.0
-Date: Sun, 08 Dec 2024 09:59:59 +0000
-Message-ID: <287593.rc1874728437@nixpkgs.nixlore.dev>
-In-Reply-To: <287593.patch.468bfcc48610@nixpkgs.nixlore.dev>
-References: <287593@nixpkgs.nixlore.dev> <287593.patch.468bfcc48610@nixpkgs.nixlore.dev>
+Date: Sun, 08 Dec 2024 10:02:08 +0000
+Message-ID: <287593.r2486836792@nixpkgs.nixlore.dev>
+In-Reply-To: <287593@nixpkgs.nixlore.dev>
+References: <287593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287593#discussion_r1874728437
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287593#pullrequestreview-2486836792
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/autobrr.nix b/nixos/tests/autobrr.nix
-> @@ -0,0 +1,20 @@
-> [...]
-> +    name = "autobrr";
-> +    meta.maintainers = with lib.maintainers; [ av-gal ];
-> +
-> +    nodes.machine =
-> +      { pkgs, ... }:
-> +      {
-> +        services.autobrr.enable = true;
-> +      };
+Changes requested.
 
-Test fails:
+Thanks for your contribution, it is very much appreciated!
 
-> error: The option `nodes.machine.services.autobrr.secretFile' was accessed but has no value defined. Try setting the option.
+Apart from the nits (which you are welcome to ignore if you think they are not that important), the remaining things to do is fixing the update script and the nixos test.

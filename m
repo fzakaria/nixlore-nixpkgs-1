@@ -1,15 +1,15 @@
-From: "willat8" <willat8@users.noreply.github.com>
+From: "arikgrahl" <arikgrahl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: steam: tray icon not visible on 24.11 (sway/waybar)
-Date: Sun, 08 Dec 2024 10:50:56 +0000
-Message-ID: <363000.closed.1733655056@nixpkgs.nixlore.dev>
-In-Reply-To: <363000@nixpkgs.nixlore.dev>
-References: <363000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scip-go: 0.1.21 -> 0.1.22
+Date: Sun, 08 Dec 2024 10:55:54 +0000
+Message-ID: <362903.c2525589878@nixpkgs.nixlore.dev>
+In-Reply-To: <362903@nixpkgs.nixlore.dev>
+References: <362903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/363000
-X-GitHub-Login: willat8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362903#issuecomment-2525589878
+X-GitHub-Login: arikgrahl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@NixOS/nixpkgs-merge-bot merge

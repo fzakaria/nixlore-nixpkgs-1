@@ -1,20 +1,20 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doomrunner: 1.8.2 -> 1.8.3
-Date: Sun, 08 Dec 2024 13:24:25 +0000
-Message-ID: <363206.c2525879860@nixpkgs.nixlore.dev>
-In-Reply-To: <363206@nixpkgs.nixlore.dev>
-References: <363206@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] ocamlPackages.reason-react: init at 0.15.0
+Date: Sun, 08 Dec 2024 13:25:07 +0000
+Message-ID: <363211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363206#issuecomment-2525879860
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363211
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I get these errors on first launch:
-```
-[FAILURE] JsonValueCtx: Element /geometry/x is missing in options.json, using default value.
-[FAILURE] JsonValueCtx: Element /geometry/y is missing in options.json, using default value.
-```
-But after that, it functions properly on all subsequent launches. Merging after ofborg eval.
+Bot-based backport to `release-24.11`, triggered by a label in #361483.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/363211
+base-commit: a86b9c460cbdcc6e922a034ed21fce74244025a5

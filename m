@@ -1,79 +1,68 @@
 From: "countingbeeps" <gamedungeon@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] python312Packages.http-tools: init at 5.0.0
-Date: Sun, 08 Dec 2024 01:58:31 +0000
-Message-ID: <363017.patch.5922530cf9fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] python312Packages.ip2location: init at 8.10.4
+Date: Sun, 08 Dec 2024 01:58:32 +0000
+Message-ID: <363017.patch.1bcc306ac0d3@nixpkgs.nixlore.dev>
 In-Reply-To: <363017@nixpkgs.nixlore.dev>
 References: <363017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363017/commits/5922530cf9fb9feb66331cccbf428917322f1d6e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363017/commits/1bcc306ac0d3d8a5d062400611612014890bef4c
 X-GitHub-Login: GameDungeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/http-tools/default.nix     | 40 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/development/python-modules/http-tools/default.nix
+ .../python-modules/ip2location/default.nix    | 29 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/development/python-modules/ip2location/default.nix
 
-diff --git a/pkgs/development/python-modules/http-tools/default.nix b/pkgs/development/python-modules/http-tools/default.nix
+diff --git a/pkgs/development/python-modules/ip2location/default.nix b/pkgs/development/python-modules/ip2location/default.nix
 new file mode 100644
-index 000000000000..004362129a4d
+index 000000000000..27d3d0d71da1
 --- /dev/null
-+++ b/pkgs/development/python-modules/http-tools/default.nix
-@@ -0,0 +1,40 @@
++++ b/pkgs/development/python-modules/ip2location/default.nix
+@@ -0,0 +1,29 @@
 +{
 +  lib,
 +  fetchFromGitHub,
 +  buildPythonPackage,
-+  setuptools,
-+
-+  mitmproxy,
-+  markupsafe,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "http-tools";
-+  version = "5.0.0";
-+  pyproject = true;
++  pname = "ip2location";
++  version = "8.10.4";
 +
 +  src = fetchFromGitHub {
-+    owner = "MobSF";
-+    repo = "httptools";
++    owner = "chrislim2888";
++    repo = "ip2location-python";
 +    rev = "refs/tags/${version}";
-+    hash = "sha256-TmAhxdMgqRtA4j269IqYl23BQCuNSR/mi07WVmkjfZU=";
++    hash = "sha256-KQScfP+1xLx+c7dC+S0bodx6qV/86gQQGlLOc0Bn8jo=";
 +  };
 +
-+  build-system = [ setuptools ];
-+
-+  propagatedBuildInputs = [
-+    mitmproxy
-+    markupsafe
-+  ];
-+
-+  pythonRelaxDeps = [ "mitmproxy" ];
-+
-+  pythonImportsCheck = [ "http_tools" ];
++  pythonImportsCheck = [ "IP2Location" ];
 +
 +  meta = {
-+    description = "httptools helps you to capture, repeat and live intercept HTTP requests with scripting capabilities";
-+    homepage = "https://github.com/MobSF/httptools";
-+    license = lib.licenses.lgpl21Only;
++    description = "This is a IP2Location Python library that enables the user to find the country, region or state,
++    city, latitude and longitude, ZIP code, time zone, Internet Service Provider (ISP) or company name, domain name,
++    net speed, area code, weather station code, weather station name, mobile country code (MCC), mobile network code (MNC)
++    and carrier brand, elevation, usage type, address type and IAB category by IP address or hostname originates from.";
++    homepage = "https://github.com/chrislim2888/IP2Location-Python";
++    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ gamedungeon ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2ffbf9c44f0a..b5ae64eb2c51 100644
+index b5ae64eb2c51..bf53dda7a053 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6196,6 +6196,8 @@ self: super: with self; {
+@@ -6568,6 +6568,8 @@ self: super: with self; {
  
-   httpsig = callPackage ../development/python-modules/httpsig { };
+   iowait = callPackage ../development/python-modules/iowait { };
  
-+  http-tools = callPackage ../development/python-modules/http-tools { };
++  ip2location = callPackage ../development/python-modules/ip2location { };
 +
-   httptools = callPackage ../development/python-modules/httptools { };
+   ipadic = callPackage ../development/python-modules/ipadic { };
  
-   httpx = callPackage ../development/python-modules/httpx { };
+   ipaddr = callPackage ../development/python-modules/ipaddr { };

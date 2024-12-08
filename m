@@ -1,27 +1,17 @@
-From: "RMTT" <RMTT@users.noreply.github.com>
+From: "rorosen" <rorosen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/k3s: add nftables to Path of k3s service
-Date: Sun, 08 Dec 2024 15:03:50 +0000
-Message-ID: <360796.rc1874909468@nixpkgs.nixlore.dev>
-In-Reply-To: <360796.rc1874899068@nixpkgs.nixlore.dev>
-References: <360796@nixpkgs.nixlore.dev> <360796.rc1874899068@nixpkgs.nixlore.dev>
+Date: Sun, 08 Dec 2024 15:15:08 +0000
+Message-ID: <360796.c2526176665@nixpkgs.nixlore.dev>
+In-Reply-To: <360796@nixpkgs.nixlore.dev>
+References: <360796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360796#discussion_r1874909468
-X-GitHub-Login: RMTT
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360796#issuecomment-2526176665
+X-GitHub-Login: rorosen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/cluster/k3s/default.nix b/nixos/modules/services/cluster/k3s/default.nix
-> @@ -434,6 +434,21 @@ in
-> [...]
->      };
-> +
-> +    extraKubeProxyConfig = lib.mkOption {
-> +      type = with lib.types; attrsOf anything;
-> +      default = { };
-> +      example = {
-> +        mode = "nftables";
-> +      };
+Thanks a lot for this!
 
-oh i forgot to update example, thanks.
+I can't resolve my own comments but they are resolved. From my side this is ready to go once you squashed the commits.

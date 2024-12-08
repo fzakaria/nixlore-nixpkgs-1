@@ -1,49 +1,161 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "Colin" <colin@uninsane.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] calls: 46.3 -> 47.0
-Date: Sun, 08 Dec 2024 10:53:08 +0000
-Message-ID: <363157@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] calls: 46.3 -> 47.0
+Date: Sun, 08 Dec 2024 10:53:09 +0000
+Message-ID: <363157.patch.5d83d5b20b97@nixpkgs.nixlore.dev>
+In-Reply-To: <363157@nixpkgs.nixlore.dev>
+References: <363157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363157/commits/5d83d5b20b97858eb8df5c0ecb045404ca962736
 X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-also re-enabled the tests, though if that's too much extra complication i can revert that.
-
-release notes: <https://gitlab.gnome.org/GNOME/calls/-/releases/v47.0>
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ca/calls/package.nix | 66 ++++++++++++++++++-------------
+ 1 file changed, 39 insertions(+), 27 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/363157
-base-commit: a181967099dfbc714420c6c78db43d8c39166fed
+diff --git a/pkgs/by-name/ca/calls/package.nix b/pkgs/by-name/ca/calls/package.nix
+index c0a23c652876..1497e7deda60 100644
+--- a/pkgs/by-name/ca/calls/package.nix
++++ b/pkgs/by-name/ca/calls/package.nix
+@@ -4,43 +4,45 @@
+ , meson
+ , ninja
+ , pkg-config
+-, libhandy
++, libadwaita
+ , libsecret
+ , modemmanager
+-, gtk3
++, gtk4
+ , gom
+ , gsound
+ , feedbackd
+ , callaudiod
+-, evolution-data-server
+-, glib
++, evolution-data-server-gtk4
+ , folks
+ , desktop-file-utils
+ , appstream-glib
+-, libpeas
++, libpeas2
+ , dbus
+ , vala
+-, wrapGAppsHook3
++, wrapGAppsHook4
+ , xvfb-run
+ , gtk-doc
++, bubblewrap
+ , docbook-xsl-nons
+ , docbook_xml_dtd_43
+ , docutils
+ , gst_all_1
++, shared-mime-info
+ , sofia_sip
++, writeShellScriptBin
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "calls";
+-  version = "46.3";
++  version = "47.0";
+ 
+   src = fetchFromGitLab {
+     domain = "gitlab.gnome.org";
+     owner = "GNOME";
+-    repo = pname;
+-    rev = "v${version}";
++    repo = "calls";
++    rev = "v${finalAttrs.version}";
+     fetchSubmodules = true;
+-    hash = "sha256-J1wuhAXPCvLWzPqMU4alVFFpHoCAzX3wVOP3Bw0wW/o=";
++    hash = "sha256-HzQz5jmlXwUHLXC6nhHCa8E8zczaA89YxteZgxSV0YY=";
+   };
+ 
+   outputs = [ "out" "devdoc" ];
+@@ -52,7 +54,7 @@ stdenv.mkDerivation rec {
+     desktop-file-utils
+     appstream-glib
+     vala
+-    wrapGAppsHook3
++    wrapGAppsHook4
+     gtk-doc
+     docbook-xsl-nons
+     docbook_xml_dtd_43
+@@ -61,9 +63,9 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [
+     modemmanager
+-    libhandy
++    libadwaita
+     libsecret
+-    evolution-data-server
++    evolution-data-server-gtk4 # UI part not needed, using gtk4 variant (over the default of gtk3) to reduce closure.
+     folks
+     gom
+     gsound
+@@ -74,32 +76,42 @@ stdenv.mkDerivation rec {
+     gst_all_1.gst-plugins-ugly
+     feedbackd
+     callaudiod
+-    gtk3
+-    libpeas
++    gtk4
++    libpeas2
+     sofia_sip
+   ];
+ 
+   nativeCheckInputs = [
++    (writeShellScriptBin "dbus-run-session" ''
++      # tests invoke `dbus-run-session` directly, but without the necessary `--config-file` argument
++      exec ${lib.getExe' dbus "dbus-run-session"} --config-file=${dbus}/share/dbus-1/session.conf "$@"
++    '')
++    bubblewrap
+     dbus
++    shared-mime-info
+     xvfb-run
+   ];
+ 
+-  env.NIX_CFLAGS_COMPILE = "-I${glib.dev}/include/gio-unix-2.0";
+-
+   mesonFlags = [
+-    "-Dgtk_doc=true"
++    (lib.mesonBool "gtk_doc" true)
++    (lib.mesonBool "tests" finalAttrs.finalPackage.doCheck)
+   ];
+ 
+-  # Disable until tests are fixed upstream https://gitlab.gnome.org/GNOME/calls/-/issues/258
+-  doCheck = false;
++  strictDeps = true;
++  doCheck = true;
++
++  preFixup = ''
++    gappsWrapperArgs+=(--prefix XDG_DATA_DIRS : "${shared-mime-info}/share")
++  '';
+ 
+   checkPhase = ''
+     runHook preCheck
+-    NO_AT_BRIDGE=1 \
+-    XDG_DATA_DIRS=${folks}/share/gsettings-schemas/${folks.name} \
+-    xvfb-run -s '-screen 0 800x600x24' dbus-run-session \
+-      --config-file=${dbus}/share/dbus-1/session.conf \
+-      meson test --print-errorlogs
++
++    HOME=$(mktemp -d) \
++    xvfb-run -s '-screen 0 800x600x24' \
++      bwrap --unshare-uts --hostname 127.0.0.1 --dev-bind / / \
++      meson test --no-rebuild --print-errorlogs
++
+     runHook postCheck
+   '';
+ 
+@@ -112,4 +124,4 @@ stdenv.mkDerivation rec {
+     platforms = platforms.linux;
+     mainProgram = "gnome-calls";
+   };
+-}
++})

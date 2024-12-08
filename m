@@ -1,15 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "xanderio" <xanderio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [24.05] changedetection-io: 0.46.04 -> 0.47.06
-Date: Sun, 08 Dec 2024 10:14:47 +0000
-Message-ID: <355298.c2525574756@nixpkgs.nixlore.dev>
-In-Reply-To: <355298@nixpkgs.nixlore.dev>
-References: <355298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] git-worktree-switcher: init at 0.2.4
+Date: Sun, 08 Dec 2024 13:48:22 +0000
+Message-ID: <355484.rc1874823679@nixpkgs.nixlore.dev>
+In-Reply-To: <355484.rc1865004550@nixpkgs.nixlore.dev>
+References: <355484@nixpkgs.nixlore.dev> <355484.rc1865004550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355298#issuecomment-2525574756
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355484#discussion_r1874823679
+X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now the darwin builds fail on a dependency...
+> diff --git a/nixos/modules/programs/git-worktree-switcher.nix b/nixos/modules/programs/git-worktree-switcher.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +}:
+> +
+> +let
+> +  prg = config.programs;
+> +  cfg = prg.git-worktree-switcher;
+> +
+> +  initScript = ''
+> +    eval "$(command ${pkgs.git-worktree-switcher}/bin/wt init $(basename $SHELL))"
+
+As fish is not a POSIX shell [`eval`](https://fishshell.com/docs/current/cmds/eval.html) isn't the intended way to load code into the shell, while `eval` may work in this case, let's please stick to piping into [`source`](https://fishshell.com/docs/current/cmds/source.html).

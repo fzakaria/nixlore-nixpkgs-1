@@ -1,12 +1,12 @@
 From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/44] treewide/nixos: remove `with lib;` part 5
-Date: Sun, 08 Dec 2024 12:19:03 +0000
-Message-ID: <335647.rc1874787337@nixpkgs.nixlore.dev>
+Date: Sun, 08 Dec 2024 12:22:47 +0000
+Message-ID: <335647.rc1874790173@nixpkgs.nixlore.dev>
 In-Reply-To: <335647.rc1752921495@nixpkgs.nixlore.dev>
 References: <335647@nixpkgs.nixlore.dev> <335647.rc1752921495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335647#discussion_r1874787337
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335647#discussion_r1874790173
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    (mkRemovedOptionModule [ "sdImage" "bootSize" ] "The boot files for SD image have been moved to the main ext4 partition. The FAT partition now only holds the Raspberry Pi firmware files. Changing its size may not be required.")
 > +    (lib.mkRemovedOptionModule [ "sdImage" "bootPartitionID" ] "The FAT lib.partition for SD image now only holds the Raspberry Pi firmware files. Use firmwarePartitionID to configure that lib.partition's ID.")
 
-@philiptaron i rerun the script.
+had to remove some commits (only removing lines), because they were already fixed upstream.

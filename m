@@ -1,15 +1,27 @@
-From: "D4ndellion" <D4ndellion@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nginx: don't disable IPC
-Date: Sun, 08 Dec 2024 16:12:00 +0000
-Message-ID: <360008.c2526202290@nixpkgs.nixlore.dev>
-In-Reply-To: <360008@nixpkgs.nixlore.dev>
-References: <360008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-pw: 2.6.0 -> 2.7.0
+Date: Sun, 08 Dec 2024 17:33:20 +0000
+Message-ID: <359560.c2526276460@nixpkgs.nixlore.dev>
+In-Reply-To: <359560@nixpkgs.nixlore.dev>
+References: <359560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360008#issuecomment-2526202290
-X-GitHub-Login: D4ndellion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359560#issuecomment-2526276460
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We also had this issue on one of our webservers when upgrading to 24.11. This is a hard to debug breakage, so we should merge and backport this ASAP.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 359560`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- git-pw
+- git-pw.dist

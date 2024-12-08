@@ -1,41 +1,20 @@
-From: "Mathias Zhang" <me@zzzsy.top>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libjxl: 0.11.0 -> 0.11.1
-Date: Sun, 08 Dec 2024 10:21:44 +0000
-Message-ID: <363147.patch.b353d98f9d8f@nixpkgs.nixlore.dev>
-In-Reply-To: <363147@nixpkgs.nixlore.dev>
-References: <363147@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] gnome-decoder : 0.4.1 -> 0.6.1
+Date: Sun, 08 Dec 2024 10:30:38 +0000
+Message-ID: <363148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363147/commits/b353d98f9d8f6b83148303d106b82c2d7763a254
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363148
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 095b2f82190eb1dd02bc4dbc34f9b9ba301df806)
----
- pkgs/by-name/li/libjxl/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #362978.
 
-diff --git a/pkgs/by-name/li/libjxl/package.nix b/pkgs/by-name/li/libjxl/package.nix
-index 2bd30ddda8e2..21cab31dbcb6 100644
---- a/pkgs/by-name/li/libjxl/package.nix
-+++ b/pkgs/by-name/li/libjxl/package.nix
-@@ -27,7 +27,7 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "libjxl";
--  version = "0.11.0";
-+  version = "0.11.1";
- 
-   outputs = [ "out" "dev" ];
- 
-@@ -35,7 +35,7 @@ stdenv.mkDerivation rec {
-     owner = "libjxl";
-     repo = "libjxl";
-     rev = "v${version}";
--    hash = "sha256-lBc0zP+f44YadwOU9+I+YYWzTrAg7FSfF3IQuh4LjM4=";
-+    hash = "sha256-ORwhKOp5Nog366UkLbuWpjz/6sJhxUO6+SkoJGH+3fE=";
-     # There are various submodules in `third_party/`.
-     fetchSubmodules = true;
-   };
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/363148
+base-commit: 96975f92c09dd1eeded591f60d07e34d1c55927a

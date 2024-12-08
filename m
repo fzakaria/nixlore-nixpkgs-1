@@ -1,13 +1,13 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "FraGag" <FraGag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] slade, sladeUnstable: Fix and update
-Date: Sun, 08 Dec 2024 16:14:44 +0000
-Message-ID: <322061.rc1874941262@nixpkgs.nixlore.dev>
-In-Reply-To: <322061.patch.ceceb20f1f8a@nixpkgs.nixlore.dev>
-References: <322061@nixpkgs.nixlore.dev> <322061.patch.ceceb20f1f8a@nixpkgs.nixlore.dev>
+Date: Sun, 08 Dec 2024 16:44:13 +0000
+Message-ID: <322061.rc1874950690@nixpkgs.nixlore.dev>
+In-Reply-To: <322061.rc1874941262@nixpkgs.nixlore.dev>
+References: <322061@nixpkgs.nixlore.dev> <322061.rc1874941262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322061#discussion_r1874941262
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322061#discussion_r1874950690
+X-GitHub-Login: FraGag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,9 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -    license = licenses.gpl2Plus;
 > +    license = licenses.gpl2Only;
 
-```suggestion
-    license = licenses.gpl2Plus;
-```
-See e.g. https://github.com/sirjuddington/SLADE/blob/master/src/TextEditor/Lexer.cpp#L14
-
-Unless I missed something else in the repository.
+I made that change because of this commit: https://github.com/sirjuddington/SLADE/commit/d4692100bccc641c874f0398f0771ae19115f443

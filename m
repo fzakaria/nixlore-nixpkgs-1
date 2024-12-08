@@ -1,17 +1,15 @@
-From: "johanneskastl" <johanneskastl@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: vagrant
-Date: Sat, 07 Dec 2024 17:01:30 +0000
-Message-ID: <348938.c2525246031@nixpkgs.nixlore.dev>
-In-Reply-To: <348938@nixpkgs.nixlore.dev>
-References: <348938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wootility: 4.6.21 -> 4.7.2
+Date: Sun, 08 Dec 2024 12:45:04 +0000
+Message-ID: <348989.closed.1733661904@nixpkgs.nixlore.dev>
+In-Reply-To: <348989@nixpkgs.nixlore.dev>
+References: <348989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348938#issuecomment-2525246031
-X-GitHub-Login: johanneskastl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348989
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Fixed by [3cb2fa6](https://github.com/NixOS/nixpkgs/commit/3cb2fa6e0014502d57d681d5561f2db1e2db5917) (and backported to release-24.11 in [ec4dd82](https://github.com/NixOS/nixpkgs/commit/ec4dd829e5a18d4808aa5fe7d582c8ded6b544fc)). Thank you @tylerjl!
-
-Thanks to everyone involved @bjornfor  @tylerjl, very nice to see that fixed.
+Closed without merging.

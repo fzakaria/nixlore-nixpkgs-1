@@ -1,19 +1,15 @@
-From: "JerrySM64" <JerrySM64@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.11] linuxKernel.kernels.linux_zen: 6.12.1-zen1 -> 6.12.2-zen1; linuxKernel.kernels.linux_lqx: 6.12.1-lqx1 -> 6.12.2-lqx3
-Date: Sun, 08 Dec 2024 23:21:35 +0000
-Message-ID: <362587.r2487322952@nixpkgs.nixlore.dev>
-In-Reply-To: <362587@nixpkgs.nixlore.dev>
-References: <362587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pyiceberg: init at 0.8.1
+Date: Sun, 08 Dec 2024 23:22:02 +0000
+Message-ID: <362591.merged.1733700122@nixpkgs.nixlore.dev>
+In-Reply-To: <362591@nixpkgs.nixlore.dev>
+References: <362591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362587#pullrequestreview-2487322952
-X-GitHub-Login: JerrySM64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362591
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: JerrySM64 <JerrySM64@users.noreply.github.com>
+Merged into master as 2f10891b9b147f8e8456ba79260818462d879bdf.

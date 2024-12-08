@@ -1,34 +1,20 @@
-From: "Shawn8901" <shawn8901@googlemail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux_xanmod_latest: 6.11.10 -> 6.11.11
-Date: Sun, 08 Dec 2024 16:02:44 +0000
-Message-ID: <363265.patch.83adec09b0e5@nixpkgs.nixlore.dev>
-In-Reply-To: <363265@nixpkgs.nixlore.dev>
-References: <363265@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] linux_xanmod_latest: 6.11.10 -> 6.11.11
+Date: Sun, 08 Dec 2024 16:02:56 +0000
+Message-ID: <363266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363265/commits/83adec09b0e5e007f6ccaef8c2a2ccd88af7fc3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363266
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a4b5b5f89dd510deaf69c5b476d66d8897386f90)
----
- pkgs/os-specific/linux/kernel/xanmod-kernels.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #362536.
 
-diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-index c603f0194374..840c40973496 100644
---- a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-+++ b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-@@ -18,8 +18,8 @@ let
-     };
- 
-     main = {
--      version = "6.11.10";
--      hash = "sha256-WNzMM+P8c8Mv+FdrwcEPHwv/ppvgN2fiM+SHMmlAPYw=";
-+      version = "6.11.11";
-+      hash = "sha256-ZBDm6qbzXQhIBVK4EWNI/3WdD7HArwGf5uKCDVBV59c=";
-     };
-   };
- 
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/363266
+base-commit: 03972c9de6b633fa3baed631685e1a13f01b6b9e

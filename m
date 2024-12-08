@@ -1,17 +1,27 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kazumi: 1.4.4 -> 1.4.5
-Date: Sun, 08 Dec 2024 09:23:48 +0000
-Message-ID: <362657.c2525555504@nixpkgs.nixlore.dev>
-In-Reply-To: <362657@nixpkgs.nixlore.dev>
-References: <362657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ci/eval: re-implement compare in nix
+Date: Sun, 08 Dec 2024 09:24:42 +0000
+Message-ID: <362844.rc1874718034@nixpkgs.nixlore.dev>
+In-Reply-To: <362844.rc1874626684@nixpkgs.nixlore.dev>
+References: <362844@nixpkgs.nixlore.dev> <362844.rc1874626684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362657#issuecomment-2525555504
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362844#discussion_r1874718034
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-![image](https://github.com/user-attachments/assets/316c819e-7474-4e85-91ae-7125d0bcbffd)
+> diff --git a/ci/eval/compare/utils.nix b/ci/eval/compare/utils.nix
+> @@ -0,0 +1,125 @@
+> [...]
+> +  groupByKernel =
+> +    systemPaths:
+> +    let
+> +      systemPaths' = builtins.map _processSystemPath systemPaths;
+> +
+> +      filterKernel =
+> +        kernel:
+> +        lib.unique (
 
-I have no instance running, and I've deleted its dotfiles.
+Thanks for the tips. I made the proposed changes.

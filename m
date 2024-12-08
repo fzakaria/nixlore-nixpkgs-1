@@ -1,42 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "harry-xm" <47099356+harry-xm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] cargo-binstall: 1.10.16 -> 1.10.17
-Date: Sun, 08 Dec 2024 17:47:37 +0000
-Message-ID: <363303.patch.a07e0e87bad1@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] numbat: unbreak on darwin
+Date: Sun, 08 Dec 2024 17:47:38 +0000
+Message-ID: <363303.patch.c3a2bcbdc866@nixpkgs.nixlore.dev>
 In-Reply-To: <363303@nixpkgs.nixlore.dev>
 References: <363303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363303/commits/a07e0e87bad14a95e3d262f419a6e5c24a6a08d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363303/commits/c3a2bcbdc866113228687c175ea99c6be2779c6e
 X-GitHub-Login: uncenter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Tests pass on macOS (arm64).
 ---
- pkgs/by-name/ca/cargo-binstall/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/nu/numbat/package.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/by-name/ca/cargo-binstall/package.nix b/pkgs/by-name/ca/cargo-binstall/package.nix
-index 8aee9dfb5642..d47fe97efcc0 100644
---- a/pkgs/by-name/ca/cargo-binstall/package.nix
-+++ b/pkgs/by-name/ca/cargo-binstall/package.nix
-@@ -12,16 +12,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-binstall";
--  version = "1.10.16";
-+  version = "1.10.17";
- 
-   src = fetchFromGitHub {
-     owner = "cargo-bins";
-     repo = "cargo-binstall";
-     rev = "v${version}";
--    hash = "sha256-a7EH6WvFJGzyFZ6qZEcMbo5JIsYhHWFMDB163g2Qges=";
-+    hash = "sha256-MJMJWP3tISmlO4iUgkQf9veAJfLBCt2nS7LfZTicH/I=";
+diff --git a/pkgs/by-name/nu/numbat/package.nix b/pkgs/by-name/nu/numbat/package.nix
+index 778f478c62de..bb0424d357e3 100644
+--- a/pkgs/by-name/nu/numbat/package.nix
++++ b/pkgs/by-name/nu/numbat/package.nix
+@@ -61,7 +61,5 @@ rustPlatform.buildRustPackage rec {
+       giomf
+       atemu
+     ];
+-    # Failing tests on Darwin.
+-    broken = stdenv.hostPlatform.isDarwin;
    };
- 
--  cargoHash = "sha256-gpwC3mDJ+tAOTojFfOhKWjVUuHcKZm8kOPHPf71wRUI=";
-+  cargoHash = "sha256-zliUrsRt+ObcpswRl+qKoUxSMpgRqR5ltj905xx54KI=";
- 
-   nativeBuildInputs = [
-     pkg-config
+ }

@@ -1,40 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oterm: 0.6.1 -> 0.6.9
-Date: Sun, 08 Dec 2024 01:54:13 +0000
-Message-ID: <363016.patch.0cefc4f47185@nixpkgs.nixlore.dev>
-In-Reply-To: <363016@nixpkgs.nixlore.dev>
-References: <363016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.rapidocr-onnxruntime: 1.3.24 -> 1.4.1
+Date: Sun, 08 Dec 2024 01:54:56 +0000
+Message-ID: <362580.r2486716244@nixpkgs.nixlore.dev>
+In-Reply-To: <362580@nixpkgs.nixlore.dev>
+References: <362580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363016/commits/0cefc4f47185be9e039a729583b32c6042410f14
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362580#pullrequestreview-2486716244
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ot/oterm/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ot/oterm/package.nix b/pkgs/by-name/ot/oterm/package.nix
-index 133e89392fb6..2e6aaf029b75 100644
---- a/pkgs/by-name/ot/oterm/package.nix
-+++ b/pkgs/by-name/ot/oterm/package.nix
-@@ -6,14 +6,14 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "oterm";
--  version = "0.6.1";
-+  version = "0.6.9";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "ggozad";
-     repo = "oterm";
--    rev = "refs/tags/${version}";
--    hash = "sha256-kIuWDu7CpLLRyGPcCQYNaAiZ5F/WEatDmf2XbvLedsI=";
-+    tag = version;
-+    hash = "sha256-ltzwb6r7zg41jlTJdU+/zTJ0H6jOL/4NKCZRBN6HQR4=";
-   };
- 
-   pythonRelaxDeps = [
+Feel free to ping me in a couple days if another review doesn't come along
+
+Reviewed-by: getchoo <getchoo@users.noreply.github.com>

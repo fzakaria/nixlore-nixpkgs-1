@@ -1,41 +1,35 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] stripe-cli: 1.22.0 -> 1.23.3
-Date: Sun, 08 Dec 2024 17:47:54 +0000
-Message-ID: <363303.patch.00e49e451010@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] fflogs: 8.15.4 -> 8.15.13
+Date: Sun, 08 Dec 2024 17:47:55 +0000
+Message-ID: <363303.patch.f92589db56ba@nixpkgs.nixlore.dev>
 In-Reply-To: <363303@nixpkgs.nixlore.dev>
 References: <363303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363303/commits/00e49e451010d2f8a2981c489473471f662bb2f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363303/commits/f92589db56ba7961201ceb051426a8be1ef21a68
 X-GitHub-Login: uncenter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/st/stripe-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ff/fflogs/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/st/stripe-cli/package.nix b/pkgs/by-name/st/stripe-cli/package.nix
-index 08c4efd0e3b4..c1ae8dc29a53 100644
---- a/pkgs/by-name/st/stripe-cli/package.nix
-+++ b/pkgs/by-name/st/stripe-cli/package.nix
-@@ -2,15 +2,15 @@
+diff --git a/pkgs/by-name/ff/fflogs/package.nix b/pkgs/by-name/ff/fflogs/package.nix
+index ef6bb3d62e48..4fba79aff85f 100644
+--- a/pkgs/by-name/ff/fflogs/package.nix
++++ b/pkgs/by-name/ff/fflogs/package.nix
+@@ -6,10 +6,10 @@
  
- buildGoModule rec {
-   pname = "stripe-cli";
--  version = "1.22.0";
-+  version = "1.23.3";
- 
-   src = fetchFromGitHub {
-     owner = "stripe";
-     repo = "stripe-cli";
-     rev = "v${version}";
--    hash = "sha256-h5Q9+WoMJ5swmyL4GIiWZ9HDnr/w23iBVtp4EQ1yYn0=";
-+    hash = "sha256-4Bl8mC5dc2HTh8/7T1rZOFqjGMq0KwUZQRpIqRqazeM=";
+ let
+   pname = "fflogs";
+-  version = "8.15.4";
++  version = "8.15.13";
+   src = fetchurl {
+     url = "https://github.com/RPGLogs/Uploaders-fflogs/releases/download/v${version}/fflogs-v${version}.AppImage";
+-    hash = "sha256-/lpt4pZT7etNCmT1lg5Vfx0IP9pbaqBUppJlu8HN47E=";
++    hash = "sha256-bd3UtmRNbHmF7P46GNpNTsF5k0DiowPmN7Ul3cM0xkA=";
    };
--  vendorHash = "sha256-TuxYJ3u4/5PJYRoRgom+M1au9XerZ+vj9X3jUWTPM58=";
-+  vendorHash = "sha256-d5cHnZ0iBBpc1yIOhsCVjx3ef+CNDNs43fr1D+o1qCc=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+   extracted = appimageTools.extractType2 { inherit pname version src; };
+ in

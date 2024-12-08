@@ -1,45 +1,53 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [staging-next] various python fixes
-Date: Sun, 08 Dec 2024 15:26:47 +0000
-Message-ID: <363255@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python312Packages.google-auth: disable failing test
+Date: Sun, 08 Dec 2024 15:26:48 +0000
+Message-ID: <363255.patch.a4aece1c4563@nixpkgs.nixlore.dev>
+In-Reply-To: <363255@nixpkgs.nixlore.dev>
+References: <363255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363255
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363255/commits/a4aece1c4563ac21acd3d875feed1e5e4e91d884
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Result of cryptography 44 API changes.
 ---
+ pkgs/development/python-modules/google-auth/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/363255
-base-commit: 38a78130f62e4c2e3ca7ffed40ff676d4cc6fb4a
+diff --git a/pkgs/development/python-modules/google-auth/default.nix b/pkgs/development/python-modules/google-auth/default.nix
+index 35dd5b86b9fb..b7b77f32137f 100644
+--- a/pkgs/development/python-modules/google-auth/default.nix
++++ b/pkgs/development/python-modules/google-auth/default.nix
+@@ -27,7 +27,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "google-auth";
+-  version = "2.35.0";
++  version = "2.36.0";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.7";
+@@ -35,7 +35,7 @@ buildPythonPackage rec {
+   src = fetchPypi {
+     pname = "google_auth";
+     inherit version;
+-    hash = "sha256-9MZO1OAejotkbvNMAY+L8zON8MjjfYs7ukDn9XSjJ4o=";
++    hash = "sha256-VF6WGPLfC8u33LxFpUZIWxISYkcWl1oepa6BSc52mrE=";
+   };
+ 
+   nativeBuildInputs = [ setuptools ];
+@@ -85,6 +85,11 @@ buildPythonPackage rec {
+     "google.oauth2"
+   ];
+ 
++  pytestFlagsArray = [
++    # cryptography 44 compat issue
++    "--deselect=tests/transport/test__mtls_helper.py::TestDecryptPrivateKey::test_success"
++  ];
++
+   disabledTestPaths = lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64) [
+     # Disable tests using pyOpenSSL as it does not build on M1 Macs
+     "tests/transport/test__mtls_helper.py"

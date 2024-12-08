@@ -1,40 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] sane-airscan: 0.99.30 -> 0.99.31
-Date: Sun, 08 Dec 2024 17:48:21 +0000
-Message-ID: <363303.patch.e4c8b61eeabd@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] python312Packages.optimistix: 0.0.9 -> 0.0.10
+Date: Sun, 08 Dec 2024 17:48:22 +0000
+Message-ID: <363303.patch.c2902c82917d@nixpkgs.nixlore.dev>
 In-Reply-To: <363303@nixpkgs.nixlore.dev>
 References: <363303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363303/commits/e4c8b61eeabd1e6caf28d695f113e4802dbb9bcb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363303/commits/c2902c82917dd3c4be6519103ffd67cbe28fa395
 X-GitHub-Login: uncenter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sa/sane-airscan/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: https://github.com/patrick-kidger/optimistix/compare/refs/tags/v0.0.9...v0.0.10
 
-diff --git a/pkgs/by-name/sa/sane-airscan/package.nix b/pkgs/by-name/sa/sane-airscan/package.nix
-index c7d021678203..f7c0ed3ea8ac 100644
---- a/pkgs/by-name/sa/sane-airscan/package.nix
-+++ b/pkgs/by-name/sa/sane-airscan/package.nix
-@@ -15,7 +15,7 @@
- }:
- stdenv.mkDerivation rec {
-   pname = "sane-airscan";
--  version = "0.99.30";
-+  version = "0.99.31";
+Changelog: https://github.com/patrick-kidger/optimistix/releases/tag/v0.0.10
+---
+ pkgs/development/python-modules/optimistix/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/optimistix/default.nix b/pkgs/development/python-modules/optimistix/default.nix
+index 5e2809133764..c292b993e232 100644
+--- a/pkgs/development/python-modules/optimistix/default.nix
++++ b/pkgs/development/python-modules/optimistix/default.nix
+@@ -23,14 +23,14 @@
  
-   nativeBuildInputs = [
-     meson
-@@ -36,7 +36,7 @@ stdenv.mkDerivation rec {
-     owner = "alexpevzner";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-JNgKZZuNRB02c+nOjtFj8L5wDY8ErZcv00nYweYULaM=";
-+    sha256 = "sha256-ZSmublTne8YZM8irowPedgEr2fzPzwt1QGWU+BBTAzA=";
+ buildPythonPackage rec {
+   pname = "optimistix";
+-  version = "0.0.9";
++  version = "0.0.10";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "patrick-kidger";
+     repo = "optimistix";
+-    rev = "refs/tags/v${version}";
+-    hash = "sha256-s8MRPyPObTpgLRm4bxU8F4Su7FKH+MHqtQsxIHb/DN4=";
++    tag = "v${version}";
++    hash = "sha256-stVPHzv0XNd0I31N2Cj0QYrMmhImyx0cablqZfKBFrM=";
    };
  
-   meta = with lib; {
+   build-system = [ hatchling ];

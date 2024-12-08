@@ -1,38 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] hishtory: 0.320 -> 0.321
-Date: Sun, 08 Dec 2024 17:48:16 +0000
-Message-ID: <363303.patch.033fecd447ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] nomino: 1.3.7 -> 1.4.0
+Date: Sun, 08 Dec 2024 17:48:17 +0000
+Message-ID: <363303.patch.2ecfdee908ed@nixpkgs.nixlore.dev>
 In-Reply-To: <363303@nixpkgs.nixlore.dev>
 References: <363303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363303/commits/033fecd447ee8921d57cf5a95def1382ffca9e46
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363303/commits/2ecfdee908ed49cac095930b1cdb1457a4209ed1
 X-GitHub-Login: uncenter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/hi/hishtory/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/no/nomino/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/hi/hishtory/package.nix b/pkgs/by-name/hi/hishtory/package.nix
-index b88d62f16a69..ecebae932cc0 100644
---- a/pkgs/by-name/hi/hishtory/package.nix
-+++ b/pkgs/by-name/hi/hishtory/package.nix
-@@ -6,13 +6,13 @@
+diff --git a/pkgs/by-name/no/nomino/package.nix b/pkgs/by-name/no/nomino/package.nix
+index 0c638bc1b8d5..c441d557998c 100644
+--- a/pkgs/by-name/no/nomino/package.nix
++++ b/pkgs/by-name/no/nomino/package.nix
+@@ -6,16 +6,16 @@
  
- buildGoModule rec {
-   pname = "hishtory";
--  version = "0.320";
-+  version = "0.321";
+ rustPlatform.buildRustPackage rec {
+   pname = "nomino";
+-  version = "1.3.7";
++  version = "1.4.0";
  
    src = fetchFromGitHub {
-     owner = "ddworken";
+     owner = "yaa110";
      repo = pname;
-     rev = "v${version}";
--    hash = "sha256-eUm545hb3pyvArkihYG/lBxBcLQVJ25NZBNmevFAozY=";
-+    hash = "sha256-97+36uM6c9yDOnTaBnF3X0jDF6n+vJAnR4havXlXpF4=";
+     rev = version;
+-    hash = "sha256-rePNcO8vssCR7YfdDCV+YT1hqGKBeMCwWpGmBnKtl9w=";
++    hash = "sha256-mHw1nk5RtrOT1BUVzdfbnqzH9Ubk5fBwM6wxICJTWyM=";
    };
  
-   vendorHash = "sha256-xDdK91/lQRpY7i13jnLwX2eVMb5mibHchnz7ASNzXmM=";
+-  cargoHash = "sha256-C+fcN3byvPFtgX/DYexNZryoirOAhSx0hhOYR2gdW3s=";
++  cargoHash = "sha256-A8Edb+30SXfaUC9yE8WPuk8rYEIP6uD/Lo1sn078Bv4=";
+ 
+   meta = with lib; {
+     description = "Batch rename utility for developers";

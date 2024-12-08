@@ -1,51 +1,59 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "Morgan Jones" <me@numin.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pkcs11-provider: 0.5 -> 0.6
-Date: Sun, 08 Dec 2024 00:40:36 +0000
-Message-ID: <362992@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pkcs11-provider: 0.5 -> 0.6
+Date: Sun, 08 Dec 2024 00:40:37 +0000
+Message-ID: <362992.patch.d48876c9b8f6@nixpkgs.nixlore.dev>
+In-Reply-To: <362992@nixpkgs.nixlore.dev>
+References: <362992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362992
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362992/commits/d48876c9b8f67bbadbe927ad8d828a35ec723559
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes many bugs when using a token to establish a TLS connection:
-
-> Several issues with handling keys related to run a full end-to-end TLS connection on the token have been fixed
-
-https://github.com/latchset/pkcs11-provider/releases/tag/v0.6
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/pk/pkcs11-provider/package.nix | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/362992
-base-commit: 79eac16fdad3cc3ec502110837a1ead2abeb9142
+diff --git a/pkgs/by-name/pk/pkcs11-provider/package.nix b/pkgs/by-name/pk/pkcs11-provider/package.nix
+index 334431587708..ea5000d1df84 100644
+--- a/pkgs/by-name/pk/pkcs11-provider/package.nix
++++ b/pkgs/by-name/pk/pkcs11-provider/package.nix
+@@ -1,26 +1,30 @@
+ { lib, stdenv, fetchFromGitHub
+ , openssl, nss, p11-kit
+-, opensc, gnutls, expect
+-, meson, ninja, pkg-config
++, opensc, gnutls, expect, which
++, meson, ninja, pkg-config, valgrind, python3
+ , nix-update-script
+ }:
+ 
++let
++  pkcs11ProviderPython3 = python3.withPackages (pythonPkgs: with pythonPkgs; [ six ]);
++in
+ stdenv.mkDerivation rec {
+   pname = "pkcs11-provider";
+-  version = "0.5";
++  version = "0.6";
+ 
+   src = fetchFromGitHub {
+     owner = "latchset";
+     repo = "pkcs11-provider";
+     rev = "v${version}";
+-    hash = "sha256-ii2xQPBgqIjrAP27qTQR9IXbEGZcc79M/cYzFwcAajQ=";
++    fetchSubmodules = true;
++    hash = "sha256-wYqmxxAzraaVR2+mbsRfgyvD/tapn8UOO0UzBX2ZJH4=";
+   };
+ 
+   buildInputs = [ openssl nss p11-kit ];
+-  nativeBuildInputs = [ meson ninja pkg-config ];
++  nativeBuildInputs = [ meson ninja pkg-config which ];
+ 
+   # don't add SoftHSM to here: https://github.com/openssl/openssl/issues/22508
+-  nativeCheckInputs = [ p11-kit.bin opensc nss.tools gnutls openssl.bin expect ];
++  nativeCheckInputs = [ p11-kit.bin opensc nss.tools gnutls openssl.bin expect valgrind pkcs11ProviderPython3 ];
+ 
+   postPatch = ''
+     patchShebangs --build .

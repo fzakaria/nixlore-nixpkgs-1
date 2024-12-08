@@ -1,15 +1,15 @@
-From: "L-Trump" <L-Trump@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] edrawmax{-cn}: init at 14.0.0
-Date: Sat, 07 Dec 2024 17:57:44 +0000
-Message-ID: <356519.closed.1733594264@nixpkgs.nixlore.dev>
-In-Reply-To: <356519@nixpkgs.nixlore.dev>
-References: <356519@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_Surrealist_2.1.6_=E2=86=92_3.0.8?=
+Date: Sun, 08 Dec 2024 06:52:31 +0000
+Message-ID: <356316.closed.1733640751@nixpkgs.nixlore.dev>
+In-Reply-To: <356316@nixpkgs.nixlore.dev>
+References: <356316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356519
-X-GitHub-Login: L-Trump
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356316
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.

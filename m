@@ -1,15 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qemu: 9.1.1 -> 9.1.2
-Date: Sun, 08 Dec 2024 09:20:41 +0000
-Message-ID: <357770.c2525554574@nixpkgs.nixlore.dev>
-In-Reply-To: <357770@nixpkgs.nixlore.dev>
-References: <357770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vue-language-server: 2.1.6 -> 2.1.10
+Date: Sun, 08 Dec 2024 15:59:38 +0000
+Message-ID: <357954.merged.1733673578@nixpkgs.nixlore.dev>
+In-Reply-To: <357954@nixpkgs.nixlore.dev>
+References: <357954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357770#issuecomment-2525554574
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357954
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't see a dependency between the two. Merging each PR separately should work.
+Merged into master as ac26bcf0ac45db151a0a664fe2fb685a59a50c5a.

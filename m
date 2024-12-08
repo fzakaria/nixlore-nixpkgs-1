@@ -1,8 +1,8 @@
 From: "ophestra" <ophestra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gnu-efi: fix hash
-Date: Sun, 08 Dec 2024 12:43:39 +0000
-Message-ID: <361435.closed.1733661819@nixpkgs.nixlore.dev>
+Date: Sun, 08 Dec 2024 12:43:43 +0000
+Message-ID: <361435.reopened.1733661823@nixpkgs.nixlore.dev>
 In-Reply-To: <361435@nixpkgs.nixlore.dev>
 References: <361435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

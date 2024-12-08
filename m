@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "xosnrdev" <xosnrdev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_onlyoffice-desktopeditors_8.2.0_=E2=86=92_8?= =?utf-8?q?.2.2?=
-Date: Sun, 08 Dec 2024 14:36:57 +0000
-Message-ID: <361819.c2526096176@nixpkgs.nixlore.dev>
-In-Reply-To: <361819@nixpkgs.nixlore.dev>
-References: <361819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] cargonode: init at 0.1.2
+Date: Sun, 08 Dec 2024 15:16:56 +0000
+Message-ID: <361643.rc1874922643@nixpkgs.nixlore.dev>
+In-Reply-To: <361643.rc1874767795@nixpkgs.nixlore.dev>
+References: <361643@nixpkgs.nixlore.dev> <361643.rc1874767795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/361819#issuecomment-2526096176
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361643#discussion_r1874922643
+X-GitHub-Login: xosnrdev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please create a PR.
+> diff --git a/pkgs/by-name/ca/cargonode/package.nix b/pkgs/by-name/ca/cargonode/package.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +    repo = "cargonode";
+> +    rev = "refs/tags/${version}";
+> +    hash = "sha256-xzBLuQRyKmd9k0sbBFV5amtFWwKqXR0CEsRv8SHiJcQ=";
+> +  };
+> +
+> +  cargoHash = "sha256-v+Fs2VJrpnIOk9nPRanYYChlR7WOfkXF1kbYOKjOUYc=";
+> +
+> +  doCheck = false;
+
+Done.

@@ -1,38 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "misilelab" <misileminecord@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] go-mockery: 2.50.0 -> 2.50.1
-Date: Sun, 08 Dec 2024 17:48:26 +0000
-Message-ID: <363303.patch.2e1bf943cf07@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] pdm: add misilelab to maintainers
+Date: Sun, 08 Dec 2024 17:48:27 +0000
+Message-ID: <363303.patch.f70eeed92524@nixpkgs.nixlore.dev>
 In-Reply-To: <363303@nixpkgs.nixlore.dev>
 References: <363303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363303/commits/2e1bf943cf0782a71f969767e251787b6b402a8f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363303/commits/f70eeed925248406620f82483439cde89ce62767
 X-GitHub-Login: uncenter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Signed-off-by: misilelab <misileminecord@gmail.com>
 ---
- pkgs/by-name/go/go-mockery/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ maintainers/maintainer-list.nix | 6 ++++++
+ pkgs/by-name/pd/pdm/package.nix | 1 +
+ 2 files changed, 7 insertions(+)
 
-diff --git a/pkgs/by-name/go/go-mockery/package.nix b/pkgs/by-name/go/go-mockery/package.nix
-index 6883f089600b..39d5656960d7 100644
---- a/pkgs/by-name/go/go-mockery/package.nix
-+++ b/pkgs/by-name/go/go-mockery/package.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "go-mockery";
--  version = "2.50.0";
-+  version = "2.50.1";
- 
-   src = fetchFromGitHub {
-     owner = "vektra";
-     repo = "mockery";
-     rev = "v${version}";
--    sha256 = "sha256-u60wwGqLMD8mh2yFZmNi36hT1rnL8VKnKzbtczvFFFI=";
-+    sha256 = "sha256-WRzrWyBkngTlAh8Nu1dKht28A5R7mV/8pljtwh6SZQU=";
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 8bb8e723ac7e..67dcfc632d08 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -14938,6 +14938,12 @@
+     githubId = 54669781;
+     keys = [ { fingerprint = "293B 93D8 A471 059F 85D7  16A6 5BA9 2099 D9BE 2DAA"; } ];
    };
- 
-   preCheck = ''
++  misilelab = {
++    name = "misilelab";
++    email = "misileminecord@gmail.com";
++    github = "misilelab";
++    githubId = 74066467;
++  };
+   mislavzanic = {
+     email = "mislavzanic3@gmail.com";
+     github = "mislavzanic";
+diff --git a/pkgs/by-name/pd/pdm/package.nix b/pkgs/by-name/pd/pdm/package.nix
+index b8b43dc9f7f3..88b026cb4564 100644
+--- a/pkgs/by-name/pd/pdm/package.nix
++++ b/pkgs/by-name/pd/pdm/package.nix
+@@ -117,6 +117,7 @@ python3.pkgs.buildPythonApplication rec {
+     maintainers = with maintainers; [
+       cpcloud
+       natsukium
++      misilelab
+     ];
+     mainProgram = "pdm";
+   };

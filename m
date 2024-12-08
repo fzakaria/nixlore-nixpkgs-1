@@ -1,15 +1,19 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.google-beta: 6.9.0 -> 6.12.0
-Date: Sun, 08 Dec 2024 23:38:47 +0000
-Message-ID: <363050.merged.1733701127@nixpkgs.nixlore.dev>
-In-Reply-To: <363050@nixpkgs.nixlore.dev>
-References: <363050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-aoc: init at 0.3.8
+Date: Sun, 08 Dec 2024 23:41:01 +0000
+Message-ID: <362859.r2487342974@nixpkgs.nixlore.dev>
+In-Reply-To: <362859@nixpkgs.nixlore.dev>
+References: <362859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363050
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362859#pullrequestreview-2487342974
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f304ede4f4dc1fcbaa3acded568ec70bb8585f84.
+Approved.
+
+OfBorg is happy, and everything here LGTM. Feel free to ping me in a couple days if no one else comes to merge :)
+
+Reviewed-by: getchoo <getchoo@users.noreply.github.com>

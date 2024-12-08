@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vkd3d: 1.13 -> 1.14
-Date: Sun, 08 Dec 2024 13:19:13 +0000
-Message-ID: <362025.merged.1733663953@nixpkgs.nixlore.dev>
-In-Reply-To: <362025@nixpkgs.nixlore.dev>
-References: <362025@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_onlyoffice-desktopeditors_8.2.0_=E2=86=92_8?= =?utf-8?q?.2.2?=
+Date: Sun, 08 Dec 2024 14:36:57 +0000
+Message-ID: <361819.c2526096176@nixpkgs.nixlore.dev>
+In-Reply-To: <361819@nixpkgs.nixlore.dev>
+References: <361819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362025
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/361819#issuecomment-2526096176
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 92010bb67200d4e36b2f8b0cb256dc6b13556ea6.
+Please create a PR.

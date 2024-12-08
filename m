@@ -1,17 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hardened-chromium: init at 130.0.6723.69
-Date: Sun, 08 Dec 2024 19:27:33 +0000
-Message-ID: <352208.c2526343038@nixpkgs.nixlore.dev>
-In-Reply-To: <352208@nixpkgs.nixlore.dev>
-References: <352208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.srt: 0.3.0 -> 0.3.1
+Date: Sun, 08 Dec 2024 22:29:28 +0000
+Message-ID: <352262.merged.1733696968@nixpkgs.nixlore.dev>
+In-Reply-To: <352262@nixpkgs.nixlore.dev>
+References: <352262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352208#issuecomment-2526343038
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352262
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> To be clear, I worry about our downstream end the most.
-
-Yes, of course we would not want to have security updates delayed. Given that the package is mostly developed using Fedora infrastructure it is difficult for us to track updates as I outlined in my last comment..
+Merged into master as 18252dd3e121ea3676c9803120618abb1dd8f8c3.

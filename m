@@ -1,17 +1,30 @@
-From: "shobu13" <shobu13@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Update hyprland workspaces
-Date: Sun, 08 Dec 2024 23:10:05 +0000
-Message-ID: <363391.rc1875075020@nixpkgs.nixlore.dev>
-In-Reply-To: <363391.rc1875073924@nixpkgs.nixlore.dev>
-References: <363391@nixpkgs.nixlore.dev> <363391.rc1875073924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.bk7231tools: init at 2.0.2
+Date: Sun, 08 Dec 2024 23:10:28 +0000
+Message-ID: <363371.rc1875075075@nixpkgs.nixlore.dev>
+In-Reply-To: <363371@nixpkgs.nixlore.dev>
+References: <363371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363391#discussion_r1875075020
-X-GitHub-Login: shobu13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363371#discussion_r1875075075
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> diff --git a/pkgs/by-name/bk/bk7231tools/package.nix b/pkgs/by-name/bk/bk7231tools/package.nix
+> @@ -0,0 +1,68 @@
+> [...]
+> +    pyserial
+> +    pycryptodome
+> +    pyDatastruct
+> +  ];
+> +
+> +  pythonImportsCheck = [ "bk7231tools" ];
+> +
+> +  meta = with lib; {
 
-okay sorry, there is not much doc about formating of maintainer list, like for alphabetical sorting if there is a tool for
+```suggestion
+  meta = {
+```
+Avoid using nested `with` statements.

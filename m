@@ -1,15 +1,15 @@
-From: "ttrei" <ttrei@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging Issue: avante-nvim plugin unable to find dependencies
-Date: Sun, 08 Dec 2024 08:23:45 +0000
-Message-ID: <362833.closed.1733646225@nixpkgs.nixlore.dev>
-In-Reply-To: <362833@nixpkgs.nixlore.dev>
-References: <362833@nixpkgs.nixlore.dev>
+Subject: Re: steam: tray icon not visible on 24.11 (sway/waybar)
+Date: Sun, 08 Dec 2024 08:24:25 +0000
+Message-ID: <363000.c2525537324@nixpkgs.nixlore.dev>
+In-Reply-To: <363000@nixpkgs.nixlore.dev>
+References: <363000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/362833
-X-GitHub-Login: ttrei
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/363000#issuecomment-2525537324
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+It does for me, yes.

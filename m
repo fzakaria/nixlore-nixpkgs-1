@@ -1,15 +1,15 @@
-From: "huantianad" <huantianad@users.noreply.github.com>
+From: "TsubakiDev" <TsubakiDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gdlauncher-carbon: init at 2.0.20
-Date: Thu, 05 Dec 2024 18:57:52 +0000
-Message-ID: <297096.c2521177776@nixpkgs.nixlore.dev>
+Date: Sun, 08 Dec 2024 02:12:20 +0000
+Message-ID: <297096.c2525382004@nixpkgs.nixlore.dev>
 In-Reply-To: <297096@nixpkgs.nixlore.dev>
 References: <297096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297096#issuecomment-2521177776
-X-GitHub-Login: huantianad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297096#issuecomment-2525382004
+X-GitHub-Login: TsubakiDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By the way, if someone could help co-maintain this package, would be appreciated, as I don't use it myself at all.
+I have a lot of free time, can I apply to be a co-maintainer of this package?

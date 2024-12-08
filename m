@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.asai: 0.3.0 -> 0.3.1
-Date: Sun, 08 Dec 2024 17:19:36 +0000
-Message-ID: <357868.merged.1733678376@nixpkgs.nixlore.dev>
-In-Reply-To: <357868@nixpkgs.nixlore.dev>
-References: <357868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] karp: init at 0-unstable-2024-11-20
+Date: Sun, 08 Dec 2024 23:42:49 +0000
+Message-ID: <357773.r2487343407@nixpkgs.nixlore.dev>
+In-Reply-To: <357773@nixpkgs.nixlore.dev>
+References: <357773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357868
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357773#pullrequestreview-2487343407
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a66e967913cfb1b4896b989a194af4a4495136b9.
+Approved.
+
+LGTM. Feel free to ping in a couple days if there are no other reviews :)
+
+Reviewed-by: getchoo <getchoo@users.noreply.github.com>

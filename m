@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] saucectl: 0.183.0 -> 0.190.0
-Date: Sun, 08 Dec 2024 17:52:51 +0000
-Message-ID: <359911.c2526283024@nixpkgs.nixlore.dev>
-In-Reply-To: <359911@nixpkgs.nixlore.dev>
-References: <359911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqldef: 0.17.23 -> 0.17.24
+Date: Sun, 08 Dec 2024 17:53:38 +0000
+Message-ID: <359922.c2526283334@nixpkgs.nixlore.dev>
+In-Reply-To: <359922@nixpkgs.nixlore.dev>
+References: <359922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359911#issuecomment-2526283024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359922#issuecomment-2526283334
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,18 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 359911`
+Command: `nixpkgs-review pr 359922`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- sqldef
 
 ---
 ### `aarch64-darwin`
 
-  :x: 1 package failed to build:
+  :white_check_mark: 1 package built:
 
-- saucectl
+- sqldef

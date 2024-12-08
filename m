@@ -1,15 +1,20 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.mongodb.mongodb-vscode: 1.9.3 -> 1.10.0
-Date: Sun, 08 Dec 2024 10:20:44 +0000
-Message-ID: <363142.merged.1733653244@nixpkgs.nixlore.dev>
-In-Reply-To: <363142@nixpkgs.nixlore.dev>
-References: <363142@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-24.11] libjxl: 0.11.0 -> 0.11.1
+Date: Sun, 08 Dec 2024 10:21:43 +0000
+Message-ID: <363147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363142
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363147
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 74529de26daccae96b50fa43025a610e9f5fae1c.
+Bot-based backport to `staging-24.11`, triggered by a label in #359791.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/363147
+base-commit: 36c7e610cab2cc580ba0f4e31a5c5f2b84e35242

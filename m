@@ -1,42 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] boxbuddy: 2.5.0 -> 2.5.1
-Date: Sun, 08 Dec 2024 17:47:43 +0000
-Message-ID: <363303.patch.cac60a1e1f68@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] ligolo-ng: 0.7.3 -> 0.7.4
+Date: Sun, 08 Dec 2024 17:47:44 +0000
+Message-ID: <363303.patch.8572ab808f05@nixpkgs.nixlore.dev>
 In-Reply-To: <363303@nixpkgs.nixlore.dev>
 References: <363303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363303/commits/cac60a1e1f68a48dde61b055fe37a3fd24bd2a52
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363303/commits/8572ab808f05ebdb0cfed1766f4475fbd9f27f49
 X-GitHub-Login: uncenter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/bo/boxbuddy/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/li/ligolo-ng/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/bo/boxbuddy/package.nix b/pkgs/by-name/bo/boxbuddy/package.nix
-index 724f45587f78..b9c38cb12037 100644
---- a/pkgs/by-name/bo/boxbuddy/package.nix
-+++ b/pkgs/by-name/bo/boxbuddy/package.nix
-@@ -10,16 +10,16 @@
+diff --git a/pkgs/by-name/li/ligolo-ng/package.nix b/pkgs/by-name/li/ligolo-ng/package.nix
+index 70e132b2915e..53c3d5383de8 100644
+--- a/pkgs/by-name/li/ligolo-ng/package.nix
++++ b/pkgs/by-name/li/ligolo-ng/package.nix
+@@ -5,13 +5,13 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "boxbuddy";
--  version = "2.5.0";
-+  version = "2.5.1";
+ buildGoModule rec {
+   pname = "ligolo-ng";
+-  version = "0.7.3";
++  version = "0.7.4";
  
    src = fetchFromGitHub {
-     owner = "Dvlv";
-     repo = "BoxBuddyRS";
-     rev = version;
--    hash = "sha256-SI/Yxk3bJayXPIWlJLG/je7NBG0I+49cIIlfBeMhTBk=";
-+    hash = "sha256-W+SeleZsQbHw0sS7du8AylERt1FBxxLUvnxfvS9YQGM=";
+     owner = "tnpitsecurity";
+     repo = "ligolo-ng";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-rngV3/fziDaJoe5WJFR8gOVBhf6emAJL+UFRWKdOfh8=";
++    hash = "sha256-Qsz7eRy+gkmw+ORNlrtstiKjH6Cj6v76GDH3cQ/HoiU=";
    };
  
--  cargoHash = "sha256-5R+PWV34Ob9y/EtO+46kI/fzqYw6QI86bRVpvMznw9Y=";
-+  cargoHash = "sha256-nFBLhCxHmdF7WvYcmt5aLVhCO/q1LLgMldc7nofX+CU=";
- 
-   # The software assumes it is installed either in flatpak or in the home directory
-   # so the xdg data path needs to be patched here
+   vendorHash = "sha256-v6lHY3s1TJh8u4JaTa9kcCj+1pl01zckvTVeLk8TZ+w=";

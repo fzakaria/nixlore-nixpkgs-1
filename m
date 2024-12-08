@@ -1,42 +1,20 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ankama-launcher: 3.12.24 -> 3.12.26
-Date: Sun, 08 Dec 2024 00:32:58 +0000
-Message-ID: <362990.patch.1afdc2c89c72@nixpkgs.nixlore.dev>
-In-Reply-To: <362990@nixpkgs.nixlore.dev>
-References: <362990@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] audiobookshelf: 2.17.2 -> 2.17.4
+Date: Sun, 08 Dec 2024 00:35:37 +0000
+Message-ID: <362991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362990/commits/1afdc2c89c72b69dcd08605d4c4ae030b5a1c11f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362991
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3b3d38924b441e111498a9c527999683e34348eb)
----
- pkgs/by-name/an/ankama-launcher/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #361422.
 
-diff --git a/pkgs/by-name/an/ankama-launcher/package.nix b/pkgs/by-name/an/ankama-launcher/package.nix
-index d2977d638a51..25b3c3c34046 100644
---- a/pkgs/by-name/an/ankama-launcher/package.nix
-+++ b/pkgs/by-name/an/ankama-launcher/package.nix
-@@ -5,15 +5,15 @@
- }:
- let
-   pname = "ankama-launcher";
--  version = "3.12.24";
-+  version = "3.12.26";
- 
-   # The original URL for the launcher is:
-   # https://launcher.cdn.ankama.com/installers/production/Ankama%20Launcher-Setup-x86_64.AppImage
-   # As it does not encode the version, we use the wayback machine (web.archive.org) to get a fixed URL.
-   # To update the client, head to web.archive.org and create a new snapshot of the download page.
-   src = fetchurl {
--    url = "https://web.archive.org/web/20241202103051/https://launcher.cdn.ankama.com/installers/production/Ankama%20Launcher-Setup-x86_64.AppImage";
--    hash = "sha256-jI/qcIIrNU9ViaZ/LKMkUETXZpintDsofSgiRfe4GOU=";
-+    url = "https://web.archive.org/web/20241206172526/https://launcher.cdn.ankama.com/installers/production/Ankama%20Launcher-Setup-x86_64.AppImage";
-+    hash = "sha256-K/qe/qxMfcGWU5gyEfPdl0ptjTCWaqIXMCy4O8WEKCQ=";
-   };
- 
-   appimageContents = appimageTools.extract { inherit pname version src; };
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/362991
+base-commit: 92fd20f552c0f1ff4d376fcd2cf00bd3590582cc

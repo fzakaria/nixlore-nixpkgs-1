@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plasma-panel-spacer-extended: init at 1.9.0
-Date: Sat, 07 Dec 2024 13:34:54 +0000
-Message-ID: <335447.c2525119107@nixpkgs.nixlore.dev>
-In-Reply-To: <335447@nixpkgs.nixlore.dev>
-References: <335447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.pym3u8downloader: init at 0.1.5
+Date: Sun, 08 Dec 2024 06:18:07 +0000
+Message-ID: <335463.c2525441015@nixpkgs.nixlore.dev>
+In-Reply-To: <335463@nixpkgs.nixlore.dev>
+References: <335463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335447#issuecomment-2525119107
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335463#issuecomment-2525441015
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #362817
+@ofborg build python311Packages.pym3u8downloader python312Packages.pym3u8downloader

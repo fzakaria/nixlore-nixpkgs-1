@@ -1,85 +1,42 @@
-From: "Jordan Williams" <jordan@jwillikers.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] matio: avoid ac_cv_av_copy check to fix cross building
-Date: Sun, 08 Dec 2024 17:47:36 +0000
-Message-ID: <363303.patch.7322145b0341@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] cargo-binstall: 1.10.16 -> 1.10.17
+Date: Sun, 08 Dec 2024 17:47:37 +0000
+Message-ID: <363303.patch.a07e0e87bad1@nixpkgs.nixlore.dev>
 In-Reply-To: <363303@nixpkgs.nixlore.dev>
 References: <363303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363303/commits/7322145b03415901e7bae78f770b141ec8c533b8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363303/commits/a07e0e87bad14a95e3d262f419a6e5c24a6a08d6
 X-GitHub-Login: uncenter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Set ac_cv_av_copy to indicate the av_copy function exists.
-The function should exist in C99 implementations.
-
-Add passthru tests and update script.
-Remove use of pname.
-Reduce scope of lib.
-Add myself as maintainer.
 ---
- pkgs/by-name/ma/matio/package.nix | 35 ++++++++++++++++++++++++++++++-
- 1 file changed, 34 insertions(+), 1 deletion(-)
+ pkgs/by-name/ca/cargo-binstall/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ma/matio/package.nix b/pkgs/by-name/ma/matio/package.nix
-index 7b4953064e8e..f763608c3cb5 100644
---- a/pkgs/by-name/ma/matio/package.nix
-+++ b/pkgs/by-name/ma/matio/package.nix
-@@ -1,7 +1,14 @@
- {
-   fetchurl,
-+  hdf5,
-   lib,
-+  matio,
-+  nix-update-script,
-+  pkgconf,
-   stdenv,
-+  testers,
-+  validatePkgConfig,
-+  zlib,
- }:
+diff --git a/pkgs/by-name/ca/cargo-binstall/package.nix b/pkgs/by-name/ca/cargo-binstall/package.nix
+index 8aee9dfb5642..d47fe97efcc0 100644
+--- a/pkgs/by-name/ca/cargo-binstall/package.nix
++++ b/pkgs/by-name/ca/cargo-binstall/package.nix
+@@ -12,16 +12,16 @@
  
- stdenv.mkDerivation (finalAttrs: {
-@@ -13,13 +20,39 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-naaYk0ohVprwWOY0hWRmb0UCnmwrCHjKDY+WCb93uNg=";
+ rustPlatform.buildRustPackage rec {
+   pname = "cargo-binstall";
+-  version = "1.10.16";
++  version = "1.10.17";
+ 
+   src = fetchFromGitHub {
+     owner = "cargo-bins";
+     repo = "cargo-binstall";
+     rev = "v${version}";
+-    hash = "sha256-a7EH6WvFJGzyFZ6qZEcMbo5JIsYhHWFMDB163g2Qges=";
++    hash = "sha256-MJMJWP3tISmlO4iUgkQf9veAJfLBCt2nS7LfZTicH/I=";
    };
  
-+  configureFlags = [ "ac_cv_va_copy=1" ];
-+
-+  nativeBuildInputs = [
-+    pkgconf
-+    validatePkgConfig
-+  ];
-+
-+  buildInputs = [
-+    hdf5
-+    zlib
-+  ];
-+
-+  passthru = {
-+    tests = {
-+      pkg-config = testers.hasPkgConfigModules {
-+        package = matio;
-+        versionCheck = true;
-+      };
-+      version = testers.testVersion {
-+        package = matio;
-+      };
-+    };
-+    updateScript = nix-update-script { };
-+  };
-+
-   meta = {
-     changelog = "https://sourceforge.net/p/matio/news/";
-     description = "C library for reading and writing Matlab MAT files";
-     homepage = "http://matio.sourceforge.net/";
-     license = lib.licenses.bsd2;
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ jwillikers ];
-     mainProgram = "matdump";
-     platforms = lib.platforms.all;
-+    pkgConfigModules = [ "matio" ];
-   };
- })
+-  cargoHash = "sha256-gpwC3mDJ+tAOTojFfOhKWjVUuHcKZm8kOPHPf71wRUI=";
++  cargoHash = "sha256-zliUrsRt+ObcpswRl+qKoUxSMpgRqR5ltj905xx54KI=";
+ 
+   nativeBuildInputs = [
+     pkg-config

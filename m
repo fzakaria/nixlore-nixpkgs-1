@@ -1,51 +1,57 @@
-From: "al3xtjames" <al3xtjames@users.noreply.github.com>
+From: "Alex James" <git@alextjam.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] magic-wormhole-rs: various cleanups
-Date: Sun, 08 Dec 2024 01:02:59 +0000
-Message-ID: <363002@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] magic-wormhole-rs: migrate to new apple-sdk pattern
+Date: Sun, 08 Dec 2024 01:03:00 +0000
+Message-ID: <363002.patch.0faaecba01fd@nixpkgs.nixlore.dev>
+In-Reply-To: <363002@nixpkgs.nixlore.dev>
+References: <363002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363002
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363002/commits/0faaecba01fdcf745fbef12562b0419d5cb9bf7b
 X-GitHub-Login: al3xtjames
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- migrate to new apple sdk pattern
-- skip libxcb dependency on Darwin
-- enable tests
-- reformat with nixfmt-rfc-style
-- migrate to pkgs/by-name
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/networking/magic-wormhole-rs/default.nix | 5 +----
+ pkgs/top-level/all-packages.nix                     | 4 +---
+ 2 files changed, 2 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/363002
-base-commit: 2606a241d499d671a2264f28f9c6a7f9971d435a
+diff --git a/pkgs/tools/networking/magic-wormhole-rs/default.nix b/pkgs/tools/networking/magic-wormhole-rs/default.nix
+index 7e62d1d78af3..bb752b5cb3ab 100644
+--- a/pkgs/tools/networking/magic-wormhole-rs/default.nix
++++ b/pkgs/tools/networking/magic-wormhole-rs/default.nix
+@@ -4,8 +4,6 @@
+ , rustPlatform
+ , libxcb
+ , installShellFiles
+-, Security
+-, AppKit
+ }:
+ rustPlatform.buildRustPackage rec {
+   pname = "magic-wormhole-rs";
+@@ -20,8 +18,7 @@ rustPlatform.buildRustPackage rec {
+ 
+   cargoHash = "sha256-+OcjILDwGg0eybzBgVIZeVelnQatPU6rgd/b6buvTRQ=";
+ 
+-  buildInputs = [ libxcb ]
+-    ++ lib.optionals stdenv.hostPlatform.isDarwin [ Security AppKit ];
++  buildInputs = [ libxcb ];
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3e234d8ca810..055bf80e55b1 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14662,9 +14662,7 @@ with pkgs;
+ 
+   magic-wormhole = with python3Packages; toPythonApplication magic-wormhole;
+ 
+-  magic-wormhole-rs = callPackage ../tools/networking/magic-wormhole-rs {
+-    inherit (darwin.apple_sdk.frameworks) Security AppKit;
+-  };
++  magic-wormhole-rs = callPackage ../tools/networking/magic-wormhole-rs { };
+ 
+   magnetophonDSP = lib.recurseIntoAttrs {
+     CharacterCompressor = callPackage ../applications/audio/magnetophonDSP/CharacterCompressor { };

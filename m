@@ -1,51 +1,70 @@
-From: "nadir-ishiguro" <nadir-ishiguro@users.noreply.github.com>
+From: "Nadir Ishiguro" <23151917+nadir-ishiguro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yazi, yazi-unwrapped: 0.3.3 -> 0.4.0
-Date: Sun, 08 Dec 2024 18:39:02 +0000
-Message-ID: <363326@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yazi, yazi-unwrapped: 0.3.3 -> 0.4.0
+Date: Sun, 08 Dec 2024 18:39:03 +0000
+Message-ID: <363326.patch.fac942edc647@nixpkgs.nixlore.dev>
+In-Reply-To: <363326@nixpkgs.nixlore.dev>
+References: <363326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363326
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363326/commits/fac942edc647c2d5570b418187c8b06b72f89d25
 X-GitHub-Login: nadir-ishiguro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/sxyazi/yazi/releases/tag/v0.4.0
-
-There are some [breaking changes](https://github.com/sxyazi/yazi/issues/1772).
-
-The one I addressed is the [switch from ffmpegthumbnailer to ffmpeg/ffprobe](https://github.com/sxyazi/yazi/issues/1772#issuecomment-2491448566)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ya/yazi-unwrapped/package.nix | 8 ++++----
+ pkgs/by-name/ya/yazi/package.nix           | 4 ++--
+ 2 files changed, 6 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/363326
-base-commit: 73b9f2d20bea97d5bd6c8158f3a388ef40ac97c5
+diff --git a/pkgs/by-name/ya/yazi-unwrapped/package.nix b/pkgs/by-name/ya/yazi-unwrapped/package.nix
+index 8c260b3dd7b2..c558bdef7a30 100644
+--- a/pkgs/by-name/ya/yazi-unwrapped/package.nix
++++ b/pkgs/by-name/ya/yazi-unwrapped/package.nix
+@@ -11,20 +11,20 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "yazi";
+-  version = "0.3.3";
++  version = "0.4.0";
+ 
+   src = fetchFromGitHub {
+     owner = "sxyazi";
+     repo = "yazi";
+     rev = "v${version}";
+-    hash = "sha256-bTDf8muJN0G4+c6UagtWgNLlmGN15twEBjdmKEP0bCE=";
++    hash = "sha256-GA7wn2C35jwAaE1l/fw2fnQO/KH+dHQ3kuA6dV6/mCk=";
+   };
+ 
+-  cargoHash = "sha256-8UsdanF8y4uFoXdC7aAw7pVFRd9GACcfVvqkUtFmN5k=";
++  cargoHash = "sha256-fUnYnBvOZONqLYS3r7hlr0dHX/+EXURCkIJ6w5GwhS0=";
+ 
+   env.YAZI_GEN_COMPLETIONS = true;
+   env.VERGEN_GIT_SHA = "Nixpkgs";
+-  env.VERGEN_BUILD_DATE = "2024-09-04";
++  env.VERGEN_BUILD_DATE = "2024-12-08";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+   buildInputs = [ rust-jemalloc-sys ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ Foundation ];
+diff --git a/pkgs/by-name/ya/yazi/package.nix b/pkgs/by-name/ya/yazi/package.nix
+index 4378f814eea5..fbf4e408a6fe 100644
+--- a/pkgs/by-name/ya/yazi/package.nix
++++ b/pkgs/by-name/ya/yazi/package.nix
+@@ -9,7 +9,7 @@
+     jq
+     poppler_utils
+     _7zz
+-    ffmpegthumbnailer
++    ffmpeg
+     fd
+     ripgrep
+     fzf
+@@ -26,7 +26,7 @@
+   jq,
+   poppler_utils,
+   _7zz,
+-  ffmpegthumbnailer,
++  ffmpeg,
+   fd,
+   ripgrep,
+   fzf,

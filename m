@@ -1,27 +1,20 @@
-From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vscode-extensions.ms-dotnettools: update C# and C# DevKit extensions
-Date: Sun, 08 Dec 2024 12:05:25 +0000
-Message-ID: <363156.c2525684654@nixpkgs.nixlore.dev>
-In-Reply-To: <363156@nixpkgs.nixlore.dev>
-References: <363156@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] python312Packages.parselmouth: fix build
+Date: Sun, 08 Dec 2024 12:05:37 +0000
+Message-ID: <363189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363156#issuecomment-2525684654
-X-GitHub-Login: GGG-KILLER
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363189
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-24.11`, triggered by a label in #363069.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 363156`
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- vscode-extensions.ms-dotnettools.csdevkit
-- vscode-extensions.ms-dotnettools.csharp
+GitHub: https://github.com/NixOS/nixpkgs/pull/363189
+base-commit: 1b6d067c32f00c0c4ee5083a3137e9feff7009ef

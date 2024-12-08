@@ -1,42 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] testkube: 2.1.79 -> 2.1.83
-Date: Sun, 08 Dec 2024 17:48:29 +0000
-Message-ID: <363303.patch.46ef1c6722ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] automatic-timezoned: 2.0.42 -> 2.0.44
+Date: Sun, 08 Dec 2024 17:48:30 +0000
+Message-ID: <363303.patch.39f5640d1821@nixpkgs.nixlore.dev>
 In-Reply-To: <363303@nixpkgs.nixlore.dev>
 References: <363303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363303/commits/46ef1c6722ee832279012d0776908e9d1085fcd8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363303/commits/39f5640d182160d5dbe348b7974a30e6c983d119
 X-GitHub-Login: uncenter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/te/testkube/package.nix | 6 +++---
+ pkgs/by-name/au/automatic-timezoned/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/te/testkube/package.nix b/pkgs/by-name/te/testkube/package.nix
-index 9ff36c4a269f..d4ae19720cdb 100644
---- a/pkgs/by-name/te/testkube/package.nix
-+++ b/pkgs/by-name/te/testkube/package.nix
+diff --git a/pkgs/by-name/au/automatic-timezoned/package.nix b/pkgs/by-name/au/automatic-timezoned/package.nix
+index 964b879a5a21..0af6e6ce554c 100644
+--- a/pkgs/by-name/au/automatic-timezoned/package.nix
++++ b/pkgs/by-name/au/automatic-timezoned/package.nix
 @@ -5,16 +5,16 @@
- }:
- buildGoModule rec {
-   pname = "testkube";
--  version = "2.1.79";
-+  version = "2.1.83";
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "automatic-timezoned";
+-  version = "2.0.42";
++  version = "2.0.44";
  
    src = fetchFromGitHub {
-     owner = "kubeshop";
-     repo = "testkube";
+     owner = "maxbrunet";
+     repo = pname;
      rev = "v${version}";
--    hash = "sha256-CG1i+znv30i2FfGr5VeOt0FcvECsWMxsUF6os6KCsmk=";
-+    hash = "sha256-JC31BsCqctpl2hx0RYkrUY5nrQdN22V6OzAfGK45SDc=";
+-    sha256 = "sha256-HbBxzIuni106kz3YX68Mk+ecb605hugcMf/QMLzElKA=";
++    sha256 = "sha256-+DLuvB6jOgZwZVjztsTpZ5z8tQDlpWDQvtM6yW1y/O0=";
    };
  
--  vendorHash = "sha256-i4R3UlH0QmAHva1T5XkKhhOGT7BGZRpLD4jP8Z09IVk=";
-+  vendorHash = "sha256-GCXbp8cJUji7vAEVpTP9T/mRIwfu5+TqEKtoOQWlxrY=";
+-  cargoHash = "sha256-JfEyak0ORuXwR+QwVS3sjIJ+/eZIpIvU0MBREv2EPdg=";
++  cargoHash = "sha256-73aBnRdcxdcYBuk8oe8AvAQ1T9GELniHqBMsuF3PJog=";
  
-   ldflags = [
-     "-X main.version=${version}"
+   meta = with lib; {
+     description = "Automatically update system timezone based on location";

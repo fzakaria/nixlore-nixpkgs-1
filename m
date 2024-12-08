@@ -1,45 +1,74 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] minizign: unstable-2023-08-13 -> 0.1.4
-Date: Sun, 08 Dec 2024 04:28:24 +0000
-Message-ID: <363054@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] minizign: unstable-2023-08-13 -> 0.1.4
+Date: Sun, 08 Dec 2024 04:28:25 +0000
+Message-ID: <363054.patch.92ba75b2ae79@nixpkgs.nixlore.dev>
+In-Reply-To: <363054@nixpkgs.nixlore.dev>
+References: <363054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363054
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363054/commits/92ba75b2ae79a0d4b4dcfa5006179a0ccdc14d23
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/mi/minizign/package.nix | 35 +++++++++++++++++-----------
+ 1 file changed, 21 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/363054
-base-commit: c584da64364377bdef326aba69e7838a7926dcf3
+diff --git a/pkgs/by-name/mi/minizign/package.nix b/pkgs/by-name/mi/minizign/package.nix
+index a5fd19405a37..a5dfa15ba17f 100644
+--- a/pkgs/by-name/mi/minizign/package.nix
++++ b/pkgs/by-name/mi/minizign/package.nix
+@@ -1,30 +1,37 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-, zig_0_11
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  zig_0_13,
++  apple-sdk_11,
+ }:
+ 
+-stdenv.mkDerivation {
++let
++  zig = zig_0_13;
++in
++stdenv.mkDerivation (finalAttrs: {
+   pname = "minizign";
+-  version = "unstable-2023-08-13";
++  version = "0.1.4";
+ 
+   src = fetchFromGitHub {
+     owner = "jedisct1";
+     repo = "zig-minisign";
+-    rev = "47edc26d0c7bcfb531fe08e3b2411d8dda516d47";
+-    hash = "sha256-zyxjUFxg+VufEVycYGCQPdjERE3p5Vz5iIi2UDujEjI=";
++    rev = finalAttrs.version;
++    hash = "sha256-Su66UohRc9C4INIp+7NHiW28sUq5YBfrI0EoEbGojG0=";
+   };
+ 
+   nativeBuildInputs = [
+-    zig_0_11.hook
++    zig.hook
+   ];
+ 
+-  meta = with lib; {
++  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ apple-sdk_11 ];
++
++  meta = {
+     description = "Minisign reimplemented in Zig";
+     homepage = "https://github.com/jedisct1/zig-minisign";
+-    license = licenses.isc;
+-    maintainers = with maintainers; [ figsoda ];
++    license = lib.licenses.isc;
++    maintainers = with lib.maintainers; [ figsoda ];
+     mainProgram = "minizign";
+-    inherit (zig_0_11.meta) platforms;
++    inherit (zig.meta) platforms;
+   };
+-}
++})

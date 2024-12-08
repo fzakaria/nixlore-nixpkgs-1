@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brainflow: 5.14.0 -> 5.15.0
-Date: Sun, 08 Dec 2024 17:32:05 +0000
-Message-ID: <362921.c2526276091@nixpkgs.nixlore.dev>
-In-Reply-To: <362921@nixpkgs.nixlore.dev>
-References: <362921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] writeShellApplication: fix shellcheck availability check
+Date: Sun, 08 Dec 2024 18:00:53 +0000
+Message-ID: <362868.r2487222191@nixpkgs.nixlore.dev>
+In-Reply-To: <362868@nixpkgs.nixlore.dev>
+References: <362868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362921#issuecomment-2526276091
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362868#pullrequestreview-2487222191
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Approved.
+
+Reviewed-by: sternenseemann <sternenseemann@users.noreply.github.com>

@@ -1,60 +1,49 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.psutil: 6.0.0 -> 6.1.1
-Date: Sun, 08 Dec 2024 16:22:17 +0000
-Message-ID: <363274.patch.7872dc1dada5@nixpkgs.nixlore.dev>
-In-Reply-To: <363274@nixpkgs.nixlore.dev>
-References: <363274@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Update aider
+Date: Sun, 08 Dec 2024 16:22:53 +0000
+Message-ID: <363275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363274/commits/7872dc1dada5cca1e4b1964fa496583776fdad01
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363275
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/giampaolo/psutil/blob/release-6.1.1/HISTORY.rst
----
- pkgs/development/python-modules/psutil/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+Simple update
+https://github.com/Aider-AI/aider/releases
 
-diff --git a/pkgs/development/python-modules/psutil/default.nix b/pkgs/development/python-modules/psutil/default.nix
-index ee3f390b79af..736b17c7709e 100644
---- a/pkgs/development/python-modules/psutil/default.nix
-+++ b/pkgs/development/python-modules/psutil/default.nix
-@@ -4,6 +4,7 @@
-   buildPythonPackage,
-   CoreFoundation,
-   fetchPypi,
-+  setuptools,
-   IOKit,
-   pytestCheckHook,
-   python,
-@@ -12,8 +13,8 @@
- 
- buildPythonPackage rec {
-   pname = "psutil";
--  version = "6.0.0";
--  format = "setuptools";
-+  version = "6.1.1";
-+  pyproject = true;
- 
-   inherit stdenv;
- 
-@@ -21,7 +22,7 @@ buildPythonPackage rec {
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-j6rk8xC22Wn6JsoFRTOLIfc8axXbfEqNk0pUgvqoGPI=";
-+    hash = "sha256-z4SWcowY8tC0UZjwaJW+UvNmEXEXRrfzDEZLQitQ4vU=";
-   };
- 
-   postPatch = ''
-@@ -32,6 +33,8 @@ buildPythonPackage rec {
-       --replace-fail kIOMainPortDefault kIOMasterPortDefault
-   '';
- 
-+  build-system = [ setuptools ];
-+
-   buildInputs =
-     # workaround for https://github.com/NixOS/nixpkgs/issues/146760
-     lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64) [ CoreFoundation ]
+@luxus this includes a litellm update
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/363275
+base-commit: 746b3fd40a39441a8501781870c04b7bb301b6f7

@@ -1,45 +1,81 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ztags: unstable-2023-09-07 -> 1.0.1
-Date: Sun, 08 Dec 2024 04:42:27 +0000
-Message-ID: <363058@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ztags: unstable-2023-09-07 -> 1.0.1
+Date: Sun, 08 Dec 2024 04:42:28 +0000
+Message-ID: <363058.patch.694d00837401@nixpkgs.nixlore.dev>
+In-Reply-To: <363058@nixpkgs.nixlore.dev>
+References: <363058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363058
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363058/commits/694d008374017ed3daede51c2b001a81f7434eeb
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/zt/ztags/package.nix | 37 ++++++++++++++++++-------------
+ 1 file changed, 22 insertions(+), 15 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/363058
-base-commit: d88cb592e976c49754453da8ba26f48df4d67fbf
+diff --git a/pkgs/by-name/zt/ztags/package.nix b/pkgs/by-name/zt/ztags/package.nix
+index 25010cc0cc67..c2529025ff8d 100644
+--- a/pkgs/by-name/zt/ztags/package.nix
++++ b/pkgs/by-name/zt/ztags/package.nix
+@@ -1,36 +1,43 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-, scdoc
+-, zig_0_11
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  scdoc,
++  zig_0_13,
++  apple-sdk_11,
+ }:
+ 
+-stdenv.mkDerivation {
++let
++  zig = zig_0_13;
++in
++stdenv.mkDerivation (finalAttrs: {
+   pname = "ztags";
+-  version = "unstable-2023-09-07";
++  version = "1.0.1";
+ 
+   src = fetchFromGitHub {
+     owner = "gpanders";
+     repo = "ztags";
+-    rev = "6cdbd6dcdeda0d1ab9ad30261000e3d21b2407e6";
+-    hash = "sha256-lff5L7MG8RJdJM/YebJKDkKfkG4oumC0HytiCUOUG5Q=";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-XDwHuQ+UwScolxyxCHJUmxxG+OgKvZmNGQEZlfywV2s=";
+   };
+ 
+   nativeBuildInputs = [
+     scdoc
+-    zig_0_11.hook
++    zig.hook
+   ];
+ 
++  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ apple-sdk_11 ];
++
+   postInstall = ''
+     zig build docs --prefix $out
+   '';
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Generate tags files for Zig projects";
+     homepage = "https://github.com/gpanders/ztags";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ figsoda ];
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ figsoda ];
+     mainProgram = "ztags";
+-    inherit (zig_0_11.meta) platforms;
++    inherit (zig.meta) platforms;
+   };
+-}
++})

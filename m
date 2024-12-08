@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] twilio-cli: 5.22.3 -> 5.22.6
-Date: Sun, 08 Dec 2024 17:29:40 +0000
-Message-ID: <359381.merged.1733678980@nixpkgs.nixlore.dev>
-In-Reply-To: <359381@nixpkgs.nixlore.dev>
-References: <359381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quarto: 1.6.33 -> 1.6.37
+Date: Sun, 08 Dec 2024 17:29:54 +0000
+Message-ID: <359188.merged.1733678994@nixpkgs.nixlore.dev>
+In-Reply-To: <359188@nixpkgs.nixlore.dev>
+References: <359188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359381
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359188
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8dc3db8d5e968b2b69c33465c91dd9fb60b9aae0.
+Merged into master as 3902bf91af5a7abc21325ccd27a7d849fc076ae7.

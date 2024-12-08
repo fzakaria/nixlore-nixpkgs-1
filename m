@@ -1,16 +1,29 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] trafficserver: 9.2.5 -> 9.2.6
-Date: Sun, 08 Dec 2024 06:27:45 +0000
-Message-ID: <355733.c2525443966@nixpkgs.nixlore.dev>
-In-Reply-To: <355733@nixpkgs.nixlore.dev>
-References: <355733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.fitter, fitter: init at 1.8.0
+Date: Sun, 08 Dec 2024 10:00:09 +0000
+Message-ID: <355869.c2525568250@nixpkgs.nixlore.dev>
+In-Reply-To: <355869@nixpkgs.nixlore.dev>
+References: <355869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355733#issuecomment-2525443966
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355869#issuecomment-2525568250
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #363086
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 355869`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- fitter (python312Packages.fitter)
+- fitter.dist (python312Packages.fitter.dist)
+- python311Packages.fitter
+- python311Packages.fitter.dist

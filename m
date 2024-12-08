@@ -1,104 +1,47 @@
-From: "Volker Diels-Grabsch" <v@njh.eu>
+From: "WGUNDERWOOD" <WGUNDERWOOD@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.reason-react: init at 0.15.0
-Date: Sun, 08 Dec 2024 13:25:08 +0000
-Message-ID: <363211.patch.496bbac1efac@nixpkgs.nixlore.dev>
-In-Reply-To: <363211@nixpkgs.nixlore.dev>
-References: <363211@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tex-fmt: 0.4.7 -> 0.5.1
+Date: Sun, 08 Dec 2024 13:27:59 +0000
+Message-ID: <363212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363211/commits/496bbac1efac9e65bddc0edc4586b23c7672f736
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363212
+X-GitHub-Login: WGUNDERWOOD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4f8eb8d6b372addadd81c837afa027c6ff7fd15b)
----
- .../ocaml-modules/reason-react/default.nix    | 23 ++++++++++++++
- .../ocaml-modules/reason-react/ppx.nix        | 31 +++++++++++++++++++
- pkgs/top-level/ocaml-packages.nix             |  4 +++
- 3 files changed, 58 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/reason-react/default.nix
- create mode 100644 pkgs/development/ocaml-modules/reason-react/ppx.nix
+This PR adds support for man pages and shell completion, as well as a package version update.
 
-diff --git a/pkgs/development/ocaml-modules/reason-react/default.nix b/pkgs/development/ocaml-modules/reason-react/default.nix
-new file mode 100644
-index 000000000000..340b0c1c27b1
---- /dev/null
-+++ b/pkgs/development/ocaml-modules/reason-react/default.nix
-@@ -0,0 +1,23 @@
-+{
-+  buildDunePackage,
-+  melange,
-+  reason,
-+  reason-react-ppx,
-+}:
-+
-+buildDunePackage {
-+  pname = "reason-react";
-+  inherit (reason-react-ppx) version src;
-+  nativeBuildInputs = [
-+    reason
-+    melange
-+  ];
-+  buildInputs = [
-+    reason-react-ppx
-+    melange
-+  ];
-+  doCheck = true;
-+  meta = reason-react-ppx.meta // {
-+    description = "Reason bindings for React.js";
-+  };
-+}
-diff --git a/pkgs/development/ocaml-modules/reason-react/ppx.nix b/pkgs/development/ocaml-modules/reason-react/ppx.nix
-new file mode 100644
-index 000000000000..16068a1e6358
---- /dev/null
-+++ b/pkgs/development/ocaml-modules/reason-react/ppx.nix
-@@ -0,0 +1,31 @@
-+{
-+  buildDunePackage,
-+  fetchurl,
-+  lib,
-+  ppxlib,
-+}:
-+
-+let
-+  version = "0.15.0";
-+in
-+buildDunePackage {
-+  pname = "reason-react-ppx";
-+  inherit version;
-+  minimalOCamlVersion = "4.14";
-+  src = fetchurl {
-+    url = "https://github.com/reasonml/reason-react/releases/download/${version}/reason-react-${version}.tbz";
-+    hash = "sha256-+pPJo/b50vp4pAC/ygI1LHB5O0pDJ1xpcQZOdFP8Q80=";
-+  };
-+  buildInputs = [
-+    ppxlib
-+  ];
-+  doCheck = false; # Needs to run in reason-react, see default.nix
-+  meta = {
-+    description = "React.js JSX PPX";
-+    homepage = "https://github.com/reasonml/reason-react";
-+    license = lib.licenses.mit;
-+    maintainers = [
-+      lib.maintainers.vog
-+    ];
-+  };
-+}
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 5691515d8ba5..833d9a91ec60 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -1651,6 +1651,10 @@ let
- 
-     reason-native = lib.recurseIntoAttrs (callPackage ../development/ocaml-modules/reason-native { });
- 
-+    reason-react = callPackage ../development/ocaml-modules/reason-react { };
-+
-+    reason-react-ppx = callPackage ../development/ocaml-modules/reason-react/ppx.nix { };
-+
-     rebez = callPackage ../development/ocaml-modules/rebez { };
- 
-     reperf = callPackage ../development/ocaml-modules/reperf { };
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/363212
+base-commit: a4cb0cad42ccf1b8fbe517721353e957bb314dfa

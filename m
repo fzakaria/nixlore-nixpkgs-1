@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "mitya57" <mitya57@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obs-studio-plugins.obs-teleport: 0.7.2 -> 0.7.3
-Date: Sun, 08 Dec 2024 16:08:39 +0000
-Message-ID: <363012.merged.1733674119@nixpkgs.nixlore.dev>
-In-Reply-To: <363012@nixpkgs.nixlore.dev>
-References: <363012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libpostal: Use real 1.1 release, add data files and enable tests
+Date: Sun, 08 Dec 2024 16:09:11 +0000
+Message-ID: <362841.c2526201090@nixpkgs.nixlore.dev>
+In-Reply-To: <362841@nixpkgs.nixlore.dev>
+References: <362841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363012
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362841#issuecomment-2526201090
+X-GitHub-Login: mitya57
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9a2798a35bbaa2acec31c4c53afbba323903f339.
+@Thra11 Thank you for the hint! I added `withData` option now, similar to how it was done in #240179.

@@ -1,15 +1,40 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graalvmCEPackages.truffleruby: 24.0.1 -> 24.1.1
-Date: Sun, 08 Dec 2024 16:10:47 +0000
-Message-ID: <358440.merged.1733674247@nixpkgs.nixlore.dev>
-In-Reply-To: <358440@nixpkgs.nixlore.dev>
-References: <358440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graalvmCEPackages.graalpy: 24.0.1 -> 24.1.1
+Date: Sun, 08 Dec 2024 16:11:01 +0000
+Message-ID: <358439.c2526201663@nixpkgs.nixlore.dev>
+In-Reply-To: <358439@nixpkgs.nixlore.dev>
+References: <358439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358440
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358439#issuecomment-2526201663
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b9104d21b9dc5d47dbbf6db77cdc405fac5f1c51.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 358439`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- graalvmCEPackages.graalpy
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- graalvmCEPackages.graalpy
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- graalvmCEPackages.graalpy

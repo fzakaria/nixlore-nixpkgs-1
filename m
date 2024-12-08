@@ -1,47 +1,227 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "wxt" <3264117476@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python311Packages.libselinux: fix build
-Date: Sun, 08 Dec 2024 06:28:32 +0000
-Message-ID: <363087@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libselinux: nixfmt
+Date: Sun, 08 Dec 2024 06:28:33 +0000
+Message-ID: <363087.patch.4bfc77141292@nixpkgs.nixlore.dev>
+In-Reply-To: <363087@nixpkgs.nixlore.dev>
+References: <363087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363087
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363087/commits/4bfc77141292e728b208a9d27589455f7ed65f32
 X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport of https://github.com/NixOS/nixpkgs/pull/359246
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/li/libselinux/package.nix | 188 +++++++++++++++----------
+ 1 file changed, 110 insertions(+), 78 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/363087
-base-commit: 79a171933aa71ae66cde720156502a1160c43cd6
+diff --git a/pkgs/by-name/li/libselinux/package.nix b/pkgs/by-name/li/libselinux/package.nix
+index e77c15e7c7ec..57f875fcd855 100644
+--- a/pkgs/by-name/li/libselinux/package.nix
++++ b/pkgs/by-name/li/libselinux/package.nix
+@@ -1,94 +1,126 @@
+-{ lib, stdenv, fetchurl, buildPackages, pcre2, pkg-config, libsepol
+-, enablePython ? !stdenv.hostPlatform.isStatic
+-, swig ? null, python3 ? null, python3Packages
+-, fts
++{
++  lib,
++  stdenv,
++  fetchurl,
++  buildPackages,
++  pcre2,
++  pkg-config,
++  libsepol,
++  enablePython ? !stdenv.hostPlatform.isStatic,
++  swig ? null,
++  python3 ? null,
++  python3Packages,
++  fts,
+ }:
+ 
+ assert enablePython -> swig != null && python3 != null;
+ 
+-stdenv.mkDerivation (rec {
+-  pname = "libselinux";
+-  version = "3.7";
+-  inherit (libsepol) se_url;
++stdenv.mkDerivation (
++  rec {
++    pname = "libselinux";
++    version = "3.7";
++    inherit (libsepol) se_url;
+ 
+-  outputs = [ "bin" "out" "dev" "man" ] ++ lib.optional enablePython "py";
++    outputs = [
++      "bin"
++      "out"
++      "dev"
++      "man"
++    ] ++ lib.optional enablePython "py";
+ 
+-  src = fetchurl {
+-    url = "${se_url}/${version}/libselinux-${version}.tar.gz";
+-    hash = "sha256-6gP0LROk+VdXmX26jPCyYyH6xdLxZEGLTMhWqS0rF70=";
+-  };
++    src = fetchurl {
++      url = "${se_url}/${version}/libselinux-${version}.tar.gz";
++      hash = "sha256-6gP0LROk+VdXmX26jPCyYyH6xdLxZEGLTMhWqS0rF70=";
++    };
+ 
+-  patches = [
+-    # Make it possible to disable shared builds (for pkgsStatic).
+-    #
+-    # We can't use fetchpatch because it processes includes/excludes
+-    # /after/ stripping the prefix, which wouldn't work here because
+-    # there would be no way to distinguish between
+-    # e.g. libselinux/src/Makefile and libsepol/src/Makefile.
+-    #
+-    # This is a static email, so we shouldn't have to worry about
+-    # normalizing the patch.
+-    (fetchurl {
+-      url = "https://lore.kernel.org/selinux/20211113141616.361640-1-hi@alyssa.is/raw";
+-      sha256 = "16a2s2ji9049892i15yyqgp4r20hi1hij4c1s4s8law9jsx65b3n";
+-      postFetch = ''
+-        mv "$out" $TMPDIR/patch
+-        ${buildPackages.patchutils_0_3_3}/bin/filterdiff \
+-            -i 'a/libselinux/*' --strip 1 <$TMPDIR/patch >"$out"
+-      '';
+-    })
++    patches = [
++      # Make it possible to disable shared builds (for pkgsStatic).
++      #
++      # We can't use fetchpatch because it processes includes/excludes
++      # /after/ stripping the prefix, which wouldn't work here because
++      # there would be no way to distinguish between
++      # e.g. libselinux/src/Makefile and libsepol/src/Makefile.
++      #
++      # This is a static email, so we shouldn't have to worry about
++      # normalizing the patch.
++      (fetchurl {
++        url = "https://lore.kernel.org/selinux/20211113141616.361640-1-hi@alyssa.is/raw";
++        sha256 = "16a2s2ji9049892i15yyqgp4r20hi1hij4c1s4s8law9jsx65b3n";
++        postFetch = ''
++          mv "$out" $TMPDIR/patch
++          ${buildPackages.patchutils_0_3_3}/bin/filterdiff \
++              -i 'a/libselinux/*' --strip 1 <$TMPDIR/patch >"$out"
++        '';
++      })
+ 
+-    (fetchurl {
+-      url = "https://git.yoctoproject.org/meta-selinux/plain/recipes-security/selinux/libselinux/0003-libselinux-restore-drop-the-obsolete-LSF-transitiona.patch?id=62b9c816a5000dc01b28e78213bde26b58cbca9d";
+-      sha256 = "sha256-RiEUibLVzfiRU6N/J187Cs1iPAih87gCZrlyRVI2abU=";
+-    })
+-  ];
++      (fetchurl {
++        url = "https://git.yoctoproject.org/meta-selinux/plain/recipes-security/selinux/libselinux/0003-libselinux-restore-drop-the-obsolete-LSF-transitiona.patch?id=62b9c816a5000dc01b28e78213bde26b58cbca9d";
++        sha256 = "sha256-RiEUibLVzfiRU6N/J187Cs1iPAih87gCZrlyRVI2abU=";
++      })
++    ];
+ 
+-  nativeBuildInputs = [ pkg-config python3 ] ++ lib.optionals enablePython [
+-    python3Packages.pip
+-    python3Packages.setuptools
+-    python3Packages.wheel
+-    swig
+-  ];
+-  buildInputs = [ libsepol pcre2 fts ] ++ lib.optionals enablePython [ python3 ];
++    nativeBuildInputs =
++      [
++        pkg-config
++        python3
++      ]
++      ++ lib.optionals enablePython [
++        python3Packages.pip
++        python3Packages.setuptools
++        python3Packages.wheel
++        swig
++      ];
++    buildInputs = [
++      libsepol
++      pcre2
++      fts
++    ] ++ lib.optionals enablePython [ python3 ];
+ 
+-  # drop fortify here since package uses it by default, leading to compile error:
+-  # command-line>:0:0: error: "_FORTIFY_SOURCE" redefined [-Werror]
+-  hardeningDisable = [ "fortify" ];
++    # drop fortify here since package uses it by default, leading to compile error:
++    # command-line>:0:0: error: "_FORTIFY_SOURCE" redefined [-Werror]
++    hardeningDisable = [ "fortify" ];
+ 
+-  env.NIX_CFLAGS_COMPILE = "-Wno-error -D_FILE_OFFSET_BITS=64";
++    env.NIX_CFLAGS_COMPILE = "-Wno-error -D_FILE_OFFSET_BITS=64";
+ 
+-  makeFlags = [
+-    "PREFIX=$(out)"
+-    "INCDIR=$(dev)/include/selinux"
+-    "INCLUDEDIR=$(dev)/include"
+-    "MAN3DIR=$(man)/share/man/man3"
+-    "MAN5DIR=$(man)/share/man/man5"
+-    "MAN8DIR=$(man)/share/man/man8"
+-    "SBINDIR=$(bin)/sbin"
+-    "SHLIBDIR=$(out)/lib"
++    makeFlags =
++      [
++        "PREFIX=$(out)"
++        "INCDIR=$(dev)/include/selinux"
++        "INCLUDEDIR=$(dev)/include"
++        "MAN3DIR=$(man)/share/man/man3"
++        "MAN5DIR=$(man)/share/man/man5"
++        "MAN8DIR=$(man)/share/man/man8"
++        "SBINDIR=$(bin)/sbin"
++        "SHLIBDIR=$(out)/lib"
+ 
+-    "LIBSEPOLA=${lib.getLib libsepol}/lib/libsepol.a"
+-    "ARCH=${stdenv.hostPlatform.linuxArch}"
+-  ] ++ lib.optionals (fts != null) [
+-    "FTS_LDLIBS=-lfts"
+-  ] ++ lib.optionals stdenv.hostPlatform.isStatic [
+-    "DISABLE_SHARED=y"
+-  ] ++ lib.optionals enablePython [
+-    "PYTHON=${python3.pythonOnBuildForHost.interpreter}"
+-    "PYTHONLIBDIR=$(py)/${python3.sitePackages}"
+-    "PYTHON_SETUP_ARGS=--no-build-isolation"
+-  ];
++        "LIBSEPOLA=${lib.getLib libsepol}/lib/libsepol.a"
++        "ARCH=${stdenv.hostPlatform.linuxArch}"
++      ]
++      ++ lib.optionals (fts != null) [
++        "FTS_LDLIBS=-lfts"
++      ]
++      ++ lib.optionals stdenv.hostPlatform.isStatic [
++        "DISABLE_SHARED=y"
++      ]
++      ++ lib.optionals enablePython [
++        "PYTHON=${python3.pythonOnBuildForHost.interpreter}"
++        "PYTHONLIBDIR=$(py)/${python3.sitePackages}"
++        "PYTHON_SETUP_ARGS=--no-build-isolation"
++      ];
+ 
+-  preInstall = lib.optionalString enablePython ''
+-    mkdir -p $py/${python3.sitePackages}/selinux
+-  '';
++    preInstall = lib.optionalString enablePython ''
++      mkdir -p $py/${python3.sitePackages}/selinux
++    '';
+ 
+-  installTargets = [ "install" ] ++ lib.optional enablePython "install-pywrap";
++    installTargets = [ "install" ] ++ lib.optional enablePython "install-pywrap";
+ 
+-  meta = removeAttrs libsepol.meta ["outputsToInstall"] // {
+-    description = "SELinux core library";
+-  };
+-} // lib.optionalAttrs (stdenv.cc.bintools.isLLVM && lib.versionAtLeast stdenv.cc.bintools.version "17") {
+-  NIX_LDFLAGS = "--undefined-version";
+-})
++    meta = removeAttrs libsepol.meta [ "outputsToInstall" ] // {
++      description = "SELinux core library";
++    };
++  }
++  //
++    lib.optionalAttrs (stdenv.cc.bintools.isLLVM && lib.versionAtLeast stdenv.cc.bintools.version "17")
++      {
++        NIX_LDFLAGS = "--undefined-version";
++      }
++)

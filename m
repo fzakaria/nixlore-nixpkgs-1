@@ -1,19 +1,17 @@
-From: "srounce" <srounce@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] super-slicer: fix build with GCC 14
-Date: Sun, 08 Dec 2024 11:30:38 +0000
-Message-ID: <362194.r2486920108@nixpkgs.nixlore.dev>
-In-Reply-To: <362194@nixpkgs.nixlore.dev>
-References: <362194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] jamulus: 3.10.0 -> 3.11.0
+Date: Sun, 08 Dec 2024 11:36:03 +0000
+Message-ID: <362464.rc1874769479@nixpkgs.nixlore.dev>
+In-Reply-To: <362464.patch.cdfe22455a0e@nixpkgs.nixlore.dev>
+References: <362464@nixpkgs.nixlore.dev> <362464.patch.cdfe22455a0e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362194#pullrequestreview-2486920108
-X-GitHub-Login: srounce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362464#discussion_r1874769479
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/audio/jamulus/default.nix b/pkgs/applications/audio/jamulus/default.nix
 
-All three attributes (`super-slicer`, `super-slicer-beta`, `super-slicer-latest`) are building and functional again.
-
-Reviewed-by: srounce <srounce@users.noreply.github.com>
+This package is using `libsForQt5.callPackage`. As it doesn't depend on that anymore, better to rewrite it to `callPackage` (and even better to move directly to `pkgs/by-name` because automatic migration script cannot do this)

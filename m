@@ -1,35 +1,15 @@
-From: "ofalvai" <ofalvai@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildNodePackage: enable strictDeps, unbreak some packages on Darwin
-Date: Sun, 08 Dec 2024 11:49:35 +0000
-Message-ID: <362151.c2525679278@nixpkgs.nixlore.dev>
-In-Reply-To: <362151@nixpkgs.nixlore.dev>
-References: <362151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/filesystems: assert when `label` and `device` are set simultaneously
+Date: Sun, 08 Dec 2024 11:50:24 +0000
+Message-ID: <362481.c2525679502@nixpkgs.nixlore.dev>
+In-Reply-To: <362481@nixpkgs.nixlore.dev>
+References: <362481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362151#issuecomment-2525679278
-X-GitHub-Login: ofalvai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362481#issuecomment-2525679502
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here is a badly formatted nixpkgs-review report (because it failed to enter the shell, but printed the report to the console). `theLoungePlugins.*` failures on Darwin are new, I'm going to fix them.
-
---------- Report for 'aarch64-linux' ---------
-1 package marked as broken and skipped:
-onlykey
-
-3 packages failed to build:
-elmPackages.elm-verify-examples joplin theLoungePlugins.themes.midnight
-
-148 packages built:
-akkoma-frontends.akkoma-fe apostrophe base16-builder bat-extras.prettybat cantor commitlint create-cycle-app csslint devmode discourse discourseAllPlugins elmPackages.create-elm-app elmPackages.elm-analyse elmPackages.elm-coverage elmPackages.elm-doc-preview elmPackages.elm-git-install elmPackages.elm-graphql elmPackages.elm-land elmPackages.elm-language-server elmPackages.elm-live elmPackages.elm-optimize-level-2 elmPackages.elm-pages elmPackages.elm-review elmPackages.elm-spa elmPackages.elm-upgrade elmPackages.elm-xref emanote emanote.data emanote.doc emojione ethercalc fast-cli haskellPackages.tailwind haskellPackages.tailwind.doc homepage-dashboard image_optim imapnotify labplot lessc mastodon-bot matrix-appservice-irc mediagoblin mediagoblin.dist mpvScripts.mpv-cheatsheet mx-puppet-discord node2nix postcss-cli pscid pulp purescript-psa sage sageWithDoc sieve-editor-gui sloc styx styx.lib styx.themes tests.writers.bin.js tests.writers.simple.js theLoungePlugins.plugins.closepms theLoungePlugins.plugins.giphy theLoungePlugins.plugins.shortcuts theLoungePlugins.themes.abyss theLoungePlugins.themes.amoled theLoungePlugins.themes.amoled-sourcecodepro theLoungePlugins.themes.bdefault theLoungePlugins.themes.bmorning theLoungePlugins.themes.chord theLoungePlugins.themes.classic theLoungePlugins.themes.common theLoungePlugins.themes.crypto theLoungePlugins.themes.discordapp theLoungePlugins.themes.dracula theLoungePlugins.themes.dracula-official theLoungePlugins.themes.flat-blue theLoungePlugins.themes.flat-dark theLoungePlugins.themes.gruvbox theLoungePlugins.themes.hexified theLoungePlugins.themes.ion theLoungePlugins.themes.light theLoungePlugins.themes.mininapse theLoungePlugins.themes.monokai-console theLoungePlugins.themes.mortified theLoungePlugins.themes.neuron-fork theLoungePlugins.themes.new-morning theLoungePlugins.themes.new-morning-compact theLoungePlugins.themes.nologo theLoungePlugins.themes.nord theLoungePlugins.themes.onedark theLoungePlugins.themes.purplenight theLoungePlugins.themes.scoutlink theLoungePlugins.themes.seraphimrp theLoungePlugins.themes.solarized theLoungePlugins.themes.solarized-fork-monospace theLoungePlugins.themes.zenburn theLoungePlugins.themes.zenburn-monospace theLoungePlugins.themes.zenburn-sourcecodepro uppy-companion vimPlugins.coc-cmake vimPlugins.coc-docker vimPlugins.coc-emmet vimPlugins.coc-eslint vimPlugins.coc-explorer vimPlugins.coc-flutter vimPlugins.coc-git vimPlugins.coc-go vimPlugins.coc-haxe vimPlugins.coc-highlight vimPlugins.coc-html vimPlugins.coc-java vimPlugins.coc-jest vimPlugins.coc-json vimPlugins.coc-lists vimPlugins.coc-ltex vimPlugins.coc-markdownlint vimPlugins.coc-nginx vimPlugins.coc-pairs vimPlugins.coc-prettier vimPlugins.coc-r-lsp vimPlugins.coc-rls vimPlugins.coc-rust-analyzer vimPlugins.coc-sh vimPlugins.coc-smartf vimPlugins.coc-snippets vimPlugins.coc-solargraph vimPlugins.coc-spell-checker vimPlugins.coc-sqlfluff vimPlugins.coc-stylelint vimPlugins.coc-sumneko-lua vimPlugins.coc-tabnine vimPlugins.coc-texlab vimPlugins.coc-toml vimPlugins.coc-tsserver vimPlugins.coc-ultisnips vimPlugins.coc-vetur vimPlugins.coc-vimlsp vimPlugins.coc-vimtex vimPlugins.coc-wxml vimPlugins.coc-yaml vimPlugins.coc-yank vscode-extensions.rust-lang.rust-analyzer wasm-strip wasm-text-gen wast-refmt webassemblyjs-cli webassemblyjs-repl wring xreader
-
---------- Report for 'aarch64-darwin' ---------
-7 packages marked as broken and skipped:
-homepage-dashboard joplin labplot mediagoblin mediagoblin.dist mx-puppet-discord onlykey
-
-11 packages failed to build:
-elmPackages.elm-verify-examples emojione sage sageWithDoc styx styx.lib styx.themes theLoungePlugins.plugins.giphy theLoungePlugins.themes.flat-blue theLoungePlugins.themes.flat-dark theLoungePlugins.themes.midnight
-
-126 packages built:
-akkoma-frontends.akkoma-fe base16-builder bat-extras.prettybat commitlint create-cycle-app csslint devmode elmPackages.create-elm-app elmPackages.elm-analyse elmPackages.elm-coverage elmPackages.elm-doc-preview elmPackages.elm-git-install elmPackages.elm-graphql elmPackages.elm-land elmPackages.elm-language-server elmPackages.elm-live elmPackages.elm-optimize-level-2 elmPackages.elm-pages elmPackages.elm-review elmPackages.elm-spa elmPackages.elm-upgrade elmPackages.elm-xref emanote emanote.data emanote.doc ethercalc haskellPackages.tailwind haskellPackages.tailwind.doc image_optim imapnotify lessc mastodon-bot mpvScripts.mpv-cheatsheet node2nix postcss-cli pscid pulp purescript-psa sloc tests.writers.bin.js tests.writers.simple.js theLoungePlugins.plugins.closepms theLoungePlugins.plugins.shortcuts theLoungePlugins.themes.abyss theLoungePlugins.themes.amoled theLoungePlugins.themes.amoled-sourcecodepro theLoungePlugins.themes.bdefault theLoungePlugins.themes.bmorning theLoungePlugins.themes.chord theLoungePlugins.themes.classic theLoungePlugins.themes.common theLoungePlugins.themes.crypto theLoungePlugins.themes.discordapp theLoungePlugins.themes.dracula theLoungePlugins.themes.dracula-official theLoungePlugins.themes.gruvbox theLoungePlugins.themes.hexified theLoungePlugins.themes.ion theLoungePlugins.themes.light theLoungePlugins.themes.mininapse theLoungePlugins.themes.monokai-console theLoungePlugins.themes.mortified theLoungePlugins.themes.neuron-fork theLoungePlugins.themes.new-morning theLoungePlugins.themes.new-morning-compact theLoungePlugins.themes.nologo theLoungePlugins.themes.nord theLoungePlugins.themes.onedark theLoungePlugins.themes.purplenight theLoungePlugins.themes.scoutlink theLoungePlugins.themes.seraphimrp theLoungePlugins.themes.solarized theLoungePlugins.themes.solarized-fork-monospace theLoungePlugins.themes.zenburn theLoungePlugins.themes.zenburn-monospace theLoungePlugins.themes.zenburn-sourcecodepro uppy-companion vimPlugins.coc-cmake vimPlugins.coc-docker vimPlugins.coc-emmet vimPlugins.coc-eslint vimPlugins.coc-explorer vimPlugins.coc-flutter vimPlugins.coc-git vimPlugins.coc-go vimPlugins.coc-haxe vimPlugins.coc-highlight vimPlugins.coc-html vimPlugins.coc-java vimPlugins.coc-jest vimPlugins.coc-json vimPlugins.coc-lists vimPlugins.coc-ltex vimPlugins.coc-markdownlint vimPlugins.coc-nginx vimPlugins.coc-pairs vimPlugins.coc-prettier vimPlugins.coc-r-lsp vimPlugins.coc-rls vimPlugins.coc-rust-analyzer vimPlugins.coc-sh vimPlugins.coc-smartf vimPlugins.coc-snippets vimPlugins.coc-solargraph vimPlugins.coc-spell-checker vimPlugins.coc-sqlfluff vimPlugins.coc-stylelint vimPlugins.coc-sumneko-lua vimPlugins.coc-tabnine vimPlugins.coc-texlab vimPlugins.coc-toml vimPlugins.coc-tsserver vimPlugins.coc-ultisnips vimPlugins.coc-vetur vimPlugins.coc-vimlsp vimPlugins.coc-vimtex vimPlugins.coc-wxml vimPlugins.coc-yaml vimPlugins.coc-yank vscode-extensions.rust-lang.rust-analyzer wasm-strip wasm-text-gen wast-refmt webassemblyjs-cli webassemblyjs-repl wring
+@r-vdp I've applied your patch. Changed the message a little bit to provide further instructions as I thought the message was a little confusing. On another note, I'd like to add a basic VM test but I'm not exactly sure if we can actually *expect* eval failures via assertion.

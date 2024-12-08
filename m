@@ -1,45 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "shyim" <shyim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ci/eval: re-implement compare in nix
-Date: Sun, 08 Dec 2024 06:44:29 +0000
-Message-ID: <362844.rc1874626982@nixpkgs.nixlore.dev>
-In-Reply-To: <362844.rc1874626684@nixpkgs.nixlore.dev>
-References: <362844@nixpkgs.nixlore.dev> <362844.rc1874626684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-credential-oauth: 0.13.3 -> 0.13.4
+Date: Sun, 08 Dec 2024 06:44:31 +0000
+Message-ID: <363024.r2486742240@nixpkgs.nixlore.dev>
+In-Reply-To: <363024@nixpkgs.nixlore.dev>
+References: <363024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362844#discussion_r1874626982
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363024#pullrequestreview-2486742240
+X-GitHub-Login: shyim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/eval/compare/utils.nix b/ci/eval/compare/utils.nix
-> @@ -0,0 +1,125 @@
-> [...]
-> +  groupByKernel =
-> +    systemPaths:
-> +    let
-> +      systemPaths' = builtins.map _processSystemPath systemPaths;
-> +
-> +      filterKernel =
-> +        kernel:
-> +        lib.unique (
+Approved.
 
-Untested, but hopefully clear how it works:
-
-```patch
-diff --git ci/eval/compare/utils.nix ci/eval/compare/utils.nix
-index 5f7e39262215..6d9f935a6ac4 100644
---- ci/eval/compare/utils.nix
-+++ ci/eval/compare/utils.nix
-@@ -92,8 +92,8 @@ rec {
- 
-       filterKernel =
-         kernel:
--        lib.unique (
--          lib.map (systemPath: systemPath.name) (
-+        builtins.attrNames (
-+          builtins.groupBy (systemPath: systemPath.name) (
-             builtins.filter (systemPath: lib.hasSuffix kernel systemPath.system) systemPaths'
-           )
-         );
-```
+Reviewed-by: shyim <shyim@users.noreply.github.com>

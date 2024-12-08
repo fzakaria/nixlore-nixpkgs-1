@@ -1,17 +1,19 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "DavSanchez" <DavSanchez@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teams-for-linux: 1.11.2 -> 1.12.3
-Date: Sun, 08 Dec 2024 21:03:01 +0000
-Message-ID: <363028.r2487277243@nixpkgs.nixlore.dev>
-In-Reply-To: <363028@nixpkgs.nixlore.dev>
-References: <363028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opentelemetry-collector-builder: 0.114.0 -> 0.115.0
+Date: Sun, 08 Dec 2024 21:16:49 +0000
+Message-ID: <362698.r2487282768@nixpkgs.nixlore.dev>
+In-Reply-To: <362698@nixpkgs.nixlore.dev>
+References: <362698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363028#pullrequestreview-2487277243
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362698#pullrequestreview-2487282768
+X-GitHub-Login: DavSanchez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: khaneliman <khaneliman@users.noreply.github.com>
+Builds and runs on `aarch64-darwin`.
+
+Reviewed-by: DavSanchez <DavSanchez@users.noreply.github.com>

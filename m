@@ -1,19 +1,27 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Lyamc" <Lyamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] picard: add libsForQt5.kio to propogatedBuildInputs
-Date: Sun, 08 Dec 2024 09:58:35 +0000
-Message-ID: <362949.c2525567718@nixpkgs.nixlore.dev>
-In-Reply-To: <362949@nixpkgs.nixlore.dev>
-References: <362949@nixpkgs.nixlore.dev>
+Subject: Re: hickory-dns failing due to missing config options and defaults
+Date: Sun, 08 Dec 2024 10:02:52 +0000
+Message-ID: <362891.c2525569170@nixpkgs.nixlore.dev>
+In-Reply-To: <362891@nixpkgs.nixlore.dev>
+References: <362891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362949#issuecomment-2525567718
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/362891#issuecomment-2525569170
+X-GitHub-Login: Lyamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey I'm sorry but I can't reproduce the said issue on my setup. I tried both with NixOS-wsl and on GNOME on a regular NixOS. I know that GNOME's NixOS modules add several environment variables to the whole desktop session which resides in impurities and non-reproducible issues like this. If I understand correctly, it is pretty rare to use Dolphin & Hyperland together? Usually Dolphin is used along with full KDE environment. There are many impure `environment.sessionVariables` in `nixos/modules/services/desktop-managers/plasma6.nix` that maybe you should try to imitate.
+The standard in this case is that there would be several zone files in `/var/lib/hickory-dns/default`, which were included up above, that would be available to selectively use in the config.
 
-In general, I think that what you experience with Picard you'd experience with every Qt based application that doesn't add `libsForQt5.kio` to it's inputs, and that the proper solution would be to introduce a `programs.dolphin.enable` option that will add such environment variables to the desktop session..
+According to the example config they have, those defaults should exist and be enabled in pretty much every case.
 
-I think I once saw an issue about general impurities in NixOS modules of Desktop environments, but I can't find it now.
+Any user configurations are typically placed in either `/var/lib/hickory-dns` or some subfolder in there, but the config does allow for absolute paths per-zone. I figured that we'd want to stick with that default but I'm not sure if there's a good way for a user to create the zone files within configuration.nix
+
+---
+
+Thanks, I'll give #363001 a shot once I figure out how to use it 😆 
+
+---
+
+The SSL key thing is more of a minor point but in order to do some of the TLS stuff some keys have to be generated, and I imagine that would have to be handled in here, but that can be an issue for someone else 😉

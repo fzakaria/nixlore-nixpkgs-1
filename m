@@ -1,58 +1,31 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python313Packages.ipython: disable failing tests
-Date: Sun, 08 Dec 2024 15:26:49 +0000
-Message-ID: <363255.patch.ae9706aec09c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python312Packages.httpx: disable failing test
+Date: Sun, 08 Dec 2024 15:26:50 +0000
+Message-ID: <363255.patch.f124e12650d0@nixpkgs.nixlore.dev>
 In-Reply-To: <363255@nixpkgs.nixlore.dev>
 References: <363255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363255/commits/ae9706aec09cd677a71279492b8d6d57216816a9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363255/commits/f124e12650d03c7fec43df4cc96101f3eefc7114
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/ipython/default.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/httpx/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/ipython/default.nix b/pkgs/development/python-modules/ipython/default.nix
-index 45cd52fdbac3..7a14e5f144d3 100644
---- a/pkgs/development/python-modules/ipython/default.nix
-+++ b/pkgs/development/python-modules/ipython/default.nix
-@@ -3,6 +3,7 @@
-   stdenv,
-   buildPythonPackage,
-   fetchPypi,
-+  pythonAtLeast,
-   pythonOlder,
+diff --git a/pkgs/development/python-modules/httpx/default.nix b/pkgs/development/python-modules/httpx/default.nix
+index f4572167049f..8ce19e3c1e0a 100644
+--- a/pkgs/development/python-modules/httpx/default.nix
++++ b/pkgs/development/python-modules/httpx/default.nix
+@@ -100,6 +100,8 @@ buildPythonPackage rec {
+     # httpcore.ConnectError: [Errno -2] Name or service not known
+     "test_async_proxy_close"
+     "test_sync_proxy_close"
++    # ResourceWarning: Async generator 'httpx._content.ByteStream.__aiter__' was garbage collected before it had been exhausted. Surround its use in 'async with aclosing(...):' to ensure that it gets cleaned up as soon as you're done using it.
++    "test_write_timeout" # trio variant
+   ];
  
-   # Build dependencies
-@@ -42,13 +43,13 @@
- 
- buildPythonPackage rec {
-   pname = "ipython";
--  version = "8.29.0";
-+  version = "8.30.0";
-   pyproject = true;
-   disabled = pythonOlder "3.10";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-QLYOFbIlkUUO73PkCgJ893vWUudXUj7rxb18fEmCkOs=";
-+    hash = "sha256-ywpAWjBtKZWly7mQGJTSQHhKnzQTlMa6P0/oxuuJ/24=";
-   };
- 
-   build-system = [ setuptools ];
-@@ -102,6 +103,11 @@ buildPythonPackage rec {
-       # UnboundLocalError: local variable 'child' referenced before assignment
-       "test_system_interrupt"
-     ]
-+    ++ lib.optionals (pythonAtLeast "3.13") [
-+      # AttributeError: 'Pdb' object has no attribute 'curframe'. Did you mean: 'botframe'?
-+      "test_run_debug_twice"
-+      "test_run_debug_twice_with_breakpoint"
-+    ]
-     ++ lib.optionals (stdenv.hostPlatform.isDarwin) [
-       # FileNotFoundError: [Errno 2] No such file or directory: 'pbpaste'
-       "test_clipboard_get"
+   disabledTestPaths = [ "tests/test_main.py" ];

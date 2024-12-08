@@ -1,15 +1,27 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_eas-cli_12.4.1_=E2=86=92_14.0.2?=
-Date: Sun, 08 Dec 2024 06:38:30 +0000
-Message-ID: <363047.c2525447984@nixpkgs.nixlore.dev>
-In-Reply-To: <363047@nixpkgs.nixlore.dev>
-References: <363047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ci/eval: re-implement compare in nix
+Date: Sun, 08 Dec 2024 06:41:12 +0000
+Message-ID: <362844.rc1874626684@nixpkgs.nixlore.dev>
+In-Reply-To: <362844.patch.f94b4bd94574@nixpkgs.nixlore.dev>
+References: <362844@nixpkgs.nixlore.dev> <362844.patch.f94b4bd94574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/363047#issuecomment-2525447984
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362844#discussion_r1874626684
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No problem! Feel free to add me as a reviewer if you do submit a PR for that package, always great to have other folks working on breaking down that package set!
+> diff --git a/ci/eval/compare/utils.nix b/ci/eval/compare/utils.nix
+> @@ -0,0 +1,125 @@
+> [...]
+> +  groupByKernel =
+> +    systemPaths:
+> +    let
+> +      systemPaths' = builtins.map _processSystemPath systemPaths;
+> +
+> +      filterKernel =
+> +        kernel:
+> +        lib.unique (
+
+Btw. Here is a faster way to compute unique string sets: https://github.com/NixOS/nixpkgs/pull/355616/files#diff-747a1e19dd64dc3c078800ad4bbcc30f4368af5c562960ac2437049684b694dbR1831

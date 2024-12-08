@@ -1,17 +1,26 @@
-From: "Uthar" <Uthar@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sbcl: 2.4.10 -> 2.4.11
-Date: Sun, 08 Dec 2024 20:28:43 +0000
-Message-ID: <360320.c2526365767@nixpkgs.nixlore.dev>
-In-Reply-To: <360320@nixpkgs.nixlore.dev>
-References: <360320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mob: 5.3.1 -> 5.3.3
+Date: Sun, 08 Dec 2024 21:27:34 +0000
+Message-ID: <360105.c2526389569@nixpkgs.nixlore.dev>
+In-Reply-To: <360105@nixpkgs.nixlore.dev>
+References: <360105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360320#issuecomment-2526365767
-X-GitHub-Login: Uthar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360105#issuecomment-2526389569
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Regarding StumpWM, It's an opportunity to move it out to a separate package. This way we could re-use upstream's Makefile build system and make a step in the direction of only keeping CL _libraries_ in `${lisp}.pkgs` sets. What do you think of such a change? [[patch]](https://github.com/uthar/nixpkgs/commit/8e0db3b847a685b6b331f5003a43a9710f6e76c3)
+## `nixpkgs-review` result
 
-`nix-build https://github.com/uthar/nixpkgs/archive/8e0db3b847a685b6b331f5003a43a9710f6e76c3.tar.gz -A stumpwm`
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 360105`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- mob

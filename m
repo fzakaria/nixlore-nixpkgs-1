@@ -1,32 +1,36 @@
-From: "Felix Buehler" <account@buehler.rocks>
+From: "devhell" <devhell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] svp: fix fhsenv version
-Date: Sun, 08 Dec 2024 11:19:50 +0000
-Message-ID: <363180.patch.43909072f7ad@nixpkgs.nixlore.dev>
-In-Reply-To: <363180@nixpkgs.nixlore.dev>
-References: <363180@nixpkgs.nixlore.dev>
+Subject: Package request: tinty
+Date: Sun, 08 Dec 2024 11:26:34 +0000
+Message-ID: <363181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363180/commits/43909072f7adca08484294f45245aa32a4984845
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/363181
+X-GitHub-Login: devhell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sv/svp/package.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+## Project description
 
-diff --git a/pkgs/by-name/sv/svp/package.nix b/pkgs/by-name/sv/svp/package.nix
-index 41c20ed0a48f..ccfa44fb24ce 100644
---- a/pkgs/by-name/sv/svp/package.nix
-+++ b/pkgs/by-name/sv/svp/package.nix
-@@ -99,7 +99,8 @@ let
-   };
- 
-   fhs = buildFHSEnv {
--    name = "SVPManager";
-+    pname = "SVPManager";
-+    inherit (svp-dist) version;
-     targetPkgs = pkgs: libraries;
-     runScript = "${svp-dist}/opt/SVPManager";
-     unshareUser = false;
+It appears that the popular color scheme manager [flavours](https://github.com/Misterio77/flavours) is unmaintained. In [tinty](https://github.com/tinted-theming/tinty) we have a possible replacement that is currently lacking in `nixpkgs`.
+
+## Metadata
+
+* homepage URL: https://github.com/tinted-theming/tinty
+* source URL: https://github.com/tinted-theming/tinty
+* license: mit
+* platforms: unix
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/363181

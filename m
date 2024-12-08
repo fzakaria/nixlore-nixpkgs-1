@@ -1,48 +1,42 @@
-From: "jon-zuka" <jon-zuka@users.noreply.github.com>
+From: "scribam" <scribam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Feature request: Blender Extensions
-Date: Sun, 08 Dec 2024 10:47:28 +0000
-Message-ID: <363152@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] flycast : 2.3.2 -> 2.4
+Date: Sun, 08 Dec 2024 10:48:02 +0000
+Message-ID: <363153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/363152
-X-GitHub-Login: jon-zuka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363153
+X-GitHub-Login: scribam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Project description
+Changelog: https://github.com/flyinghead/flycast/releases/tag/v2.4
 
-I love how vscode can be configured with home-manager and that you can easily fetch extensions that are not included in nixpkgs. Like so:
+## What's Changed
+* RetroAchievements support
+* UI improvements with save state thumbnails
+* Force Feedback support for some arcade games (F355, 18 Wheeler, Maximum Speed, Faster Than Speed, Initial D, Club Kart, King of Route 66, Tokyo Bus Guide, Sega Driving Simulator)
+* Discord Rich Presence (Windows, macOS, linux)
+* Android: gamepad rumble, custom Adreno drivers and many bug fixes and improvements
+* Vulkan optimizations
+* Various fixes
+* Many upgrades
 
-```
-unofficalExtensions = pkgs.vscode-utils.extensionsFromVscodeMarketplace [
-    {
-      name = "bloc";
-      publisher = "felixangelov";
-      version = "6.6.6";
-      sha256 = "sha256-dHz6eJa1Z1d6kJm/xyBv1Rf0D9ZCLj9H/7qf+Hw3We8=";
-    }
-]
-```
+## Fixed Games
+* Beach Spikers
+* Capcom vs SNK 2000 Pro
+* Irides: Master of blocks
+* Mars TV
+* Metropolis Street Racer
+* Mortal Kombat
+* Quake III
+* Red Dog Superior Firepower
+* Shin Nihon Pro Wrestling
+* Soul Surfer
+* Virtua Cop 2
 
-However, for blender, I didn't see such a possibility yet. I hope it will not take too much time to provide such a utility function for blender.
-
-## Metadata
-
-* homepage URL: https://extensions.blender.org/
-* license: GPL
-* platforms: unix, linux, darwin
-
----
-
-Note for maintainers: Please tag this issue in your PR.  
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+**Full Changelog**: https://github.com/flyinghead/flycast/compare/v2.3.2...v2.4
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/363152
+GitHub: https://github.com/NixOS/nixpkgs/pull/363153
+base-commit: 5af4c8640f8b2b29f2c481914a68cdd70d38d047

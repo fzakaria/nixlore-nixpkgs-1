@@ -1,42 +1,56 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] python312Packages.chex: temporarily disable tests on python 3.13
-Date: Sun, 08 Dec 2024 17:48:38 +0000
-Message-ID: <363303.patch.51272ebe943e@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] nwg-dock-hyprland: 0.3.3 -> 0.4.0
+Date: Sun, 08 Dec 2024 17:48:39 +0000
+Message-ID: <363303.patch.7ea3ed48b08a@nixpkgs.nixlore.dev>
 In-Reply-To: <363303@nixpkgs.nixlore.dev>
 References: <363303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363303/commits/51272ebe943e66bf3df74a8310738abee39b6f55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363303/commits/7ea3ed48b08a0968ee73f7d43100e8984b76262c
 X-GitHub-Login: uncenter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/chex/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/nw/nwg-dock-hyprland/package.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/chex/default.nix b/pkgs/development/python-modules/chex/default.nix
-index d9a4604ff255..d312d1114e28 100644
---- a/pkgs/development/python-modules/chex/default.nix
-+++ b/pkgs/development/python-modules/chex/default.nix
-@@ -18,6 +18,7 @@
-   cloudpickle,
-   dm-tree,
-   pytestCheckHook,
-+  pythonOlder,
+diff --git a/pkgs/by-name/nw/nwg-dock-hyprland/package.nix b/pkgs/by-name/nw/nwg-dock-hyprland/package.nix
+index b3b81b100680..39813f6eee9d 100644
+--- a/pkgs/by-name/nw/nwg-dock-hyprland/package.nix
++++ b/pkgs/by-name/nw/nwg-dock-hyprland/package.nix
+@@ -4,21 +4,22 @@
+   fetchFromGitHub,
+   pkg-config,
+   wrapGAppsHook3,
++  gobject-introspection,
+   gtk-layer-shell,
  }:
  
- buildPythonPackage rec {
-@@ -51,6 +52,11 @@ buildPythonPackage rec {
-     pytestCheckHook
+ buildGoModule rec {
+   pname = "nwg-dock-hyprland";
+-  version = "0.3.3";
++  version = "0.4.0";
+ 
+   src = fetchFromGitHub {
+     owner = "nwg-piotr";
+     repo = "nwg-dock-hyprland";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-pSkA4N/scVZgRQ2NL8iUUq7DmAhXVNS2o4lqDZDELE0=";
++    hash = "sha256-IKdXH2UK2CBZTHY8c9eN6JSbqsF4OpIHYH14XEKyrM0=";
+   };
+ 
+-  vendorHash = "sha256-FBuk6qNfJ7mVzKoD6Q/O8zo+AfAPUyXExlLu5uGbHBk=";
++  vendorHash = "sha256-ZUk3Pust9+Ei7s4ArNtTqBIWhxlzFjXcmDePBUYCaEU=";
+ 
+   ldflags = [
+     "-s"
+@@ -26,6 +27,7 @@ buildGoModule rec {
    ];
  
-+  # AttributeError: module 'unittest' has no attribute 'makeSuite'
-+  # https://github.com/google-deepmind/chex/issues/371
-+  # TODO: re-enable at next release
-+  doCheck = pythonOlder "3.13";
-+
-   meta = {
-     description = "Library of utilities for helping to write reliable JAX code";
-     homepage = "https://github.com/deepmind/chex";
+   nativeBuildInputs = [
++    gobject-introspection
+     pkg-config
+     wrapGAppsHook3
+   ];

@@ -1,17 +1,15 @@
-From: "alyraffauf" <alyraffauf@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] picard: add libsForQt5.kio to propogatedBuildInputs
-Date: Sun, 08 Dec 2024 16:24:53 +0000
-Message-ID: <362949.c2526206356@nixpkgs.nixlore.dev>
-In-Reply-To: <362949@nixpkgs.nixlore.dev>
-References: <362949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.numpyro: 0.15.3 -> 0.16.1
+Date: Sun, 08 Dec 2024 16:25:01 +0000
+Message-ID: <362982.merged.1733675101@nixpkgs.nixlore.dev>
+In-Reply-To: <362982@nixpkgs.nixlore.dev>
+References: <362982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362949#issuecomment-2526206356
-X-GitHub-Login: alyraffauf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362982
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looking into the Plasma6 Module, it just seems to install kio explicitly. I'm not sure that's a good solution for the GNOME module and every WM module?
-
-https://github.com/NixOS/nixpkgs/blob/4dc2fc4e62dbf62b84132fe526356fbac7b03541/nixos/modules/services/desktop-managers/plasma6.nix#L76
+Merged into master as 565d54368839c1a7e0a027c0eb0cd95fa9c69e72.

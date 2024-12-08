@@ -1,27 +1,22 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pallets-sphinx-themes: 2.1.3 -> 2.3.0
-Date: Sun, 08 Dec 2024 03:57:13 +0000
-Message-ID: <362785.rc1874607296@nixpkgs.nixlore.dev>
-In-Reply-To: <362785.rc1874607035@nixpkgs.nixlore.dev>
-References: <362785@nixpkgs.nixlore.dev> <362785.rc1874607035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib: add randomHash helper
+Date: Sun, 08 Dec 2024 03:57:54 +0000
+Message-ID: <362599.rc1874607457@nixpkgs.nixlore.dev>
+In-Reply-To: <362599.patch.893351cc6b75@nixpkgs.nixlore.dev>
+References: <362599@nixpkgs.nixlore.dev> <362599.patch.893351cc6b75@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362785#discussion_r1874607296
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362599#discussion_r1874607457
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pallets-sphinx-themes/default.nix b/pkgs/development/python-modules/pallets-sphinx-themes/default.nix
-> @@ -4,33 +4,38 @@
-> [...]
-> +  sphinx-notfound-page,
->  }:
->  
->  buildPythonPackage rec {
->    pname = "pallets-sphinx-themes";
-> -  version = "2.1.3";
-> -  format = "setuptools";
-> +  version = "2.3.0";
+> diff --git a/lib/deprecated/misc.nix b/lib/deprecated/misc.nix
+> @@ -329,6 +329,7 @@ let
+>    fakeHash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+>    fakeSha256 = "0000000000000000000000000000000000000000000000000000000000000000";
+>    fakeSha512 = "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000";
+> +  randomHash = builtins.hashString "sha256" (builtins.readFile /proc/sys/kernel/random/uuid);
 
-@Aleksanaa Done.
+This cannot take effect in flakes I suppose?

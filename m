@@ -1,15 +1,15 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "orivej-nixos" <orivej-nixos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/filesystems: assert when `label` and `device` are set simultaneously
-Date: Sun, 08 Dec 2024 18:11:03 +0000
-Message-ID: <362481.c2526297356@nixpkgs.nixlore.dev>
-In-Reply-To: <362481@nixpkgs.nixlore.dev>
-References: <362481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gyroflow: 1.5.4-2024-09-05 -> 1.6.0
+Date: Sun, 08 Dec 2024 18:23:23 +0000
+Message-ID: <362262.merged.1733682203@nixpkgs.nixlore.dev>
+In-Reply-To: <362262@nixpkgs.nixlore.dev>
+References: <362262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362481#issuecomment-2526297356
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362262
+X-GitHub-Login: orivej-nixos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@danielbarter but what does this label do on a tmpfs? I don't think tmpfs supports labels, does it?
+Merged into master as a431fc0eeaf680e004f8c40554347c8bd498e871.

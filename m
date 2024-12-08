@@ -1,42 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] minio-client: 2024-10-02T08-27-28Z -> 2024-11-17T19-35-25Z
-Date: Sun, 08 Dec 2024 18:09:30 +0000
-Message-ID: <363313.patch.389f1485ec27@nixpkgs.nixlore.dev>
-In-Reply-To: <363313@nixpkgs.nixlore.dev>
-References: <363313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/lib/make-squashfs: set root mode to 0755
+Date: Sun, 08 Dec 2024 18:09:56 +0000
+Message-ID: <363247.c2526297018@nixpkgs.nixlore.dev>
+In-Reply-To: <363247@nixpkgs.nixlore.dev>
+References: <363247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363313/commits/389f1485ec2779bb9a42f177952c0bcc38787481
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363247#issuecomment-2526297018
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mi/minio-client/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/mi/minio-client/package.nix b/pkgs/by-name/mi/minio-client/package.nix
-index a51ec1d79b29..286f81f7cfc4 100644
---- a/pkgs/by-name/mi/minio-client/package.nix
-+++ b/pkgs/by-name/mi/minio-client/package.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "minio-client";
--  version = "2024-10-02T08-27-28Z";
-+  version = "2024-11-17T19-35-25Z";
- 
-   src = fetchFromGitHub {
-     owner = "minio";
-     repo = "mc";
-     rev = "RELEASE.${version}";
--    sha256 = "sha256-o+VNWrGV8LvdDbPPiiXCaGgHRZprfL+HOaATfnzDIVg=";
-+    sha256 = "sha256-T99mHRRy0+Zmk+dlJVGg2h7wFnXKz5Prj21PZrkVWpI=";
-   };
- 
--  vendorHash = "sha256-MJsfYCd2VqvJDcWgiJZX1/jcbHQrFQ7TOkskDf0vuSw=";
-+  vendorHash = "sha256-teG+GrzmUgJ6QhcxDSbWXP32hRuCgoCvH2BoNL8ddUc=";
- 
-   subPackages = [ "." ];
- 
+```
+/nix/store/lzbfk4nsx1gaza6k4mw9456vh7dlbm7w-vm-test-run-boot-netboot-uefi
+/nix/store/ki5hpym36qh1mijiigbh23hi3ywhsf4c-vm-test-run-boot-netboot-bios
+/nix/store/hphgjy8vab0gr8pvxm8z3zqfiyfqghsc-vm-test-run-installer-simple
+/nix/store/2vqi0b2yf0k1hnlz49ac1rd6yz5x6m12-vm-test-run-container-systemd-init
+```

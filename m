@@ -1,36 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yamlscript: 0.1.83 -> 0.1.86
-Date: Sun, 08 Dec 2024 23:13:42 +0000
-Message-ID: <363399.patch.2a15b6b7a1f7@nixpkgs.nixlore.dev>
-In-Reply-To: <363399@nixpkgs.nixlore.dev>
-References: <363399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Update hyprland workspaces
+Date: Sun, 08 Dec 2024 23:14:31 +0000
+Message-ID: <363391.rc1875075745@nixpkgs.nixlore.dev>
+In-Reply-To: <363391.rc1875073924@nixpkgs.nixlore.dev>
+References: <363391@nixpkgs.nixlore.dev> <363391.rc1875073924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363399/commits/2a15b6b7a1f71a626277a37f302a35f27e521d6a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363391#discussion_r1875075745
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ya/yamlscript/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
 
-diff --git a/pkgs/by-name/ya/yamlscript/package.nix b/pkgs/by-name/ya/yamlscript/package.nix
-index 005a28b2cd62..6b069122b999 100644
---- a/pkgs/by-name/ya/yamlscript/package.nix
-+++ b/pkgs/by-name/ya/yamlscript/package.nix
-@@ -2,11 +2,11 @@
- 
- buildGraalvmNativeImage rec {
-   pname = "yamlscript";
--  version = "0.1.83";
-+  version = "0.1.86";
- 
-   src = fetchurl {
-     url = "https://github.com/yaml/yamlscript/releases/download/${version}/yamlscript.cli-${version}-standalone.jar";
--    hash = "sha256-c38jNaQSFTQA6+P2joduGe2fqSZmNiokKVf91vkJtEA=";
-+    hash = "sha256-GFLmEowy89eZDB7cEMTHRKfvGNlZ9CTARxAKLH/GuNg=";
-   };
- 
-   executable = "ys";
+If you don't get the alphabetical sorting correct before pushing, the CI will tell you the maintainers-list file isn't sorted and will tell you exactly where to put your entry.
+
+Also, please avoid marking comments as resolved if they weren't resolved yet.

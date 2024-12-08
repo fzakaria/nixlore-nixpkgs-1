@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] alda: 2.2.3 -> 2.3.1
-Date: Sun, 08 Dec 2024 06:51:05 +0000
-Message-ID: <359568.merged.1733640665@nixpkgs.nixlore.dev>
-In-Reply-To: <359568@nixpkgs.nixlore.dev>
-References: <359568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] luarocks-bootstrap: cmake and zip should be propagatedNativeBuildInputs
+Date: Sun, 08 Dec 2024 08:42:28 +0000
+Message-ID: <359822.merged.1733647348@nixpkgs.nixlore.dev>
+In-Reply-To: <359822@nixpkgs.nixlore.dev>
+References: <359822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359568
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359822
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8673ed8875e9b63450a7b2b7f0f0218fd978984c.
+Merged into staging as 1e2491265e207ccbc547429ec1a958aa7b36bd52.

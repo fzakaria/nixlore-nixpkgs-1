@@ -1,38 +1,41 @@
 From: "aucub" <78630225+aucub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] mangayomi: remove useless xdg-user-dirs
-Date: Sun, 08 Dec 2024 11:18:46 +0000
-Message-ID: <363174.patch.82108e2d6be8@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] oneanime: remove useless xdg-user-dirs
+Date: Sun, 08 Dec 2024 11:18:47 +0000
+Message-ID: <363174.patch.97fcdafc591e@nixpkgs.nixlore.dev>
 In-Reply-To: <363174@nixpkgs.nixlore.dev>
 References: <363174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363174/commits/82108e2d6be88465643bf3db968b0d4381aa758a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363174/commits/97fcdafc591e5b91c1cf61cba4cf7291fafb92c6
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ma/mangayomi/package.nix | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/by-name/on/oneanime/package.nix | 5 -----
+ 1 file changed, 5 deletions(-)
 
-diff --git a/pkgs/by-name/ma/mangayomi/package.nix b/pkgs/by-name/ma/mangayomi/package.nix
-index 3491375298e3..7682422e031c 100644
---- a/pkgs/by-name/ma/mangayomi/package.nix
-+++ b/pkgs/by-name/ma/mangayomi/package.nix
-@@ -35,7 +35,6 @@
-   libvdpau,
-   rustPlatform,
-   stdenv,
+diff --git a/pkgs/by-name/on/oneanime/package.nix b/pkgs/by-name/on/oneanime/package.nix
+index 9e116aab3d74..5abde1124c9e 100644
+--- a/pkgs/by-name/on/oneanime/package.nix
++++ b/pkgs/by-name/on/oneanime/package.nix
+@@ -12,7 +12,6 @@
+   libpulseaudio,
+   libdrm,
+   mesa,
 -  xdg-user-dirs,
-   zenity,
-   copyDesktopItems,
-   makeDesktopItem,
-@@ -161,7 +160,6 @@ flutter324.buildFlutterApplication {
-     --prefix LD_LIBRARY_PATH : "$out/app/${pname}/lib" \
-     --prefix PATH : "${
-       lib.makeBinPath [
--        xdg-user-dirs
-         zenity
-       ]
-     }"
+   libva,
+   libva1,
+   libvdpau,
+@@ -104,10 +103,6 @@ flutter324.buildFlutterApplication rec {
+     ln -s ${lib.getLib libvdpau}/lib/libvdpau.so.1  $out/app/${pname}/lib/libvdpau.so.1
+   '';
+ 
+-  extraWrapProgramArgs = ''
+-    --prefix PATH : ${lib.makeBinPath [ xdg-user-dirs ]}
+-  '';
+-
+   meta = {
+     description = "Anime1 third-party client with bullet screen";
+     homepage = "https://github.com/Predidit/oneAnime";

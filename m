@@ -1,19 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Added details and warnings to nukeReferences
-Date: Sun, 01 Dec 2024 10:15:59 +0000
-Message-ID: <298559.r2471357849@nixpkgs.nixlore.dev>
-In-Reply-To: <298559@nixpkgs.nixlore.dev>
-References: <298559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minixml: 3.3.1 -> 4.0.3
+Date: Sun, 08 Dec 2024 12:44:35 +0000
+Message-ID: <298852.closed.1733661875@nixpkgs.nixlore.dev>
+In-Reply-To: <298852@nixpkgs.nixlore.dev>
+References: <298852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298559#pullrequestreview-2471357849
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298852
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Please make sure the commit message follows CONTRIBUTING.md
-
-LGTM otherwise.
+Closed without merging.

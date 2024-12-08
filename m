@@ -1,20 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] nixos/lib/make-squashfs: set root mode to 0755
-Date: Sun, 08 Dec 2024 18:20:46 +0000
-Message-ID: <363316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/lib/make-squashfs: set root mode to 0755
+Date: Sun, 08 Dec 2024 18:20:47 +0000
+Message-ID: <363247.c2526303711@nixpkgs.nixlore.dev>
+In-Reply-To: <363247@nixpkgs.nixlore.dev>
+References: <363247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363316
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363247#issuecomment-2526303711
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #363247.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/363316
-base-commit: 05184c176782b03e4af74f75e61ed337fb76c0cf
+Successfully created backport PR for `release-24.11`:
+- #363316

@@ -1,38 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] buildkit: 0.18.1 -> 0.18.2
-Date: Sun, 08 Dec 2024 17:48:07 +0000
-Message-ID: <363303.patch.0eb9940f4889@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] ols: 0-unstable-2024-11-30 -> 0-unstable-2024-12-28
+Date: Sun, 08 Dec 2024 17:48:08 +0000
+Message-ID: <363303.patch.da005b85b65a@nixpkgs.nixlore.dev>
 In-Reply-To: <363303@nixpkgs.nixlore.dev>
 References: <363303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363303/commits/0eb9940f488930fc4805a642e072415311a07c57
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363303/commits/da005b85b65a97ebcdefb1704136b328e4936995
 X-GitHub-Login: uncenter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/bu/buildkit/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ol/ols/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/bu/buildkit/package.nix b/pkgs/by-name/bu/buildkit/package.nix
-index bd8770577e7d..57226fa3b297 100644
---- a/pkgs/by-name/bu/buildkit/package.nix
-+++ b/pkgs/by-name/bu/buildkit/package.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/by-name/ol/ols/package.nix b/pkgs/by-name/ol/ols/package.nix
+index b15b3b3f88d6..39f11a15c51d 100644
+--- a/pkgs/by-name/ol/ols/package.nix
++++ b/pkgs/by-name/ol/ols/package.nix
+@@ -9,13 +9,13 @@
  
- buildGoModule rec {
-   pname = "buildkit";
--  version = "0.18.1";
-+  version = "0.18.2";
+ stdenv.mkDerivation {
+   pname = "ols";
+-  version = "0-unstable-2024-11-30";
++  version = "0-unstable-2024-12-28";
  
    src = fetchFromGitHub {
-     owner = "moby";
-     repo = "buildkit";
-     rev = "v${version}";
--    hash = "sha256-Rz360/cq2orr3L1hvvtftJkRqPAg1ACthU4HHiPF9PU=";
-+    hash = "sha256-VjyrW2PwJ8/36V9PnLoMzAhJW9rKyg12V2KChD10XEw=";
+     owner = "DanielGavin";
+     repo = "ols";
+-    rev = "be1f51929763e3910bb89e09d035dae9fbc01862";
+-    hash = "sha256-F6fcDSWZUs3vpNvcKab2dwdT1+5ASlABcQBwPEAE53g=";
++    rev = "fded19fc8ede748d31b67686941fbe33a8f77214";
++    hash = "sha256-KuzYkCwcQ11vLaQ3Au+2sEADe4knWu/HAls7Qe0cr2A=";
    };
  
-   vendorHash = null;
+   postPatch = ''

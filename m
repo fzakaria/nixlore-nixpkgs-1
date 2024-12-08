@@ -1,29 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "jbgi" <jbgi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.py-tes: 0.4.2 -> 1.1.0
-Date: Sun, 08 Dec 2024 09:01:29 +0000
-Message-ID: <362853.c2525547810@nixpkgs.nixlore.dev>
-In-Reply-To: <362853@nixpkgs.nixlore.dev>
-References: <362853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nginx: setup logrotate to send kill USR1 signal only once
+Date: Sun, 08 Dec 2024 09:02:01 +0000
+Message-ID: <362733.c2525548073@nixpkgs.nixlore.dev>
+In-Reply-To: <362733@nixpkgs.nixlore.dev>
+References: <362733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362853#issuecomment-2525547810
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362733#issuecomment-2525548073
+X-GitHub-Login: jbgi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 362853`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python311Packages.py-tes
-- python311Packages.py-tes.dist
-- python312Packages.py-tes
-- python312Packages.py-tes.dist
+An alternative fix would be to set `sharedscripts = true;` but there may be people relying on `postrotate` running for each log file. Though this pr would also be a breaking change for people currently using `lastaction`, but probably much less common.

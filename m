@@ -1,45 +1,47 @@
 From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] cilium-cli: reformat with nixfmt
-Date: Sun, 08 Dec 2024 17:40:13 +0000
-Message-ID: <363300.patch.f00eb1996fc2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] cilium-cli: 0.16.20 -> 0.16.21
+Date: Sun, 08 Dec 2024 17:40:14 +0000
+Message-ID: <363300.patch.e4627c2140e8@nixpkgs.nixlore.dev>
 In-Reply-To: <363300@nixpkgs.nixlore.dev>
 References: <363300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363300/commits/f00eb1996fc2b94c78c032f79c1a33469adcd186
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363300/commits/e4627c2140e8bc2571f77ee7e571b1ac5ee947e6
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ci/cilium-cli/package.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ pkgs/by-name/ci/cilium-cli/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/ci/cilium-cli/package.nix b/pkgs/by-name/ci/cilium-cli/package.nix
-index 60eea78d0e20..2d0378052acd 100644
+index 2d0378052acd..9fc516fba885 100644
 --- a/pkgs/by-name/ci/cilium-cli/package.nix
 +++ b/pkgs/by-name/ci/cilium-cli/package.nix
-@@ -25,7 +25,8 @@ buildGoModule rec {
-   subPackages = [ "cmd/cilium" ];
+@@ -9,13 +9,13 @@
  
+ buildGoModule rec {
+   pname = "cilium-cli";
+-  version = "0.16.20";
++  version = "0.16.21";
+ 
+   src = fetchFromGitHub {
+     owner = "cilium";
+     repo = "cilium-cli";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-aTCMYVvbVKhM2Nm1mYw8beEIb3sdDwjcigFvEum86s8=";
++    hash = "sha256-CduyQeUIh+FK1yS/3uLjBKDWkVF5f6FSlRG9+A+EI/I=";
+   };
+ 
+   nativeBuildInputs = [ installShellFiles ];
+@@ -27,7 +27,7 @@ buildGoModule rec {
    ldflags = [
--    "-s" "-w"
-+    "-s"
-+    "-w"
-     "-X=github.com/cilium/cilium-cli/defaults.CLIVersion=${version}"
+     "-s"
+     "-w"
+-    "-X=github.com/cilium/cilium-cli/defaults.CLIVersion=${version}"
++    "-X=github.com/cilium/cilium/cilium-cli/defaults.CLIVersion=${version}"
    ];
  
-@@ -51,7 +52,11 @@ buildGoModule rec {
-     homepage = "https://www.cilium.io/";
-     changelog = "https://github.com/cilium/cilium-cli/releases/tag/v${version}";
-     license = lib.licenses.asl20;
--    maintainers = with lib.maintainers; [ bryanasdev000 humancalico qjoly ];
-+    maintainers = with lib.maintainers; [
-+      bryanasdev000
-+      humancalico
-+      qjoly
-+    ];
-     mainProgram = "cilium";
-   };
- }
+   # Required to workaround install check error:

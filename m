@@ -1,109 +1,47 @@
-From: "Sefa Eyeoglu" <contact@scrumplex.net>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] trafficserver: 9.2.5 -> 9.2.6 (#355733)
-Date: Sun, 08 Dec 2024 06:27:45 +0000
-Message-ID: <363086.patch.aec622a31ca8@nixpkgs.nixlore.dev>
-In-Reply-To: <363086@nixpkgs.nixlore.dev>
-References: <363086@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python311Packages.libselinux: fix build
+Date: Sun, 08 Dec 2024 06:28:32 +0000
+Message-ID: <363087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363086/commits/aec622a31ca82fe69bba80d2b7ae37c3f170feb8
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363087
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* trafficserver: 9.2.5 -> 9.2.7
+Backport of https://github.com/NixOS/nixpkgs/pull/359246
 
-Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
+## Things done
 
-* trafficserver: auto reconfigure broken configure script
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-This fixes the build on macOS 11
-
-Upstream recommends always running autoreconf:
-https://github.com/apache/trafficserver/pull/8556#issuecomment-995319215
-
-Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
-
-* trafficserver: remove unneeded substitutes
-
-Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
-
----------
-
-Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
-(cherry picked from commit a65078f73bca61e78878302c61364061fb16b15f)
 ---
- pkgs/by-name/tr/trafficserver/package.nix | 17 +++++++----------
- 1 file changed, 7 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/by-name/tr/trafficserver/package.nix b/pkgs/by-name/tr/trafficserver/package.nix
-index e0b20f68bf06..56c0d3babbc2 100644
---- a/pkgs/by-name/tr/trafficserver/package.nix
-+++ b/pkgs/by-name/tr/trafficserver/package.nix
-@@ -1,6 +1,7 @@
- { lib
- , stdenv
- , fetchzip
-+, autoreconfHook
- , makeWrapper
- , nixosTests
- , pkg-config
-@@ -10,7 +11,6 @@
- , pcre
- , perlPackages
- , python3
--, catch2
- # recommended dependencies
- , withHwloc ? true
- , hwloc
-@@ -47,11 +47,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "trafficserver";
--  version = "9.2.5";
-+  version = "9.2.7";
- 
-   src = fetchzip {
-     url = "mirror://apache/trafficserver/trafficserver-${version}.tar.bz2";
--    hash = "sha256-RwhTI31LyupkAbXHsNrjcJqUjVoVpX3/2Ofxl2NdasU=";
-+    hash = "sha256-i3UTqOO3gQezL2HmQllJa+hwy03tJViyOOflW2iXBAM=";
-   };
- 
-   # NOTE: The upstream README indicates that flex is needed for some features,
-@@ -62,7 +62,7 @@ stdenv.mkDerivation rec {
-   #
-   # [1]: https://github.com/apache/trafficserver/pull/5617
-   # [2]: https://github.com/apache/trafficserver/blob/3fd2c60/configure.ac#L742-L788
--  nativeBuildInputs = [ makeWrapper pkg-config file python3 ]
-+  nativeBuildInputs = [ autoreconfHook makeWrapper pkg-config file python3 ]
-     ++ (with perlPackages; [ perl ExtUtilsMakeMaker ])
-     ++ lib.optionals stdenv.hostPlatform.isLinux [ linuxHeaders ];
- 
-@@ -93,15 +93,13 @@ stdenv.mkDerivation rec {
-       src/traffic_via/test_traffic_via \
-       src/traffic_logstats/tests \
-       tools/check-unused-dependencies
--
--    substituteInPlace configure --replace '/usr/bin/file' '${file}/bin/file'
-   '' + lib.optionalString stdenv.hostPlatform.isLinux ''
--    substituteInPlace configure \
--      --replace '/usr/include/linux' '${linuxHeaders}/include/linux'
-+    substituteInPlace configure.ac \
-+      --replace-fail '/usr/include/linux' '${linuxHeaders}/include/linux'
-   '' + lib.optionalString stdenv.hostPlatform.isDarwin ''
-     # 'xcrun leaks' probably requires non-free XCode
-     substituteInPlace iocore/net/test_certlookup.cc \
--      --replace 'xcrun leaks' 'true'
-+      --replace-fail 'xcrun leaks' 'true'
-   '';
- 
-   configureFlags = [
-@@ -123,7 +121,6 @@ stdenv.mkDerivation rec {
-   ];
- 
-   postInstall = ''
--    substituteInPlace rc/trafficserver.service --replace "syslog.target" ""
-     install -Dm644 rc/trafficserver.service $out/lib/systemd/system/trafficserver.service
- 
-     wrapProgram $out/bin/tspush \
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/363087
+base-commit: 79a171933aa71ae66cde720156502a1160c43cd6

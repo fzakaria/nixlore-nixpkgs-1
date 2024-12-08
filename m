@@ -1,42 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.scikit-rf: 1.4.1 -> 1.5.0
-Date: Sun, 08 Dec 2024 13:54:13 +0000
-Message-ID: <363223.patch.fe6d0eafb791@nixpkgs.nixlore.dev>
-In-Reply-To: <363223@nixpkgs.nixlore.dev>
-References: <363223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: rev -> tag, for pkgs I maintain, remove with lib
+Date: Sun, 08 Dec 2024 13:56:16 +0000
+Message-ID: <363056.c2525968982@nixpkgs.nixlore.dev>
+In-Reply-To: <363056@nixpkgs.nixlore.dev>
+References: <363056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363223/commits/fe6d0eafb791691ee4abc19f85b7b297db6ee703
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363056#issuecomment-2525968982
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/scikit-rf/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+First of all: Separate commits for the with refactor and another one for rev -> tag.
 
-diff --git a/pkgs/development/python-modules/scikit-rf/default.nix b/pkgs/development/python-modules/scikit-rf/default.nix
-index 98e27b4b5223..b11ab5d7b4f6 100644
---- a/pkgs/development/python-modules/scikit-rf/default.nix
-+++ b/pkgs/development/python-modules/scikit-rf/default.nix
-@@ -26,7 +26,7 @@
- 
- buildPythonPackage rec {
-   pname = "scikit-rf";
--  version = "1.4.1";
-+  version = "1.5.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -34,8 +34,8 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "scikit-rf";
-     repo = "scikit-rf";
--    rev = "refs/tags/v${version}";
--    hash = "sha256-tUMOTRazs531OKGUZbh+Ee1omkFY3CAUAMmpKcNCdZU=";
-+    tag = "v${version}";
-+    hash = "sha256-WUrZHKWxXc1z5IrKD52MQfTEGHnoqm/AarSZOANffpc=";
-   };
- 
-   postPatch = ''
+Second: I don't think this justifies calling it "treewide" because you're not actually doing anything across the tree, just your packages.
+
+Honestly, I don't really get the point of doing this; just change out rev for tag when you next update your packages. You can stuff a separate trivial refactor commit into the update PR too.
+
+If you want to apply this sooner for some reason (I personally don't really get the urgency here), please contribute to making an actual tree-wide commit for this that also applies to your packages.

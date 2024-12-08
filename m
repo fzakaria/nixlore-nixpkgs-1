@@ -1,36 +1,20 @@
-From: "SamuelH98" <SamuelH98@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: Fildem
-Date: Sun, 08 Dec 2024 23:00:45 +0000
-Message-ID: <363396@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [Backport release-24.11] mpris-timer: 1.1.1 -> 1.5
+Date: Sun, 08 Dec 2024 23:04:10 +0000
+Message-ID: <363397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/363396
-X-GitHub-Login: SamuelH98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363397
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Project description
+Bot-based backport to `release-24.11`, triggered by a label in #363042.
 
-Global menu for Gnome
-
-## Metadata
-
-* homepage URL: https://github.com/Sominemo/Fildem-Gnome-45/tree/master
-* source URL: https://github.com/Sominemo/Fildem-Gnome-45/tree/master
-* license: GPL-3.0 license 
-* platforms: linux
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
 ---
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/363396
+GitHub: https://github.com/NixOS/nixpkgs/pull/363397
+base-commit: 4dbea6e2d4bfa443e7d7329ac81532626fc78c8d

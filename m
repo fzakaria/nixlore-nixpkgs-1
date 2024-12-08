@@ -1,17 +1,25 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "unrooted" <unrooted@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] (pkgs, nixos)/unl0kr - update to accomodate upstream changes
-Date: Sun, 08 Dec 2024 06:01:23 +0000
-Message-ID: <362825.r2486736872@nixpkgs.nixlore.dev>
-In-Reply-To: <362825@nixpkgs.nixlore.dev>
-References: <362825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] godspeed: unstable-2021-08-27 -> 1.0
+Date: Sun, 08 Dec 2024 06:12:34 +0000
+Message-ID: <362810.c2525439282@nixpkgs.nixlore.dev>
+In-Reply-To: <362810@nixpkgs.nixlore.dev>
+References: <362810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362825#pullrequestreview-2486736872
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362810#issuecomment-2525439282
+X-GitHub-Login: unrooted
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+`nixpkgs-review` result:
 
-Can we please just remove the old package? Why are we bothering to deprecate it? We literally *have a current version of the same package*, it's just named differently.
+command: `nixpkgs-review pr 362810`
+
+```
+--------- Report for 'x86_64-linux' ---------
+1 package built:
+godspeed
+```
+
+the change looks good to me, thanks for the update

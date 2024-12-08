@@ -1,42 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gat: 0.19.1 -> 0.19.2
-Date: Sun, 08 Dec 2024 01:16:30 +0000
-Message-ID: <363007.patch.ce40e4fd4766@nixpkgs.nixlore.dev>
-In-Reply-To: <363007@nixpkgs.nixlore.dev>
-References: <363007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ci/eval: re-implement compare in nix
+Date: Sun, 08 Dec 2024 01:17:37 +0000
+Message-ID: <362844.c2525368706@nixpkgs.nixlore.dev>
+In-Reply-To: <362844@nixpkgs.nixlore.dev>
+References: <362844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363007/commits/ce40e4fd476601f953ff9eff65c24f61aa5e82c6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362844#issuecomment-2525368706
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ga/gat/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> > this double counts as there are some attributes which map to the same path. eg: `llvm_19` `llvmPackages_19.llvm` and `llvmPackages_19.libllvm` are all the same package and should only be counted as 1 rebuild but I believe that this PR will count it as 3.
+> 
+> Very true. Now I understand your many-to-one point. I think that the current implem also suffers from this issue. I don't know how crucial it is though. Of course, having an accurate solution would be better though.
 
-diff --git a/pkgs/by-name/ga/gat/package.nix b/pkgs/by-name/ga/gat/package.nix
-index a71211427776..1e3dc792117b 100644
---- a/pkgs/by-name/ga/gat/package.nix
-+++ b/pkgs/by-name/ga/gat/package.nix
-@@ -5,16 +5,16 @@
- 
- buildGoModule rec {
-   pname = "gat";
--  version = "0.19.1";
-+  version = "0.19.2";
- 
-   src = fetchFromGitHub {
-     owner = "koki-develop";
-     repo = "gat";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-wbtTqCSvNGqlliAKdKZyTCeenmcorqQKROAOc4NJal4=";
-+    hash = "sha256-f0B+MHVtG73arkvUTSb+iYJ8p2fn5NvxfL6QBBOBTi8=";
-   };
- 
--  vendorHash = "sha256-xLoLLn9lsEZ+SjIbVRzhwM9mXkltfA0Zoiz1T7hpTEc=";
-+  vendorHash = "sha256-ns1jFmBvIfclb3SBtdg05qNBy18p6VjtEKrahtxJUM4=";
- 
-   CGO_ENABLED = 0;
- 
+yes the current implementation also has this problem. also seemed like it missed a rebuild when  the `meta.platforms` changed from `linux` -> `unix`. eg: https://github.com/NixOS/nixpkgs/actions/runs/12178480057 the labels are now correct only due to ofborg but if looking at the `changed.json` it lists:
+```
+  "labels": [
+    "10.rebuild-linux: 1-10",
+    "10.rebuild-darwin: 0"
+  ]
+```
+but darwin should also get a rebuild -- not sure if this PR has the same issue. the sql does the right thing given the same inputs.

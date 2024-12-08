@@ -1,15 +1,29 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.11] python312Packages.polyfactory: 2.18.0 -> 2.18.1
-Date: Sun, 08 Dec 2024 16:32:12 +0000
-Message-ID: <363077.merged.1733675532@nixpkgs.nixlore.dev>
-In-Reply-To: <363077@nixpkgs.nixlore.dev>
-References: <363077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] python312Packages.django-rest-registration: fix build
+Date: Sun, 08 Dec 2024 16:32:28 +0000
+Message-ID: <363076.c2526209640@nixpkgs.nixlore.dev>
+In-Reply-To: <363076@nixpkgs.nixlore.dev>
+References: <363076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363076#issuecomment-2526209640
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 83975636f1ae17329ea1c72973f1a3ab38e0b0b8.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 363076`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python311Packages.django-rest-registration
+- python311Packages.django-rest-registration.dist
+- python312Packages.django-rest-registration
+- python312Packages.django-rest-registration.dist

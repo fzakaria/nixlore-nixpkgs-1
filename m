@@ -1,45 +1,74 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.rpds-py: 0.20.0 -> 0.22.3
-Date: Sun, 08 Dec 2024 17:07:52 +0000
-Message-ID: <363289@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.rpds-py: 0.20.0 -> 0.22.3
+Date: Sun, 08 Dec 2024 17:07:53 +0000
+Message-ID: <363289.patch.1e359c03f07e@nixpkgs.nixlore.dev>
+In-Reply-To: <363289@nixpkgs.nixlore.dev>
+References: <363289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363289
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363289/commits/1e359c03f07e5972d9117c953cc978bf2b0d3f7a
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/crate-py/rpds/releases/tag/v0.20.1
+https://github.com/crate-py/rpds/releases/tag/v0.21.0
+https://github.com/crate-py/rpds/releases/tag/v0.22.0
+https://github.com/crate-py/rpds/releases/tag/v0.22.1
+https://github.com/crate-py/rpds/releases/tag/v0.22.2
+https://github.com/crate-py/rpds/releases/tag/v0.22.3
 ---
+ .../python-modules/rpds-py/default.nix           | 16 +++++++---------
+ 1 file changed, 7 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/363289
-base-commit: a02745cd79040633dd79f10ed45ee73afe334856
+diff --git a/pkgs/development/python-modules/rpds-py/default.nix b/pkgs/development/python-modules/rpds-py/default.nix
+index de6c7a29141f..2626b10ff5ad 100644
+--- a/pkgs/development/python-modules/rpds-py/default.nix
++++ b/pkgs/development/python-modules/rpds-py/default.nix
+@@ -5,7 +5,6 @@
+   cargo,
+   fetchPypi,
+   pytestCheckHook,
+-  pythonOlder,
+   rustc,
+   rustPlatform,
+   libiconv,
+@@ -13,21 +12,19 @@
+ 
+ buildPythonPackage rec {
+   pname = "rpds-py";
+-  version = "0.20.0";
+-  format = "pyproject";
+-
+-  disabled = pythonOlder "3.8";
++  version = "0.22.3";
++  pyproject = true;
+ 
+   src = fetchPypi {
+     pname = "rpds_py";
+     inherit version;
+-    hash = "sha256-1yohCCT6z9r4dozy18oloELDAyCzAg3i+gRkCSDU4SE=";
++    hash = "sha256-4y/uirRdPC222hmlMjvDNiI3yLZTxwGUQUuJL9BqCA0=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoTarball {
+     inherit src;
+     name = "${pname}-${version}";
+-    hash = "sha256-5vbR2EbrAPJ8pb78tj/+r9nOWgQDT5aO/LUQI4kAGjU=";
++    hash = "sha256-m01OB4CqDowlTAiDQx6tJ7SeP3t+EtS9UZ7Jad6Ccvc=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -44,8 +41,9 @@ buildPythonPackage rec {
+   pythonImportsCheck = [ "rpds" ];
+ 
+   meta = with lib; {
+-    description = "Python bindings to Rust's persistent data structures (rpds";
+-    homepage = "https://pypi.org/project/rpds-py/";
++    changelog = "https://github.com/crate-py/rpds/releases/tag/v${version}";
++    description = "Python bindings to Rust's persistent data structures";
++    homepage = "https://github.com/crate-py/rpds";
+     license = licenses.mit;
+     maintainers = with maintainers; [ fab ];
+   };

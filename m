@@ -1,23 +1,27 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] kryptor: .NET 6 -> 8
-Date: Mon, 09 Dec 2024 22:55:14 +0000
-Message-ID: <363629.rc1876876687@nixpkgs.nixlore.dev>
-In-Reply-To: <363629.patch.2d8de12e2d4c@nixpkgs.nixlore.dev>
-References: <363629@nixpkgs.nixlore.dev> <363629.patch.2d8de12e2d4c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tenere: init at 0.11.2
+Date: Mon, 09 Dec 2024 22:56:32 +0000
+Message-ID: <363556.rc1876877861@nixpkgs.nixlore.dev>
+In-Reply-To: <363556.patch.f6e3bac0a018@nixpkgs.nixlore.dev>
+References: <363556@nixpkgs.nixlore.dev> <363556.patch.f6e3bac0a018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363629#discussion_r1876876687
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363556#discussion_r1876877861
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/kr/kryptor/update.sh b/pkgs/by-name/kr/kryptor/update.sh
-> @@ -0,0 +1,15 @@
-> +#!/usr/bin/env nix-shell
-> +#!nix-shell --pure -i bash -p nix cacert curl jq common-updater-scripts
-> +set -euo pipefail
-> +
-> +new_version="$(curl -s "https://api.github.com/repos/samuel-lucas6/Kryptor/releases?per_page=1" | jq -r '.[0].tag_name | ltrimstr("v")')"
+> diff --git a/pkgs/by-name/te/tenere/package.nix b/pkgs/by-name/te/tenere/package.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +    wrapProgram $out/bin/tenere \
+> +      --run '
+> +        CONFIG_DIR="''${XDG_CONFIG_HOME:-$HOME/.config}/tenere"
+> +        DATA_DIR="''${XDG_DATA_HOME:-$HOME/.local/share}/tenere"
+> +        mkdir -p "$CONFIG_DIR"
+> +        mkdir -p "$DATA_DIR"
+> +        chown "$(id -u):$(id -g)" "$CONFIG_DIR" "$DATA_DIR" 2>/dev/null || true
+> +        chmod 755 "$CONFIG_DIR" "$DATA_DIR"
 
-Is there a reason not to just use `nix-update-script` here?
+I think a better alternative here would be to patch the creation of the configuration directory -- assuming it's not already, which seems to be the case with the [data directory](https://github.com/pythops/tenere/blob/0f3181ab23066aa69aa4fec387a7e16578078179/src/main.rs#L51) at least

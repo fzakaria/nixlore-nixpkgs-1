@@ -1,13 +1,13 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vips: 8.15.5 -> 8.16.0
-Date: Mon, 09 Dec 2024 01:41:56 +0000
-Message-ID: <362444.c2526607215@nixpkgs.nixlore.dev>
-In-Reply-To: <362444@nixpkgs.nixlore.dev>
-References: <362444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gallery-dl: 1.27.7 -> 1.28.1
+Date: Mon, 09 Dec 2024 01:45:05 +0000
+Message-ID: <362103.c2526610347@nixpkgs.nixlore.dev>
+In-Reply-To: <362103@nixpkgs.nixlore.dev>
+References: <362103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362444#issuecomment-2526607215
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362103#issuecomment-2526610347
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,65 +16,20 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 362444`
+Command: `nixpkgs-review pr 362103`
 
 ---
-### `x86_64-linux`
+### `x86_64-darwin`
 
-  :fast_forward: 1 package marked as broken and skipped:
+  :white_check_mark: 2 packages built:
 
-- btc-rpc-explorer
+- gallery-dl
+- gallery-dl.dist
 
-  :white_check_mark: 51 packages built:
+---
+### `aarch64-darwin`
 
-- chatd
-- factoriolab
-- faircamp
-- gancio
-- haskellPackages.gi-vips
-- haskellPackages.gi-vips.doc
-- imaginary
-- imgproxy
-- immich
-- joplin
-- lemmy-ui
-- mastodon
-- netlify-cli
-- nip2
-- photoprism
-- pingvin-share.backend
-- pingvin-share.frontend
-- pleroma
-- previewqt
-- psitransfer
-- python311Packages.pyvips
-- python311Packages.pyvips.dist
-- python311Packages.pyvista
-- python311Packages.pyvista.dist
-- python311Packages.scooby
-- python311Packages.scooby.dist
-- python311Packages.sfepy
-- python311Packages.sfepy.dist
-- python312Packages.pyvips
-- python312Packages.pyvips.dist
-- python312Packages.pyvista
-- python312Packages.pyvista.dist
-- python312Packages.scooby
-- python312Packages.scooby.dist
-- python312Packages.sfepy
-- python312Packages.sfepy.dist
-- qq
-- rubyPackages.ruby-vips (rubyPackages_3_3.ruby-vips)
-- rubyPackages_3_1.ruby-vips
-- rubyPackages_3_2.ruby-vips
-- rubyPackages_3_4.ruby-vips
-- snapweb
-- ueberzugpp
-- vips
-- vips.bin
-- vips.dev
-- vips.devdoc
-- vips.man
-- vipsdisp
-- waveterm
-- ytfzf
+  :white_check_mark: 2 packages built:
+
+- gallery-dl
+- gallery-dl.dist

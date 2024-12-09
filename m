@@ -1,17 +1,19 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.11] doc/languages-frameworks/python: Reword section to make commit rules a bit clearer
-Date: Mon, 09 Dec 2024 16:06:24 +0000
-Message-ID: <363468.r2489276005@nixpkgs.nixlore.dev>
-In-Reply-To: <363468@nixpkgs.nixlore.dev>
-References: <363468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update ankama-launcher
+Date: Mon, 09 Dec 2024 16:19:45 +0000
+Message-ID: <363509.c2528546920@nixpkgs.nixlore.dev>
+In-Reply-To: <363509@nixpkgs.nixlore.dev>
+References: <363509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363468#pullrequestreview-2489276005
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363509#issuecomment-2528546920
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Welcome and thanks for the PR.
+I will however close it for the reasons mentioned above.
+I updated `ankama-launcher` to 3.12.26 in https://github.com/NixOS/nixpkgs/pull/362515.
 
-Reviewed-by: Pandapip1 <Pandapip1@users.noreply.github.com>
+Update PRs need to target `master`.

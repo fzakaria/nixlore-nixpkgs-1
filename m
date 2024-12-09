@@ -1,53 +1,58 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python312Packages.pymiele: refactor
-Date: Mon, 09 Dec 2024 14:32:03 +0000
-Message-ID: <363592.patch.7f458c52303f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] home-assistant-custom-components.miele: 2024.8.1 -> 2024.11.1
+Date: Mon, 09 Dec 2024 14:32:04 +0000
+Message-ID: <363592.patch.63fad607bab8@nixpkgs.nixlore.dev>
 In-Reply-To: <363592@nixpkgs.nixlore.dev>
 References: <363592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363592/commits/7f458c52303f953587bd15ceb10713a134120e35
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363592/commits/63fad607bab813592356d22f6a29743a50d83956
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pymiele/default.nix | 10 +++-------
- 1 file changed, 3 insertions(+), 7 deletions(-)
+Diff: https://github.com/astrandb/miele/compare/refs/tags/v2024.8.1...v2024.11.1
 
-diff --git a/pkgs/development/python-modules/pymiele/default.nix b/pkgs/development/python-modules/pymiele/default.nix
-index 06e0c107cab2..46025035e6a2 100644
---- a/pkgs/development/python-modules/pymiele/default.nix
-+++ b/pkgs/development/python-modules/pymiele/default.nix
-@@ -1,7 +1,6 @@
- {
-   lib,
-   aiohttp,
--  async-timeout,
-   buildPythonPackage,
-   fetchPypi,
-   pythonOlder,
-@@ -13,19 +12,16 @@ buildPythonPackage rec {
-   version = "0.2.0";
-   pyproject = true;
+Changelog: https://github.com/astrandb/miele/releases/tag/v2024.11.1
+---
+ .../home-assistant/custom-components/miele/package.nix   | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/servers/home-assistant/custom-components/miele/package.nix b/pkgs/servers/home-assistant/custom-components/miele/package.nix
+index 3b05b714a891..fa39e514ff5b 100644
+--- a/pkgs/servers/home-assistant/custom-components/miele/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/miele/package.nix
+@@ -5,19 +5,20 @@
+   flatdict,
+   pymiele,
+ }:
++
+ buildHomeAssistantComponent rec {
+   owner = "astrandb";
+   domain = "miele";
+-  version = "2024.8.1";
++  version = "2024.11.1";
  
--  disabled = pythonOlder "3.9";
-+  disabled = pythonOlder "3.11";
- 
-   src = fetchPypi {
-     inherit pname version;
-     hash = "sha256-/iUpbvD77MURTltnStm47PEqXnfVuHf4m3+h9V2cn68=";
+   src = fetchFromGitHub {
+     inherit owner;
+     repo = domain;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-XwaOQJvosCUXMZYrKX7sMWJIrMx36RhuVYUq163vvNg=";
++    hash = "sha256-fM/ARQ4wJt2/vIVsdWpAur/YWPvBH5fOPYqiaz4DxzU=";
    };
  
--  nativeBuildInputs = [ setuptools ];
-+  build-system = [ setuptools ];
- 
 -  propagatedBuildInputs = [
--    aiohttp
--    async-timeout
--  ];
-+  dependencies = [ aiohttp ];
- 
-   # No tests
-   doCheck = false;
++  dependencies = [
+     flatdict
+     pymiele
+   ];
+@@ -29,7 +30,7 @@ buildHomeAssistantComponent rec {
+     changelog = "https://github.com/astrandb/miele/releases/tag/v${version}";
+     description = "Modern integration for Miele devices in Home Assistant";
+     homepage = "https://github.com/astrandb/miele";
+-    maintainers = with maintainers; [jamiemagee];
++    maintainers = with maintainers; [ jamiemagee ];
+     license = licenses.mit;
+   };
+ }

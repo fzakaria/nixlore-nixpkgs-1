@@ -1,27 +1,34 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] home-assistant-custom-components.huawei_solar: init at 1.4.1
-Date: Mon, 09 Dec 2024 17:46:40 +0000
-Message-ID: <360835.rc1876425735@nixpkgs.nixlore.dev>
-In-Reply-To: <360835.rc1876312453@nixpkgs.nixlore.dev>
-References: <360835@nixpkgs.nixlore.dev> <360835.rc1876312453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] replaceVarsWith: init
+Date: Mon, 09 Dec 2024 17:51:18 +0000
+Message-ID: <360771.r2471460705@nixpkgs.nixlore.dev>
+In-Reply-To: <360771@nixpkgs.nixlore.dev>
+References: <360771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360835#discussion_r1876425735
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360771#pullrequestreview-2471460705
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/huawei-solar/default.nix b/pkgs/development/python-modules/huawei-solar/default.nix
-> @@ -0,0 +1,55 @@
-> [...]
-> +
-> +  meta = with lib; {
-> +    description = "Python library for connecting to Huawei SUN2000 Inverters over Modbus";
-> +    homepage = "https://gitlab.com/Emilv2/huawei-solar/";
-> +    changelog = "https://gitlab.com/Emilv2/huawei-solar/-/tags/${version}";
-> +    maintainers = with maintainers; [ Toomoch ];
-> +    license = licenses.agpl3Only;
-> +    broken = lib.versionAtLeast pymodbus.version "3.7.0";
+I should be able to give this a thorough review this week. Thank you for your patience with the silence so far, @wolfgangwalther.
 
-WDYM? The python package set has 3.7.4. The home-assistant python package set has 3.6.9.
+The interface I expected for `replaceVarsWith` was an [adapted `stdenv.mkDerivation`](https://github.com/NixOS/nixpkgs/pull/234651), rather than a function of three arguments. I'm open to a function of three arguments, but I need to wrap my head around it.
+
+The short version I had in mind was:
+
+```
+{ replaceVarsWith }:
+
+path: attrs:
+
+replaceVarsWith {
+  src = path;
+  replacements = attrs;
+}
+```
+
+It's sort of fundamentally odd to me for a `With` variant to have anything other than one attrset as its input. 
+
+Regarding #360576, it's sort of a brute-force approach, and I don't like it as much as I like a general-purpose `replaceVarsWith`.

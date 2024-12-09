@@ -1,15 +1,15 @@
-From: "pinpox" <pinpox@users.noreply.github.com>
+From: "lblasc" <lblasc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ltex-ls-plus: init at 18.3.0
-Date: Mon, 09 Dec 2024 14:43:42 +0000
-Message-ID: <363410.closed.1733755422@nixpkgs.nixlore.dev>
-In-Reply-To: <363410@nixpkgs.nixlore.dev>
-References: <363410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sof-firmware: 2024.09 -> 2024.09.2
+Date: Mon, 09 Dec 2024 14:45:27 +0000
+Message-ID: <363257.c2528164927@nixpkgs.nixlore.dev>
+In-Reply-To: <363257@nixpkgs.nixlore.dev>
+References: <363257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363410
-X-GitHub-Login: pinpox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363257#issuecomment-2528164927
+X-GitHub-Login: lblasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@NixOS/nixpkgs-merge-bot merge

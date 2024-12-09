@@ -1,39 +1,23 @@
-From: "Gavin John" <gavinnjohn@gmail.com>
+From: "pbek" <pbek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/qgroundcontrol: Add cfg.package option
-Date: Mon, 09 Dec 2024 05:48:02 +0000
-Message-ID: <363467.patch.68255b4a43a8@nixpkgs.nixlore.dev>
-In-Reply-To: <363467@nixpkgs.nixlore.dev>
-References: <363467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qownnotes: fix build for macOS
+Date: Mon, 09 Dec 2024 05:52:11 +0000
+Message-ID: <363327.c2526994118@nixpkgs.nixlore.dev>
+In-Reply-To: <363327@nixpkgs.nixlore.dev>
+References: <363327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363467/commits/68255b4a43a8694694e5abca46551b16d79549b6
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363327#issuecomment-2526994118
+X-GitHub-Login: pbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 765c9bf44e30f623996de3bedfe3cf2495f2707f)
----
- nixos/modules/programs/qgroundcontrol.nix | 9 ++-------
- 1 file changed, 2 insertions(+), 7 deletions(-)
+@getchoo, so do you have Apple Silicon hardware? That's amazing! Thank you for testing!
 
-diff --git a/nixos/modules/programs/qgroundcontrol.nix b/nixos/modules/programs/qgroundcontrol.nix
-index 4534d79f25dd..8a42d070b64f 100644
---- a/nixos/modules/programs/qgroundcontrol.nix
-+++ b/nixos/modules/programs/qgroundcontrol.nix
-@@ -40,13 +40,8 @@ in
-       '';
-     };
- 
--    # Security wrapper
--    security.wrappers.qgroundcontrol = {
--      source = lib.getExe cfg.package;
--      owner = "root"; # Sensible default; not setuid so this is not a security risk
--      group = "tty";
--      setgid = true;
--    };
-+    # Add to systemPackages for desktop entry file
-+    environment.systemPackages = [ cfg.package ];
-   };
- 
-   meta.maintainers = pkgs.qgroundcontrol.meta.maintainers;
+> mv: cannot stat '/nix/store/1fq8jcv4ziaf16d5c5a7748jlvgpr2j7-qownnotes-24.11.2/bin/QOwnNotes.app': No such file or directory
+
+Yes, we just saw that in https://github.com/pbek/QOwnNotes/issues/2912#issuecomment-2526373528.
+
+Can the paths in https://github.com/NixOS/nixpkgs/blob/22c3f2cf41a0e70184334a958e6b124fb0ce3e01/pkgs/applications/office/qownnotes/default.nix#L67-L72 be adapted to work for aarch64-darwin?
+
+But why did it ever work on x86_64-darwin? 🤔

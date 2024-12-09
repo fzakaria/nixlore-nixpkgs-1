@@ -1,19 +1,30 @@
-From: "Binary-Eater" <Binary-Eater@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unable to connect to gpclient on nixos unstable
-Date: Mon, 09 Dec 2024 01:32:42 +0000
-Message-ID: <363340.c2526598026@nixpkgs.nixlore.dev>
-In-Reply-To: <363340@nixpkgs.nixlore.dev>
-References: <363340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qownnotes: fix build for macOS
+Date: Mon, 09 Dec 2024 01:32:57 +0000
+Message-ID: <363327.rc1875147875@nixpkgs.nixlore.dev>
+In-Reply-To: <363327.patch.900e2525d7b5@nixpkgs.nixlore.dev>
+References: <363327@nixpkgs.nixlore.dev> <363327.patch.900e2525d7b5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/363340#issuecomment-2526598026
-X-GitHub-Login: Binary-Eater
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363327#discussion_r1875147875
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see. We didn't package the GUI for a couple of reasons. Would you mind letting me know if following the example usage of the README for the CLI works for you?
+> diff --git a/pkgs/applications/office/qownnotes/default.nix b/pkgs/applications/office/qownnotes/default.nix
+> @@ -52,13 +51,15 @@ stdenv.mkDerivation {
+> [...]
+> -      --bash <(xvfb-run $out/bin/${appname} --completion bash) \
+> -      --fish <(xvfb-run $out/bin/${appname} --completion fish)
+> -    installShellCompletion --cmd ${pname} \
+> -      --bash <(xvfb-run $out/bin/${appname} --completion bash) \
+> -      --fish <(xvfb-run $out/bin/${appname} --completion fish)
+> +  postInstall = ""
+> +    # Install shell completion on Linux (there is no xvfb-run on macOS)
+> +    + lib.optionalString stdenv.isLinux ''
 
-> sudo -E gpclient connect --browser default "portal"
-
-Where you would replace "portal", with your VPN portal URL.
+```suggestion
+  # Install shell completion on Linux (there is no xvfb-run on macOS)
+  postInstall = lib.optionalString stdenv.isLinux ''
+```

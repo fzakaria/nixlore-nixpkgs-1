@@ -1,26 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librespot: 0.5.0 -> 0.6.0
-Date: Mon, 09 Dec 2024 19:06:30 +0000
-Message-ID: <360296.c2529129286@nixpkgs.nixlore.dev>
-In-Reply-To: <360296@nixpkgs.nixlore.dev>
-References: <360296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lunar-client: 3.2.26 -> 3.3.1
+Date: Mon, 09 Dec 2024 19:08:18 +0000
+Message-ID: <360481.merged.1733771298@nixpkgs.nixlore.dev>
+In-Reply-To: <360481@nixpkgs.nixlore.dev>
+References: <360481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360296#issuecomment-2529129286
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360481
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 360296`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- librespot
+Merged into master as b64dec7857109aa7ea28b0c2d51125f8d7dfdfd9.

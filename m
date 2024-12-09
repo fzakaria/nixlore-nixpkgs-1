@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.11] python39: 3.9.20 -> 3.9.21; python310: 3.10.15 -> 3.10.16
-Date: Mon, 09 Dec 2024 03:25:13 +0000
-Message-ID: <362725.merged.1733714713@nixpkgs.nixlore.dev>
-In-Reply-To: <362725@nixpkgs.nixlore.dev>
-References: <362725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] team-list: establish categorization team
+Date: Mon, 09 Dec 2024 03:26:02 +0000
+Message-ID: <362938.c2526746591@nixpkgs.nixlore.dev>
+In-Reply-To: <362938@nixpkgs.nixlore.dev>
+References: <362938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362725
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362938#issuecomment-2526746591
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 895802e0a96dbaef3bdda51cd70f854714f7ffee.
+Would it be reasonable to remove anyone who doesn't respond by the start of next week (2024-12-15)? I think we're supposed to have the approvals of everyone listed on this team, but I'm not confident we'll get a response from everyone.
+
+We can always add people to the team after this PR.

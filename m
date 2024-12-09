@@ -1,89 +1,58 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python312Packages.simsimd: init at 6.2.1
-Date: Mon, 09 Dec 2024 02:41:34 +0000
-Message-ID: <363443.patch.d993c6113ded@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python312Packages.albucore: 0.0.19 -> 0.0.21
+Date: Mon, 09 Dec 2024 02:41:35 +0000
+Message-ID: <363443.patch.94191f40ce16@nixpkgs.nixlore.dev>
 In-Reply-To: <363443@nixpkgs.nixlore.dev>
 References: <363443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363443/commits/d993c6113ded8618f733acfa5425abf8cce31a7c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363443/commits/94191f40ce165c6d412069af954d8a16b736613e
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/simsimd/default.nix        | 50 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 52 insertions(+)
- create mode 100644 pkgs/development/python-modules/simsimd/default.nix
+Diff: https://github.com/albumentations-team/albucore/compare/refs/tags/0.0.19...0.0.21
 
-diff --git a/pkgs/development/python-modules/simsimd/default.nix b/pkgs/development/python-modules/simsimd/default.nix
-new file mode 100644
-index 000000000000..8b7f250620ca
---- /dev/null
-+++ b/pkgs/development/python-modules/simsimd/default.nix
-@@ -0,0 +1,50 @@
-+{
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  lib,
-+  numpy,
-+  pytest-repeat,
-+  pytestCheckHook,
-+  setuptools,
-+  tabulate,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "simsimd";
-+  version = "6.2.1";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "ashvardanian";
-+    repo = "simsimd";
-+    tag = "v${version}";
-+    hash = "sha256-Poe0NtDPhQ08V8/bMsZrTFDEIKTi5wTII7UBnJn0msw=";
-+  };
-+
-+  build-system = [
-+    setuptools
-+  ];
-+
-+  pythonImportsCheck = [
-+    "simsimd"
-+  ];
-+
-+  nativeCheckInputs = [
-+    numpy
-+    pytest-repeat
-+    pytestCheckHook
-+    tabulate
-+  ];
-+
-+  pytestFlagsArray = [
-+    "scripts/test.py"
-+  ];
-+
-+  meta = {
-+    changelog = "https://github.com/ashvardanian/SimSIMD/releases/tag/v${version}";
-+    description = "Portable mixed-precision BLAS-like vector math library for x86 and ARM";
-+    homepage = "https://github.com/ashvardanian/simsimd";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ dotlambda ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index fecbbeecaa84..58292dbd7085 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -14705,6 +14705,8 @@ self: super: with self; {
+Changelog: https://github.com/albumentations-team/albucore/releases/tag/0.0.20
+           https://github.com/albumentations-team/albucore/releases/tag/0.0.21
+---
+ pkgs/development/python-modules/albucore/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/albucore/default.nix b/pkgs/development/python-modules/albucore/default.nix
+index 31058f42ba2b..9953bdaa5c5e 100644
+--- a/pkgs/development/python-modules/albucore/default.nix
++++ b/pkgs/development/python-modules/albucore/default.nix
+@@ -7,12 +7,13 @@
+   pytestCheckHook,
+   numpy,
+   opencv-python,
++  simsimd,
+   stringzilla,
+ }:
  
-   simpy = callPackage ../development/python-modules/simpy { };
+ buildPythonPackage rec {
+   pname = "albucore";
+-  version = "0.0.19";
++  version = "0.0.21";
+   pyproject = true;
  
-+  simsimd = callPackage ../development/python-modules/simsimd { };
-+
-   single-source = callPackage ../development/python-modules/single-source { };
+   disabled = pythonOlder "3.9";
+@@ -21,7 +22,7 @@ buildPythonPackage rec {
+     owner = "albumentations-team";
+     repo = "albucore";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-GwT7Py7pKbpHxx4avj37/hRjSJXdH5uBU11nCITysVw=";
++    hash = "sha256-bIsJ9o1gPCGJZXrzZbRXzS3ZQURcRaWmGBQZsAdX0eg=";
+   };
  
-   single-version = callPackage ../development/python-modules/single-version { };
+   pythonRelaxDeps = [ "opencv-python" ];
+@@ -31,6 +32,7 @@ buildPythonPackage rec {
+   dependencies = [
+     numpy
+     opencv-python
++    simsimd
+     stringzilla
+   ];
+ 

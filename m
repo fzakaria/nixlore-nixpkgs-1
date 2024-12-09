@@ -1,70 +1,52 @@
-From: "jnsgruk" <jnsgruk@users.noreply.github.com>
+From: "Jon Seager" <jon@sgrs.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] multipass: 1.14.0 -> 1.15.0
-Date: Mon, 09 Dec 2024 16:11:17 +0000
-Message-ID: <363626@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] multipass: 1.14.0 -> 1.15.0
+Date: Mon, 09 Dec 2024 16:11:18 +0000
+Message-ID: <363626.patch.ee43b0f9fd7d@nixpkgs.nixlore.dev>
+In-Reply-To: <363626@nixpkgs.nixlore.dev>
+References: <363626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363626
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363626/commits/ee43b0f9fd7d15f5869ffbe0c014e4d1983d3058
 X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This commit is a fairly big one:
-
-- Package up the new [1.15.0-rc4](https://github.com/canonical/multipass/releases/tag/v1.15.0-rc4) release
-- Include the Flutter desktop application
-- Move to `pkgs/by-name`
-
-I've pushed this a little early while we're still in the late `rc` phase of the Multipass release to get feedback on the restructuring. I noted the following in the commit that introduces the GUI element:
-
-    This commit breaks down multipass into two intermediate packages,
-    `multipassd` and `multipass-gui`. These are then packaged up with
-    `symlinkJoin` to work around some intricacies in the
-    `buildFlutterApplication` process which would otherwise be difficult
-    to patch.
-
-    The multipass repo is setup upstream such that the flutter app would
-    be built as part of the regular cmake process, but that can't work
-    here due to the fetching of the flutter dependencies. The upstream
-    multipass project builds `libdart_ffi.so`, which is needed in the
-    LD_LIBRARY_PATH of the GUI. Building the two derivations seperately
-    enables that to be done relatively simply.
-
-Hopefully that makes sense! Tested locally on my machine and all works as expected.
-
-Perhaps @RossComputerGuy could give some feedback on this approach, seems they have lots of involvement with the Flutter tooling in nixpkgs.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/virtualization/multipass/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/363626
-base-commit: 5a48e3c2e435e95103d56590188cfed7b70e108c
+diff --git a/pkgs/tools/virtualization/multipass/default.nix b/pkgs/tools/virtualization/multipass/default.nix
+index 239224600159..55265a220f31 100644
+--- a/pkgs/tools/virtualization/multipass/default.nix
++++ b/pkgs/tools/virtualization/multipass/default.nix
+@@ -28,16 +28,16 @@
+ 
+ let
+   pname = "multipass";
+-  version = "1.14.1";
++  version = "1.15.0";
+ 
+   # This is done here because a CMakeLists.txt from one of it's submodules tries
+   # to modify a file, so we grab the source for the submodule here, copy it into
+   # the source of the Multipass project which allows the modification to happen.
+   grpc_src = fetchFromGitHub {
+-    owner = "CanonicalLtd";
++    owner = "canonical";
+     repo = "grpc";
+-    rev = "e3acf245";
+-    hash = "sha256-tDc2iGxIV68Yi4RL8ES4yglJNlu8yH6FlpVvZoWjoXk=";
++    rev = "ba8e7f72a57b9e0b25783a4d3cea58c79379f194";
++    hash = "sha256-DS1UNLCUdbipn5w4p2aVa8LgHHhdJiAfzfEdIXNO69o=";
+     fetchSubmodules = true;
+   };
+ in
+@@ -48,7 +48,7 @@ stdenv.mkDerivation {
+     owner = "canonical";
+     repo = "multipass";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-i6SKiV4jwiBURx85m3u7km1dhi+fRdVpMBanlZo0VK4=";
++    hash = "sha256-xwEM7Zsjkyi91oNyiX0i1mIJfBOoJ/4X47JBEqP8xYY=";
+     fetchSubmodules = true;
+     leaveDotGit = true;
+     postFetch = ''

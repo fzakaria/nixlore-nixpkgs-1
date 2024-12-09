@@ -1,28 +1,27 @@
 From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zramSwap: by default disable zSwap and set sysctls
-Date: Mon, 09 Dec 2024 19:03:12 +0000
-Message-ID: <351002.rc1876525694@nixpkgs.nixlore.dev>
+Date: Mon, 09 Dec 2024 19:03:49 +0000
+Message-ID: <351002.rc1876526400@nixpkgs.nixlore.dev>
 In-Reply-To: <351002.patch.8ccdf3e06ca4@nixpkgs.nixlore.dev>
 References: <351002@nixpkgs.nixlore.dev> <351002.patch.8ccdf3e06ca4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351002#discussion_r1876525694
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351002#discussion_r1876526400
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/config/zram.nix b/nixos/modules/config/zram.nix
-> @@ -125,6 +176,13 @@ in
+> @@ -92,6 +103,46 @@ in
 > [...]
->          devices);
->  
-> -  };
-> +    boot.kernel.sysctl = lib.mkIf cfg.recommendedTuningSettings {
-> +        "vm.swappiness" = 150;
-> +        "vm.watermark_boost_factor" = 0;
-> +        "vm.watermark_scale_factor" = 125;
-> +        "vm.page-cluster" = 0;
+> +          Zswap is designed to intercept pages destined to be swapped and try
+> +          to keep them in memory in compressed form. This only makes sense
+> +          when you are using a block device as swap, no zram as swap.
+> +
+> +          This option when enabled, adds the `zswap.enabled=0` kernel
+> +          parameter when you also enable the zramSwap module.
+> +
+> +          Defaults to `true`.
 
-I had a PR for these too https://github.com/NixOS/nixpkgs/pull/268121
-You might want to copy the zstd conditional.
+No need to have these

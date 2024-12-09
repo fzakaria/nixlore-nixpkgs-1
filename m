@@ -1,33 +1,29 @@
 From: "arthsmn" <arthsmn@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] fzf: add fish support
-Date: Mon, 09 Dec 2024 00:10:34 +0000
-Message-ID: <363415.patch.a47317817d96@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] fzf: update release notes with the change
+Date: Mon, 09 Dec 2024 00:10:35 +0000
+Message-ID: <363415.patch.661e8cc5f8fa@nixpkgs.nixlore.dev>
 In-Reply-To: <363415@nixpkgs.nixlore.dev>
 References: <363415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363415/commits/a47317817d96a7e4136b782d84e710ff4cc8b585
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363415/commits/661e8cc5f8fac530e3a01848343a6fa76d11f386
 X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/programs/fzf.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ nixos/doc/manual/release-notes/rl-2505.section.md | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/nixos/modules/programs/fzf.nix b/nixos/modules/programs/fzf.nix
-index efebf503c6df..dace24e91212 100644
---- a/nixos/modules/programs/fzf.nix
-+++ b/nixos/modules/programs/fzf.nix
-@@ -32,6 +32,10 @@ in
+diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
+index 982693d23f9b..0659d84bde30 100644
+--- a/nixos/doc/manual/release-notes/rl-2505.section.md
++++ b/nixos/doc/manual/release-notes/rl-2505.section.md
+@@ -115,4 +115,6 @@
  
-         ohMyZsh.plugins = lib.mkIf config.programs.zsh.ohMyZsh.enable [ "fzf" ];
-       };
+ - `bind.cacheNetworks` now only controls access for recursive queries, where it previously controlled access for all queries.
+ 
++- `programs.fzf.keybindings` now supports the fish shell.
 +
-+      fish.interactiveShellInit = lib.optionalString cfg.keybindings ''
-+        source ${pkgs.fzf}/share/fzf/key-bindings.fish
-+      '';
-     };
-   };
- 
+ <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->

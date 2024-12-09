@@ -1,50 +1,58 @@
-From: "jacokok" <jacokok@users.noreply.github.com>
+From: "Jaco Kok" <kokjaco2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vscode-extensions.ms-dotnettools.csharp: 2.39.29 -> 2.55.29
-Date: Mon, 09 Dec 2024 21:08:11 +0000
-Message-ID: <363723@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] New stable version. 2.55.29
+Date: Mon, 09 Dec 2024 21:08:12 +0000
+Message-ID: <363723.patch.09cbda313a0f@nixpkgs.nixlore.dev>
+In-Reply-To: <363723@nixpkgs.nixlore.dev>
+References: <363723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363723
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363723/commits/09cbda313a0f2e42b7f5e94151500ea958df11f1
 X-GitHub-Login: jacokok
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-# Description of Changes
-Update the C# extension from 2.39.29 to 2.55.29
-
-Changelog: https://marketplace.visualstudio.com/items/ms-dotnettools.csharp/changelog
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../extensions/ms-dotnettools.csharp/default.nix       | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/363723
-base-commit: 50bc93ce738d17528a616cafdd07f6aacc622be9
+diff --git a/pkgs/applications/editors/vscode/extensions/ms-dotnettools.csharp/default.nix b/pkgs/applications/editors/vscode/extensions/ms-dotnettools.csharp/default.nix
+index 3e988c627219..c2fa1eed5d1a 100644
+--- a/pkgs/applications/editors/vscode/extensions/ms-dotnettools.csharp/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/ms-dotnettools.csharp/default.nix
+@@ -29,22 +29,22 @@ let
+     {
+       x86_64-linux = {
+         arch = "linux-x64";
+-        hash = "sha256-uCayu7WU+qqiCDxxfO4j1aOypP+O49uNZMnfwq+hO4k=";
++        hash = "sha256-3RQk5VNrI2sSUBCBfRTEsxjLqZkpoTELt/v+CIp94QU=";
+         binaries = linuxBins;
+       };
+       aarch64-linux = {
+         arch = "linux-arm64";
+-        hash = "sha256-b4Q3JWNdZtLlgxMUBpu+5ppJDILxjPHBZeMxsQHiDa0=";
++        hash = "sha256-p8VbpeLtGDO3TKpjY9EuqDVyCDvZaQe9+KeAMTMulDc=";
+         binaries = linuxBins;
+       };
+       x86_64-darwin = {
+         arch = "darwin-x64";
+-        hash = "sha256-uVI2PmHfhmuQMTCbwrGuLamC1DyjeLCZf41pjT891GE=";
++        hash = "sha256-r85BNsxIXuQD20kjgqBvCLzTof4ExYDfbKG0zHaR86o=";
+         binaries = darwinBins;
+       };
+       aarch64-darwin = {
+         arch = "darwin-arm64";
+-        hash = "sha256-zNSvznX7nYTBexlkD49t3Ne66/u3paecZJZwMuPmSf4=";
++        hash = "sha256-p56EkUDxsukTx0FCCE2OrUBk3t2zj/kU6cdUVqdpfb8=";
+         binaries = darwinBins ++ [
+           ".debugger/arm64/vsdbg-ui"
+           ".debugger/arm64/vsdbg"
+@@ -57,7 +57,7 @@ buildVscodeMarketplaceExtension {
+   mktplcRef = {
+     name = "csharp";
+     publisher = "ms-dotnettools";
+-    version = "2.39.29";
++    version = "2.55.29";
+     inherit (extInfo) hash arch;
+   };
+ 

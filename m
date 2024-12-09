@@ -1,26 +1,27 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] kryptor: .NET 6 -> 8
-Date: Mon, 09 Dec 2024 16:43:52 +0000
-Message-ID: <363629.c2528660671@nixpkgs.nixlore.dev>
-In-Reply-To: <363629@nixpkgs.nixlore.dev>
-References: <363629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] earlyoom: Apply security recommendations from package maintainer (First attempt)
+Date: Mon, 09 Dec 2024 16:43:59 +0000
+Message-ID: <363597.rc1876326853@nixpkgs.nixlore.dev>
+In-Reply-To: <363597.patch.46439d2559f6@nixpkgs.nixlore.dev>
+References: <363597@nixpkgs.nixlore.dev> <363597.patch.46439d2559f6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363629#issuecomment-2528660671
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363597#discussion_r1876326853
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/services/system/earlyoom.nix b/nixos/modules/services/system/earlyoom.nix
+> @@ -149,25 +149,52 @@ in
+> [...]
+> +    ProtectKernelModules = "true";
+> +    ProtectKernelTunables = "true";
+> +    ProtectControlGroups = "true";
+> +    RestrictNamespaces = "true";
+> +    RestrictRealtime = "true";
+> +    LockPersonality = "true";
+> +    PrivateNetwork = "true";
+> +    IPAddressDeny = "true";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 363629`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- kryptor
+numbers and booleans here can be unquoted AFAIK

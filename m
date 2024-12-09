@@ -1,26 +1,39 @@
 From: "Pogobanane" <aenderboy@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] gnomeExtensions: auto-update
-Date: Mon, 09 Dec 2024 21:33:03 +0000
-Message-ID: <363731.patch.932fd36c9e5d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] gnomeExtensions: update collision renames
+Date: Mon, 09 Dec 2024 21:33:04 +0000
+Message-ID: <363731.patch.ec55b0a92be3@nixpkgs.nixlore.dev>
 In-Reply-To: <363731@nixpkgs.nixlore.dev>
 References: <363731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363731/commits/932fd36c9e5d39164a2f037a85e97890b02112e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363731/commits/ec55b0a92be3e63336f5a437d691fd090d8c9672
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 965d4fdc0ac2a62158aa2e6dd2bbf274d1039fde)
+(cherry picked from commit 47e07506851db10165af5c2df9e18288b69f9e8f)
 ---
- .../desktops/gnome/extensions/collisions.json |   8 +
- .../desktops/gnome/extensions/extensions.json | 729 +++++++++++-------
- 2 files changed, 454 insertions(+), 283 deletions(-)
+ pkgs/desktops/gnome/extensions/extensionRenames.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-[nixlore: this patch is 951849 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/desktops/gnome/extensions/collisions.json b/pkgs/desktops/gnome/extensions/collisions.json
-diff --git a/pkgs/desktops/gnome/extensions/extensions.json b/pkgs/desktops/gnome/extensions/extensions.json
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/932fd36c9e5d39164a2f037a85e97890b02112e9.patch
+diff --git a/pkgs/desktops/gnome/extensions/extensionRenames.nix b/pkgs/desktops/gnome/extensions/extensionRenames.nix
+index 95dbcf60fa04..5c1e5bfbf4be 100644
+--- a/pkgs/desktops/gnome/extensions/extensionRenames.nix
++++ b/pkgs/desktops/gnome/extensions/extensionRenames.nix
+@@ -20,9 +20,15 @@
+   "batterytime@typeof.pw" = "battery-time-2";
+   "batime@martin.zurowietz.de" = "battery-time";
+ 
++  "nepali-date@biplab" = "nepali-calendar";
++  "nepali-calendar-gs-extension@subashghimire.info.np" = "nepali-calendar-2";
++
+   "power-profile-indicator@laux.wtf" = "power-profile-indicator";
+   "power-profile@fthx" = "power-profile-indicator-2";
+ 
++  "fullscreen-to-empty-workspace@aiono.dev" = "fullscreen-to-empty-workspace";
++  "fullscreen-to-empty-workspace2@corgijan.dev" = "fullscreen-to-empty-workspace-2";
++
+   # ############################################################################
+   # These extensions no longer collide. We preserve the old attribute name for backwards compatibility.
+   "floatingDock@sun.wxg@gmail.com" = "floating-dock-2";

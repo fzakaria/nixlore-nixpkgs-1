@@ -1,39 +1,33 @@
 From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] bartender: 5.2.3 -> 5.2.7
-Date: Mon, 09 Dec 2024 16:31:31 +0000
-Message-ID: <363633.patch.f7cdd914a2a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] bartender: replace `meta.changelog` url
+Date: Mon, 09 Dec 2024 16:31:32 +0000
+Message-ID: <363633.patch.9d241e025d3c@nixpkgs.nixlore.dev>
 In-Reply-To: <363633@nixpkgs.nixlore.dev>
 References: <363633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363633/commits/f7cdd914a2a64e94b0bfe9de8f25afabb625fc05
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363633/commits/9d241e025d3cc98256b217d0bb6294a15cbe508d
 X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ba/bartender/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ba/bartender/package.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/ba/bartender/package.nix b/pkgs/by-name/ba/bartender/package.nix
-index 6590a7463dad..a2f89ad61ada 100644
+index a2f89ad61ada..330b26861833 100644
 --- a/pkgs/by-name/ba/bartender/package.nix
 +++ b/pkgs/by-name/ba/bartender/package.nix
-@@ -12,14 +12,14 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "bartender";
--  version = "5.2.3";
-+  version = "5.2.7";
- 
-   src = fetchurl {
-     name = "Bartender ${lib.versions.major finalAttrs.version}.dmg";
-     url = "https://www.macbartender.com/B2/updates/${
-       builtins.replaceStrings [ "." ] [ "-" ] finalAttrs.version
-     }/Bartender%20${lib.versions.major finalAttrs.version}.dmg";
--    hash = "sha256-G1XL6o5Rk/U5SsT/Q5vWaVSg0qerfzVizjFmudWAI3E=";
-+    hash = "sha256-TY6ioG80W8q6LC0FCMRQMJh4DiEKiM6htVf+irvmpnI=";
-   };
- 
-   dontPatch = true;
+@@ -63,7 +63,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+       Bartender improves your workflow with quick reveal, search, custom hotkeys and triggers, and lots more.
+     '';
+     homepage = "https://www.macbartender.com";
+-    changelog = "https://www.macbartender.com/Bartender${lib.versions.major finalAttrs.version}/release_notes/";
++    changelog = "https://macbartender.com/B2/updates/${
++      builtins.replaceStrings [ "." ] [ "-" ] finalAttrs.version
++    }/rnotes.html";
+     license = [ lib.licenses.unfree ];
+     sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
+     maintainers = with lib.maintainers; [

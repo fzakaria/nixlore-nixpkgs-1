@@ -1,15 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/mailman: increase uwsgi buffer size
-Date: Mon, 09 Dec 2024 23:51:27 +0000
-Message-ID: <359037.merged.1733788287@nixpkgs.nixlore.dev>
+Date: Mon, 09 Dec 2024 23:51:53 +0000
+Message-ID: <359037.c2529847045@nixpkgs.nixlore.dev>
 In-Reply-To: <359037@nixpkgs.nixlore.dev>
 References: <359037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359037
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359037#issuecomment-2529847045
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a4e756888c3b80c2f2f616d96f80347d0d804d96.
+Successfully created backport PR for `release-24.11`:
+- #363760

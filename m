@@ -1,31 +1,42 @@
-From: "Sandeep Patel" <96694484+sandptel@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nixos/fprintd: add elanmoc2 support
-Date: Mon, 09 Dec 2024 15:21:38 +0000
-Message-ID: <363609.patch.780f2002ebe8@nixpkgs.nixlore.dev>
-In-Reply-To: <363609@nixpkgs.nixlore.dev>
-References: <363609@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_onnxruntime_1.18.1_=E2=86=92_1.20.1?=
+Date: Mon, 09 Dec 2024 15:22:14 +0000
+Message-ID: <363610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363609/commits/780f2002ebe8b6b9a93db29c565a0654d3b42be4
-X-GitHub-Login: sandptel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/363610
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/security/fprintd.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## Package Information
 
-diff --git a/nixos/modules/services/security/fprintd.nix b/nixos/modules/services/security/fprintd.nix
-index 9fcaf1d21f45..27c857a8eef9 100644
---- a/nixos/modules/services/security/fprintd.nix
-+++ b/nixos/modules/services/security/fprintd.nix
-@@ -56,7 +56,7 @@ in
- 
-       elanmoc2 = {
- 
--        enable = mkEnableOption "Compile elanmoc2 to enable support for 04f3:0c00 fingerprint reader";
-+        enable = lib.mkEnableOption "Compile elanmoc2 to enable support for 04f3:0c00 fingerprint reader";
- 
-       };
-     };
+- Package name: onnxruntime
+- Latest released version: [1.20.1](https://github.com/microsoft/onnxruntime/releases/tag/v1.20.1)
+- Current version on the unstable channel: 1.18.1
+- Current version on the stable/release channel: 1.18.1
+
+## Checklist
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls). There is https://github.com/NixOS/nixpkgs/pull/351670 but it's for an old version and hasn't made any progress.
+
+## Notify maintainers
+
+@puffnfresh @ck3d @cbourjau
+
+People who have recently touched the code: @conroy-cheers @jkachmar @malob @autrimpo @NiklasGollenstede
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/363610

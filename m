@@ -1,113 +1,116 @@
 From: "Tomodachi94" <tomodachi94@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.jaeger-client: drop
-Date: Mon, 09 Dec 2024 17:41:20 +0000
-Message-ID: <363656.patch.a1a493d0b7e5@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.opentracing: drop
+Date: Mon, 09 Dec 2024 17:41:21 +0000
+Message-ID: <363656.patch.045a51c1d25f@nixpkgs.nixlore.dev>
 In-Reply-To: <363656@nixpkgs.nixlore.dev>
 References: <363656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363656/commits/a1a493d0b7e56d31e2e15dd940ac8d0ca46b344e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363656/commits/045a51c1d25f1255cc6137749152e8c200221a04
 X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unmaintained:
-https://github.com/jaegertracing/jaeger-client-python?tab=readme-ov-file#-this-library-is-deprecated
+Unmaintained since 2023:
+https://github.com/opentracing/opentracing-python
 
-Replaced by OpenTelemetry:
-https://opentelemetry.io/
+OpenTracing is deprecated in favor of OpenTelemetry:
+https://github.com/NixOS/nixpkgs/issues/261927
 ---
  .../manual/release-notes/rl-2505.section.md   |  2 +
- .../python-modules/jaeger-client/default.nix  | 42 -------------------
+ .../python-modules/opentracing/default.nix    | 45 -------------------
  pkgs/top-level/python-aliases.nix             |  1 +
  pkgs/top-level/python-packages.nix            |  2 -
- 4 files changed, 3 insertions(+), 44 deletions(-)
- delete mode 100644 pkgs/development/python-modules/jaeger-client/default.nix
+ 4 files changed, 3 insertions(+), 47 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/opentracing/default.nix
 
 diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
-index f173d0d93b1d..e78a8af227f4 100644
+index e78a8af227f4..9698e89ced1e 100644
 --- a/nixos/doc/manual/release-notes/rl-2505.section.md
 +++ b/nixos/doc/manual/release-notes/rl-2505.section.md
-@@ -64,6 +64,8 @@
+@@ -95,6 +95,8 @@
  
- - The behavior of the `networking.nat.externalIP` and `networking.nat.externalIPv6` options has been changed. `networking.nat.forwardPorts` now only forwards packets destined for the specified IP addresses.
+ - `nodePackages.stackdriver-statsd-backend` has been removed, as the StackDriver service has been discontinued by Google, and therefore the package no longer works.
  
-+- `python3Packages.jaeger-client` was removed because it was deprecated upstream. [OpenTelemetry](https://opentelemetry.io) is the recommended replacement.
++- `python3Packages.opentracing` has been removed due to being unmaintained upstream. [OpenTelemetry](https://opentelemetry.io/) is the recommended replacement.
 +
- - `nodePackages.meshcommander` has been removed, as the package was deprecated by Intel.
- 
- - `kanata` was updated to v1.7.0, which introduces several breaking changes.
-diff --git a/pkgs/development/python-modules/jaeger-client/default.nix b/pkgs/development/python-modules/jaeger-client/default.nix
+ - the notmuch vim plugin now lives in a separate output of the `notmuch`
+   package. Installing `notmuch` will not bring the notmuch vim package anymore,
+   add `vimPlugins.notmuch-vim` to your (Neo)vim configuration if you want the
+diff --git a/pkgs/development/python-modules/opentracing/default.nix b/pkgs/development/python-modules/opentracing/default.nix
 deleted file mode 100644
-index c976fca5d634..000000000000
---- a/pkgs/development/python-modules/jaeger-client/default.nix
+index c0f61bb10743..000000000000
+--- a/pkgs/development/python-modules/opentracing/default.nix
 +++ /dev/null
-@@ -1,42 +0,0 @@
+@@ -1,45 +0,0 @@
 -{
+-  lib,
 -  buildPythonPackage,
 -  fetchPypi,
--  lib,
--  opentracing,
--  threadloop,
--  thrift,
+-  pythonAtLeast,
+-  isPy27,
+-  futures ? null,
+-  gevent,
+-  mock,
+-  pytestCheckHook,
 -  tornado,
+-  six,
 -}:
 -
 -buildPythonPackage rec {
--  pname = "jaeger-client";
--  version = "4.8.0";
+-  pname = "opentracing";
+-  version = "2.4.0";
 -  format = "setuptools";
+-
+-  # incompatible with asyncio changes in 3.11 and deprecated
+-  # https://github.com/opentracing/specification/issues/163
+-  disabled = pythonAtLeast "3.11";
 -
 -  src = fetchPypi {
 -    inherit pname version;
--    sha256 = "3157836edab8e2c209bd2d6ae61113db36f7ee399e66b1dcbb715d87ab49bfe0";
+-    sha256 = "a173117e6ef580d55874734d1fa7ecb6f3655160b8b8974a2a1e98e5ec9c840d";
 -  };
 -
--  propagatedBuildInputs = [
--    threadloop
--    thrift
+-  propagatedBuildInputs = lib.optional isPy27 futures;
+-
+-  nativeCheckInputs = [
+-    gevent
+-    mock
+-    pytestCheckHook
+-    six
 -    tornado
--    opentracing
 -  ];
 -
--  # FIXME: Missing dependencies: tchannel, opentracing_instrumentation
--  # opentracing_instrumentation: Requires "tornado" lower than 6. Current is 6.1.
--  # https://github.com/uber-common/opentracing-python-instrumentation/pull/115
--  doCheck = false;
--
--  pythonImportsCheck = [ "jaeger_client" ];
--
 -  meta = with lib; {
--    description = "Jaeger bindings for Python OpenTracing API";
--    downloadPage = "https://pypi.org/project/jaeger-client/";
--    homepage = "https://github.com/jaegertracing/jaeger-client-python";
+-    homepage = "https://github.com/opentracing/opentracing-python";
+-    description = "Platform API for OpenTracing";
 -    license = licenses.asl20;
--    maintainers = [ ];
+-    maintainers = with maintainers; [ rakesh4g ];
 -  };
 -}
 diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index 7c18c3d69dd2..cd5fb65d14ce 100644
+index cd5fb65d14ce..41f4ded9cf2e 100644
 --- a/pkgs/top-level/python-aliases.nix
 +++ b/pkgs/top-level/python-aliases.nix
-@@ -284,6 +284,7 @@ mapAliases ({
-   ipython_genutils = ipython-genutils; # added 2023-10-12
-   influxgraph = throw "influxgraph has been removed because it is no longer maintained"; # added 2022-07-10
-   itanium_demangler = itanium-demangler; # added 2022-10-17
-+  jaeger-client = throw "jaeger-client was removed because it is deprecated upstream. OpenTelemetry is recommended instead."; # Added 2024-12-09
-   jaraco_classes = jaraco-classes; # added 2023-07-14
-   jaraco_collections = jaraco-collections; # added 2023-07-14
-   jaraco_functools = jaraco-functools; # added 2023-07-14
+@@ -399,6 +399,7 @@ mapAliases ({
+   openllm-client = throw "openllm-client has been removed, since it is abandoned due to a change in philosophy"; # added 2024-08-24
+   openllm-core = throw "openllm-core has been removed, since it is abandoned due to a change in philosophy"; # added 2024-08-24
+   opsdroid_get_image_size = opsdroid-get-image-size; # added 2023-10-16
++  opentracing = throw "The opentracing Python module was removed due to being unmaintained upstream. Use OpenTelemetry instead."; # Added 2024-12-09
+   ordereddict = throw "ordereddict has been removed because it is only useful on unsupported python versions."; # added 2022-05-28
+   pafy = throw "pafy has been removed because it is unmaintained and only a dependency of mps-youtube, itself superseded by yewtube"; # Added 2023-01-19
+   pam = python-pam; # added 2020-09-07.
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index fecbbeecaa84..41b6a09ecfbe 100644
+index 41b6a09ecfbe..ed97110c4330 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6491,8 +6491,6 @@ self: super: with self; {
+@@ -9673,8 +9673,6 @@ self: super: with self; {
+     enablePython = true;
+   });
  
-   jaconv = callPackage ../development/python-modules/jaconv { };
- 
--  jaeger-client = callPackage ../development/python-modules/jaeger-client { };
+-  opentracing = callPackage ../development/python-modules/opentracing { };
 -
-   jalali-core = callPackage ../development/python-modules/jalali-core { };
+   opentsne = callPackage ../development/python-modules/opentsne { };
  
-   jamo = callPackage ../development/python-modules/jamo { };
+   opentypespec = callPackage ../development/python-modules/opentypespec { };

@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] various: simplify handling of some *Phases in setup hooks
-Date: Mon, 09 Dec 2024 20:41:26 +0000
-Message-ID: <360450.c2529402364@nixpkgs.nixlore.dev>
-In-Reply-To: <360450@nixpkgs.nixlore.dev>
-References: <360450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nginxMainline: 1.27.2 -> 1.27.3
+Date: Mon, 09 Dec 2024 21:42:06 +0000
+Message-ID: <360056.r2490172334@nixpkgs.nixlore.dev>
+In-Reply-To: <360056@nixpkgs.nixlore.dev>
+References: <360056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360450#issuecomment-2529402364
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360056#pullrequestreview-2490172334
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased to fix ofborg-eval failure.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

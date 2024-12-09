@@ -1,31 +1,19 @@
-From: "FliegendeWurst" <2012gdwu+github@posteo.de>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mitra: update description for test disable
-Date: Mon, 09 Dec 2024 00:53:32 +0000
-Message-ID: <363426.patch.35f71bb03c75@nixpkgs.nixlore.dev>
-In-Reply-To: <363426@nixpkgs.nixlore.dev>
-References: <363426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protonmail-desktop: 1.5.1 -> 1.6.0
+Date: Mon, 09 Dec 2024 00:54:59 +0000
+Message-ID: <363365.r2487409577@nixpkgs.nixlore.dev>
+In-Reply-To: <363365@nixpkgs.nixlore.dev>
+References: <363365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363426/commits/35f71bb03c753917d3dcde8add5754c669538c12
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363365#pullrequestreview-2487409577
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mi/mitra/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/by-name/mi/mitra/package.nix b/pkgs/by-name/mi/mitra/package.nix
-index a634c0ac8788..f7104a391efa 100644
---- a/pkgs/by-name/mi/mitra/package.nix
-+++ b/pkgs/by-name/mi/mitra/package.nix
-@@ -19,7 +19,7 @@ rustPlatform.buildRustPackage rec {
-   useFetchCargoVendor = true;
-   cargoHash = "sha256-LEqrR5+20up23/lqSj5Ruqch5tnKEhAeMBQZ+nSDeZM=";
- 
--  # MEMO: mitra v3.11.0 tests failed with cargo option, "--offline"
-+  # require running database
-   doCheck = false;
- 
-   RUSTFLAGS = [
+Feel free to ping me in a couple days if no other reviews come around
+
+Reviewed-by: getchoo <getchoo@users.noreply.github.com>

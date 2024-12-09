@@ -1,19 +1,15 @@
-From: "angaz" <angaz@users.noreply.github.com>
+From: "saipavanc" <saipavanc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stm32cubemx: 6.12.1 -> 6.13.0
-Date: Mon, 09 Dec 2024 22:41:17 +0000
-Message-ID: <363379.r2490272484@nixpkgs.nixlore.dev>
-In-Reply-To: <363379@nixpkgs.nixlore.dev>
-References: <363379@nixpkgs.nixlore.dev>
+Subject: Re: Unable to connect to gpclient on nixos unstable
+Date: Mon, 09 Dec 2024 22:46:10 +0000
+Message-ID: <363340.c2529698106@nixpkgs.nixlore.dev>
+In-Reply-To: <363340@nixpkgs.nixlore.dev>
+References: <363340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363379#pullrequestreview-2490272484
-X-GitHub-Login: angaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/363340#issuecomment-2529698106
+X-GitHub-Login: saipavanc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thanks. Everything seems to be working as expected.
-
-Reviewed-by: angaz <angaz@users.noreply.github.com>
+@m1dugh thanks for the suggestion. I will give that a try sometime.

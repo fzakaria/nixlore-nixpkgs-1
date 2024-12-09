@@ -1,15 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ldapnomnom: 1.4.1 -> 1.5.1
-Date: Mon, 09 Dec 2024 21:43:06 +0000
-Message-ID: <363033.merged.1733780586@nixpkgs.nixlore.dev>
-In-Reply-To: <363033@nixpkgs.nixlore.dev>
-References: <363033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python312Packages.langgraph*: 20241206 update
+Date: Mon, 09 Dec 2024 21:46:39 +0000
+Message-ID: <362648.c2529591573@nixpkgs.nixlore.dev>
+In-Reply-To: <362648@nixpkgs.nixlore.dev>
+References: <362648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363033
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362648#issuecomment-2529591573
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1434a1b1d4f9bf1da83375479be355494afd8478.
+Got it: it's in the langsmith-sdk (test_aevaluate_results):
+```python
+        async for _ in results:
+            now = time.time()
+            if last is None:
+                elapsed = now - start
+                assert elapsed < 3
+```
+I disabled this. Now running review-packages.

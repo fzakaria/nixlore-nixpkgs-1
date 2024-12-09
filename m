@@ -1,13 +1,13 @@
-From: "Yethal" <Yethal@users.noreply.github.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/modules/virtualisation: additional configuration options
-Date: Mon, 09 Dec 2024 13:31:56 +0000
-Message-ID: <349537.rc1875987432@nixpkgs.nixlore.dev>
+Date: Mon, 09 Dec 2024 16:42:53 +0000
+Message-ID: <349537.rc1876325329@nixpkgs.nixlore.dev>
 In-Reply-To: <349537.rc1874770190@nixpkgs.nixlore.dev>
 References: <349537@nixpkgs.nixlore.dev> <349537.rc1874770190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349537#discussion_r1875987432
-X-GitHub-Login: Yethal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349537#discussion_r1876325329
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          '';
 > +        };
 
-Something like this?
-https://github.com/NixOS/nixpkgs/pull/363574
+You know what, after reading #363574 I think I actually withdraw my objection.  That interface and option description make it quite understandable.

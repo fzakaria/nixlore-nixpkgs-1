@@ -1,15 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Steinhagen" <Steinhagen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.nvim-lspconfig: 2024-12-02 -> 2024-12-08
-Date: Mon, 09 Dec 2024 15:09:09 +0000
-Message-ID: <363412.merged.1733756949@nixpkgs.nixlore.dev>
-In-Reply-To: <363412@nixpkgs.nixlore.dev>
-References: <363412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arti: 1.3.0 -> 1.3.1
+Date: Mon, 09 Dec 2024 15:38:26 +0000
+Message-ID: <363089.r2489199358@nixpkgs.nixlore.dev>
+In-Reply-To: <363089@nixpkgs.nixlore.dev>
+References: <363089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363412
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363089#pullrequestreview-2489199358
+X-GitHub-Login: Steinhagen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c7035f64bd57c78eb19e331349e0c517a8d469f3.
+Approved.
+
+Reviewed-by: Steinhagen <Steinhagen@users.noreply.github.com>

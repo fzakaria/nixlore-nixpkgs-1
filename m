@@ -1,45 +1,20 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.django-q: use build-system/dependencies, correct used build-system
-Date: Mon, 09 Dec 2024 21:41:01 +0000
-Message-ID: <363734.patch.c17b4733f4ce@nixpkgs.nixlore.dev>
-In-Reply-To: <363734@nixpkgs.nixlore.dev>
-References: <363734@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] nginxMainline: 1.27.2 -> 1.27.3
+Date: Mon, 09 Dec 2024 21:42:51 +0000
+Message-ID: <363735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363734/commits/c17b4733f4cef86ba542b801953c79694a7589c5
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363735
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/django-q/default.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #360056.
 
-diff --git a/pkgs/development/python-modules/django-q/default.nix b/pkgs/development/python-modules/django-q/default.nix
-index 0cc7ea246e8c..51670368c577 100644
---- a/pkgs/development/python-modules/django-q/default.nix
-+++ b/pkgs/development/python-modules/django-q/default.nix
-@@ -17,7 +17,6 @@
-   pytestCheckHook,
-   pythonOlder,
-   redis,
--  setuptools,
- }:
- 
- buildPythonPackage rec {
-@@ -38,12 +37,11 @@ buildPythonPackage rec {
-   # analog to https://github.com/NixOS/nixpkgs/pull/171200
-   patches = [ ./pep-621.patch ];
- 
--  nativeBuildInputs = [
-+  build-system = [
-     poetry-core
--    setuptools
-   ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     django-picklefield
-     arrow
-     blessed
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/363735
+base-commit: 9d08a36e7a21e068199e75e1db248c4784177357

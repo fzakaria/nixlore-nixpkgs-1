@@ -1,15 +1,15 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "GameDungeon" <GameDungeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libinput-three-finger-drag: init at 0.1
-Date: Mon, 09 Dec 2024 11:43:07 +0000
-Message-ID: <362559.c2527688918@nixpkgs.nixlore.dev>
-In-Reply-To: <362559@nixpkgs.nixlore.dev>
-References: <362559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] mobsf: init at 4.3.0
+Date: Mon, 09 Dec 2024 11:46:18 +0000
+Message-ID: <363017.c2527695393@nixpkgs.nixlore.dev>
+In-Reply-To: <363017@nixpkgs.nixlore.dev>
+References: <363017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362559#issuecomment-2527688918
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363017#issuecomment-2527695393
+X-GitHub-Login: GameDungeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build libinput-three-finger-drag
+Ah, I actually started this before that was made. I agree.

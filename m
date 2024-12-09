@@ -1,30 +1,17 @@
-From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] kryptor: add maintainer gepbird
-Date: Mon, 09 Dec 2024 16:18:18 +0000
-Message-ID: <363629.patch.e7b93f44dcf6@nixpkgs.nixlore.dev>
-In-Reply-To: <363629@nixpkgs.nixlore.dev>
-References: <363629@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: kanidm_1_3
+Date: Mon, 09 Dec 2024 16:24:42 +0000
+Message-ID: <363595.c2528559240@nixpkgs.nixlore.dev>
+In-Reply-To: <363595@nixpkgs.nixlore.dev>
+References: <363595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363629/commits/e7b93f44dcf60df7d133549dc43e09696709c3eb
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/363595#issuecomment-2528559240
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/kr/kryptor/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+How much memory do you have? You'll need at least 16GB to build/check kanidm, maybe more.
 
-diff --git a/pkgs/by-name/kr/kryptor/package.nix b/pkgs/by-name/kr/kryptor/package.nix
-index 798bae1b4b45..8efa4a144654 100644
---- a/pkgs/by-name/kr/kryptor/package.nix
-+++ b/pkgs/by-name/kr/kryptor/package.nix
-@@ -40,6 +40,7 @@ buildDotnetModule rec {
-     mainProgram = "kryptor";
-     maintainers = with lib.maintainers; [
-       arthsmn
-+      gepbird
-     ];
-     platforms = lib.platforms.all;
-   };
+Also, note that kanidm_1_3 is no longer maintained and you should migrate to kanidm_1_4. Perhaps that's what you're attempting to do, but I want to point it out.

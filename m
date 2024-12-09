@@ -1,15 +1,22 @@
 From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tinty: init at 0.23.0
-Date: Mon, 09 Dec 2024 23:42:30 +0000
-Message-ID: <363568.merged.1733787750@nixpkgs.nixlore.dev>
-In-Reply-To: <363568@nixpkgs.nixlore.dev>
-References: <363568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] kryptor: .NET 6 -> 8
+Date: Mon, 09 Dec 2024 23:43:46 +0000
+Message-ID: <363629.rc1876918781@nixpkgs.nixlore.dev>
+In-Reply-To: <363629.rc1876849076@nixpkgs.nixlore.dev>
+References: <363629@nixpkgs.nixlore.dev> <363629.rc1876849076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363568
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363629#discussion_r1876918781
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 756a7e1169404877986985227cb82d165133d38a.
+> diff --git a/pkgs/by-name/kr/kryptor/update.sh b/pkgs/by-name/kr/kryptor/update.sh
+> @@ -0,0 +1,15 @@
+> +#!/usr/bin/env nix-shell
+> +#!nix-shell -i bash -p curl jq common-updater-scripts
+
+> Why is bash needed?
+
+Marking it as the interpreter with -i doesn't actually install it

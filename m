@@ -1,21 +1,17 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texlive: 2024.20241027 -> 2024.20241210
-Date: Mon, 09 Dec 2024 04:55:31 +0000
-Message-ID: <363301.c2526890849@nixpkgs.nixlore.dev>
-In-Reply-To: <363301@nixpkgs.nixlore.dev>
-References: <363301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] golden-cheetah-bin: 3.6 -> 3.7DEV2410, add darwin
+Date: Mon, 09 Dec 2024 04:56:20 +0000
+Message-ID: <363290.rc1875344404@nixpkgs.nixlore.dev>
+In-Reply-To: <363290.rc1875133484@nixpkgs.nixlore.dev>
+References: <363290@nixpkgs.nixlore.dev> <363290.rc1875133484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363301#issuecomment-2526890849
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363290#discussion_r1875344404
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-error: hash mismatch in fixed-output derivation '/nix/store/q37lxnbyhz8b4ic3phyyr2zs4hs6i4c8-asymptote-2.94.src.tgz.drv':
-         specified: sha256-nZtcb6fg+848HlT+sl4tUdKMT+d5jyTHbNyugpGo6mY=
-            got:    sha256-dvAPkWoYn+oL64O0rD+GIX2skQdx5p75WXGXn4ZUv2c=
-```
+> diff --git a/pkgs/by-name/go/golden-cheetah-bin/package.nix b/pkgs/by-name/go/golden-cheetah-bin/package.nix
 
-Need to bump `texlive.bin.asymptote`.
+Thanks for the pointer. This does look cleaner than my example (https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/applications/audio/reaper/default.nix) and more straight forward 👍

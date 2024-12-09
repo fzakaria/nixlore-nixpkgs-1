@@ -1,22 +1,31 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Fix cross eval issues
-Date: Mon, 09 Dec 2024 19:00:58 +0000
-Message-ID: <362546.rc1876523337@nixpkgs.nixlore.dev>
-In-Reply-To: <362546.patch.d9323ae92d3a@nixpkgs.nixlore.dev>
-References: <362546@nixpkgs.nixlore.dev> <362546.patch.d9323ae92d3a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] dotnet: migrate nuget lockfiles to JSON
+Date: Mon, 09 Dec 2024 19:16:13 +0000
+Message-ID: <362278.rc1876540795@nixpkgs.nixlore.dev>
+In-Reply-To: <362278.rc1876397465@nixpkgs.nixlore.dev>
+References: <362278@nixpkgs.nixlore.dev> <362278.rc1876397465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362546#discussion_r1876523337
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362278#discussion_r1876540795
+X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fr/frr/package.nix b/pkgs/by-name/fr/frr/package.nix
-> @@ -81,9 +81,6 @@
->  , ospfApi ? true
->  }:
->  
-> -lib.warnIf (!(stdenv.buildPlatform.canExecute stdenv.hostPlatform))
+> diff --git a/doc/languages-frameworks/dotnet.section.md b/doc/languages-frameworks/dotnet.section.md
+> @@ -236,31 +236,203 @@ the upstream repository and you are inside it.
+> [...]
+> +  {
+> +    "pname": "Tmds.DBus.Protocol",
+> +    "version": "0.16.0",
+> +    "hash": "sha256-vKYEaa1EszR7alHj48R8G3uYArhI+zh2ZgiBv955E98="
+> +  }
+>  ]
+> +
+>  ```
 
-If explicitly enabling `snmpSupport`, does the build fail or is the feature silently disabled?
+I guess I could remove some of those and add in a 
+```json
+  // ...
+```
+to make it short

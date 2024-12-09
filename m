@@ -1,58 +1,40 @@
 From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] kryptor: nixfmt
-Date: Mon, 09 Dec 2024 16:18:13 +0000
-Message-ID: <363629.patch.9431dcc532d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] kryptor: refactor
+Date: Mon, 09 Dec 2024 16:18:14 +0000
+Message-ID: <363629.patch.bc259d48fa5f@nixpkgs.nixlore.dev>
 In-Reply-To: <363629@nixpkgs.nixlore.dev>
 References: <363629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363629/commits/9431dcc532d830af6585ddaaa6518af485d6263d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363629/commits/bc259d48fa5fcb033584d98aa1aad9242b6fe1e1
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/kr/kryptor/package.nix | 17 ++++++++++-------
- 1 file changed, 10 insertions(+), 7 deletions(-)
+ pkgs/by-name/kr/kryptor/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/kr/kryptor/package.nix b/pkgs/by-name/kr/kryptor/package.nix
-index a130ba4370c5..bf61ebc10d12 100644
+index bf61ebc10d12..27e0a1946f10 100644
 --- a/pkgs/by-name/kr/kryptor/package.nix
 +++ b/pkgs/by-name/kr/kryptor/package.nix
-@@ -1,7 +1,8 @@
--{ lib
--, buildDotnetModule
--, fetchFromGitHub
--, dotnetCorePackages
-+{
-+  lib,
-+  buildDotnetModule,
-+  fetchFromGitHub,
-+  dotnetCorePackages,
- }:
+@@ -12,7 +12,7 @@ buildDotnetModule rec {
+   src = fetchFromGitHub {
+     owner = "samuel-lucas6";
+     repo = "Kryptor";
+-    rev = "v${version}";
++    tag = "v${version}";
+     hash = "sha256-BxUmDzmfvRelQDHb5uLcQ2YPL7ClxZNFGm/gQoDK8t8=";
+   };
  
- buildDotnetModule rec {
-@@ -19,9 +20,9 @@ buildDotnetModule rec {
-   projectFile = "src/Kryptor.sln";
-   nugetDeps = ./deps.nix;
+@@ -22,7 +22,7 @@ buildDotnetModule rec {
  
--  executables = ["kryptor"];
-+  executables = [ "kryptor" ];
+   executables = [ "kryptor" ];
  
--  dotnetFlags = ["-p:IncludeNativeLibrariesForSelfExtract=true"];
-+  dotnetFlags = [ "-p:IncludeNativeLibrariesForSelfExtract=true" ];
+-  dotnetFlags = [ "-p:IncludeNativeLibrariesForSelfExtract=true" ];
++  dotnetFlags = [ ];
  
    meta = {
      changelog = "https://github.com/samuel-lucas6/Kryptor/releases/tag/v${version}";
-@@ -29,7 +30,9 @@ buildDotnetModule rec {
-     homepage = "https://github.com/samuel-lucas6/Kryptor";
-     license = lib.licenses.gpl3Only;
-     mainProgram = "kryptor";
--    maintainers = with lib.maintainers; [ arthsmn ];
-+    maintainers = with lib.maintainers; [
-+      arthsmn
-+    ];
-     platforms = lib.platforms.all;
-   };
- }

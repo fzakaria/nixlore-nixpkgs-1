@@ -1,54 +1,45 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "NotAShelf" <raf@notashelf.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] equicord: 1.10.6 -> 1.10.8
-Date: Mon, 09 Dec 2024 05:28:04 +0000
-Message-ID: <363462@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] equicord: 1.10.6 -> 1.10.8
+Date: Mon, 09 Dec 2024 05:28:05 +0000
+Message-ID: <363462.patch.5d5846de44c6@nixpkgs.nixlore.dev>
+In-Reply-To: <363462@nixpkgs.nixlore.dev>
+References: <363462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363462
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363462/commits/5d5846de44c6d843f9b3a12cf285864d129ead4c
 X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bump Equicord to 1.10.8 to receive some critical fixes.
-
-Since upstream _does not tag releases_, I will continue to update this package
-manually. While we could always parse GH Api to see if package.json changed and
-then check if the *package.json* has changed, tagaging releases is upstream's
-task. Until then, manual update it is.
-
-Built and tested on x86_64-linux.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/eq/equicord/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/363462
-base-commit: 9e866bbdbf438379f537b1b0395cbde482337412
+diff --git a/pkgs/by-name/eq/equicord/package.nix b/pkgs/by-name/eq/equicord/package.nix
+index 7e5d7c1d5f4c..0a975b91d412 100644
+--- a/pkgs/by-name/eq/equicord/package.nix
++++ b/pkgs/by-name/eq/equicord/package.nix
+@@ -9,18 +9,18 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "equicord";
+-  version = "1.10.6"; # from package.json
++  version = "1.10.8"; # from package.json
+ 
+   src = fetchFromGitHub {
+     owner = "Equicord";
+     repo = "Equicord";
+-    rev = "440b68ea82b6fd44bf5ec70b759a0207ee9f4ca7";
+-    hash = "sha256-9GIw8g2HZ6/5Lb4gtDyuBqZWi5YK5Uz0lo+u+LrIZwI=";
++    rev = "935a5eaf6e5894294ec45ec540e9ecb07e850de0";
++    hash = "sha256-dfOzASBP0dEArJXuddLfPLZ7IcsEfKll+ju1jcHarNk=";
+   };
+ 
+   pnpmDeps = pnpm_9.fetchDeps {
+     inherit (finalAttrs) pname version src;
+-    hash = "sha256-kGLF6uIr0xxlB5LaSqKiBKESbmWN7PzDErrCmiT6vXA=";
++    hash = "sha256-HAKNc8ZyIGEkrNbqQSycR1wePPOisF8nc4/E+KmKyYU=";
+   };
+ 
+   nativeBuildInputs = [

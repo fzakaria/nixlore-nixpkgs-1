@@ -1,30 +1,20 @@
-From: "FabianRig" <88741530+FabianRig@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] add technitium-dns-server as argument
-Date: Mon, 09 Dec 2024 10:47:50 +0000
-Message-ID: <363529.patch.388293b84e55@nixpkgs.nixlore.dev>
-In-Reply-To: <363529@nixpkgs.nixlore.dev>
-References: <363529@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] nixos/nginx: don't disable IPC
+Date: Mon, 09 Dec 2024 10:48:30 +0000
+Message-ID: <363530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363529/commits/388293b84e5595afaaa41fb36e2efbf15c5bf697
-X-GitHub-Login: FabianRig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363530
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/te/technitium-dns-server-library/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+Bot-based backport to `release-24.11`, triggered by a label in #360008.
 
-diff --git a/pkgs/by-name/te/technitium-dns-server-library/package.nix b/pkgs/by-name/te/technitium-dns-server-library/package.nix
-index 365f8954075a..b4c2449b59cb 100644
---- a/pkgs/by-name/te/technitium-dns-server-library/package.nix
-+++ b/pkgs/by-name/te/technitium-dns-server-library/package.nix
-@@ -4,6 +4,7 @@
-   fetchFromGitHub,
-   dotnetCorePackages,
-   nix-update-script,
-+  technitium-dns-server,
- }:
- buildDotnetModule rec {
-   pname = "technitium-dns-server-library";
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/363530
+base-commit: ca1f3a448869b2001a8ffca40cbd15265e9aa7a6

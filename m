@@ -1,19 +1,31 @@
 From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] parabolic: 2024.5.0 -> 2024.11.1
-Date: Mon, 09 Dec 2024 23:23:07 +0000
-Message-ID: <363469.r2490310249@nixpkgs.nixlore.dev>
-In-Reply-To: <363469@nixpkgs.nixlore.dev>
-References: <363469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] genemichaels: 0.1.21 -> 0.5.7
+Date: Mon, 09 Dec 2024 23:24:30 +0000
+Message-ID: <363473.rc1876902375@nixpkgs.nixlore.dev>
+In-Reply-To: <363473.patch.51ef6cbc6ab8@nixpkgs.nixlore.dev>
+References: <363473@nixpkgs.nixlore.dev> <363473.patch.51ef6cbc6ab8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363469#pullrequestreview-2490310249
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363473#discussion_r1876902375
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Glad to see this bump be submitted! I had done some work on it locally (which is where most of these suggestions come from), but never got it across the finish line
+> diff --git a/pkgs/by-name/ge/genemichaels/package.nix b/pkgs/by-name/ge/genemichaels/package.nix
+> @@ -1,23 +1,29 @@
+> [...]
+> +    repo = "genemichaels";
+> +    rev = "genemichaels-v${version}";
+> +    hash = "sha256-qPyIC9AbRQI+inBft7Dd5R5v+tXtJcZdiV4lBIBwpyM=";
+>    };
+> +
+> +  cargoHash = "sha256-yPxgYf8N3Dqns/uKhdM++jpzG7zTPhCVVq+7WA9G/SM=";
+> +
+> +  cargoBuildFlags = [ "--package ${pname}" ];
 
-> It's also my first time using a PR interface as I'm used to using the patchset+mailing list workflow
-
-And I hope it doesn't hurt you too bad 😆 Welcome to Nixpkgs!
+```suggestion
+  cargoBuildFlags = [ "--package genemichaels" ];
+  cargoTestFlags = cargoBuildFlags;
+```
+This makes sure we aren't building other crates when running the checkPhase

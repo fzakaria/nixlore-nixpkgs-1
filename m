@@ -1,65 +1,50 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] treewide: update openstack clis to python 3.12
-Date: Mon, 09 Dec 2024 17:50:38 +0000
-Message-ID: <363661.patch.d442876f16e1@nixpkgs.nixlore.dev>
-In-Reply-To: <363661@nixpkgs.nixlore.dev>
-References: <363661@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] kanidm: fix 1.3 build and permit hydra to build it
+Date: Mon, 09 Dec 2024 17:52:07 +0000
+Message-ID: <363662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363661/commits/d442876f16e12af5628eb11191b3f09099cf886b
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363662
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 26 +++++++++++++-------------
- 1 file changed, 13 insertions(+), 13 deletions(-)
+- Add back kanidm 1.3 support. I actually meant to do this in the multi-version PR. 🤦
+- Permit hydra to build kanidm 1.3. This is a large build and there are no known vulnerabilities. It will ease transition for users.
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5aa6a260ebff..b22520a6ba47 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8432,7 +8432,7 @@ with pkgs;
- 
-   inherit (regclient) regbot regctl regsync;
- 
--  reno = with python311Packages; toPythonApplication reno;
-+  reno = with python312Packages; toPythonApplication reno;
- 
-   replace-secret = callPackage ../build-support/replace-secret/replace-secret.nix { };
- 
-@@ -10392,21 +10392,21 @@ with pkgs;
-     inherit (darwin.apple_sdk.frameworks) AGL Accelerate Carbon Cocoa Foundation;
-   };
- 
--  openstackclient = with python311Packages; toPythonApplication python-openstackclient;
-+  openstackclient = with python312Packages; toPythonApplication python-openstackclient;
-   openstackclient-full = openstackclient.overridePythonAttrs (oldAttrs: {
-     dependencies = oldAttrs.dependencies ++ oldAttrs.optional-dependencies.cli-plugins;
-   });
--  barbicanclient = with python311Packages; toPythonApplication python-barbicanclient;
--  glanceclient = with python311Packages; toPythonApplication python-glanceclient;
--  heatclient = with python311Packages; toPythonApplication python-heatclient;
--  ironicclient = with python311Packages; toPythonApplication python-ironicclient;
--  magnumclient = with python311Packages; toPythonApplication python-magnumclient;
--  manilaclient = with python311Packages; toPythonApplication python-manilaclient;
--  mistralclient = with python311Packages; toPythonApplication python-mistralclient;
--  swiftclient = with python311Packages; toPythonApplication python-swiftclient;
--  troveclient = with python311Packages; toPythonApplication python-troveclient;
--  watcherclient = with python311Packages; toPythonApplication python-watcherclient;
--  zunclient = with python311Packages; toPythonApplication python-zunclient;
-+  barbicanclient = with python312Packages; toPythonApplication python-barbicanclient;
-+  glanceclient = with python312Packages; toPythonApplication python-glanceclient;
-+  heatclient = with python312Packages; toPythonApplication python-heatclient;
-+  ironicclient = with python312Packages; toPythonApplication python-ironicclient;
-+  magnumclient = with python312Packages; toPythonApplication python-magnumclient;
-+  manilaclient = with python312Packages; toPythonApplication python-manilaclient;
-+  mistralclient = with python312Packages; toPythonApplication python-mistralclient;
-+  swiftclient = with python312Packages; toPythonApplication python-swiftclient;
-+  troveclient = with python312Packages; toPythonApplication python-troveclient;
-+  watcherclient = with python312Packages; toPythonApplication python-watcherclient;
-+  zunclient = with python312Packages; toPythonApplication python-zunclient;
- 
-   openvdb = callPackage ../development/libraries/openvdb { };
-   openvdb_11 = callPackage ../development/libraries/openvdb/11.nix { };
+Closes #363595
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/363662
+base-commit: a44f4541d023d61033e863de3b5089de6943d030

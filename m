@@ -1,46 +1,20 @@
-From: "Tomodachi94" <tomodachi94@protonmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/networking-interfaces-scripted: use read -r
-Date: Mon, 09 Dec 2024 07:07:08 +0000
-Message-ID: <363480.patch.e3949eee386a@nixpkgs.nixlore.dev>
-In-Reply-To: <363480@nixpkgs.nixlore.dev>
-References: <363480@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] nixos/networking-interfaces-scripted: use read -r
+Date: Mon, 09 Dec 2024 07:07:16 +0000
+Message-ID: <363481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363480/commits/e3949eee386a56914761d1353389f3ff0c63a320
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363481
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-...instead of plain read, which can cause issues.
+Bot-based backport to `release-24.11`, triggered by a label in #363434.
 
-See SC2162:
-https://www.shellcheck.net/wiki/SC2162
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-(cherry picked from commit 2e98ec0e0eb30615a75242233b3ba1d92cd20631)
 ---
- nixos/modules/tasks/network-interfaces-scripted.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/nixos/modules/tasks/network-interfaces-scripted.nix b/nixos/modules/tasks/network-interfaces-scripted.nix
-index bbf2d337aac6..91c78b467e39 100644
---- a/nixos/modules/tasks/network-interfaces-scripted.nix
-+++ b/nixos/modules/tasks/network-interfaces-scripted.nix
-@@ -237,7 +237,7 @@ let
-             preStop = ''
-               state="/run/nixos/network/routes/${i.name}"
-               if [ -e "$state" ]; then
--                while read cidr; do
-+                while read -r cidr; do
-                   echo -n "deleting route $cidr... "
-                   ip route del "$cidr" dev "${i.name}" >/dev/null 2>&1 && echo "done" || echo "failed"
-                 done < "$state"
-@@ -246,7 +246,7 @@ let
- 
-               state="/run/nixos/network/addresses/${i.name}"
-               if [ -e "$state" ]; then
--                while read cidr; do
-+                while read -r cidr; do
-                   echo -n "deleting address $cidr... "
-                   ip addr del "$cidr" dev "${i.name}" >/dev/null 2>&1 && echo "done" || echo "failed"
-                 done < "$state"
+GitHub: https://github.com/NixOS/nixpkgs/pull/363481
+base-commit: 895802e0a96dbaef3bdda51cd70f854714f7ffee

@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/wakapi: don't merge EnvironmentFile paths
-Date: Mon, 09 Dec 2024 18:13:15 +0000
-Message-ID: <363205.c2528979600@nixpkgs.nixlore.dev>
-In-Reply-To: <363205@nixpkgs.nixlore.dev>
-References: <363205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] golden-cheetah-bin: 3.6 -> 3.7DEV2410, add darwin
+Date: Mon, 09 Dec 2024 18:13:21 +0000
+Message-ID: <363290.r2489611885@nixpkgs.nixlore.dev>
+In-Reply-To: <363290@nixpkgs.nixlore.dev>
+References: <363290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363205#issuecomment-2528979600
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363290#pullrequestreview-2489611885
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test wakapi
+Changes requested.

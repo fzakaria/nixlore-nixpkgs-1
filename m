@@ -1,47 +1,81 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "aucub" <78630225+aucub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] conda: fix aarch64-linux
-Date: Mon, 09 Dec 2024 16:01:29 +0000
-Message-ID: <363620@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] conda: fix aarch64-linux
+Date: Mon, 09 Dec 2024 16:01:30 +0000
+Message-ID: <363620.patch.b766f4430579@nixpkgs.nixlore.dev>
+In-Reply-To: <363620@nixpkgs.nixlore.dev>
+References: <363620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363620
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363620/commits/b766f4430579ea24f8e8383d19b2378dd1e14cae
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-not tested on aarch64-linux
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/co/conda/package.nix | 37 +++++++++++++++++++++++--------
+ 1 file changed, 28 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/363620
-base-commit: 940f8001641b28a2b693f362f905c7c2768f6deb
+diff --git a/pkgs/by-name/co/conda/package.nix b/pkgs/by-name/co/conda/package.nix
+index 00b55b26ab5c..9fbfa31b90ca 100644
+--- a/pkgs/by-name/co/conda/package.nix
++++ b/pkgs/by-name/co/conda/package.nix
+@@ -44,10 +44,26 @@
+ # $ conda install spyder
+ let
+   version = "24.9.2";
+-  src = fetchurl {
+-    url = "https://repo.anaconda.com/miniconda/Miniconda3-py312_${version}-0-Linux-x86_64.sh";
+-    hash = "sha256-jZNrpgAwDgjso9h03uiMYcbzkwNZeytmuu5Ur097QSI=";
+-  };
++  selectSystem =
++    attrs:
++    attrs.${stdenv.hostPlatform.system}
++      or (throw "conda: ${stdenv.hostPlatform.system} is not supported");
++  src =
++    let
++      arch = selectSystem {
++        x86_64-linux = "x86_64";
++        aarch64-linux = "aarch64";
++      };
++      hash = selectSystem {
++        x86_64-linux = "sha256-jZNrpgAwDgjso9h03uiMYcbzkwNZeytmuu5Ur097QSI=";
++        aarch64-linux = "sha256-hrjfdIFkbPh+d4c+l4mtt1abWCSNOqYp6y2jXm8uLu0=";
++      };
++    in
++    fetchurl {
++      url = "https://repo.anaconda.com/miniconda/Miniconda3-py312_${version}-0-Linux-${arch}.sh";
++      inherit hash;
++    };
++
+   conda = (
+     let
+       libPath = lib.makeLibraryPath [
+@@ -99,7 +115,7 @@ buildFHSEnv {
+     # Some other required environment variables
+     export FONTCONFIG_FILE=/etc/fonts/fonts.conf
+     export QTCOMPOSE=${xorg.libX11}/share/X11/locale
+-    export LIBARCHIVE=${libarchive.lib}/lib/libarchive.so
++    export LIBARCHIVE=${lib.getLib libarchive}/lib/libarchive.so
+     # Allows `conda activate` to work properly
+     condaSh=${installationPath}/etc/profile.d/conda.sh
+     if [ ! -f $condaSh ]; then
+@@ -111,11 +127,14 @@ buildFHSEnv {
+   runScript = "bash -l";
+ 
+   meta = {
+-    description = "Conda is a package manager for Python";
++    description = "Package manager for Python";
+     mainProgram = "conda-shell";
+-    homepage = "https://conda.io/";
+-    platforms = lib.platforms.linux;
+-    license = lib.licenses.bsd3;
++    homepage = "https://conda.io";
++    platforms = [
++      "aarch64-linux"
++      "x86_64-linux"
++    ];
++    license = with lib.licenses; [ bsd3 ];
+     maintainers = with lib.maintainers; [ jluttine ];
+   };
+ }

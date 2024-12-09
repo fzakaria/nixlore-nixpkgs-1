@@ -1,33 +1,27 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "ivarmedi" <ivarmedi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2024-12-04
-Date: Mon, 09 Dec 2024 15:17:43 +0000
-Message-ID: <361878.c2528309670@nixpkgs.nixlore.dev>
-In-Reply-To: <361878@nixpkgs.nixlore.dev>
-References: <361878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emulationstation-de: 3.0.2 -> 3.1.0
+Date: Mon, 09 Dec 2024 15:37:25 +0000
+Message-ID: <361774.rc1876210389@nixpkgs.nixlore.dev>
+In-Reply-To: <361774.patch.a95c46c80180@nixpkgs.nixlore.dev>
+References: <361774@nixpkgs.nixlore.dev> <361774.patch.a95c46c80180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361878#issuecomment-2528309670
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361774#discussion_r1876210389
+X-GitHub-Login: ivarmedi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cvs broke which is a fetcher dependency and of e.g. `nix-prefetch-scripts`:
+> diff --git a/pkgs/by-name/em/emulationstation-de/package.nix b/pkgs/by-name/em/emulationstation-de/package.nix
+> @@ -37,36 +47,18 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> -
+> -    # Desktop file
+> -    mkdir -p $out/share/applications
+> -    cp ../es-app/assets/org.es_de.frontend.desktop $out/share/applications/
+> -
+> -    # Icon
+> -    mkdir -p $out/share/icons/hicolor/scalable/apps
+> -    cp ../es-app/assets/org.es_de.frontend.svg $out/share/icons/hicolor/scalable/apps/
 
-```
-gcc -DHAVE_CONFIG_H -I. -I. -I..   -Ino/include  -g -O2 -c sighandle.c
-sighandle.c:44:7: error: conflicting types for 'calloc'; have 'char *(unsigned int,  unsigned int)'
-   44 | char *calloc(unsigned nelem, unsigned size);
-      |       ^~~~~~
-In file included from system.h:39,
-                 from sighandle.c:34:
-/nix/store/glq602m203vqdp8kh79f8vzhsk1ny9vy-glibc-2.40-36-dev/include/stdlib.h:675:14: note: previous declaration of 'calloc' with type 'void *(long unsigned int,  long unsigned int)'
-  675 | extern void *calloc (size_t __nmemb, size_t __size)
-      |              ^~~~~~
-sighandle.c:45:7: error: conflicting types for 'malloc'; have 'char *(unsigned int)'
-   45 | char *malloc(unsigned size);
-      |       ^~~~~~
-/nix/store/glq602m203vqdp8kh79f8vzhsk1ny9vy-glibc-2.40-36-dev/include/stdlib.h:672:14: note: previous declaration of 'malloc' with type 'void *(long unsigned int)'
-  672 | extern void *malloc (size_t __size) __THROW __attribute_malloc__
-      |              ^~~~~~
-```
+I understand that the way it currently works is not ideal, but I think we still want to copy over the icon and desktop. I haven't really kept up with my Nixing lately, so please correct me if it's perhaps happening automatically?

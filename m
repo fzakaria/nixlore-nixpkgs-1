@@ -1,50 +1,75 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] kanidm: fix 1.3 build and permit hydra to build it
-Date: Mon, 09 Dec 2024 17:52:07 +0000
-Message-ID: <363662@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] kanidm: add back 1.3 compatibility
+Date: Mon, 09 Dec 2024 17:52:08 +0000
+Message-ID: <363662.patch.97958e72e8a9@nixpkgs.nixlore.dev>
+In-Reply-To: <363662@nixpkgs.nixlore.dev>
+References: <363662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363662
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363662/commits/97958e72e8a9223c539397d90ef7552d80512d60
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Add back kanidm 1.3 support. I actually meant to do this in the multi-version PR. 🤦
-- Permit hydra to build kanidm 1.3. This is a large build and there are no known vulnerabilities. It will ease transition for users.
-
-Closes #363595
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ka/kanidm/generic.nix | 36 +++++++++++++++++++-----------
+ 1 file changed, 23 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/363662
-base-commit: a44f4541d023d61033e863de3b5089de6943d030
+diff --git a/pkgs/by-name/ka/kanidm/generic.nix b/pkgs/by-name/ka/kanidm/generic.nix
+index 5bbf2a135eab..607062bafdda 100644
+--- a/pkgs/by-name/ka/kanidm/generic.nix
++++ b/pkgs/by-name/ka/kanidm/generic.nix
+@@ -55,18 +55,24 @@ rustPlatform.buildRustPackage rec {
+   postPatch =
+     let
+       format = (formats.toml { }).generate "${KANIDM_BUILD_PROFILE}.toml";
+-      profile = {
+-        admin_bind_path = "/run/kanidmd/sock";
+-        cpu_flags = if stdenv.hostPlatform.isx86_64 then "x86_64_legacy" else "none";
+-        default_config_path = "/etc/kanidm/server.toml";
+-        default_unix_shell_path = "${lib.getBin bashInteractive}/bin/bash";
+-        htmx_ui_pkg_path = "@htmx_ui_pkg_path@";
+-      };
++      profile =
++        {
++          admin_bind_path = "/run/kanidmd/sock";
++          cpu_flags = if stdenv.hostPlatform.isx86_64 then "x86_64_legacy" else "none";
++          default_config_path = "/etc/kanidm/server.toml";
++          default_unix_shell_path = "${lib.getBin bashInteractive}/bin/bash";
++          htmx_ui_pkg_path = "@htmx_ui_pkg_path@";
++        }
++        // lib.optionalAttrs (lib.versions.majorMinor version == "1.3") {
++          web_ui_pkg_path = "@web_ui_pkg_path@";
++        };
+     in
+     ''
+       cp ${format profile} libs/profiles/${KANIDM_BUILD_PROFILE}.toml
+-      substituteInPlace libs/profiles/${KANIDM_BUILD_PROFILE}.toml \
+-        --replace-fail '@htmx_ui_pkg_path@' "$out/ui/hpkg"
++      substituteInPlace libs/profiles/${KANIDM_BUILD_PROFILE}.toml --replace-fail '@htmx_ui_pkg_path@' "$out/ui/hpkg"
++    ''
++    + lib.optionalString (lib.versions.majorMinor version == "1.3") ''
++      substituteInPlace libs/profiles/${KANIDM_BUILD_PROFILE}.toml --replace-fail '@web_ui_pkg_path@' "$out/ui/pkg"
+     '';
+ 
+   nativeBuildInputs = [
+@@ -83,10 +89,14 @@ rustPlatform.buildRustPackage rec {
+   ];
+ 
+   # The UI needs to be in place before the tests are run.
+-  postBuild = ''
+-    mkdir -p $out/ui
+-    cp -r server/core/static $out/ui/hpkg
+-  '';
++  postBuild =
++    ''
++      mkdir -p $out/ui
++      cp -r server/core/static $out/ui/hpkg
++    ''
++    + lib.optionalString (lib.versions.majorMinor version == "1.3") ''
++      cp -r server/web_ui/pkg $out/ui/pkg
++    '';
+ 
+   # Upstream runs with the Rust equivalent of -Werror,
+   # which breaks when we upgrade to new Rust before them.

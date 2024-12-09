@@ -1,19 +1,142 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Update NixOS Module evremap
-Date: Mon, 09 Dec 2024 19:59:21 +0000
-Message-ID: <362661.r2489941914@nixpkgs.nixlore.dev>
-In-Reply-To: <362661@nixpkgs.nixlore.dev>
-References: <362661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python312Packages.langgraph*: 20241206 update
+Date: Mon, 09 Dec 2024 20:00:02 +0000
+Message-ID: <362648.c2529317449@nixpkgs.nixlore.dev>
+In-Reply-To: <362648@nixpkgs.nixlore.dev>
+References: <362648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362661#pullrequestreview-2489941914
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362648#issuecomment-2529317449
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-LGTM except I think you should probably squash the fixup commits and split changes based on areas you've changed (e.g. add phys option and allow BTN_* keys)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: pluiedev <pluiedev@users.noreply.github.com>
+Command: `nixpkgs-review pr 362648`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 24 packages built:
+
+- python311Packages.langgraph
+- python311Packages.langgraph-checkpoint
+- python311Packages.langgraph-checkpoint-duckdb
+- python311Packages.langgraph-checkpoint-duckdb.dist
+- python311Packages.langgraph-checkpoint-postgres
+- python311Packages.langgraph-checkpoint-postgres.dist
+- python311Packages.langgraph-checkpoint-sqlite
+- python311Packages.langgraph-checkpoint-sqlite.dist
+- python311Packages.langgraph-checkpoint.dist
+- python311Packages.langgraph-sdk
+- python311Packages.langgraph-sdk.dist
+- python311Packages.langgraph.dist
+- python312Packages.langgraph
+- python312Packages.langgraph-checkpoint
+- python312Packages.langgraph-checkpoint-duckdb
+- python312Packages.langgraph-checkpoint-duckdb.dist
+- python312Packages.langgraph-checkpoint-postgres
+- python312Packages.langgraph-checkpoint-postgres.dist
+- python312Packages.langgraph-checkpoint-sqlite
+- python312Packages.langgraph-checkpoint-sqlite.dist
+- python312Packages.langgraph-checkpoint.dist
+- python312Packages.langgraph-sdk
+- python312Packages.langgraph-sdk.dist
+- python312Packages.langgraph.dist
+
+---
+### `aarch64-linux`
+
+  :x: 10 packages failed to build:
+
+- python311Packages.langgraph
+- python311Packages.langgraph-checkpoint
+- python311Packages.langgraph-checkpoint-duckdb
+- python311Packages.langgraph-checkpoint-duckdb.dist
+- python311Packages.langgraph-checkpoint-postgres
+- python311Packages.langgraph-checkpoint-postgres.dist
+- python311Packages.langgraph-checkpoint-sqlite
+- python311Packages.langgraph-checkpoint-sqlite.dist
+- python311Packages.langgraph-checkpoint.dist
+- python311Packages.langgraph.dist
+
+  :white_check_mark: 14 packages built:
+
+- python311Packages.langgraph-sdk
+- python311Packages.langgraph-sdk.dist
+- python312Packages.langgraph
+- python312Packages.langgraph-checkpoint
+- python312Packages.langgraph-checkpoint-duckdb
+- python312Packages.langgraph-checkpoint-duckdb.dist
+- python312Packages.langgraph-checkpoint-postgres
+- python312Packages.langgraph-checkpoint-postgres.dist
+- python312Packages.langgraph-checkpoint-sqlite
+- python312Packages.langgraph-checkpoint-sqlite.dist
+- python312Packages.langgraph-checkpoint.dist
+- python312Packages.langgraph-sdk
+- python312Packages.langgraph-sdk.dist
+- python312Packages.langgraph.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 24 packages built:
+
+- python311Packages.langgraph
+- python311Packages.langgraph-checkpoint
+- python311Packages.langgraph-checkpoint-duckdb
+- python311Packages.langgraph-checkpoint-duckdb.dist
+- python311Packages.langgraph-checkpoint-postgres
+- python311Packages.langgraph-checkpoint-postgres.dist
+- python311Packages.langgraph-checkpoint-sqlite
+- python311Packages.langgraph-checkpoint-sqlite.dist
+- python311Packages.langgraph-checkpoint.dist
+- python311Packages.langgraph-sdk
+- python311Packages.langgraph-sdk.dist
+- python311Packages.langgraph.dist
+- python312Packages.langgraph
+- python312Packages.langgraph-checkpoint
+- python312Packages.langgraph-checkpoint-duckdb
+- python312Packages.langgraph-checkpoint-duckdb.dist
+- python312Packages.langgraph-checkpoint-postgres
+- python312Packages.langgraph-checkpoint-postgres.dist
+- python312Packages.langgraph-checkpoint-sqlite
+- python312Packages.langgraph-checkpoint-sqlite.dist
+- python312Packages.langgraph-checkpoint.dist
+- python312Packages.langgraph-sdk
+- python312Packages.langgraph-sdk.dist
+- python312Packages.langgraph.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 24 packages built:
+
+- python311Packages.langgraph
+- python311Packages.langgraph-checkpoint
+- python311Packages.langgraph-checkpoint-duckdb
+- python311Packages.langgraph-checkpoint-duckdb.dist
+- python311Packages.langgraph-checkpoint-postgres
+- python311Packages.langgraph-checkpoint-postgres.dist
+- python311Packages.langgraph-checkpoint-sqlite
+- python311Packages.langgraph-checkpoint-sqlite.dist
+- python311Packages.langgraph-checkpoint.dist
+- python311Packages.langgraph-sdk
+- python311Packages.langgraph-sdk.dist
+- python311Packages.langgraph.dist
+- python312Packages.langgraph
+- python312Packages.langgraph-checkpoint
+- python312Packages.langgraph-checkpoint-duckdb
+- python312Packages.langgraph-checkpoint-duckdb.dist
+- python312Packages.langgraph-checkpoint-postgres
+- python312Packages.langgraph-checkpoint-postgres.dist
+- python312Packages.langgraph-checkpoint-sqlite
+- python312Packages.langgraph-checkpoint-sqlite.dist
+- python312Packages.langgraph-checkpoint.dist
+- python312Packages.langgraph-sdk
+- python312Packages.langgraph-sdk.dist
+- python312Packages.langgraph.dist

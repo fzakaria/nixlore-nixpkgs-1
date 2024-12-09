@@ -1,17 +1,19 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] taler-exchange: add missing script dependencies
-Date: Mon, 09 Dec 2024 10:51:07 +0000
-Message-ID: <359602.r2488387473@nixpkgs.nixlore.dev>
-In-Reply-To: <359602@nixpkgs.nixlore.dev>
-References: <359602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snapmaker-luban: 4.10.2 -> 4.14.0
+Date: Mon, 09 Dec 2024 12:21:01 +0000
+Message-ID: <360053.r2488638087@nixpkgs.nixlore.dev>
+In-Reply-To: <360053@nixpkgs.nixlore.dev>
+References: <360053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359602#pullrequestreview-2488387473
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360053#pullrequestreview-2488638087
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Please try running the commands and see what's missing. Then you can either add those deps, or decide to drop the specific script outright (or e.g. the whole `contrib` subdir, if that's easier)
+the formatting changes should be an extra commit
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

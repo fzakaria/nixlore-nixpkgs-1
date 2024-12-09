@@ -1,15 +1,17 @@
-From: "mokurin000" <mokurin000@users.noreply.github.com>
+From: "ada4a" <ada4a@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] waylyrics: 0.3.16 -> 0.3.17
-Date: Mon, 09 Dec 2024 09:48:07 +0000
-Message-ID: <354679.c2527429392@nixpkgs.nixlore.dev>
-In-Reply-To: <354679@nixpkgs.nixlore.dev>
-References: <354679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lean4: 4.10.0 -> 4.11.0
+Date: Mon, 09 Dec 2024 16:14:42 +0000
+Message-ID: <354669.c2528534747@nixpkgs.nixlore.dev>
+In-Reply-To: <354669@nixpkgs.nixlore.dev>
+References: <354669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354679#issuecomment-2527429392
-X-GitHub-Login: mokurin000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354669#issuecomment-2528534747
+X-GitHub-Login: ada4a
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@r-ryantm rebase
+> Breaking changes are no longer allowed for 24.11. This will have to wait until branch‐off, I think, hopefully within a week.
+
+@emilazy sorry if I misunderstand, but this now [happened](https://discourse.nixos.org/t/nixos-24-11-released/56811), no?

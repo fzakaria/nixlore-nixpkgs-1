@@ -1,15 +1,27 @@
-From: "JulienMalka" <JulienMalka@users.noreply.github.com>
+From: "kaindlnetwork" <kaindlnetwork@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: uptime-kuma: attempt to write a readonly database
-Date: Mon, 09 Dec 2024 17:58:52 +0000
-Message-ID: <363663.c2528929225@nixpkgs.nixlore.dev>
-In-Reply-To: <363663@nixpkgs.nixlore.dev>
-References: <363663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] earlyoom: Apply security recommendations from package maintainer (First attempt)
+Date: Mon, 09 Dec 2024 18:00:03 +0000
+Message-ID: <363597.rc1876447000@nixpkgs.nixlore.dev>
+In-Reply-To: <363597.rc1876326853@nixpkgs.nixlore.dev>
+References: <363597@nixpkgs.nixlore.dev> <363597.rc1876326853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/363663#issuecomment-2528929225
-X-GitHub-Login: JulienMalka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363597#discussion_r1876447000
+X-GitHub-Login: kaindlnetwork
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did you override the derivation one way or another ? There is a patch that fix this. As far as I can tell (by running the NixOS test), master is not affected by this.
+> diff --git a/nixos/modules/services/system/earlyoom.nix b/nixos/modules/services/system/earlyoom.nix
+> @@ -149,25 +149,52 @@ in
+> [...]
+> +    ProtectKernelModules = "true";
+> +    ProtectKernelTunables = "true";
+> +    ProtectControlGroups = "true";
+> +    RestrictNamespaces = "true";
+> +    RestrictRealtime = "true";
+> +    LockPersonality = "true";
+> +    PrivateNetwork = "true";
+> +    IPAddressDeny = "true";
+
+I have applied your suggestion directly :D

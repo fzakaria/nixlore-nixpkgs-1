@@ -1,54 +1,91 @@
-From: "toast003" <toast003@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] handheld-daemon: 3.6.1 -> 3.7.0
-Date: Mon, 09 Dec 2024 11:40:27 +0000
-Message-ID: <361364.c2527683305@nixpkgs.nixlore.dev>
-In-Reply-To: <361364@nixpkgs.nixlore.dev>
-References: <361364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/profiles/base: support bcachefs
+Date: Mon, 09 Dec 2024 13:10:12 +0000
+Message-ID: <361461.c2527885032@nixpkgs.nixlore.dev>
+In-Reply-To: <361461@nixpkgs.nixlore.dev>
+References: <361461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361364#issuecomment-2527683305
-X-GitHub-Login: toast003
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361461#issuecomment-2527885032
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please update the PR title and description whenever you can
+> Test condition was updated to check the actual underlying kernel package:
+> 
+> ```
+> nix-repl> pkgs.linuxPackages.kernel == pkgs.linuxPackages_6_6.kernel
+> true
+> 
+> nix-repl> pkgs.linuxPackages == pkgs.linuxPackages_6_6              
+> false
+> ```
+> 
+> However, evaluating with [the current bcachefs ISO sample code](https://wiki.nixos.org/wiki/Bcachefs#Generate_bcachefs_enabled_installation_media) sans the explicit bcachefs enablement is still causing error:
+> 
+> ```
+>        … while evaluating 'config.boot.kernelPackages' to select 'kernel' on it
+>          at /nix/store/py8fn4zjmy5fmfrchrml4rljs0wjngvm-source/nixos/modules/profiles/base.nix:51:19:
+>            50|     # when bcachefs module no longer defaults to latest kernel
+>            51|     lib.optional (config.boot.kernelPackages.kernel == pkgs.linuxPackages_latest.kernel) "bcachefs" ++
+>              |                   ^
+>            52|     lib.optional (lib.meta.availableOn pkgs.stdenv.hostPlatform config.boot.zfs.package) "zfs";
+> 
+>        … from call site
+>          at /nix/store/py8fn4zjmy5fmfrchrml4rljs0wjngvm-source/nixos/modules/profiles/base.nix:51:19:
+>            50|     # when bcachefs module no longer defaults to latest kernel
+>            51|     lib.optional (config.boot.kernelPackages.kernel == pkgs.linuxPackages_latest.kernel) "bcachefs" ++
+>              |                   ^
+>            52|     lib.optional (lib.meta.availableOn pkgs.stdenv.hostPlatform config.boot.zfs.package) "zfs";
+> 
+>        … while calling anonymous lambda
+>          at /nix/store/py8fn4zjmy5fmfrchrml4rljs0wjngvm-source/lib/attrsets.nix:1204:18:
+>          1203|         mapAttrs
+>          1204|           (name: value:
+>              |                  ^
+>          1205|             if isAttrs value && cond value
+> 
+>        … from call site
+>          at /nix/store/py8fn4zjmy5fmfrchrml4rljs0wjngvm-source/lib/attrsets.nix:1207:18:
+>          1206|             then recurse (path ++ [ name ]) value
+>          1207|             else f (path ++ [ name ]) value);
+>              |                  ^
+>          1208|     in
+> 
+>        … while calling anonymous lambda
+>          at /nix/store/py8fn4zjmy5fmfrchrml4rljs0wjngvm-source/lib/modules.nix:254:72:
+>           253|           # For definitions that have an associated option
+>           254|           declaredConfig = mapAttrsRecursiveCond (v: ! isOption v) (_: v: v.value) options;
+>              |                                                                        ^
+>           255|
+> 
+>        … while evaluating the attribute 'value'
+>          at /nix/store/py8fn4zjmy5fmfrchrml4rljs0wjngvm-source/lib/modules.nix:816:9:
+>           815|     in warnDeprecation opt //
+>           816|       { value = addErrorContext "while evaluating the option `${showOption loc}':" value;
+>              |         ^
+>           817|         inherit (res.defsFinal') highestPrio;
+> 
+>        error: infinite recursion encountered
+>        at /nix/store/py8fn4zjmy5fmfrchrml4rljs0wjngvm-source/lib/modules.nix:816:9:
+>           815|     in warnDeprecation opt //
+>           816|       { value = addErrorContext "while evaluating the option `${showOption loc}':" value;
+>              |         ^
+>           817|         inherit (res.defsFinal') highestPrio;
+> ```
 
-Dec 9, 2024, 10:34 AM by ***@***.***:
+If you build an image with bcache support based on the installer profile, you can disable zfs like this:
 
->
->
->
-> nixpkgs-review>  result
->
-> Generated using > nixpkgs-review <https://github.com/Mic92/nixpkgs-review>> .
->
->
-> Command: > nixpkgs-review pr 361364
->
->
->
-> x86_64-linux
-> ✅ 2 packages built:
-> handheld-daemon
-> handheld-daemon.dist
->
->
-> aarch64-linux
-> ✅ 2 packages built:
-> handheld-daemon
-> handheld-daemon.dist
->
->
-> x86_64-darwin
->
->
-> aarch64-darwin
->
->
-> —
-> Reply to this email directly, > view it on GitHub <https://github.com/NixOS/nixpkgs/pull/361364#issuecomment-2527398290>> , or > unsubscribe <https://github.com/notifications/unsubscribe-auth/AJJUMASMODNJZUEMBJXTDST2EVP3HAVCNFSM6AAAAABS5EVIBGVHI2DSMVQWIX3LMV43OSLTON2WKQ3PNVWWK3TUHMZDKMRXGM4TQMRZGA>> .
-> You are receiving this because you were mentioned.> Message ID: > <NixOS/nixpkgs/pull/361364/c2527398290> @> github> .> com>
->
->
->
+```
+# take from: cd-dvd/installation-cd-minimal-new-kernel-no-zfs.nix
+{
+  imports = [ ./installation-cd-minimal-new-kernel.nix ]; 
+ 
+  boot.supportedFilesystems.zfs = lib.mkForce false;
+} 
+```
+
+Or enable zfsUnstable (which supports a kernel also supported by bcachefs.
+However this is not something we can solve in the bcachefs module.
+There exist constellations which support both zfs and bcachefs (we have that https://github.com/nix-community/nixos-images). Therefore we should not disable zfs in the bcachefs module.

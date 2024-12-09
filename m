@@ -1,46 +1,35 @@
-From: "yboettcher" <yboettcher@users.noreply.github.com>
+From: "illuhad" <illuhad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/17] adaptivecpp: init at 24.06.0
-Date: Mon, 09 Dec 2024 00:36:18 +0000
-Message-ID: <360893.c2526551266@nixpkgs.nixlore.dev>
+Date: Mon, 09 Dec 2024 00:59:29 +0000
+Message-ID: <360893.c2526568604@nixpkgs.nixlore.dev>
 In-Reply-To: <360893@nixpkgs.nixlore.dev>
 References: <360893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360893#issuecomment-2526551266
-X-GitHub-Login: yboettcher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360893#issuecomment-2526568604
+X-GitHub-Login: illuhad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@illuhad, thank you very much for your insights!
-I guess it works fine with other backends. I compiled a simple test file with `generic` and at runtime told AdaptiveCpp to use the omp backend using the `ACPP_VISIBILITY_MASK` variable, which ran fine (just to double check, I also used the variable to enforce the hip backend which lead to the error I encountered earlier).
+@yboettcher thanks for the details. I assumed that since
 
-Given that we get the `jit::compile: Encountered errors:` line, which looks like it originates from [here](https://github.com/AdaptiveCpp/AdaptiveCpp/blob/fc51dae9006d6858fc9c33148cc5f935bb56b075/include/hipSYCL/glue/llvm-sscp/jit.hpp#L297), I would assume that both rocm and AdaptiveCpp know that compilation failed.
+> Setting the mentioned variables however, only added some initial output about a few AMD_COMGR_ACTION_... calls that all ended with AMD_COMGR_STATUS_SUCCESS, so I guess that's not helpful.
 
-`ACPP_DEBUG_LEVEL=3` does give me quite a lot of logging, but (at least to me) it did not contain anything suspicious.
+there was an issue retrieving the logs. Anyway, from you `ACPP_DEBUG_LEVEL=3` I noticed that there is no sign of it linking any bitcode libraries into the kernel. You would expect to see something like
 
-Given that `generic` appears to be the most important target for AdaptiveCpp, I would like to make this work, if it is possible from within this build script. However, given that the call to hiprtc appears to fail, it might also be "something" with nixos rocm packaging, which I guess is out of scope here.
+`LLVMToAmdgpu: Linking with bitcode file: ....`
 
-I added some more details (including the dumped IR) [here](https://gist.github.com/yboettcher/1df0d4ae3343f496847443654e753d28).
+for each of the relevant ROCm bitcode libraries like `ockl.bc`, `ocml.bc`, `oclc_*.bc` etc.
+Probably - for some reason - those bitcode libraries don't get linked, which then results in any function calls that AdaptiveCpp does into these bitcode libraries to remain unresolved. The result is then a JIT failure.
 
-@blenderfreaky
-Interesting find with the wrapping. I also just removed all wrapping and it did "just work". Well, it still didn't run for `generic` on hip, but it apparently also did not break anything else. Aside from compiling with `--acpp_targets="hip"` which now complains about being unable to find the rocm device library. But that can be dealt with by the user by supplying a suitable path.
+From you IR output, we can see that it tries to call `__ockl_get_group_id()` and `__ockl_get_local_id()` from ROCm `ockl.bc`, so it clearly needs these libraries for this kernel. Apart from that, I'm not seeing anything interesting or surprising in the IR - it looks fine.
 
-I noticed that when I run a binary that was compiled with `generic` with the `ACPP_DEBUG_LEVEL=3` variable set, it tells me about the various backends AdaptiveCpp discovers. Does rocm show up for you there?
+The way the AdaptiveCpp amdgpu backend discovers these bitcode libraries is at the moment a bit hacky (for various reasons): It tries to invoke `hipcc` to figure out which bitcode libraries `hipcc` links, and then pull in the same ones. My guess is that something goes wrong there.
+If  you want to debug this, this is where I'd look and put in a couple of printf statements: https://github.com/AdaptiveCpp/AdaptiveCpp/blob/2d47fb0d533db54dbba3bf803f3997ac95929241/src/compiler/llvm-to-backend/amdgpu/LLVMToAmdgpu.cpp#L126
 
-Log excerpt when executing
-```
-[AdaptiveCpp Info] backend_loader: Searching path for backend libs: '"/nix/store/8373mglfq1n3zz4pf61qd3350zvx3mpq-adaptivecpp-24.06.0/bin/../lib/hipSYCL"'
-[AdaptiveCpp Info] backend_loader: Successfully opened plugin: "/nix/store/8373mglfq1n3zz4pf61qd3350zvx3mpq-adaptivecpp-24.06.0/bin/../lib/hipSYCL/librt-backend-hip.so" for backend 'hip'
-[AdaptiveCpp Info] backend_loader: Successfully opened plugin: "/nix/store/8373mglfq1n3zz4pf61qd3350zvx3mpq-adaptivecpp-24.06.0/bin/../lib/hipSYCL/librt-backend-omp.so" for backend 'omp'
-[AdaptiveCpp Info] Registering backend: 'hip'...
-[AdaptiveCpp Info] Registering backend: 'omp'...
-[AdaptiveCpp Info] Discovered devices from backend 'HIP': 
-[AdaptiveCpp Info]   device 0: 
-[AdaptiveCpp Info]     vendor: AMD
-[AdaptiveCpp Info]     name: AMD Radeon RX 7800 XT
-[AdaptiveCpp Info] Discovered devices from backend 'OpenMP': 
-[AdaptiveCpp Info]   device 0: 
-[AdaptiveCpp Info]     vendor: the hipSYCL project
-[AdaptiveCpp Info]     name: hipSYCL OpenMP host device
-```
+
+> I noticed that when I run a binary that was compiled with generic with the ACPP_DEBUG_LEVEL=3 variable set, it tells me about the various backends AdaptiveCpp discovers. Does rocm show up for you there?
+
+You can also try `acpp-info -l`, which prints the same information but avoids you having to sift through pages of debug output ;)
+But yes, I agree that when it runs unexpectedly on the host it's much more likely to be an issue with the runtime not seeing the backend/device rather than a compiler issue.

@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "ofalvai" <ofalvai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Documentation: Correct way to declare a systemd units that uses a templated unit
-Date: Mon, 09 Dec 2024 06:55:43 +0000
-Message-ID: <361822.c2527087481@nixpkgs.nixlore.dev>
-In-Reply-To: <361822@nixpkgs.nixlore.dev>
-References: <361822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] build-pecl: fix strictDeps
+Date: Mon, 09 Dec 2024 08:24:00 +0000
+Message-ID: <361855.c2527243260@nixpkgs.nixlore.dev>
+In-Reply-To: <361855@nixpkgs.nixlore.dev>
+References: <361855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/361822#issuecomment-2527087481
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361855#issuecomment-2527243260
+X-GitHub-Login: ofalvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You need to specify `overrideStrategy = "asDropin";`. This has only been possible since https://github.com/NixOS/nixpkgs/pull/186314, and (of course) it hasn't been documented in the manual yet.
+@ofborg build php84Extensions.rrd

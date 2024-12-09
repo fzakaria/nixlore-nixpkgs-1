@@ -1,15 +1,15 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] golden-cheetah-bin: 3.6 -> 3.7DEV2410, add darwin
-Date: Mon, 09 Dec 2024 18:13:21 +0000
-Message-ID: <363290.r2489611885@nixpkgs.nixlore.dev>
-In-Reply-To: <363290@nixpkgs.nixlore.dev>
-References: <363290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uncrustify: 0.80.0 -> 0.80.1
+Date: Mon, 09 Dec 2024 18:23:27 +0000
+Message-ID: <363482.merged.1733768607@nixpkgs.nixlore.dev>
+In-Reply-To: <363482@nixpkgs.nixlore.dev>
+References: <363482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363290#pullrequestreview-2489611885
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363482
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into master as 80e73f44faf35bca5aabbbeefa2bcfbdb19b6cae.

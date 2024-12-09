@@ -1,57 +1,40 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] python3Packages.fontpens: 0.2.4 -> 0.3.0
-Date: Mon, 09 Dec 2024 13:38:59 +0000
-Message-ID: <363578.patch.cc07d62bc20a@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] python312Packages.fontparts: 0.12.2 -> 0.12.3
+Date: Mon, 09 Dec 2024 13:39:00 +0000
+Message-ID: <363578.patch.be53dfe6b901@nixpkgs.nixlore.dev>
 In-Reply-To: <363578@nixpkgs.nixlore.dev>
 References: <363578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363578/commits/cc07d62bc20ac9104c3130072475dcdaf95338cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363578/commits/be53dfe6b9011f0113f9820e89cb5e24b5f9350c
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Closes #362737.
 ---
- .../python-modules/fontpens/default.nix       | 20 +++++++++++--------
- 1 file changed, 12 insertions(+), 8 deletions(-)
+ pkgs/development/python-modules/fontparts/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/fontpens/default.nix b/pkgs/development/python-modules/fontpens/default.nix
-index f7cd8e7de47d..4267c7235127 100644
---- a/pkgs/development/python-modules/fontpens/default.nix
-+++ b/pkgs/development/python-modules/fontpens/default.nix
-@@ -1,22 +1,26 @@
- {
-   lib,
-   buildPythonPackage,
--  fetchPypi,
-+  fetchFromGitHub,
-   fonttools,
-+  setuptools,
- }:
+diff --git a/pkgs/development/python-modules/fontparts/default.nix b/pkgs/development/python-modules/fontparts/default.nix
+index 21a89983447e..8bb31468b749 100644
+--- a/pkgs/development/python-modules/fontparts/default.nix
++++ b/pkgs/development/python-modules/fontparts/default.nix
+@@ -21,14 +21,14 @@
  
  buildPythonPackage rec {
-   pname = "fontpens";
--  version = "0.2.4";
-+  version = "0.3.0";
-+  pyproject = true;
+   pname = "fontparts";
+-  version = "0.12.2";
++  version = "0.12.3";
+   pyproject = true;
  
--  src = fetchPypi {
--    pname = "fontPens";
--    inherit version;
--    sha256 = "1za15dzsnymq6d9x7xdfqwgw4a3003wj75fn2crhyidkfd2s3nd6";
--    extension = "zip";
-+  src = fetchFromGitHub {
-+    owner = "robotools";
-+    repo = pname;
-+    tag = "v${version}";
-+    sha256 = "13msj0s7mg45klzbnd2w4f4ljb16bp9m0s872s6hczn0j7jmyz11";
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-d41ZVJOiCPITRjgGajBZh2JhnV345yPTCiTEGJzPoQ0=";
++    hash = "sha256-lmzLIqP1qFFqkVNzhFlo/C6kOmuddJ3U1eYLNN2h+d4=";
+     extension = "zip";
    };
  
--  propagatedBuildInputs = [ fonttools ];
-+  build-system = [ setuptools ];
-+
-+  dependencies = [ fonttools ];
- 
-   # can't run normal tests due to circular dependency with fontParts
-   doCheck = false;

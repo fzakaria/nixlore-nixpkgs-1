@@ -1,17 +1,15 @@
 From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] freefilesync: 13.8 -> 13.9
-Date: Mon, 09 Dec 2024 23:32:20 +0000
-Message-ID: <363726.r2490355899@nixpkgs.nixlore.dev>
+Date: Mon, 09 Dec 2024 23:32:40 +0000
+Message-ID: <363726.c2529782934@nixpkgs.nixlore.dev>
 In-Reply-To: <363726@nixpkgs.nixlore.dev>
 References: <363726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363726#pullrequestreview-2490355899
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363726#issuecomment-2529782934
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: getchoo <getchoo@users.noreply.github.com>
+@ofborg build freefilesync freefilesync.passthru.tests

@@ -1,15 +1,26 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mark: 11.2.0 -> 11.3.0
-Date: Mon, 09 Dec 2024 19:37:31 +0000
-Message-ID: <360764.merged.1733773051@nixpkgs.nixlore.dev>
-In-Reply-To: <360764@nixpkgs.nixlore.dev>
-References: <360764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] istioctl: 1.23.2 -> 1.24.1
+Date: Mon, 09 Dec 2024 19:47:46 +0000
+Message-ID: <360566.c2529267629@nixpkgs.nixlore.dev>
+In-Reply-To: <360566@nixpkgs.nixlore.dev>
+References: <360566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360764
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360566#issuecomment-2529267629
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 16970f5a0fc5c7aa2a8e5947253eb7aad6306772.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 360566`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- istioctl

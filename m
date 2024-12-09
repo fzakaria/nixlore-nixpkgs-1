@@ -1,38 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "xddxdd" <xddxdd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnome-extensions-cli: 0.10.3 -> 0.10.4
-Date: Mon, 09 Dec 2024 06:46:18 +0000
-Message-ID: <363477.patch.2aa1c476a808@nixpkgs.nixlore.dev>
-In-Reply-To: <363477@nixpkgs.nixlore.dev>
-References: <363477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] svp: fix fhsenv version
+Date: Mon, 09 Dec 2024 06:49:29 +0000
+Message-ID: <363180.r2487891817@nixpkgs.nixlore.dev>
+In-Reply-To: <363180@nixpkgs.nixlore.dev>
+References: <363180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363477/commits/2aa1c476a808fa9dac9391c37619d4e9ad81ab25
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363180#pullrequestreview-2487891817
+X-GitHub-Login: xddxdd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/gnome/misc/gnome-extensions-cli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/desktops/gnome/misc/gnome-extensions-cli/default.nix b/pkgs/desktops/gnome/misc/gnome-extensions-cli/default.nix
-index e7dbb2cd1e7b..9c84bb4e342a 100644
---- a/pkgs/desktops/gnome/misc/gnome-extensions-cli/default.nix
-+++ b/pkgs/desktops/gnome/misc/gnome-extensions-cli/default.nix
-@@ -14,13 +14,13 @@
- 
- buildPythonApplication rec {
-   pname = "gnome-extensions-cli";
--  version = "0.10.3";
-+  version = "0.10.4";
-   format = "pyproject";
- 
-   src = fetchPypi {
-     pname = "gnome_extensions_cli";
-     inherit version;
--    hash = "sha256-Z4MbiWB9IoRIsgH5ZGKnCh327FzGtOsW5vpjJ1ZAfTs=";
-+    hash = "sha256-S+kSVvWVbg/ATaF0xacPeUnu84Xx2ot6AOLmdGQIeWo=";
-   };
- 
-   nativeBuildInputs = [
+Looks good to me, but this is not strictly necessary. I wrapped the FHS in another `stdenv.mkDerivation` call to properly set pname & version for the package.
+
+With that said, since now FHS supports pname & version I might repackage some day to remove the extra layer of wrapping,
+
+Reviewed-by: xddxdd <xddxdd@users.noreply.github.com>

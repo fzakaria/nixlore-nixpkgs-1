@@ -1,32 +1,20 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] multipass: 1.14.0 -> 1.15.0
-Date: Mon, 09 Dec 2024 22:34:39 +0000
-Message-ID: <363626.rc1876857565@nixpkgs.nixlore.dev>
-In-Reply-To: <363626.patch.be677db1b394@nixpkgs.nixlore.dev>
-References: <363626@nixpkgs.nixlore.dev> <363626.patch.be677db1b394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] kryptor: .NET 6 -> 8
+Date: Mon, 09 Dec 2024 22:34:54 +0000
+Message-ID: <363629.rc1876857784@nixpkgs.nixlore.dev>
+In-Reply-To: <363629.rc1876849076@nixpkgs.nixlore.dev>
+References: <363629@nixpkgs.nixlore.dev> <363629.rc1876849076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363626#discussion_r1876857565
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363629#discussion_r1876857784
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mu/multipass/package.nix b/pkgs/by-name/mu/multipass/package.nix
-> @@ -0,0 +1,64 @@
-> [...]
-> +  paths = [
-> +    multipassd
-> +    multipass-gui
-> +  ];
-> +
-> +  passthru.tests = {
-> +    multipass = nixosTests.multipass;
-> +  };
+> diff --git a/pkgs/by-name/kr/kryptor/update.sh b/pkgs/by-name/kr/kryptor/update.sh
+> @@ -0,0 +1,15 @@
+> +#!/usr/bin/env nix-shell
+> +#!nix-shell -i bash -p curl jq common-updater-scripts
 
-```suggestion
-  passthru.tests = lib.optionalAttrs stdenv.hostPlatform.isLinux {
-    inherit (nixosTests) multipass;
-  };
-```
-Making this conditional stops OfBorg from trying to evaluate this on incompatible platforms and always failing
+Why is `bash` needed? (also adding `nix` as the script uses `nix-instantiate`)

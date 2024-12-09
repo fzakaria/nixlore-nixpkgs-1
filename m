@@ -1,30 +1,17 @@
-From: "Dmitry Voronin" <hi@voronind.com>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/zapret: remove maintainer
-Date: Mon, 09 Dec 2024 08:01:27 +0000
-Message-ID: <363494.patch.9451bb51c25b@nixpkgs.nixlore.dev>
-In-Reply-To: <363494@nixpkgs.nixlore.dev>
-References: <363494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cri-o-unwrapped: 1.31.2 -> 1.31.3
+Date: Mon, 09 Dec 2024 08:01:59 +0000
+Message-ID: <363121.r2488031249@nixpkgs.nixlore.dev>
+In-Reply-To: <363121@nixpkgs.nixlore.dev>
+References: <363121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363494/commits/9451bb51c25b61fe8955189178b93a2e0e62e0a9
-X-GitHub-Login: voronind-com
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363121#pullrequestreview-2488031249
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/zapret.nix | 1 -
- 1 file changed, 1 deletion(-)
+Approved.
 
-diff --git a/nixos/modules/services/networking/zapret.nix b/nixos/modules/services/networking/zapret.nix
-index b66221007d42..ee4177736496 100644
---- a/nixos/modules/services/networking/zapret.nix
-+++ b/nixos/modules/services/networking/zapret.nix
-@@ -214,7 +214,6 @@ in
-   );
- 
-   meta.maintainers = with lib.maintainers; [
--    voronind
-     nishimara
-   ];
- }
+Reviewed-by: saschagrunert <saschagrunert@users.noreply.github.com>

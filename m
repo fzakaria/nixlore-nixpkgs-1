@@ -1,15 +1,15 @@
-From: "hustlerone" <hustlerone@users.noreply.github.com>
+From: "Thesola10" <Thesola10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/phosh: enable services.graphical-desktop
-Date: Sat, 07 Dec 2024 13:43:14 +0000
-Message-ID: <354465.c2525129986@nixpkgs.nixlore.dev>
-In-Reply-To: <354465@nixpkgs.nixlore.dev>
-References: <354465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bootc: add composefs support
+Date: Mon, 09 Dec 2024 10:48:27 +0000
+Message-ID: <354498.c2527571332@nixpkgs.nixlore.dev>
+In-Reply-To: <354498@nixpkgs.nixlore.dev>
+References: <354498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354465#issuecomment-2525129986
-X-GitHub-Login: hustlerone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354498#issuecomment-2527571332
+X-GitHub-Login: Thesola10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good to me so far. However, I'll probably test this on a real installation just in case
+@Aleksanaa I rebased this on top of current `master` and I don't see a build failure?

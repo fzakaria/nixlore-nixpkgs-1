@@ -1,17 +1,30 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deno: 2.1.2 -> 2.1.3
-Date: Mon, 09 Dec 2024 17:01:03 +0000
-Message-ID: <362818.r2489433895@nixpkgs.nixlore.dev>
-In-Reply-To: <362818@nixpkgs.nixlore.dev>
-References: <362818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gimpPlugins.{bimp,gap}: fix build
+Date: Mon, 09 Dec 2024 17:01:51 +0000
+Message-ID: <362644.c2528758599@nixpkgs.nixlore.dev>
+In-Reply-To: <362644@nixpkgs.nixlore.dev>
+References: <362644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362818#pullrequestreview-2489433895
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362644#issuecomment-2528758599
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: 06kellyjac <06kellyjac@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 362644`
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- gimp-with-plugins
+
+  :white_check_mark: 1 package built:
+
+- gimpPlugins.bimp

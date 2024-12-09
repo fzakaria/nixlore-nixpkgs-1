@@ -1,13 +1,13 @@
-From: "tamara-schmitz" <tamara-schmitz@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zramSwap: by default disable zSwap and set sysctls
-Date: Mon, 09 Dec 2024 18:14:38 +0000
-Message-ID: <351002.rc1876465493@nixpkgs.nixlore.dev>
+Date: Mon, 09 Dec 2024 18:20:07 +0000
+Message-ID: <351002.rc1876472819@nixpkgs.nixlore.dev>
 In-Reply-To: <351002.rc1820439505@nixpkgs.nixlore.dev>
 References: <351002@nixpkgs.nixlore.dev> <351002.rc1820439505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351002#discussion_r1876465493
-X-GitHub-Login: tamara-schmitz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351002#discussion_r1876472819
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        description = ''
 > +          When using zram-backed swap, it is unwise to have zswap enabled.
 
-I see. Are you suggesting to remove this change?
+It should probably be turned into a warning, conditional on having both zram and zswap enabled.

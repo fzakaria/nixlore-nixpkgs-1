@@ -1,15 +1,15 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] anki: 24.06.3 -> 24.11
-Date: Mon, 09 Dec 2024 02:13:36 +0000
-Message-ID: <361951.c2526657263@nixpkgs.nixlore.dev>
-In-Reply-To: <361951@nixpkgs.nixlore.dev>
-References: <361951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] cargonode: init at 0.1.2
+Date: Mon, 09 Dec 2024 02:37:10 +0000
+Message-ID: <361643.merged.1733711830@nixpkgs.nixlore.dev>
+In-Reply-To: <361643@nixpkgs.nixlore.dev>
+References: <361643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361951#issuecomment-2526657263
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361643
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Forgot about that but agree. For anyone that has time, feel free to make a PR updating anki to use the new [`fetchCargoVendor`](https://github.com/NixOS/nixpkgs/pull/349360)
+Merged into master as b79eed116ebec4ce4733dee117df61bf3694ad7e.

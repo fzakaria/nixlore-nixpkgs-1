@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aalib: update for ncurses-6.5
-Date: Mon, 09 Dec 2024 22:32:04 +0000
-Message-ID: <355041.c2529676158@nixpkgs.nixlore.dev>
-In-Reply-To: <355041@nixpkgs.nixlore.dev>
-References: <355041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libgnt: 2.14.3 -> 2.14.4-dev
+Date: Mon, 09 Dec 2024 22:32:05 +0000
+Message-ID: <355043.c2529676179@nixpkgs.nixlore.dev>
+In-Reply-To: <355043@nixpkgs.nixlore.dev>
+References: <355043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355041#issuecomment-2529676158
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355043#issuecomment-2529676179
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

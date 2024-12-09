@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gimpPlugins.{bimp,gap}: fix build
-Date: Mon, 09 Dec 2024 17:08:18 +0000
-Message-ID: <362644.merged.1733764098@nixpkgs.nixlore.dev>
-In-Reply-To: <362644@nixpkgs.nixlore.dev>
-References: <362644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uxn: 1.0-unstable-2024-10-19 -> 1.0-unstable-2024-11-30
+Date: Mon, 09 Dec 2024 17:17:18 +0000
+Message-ID: <362697.c2528793396@nixpkgs.nixlore.dev>
+In-Reply-To: <362697@nixpkgs.nixlore.dev>
+References: <362697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362644
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362697#issuecomment-2528793396
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5d946517527acce7c34959f1c42f208528f85dbf.
+@NixOS/nixpkgs-merge-bot merge

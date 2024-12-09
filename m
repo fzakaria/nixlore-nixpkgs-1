@@ -1,26 +1,23 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] github-runner: fix wrong path in the config file
-Date: Mon, 09 Dec 2024 16:47:21 +0000
-Message-ID: <363638.c2528675670@nixpkgs.nixlore.dev>
-In-Reply-To: <363638@nixpkgs.nixlore.dev>
-References: <363638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] earlyoom: Apply security recommendations from package maintainer (First attempt)
+Date: Mon, 09 Dec 2024 16:47:49 +0000
+Message-ID: <363597.r2489379266@nixpkgs.nixlore.dev>
+In-Reply-To: <363597@nixpkgs.nixlore.dev>
+References: <363597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363638#issuecomment-2528675670
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363597#pullrequestreview-2489379266
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Changes requested.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+By indentation I mean this
 
-Command: `nixpkgs-review pr 363638`
+![image](https://github.com/user-attachments/assets/b88feca5-dd53-4c33-8754-33d19a29a2fc)
 
----
-### `x86_64-linux`
+It was originally indented twice (2 spaces each indentation) by a total of 4 spaces. Now it's not indented.
 
-  :white_check_mark: 1 package built:
-
-- github-runner
+Also your commits will need squashing together which I don't think you can do via the github interface

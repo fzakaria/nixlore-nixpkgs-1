@@ -1,41 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Orisphera" <Orisphera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cynthion: 0.1.7 -> 0.1.8
-Date: Mon, 09 Dec 2024 17:34:08 +0000
-Message-ID: <363652.patch.af67084ffee9@nixpkgs.nixlore.dev>
-In-Reply-To: <363652@nixpkgs.nixlore.dev>
-References: <363652@nixpkgs.nixlore.dev>
+Subject: Package request: cubyz
+Date: Mon, 09 Dec 2024 17:34:33 +0000
+Message-ID: <363653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363652/commits/af67084ffee9cdf063596d25386033fbb59f9c34
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/363653
+X-GitHub-Login: Orisphera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/cynthion/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Project description
 
-diff --git a/pkgs/development/python-modules/cynthion/default.nix b/pkgs/development/python-modules/cynthion/default.nix
-index a3a4d9dde001..53df6a47a08d 100644
---- a/pkgs/development/python-modules/cynthion/default.nix
-+++ b/pkgs/development/python-modules/cynthion/default.nix
-@@ -28,15 +28,15 @@
- }:
- buildPythonPackage rec {
-   pname = "cynthion";
--  version = "0.1.7";
-+  version = "0.1.8";
-   pyproject = true;
-   disabled = pythonOlder "3.8";
- 
-   src = fetchFromGitHub {
-     owner = "greatscottgadgets";
-     repo = "cynthion";
--    rev = "refs/tags/${version}";
--    hash = "sha256-2nVfODAg4t5hoSKUEP4IN23R+JGe3lw/rpfjW/UIsYw=";
-+    tag = version;
-+    hash = "sha256-twkCv47Goob2cO7FeHegvab3asf8fqbY9qg97Vw4ZCo=";
-   };
- 
-   sourceRoot = "${src.name}/cynthion/python";
+Cubyz is a 3D voxel sandbox game.
+
+Cubyz has a bunch of interesting/unique features such as:
+
+- Level of Detail (→ This enables far view distances.)
+- 3D Chunks (→ There is no height or depth limit.)
+- Procedural Crafting (→ You can craft anything you want, and the game will figure out what kind of tool you tried to make.)
+
+## Metadata
+
+* homepage URL: https://github.com/PixelGuys/Cubyz
+* source URL: https://github.com/PixelGuys/Cubyz
+* license: gpl3
+* platforms: unix, linux, darwin, ...
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/363653

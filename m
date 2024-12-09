@@ -1,17 +1,30 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] team-list: establish categorization team
-Date: Mon, 09 Dec 2024 03:26:02 +0000
-Message-ID: <362938.c2526746591@nixpkgs.nixlore.dev>
-In-Reply-To: <362938@nixpkgs.nixlore.dev>
-References: <362938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] immich-public-proxy: init at 1.5.4, nixos/immich-public-proxy: init module
+Date: Mon, 09 Dec 2024 03:36:13 +0000
+Message-ID: <362907.rc1875280331@nixpkgs.nixlore.dev>
+In-Reply-To: <362907.patch.62780717634c@nixpkgs.nixlore.dev>
+References: <362907@nixpkgs.nixlore.dev> <362907.patch.62780717634c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362938#issuecomment-2526746591
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362907#discussion_r1875280331
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would it be reasonable to remove anyone who doesn't respond by the start of next week (2024-12-15)? I think we're supposed to have the approvals of everyone listed on this team, but I'm not confident we'll get a response from everyone.
+> diff --git a/nixos/modules/services/web-apps/immich-public-proxy.nix b/nixos/modules/services/web-apps/immich-public-proxy.nix
+> @@ -0,0 +1,86 @@
+> [...]
+> +    ;
+> +in
+> +{
+> +  options.services.immich-public-proxy = {
+> +    enable = mkEnableOption "Immich Public Proxy";
+> +    package = lib.mkPackageOption pkgs "immich-public-proxy" { };
+> +
+> +    immich-url = mkOption {
 
-We can always add people to the team after this PR.
+```suggestion
+    immichUrl = mkOption {
+```
+would be more typical I think

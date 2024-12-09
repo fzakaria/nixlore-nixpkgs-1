@@ -1,17 +1,329 @@
-From: "saschagrunert" <saschagrunert@users.noreply.github.com>
+From: "ofalvai" <ofalvai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gvproxy: 0.8.0 -> 0.8.1
-Date: Mon, 09 Dec 2024 08:02:55 +0000
-Message-ID: <362475.r2488033060@nixpkgs.nixlore.dev>
-In-Reply-To: <362475@nixpkgs.nixlore.dev>
-References: <362475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildNodePackage: enable strictDeps, unbreak some packages on Darwin
+Date: Mon, 09 Dec 2024 08:06:38 +0000
+Message-ID: <362151.c2527210692@nixpkgs.nixlore.dev>
+In-Reply-To: <362151@nixpkgs.nixlore.dev>
+References: <362151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362475#pullrequestreview-2488033060
-X-GitHub-Login: saschagrunert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362151#issuecomment-2527210692
+X-GitHub-Login: ofalvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: saschagrunert <saschagrunert@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 362151`
+
+---
+### `aarch64-linux`
+
+  :x: 3 packages failed to build:
+
+- elmPackages.elm-verify-examples
+- joplin
+- theLoungePlugins.themes.midnight
+
+  :white_check_mark: 146 packages built:
+
+- akkoma-frontends.akkoma-fe
+- apostrophe
+- base16-builder
+- bat-extras.prettybat
+- cantor
+- commitlint
+- create-cycle-app
+- csslint
+- devmode
+- discourse
+- discourseAllPlugins
+- elmPackages.create-elm-app
+- elmPackages.elm-analyse
+- elmPackages.elm-coverage
+- elmPackages.elm-doc-preview
+- elmPackages.elm-git-install
+- elmPackages.elm-graphql
+- elmPackages.elm-land
+- elmPackages.elm-language-server
+- elmPackages.elm-live
+- elmPackages.elm-optimize-level-2
+- elmPackages.elm-pages
+- elmPackages.elm-review
+- elmPackages.elm-spa
+- elmPackages.elm-upgrade
+- elmPackages.elm-xref
+- emanote
+- emanote.data
+- emanote.doc
+- emojione
+- ethercalc
+- fast-cli
+- homepage-dashboard
+- image_optim
+- imapnotify
+- labplot
+- lessc
+- linkchecker
+- linkchecker.dist
+- mastodon-bot
+- matrix-appservice-irc
+- mediagoblin
+- mediagoblin.dist
+- mpvScripts.mpv-cheatsheet
+- mx-puppet-discord
+- node2nix
+- postcss-cli
+- pscid
+- pulp
+- purescript-psa
+- sage
+- sageWithDoc
+- sieve-editor-gui
+- sloc
+- styx
+- styx.lib
+- styx.themes
+- theLoungePlugins.plugins.closepms
+- theLoungePlugins.plugins.giphy
+- theLoungePlugins.plugins.shortcuts
+- theLoungePlugins.themes.abyss
+- theLoungePlugins.themes.amoled
+- theLoungePlugins.themes.amoled-sourcecodepro
+- theLoungePlugins.themes.bdefault
+- theLoungePlugins.themes.bmorning
+- theLoungePlugins.themes.chord
+- theLoungePlugins.themes.classic
+- theLoungePlugins.themes.common
+- theLoungePlugins.themes.crypto
+- theLoungePlugins.themes.discordapp
+- theLoungePlugins.themes.dracula
+- theLoungePlugins.themes.dracula-official
+- theLoungePlugins.themes.flat-blue
+- theLoungePlugins.themes.flat-dark
+- theLoungePlugins.themes.gruvbox
+- theLoungePlugins.themes.hexified
+- theLoungePlugins.themes.ion
+- theLoungePlugins.themes.light
+- theLoungePlugins.themes.mininapse
+- theLoungePlugins.themes.monokai-console
+- theLoungePlugins.themes.mortified
+- theLoungePlugins.themes.neuron-fork
+- theLoungePlugins.themes.new-morning
+- theLoungePlugins.themes.new-morning-compact
+- theLoungePlugins.themes.nologo
+- theLoungePlugins.themes.nord
+- theLoungePlugins.themes.onedark
+- theLoungePlugins.themes.purplenight
+- theLoungePlugins.themes.scoutlink
+- theLoungePlugins.themes.seraphimrp
+- theLoungePlugins.themes.solarized
+- theLoungePlugins.themes.solarized-fork-monospace
+- theLoungePlugins.themes.zenburn
+- theLoungePlugins.themes.zenburn-monospace
+- theLoungePlugins.themes.zenburn-sourcecodepro
+- uppy-companion
+- vimPlugins.coc-cmake
+- vimPlugins.coc-docker
+- vimPlugins.coc-emmet
+- vimPlugins.coc-eslint
+- vimPlugins.coc-explorer
+- vimPlugins.coc-flutter
+- vimPlugins.coc-git
+- vimPlugins.coc-go
+- vimPlugins.coc-haxe
+- vimPlugins.coc-highlight
+- vimPlugins.coc-html
+- vimPlugins.coc-java
+- vimPlugins.coc-jest
+- vimPlugins.coc-json
+- vimPlugins.coc-lists
+- vimPlugins.coc-ltex
+- vimPlugins.coc-markdownlint
+- vimPlugins.coc-nginx
+- vimPlugins.coc-pairs
+- vimPlugins.coc-prettier
+- vimPlugins.coc-r-lsp
+- vimPlugins.coc-rls
+- vimPlugins.coc-rust-analyzer
+- vimPlugins.coc-sh
+- vimPlugins.coc-smartf
+- vimPlugins.coc-snippets
+- vimPlugins.coc-solargraph
+- vimPlugins.coc-spell-checker
+- vimPlugins.coc-sqlfluff
+- vimPlugins.coc-stylelint
+- vimPlugins.coc-sumneko-lua
+- vimPlugins.coc-tabnine
+- vimPlugins.coc-texlab
+- vimPlugins.coc-toml
+- vimPlugins.coc-tsserver
+- vimPlugins.coc-ultisnips
+- vimPlugins.coc-vetur
+- vimPlugins.coc-vimlsp
+- vimPlugins.coc-vimtex
+- vimPlugins.coc-wxml
+- vimPlugins.coc-yaml
+- vimPlugins.coc-yank
+- vscode-extensions.rust-lang.rust-analyzer
+- wasm-strip
+- wasm-text-gen
+- wast-refmt
+- webassemblyjs-cli
+- webassemblyjs-repl
+- wring
+- xreader
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 3 packages marked as broken and skipped:
+
+- joplin
+- mediagoblin
+- mediagoblin.dist
+
+  :x: 5 packages failed to build:
+
+- elmPackages.elm-verify-examples
+- emojione
+- sage
+- sageWithDoc
+- theLoungePlugins.themes.midnight
+
+  :white_check_mark: 132 packages built:
+
+- akkoma-frontends.akkoma-fe
+- base16-builder
+- bat-extras.prettybat
+- commitlint
+- create-cycle-app
+- csslint
+- devmode
+- elmPackages.create-elm-app
+- elmPackages.elm-analyse
+- elmPackages.elm-coverage
+- elmPackages.elm-doc-preview
+- elmPackages.elm-git-install
+- elmPackages.elm-graphql
+- elmPackages.elm-land
+- elmPackages.elm-language-server
+- elmPackages.elm-live
+- elmPackages.elm-optimize-level-2
+- elmPackages.elm-pages
+- elmPackages.elm-review
+- elmPackages.elm-spa
+- elmPackages.elm-upgrade
+- elmPackages.elm-xref
+- emanote
+- emanote.data
+- emanote.doc
+- ethercalc
+- homepage-dashboard
+- image_optim
+- imapnotify
+- lessc
+- linkchecker
+- linkchecker.dist
+- mastodon-bot
+- mpvScripts.mpv-cheatsheet
+- mx-puppet-discord
+- node2nix
+- postcss-cli
+- pscid
+- pulp
+- purescript-psa
+- sloc
+- styx
+- styx.lib
+- styx.themes
+- theLoungePlugins.plugins.closepms
+- theLoungePlugins.plugins.giphy
+- theLoungePlugins.plugins.shortcuts
+- theLoungePlugins.themes.abyss
+- theLoungePlugins.themes.amoled
+- theLoungePlugins.themes.amoled-sourcecodepro
+- theLoungePlugins.themes.bdefault
+- theLoungePlugins.themes.bmorning
+- theLoungePlugins.themes.chord
+- theLoungePlugins.themes.classic
+- theLoungePlugins.themes.common
+- theLoungePlugins.themes.crypto
+- theLoungePlugins.themes.discordapp
+- theLoungePlugins.themes.dracula
+- theLoungePlugins.themes.dracula-official
+- theLoungePlugins.themes.flat-blue
+- theLoungePlugins.themes.flat-dark
+- theLoungePlugins.themes.gruvbox
+- theLoungePlugins.themes.hexified
+- theLoungePlugins.themes.ion
+- theLoungePlugins.themes.light
+- theLoungePlugins.themes.mininapse
+- theLoungePlugins.themes.monokai-console
+- theLoungePlugins.themes.mortified
+- theLoungePlugins.themes.neuron-fork
+- theLoungePlugins.themes.new-morning
+- theLoungePlugins.themes.new-morning-compact
+- theLoungePlugins.themes.nologo
+- theLoungePlugins.themes.nord
+- theLoungePlugins.themes.onedark
+- theLoungePlugins.themes.purplenight
+- theLoungePlugins.themes.scoutlink
+- theLoungePlugins.themes.seraphimrp
+- theLoungePlugins.themes.solarized
+- theLoungePlugins.themes.solarized-fork-monospace
+- theLoungePlugins.themes.zenburn
+- theLoungePlugins.themes.zenburn-monospace
+- theLoungePlugins.themes.zenburn-sourcecodepro
+- uppy-companion
+- vimPlugins.coc-cmake
+- vimPlugins.coc-docker
+- vimPlugins.coc-emmet
+- vimPlugins.coc-eslint
+- vimPlugins.coc-explorer
+- vimPlugins.coc-flutter
+- vimPlugins.coc-git
+- vimPlugins.coc-go
+- vimPlugins.coc-haxe
+- vimPlugins.coc-highlight
+- vimPlugins.coc-html
+- vimPlugins.coc-java
+- vimPlugins.coc-jest
+- vimPlugins.coc-json
+- vimPlugins.coc-lists
+- vimPlugins.coc-ltex
+- vimPlugins.coc-markdownlint
+- vimPlugins.coc-nginx
+- vimPlugins.coc-pairs
+- vimPlugins.coc-prettier
+- vimPlugins.coc-r-lsp
+- vimPlugins.coc-rls
+- vimPlugins.coc-rust-analyzer
+- vimPlugins.coc-sh
+- vimPlugins.coc-smartf
+- vimPlugins.coc-snippets
+- vimPlugins.coc-solargraph
+- vimPlugins.coc-spell-checker
+- vimPlugins.coc-sqlfluff
+- vimPlugins.coc-stylelint
+- vimPlugins.coc-sumneko-lua
+- vimPlugins.coc-tabnine
+- vimPlugins.coc-texlab
+- vimPlugins.coc-toml
+- vimPlugins.coc-tsserver
+- vimPlugins.coc-ultisnips
+- vimPlugins.coc-vetur
+- vimPlugins.coc-vimlsp
+- vimPlugins.coc-vimtex
+- vimPlugins.coc-wxml
+- vimPlugins.coc-yaml
+- vimPlugins.coc-yank
+- vscode-extensions.rust-lang.rust-analyzer
+- wasm-strip
+- wasm-text-gen
+- wast-refmt
+- webassemblyjs-cli
+- webassemblyjs-repl
+- wring

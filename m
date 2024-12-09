@@ -1,39 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Libadoxon" <Libadoxon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.kubernetes: 2.33.0 -> 2.34.0
-Date: Mon, 09 Dec 2024 12:37:58 +0000
-Message-ID: <363554.patch.26062acb7cb0@nixpkgs.nixlore.dev>
-In-Reply-To: <363554@nixpkgs.nixlore.dev>
-References: <363554@nixpkgs.nixlore.dev>
+Subject: NSIS: Add `zlib-amd64-unicode` stub
+Date: Mon, 09 Dec 2024 12:39:33 +0000
+Message-ID: <363555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363554/commits/26062acb7cb01eeab53209cce3433dd0f041cb6d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/363555
+X-GitHub-Login: Libadoxon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Issue description
+I'm currently trying to build an installer with `makensis` but it fails with: `Error: Unable to set target architecture (adequate stub not found?)`. When running the same command on `Ubuntu` everything works perfectly, looking into `/usr/share/nsis/Stubs/` shows that `zlib-amd64-unicode` is present while it isn't under `NixOs`. Is there are reason for this?
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index f0c85671c376..afe286534b37 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -714,13 +714,13 @@
-     "vendorHash": "sha256-K4Ro2q1dn5EdjZOGKfIuirx3kaFmRj9a1iPhgvjiFkQ="
-   },
-   "kubernetes": {
--    "hash": "sha256-xznolig6OYs6igpz3CoB5Vu3UHlfDi4zmfbTHWFJacI=",
-+    "hash": "sha256-CCzT8B/73PEtU9/nAJrQ2ZBr9ra8QH+TOcQtISHiUAI=",
-     "homepage": "https://registry.terraform.io/providers/hashicorp/kubernetes",
-     "owner": "hashicorp",
-     "repo": "terraform-provider-kubernetes",
--    "rev": "v2.33.0",
-+    "rev": "v2.34.0",
-     "spdx": "MPL-2.0",
--    "vendorHash": "sha256-MfXuVZC7aroO83CJTNCh5YfbmMlUG1CiPeGgxhUFjN0="
-+    "vendorHash": "sha256-PfvIzUugDsnMKW7mSM2GyJZpXi3wJsEhYLKzlKq1U6A="
-   },
-   "launchdarkly": {
-     "hash": "sha256-ca8eXj+eOTNoR00c4nBLoghoPsO2PJ3dYOMOv5cXzO4=",
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.1-zen1, NixOS, 25.05 (Warbler), 25.05.20241205.d0797a0`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.25.2`
+ - nixpkgs: `/nix/store/nr5nl3zwzl02x3rnikjbry3s5xy7bm1d-source`
+
+ Pinging maintainer @pedropombeiro
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/363555

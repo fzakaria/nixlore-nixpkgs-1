@@ -1,50 +1,27 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] htmldoc: 1.9.19 -> 1.9.20
-Date: Mon, 09 Dec 2024 21:49:11 +0000
-Message-ID: <363737.patch.f545062622d7@nixpkgs.nixlore.dev>
-In-Reply-To: <363737@nixpkgs.nixlore.dev>
-References: <363737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] powertabeditor: init at 2.0.21
+Date: Mon, 09 Dec 2024 21:49:55 +0000
+Message-ID: <363611.rc1876812559@nixpkgs.nixlore.dev>
+In-Reply-To: <363611.rc1876773355@nixpkgs.nixlore.dev>
+References: <363611@nixpkgs.nixlore.dev> <363611.rc1876773355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363737/commits/f545062622d710df643cc84a782b33bdf6b53794
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363611#discussion_r1876812559
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes some regressions introduced 1.9.19.
+> diff --git a/pkgs/by-name/po/powertabeditor/package.nix b/pkgs/by-name/po/powertabeditor/package.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +  ];
+> +
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = {
+> +    description = "View and edit guitar tablature";
+> +    homepage = "https://powertab.github.io/";
+> +    changelog = "https://github.com/powertab/powertabeditor/blob/${finalAttrs.src.rev}/CHANGELOG.md";
 
-Changes:
-https://github.com/michaelrsweet/htmldoc/releases/tag/v1.9.20
----
- pkgs/tools/typesetting/htmldoc/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/tools/typesetting/htmldoc/default.nix b/pkgs/tools/typesetting/htmldoc/default.nix
-index 0218e48d999c..3a89c06a3361 100644
---- a/pkgs/tools/typesetting/htmldoc/default.nix
-+++ b/pkgs/tools/typesetting/htmldoc/default.nix
-@@ -2,12 +2,12 @@
- 
- stdenv.mkDerivation rec {
-   pname = "htmldoc";
--  version = "1.9.19";
-+  version = "1.9.20";
-   src = fetchFromGitHub {
-     owner = "michaelrsweet";
-     repo = "htmldoc";
-     rev = "v${version}";
--    sha256 = "sha256-JNZoPAXriaYpeiwO9GaxGPwiGohwIK1skhq/Ot/UUvI=";
-+    hash = "sha256-nEDvG2Q6uMYWyb49EKOZimkOfEavCjvfFgucwi3u64k=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
-@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
-   # do not generate universal binary on Darwin
-   # because it is not supported by Nix's clang
-   postPatch = ''
--    substituteInPlace configure --replace "-arch x86_64 -arch arm64" ""
-+    substituteInPlace configure --replace-fail "-arch x86_64 -arch arm64" ""
-   '';
- 
-   passthru.tests = testers.testVersion {
+Nope, it's all done in a [local scope](https://github.com/NixOS/nixpkgs/blob/1434a1b1d4f9bf1da83375479be355494afd8478/pkgs/build-support/fetchgithub/default.nix#L67) :(

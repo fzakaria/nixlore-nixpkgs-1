@@ -1,43 +1,28 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.asyncinotify: 4.1.0 -> 4.2.0
-Date: Mon, 09 Dec 2024 13:53:52 +0000
-Message-ID: <363584.patch.a1a91dedce8f@nixpkgs.nixlore.dev>
-In-Reply-To: <363584@nixpkgs.nixlore.dev>
-References: <363584@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ci: Update pinned Nixpkgs
+Date: Mon, 09 Dec 2024 13:55:24 +0000
+Message-ID: <363585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363584/commits/a1a91dedce8fa02a37a15bf216e5d093199c7e6c
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363585
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/absperf/asyncinotify/compare/refs/tags/v4.1.0...v4.2.0
+Same as https://github.com/NixOS/nixpkgs/pull/361165, but now including the nixfmt update from https://github.com/NixOS/nixpkgs/pull/361875. Needed for https://github.com/NixOS/nixpkgs/pull/322537 to use the latest nixfmt version.
 
-Changelog: https://github.com/absperf/asyncinotify/releases/tag/v4.2.0
+Ran `ci/update-pinned-nixpkgs.sh`, which updated it to the version from this nixpkgs-unstable Hydra eval: https://hydra.nixos.org/eval/1810299#tabs-inputs
+
+Ping @NixOS/nix-formatting 
+
 ---
- pkgs/development/python-modules/asyncinotify/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/asyncinotify/default.nix b/pkgs/development/python-modules/asyncinotify/default.nix
-index c144b7da381f..a45083384bc2 100644
---- a/pkgs/development/python-modules/asyncinotify/default.nix
-+++ b/pkgs/development/python-modules/asyncinotify/default.nix
-@@ -9,7 +9,7 @@
- 
- buildPythonPackage rec {
-   pname = "asyncinotify";
--  version = "4.1.0";
-+  version = "4.2.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-     owner = "absperf";
-     repo = "asyncinotify";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-SzsPYVA5fBXVcv7vE3FB4jFkIRr6NBlTeHrPxf5d8Ks=";
-+    hash = "sha256-RHzjUoVhDxI7kYD5HWkb0f8X6BjjTTCAvSvASPy6FGk=";
-   };
- 
-   build-system = [ flit-core ];
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/363585
+base-commit: aa12cad9e92d6c5d64a944ad512913c7b5d83168

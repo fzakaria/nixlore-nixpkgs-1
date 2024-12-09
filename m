@@ -1,15 +1,15 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.11] wivrn: 0.19 -> 0.22
-Date: Mon, 09 Dec 2024 02:54:29 +0000
-Message-ID: <363114.merged.1733712869@nixpkgs.nixlore.dev>
-In-Reply-To: <363114@nixpkgs.nixlore.dev>
-References: <363114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] left4gore-bin: fix fhsenv version
+Date: Mon, 09 Dec 2024 03:11:54 +0000
+Message-ID: <363171.merged.1733713914@nixpkgs.nixlore.dev>
+In-Reply-To: <363171@nixpkgs.nixlore.dev>
+References: <363171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363171
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 536a38d1b87916d181c679d13e951a3bcb3b315a.
+Merged into master as e18074974126c2552a3a96a72708a75fbad2cb61.

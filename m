@@ -1,112 +1,65 @@
 From: "normalc" <normalc@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] libnick: init at 2024.11.1
-Date: Mon, 09 Dec 2024 05:55:43 +0000
-Message-ID: <363469.patch.74631977d9e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] libxmlxx5: init at 5.4
+Date: Mon, 09 Dec 2024 05:55:44 +0000
+Message-ID: <363469.patch.bd0ad2a7f279@nixpkgs.nixlore.dev>
 In-Reply-To: <363469@nixpkgs.nixlore.dev>
 References: <363469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363469/commits/74631977d9e9ed1a9a817ed15c40fafb3f3a70f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363469/commits/bd0ad2a7f27917fa690463dd63c08e87c365ba8f
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libnick/package.nix | 87 +++++++++++++++++++++++++++++
- 1 file changed, 87 insertions(+)
- create mode 100644 pkgs/by-name/li/libnick/package.nix
+ pkgs/by-name/li/libxmlxx5/package.nix | 40 +++++++++++++++++++++++++++
+ 1 file changed, 40 insertions(+)
+ create mode 100644 pkgs/by-name/li/libxmlxx5/package.nix
 
-diff --git a/pkgs/by-name/li/libnick/package.nix b/pkgs/by-name/li/libnick/package.nix
+diff --git a/pkgs/by-name/li/libxmlxx5/package.nix b/pkgs/by-name/li/libxmlxx5/package.nix
 new file mode 100644
-index 000000000000..a22400160fe9
+index 000000000000..cbfb4da8d8f1
 --- /dev/null
-+++ b/pkgs/by-name/li/libnick/package.nix
-@@ -0,0 +1,87 @@
++++ b/pkgs/by-name/li/libxmlxx5/package.nix
+@@ -0,0 +1,40 @@
 +{
 +  lib,
 +  stdenv,
-+  fetchFromGitHub,
-+  cmake,
-+  ninja,
++  fetchurl,
 +  pkg-config,
-+  validatePkgConfig,
-+  openssl,
-+  sqlcipher,
-+  boost,
-+  curl,
-+  glib,
-+  libsecret,
-+  maddy-markdown,
-+  testers,
-+  nix-update-script,
-+  withLibsecret ? stdenv.hostPlatform.isUnix && !stdenv.hostPlatform.isDarwin,
++  libxml2,
++  glibmm,
++  meson,
++  ninja,
 +}:
-+assert lib.assertMsg (
-+  (!withLibsecret) -> stdenv.hostPlatform.isDarwin
-+) "libsecret is only optional on Darwin";
 +
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "libnick";
-+  version = "2024.11.1";
++stdenv.mkDerivation rec {
++  pname = "libxml++";
++  version = "5.4";
 +
-+  src = fetchFromGitHub {
-+    owner = "NickvisionApps";
-+    repo = "libnick";
-+    rev = "${finalAttrs.version}";
-+    hash = "sha256-e64f8zG+/kV4BmG76UZAhDJL6IeDMbdXwyHgjYiSJtU=";
++  src = fetchurl {
++    url = "https://download.gnome.org/sources/libxml++/${version}/libxml++-${lib.versions.pad 3 version}.tar.xz";
++    sha256 = "sha256-6aI8Q2aGqUaY0hOOa8uvhJEh1jv6D1DcNP77/XlWaEg=";
 +  };
 +
-+  nativeBuildInputs =
-+    [
-+      cmake
-+      ninja
-+    ]
-+    ++ lib.optionals stdenv.hostPlatform.isUnix [
-+      pkg-config
-+      validatePkgConfig
-+    ];
-+
-+  buildInputs =
-+    [
-+      boost
-+      maddy-markdown
-+    ]
-+    ++ lib.optionals stdenv.hostPlatform.isUnix [
-+      glib
-+      openssl
-+    ]
-+    ++ lib.optional stdenv.hostPlatform.isWindows sqlcipher;
-+
-+  propagatedBuildInputs = [
-+    curl
-+  ] ++ lib.optional withLibsecret libsecret;
-+
-+  cmakeFlags = [
-+    (lib.cmakeBool "BUILD_TESTING" finalAttrs.finalPackage.doCheck)
-+    (lib.cmakeBool "USE_LIBSECRET" withLibsecret)
++  nativeBuildInputs = [
++    pkg-config
++    meson
++    ninja
 +  ];
 +
-+  postPatch = ''
-+    substituteInPlace cmake/libnick.pc.in \
-+    --replace-fail 'libdir=''${exec_prefix}/@CMAKE_INSTALL_LIBDIR@' 'libdir=@CMAKE_INSTALL_FULL_LIBDIR' \
-+    --replace-fail 'includedir=''${prefix}/@CMAKE_INSTALL_INCLUDEDIR@' 'includedir=@CMAKE_INSTALL_FULL_INCLUDEDIR'
-+  '';
++  buildInputs = [ glibmm ];
 +
-+  passthru = {
-+    tests.pkg-config = testers.hasPkgConfigModules { package = finalAttrs.finalPackage; };
-+    updateScript = nix-update-script { };
-+  };
++  propagatedBuildInputs = [ libxml2 ];
 +
-+  meta = {
-+    description = "Cross-platform development base for native Nickvision applications";
-+    homepage = "https://github.com/NickvisionApps/libnick";
-+    license = lib.licenses.gpl3Plus;
-+    maintainers = with lib.maintainers; [
-+      normalcea
-+      getchoo
-+    ];
-+    platforms = lib.platforms.unix ++ lib.platforms.windows;
-+    pkgConfigModules = [ "libnick" ];
++  doCheck = true;
++
++  meta = with lib; {
++    homepage = "https://libxmlplusplus.sourceforge.net/";
++    description = "C++ wrapper for the libxml2 XML parser library, version 5";
++    license = licenses.lgpl2Plus;
++    platforms = platforms.unix;
++    maintainers = with maintainers; [ normalcea ];
 +  };
-+})
++}

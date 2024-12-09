@@ -1,40 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_tmuxPlugins.session-wizard_1.3.1_=E2=86=92_1.4.?= =?utf-8?q?0?=
-Date: Mon, 09 Dec 2024 08:19:47 +0000
-Message-ID: <363496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/zapret: remove maintainer
+Date: Mon, 09 Dec 2024 08:22:14 +0000
+Message-ID: <363494.merged.1733732534@nixpkgs.nixlore.dev>
+In-Reply-To: <363494@nixpkgs.nixlore.dev>
+References: <363494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/363496
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363494
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Package Information
-
-- Package name: tmuxPlugins.session-wizard
-- Latest released version: 1.4.0
-- Current version on the unstable channel: 1.3.1
-- Current version on the stable/release channel: 1.2.0
-
-## Checklist
-
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-## Notify maintainers
-
-@mandos
-
----
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/363496
+Merged into master as 827f43390e6fd206df3a433058d0c534d2cbd18d.

@@ -1,15 +1,17 @@
-From: "saipavanc" <saipavanc@users.noreply.github.com>
+From: "mimame" <mimame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unable to connect to gpclient on nixos unstable
-Date: Mon, 09 Dec 2024 22:46:10 +0000
-Message-ID: <363340.c2529698106@nixpkgs.nixlore.dev>
-In-Reply-To: <363340@nixpkgs.nixlore.dev>
-References: <363340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] carapace: 1.0.7 -> 1.1.0
+Date: Mon, 09 Dec 2024 22:49:07 +0000
+Message-ID: <363422.r2490288322@nixpkgs.nixlore.dev>
+In-Reply-To: <363422@nixpkgs.nixlore.dev>
+References: <363422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/363340#issuecomment-2529698106
-X-GitHub-Login: saipavanc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363422#pullrequestreview-2490288322
+X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@m1dugh thanks for the suggestion. I will give that a try sometime.
+Approved.
+
+Reviewed-by: mimame <mimame@users.noreply.github.com>

@@ -1,39 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] minigalaxy: 1.3.0 -> 1.3.1
-Date: Mon, 09 Dec 2024 13:56:44 +0000
-Message-ID: <363586.patch.cace7bca604f@nixpkgs.nixlore.dev>
-In-Reply-To: <363586@nixpkgs.nixlore.dev>
-References: <363586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.dirigera: 1.2.1 -> 1.2.2
+Date: Mon, 09 Dec 2024 13:59:48 +0000
+Message-ID: <363583.c2528039853@nixpkgs.nixlore.dev>
+In-Reply-To: <363583@nixpkgs.nixlore.dev>
+References: <363583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363586/commits/cace7bca604f7027b2d9436f58e4a7c06bad8581
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363583#issuecomment-2528039853
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mi/minigalaxy/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/mi/minigalaxy/package.nix b/pkgs/by-name/mi/minigalaxy/package.nix
-index a20ed2d48b84..247055d1ec1c 100644
---- a/pkgs/by-name/mi/minigalaxy/package.nix
-+++ b/pkgs/by-name/mi/minigalaxy/package.nix
-@@ -15,13 +15,13 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "minigalaxy";
--  version = "1.3.0";
-+  version = "1.3.1";
- 
-   src = fetchFromGitHub {
-     owner = "sharkwouter";
-     repo = "minigalaxy";
--    rev = "refs/tags/${version}";
--    hash = "sha256-CMPBKnNrcjHVpsbBjY97FiygEJNG9jKHR/LoVMfuxG4=";
-+    tag = version;
-+    hash = "sha256-nxWJm+CkxZqRMUYQA0ZJKOb2fD1tPYXnYhy+DOnDbkQ=";
-   };
- 
-   patches = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 363583`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- home-assistant-custom-components.dirigera_platform
+
+  :white_check_mark: 4 packages built:
+
+- python311Packages.dirigera
+- python311Packages.dirigera.dist
+- python312Packages.dirigera
+- python312Packages.dirigera.dist

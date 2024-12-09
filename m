@@ -1,17 +1,15 @@
 From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tinty: init at 0.23.0
-Date: Mon, 09 Dec 2024 23:42:19 +0000
-Message-ID: <363568.r2490369223@nixpkgs.nixlore.dev>
+Date: Mon, 09 Dec 2024 23:42:30 +0000
+Message-ID: <363568.merged.1733787750@nixpkgs.nixlore.dev>
 In-Reply-To: <363568@nixpkgs.nixlore.dev>
 References: <363568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363568#pullrequestreview-2490369223
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363568
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: getchoo <getchoo@users.noreply.github.com>
+Merged into master as 756a7e1169404877986985227cb82d165133d38a.

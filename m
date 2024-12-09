@@ -1,27 +1,17 @@
-From: "rvl" <rvl@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/rtkit: Add option for rtkit-daemon command-line args
-Date: Fri, 06 Dec 2024 04:45:50 +0000
-Message-ID: <299696.rc1872579276@nixpkgs.nixlore.dev>
-In-Reply-To: <299696.rc1869291782@nixpkgs.nixlore.dev>
-References: <299696@nixpkgs.nixlore.dev> <299696.rc1869291782@nixpkgs.nixlore.dev>
+Date: Mon, 09 Dec 2024 17:49:07 +0000
+Message-ID: <299696.r2489560610@nixpkgs.nixlore.dev>
+In-Reply-To: <299696@nixpkgs.nixlore.dev>
+References: <299696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299696#discussion_r1872579276
-X-GitHub-Login: rvl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299696#pullrequestreview-2489560610
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/rtkit.nix b/nixos/modules/security/rtkit.nix
-> @@ -20,19 +24,38 @@ with lib;
-> [...]
-> +    services.dbus.packages = [ package ];
->  
-> -    systemd.packages = [ pkgs.rtkit ];
-> +    systemd.packages = [ package ];
->  
-> -    services.dbus.packages = [ pkgs.rtkit ];
-> +    systemd.services.rtkit-daemon = {
-> +      serviceConfig.ExecStart = [
+Approved.
 
-I have added a comment on the `""`.
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

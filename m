@@ -1,38 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sylvainf911" <sylvainf911@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] steampipePackages.steampipe-plugin-aws: 1.3.0 -> 1.4.0
-Date: Mon, 09 Dec 2024 15:07:08 +0000
-Message-ID: <363606.patch.0ae50bd8e767@nixpkgs.nixlore.dev>
-In-Reply-To: <363606@nixpkgs.nixlore.dev>
-References: <363606@nixpkgs.nixlore.dev>
+Subject: Documentation: kea DHCP need Subnet ID in configuration for NixOS 24.11
+Date: Mon, 09 Dec 2024 15:09:09 +0000
+Message-ID: <363607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363606/commits/0ae50bd8e7673ecbaa8167b710260462ebfdc5f3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/363607
+X-GitHub-Login: sylvainf911
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../misc/steampipe-packages/steampipe-plugin-aws/default.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Problem
 
-diff --git a/pkgs/tools/misc/steampipe-packages/steampipe-plugin-aws/default.nix b/pkgs/tools/misc/steampipe-packages/steampipe-plugin-aws/default.nix
-index 17461db9411f..5be503769b5d 100644
---- a/pkgs/tools/misc/steampipe-packages/steampipe-plugin-aws/default.nix
-+++ b/pkgs/tools/misc/steampipe-packages/steampipe-plugin-aws/default.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule rec {
-   pname = "steampipe-plugin-aws";
--  version = "1.3.0";
-+  version = "1.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "turbot";
-     repo = "steampipe-plugin-aws";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-VgRt7DODpDqxlkO8oSX948ZpHR6s11LxYYaQZx6St98=";
-+    hash = "sha256-KJsZZLjZj+p18HRXY+rQ9ooonxxTavmXi1ISA4mR26s=";
-   };
- 
-   vendorHash = "sha256-RM/bsoQTbOj/NKr16GsCQWCxV0f7pYYf2aYcWGghGEQ=";
+When upgrading from NixOS 24.05 to 24.11, Kea DHCP Server did not start anymore.
+
+The errror `subnet configuration failed: missing parameter 'id'` in the logs shows the problem. `id` parameter is now mandatory in version 2.6.
+
+## Proposal
+
+Add a in the changelog of 24.11 that you need to add the subnet id on each subnet section.
+```
+services.kea.dhcp4 = {                                                                                                                                                                                             
+  enable = true;                                                                                                                                                                                                   
+  settings = {                                                                                                                                                                                                     
+    subnet4 = [                                                                                         
+      {                                                                                                 
+        id = 1;                       
+        subnet = "192.168.1.0/24";
+      }
+    ];
+  };
+};
+```
+Reference: https://kb.isc.org/docs/changes-to-be-aware-of-when-migrating-to-kea-2-6-0
+
+## Checklist
+
+- [X] checked [latest Nixpkgs manual] \([source][nixpkgs-source]) and [latest NixOS manual] \([source][nixos-source])
+- [X] checked [open documentation issues] for possible duplicates
+- [X] checked [open documentation pull requests] for possible solutions
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[latest Nixpkgs manual]: https://nixos.org/manual/nixpkgs/unstable/
+[latest NixOS manual]: https://nixos.org/manual/nixos/unstable/
+[nixpkgs-source]: https://github.com/NixOS/nixpkgs/tree/master/doc
+[nixos-source]: https://github.com/NixOS/nixpkgs/tree/master/nixos/doc/manual
+[open documentation issues]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%229.needs%3A+documentation%22
+[open documentation pull requests]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+documentation%22%2C%226.topic%3A+documentation%22
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/363607

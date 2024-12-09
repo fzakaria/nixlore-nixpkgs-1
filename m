@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] blasfeo: 0.1.4 -> 0.1.4.1
-Date: Mon, 09 Dec 2024 18:30:38 +0000
-Message-ID: <363678.patch.597095c55119@nixpkgs.nixlore.dev>
-In-Reply-To: <363678@nixpkgs.nixlore.dev>
-References: <363678@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport staging-24.11] python312Packages.pbr: fix python 3.12 compatibility; python312Packages.openstackdocstheme: allow for python 3.12; openstack for python 3.12
+Date: Mon, 09 Dec 2024 18:33:10 +0000
+Message-ID: <363679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363678/commits/597095c55119e6884e736bd451331559338bfb33
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363679
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bl/blasfeo/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `staging-24.11`, triggered by a label in #362467.
 
-diff --git a/pkgs/by-name/bl/blasfeo/package.nix b/pkgs/by-name/bl/blasfeo/package.nix
-index d3c1a6ce97df..f7b28c0823d9 100644
---- a/pkgs/by-name/bl/blasfeo/package.nix
-+++ b/pkgs/by-name/bl/blasfeo/package.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "blasfeo";
--  version = "0.1.4";
-+  version = "0.1.4.1";
- 
-   src = fetchFromGitHub {
-     owner = "giaf";
-     repo = "blasfeo";
-     rev = finalAttrs.version;
--    hash = "sha256-Qm6N1PeWZtS9H5ZuL31NbsctpZiJaGI7bfSPMUmI2BQ=";
-+    hash = "sha256-peopXTJejgqS/DL4h52h1vVJe6jjWPQb6x/9SPvFl6k=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/363679
+base-commit: 19f9875fadd8a018b040e20ac363936f6424525b

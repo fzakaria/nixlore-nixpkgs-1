@@ -1,27 +1,15 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] powertabeditor: init at 2.0.21
-Date: Mon, 09 Dec 2024 21:38:25 +0000
-Message-ID: <363611.rc1876797183@nixpkgs.nixlore.dev>
-In-Reply-To: <363611.rc1876773355@nixpkgs.nixlore.dev>
-References: <363611@nixpkgs.nixlore.dev> <363611.rc1876773355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] ci: Update pinned Nixpkgs
+Date: Mon, 09 Dec 2024 21:39:36 +0000
+Message-ID: <363668.merged.1733780376@nixpkgs.nixlore.dev>
+In-Reply-To: <363668@nixpkgs.nixlore.dev>
+References: <363668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363611#discussion_r1876797183
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363668
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/po/powertabeditor/package.nix b/pkgs/by-name/po/powertabeditor/package.nix
-> @@ -0,0 +1,60 @@
-> [...]
-> +  ];
-> +
-> +  passthru.updateScript = nix-update-script { };
-> +
-> +  meta = {
-> +    description = "View and edit guitar tablature";
-> +    homepage = "https://powertab.github.io/";
-> +    changelog = "https://github.com/powertab/powertabeditor/blob/${finalAttrs.src.rev}/CHANGELOG.md";
-
-Huh. I thought they simply set `rev` to be `refs/tags/${tag}` as a polyfill - feels like an oversight to me
+Merged into release-24.11 as 9d08a36e7a21e068199e75e1db248c4784177357.

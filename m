@@ -1,15 +1,26 @@
-From: "mgttlinger" <mgttlinger@users.noreply.github.com>
+From: "SebTM" <SebTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typos: 1.28.1 -> 1.28.2
-Date: Mon, 09 Dec 2024 11:22:15 +0000
-Message-ID: <363521.c2527646679@nixpkgs.nixlore.dev>
-In-Reply-To: <363521@nixpkgs.nixlore.dev>
-References: <363521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] publii: 0.45.2 -> 0.46.2
+Date: Mon, 09 Dec 2024 11:22:20 +0000
+Message-ID: <363093.c2527646836@nixpkgs.nixlore.dev>
+In-Reply-To: <363093@nixpkgs.nixlore.dev>
+References: <363093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363521#issuecomment-2527646679
-X-GitHub-Login: mgttlinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363093#issuecomment-2527646836
+X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Somehow `nixpkgs-review` runs out of memory on my machine although I believe the issue is unrelated to this PR.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 363093`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- publii

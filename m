@@ -1,22 +1,17 @@
-From: "erdnaxe" <erdnaxe@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nextcloud Memories App logging multiple errors and automatic indexing does not work
-Date: Sun, 08 Dec 2024 18:32:43 +0000
-Message-ID: <345267.c2526312531@nixpkgs.nixlore.dev>
-In-Reply-To: <345267@nixpkgs.nixlore.dev>
-References: <345267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Chatterino7: init at 7.5.1
+Date: Mon, 09 Dec 2024 06:20:09 +0000
+Message-ID: <345298.c2527037131@nixpkgs.nixlore.dev>
+In-Reply-To: <345298@nixpkgs.nixlore.dev>
+References: <345298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345267#issuecomment-2526312531
-X-GitHub-Login: erdnaxe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345298#issuecomment-2527037131
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The fix seems to work on my side, using the following:
-```nix
-  services.nextcloud.settings = {
-      "memories.exiftool_no_local" = false;
-      "memories.exiftool" = "${lib.getExe pkgs.exiftool}";
-    };
-  };
-```
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2141

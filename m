@@ -1,15 +1,17 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libbraiding: 1.2 -> 1.3
-Date: Mon, 09 Dec 2024 10:32:02 +0000
-Message-ID: <352269.c2527533035@nixpkgs.nixlore.dev>
-In-Reply-To: <352269@nixpkgs.nixlore.dev>
-References: <352269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcap: 2.70 -> 2.73
+Date: Mon, 09 Dec 2024 22:32:00 +0000
+Message-ID: <352292.c2529676051@nixpkgs.nixlore.dev>
+In-Reply-To: <352292@nixpkgs.nixlore.dev>
+References: <352292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352269#issuecomment-2527533035
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352292#issuecomment-2529676051
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, the file got moved to `by-name`, I see. I will open a manual update PR then.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4939

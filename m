@@ -1,13 +1,13 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] Fix cross eval issues
-Date: Mon, 09 Dec 2024 19:22:09 +0000
-Message-ID: <362546.rc1876553861@nixpkgs.nixlore.dev>
+Date: Mon, 09 Dec 2024 19:25:39 +0000
+Message-ID: <362546.rc1876561728@nixpkgs.nixlore.dev>
 In-Reply-To: <362546.rc1876515540@nixpkgs.nixlore.dev>
 References: <362546@nixpkgs.nixlore.dev> <362546.rc1876515540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362546#discussion_r1876553861
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362546#discussion_r1876561728
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  targetDarwinPlatform = if (targetPlatform.darwinPlatform != null) then targetPlatform.darwinPlatform else "null";
 
-I don't think so, but it was still being evaluated, see commit msg.
+Maybe the `hostPlatform.isDarwin` check surrounding the second `targetDarwinPlatform` is also wrong?

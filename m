@@ -1,15 +1,19 @@
-From: "cfhammill" <cfhammill@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.flash-attn: init at 2.6.3
-Date: Mon, 09 Dec 2024 02:55:15 +0000
-Message-ID: <344306.closed.1733712915@nixpkgs.nixlore.dev>
-In-Reply-To: <344306@nixpkgs.nixlore.dev>
-References: <344306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.types: attrsWith named placeholder
+Date: Mon, 09 Dec 2024 14:32:32 +0000
+Message-ID: <344216.r2488971972@nixpkgs.nixlore.dev>
+In-Reply-To: <344216@nixpkgs.nixlore.dev>
+References: <344216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344306
-X-GitHub-Login: cfhammill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344216#pullrequestreview-2488971972
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed it together with @hsjobeki in a call, looking good, let's merge!
+
+Reviewed-by: infinisil <infinisil@users.noreply.github.com>

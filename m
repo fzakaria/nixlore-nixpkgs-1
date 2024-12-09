@@ -1,54 +1,49 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "Johannes Kirschbauer" <hsjobeki@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lib.types: chore use consistent payload form
-Date: Mon, 09 Dec 2024 13:10:50 +0000
-Message-ID: <363565@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lib.types: chore use consistent payload form
+Date: Mon, 09 Dec 2024 13:10:51 +0000
+Message-ID: <363565.patch.f407f6f57ec1@nixpkgs.nixlore.dev>
+In-Reply-To: <363565@nixpkgs.nixlore.dev>
+References: <363565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363565
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363565/commits/f407f6f57ec12cfe1c5bf2de531cd8c3d601332d
 X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use `attributeSet` for `functor.payload` consistently. This reduces complexity and allows to move generic logic for payload handling out of the individual types.
-
-`types.separatedString`
-`types.enum`
-
-Are the only ones that don't use attribute sets for their payload.
-
-I'd like to introduce this convention. Maybe we should add a CI check.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ lib/types.nix | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/363565
-base-commit: 5ed5910063937562d7add4e47d8e4b0140e5dbde
+diff --git a/lib/types.nix b/lib/types.nix
+index dd1e8ab9d016..4ddd36c97520 100644
+--- a/lib/types.nix
++++ b/lib/types.nix
+@@ -475,9 +475,10 @@ rec {
+       check = isString;
+       merge = loc: defs: concatStringsSep sep (getValues defs);
+       functor = (defaultFunctor name) // {
+-        payload = sep;
+-        binOp = sepLhs: sepRhs:
+-          if sepLhs == sepRhs then sepLhs
++        payload = { inherit sep; };
++        type = payload: types.separatedString payload.sep;
++        binOp = lhs: rhs:
++          if lhs.sep == rhs.sep then { inherit (lhs) sep; }
+           else null;
+       };
+     };
+@@ -1014,7 +1015,11 @@ rec {
+           else "conjunction";
+         check = flip elem values;
+         merge = mergeEqualOption;
+-        functor = (defaultFunctor name) // { payload = values; binOp = a: b: unique (a ++ b); };
++        functor = (defaultFunctor name) // {
++          payload = { inherit values; };
++          type = payload: types.enum payload.values;
++          binOp = a: b: { values = unique (a.values ++ b.values); };
++        };
+       };
+ 
+     # Either value of type `t1` or `t2`.

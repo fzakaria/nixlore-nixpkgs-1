@@ -1,24 +1,17 @@
-From: "peperunas" <peperunas@users.noreply.github.com>
+From: "peat-psuwit" <peat-psuwit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bug(wyoming-faster-whisper): ValueError: This CTranslate2 package was not compiled with CUDA support
-Date: Mon, 09 Dec 2024 16:53:47 +0000
-Message-ID: <363601.c2528705800@nixpkgs.nixlore.dev>
-In-Reply-To: <363601@nixpkgs.nixlore.dev>
-References: <363601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kimai: 2.24.0 -> 2.26.0
+Date: Mon, 09 Dec 2024 16:56:27 +0000
+Message-ID: <363640.c2528728875@nixpkgs.nixlore.dev>
+In-Reply-To: <363640@nixpkgs.nixlore.dev>
+References: <363640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/363601#issuecomment-2528705800
-X-GitHub-Login: peperunas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363640#issuecomment-2528728875
+X-GitHub-Login: peat-psuwit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nvidia_uvm` is indeed loaded:
+@NixOS/nixpkgs-merge-bot merge
 
-```
-nvidia_drm            139264  46
-nvidia_modeset       1671168  25 nvidia_drm
-nvidia_uvm           3837952  6
-nvidia              77504512  850 nvidia_uvm,nvidia_modeset
-video                  77824  2 asus_wmi,nvidia_modeset
-backlight              28672  3 video,asus_wmi,nvidia_modeset
-```
+This is the same content as #361666, but because it's made by a bot, I can merge it!

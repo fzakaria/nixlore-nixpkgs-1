@@ -1,16 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] chatzone-desktop: 5.2.1 -> 5.2.3
-Date: Mon, 09 Dec 2024 18:25:08 +0000
-Message-ID: <360941.c2529017929@nixpkgs.nixlore.dev>
+Date: Mon, 09 Dec 2024 18:25:22 +0000
+Message-ID: <360941.c2529018675@nixpkgs.nixlore.dev>
 In-Reply-To: <360941@nixpkgs.nixlore.dev>
 References: <360941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360941#issuecomment-2529017929
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360941#issuecomment-2529018675
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #363675
+Successfully created backport PR for `release-24.11`:
+- #363676

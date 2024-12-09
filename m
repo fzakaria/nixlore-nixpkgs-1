@@ -1,12 +1,12 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] immich-public-proxy: init at 1.5.4, nixos/immich-public-proxy: init module
-Date: Mon, 09 Dec 2024 00:26:44 +0000
-Message-ID: <362907.rc1875120303@nixpkgs.nixlore.dev>
+Date: Mon, 09 Dec 2024 00:27:06 +0000
+Message-ID: <362907.rc1875120431@nixpkgs.nixlore.dev>
 In-Reply-To: <362907.patch.62780717634c@nixpkgs.nixlore.dev>
 References: <362907@nixpkgs.nixlore.dev> <362907.patch.62780717634c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362907#discussion_r1875120303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362907#discussion_r1875120431
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,16 +15,16 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/im/immich-public-proxy/package.nix b/pkgs/by-name/im/immich-public-proxy/package.nix
 > @@ -0,0 +1,46 @@
 > [...]
-> +  buildNpmPackage,
-> +  fetchFromGitHub,
-> +  nixosTests,
 > +  nodejs,
 > +}:
 > +let
 > +  pname = "immich-public-proxy";
 > +  version = "1.5.3+unstable=2024-12-02";
+> +  repo = fetchFromGitHub {
+> +    owner = "alangrainger";
+> +    repo = pname;
 
 ```suggestion
-  version = "1.5.3-unstable-2024-12-02";
+    repo = "immich-public-proxy";
 ```
-see https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#versioning
+see https://github.com/NixOS/nixpkgs/issues/277994

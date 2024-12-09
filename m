@@ -1,15 +1,40 @@
-From: "nipsy" <nipsy@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: package openstackclient-full should include pysocks
-Date: Mon, 09 Dec 2024 18:52:16 +0000
-Message-ID: <363644.c2529094444@nixpkgs.nixlore.dev>
-In-Reply-To: <363644@nixpkgs.nixlore.dev>
-References: <363644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signalbackup-tools: 20241205 -> 20241216
+Date: Mon, 09 Dec 2024 18:53:25 +0000
+Message-ID: <363682.c2529097074@nixpkgs.nixlore.dev>
+In-Reply-To: <363682@nixpkgs.nixlore.dev>
+References: <363682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/363644#issuecomment-2529094444
-X-GitHub-Login: nipsy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363682#issuecomment-2529097074
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yep, PR works great!  Thanks for all your work and input.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 363682`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- signalbackup-tools
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- signalbackup-tools
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- signalbackup-tools

@@ -1,32 +1,57 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] nixos/home-assistant: add reference to signal handling section
-Date: Mon, 09 Dec 2024 18:02:13 +0000
-Message-ID: <363666.patch.ee59cca0f104@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] nixos/tests/home-assistant: fix reload expectations
+Date: Mon, 09 Dec 2024 18:02:14 +0000
+Message-ID: <363666.patch.be150023f7c3@nixpkgs.nixlore.dev>
 In-Reply-To: <363666@nixpkgs.nixlore.dev>
 References: <363666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363666/commits/ee59cca0f10442ec9fdc5fb7b1cec0fdf4b5cfb6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363666/commits/be150023f7c379c61bdef5f8bbfbd48c12ee90ad
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/home-automation/home-assistant.nix | 3 +++
- 1 file changed, 3 insertions(+)
+When sending SIGHUP to hass it will exit with code 100, which is the
+codified exit code to trigger a restart. This is useful, because it can
+allow triggering a restart from within the frontend.
 
-diff --git a/nixos/modules/services/home-automation/home-assistant.nix b/nixos/modules/services/home-automation/home-assistant.nix
-index 2b9113eabdc5..599d33724ad3 100644
---- a/nixos/modules/services/home-automation/home-assistant.nix
-+++ b/nixos/modules/services/home-automation/home-assistant.nix
-@@ -720,6 +720,9 @@ in {
-         Group = "hass";
-         WorkingDirectory = cfg.configDir;
-         Restart = "on-failure";
-+
-+        # Signal handling
-+        # homeassistant/helpers/signal.py
-         RestartForceExitStatus = "100";
-         SuccessExitStatus = "100";
-         KillSignal = "SIGINT";
+It was previously assumed that it would result in a reload, which would
+keep the same interpreter process intact. That is not the case and so the
+assumption that the PID would stay the same was flawed and only succeeded
+due to race conditions.
+---
+ nixos/tests/home-assistant.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/nixos/tests/home-assistant.nix b/nixos/tests/home-assistant.nix
+index 47902fa4e134..5ff142b08d7a 100644
+--- a/nixos/tests/home-assistant.nix
++++ b/nixos/tests/home-assistant.nix
+@@ -206,21 +206,21 @@ in {
+     with subtest("Check extra components are considered in systemd unit hardening"):
+         hass.succeed("systemctl show -p DeviceAllow home-assistant.service | grep -q char-ttyUSB")
+ 
+-    with subtest("Check service reloads when configuration changes"):
++    with subtest("Check service restart from SIGHUP"):
+         pid = hass.succeed("systemctl show --property=MainPID home-assistant.service")
+         cursor = get_journal_cursor()
+         hass.succeed("${system}/specialisation/differentName/bin/switch-to-configuration test")
+-        new_pid = hass.succeed("systemctl show --property=MainPID home-assistant.service")
+-        assert pid == new_pid, "The PID of the process should not change between process reloads"
+         wait_for_homeassistant(cursor)
++        new_pid = hass.succeed("systemctl show --property=MainPID home-assistant.service")
++        assert pid != new_pid, "The PID of the process must change after sending SIGHUP"
+ 
+     with subtest("Check service restarts when dependencies change"):
+         pid = new_pid
+         cursor = get_journal_cursor()
+         hass.succeed("${system}/specialisation/newFeature/bin/switch-to-configuration test")
+-        new_pid = hass.succeed("systemctl show --property=MainPID home-assistant.service")
+-        assert pid != new_pid, "The PID of the process should change when its PYTHONPATH changess"
+         wait_for_homeassistant(cursor)
++        new_pid = hass.succeed("systemctl show --property=MainPID home-assistant.service")
++        assert pid != new_pid, "The PID of the process must change when its PYTHONPATH changess"
+ 
+     with subtest("Check that new components get setup after restart"):
+         journal = get_journal_since(cursor)

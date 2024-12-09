@@ -1,32 +1,17 @@
-From: "Marcel" <34819524+MarcelCoding@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/librenms: order librenms-setup after network.target
-Date: Mon, 09 Dec 2024 20:15:36 +0000
-Message-ID: <363706.patch.8153ad4458f0@nixpkgs.nixlore.dev>
-In-Reply-To: <363706@nixpkgs.nixlore.dev>
-References: <363706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ktailctl: 0.18.1 -> 0.18.2
+Date: Mon, 09 Dec 2024 20:16:10 +0000
+Message-ID: <363671.r2489987194@nixpkgs.nixlore.dev>
+In-Reply-To: <363671@nixpkgs.nixlore.dev>
+References: <363671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363706/commits/8153ad4458f0d71420f710705598c13da39a07f7
-X-GitHub-Login: MarcelCoding
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363671#pullrequestreview-2489987194
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-librenms-setup requires database access; when deploying databases externally, networking is required.
----
- nixos/modules/services/monitoring/librenms.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/nixos/modules/services/monitoring/librenms.nix b/nixos/modules/services/monitoring/librenms.nix
-index eb3504f8c990..918c01ebaf22 100644
---- a/nixos/modules/services/monitoring/librenms.nix
-+++ b/nixos/modules/services/monitoring/librenms.nix
-@@ -514,7 +514,7 @@ in
-     systemd.services.librenms-setup = {
-       description = "Preparation tasks for LibreNMS";
-       before = [ "phpfpm-librenms.service" ];
--      after = [ "systemd-tmpfiles-setup.service" ]
-+      after = [ "systemd-tmpfiles-setup.service" "network.target" ]
-         ++ (lib.optional (cfg.database.host == "localhost") "mysql.service");
-       wantedBy = [ "multi-user.target" ];
-       restartTriggers = [ package configFile ];
+Reviewed-by: drupol <drupol@users.noreply.github.com>

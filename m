@@ -1,46 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] protoc-gen-es: 2.2.2 -> 2.2.3
-Date: Mon, 09 Dec 2024 14:01:55 +0000
-Message-ID: <363588.patch.4b7991531188@nixpkgs.nixlore.dev>
-In-Reply-To: <363588@nixpkgs.nixlore.dev>
-References: <363588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.asyncinotify: 4.1.0 -> 4.2.0
+Date: Mon, 09 Dec 2024 14:05:51 +0000
+Message-ID: <363584.c2528058236@nixpkgs.nixlore.dev>
+In-Reply-To: <363584@nixpkgs.nixlore.dev>
+References: <363584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363588/commits/4b79915311883e9e6faab0bf3da464fc70bc6467
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363584#issuecomment-2528058236
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/protoc-gen-es/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pr/protoc-gen-es/package.nix b/pkgs/by-name/pr/protoc-gen-es/package.nix
-index 1ed13325e665..da7cc12d70dd 100644
---- a/pkgs/by-name/pr/protoc-gen-es/package.nix
-+++ b/pkgs/by-name/pr/protoc-gen-es/package.nix
-@@ -7,20 +7,20 @@
- 
- buildNpmPackage rec {
-   pname = "protoc-gen-es";
--  version = "2.2.2";
-+  version = "2.2.3";
- 
-   src = fetchFromGitHub {
-     owner = "bufbuild";
-     repo = "protobuf-es";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-yeGPtSfxq9bNhWgLEbt6lT7B1CNEgJS0E9hxwHa/Lfw=";
-+    hash = "sha256-ECTra+uT5yEdTbi9kyrdseZQmcctPzCkDIkjX54Zc5Y=";
- 
-     postFetch = ''
-       ${lib.getExe npm-lockfile-fix} $out/package-lock.json
-     '';
-   };
- 
--  npmDepsHash = "sha256-2PcpDF5ohPu92TkMjg2NyXAvPt+yZuAtLHYkGuE7TRo=";
-+  npmDepsHash = "sha256-a6kc0FkmDH71XH7GbEo7lWBC0HrXu8+WdS0b922RV0M=";
- 
-   npmWorkspace = "packages/protoc-gen-es";
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 363584`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python311Packages.asyncinotify
+- python311Packages.asyncinotify.dist
+- python312Packages.asyncinotify
+- python312Packages.asyncinotify.dist

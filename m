@@ -1,27 +1,23 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tenere: init at 0.11.2
-Date: Mon, 09 Dec 2024 22:53:23 +0000
-Message-ID: <363556.rc1876875091@nixpkgs.nixlore.dev>
-In-Reply-To: <363556.patch.f6e3bac0a018@nixpkgs.nixlore.dev>
-References: <363556@nixpkgs.nixlore.dev> <363556.patch.f6e3bac0a018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] kryptor: .NET 6 -> 8
+Date: Mon, 09 Dec 2024 22:55:14 +0000
+Message-ID: <363629.rc1876876687@nixpkgs.nixlore.dev>
+In-Reply-To: <363629.patch.2d8de12e2d4c@nixpkgs.nixlore.dev>
+References: <363629@nixpkgs.nixlore.dev> <363629.patch.2d8de12e2d4c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363556#discussion_r1876875091
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363629#discussion_r1876876687
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/te/tenere/package.nix b/pkgs/by-name/te/tenere/package.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +  };
-> +  cargoHash = "sha256-szYiPunSgnzSXkkYL2xPgieF2ArkTjDjCAfN8OGmZeQ=";
+> diff --git a/pkgs/by-name/kr/kryptor/update.sh b/pkgs/by-name/kr/kryptor/update.sh
+> @@ -0,0 +1,15 @@
+> +#!/usr/bin/env nix-shell
+> +#!nix-shell --pure -i bash -p nix cacert curl jq common-updater-scripts
+> +set -euo pipefail
 > +
-> +  nativeBuildInputs = [ makeWrapper ];
-> +
-> +  CARGO_PROFILE_RELEASE_LTO = "fat";
-> +  CARGO_PROFILE_RELEASE_STRIP = "true";
-> +  CARGO_PROFILE_RELEASE_CODEGEN_UNITS = "1";
+> +new_version="$(curl -s "https://api.github.com/repos/samuel-lucas6/Kryptor/releases?per_page=1" | jq -r '.[0].tag_name | ltrimstr("v")')"
 
-I don't think we should enable these if upstream doesn't by default -- especially when the fat LTO can be so taxing
+Is there a reason not to just use `nix-update-script` here?

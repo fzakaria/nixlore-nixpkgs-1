@@ -1,16 +1,28 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Update jdreaver email, remove as prowlarr maintainer
-Date: Mon, 09 Dec 2024 16:41:38 +0000
-Message-ID: <362954.c2528650735@nixpkgs.nixlore.dev>
-In-Reply-To: <362954@nixpkgs.nixlore.dev>
-References: <362954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gimpPlugins.{bimp,gap}: fix build
+Date: Mon, 09 Dec 2024 16:59:42 +0000
+Message-ID: <362644.c2528751995@nixpkgs.nixlore.dev>
+In-Reply-To: <362644@nixpkgs.nixlore.dev>
+References: <362644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362954#issuecomment-2528650735
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362644#issuecomment-2528751995
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #363639
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 362644`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- gimp-with-plugins
+- gimpPlugins.bimp
+- gimpPlugins.gap

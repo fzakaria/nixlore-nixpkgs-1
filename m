@@ -1,40 +1,28 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "hauskens" <hauskens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] unblob: init at 25.1.8
-Date: Mon, 09 Dec 2024 22:19:45 +0000
-Message-ID: <345554.r2490137017@nixpkgs.nixlore.dev>
-In-Reply-To: <345554@nixpkgs.nixlore.dev>
-References: <345554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Chatterino7: init at 7.5.1
+Date: Mon, 09 Dec 2024 22:24:56 +0000
+Message-ID: <345298.rc1876848519@nixpkgs.nixlore.dev>
+In-Reply-To: <345298.rc1876350136@nixpkgs.nixlore.dev>
+References: <345298@nixpkgs.nixlore.dev> <345298.rc1876350136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345554#pullrequestreview-2490137017
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345298#discussion_r1876848519
+X-GitHub-Login: hauskens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -33845,9 +33845,7 @@ with pkgs;
+>      xwaylandSupport = false;
+>    };
+>  
+> -  chatterino2 = callPackage ../applications/networking/instant-messengers/chatterino2 {
+> -    stdenv = if stdenv.hostPlatform.isDarwin then darwin.apple_sdk_11_0.stdenv else stdenv;
+> -  };
+> +  inherit (callPackages ../applications/networking/instant-messengers/chatterino2 { } ) chatterino2 chatterino2-unstable chatterino7 chatterino7-unstable;
 
-Thanks! Mostly LGTM, just a few nits
+Hi, thanks for the input!
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 345554`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 11 packages built:
-
-- python311Packages.pyfatfs
-- python311Packages.pyfatfs.dist
-- python311Packages.unblob-native
-- python311Packages.unblob-native.dist
-- python312Packages.pyfatfs
-- python312Packages.pyfatfs.dist
-- python312Packages.unblob-native
-- python312Packages.unblob-native.dist
-- simg2img
-- unblob
-- unblob.dist
+It is quite normal for people to choose the ["nightly builds"](https://github.com/Chatterino/chatterino2#nightly-build) if they experience any issues as it takes a while between versioned releases. Last release was at [April 24](https://github.com/Chatterino/chatterino2/releases/tag/v2.5.1). 
+I followed the [nixpkgs versioning guidelines](https://github.com/NixOS/nixpkgs/tree/master/pkgs#versioning)

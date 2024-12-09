@@ -1,60 +1,64 @@
-From: "azuwis" <azuwis@users.noreply.github.com>
+From: "Zhong Jianxin" <azuwis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] steam-devices-udev-rules: init at 1.0.0.61-unstable-2024-05-22; nixos/hardware.steam-hardware: use steam-devices-udev-rules
-Date: Mon, 09 Dec 2024 12:59:36 +0000
-Message-ID: <363563@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] steam-devices-udev-rules: init at 1.0.0.61-unstable-2024-05-22
+Date: Mon, 09 Dec 2024 12:59:37 +0000
+Message-ID: <363563.patch.afb7ab02601a@nixpkgs.nixlore.dev>
+In-Reply-To: <363563@nixpkgs.nixlore.dev>
+References: <363563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363563
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363563/commits/afb7ab02601af18ab8926149bb8b6575144c82ee
 X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- steam-devices-udev-rules: init at 1.0.0.61-unstable-2024-05-22
-- nixos/hardware.steam-hardware: use steam-devices-udev-rules
-
-ValveSoftware maintains an [udev rules repo][1] to help downstream distributions.
-
-`steam-devices-udev-rules` is created from that, and contains only udev rules.
-
-The udev rules contents are the some as `steam-unwrapped`.
-
-`hardware.steam-hardware.enable` option is also useful for apps like
-`cemu` and `rpcs3`, after this, it can be enabled without enabling
-`nixpkgs.config.allowUnfree` and installing `steam-unwrapped`.
-
-[1]: https://github.com/ValveSoftware/steam-devices
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../st/steam-devices-udev-rules/package.nix   | 39 +++++++++++++++++++
+ 1 file changed, 39 insertions(+)
+ create mode 100644 pkgs/by-name/st/steam-devices-udev-rules/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/363563
-base-commit: 323a11c6750483e5272e6a41bf9aad540987fa4e
+diff --git a/pkgs/by-name/st/steam-devices-udev-rules/package.nix b/pkgs/by-name/st/steam-devices-udev-rules/package.nix
+new file mode 100644
+index 000000000000..7290d0a5330a
+--- /dev/null
++++ b/pkgs/by-name/st/steam-devices-udev-rules/package.nix
+@@ -0,0 +1,39 @@
++{
++  lib,
++  stdenvNoCC,
++  fetchFromGitHub,
++  bash,
++  nix-update-script,
++}:
++
++stdenvNoCC.mkDerivation {
++  pname = "steam-devices-udev-rules";
++  version = "1.0.0.61-unstable-2024-05-22";
++
++  src = fetchFromGitHub {
++    owner = "ValveSoftware";
++    repo = "steam-devices";
++    rev = "e2971e45063f6b327ccedbf18e168bda6749155c";
++    hash = "sha256-kBqWw3TlCSWS7gJXgza2ghemypQ0AEg7NhWqAFnal04=";
++  };
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/lib/udev/rules.d/
++    cp *.rules $out/lib/udev/rules.d/
++    substituteInPlace $out/lib/udev/rules.d/*.rules --replace-warn "/bin/sh" "${bash}/bin/sh"
++
++    runHook postInstall
++  '';
++
++  passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
++
++  meta = with lib; {
++    description = "Udev rules list for gaming devices";
++    homepage = "https://github.com/ValveSoftware/steam-devices";
++    license = licenses.mit;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ azuwis ];
++  };
++}

@@ -1,24 +1,26 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/filesystems: assert when `label` and `device` are set simultaneously
-Date: Sun, 08 Dec 2024 23:52:34 +0000
-Message-ID: <362481.rc1875096301@nixpkgs.nixlore.dev>
-In-Reply-To: <362481.rc1875088784@nixpkgs.nixlore.dev>
-References: <362481@nixpkgs.nixlore.dev> <362481.rc1875088784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nebula: 1.9.4 -> 1.9.5
+Date: Mon, 09 Dec 2024 00:32:02 +0000
+Message-ID: <362508.c2526548078@nixpkgs.nixlore.dev>
+In-Reply-To: <362508@nixpkgs.nixlore.dev>
+References: <362508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362481#discussion_r1875096301
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362508#issuecomment-2526548078
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/tasks/filesystems.nix b/nixos/modules/tasks/filesystems.nix
-> @@ -354,7 +354,15 @@ in
->            options.
->          '';
->        }
-> -    ];
-> +    ] ++ lib.map (fs: {
-> +      assertion = fs.label != null -> fs.device == "/dev/disk/by-label/${fs.label}";
+## `nixpkgs-review` result
 
-You're right, done.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 362508`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nebula

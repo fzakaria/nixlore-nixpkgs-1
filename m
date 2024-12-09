@@ -1,20 +1,17 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] kryptor: .NET 6 -> 8
-Date: Mon, 09 Dec 2024 22:34:54 +0000
-Message-ID: <363629.rc1876857784@nixpkgs.nixlore.dev>
-In-Reply-To: <363629.rc1876849076@nixpkgs.nixlore.dev>
-References: <363629@nixpkgs.nixlore.dev> <363629.rc1876849076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] multipass: 1.14.0 -> 1.15.0
+Date: Mon, 09 Dec 2024 22:35:11 +0000
+Message-ID: <363626.r2490255325@nixpkgs.nixlore.dev>
+In-Reply-To: <363626@nixpkgs.nixlore.dev>
+References: <363626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363629#discussion_r1876857784
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363626#pullrequestreview-2490255325
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/kr/kryptor/update.sh b/pkgs/by-name/kr/kryptor/update.sh
-> @@ -0,0 +1,15 @@
-> +#!/usr/bin/env nix-shell
-> +#!nix-shell -i bash -p curl jq common-updater-scripts
+Changes requested.
 
-Why is `bash` needed? (also adding `nix` as the script uses `nix-instantiate`)
+Also is there a reason to be updating to a release candidate instead of waiting for a stable release?

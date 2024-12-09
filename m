@@ -1,27 +1,21 @@
-From: "kaindlnetwork" <kaindlnetwork@users.noreply.github.com>
+From: "griffi-gh" <griffi-gh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] earlyoom: Apply security recommendations from package maintainer (First attempt)
-Date: Mon, 09 Dec 2024 18:00:03 +0000
-Message-ID: <363597.rc1876447000@nixpkgs.nixlore.dev>
-In-Reply-To: <363597.rc1876326853@nixpkgs.nixlore.dev>
-References: <363597@nixpkgs.nixlore.dev> <363597.rc1876326853@nixpkgs.nixlore.dev>
+Subject: Re: uptime-kuma: attempt to write a readonly database
+Date: Mon, 09 Dec 2024 18:00:45 +0000
+Message-ID: <363663.c2528935403@nixpkgs.nixlore.dev>
+In-Reply-To: <363663@nixpkgs.nixlore.dev>
+References: <363663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363597#discussion_r1876447000
-X-GitHub-Login: kaindlnetwork
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/363663#issuecomment-2528935403
+X-GitHub-Login: griffi-gh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/system/earlyoom.nix b/nixos/modules/services/system/earlyoom.nix
-> @@ -149,25 +149,52 @@ in
-> [...]
-> +    ProtectKernelModules = "true";
-> +    ProtectKernelTunables = "true";
-> +    ProtectControlGroups = "true";
-> +    RestrictNamespaces = "true";
-> +    RestrictRealtime = "true";
-> +    LockPersonality = "true";
-> +    PrivateNetwork = "true";
-> +    IPAddressDeny = "true";
+> Did you override the derivation one way or another ? There is a patch that fix this. As far as I can tell (by running the NixOS test), master is not affected by this.
 
-I have applied your suggestion directly :D
+![image](https://github.com/user-attachments/assets/81ae6640-5bd8-46fd-a003-4ccffd86437a)
+
+all i have (right now) is this
+
+I have experimented with patching it to 2.0.0 before but that was sometime ago and i have completely cleaned the /var/lib/uptime-kuma dir since then

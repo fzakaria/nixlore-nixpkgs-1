@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] home-assistant-custom-components.huawei_solar: init at 1.4.1
-Date: Mon, 09 Dec 2024 16:37:46 +0000
-Message-ID: <360835.rc1876310186@nixpkgs.nixlore.dev>
+Date: Mon, 09 Dec 2024 16:37:52 +0000
+Message-ID: <360835.rc1876310325@nixpkgs.nixlore.dev>
 In-Reply-To: <360835.patch.54e768e5aee8@nixpkgs.nixlore.dev>
 References: <360835@nixpkgs.nixlore.dev> <360835.patch.54e768e5aee8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360835#discussion_r1876310186
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360835#discussion_r1876310325
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,7 +15,6 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/servers/home-assistant/custom-components/huawei_solar/package.nix b/pkgs/servers/home-assistant/custom-components/huawei_solar/package.nix
 > @@ -0,0 +1,33 @@
 > [...]
-> +  src = fetchFromGitHub {
 > +    inherit owner;
 > +    repo = "huawei_solar";
 > +    rev = version;
@@ -23,7 +22,8 @@ Content-Transfer-Encoding: 8bit
 > +  };
 > +
 > +  patchPhase = ''
+> +    mkdir -p custom_components/huawei_solar && \
 
 ```suggestion
-  postPatch = ''
+    mkdir -p custom_components/huawei_solar
 ```

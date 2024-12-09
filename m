@@ -1,15 +1,24 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "peperunas" <peperunas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] github-runner: fix wrong path in the config file
-Date: Mon, 09 Dec 2024 16:51:36 +0000
-Message-ID: <363638.c2528694121@nixpkgs.nixlore.dev>
-In-Reply-To: <363638@nixpkgs.nixlore.dev>
-References: <363638@nixpkgs.nixlore.dev>
+Subject: Re: bug(wyoming-faster-whisper): ValueError: This CTranslate2 package was not compiled with CUDA support
+Date: Mon, 09 Dec 2024 16:53:47 +0000
+Message-ID: <363601.c2528705800@nixpkgs.nixlore.dev>
+In-Reply-To: <363601@nixpkgs.nixlore.dev>
+References: <363601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363638#issuecomment-2528694121
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/363601#issuecomment-2528705800
+X-GitHub-Login: peperunas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@r-vdp The commit is showing up as 'unverified', because it was cherry-picked by the bot.  I think we can still merge this if you'd like, but you could potentially also do your own backport and sign it.
+`nvidia_uvm` is indeed loaded:
+
+```
+nvidia_drm            139264  46
+nvidia_modeset       1671168  25 nvidia_drm
+nvidia_uvm           3837952  6
+nvidia              77504512  850 nvidia_uvm,nvidia_modeset
+video                  77824  2 asus_wmi,nvidia_modeset
+backlight              28672  3 video,asus_wmi,nvidia_modeset
+```

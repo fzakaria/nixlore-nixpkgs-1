@@ -1,15 +1,19 @@
-From: "Yethal" <Yethal@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] oci-containers: consolidate capabilities interface
-Date: Mon, 09 Dec 2024 20:07:19 +0000
-Message-ID: <363574.c2529335772@nixpkgs.nixlore.dev>
-In-Reply-To: <363574@nixpkgs.nixlore.dev>
-References: <363574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/caddy: add environmentFile option
+Date: Mon, 09 Dec 2024 20:09:11 +0000
+Message-ID: <363694.r2489974405@nixpkgs.nixlore.dev>
+In-Reply-To: <363694@nixpkgs.nixlore.dev>
+References: <363694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363574#issuecomment-2529335772
-X-GitHub-Login: Yethal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363694#pullrequestreview-2489974405
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@benley @roberth Can we backport this to 24.11?
+Approved.
+
+Diff LGTM
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>

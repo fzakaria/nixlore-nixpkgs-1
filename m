@@ -1,51 +1,48 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buildEnv: fix bulder.pl (addPkg argument ignoreSingleFileOutputs)
-Date: Mon, 09 Dec 2024 20:26:35 +0000
-Message-ID: <363710@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildEnv: fix bulder.pl (addPkg argument ignoreSingleFileOutputs)
+Date: Mon, 09 Dec 2024 20:26:36 +0000
+Message-ID: <363710.patch.a99395832423@nixpkgs.nixlore.dev>
+In-Reply-To: <363710@nixpkgs.nixlore.dev>
+References: <363710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363710
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363710/commits/a993958324232eea0cbca6492015eb9ad82dbbd0
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR adds specifications of parameter ignoreSingleFileOutputs wherever calling the Perl function `addPkg` in `buildenv/builder.pl`.
-
-Now `vim.customize { vimrcConfig = { }; }` builds successfully.
-
-This is a leftover of #353752. Sorry for the breakage caused by my loose ends.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Specify the ignoreSingleFileOutputs parameter wherever calling addPkg.
 ---
+ pkgs/build-support/buildenv/builder.pl | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/363710
-base-commit: ceb62729d25a2342f13ef8dc203c444d21c7b75f
+diff --git a/pkgs/build-support/buildenv/builder.pl b/pkgs/build-support/buildenv/builder.pl
+index b620a89aee8f..7953032b09a7 100755
+--- a/pkgs/build-support/buildenv/builder.pl
++++ b/pkgs/build-support/buildenv/builder.pl
+@@ -240,6 +240,7 @@ for my $pkg (@{decode_json $pkgs}) {
+     for my $path (@{$pkg->{paths}}) {
+         addPkg($path,
+                $ENV{"ignoreCollisions"} eq "1",
++               $ENV{"ignoreSingleFileOutputs"} eq "1",
+                $ENV{"checkCollisionContents"} eq "1",
+                $pkg->{priority})
+            if -e $path;
+@@ -256,7 +257,7 @@ while (scalar(keys %postponed) > 0) {
+     my @pkgDirs = keys %postponed;
+     %postponed = ();
+     foreach my $pkgDir (sort @pkgDirs) {
+-        addPkg($pkgDir, 2, $ENV{"checkCollisionContents"} eq "1", $priorityCounter++);
++        addPkg($pkgDir, 2, $ENV{"ignoreSingleFileOutputs"} eq "1", $ENV{"checkCollisionContents"} eq "1", $priorityCounter++);
+     }
+ }
+ 
+@@ -268,6 +269,7 @@ if ($extraPathsFilePath) {
+         chomp $line;
+         addPkg($line,
+                $ENV{"ignoreCollisions"} eq "1",
++               $ENV{"ignoreSingleFileOutputs"} eq "1",
+                $ENV{"checkCollisionContents"} eq "1",
+                1000)
+             if -d $line;

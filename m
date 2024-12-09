@@ -1,31 +1,34 @@
 From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calls: 46.3 -> 47.0
-Date: Mon, 09 Dec 2024 17:59:52 +0000
-Message-ID: <363157.r2489588345@nixpkgs.nixlore.dev>
-In-Reply-To: <363157@nixpkgs.nixlore.dev>
-References: <363157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] golden-cheetah-bin: 3.6 -> 3.7DEV2410, add darwin
+Date: Mon, 09 Dec 2024 18:10:32 +0000
+Message-ID: <363290.rc1876460981@nixpkgs.nixlore.dev>
+In-Reply-To: <363290.patch.c9448252dd3c@nixpkgs.nixlore.dev>
+References: <363290@nixpkgs.nixlore.dev> <363290.patch.c9448252dd3c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363157#pullrequestreview-2489588345
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363290#discussion_r1876460981
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/go/golden-cheetah-bin/darwin.nix b/pkgs/by-name/go/golden-cheetah-bin/darwin.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +  };
+> +
+> +  nativeBuildInputs = [
+> +    makeWrapper
+> +    undmg
+> +  ];
+> +  dontBuild = true;
+> +  installPhase = ''
 
-## `nixpkgs-review` result
+```suggestion
+  ];
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+  dontBuild = true;
 
-Command: `nixpkgs-review pr 363157`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- calls
-- calls.devdoc
-
-Reviewed-by: getchoo <getchoo@users.noreply.github.com>
+  installPhase = ''
+```
+Nit

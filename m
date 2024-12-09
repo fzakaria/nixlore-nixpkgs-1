@@ -1,15 +1,18 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "Harbiinger" <Harbiinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.pbr: fix python 3.12 compatibility; python312Packages.openstackdocstheme: allow for python 3.12; openstack for python 3.12
-Date: Mon, 09 Dec 2024 11:15:35 +0000
-Message-ID: <362467.r2488495669@nixpkgs.nixlore.dev>
-In-Reply-To: <362467@nixpkgs.nixlore.dev>
-References: <362467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ankama-launcher: 3.12.24 -> 3.12.26
+Date: Mon, 09 Dec 2024 12:10:07 +0000
+Message-ID: <362515.c2527744756@nixpkgs.nixlore.dev>
+In-Reply-To: <362515@nixpkgs.nixlore.dev>
+References: <362515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362467#pullrequestreview-2488495669
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362515#issuecomment-2527744756
+X-GitHub-Login: Harbiinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I made a fix for jenkins-job-builder that isn't a mass-rebuild (https://github.com/NixOS/nixpkgs/pull/363535), so it can be distributed to users more quickly (and also fixes jenkins-job-builder _runtime_ deps). Please rebase on top of that?
+> Git push to origin failed for release-24.11 with exitcode 1
+
+Did it fail because it's an unfree package ? 
+[ofborg logs](https://logs.ofborg.org/?attempt_id=ca0f0eb8-69b7-4cf0-8efd-e0393b799094&key=nixos%2Fnixpkgs.362990)

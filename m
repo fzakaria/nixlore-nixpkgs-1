@@ -1,42 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] minify: 2.21.1 -> 2.21.2
-Date: Mon, 09 Dec 2024 08:18:21 +0000
-Message-ID: <363495.patch.c734fb7fd5ee@nixpkgs.nixlore.dev>
-In-Reply-To: <363495@nixpkgs.nixlore.dev>
-References: <363495@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_tmuxPlugins.session-wizard_1.3.1_=E2=86=92_1.4.?= =?utf-8?q?0?=
+Date: Mon, 09 Dec 2024 08:19:47 +0000
+Message-ID: <363496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363495/commits/c734fb7fd5eea5541a177219567470198da35e09
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/363496
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mi/minify/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Package Information
 
-diff --git a/pkgs/by-name/mi/minify/package.nix b/pkgs/by-name/mi/minify/package.nix
-index bd47fc61bb8a..a1bc044caeae 100644
---- a/pkgs/by-name/mi/minify/package.nix
-+++ b/pkgs/by-name/mi/minify/package.nix
-@@ -9,16 +9,16 @@
- 
- buildGoModule rec {
-   pname = "minify";
--  version = "2.21.1";
-+  version = "2.21.2";
- 
-   src = fetchFromGitHub {
-     owner = "tdewolff";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-CpZhKt+14pf10L84ijaPPoDKdHmGirAdUkRbQbwB+Kw=";
-+    hash = "sha256-iR52KkstnpruTG7xJKbAIn15Ybrt03ctiSTU2EOnC24=";
-   };
- 
--  vendorHash = "sha256-WbEl6/dhWZ9TwW/Hc9GX5hbiKgjndMfyqizHD/hA5h0=";
-+  vendorHash = "sha256-tWNC2/sFqX+KcFrTD8ifN2f3TRHA3enT5glESy8spgo=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+- Package name: tmuxPlugins.session-wizard
+- Latest released version: 1.4.0
+- Current version on the unstable channel: 1.3.1
+- Current version on the stable/release channel: 1.2.0
+
+## Checklist
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+## Notify maintainers
+
+@mandos
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/363496

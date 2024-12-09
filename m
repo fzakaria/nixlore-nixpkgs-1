@@ -1,15 +1,15 @@
-From: "CyberShadow" <CyberShadow@users.noreply.github.com>
+From: "mokurin000" <mokurin000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.blivet: 3.10.1 -> 3.11.0
-Date: Sun, 08 Dec 2024 15:20:58 +0000
-Message-ID: <354711.c2526178808@nixpkgs.nixlore.dev>
-In-Reply-To: <354711@nixpkgs.nixlore.dev>
-References: <354711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waylyrics: 0.3.16 -> 0.3.17
+Date: Mon, 09 Dec 2024 09:48:07 +0000
+Message-ID: <354679.c2527429392@nixpkgs.nixlore.dev>
+In-Reply-To: <354679@nixpkgs.nixlore.dev>
+References: <354679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354711#issuecomment-2526178808
-X-GitHub-Login: CyberShadow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354679#issuecomment-2527429392
+X-GitHub-Login: mokurin000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@JohnAZoidberg Hi, could you please have a look at this?
+@r-ryantm rebase

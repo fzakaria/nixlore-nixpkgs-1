@@ -1,17 +1,15 @@
-From: "savyajha" <savyajha@users.noreply.github.com>
+From: "toast003" <toast003@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.qbittorrent-api: 2024.10.68 -> 2024.11.70
-Date: Mon, 09 Dec 2024 17:08:04 +0000
-Message-ID: <363260.r2489450451@nixpkgs.nixlore.dev>
-In-Reply-To: <363260@nixpkgs.nixlore.dev>
-References: <363260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] handheld-daemon: 3.6.1 -> 3.7.0
+Date: Mon, 09 Dec 2024 17:13:53 +0000
+Message-ID: <363370.c2528784766@nixpkgs.nixlore.dev>
+In-Reply-To: <363370@nixpkgs.nixlore.dev>
+References: <363370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363260#pullrequestreview-2489450451
-X-GitHub-Login: savyajha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363370#issuecomment-2528784766
+X-GitHub-Login: toast003
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: savyajha <savyajha@users.noreply.github.com>
+Closed in favor of https://github.com/NixOS/nixpkgs/pull/361364

@@ -1,21 +1,20 @@
-From: "kaindlnetwork" <kaindlnetwork@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] earlyoom: Apply security recommendations from package maintainer (First attempt)
-Date: Mon, 09 Dec 2024 18:24:56 +0000
-Message-ID: <363597.c2529017333@nixpkgs.nixlore.dev>
-In-Reply-To: <363597@nixpkgs.nixlore.dev>
-References: <363597@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] chatzone-desktop: 5.2.1 -> 5.2.3
+Date: Mon, 09 Dec 2024 18:25:07 +0000
+Message-ID: <363675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363597#issuecomment-2529017333
-X-GitHub-Login: kaindlnetwork
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363675
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @06kellyjac,  
+Bot-based backport to `release-24.05`, triggered by a label in #360941.
 
-I've implemented all your suggestions except for the `SystemCallFilter` so far. I must say, NixOS has impressively high standards for PRs!  
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-To be honest, I'm not sure how to squash the commits. If you could assist with that, I’d really appreciate it (I rarely use Git commands). It looks like all the checks have passed successfully so far. :D  
-
-Thanks!
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/363675
+base-commit: 785b59f4ecdc5faddef9ae76011fd2adaaa02d4e

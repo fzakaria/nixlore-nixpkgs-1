@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chezmoi: 2.53.1 -> 2.55.0
+Subject: Re: [PATCH 0/1] ppsspp-qt: 1.18 -> 1.18.1
 Date: Mon, 09 Dec 2024 21:33:57 +0000
-Message-ID: <363099.merged.1733780037@nixpkgs.nixlore.dev>
-In-Reply-To: <363099@nixpkgs.nixlore.dev>
-References: <363099@nixpkgs.nixlore.dev>
+Message-ID: <363137.closed.1733780037@nixpkgs.nixlore.dev>
+In-Reply-To: <363137@nixpkgs.nixlore.dev>
+References: <363137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363099
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363137
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 46ba3763bb1e2dc807be30d6c68d829bcee57919.
+Closed without merging.

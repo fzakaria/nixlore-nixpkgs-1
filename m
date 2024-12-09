@@ -1,37 +1,26 @@
-From: "Niklas Korz" <niklas@niklaskorz.de>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] matomo-beta: 5.0.0-rc9 -> 5.2.0-rc1
-Date: Mon, 09 Dec 2024 16:02:27 +0000
-Message-ID: <363621.patch.f41c166f0190@nixpkgs.nixlore.dev>
-In-Reply-To: <363621@nixpkgs.nixlore.dev>
-References: <363621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] organicmaps: fix rendering issue
+Date: Mon, 09 Dec 2024 16:06:10 +0000
+Message-ID: <363616.c2528513543@nixpkgs.nixlore.dev>
+In-Reply-To: <363616@nixpkgs.nixlore.dev>
+References: <363616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363621/commits/f41c166f0190a06d617b8be64beefd1938864d3a
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363616#issuecomment-2528513543
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/web-apps/matomo/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/servers/web-apps/matomo/default.nix b/pkgs/servers/web-apps/matomo/default.nix
-index 8e737ff0fc18..36c1aeef90d1 100644
---- a/pkgs/servers/web-apps/matomo/default.nix
-+++ b/pkgs/servers/web-apps/matomo/default.nix
-@@ -18,11 +18,11 @@ let
-       hash = "sha256-6kR6OOyqwQfV+pRqHO+VMLM1eZQb0om65EilAnIlW9U=";
-     };
-     matomo-beta = {
--      version = "5.0.0";
-+      version = "5.2.0";
-       # `beta` examples: "b1", "rc1", null
-       # when updating: use null if stable version is >= latest beta or release candidate
--      beta = "rc9";
--      hash = "sha256-OXxJCEXcrl6UXYh+jbNqLQGYphrSjxaOAZg3AZVPAqs=";
-+      beta = "rc1";
-+      hash = "sha256-heAd01p8QHkrxQY2MEf//YXNplgL19Opw/WhA2cwZ+c=";
-     };
-   };
-   common =
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 363616`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- organicmaps

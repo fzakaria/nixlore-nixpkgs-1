@@ -1,17 +1,15 @@
-From: "Lilacious" <Lilacious@users.noreply.github.com>
+From: "pbek" <pbek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mumble: 1.5.634 -> 1.5.735
-Date: Mon, 09 Dec 2024 20:03:46 +0000
-Message-ID: <363376.r2489961803@nixpkgs.nixlore.dev>
-In-Reply-To: <363376@nixpkgs.nixlore.dev>
-References: <363376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qownnotes: fix build for macOS
+Date: Mon, 09 Dec 2024 20:06:20 +0000
+Message-ID: <363327.c2529334008@nixpkgs.nixlore.dev>
+In-Reply-To: <363327@nixpkgs.nixlore.dev>
+References: <363327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363376#pullrequestreview-2489961803
-X-GitHub-Login: Lilacious
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363327#issuecomment-2529334008
+X-GitHub-Login: pbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Lilacious <Lilacious@users.noreply.github.com>
+@ofborg build qownnotes

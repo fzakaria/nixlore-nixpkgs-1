@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brave: 1.73.91 -> 1.73.97
-Date: Mon, 09 Dec 2024 21:29:00 +0000
-Message-ID: <363052.c2529552299@nixpkgs.nixlore.dev>
-In-Reply-To: <363052@nixpkgs.nixlore.dev>
-References: <363052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lefthook: 1.8.1 -> 1.9.0
+Date: Mon, 09 Dec 2024 21:33:29 +0000
+Message-ID: <362684.c2529568749@nixpkgs.nixlore.dev>
+In-Reply-To: <362684@nixpkgs.nixlore.dev>
+References: <362684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363052#issuecomment-2529552299
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362684#issuecomment-2529568749
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #363729
+@NixOS/nixpkgs-merge-bot merge

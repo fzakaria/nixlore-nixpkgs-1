@@ -1,60 +1,48 @@
-From: "peperunas" <peperunas@users.noreply.github.com>
+From: "gaelreyrol" <gaelreyrol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: bug(wyoming-faster-whisper): ValueError: This CTranslate2 package was not compiled with CUDA support
-Date: Mon, 09 Dec 2024 14:58:44 +0000
-Message-ID: <363601@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mago: init at 0.0.9
+Date: Mon, 09 Dec 2024 15:01:22 +0000
+Message-ID: <363602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/363601
-X-GitHub-Login: peperunas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363602
+X-GitHub-Login: gaelreyrol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Describe the bug
+This PR initialize [mago](https://github.com/carthage-software/mago) :
+> A toolchain for PHP that aims to provide a set of tools to help developers write better code.
 
-As per title, `wyoming-faster-whisper` fails when the device is set to `cuda`. I believe in the dependencies that pull `CTraslate` we need to add support to CUDA devices.
+## Things done
 
-## Steps To Reproduce
-
-Steps to reproduce the behavior:
-```
-    faster-whisper = {
-      servers."home" = {
-        enable = true;
-        uri = "tcp://127.0.0.1:${toString whisperPort}";
-        model = "large-v3";
-        device = "cuda";
-        language = "en";
-      };
-    };
-```
-## Additional context
-```
-Dec 09 14:50:29 architect wyoming-faster-whisper[1253525]:   File "/nix/store/12my1jkd4gdmaipcq7qgfmn68frp0vws-python3.12-faster-whisper-unstable-2024-07-26/lib/python3.12/site-packages/faster_whisper/transcribe.py", line 145, in __init__
-Dec 09 14:50:29 architect wyoming-faster-whisper[1253525]:     self.model = ctranslate2.models.Whisper(
-Dec 09 14:50:29 architect wyoming-faster-whisper[1253525]:                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-Dec 09 14:50:29 architect wyoming-faster-whisper[1253525]: ValueError: This CTranslate2 package was not compiled with CUDA support
-Dec 09 14:50:29 architect systemd[1]: wyoming-faster-whisper-home.service: Main process exited, code=exited, status=1/FAILURE
-Dec 09 14:50:29 architect systemd[1]: wyoming-faster-whisper-home.service: Failed with result 'exit-code'.
-Dec 09 14:50:29 architect systemd[1]: wyoming-faster-whisper-home.service: Consumed 9.969s CPU time, 3G memory peak, 2.7G written to disk, 2.4G incoming IP traffic, 16.9M outgoing IP traffic.
-```
-## Metadata
-
-## Notify maintainers
-
-@happysalada
-@mweinelt
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/363601
+GitHub: https://github.com/NixOS/nixpkgs/pull/363602
+base-commit: 746b3fd40a39441a8501781870c04b7bb301b6f7

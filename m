@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] v2ray: 5.20.0 -> 5.22.0
-Date: Mon, 09 Dec 2024 17:59:02 +0000
-Message-ID: <359639.merged.1733767142@nixpkgs.nixlore.dev>
-In-Reply-To: <359639@nixpkgs.nixlore.dev>
-References: <359639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.05] desktopToDarwinBundle: fix 16x, 32x app icons
+Date: Mon, 09 Dec 2024 20:54:56 +0000
+Message-ID: <359843.c2529426712@nixpkgs.nixlore.dev>
+In-Reply-To: <359843@nixpkgs.nixlore.dev>
+References: <359843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359639
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359843#issuecomment-2529426712
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c15ee9113fe318a62a65ff4ef23b1a349db763b5.
+Should we merge or close this?

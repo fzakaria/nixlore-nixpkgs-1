@@ -1,15 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] anki: 24.06.3 -> 24.11
-Date: Mon, 09 Dec 2024 01:47:22 +0000
-Message-ID: <361951.r2487450532@nixpkgs.nixlore.dev>
-In-Reply-To: <361951@nixpkgs.nixlore.dev>
-References: <361951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deja-dup: 46.1 -> 47.0
+Date: Mon, 09 Dec 2024 01:53:34 +0000
+Message-ID: <362053.r2487458617@nixpkgs.nixlore.dev>
+In-Reply-To: <362053@nixpkgs.nixlore.dev>
+References: <362053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361951#pullrequestreview-2487450532
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362053#pullrequestreview-2487458617
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please use `fetchCargoVendor` so we don't have to vendor the lock file.
+Approved.
+
+[Upstream diff](https://gitlab.gnome.org/World/deja-dup/-/compare/46.1...47.0) looks okay.
+
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>

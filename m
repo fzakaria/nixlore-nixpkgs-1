@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] chezmoi: 2.53.1 -> 2.55.0
-Date: Mon, 09 Dec 2024 21:33:46 +0000
-Message-ID: <363099.c2529569235@nixpkgs.nixlore.dev>
+Date: Mon, 09 Dec 2024 21:33:57 +0000
+Message-ID: <363099.merged.1733780037@nixpkgs.nixlore.dev>
 In-Reply-To: <363099@nixpkgs.nixlore.dev>
 References: <363099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363099#issuecomment-2529569235
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363099
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 46ba3763bb1e2dc807be30d6c68d829bcee57919.

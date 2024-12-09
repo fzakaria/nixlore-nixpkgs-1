@@ -1,15 +1,15 @@
-From: "JarvisCraft" <JarvisCraft@users.noreply.github.com>
+From: "rsniezek" <rsniezek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chatzone-desktop: 5.2.1 -> 5.2.3
-Date: Mon, 09 Dec 2024 11:22:47 +0000
-Message-ID: <360941.c2527647765@nixpkgs.nixlore.dev>
-In-Reply-To: <360941@nixpkgs.nixlore.dev>
-References: <360941@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_protonmail-desktop_1.0.6_=E2=86=92_1.5.1?=
+Date: Mon, 09 Dec 2024 11:37:32 +0000
+Message-ID: <360886.c2527677377@nixpkgs.nixlore.dev>
+In-Reply-To: <360886@nixpkgs.nixlore.dev>
+References: <360886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360941#issuecomment-2527647765
-X-GitHub-Login: JarvisCraft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/360886#issuecomment-2527677377
+X-GitHub-Login: rsniezek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased via `master`, now the diff is minimal
+done in #356737

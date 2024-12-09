@@ -1,15 +1,67 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "griffi-gh" <griffi-gh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: kanidm_1_3
-Date: Mon, 09 Dec 2024 17:52:25 +0000
-Message-ID: <363595.c2528905788@nixpkgs.nixlore.dev>
-In-Reply-To: <363595@nixpkgs.nixlore.dev>
-References: <363595@nixpkgs.nixlore.dev>
+Subject: uptime-kuma: attempt to write a readonly database
+Date: Mon, 09 Dec 2024 17:52:43 +0000
+Message-ID: <363663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/363595#issuecomment-2528905788
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/363663
+X-GitHub-Login: griffi-gh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, sorry I missed a piece in the version split. https://github.com/NixOS/nixpkgs/pull/363662
+## Describe the bug
+
+## Steps To Reproduce
+
+Steps to reproduce the behavior:
+
+1. Enable `services.uptime-kuma`
+2. It's unable to start
+
+## Expected behavior
+
+N/A
+
+## Screenshots
+
+![image](https://github.com/user-attachments/assets/fdff44e3-fa01-48c2-a731-0d1a00589416)
+
+## Additional context
+
+N/A
+
+## Metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.1, NixOS, 25.05 (Warbler), 25.05.20241123.1c79f7f`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Lix, like Nix) 2.91.1
+System type: x86_64-linux
+Additional system types: i686-linux, x86_64-v1-linux, x86_64-v2-linux, x86_64-v3-linux
+Features: gc, signed-caches
+System configuration file: /etc/nix/nix.conf
+User configuration files: /home/nixos/.config/nix/nix.conf:/etc/xdg/nix/nix.conf:/home/nixos/.nix-profile/etc/xdg/nix/nix.conf:/nix/profile/etc/xdg/nix/nix.conf:/home/nixos/.local/state/nix/profile/etc/xdg/nix/nix.conf:/etc/profiles/per-user/nixos/etc/xdg/nix/nix.conf:/nix/var/nix/profiles/default/etc/xdg/nix/nix.conf:/run/current-system/sw/etc/xdg/nix/nix.conf
+Store directory: /nix/store
+State directory: /nix/var/nix
+Data directory: /nix/store/fxd5sw0bdnffmv4cvpj1rl6kvpz93xqq-lix-2.91.1/share`
+ - nixpkgs: `/nix/store/f1hrlmdgyynwq8nsqrqacqb20618xbmp-source`
+
+## Notify maintainers
+
+@JulienMalka
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/363663

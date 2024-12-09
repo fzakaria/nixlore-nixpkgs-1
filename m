@@ -1,23 +1,20 @@
-From: "pbek" <pbek@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qownnotes: fix build for macOS
-Date: Mon, 09 Dec 2024 05:52:11 +0000
-Message-ID: <363327.c2526994118@nixpkgs.nixlore.dev>
-In-Reply-To: <363327@nixpkgs.nixlore.dev>
-References: <363327@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.11] doc/languages-frameworks/python: Reword section to make commit rules a bit clearer
+Date: Mon, 09 Dec 2024 05:54:14 +0000
+Message-ID: <363468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363327#issuecomment-2526994118
-X-GitHub-Login: pbek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363468
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@getchoo, so do you have Apple Silicon hardware? That's amazing! Thank you for testing!
+Bot-based backport to `release-24.11`, triggered by a label in #339643.
 
-> mv: cannot stat '/nix/store/1fq8jcv4ziaf16d5c5a7748jlvgpr2j7-qownnotes-24.11.2/bin/QOwnNotes.app': No such file or directory
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-Yes, we just saw that in https://github.com/pbek/QOwnNotes/issues/2912#issuecomment-2526373528.
-
-Can the paths in https://github.com/NixOS/nixpkgs/blob/22c3f2cf41a0e70184334a958e6b124fb0ce3e01/pkgs/applications/office/qownnotes/default.nix#L67-L72 be adapted to work for aarch64-darwin?
-
-But why did it ever work on x86_64-darwin? 🤔
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/363468
+base-commit: 895802e0a96dbaef3bdda51cd70f854714f7ffee

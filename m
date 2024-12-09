@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] uncrustify: 0.80.0 -> 0.80.1
-Date: Mon, 09 Dec 2024 18:24:09 +0000
-Message-ID: <363482.c2529014880@nixpkgs.nixlore.dev>
+Date: Mon, 09 Dec 2024 18:24:14 +0000
+Message-ID: <363482.c2529015097@nixpkgs.nixlore.dev>
 In-Reply-To: <363482@nixpkgs.nixlore.dev>
 References: <363482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363482#issuecomment-2529014880
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363482#issuecomment-2529015097
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

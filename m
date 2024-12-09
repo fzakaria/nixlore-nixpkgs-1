@@ -1,21 +1,27 @@
-From: "xddxdd" <xddxdd@users.noreply.github.com>
+From: "XYenon" <XYenon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] svp: fix fhsenv version
-Date: Mon, 09 Dec 2024 06:49:29 +0000
-Message-ID: <363180.r2487891817@nixpkgs.nixlore.dev>
-In-Reply-To: <363180@nixpkgs.nixlore.dev>
-References: <363180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yazi, yazi-unwrapped: 0.3.3 -> 0.4.0
+Date: Mon, 09 Dec 2024 06:54:28 +0000
+Message-ID: <363326.c2527085631@nixpkgs.nixlore.dev>
+In-Reply-To: <363326@nixpkgs.nixlore.dev>
+References: <363326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363180#pullrequestreview-2487891817
-X-GitHub-Login: xddxdd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363326#issuecomment-2527085631
+X-GitHub-Login: XYenon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Looks good to me, but this is not strictly necessary. I wrapped the FHS in another `stdenv.mkDerivation` call to properly set pname & version for the package.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-With that said, since now FHS supports pname & version I might repackage some day to remove the extra layer of wrapping,
+Command: `nixpkgs-review pr 363326`
 
-Reviewed-by: xddxdd <xddxdd@users.noreply.github.com>
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- yazi
+- yazi-unwrapped

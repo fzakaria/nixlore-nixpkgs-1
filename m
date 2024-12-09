@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.waitress: 3.0.0 -> 3.0.2
-Date: Sun, 08 Dec 2024 10:10:45 +0000
-Message-ID: <353141.c2525573539@nixpkgs.nixlore.dev>
-In-Reply-To: <353141@nixpkgs.nixlore.dev>
-References: <353141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/galene: add turnAddress option and fix httpAddress
+Date: Mon, 09 Dec 2024 05:37:50 +0000
+Message-ID: <353421.merged.1733722670@nixpkgs.nixlore.dev>
+In-Reply-To: <353421@nixpkgs.nixlore.dev>
+References: <353421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353141#issuecomment-2525573539
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353421
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-24.11`:
-- #363141
+Merged into master as 414c290f3b82507bf9fe2e6b5632d0e8183e53a6.

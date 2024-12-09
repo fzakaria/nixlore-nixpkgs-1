@@ -1,15 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Daru-san" <Daru-san@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rabbitmq-c: 0.14.0 -> 0.15.0
-Date: Sun, 08 Dec 2024 22:11:10 +0000
-Message-ID: <357641.merged.1733695870@nixpkgs.nixlore.dev>
-In-Reply-To: <357641@nixpkgs.nixlore.dev>
-References: <357641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elia: init at 1.10.0
+Date: Mon, 09 Dec 2024 09:15:45 +0000
+Message-ID: <357585.rc1875627261@nixpkgs.nixlore.dev>
+In-Reply-To: <357585.rc1874579132@nixpkgs.nixlore.dev>
+References: <357585@nixpkgs.nixlore.dev> <357585.rc1874579132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357641
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357585#discussion_r1875627261
+X-GitHub-Login: Daru-san
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 31fe12124c1737a5ad78220a0746d453d7672d66.
+> diff --git a/pkgs/by-name/el/elia/package.nix b/pkgs/by-name/el/elia/package.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +    version = "0.79.1";
+> +    src = fetchFromGitHub {
+> +      owner = "Textualize";
+> +      repo = "textual";
+> +      rev = "v${version}";
+> +      hash = "sha256-laGhjlsFWcSgDnTjLSJMdfM6BRZTezIzFSsyVUhpr3Q=";
+> +    };
+> +  };
+
+Hmm, using overridePythonAttrs seems to change the version of the derivation for textual. I had wondered why the version never changed.

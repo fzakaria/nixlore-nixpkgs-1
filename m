@@ -1,38 +1,23 @@
-From: "Tom Herbers" <mail@tomherbers.de>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bird: 2.15.1 -> 2.16
-Date: Mon, 09 Dec 2024 23:56:59 +0000
-Message-ID: <363761.patch.7818c2176470@nixpkgs.nixlore.dev>
-In-Reply-To: <363761@nixpkgs.nixlore.dev>
-References: <363761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] kryptor: .NET 6 -> 8
+Date: Mon, 09 Dec 2024 23:57:40 +0000
+Message-ID: <363629.rc1876943500@nixpkgs.nixlore.dev>
+In-Reply-To: <363629.rc1876876687@nixpkgs.nixlore.dev>
+References: <363629@nixpkgs.nixlore.dev> <363629.rc1876876687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363761/commits/7818c2176470a5b7d1a550f6af53ec5d7cc72a1d
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363629#discussion_r1876943500
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://gitlab.nic.cz/labs/bird/-/blob/v2.16/NEWS
-(cherry picked from commit e7cb26c6e0abd90e7dc0fd330bf66e33af5f5dae)
----
- pkgs/by-name/bi/bird/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/kr/kryptor/update.sh b/pkgs/by-name/kr/kryptor/update.sh
+> @@ -0,0 +1,15 @@
+> +#!/usr/bin/env nix-shell
+> +#!nix-shell --pure -i bash -p nix cacert curl jq common-updater-scripts
+> +set -euo pipefail
+> +
+> +new_version="$(curl -s "https://api.github.com/repos/samuel-lucas6/Kryptor/releases?per_page=1" | jq -r '.[0].tag_name | ltrimstr("v")')"
 
-diff --git a/pkgs/by-name/bi/bird/package.nix b/pkgs/by-name/bi/bird/package.nix
-index b1e3c09db214..70a55af9829d 100644
---- a/pkgs/by-name/bi/bird/package.nix
-+++ b/pkgs/by-name/bi/bird/package.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "bird";
--  version = "2.15.1";
-+  version = "2.16";
- 
-   src = fetchurl {
-     url = "ftp://bird.network.cz/pub/bird/${pname}-${version}.tar.gz";
--    hash = "sha256-SOhcYi3hZHVsEy6netGoqVzJ/QE3/9DYgnRlic51x10=";
-+    hash = "sha256-ZikRApOvbxcnlnEh1k+cjclO1hgcTvix3FHH/dZphxw=";
-   };
- 
-   nativeBuildInputs = [ flex bison ];
+Thanks a lot, the update script is much cleaner now, I was surprised I haven't seen this pattern, especially for dotnet update scripts.

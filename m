@@ -1,20 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "David Reaver" <me@davidreaver.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-24.11] Update jdreaver email, remove as prowlarr maintainer
-Date: Mon, 09 Dec 2024 16:41:37 +0000
-Message-ID: <363639@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: update jdreaver email
+Date: Mon, 09 Dec 2024 16:41:38 +0000
+Message-ID: <363639.patch.b1c84a3a94f3@nixpkgs.nixlore.dev>
+In-Reply-To: <363639@nixpkgs.nixlore.dev>
+References: <363639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363639
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363639/commits/b1c84a3a94f3890c6a8fb307735146a81d6f118a
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #362954.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit baefe064a22f0298ad4885bd735909151c54dd86)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/363639
-base-commit: 8ac152b72c4effbf65e07135f82471dc8debefd7
+ maintainers/maintainer-list.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index e2e182af8dda..5d40fc3edc2c 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -10149,7 +10149,7 @@
+     name = "jdev082";
+   };
+   jdreaver = {
+-    email = "johndreaver@gmail.com";
++    email = "me@davidreaver.com";
+     github = "jdreaver";
+     githubId = 1253071;
+     name = "David Reaver";

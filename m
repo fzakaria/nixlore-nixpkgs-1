@@ -1,49 +1,56 @@
-From: "kaindlnetwork" <kaindlnetwork@users.noreply.github.com>
+From: "Kaindl Network" <82705244+kaindlnetwork@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] earlyoom: Apply security recommendations from package maintainer (First attempt)
-Date: Mon, 09 Dec 2024 14:47:55 +0000
-Message-ID: <363597@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] Update earlyoom.nix
+Date: Mon, 09 Dec 2024 14:47:56 +0000
+Message-ID: <363597.patch.9b9562a50a13@nixpkgs.nixlore.dev>
+In-Reply-To: <363597@nixpkgs.nixlore.dev>
+References: <363597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363597
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363597/commits/9b9562a50a13a68c63c27849a8c1f2cd35ab4303
 X-GitHub-Login: kaindlnetwork
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My pull request might not be the most elegant solution, but it implements the security restrictions recommended by the package maintainer. I would appreciate any help with verifying and testing the changes. Thank you very much! :D
-
-Source for my changes: https://github.com/rfjakob/earlyoom/blob/master/earlyoom.service.in
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+My pull request may not be the most elegant, but it implements the security restrictions recommended by the package maintainer.
 ---
+ nixos/modules/services/system/earlyoom.nix | 26 ++++++++++++++++++++++
+ 1 file changed, 26 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/363597
-base-commit: 838504b53cbae60045bfebc946795a85acbfa27e
+diff --git a/nixos/modules/services/system/earlyoom.nix b/nixos/modules/services/system/earlyoom.nix
+index 7e012dee02cb..0d9fa1f73f48 100644
+--- a/nixos/modules/services/system/earlyoom.nix
++++ b/nixos/modules/services/system/earlyoom.nix
+@@ -149,6 +149,32 @@ in
+   config = mkIf cfg.enable {
+     services.systembus-notify.enable = mkDefault cfg.enableNotifications;
+ 
++    systemd.services.earlyoom.serviceConfig.AmbientCapabilities = "CAP_KILL CAP_IPC_LOCK";
++    systemd.services.earlyoom.serviceConfig.CapabilityBoundingSet = "CAP_KILL CAP_IPC_LOCK";
++    systemd.services.earlyoom.serviceConfig.Nice = "-20";
++    systemd.services.earlyoom.serviceConfig.OOMScoreAdjust="-100";
++    systemd.services.earlyoom.serviceConfig.Restart="always";
++    systemd.services.earlyoom.serviceConfig.TasksMax = "10";
++    systemd.services.earlyoom.serviceConfig.MemoryMax = "50M";
++    systemd.services.earlyoom.serviceConfig.DynamicUser = "true";
++    systemd.services.earlyoom.serviceConfig.ProtectSystem = "strict";
++    systemd.services.earlyoom.serviceConfig.ProtectHome = "true";
++    systemd.services.earlyoom.serviceConfig.PrivateDevices = "true";
++    systemd.services.earlyoom.serviceConfig.ProtectClock = "true";
++    systemd.services.earlyoom.serviceConfig.ProtectHostname = "true";
++    systemd.services.earlyoom.serviceConfig.ProtectKernelLogs = "true";
++    systemd.services.earlyoom.serviceConfig.ProtectKernelModules = "true";
++    systemd.services.earlyoom.serviceConfig.ProtectKernelTunables = "true";
++    systemd.services.earlyoom.serviceConfig.ProtectControlGroups = "true";
++    systemd.services.earlyoom.serviceConfig.RestrictNamespaces = "true";
++    systemd.services.earlyoom.serviceConfig.RestrictRealtime = "true";
++    systemd.services.earlyoom.serviceConfig.LockPersonality = "true";
++    systemd.services.earlyoom.serviceConfig.PrivateNetwork = "true";
++    systemd.services.earlyoom.serviceConfig.IPAddressDeny = "true";
++    systemd.services.earlyoom.serviceConfig.RestrictAddressFamilies = "AF_UNIX";
++    systemd.services.earlyoom.serviceConfig.SystemCallArchitectures = "native";
++    systemd.services.earlyoom.serviceConfig.SystemCallFilter = ["@system-service" "~@resources @privileged" ];
++
+     systemd.services.earlyoom = {
+       description = "Early OOM Daemon for Linux";
+       wantedBy = [ "multi-user.target" ];

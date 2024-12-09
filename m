@@ -1,39 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] snac2: 2.63 -> 2.65
-Date: Mon, 09 Dec 2024 11:49:43 +0000
-Message-ID: <363545.patch.bfa12bdee5b5@nixpkgs.nixlore.dev>
-In-Reply-To: <363545@nixpkgs.nixlore.dev>
-References: <363545@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] traefik: 3.1.4 -> 3.2.1
+Date: Mon, 09 Dec 2024 11:53:05 +0000
+Message-ID: <363546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363545/commits/bfa12bdee5b5f58724c4477299ac87865fa033ab
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363546
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/snac2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #360213.
 
-diff --git a/pkgs/servers/snac2/default.nix b/pkgs/servers/snac2/default.nix
-index 53f07b447d42..653bc9c5ccfa 100644
---- a/pkgs/servers/snac2/default.nix
-+++ b/pkgs/servers/snac2/default.nix
-@@ -10,14 +10,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "snac2";
--  version = "2.63";
-+  version = "2.65";
- 
-   src = fetchFromGitea {
-     domain = "codeberg.org";
-     owner = "grunfink";
-     repo = pname;
-     rev = version;
--    hash = "sha256-yVTQhkRsyZ3L4LPSv6Ffj6cYKqP9bSty60JQ9BhQFxA=";
-+    hash = "sha256-jzkimE4JPrlsHP0jPawhloXMDNaWG1Sgfp5NiZxm1xo=";
-   };
- 
-   buildInputs = [ curl openssl ];
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/363546
+base-commit: d4bb0878ad77cbe7ebcfb5c82902dc78e7ec6d82

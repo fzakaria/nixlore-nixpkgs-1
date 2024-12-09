@@ -1,27 +1,19 @@
-From: "griffi-gh" <griffi-gh@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: uptime-kuma: attempt to write a readonly database
-Date: Mon, 09 Dec 2024 18:21:45 +0000
-Message-ID: <363663.c2529006896@nixpkgs.nixlore.dev>
-In-Reply-To: <363663@nixpkgs.nixlore.dev>
-References: <363663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ktailctl: 0.18.1 -> 0.18.2
+Date: Mon, 09 Dec 2024 18:22:55 +0000
+Message-ID: <363671.r2489639221@nixpkgs.nixlore.dev>
+In-Reply-To: <363671@nixpkgs.nixlore.dev>
+References: <363671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/363663#issuecomment-2529006896
-X-GitHub-Login: griffi-gh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363671#pullrequestreview-2489639221
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yea, i tried cleaning out the nix store but still getting the same issue
+Approved.
 
-Manually running 
-```
-sudo chmod 644 /var/lib/uptime-kuma/kuma.db
-```
-or setting
-```nix
-systemd.tmpfiles.rules = [
-  "f /var/lib/uptime-kuma/kuma.db 0644 - - -"
-];
-```
-solves this though
+Diff LGTM, did not test, but upstream says it's all dependency updates.
+
+Reviewed-by: K900 <K900@users.noreply.github.com>

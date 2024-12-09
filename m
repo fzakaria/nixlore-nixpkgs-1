@@ -1,40 +1,20 @@
-From: "Jon Seager" <jon@sgrs.uk>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.python-apt: 2.8.0 -> 2.9.2
-Date: Mon, 09 Dec 2024 02:33:38 +0000
-Message-ID: <363440.patch.5c26d67667b7@nixpkgs.nixlore.dev>
-In-Reply-To: <363440@nixpkgs.nixlore.dev>
-References: <363440@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] dotnetCorePackages.patchNupkgs: fix patchelf usage
+Date: Mon, 09 Dec 2024 02:34:38 +0000
+Message-ID: <363441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363440/commits/5c26d67667b7a80aa7eef602a8cd650beb55caff
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363441
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/python-apt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #361450.
 
-diff --git a/pkgs/development/python-modules/python-apt/default.nix b/pkgs/development/python-modules/python-apt/default.nix
-index fbb7933595ce..e1cd8b3f5f91 100644
---- a/pkgs/development/python-modules/python-apt/default.nix
-+++ b/pkgs/development/python-modules/python-apt/default.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage rec {
-   pname = "apt";
--  version = "2.8.0";
-+  version = "2.9.2";
- 
-   pyproject = true;
- 
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     owner = "apt-team";
-     repo = "python-apt";
-     rev = "refs/tags/${version}";
--    hash = "sha256-7l7rgyJ28iQuL6ShF/KYwL/kAXpLPTqnUIavVxNF+wU=";
-+    hash = "sha256-T2Bl3KnIdlHh0bKiE30nal5ekixjShPBkXSMJRAJYHI=";
-   };
- 
-   buildInputs = [ apt.dev ];
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/363441
+base-commit: 873ba8cc0053d8ae83219ae1b81e75d813f261d7

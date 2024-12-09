@@ -1,17 +1,20 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "pixL404" <pixL404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python312Packages.langgraph*: 20241206 update
-Date: Mon, 09 Dec 2024 22:27:15 +0000
-Message-ID: <362648.r2490251604@nixpkgs.nixlore.dev>
-In-Reply-To: <362648@nixpkgs.nixlore.dev>
-References: <362648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Update NixOS Module evremap
+Date: Mon, 09 Dec 2024 22:52:59 +0000
+Message-ID: <362661.c2529707472@nixpkgs.nixlore.dev>
+In-Reply-To: <362661@nixpkgs.nixlore.dev>
+References: <362661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362648#pullrequestreview-2490251604
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362661#issuecomment-2529707472
+X-GitHub-Login: pixL404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Sorry if this is getting tedious but you mean in to squash in 3 commits right?
+1. update type
+2. add phys option (including change to `toml` generation)
+3. everything else
 
-Could you take this opportunity to replace `rev = "refs/tags/TAG";` by `tag = "TAG";` in `fetchFromGitHub` please ?
+or do you mean squash into a single commit to have the PR as a single change?

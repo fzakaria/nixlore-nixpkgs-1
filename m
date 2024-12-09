@@ -1,17 +1,15 @@
-From: "benley" <benley@users.noreply.github.com>
+From: "manveru" <manveru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnustep: move to by-name and propagate dependencies
-Date: Fri, 06 Dec 2024 18:01:54 +0000
-Message-ID: <276395.c2523870428@nixpkgs.nixlore.dev>
-In-Reply-To: <276395@nixpkgs.nixlore.dev>
-References: <276395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/pam/u2f: implement RFC0042
+Date: Mon, 09 Dec 2024 04:25:50 +0000
+Message-ID: <276106.c2526860860@nixpkgs.nixlore.dev>
+In-Reply-To: <276106@nixpkgs.nixlore.dev>
+References: <276106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276395#issuecomment-2523870428
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276106#issuecomment-2526860860
+X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Me moving GNUstep from nativeBuildInputs to buildInputs is fine for that package, I hope? Or is it actually used during build.
-
-I think that should be fine.
+That case change took me way too long to debug and finally figured it out thanks to this discussion, would be really nice to have at least an assert there for sure.

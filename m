@@ -1,15 +1,20 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [24.11] racket_7_9: mark insecure
-Date: Mon, 09 Dec 2024 07:55:56 +0000
-Message-ID: <363487.merged.1733730956@nixpkgs.nixlore.dev>
-In-Reply-To: <363487@nixpkgs.nixlore.dev>
-References: <363487@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] ngtcp2-gnutls: 1.8.0 -> 1.9.1
+Date: Mon, 09 Dec 2024 07:59:36 +0000
+Message-ID: <363492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363487
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363492
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 27f8cd35de5b161788170b5fb9efb53e41169def.
+Bot-based backport to `release-24.11`, triggered by a label in #355866.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/363492
+base-commit: 27f8cd35de5b161788170b5fb9efb53e41169def

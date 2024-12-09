@@ -1,17 +1,17 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-nextest: 0.9.82 -> 0.9.87
-Date: Mon, 09 Dec 2024 07:23:09 +0000
-Message-ID: <363460.r2487963903@nixpkgs.nixlore.dev>
-In-Reply-To: <363460@nixpkgs.nixlore.dev>
-References: <363460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.craft-application: 4.4.0 -> 4.5.0
+Date: Mon, 09 Dec 2024 07:23:17 +0000
+Message-ID: <363440.r2487964095@nixpkgs.nixlore.dev>
+In-Reply-To: <363440@nixpkgs.nixlore.dev>
+References: <363440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363460#pullrequestreview-2487963903
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363440#pullrequestreview-2487964095
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-0.9.86-b.2 seems to be a prerelease, which we don't package.
+Reviewed-by: jnsgruk <jnsgruk@users.noreply.github.com>

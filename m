@@ -1,17 +1,15 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "Smaug123" <Smaug123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sdl3: init at 3.1.8
-Date: Sat, 07 Dec 2024 11:28:48 +0000
-Message-ID: <326699.r2486483267@nixpkgs.nixlore.dev>
-In-Reply-To: <326699@nixpkgs.nixlore.dev>
-References: <326699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotnet: placate Shellcheck
+Date: Mon, 09 Dec 2024 19:53:33 +0000
+Message-ID: <326668.closed.1733774013@nixpkgs.nixlore.dev>
+In-Reply-To: <326668@nixpkgs.nixlore.dev>
+References: <326668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326699#pullrequestreview-2486483267
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326668
+X-GitHub-Login: Smaug123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>
+Closed without merging.

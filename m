@@ -1,29 +1,26 @@
-From: "benley" <benley@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] oci-containers: consolidate capabilities interface
-Date: Mon, 09 Dec 2024 16:43:47 +0000
-Message-ID: <363574.rc1876326575@nixpkgs.nixlore.dev>
-In-Reply-To: <363574.patch.72505cb8b28b@nixpkgs.nixlore.dev>
-References: <363574@nixpkgs.nixlore.dev> <363574.patch.72505cb8b28b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] kryptor: .NET 6 -> 8
+Date: Mon, 09 Dec 2024 16:43:52 +0000
+Message-ID: <363629.c2528660671@nixpkgs.nixlore.dev>
+In-Reply-To: <363629@nixpkgs.nixlore.dev>
+References: <363629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363574#discussion_r1876326575
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363629#issuecomment-2528660671
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/oci-containers.nix b/nixos/modules/virtualisation/oci-containers.nix
-> @@ -295,28 +295,19 @@ let
-> [...]
-> -          type = with types; lazyAttrsOf (nullOr bool);
-> -          default = { };
-> -          description = ''
-> -            Capabilities to drop from container
-> +            Capabilities to configure for the container.
-> +            When set to true, capability is added to the container.
-> +            When set to false, capability is dropped from the container.
-> +            When null default runtime settings apply.
+## `nixpkgs-review` result
 
-```suggestion
-            When null, default runtime settings apply.
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 363629`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- kryptor

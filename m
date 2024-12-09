@@ -1,15 +1,15 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] jenkins-job-builder: fix build
-Date: Mon, 09 Dec 2024 13:03:32 +0000
-Message-ID: <363535.r2488749148@nixpkgs.nixlore.dev>
-In-Reply-To: <363535@nixpkgs.nixlore.dev>
-References: <363535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mopac: 23.0.2 -> 23.0.3
+Date: Mon, 09 Dec 2024 13:05:37 +0000
+Message-ID: <363335.c2527874891@nixpkgs.nixlore.dev>
+In-Reply-To: <363335@nixpkgs.nixlore.dev>
+References: <363335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363535#pullrequestreview-2488749148
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363335#issuecomment-2527874891
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-PR title doesn't fit CONTRIBUTION.md
+@GrahamcOfBorg build mopac

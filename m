@@ -1,15 +1,16 @@
-From: "peat-psuwit" <peat-psuwit@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kimai: 2.24.0 -> 2.26.0
-Date: Mon, 09 Dec 2024 16:57:55 +0000
-Message-ID: <361666.closed.1733763475@nixpkgs.nixlore.dev>
-In-Reply-To: <361666@nixpkgs.nixlore.dev>
-References: <361666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trivy: 0.57.1 -> 0.58.0
+Date: Mon, 09 Dec 2024 17:00:49 +0000
+Message-ID: <361775.c2528756303@nixpkgs.nixlore.dev>
+In-Reply-To: <361775@nixpkgs.nixlore.dev>
+References: <361775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361666
-X-GitHub-Login: peat-psuwit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361775#issuecomment-2528756303
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Successfully created backport PR for `release-24.11`:
+- #363642

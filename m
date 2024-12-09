@@ -1,19 +1,33 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.numpy: 2.1.3 -> 2.2.0
-Date: Mon, 09 Dec 2024 01:44:26 +0000
-Message-ID: <363282.r2487442087@nixpkgs.nixlore.dev>
-In-Reply-To: <363282@nixpkgs.nixlore.dev>
-References: <363282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] soundsource: 5.7.4 -> 5.7.5
+Date: Mon, 09 Dec 2024 01:46:25 +0000
+Message-ID: <363347.c2526611751@nixpkgs.nixlore.dev>
+In-Reply-To: <363347@nixpkgs.nixlore.dev>
+References: <363347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363282#pullrequestreview-2487442087
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363347#issuecomment-2526611751
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-No need to say `numpy_2` anymore. In fact we should probably make that an alias.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>
+Command: `nixpkgs-review pr 363347`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- soundsource
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- soundsource

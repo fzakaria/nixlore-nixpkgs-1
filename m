@@ -1,15 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clightning: 24.08.2 -> 24.11
-Date: Mon, 09 Dec 2024 16:49:37 +0000
-Message-ID: <363637.merged.1733762977@nixpkgs.nixlore.dev>
-In-Reply-To: <363637@nixpkgs.nixlore.dev>
-References: <363637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] github-runner: fix wrong path in the config file
+Date: Mon, 09 Dec 2024 16:51:36 +0000
+Message-ID: <363638.c2528694121@nixpkgs.nixlore.dev>
+In-Reply-To: <363638@nixpkgs.nixlore.dev>
+References: <363638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363637
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363638#issuecomment-2528694121
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 27157b0fad4b2701491fde103ba9b228a04d2da0.
+@r-vdp The commit is showing up as 'unverified', because it was cherry-picked by the bot.  I think we can still merge this if you'd like, but you could potentially also do your own backport and sign it.

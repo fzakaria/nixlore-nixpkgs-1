@@ -1,34 +1,27 @@
-From: "Yethal" <26117918+Yethal@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Update pkgs/shells/nushell/plugins/hcl.nix
-Date: Mon, 09 Dec 2024 09:29:35 +0000
-Message-ID: <363512.patch.807f32b33344@nixpkgs.nixlore.dev>
-In-Reply-To: <363512@nixpkgs.nixlore.dev>
-References: <363512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] osu-lazer{,-bin}: 2024.1115.3 -> 2024.1208.0
+Date: Mon, 09 Dec 2024 09:38:44 +0000
+Message-ID: <363501.c2527408027@nixpkgs.nixlore.dev>
+In-Reply-To: <363501@nixpkgs.nixlore.dev>
+References: <363501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363512/commits/807f32b3334433d65179600efbafebab680cab66
-X-GitHub-Login: Yethal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363501#issuecomment-2527408027
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Perchun Pak <github@perchun.it>
----
- pkgs/shells/nushell/plugins/hcl.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/shells/nushell/plugins/hcl.nix b/pkgs/shells/nushell/plugins/hcl.nix
-index 747ddc9ba411..4cf915a3d896 100644
---- a/pkgs/shells/nushell/plugins/hcl.nix
-+++ b/pkgs/shells/nushell/plugins/hcl.nix
-@@ -28,9 +28,7 @@ rustPlatform.buildRustPackage rec {
-     CoreFoundation
-   ];
- 
--  passthru = {
--    updateScript = nix-update-script { };
--  };
-+  passthru.updateScript = nix-update-script { };
- 
-   meta = with lib; {
-     description = "Nushell plugin for parsing Hashicorp Configuration Language files";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 363501`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- osu-lazer
+- osu-lazer-bin

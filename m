@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesa: fix darwin eval with bad platforms
-Date: Mon, 09 Dec 2024 00:34:43 +0000
-Message-ID: <363408.merged.1733704483@nixpkgs.nixlore.dev>
-In-Reply-To: <363408@nixpkgs.nixlore.dev>
-References: <363408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Update hyprland workspaces
+Date: Mon, 09 Dec 2024 00:37:02 +0000
+Message-ID: <363391.c2526551773@nixpkgs.nixlore.dev>
+In-Reply-To: <363391@nixpkgs.nixlore.dev>
+References: <363391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363408
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363391#issuecomment-2526551773
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as dc3b78ad29207ec58b670e41f6cad6ae743d51bc.
+Thanks for contributing! This package was already updated by r-ryantm here: https://github.com/NixOS/nixpkgs/pull/363119
+
+You are still free to add yourself as a maintainer if you want the ability to merge PRs for `hyprland-workspaces` from r-ryantm.

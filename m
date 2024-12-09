@@ -1,15 +1,15 @@
-From: "nipsy" <nipsy@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: package openstackclient-full should include pysocks
-Date: Mon, 09 Dec 2024 17:21:16 +0000
-Message-ID: <363644.c2528801867@nixpkgs.nixlore.dev>
-In-Reply-To: <363644@nixpkgs.nixlore.dev>
-References: <363644@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/11] [haskell-updates] bump again to latest LTS 22
+Date: Mon, 09 Dec 2024 17:21:22 +0000
+Message-ID: <363650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/363644#issuecomment-2528801867
-X-GitHub-Login: nipsy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363650
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's not an OpenStack specific project.  It's simply https://pypi.org/project/PySocks/.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/363650
+base-commit: f29dca45c682ee8849329447d41455a8578762dd

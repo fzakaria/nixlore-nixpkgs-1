@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] avalanchego: 1.12.0-initial-poc.6 -> 1.12.0
-Date: Mon, 09 Dec 2024 19:44:12 +0000
-Message-ID: <360525.c2529250731@nixpkgs.nixlore.dev>
-In-Reply-To: <360525@nixpkgs.nixlore.dev>
-References: <360525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: support multi-char separators in concatStringsSep
+Date: Mon, 09 Dec 2024 20:28:54 +0000
+Message-ID: <360466.c2529379342@nixpkgs.nixlore.dev>
+In-Reply-To: <360466@nixpkgs.nixlore.dev>
+References: <360466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360525#issuecomment-2529250731
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360466#issuecomment-2529379342
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #363699
+See also https://github.com/NixOS/nix/pull/11921 for the Nix-side PR on this topic.

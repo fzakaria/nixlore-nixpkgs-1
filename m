@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "tobifroe" <tobifroe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yazi, yazi-unwrapped: 0.3.3 -> 0.4.0
-Date: Mon, 09 Dec 2024 07:02:05 +0000
-Message-ID: <363326.c2527098230@nixpkgs.nixlore.dev>
-In-Reply-To: <363326@nixpkgs.nixlore.dev>
-References: <363326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-blueprint: 0.8.2 -> 0.10.1
+Date: Mon, 09 Dec 2024 07:02:12 +0000
+Message-ID: <363158.r2487918420@nixpkgs.nixlore.dev>
+In-Reply-To: <363158@nixpkgs.nixlore.dev>
+References: <363158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363326#issuecomment-2527098230
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363158#pullrequestreview-2487918420
+X-GitHub-Login: tobifroe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build yazi
+Approved.
+
+Reviewed-by: tobifroe <tobifroe@users.noreply.github.com>

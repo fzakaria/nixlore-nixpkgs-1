@@ -1,17 +1,17 @@
 From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] equicord: 1.10.6 -> 1.10.8
-Date: Mon, 09 Dec 2024 23:02:11 +0000
-Message-ID: <363462.r2490306514@nixpkgs.nixlore.dev>
-In-Reply-To: <363462@nixpkgs.nixlore.dev>
-References: <363462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] parabolic: 2024.5.0 -> 2024.11.1
+Date: Mon, 09 Dec 2024 23:05:08 +0000
+Message-ID: <363469.rc1876884198@nixpkgs.nixlore.dev>
+In-Reply-To: <363469.patch.67fd7304be48@nixpkgs.nixlore.dev>
+References: <363469@nixpkgs.nixlore.dev> <363469.patch.67fd7304be48@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363462#pullrequestreview-2490306514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363469#discussion_r1876884198
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
 
-Reviewed-by: getchoo <getchoo@users.noreply.github.com>
+Per our [commit conventions](https://github.com/NixOS/nixpkgs/blob/6b37f91a864cc26d7d80ddf8c61777f0d617d30e/CONTRIBUTING.md#commit-conventions), this should be added in it's own commit

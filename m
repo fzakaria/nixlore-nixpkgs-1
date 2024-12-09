@@ -1,17 +1,36 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "funkybooboo" <funkybooboo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ktailctl: 0.18.1 -> 0.18.2
-Date: Mon, 09 Dec 2024 20:16:10 +0000
-Message-ID: <363671.r2489987194@nixpkgs.nixlore.dev>
-In-Reply-To: <363671@nixpkgs.nixlore.dev>
-References: <363671@nixpkgs.nixlore.dev>
+Subject: Package request: SASM
+Date: Mon, 09 Dec 2024 20:18:12 +0000
+Message-ID: <363707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363671#pullrequestreview-2489987194
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/363707
+X-GitHub-Login: funkybooboo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## Project description
 
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+SASM is a popular IDE for many types of assembly programming languages
+
+## Metadata
+
+* homepage [URL](https://dman95.github.io/SASM/english.html):
+* source [URL](https://github.com/Dman95/SASM):
+* license: gpl2+
+* platforms: unix, linux, darwin, ...
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/363707

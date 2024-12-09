@@ -1,24 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "saipavanc" <saipavanc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uncrustify: 0.80.0 -> 0.80.1
-Date: Mon, 09 Dec 2024 18:24:14 +0000
-Message-ID: <363482.c2529015097@nixpkgs.nixlore.dev>
-In-Reply-To: <363482@nixpkgs.nixlore.dev>
-References: <363482@nixpkgs.nixlore.dev>
+Subject: Re: Unable to connect to gpclient on nixos unstable
+Date: Mon, 09 Dec 2024 18:27:34 +0000
+Message-ID: <363340.c2529027249@nixpkgs.nixlore.dev>
+In-Reply-To: <363340@nixpkgs.nixlore.dev>
+References: <363340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363482#issuecomment-2529015097
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/363340#issuecomment-2529027249
+X-GitHub-Login: saipavanc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.11
-git worktree add -d .worktree/backport-363482-to-release-24.11 origin/release-24.11
-cd .worktree/backport-363482-to-release-24.11
-git switch --create backport-363482-to-release-24.11
-git cherry-pick -x 80e73f44faf35bca5aabbbeefa2bcfbdb19b6cae
-```
+I switched to Arch again, as I had a lot of issues with nixos. I installed the packages both the 1.4.9 version and the globalprotect-openconnect-git package, and I am facing the same issue. It seems like the problem is upstream, I will raise an issue there. Thanks!

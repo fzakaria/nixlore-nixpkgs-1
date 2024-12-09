@@ -1,17 +1,15 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] dotnet: migrate nuget lockfiles to JSON
-Date: Mon, 09 Dec 2024 17:32:38 +0000
-Message-ID: <362278.rc1876398552@nixpkgs.nixlore.dev>
-In-Reply-To: <362278.patch.bccae9e7c0f2@nixpkgs.nixlore.dev>
-References: <362278@nixpkgs.nixlore.dev> <362278.patch.bccae9e7c0f2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uiua: 0.13.0 -> 0.14.0-dev.6
+Date: Mon, 09 Dec 2024 17:33:53 +0000
+Message-ID: <362530.c2528835669@nixpkgs.nixlore.dev>
+In-Reply-To: <362530@nixpkgs.nixlore.dev>
+References: <362530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362278#discussion_r1876398552
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362530#issuecomment-2528835669
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/dotnet.section.md b/doc/languages-frameworks/dotnet.section.md
-
-Does this change warrant adding anything to the [release notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md)?
+closing since #362951 has been merged

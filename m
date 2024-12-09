@@ -1,24 +1,40 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "i-am-logger" <i-am-logger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ankama-launcher: 3.12.26 -> 3.12.27
-Date: Mon, 09 Dec 2024 21:43:44 +0000
-Message-ID: <363713.rc1876804719@nixpkgs.nixlore.dev>
-In-Reply-To: <363713.patch.1ca6aaacc621@nixpkgs.nixlore.dev>
-References: <363713@nixpkgs.nixlore.dev> <363713.patch.1ca6aaacc621@nixpkgs.nixlore.dev>
+Subject: github-runner: add development script
+Date: Mon, 09 Dec 2024 21:45:08 +0000
+Message-ID: <363736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363713#discussion_r1876804719
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/363736
+X-GitHub-Login: i-am-logger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/an/ankama-launcher/package.nix b/pkgs/by-name/an/ankama-launcher/package.nix
-> @@ -48,9 +48,6 @@ appimageTools.wrapType2 {
->      description = "Ankama Launcher";
->      longDescription = ''
->        Ankama Launcher is a portal that allows you to access Ankama's video games, VOD animations, webtoons, and livestreams, as well as download updates, stay up to date with the latest news, and chat with your friends.
-> -
-> -      If you encounter a `wine` error while running *Dofus*, delete or rename the `cinematics/` directory:
-> -      - Go to the directory where you installed the game and run: `mv content/gfx/cinematics content/gfx/cinematics_DISABLE`
+## Project description
 
-The bug with the `content` folder is gone ?
+https://github.com/actions/runner
+
+The runner is the application that runs a job from a GitHub Actions workflow.
+
+`github-runner` already exist in nixpkgs. I'm looking to have `github-runner.dev` that adds the `srv/dev.sh` so one is able to build/test/run github worfklows locally.
+
+## Metadata
+
+* homepage URL: https://github.com/actions/runner
+* source URL: https://github.com/actions/runner
+* license: mit
+* platforms: unix, linux, darwin, ...
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/363736

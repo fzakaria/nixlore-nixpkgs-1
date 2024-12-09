@@ -1,15 +1,15 @@
-From: "thomasjm" <thomasjm@users.noreply.github.com>
+From: "t4ccer" <t4ccer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: julia_bin: version 1.11 pkg mode not working
-Date: Fri, 06 Dec 2024 23:51:51 +0000
-Message-ID: <350590.c2524654973@nixpkgs.nixlore.dev>
-In-Reply-To: <350590@nixpkgs.nixlore.dev>
-References: <350590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pds: init at 0.4.74, nixos/pds: init
+Date: Mon, 09 Dec 2024 01:14:36 +0000
+Message-ID: <350645.c2526580214@nixpkgs.nixlore.dev>
+In-Reply-To: <350645@nixpkgs.nixlore.dev>
+References: <350645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350590#issuecomment-2524654973
-X-GitHub-Login: thomasjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350645#issuecomment-2526580214
+X-GitHub-Login: t4ccer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixed it for me!
+We should be fine to merge now, bumped to 0.4.74 and use `pnpm.fetchDeps`, dropped custom lock file

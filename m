@@ -1,15 +1,17 @@
-From: "taranarmo" <taranarmo@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] databricks-cli: 0.234 -> 0.235
-Date: Mon, 09 Dec 2024 14:49:15 +0000
-Message-ID: <361719.closed.1733755755@nixpkgs.nixlore.dev>
-In-Reply-To: <361719@nixpkgs.nixlore.dev>
-References: <361719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] nixos-rebuild-ng: improve documentation
+Date: Mon, 09 Dec 2024 15:01:35 +0000
+Message-ID: <361750.c2528255097@nixpkgs.nixlore.dev>
+In-Reply-To: <361750@nixpkgs.nixlore.dev>
+References: <361750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361719
-X-GitHub-Login: taranarmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361750#issuecomment-2528255097
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/nixos-rebuild-ng-a-nixos-rebuild-rewrite/55606/27

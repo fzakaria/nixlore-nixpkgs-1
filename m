@@ -1,48 +1,41 @@
-From: "algoatson" <algoatson@users.noreply.github.com>
+From: "algoatson" <142265437+algoatson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qtox ffmpeg version fix
-Date: Mon, 09 Dec 2024 04:38:50 +0000
-Message-ID: <363455@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qtox ffmpeg version fix
+Date: Mon, 09 Dec 2024 04:38:51 +0000
+Message-ID: <363455.patch.5a452e7768a6@nixpkgs.nixlore.dev>
+In-Reply-To: <363455@nixpkgs.nixlore.dev>
+References: <363455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363455
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363455/commits/5a452e7768a631c82912036f77e838f3657d125f
 X-GitHub-Login: algoatson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 qtox does not works with ffmpeg v7, changes to force us of v6.
-
-## Things done
-change ffmpeg to ffmpeg_6
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../networking/instant-messengers/qtox/default.nix            | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/363455
-base-commit: 4dc2fc4e62dbf62b84132fe526356fbac7b03541
+diff --git a/pkgs/applications/networking/instant-messengers/qtox/default.nix b/pkgs/applications/networking/instant-messengers/qtox/default.nix
+index 84b24dab2de7..a49bb61d7181 100644
+--- a/pkgs/applications/networking/instant-messengers/qtox/default.nix
++++ b/pkgs/applications/networking/instant-messengers/qtox/default.nix
+@@ -12,7 +12,7 @@
+ , qtbase
+ , qtsvg
+ , qttools
+-, ffmpeg
++, ffmpeg_6
+ , filter-audio
+ , libexif
+ , libsodium
+@@ -43,7 +43,7 @@ mkDerivation rec {
+     libXScrnSaver
+     qtbase
+     qtsvg
+-    ffmpeg
++    ffmpeg_6
+     filter-audio
+     libexif
+     libopus

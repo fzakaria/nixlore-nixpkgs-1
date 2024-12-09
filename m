@@ -1,15 +1,15 @@
 From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freefilesync: 13.8 -> 13.9
-Date: Mon, 09 Dec 2024 23:32:40 +0000
-Message-ID: <363726.c2529782934@nixpkgs.nixlore.dev>
-In-Reply-To: <363726@nixpkgs.nixlore.dev>
-References: <363726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tmuxPlugins.session-wizard: 1.3.1 -> 1.4.0
+Date: Mon, 09 Dec 2024 23:32:54 +0000
+Message-ID: <363718.c2529783308@nixpkgs.nixlore.dev>
+In-Reply-To: <363718@nixpkgs.nixlore.dev>
+References: <363718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363726#issuecomment-2529782934
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363718#issuecomment-2529783308
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build freefilesync freefilesync.passthru.tests
+@ofborg build tmuxPlugins.session-wizard

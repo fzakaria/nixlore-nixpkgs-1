@@ -1,15 +1,24 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] peertube: 6.0.4 -> 6.3.3
-Date: Mon, 09 Dec 2024 16:27:13 +0000
-Message-ID: <358194.c2528568107@nixpkgs.nixlore.dev>
-In-Reply-To: <358194@nixpkgs.nixlore.dev>
-References: <358194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] codecov-cli: init at 9.1.1
+Date: Mon, 09 Dec 2024 16:34:57 +0000
+Message-ID: <358490.rc1876305677@nixpkgs.nixlore.dev>
+In-Reply-To: <358490.patch.1182f0c3e2d9@nixpkgs.nixlore.dev>
+References: <358490@nixpkgs.nixlore.dev> <358490.patch.1182f0c3e2d9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358194#issuecomment-2528568107
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358490#discussion_r1876305677
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd have nothing against it personally, but it wouldn't conform to the general policy of only backporting security fixes. @wegank @RossComputerGuy how firm is that rule?
+> diff --git a/pkgs/development/python-modules/test-results-parser/default.nix b/pkgs/development/python-modules/test-results-parser/default.nix
+> @@ -0,0 +1,44 @@
+> +{
+> +  fetchPypi,
+> +  buildPythonPackage,
+> +  python3Packages,
+
+```suggestion
+```
+This is strictly forbidden inside pythonPackages

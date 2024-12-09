@@ -1,20 +1,20 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ci: Update pinned Nixpkgs
-Date: Mon, 09 Dec 2024 17:54:47 +0000
-Message-ID: <363585.r2489578395@nixpkgs.nixlore.dev>
-In-Reply-To: <363585@nixpkgs.nixlore.dev>
-References: <363585@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] meshcentral: 1.1.33 -> 1.1.35
+Date: Mon, 09 Dec 2024 17:55:59 +0000
+Message-ID: <363664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363585#pullrequestreview-2489578395
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363664
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-24.05`, triggered by a label in #363225.
 
-# 📌
-Treewide coming soon.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/363664
+base-commit: 785b59f4ecdc5faddef9ae76011fd2adaaa02d4e

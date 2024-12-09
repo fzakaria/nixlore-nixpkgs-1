@@ -1,15 +1,17 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lvm2: 2.03.27 -> 2.03.28
-Date: Mon, 09 Dec 2024 19:41:31 +0000
-Message-ID: <353762.merged.1733773291@nixpkgs.nixlore.dev>
-In-Reply-To: <353762@nixpkgs.nixlore.dev>
-References: <353762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pixman: 0.43.4 -> 0.44.2
+Date: Mon, 09 Dec 2024 22:32:01 +0000
+Message-ID: <353959.c2529676072@nixpkgs.nixlore.dev>
+In-Reply-To: <353959@nixpkgs.nixlore.dev>
+References: <353959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353762
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353959#issuecomment-2529676072
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 1dcf63b611abf2af40448c65bf511827c4143629.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4939

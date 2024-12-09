@@ -1,30 +1,60 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "peperunas" <peperunas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.pymiele: 0.1.7 -> 0.2.0
-Date: Mon, 09 Dec 2024 14:58:26 +0000
-Message-ID: <363592.c2528247040@nixpkgs.nixlore.dev>
-In-Reply-To: <363592@nixpkgs.nixlore.dev>
-References: <363592@nixpkgs.nixlore.dev>
+Subject: bug(wyoming-faster-whisper): ValueError: This CTranslate2 package was not compiled with CUDA support
+Date: Mon, 09 Dec 2024 14:58:44 +0000
+Message-ID: <363601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363592#issuecomment-2528247040
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/363601
+X-GitHub-Login: peperunas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Describe the bug
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+As per title, `wyoming-faster-whisper` fails when the device is set to `cuda`. I believe in the dependencies that pull `CTraslate` we need to add support to CUDA devices.
 
-Command: `nixpkgs-review pr 363592`
+## Steps To Reproduce
+
+Steps to reproduce the behavior:
+```
+    faster-whisper = {
+      servers."home" = {
+        enable = true;
+        uri = "tcp://127.0.0.1:${toString whisperPort}";
+        model = "large-v3";
+        device = "cuda";
+        language = "en";
+      };
+    };
+```
+## Additional context
+```
+Dec 09 14:50:29 architect wyoming-faster-whisper[1253525]:   File "/nix/store/12my1jkd4gdmaipcq7qgfmn68frp0vws-python3.12-faster-whisper-unstable-2024-07-26/lib/python3.12/site-packages/faster_whisper/transcribe.py", line 145, in __init__
+Dec 09 14:50:29 architect wyoming-faster-whisper[1253525]:     self.model = ctranslate2.models.Whisper(
+Dec 09 14:50:29 architect wyoming-faster-whisper[1253525]:                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Dec 09 14:50:29 architect wyoming-faster-whisper[1253525]: ValueError: This CTranslate2 package was not compiled with CUDA support
+Dec 09 14:50:29 architect systemd[1]: wyoming-faster-whisper-home.service: Main process exited, code=exited, status=1/FAILURE
+Dec 09 14:50:29 architect systemd[1]: wyoming-faster-whisper-home.service: Failed with result 'exit-code'.
+Dec 09 14:50:29 architect systemd[1]: wyoming-faster-whisper-home.service: Consumed 9.969s CPU time, 3G memory peak, 2.7G written to disk, 2.4G incoming IP traffic, 16.9M outgoing IP traffic.
+```
+## Metadata
+
+## Notify maintainers
+
+@happysalada
+@mweinelt
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 5 packages built:
+Note for maintainers: Please tag this issue in your PR.
 
-- home-assistant-custom-components.miele
-- python311Packages.pymiele
-- python311Packages.pymiele.dist
-- python312Packages.pymiele
-- python312Packages.pymiele.dist
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/363601

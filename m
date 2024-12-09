@@ -1,17 +1,15 @@
-From: "Binary-Eater" <Binary-Eater@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unable to connect to gpclient on nixos unstable
-Date: Mon, 09 Dec 2024 02:27:34 +0000
-Message-ID: <363340.c2526669655@nixpkgs.nixlore.dev>
-In-Reply-To: <363340@nixpkgs.nixlore.dev>
-References: <363340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] prometheus-cpp: 1.1.0 -> 1.3.0, reformat, finalAttrs, fix pkgsStatic
+Date: Mon, 09 Dec 2024 02:28:01 +0000
+Message-ID: <363342.c2526670059@nixpkgs.nixlore.dev>
+In-Reply-To: <363342@nixpkgs.nixlore.dev>
+References: <363342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/363340#issuecomment-2526669655
-X-GitHub-Login: Binary-Eater
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363342#issuecomment-2526670059
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's also back in unstable.
-
-https://search.nixos.org/packages?channel=unstable&show=globalprotect-openconnect&from=0&size=50&sort=relevance&type=packages&query=globalprotect-openconnect
+@ofborg build prometheus-cpp prometheus-cpp.passthru.tests

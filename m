@@ -1,34 +1,20 @@
-From: "Yethal" <26117918+Yethal@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update nixos/modules/virtualisation/oci-containers.nix
-Date: Mon, 09 Dec 2024 13:31:01 +0000
-Message-ID: <363574.patch.72505cb8b28b@nixpkgs.nixlore.dev>
-In-Reply-To: <363574@nixpkgs.nixlore.dev>
-References: <363574@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] toot: 0.47.0 -> 0.47.1
+Date: Mon, 09 Dec 2024 13:32:27 +0000
+Message-ID: <363575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363574/commits/72505cb8b28bb780145af966252ac9a5af8e74a2
-X-GitHub-Login: Yethal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363575
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Improved wording
+Bot-based backport to `release-24.11`, triggered by a label in #363457.
 
-Co-authored-by: Benjamin Staffin <benley@zoiks.net>
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
 ---
- nixos/modules/virtualisation/oci-containers.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/modules/virtualisation/oci-containers.nix b/nixos/modules/virtualisation/oci-containers.nix
-index 34ca47afc474..61593dc234ab 100644
---- a/nixos/modules/virtualisation/oci-containers.nix
-+++ b/nixos/modules/virtualisation/oci-containers.nix
-@@ -302,7 +302,7 @@ let
-             Capabilities to configure for the container.
-             When set to true, capability is added to the container.
-             When set to false, capability is dropped from the container.
--            When null default runtime settings apply.
-+            When null, default runtime settings apply.
-           '';
-           example = literalExpression ''
-             {
+GitHub: https://github.com/NixOS/nixpkgs/pull/363575
+base-commit: d107d7116da03888dd7915211e95eabf04178245

@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-aoc: init at 0.3.8
-Date: Mon, 09 Dec 2024 17:27:47 +0000
-Message-ID: <362859.merged.1733765267@nixpkgs.nixlore.dev>
-In-Reply-To: <362859@nixpkgs.nixlore.dev>
-References: <362859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hypertimer: init at 0.2.3
+Date: Mon, 09 Dec 2024 17:35:18 +0000
+Message-ID: <363006.rc1876405925@nixpkgs.nixlore.dev>
+In-Reply-To: <363006.rc1875170729@nixpkgs.nixlore.dev>
+References: <363006@nixpkgs.nixlore.dev> <363006.rc1875170729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362859
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363006#discussion_r1876405925
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 588b138a935372a6606efec283ec392a86d7262c.
+> diff --git a/pkgs/by-name/hy/hypertimer/package.nix b/pkgs/by-name/hy/hypertimer/package.nix
+> @@ -0,0 +1,92 @@
+> [...]
+> +stdenv.mkDerivation {
+> +  name = "hypertimer";
+> +
+> +  src = fetchFromGitea {
+> +    domain = "codeberg.org";
+> +    owner = "unfa";
+> +    repo = "hypertimer";
+> +    rev = version;
+
+You'll need to rebase your local branch. This was added recently in master

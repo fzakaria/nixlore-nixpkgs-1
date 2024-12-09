@@ -1,15 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snapmaker-luban: 4.10.2 -> 4.14.0
-Date: Mon, 09 Dec 2024 12:21:08 +0000
-Message-ID: <360053.merged.1733746868@nixpkgs.nixlore.dev>
-In-Reply-To: <360053@nixpkgs.nixlore.dev>
-References: <360053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gomobile: 2022-05-18 -> 0-unstable-2024-12-13
+Date: Mon, 09 Dec 2024 12:34:25 +0000
+Message-ID: <359914.rc1875910159@nixpkgs.nixlore.dev>
+In-Reply-To: <359914.patch.f5abef98e8b8@nixpkgs.nixlore.dev>
+References: <359914@nixpkgs.nixlore.dev> <359914.patch.f5abef98e8b8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360053
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359914#discussion_r1875910159
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 543f37fb1e2c40c922e6179a54aed94754348d30.
+> diff --git a/pkgs/development/mobile/gomobile/default.nix b/pkgs/development/mobile/gomobile/default.nix
+
+The format commit contains way more than just the formatting and the update commit reverts half of the formatting. Please redo the commits.

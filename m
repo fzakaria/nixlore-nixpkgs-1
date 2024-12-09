@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lefthook: 1.8.1 -> 1.9.0
-Date: Mon, 09 Dec 2024 21:33:38 +0000
-Message-ID: <362684.c2529569047@nixpkgs.nixlore.dev>
-In-Reply-To: <362684@nixpkgs.nixlore.dev>
-References: <362684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python312Packages.langgraph*: 20241206 update
+Date: Mon, 09 Dec 2024 21:37:40 +0000
+Message-ID: <362648.c2529575915@nixpkgs.nixlore.dev>
+In-Reply-To: <362648@nixpkgs.nixlore.dev>
+References: <362648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362684#issuecomment-2529569047
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362648#issuecomment-2529575915
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+@ofborg build python311Packages.langgraph

@@ -1,15 +1,15 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.11] Update jdreaver email, remove as prowlarr maintainer
-Date: Mon, 09 Dec 2024 16:49:18 +0000
-Message-ID: <363639.merged.1733762958@nixpkgs.nixlore.dev>
-In-Reply-To: <363639@nixpkgs.nixlore.dev>
-References: <363639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clightning: 24.08.2 -> 24.11
+Date: Mon, 09 Dec 2024 16:49:37 +0000
+Message-ID: <363637.merged.1733762977@nixpkgs.nixlore.dev>
+In-Reply-To: <363637@nixpkgs.nixlore.dev>
+References: <363637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363639
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363637
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 5bb23cd0345ec5320a7153841f39ce3d20fda5a3.
+Merged into master as 27157b0fad4b2701491fde103ba9b228a04d2da0.

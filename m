@@ -1,46 +1,40 @@
-From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] electron_32-bin: 32.2.2 -> 32.2.7
+Subject: [PATCH 1/1] steampipe: 1.0.0 -> 1.0.1
 Date: Mon, 09 Dec 2024 11:37:55 +0000
-Message-ID: <363541.patch.ae863e802350@nixpkgs.nixlore.dev>
-In-Reply-To: <363541@nixpkgs.nixlore.dev>
-References: <363541@nixpkgs.nixlore.dev>
+Message-ID: <363542.patch.20eda972b6bf@nixpkgs.nixlore.dev>
+In-Reply-To: <363542@nixpkgs.nixlore.dev>
+References: <363542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363541/commits/ae863e8023501f9b71b5dbf57f0f9a2b105b1c42
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363542/commits/20eda972b6bf30a1d80cd749038344c177477011
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Changelog: https://github.com/electron/electron/releases/tag/v32.2.7
-- Diff: https://github.com/electron/electron/compare/refs/tags/v32.2.2...v32.2.7
 ---
- pkgs/development/tools/electron/binary/info.json | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ pkgs/by-name/st/steampipe/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/electron/binary/info.json b/pkgs/development/tools/electron/binary/info.json
-index 3d7da6bc5da4..bc45a54ecbd8 100644
---- a/pkgs/development/tools/electron/binary/info.json
-+++ b/pkgs/development/tools/electron/binary/info.json
-@@ -67,14 +67,14 @@
-     },
-     "32": {
-         "hashes": {
--            "aarch64-darwin": "c3fd68b5bdf0346c99b7c6bf41804dcaa74701847f5bbc58d25c261d33056967",
--            "aarch64-linux": "5587eeed9c507fc0f62006cb5206b37cd335d34ad0ae692d1c44b8009e2c0ab7",
--            "armv7l-linux": "cd44653e3602136a9dabef1db9305df8b1a24e77ace24f0cccbeed1fc041ce2c",
--            "headers": "1gh4cgpfxi9mv0l17wki21hd0rhrrvk68a7f2wksmhmsnj4yqyxi",
--            "x86_64-darwin": "4ee209cdf27df4af79fad026a24b3df120ff9c89c2bdbc68ab5478fa7f32f5d7",
--            "x86_64-linux": "0b515f5ba76e919540af17251a4ce4bc355fdb497fcd7bd47d689872a1aae82c"
-+            "aarch64-darwin": "71e76a0a81a0c1c10e9e4862caf96437ba85a18c8fa7d8e15d59e3c057b893bd",
-+            "aarch64-linux": "fb6e1f24385c3058844bd768320d5b332b4cbd011ab930e7252dc330c8ee17b3",
-+            "armv7l-linux": "4a95643e88cadfb011354d25cafe242cdb8c5327d65f86b4fbabe64717367ed2",
-+            "headers": "1c05mm83qjirlj1mzggycndjxf0fv55dkrpha5bbnspk430zbn0g",
-+            "x86_64-darwin": "34310ed51d32b6c02ba3e3f447b0807ea85804d1f2b239e02a9de58b9080fbf8",
-+            "x86_64-linux": "98007545e1d3700b32de5cb5eebcc10b9d105fb0dad6396155fdab1b40abb638"
-         },
--        "version": "32.2.2"
-+        "version": "32.2.7"
-     },
-     "33": {
-         "hashes": {
+diff --git a/pkgs/by-name/st/steampipe/package.nix b/pkgs/by-name/st/steampipe/package.nix
+index b7939523369b..25e365445cc0 100644
+--- a/pkgs/by-name/st/steampipe/package.nix
++++ b/pkgs/by-name/st/steampipe/package.nix
+@@ -11,7 +11,7 @@
+ 
+ buildGoModule rec {
+   pname = "steampipe";
+-  version = "1.0.0";
++  version = "1.0.1";
+ 
+   CGO_ENABLED=0;
+ 
+@@ -19,7 +19,7 @@ buildGoModule rec {
+     owner = "turbot";
+     repo = "steampipe";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-BGV5x828WRaBTCddmKl6quMR/FGxXtJEezt8J3H6gPQ=";
++    hash = "sha256-9Tlc6BlfSQyAmmk/G6TdWB0kWpbwzGWOPNNNgI3tYPM=";
+   };
+ 
+   vendorHash = "sha256-+y9OX/ywS/0AXCnVHf4VisTegFamt3sT/m43yVhbCNc=";

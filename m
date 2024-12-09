@@ -1,12 +1,12 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] gimpPlugins.{bimp,gap}: fix build
-Date: Mon, 09 Dec 2024 17:02:32 +0000
-Message-ID: <362644.c2528760212@nixpkgs.nixlore.dev>
+Date: Mon, 09 Dec 2024 17:03:44 +0000
+Message-ID: <362644.c2528763046@nixpkgs.nixlore.dev>
 In-Reply-To: <362644@nixpkgs.nixlore.dev>
 References: <362644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362644#issuecomment-2528760212
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362644#issuecomment-2528763046
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,9 +19,12 @@ Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 Command: `nixpkgs-review pr 362644`
 
 ---
-### `x86_64-linux`
+### `x86_64-darwin`
 
-  :white_check_mark: 2 packages built:
+  :fast_forward: 1 package marked as broken and skipped:
 
 - gimp-with-plugins
+
+  :white_check_mark: 1 package built:
+
 - gimpPlugins.bimp

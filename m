@@ -1,12 +1,12 @@
 From: "nix-owners" <nix-owners@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] Remove libxml http workaround from geospatial packages
-Date: Mon, 09 Dec 2024 08:38:49 +0000
-Message-ID: <350694.c2527272360@nixpkgs.nixlore.dev>
+Date: Mon, 09 Dec 2024 08:41:25 +0000
+Message-ID: <350694.c2527277857@nixpkgs.nixlore.dev>
 In-Reply-To: <350694@nixpkgs.nixlore.dev>
 References: <350694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350694#issuecomment-2527272360
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350694#issuecomment-2527277857
 X-GitHub-Login: nix-owners
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "pinpox" <pinpox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ngtcp2-gnutls: 1.8.0 -> 1.9.1
-Date: Mon, 09 Dec 2024 08:32:12 +0000
-Message-ID: <355866.c2527258898@nixpkgs.nixlore.dev>
-In-Reply-To: <355866@nixpkgs.nixlore.dev>
-References: <355866@nixpkgs.nixlore.dev>
+Subject: Re: Bambu Studio / OrcaSlicer cannot find printers on local network
+Date: Mon, 09 Dec 2024 14:58:41 +0000
+Message-ID: <355821.reopened.1733756321@nixpkgs.nixlore.dev>
+In-Reply-To: <355821@nixpkgs.nixlore.dev>
+References: <355821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355866#issuecomment-2527258898
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355821
+X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rethought the labeling.  It seems unlikely that anyone (beyond upstream knot-dns devs) uses functionality affected by this [CVE-2024-52811](https://github.com/ngtcp2/ngtcp2/security/advisories/GHSA-4gmv-gf46-r4g5).
+Reopened.

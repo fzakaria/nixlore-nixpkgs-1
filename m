@@ -1,17 +1,15 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "Binary-Eater" <Binary-Eater@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [24.11] grafana: 11.3.1 -> 11.3.2
-Date: Mon, 09 Dec 2024 02:23:01 +0000
-Message-ID: <363194.r2487511568@nixpkgs.nixlore.dev>
-In-Reply-To: <363194@nixpkgs.nixlore.dev>
-References: <363194@nixpkgs.nixlore.dev>
+Subject: Re: Unable to connect to gpclient on nixos unstable
+Date: Mon, 09 Dec 2024 02:24:23 +0000
+Message-ID: <363340.c2526666866@nixpkgs.nixlore.dev>
+In-Reply-To: <363340@nixpkgs.nixlore.dev>
+References: <363340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363194#pullrequestreview-2487511568
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/363340#issuecomment-2526666866
+X-GitHub-Login: Binary-Eater
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: getchoo <getchoo@users.noreply.github.com>
+I have been using the Palo Alto Network proprietary client in a systemd-nspawn container personally with host networking passed to the container and using the host's X server.

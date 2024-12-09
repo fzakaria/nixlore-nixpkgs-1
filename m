@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] linuxPackages.nvidiaPackages.latest: 560.35.03 -> 565.77
-Date: Mon, 09 Dec 2024 09:50:17 +0000
-Message-ID: <363040.c2527434123@nixpkgs.nixlore.dev>
-In-Reply-To: <363040@nixpkgs.nixlore.dev>
-References: <363040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib: add randomHash helper
+Date: Mon, 09 Dec 2024 10:07:36 +0000
+Message-ID: <362599.c2527477791@nixpkgs.nixlore.dev>
+In-Reply-To: <362599@nixpkgs.nixlore.dev>
+References: <362599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363040#issuecomment-2527434123
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362599#issuecomment-2527477791
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/gnome-wayland-on-nvidia/57175/2
+I'd prefer keeping it simpler without arrays, you can do `lib.fakeHash' "${pname}-${platform}"` instead. And we can't have `lib` depend on `pkgs`, though `pkgs.fakeHash` could.

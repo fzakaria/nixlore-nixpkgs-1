@@ -1,16 +1,43 @@
-From: "illuhad" <illuhad@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] adaptivecpp: init at 24.06.0
-Date: Mon, 09 Dec 2024 08:02:39 +0000
-Message-ID: <360893.c2527202200@nixpkgs.nixlore.dev>
-In-Reply-To: <360893@nixpkgs.nixlore.dev>
-References: <360893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.cashews: 7.3.1 -> 7.4.0
+Date: Mon, 09 Dec 2024 10:11:26 +0000
+Message-ID: <360679.c2527486571@nixpkgs.nixlore.dev>
+In-Reply-To: <360679@nixpkgs.nixlore.dev>
+References: <360679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360893#issuecomment-2527202200
-X-GitHub-Login: illuhad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360679#issuecomment-2527486571
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, bitcode linking looks better now! But I do find it curious that there's no `oclc_isa_*.bc` and `oclc_abi_version_*.bc` that is linked. Without them, it's unlikely that the bitcode libraries are configured correctly, although that might not be the cause for the JIT error that you are seeing.
-Does it report what it is still unhappy with if you set the environment variables that it mentions?
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 360679`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- nb-cli
+- nb-cli.dist
+- python311Packages.cashews
+- python311Packages.cashews.dist
+- python312Packages.cashews
+- python312Packages.cashews.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 6 packages built:
+
+- nb-cli
+- nb-cli.dist
+- python311Packages.cashews
+- python311Packages.cashews.dist
+- python312Packages.cashews
+- python312Packages.cashews.dist

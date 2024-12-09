@@ -1,17 +1,17 @@
-From: "manipuladordedados" <manipuladordedados@users.noreply.github.com>
+From: "azuwis" <azuwis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emiluaPlugins.this-thread: 1.0.0 -> 1.0.1
-Date: Mon, 09 Dec 2024 01:35:53 +0000
-Message-ID: <363051.r2487435577@nixpkgs.nixlore.dev>
-In-Reply-To: <363051@nixpkgs.nixlore.dev>
-References: <363051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.xiaomi_gateway3: 4.0.6 -> 4.0.7
+Date: Mon, 09 Dec 2024 01:44:48 +0000
+Message-ID: <362791.r2487442300@nixpkgs.nixlore.dev>
+In-Reply-To: <362791@nixpkgs.nixlore.dev>
+References: <362791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363051#pullrequestreview-2487435577
-X-GitHub-Login: manipuladordedados
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362791#pullrequestreview-2487442300
+X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: manipuladordedados <manipuladordedados@users.noreply.github.com>
+Reviewed-by: azuwis <azuwis@users.noreply.github.com>

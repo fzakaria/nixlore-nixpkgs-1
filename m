@@ -1,27 +1,44 @@
-From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] dotnet: improve EOL evaluation errors
-Date: Mon, 09 Dec 2024 02:32:10 +0000
-Message-ID: <363439.rc1875194358@nixpkgs.nixlore.dev>
-In-Reply-To: <363439.rc1875189834@nixpkgs.nixlore.dev>
-References: <363439@nixpkgs.nixlore.dev> <363439.rc1875189834@nixpkgs.nixlore.dev>
+Date: Mon, 09 Dec 2024 02:32:14 +0000
+Message-ID: <363439.c2526676599@nixpkgs.nixlore.dev>
+In-Reply-To: <363439@nixpkgs.nixlore.dev>
+References: <363439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363439#discussion_r1875194358
-X-GitHub-Login: GGG-KILLER
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363439#issuecomment-2526676599
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/dotnet/wrapper.nix b/pkgs/development/compilers/dotnet/wrapper.nix
-> @@ -22,7 +22,14 @@
-> [...]
->  stdenvNoCC.mkDerivation (finalAttrs: {
->    pname = "${unwrapped.pname}-wrapped";
-> -  inherit (unwrapped) version meta;
-> +  inherit (unwrapped) version;
-> +
-> +  meta = {
-> +    description = "${unwrapped.meta.description} (wrapper)";
-> +    maintainers = with lib.maintainers; [ corngood ];
+swift-wrapper inherits all of meta:
 
-I mean, you can be, but the wrapped package is also affecting the end result, so their maintainers should be preserved and then you added on top (even though it won't change much as currently you're the maintainer for both).
+```
+stdenv.mkDerivation (swift._wrapperParams // {
+  pname = "swift-wrapper";
+  inherit (swift) version meta;
+```
+
+pkgconfig-wrapper does something like cc-wrapper:
+
+```
+  meta =
+    let pkg-config_ = optionalAttrs (pkg-config != null) pkg-config; in
+    (optionalAttrs (pkg-config_ ? meta) (removeAttrs pkg-config.meta ["priority" "mainProgram"])) //
+    { description =
+        attrByPath ["meta" "description"] "pkg-config" pkg-config_
+        + " (wrapper script)";
+      priority = 10;
+      mainProgram = wrapperBinName;
+  };
+```
+
+rustc-wrapper:
+
+```
+  meta = rustc-unwrapped.meta // {
+    description = "${rustc-unwrapped.meta.description} (wrapper script)";
+    priority = 10;
+  };
+```

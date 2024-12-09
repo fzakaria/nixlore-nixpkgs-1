@@ -1,27 +1,17 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] primitive: init at 0-unstable-2020-05-04
-Date: Mon, 09 Dec 2024 19:50:12 +0000
-Message-ID: <363381.rc1876641464@nixpkgs.nixlore.dev>
-In-Reply-To: <363381.rc1875147919@nixpkgs.nixlore.dev>
-References: <363381@nixpkgs.nixlore.dev> <363381.rc1875147919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] picocrypt: 1.44 -> 1.45
+Date: Mon, 09 Dec 2024 19:55:04 +0000
+Message-ID: <363345.r2489919255@nixpkgs.nixlore.dev>
+In-Reply-To: <363345@nixpkgs.nixlore.dev>
+References: <363345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363381#discussion_r1876641464
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363345#pullrequestreview-2489919255
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/primitive/package.nix b/pkgs/by-name/pr/primitive/package.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +  buildGoModule,
-> +  fetchFromGitHub,
-> +  fetchpatch,
-> +}:
-> +
-> +buildGoModule {
-> +  pname = "primitive";
-> +  version = "unstable-2020-05-04";
+Approved.
 
-fixed.
+Reviewed-by: ryand56 <ryand56@users.noreply.github.com>

@@ -1,20 +1,35 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [Backport release-24.11] nextcloud29: 29.0.9 -> 29.0.10, update apps
-Date: Tue, 10 Dec 2024 14:56:09 +0000
-Message-ID: <363941@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] nextcloud29: 29.0.9 -> 29.0.10
+Date: Tue, 10 Dec 2024 14:56:10 +0000
+Message-ID: <363941.patch.26e44acf0049@nixpkgs.nixlore.dev>
+In-Reply-To: <363941@nixpkgs.nixlore.dev>
+References: <363941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363941
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363941/commits/26e44acf00492c2c65d7bbbcdd6a6ca3f8bde587
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #363232.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+ChangeLog: https://github.com/nextcloud/server/releases/tag/v29.0.10
+(cherry picked from commit 41dbe7bc6f4827e9d39c5320f0d17b1971f26980)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/363941
-base-commit: d4b1a42c8806fa49e8bffc9bbe83b031163fde3d
+ pkgs/servers/nextcloud/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/nextcloud/default.nix b/pkgs/servers/nextcloud/default.nix
+index a4e6a58cf315..fac43177bf8a 100644
+--- a/pkgs/servers/nextcloud/default.nix
++++ b/pkgs/servers/nextcloud/default.nix
+@@ -65,8 +65,8 @@ in
+   };
+ 
+   nextcloud29 = generic {
+-    version = "29.0.9";
+-    hash = "sha256-8U6PSXxtaysNpc0K0RbwyZ9yDE6wXmRDL72G4Jz7QUE=";
++    version = "29.0.10";
++    hash = "sha256-pYY9nxOvF38n2IMxf5bD0XbnscpwsN3XlYSUWCtJRXc=";
+     packages = nextcloud29Packages;
+   };
+ 

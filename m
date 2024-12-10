@@ -1,43 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.plugwise: 1.6.2 -> 1.6.3
-Date: Tue, 10 Dec 2024 15:54:00 +0000
-Message-ID: <363966.patch.f6f3c4e74c61@nixpkgs.nixlore.dev>
-In-Reply-To: <363966@nixpkgs.nixlore.dev>
-References: <363966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amdgpu_top: 0.9.2 -> 0.10.0
+Date: Tue, 10 Dec 2024 15:54:58 +0000
+Message-ID: <363569.rc1878363583@nixpkgs.nixlore.dev>
+In-Reply-To: <363569.patch.7c55714c64b2@nixpkgs.nixlore.dev>
+References: <363569@nixpkgs.nixlore.dev> <363569.patch.7c55714c64b2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363966/commits/f6f3c4e74c61b040e6297f76e86cb58d65f13790
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363569#discussion_r1878363583
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/plugwise/python-plugwise/compare/refs/tags/v1.6.2...v1.6.3
+> diff --git a/pkgs/by-name/am/amdgpu_top/package.nix b/pkgs/by-name/am/amdgpu_top/package.nix
+> @@ -16,19 +16,19 @@
+> [...]
+>  
+>    cargoLock = {
+>      lockFile = ./Cargo.lock;
+>      outputHashes = {
+> -      "libdrm_amdgpu_sys-0.7.5" = "sha256-IkA1kJggkaSWzdDBHpNjU8WZr6wpSQWohERiHWQS2UY=";
+> +      "libdrm_amdgpu_sys-0.7.6" = "sha256-xf1tQYct5SlRAavW9dHkcCQa4zBehD2XJ4jUE7lblPc=";
+>      };
+>    };
 
-Changelog: https://github.com/plugwise/python-plugwise/releases/tag/v1.6.3
----
- pkgs/development/python-modules/plugwise/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/plugwise/default.nix b/pkgs/development/python-modules/plugwise/default.nix
-index 991f52e3d688..191f26a59db7 100644
---- a/pkgs/development/python-modules/plugwise/default.nix
-+++ b/pkgs/development/python-modules/plugwise/default.nix
-@@ -17,7 +17,7 @@
- 
- buildPythonPackage rec {
-   pname = "plugwise";
--  version = "1.6.2";
-+  version = "1.6.3";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.11";
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-     owner = "plugwise";
-     repo = "python-plugwise";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-rVal/w7ZPKjdCXTeCy6NHDlrCaKDdmJkeusUdW0BRXI=";
-+    hash = "sha256-REWU3ngf93HUVDnyiErML41E+nPoqphfhBKmAYvV2+U=";
-   };
- 
-   postPatch = ''
+Please use `fetchCargoVendor` so we don't have to vendor the lock file.

@@ -1,45 +1,223 @@
-From: "dflores1" <dflores1@users.noreply.github.com>
+From: "David Flores" <david.flores@ucm.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] multiqc: init at 1.25.1
-Date: Tue, 10 Dec 2024 20:52:54 +0000
-Message-ID: <364029@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] multiqc: init at 1.25.1
+Date: Tue, 10 Dec 2024 20:52:55 +0000
+Message-ID: <364029.patch.5e93e48168aa@nixpkgs.nixlore.dev>
+In-Reply-To: <364029@nixpkgs.nixlore.dev>
+References: <364029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364029
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364029/commits/5e93e48168aa9f1fd01ddd8945982877f73ae80e
 X-GitHub-Login: dflores1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/mu/multiqc/package.nix           | 119 ++++++++++++++++++
+ .../python-modules/spectra/default.nix        |  57 +++++++++
+ pkgs/top-level/python-packages.nix            |   2 +
+ 3 files changed, 178 insertions(+)
+ create mode 100644 pkgs/by-name/mu/multiqc/package.nix
+ create mode 100644 pkgs/development/python-modules/spectra/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/364029
-base-commit: f425ed85dc5cac064a55718b81812935062f3db9
+diff --git a/pkgs/by-name/mu/multiqc/package.nix b/pkgs/by-name/mu/multiqc/package.nix
+new file mode 100644
+index 000000000000..af9fc561a7e6
+--- /dev/null
++++ b/pkgs/by-name/mu/multiqc/package.nix
+@@ -0,0 +1,119 @@
++{
++  lib,
++  python3Packages,
++  fetchFromGitHub,
++  procps,
++  testers,
++  multiqc,
++}:
++
++python3Packages.buildPythonApplication rec {
++  pname = "multiqc";
++  version = "1.25.1";
++  pyproject = true;
++
++  disabled = python3Packages.pythonOlder "3.8";
++
++  # Two data sources. One for the code, another for the test data
++  # thanks @rkoe. https://discourse.nixos.org/t/how-to-create-package-with-multiple-sources/9308/2
++  srcs = [
++    (fetchFromGitHub {
++      name = pname;
++      owner = "MultiQC";
++      repo = "MultiQC";
++      rev = "refs/tags/v${version}";
++      sha256 = "sha256-N2De/3Z6A3YgitugKrTd0cEeN1J6v1xCovkASjvTF08=";
++    })
++    (fetchFromGitHub {
++      name = "test-data";
++      owner = "ewels";
++      repo = "MultiQC_TestData";
++      rev = "bfecc7365746caba6fd80f20df9cd630db1c6f60";
++      sha256 = "sha256-HPgPgeWf0K5jCVPcQj5ecsMWZixs3Nw5riwD4M1dr9E=";
++    })
++  ];
++
++  sourceRoot = pname;
++
++  build-system = [ python3Packages.setuptools ];
++
++  postPatch = ''
++    substituteInPlace multiqc/plots/plotly/plot.py \
++      --replace-fail '"'ps'"' '"'${procps}/bin/ps'"'
++    substituteInPlace tests/test_cmdline.py \
++      --replace-fail '["'multiqc'"' '["'$out/bin/multiqc'"'
++  '';
++
++  preCheck = ''
++    chmod -R u+w ../test-data
++    ln -s ../test-data .
++  '';
++
++  dependencies = with python3Packages; [
++    click
++    humanize
++    importlib-metadata
++    jinja2
++    kaleido
++    markdown
++    numpy
++    packaging
++    requests
++    pillow
++    plotly
++    pyyaml
++    rich
++    rich-click
++    coloredlogs
++    spectra
++    pydantic
++    typeguard
++    tqdm
++  ];
++
++  optional-dependencies = {
++    dev = with python3Packages; [
++      pre-commit-hooks
++      pdoc3
++      pytest
++      pytest-cov
++      pytest-xdist
++      syrupy
++      pygithub
++      mypy
++      types-pyyaml
++      types-tqdm
++      types-requests
++      types-markdown
++      types-beautifulsoup4
++      types-pillow
++    ];
++  };
++
++  nativeCheckInputs = with python3Packages; [
++    pytest
++    pytest-cov
++    pytest-xdist
++    pytestCheckHook
++    syrupy
++    pygithub
++  ];
++
++  passthru.tests.version = testers.testVersion { package = multiqc; };
++
++  meta = {
++    description = "Aggregates bioinformatics results from multiple samples into a unified report";
++    longDescription = ''
++      MultiQC is a tool to create a single report with interactive plots for multiple bioinformatics analyses across many samples.
++
++      Reports are generated by scanning given directories for recognised log files. These are parsed and a single HTML report is generated summarising the statistics for all logs found. MultiQC reports can describe multiple analysis steps and large numbers of samples within a single plot, and multiple analysis tools making it ideal for routine fast quality control.
++    '';
++    homepage = "https://multiqc.info";
++    changelog = "https://github.com/MultiQC/MultiQC/releases/tag/v${version}/";
++    license = [ lib.licenses.gpl3Plus ];
++    maintainers = [ lib.maintainers.dflores ];
++    mainProgram = "multiqc";
++    platforms = lib.platforms.unix;
++  };
++
++}
+diff --git a/pkgs/development/python-modules/spectra/default.nix b/pkgs/development/python-modules/spectra/default.nix
+new file mode 100644
+index 000000000000..3ee695ed4f59
+--- /dev/null
++++ b/pkgs/development/python-modules/spectra/default.nix
+@@ -0,0 +1,57 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  setuptools,
++  colormath,
++}:
++
++buildPythonPackage rec {
++  pname = "spectra";
++  version = "0.0.11";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "jsvine";
++    repo = "spectra";
++    rev = "refs/tags/v${version}";
++    sha256 = "sha256-4A2TWTxYqckJ3DX5cd2KN3KXcmO/lQdXmOEnGi76RsA=";
++  };
++
++  dependencies = [ colormath ];
++
++  build-system = [ setuptools ];
++
++  postInstall = "install -Dm755 $src/spectra/grapefruit.py $out/bin/grapefruit.py";
++
++  doCheck = false; # tests require nose. An outdated python library.
++
++  # pytestFlagsArray = [ "-W 'ignore:pkg_resources is deprecated as an API:DeprecationWarning'" ];
++
++  pythonImportsCheck = [ "spectra" ];
++
++  meta = {
++    description = "Provides tools for color math, scales, and color-space conversions";
++    longDescription = ''
++      Spectra has support for:
++
++      * Color scales
++      * Color ranges
++      * Color blending
++      * Brightening/darkening colors
++      * Saturating/desaturating colors
++      * Conversion to/from multiple color spaces
++
++      Spectra is built on colormath and grapefruit. Spectra is enormously inspired by chroma.js and d3's scales.
++    '';
++    homepage = "https://github.com/jsvine/spectra";
++    changelog = "https://github.com/jsvine/spectra/releases/tag/v${version}/";
++    maintainers = [ lib.maintainers.dflores ];
++    license = with lib.licenses; [
++      mit
++      asl20 # grapefruit.py
++    ];
++    platforms = lib.platforms.unix;
++  };
++
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index c1682fcddad1..c50cf0605994 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -15045,6 +15045,8 @@ self: super: with self; {
+ 
+   speaklater3 = callPackage ../development/python-modules/speaklater3 { };
+ 
++  spectra  = callPackage ../development/python-modules/spectra { };
++
+   spectral-cube = callPackage ../development/python-modules/spectral-cube { };
+ 
+   speechbrain = callPackage ../development/python-modules/speechbrain { };

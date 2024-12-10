@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cargo-about: 0.6.5 -> 0.6.6
-Date: Tue, 10 Dec 2024 07:59:15 +0000
-Message-ID: <363647.c2530719102@nixpkgs.nixlore.dev>
+Date: Tue, 10 Dec 2024 07:59:18 +0000
+Message-ID: <363647.c2530719172@nixpkgs.nixlore.dev>
 In-Reply-To: <363647@nixpkgs.nixlore.dev>
 References: <363647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363647#issuecomment-2530719102
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363647#issuecomment-2530719172
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

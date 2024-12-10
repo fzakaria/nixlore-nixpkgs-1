@@ -1,41 +1,15 @@
-From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] discord-canary: 0.0.535 -> 0.0.538
-Date: Tue, 10 Dec 2024 12:26:05 +0000
-Message-ID: <363895.patch.a5a63f4d4cf3@nixpkgs.nixlore.dev>
-In-Reply-To: <363895@nixpkgs.nixlore.dev>
-References: <363895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chance: 4.0.0 -> 4.0.1
+Date: Tue, 10 Dec 2024 12:26:49 +0000
+Message-ID: <363827.merged.1733833609@nixpkgs.nixlore.dev>
+In-Reply-To: <363827@nixpkgs.nixlore.dev>
+References: <363827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363895/commits/a5a63f4d4cf3da3bdb2eacee79732cb5d15eed4c
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363827
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit cc85c95c0d0c76a232d896f2a4346d84cb7ac8ee)
----
- .../networking/instant-messengers/discord/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
-index 94b3180b18fd..29504d72fb41 100644
---- a/pkgs/applications/networking/instant-messengers/discord/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
-@@ -11,7 +11,7 @@ let
-       {
-         stable = "0.0.77";
-         ptb = "0.0.121";
--        canary = "0.0.535";
-+        canary = "0.0.538";
-         development = "0.0.53";
-       }
-     else
-@@ -34,7 +34,7 @@ let
-       };
-       canary = fetchurl {
-         url = "https://canary.dl2.discordapp.net/apps/linux/${version}/discord-canary-${version}.tar.gz";
--        hash = "sha256-YUuqkhb04nTTdL6W6VB0ampp3qEi0Gj5iz3lCt7AfMA=";
-+        hash = "sha256-RYwHDoPj0TsraI/7dNpngCiB6Fiyhi5ec/iCZD7YMoQ=";
-       };
-       development = fetchurl {
-         url = "https://development.dl2.discordapp.net/apps/linux/${version}/discord-development-${version}.tar.gz";
+Merged into master as 0b9587a2cabdeb2dd8f5a0fdabd665cef498dafa.

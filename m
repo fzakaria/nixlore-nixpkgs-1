@@ -1,39 +1,39 @@
-From: "jnsgruk" <jnsgruk@users.noreply.github.com>
+From: "Freed-Wu" <Freed-Wu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.craft-archives: 2.0.0 -> 2.0.2
-Date: Tue, 10 Dec 2024 17:55:41 +0000
-Message-ID: <363994.c2532465380@nixpkgs.nixlore.dev>
-In-Reply-To: <363994@nixpkgs.nixlore.dev>
-References: <363994@nixpkgs.nixlore.dev>
+Subject: Package request: ccstudio
+Date: Tue, 10 Dec 2024 17:55:53 +0000
+Message-ID: <363998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363994#issuecomment-2532465380
-X-GitHub-Login: jnsgruk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/363998
+X-GitHub-Login: Freed-Wu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Project description
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Texas Instruments Code Composer Studio IDE
 
-Command: `nixpkgs-review pr 363994`
+[AUR](https://aur.archlinux.org/packages/ccstudio)
+
+## Metadata
+
+* homepage URL: http://www.ti.com/tool/ccstudio
+* source URL: https://www.ti.com/tool/download/CCSTUDIO,
+  refer source of https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=ccstudio
+* license: TSPA
+* platforms: unix, linux, darwin, ...
 
 ---
-### `x86_64-linux`
 
-  :x: 14 packages failed to build:
+Note for maintainers: Please tag this issue in your PR.
 
-- charmcraft
-- charmcraft.dist
-- python311Packages.craft-application
-- python311Packages.craft-application.dist
-- python311Packages.craft-archives
-- python311Packages.craft-archives.dist
-- python312Packages.craft-application
-- python312Packages.craft-application.dist
-- python312Packages.craft-archives
-- python312Packages.craft-archives.dist
-- rockcraft
-- rockcraft.dist
-- snapcraft
-- snapcraft.dist
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/363998

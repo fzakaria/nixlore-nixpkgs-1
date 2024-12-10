@@ -1,37 +1,27 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] firefox-esr-128-unwrapped: 128.5.0esr -> 128.5.1esr
-Date: Tue, 10 Dec 2024 16:39:07 +0000
-Message-ID: <363975.patch.1296e8170114@nixpkgs.nixlore.dev>
-In-Reply-To: <363975@nixpkgs.nixlore.dev>
-References: <363975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] multipass: 1.14.0 -> 1.15.0
+Date: Tue, 10 Dec 2024 16:40:06 +0000
+Message-ID: <363626.rc1878445997@nixpkgs.nixlore.dev>
+In-Reply-To: <363626.rc1878298181@nixpkgs.nixlore.dev>
+References: <363626@nixpkgs.nixlore.dev> <363626.rc1878298181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363975/commits/1296e817011485b641370d1076c1bd7cbe08e456
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363626#discussion_r1878445997
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.mozilla.org/en-US/firefox/128.5.1/releasenotes/
-(cherry picked from commit 9d71611c9fc0aab4203c3c31f7478fc4399e7b26)
----
- .../networking/browsers/firefox/packages/firefox-esr-128.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/mu/multipass/multipassd.nix b/pkgs/by-name/mu/multipass/multipassd.nix
+> @@ -118,27 +107,27 @@ stdenv.mkDerivation {
+> [...]
+> -  # We'll build the flutter application seperately using buildFlutterApplication
+> +  # We'll build the flutter application separately using buildFlutterApplication
+>    cmakeFlags = [ "-DMULTIPASS_ENABLE_FLUTTER_GUI=false" ];
+>  
+>    buildInputs = [
+>      gtest
+> +    kdePackages.qtbase
+> +    kdePackages.qtwayland
 
-diff --git a/pkgs/applications/networking/browsers/firefox/packages/firefox-esr-128.nix b/pkgs/applications/networking/browsers/firefox/packages/firefox-esr-128.nix
-index 6a6b23035891..b931700335ac 100644
---- a/pkgs/applications/networking/browsers/firefox/packages/firefox-esr-128.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages/firefox-esr-128.nix
-@@ -9,10 +9,10 @@
- 
- buildMozillaMach rec {
-   pname = "firefox";
--  version = "128.5.0esr";
-+  version = "128.5.1esr";
-   src = fetchurl {
-     url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
--    sha512 = "ff20f18f92c5e9cd1d9eaf7c38cec61bcab2dca8dd2817519b712bc1f760b5c6e290212acf3289152764e5130e01626950b7ecd9327b2c587b24a246591afd67";
-+    sha512 = "476d71ff45a7178301081191d1b4c47fb21b42618f12191605f95ad48603b84a9150cb5c96f668751a43c8f6a4a43ecf337d38007d8e2b546f006faead2d66d5";
-   };
- 
-   meta = {
+The other option I see (for `qtbase`) is: `libsForQt5.qt5.qtbase` - which is a major release out of date, is that what this should switch to? :)

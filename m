@@ -1,13 +1,13 @@
-From: "djacu" <djacu@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] genemichaels: 0.1.21 -> 0.5.7
-Date: Tue, 10 Dec 2024 02:46:34 +0000
-Message-ID: <363473.rc1877168089@nixpkgs.nixlore.dev>
+Date: Tue, 10 Dec 2024 03:04:08 +0000
+Message-ID: <363473.rc1877182239@nixpkgs.nixlore.dev>
 In-Reply-To: <363473.rc1876902375@nixpkgs.nixlore.dev>
 References: <363473@nixpkgs.nixlore.dev> <363473.rc1876902375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363473#discussion_r1877168089
-X-GitHub-Login: djacu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363473#discussion_r1877182239
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  cargoBuildFlags = [ "--package ${pname}" ];
 
-This is also the reason I only bumped the package to version 0.5.7 instead of 0.5.10 which was the latest at the time. Looks like there is a 0.5.11 now but it still is failing in CI.
+> I was originally going to include the cargoTestFlags attribute but if you only target the genemichaels package, it will succeed. Because of it's dependence on aargvark, I left the cargoTestFlags attribute out so that all crates would be built and tested. What do you think the best action is?
+
+This was my mistake, you totally made the right decision here. Without context, I thought this was just a common oversight :p

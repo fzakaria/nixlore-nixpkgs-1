@@ -1,25 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "kaindlnetwork" <kaindlnetwork@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fiji: add wrapGAppsHook
-Date: Tue, 10 Dec 2024 13:25:16 +0000
-Message-ID: <363577.rc1878090827@nixpkgs.nixlore.dev>
-In-Reply-To: <363577.rc1878009267@nixpkgs.nixlore.dev>
-References: <363577@nixpkgs.nixlore.dev> <363577.rc1878009267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] earlyoom: Apply security recommendations from package maintainer (First attempt)
+Date: Tue, 10 Dec 2024 13:26:03 +0000
+Message-ID: <363597.closed.1733837163@nixpkgs.nixlore.dev>
+In-Reply-To: <363597@nixpkgs.nixlore.dev>
+References: <363597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363577#discussion_r1878090827
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363597
+X-GitHub-Login: kaindlnetwork
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fi/fiji/package.nix b/pkgs/by-name/fi/fiji/package.nix
-> @@ -21,7 +22,14 @@ stdenv.mkDerivation rec {
->  
->    dontBuild = true;
->  
-> -  nativeBuildInputs = [ autoPatchelfHook makeWrapper copyDesktopItems unzip ];
-> +  nativeBuildInputs = [
-> +    autoPatchelfHook
-> +    wrapGAppsHook3
-
-Does it work for you?
+Closed without merging.

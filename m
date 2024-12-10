@@ -1,119 +1,44 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nbCloud91" <nbCloud91@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.mizani: 0.13.0 -> 0.13.1
-Date: Tue, 10 Dec 2024 17:35:04 +0000
-Message-ID: <363988.c2532368641@nixpkgs.nixlore.dev>
-In-Reply-To: <363988@nixpkgs.nixlore.dev>
-References: <363988@nixpkgs.nixlore.dev>
+Subject: Package request: Newelle
+Date: Tue, 10 Dec 2024 17:35:58 +0000
+Message-ID: <363990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363988#issuecomment-2532368641
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/363990
+X-GitHub-Login: nbCloud91
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Project description
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Newelle is a GTK based GUI for interacting with various LLMs, suitable for GNOME DE
 
-Command: `nixpkgs-review pr 363988`
+From homepage:
+> Newelle - Your Ultimate Virtual Assistant
+>
+> Features
+> - Terminal Command Execution: Execute terminal commands directly through the AI.
+> - Advanced Customization: Tailor the application with a wide range of settings.
+> - Flexible Model Support: Choose from multiple AI models to fit your specific needs.
 
----
-### `x86_64-linux`
+## Metadata
 
-  :fast_forward: 2 packages marked as broken and skipped:
-
-- python312Packages.shimmy
-- python312Packages.shimmy.dist
-
-  :white_check_mark: 14 packages built:
-
-- python311Packages.bsuite
-- python311Packages.bsuite.dist
-- python311Packages.mizani
-- python311Packages.mizani.dist
-- python311Packages.plotnine
-- python311Packages.plotnine.dist
-- python311Packages.shimmy
-- python311Packages.shimmy.dist
-- python312Packages.bsuite
-- python312Packages.bsuite.dist
-- python312Packages.mizani
-- python312Packages.mizani.dist
-- python312Packages.plotnine
-- python312Packages.plotnine.dist
+* homepage URL: https://github.com/qwersyk/Newelle
+* source URL: https://github.com/qwersyk/Newelle
+* license: gpl3
+* platforms: linux
 
 ---
-### `aarch64-linux`
 
-  :fast_forward: 2 packages marked as broken and skipped:
-
-- python312Packages.shimmy
-- python312Packages.shimmy.dist
-
-  :white_check_mark: 14 packages built:
-
-- python311Packages.bsuite
-- python311Packages.bsuite.dist
-- python311Packages.mizani
-- python311Packages.mizani.dist
-- python311Packages.plotnine
-- python311Packages.plotnine.dist
-- python311Packages.shimmy
-- python311Packages.shimmy.dist
-- python312Packages.bsuite
-- python312Packages.bsuite.dist
-- python312Packages.mizani
-- python312Packages.mizani.dist
-- python312Packages.plotnine
-- python312Packages.plotnine.dist
+Note for maintainers: Please tag this issue in your PR.
 
 ---
-### `x86_64-darwin`
 
-  :fast_forward: 4 packages marked as broken and skipped:
+Add a :+1: [reaction] to [issues you find important].
 
-- python311Packages.shimmy
-- python311Packages.shimmy.dist
-- python312Packages.shimmy
-- python312Packages.shimmy.dist
-
-  :white_check_mark: 12 packages built:
-
-- python311Packages.bsuite
-- python311Packages.bsuite.dist
-- python311Packages.mizani
-- python311Packages.mizani.dist
-- python311Packages.plotnine
-- python311Packages.plotnine.dist
-- python312Packages.bsuite
-- python312Packages.bsuite.dist
-- python312Packages.mizani
-- python312Packages.mizani.dist
-- python312Packages.plotnine
-- python312Packages.plotnine.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-darwin`
-
-  :fast_forward: 4 packages marked as broken and skipped:
-
-- python311Packages.shimmy
-- python311Packages.shimmy.dist
-- python312Packages.shimmy
-- python312Packages.shimmy.dist
-
-  :white_check_mark: 12 packages built:
-
-- python311Packages.bsuite
-- python311Packages.bsuite.dist
-- python311Packages.mizani
-- python311Packages.mizani.dist
-- python311Packages.plotnine
-- python311Packages.plotnine.dist
-- python312Packages.bsuite
-- python312Packages.bsuite.dist
-- python312Packages.mizani
-- python312Packages.mizani.dist
-- python312Packages.plotnine
-- python312Packages.plotnine.dist
+GitHub: https://github.com/NixOS/nixpkgs/issues/363990

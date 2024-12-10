@@ -1,33 +1,19 @@
-From: "K900" <me@0upti.me>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] linux_6_6: 6.6.63 -> 6.6.64
-Date: Tue, 10 Dec 2024 06:46:01 +0000
-Message-ID: <363839.patch.d76dafcd29ff@nixpkgs.nixlore.dev>
-In-Reply-To: <363839@nixpkgs.nixlore.dev>
-References: <363839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rye: 0.42.0 -> 0.43.0
+Date: Tue, 10 Dec 2024 06:53:08 +0000
+Message-ID: <363798.r2491195193@nixpkgs.nixlore.dev>
+In-Reply-To: <363798@nixpkgs.nixlore.dev>
+References: <363798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363839/commits/d76dafcd29ff607b7963fa76a68b92b7cf94de21
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363798#pullrequestreview-2491195193
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index 708229e24f06..ca21067936d7 100644
---- a/pkgs/os-specific/linux/kernel/kernels-org.json
-+++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -20,8 +20,8 @@
-         "hash": "sha256:0z48n7vahg318bgkccy8xqgl87vfb8zmn995cqh7z38fvzrm81qq"
-     },
-     "6.6": {
--        "version": "6.6.63",
--        "hash": "sha256:0d8q0vwv3lcix3wiq2n53rir3h298flg2l0ghpify4rlh2s4l1fi"
-+        "version": "6.6.64",
-+        "hash": "sha256:1cbag4wzv5fpjdcl0rpp158ch1q17rfz2qxm1xjjyhnblqzxjpq6"
-     },
-     "6.11": {
-         "version": "6.11.11",
+Diff LGTM
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>

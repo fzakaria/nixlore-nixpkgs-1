@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Adda0" <Adda0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.beetle-psx: 0-unstable-2025-01-10 -> 0-unstable-2025-03-16
-Date: Tue, 10 Dec 2024 20:37:32 +0000
-Message-ID: <364026.patch.ed63995346d0@nixpkgs.nixlore.dev>
-In-Reply-To: <364026@nixpkgs.nixlore.dev>
-References: <364026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jjui: init at 0-unstable-2024-12-10
+Date: Tue, 10 Dec 2024 20:41:57 +0000
+Message-ID: <363738.rc1878824940@nixpkgs.nixlore.dev>
+In-Reply-To: <363738.rc1876906490@nixpkgs.nixlore.dev>
+References: <363738@nixpkgs.nixlore.dev> <363738.rc1876906490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364026/commits/ed63995346d09d6023da792fea842613f6a46442
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363738#discussion_r1878824940
+X-GitHub-Login: Adda0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/libretro/cores/beetle-psx.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/jj/jjui/package.nix b/pkgs/by-name/jj/jjui/package.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +    repo = pname;
+> +    rev = version;
+> +    hash = "sha256-Ig4Amc9zc6rfwh4CyBhhk05/5Y8JpBT8OflxHXtTuOs=";
+> +  };
+> +
+> +  vendorHash = "sha256-kg5b3tzwyAhn00GwdUDf4OdYZvCJZHgkgpzHFWy5SxI=";
+> +
+> +  doCheck = false; # NOTE: Tests are disabled due to a bug in the tests upstream. Uncomment when the bug is fixed.
 
-diff --git a/pkgs/applications/emulators/libretro/cores/beetle-psx.nix b/pkgs/applications/emulators/libretro/cores/beetle-psx.nix
-index 7a3a5c6a5bb6..015d49aa644f 100644
---- a/pkgs/applications/emulators/libretro/cores/beetle-psx.nix
-+++ b/pkgs/applications/emulators/libretro/cores/beetle-psx.nix
-@@ -8,13 +8,13 @@
- }:
- mkLibretroCore {
-   core = "mednafen-psx" + lib.optionalString withHw "-hw";
--  version = "0-unstable-2025-01-10";
-+  version = "0-unstable-2025-03-16";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "beetle-psx-libretro";
--    rev = "60cf49e94e65d4023d93718161dc03b9e24da47a";
--    hash = "sha256-EFiLF/5zcoPFnzozEqkXWOEjx3KCgRoixYXqN9ai7qc=";
-+    rev = "d4a2ce15eea2e93ba984d1800fe7151b14df0de4";
-+    hash = "sha256-Xq3NOH6rsuZQnifE0brX98okchKrLG7fB8eAgt+aK9A=";
-   };
- 
-   extraBuildInputs = lib.optionals withHw [
+The failing tests, caused by unstable output of the tool, have been removed entirely by the upstream, as per https://github.com/idursun/jjui/issues/3. Therefore, disabling the tests in no longer necessary.

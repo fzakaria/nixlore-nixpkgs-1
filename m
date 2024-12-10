@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] nixos-rebuild-ng: add module changes and port tests from nixos-rebuild
-Date: Tue, 10 Dec 2024 22:57:51 +0000
-Message-ID: <363922.c2533145436@nixpkgs.nixlore.dev>
-In-Reply-To: <363922@nixpkgs.nixlore.dev>
-References: <363922@nixpkgs.nixlore.dev>
+Subject: Re: VirtualBox breaks with kernel 6.12
+Date: Tue, 10 Dec 2024 22:57:53 +0000
+Message-ID: <363887.c2533145504@nixpkgs.nixlore.dev>
+In-Reply-To: <363887@nixpkgs.nixlore.dev>
+References: <363887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363922#issuecomment-2533145436
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/363887#issuecomment-2533145504
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CC @r-vdp @Scrumplex for review.
+@unode See my previous comment, this is not a new error. And the actual fix is changing config, not manually running `modprobe -r`.

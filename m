@@ -1,70 +1,49 @@
-From: "melvyn" <melvyn2@dnsense.pub>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] slskd: 0.21.4 -> 0.22.0
-Date: Tue, 10 Dec 2024 22:41:18 +0000
-Message-ID: <364051.patch.24e8aa0f2d49@nixpkgs.nixlore.dev>
-In-Reply-To: <364051@nixpkgs.nixlore.dev>
-References: <364051@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] buildbot: 4.1.0 -> 4.2.0
+Date: Tue, 10 Dec 2024 22:41:44 +0000
+Message-ID: <364052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364051/commits/24e8aa0f2d49c62a183c76936b0272afeec9bc7e
-X-GitHub-Login: melvyn2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364052
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sl/slskd/deps.nix    | 8 ++++----
- pkgs/by-name/sl/slskd/package.nix | 6 +++---
- 2 files changed, 7 insertions(+), 7 deletions(-)
+https://github.com/buildbot/buildbot/releases/tag/v4.2.0
 
-diff --git a/pkgs/by-name/sl/slskd/deps.nix b/pkgs/by-name/sl/slskd/deps.nix
-index b8c20742efa6..ff87833869b7 100644
---- a/pkgs/by-name/sl/slskd/deps.nix
-+++ b/pkgs/by-name/sl/slskd/deps.nix
-@@ -810,13 +810,13 @@
-   })
-   (fetchNuGet {
-     pname = "StyleCop.Analyzers";
--    version = "1.2.0-beta.435";
--    hash = "sha256-XufJWNfjDQvw3LJhIf6nHFJOfAla3wfPFLoRsRX4OTY=";
-+    version = "1.2.0-beta.556";
-+    hash = "sha256-97YYQcr5vZxTvi36608eUkA1wb6xllZQ7UcXbjrYIfU=";
-   })
-   (fetchNuGet {
-     pname = "StyleCop.Analyzers.Unstable";
--    version = "1.2.0.435";
--    hash = "sha256-sKb7IwKT+Yb1L/Mh8ZFyGMU63W7C+SCsECkx4YmCZMs=";
-+    version = "1.2.0.556";
-+    hash = "sha256-aVop7a9r+X2RsZETgngBm3qQPEIiPBWgHzicGSTEymc=";
-   })
-   (fetchNuGet {
-     pname = "Swashbuckle.AspNetCore";
-diff --git a/pkgs/by-name/sl/slskd/package.nix b/pkgs/by-name/sl/slskd/package.nix
-index f7ffdb02d4db..4f527537439e 100644
---- a/pkgs/by-name/sl/slskd/package.nix
-+++ b/pkgs/by-name/sl/slskd/package.nix
-@@ -18,13 +18,13 @@ let
- in
- buildDotnetModule rec {
-   pname = "slskd";
--  version = "0.21.4";
-+  version = "0.22.0";
- 
-   src = fetchFromGitHub {
-     owner = "slskd";
-     repo = "slskd";
-     rev = "refs/tags/${version}";
--    hash = "sha256-9EKlCmc+zdiuEPa8YNjoQ3QLTy8vt2qcZ+6D0sWgwEU=";
-+    hash = "sha256-qRK6O2f9nbjmcTN3fr5xZDlCiTgX6m1iz2VYVBOLWaU=";
-   };
- 
-   nativeBuildInputs = [
-@@ -39,7 +39,7 @@ buildDotnetModule rec {
-     name = "${pname}-${version}-npm-deps";
-     inherit src;
-     sourceRoot = "${src.name}/${npmRoot}";
--    hash = "sha256-WANoxgPbBoMx6o8fjhSTsKBRZadO2QaeErMMMXk0tgE=";
-+    hash = "sha256-eCHYPkE8eJKg0IX7hN9Wm9HsWKUFPW5T4e+o6N0CsNc=";
-   };
- 
-   projectFile = "slskd.sln";
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+Closes https://github.com/NixOS/nixpkgs/pull/364990
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/364052
+base-commit: 93a001404c028af867e133f0f9e3762195f5bd6b

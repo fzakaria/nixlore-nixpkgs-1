@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "vinnymeller" <vinnymeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [24.11] lunarvim: backport #357119
-Date: Tue, 10 Dec 2024 19:14:34 +0000
-Message-ID: <363809.merged.1733858074@nixpkgs.nixlore.dev>
-In-Reply-To: <363809@nixpkgs.nixlore.dev>
-References: <363809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jikken: 0.8.1 -> 0.8.1-develop
+Date: Tue, 10 Dec 2024 19:14:53 +0000
+Message-ID: <363957.closed.1733858093@nixpkgs.nixlore.dev>
+In-Reply-To: <363957@nixpkgs.nixlore.dev>
+References: <363957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363809
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363957
+X-GitHub-Login: vinnymeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 0128fbb0a58f0c85aeaf316b0dfa343246b929c2.
+Closed without merging.

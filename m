@@ -1,19 +1,43 @@
-From: "acmelabrat" <acmelabrat@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: VirtualBox breaks with kernel 6.12
-Date: Tue, 10 Dec 2024 18:06:09 +0000
-Message-ID: <363887.c2532491027@nixpkgs.nixlore.dev>
-In-Reply-To: <363887@nixpkgs.nixlore.dev>
-References: <363887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.craft-archives: 2.0.0 -> 2.0.2
+Date: Tue, 10 Dec 2024 18:07:47 +0000
+Message-ID: <363994.c2532494578@nixpkgs.nixlore.dev>
+In-Reply-To: <363994@nixpkgs.nixlore.dev>
+References: <363994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/363887#issuecomment-2532491027
-X-GitHub-Login: acmelabrat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363994#issuecomment-2532494578
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Sounds like a config issue. https://forums.virtualbox.org/viewtopic.php?t=111681 https://forums.virtualbox.org/viewtopic.php?t=34880
+## `nixpkgs-review` result
 
-Thanks for the feedback! Yeah, I considered that as well, however it is not enabled in the config explicitly (but implicitly). So module `kvm_intel` is enabled, however this is true for 6.11 and 6.12 and only the latter breaks VirtualBox. 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-The proposed fix `modprobe -r kvm_intel` does indeed work for 6.12, but it still seems like a bug as KVM and VirtualBox should be able to coexist. And as mentioned a few times, 6.11 does not need this (and `kvm_intel` is loaded).
+Command: `nixpkgs-review pr 363994`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 18 packages built:
+
+- charmcraft
+- charmcraft.dist
+- python311Packages.craft-application
+- python311Packages.craft-application.dist
+- python311Packages.craft-archives
+- python311Packages.craft-archives.dist
+- python311Packages.craft-parts
+- python311Packages.craft-parts.dist
+- python312Packages.craft-application
+- python312Packages.craft-application.dist
+- python312Packages.craft-archives
+- python312Packages.craft-archives.dist
+- python312Packages.craft-parts
+- python312Packages.craft-parts.dist
+- rockcraft
+- rockcraft.dist
+- snapcraft
+- snapcraft.dist

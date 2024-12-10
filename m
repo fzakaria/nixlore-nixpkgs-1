@@ -1,19 +1,16 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.FinanceQuote: 1.63 -> 1.64
-Date: Tue, 10 Dec 2024 09:57:20 +0000
-Message-ID: <363182.r2491735010@nixpkgs.nixlore.dev>
-In-Reply-To: <363182@nixpkgs.nixlore.dev>
-References: <363182@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_radicle-node:_1.0.0_=E2=86=92_1.1.0?=
+Date: Tue, 10 Dec 2024 10:27:34 +0000
+Message-ID: <363185.c2531142650@nixpkgs.nixlore.dev>
+In-Reply-To: <363185@nixpkgs.nixlore.dev>
+References: <363185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363182#pullrequestreview-2491735010
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363185#issuecomment-2531142650
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM, pending ofborg-eval
-
-Reviewed-by: stigtsp <stigtsp@users.noreply.github.com>
+Successfully created backport PR for `release-24.11`:
+- #363867

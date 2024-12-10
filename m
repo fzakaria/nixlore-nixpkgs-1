@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Enable HDMI out on platforms using the RK3588 lineup of SoCs.
-Date: Tue, 10 Dec 2024 12:48:58 +0000
-Message-ID: <363886.merged.1733834938@nixpkgs.nixlore.dev>
-In-Reply-To: <363886@nixpkgs.nixlore.dev>
-References: <363886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] trivy: 0.57.1 -> 0.58.0
+Date: Tue, 10 Dec 2024 12:52:33 +0000
+Message-ID: <363642.r2492238242@nixpkgs.nixlore.dev>
+In-Reply-To: <363642@nixpkgs.nixlore.dev>
+References: <363642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363886
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363642#pullrequestreview-2492238242
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0acd6eb6eec33ed798551cdb41dbd929f720c080.
+Approved.
+
+Reviewed-by: 06kellyjac <06kellyjac@users.noreply.github.com>

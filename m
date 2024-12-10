@@ -1,20 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "nydragon" <nydragon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib.types: chore use consistent payload form
-Date: Tue, 10 Dec 2024 21:40:54 +0000
-Message-ID: <363565.c2532950341@nixpkgs.nixlore.dev>
-In-Reply-To: <363565@nixpkgs.nixlore.dev>
-References: <363565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] microfetch: 0.4.1 -> 0.4.2
+Date: Tue, 10 Dec 2024 21:41:52 +0000
+Message-ID: <364043.r2493664376@nixpkgs.nixlore.dev>
+In-Reply-To: <364043@nixpkgs.nixlore.dev>
+References: <364043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363565#issuecomment-2532950341
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364043#pullrequestreview-2493664376
+X-GitHub-Login: nydragon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@PerchunPak Thanks for reaching out, we were thinking of that exact piece of code when discussing this PR! Since `.payload` is internal (for now), I don't recommend relying on it. Instead you can use this to merge types:
-```
-mergeEnums = a: b: a.typeMerge b.functor;
-```
+Approved.
 
-While `.typeMerge` and `.functor` are also somewhat internal, they can be expected to stay more stable.
+Reviewed-by: nydragon <nydragon@users.noreply.github.com>

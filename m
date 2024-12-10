@@ -1,21 +1,16 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Thunderbird: 132.0.1 -> 133.0; 128.4.3esr -> 128.5.1esr
-Date: Tue, 10 Dec 2024 01:35:25 +0000
-Message-ID: <363773@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] thunderbird-latest-unwrapped: 132.0.1 -> 133.0
+Date: Tue, 10 Dec 2024 01:35:26 +0000
+Message-ID: <363773.patch.b5b6587eae9d@nixpkgs.nixlore.dev>
+In-Reply-To: <363773@nixpkgs.nixlore.dev>
+References: <363773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363773
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363773/commits/b5b6587eae9dd314543b36f3c0acebad6acec13f
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-https://www.thunderbird.net/en-US/thunderbird/128.5.0esr/releasenotes/
-https://www.thunderbird.net/en-US/thunderbird/128.5.1esr/releasenotes/
-https://www.mozilla.org/en-US/security/advisories/mfsa2024-68/
-
-Fixes: CVE-2024-11691, CVE-2024-11692, CVE-2024-11694, CVE-2024-11695,
-       CVE-2024-11696, CVE-2024-11697, CVE-2024-11698, CVE-2024-11699
 
 https://www.thunderbird.net/en-US/thunderbird/133.0/releasenotes/
 https://www.mozilla.org/en-US/security/advisories/mfsa2024-67/
@@ -24,37 +19,22 @@ Fixes: CVE-2024-11691, CVE-2024-11692, CVE-2024-11701, CVE-2024-11702,
        CVE-2024-11694, CVE-2024-11695, CVE-2024-11696, CVE-2024-11697,
        CVE-2024-11704, CVE-2024-11698, CVE-2024-11705, CVE-2024-11706,
        CVE-2024-11708, CVE-2024-11699
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../networking/mailreaders/thunderbird/packages.nix           | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/363773
-base-commit: 7d196fbefee0eca1b7c378d2877df5f789978831
+diff --git a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
+index 846efdb0542a..2acdcecb5666 100644
+--- a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
++++ b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
+@@ -56,8 +56,8 @@ in rec {
+   thunderbird = thunderbird-esr;
+ 
+   thunderbird-latest = common {
+-    version = "132.0.1";
+-    sha512 = "ff2ff1344c3ab6594fba2e03d3f0548221934b94972819cfb6de9cea0bf9bac4ec67d14e7c6b9ae854ecdbc472b814a5f6f7204a9ce71ddac6167ff536a6276a";
++    version = "133.0";
++    sha512 = "8cf8973964cabdc7fafe83d1dfd4f9fbfd340638b1f3d396a98059c00650549b0f4a7bfc486a294b2966136266d4524d6c825a6ee344cd753ac2f7ab412cbc96";
+ 
+     updateScript = callPackage ./update.nix {
+       attrPath = "thunderbirdPackages.thunderbird-latest";

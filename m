@@ -1,15 +1,17 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.django-mfa3: Enable failing test
-Date: Tue, 10 Dec 2024 10:08:20 +0000
-Message-ID: <362537.merged.1733825300@nixpkgs.nixlore.dev>
-In-Reply-To: <362537@nixpkgs.nixlore.dev>
-References: <362537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.mirage-crypto-rng-eio: init at 1.1.0
+Date: Tue, 10 Dec 2024 10:13:57 +0000
+Message-ID: <362377.r2491783844@nixpkgs.nixlore.dev>
+In-Reply-To: <362377@nixpkgs.nixlore.dev>
+References: <362377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362537
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362377#pullrequestreview-2491783844
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 592b1a2de0e849933b53b9082d127cece1ba4d15.
+Approved.
+
+Reviewed-by: vbgl <vbgl@users.noreply.github.com>

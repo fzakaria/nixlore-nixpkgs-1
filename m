@@ -1,22 +1,78 @@
-From: "Ben9986" <Ben9986@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ```onedrive v2.5.3``` service does not exist
-Date: Tue, 10 Dec 2024 15:06:11 +0000
-Message-ID: <363336.c2531944754@nixpkgs.nixlore.dev>
-In-Reply-To: <363336@nixpkgs.nixlore.dev>
-References: <363336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dotnet: improve EOL evaluation errors
+Date: Tue, 10 Dec 2024 15:15:29 +0000
+Message-ID: <363439.c2531978551@nixpkgs.nixlore.dev>
+In-Reply-To: <363439@nixpkgs.nixlore.dev>
+References: <363439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/363336#issuecomment-2531944754
-X-GitHub-Login: Ben9986
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363439#issuecomment-2531978551
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->  I don't know if the flake.lock is supposed to have multiple nixpkgs but it points to my flake.nix being weird somehow.
+Okay, I've updated it as discussed.  Here's a diff of the wrapped meta attrset:
+```diff
+2c2
+<   available = false;
+---
+>   available = true;
+4c4
+<   description = ".NET SDK 6.0.428";
+---
+>   description = ".NET SDK 6.0.428 (wrapper)";
+6,7c6
+<   insecure = true;
+<   knownVulnerabilities = [ "Dotnet SDK 6.0.428 is EOL, please use 8.0 (LTS) or 9.0 (Current)" ];
+---
+>   insecure = false;
+38c37
+<   name = "dotnet-sdk-6.0.428";
+---
+>   name = "dotnet-sdk-wrapped-6.0.428";
+46,56c45
+<   position = "/home/david/src/nixpkgs/pkgs/development/compilers/dotnet/build-dotnet.nix:212";
+<   sourceProvenance = [
+<     {
+<       isSource = false;
+<       shortName = "binaryBytecode";
+<     }
+<     {
+<       isSource = false;
+<       shortName = "binaryNativeCode";
+<     }
+<   ];
+---
+>   position = "/home/david/src/nixpkgs/pkgs/development/compilers/dotnet/wrapper.nix:28";
+```
+and a combinePackages meta:
+```diff
+64c53
+<   description = ".NET SDK 9.0.101";
+---
+>   description = ".NET SDK 9.0.101 (wrapper) (combined) (wrapper)";
+67d55
+<   knownVulnerabilities = [ ];
+98c86
+<   name = "dotnet-sdk-9.0.101";
+---
+>   name = "dotnet-wrapped-combined";
+106,116c94
+<   position = "/home/david/src/nixpkgs/pkgs/development/compilers/dotnet/build-dotnet.nix:212";
+<   sourceProvenance = [
+<     {
+<       isSource = false;
+<       shortName = "binaryBytecode";
+<     }
+<     {
+<       isSource = false;
+<       shortName = "binaryNativeCode";
+<     }
+<   ];
+---
+>   position = "/home/david/src/nixpkgs/pkgs/development/compilers/dotnet/wrapper.nix:28";
+```
+>  (wrapper) (combined) (wrapper)
 
-I think this is fine. Your other inputs just use a slightly different version of nixpkgs. You could add `.follows=...` to them like you have for home manager if it bothers you but it's not really needed imo.
-
-I see you're using `nixos-unstable` which is slightly behind `nixpkgs-unstable`.  The OpenSSL patch just made it to nixos-unstable overnight (for me) so try updating the flake again. 
-The commit you're on looks like it's from before the patch was merged, by about an hour.
-
-If that doesn't fix it, could you try disabling the onedrive service in your flake, running a garbage collect, then re-enabling the service?
+Yes, this is weird, but it is technically a wrapper around the combination of some wrappers.  It's also unlikely that a user will ever see the `meta` of the output of `combinePackages`.

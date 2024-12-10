@@ -1,28 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "genga898" <genga898@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_lagrange:_1.18.3_=E2=86=92_1.18.4?=
-Date: Tue, 10 Dec 2024 18:38:12 +0000
-Message-ID: <363997.c2532587286@nixpkgs.nixlore.dev>
-In-Reply-To: <363997@nixpkgs.nixlore.dev>
-References: <363997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gollama: 1.27.19 -> 1.28.0
+Date: Tue, 10 Dec 2024 18:38:15 +0000
+Message-ID: <363709.r2493260444@nixpkgs.nixlore.dev>
+In-Reply-To: <363709@nixpkgs.nixlore.dev>
+References: <363709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363997#issuecomment-2532587286
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363709#pullrequestreview-2493260444
+X-GitHub-Login: genga898
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 363997`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- lagrange
-- lagrange-tui
-- sealcurses
+Reviewed-by: genga898 <genga898@users.noreply.github.com>

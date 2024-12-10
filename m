@@ -1,15 +1,27 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "cpu" <cpu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] switch-to-configuration-ng: fix clippy issues and run clippy in drv
-Date: Tue, 10 Dec 2024 19:04:33 +0000
-Message-ID: <363912.c2532638478@nixpkgs.nixlore.dev>
-In-Reply-To: <363912@nixpkgs.nixlore.dev>
-References: <363912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rustls-libssl: init at 0.2.1
+Date: Tue, 10 Dec 2024 19:05:37 +0000
+Message-ID: <363932.rc1878681405@nixpkgs.nixlore.dev>
+In-Reply-To: <363932.rc1878379081@nixpkgs.nixlore.dev>
+References: <363932@nixpkgs.nixlore.dev> <363932.rc1878379081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363912#issuecomment-2532638478
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363932#discussion_r1878681405
+X-GitHub-Login: cpu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, the test is failing. I will investigate later.
+> diff --git a/pkgs/by-name/ru/rustls-libssl/package.nix b/pkgs/by-name/ru/rustls-libssl/package.nix
+> @@ -0,0 +1,81 @@
+> [...]
+> +      $dev/lib/pkgconfig/*.pc
+> +  '';
+> +
+> +  meta = {
+> +    description = "partial reimplementation of the OpenSSL 3 libssl ABI using rustls";
+> +    homepage = "https://github.com/rustls/rustls-openssl-compat";
+> +    license = lib.licenses.asl20;
+> +    maintainers = with lib.maintainers; [ stephank ];
+
+That's perfect, thanks!

@@ -1,28 +1,88 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.logbook: 1.7.0.post0 -> 1.8.0
-Date: Tue, 10 Dec 2024 14:00:36 +0000
-Message-ID: <363475.rc1878150491@nixpkgs.nixlore.dev>
-In-Reply-To: <363475.patch.32c008dfa241@nixpkgs.nixlore.dev>
-References: <363475@nixpkgs.nixlore.dev> <363475.patch.32c008dfa241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dotnet: improve EOL evaluation errors
+Date: Tue, 10 Dec 2024 14:15:14 +0000
+Message-ID: <363439.c2531756549@nixpkgs.nixlore.dev>
+In-Reply-To: <363439@nixpkgs.nixlore.dev>
+References: <363439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363475#discussion_r1878150491
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363439#issuecomment-2531756549
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/logbook/default.nix b/pkgs/development/python-modules/logbook/default.nix
-> @@ -16,16 +16,16 @@
->  
->  buildPythonPackage rec {
->    pname = "logbook";
-> -  version = "1.7.0.post0";
-> +  version = "1.8.0";
->    format = "setuptools";
->  
->    disabled = pythonOlder "3.8";
+For reference:
 
-```suggestion
-  disabled = pythonOlder "3.9";
+```nix
+{
+  available = true;
+  broken = false;
+  description = ".NET SDK 9.0.100";
+  homepage = "https://dotnet.github.io/";
+  insecure = false;
+  knownVulnerabilities = [ ];
+  license = {
+    deprecated = false;
+    free = true;
+    fullName = "MIT License";
+    redistributable = true;
+    shortName = "mit";
+    spdxId = "MIT";
+    url = "https://spdx.org/licenses/MIT.html";
+  };
+  mainProgram = "dotnet";
+  maintainers = [
+    {
+      email = "roman@kuznero.com";
+      github = "kuznero";
+      githubId = 449813;
+      name = "Roman Kuznetsov";
+    }
+    {
+      email = "marek@mdarocha.pl";
+      github = "mdarocha";
+      githubId = 11572618;
+      name = "Marek Darocha";
+    }
+    {
+      email = "corngood@gmail.com";
+      github = "corngood";
+      githubId = 3077118;
+      name = "David McFarland";
+    }
+  ];
+  name = "dotnet-sdk-9.0.100";
+  outputsToInstall = [ "out" ];
+  platforms = [
+    "x86_64-darwin"
+    "aarch64-darwin"
+    "aarch64-linux"
+    "x86_64-linux"
+  ];
+  position = "/home/david/src/nixpkgs/pkgs/development/compilers/dotnet/build-dotnet.nix:212";
+  sourceProvenance = [
+    {
+      isSource = false;
+      shortName = "binaryBytecode";
+    }
+    {
+      isSource = false;
+      shortName = "binaryNativeCode";
+    }
+  ];
+  unfree = false;
+  unsupported = false;
+}
 ```
+
+So how about we keep: 
+
+- maintainers
+- platforms
+- description (with suffix?)
+- homepage
+
+>  The license field is also missing which prevents Hydra from caching the build results so it's important to have.
+
+I'm not sure that's the case.  Things that live in nixpkgs (e.g. `stdenv`, `nuget-to-nix`) seem to omit license and are still cached.

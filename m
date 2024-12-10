@@ -1,53 +1,74 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/12] nixos-rebuild-ng: add module changes and port tests from nixos-rebuild
-Date: Tue, 10 Dec 2024 13:32:06 +0000
-Message-ID: <363922@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/12] nixos/tools: add system.rebuild.enableNg
+Date: Tue, 10 Dec 2024 13:32:07 +0000
+Message-ID: <363922.patch.ae6664cc5110@nixpkgs.nixlore.dev>
+In-Reply-To: <363922@nixpkgs.nixlore.dev>
+References: <363922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363922
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363922/commits/ae6664cc5110afc4aa214c1bd9013899f6324a07
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's it, the "final" PR for `nixos-rebuild-ng`. Not that this is actually the final PR for `nixos-rebuild-ng`, but because this basically finishes all that I had in my initial checklist. Future PRs are expected to be smaller and more focused (e.g.: implement new features or fix bugs).
-
-This PR implements:
-
-- `system.rebuild.enableNg`: allow replacing `nixos-rebuild` inside `config.system.build.nixos-rebuild` with `nixos-rebuild-ng`.
-- Port most of the `nixos-rebuild` tests to `nixos-rebuild-ng`. The only exception for now is the `simple-installer`, that is a huge test that tests lots of other things at the same time.
-- Fix some bugs that I found while porting the tests above
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/installer/tools/tools.nix    | 17 ++++++++++++++++-
+ pkgs/by-name/ni/nixos-rebuild-ng/README.md |  2 +-
+ 2 files changed, 17 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/363922
-base-commit: b93b330c2927fba80a00441d31d92446a46ee0a6
+diff --git a/nixos/modules/installer/tools/tools.nix b/nixos/modules/installer/tools/tools.nix
+index 2eb70e5211b6..63107fdeaa58 100644
+--- a/nixos/modules/installer/tools/tools.nix
++++ b/nixos/modules/installer/tools/tools.nix
+@@ -45,6 +45,10 @@ let
+ 
+   nixos-install = pkgs.nixos-install.override { nix = config.nix.package; };
+   nixos-rebuild = pkgs.nixos-rebuild.override { nix = config.nix.package; };
++  nixos-rebuild-ng = pkgs.nixos-rebuild-ng.override {
++    nix = config.nix.package;
++    withNgSuffix = false;
++  };
+ 
+   defaultConfigTemplate = ''
+     # Edit this configuration file to define what should be installed on
+@@ -214,6 +218,13 @@ in
+     '';
+   };
+ 
++  options.system.rebuild.enableNg = lib.mkEnableOption "" // {
++    description = ''
++      Whether to use ‘nixos-rebuild-ng’ in place of ‘nixos-rebuild’, the
++      Python-based re-implementation of the original in Bash.
++    '';
++  };
++
+   imports = let
+     mkToolModule = { name, package ? pkgs.${name} }: { config, ... }: {
+       options.system.tools.${name}.enable = lib.mkEnableOption "${name} script" // {
+@@ -240,7 +251,11 @@ in
+ 
+     # These may be used in auxiliary scripts (ie not part of toplevel), so they are defined unconditionally.
+     system.build = {
+-      inherit nixos-generate-config nixos-install nixos-rebuild;
++      inherit nixos-generate-config nixos-install;
++      nixos-rebuild =
++        if config.system.rebuild.enableNg
++          then nixos-rebuild-ng
++          else nixos-rebuild;
+       nixos-option = lib.warn "Accessing nixos-option through `config.system.build` is deprecated, use `pkgs.nixos-option` instead." pkgs.nixos-option;
+       nixos-enter = lib.warn "Accessing nixos-enter through `config.system.build` is deprecated, use `pkgs.nixos-enter` instead." pkgs.nixos-enter;
+     };
+diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/README.md b/pkgs/by-name/ni/nixos-rebuild-ng/README.md
+index 41bfb43ba3c9..800234fe6dc7 100644
+--- a/pkgs/by-name/ni/nixos-rebuild-ng/README.md
++++ b/pkgs/by-name/ni/nixos-rebuild-ng/README.md
+@@ -105,7 +105,7 @@ ruff format .
+   old `nixos-rebuild`)
+ - [x] `_NIXOS_REBUILD_REEXEC`
+ - [ ] Port `nixos-rebuild.passthru.tests`
+-- [ ] Change module system to allow easier opt-in, like
++- [x] Change module system to allow easier opt-in, like
+   `system.switch.enableNg` for `switch-to-configuration-ng`
+ - [x] Improve documentation
+ - [x] `nixos-rebuild repl`

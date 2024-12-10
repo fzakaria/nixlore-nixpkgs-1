@@ -1,15 +1,23 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] nexusmods-app: fix passthru tests
-Date: Tue, 10 Dec 2024 15:43:09 +0000
-Message-ID: <363950.c2532102366@nixpkgs.nixlore.dev>
-In-Reply-To: <363950@nixpkgs.nixlore.dev>
-References: <363950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] organicmaps: fix rendering issue
+Date: Tue, 10 Dec 2024 15:43:19 +0000
+Message-ID: <363616.rc1878342147@nixpkgs.nixlore.dev>
+In-Reply-To: <363616.rc1878263768@nixpkgs.nixlore.dev>
+References: <363616@nixpkgs.nixlore.dev> <363616.rc1878263768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363950#issuecomment-2532102366
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363616#discussion_r1878342147
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build nexusmods-app.tests
+> diff --git a/pkgs/applications/misc/organicmaps/default.nix b/pkgs/applications/misc/organicmaps/default.nix
+> @@ -40,6 +41,14 @@ in stdenv.mkDerivation rec {
+>      fetchSubmodules = true;
+>    };
+>  
+> +  patches = [
+> +    # Fix for https://github.com/organicmaps/organicmaps/issues/7838
+
+I'm not sure full PR patches are guaranteed to be stable

@@ -1,89 +1,29 @@
-From: "Reno Dakota" <paparodeo@proton.me>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cvs: fixes for implicit function compile errors
-Date: Tue, 10 Dec 2024 07:27:09 +0000
-Message-ID: <363842.patch.f3b56903cd73@nixpkgs.nixlore.dev>
-In-Reply-To: <363842@nixpkgs.nixlore.dev>
-References: <363842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] kryptor: .NET 6 -> 8
+Date: Tue, 10 Dec 2024 07:33:50 +0000
+Message-ID: <363629.rc1877492290@nixpkgs.nixlore.dev>
+In-Reply-To: <363629.rc1876970770@nixpkgs.nixlore.dev>
+References: <363629@nixpkgs.nixlore.dev> <363629.rc1876970770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363842/commits/f3b56903cd734c5a84beb81970f94de627ccf5c5
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363629#discussion_r1877492290
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fix the configure script when checking for stdlib.h to use return and
-not exit to prevent build errors
+> diff --git a/pkgs/by-name/kr/kryptor/update.sh b/pkgs/by-name/kr/kryptor/update.sh
+> @@ -0,0 +1,6 @@
+> +#!/usr/bin/env nix-shell
+> +#!nix-shell --pure -i bash -p bash nix nix-update git cacert
+> +set -euo pipefail
+> +
+> +nix-update kryptor
 
-define _GNU_SOURCE for fputs_unlocked
----
- pkgs/by-name/cv/cvs/config-fixes.diff | 26 ++++++++++++++++++++++++++
- pkgs/by-name/cv/cvs/package.nix       |  9 +++++----
- 2 files changed, 31 insertions(+), 4 deletions(-)
- create mode 100644 pkgs/by-name/cv/cvs/config-fixes.diff
+I think it's cleaner as it is now, even if it won't work for overridden packages, thanks for the suggestion though.
 
-diff --git a/pkgs/by-name/cv/cvs/config-fixes.diff b/pkgs/by-name/cv/cvs/config-fixes.diff
-new file mode 100644
-index 000000000000..505b35a5272b
---- /dev/null
-+++ b/pkgs/by-name/cv/cvs/config-fixes.diff
-@@ -0,0 +1,26 @@
-+diff --git a/configure b/configure
-+index 23034a7..f3a2d09 100755
-+--- a/configure
-++++ b/configure
-+@@ -3568,8 +3568,8 @@ main ()
-+   for (i = 0; i < 256; i++)
-+     if (XOR (islower (i), ISLOWER (i))
-+ 	|| toupper (i) != TOUPPER (i))
-+-      exit(2);
-+-  exit (0);
-++      return (2);
-++  return (0);
-+ }
-+ _ACEOF
-+ rm -f conftest$ac_exeext
-+@@ -6283,8 +6283,8 @@ main ()
-+   for (i = 0; i < 256; i++)
-+     if (XOR (islower (i), ISLOWER (i))
-+ 	|| toupper (i) != TOUPPER (i))
-+-      exit(2);
-+-  exit (0);
-++      return(2);
-++  return (0);
-+ }
-+ _ACEOF
-+ rm -f conftest$ac_exeext
-diff --git a/pkgs/by-name/cv/cvs/package.nix b/pkgs/by-name/cv/cvs/package.nix
-index 7ec801503f76..4fbed4823c5c 100644
---- a/pkgs/by-name/cv/cvs/package.nix
-+++ b/pkgs/by-name/cv/cvs/package.nix
-@@ -17,6 +17,9 @@ stdenv.mkDerivation rec {
-       url = "https://raw.githubusercontent.com/Homebrew/formula-patches/24118ec737c7/cvs/vasnprintf-high-sierra-fix.diff";
-       sha256 = "1ql6aaia7xkfq3vqhlw5bd2z2ywka82zk01njs1b2szn699liymg";
-     })
-+    # use return rather than exit when stdlib.h is not included to prevent
-+    # features from being undetected due to compile errors
-+    ./config-fixes.diff
-   ];
- 
-   hardeningDisable = [ "fortify" "format" ];
-@@ -34,16 +37,14 @@ stdenv.mkDerivation rec {
- 
-     # Required for cross-compilation.
-     "cvs_cv_func_printf_ptr=yes"
-+
-+    "CFLAGS=-D_GNU_SOURCE"
-   ];
- 
-   makeFlags = [
-     "AR=${stdenv.cc.targetPrefix}ar"
-   ];
- 
--  env = lib.optionalAttrs (stdenv.hostPlatform.isDarwin && stdenv.cc.isClang) {
--    NIX_CFLAGS_COMPILE = "-Wno-implicit-function-declaration";
--  };
--
-   doCheck = false; # fails 1 of 1 tests
- 
-   meta = with lib; {
+
+Bit off topic but are there any plans for `passthru.updateScript = nix-update-script { }` supporting dotnet and updating `deps.nix`?
+It works with for example pnpm packages, where it updates the hash inside `pnpmDeps = pnpm.fetchDeps { hash = "..."; ... }`
+
+Also currently it's nice that each nuget package from `deps.nix` (and soon `deps.json`) is a seperate derivation and can be built independently, but regarding to https://github.com/NixOS/nixpkgs/issues/327064, what do you think about something like `nugetDeps = dotnet_sdk.fetchNugetDeps { hash = "..."; ... };`? A similar movement is also happening for rust packages.

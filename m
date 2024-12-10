@@ -1,22 +1,27 @@
-From: "YorikSar" <YorikSar@users.noreply.github.com>
+From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] topiary: 0.3.0 -> 0.5.1
-Date: Tue, 10 Dec 2024 15:03:04 +0000
-Message-ID: <359145.c2531934641@nixpkgs.nixlore.dev>
-In-Reply-To: <359145@nixpkgs.nixlore.dev>
-References: <359145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/librenms: use db socket when set and add package option
+Date: Tue, 10 Dec 2024 16:56:46 +0000
+Message-ID: <359182.rc1878475131@nixpkgs.nixlore.dev>
+In-Reply-To: <359182.rc1870505281@nixpkgs.nixlore.dev>
+References: <359182@nixpkgs.nixlore.dev> <359182.rc1870505281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359145#issuecomment-2531934641
-X-GitHub-Login: YorikSar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359182#discussion_r1878475131
+X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I ran:
-* `git fetch https://github.com/nartsisss/nixpkgs update-topiary`
-* `git co FETCH_HEAD`
-* got to a commit `deb0e6a0a8473105677ea6a038b114ebf56727a5`
-* `nom build --system aarch64-darwin -f . topiary`
-* `nom build --system x86_64-linux -f . topiary`
+> diff --git a/nixos/modules/services/monitoring/librenms.nix b/nixos/modules/services/monitoring/librenms.nix
+> @@ -59,6 +54,16 @@ in
+> [...]
+> +      type = types.package;
+> +      default = pkgs.librenms.override {
+> +        logDir = cfg.logDir;
+> +        dataDir = cfg.dataDir;
+> +      };
+> +      defaultText = "pkgs.librenms.override { logDir = cfg.logDir; dataDir = cfg.dataDir; }";
+> +      description = "LibreNMS package to use.";
+> +    };
 
-`aarch64-darwin` build was local, `x86_64-linux` one used a remote build server. I didn't wait for the topiary itself to finish building though.
+I've changed it to your proposal. It seems to still work since they get set here as default it will probably cause issues if you don't use default locations https://github.com/NixOS/nixpkgs/blob/de18c74d31da88b8c6919cd1046c67a11e11b2ac/pkgs/by-name/li/librenms/package.nix#L20

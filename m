@@ -1,17 +1,15 @@
-From: "danth" <danth@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coreboot-utils: turn into package set
-Date: Tue, 10 Dec 2024 19:39:40 +0000
-Message-ID: <358769.c2532703812@nixpkgs.nixlore.dev>
-In-Reply-To: <358769@nixpkgs.nixlore.dev>
-References: <358769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vscodium: 1.95.2 -> 1.95.3
+Date: Tue, 10 Dec 2024 19:49:18 +0000
+Message-ID: <358857.c2532722711@nixpkgs.nixlore.dev>
+In-Reply-To: <358857@nixpkgs.nixlore.dev>
+References: <358857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358769#issuecomment-2532703812
-X-GitHub-Login: danth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358857#issuecomment-2532722711
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I generally have the feeling we're trying to move towards less package sets, not more.
-
-This seems to be the case with the GNOME packages, at least.
+Actually this still crashes for me when accessing the file menu. Is vscodium from Nixpkgs using a different Electron version? I didn't find anything like that in the code.

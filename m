@@ -1,17 +1,15 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] indilib, indi-3rdparty: 2.0.9 -> 2.1.1
-Date: Tue, 10 Dec 2024 17:51:56 +0000
-Message-ID: <363398.r2493127921@nixpkgs.nixlore.dev>
-In-Reply-To: <363398@nixpkgs.nixlore.dev>
-References: <363398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pysvn: 1.9.22 -> 1.9.23
+Date: Tue, 10 Dec 2024 18:20:15 +0000
+Message-ID: <363066.merged.1733854815@nixpkgs.nixlore.dev>
+In-Reply-To: <363066@nixpkgs.nixlore.dev>
+References: <363066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363398#pullrequestreview-2493127921
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363066
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: sheepforce <sheepforce@users.noreply.github.com>
+Merged into master as 68cf0d86c9dde16eac3b35729c3edeb74aeeb76a.

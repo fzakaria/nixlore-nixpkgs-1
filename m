@@ -1,17 +1,15 @@
-From: "jokatzke" <jokatzke@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.courlan: 1.3.1 -> 1.3.2
-Date: Tue, 10 Dec 2024 16:53:29 +0000
-Message-ID: <362910.r2492970122@nixpkgs.nixlore.dev>
-In-Reply-To: <362910@nixpkgs.nixlore.dev>
-References: <362910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sonarr: 4.0.10.2544 -> 4.0.11.2680
+Date: Tue, 10 Dec 2024 16:53:55 +0000
+Message-ID: <362654.closed.1733849635@nixpkgs.nixlore.dev>
+In-Reply-To: <362654@nixpkgs.nixlore.dev>
+References: <362654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362910#pullrequestreview-2492970122
-X-GitHub-Login: jokatzke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362654
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: jokatzke <jokatzke@users.noreply.github.com>
+Closed without merging.

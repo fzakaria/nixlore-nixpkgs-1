@@ -1,15 +1,16 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] json-schema-for-humans: fix build and update
-Date: Tue, 10 Dec 2024 11:33:56 +0000
-Message-ID: <362898.merged.1733830436@nixpkgs.nixlore.dev>
+Date: Tue, 10 Dec 2024 11:34:25 +0000
+Message-ID: <362898.c2531316602@nixpkgs.nixlore.dev>
 In-Reply-To: <362898@nixpkgs.nixlore.dev>
 References: <362898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362898
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362898#issuecomment-2531316602
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 45135b31a8782310c1e70ac242ba4130c5601030.
+Successfully created backport PR for `release-24.11`:
+- #363884

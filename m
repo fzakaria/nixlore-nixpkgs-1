@@ -1,15 +1,40 @@
-From: "Patryk27" <Patryk27@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pcloud 1.14.8 does no longer run using patchelf workaround
-Date: Tue, 10 Dec 2024 21:25:09 +0000
-Message-ID: <364040.c2532923645@nixpkgs.nixlore.dev>
-In-Reply-To: <364040@nixpkgs.nixlore.dev>
-References: <364040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] trivy: 0.57.1 -> 0.58.0
+Date: Tue, 10 Dec 2024 21:26:07 +0000
+Message-ID: <363642.c2532925259@nixpkgs.nixlore.dev>
+In-Reply-To: <363642@nixpkgs.nixlore.dev>
+References: <363642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/364040#issuecomment-2532923645
-X-GitHub-Login: Patryk27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363642#issuecomment-2532925259
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just for clarity: I'll take a look at it tomorrow 🙂
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 363642`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- trivy
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- trivy
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- trivy

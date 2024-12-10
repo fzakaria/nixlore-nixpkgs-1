@@ -1,19 +1,26 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uv: 0.5.6 -> 0.5.7
-Date: Tue, 10 Dec 2024 06:43:28 +0000
-Message-ID: <362808.c2530578484@nixpkgs.nixlore.dev>
-In-Reply-To: <362808@nixpkgs.nixlore.dev>
-References: <362808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lite-xl: update to version 2.1.7
+Date: Tue, 10 Dec 2024 07:00:46 +0000
+Message-ID: <362925.c2530602175@nixpkgs.nixlore.dev>
+In-Reply-To: <362925@nixpkgs.nixlore.dev>
+References: <362925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362808#issuecomment-2530578484
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362925#issuecomment-2530602175
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> No need to target staging(-next) with such a low rebuild count.
+## `nixpkgs-review` result
 
-Yes, in general, you are right. However, in this case:
-- Previous updates to `uv` had been made to `staging[-next]`, so this one couldn't be done on `master` directly
-- The reason for it is legit: changing `uv` affects `home-assistant` and its >1k test packages. I started moving `uv` update PRs to `staging` after recommendations by the `staging` team itself.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 362925`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- lite-xl

@@ -1,21 +1,29 @@
-From: "MakiseKurisu" <MakiseKurisu@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fastapi-dls: init
-Date: Mon, 09 Dec 2024 14:04:56 +0000
-Message-ID: <358647.c2528056001@nixpkgs.nixlore.dev>
-In-Reply-To: <358647@nixpkgs.nixlore.dev>
-References: <358647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libinput: 1.26.2 -> 1.27.0
+Date: Tue, 10 Dec 2024 05:03:45 +0000
+Message-ID: <358633.rc1877315150@nixpkgs.nixlore.dev>
+In-Reply-To: <358633.patch.1d5d531429ad@nixpkgs.nixlore.dev>
+References: <358633@nixpkgs.nixlore.dev> <358633.patch.1d5d531429ad@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358647#issuecomment-2528056001
-X-GitHub-Login: MakiseKurisu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358633#discussion_r1877315150
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm currently getting 400 error when running it on NixOS:
+> diff --git a/pkgs/by-name/sw/sway-unwrapped/package.nix b/pkgs/by-name/sw/sway-unwrapped/package.nix
+> @@ -31,6 +31,18 @@ stdenv.mkDerivation (finalAttrs: {
+>        inherit swaybg;
+>      })
+>  
+> +    # libinput-1.27 support:
+> +    #   https://github.com/swaywm/sway/pull/8470
+> +    (fetchpatch {
+> +      name = "libinput-1.27-p1.patch";
+> +      url = "https://github.com/swaywm/sway/commit/c8ea30122a0346ebf9959db194a78c8f677b2e0d.patch";
+
+```suggestion
+      url = "https://github.com/swaywm/sway/commit/bbadf9b8b10d171a6d5196da7716ea50ee7a6062.patch";
 ```
-INFO:     192.168.9.21:0 - "POST /auth/v1/code HTTP/1.1" 200 OK
-INFO:     192.168.9.21:0 - "POST /auth/v1/token HTTP/1.1" 400 Bad Request
-```
-I tried various method to dump the bad request body but none of them worked. At this point I'm stuck.
-Some logs can be found on the Discord: https://discord.com/channels/829786927829745685/830510800614719539/1314851346859429909
+This have been merged and have in-tree commits now. We should probably use those instead

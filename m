@@ -1,45 +1,69 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vmware-horizon-client: 2312.1 -> 2406
-Date: Tue, 10 Dec 2024 00:38:12 +0000
-Message-ID: <363762@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vmware-horizon-client: 2312.1 -> 2406
+Date: Tue, 10 Dec 2024 00:38:13 +0000
+Message-ID: <363762.patch.ed37844234c6@nixpkgs.nixlore.dev>
+In-Reply-To: <363762@nixpkgs.nixlore.dev>
+References: <363762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363762
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363762/commits/ed37844234c6d9fb4b7894a56edd086120f0e5bd
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../remote/vmware-horizon-client/default.nix         | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/363762
-base-commit: 2f3930f291dcaa4d030b7dfd081114162bbd7584
+diff --git a/pkgs/applications/networking/remote/vmware-horizon-client/default.nix b/pkgs/applications/networking/remote/vmware-horizon-client/default.nix
+index c60a695bcca9..bfbcd8a8ab50 100644
+--- a/pkgs/applications/networking/remote/vmware-horizon-client/default.nix
++++ b/pkgs/applications/networking/remote/vmware-horizon-client/default.nix
+@@ -11,7 +11,7 @@
+ , configText ? ""
+ }:
+ let
+-  version = "2312.1";
++  version = "2406";
+ 
+   sysArch =
+     if stdenv.hostPlatform.system == "x86_64-linux" then "x64"
+@@ -36,8 +36,8 @@ let
+     pname = "vmware-horizon-files";
+     inherit version;
+     src = fetchurl {
+-      url = "https://download3.vmware.com/software/CART25FQ1_LIN_2312.1_TARBALL/VMware-Horizon-Client-Linux-2312.1-8.12.1-23543969.tar.gz";
+-      sha256 = "23d18be2955ba60ab3cca941a529fa3b804af97ebf1602d246ca6147cced8135";
++      url = "https://download3.omnissa.com/software/CART25FQ2_LIN_2406_TARBALL/VMware-Horizon-Client-Linux-2406-8.13.0-9995429239.tar.gz";
++      sha256 = "d6bae5cea83c418bf3a9cb884a7d8351d8499f1858a1ac282fd79dc0c64e83f6";
+     };
+     nativeBuildInputs = [ makeWrapper ];
+     installPhase = ''
+@@ -46,7 +46,8 @@ let
+ 
+       chmod -R u+w ext/usr/lib
+       mv ext/usr $out
+-      cp -r ext/lib $out/
++      cp -r ext/${sysArch}/include $out/
++      cp -r ext/${sysArch}/lib $out/
+ 
+       # Horizon includes a copy of libstdc++ which is loaded via $LD_LIBRARY_PATH
+       # when it cannot detect a new enough version already present on the system.
+@@ -63,7 +64,7 @@ let
+       ln -s ${opensc}/lib/pkcs11/opensc-pkcs11.so $out/lib/vmware/view/pkcs11/libopenscpkcs11.so
+ 
+       ${wrapBinCommands "bin" "vmware-view"}
+-      ${wrapBinCommands "lib/vmware/view/usb" "vmware-usbarbitrator"}
++      ${wrapBinCommands "lib/vmware/view/usb" "vmware-eucusbarbitrator"}
+     '';
+   };
+ 
+@@ -96,6 +97,7 @@ let
+       pango
+       pcsclite
+       pixman
++      udev
+       vmwareHorizonClientFiles
+       xorg.libX11
+       xorg.libXau

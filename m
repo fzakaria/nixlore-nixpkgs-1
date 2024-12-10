@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "prinzdezibel" <prinzdezibel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.nbdev: 2.3.32 -> 2.3.34
+Subject: [PATCH 21/44] Merge branch 'NixOS:master' into master
 Date: Tue, 10 Dec 2024 14:18:25 +0000
-Message-ID: <363717.r2492473572@nixpkgs.nixlore.dev>
-In-Reply-To: <363717@nixpkgs.nixlore.dev>
-References: <363717@nixpkgs.nixlore.dev>
+Message-ID: <363935.patch.a5d2112cdde5@nixpkgs.nixlore.dev>
+In-Reply-To: <363935@nixpkgs.nixlore.dev>
+References: <363935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363717#pullrequestreview-2492473572
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363935/commits/a5d2112cdde5e998eb62c311b85533307f112ae2
+X-GitHub-Login: prinzdezibel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+[nixlore: commit a5d2112cdde5e998eb62c311b85533307f112ae2 is a merge and has no patch of its own.]

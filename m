@@ -1,38 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] doomretro: 5.5.1 -> 5.6
-Date: Tue, 10 Dec 2024 13:03:21 +0000
-Message-ID: <363909.patch.7e3be2c05117@nixpkgs.nixlore.dev>
-In-Reply-To: <363909@nixpkgs.nixlore.dev>
-References: <363909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.yte: 1.5.4 -> 1.5.5
+Date: Tue, 10 Dec 2024 13:05:22 +0000
+Message-ID: <363891.c2531584739@nixpkgs.nixlore.dev>
+In-Reply-To: <363891@nixpkgs.nixlore.dev>
+References: <363891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363909/commits/7e3be2c0511772afa2904f90dc9386e66ce9aa8c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363891#issuecomment-2531584739
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/do/doomretro/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/do/doomretro/package.nix b/pkgs/by-name/do/doomretro/package.nix
-index 810acbb06daa..debbdce7a0d1 100644
---- a/pkgs/by-name/do/doomretro/package.nix
-+++ b/pkgs/by-name/do/doomretro/package.nix
-@@ -15,13 +15,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "doomretro";
--  version = "5.5.1";
-+  version = "5.6";
- 
-   src = fetchFromGitHub {
-     owner = "bradharding";
-     repo = "doomretro";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-gAMMzHUo0uPXIRqT1NOMWpFNAtE1Pth5uXFa2Dps90E=";
-+    hash = "sha256-ykErEXKpd/79cUhubZiLC7u10yJy8oYCWOMeHLYRHts=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 363891`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 16 packages built:
+
+- python311Packages.snakemake
+- python311Packages.snakemake-storage-plugin-s3
+- python311Packages.snakemake-storage-plugin-s3.dist
+- python311Packages.snakemake-storage-plugin-xrootd
+- python311Packages.snakemake-storage-plugin-xrootd.dist
+- python311Packages.snakemake.dist
+- python311Packages.yte
+- python311Packages.yte.dist
+- snakemake (python312Packages.snakemake)
+- python312Packages.snakemake-storage-plugin-s3
+- python312Packages.snakemake-storage-plugin-s3.dist
+- python312Packages.snakemake-storage-plugin-xrootd
+- python312Packages.snakemake-storage-plugin-xrootd.dist
+- snakemake.dist (python312Packages.snakemake.dist)
+- python312Packages.yte
+- python312Packages.yte.dist

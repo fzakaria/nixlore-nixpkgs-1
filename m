@@ -1,105 +1,86 @@
 From: "Michael Jenny" <michael.jenny@projekt-und-partner.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/44] Undo python fixes and move them to separate branch.
-Date: Tue, 10 Dec 2024 14:18:08 +0000
-Message-ID: <363935.patch.391d3afb00ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/44] --amend
+Date: Tue, 10 Dec 2024 14:18:09 +0000
+Message-ID: <363935.patch.cc00e0832310@nixpkgs.nixlore.dev>
 In-Reply-To: <363935@nixpkgs.nixlore.dev>
 References: <363935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363935/commits/391d3afb00cabf2ab992434c9d1751c430ba6a74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363935/commits/cc00e0832310bbae4b0071c8e01eec550ee36b10
 X-GitHub-Login: prinzdezibel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/rust/hooks/default.nix           | 7 -------
- pkgs/build-support/rust/hooks/maturin-build-hook.sh | 1 -
- pkgs/by-name/ma/maturin/package.nix                 | 3 +--
- pkgs/development/python-modules/rpds-py/default.nix | 2 --
- 4 files changed, 1 insertion(+), 12 deletions(-)
+ nixos/lib/make-disk-image.nix | 27 ++++++++++++++++++---------
+ 1 file changed, 18 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/build-support/rust/hooks/default.nix b/pkgs/build-support/rust/hooks/default.nix
-index fd0455796b30..2997f0f15ff6 100644
---- a/pkgs/build-support/rust/hooks/default.nix
-+++ b/pkgs/build-support/rust/hooks/default.nix
-@@ -9,17 +9,12 @@
- , rust
- , rustc
- , stdenv
--, python3
+diff --git a/nixos/lib/make-disk-image.nix b/nixos/lib/make-disk-image.nix
+index aed681e0540a..6c1d1fa207b8 100644
+--- a/nixos/lib/make-disk-image.nix
++++ b/nixos/lib/make-disk-image.nix
+@@ -400,6 +400,9 @@ let format' = format; in let
+     for ((i = 0; i < ''${#targets_[@]}; i++)); do
+       source="''${sources_[$i]}"
+       target="''${targets_[$i]}"
++      echo "source $source"
++      echo "target $root/$target" 
++      echo "--"
+       mode="''${modes_[$i]}"
  
- # This confusingly-named parameter indicates the *subdirectory of
- # `target/` from which to copy the build artifacts.  It is derived
- # from a stdenv platform (or a JSON file).
- , target ? stdenv.hostPlatform.rust.cargoShortTarget
- }:
--let
-- inherit (python3) pythonOnBuildForHost;
-- pythonInterpreter = pythonOnBuildForHost.interpreter;
--in
- {
-   cargoBuildHook = callPackage ({ }:
-     makeSetupHook {
-@@ -80,7 +75,6 @@ in
-       };
-     } ./cargo-setup-hook.sh) {};
- 
+       if [ -n "$mode" ]; then
+@@ -584,30 +587,36 @@ let format' = format; in let
+       mountPoint=/mnt
+       mkdir $mountPoint
+       mount $rootDisk $mountPoint
 -
-   maturinBuildHook = callPackage ({ pkgsHostTarget }:
-     makeSetupHook {
-       name = "maturin-build-hook.sh";
-@@ -91,7 +85,6 @@ in
-       ];
-       substitutions = {
-         inherit (rust.envVars) rustTargetPlatformSpec setEnv;
--        pythonInterpreter = builtins.elemAt (builtins.match "([0-9]+\.[0-9]+)\.*" python3.version) 0;
-       };
-     } ./maturin-build-hook.sh) {};
++      
++      # Fix activation error (not related to PR)
++      mkdir $mountPoint/run
++      mount -t tmpfs -o "mode=755" none $mountPoint/run
++      mkdir $mountPoint/run/current-system
++      ln -s ${config.system.build.etc}/etc $mountPoint/run/current-system/etc
++      
+       # Create the ESP and mount it. Unlike e2fsprogs, mkfs.vfat doesn't support an
+       # '-E offset=X' option, so we can't do this outside the VM.
+       ${lib.optionalString (partitionTableType == "efi" || partitionTableType == "hybrid") ''
+-        mkdir -p /mnt/boot
++        mkdir -p $mountPoint/boot
+         mkfs.vfat -n ESP /dev/vda1
+-        mount /dev/vda1 /mnt/boot
++        mount /dev/vda1 $mountPoint/boot
  
-diff --git a/pkgs/build-support/rust/hooks/maturin-build-hook.sh b/pkgs/build-support/rust/hooks/maturin-build-hook.sh
-index 172104ee857a..2eab2124e70b 100644
---- a/pkgs/build-support/rust/hooks/maturin-build-hook.sh
-+++ b/pkgs/build-support/rust/hooks/maturin-build-hook.sh
-@@ -14,7 +14,6 @@ maturinBuildHook() {
+         ${lib.optionalString touchEFIVars "mount -t efivarfs efivarfs /sys/firmware/efi/efivars"}
+       ''}
+       ${lib.optionalString (partitionTableType == "efixbootldr") ''
+-        mkdir -p /mnt/{boot,efi}
++        mkdir -p $mountPoint/{boot,efi}
+         mkfs.vfat -n ESP /dev/vda1
+         mkfs.vfat -n BOOT /dev/vda2
+-        mount /dev/vda1 /mnt/efi
+-        mount /dev/vda2 /mnt/boot
++        mount /dev/vda1 $mountPoint/efi
++        mount /dev/vda2 $mountPoint/boot
  
-     local flagsArray=(
-         "--jobs=$NIX_BUILD_CORES"
--        "--interpreter=@pythonInterpreter@"
-         "--offline"
-         "--target" "@rustTargetPlatformSpec@"
-         "--manylinux" "off"
-diff --git a/pkgs/by-name/ma/maturin/package.nix b/pkgs/by-name/ma/maturin/package.nix
-index 43512ea1b91e..482861c75067 100644
---- a/pkgs/by-name/ma/maturin/package.nix
-+++ b/pkgs/by-name/ma/maturin/package.nix
-@@ -24,8 +24,7 @@ rustPlatform.buildRustPackage rec {
+         ${lib.optionalString touchEFIVars "mount -t efivarfs efivarfs /sys/firmware/efi/efivars"}
+       ''}
  
-   cargoHash = "sha256-yLKt/Xml7ig6QG3T5Qn39tW7U5NIN1hSOaLiSRMiy5I=";
+       # Install a configuration.nix
+-      mkdir -p /mnt/etc/nixos
++      mkdir -p $mountPoint/etc/nixos
+       ${lib.optionalString (configFile != null) ''
+-        cp ${configFile} /mnt/etc/nixos/configuration.nix
++        cp ${configFile} $mountPoint/etc/nixos/configuration.nix
+       ''}
  
--
--  buildInputs = [python3] ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
-     darwin.apple_sdk.frameworks.Security
-     libiconv
-   ];
-diff --git a/pkgs/development/python-modules/rpds-py/default.nix b/pkgs/development/python-modules/rpds-py/default.nix
-index c5272d45004e..3b6747759867 100644
---- a/pkgs/development/python-modules/rpds-py/default.nix
-+++ b/pkgs/development/python-modules/rpds-py/default.nix
-@@ -9,7 +9,6 @@
-   rustc,
-   rustPlatform,
-   libiconv,
--  python3
- }:
+       ${lib.optionalString installBootLoader ''
+@@ -648,7 +657,7 @@ let format' = format; in let
+         fi
+       done
  
- buildPythonPackage rec {
-@@ -36,7 +35,6 @@ buildPythonPackage rec {
-     rustPlatform.maturinBuildHook
-     cargo
-     rustc
--    python3
-   ];
+-      umount -R /mnt
++      umount -R $mountPoint
  
-   buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ libiconv ];
+       # Make sure resize2fs works. Note that resize2fs has stricter criteria for resizing than a normal
+       # mount, so the `-c 0` and `-i 0` don't affect it. Setting it to `now` doesn't produce deterministic

@@ -1,15 +1,20 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] kryptor: .NET 6 -> 8
-Date: Tue, 10 Dec 2024 13:24:35 +0000
-Message-ID: <363629.merged.1733837075@nixpkgs.nixlore.dev>
-In-Reply-To: <363629@nixpkgs.nixlore.dev>
-References: <363629@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] [Backport release-24.11] kryptor: .NET 6 -> 8
+Date: Tue, 10 Dec 2024 13:25:08 +0000
+Message-ID: <363917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363629
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363917
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2eccf3129ce1d6a256ad6e477aae691188d225a5.
+Bot-based backport to `release-24.11`, triggered by a label in #363629.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/363917
+base-commit: e6aebefe680345c6bab3cf37d1aeca0c1a8320f7

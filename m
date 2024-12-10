@@ -1,24 +1,44 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] headscale: backport BaseDomain and ServerURL checks
-Date: Tue, 10 Dec 2024 18:47:05 +0000
-Message-ID: <358255.rc1878644680@nixpkgs.nixlore.dev>
-In-Reply-To: <358255.rc1878630206@nixpkgs.nixlore.dev>
-References: <358255@nixpkgs.nixlore.dev> <358255.rc1878630206@nixpkgs.nixlore.dev>
+Date: Tue, 10 Dec 2024 18:47:48 +0000
+Message-ID: <358255.c2532604619@nixpkgs.nixlore.dev>
+In-Reply-To: <358255@nixpkgs.nixlore.dev>
+References: <358255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358255#discussion_r1878644680
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358255#issuecomment-2532604619
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/headscale/default.nix b/pkgs/servers/headscale/default.nix
-> @@ -16,6 +16,9 @@ buildGoModule rec {
->      hash = "sha256-5tlnVNpn+hJayxHjTpbOO3kRInOYOFz0pe9pwjXZlBE=";
->    };
->  
-> +  # Merged post-v0.23.0, so should be removed with next release.
-> +  patches = [ ./patches/config-loosen-up-BaseDomain-and-ServerURL-checks.patch ];
-> +
+## `nixpkgs-review` result
 
-haha... mean! :)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 358255`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- headscale
+
+---
+### `x86_64-darwin`
+
+  :x: 1 package failed to build:
+
+- headscale
+
+---
+### `aarch64-darwin`
+
+  :x: 1 package failed to build:
+
+- headscale
+
+---
+
+Are the darwin failures expected?

@@ -1,97 +1,38 @@
 From: "rewine" <luhongxu@deepin.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/11] deepin.dde-shell: 1.0.2 -> 1.0.9
-Date: Tue, 10 Dec 2024 09:09:51 +0000
-Message-ID: <363854.patch.16db3c0ba535@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/11] deepin.dde-launchpad: 1.0.2 -> 1.0.8
+Date: Tue, 10 Dec 2024 09:09:52 +0000
+Message-ID: <363854.patch.110658a687a2@nixpkgs.nixlore.dev>
 In-Reply-To: <363854@nixpkgs.nixlore.dev>
 References: <363854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363854/commits/16db3c0ba53523b8bcfbde17ba3908b6d6356d29
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363854/commits/110658a687a23d680e96f4296e8cd4a6d532d649
 X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../deepin/core/dde-shell/default.nix         |  9 ++++++---
- .../fix-dock-can-not-show-with-qt6_8.diff     | 20 -------------------
- 2 files changed, 6 insertions(+), 23 deletions(-)
- delete mode 100644 pkgs/desktops/deepin/core/dde-shell/fix-dock-can-not-show-with-qt6_8.diff
+ pkgs/desktops/deepin/core/dde-launchpad/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/deepin/core/dde-shell/default.nix b/pkgs/desktops/deepin/core/dde-shell/default.nix
-index ee1558ef6145..62663f6756e9 100644
---- a/pkgs/desktops/deepin/core/dde-shell/default.nix
-+++ b/pkgs/desktops/deepin/core/dde-shell/default.nix
-@@ -13,26 +13,27 @@
-   qt6integration,
-   qt6platform-plugins,
-   dde-tray-loader,
-+  dde-application-manager,
-   wayland,
-   wayland-protocols,
-+  treeland-protocols,
-   yaml-cpp,
-   xorg,
- }:
+diff --git a/pkgs/desktops/deepin/core/dde-launchpad/default.nix b/pkgs/desktops/deepin/core/dde-launchpad/default.nix
+index 1a7b2cb5107c..63b625fe90aa 100644
+--- a/pkgs/desktops/deepin/core/dde-launchpad/default.nix
++++ b/pkgs/desktops/deepin/core/dde-launchpad/default.nix
+@@ -13,13 +13,13 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "dde-shell";
+ stdenv.mkDerivation rec {
+   pname = "dde-launchpad";
 -  version = "1.0.2";
-+  version = "1.0.9";
++  version = "1.0.8";
  
    src = fetchFromGitHub {
      owner = "linuxdeepin";
-     repo = "dde-shell";
-     rev = finalAttrs.version;
--    hash = "sha256-I3z6HL1h3qmLfOrwhyLhtSz3og4kHcAdlHJx4+SgPRo=";
-+    hash = "sha256-Gko1fFut5zWH/L6X5hEe5OZBjRIbKWIrrjjhh2wrsCg=";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-kczdSd9+ZmMZQ2fWg3SRW+CS/aWktYLz/H+Ky81TwVM=";
++    hash = "sha256-2arO1WSILY5TVPBvdyhttssddwhMYIBcCGq/pW/DnB0=";
    };
  
-   patches = [
-     ./fix-path-for-nixos.diff
--    ./fix-dock-can-not-show-with-qt6_8.diff
-   ];
- 
-   postPatch = ''
-@@ -56,6 +57,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   buildInputs = [
-     dde-tray-loader
-+    dde-application-manager
-     dtk6declarative
-     dtk6widget
-     dde-qt-dbus-factory
-@@ -66,6 +68,7 @@ stdenv.mkDerivation (finalAttrs: {
-     qt6integration
-     wayland
-     wayland-protocols
-+    treeland-protocols
-     yaml-cpp
-     xorg.libXcursor
-     xorg.libXres
-diff --git a/pkgs/desktops/deepin/core/dde-shell/fix-dock-can-not-show-with-qt6_8.diff b/pkgs/desktops/deepin/core/dde-shell/fix-dock-can-not-show-with-qt6_8.diff
-deleted file mode 100644
-index c372dc1e5cf2..000000000000
---- a/pkgs/desktops/deepin/core/dde-shell/fix-dock-can-not-show-with-qt6_8.diff
-+++ /dev/null
-@@ -1,20 +0,0 @@
--diff --git a/panels/dock/OverflowContainer.qml b/panels/dock/OverflowContainer.qml
--index 74ca966..312f2a0 100644
----- a/panels/dock/OverflowContainer.qml
--+++ b/panels/dock/OverflowContainer.qml
--@@ -52,13 +52,13 @@ Item {
--         for (let child of listView.contentItem.visibleChildren) {
--             width = calculateImplicitWidth(width, child.implicitWidth)
--         }
---        return width
--+        return Math.max(width, 1)
--     }
--     implicitHeight: {
--         let height = 0
--         for (let child of listView.contentItem.visibleChildren) {
--             height = calculateImplicitHeight(height, child.implicitHeight)
--         }
---        return height
--+        return Math.max(height, 1)
--     }
-- }
+   nativeBuildInputs = [

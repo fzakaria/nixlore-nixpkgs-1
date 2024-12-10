@@ -1,40 +1,15 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "Majiir" <Majiir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signalbackup-tools: 20241205 -> 20241216
-Date: Tue, 10 Dec 2024 22:06:35 +0000
-Message-ID: <363682.c2533025630@nixpkgs.nixlore.dev>
-In-Reply-To: <363682@nixpkgs.nixlore.dev>
-References: <363682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/wireguard-networkd: only enable by default on 25.05 or later
+Date: Tue, 10 Dec 2024 22:13:23 +0000
+Message-ID: <363913.c2533051616@nixpkgs.nixlore.dev>
+In-Reply-To: <363913@nixpkgs.nixlore.dev>
+References: <363913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363682#issuecomment-2533025630
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363913#issuecomment-2533051616
+X-GitHub-Login: Majiir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 363682`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- signalbackup-tools
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- signalbackup-tools
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- signalbackup-tools
+See also https://github.com/NixOS/nixpkgs/pull/364046

@@ -1,39 +1,132 @@
-From: "rewine" <luhongxu@deepin.org>
+From: "Hion-V" <Hion-V@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] deepin.dde-gsettings-schemas: remove deepin-movie-reborn
-Date: Tue, 10 Dec 2024 09:49:08 +0000
-Message-ID: <363860.patch.dbf981661734@nixpkgs.nixlore.dev>
-In-Reply-To: <363860@nixpkgs.nixlore.dev>
-References: <363860@nixpkgs.nixlore.dev>
+Subject: xserver.nix generates faulty xserver.conf on nvidia+amd hybrid graphics systems
+Date: Tue, 10 Dec 2024 09:49:46 +0000
+Message-ID: <363861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363860/commits/dbf9816617347d52224daf93f972e962176adfba
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/363861
+X-GitHub-Login: Hion-V
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-deepin-movie-reborn has mark as broken
----
- pkgs/desktops/deepin/core/dde-gsettings-schemas/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+## Describe the bug
 
-diff --git a/pkgs/desktops/deepin/core/dde-gsettings-schemas/default.nix b/pkgs/desktops/deepin/core/dde-gsettings-schemas/default.nix
-index cb6b0acded83..459306bd1c76 100644
---- a/pkgs/desktops/deepin/core/dde-gsettings-schemas/default.nix
-+++ b/pkgs/desktops/deepin/core/dde-gsettings-schemas/default.nix
-@@ -8,7 +8,6 @@
-   dde-file-manager,
-   dde-tray-loader,
-   deepin-desktop-schemas,
--  deepin-movie-reborn,
-   deepin-system-monitor,
-   gsettings-desktop-schemas,
-   extraGSettingsOverrides ? "",
-@@ -23,7 +22,6 @@ let
-     dde-file-manager
-     dde-tray-loader
-     deepin-desktop-schemas
--    deepin-movie-reborn
-     deepin-system-monitor
-     gsettings-desktop-schemas # dde-appearance need org.gnome.desktop.background
-   ] ++ extraGSettingsOverridePackages;
+As the title suggests xserver.nix is broken, and I'm not skilled enough to troubleshoot it. while reading through it I did see that it was supposed to create a device and screen section per driver, but what it does instead is make 3 device sections, one duplicate and it also creates a duplicate screen section for the amd device but no nvidia screen
+
+## Steps To Reproduce
+
+Steps to reproduce the behavior:
+```nix
+    services.xserver.videoDrivers = [
+      "nvidia"
+      "amdgpu"
+     ];
+```
+## Expected behavior
+
+the xserver.conf file isn't malformed and actually functions
+
+## xserver.conf  snippet
+```
+Section "ServerLayout"
+  Identifier "Layout[all]"
+  Option "AllowNVIDIAGPUScreens"
+  
+  # Reference the Screen sections for each driver.  This will
+  # cause the X server to try each in turn.
+  Screen "Screen-amdgpu[0]"
+Screen "Screen-amdgpu[0]"
+
+EndSection
+
+# For each supported driver, add a "Device" and "Screen"
+# section.
+
+Section "Device"
+  Identifier "Device-amdgpu[0]"
+  Driver "amdgpu"
+  
+  
+  
+  
+EndSection
+
+Section "Screen"
+  Identifier "Screen-amdgpu[0]"
+  Device "Device-amdgpu[0]"
+  
+
+  
+  
+
+  
+
+  
+
+EndSection
+
+
+Section "Device"
+  Identifier "Device-amdgpu[0]"
+  Driver "amdgpu"
+  
+  
+  BusID "PCI:50:0:0"
+  
+  
+EndSection
+
+Section "Screen"
+  Identifier "Screen-amdgpu[0]"
+  Device "Device-amdgpu[0]"
+  
+
+  
+  
+
+  
+
+  
+
+EndSection
+
+
+Section "Device"
+  Identifier "Device-nvidia[0]"
+  Driver "nvidia"
+  
+  
+  Option "SidebandSocketPath" "/run/nvidia-xdriver/"
+  BusID "PCI:1:0:0"
+  
+  
+EndSection
+```
+## Additional context
+
+## Metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.63, NixOS, 25.05 (Warbler), 25.05.20241205.d0797a0`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.25.2`
+ - channels(root): `"nixos-24.05, unstable"`
+ - nixpkgs: `/nix/store/nr5nl3zwzl02x3rnikjbry3s5xy7bm1d-source`
+
+## Notify maintainers
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/363861

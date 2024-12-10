@@ -1,15 +1,23 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lite-xl: update to version 2.1.7
-Date: Tue, 10 Dec 2024 07:01:02 +0000
-Message-ID: <362925.merged.1733814062@nixpkgs.nixlore.dev>
-In-Reply-To: <362925@nixpkgs.nixlore.dev>
-References: <362925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] golem: 1.0.26 -> 1.0.27
+Date: Tue, 10 Dec 2024 07:16:45 +0000
+Message-ID: <362634.r2491235304@nixpkgs.nixlore.dev>
+In-Reply-To: <362634@nixpkgs.nixlore.dev>
+References: <362634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362925
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362634#pullrequestreview-2491235304
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ee1abbbe5daaf07ee2a7b3bd890fc08ebf83b9f1.
+Changes requested.
+
+Sure, two things:
+1. You can use the newly introduced `tag = "v${version}` syntax instead of `rev = "refs/tags/v${version}"` in `fetchFromGitHub`. The hash will not be impacted.
+2. You can drop the vendored `Cargo.lock` (`git rm pkgs/by-name/go/golem/Cargo.lock`) and replace the `cargoLock = section` with
+  ```nix
+  useFetchCargoVendor = true;
+  cargoHash = "...";
+  ```

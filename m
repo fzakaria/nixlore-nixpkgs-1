@@ -1,24 +1,15 @@
-From: "jnsgruk" <jnsgruk@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.craft-archives: 2.0.0 -> 2.0.2
-Date: Tue, 10 Dec 2024 19:07:45 +0000
-Message-ID: <363994.rc1878683792@nixpkgs.nixlore.dev>
-In-Reply-To: <363994.rc1878600904@nixpkgs.nixlore.dev>
-References: <363994@nixpkgs.nixlore.dev> <363994.rc1878600904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.avante-nvim: move out to separate directory
+Date: Tue, 10 Dec 2024 19:08:08 +0000
+Message-ID: <364001.merged.1733857688@nixpkgs.nixlore.dev>
+In-Reply-To: <364001@nixpkgs.nixlore.dev>
+References: <364001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363994#discussion_r1878683792
-X-GitHub-Login: jnsgruk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364001
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/craft-archives/default.nix b/pkgs/development/python-modules/craft-archives/default.nix
-> @@ -43,6 +44,7 @@ buildPythonPackage rec {
->      lazr-restfulclient
->      overrides
->      pydantic
-> +    debian
-
-Just so I understand, you mean add another commit that actually renames the package in nixpkgs? Or do something differently here?
-
-Looks like the pname is already set to `python-debian`, it's just in a directory named `debian`, not `python-debian`.
+Merged into master as b32a0943687d2a5094a6d92f25a4b6e16a76b5b7.

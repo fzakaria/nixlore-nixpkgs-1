@@ -1,36 +1,27 @@
-From: "K900" <me@0upti.me>
+From: "stephank" <stephank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux-firmware: 20241110 -> 20241210
-Date: Tue, 10 Dec 2024 19:01:16 +0000
-Message-ID: <364011.patch.3887116c00ea@nixpkgs.nixlore.dev>
-In-Reply-To: <364011@nixpkgs.nixlore.dev>
-References: <364011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rustls-libssl: init at 0.2.1
+Date: Tue, 10 Dec 2024 19:01:51 +0000
+Message-ID: <363932.rc1878676803@nixpkgs.nixlore.dev>
+In-Reply-To: <363932.rc1878379081@nixpkgs.nixlore.dev>
+References: <363932@nixpkgs.nixlore.dev> <363932.rc1878379081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364011/commits/3887116c00ea34881bc21b9b348e3355fd4d8a56
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363932#discussion_r1878676803
+X-GitHub-Login: stephank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/firmware/linux-firmware/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ru/rustls-libssl/package.nix b/pkgs/by-name/ru/rustls-libssl/package.nix
+> @@ -0,0 +1,81 @@
+> [...]
+> +      $dev/lib/pkgconfig/*.pc
+> +  '';
+> +
+> +  meta = {
+> +    description = "partial reimplementation of the OpenSSL 3 libssl ABI using rustls";
+> +    homepage = "https://github.com/rustls/rustls-openssl-compat";
+> +    license = lib.licenses.asl20;
+> +    maintainers = with lib.maintainers; [ stephank ];
 
-diff --git a/pkgs/os-specific/linux/firmware/linux-firmware/default.nix b/pkgs/os-specific/linux/firmware/linux-firmware/default.nix
-index 25ac7067982d..4d525004b50e 100644
---- a/pkgs/os-specific/linux/firmware/linux-firmware/default.nix
-+++ b/pkgs/os-specific/linux/firmware/linux-firmware/default.nix
-@@ -20,11 +20,11 @@ let
-   '';
- in stdenvNoCC.mkDerivation rec {
-   pname = "linux-firmware";
--  version = "20241110";
-+  version = "20241210";
- 
-   src = fetchzip {
-     url = "https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git/snapshot/linux-firmware-${version}.tar.gz";
--    hash = "sha256-AsEJfAkr+E2Tnev/UkYLRXsf+PWCp7brvO99bMgLQ1A=";
-+    hash = "sha256-z/YrFyL7Ee0bfwkLj5l1Ei3neMRS5ZAu76MA7T+48+g=";
-   };
- 
-   postUnpack = ''
+That's great, thanks! I added you to both the package and test, hope that's okay. :)

@@ -1,42 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kor: 0.5.6 -> 0.5.7
-Date: Tue, 10 Dec 2024 13:31:56 +0000
-Message-ID: <363921.patch.58c2c34d575c@nixpkgs.nixlore.dev>
-In-Reply-To: <363921@nixpkgs.nixlore.dev>
-References: <363921@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/12] nixos-rebuild-ng: add module changes and port tests from nixos-rebuild
+Date: Tue, 10 Dec 2024 13:32:06 +0000
+Message-ID: <363922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363921/commits/58c2c34d575c423378a1fc730be2c314752ca55b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363922
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ko/kor/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+That's it, the "final" PR for `nixos-rebuild-ng`. Not that this is actually the final PR for `nixos-rebuild-ng`, but because this basically finishes all that I had in my initial checklist. Future PRs are expected to be smaller and more focused (e.g.: implement new features or fix bugs).
 
-diff --git a/pkgs/by-name/ko/kor/package.nix b/pkgs/by-name/ko/kor/package.nix
-index b93d479d3c87..83430f5c558b 100644
---- a/pkgs/by-name/ko/kor/package.nix
-+++ b/pkgs/by-name/ko/kor/package.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "kor";
--  version = "0.5.6";
-+  version = "0.5.7";
- 
-   src = fetchFromGitHub {
-     owner = "yonahd";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-Gyz8Gjb/JGLdy9vQ7nTyRhcCa6XBPuB3va8n5qDec7s=";
-+    hash = "sha256-r494fmkT94rLEAfeXpiYKt8sCmTHT5fktQXaIbUgMoM=";
-   };
- 
--  vendorHash = "sha256-MV3iL1a6AImOKRagUlvUJ9u5ng85SETqjaK+GUDXoxE=";
-+  vendorHash = "sha256-OldJ80DYSlihhnjaCGh3Qh0g80pC4EstP+r3UO309Y0=";
- 
-   preCheck = ''
-     HOME=$(mktemp -d)
+This PR implements:
+
+- `system.rebuild.enableNg`: allow replacing `nixos-rebuild` inside `config.system.build.nixos-rebuild` with `nixos-rebuild-ng`.
+- Port most of the `nixos-rebuild` tests to `nixos-rebuild-ng`. The only exception for now is the `simple-installer`, that is a huge test that tests lots of other things at the same time.
+- Fix some bugs that I found while porting the tests above
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/363922
+base-commit: b93b330c2927fba80a00441d31d92446a46ee0a6

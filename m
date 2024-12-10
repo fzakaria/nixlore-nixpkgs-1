@@ -1,24 +1,15 @@
-From: "paumr" <paumr@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] jellyfin-media-player: fix broken UI
-Date: Tue, 10 Dec 2024 12:48:35 +0000
-Message-ID: <363612.rc1878037208@nixpkgs.nixlore.dev>
-In-Reply-To: <363612.rc1878015125@nixpkgs.nixlore.dev>
-References: <363612@nixpkgs.nixlore.dev> <363612.rc1878015125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Enable HDMI out on platforms using the RK3588 lineup of SoCs.
+Date: Tue, 10 Dec 2024 12:48:48 +0000
+Message-ID: <363886.reopened.1733834928@nixpkgs.nixlore.dev>
+In-Reply-To: <363886@nixpkgs.nixlore.dev>
+References: <363886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363612#discussion_r1878037208
-X-GitHub-Login: paumr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363886
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/jellyfin-media-player/default.nix b/pkgs/applications/video/jellyfin-media-player/default.nix
-> @@ -21,7 +21,8 @@
->  , qtwebchannel
->  , qtwebengine
->  , qtx11extras
-> -, withDbus ? stdenv.hostPlatform.isLinux
-> +, jellyfin-web
-> +, withDbus ? stdenv.isLinux
-
-fixed~
+Reopened.

@@ -1,17 +1,15 @@
-From: "unode" <unode@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: VirtualBox breaks with kernel 6.12
-Date: Tue, 10 Dec 2024 22:33:58 +0000
-Message-ID: <363887.c2533087315@nixpkgs.nixlore.dev>
-In-Reply-To: <363887@nixpkgs.nixlore.dev>
-References: <363887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/wireguard-networkd: only enable by default on 25.05 or later
+Date: Tue, 10 Dec 2024 22:34:06 +0000
+Message-ID: <363913.c2533088338@nixpkgs.nixlore.dev>
+In-Reply-To: <363913@nixpkgs.nixlore.dev>
+References: <363913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/363887#issuecomment-2533087315
-X-GitHub-Login: unode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363913#issuecomment-2533088338
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also running into this issue after upgrading to 24.11 from 24.05. Changed nothing in the config concerning `kvm` or `virtualbox`.
-
-For now the workaround is effective (Thanks @acmelabrat for that - `modprobe -r kvm_intel ; modprobe -r kvm` works here), but I'm also puzzled as to why/how this worked in the previous kernel but does no longer.
+I've merged https://github.com/NixOS/nixpkgs/pull/364046 instead

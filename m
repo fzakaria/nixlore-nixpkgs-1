@@ -1,113 +1,97 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.groq: init at 0.13.0
-Date: Tue, 10 Dec 2024 15:05:09 +0000
-Message-ID: <363944.patch.5ed339ff5769@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.speechrecognition: 3.11.0 -> 3.12.0
+Date: Tue, 10 Dec 2024 15:05:10 +0000
+Message-ID: <363944.patch.95776b696582@nixpkgs.nixlore.dev>
 In-Reply-To: <363944@nixpkgs.nixlore.dev>
 References: <363944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363944/commits/5ed339ff576954488d0e7ca087a3817c6f84ace4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363944/commits/95776b69658279f3c50c4c1fbe7a46331ae36de2
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Library for the Groq API
-
-https://github.com/groq/groq-python
+Changelog: https://github.com/Uberi/speech_recognition/releases/tag/3.12.0
 ---
- .../python-modules/groq/default.nix           | 71 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 73 insertions(+)
- create mode 100644 pkgs/development/python-modules/groq/default.nix
+ .../speechrecognition/default.nix             | 28 +++++++++++++------
+ 1 file changed, 19 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/groq/default.nix b/pkgs/development/python-modules/groq/default.nix
-new file mode 100644
-index 000000000000..8828f79a8c04
---- /dev/null
-+++ b/pkgs/development/python-modules/groq/default.nix
-@@ -0,0 +1,71 @@
-+{
-+  lib,
-+  anyio,
-+  buildPythonPackage,
-+  dirty-equals,
-+  distro,
-+  fetchFromGitHub,
-+  hatch-fancy-pypi-readme,
-+  hatchling,
+diff --git a/pkgs/development/python-modules/speechrecognition/default.nix b/pkgs/development/python-modules/speechrecognition/default.nix
+index d53493b0a992..bc8375c80807 100644
+--- a/pkgs/development/python-modules/speechrecognition/default.nix
++++ b/pkgs/development/python-modules/speechrecognition/default.nix
+@@ -3,13 +3,16 @@
+   buildPythonPackage,
+   fetchFromGitHub,
+   flac,
+-  openai,
++  groq,
 +  httpx,
-+  nest-asyncio,
-+  pydantic,
-+  pytest-asyncio,
-+  pytestCheckHook,
+   openai-whisper,
++  openai,
+   pocketsphinx,
+   pyaudio,
+   pytestCheckHook,
+   pythonOlder,
+   requests,
 +  respx,
-+  sniffio,
-+  typing-extensions,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "groq";
-+  version = "0.13.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "groq";
-+    repo = "groq-python";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-EkEXXHca4DJtY1joM1E4IXzaQzJL+QC+aYaTe46EWlE=";
-+  };
-+
-+  build-system = [
-+    hatch-fancy-pypi-readme
-+    hatchling
-+  ];
-+
-+  dependencies = [
-+    anyio
-+    distro
-+    httpx
-+    pydantic
-+    sniffio
-+    typing-extensions
-+  ];
-+
-+  nativeCheckInputs = [
-+    dirty-equals
-+    nest-asyncio
-+    pytest-asyncio
-+    pytestCheckHook
+   setuptools,
+   soundfile,
+   typing-extensions,
+@@ -17,7 +20,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "speechrecognition";
+-  version = "3.11.0";
++  version = "3.12.0";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.9";
+@@ -26,7 +29,7 @@ buildPythonPackage rec {
+     owner = "Uberi";
+     repo = "speech_recognition";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-5DZ5QhaYpVtd+AX5OSYD3cM+37Ez0+EL5a+zJ+X/uNg=";
++    hash = "sha256-2yc5hztPBOysHxUQcS76ioCXmqNqjid6QUF4qPlIt24=";
+   };
+ 
+   postPatch = ''
+@@ -40,15 +43,20 @@ buildPythonPackage rec {
+ 
+   build-system = [ setuptools ];
+ 
+-  dependencies = [
+-    pyaudio
+-    requests
+-    typing-extensions
+-  ];
++  dependencies = [ typing-extensions ];
+ 
+   optional-dependencies = {
++    assemblyai = [ requests ];
+     audio = [ pyaudio ];
+-    whisper-api = [ openai ];
++    groq = [
++      groq
++      httpx
++    ];
++    openai = [
++      httpx
++      openai
++    ];
++    pocketsphinx = [ pocketsphinx ];
+     whisper-local = [
+       openai-whisper
+       soundfile
+@@ -56,8 +64,10 @@ buildPythonPackage rec {
+   };
+ 
+   nativeCheckInputs = [
++    groq
+     pytestCheckHook
+     pocketsphinx
 +    respx
-+  ];
-+
-+  pythonImportsCheck = [ "groq" ];
-+
-+  disabledTests = [
-+    # Tests require network access
-+    "test_method"
-+    "test_streaming"
-+    "test_raw_response"
-+    "test_copy_build_request"
-+  ];
-+
-+  meta = {
-+    description = "Library for the Groq API";
-+    homepage = "https://github.com/groq/groq-python";
-+    changelog = "https://github.com/groq/groq-python/blob/${src.rev}/CHANGELOG.md";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c1682fcddad1..93718e43dc2c 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5576,6 +5576,8 @@ self: super: with self; {
+   ] ++ lib.flatten (builtins.attrValues optional-dependencies);
  
-   greynoise = callPackage ../development/python-modules/greynoise { };
- 
-+  groq = callPackage ../development/python-modules/groq { };
-+
-   growattserver = callPackage ../development/python-modules/growattserver { };
- 
-   gridnet = callPackage ../development/python-modules/gridnet { };
+   pythonImportsCheck = [ "speech_recognition" ];

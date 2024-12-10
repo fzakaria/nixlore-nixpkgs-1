@@ -1,37 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] scdl: 2.12.1 -> 2.12.3
-Date: Tue, 10 Dec 2024 10:29:39 +0000
-Message-ID: <363870.patch.7861ca184d5c@nixpkgs.nixlore.dev>
-In-Reply-To: <363870@nixpkgs.nixlore.dev>
-References: <363870@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-24.05] Kernel updates for 2024-12-09
+Date: Tue, 10 Dec 2024 10:29:48 +0000
+Message-ID: <363871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363870/commits/7861ca184d5c79e2700f7e859bbf19f7bd3d7818
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363871
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sc/scdl/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-24.05`, triggered by a label in #363839.
 
-diff --git a/pkgs/by-name/sc/scdl/package.nix b/pkgs/by-name/sc/scdl/package.nix
-index 94e1d5c53740..486c4947cc77 100644
---- a/pkgs/by-name/sc/scdl/package.nix
-+++ b/pkgs/by-name/sc/scdl/package.nix
-@@ -2,12 +2,12 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "scdl";
--  version = "2.12.1";
-+  version = "2.12.3";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-8BMO5/XJdAkz/E1ZDXavJudNSOiZdYLcZVMk1S8g9nU=";
-+    hash = "sha256-24X+UAabxjyUYF/0qgXEpHgBNXDNn/q8/Nxw2jXKQdM=";
-   };
- 
-   build-system = [ python3Packages.setuptools ];
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/363871
+base-commit: c6997f59e16d0079ea0898ba69199b23d8bafd17

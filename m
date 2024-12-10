@@ -1,55 +1,112 @@
-From: "martinetd" <martinetd@users.noreply.github.com>
+From: "Guillaume Desforges" <guillaume.desforges.pro@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] marp-cli: 3.4.0 -> 4.0.3
-Date: Tue, 10 Dec 2024 12:32:46 +0000
-Message-ID: <363897@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] marp-cli: 3.4.0 -> 4.0.0
+Date: Tue, 10 Dec 2024 12:32:47 +0000
+Message-ID: <363897.patch.86b469a7d0a4@nixpkgs.nixlore.dev>
+In-Reply-To: <363897@nixpkgs.nixlore.dev>
+References: <363897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363897
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363897/commits/86b469a7d0a44dc87e6870ffb40784ab3999c796
 X-GitHub-Login: martinetd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Upgrade marp-cli:
-- continue from #352948 and add 4.0.0 -> 4.0.3 update
-- closes #351203 (update request)
-
-I unfortunately (fortunately?) didn't reproduce the npm ci hang :/ so the build just worked and I could test the generated binary, seems to work; but it's my first time using marp so I'm not sure if the theme is correct etc etc; manual test welcome!
-(doesn't seem to be any nixos test)
-(if there's an easy way to re-run the npm ci command multiple times to try to reproduce the hang I'll be happy to have a look; otherwise I'll just pray it's been fixed in the past month-ish and/or builder won't hit the issue...)
-
-Cc @GuillaumeDesforges @delvinru
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ma/marp-cli/package.nix | 73 ++++++----------------------
+ 1 file changed, 15 insertions(+), 58 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/363897
-base-commit: 0d6402bcf381f66a048b82f42ead639340e091b0
+diff --git a/pkgs/by-name/ma/marp-cli/package.nix b/pkgs/by-name/ma/marp-cli/package.nix
+index 2412935a0f9d..f323f207530a 100644
+--- a/pkgs/by-name/ma/marp-cli/package.nix
++++ b/pkgs/by-name/ma/marp-cli/package.nix
+@@ -1,69 +1,26 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-, fetchYarnDeps
+-, makeWrapper
+-, nodejs
+-, fixup-yarn-lock
+-, yarn
++{
++  lib,
++  buildNpmPackage,
++  fetchFromGitHub,
++  nodejs,
+ }:
+ 
+-stdenv.mkDerivation (finalAttrs: {
++buildNpmPackage rec {
+   pname = "marp-cli";
+-  version = "3.4.0";
++  version = "4.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "marp-team";
+-    repo = "marp-cli";
+-    rev = "v${finalAttrs.version}";
+-    hash = "sha256-azscuPkQ9/xcQtBg+5pJigXSQQVtBGvbd7ZwiLwU7Qo=";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-K638HwDOfHn5WiWqZKQ2r7conPpJi+UM7YpshmItWNU=";
+   };
+ 
+-  offlineCache = fetchYarnDeps {
+-    yarnLock = "${finalAttrs.src}/yarn.lock";
+-    hash = "sha256-b/JyhsfXEbmM6+ajrjL65WhX9u9MEH+m1NHE6cTyf2g=";
+-  };
+-
+-  nativeBuildInputs = [
+-    makeWrapper
+-    nodejs
+-    fixup-yarn-lock
+-    yarn
+-  ];
+-
+-  configurePhase = ''
+-    runHook preConfigure
+-
+-    export HOME=$(mktemp -d)
+-    yarn config --offline set yarn-offline-mirror $offlineCache
+-    fixup-yarn-lock yarn.lock
+-    yarn --offline --frozen-lockfile --ignore-platform --ignore-scripts --no-progress --non-interactive install
+-    patchShebangs node_modules
+-
+-    runHook postConfigure
+-  '';
+-
+-  buildPhase = ''
+-    runHook preBuild
+-
+-    yarn --offline build
+-
+-    runHook postBuild
+-  '';
+-
+-  installPhase = ''
+-    runHook preInstall
+-
+-    yarn --offline --production install
+-
+-    mkdir -p $out/lib/node_modules/@marp-team/marp-cli
+-    cp -r lib node_modules marp-cli.js $out/lib/node_modules/@marp-team/marp-cli/
+-
+-    makeWrapper "${nodejs}/bin/node" "$out/bin/marp" \
+-      --add-flags "$out/lib/node_modules/@marp-team/marp-cli/marp-cli.js"
++  npmDepsHash = "sha256-sspS4rVRrfOZ6hqRKD4s5DGGjlI9RZcjwn+W0ZPaO8E=";
++  npmPackFlags = [ "--ignore-scripts" ];
++  makeCacheWritable = true;
+ 
+-    runHook postInstall
+-  '';
++  doCheck = false;
+ 
+   meta = with lib; {
+     description = "About A CLI interface for Marp and Marpit based converters";
+@@ -73,4 +30,4 @@ stdenv.mkDerivation (finalAttrs: {
+     platforms = nodejs.meta.platforms;
+     mainProgram = "marp";
+   };
+-})
++}

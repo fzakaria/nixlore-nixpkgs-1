@@ -1,37 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "magneticflux-" <magneticflux-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] v2ray-domain-list-community: 20241112092643 -> 20241210004721
-Date: Tue, 10 Dec 2024 03:33:35 +0000
-Message-ID: <363808.patch.2fbb4a456d3b@nixpkgs.nixlore.dev>
-In-Reply-To: <363808@nixpkgs.nixlore.dev>
-References: <363808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redis - complete lib refactor
+Date: Tue, 10 Dec 2024 03:35:02 +0000
+Message-ID: <363775.r2490844739@nixpkgs.nixlore.dev>
+In-Reply-To: <363775@nixpkgs.nixlore.dev>
+References: <363775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363808/commits/2fbb4a456d3b2f0e9444ab36b844e4a04169e6ef
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363775#pullrequestreview-2490844739
+X-GitHub-Login: magneticflux-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/v2/v2ray-domain-list-community/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/by-name/v2/v2ray-domain-list-community/package.nix b/pkgs/by-name/v2/v2ray-domain-list-community/package.nix
-index 8eb9daf34fa7..45bd9515106e 100644
---- a/pkgs/by-name/v2/v2ray-domain-list-community/package.nix
-+++ b/pkgs/by-name/v2/v2ray-domain-list-community/package.nix
-@@ -3,12 +3,12 @@
- let
-   generator = pkgsBuildBuild.buildGoModule rec {
-     pname = "v2ray-domain-list-community";
--    version = "20241112092643";
-+    version = "20241210004721";
-     src = fetchFromGitHub {
-       owner = "v2fly";
-       repo = "domain-list-community";
-       rev = version;
--      hash = "sha256-+S93tyYzkEMous+PkpR1yMAZmfSEc/HRqxUjXOeWIGk=";
-+      hash = "sha256-CiIjD6hI2rdulK/rqViLqB2YotpHd5ftOOxJncIcYS4=";
-     };
-     vendorHash = "sha256-NLh14rXRci4hgDkBJVJDIDvobndB7KYRKAX7UjyqSsg=";
-     meta = with lib; {
+Content looks good, I think commit message should be formatted like this one: [`db321b9` (#335647)](https://github.com/NixOS/nixpkgs/pull/335647/commits/db321b974ab79d2d50dc5f289816d0968cbcbead)

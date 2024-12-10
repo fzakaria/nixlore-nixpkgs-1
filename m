@@ -1,15 +1,20 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] OWNERS: add leona to jetbrains
-Date: Tue, 10 Dec 2024 16:38:59 +0000
-Message-ID: <363973.c2532243350@nixpkgs.nixlore.dev>
-In-Reply-To: <363973@nixpkgs.nixlore.dev>
-References: <363973@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-24.11] Firefox: 133.0 -> 133.0.3; 128.5.0esr -> 128.5.1esr
+Date: Tue, 10 Dec 2024 16:39:04 +0000
+Message-ID: <363975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363973#issuecomment-2532243350
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363975
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@edwtjo  If you don't have time/interest with maintaining jetbrains, let me know, then you don't have to see that many review requests ^^
+Bot-based backport to `release-24.11`, triggered by a label in #363898.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/363975
+base-commit: d4b1a42c8806fa49e8bffc9bbe83b031163fde3d

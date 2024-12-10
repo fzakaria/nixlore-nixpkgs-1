@@ -1,27 +1,27 @@
 From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] multipass: 1.14.0 -> 1.15.0
-Date: Tue, 10 Dec 2024 09:11:49 +0000
-Message-ID: <363626.rc1877658317@nixpkgs.nixlore.dev>
-In-Reply-To: <363626.rc1876852895@nixpkgs.nixlore.dev>
-References: <363626@nixpkgs.nixlore.dev> <363626.rc1876852895@nixpkgs.nixlore.dev>
+Date: Tue, 10 Dec 2024 09:11:54 +0000
+Message-ID: <363626.rc1877658451@nixpkgs.nixlore.dev>
+In-Reply-To: <363626.rc1876853628@nixpkgs.nixlore.dev>
+References: <363626@nixpkgs.nixlore.dev> <363626.rc1876853628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363626#discussion_r1877658317
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363626#discussion_r1877658451
 X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mu/multipass/package.nix b/pkgs/by-name/mu/multipass/package.nix
-> @@ -0,0 +1,64 @@
+> diff --git a/pkgs/by-name/mu/multipass/gui.nix b/pkgs/by-name/mu/multipass/gui.nix
+> @@ -0,0 +1,75 @@
 > [...]
-> +    multipass-gui
+> +    kdePackages.wrapQtAppsHook
 > +  ];
 > +
-> +  passthru.tests = {
-> +    multipass = nixosTests.multipass;
-> +  };
+> +  preBuild = ''
+> +    mkdir -p lib/generated
 > +
-> +  meta = commonMeta // {
+> +    # Generate the Dart gRPC code for the Multipass GUI.
+> +    ${protobuf}/bin/protoc \
 
 Fixed, thanks :)

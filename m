@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ldeep: 1.0.76 -> 1.0.77
-Date: Tue, 10 Dec 2024 02:30:50 +0000
-Message-ID: <363785.patch.2ef9c503d753@nixpkgs.nixlore.dev>
-In-Reply-To: <363785@nixpkgs.nixlore.dev>
-References: <363785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] syspower: init at 0-unstable-2024-12-12
+Date: Tue, 10 Dec 2024 02:31:16 +0000
+Message-ID: <363716.rc1877123281@nixpkgs.nixlore.dev>
+In-Reply-To: <363716.rc1876911690@nixpkgs.nixlore.dev>
+References: <363716@nixpkgs.nixlore.dev> <363716.rc1876911690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363785/commits/2ef9c503d75303563c47b81badd7623accad4a79
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363716#discussion_r1877123281
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ld/ldeep/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/sy/syspower/package.nix b/pkgs/by-name/sy/syspower/package.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +    gtk4-layer-shell
+> +  ];
+> +
+> +  nativeBuildInputs = [
+> +    makeWrapper
+> +    pkg-config
+> +  ];
+> +
 
-diff --git a/pkgs/by-name/ld/ldeep/package.nix b/pkgs/by-name/ld/ldeep/package.nix
-index fecda9ef2c9f..c8820a7a7da0 100644
---- a/pkgs/by-name/ld/ldeep/package.nix
-+++ b/pkgs/by-name/ld/ldeep/package.nix
-@@ -6,14 +6,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "ldeep";
--  version = "1.0.76";
-+  version = "1.0.77";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "franc-pentest";
-     repo = "ldeep";
--    rev = "refs/tags/${version}";
--    hash = "sha256-NVUU1VFUojeQYBHNpOqDCDjuzSUw8j5+uFxaQL1pA2U=";
-+    tag = version;
-+    hash = "sha256-JC5XsKNcWAJBJzlZehWnxYYp+GdxLrwSv7oB16KGcCE=";
-   };
- 
-   pythonRelaxDeps = [
+It's [`builtins.placeholder`](https://nix.dev/manual/nix/2.25/language/builtins#builtins-placeholder). It's basically `$out`, but usable anywhere -- which is good for this case since `env` attributes usually get escaped when trying to use env vars like `$out`

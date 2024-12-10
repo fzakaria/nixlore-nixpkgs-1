@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "danth" <danth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] freeplane: 1.11.14 -> 1.12.8, use Gradle 8
-Date: Tue, 10 Dec 2024 17:24:27 +0000
-Message-ID: <358907.c2532346467@nixpkgs.nixlore.dev>
-In-Reply-To: <358907@nixpkgs.nixlore.dev>
-References: <358907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coreboot-utils: turn into package set
+Date: Tue, 10 Dec 2024 19:39:40 +0000
+Message-ID: <358769.c2532703812@nixpkgs.nixlore.dev>
+In-Reply-To: <358769@nixpkgs.nixlore.dev>
+References: <358769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358907#issuecomment-2532346467
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358769#issuecomment-2532703812
+X-GitHub-Login: danth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build freeplane
+> I generally have the feeling we're trying to move towards less package sets, not more.
+
+This seems to be the case with the GNOME packages, at least.

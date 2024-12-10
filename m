@@ -1,12 +1,12 @@
 From: "djacu" <djacu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] genemichaels: 0.1.21 -> 0.5.7
-Date: Tue, 10 Dec 2024 02:45:25 +0000
-Message-ID: <363473.rc1877166944@nixpkgs.nixlore.dev>
+Date: Tue, 10 Dec 2024 02:46:34 +0000
+Message-ID: <363473.rc1877168089@nixpkgs.nixlore.dev>
 In-Reply-To: <363473.rc1876902375@nixpkgs.nixlore.dev>
 References: <363473@nixpkgs.nixlore.dev> <363473.rc1876902375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363473#discussion_r1877166944
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363473#discussion_r1877168089
 X-GitHub-Login: djacu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  cargoBuildFlags = [ "--package ${pname}" ];
 
-Hey getchoo
-
-I have a concern with only testing the `genemichaels` package. After version 0.5.7, the author moved the [aargvark](https://github.com/andrewbaxter/aargvark) crate which was being developed separately into the `genemichaels` repository. You can see that happening on this commit: https://github.com/andrewbaxter/genemichaels/commit/957658df78fd1920a385bda9a2919cbeec6f10c5. Their reasoning being that, "They're colocated because of interwtined dependencies and having a single repo makes releasing easier.". After they merged the two repositories, their commits have failed to pass CI because of a failing test in `aargvark`. I was originally going to include the `cargoTestFlags` attribute but if you only target the `genemichaels` package, it will succeed. Because of it's dependence on `aargvark`, I left the `cargoTestFlags` attribute out so that all crates would be built and tested. What do you think the best action is?
+This is also the reason I only bumped the package to version 0.5.7 instead of 0.5.10 which was the latest at the time. Looks like there is a 0.5.11 now but it still is failing in CI.

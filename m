@@ -1,15 +1,27 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: "Adda0" <Adda0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: kanidm_1_3
-Date: Tue, 10 Dec 2024 06:08:45 +0000
-Message-ID: <363595.closed.1733810925@nixpkgs.nixlore.dev>
-In-Reply-To: <363595@nixpkgs.nixlore.dev>
-References: <363595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jjui: init at 0-unstable-2024-12-10
+Date: Tue, 10 Dec 2024 06:10:25 +0000
+Message-ID: <363738.rc1877405675@nixpkgs.nixlore.dev>
+In-Reply-To: <363738.rc1876906490@nixpkgs.nixlore.dev>
+References: <363738@nixpkgs.nixlore.dev> <363738.rc1876906490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/363595
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363738#discussion_r1877405675
+X-GitHub-Login: Adda0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/by-name/jj/jjui/package.nix b/pkgs/by-name/jj/jjui/package.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +    repo = pname;
+> +    rev = version;
+> +    hash = "sha256-Ig4Amc9zc6rfwh4CyBhhk05/5Y8JpBT8OflxHXtTuOs=";
+> +  };
+> +
+> +  vendorHash = "sha256-kg5b3tzwyAhn00GwdUDf4OdYZvCJZHgkgpzHFWy5SxI=";
+> +
+> +  doCheck = false; # NOTE: Tests are disabled due to a bug in the tests upstream. Uncomment when the bug is fixed.
+
+Good idea. Added.

@@ -1,19 +1,15 @@
-From: "eureka-cpu" <eureka-cpu@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gruvbox-plus-icons: 5.5.0 -> 6.0.2
-Date: Tue, 10 Dec 2024 02:40:24 +0000
-Message-ID: <362406.c2530105579@nixpkgs.nixlore.dev>
-In-Reply-To: <362406@nixpkgs.nixlore.dev>
-References: <362406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] simdjson: 3.10.1 -> 3.11.0
+Date: Tue, 10 Dec 2024 03:25:35 +0000
+Message-ID: <362398.merged.1733801135@nixpkgs.nixlore.dev>
+In-Reply-To: <362398@nixpkgs.nixlore.dev>
+References: <362398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362406#issuecomment-2530105579
-X-GitHub-Login: eureka-cpu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362398
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> There were some changes pushed recently that fix some breakage and some incorrect icons. The hash may have changed, not sure.
-> 
-> See [SylEleuth/gruvbox-plus-icon-pack#112 (comment)](https://github.com/SylEleuth/gruvbox-plus-icon-pack/discussions/112#discussioncomment-11493420)
-
-It seems a new release was cut with the aforementioned fixes, v6.0.2
+Merged into master as 1b37580c708aab99e26482f9ce0caeebd792c364.

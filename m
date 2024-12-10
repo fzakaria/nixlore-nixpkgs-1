@@ -1,15 +1,15 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sonarr: 4.0.10.2544 -> 4.0.11.2680
-Date: Tue, 10 Dec 2024 16:54:37 +0000
-Message-ID: <362654.c2532279861@nixpkgs.nixlore.dev>
-In-Reply-To: <362654@nixpkgs.nixlore.dev>
-References: <362654@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_xen:_4.19.0-unstable-2024-11-12_=E2=86=92_4.19.?= =?utf-8?q?1?=
+Date: Tue, 10 Dec 2024 17:13:51 +0000
+Message-ID: <362847.c2532323617@nixpkgs.nixlore.dev>
+In-Reply-To: <362847@nixpkgs.nixlore.dev>
+References: <362847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362654#issuecomment-2532279861
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362847#issuecomment-2532323617
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have merged #362549 as it switches from `rev` to `tag` when calling `fetchFromGitHub`. Otherwise, both were identical.
+Patch is in the `xen-devel` mailing list. No reason for us to wait, since it won't be backported, AFAIK.

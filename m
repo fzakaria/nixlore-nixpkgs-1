@@ -1,26 +1,15 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cockpit: 328 -> 329.1
-Date: Mon, 09 Dec 2024 23:25:22 +0000
-Message-ID: <360017.c2529772316@nixpkgs.nixlore.dev>
-In-Reply-To: <360017@nixpkgs.nixlore.dev>
-References: <360017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kotlin: 2.0.0 -> 2.0.21, jetbrains.idea-community-src: 2024.1 -> 2024.3.1, jetbrains.pycharm-community-src: 2024.1 -> 2024.3
+Date: Tue, 10 Dec 2024 06:33:56 +0000
+Message-ID: <360031.c2530565926@nixpkgs.nixlore.dev>
+In-Reply-To: <360031@nixpkgs.nixlore.dev>
+References: <360031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360017#issuecomment-2529772316
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360031#issuecomment-2530565926
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 360017`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- cockpit
+FYI [2024.3.1 is out](https://blog.jetbrains.com/idea/2024/12/intellij-idea-2024-3-1/)

@@ -1,13 +1,13 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.avante-nvim: move out to separate directory
-Date: Tue, 10 Dec 2024 18:37:13 +0000
-Message-ID: <364001.c2532585679@nixpkgs.nixlore.dev>
-In-Reply-To: <364001@nixpkgs.nixlore.dev>
-References: <364001@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_lagrange:_1.18.3_=E2=86=92_1.18.4?=
+Date: Tue, 10 Dec 2024 18:38:12 +0000
+Message-ID: <363997.c2532587286@nixpkgs.nixlore.dev>
+In-Reply-To: <363997@nixpkgs.nixlore.dev>
+References: <363997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364001#issuecomment-2532585679
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363997#issuecomment-2532587286
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,36 +16,13 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 364001`
+Command: `nixpkgs-review pr 363997`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 3 packages built:
 
-- vimPlugins.avante-nvim
-- vimPluginsUpdater
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- vimPlugins.avante-nvim
-- vimPluginsUpdater
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- vimPlugins.avante-nvim
-- vimPluginsUpdater
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- vimPlugins.avante-nvim
-- vimPluginsUpdater
+- lagrange
+- lagrange-tui
+- sealcurses

@@ -1,104 +1,175 @@
-From: "hughobrien" <hughobrien@users.noreply.github.com>
+From: "Hugh O'Brien" <github@hughobrien.ie>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] binary-object-scanner: init at 3.3.1
-Date: Tue, 10 Dec 2024 07:43:14 +0000
-Message-ID: <363844@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] binary-object-scanner: init at 3.3.1
+Date: Tue, 10 Dec 2024 07:43:15 +0000
+Message-ID: <363844.patch.224305569450@nixpkgs.nixlore.dev>
+In-Reply-To: <363844@nixpkgs.nixlore.dev>
+References: <363844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363844
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363844/commits/224305569450d9e847a56a4e4b06a9b3080fd8f7
 X-GitHub-Login: hughobrien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Introduce [SabreTools/BinaryObjectScanner](https://github.com/SabreTools/BinaryObjectScanner), providing two utilities:
-* `ProtectionScan`
-* `ExtractionTool`
-
-## ProtectionScan
-A utility to scan for protection schemes such as [SafeDisc](https://en.wikipedia.org/wiki/SafeDisc) and [SecuRom](https://en.wikipedia.org/wiki/SecuROM).
-```shell
-> ProtectionScan -d /data/total-annihilation-kingdoms
-<snip>
-Time elapsed: 00:00:11.1654946
-/data/total-annihilation-kingdoms:  SafeDisc 1.00.025-1.41.001
-/data/total-annihilation-kingdoms/TAK/00000001.TMP:  SafeDisc 1.00.025-1.41.001
-/data/total-annihilation-kingdoms/TAK/data1.hdr/: Macrovision Security Driver / SafeDisc 1.06.000-1.20.001, SafeDisc 1.07.000-1.11.000, SafeDisc 1.11.000, SafeDisc 1/Lite
-/data/total-annihilation-kingdoms/TAK/data1.hdr/clcd16.dll: SafeDisc 1.06.000-1.50.020/Lite
-/data/total-annihilation-kingdoms/TAK/data1.hdr/clcd32.dll: SafeDisc 1.11.000
-/data/total-annihilation-kingdoms/TAK/data1.hdr/clokspl.exe: SafeDisc 1.11.000
-/data/total-annihilation-kingdoms/TAK/data1.hdr/dplayerx.dll: SafeDisc 1.07.000-1.11.000
-/data/total-annihilation-kingdoms/TAK/data1.hdr/drvmgt.dll: SafeDisc 1.11.000
-/data/total-annihilation-kingdoms/TAK/data1.hdr/Kingdoms.exe:  SafeDisc 1.11.000
-/data/total-annihilation-kingdoms/TAK/data1.hdr/KINGDOMS.icd:  SafeDisc 1.11.000
-/data/total-annihilation-kingdoms/TAK/data1.hdr/secdrv.sys: Macrovision Security Driver / SafeDisc 1.06.000-1.20.001
-/data/total-annihilation-kingdoms/TAK/data1.hdr/setup.exe: Wise Installation Wizard Module
-/data/total-annihilation-kingdoms/TAK/data1.hdr/setup.exe/UNWISEDIR/unwise32.exe: Embedded Executable
-/data/total-annihilation-kingdoms/TAK/data1.hdr/setup.exe/WISE0002: Wise Installation Wizard Module
-/data/total-annihilation-kingdoms/TAK/data1.hdr/upgrade.dll: Embedded Executable
-```
-To be explicit, this tool only detects such systems, it does not modify the files.
-
-## ExtractionTool
-A utility to extract files from common game asset and general software packaging formats (e.g. WAD3), [full list](https://github.com/SabreTools/BinaryObjectScanner?tab=readme-ov-file#executable-packers-detected))
-```shell
-❯ ExtractionTool Redist/AdobeReader/AcroRead.msi -o out
-Checking possible path: Redist/AdobeReader/AcroRead.msi
-Attempting to extract all files from Redist/AdobeReader/AcroRead.msi
-Extracting CFB contents
-❯ ls out                    
-\u{5}DigitalSignature     Binary.ISSetupFilesHelper  Binary.SxsUninstallCA  Icon                      ModuleSignature                 Upgrade
-\u{5}SummaryInformation   Binary.IWActs              CheckBox               Icon.APIFile_8.ico        MsiAssembly                     UpgradeCode
-_Columns                  Binary.NewBinary2          CompLocator            Icon.FDFFile_8.ico        MsiAssemblyName                 Verb
-_StringData               Binary.NewBinary3          Component              Icon.PDFFile_8.ico        MsiDigitalCertificate           
-_StringPool               Binary.NewBinary4          Condition              Icon.PDXFile_8.ico        MsiDigitalCertificate.AcroInst  
-_Tables                   Binary.NewBinary5          Control                Icon.RMFFile_8.ico        MsiFileHash                     
-_Validation               Binary.NewBinary6          ControlCondition       Icon.SC_Reader.exe        MsiPatchCertificate             
-ActionText                Binary.NewBinary7          ControlEvent           Icon.SC_Synchronizer.ico  MsiSFCBypass                    
-AdminExecuteSequence      Binary.NewBinary8          CreateFolder           Icon.SecStoreFile.ico     ProgId                          
-AdminUISequence           Binary.NewBinary9          CustomAction           Icon.XDPFile_8.ico        Property                        
-AdvtExecuteSequence       Binary.NewBinary10         DefragFiles            IniFile                   RadioButton                     
-AppId                     Binary.NewBinary11         DeleteFiles            InstallExecuteSequence    Registry                        
-AppSearch                 Binary.NewBinary12         Dialog                 InstallUISequence         RegLocator                      
-AppsInUse                 Binary.NewBinary13         Directory              ISDistribution            RemoveFile                      
-BackupAndRestoreRegistry  Binary.NewBinary14         DrLocator              ISSetupFile               RemoveRegistry                  
-Binary                    Binary.NewBinary15         DuplicateFile          ISSetupFile.RunTimeMsi    ReserveCost                     
-Binary.ABCPYDLL           Binary.NewBinary16         Error                  LaunchCondition           Shortcut                        
-Binary.AcroTgts           Binary.NewBinary17         EventMapping           LockPermissions           Signature                       
-Binary.ADelRCP            Binary.NewBinary18         Extension              Media                     SxsMsmGenComponents             
-Binary.AdobeIsf           Binary.PerfInst            Feature                MIME                      TextStyle                       
-Binary.GenericRunningMan  Binary.PRENUM              FeatureComponents      ModuleComponents          TypeLib                         
-Binary.InstALM            Binary.ReaderBanner        File                   ModuleDependency          UIText                          
-```
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../by-name/bi/binary-object-scanner/deps.nix | 101 ++++++++++++++++++
+ .../bi/binary-object-scanner/package.nix      |  41 +++++++
+ 2 files changed, 142 insertions(+)
+ create mode 100644 pkgs/by-name/bi/binary-object-scanner/deps.nix
+ create mode 100644 pkgs/by-name/bi/binary-object-scanner/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/363844
-base-commit: 3fd7822601de3de0d4d3776f1ad5a20fda6fe2ea
+diff --git a/pkgs/by-name/bi/binary-object-scanner/deps.nix b/pkgs/by-name/bi/binary-object-scanner/deps.nix
+new file mode 100644
+index 000000000000..9dd0a370273a
+--- /dev/null
++++ b/pkgs/by-name/bi/binary-object-scanner/deps.nix
+@@ -0,0 +1,101 @@
++# This file was automatically generated by passthru.fetch-deps.
++# Please dont edit it manually, your changes might get overwritten!
++
++{ fetchNuGet }:
++[
++  (fetchNuGet {
++    pname = "Blake3";
++    version = "1.1.0";
++    hash = "sha256-gSXmXolZOlon1UG2miI9bdS1542vGR8EyukwIkqXdoE=";
++  })
++  (fetchNuGet {
++    pname = "Newtonsoft.Json";
++    version = "13.0.3";
++    hash = "sha256-hy/BieY4qxBWVVsDqqOPaLy1QobiIapkbrESm6v2PHc=";
++  })
++  (fetchNuGet {
++    pname = "OpenMcdf";
++    version = "2.3.1";
++    hash = "sha256-7Mjp7oAQCy+X/UG/40NzzDdYho3CbOd0HW2w0bE21QI=";
++  })
++  (fetchNuGet {
++    pname = "SabreTools.ASN1";
++    version = "1.5.0";
++    hash = "sha256-vYo3lxzFjP1MytGmR+ceMfLeSR8wxTt8JNG2j7JFKK4=";
++  })
++  (fetchNuGet {
++    pname = "SabreTools.Compression";
++    version = "0.6.1";
++    hash = "sha256-6EzPxtTJO2uwUBi/qr4M67YM7giXymSU8EsbdWTZWrY=";
++  })
++  (fetchNuGet {
++    pname = "SabreTools.Hashing";
++    version = "1.4.0";
++    hash = "sha256-Kqsol001/D1WmPt/2hsxrtb+rBePXrmWmHHdC/qawt8=";
++  })
++  (fetchNuGet {
++    pname = "SabreTools.IO";
++    version = "1.5.1";
++    hash = "sha256-ISuFfyc3R4kl5KR5ZUozKm35QLL5K+IuqCUQMHedFkc=";
++  })
++  (fetchNuGet {
++    pname = "SabreTools.IO";
++    version = "1.6.0";
++    hash = "sha256-b1H4eEff7XH0upG9GjbRW+Kwgl6+d4EENQv6r6PO40Q=";
++  })
++  (fetchNuGet {
++    pname = "SabreTools.IO";
++    version = "1.6.1";
++    hash = "sha256-Hu/paV5x06rFgTRydQ1Lsqu7EVimw6W4Z+v2UkM8W7M=";
++  })
++  (fetchNuGet {
++    pname = "SabreTools.Matching";
++    version = "1.5.0";
++    hash = "sha256-4YTQx+4CU/yoPfm85LRBe4daP04BTzmcHeiMNn5ugvM=";
++  })
++  (fetchNuGet {
++    pname = "SabreTools.Models";
++    version = "1.5.1";
++    hash = "sha256-xOA0TyqX7ZhwnGEp0ZUW+2SheVVJmWSsUQcxr/a603U=";
++  })
++  (fetchNuGet {
++    pname = "SabreTools.Models";
++    version = "1.5.5";
++    hash = "sha256-6ATn7ZGL8Il/KGhRL0KhJD0dhQDU7jEwMW1c08wczMI=";
++  })
++  (fetchNuGet {
++    pname = "SabreTools.Serialization";
++    version = "1.8.1";
++    hash = "sha256-Fmiv6E2k6TC8ezIGrUPUh/hxBrPFdktGXtgtfQ6jY7Y=";
++  })
++  (fetchNuGet {
++    pname = "SharpCompress";
++    version = "0.38.0";
++    hash = "sha256-bQL3kazuqbuqn+Csy9RYMMUsNMtqkGXF7x32s787UBM=";
++  })
++  (fetchNuGet {
++    pname = "System.IO.Hashing";
++    version = "8.0.0";
++    hash = "sha256-szOGt0TNBo6dEdC3gf6H+e9YW3Nw0woa6UnCGGGK5cE=";
++  })
++  (fetchNuGet {
++    pname = "System.Text.Encoding.CodePages";
++    version = "8.0.0";
++    hash = "sha256-fjCLQc1PRW0Ix5IZldg0XKv+J1DqPSfu9pjMyNBp7dE=";
++  })
++  (fetchNuGet {
++    pname = "UnshieldSharp";
++    version = "1.9.2";
++    hash = "sha256-xkg3szfT+Dc8E4HLluhuuHDZJAdqVjIy2w1bGPPv+hU=";
++  })
++  (fetchNuGet {
++    pname = "WiseUnpacker";
++    version = "1.5.4";
++    hash = "sha256-A2TWAS+hRzzOHwWDYOzWwAn/oGymvvG3Ok6//6jypGo=";
++  })
++  (fetchNuGet {
++    pname = "ZstdSharp.Port";
++    version = "0.8.1";
++    hash = "sha256-PeQvyz3lUrK+t+n1dFtNXCLztQtAfkqUuM6mOqBZHLg=";
++  })
++]
+diff --git a/pkgs/by-name/bi/binary-object-scanner/package.nix b/pkgs/by-name/bi/binary-object-scanner/package.nix
+new file mode 100644
+index 000000000000..aa312b520298
+--- /dev/null
++++ b/pkgs/by-name/bi/binary-object-scanner/package.nix
+@@ -0,0 +1,41 @@
++{
++  lib,
++  buildDotnetModule,
++  dotnetCorePackages,
++  fetchFromGitHub,
++}:
++
++buildDotnetModule rec {
++  pname = "BinaryObjectScanner";
++  version = "3.3.1";
++
++  src = fetchFromGitHub {
++    owner = "SabreTools";
++    repo = "BinaryObjectScanner";
++    tag = version;
++    hash = "sha256-rEtWJ87AQOrEXe4k6geWZ1pAOgC/HnPe7iJ5xVyMC1M=";
++  };
++
++  dotnet-sdk = dotnetCorePackages.sdk_9_0;
++  dotnet-runtime = dotnetCorePackages.runtime_9_0;
++  dotnetFlags = [ "-p:TargetFramework=net9.0" ];
++  nugetDeps = ./deps.nix;
++
++  projectFile = [
++    "ProtectionScan/ProtectionScan.csproj"
++    "ExtractionTool/ExtractionTool.csproj"
++  ];
++  executables = [
++    "ProtectionScan"
++    "ExtractionTool"
++  ];
++
++  meta = {
++    homepage = "https://github.com/SabreTools/BinaryObjectScanner";
++    description = "C# protection, packer, and archive scanning library. Provides ProtectionScan and ExtractionTool";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ hughobrien ];
++    platforms = lib.platforms.unix ++ lib.platforms.windows;
++    mainProgram = "ProtectionScan";
++  };
++}

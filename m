@@ -1,35 +1,19 @@
-From: "Kaindl Network" <82705244+kaindlnetwork@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update nixos/modules/services/system/earlyoom.nix
-Date: Tue, 10 Dec 2024 13:28:25 +0000
-Message-ID: <363918.patch.12fb93f6c189@nixpkgs.nixlore.dev>
-In-Reply-To: <363918@nixpkgs.nixlore.dev>
-References: <363918@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "nixos-option: cleanup and linting"
+Date: Tue, 10 Dec 2024 13:30:13 +0000
+Message-ID: <363919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363918/commits/12fb93f6c189202d868cd3f94978fadf9f5da799
-X-GitHub-Login: kaindlnetwork
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363919
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: j-k <dev@j-k.io>
----
- nixos/modules/services/system/earlyoom.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+Reverts NixOS/nixpkgs#355748
 
-diff --git a/nixos/modules/services/system/earlyoom.nix b/nixos/modules/services/system/earlyoom.nix
-index 45f1074b0031..efe002e87561 100644
---- a/nixos/modules/services/system/earlyoom.nix
-+++ b/nixos/modules/services/system/earlyoom.nix
-@@ -198,7 +198,10 @@ in
-       IPAddressDeny = true;
-       RestrictAddressFamilies = "AF_UNIX";
-       SystemCallArchitectures = "native";
--      SystemCallFilter = ["@system-service" "~@resources @privileged"];
-+      SystemCallFilter = [
-+        "@system-service process_mrelease"
-+        "~@privileged"
-+      ];
-     };
-   };
- 
+Breaks installer tests: https://hydra.nixos.org/build/281786140/nixlog/54/tail
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/363919
+base-commit: 2eccf3129ce1d6a256ad6e477aae691188d225a5

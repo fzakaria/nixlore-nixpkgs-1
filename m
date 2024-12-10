@@ -1,23 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "benys" <benys@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] organicmaps: fix rendering issue
-Date: Tue, 10 Dec 2024 18:56:56 +0000
-Message-ID: <363616.rc1878661819@nixpkgs.nixlore.dev>
-In-Reply-To: <363616.rc1878263768@nixpkgs.nixlore.dev>
-References: <363616@nixpkgs.nixlore.dev> <363616.rc1878263768@nixpkgs.nixlore.dev>
+Subject: Re: Nixos-install not work combined with system.etc.overlay.enable
+Date: Tue, 10 Dec 2024 18:57:55 +0000
+Message-ID: <364006.c2532625270@nixpkgs.nixlore.dev>
+In-Reply-To: <364006@nixpkgs.nixlore.dev>
+References: <364006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363616#discussion_r1878661819
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/364006#issuecomment-2532625270
+X-GitHub-Login: benys
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/organicmaps/default.nix b/pkgs/applications/misc/organicmaps/default.nix
-> @@ -40,6 +41,14 @@ in stdenv.mkDerivation rec {
->      fetchSubmodules = true;
->    };
->  
-> +  patches = [
-> +    # Fix for https://github.com/organicmaps/organicmaps/issues/7838
-
-It looks like only the first commit was actually needed.
+I also tried "nixos-anywhere" I received similar result :-( (with remote execution)

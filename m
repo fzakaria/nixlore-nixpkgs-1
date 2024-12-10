@@ -1,18 +1,47 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python312Packages.langgraph*: 20241206 update
-Date: Tue, 10 Dec 2024 09:02:41 +0000
-Message-ID: <362648.c2530875424@nixpkgs.nixlore.dev>
-In-Reply-To: <362648@nixpkgs.nixlore.dev>
-References: <362648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] golem: 1.0.26 -> 1.0.27
+Date: Tue, 10 Dec 2024 09:38:45 +0000
+Message-ID: <362634.c2531017209@nixpkgs.nixlore.dev>
+In-Reply-To: <362634@nixpkgs.nixlore.dev>
+References: <362634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362648#issuecomment-2530875424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362634#issuecomment-2531017209
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Those "rebuild-{darwin,linux} 101-500" tags don't seem right to me. The nixpkgs-review rebuild is 24 or 25 per platform * 2 architectures. Or is it a signal I need to rebase?
+## `nixpkgs-review` result
 
-It is a bug introduced by me in https://github.com/NixOS/nixpkgs/pull/362844.
-Fixed in https://github.com/NixOS/nixpkgs/pull/363851.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 362634`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- golem
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- golem
+
+---
+### `x86_64-darwin`
+
+  :x: 1 package failed to build:
+
+- golem
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- golem

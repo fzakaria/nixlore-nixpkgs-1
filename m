@@ -1,15 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Steinhagen" <Steinhagen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins: update on 2024-12-09
-Date: Tue, 10 Dec 2024 08:14:04 +0000
-Message-ID: <363741.merged.1733818444@nixpkgs.nixlore.dev>
-In-Reply-To: <363741@nixpkgs.nixlore.dev>
-References: <363741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.zephyr-test-management: init at 0.2.1
+Date: Tue, 10 Dec 2024 08:18:59 +0000
+Message-ID: <363689.rc1877563806@nixpkgs.nixlore.dev>
+In-Reply-To: <363689.rc1876914323@nixpkgs.nixlore.dev>
+References: <363689@nixpkgs.nixlore.dev> <363689.rc1876914323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363741
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363689#discussion_r1877563806
+X-GitHub-Login: Steinhagen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as db823200e66aaba34b9bf752c7488c11797f6d1f.
+> diff --git a/pkgs/development/python-modules/zephyr-test-management/default.nix b/pkgs/development/python-modules/zephyr-test-management/default.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +  requests,
+> +  setuptools,
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "zephyr-test-management";
+> +  version = "0.2.1";
+> +  format = "pyproject";
+
+Done.

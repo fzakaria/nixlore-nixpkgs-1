@@ -1,41 +1,27 @@
 From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] amulet-map-editor: init at 0.10.37
-Date: Tue, 10 Dec 2024 23:21:54 +0000
-Message-ID: <356035.rc1879060910@nixpkgs.nixlore.dev>
-In-Reply-To: <356035.patch.be117c4c51c2@nixpkgs.nixlore.dev>
-References: <356035@nixpkgs.nixlore.dev> <356035.patch.be117c4c51c2@nixpkgs.nixlore.dev>
+Date: Tue, 10 Dec 2024 23:22:54 +0000
+Message-ID: <356035.rc1879061652@nixpkgs.nixlore.dev>
+In-Reply-To: <356035.patch.51915e62c3c6@nixpkgs.nixlore.dev>
+References: <356035@nixpkgs.nixlore.dev> <356035.patch.51915e62c3c6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356035#discussion_r1879060910
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356035#discussion_r1879061652
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/am/amulet-map-editor/package.nix b/pkgs/by-name/am/amulet-map-editor/package.nix
-> @@ -0,0 +1,68 @@
+> diff --git a/pkgs/development/python-modules/amulet-core/default.nix b/pkgs/development/python-modules/amulet-core/default.nix
+> @@ -0,0 +1,88 @@
 > [...]
-> +    pyopengl
-> +    amulet-core
-> +    amulet-nbt
-> +    pymctranslate
-> +    minecraft-resource-pack
-> +    platformdirs
-> +  ];
+> +  platformdirs,
+> +  lz4,
 > +
+> +  pytestCheckHook,
+> +  nix-update-script,
+> +}:
+> +let
+> +  version = "1.9.26";
 
-```suggestion
-  optional-dependencies = {
-    dev = [
-      black
-      pre-commit
-    ];
-
-    docs = [
-      sphinx
-      sphinx-autodoc-typehints
-      sphinx-rtd-theme
-    ];
-  };
-
-```
+[1.9.27](https://github.com/Amulet-Team/Amulet-Core/releases/tag/1.9.27) released

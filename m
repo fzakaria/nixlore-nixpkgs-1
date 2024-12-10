@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nix: simplify overrides, move out libgit2 patches
-Date: Tue, 10 Dec 2024 16:10:54 +0000
-Message-ID: <363834.rc1878389402@nixpkgs.nixlore.dev>
+Date: Tue, 10 Dec 2024 16:11:50 +0000
+Message-ID: <363834.rc1878390771@nixpkgs.nixlore.dev>
 In-Reply-To: <363834.rc1878193954@nixpkgs.nixlore.dev>
 References: <363834@nixpkgs.nixlore.dev> <363834.rc1878193954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363834#discussion_r1878389402
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363834#discussion_r1878390771
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,7 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    patch() {
 > +      git apply
 
-Maybe not if it works like this?
-```
-patch < some_file
-```
+I would assume that most patch args would not work for `git apply` anyway so it would be better to ignore them.

@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-24.11] python312: 3.12.7 -> 3.12.8
-Date: Mon, 09 Dec 2024 21:20:03 +0000
-Message-ID: <361838.c2529503301@nixpkgs.nixlore.dev>
-In-Reply-To: <361838@nixpkgs.nixlore.dev>
-References: <361838@nixpkgs.nixlore.dev>
+Subject: Re: Sunshine module - tray icon not loading and apps.json created as read-only.
+Date: Tue, 10 Dec 2024 03:24:42 +0000
+Message-ID: <361790.c2530169416@nixpkgs.nixlore.dev>
+In-Reply-To: <361790@nixpkgs.nixlore.dev>
+References: <361790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361838#issuecomment-2529503301
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/361790#issuecomment-2530169416
+X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Will be merged in time for the next staging cycle either way :shrug:
+@velen2077 yeah, I can reproduce that error. will take a look -- maybe something resolvable.

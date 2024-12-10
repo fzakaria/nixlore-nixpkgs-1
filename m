@@ -1,15 +1,15 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dbgate: 5.3.4 -> 6.0.0 and add support for aarch64-darwin
-Date: Tue, 10 Dec 2024 20:36:50 +0000
-Message-ID: <359649.c2532833542@nixpkgs.nixlore.dev>
-In-Reply-To: <359649@nixpkgs.nixlore.dev>
-References: <359649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.05] desktopToDarwinBundle: fix 16x, 32x app icons
+Date: Tue, 10 Dec 2024 22:09:04 +0000
+Message-ID: <359843.c2533036565@nixpkgs.nixlore.dev>
+In-Reply-To: <359843@nixpkgs.nixlore.dev>
+References: <359843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359649#issuecomment-2532833542
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359843#issuecomment-2533036565
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the review and approval, @luftmensch-luftmensch, I had to address an issue with darwin builds since upstream changed the dmg filesystem-format.
+Doesn't look good, let's close this.

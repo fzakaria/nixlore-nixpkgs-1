@@ -1,50 +1,51 @@
 From: "emmertex" <emmertex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] redis - complete lib refactor
-Date: Tue, 10 Dec 2024 01:46:08 +0000
-Message-ID: <363775@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/services.redis: complete removal of with lib;
+Date: Tue, 10 Dec 2024 01:46:09 +0000
+Message-ID: <363775.patch.c146818be28b@nixpkgs.nixlore.dev>
+In-Reply-To: <363775@nixpkgs.nixlore.dev>
+References: <363775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363775
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363775/commits/c146818be28beefc38467ca927428b88b6eb31e4
 X-GitHub-Login: emmertex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add missing explicit qualifications for lib in redis.nix
-
-## Things done
-
-fixes https://github.com/NixOS/nixpkgs/issues/363768
-Complete the refactor of lib namespace, where some functions were missed.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/databases/redis.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/363775
-base-commit: 2766b6227a1394c2fe1646a86bd5736f75d4d6dd
+diff --git a/nixos/modules/services/databases/redis.nix b/nixos/modules/services/databases/redis.nix
+index 49990dd736c7..31532646f8ed 100644
+--- a/nixos/modules/services/databases/redis.nix
++++ b/nixos/modules/services/databases/redis.nix
+@@ -275,7 +275,7 @@ in {
+               '';
+             };
+           };
+-          config.settings = mkMerge [
++          config.settings = lib.mkMerge [
+             {
+               inherit (config) port logfile databases maxclients appendOnly;
+               daemonize = false;
+@@ -293,14 +293,14 @@ in {
+               slowlog-log-slower-than = config.slowLogLogSlowerThan;
+               slowlog-max-len = config.slowLogMaxLen;
+             }
+-            (mkIf (config.bind != null) { inherit (config) bind; })
+-            (mkIf (config.unixSocket != null) {
++            (lib.mkIf (config.bind != null) { inherit (config) bind; })
++            (lib.mkIf (config.unixSocket != null) {
+               unixsocket = config.unixSocket;
+               unixsocketperm = toString config.unixSocketPerm;
+             })
+-            (mkIf (config.slaveOf != null) { slaveof = "${config.slaveOf.ip} ${toString config.slaveOf.port}"; })
+-            (mkIf (config.masterAuth != null) { masterauth = config.masterAuth; })
+-            (mkIf (config.requirePass != null) { requirepass = config.requirePass; })
++            (lib.mkIf (config.slaveOf != null) { slaveof = "${config.slaveOf.ip} ${toString config.slaveOf.port}"; })
++            (lib.mkIf (config.masterAuth != null) { masterauth = config.masterAuth; })
++            (lib.mkIf (config.requirePass != null) { requirepass = config.requirePass; })
+           ];
+         }));
+         description = "Configuration of multiple `redis-server` instances.";

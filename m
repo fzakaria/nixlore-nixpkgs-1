@@ -1,46 +1,56 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "rewine" <luhongxu@deepin.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] deepin desktop environment: 2024.12 update
-Date: Tue, 10 Dec 2024 09:09:41 +0000
-Message-ID: <363854@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] deepin.dtk6core: 6.0.19 -> 6.0.24
+Date: Tue, 10 Dec 2024 09:09:42 +0000
+Message-ID: <363854.patch.0852cf61fbab@nixpkgs.nixlore.dev>
+In-Reply-To: <363854@nixpkgs.nixlore.dev>
+References: <363854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363854
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363854/commits/0852cf61fbab34cb0211e11dd2de5b4479d27304
 X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-![image](https://github.com/user-attachments/assets/bff542fd-1470-46d5-b738-9d41ab43e2b0)
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/desktops/deepin/library/dtk6core/default.nix | 10 ++--------
+ 1 file changed, 2 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/363854
-base-commit: 865ea49927b8470230308e58dcf9bac312a373c4
+diff --git a/pkgs/desktops/deepin/library/dtk6core/default.nix b/pkgs/desktops/deepin/library/dtk6core/default.nix
+index a66523671427..97ac2fb5843f 100644
+--- a/pkgs/desktops/deepin/library/dtk6core/default.nix
++++ b/pkgs/desktops/deepin/library/dtk6core/default.nix
+@@ -2,7 +2,6 @@
+   stdenv,
+   lib,
+   fetchFromGitHub,
+-  fetchpatch,
+   cmake,
+   pkg-config,
+   doxygen,
+@@ -15,23 +14,18 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "dtk6core";
+-  version = "6.0.19";
++  version = "6.0.24";
+ 
+   src = fetchFromGitHub {
+     owner = "linuxdeepin";
+     repo = "dtk6core";
+     rev = finalAttrs.version;
+-    hash = "sha256-3MwvTnjtVVcMjQa1f4UdagEtWhJj8aDgfUlmnGo/R7s=";
++    hash = "sha256-51TvPQy0b/8kkBs0e3q1B53mEAKHpAYPBla4h1k616c=";
+   };
+ 
+   patches = [
+     ./fix-pkgconfig-path.patch
+     ./fix-pri-path.patch
+-    (fetchpatch {
+-      name = "fix-build-on-qt-6.8.patch";
+-      url = "https://gitlab.archlinux.org/archlinux/packaging/packages/dtk6core/-/raw/d2e991f96b2940e8533b7e944bab5a7dd6aa0fb7/qt-6.8.patch";
+-      hash = "sha256-HZxUrtUmVwnNUwcBoU7ewb+McsRkALQglPBbJU8HTkk=";
+-    })
+   ];
+ 
+   postPatch = ''

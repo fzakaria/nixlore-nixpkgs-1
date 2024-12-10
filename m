@@ -1,15 +1,15 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] bird: 2.15.1 -> 2.16
-Date: Tue, 10 Dec 2024 04:18:34 +0000
-Message-ID: <363761.c2530272650@nixpkgs.nixlore.dev>
-In-Reply-To: <363761@nixpkgs.nixlore.dev>
-References: <363761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] telegraf: 1.32.3 -> 1.33.0
+Date: Tue, 10 Dec 2024 04:18:57 +0000
+Message-ID: <363788.merged.1733804337@nixpkgs.nixlore.dev>
+In-Reply-To: <363788@nixpkgs.nixlore.dev>
+References: <363788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363761#issuecomment-2530272650
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363788
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build bird bird.passthru.tests
+Merged into master as 7e2b9bfc30beb9bc6b6c086aaa5fd1a3a020d1ce.

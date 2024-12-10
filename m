@@ -1,36 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] simplex-chat-desktop: 6.1.1 -> 6.2.0
-Date: Tue, 10 Dec 2024 20:09:14 +0000
-Message-ID: <364020.patch.b5f1e7667d64@nixpkgs.nixlore.dev>
-In-Reply-To: <364020@nixpkgs.nixlore.dev>
-References: <364020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] organicmaps: fix rendering issue
+Date: Tue, 10 Dec 2024 20:16:40 +0000
+Message-ID: <363616.rc1878785543@nixpkgs.nixlore.dev>
+In-Reply-To: <363616.patch.c6d47da32a84@nixpkgs.nixlore.dev>
+References: <363616@nixpkgs.nixlore.dev> <363616.patch.c6d47da32a84@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364020/commits/b5f1e7667d64935243bd5c568856cf9581d71d1b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363616#discussion_r1878785543
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/si/simplex-chat-desktop/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/misc/organicmaps/default.nix b/pkgs/applications/misc/organicmaps/default.nix
+> @@ -40,6 +41,14 @@ in stdenv.mkDerivation rec {
+>      fetchSubmodules = true;
+>    };
+>  
+> +  patches = [
+> +    # Fix for https://github.com/organicmaps/organicmaps/issues/7838
+> +    (fetchpatch {
+> +      url = "https://github.com/organicmaps/organicmaps/commit/6a2e3e9f9f8a745cc2759a8ac8e429f7bcd648b6.patch";
 
-diff --git a/pkgs/by-name/si/simplex-chat-desktop/package.nix b/pkgs/by-name/si/simplex-chat-desktop/package.nix
-index 5fe138d19420..76bb637218cd 100644
---- a/pkgs/by-name/si/simplex-chat-desktop/package.nix
-+++ b/pkgs/by-name/si/simplex-chat-desktop/package.nix
-@@ -6,11 +6,11 @@
- 
- let
-   pname = "simplex-chat-desktop";
--  version = "6.1.1";
-+  version = "6.2.0";
- 
-   src = fetchurl {
-     url = "https://github.com/simplex-chat/simplex-chat/releases/download/v${version}/simplex-desktop-x86_64.AppImage";
--    hash = "sha256-FHkZqbbJTQz+gIOgpMiak9u4ZOY/7r+1+if74LHLw/c=";
-+    hash = "sha256-2Ng77oggjdePDNeB0NdC8vkRY4duwzUdde22Hp6dXyM=";
-   };
- 
-   appimageContents = appimageTools.extract {
+> This commit does not belong to any branch on this repository, and may belong to a fork outside of the repository.
+
+Use the merged commit, https://github.com/organicmaps/organicmaps/commit/1caf64e315c988cd8d5196c80be96efec6c74ccc

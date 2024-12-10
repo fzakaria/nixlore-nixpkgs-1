@@ -1,19 +1,34 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "bananaprotocol" <bananaprotocol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zxtune: 5075 -> 5080
-Date: Tue, 10 Dec 2024 21:19:07 +0000
-Message-ID: <364008.r2493628612@nixpkgs.nixlore.dev>
-In-Reply-To: <364008@nixpkgs.nixlore.dev>
-References: <364008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anki: use fetchCargoVendor
+Date: Tue, 10 Dec 2024 21:19:23 +0000
+Message-ID: <364037.c2532914183@nixpkgs.nixlore.dev>
+In-Reply-To: <364037@nixpkgs.nixlore.dev>
+References: <364037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364008#pullrequestreview-2493628612
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364037#issuecomment-2532914183
+X-GitHub-Login: bananaprotocol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-worked for me on NixOS x86_64-linux
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
+Command: `nixpkgs-review`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 9 packages built:
+
+- anki
+- anki-sync-server
+- anki.dist
+- anki.doc
+- anki.man
+- ki
+- ki.dist
+- mnemosyne
+- mnemosyne.dist

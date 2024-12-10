@@ -1,15 +1,15 @@
 From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] brygada-1918: init at 3.006
-Date: Tue, 10 Dec 2024 04:17:27 +0000
-Message-ID: <363767.c2530269580@nixpkgs.nixlore.dev>
-In-Reply-To: <363767@nixpkgs.nixlore.dev>
-References: <363767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] bird: 2.15.1 -> 2.16
+Date: Tue, 10 Dec 2024 04:18:34 +0000
+Message-ID: <363761.c2530272650@nixpkgs.nixlore.dev>
+In-Reply-To: <363761@nixpkgs.nixlore.dev>
+References: <363761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363767#issuecomment-2530269580
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363761#issuecomment-2530272650
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build brygada-1918
+@ofborg build bird bird.passthru.tests

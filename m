@@ -1,23 +1,139 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] golem: 1.0.26 -> 1.0.27
-Date: Tue, 10 Dec 2024 07:16:45 +0000
-Message-ID: <362634.r2491235304@nixpkgs.nixlore.dev>
-In-Reply-To: <362634@nixpkgs.nixlore.dev>
-References: <362634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python312Packages.langgraph*: 20241206 update
+Date: Tue, 10 Dec 2024 07:50:40 +0000
+Message-ID: <362648.c2530704632@nixpkgs.nixlore.dev>
+In-Reply-To: <362648@nixpkgs.nixlore.dev>
+References: <362648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362634#pullrequestreview-2491235304
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362648#issuecomment-2530704632
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## `nixpkgs-review` result
 
-Sure, two things:
-1. You can use the newly introduced `tag = "v${version}` syntax instead of `rev = "refs/tags/v${version}"` in `fetchFromGitHub`. The hash will not be impacted.
-2. You can drop the vendored `Cargo.lock` (`git rm pkgs/by-name/go/golem/Cargo.lock`) and replace the `cargoLock = section` with
-  ```nix
-  useFetchCargoVendor = true;
-  cargoHash = "...";
-  ```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 362648`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 24 packages built:
+
+- python311Packages.langgraph
+- python311Packages.langgraph-checkpoint
+- python311Packages.langgraph-checkpoint-duckdb
+- python311Packages.langgraph-checkpoint-duckdb.dist
+- python311Packages.langgraph-checkpoint-postgres
+- python311Packages.langgraph-checkpoint-postgres.dist
+- python311Packages.langgraph-checkpoint-sqlite
+- python311Packages.langgraph-checkpoint-sqlite.dist
+- python311Packages.langgraph-checkpoint.dist
+- python311Packages.langgraph-sdk
+- python311Packages.langgraph-sdk.dist
+- python311Packages.langgraph.dist
+- python312Packages.langgraph
+- python312Packages.langgraph-checkpoint
+- python312Packages.langgraph-checkpoint-duckdb
+- python312Packages.langgraph-checkpoint-duckdb.dist
+- python312Packages.langgraph-checkpoint-postgres
+- python312Packages.langgraph-checkpoint-postgres.dist
+- python312Packages.langgraph-checkpoint-sqlite
+- python312Packages.langgraph-checkpoint-sqlite.dist
+- python312Packages.langgraph-checkpoint.dist
+- python312Packages.langgraph-sdk
+- python312Packages.langgraph-sdk.dist
+- python312Packages.langgraph.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 24 packages built:
+
+- python311Packages.langgraph
+- python311Packages.langgraph-checkpoint
+- python311Packages.langgraph-checkpoint-duckdb
+- python311Packages.langgraph-checkpoint-duckdb.dist
+- python311Packages.langgraph-checkpoint-postgres
+- python311Packages.langgraph-checkpoint-postgres.dist
+- python311Packages.langgraph-checkpoint-sqlite
+- python311Packages.langgraph-checkpoint-sqlite.dist
+- python311Packages.langgraph-checkpoint.dist
+- python311Packages.langgraph-sdk
+- python311Packages.langgraph-sdk.dist
+- python311Packages.langgraph.dist
+- python312Packages.langgraph
+- python312Packages.langgraph-checkpoint
+- python312Packages.langgraph-checkpoint-duckdb
+- python312Packages.langgraph-checkpoint-duckdb.dist
+- python312Packages.langgraph-checkpoint-postgres
+- python312Packages.langgraph-checkpoint-postgres.dist
+- python312Packages.langgraph-checkpoint-sqlite
+- python312Packages.langgraph-checkpoint-sqlite.dist
+- python312Packages.langgraph-checkpoint.dist
+- python312Packages.langgraph-sdk
+- python312Packages.langgraph-sdk.dist
+- python312Packages.langgraph.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 24 packages built:
+
+- python311Packages.langgraph
+- python311Packages.langgraph-checkpoint
+- python311Packages.langgraph-checkpoint-duckdb
+- python311Packages.langgraph-checkpoint-duckdb.dist
+- python311Packages.langgraph-checkpoint-postgres
+- python311Packages.langgraph-checkpoint-postgres.dist
+- python311Packages.langgraph-checkpoint-sqlite
+- python311Packages.langgraph-checkpoint-sqlite.dist
+- python311Packages.langgraph-checkpoint.dist
+- python311Packages.langgraph-sdk
+- python311Packages.langgraph-sdk.dist
+- python311Packages.langgraph.dist
+- python312Packages.langgraph
+- python312Packages.langgraph-checkpoint
+- python312Packages.langgraph-checkpoint-duckdb
+- python312Packages.langgraph-checkpoint-duckdb.dist
+- python312Packages.langgraph-checkpoint-postgres
+- python312Packages.langgraph-checkpoint-postgres.dist
+- python312Packages.langgraph-checkpoint-sqlite
+- python312Packages.langgraph-checkpoint-sqlite.dist
+- python312Packages.langgraph-checkpoint.dist
+- python312Packages.langgraph-sdk
+- python312Packages.langgraph-sdk.dist
+- python312Packages.langgraph.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 24 packages built:
+
+- python311Packages.langgraph
+- python311Packages.langgraph-checkpoint
+- python311Packages.langgraph-checkpoint-duckdb
+- python311Packages.langgraph-checkpoint-duckdb.dist
+- python311Packages.langgraph-checkpoint-postgres
+- python311Packages.langgraph-checkpoint-postgres.dist
+- python311Packages.langgraph-checkpoint-sqlite
+- python311Packages.langgraph-checkpoint-sqlite.dist
+- python311Packages.langgraph-checkpoint.dist
+- python311Packages.langgraph-sdk
+- python311Packages.langgraph-sdk.dist
+- python311Packages.langgraph.dist
+- python312Packages.langgraph
+- python312Packages.langgraph-checkpoint
+- python312Packages.langgraph-checkpoint-duckdb
+- python312Packages.langgraph-checkpoint-duckdb.dist
+- python312Packages.langgraph-checkpoint-postgres
+- python312Packages.langgraph-checkpoint-postgres.dist
+- python312Packages.langgraph-checkpoint-sqlite
+- python312Packages.langgraph-checkpoint-sqlite.dist
+- python312Packages.langgraph-checkpoint.dist
+- python312Packages.langgraph-sdk
+- python312Packages.langgraph-sdk.dist
+- python312Packages.langgraph.dist

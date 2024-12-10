@@ -1,15 +1,17 @@
-From: "nang-dev" <nang-dev@users.noreply.github.com>
+From: "cimm" <cimm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS 24.11 Plasma6 ISO is broken
-Date: Tue, 10 Dec 2024 08:45:24 +0000
-Message-ID: <363797.c2530831050@nixpkgs.nixlore.dev>
-In-Reply-To: <363797@nixpkgs.nixlore.dev>
-References: <363797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kgeotag: 1.6.0 -> 1.7.0
+Date: Tue, 10 Dec 2024 08:50:47 +0000
+Message-ID: <363769.c2530845337@nixpkgs.nixlore.dev>
+In-Reply-To: <363769@nixpkgs.nixlore.dev>
+References: <363769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/363797#issuecomment-2530831050
-X-GitHub-Login: nang-dev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363769#issuecomment-2530845337
+X-GitHub-Login: cimm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-+1
+@NixOS/nixpkgs-merge-bot merge 
+
+Tested the 1.7.0 version locally and it seems to work as expected.

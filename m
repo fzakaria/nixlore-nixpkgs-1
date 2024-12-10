@@ -1,17 +1,15 @@
-From: "Saturn745" <Saturn745@users.noreply.github.com>
+From: "Ben9986" <Ben9986@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netbird-ui: 0.33.0 -> 0.34.1
-Date: Tue, 10 Dec 2024 00:34:19 +0000
-Message-ID: <363358.r2490473356@nixpkgs.nixlore.dev>
-In-Reply-To: <363358@nixpkgs.nixlore.dev>
-References: <363358@nixpkgs.nixlore.dev>
+Subject: Re: ```onedrive v2.5.3``` service does not exist
+Date: Tue, 10 Dec 2024 00:47:10 +0000
+Message-ID: <363336.c2529931885@nixpkgs.nixlore.dev>
+In-Reply-To: <363336@nixpkgs.nixlore.dev>
+References: <363336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363358#pullrequestreview-2490473356
-X-GitHub-Login: Saturn745
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/363336#issuecomment-2529931885
+X-GitHub-Login: Ben9986
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Saturn745 <Saturn745@users.noreply.github.com>
+I believe might be caused by #362601 but I can't repro the missing service. Can you try updating your flake/system? I think your system has an old service/new package combo that might be causing mismatched hashes but that shouldn't be able to occur.

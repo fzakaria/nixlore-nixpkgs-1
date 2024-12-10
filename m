@@ -1,19 +1,23 @@
-From: "jerith666" <jerith666@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calibre: 7.21.0 -> 7.22.0
-Date: Tue, 10 Dec 2024 18:07:51 +0000
-Message-ID: <362473.r2493171010@nixpkgs.nixlore.dev>
-In-Reply-To: <362473@nixpkgs.nixlore.dev>
-References: <362473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] update-python-libraries: migrate git revs to tag
+Date: Tue, 10 Dec 2024 18:35:06 +0000
+Message-ID: <362222.rc1878630175@nixpkgs.nixlore.dev>
+In-Reply-To: <362222.patch.8f2b01cb67cb@nixpkgs.nixlore.dev>
+References: <362222@nixpkgs.nixlore.dev> <362222.patch.8f2b01cb67cb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362473#pullrequestreview-2493171010
-X-GitHub-Login: jerith666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362222#discussion_r1878630175
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/up/update-python-libraries/update-python-libraries.py b/pkgs/by-name/up/update-python-libraries/update-python-libraries.py
+> @@ -496,7 +496,7 @@ def _update_package(path, target):
+>          else:
+>              # forcefully rewrite rev, incase tagging conventions changed for a release
+>              match = matches[0]
+> -            text = text.replace(match, f'rev = "refs/tags/{prefix}${{version}}";')
+> +            text = text.replace(match, f'tag = "{prefix}${{version}}";')
 
-I came here looking to pick up the fix for https://github.com/kovidgoyal/calibre/pull/2533, and can confirm it works great for me locally -- thanks!
-
-Reviewed-by: jerith666 <jerith666@users.noreply.github.com>
+Seeing this now, we should unquote and then not interpolate the version, when the prefix is empty.

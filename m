@@ -1,31 +1,17 @@
-From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/12] nixos-rebuild-ng: do not hide `uname -n` stderr
-Date: Tue, 10 Dec 2024 13:32:18 +0000
-Message-ID: <363922.patch.57910dc35531@nixpkgs.nixlore.dev>
-In-Reply-To: <363922@nixpkgs.nixlore.dev>
-References: <363922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [Backport release-24.11] kryptor: .NET 6 -> 8
+Date: Tue, 10 Dec 2024 13:32:22 +0000
+Message-ID: <363917.c2531649573@nixpkgs.nixlore.dev>
+In-Reply-To: <363917@nixpkgs.nixlore.dev>
+References: <363917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363922/commits/57910dc35531646d329bdfa63ee7afc6381219c6
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363917#issuecomment-2531649573
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/models.py | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> @gepbird are you okay with backporting this? I can't see a reason not to.
 
-diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/models.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/models.py
-index c3a285ebc24f..1910e2681bfd 100644
---- a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/models.py
-+++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/models.py
-@@ -94,7 +94,7 @@ class Flake:
-                 try:
-                     return run_wrapper(
-                         ["uname", "-n"],
--                        capture_output=True,
-+                        stdout=subprocess.PIPE,
-                         remote=target_host,
-                     ).stdout.strip()
-                 except (AttributeError, subprocess.CalledProcessError):
+Yes, it doesn't have any breaking changes, and since https://github.com/NixOS/nixpkgs/pull/358533 was backported, this package is "broken" on stable.

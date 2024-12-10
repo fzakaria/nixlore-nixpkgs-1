@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_radicle-node:_1.0.0_=E2=86=92_1.1.0?=
-Date: Tue, 10 Dec 2024 10:27:34 +0000
-Message-ID: <363185.c2531142650@nixpkgs.nixlore.dev>
-In-Reply-To: <363185@nixpkgs.nixlore.dev>
-References: <363185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qownnotes: 24.11.2 -> 24.12.1
+Date: Tue, 10 Dec 2024 10:57:11 +0000
+Message-ID: <363445.merged.1733828231@nixpkgs.nixlore.dev>
+In-Reply-To: <363445@nixpkgs.nixlore.dev>
+References: <363445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363185#issuecomment-2531142650
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363445
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #363867
+Merged into master as e683434394b20273083b8177656ef40560ab6928.

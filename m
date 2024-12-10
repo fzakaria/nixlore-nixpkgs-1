@@ -1,47 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mmctl: 9.11.5 -> 9.11.6
-Date: Tue, 10 Dec 2024 18:16:12 +0000
-Message-ID: <364002.patch.269a4110f394@nixpkgs.nixlore.dev>
-In-Reply-To: <364002@nixpkgs.nixlore.dev>
-References: <364002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.craft-archives: 2.0.0 -> 2.0.2
+Date: Tue, 10 Dec 2024 18:16:48 +0000
+Message-ID: <363994.rc1878604073@nixpkgs.nixlore.dev>
+In-Reply-To: <363994.patch.778e494d9eb1@nixpkgs.nixlore.dev>
+References: <363994@nixpkgs.nixlore.dev> <363994.patch.778e494d9eb1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364002/commits/269a4110f394482418c895616df104b14bf6eba9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363994#discussion_r1878604073
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/mattermost/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/python-modules/craft-parts/default.nix b/pkgs/development/python-modules/craft-parts/default.nix
 
-diff --git a/pkgs/by-name/ma/mattermost/package.nix b/pkgs/by-name/ma/mattermost/package.nix
-index 910d26dd9ef6..212e6aab9e18 100644
---- a/pkgs/by-name/ma/mattermost/package.nix
-+++ b/pkgs/by-name/ma/mattermost/package.nix
-@@ -12,13 +12,13 @@ buildGoModule rec {
-   # See https://docs.mattermost.com/upgrade/extended-support-release.html
-   # When a new ESR version is available (e.g. 8.1.x -> 9.5.x), update
-   # the version regex in passthru.updateScript as well.
--  version = "9.11.5";
-+  version = "9.11.6";
- 
-   src = fetchFromGitHub {
-     owner = "mattermost";
-     repo = "mattermost";
-     rev = "v${version}";
--    hash = "sha256-bLZFeG6kBVP0ws50wtBam/bO206sQnz6va8PATAoRAQ=";
-+    hash = "sha256-5nUzUnVWVBnQErbMJeSe2ZxCcdcHSmT34JXjFlRMW/s=";
-   };
- 
-   # Needed because buildGoModule does not support go workspaces yet.
-@@ -34,7 +34,7 @@ buildGoModule rec {
- 
-   webapp = fetchurl {
-     url = "https://releases.mattermost.com/${version}/mattermost-${version}-linux-amd64.tar.gz";
--    hash = "sha256-jyaJUN8wpuBivKNdm7f1mYwygO8xC+Zxy0SdkDovdsA=";
-+    hash = "sha256-yG5GDeuCHv95e+b2xi/UYiCGkV+I3aqj13Qh/YbyOWQ=";
-   };
- 
-   # Makes nix-update-script pick up the fetchurl for the webapp.
+urllib3 should be removed

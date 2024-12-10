@@ -1,81 +1,128 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.yte: 1.5.4 -> 1.5.5
-Date: Tue, 10 Dec 2024 12:21:52 +0000
-Message-ID: <363891.patch.a89ad69cd90c@nixpkgs.nixlore.dev>
-In-Reply-To: <363891@nixpkgs.nixlore.dev>
-References: <363891@nixpkgs.nixlore.dev>
+Subject: Re: Package request: cubyz
+Date: Tue, 10 Dec 2024 12:21:59 +0000
+Message-ID: <363653.c2531489322@nixpkgs.nixlore.dev>
+In-Reply-To: <363653@nixpkgs.nixlore.dev>
+References: <363653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363891/commits/a89ad69cd90cf6ba863670bc1b73f36796fdf3f2
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/363653#issuecomment-2531489322
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/koesterlab/yte/compare/refs/tags/v1.5.4...v1.5.5
+Hi,
 
-Changelog: https://github.com/yte-template-engine/yte/blob/v1.5.5/CHANGELOG.md
----
- .../development/python-modules/yte/default.nix | 18 +++++++++++-------
- 1 file changed, 11 insertions(+), 7 deletions(-)
+I think is not good to go in PR but if that can help anyone on this package.
 
-diff --git a/pkgs/development/python-modules/yte/default.nix b/pkgs/development/python-modules/yte/default.nix
-index a269cdd69176..3afdf2d243c5 100644
---- a/pkgs/development/python-modules/yte/default.nix
-+++ b/pkgs/development/python-modules/yte/default.nix
-@@ -3,6 +3,7 @@
-   buildPythonPackage,
-   dpath,
-   fetchFromGitHub,
-+  numpy,
-   plac,
-   poetry-core,
-   pytestCheckHook,
-@@ -12,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname = "yte";
--  version = "1.5.4";
-+  version = "1.5.5";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -21,18 +22,21 @@ buildPythonPackage rec {
-     owner = "koesterlab";
-     repo = "yte";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-Rm3EKxRZCdYErkyWK9+fF2W7C+v5/MXD/LkehmB6UNQ=";
-+    hash = "sha256-vHrYWdyWBqonCBWg1X+lTVlOHS30/yYqZ9sVK3/2n5o=";
-   };
- 
--  nativeBuildInputs = [ poetry-core ];
-+  build-system = [ poetry-core ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     dpath
-     plac
-     pyyaml
-   ];
- 
--  nativeCheckInputs = [ pytestCheckHook ];
-+  nativeCheckInputs = [
-+    numpy
-+    pytestCheckHook
-+  ];
- 
-   pythonImportsCheck = [ "yte" ];
- 
-@@ -45,10 +49,10 @@ buildPythonPackage rec {
- 
-   meta = with lib; {
-     description = "YAML template engine with Python expressions";
--    mainProgram = "yte";
-     homepage = "https://github.com/koesterlab/yte";
-     changelog = "https://github.com/yte-template-engine/yte/blob/v${version}/CHANGELOG.md";
--    license = with licenses; [ mit ];
-+    license = licenses.mit;
-     maintainers = with maintainers; [ fab ];
-+    mainProgram = "yte";
-   };
- }
+```
+{
+  lib,
+  pkgs,
+  stdenv,
+  writeScript,
+  buildFHSUserEnv,
+  makeWrapper,
+  fetchFromGitHub,
+  fetchurl,
+  pkg-config,
+  libGL,
+  alsa-lib,
+  xorg,
+}:
+
+let
+  zigVersion = "0.14.0-dev.1550+4fba7336a";
+
+  zigBuild = fetchurl {
+    url = "https://github.com/PixelGuys/Cubyz-zig-versions/releases/download/${zigVersion}/zig-linux-x86_64-${zigVersion}.tar.xz";
+    sha256 = "sha256-ojZI7jtDbhYxxg8RoHJ23RcXo5Vyq0bIJlGHmGha4Tg=";
+  };
+
+  src = fetchFromGitHub {
+    owner = "PixelGuys";
+    repo = "Cubyz";
+    rev = "0f754c44a001958c26c0f32017e8a0a166e57620";
+    sha256 = "sha256-ULkzdnRJ5rA+/zyXeT6W2a/vcJtFtGtyRteDxzYmHWM=";
+  };
+
+  buildInputs = [
+    libGL
+    alsa-lib
+    xorg.libX11
+    xorg.libXcursor
+    xorg.libXrandr
+    xorg.libXinerama
+    xorg.libXext
+    xorg.libXi
+  ];
+
+in
+buildFHSUserEnv {
+  name = "cubyz";
+
+  targetPkgs =
+    pkgs:
+    (with pkgs; [
+      libGL
+      alsa-lib
+      xorg.libX11
+      xorg.libXcursor
+      xorg.libXrandr
+      xorg.libXinerama
+      xorg.libXext
+      xorg.libXi
+      pkg-config
+      makeWrapper
+    ]);
+
+  profile = ''
+    export LD_LIBRARY_PATH="${lib.makeLibraryPath buildInputs}"
+    export PKG_CONFIG_PATH="${lib.makeSearchPath "lib/pkgconfig" buildInputs}"
+    export LIBRARY_PATH="${lib.makeLibraryPath buildInputs}"
+  '';
+
+  runScript = writeScript "cubyz-build" ''
+    #!${stdenv.shell}
+    set -e
+
+    BUILDDIR=$(mktemp -d)
+    trap 'rm -rf "$BUILDDIR"' EXIT
+
+    echo "Copying sources..."
+    cp -r ${src}/* "$BUILDDIR/"
+    cd "$BUILDDIR"
+    chmod -R +w .
+
+    echo "Setting up Zig..."
+    mkdir -p compiler/zig
+    mkdir -p ~/.cache/zig
+    tar xf ${zigBuild} -C compiler/zig --strip-components=1
+    chmod +x compiler/zig/zig
+
+    echo "Building Cubyz..."
+    export ZIG_GLOBAL_CACHE_DIR="$HOME/.cache/zig"
+    export ZIG_LOCAL_CACHE_DIR="$BUILDDIR/.zig-cache"
+
+    ./compiler/zig/zig build --verbose
+
+    echo "Installing..."
+    mkdir -p $out/{bin,share/cubyz}
+    install -Dm755 zig-out/bin/Cubyzig $out/bin/cubyz
+
+    if [ -d "assets" ]; then
+      cp -r assets $out/share/cubyz/
+    fi
+  '';
+
+  meta = with lib; {
+    description = "A 3D voxel sandbox game written in Zig";
+    homepage = "https://github.com/PixelGuys/Cubyz";
+    license = licenses.mit;
+    platforms = platforms.linux;
+    maintainers = with maintainers; [ liberodark ];
+    mainProgram = "cubyz";
+  };
+}
+```

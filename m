@@ -1,25 +1,23 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib.types: chore use consistent payload form
-Date: Tue, 10 Dec 2024 18:56:44 +0000
-Message-ID: <363565.c2532622934@nixpkgs.nixlore.dev>
-In-Reply-To: <363565@nixpkgs.nixlore.dev>
-References: <363565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] organicmaps: fix rendering issue
+Date: Tue, 10 Dec 2024 18:56:56 +0000
+Message-ID: <363616.rc1878661819@nixpkgs.nixlore.dev>
+In-Reply-To: <363616.rc1878263768@nixpkgs.nixlore.dev>
+References: <363616@nixpkgs.nixlore.dev> <363616.rc1878263768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363565#issuecomment-2532622934
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363616#discussion_r1878661819
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`mergeEnums` is a use-case that this PR broke:
+> diff --git a/pkgs/applications/misc/organicmaps/default.nix b/pkgs/applications/misc/organicmaps/default.nix
+> @@ -40,6 +41,14 @@ in stdenv.mkDerivation rec {
+>      fetchSubmodules = true;
+>    };
+>  
+> +  patches = [
+> +    # Fix for https://github.com/organicmaps/organicmaps/issues/7838
 
-https://github.com/catppuccin/nix/blob/a817009ebfd2cca7f70a77884e5098d0a8c83f8e/modules/lib/default.nix#L133-L137
-https://github.com/catppuccin/nix/blob/a817009ebfd2cca7f70a77884e5098d0a8c83f8e/modules/home-manager/cursor.nix#L12
-
-Fix is:
-
-```diff
--mergeEnums = a: b: lib.types.enum (a.functor.binOp a.functor.payload b.functor.payload);
-+mergeEnums = a: b: lib.types.enum (a.functor.binOp a.functor.payload b.functor.payload).values;
-```
+It looks like only the first commit was actually needed.

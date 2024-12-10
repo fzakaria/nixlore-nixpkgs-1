@@ -1,26 +1,40 @@
-From: "peperunas" <peperunas@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bug(wyoming-faster-whisper): ValueError: This CTranslate2 package was not compiled with CUDA support
-Date: Tue, 10 Dec 2024 22:05:28 +0000
-Message-ID: <363601.c2533021745@nixpkgs.nixlore.dev>
-In-Reply-To: <363601@nixpkgs.nixlore.dev>
-References: <363601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signalbackup-tools: 20241205 -> 20241216
+Date: Tue, 10 Dec 2024 22:06:35 +0000
+Message-ID: <363682.c2533025630@nixpkgs.nixlore.dev>
+In-Reply-To: <363682@nixpkgs.nixlore.dev>
+References: <363682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/363601#issuecomment-2533021745
-X-GitHub-Login: peperunas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363682#issuecomment-2533025630
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello Martin,
+## `nixpkgs-review` result
 
-Thanks for the heads-up! I always passed `cudaSupport` on a per-package basis because rebuilding my entire system was either very long or some package failed building. I will try now with the binary cache and update on the results.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-On Dec 9, 2024 at 17:14 +0000, Martin Weinelt ***@***.***>, wrote:
-> > ValueError: This CTranslate2 package was not compiled with CUDA support
-> Sorry, I completely misread the error message. The wyoming-faster-whisper module only configures faster-whisper and expects that you enable nixpkgs.config.cudaSupport in your config.
-> Make sure to set up the nix-community cache to get the unfree cuda packages not available on cache.nixos.org though.
-> https://discourse.nixos.org/t/cuda-cache-for-nix-community/56038
-> —
-> Reply to this email directly, view it on GitHub, or unsubscribe.
-> You are receiving this because you authored the thread.Message ID: ***@***.***>
+Command: `nixpkgs-review pr 363682`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- signalbackup-tools
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- signalbackup-tools
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- signalbackup-tools

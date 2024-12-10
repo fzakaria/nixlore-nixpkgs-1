@@ -1,43 +1,49 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.reolink-aio: 0.11.4 -> 0.11.5
-Date: Tue, 10 Dec 2024 17:04:33 +0000
-Message-ID: <363984.patch.38eff9f4677e@nixpkgs.nixlore.dev>
-In-Reply-To: <363984@nixpkgs.nixlore.dev>
-References: <363984@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ente-auth: backport auth lockscreen fixes
+Date: Tue, 10 Dec 2024 17:04:41 +0000
+Message-ID: <363985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363984/commits/38eff9f4677eafce6351566ee7acd6fd4af4275c
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363985
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/starkillerOG/reolink_aio/compare/refs/tags/0.11.4...0.11.5
+Backport of a fix for a potential bypass of Ente Auth's lockscreen: https://github.com/ente-io/ente/pull/3545
 
-Changelog: https://github.com/starkillerOG/reolink_aio/releases/tag/0.11.5
+Because of breaking changes in 4.1.0+, only the fix is backported (see https://github.com/NixOS/nixpkgs/pull/357503).
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/python-modules/reolink-aio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/reolink-aio/default.nix b/pkgs/development/python-modules/reolink-aio/default.nix
-index dc7e453ee6e5..70daa1f7829c 100644
---- a/pkgs/development/python-modules/reolink-aio/default.nix
-+++ b/pkgs/development/python-modules/reolink-aio/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname = "reolink-aio";
--  version = "0.11.4";
-+  version = "0.11.5";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.11";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "starkillerOG";
-     repo = "reolink_aio";
-     rev = "refs/tags/${version}";
--    hash = "sha256-h4mHRNmzrFAUQ0qQkzAMevO9hqV4Uueivr8wwor636Q=";
-+    hash = "sha256-9CKpkwqlRTcA/a5bBCT/3y3odWyRzLElLPtemhg1hcM=";
-   };
- 
-   build-system = [ setuptools ];
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/363985
+base-commit: 72ae55e49352fe4c024af6b3409d065e3d41d9f0

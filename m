@@ -1,29 +1,41 @@
 From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] amulet-map-editor: init at 0.10.37
-Date: Tue, 10 Dec 2024 23:18:03 +0000
-Message-ID: <356035.rc1879055946@nixpkgs.nixlore.dev>
-In-Reply-To: <356035.patch.be117c4c51c2@nixpkgs.nixlore.dev>
-References: <356035@nixpkgs.nixlore.dev> <356035.patch.be117c4c51c2@nixpkgs.nixlore.dev>
+Date: Tue, 10 Dec 2024 23:21:19 +0000
+Message-ID: <356035.rc1879060424@nixpkgs.nixlore.dev>
+In-Reply-To: <356035.patch.51915e62c3c6@nixpkgs.nixlore.dev>
+References: <356035@nixpkgs.nixlore.dev> <356035.patch.51915e62c3c6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356035#discussion_r1879055946
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356035#discussion_r1879060424
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/am/amulet-map-editor/package.nix b/pkgs/by-name/am/amulet-map-editor/package.nix
-> @@ -0,0 +1,68 @@
+> diff --git a/pkgs/development/python-modules/amulet-core/default.nix b/pkgs/development/python-modules/amulet-core/default.nix
+> @@ -0,0 +1,88 @@
 > [...]
+> +    amulet-nbt
+> +    pymctranslate
+> +    portalocker
+> +    amulet-leveldb
+> +    platformdirs
+> +    lz4
+> +  ];
 > +
-> +  nativeCheckInputs = with python3.pkgs; [ pytestCheckHook ];
-> +
-> +  dontWrapGApps = true;
-> +
-> +  preFixup = ''
-> +    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
-> +  '';
 
 ```suggestion
-  makeWrapperArgs = [ "\${gappsWrapperArgs[@]}" ];
+
+  optional-dependencies = {
+    dev = [
+      black
+      pre-commit
+    ];
+
+    docs = [
+      sphinx
+      sphinx-autodoc-typehints
+      sphinx-rtd-theme
+    ];
+  };
 ```

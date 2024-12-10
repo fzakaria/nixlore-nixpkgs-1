@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [Backport release-24.11] datadog-agent: 7.50.3 -> 7.56.2
-Date: Tue, 10 Dec 2024 21:36:29 +0000
-Message-ID: <362994.merged.1733866589@nixpkgs.nixlore.dev>
-In-Reply-To: <362994@nixpkgs.nixlore.dev>
-References: <362994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nerd-fonts: improve alias throw to give example migration
+Date: Tue, 10 Dec 2024 22:10:05 +0000
+Message-ID: <362769.c2533040658@nixpkgs.nixlore.dev>
+In-Reply-To: <362769@nixpkgs.nixlore.dev>
+References: <362769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362994
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362769#issuecomment-2533040658
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 4672405f71aff376cd8a1070950a59988af9192d.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/latest-update-breaks-nerdfonts-declared-in-home-manager/57244/2

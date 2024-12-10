@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libnl: 3.10.0 -> 3.11.0
-Date: Mon, 09 Dec 2024 22:32:03 +0000
-Message-ID: <354659.c2529676113@nixpkgs.nixlore.dev>
-In-Reply-To: <354659@nixpkgs.nixlore.dev>
-References: <354659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lean4: 4.10.0 -> 4.11.0
+Date: Tue, 10 Dec 2024 04:37:52 +0000
+Message-ID: <354669.c2530348550@nixpkgs.nixlore.dev>
+In-Reply-To: <354669@nixpkgs.nixlore.dev>
+References: <354669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354659#issuecomment-2529676113
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354669#issuecomment-2530348550
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4939
+It has

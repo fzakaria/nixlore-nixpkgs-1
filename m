@@ -1,36 +1,48 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnomeExtensions.gsconnect: fix typelibPath substitution
-Date: Tue, 10 Dec 2024 13:11:02 +0000
-Message-ID: <363911.patch.7e373d7a5261@nixpkgs.nixlore.dev>
-In-Reply-To: <363911@nixpkgs.nixlore.dev>
-References: <363911@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] switch-to-configuration-ng: fix clippy issues and run clippy in drv
+Date: Tue, 10 Dec 2024 13:12:11 +0000
+Message-ID: <363912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363911/commits/7e373d7a52617b8e353812e81afdc8f3d198bd9d
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363912
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixup for #269668. Fixes #363724.
----
- pkgs/desktops/gnome/extensions/gsconnect/default.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/desktops/gnome/extensions/gsconnect/default.nix b/pkgs/desktops/gnome/extensions/gsconnect/default.nix
-index eae7d0db0b7e..c4db5afa5771 100644
---- a/pkgs/desktops/gnome/extensions/gsconnect/default.nix
-+++ b/pkgs/desktops/gnome/extensions/gsconnect/default.nix
-@@ -78,10 +78,8 @@ stdenv.mkDerivation rec {
- 
-     # TODO: do not include every typelib everywhere
-     # for example, we definitely do not need nautilus
--    for file in src/extension.js src/prefs.js; do
--      substituteInPlace "$file" \
--        --subst-var-by typelibPath "$GI_TYPELIB_PATH"
--    done
-+    substituteInPlace src/__nix-prepend-search-paths.js \
-+      --subst-var-by typelibPath "$GI_TYPELIB_PATH"
- 
-     # slightly janky fix for gsettings_schemadir being removed
-     substituteInPlace data/config.js.in \
+## Things done
+
+Relaunch #340803, but also run clippy in the check phase.
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/363912
+base-commit: e09964d017754a834c6ea18691ab03fd79a8a5e9

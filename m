@@ -1,53 +1,89 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "Reno Dakota" <paparodeo@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cvs: fixes for implicit function compile errors
-Date: Tue, 10 Dec 2024 07:27:08 +0000
-Message-ID: <363842@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cvs: fixes for implicit function compile errors
+Date: Tue, 10 Dec 2024 07:27:09 +0000
+Message-ID: <363842.patch.f3b56903cd73@nixpkgs.nixlore.dev>
+In-Reply-To: <363842@nixpkgs.nixlore.dev>
+References: <363842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363842/commits/f3b56903cd734c5a84beb81970f94de627ccf5c5
 X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fix the configure script when checking for stdlib.h to use return and not exit to prevent build errors
+fix the configure script when checking for stdlib.h to use return and
+not exit to prevent build errors
 
 define _GNU_SOURCE for fputs_unlocked
-
-https://github.com/NixOS/nixpkgs/pull/361878#issuecomment-2528309670
-
-cc: @sternenseemann
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/cv/cvs/config-fixes.diff | 26 ++++++++++++++++++++++++++
+ pkgs/by-name/cv/cvs/package.nix       |  9 +++++----
+ 2 files changed, 31 insertions(+), 4 deletions(-)
+ create mode 100644 pkgs/by-name/cv/cvs/config-fixes.diff
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/363842
-base-commit: 07105d9e6f3bbeeb64c6d0a41d3ee4ffdc996dbb
+diff --git a/pkgs/by-name/cv/cvs/config-fixes.diff b/pkgs/by-name/cv/cvs/config-fixes.diff
+new file mode 100644
+index 000000000000..505b35a5272b
+--- /dev/null
++++ b/pkgs/by-name/cv/cvs/config-fixes.diff
+@@ -0,0 +1,26 @@
++diff --git a/configure b/configure
++index 23034a7..f3a2d09 100755
++--- a/configure
+++++ b/configure
++@@ -3568,8 +3568,8 @@ main ()
++   for (i = 0; i < 256; i++)
++     if (XOR (islower (i), ISLOWER (i))
++ 	|| toupper (i) != TOUPPER (i))
++-      exit(2);
++-  exit (0);
+++      return (2);
+++  return (0);
++ }
++ _ACEOF
++ rm -f conftest$ac_exeext
++@@ -6283,8 +6283,8 @@ main ()
++   for (i = 0; i < 256; i++)
++     if (XOR (islower (i), ISLOWER (i))
++ 	|| toupper (i) != TOUPPER (i))
++-      exit(2);
++-  exit (0);
+++      return(2);
+++  return (0);
++ }
++ _ACEOF
++ rm -f conftest$ac_exeext
+diff --git a/pkgs/by-name/cv/cvs/package.nix b/pkgs/by-name/cv/cvs/package.nix
+index 7ec801503f76..4fbed4823c5c 100644
+--- a/pkgs/by-name/cv/cvs/package.nix
++++ b/pkgs/by-name/cv/cvs/package.nix
+@@ -17,6 +17,9 @@ stdenv.mkDerivation rec {
+       url = "https://raw.githubusercontent.com/Homebrew/formula-patches/24118ec737c7/cvs/vasnprintf-high-sierra-fix.diff";
+       sha256 = "1ql6aaia7xkfq3vqhlw5bd2z2ywka82zk01njs1b2szn699liymg";
+     })
++    # use return rather than exit when stdlib.h is not included to prevent
++    # features from being undetected due to compile errors
++    ./config-fixes.diff
+   ];
+ 
+   hardeningDisable = [ "fortify" "format" ];
+@@ -34,16 +37,14 @@ stdenv.mkDerivation rec {
+ 
+     # Required for cross-compilation.
+     "cvs_cv_func_printf_ptr=yes"
++
++    "CFLAGS=-D_GNU_SOURCE"
+   ];
+ 
+   makeFlags = [
+     "AR=${stdenv.cc.targetPrefix}ar"
+   ];
+ 
+-  env = lib.optionalAttrs (stdenv.hostPlatform.isDarwin && stdenv.cc.isClang) {
+-    NIX_CFLAGS_COMPILE = "-Wno-implicit-function-declaration";
+-  };
+-
+   doCheck = false; # fails 1 of 1 tests
+ 
+   meta = with lib; {

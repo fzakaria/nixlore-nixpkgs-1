@@ -1,29 +1,43 @@
-From: "llakala" <llakala@users.noreply.github.com>
+From: "PhilippWoelfel" <PhilippWoelfel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_mold_2.34.1=E2=86=92_2.35.0?=
-Date: Tue, 10 Dec 2024 05:15:42 +0000
-Message-ID: <363825@nixpkgs.nixlore.dev>
+Subject: Service borgbackup.jobs fails if username of user define in users.users is not equal to users.users attribute set
+Date: Tue, 10 Dec 2024 05:20:08 +0000
+Message-ID: <363826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/363825
-X-GitHub-Login: llakala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/363826
+X-GitHub-Login: PhilippWoelfel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Was scrolling through their README, and caught that Repology was showing nixpkgs as behind. We can't lose our reputation, can we? I can make the PR myself tomorrow if nobody gets to it by then.
-## Package Information
+## Describe the bug
+If you define a username with `users.users.<name>.name` which is different from the attribute set name (`<name>`), then that user cannot be used in `borgbackup.jobs.user`.
 
-- Package name: mold
-- Latest released version: 2.35.0
-- Current version on the unstable channel: 2.34.1
-- Current version on the stable/release channel: 2.34.1
-## Checklist
+## Steps To Reproduce
 
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+Create a configuration that has this:
+```
+users.users.Alice = {
+  name = "Bob";
+  isNormalUser = true;
+};
+services.borgbackup.jobs.backupJob = {
+  ...
+  user = "Bob";
+  ...
+};
+```
+Building the derivation fails with "error: attribute 'Bob' missing". This is because the borgbackup module definition has `userHome = config.users.users.${cfg.user}.home;`, where `${cfg.users}` evaluates to `"Bob"`, but obviously `config.users.users.Bob` does not exist.
+
+If we use `services.borgbackup.jobs.backupJob.user = "Alice";` instead, then the derivation creates a systemd service that is run by user "Alice", which is also wrong.
+
+## Expected behavior
+
+The above configuration example should work.
 
 ## Notify maintainers
-@azahi @paveloom
 
+@dotlambda
 ---
 
 Note for maintainers: Please tag this issue in your PR.
@@ -36,4 +50,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/363825
+GitHub: https://github.com/NixOS/nixpkgs/issues/363826

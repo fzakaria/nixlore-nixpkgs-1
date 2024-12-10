@@ -1,39 +1,27 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "cpu" <cpu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos-option: link to nixos test
-Date: Tue, 10 Dec 2024 16:03:37 +0000
-Message-ID: <363967.patch.e4206aafdd89@nixpkgs.nixlore.dev>
-In-Reply-To: <363967@nixpkgs.nixlore.dev>
-References: <363967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rustls-libssl: init at 0.2.1
+Date: Tue, 10 Dec 2024 16:04:09 +0000
+Message-ID: <363932.rc1878379081@nixpkgs.nixlore.dev>
+In-Reply-To: <363932.patch.95897d2b15c5@nixpkgs.nixlore.dev>
+References: <363932@nixpkgs.nixlore.dev> <363932.patch.95897d2b15c5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363967/commits/e4206aafdd899d14359b6e35d4060cd08bc76747
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363932#discussion_r1878379081
+X-GitHub-Login: cpu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/nix/nixos-option/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+> diff --git a/pkgs/by-name/ru/rustls-libssl/package.nix b/pkgs/by-name/ru/rustls-libssl/package.nix
+> @@ -0,0 +1,81 @@
+> [...]
+> +      $dev/lib/pkgconfig/*.pc
+> +  '';
+> +
+> +  meta = {
+> +    description = "partial reimplementation of the OpenSSL 3 libssl ABI using rustls";
+> +    homepage = "https://github.com/rustls/rustls-openssl-compat";
+> +    license = lib.licenses.asl20;
+> +    maintainers = with lib.maintainers; [ stephank ];
 
-diff --git a/pkgs/tools/nix/nixos-option/default.nix b/pkgs/tools/nix/nixos-option/default.nix
-index db6c974288c8..282329ac5285 100644
---- a/pkgs/tools/nix/nixos-option/default.nix
-+++ b/pkgs/tools/nix/nixos-option/default.nix
-@@ -7,6 +7,7 @@
-   pkg-config,
-   installShellFiles,
-   nix,
-+  nixosTests,
- }:
- 
- stdenv.mkDerivation {
-@@ -31,6 +32,8 @@ stdenv.mkDerivation {
-     nix
-   ];
- 
-+  passthru.tests.installer-simpleUefiSystemdBoot = nixosTests.installer.simpleUefiSystemdBoot;
-+
-   meta = with lib; {
-     license = licenses.lgpl2Plus;
-     mainProgram = "nixos-option";
+if you'd like to add a 2nd maintainer I'd be happy to volunteer. My GH nick is already in `lib.maintainers`.

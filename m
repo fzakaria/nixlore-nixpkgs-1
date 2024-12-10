@@ -1,15 +1,19 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flameshot: 12.1.0-unstable-2024-09-01 -> 12.1.0-unstable-2024-12-03
-Date: Tue, 10 Dec 2024 12:16:09 +0000
-Message-ID: <362828.merged.1733832969@nixpkgs.nixlore.dev>
-In-Reply-To: <362828@nixpkgs.nixlore.dev>
-References: <362828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] golem: 1.0.26 -> 1.0.27
+Date: Tue, 10 Dec 2024 12:42:06 +0000
+Message-ID: <362634.r2492214335@nixpkgs.nixlore.dev>
+In-Reply-To: <362634@nixpkgs.nixlore.dev>
+References: <362634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362828
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362634#pullrequestreview-2492214335
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5c30302cfcb44cbe4c731f2b864abfdbed9f5536.
+Approved.
+
+I force-pushed a darwin fix along with minor edits.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

@@ -1,15 +1,24 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] telegraf: 1.32.3 -> 1.33.0
-Date: Tue, 10 Dec 2024 04:18:57 +0000
-Message-ID: <363788.merged.1733804337@nixpkgs.nixlore.dev>
-In-Reply-To: <363788@nixpkgs.nixlore.dev>
-References: <363788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Remove titanium, titaniumenv, and titanium-alloy
+Date: Tue, 10 Dec 2024 04:21:17 +0000
+Message-ID: <363755.rc1877279536@nixpkgs.nixlore.dev>
+In-Reply-To: <363755.patch.1a541c0feef0@nixpkgs.nixlore.dev>
+References: <363755@nixpkgs.nixlore.dev> <363755.patch.1a541c0feef0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363788
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363755#discussion_r1877279536
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7e2b9bfc30beb9bc6b6c086aaa5fd1a3a020d1ce.
+> diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
+> @@ -87,6 +87,8 @@
+>  
+>  - `nodePackages.ganache` has been removed, as the package has been deprecated by upstream.
+>  
+> +- `titaniumenv`, `titanium`, and `titanium-alloy` have been removed due to lack of maintenance.
+
+```suggestion
+- `titaniumenv`, `titanium`, and `titanium-alloy` have been removed due to lack of maintenance in Nixpkgs.
+```

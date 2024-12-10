@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amdgpu_top: 0.9.2 -> 0.10.0
-Date: Tue, 10 Dec 2024 12:09:10 +0000
-Message-ID: <363569.merged.1733832550@nixpkgs.nixlore.dev>
-In-Reply-To: <363569@nixpkgs.nixlore.dev>
-References: <363569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jaq: 1.6.0 -> 2.0.1
+Date: Tue, 10 Dec 2024 12:10:36 +0000
+Message-ID: <363868.r2492141634@nixpkgs.nixlore.dev>
+In-Reply-To: <363868@nixpkgs.nixlore.dev>
+References: <363868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363569
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363868#pullrequestreview-2492141634
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b98522bc0f0e2338f8f46ac9695d89feb2c82e83.
+Approved.
+
+Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>

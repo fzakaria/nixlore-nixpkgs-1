@@ -1,15 +1,17 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librist: 0.2.10 -> 0.2.11
-Date: Mon, 09 Dec 2024 18:16:36 +0000
-Message-ID: <357091.merged.1733768196@nixpkgs.nixlore.dev>
-In-Reply-To: <357091@nixpkgs.nixlore.dev>
-References: <357091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lunarvim: fix alias neovim is still in node-packages.nix
+Date: Tue, 10 Dec 2024 03:39:29 +0000
+Message-ID: <357119.c2530189558@nixpkgs.nixlore.dev>
+In-Reply-To: <357119@nixpkgs.nixlore.dev>
+References: <357119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357091
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357119#issuecomment-2530189558
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as ff98ff88ffdc958db33708a3d78c65585fa72cc0.
+> I hit the issue in 24.11, like @olafkfreund. Given the severity, shouldn't this be submitted for backporting to 24.11? I guess I can create the PR if appropriate (I haven't done created a PR for a backport before).
+
+see https://github.com/NixOS/nixpkgs/pull/363809

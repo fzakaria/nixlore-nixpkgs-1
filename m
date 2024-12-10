@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keycloak: 26.0.6 -> 26.0.7
-Date: Tue, 10 Dec 2024 04:07:01 +0000
-Message-ID: <361443.c2530243871@nixpkgs.nixlore.dev>
-In-Reply-To: <361443@nixpkgs.nixlore.dev>
-References: <361443@nixpkgs.nixlore.dev>
+Subject: Re: open-webui missing additional dependencies
+Date: Tue, 10 Dec 2024 04:15:10 +0000
+Message-ID: <361550.c2530263096@nixpkgs.nixlore.dev>
+In-Reply-To: <361550@nixpkgs.nixlore.dev>
+References: <361550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361443#issuecomment-2530243871
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/361550#issuecomment-2530263096
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #363814
+@happysalada do you plan to take care of this?

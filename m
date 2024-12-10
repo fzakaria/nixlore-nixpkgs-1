@@ -1,13 +1,13 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pds: init at 0.4.74, nixos/pds: init
-Date: Mon, 09 Dec 2024 16:58:03 +0000
-Message-ID: <350645.c2528742108@nixpkgs.nixlore.dev>
-In-Reply-To: <350645@nixpkgs.nixlore.dev>
-References: <350645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] mosquitto: 2.0.18 -> 2.0.20
+Date: Tue, 10 Dec 2024 18:32:40 +0000
+Message-ID: <350650.c2532577130@nixpkgs.nixlore.dev>
+In-Reply-To: <350650@nixpkgs.nixlore.dev>
+References: <350650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350645#issuecomment-2528742108
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350650#issuecomment-2532577130
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,11 +16,48 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 350645`
+Command: `nixpkgs-review pr 350650`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 test built:
+  :white_check_mark: 8 packages built:
 
-- nixosTests.pds
+- chickenPackages_5.chickenEggs.mosquitto
+- collectd
+- domoticz
+- ebusd
+- mosquitto
+- mosquitto.dev
+- mosquitto.lib
+- owntracks-recorder
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- collectd
+- domoticz
+
+  :white_check_mark: 4 packages built:
+
+- chickenPackages_5.chickenEggs.mosquitto
+- mosquitto
+- mosquitto.dev
+- mosquitto.lib
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- collectd
+- domoticz
+
+  :white_check_mark: 4 packages built:
+
+- chickenPackages_5.chickenEggs.mosquitto
+- mosquitto
+- mosquitto.dev
+- mosquitto.lib

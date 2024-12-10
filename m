@@ -1,15 +1,19 @@
-From: "Detegr" <Detegr@users.noreply.github.com>
+From: "vhsconnect" <vhsconnect@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] azure-functions-core-tools: 4.0.5455 -> 4.0.6594
-Date: Tue, 10 Dec 2024 07:40:25 +0000
-Message-ID: <361077.c2530687939@nixpkgs.nixlore.dev>
-In-Reply-To: <361077@nixpkgs.nixlore.dev>
-References: <361077@nixpkgs.nixlore.dev>
+Subject: Re: X11 not starting after upgrade to 24.11
+Date: Tue, 10 Dec 2024 10:26:14 +0000
+Message-ID: <361095.c2531139644@nixpkgs.nixlore.dev>
+In-Reply-To: <361095@nixpkgs.nixlore.dev>
+References: <361095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361077#issuecomment-2530687939
-X-GitHub-Login: Detegr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/361095#issuecomment-2531139644
+X-GitHub-Login: vhsconnect
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated the PR with `dotnetFlags` set. Seems to be working now, thanks!
+For those experiencing the issue outside of vmware - be sure to remove this intel driver
+```nix
+{
+    services.xserver.videoDrivers =  [ "intel" ];
+}

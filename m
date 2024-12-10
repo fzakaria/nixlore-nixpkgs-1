@@ -1,41 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buffybox: 3.2.0-unstable-2024-11-10 -> 3.2.0-unstable-2024-12-09
-Date: Tue, 10 Dec 2024 03:54:40 +0000
-Message-ID: <363812.patch.41a475a07bc6@nixpkgs.nixlore.dev>
-In-Reply-To: <363812@nixpkgs.nixlore.dev>
-References: <363812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] syspower: init at 0-unstable-2024-12-12
+Date: Tue, 10 Dec 2024 03:56:10 +0000
+Message-ID: <363716.rc1877249987@nixpkgs.nixlore.dev>
+In-Reply-To: <363716.patch.17ffb6015fa1@nixpkgs.nixlore.dev>
+References: <363716@nixpkgs.nixlore.dev> <363716.patch.17ffb6015fa1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363812/commits/41a475a07bc6953a6e48763dc75e3434ccb4b328
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363716#discussion_r1877249987
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bu/buffybox/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/sy/syspower/package.nix b/pkgs/by-name/sy/syspower/package.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +  ];
+> +
+> +  installPhase = ''
+> +    install -D -t $out/bin syspower
+> +    install -D -t $out/lib libsyspower.so
+> +    install -D -t $out/share/sys64/power config.conf style.css
+> +    wrapProgram $out/bin/syspower --prefix LD_LIBRARY_PATH : $out/lib
+> +  '';
 
-diff --git a/pkgs/by-name/bu/buffybox/package.nix b/pkgs/by-name/bu/buffybox/package.nix
-index 8dcef1f1f0f4..e264825e97fe 100644
---- a/pkgs/by-name/bu/buffybox/package.nix
-+++ b/pkgs/by-name/bu/buffybox/package.nix
-@@ -15,15 +15,15 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "buffybox";
--  version = "3.2.0-unstable-2024-11-10";
-+  version = "3.2.0-unstable-2024-12-09";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.postmarketos.org";
-     owner = "postmarketOS";
-     repo = "buffybox";
-     fetchSubmodules = true; # to use its vendored lvgl
--    rev = "07e324c17564cb9aab573259a8e0824a6806a751";
--    hash = "sha256-JY9WqtRjDsQf1UVFnM6oTwyAuhlJvrhcSNJdEZ0zIus=";
-+    rev = "32f4837e836fbb0b820d68c74c3278c925369b04";
-+    hash = "sha256-d9fa/Zqbm/+WMRmO0hBW83PCTDgaVOAxyRuSTItr9Xs=";
-   };
- 
-   depsBuildBuild = [
+```suggestion
+  makeFlags = [ "PREFIX=${placeholder "out"}" ];
+
+  postFixup = ''
+    wrapProgram $out/bin/syspower --prefix LD_LIBRARY_PATH : $out/lib
+  '';
+```
+
+Upstream provides a `make install` target mkDerivation will automatically use if we help it
+
+Wrapping programs also generally goes into the fixupPhases

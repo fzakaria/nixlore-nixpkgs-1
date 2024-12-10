@@ -1,27 +1,17 @@
-From: "brsvh" <brsvh@users.noreply.github.com>
+From: "mjm" <mjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wemeet: init at 3.19.2.400
-Date: Tue, 10 Dec 2024 11:33:57 +0000
-Message-ID: <360662.rc1877932272@nixpkgs.nixlore.dev>
-In-Reply-To: <360662.rc1877578106@nixpkgs.nixlore.dev>
-References: <360662@nixpkgs.nixlore.dev> <360662.rc1877578106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lutris: 0.5.17 -> 0.5.18
+Date: Tue, 10 Dec 2024 14:00:29 +0000
+Message-ID: <361017.r2492416947@nixpkgs.nixlore.dev>
+In-Reply-To: <361017@nixpkgs.nixlore.dev>
+References: <361017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360662#discussion_r1877932272
-X-GitHub-Login: brsvh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361017#pullrequestreview-2492416947
+X-GitHub-Login: mjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/we/wemeet/package.nix b/pkgs/by-name/we/wemeet/package.nix
-> @@ -0,0 +1,305 @@
-> [...]
-> +    cmakeFlags = [ "-DCMAKE_BUILD_TYPE=Release" ];
-> +
-> +    dontWrapQtApps = true;
-> +
-> +    installPhase = ''
-> +      runHook preInstall
-> +
-> +      install -Dm755 ./libhook.so $out/lib/libhook.so
+Approved.
 
-You are right, it works well after add `xorg.libXrandr` to `LD_LIBRARY_PATH`.
+Reviewed-by: mjm <mjm@users.noreply.github.com>

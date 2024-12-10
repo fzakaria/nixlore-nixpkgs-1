@@ -1,15 +1,25 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] osu-lazer: add native Wayland option
-Date: Tue, 10 Dec 2024 16:07:10 +0000
-Message-ID: <363908.merged.1733846830@nixpkgs.nixlore.dev>
-In-Reply-To: <363908@nixpkgs.nixlore.dev>
-References: <363908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nix: simplify overrides, move out libgit2 patches
+Date: Tue, 10 Dec 2024 16:08:12 +0000
+Message-ID: <363834.rc1878385269@nixpkgs.nixlore.dev>
+In-Reply-To: <363834.rc1878192962@nixpkgs.nixlore.dev>
+References: <363834@nixpkgs.nixlore.dev> <363834.rc1878192962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363908
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363834#discussion_r1878385269
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1caf076d6ba460ffe0b7b13cf60599fd49b2b28d.
+> diff --git a/pkgs/development/libraries/libgit2/default.nix b/pkgs/development/libraries/libgit2/default.nix
+> @@ -46,14 +47,31 @@ stdenv.mkDerivation (finalAttrs: {
+>      "-DCMAKE_LIBRARY_PATH=${stdenv.cc.libc}/lib"
+>    ];
+>  
+> -  nativeBuildInputs = [ cmake python3 pkg-config ];
+> +  nativeBuildInputs = [ cmake python3 pkg-config ] ++ lib.optionals (!stdenv.hostPlatform.isWindows) [
+> +    # Needed for `git apply`; see `prePatch`
+> +    buildPackages.gitMinimal
+
+Yeah, should be. It wasn't the case in the original one.

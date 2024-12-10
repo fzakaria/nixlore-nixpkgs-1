@@ -1,17 +1,17 @@
-From: "flexiondotorg" <flexiondotorg@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wavebox: 10.129.32-2 -> 10.131.16-2
-Date: Tue, 10 Dec 2024 14:52:27 +0000
-Message-ID: <362995.r2492586963@nixpkgs.nixlore.dev>
-In-Reply-To: <362995@nixpkgs.nixlore.dev>
-References: <362995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] team-list: establish categorization team
+Date: Tue, 10 Dec 2024 16:06:13 +0000
+Message-ID: <362938.r2492816150@nixpkgs.nixlore.dev>
+In-Reply-To: <362938@nixpkgs.nixlore.dev>
+References: <362938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362995#pullrequestreview-2492586963
-X-GitHub-Login: flexiondotorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362938#pullrequestreview-2492816150
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: flexiondotorg <flexiondotorg@users.noreply.github.com>
+Reviewed-by: fgaz <fgaz@users.noreply.github.com>

@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pysvn: 1.9.22 -> 1.9.23
-Date: Tue, 10 Dec 2024 18:20:15 +0000
-Message-ID: <363066.merged.1733854815@nixpkgs.nixlore.dev>
-In-Reply-To: <363066@nixpkgs.nixlore.dev>
-References: <363066@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.mdx:_2.4.1_=E2=86=92_2.5.0?=
+Date: Tue, 10 Dec 2024 18:37:54 +0000
+Message-ID: <363210.r2493259767@nixpkgs.nixlore.dev>
+In-Reply-To: <363210@nixpkgs.nixlore.dev>
+References: <363210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363066
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363210#pullrequestreview-2493259767
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 68cf0d86c9dde16eac3b35729c3edeb74aeeb76a.
+Approved.
+
+Reviewed-by: ulrikstrid <ulrikstrid@users.noreply.github.com>

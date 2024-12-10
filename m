@@ -1,46 +1,29 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Introduce script to automatically resolve conflicts after treewide changes (such as reformats)
-Date: Tue, 10 Dec 2024 00:07:21 +0000
-Message-ID: <363759.rc1876952316@nixpkgs.nixlore.dev>
-In-Reply-To: <363759@nixpkgs.nixlore.dev>
-References: <363759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] bartender: add `passthru.updateScript`, format with `nixfmt-rfc-style`, use `lib.platforms.darwin`, 5.2.3 -> 5.2.7
+Date: Tue, 10 Dec 2024 00:12:20 +0000
+Message-ID: <363633.rc1876957904@nixpkgs.nixlore.dev>
+In-Reply-To: <363633.rc1876846168@nixpkgs.nixlore.dev>
+References: <363633@nixpkgs.nixlore.dev> <363633.rc1876846168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363759#discussion_r1876952316
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363633#discussion_r1876957904
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/scripts/format-rebase/run.sh b/maintainers/scripts/format-rebase/run.sh
-> @@ -0,0 +1,63 @@
-> [...]
-> +    # FIXME: Problem, example with PR 363407 (60b1ab8ae23e1b15f8054e8fe4d8775bdfe26bc5)
-> +    # (After resolving an irrelevant conflict), the merge with strategy theirs causes a syntax error
-> +    # We need to not merge any files, but always take the entire file from the other side
-> +    # Kind of something with reset or checkout maybe?
-> +    #
-> +    # Probably a filter-branch should work, by effectively ignoring the formatting commit, and just reapplying the formatting on all files.
-> +    # The formatting commit should only be used to speed this up. In particular there might be intermediate commits that need to be formatted that haven't been formatted at all before (in that exact state)
-> +    # After the filter branch, a rebase should work without problems
+> diff --git a/pkgs/by-name/ba/bartender/package.nix b/pkgs/by-name/ba/bartender/package.nix
+> @@ -32,17 +39,37 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+>      runHook postInstall
+>    '';
+>  
+> +  passthru.updateScript = lib.getExe (writeShellApplication {
+> +    name = "bartender-update-script";
+> +    runtimeInputs = [
+> +      curl
 
-Here's how to reproduce the problem (assuming you're in a Nixpkgs checkout)
-```
-git fetch git@github.com:tweag/nixpkgs.git
-git checkout file_picker
-git worktree add ../format-rebase format-rebase
-../format-rebase/maintainers/scripts/format-rebase/run.sh treewide-pinned
-```
+Correct me if I'm wrong, but from my understanding, update scripts are supposed to be ran with https://github.com/NixOS/nixpkgs/blob/master/maintainers/scripts/update.nix *(e.g. `APP=bartender; nix-shell --pure ./maintainers/scripts/update.nix --argstr package "$APP" --argstr commit true --argstr skip-prompt true`)*
 
-```
-Executing: /home/tweagysil/src/nixpkgs/format-rebase/maintainers/scripts/format-rebase/format-head.sh /tmp/tmp.xhoR8v9FKd/reformatted-files
-Formatting pkgs/by-name/fl/fluffychat/package.nix
-pkgs/by-name/fl/fluffychat/package.nix:12:3:
-   |
-12 |   targetFlutterPlatform ? "linux",
-   |   ^
-unexpected 't'
-expecting expression
+And in `update.nix` we have this line: https://github.com/NixOS/nixpkgs/blob/0311f6c40e0a7ea6bb1e967b5a607871c654d5f6/maintainers/scripts/update.nix#L234
 
-warning: execution failed: /home/tweagysil/src/nixpkgs/format-rebase/maintainers/scripts/format-rebase/format-head.sh /tmp/tmp.xhoR8v9FKd/reformatted-files
-```
+Which gives us the `cacert` already, or am I missing something?

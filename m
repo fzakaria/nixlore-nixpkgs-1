@@ -1,15 +1,15 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "Samasaur1" <Samasaur1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kanidm: add support for multiple versions
-Date: Tue, 10 Dec 2024 20:37:26 +0000
-Message-ID: <357734.c2532834594@nixpkgs.nixlore.dev>
-In-Reply-To: <357734@nixpkgs.nixlore.dev>
-References: <357734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] quarto: use pandoc 3.5
+Date: Tue, 10 Dec 2024 23:38:46 +0000
+Message-ID: <357687.c2533226439@nixpkgs.nixlore.dev>
+In-Reply-To: <357687@nixpkgs.nixlore.dev>
+References: <357687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357734#issuecomment-2532834594
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357687#issuecomment-2533226439
+X-GitHub-Login: Samasaur1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, do you have any update about the backport to 24.11?
+Any chance this could get merged? It looks like there's no outstanding work to do

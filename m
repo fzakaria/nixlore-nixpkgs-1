@@ -1,27 +1,27 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cardimpose: init at 0.2.1
-Date: Tue, 10 Dec 2024 13:23:40 +0000
-Message-ID: <363750.rc1878088164@nixpkgs.nixlore.dev>
-In-Reply-To: <363750.rc1877289401@nixpkgs.nixlore.dev>
-References: <363750@nixpkgs.nixlore.dev> <363750.rc1877289401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] kryptor: .NET 6 -> 8
+Date: Tue, 10 Dec 2024 13:23:52 +0000
+Message-ID: <363629.rc1878088577@nixpkgs.nixlore.dev>
+In-Reply-To: <363629.rc1876970770@nixpkgs.nixlore.dev>
+References: <363629@nixpkgs.nixlore.dev> <363629.rc1876970770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363750#discussion_r1878088164
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363629#discussion_r1878088577
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cardimpose/default.nix b/pkgs/development/python-modules/cardimpose/default.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +  fetchPypi,
-> +  setuptools,
-> +  pymupdf,
-> +}:
-> +buildPythonPackage rec {
-> +  pname = "cardimpose";
-> +  version = "0.2.1";
-> +  pyproject = true;
+> diff --git a/pkgs/by-name/kr/kryptor/update.sh b/pkgs/by-name/kr/kryptor/update.sh
+> @@ -0,0 +1,6 @@
+> +#!/usr/bin/env nix-shell
+> +#!nix-shell --pure -i bash -p bash nix nix-update git cacert
+> +set -euo pipefail
+> +
+> +nix-update kryptor
 
-Based on https://nixos.org/manual/nixpkgs/stable/#buildpythonpackage-parameters I had the impression `pyproject = true` should be set on all Python packages even if they're only using setup.py. Given that, I'd be inclined to leave as-is, although I'm far from an expert on either Python or Nix packaging, so if it's going to block merging this I'm happy to make the change.
+> what do you think about something like nugetDeps = dotnet_sdk.fetchNugetDeps { hash = "..."; ... };?
+
+The problem is that restore isn't deterministic.  There's no lock-file in most packages, and even if there was, the dotnet lockfile mechanism has some problems.
+
+It's a good idea though.  Maybe we'll get there eventually.

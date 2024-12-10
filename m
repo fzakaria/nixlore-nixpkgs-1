@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python312Packages.pvo: 2.1.1 -> 2.2.0
-Date: Tue, 10 Dec 2024 15:37:26 +0000
-Message-ID: <363958@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python312Packages.pvo: 2.1.1 -> 2.2.0
+Date: Tue, 10 Dec 2024 15:37:27 +0000
+Message-ID: <363958.patch.ffe0849a4ac7@nixpkgs.nixlore.dev>
+In-Reply-To: <363958@nixpkgs.nixlore.dev>
+References: <363958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363958
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363958/commits/ffe0849a4ac734d56a53487732d77d9fff003e3d
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,37 +15,29 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/frenck/python-pvoutput/compare/refs/tags/v2.1.1...v2.2.0
 
 Changelog: https://github.com/frenck/python-pvoutput/releases/tag/v2.2.0
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/pvo/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/363958
-base-commit: 0ca9593b2dc19b437d13feca7b3e2a58ec144bb3
+diff --git a/pkgs/development/python-modules/pvo/default.nix b/pkgs/development/python-modules/pvo/default.nix
+index 213475f27e88..cb2870780ce8 100644
+--- a/pkgs/development/python-modules/pvo/default.nix
++++ b/pkgs/development/python-modules/pvo/default.nix
+@@ -15,7 +15,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "pvo";
+-  version = "2.1.1";
++  version = "2.2.0";
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.11";
+@@ -24,7 +24,7 @@ buildPythonPackage rec {
+     owner = "frenck";
+     repo = "python-pvoutput";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-Js8oPEMxJyWK1E6GDm1xwm2BilnV3WBM6Hibf6oFOKE=";
++    hash = "sha256-EQdOPAYh7D9jHtuOuDtokxXnFKKtC0HybSwX77jj6+c=";
+   };
+ 
+   postPatch = ''

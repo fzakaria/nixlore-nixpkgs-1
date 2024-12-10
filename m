@@ -1,55 +1,48 @@
-From: "amozeo" <amozeo@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: wrapFirefox: wrapped package contains postInstall, but it's not being executed
-Date: Tue, 10 Dec 2024 23:02:29 +0000
-Message-ID: <364056@nixpkgs.nixlore.dev>
+Subject: prs: no longer able to find skim at runtime
+Date: Tue, 10 Dec 2024 23:07:05 +0000
+Message-ID: <364057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/364056
-X-GitHub-Login: amozeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/364057
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## Describe the bug
 
-wrapped package contains `postInstall` attribute, but it is not being executed, due to lack of `runHook postInstall`. `postInstall` is defined here:
+If you give `prs` an ambiguous name for a secret, it tries to invoke `skim` to let the user change the desired secret to reveal.
 
-https://github.com/NixOS/nixpkgs/blob/cf793a6ae02dafbc1a8ee4bad8a6b0ea1d280cf9/pkgs/applications/networking/browsers/firefox/wrapper.nix#L420-L422
+However, this broke somewhat recently:
+```
+# (use prs to create secrets named `delta1`, and `delta2`.
+
+❯ prs clip delta
+thread 'main' panicked at cli/./src/util/select_skim_bin.rs:57:10:
+failed to spawn skim: Os { code: 2, kind: NotFound, message: "No such file or directory" }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+````
+
+I'm filing this partially because nothing jumped out at me in the nixpkgs AND prs changelogs.
 
 ## Steps To Reproduce
 
-Lack of `postInstall` execution can be shown the following way
+Steps to reproduce the behavior:
 
-1.Try to build the following derivation
-```nix
-{ pkgs ? import ./. {} }:
+1. ...
+2. ...
+3. ...
 
-pkgs.firefox.overrideAttrs (old: {
-  postInstall = old.postInstall or "" + ''
-    exit 1
-  '';
-})
-```
 ## Expected behavior
 
-build of the derivation above would fail
+## Screenshots
+
+## Additional context
 
 ## Metadata
 
-using local clone of nixpkgs to build package, master, cf793a6ae02dafbc1a8ee4bad8a6b0ea1d280cf9
-
-nix-info
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.11.10, NixOS, 24.11 (Vicuna), 24.11.git.4dc2fc4e62db`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.24.10`
- - nixpkgs: `/nix/store/pamql22lhahpwxxn0dipxli69h1iqpay-nixpkgs-self`
-
 ## Notify maintainers
-
-maintainers of Firefox: @lovesegfault @mweinelt
 
 ---
 
@@ -63,4 +56,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/364056
+GitHub: https://github.com/NixOS/nixpkgs/issues/364057

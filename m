@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] wlink: 0.1.0 -> 0.1.1
-Date: Tue, 10 Dec 2024 21:22:50 +0000
-Message-ID: <363634.merged.1733865770@nixpkgs.nixlore.dev>
-In-Reply-To: <363634@nixpkgs.nixlore.dev>
-References: <363634@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_lagrange:_1.18.3_=E2=86=92_1.18.4?=
+Date: Tue, 10 Dec 2024 21:23:02 +0000
+Message-ID: <363997.r2493635062@nixpkgs.nixlore.dev>
+In-Reply-To: <363997@nixpkgs.nixlore.dev>
+References: <363997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363634
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363997#pullrequestreview-2493635062
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 5acccc6baa54f01c710c877dce467305e22fa69e.
+Approved.
+
+Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>

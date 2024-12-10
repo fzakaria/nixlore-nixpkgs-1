@@ -1,72 +1,47 @@
-From: "lukash" <lukash@users.noreply.github.com>
+From: "mdorman" <mdorman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: gcc-arm-embedded-13
-Date: Tue, 10 Dec 2024 12:40:43 +0000
-Message-ID: <363902@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos.modules.services.databases.redis: fix evaluation errors
+Date: Tue, 10 Dec 2024 12:42:08 +0000
+Message-ID: <363903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/363902
-X-GitHub-Login: lukash
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363903
+X-GitHub-Login: mdorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure this qualifies as a build failure for `gcc-arm-embedded-13`, the system-path derivation fails to build when I have it in `environment.systemPackages`.
+This module was broken in db321b974ab79d2d50dc5f289816d0968cbcbead when @Stunkymonkey missed converting a number of `lib` functions.  This change adds `lib.` prefixes so the module can be successfully evaluated.
 
-## Steps To Reproduce
+## Things done
 
-Steps to reproduce the behavior:
-
-1. put `gcc-arm-embedded-13` into `environment.systemPackages`
-
-2. run `nixos-rebuild switch`:
-```shell
-$ nixos-rebuild switch
-building the system configuration...
-error: builder for '/nix/store/min3gwcfsvpmxadwbmzclnf9aw6g1ins-system-path.drv' failed with exit code 1;
-       last 2 log lines:
-       > created 16990 symlinks in user environment
-       > install-info: START-INFO-DIR-ENTRY without matching END-INFO-DIR-ENTRY
-       For full logs, run 'nix log /nix/store/min3gwcfsvpmxadwbmzclnf9aw6g1ins-system-path.drv'.
-error: 1 dependencies of derivation '/nix/store/2kmly7mfkxb10lgd49fxvxhwnlkpkndr-nixos-system-pc-24.11.20241207.e2605d0.drv' failed to build
-```
-## Build log
-
-Build Log
-```shell
-$ nix log /nix/store/min3gwcfsvpmxadwbmzclnf9aw6g1ins-system-path.drv
-warning: The interpretation of store paths arguments ending in `.drv` recently changed. If this command is now failing try again with '/nix/store/min3gwcfsvpmxadwbmzclnf9aw6g1ins-system-path.drv^*'
-created 16990 symlinks in user environment
-install-info: START-INFO-DIR-ENTRY without matching END-INFO-DIR-ENTRY
-```
-## Additional context
-
-`gcc-arm-embedded` (version 12) works fine. Version 13 also worked up to some point in 24.11 beta.
-
-## Metadata
-```shell
-$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.63, NixOS, 24.11 (Vicuna), 24.11.20241207.e2605d0`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.24.10`
- - nixpkgs: `/nix/store/sqmn1ky3k66661h32djyjvsr8l99330z-source`
-```
-## Notify maintainers
-
-@prusnak
-@prtzl
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/363902
+GitHub: https://github.com/NixOS/nixpkgs/pull/363903
+base-commit: 3dc6caab6c00a6c85481ae6e3da28efc2253861c

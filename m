@@ -1,19 +1,15 @@
-From: "2gn" <2gn@users.noreply.github.com>
+From: "antifuchs" <antifuchs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Camelot fails because of missing ghostscript dependency
-Date: Tue, 10 Dec 2024 13:12:07 +0000
-Message-ID: <362939.c2531599600@nixpkgs.nixlore.dev>
-In-Reply-To: <362939@nixpkgs.nixlore.dev>
-References: <362939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sonarr: 4.0.10.2544 -> 4.0.11.2680
+Date: Tue, 10 Dec 2024 13:34:17 +0000
+Message-ID: <362654.c2531653693@nixpkgs.nixlore.dev>
+In-Reply-To: <362654@nixpkgs.nixlore.dev>
+References: <362654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/362939#issuecomment-2531599600
-X-GitHub-Login: 2gn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362654#issuecomment-2531653693
+X-GitHub-Login: antifuchs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> it sounds like it makes it easy to use packages from various versions of nixpkgs. 
-
-Maybe, but I used it for managing my python projects. See: https://devenv.sh/supported-languages/python/#languagespythondirectory
-
-specifying camelot somewhere like `languages.python.uv.package` should work because this way the package installation doesn't depend on Nix, but will still be managed by Nix ecosystem.
+Please note that merging this PR will cause https://github.com/NixOS/nixpkgs/issues/360592 to be closed (due to the naive string matching github does).

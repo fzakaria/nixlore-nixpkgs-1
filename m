@@ -1,27 +1,31 @@
-From: "jnsgruk" <jnsgruk@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] multipass: 1.14.0 -> 1.15.0
-Date: Tue, 10 Dec 2024 16:40:06 +0000
-Message-ID: <363626.rc1878445997@nixpkgs.nixlore.dev>
-In-Reply-To: <363626.rc1878298181@nixpkgs.nixlore.dev>
-References: <363626@nixpkgs.nixlore.dev> <363626.rc1878298181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.polyswarm-api: 3.10.0 -> 3.11.0
+Date: Tue, 10 Dec 2024 16:40:40 +0000
+Message-ID: <363959.c2532247454@nixpkgs.nixlore.dev>
+In-Reply-To: <363959@nixpkgs.nixlore.dev>
+References: <363959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363626#discussion_r1878445997
-X-GitHub-Login: jnsgruk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363959#issuecomment-2532247454
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mu/multipass/multipassd.nix b/pkgs/by-name/mu/multipass/multipassd.nix
-> @@ -118,27 +107,27 @@ stdenv.mkDerivation {
-> [...]
-> -  # We'll build the flutter application seperately using buildFlutterApplication
-> +  # We'll build the flutter application separately using buildFlutterApplication
->    cmakeFlags = [ "-DMULTIPASS_ENABLE_FLUTTER_GUI=false" ];
->  
->    buildInputs = [
->      gtest
-> +    kdePackages.qtbase
-> +    kdePackages.qtwayland
+## `nixpkgs-review` result
 
-The other option I see (for `qtbase`) is: `libsForQt5.qt5.qtbase` - which is a major release out of date, is that what this should switch to? :)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 363959`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- malwoverview
+- malwoverview.dist
+- python311Packages.polyswarm-api
+- python311Packages.polyswarm-api.dist
+- python312Packages.polyswarm-api
+- python312Packages.polyswarm-api.dist

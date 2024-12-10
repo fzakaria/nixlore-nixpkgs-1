@@ -1,15 +1,15 @@
-From: "nicball" <nicball@users.noreply.github.com>
+From: "BlueFox1616" <BlueFox1616@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] zen-browser: init at 1.0.1-a.22
-Date: Tue, 10 Dec 2024 16:22:11 +0000
-Message-ID: <347222.c2532202897@nixpkgs.nixlore.dev>
+Date: Tue, 10 Dec 2024 17:11:48 +0000
+Message-ID: <347222.c2532319156@nixpkgs.nixlore.dev>
 In-Reply-To: <347222@nixpkgs.nixlore.dev>
 References: <347222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347222#issuecomment-2532202897
-X-GitHub-Login: nicball
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347222#issuecomment-2532319156
+X-GitHub-Login: BlueFox1616
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On the topic of reducing closure size, the file `chrome/toolkit/content/global/buildconfig.html` inside `onmi.ja` contains paths to clang and rustc. Seems that's the only appearance. Can we get rid of it somehow?
+The zen beta has been released btw

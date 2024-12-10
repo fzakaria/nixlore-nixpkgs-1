@@ -1,24 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_nixos/mediawiki:_allow_adding_programs_for_exte?= =?utf-8?q?nded_functionality_via=E2=80=A6?=
-Date: Tue, 10 Dec 2024 17:19:12 +0000
-Message-ID: <362643.rc1878509805@nixpkgs.nixlore.dev>
-In-Reply-To: <362643.rc1877430335@nixpkgs.nixlore.dev>
-References: <362643@nixpkgs.nixlore.dev> <362643.rc1877430335@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_xen:_4.19.0-unstable-2024-11-12_=E2=86=92_4.19.?= =?utf-8?q?1?=
+Date: Tue, 10 Dec 2024 17:41:30 +0000
+Message-ID: <362847.c2532395011@nixpkgs.nixlore.dev>
+In-Reply-To: <362847@nixpkgs.nixlore.dev>
+References: <362847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362643#discussion_r1878509805
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362847#issuecomment-2532395011
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/mediawiki.nix b/nixos/modules/services/web-apps/mediawiki.nix
-> @@ -276,6 +279,13 @@ in
->          description = "Contact address for password reset.";
->        };
->  
-> +      path = mkOption {
-> +        type = types.listOf types.package;
-> +        defaultText = lib.literalExpression "with pkgs; [ diffutils imagemagick ]";
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Then we would overwrite diffutils & imagemagick as soon as we add anything to the option. The default is in config and unless you use mkForce, it cannot be overwritten.
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2142

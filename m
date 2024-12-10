@@ -1,15 +1,19 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Infinidoge" <Infinidoge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] build(deps): bump korthout/backport-action from 3.0.2 to 3.1.0
-Date: Mon, 09 Dec 2024 20:52:07 +0000
-Message-ID: <337448.merged.1733777527@nixpkgs.nixlore.dev>
-In-Reply-To: <337448@nixpkgs.nixlore.dev>
-References: <337448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mvnd: init at 1.0.2
+Date: Tue, 10 Dec 2024 04:41:58 +0000
+Message-ID: <337151.r2490955132@nixpkgs.nixlore.dev>
+In-Reply-To: <337151@nixpkgs.nixlore.dev>
+References: <337151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337448
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337151#pullrequestreview-2490955132
+X-GitHub-Login: Infinidoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a37e778bd5466234d61f3c9df1efe81855b9a7e8.
+Approved.
+
+Code looks good to me, and it seems to build just fine. I don't personally use Maven, so I defer to others for binary testing.
+
+Reviewed-by: Infinidoge <Infinidoge@users.noreply.github.com>

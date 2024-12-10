@@ -1,20 +1,51 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] htmldoc: 1.9.19 -> 1.9.20
-Date: Tue, 10 Dec 2024 03:10:54 +0000
-Message-ID: <363800@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] htmldoc: 1.9.19 -> 1.9.20 (#363737)
+Date: Tue, 10 Dec 2024 03:10:55 +0000
+Message-ID: <363800.patch.c33c67f60beb@nixpkgs.nixlore.dev>
+In-Reply-To: <363800@nixpkgs.nixlore.dev>
+References: <363800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363800
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363800/commits/c33c67f60beb27a2240a24df7da2e4f10fe4150e
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #363737.
+Fixes some regressions introduced 1.9.19.
 
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+Changes:
+https://github.com/michaelrsweet/htmldoc/releases/tag/v1.9.20
+(cherry picked from commit 5b4eab908b5c6c62f4a6aec10b6e70796b5deffb)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/363800
-base-commit: 80eaa475043d4a5d6d54d4450dc598d25a1daa0f
+ pkgs/tools/typesetting/htmldoc/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/typesetting/htmldoc/default.nix b/pkgs/tools/typesetting/htmldoc/default.nix
+index 0218e48d999c..3a89c06a3361 100644
+--- a/pkgs/tools/typesetting/htmldoc/default.nix
++++ b/pkgs/tools/typesetting/htmldoc/default.nix
+@@ -2,12 +2,12 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "htmldoc";
+-  version = "1.9.19";
++  version = "1.9.20";
+   src = fetchFromGitHub {
+     owner = "michaelrsweet";
+     repo = "htmldoc";
+     rev = "v${version}";
+-    sha256 = "sha256-JNZoPAXriaYpeiwO9GaxGPwiGohwIK1skhq/Ot/UUvI=";
++    hash = "sha256-nEDvG2Q6uMYWyb49EKOZimkOfEavCjvfFgucwi3u64k=";
+   };
+ 
+   nativeBuildInputs = [ pkg-config ];
+@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
+   # do not generate universal binary on Darwin
+   # because it is not supported by Nix's clang
+   postPatch = ''
+-    substituteInPlace configure --replace "-arch x86_64 -arch arm64" ""
++    substituteInPlace configure --replace-fail "-arch x86_64 -arch arm64" ""
+   '';
+ 
+   passthru.tests = testers.testVersion {

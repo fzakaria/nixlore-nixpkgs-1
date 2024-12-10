@@ -1,40 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "InSelfControll" <InSelfControll@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] egl-wayland: 1.1.16 -> 1.1.17
-Date: Tue, 10 Dec 2024 02:11:36 +0000
-Message-ID: <363780.patch.71d38391714b@nixpkgs.nixlore.dev>
-In-Reply-To: <363780@nixpkgs.nixlore.dev>
-References: <363780@nixpkgs.nixlore.dev>
+Subject: Package request: PearAI
+Date: Tue, 10 Dec 2024 02:12:22 +0000
+Message-ID: <363781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363780/commits/71d38391714b223d67960cd011c3903f2da6edfc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/363781
+X-GitHub-Login: InSelfControll
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/eg/egl-wayland/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Project description
 
-diff --git a/pkgs/by-name/eg/egl-wayland/package.nix b/pkgs/by-name/eg/egl-wayland/package.nix
-index 8955dba436a5..f1e8453eb0c1 100644
---- a/pkgs/by-name/eg/egl-wayland/package.nix
-+++ b/pkgs/by-name/eg/egl-wayland/package.nix
-@@ -15,7 +15,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "egl-wayland";
--  version = "1.1.16";
-+  version = "1.1.17";
- 
-   outputs = [ "out" "dev" ];
- 
-@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
-     owner = "Nvidia";
-     repo = pname;
-     rev = version;
--    hash = "sha256-hX1pMz0X5ABNRsa3Q7W26hNeEaEMnnFb7ID+k6H8Nwg=";
-+    hash = "sha256-/lj52qCbv07NDYDdF8SEjCIWWPAMcwXNvYXiU8IoC/A=";
-   };
- 
-   postPatch = ''
+PearAI is a code editor that have AI builtin.
+## Metadata
+
+* homepage URL: https://trypear.ai/
+* source URL: https://github.com/trypear/pearai-app
+* license: MIT license
+* platforms: unix, linux, darwin
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
++1
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/363781

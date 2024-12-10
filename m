@@ -1,15 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "liff" <liff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.11] nixos-render-docs: init redirects system
-Date: Mon, 09 Dec 2024 20:54:01 +0000
-Message-ID: <356261.c2529425160@nixpkgs.nixlore.dev>
-In-Reply-To: <356261@nixpkgs.nixlore.dev>
-References: <356261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] gradle: 8.10.2 -> 8.12
+Date: Tue, 10 Dec 2024 11:11:04 +0000
+Message-ID: <356109.rc1877898033@nixpkgs.nixlore.dev>
+In-Reply-To: <356109.rc1843428270@nixpkgs.nixlore.dev>
+References: <356109@nixpkgs.nixlore.dev> <356109.rc1843428270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356261#issuecomment-2529425160
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356109#discussion_r1877898033
+X-GitHub-Login: liff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is the plan to still backport this?
+> diff --git a/pkgs/development/tools/build-managers/gradle/default.nix b/pkgs/development/tools/build-managers/gradle/default.nix
+> @@ -230,7 +230,13 @@ rec {
+> [...]
+>            attrPath = updateAttrPath;
+> -          extraArgs = [ "--url=https://github.com/gradle/gradle" ];
+> +          extraArgs = [
+> +            "--url=https://github.com/gradle/gradle"
+> +            # Gradle’s .0 releases are tagged as `vX.Y.0`, but the actual
+> +            # release version omits the `.0`, so we’ll wanto to only capture
+> +            # the version up but not including the the trailing `.0`.
+> +            "--version-regex=^v(\\d+\\.\\d+(?:\\.[1-9]\\d?)?)(\\.0)?$"
+
+Sure, commented out.

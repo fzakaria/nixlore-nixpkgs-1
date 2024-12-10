@@ -1,56 +1,105 @@
-From: "CathalMullan" <CathalMullan@users.noreply.github.com>
+From: "Cathal Mullan" <contact@cathal.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dioxus-cli: 0.5.7 -> 0.6.0
-Date: Tue, 10 Dec 2024 15:36:00 +0000
-Message-ID: <363956@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dioxus-cli: 0.5.7 -> 0.6.0
+Date: Tue, 10 Dec 2024 15:36:01 +0000
+Message-ID: <363956.patch.9fbce356852a@nixpkgs.nixlore.dev>
+In-Reply-To: <363956@nixpkgs.nixlore.dev>
+References: <363956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363956
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363956/commits/9fbce356852a61af6dde59fb24d8444ecb9a3b81
 X-GitHub-Login: CathalMullan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- updated `dioxus-cli` to v0.6.0
-- enabled `optimizations` cargo feature
-- formatted with `nixfmt-rfc-style`
-- added changelog
-
-Tested by running a [Desktop, Web, Android and iOS](https://i.imgur.com/d2KTWFi.png) version of the hello world example simultaneously on aarch64-darwin.
-
-[Here's the flake I used](https://gist.github.com/CathalMullan/95f41f38e485ee90947c67167cf3bc7a).
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/di/dioxus-cli/package.nix | 54 +++++++++++++++-----------
+ 1 file changed, 31 insertions(+), 23 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/363956
-base-commit: a8e642161700fb06b1d8ed603d818dd75109b462
+diff --git a/pkgs/by-name/di/dioxus-cli/package.nix b/pkgs/by-name/di/dioxus-cli/package.nix
+index 148bb86601f6..3d90245ae7f0 100644
+--- a/pkgs/by-name/di/dioxus-cli/package.nix
++++ b/pkgs/by-name/di/dioxus-cli/package.nix
+@@ -1,42 +1,43 @@
+-{ lib
+-, stdenv
+-, fetchCrate
+-, rustPlatform
+-, pkg-config
+-, rustfmt
+-, cacert
+-, openssl
+-, darwin
+-, nix-update-script
+-, testers
+-, dioxus-cli
++{
++  lib,
++  stdenv,
++  fetchCrate,
++  rustPlatform,
++  pkg-config,
++  rustfmt,
++  cacert,
++  openssl,
++  nix-update-script,
++  testers,
++  dioxus-cli,
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "dioxus-cli";
+-  version = "0.5.7";
++  version = "0.6.0";
+ 
+   src = fetchCrate {
+     inherit pname version;
+-    hash = "sha256-/LeMh5WX4dvkveu5w6qBQLbtoi5yUW6iad0YatA/tMQ=";
++    hash = "sha256-0Kg2/+S8EuMYZQaK4Ao+mbS7K48VhVWjPL+LnoVJMSw=";
+   };
+ 
+-  cargoHash = "sha256-D6y2NiFqSf0u6icSKCRZK7ycR+GswOX627M7PEy/D6U=";
++  cargoHash = "sha256-RMo6q/GSAV1bCMWtR+wu9xGKCgz/Ie6t/8oirBly/LQ=";
++  buildFeatures = [ "optimizations" ];
+ 
+-  nativeBuildInputs = [ pkg-config cacert ];
+-  buildInputs = [ openssl ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-    darwin.apple_sdk.frameworks.CoreServices
+-    darwin.apple_sdk.frameworks.SystemConfiguration
++  nativeBuildInputs = [
++    pkg-config
++    cacert
+   ];
+ 
++  buildInputs = [ openssl ];
++
+   OPENSSL_NO_VENDOR = 1;
+ 
+   nativeCheckInputs = [ rustfmt ];
+ 
+   checkFlags = [
+     # requires network access
+-    "--skip=server::web::proxy::test::add_proxy"
+-    "--skip=server::web::proxy::test::add_proxy_trailing_slash"
++    "--skip=serve::proxy::test"
+   ];
+ 
+   passthru = {
+@@ -47,8 +48,15 @@ rustPlatform.buildRustPackage rec {
+   meta = with lib; {
+     homepage = "https://dioxuslabs.com";
+     description = "CLI tool for developing, testing, and publishing Dioxus apps";
+-    license = with licenses; [ mit asl20 ];
+-    maintainers = with maintainers; [ xanderio cathalmullan ];
++    changelog = "https://github.com/DioxusLabs/dioxus/releases";
++    license = with licenses; [
++      mit
++      asl20
++    ];
++    maintainers = with maintainers; [
++      xanderio
++      cathalmullan
++    ];
+     mainProgram = "dx";
+   };
+ }

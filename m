@@ -1,21 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Git: re-enable test t1700
-Date: Thu, 05 Dec 2024 17:06:33 +0000
-Message-ID: <314258.r2482363230@nixpkgs.nixlore.dev>
-In-Reply-To: <314258@nixpkgs.nixlore.dev>
-References: <314258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Backport 312811 to release 24.05
+Date: Tue, 10 Dec 2024 17:30:17 +0000
+Message-ID: <314402.c2532358784@nixpkgs.nixlore.dev>
+In-Reply-To: <314402@nixpkgs.nixlore.dev>
+References: <314402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314258#pullrequestreview-2482363230
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314402#issuecomment-2532358784
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-- [x] ofborg happy on Linux
-
-We'll see if it fails on Darwin next staging cycle.
-
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+Should we still merge this so late in 24.05 or can we close it?

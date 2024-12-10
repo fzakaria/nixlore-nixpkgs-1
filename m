@@ -1,29 +1,17 @@
 From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] genemichaels: 0.1.21 -> 0.5.7
-Date: Tue, 10 Dec 2024 03:04:08 +0000
-Message-ID: <363473.rc1877182239@nixpkgs.nixlore.dev>
-In-Reply-To: <363473.rc1876902375@nixpkgs.nixlore.dev>
-References: <363473@nixpkgs.nixlore.dev> <363473.rc1876902375@nixpkgs.nixlore.dev>
+Date: Tue, 10 Dec 2024 03:04:41 +0000
+Message-ID: <363473.r2490787688@nixpkgs.nixlore.dev>
+In-Reply-To: <363473@nixpkgs.nixlore.dev>
+References: <363473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363473#discussion_r1877182239
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363473#pullrequestreview-2490787688
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ge/genemichaels/package.nix b/pkgs/by-name/ge/genemichaels/package.nix
-> @@ -1,23 +1,29 @@
-> [...]
-> +    repo = "genemichaels";
-> +    rev = "genemichaels-v${version}";
-> +    hash = "sha256-qPyIC9AbRQI+inBft7Dd5R5v+tXtJcZdiV4lBIBwpyM=";
->    };
-> +
-> +  cargoHash = "sha256-yPxgYf8N3Dqns/uKhdM++jpzG7zTPhCVVq+7WA9G/SM=";
-> +
-> +  cargoBuildFlags = [ "--package ${pname}" ];
+Approved.
 
-> I was originally going to include the cargoTestFlags attribute but if you only target the genemichaels package, it will succeed. Because of it's dependence on aargvark, I left the cargoTestFlags attribute out so that all crates would be built and tested. What do you think the best action is?
-
-This was my mistake, you totally made the right decision here. Without context, I thought this was just a common oversight :p
+Reviewed-by: getchoo <getchoo@users.noreply.github.com>

@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_gedit:_48.0_=E2=86=92_48.1?=
-Date: Tue, 10 Dec 2024 15:20:55 +0000
-Message-ID: <363201.c2532010550@nixpkgs.nixlore.dev>
-In-Reply-To: <363201@nixpkgs.nixlore.dev>
-References: <363201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dotnet: improve EOL evaluation errors
+Date: Tue, 10 Dec 2024 15:22:52 +0000
+Message-ID: <363439.c2532020967@nixpkgs.nixlore.dev>
+In-Reply-To: <363439@nixpkgs.nixlore.dev>
+References: <363439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363201#issuecomment-2532010550
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363439#issuecomment-2532020967
+X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build gedit enter-tex
+Not ideal but looks good enough to me. Preferably we wouldn't have that many suffixes but the end user probably won't see it as you mentioned.

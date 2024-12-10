@@ -1,47 +1,53 @@
-From: "mdorman" <mdorman@users.noreply.github.com>
+From: "Michael Alan Dorman" <mdorman@ironicdesign.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos.modules.services.databases.redis: fix evaluation errors
-Date: Tue, 10 Dec 2024 12:42:08 +0000
-Message-ID: <363903@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos.moduls.services.databases.redis: fix evaluation
+Date: Tue, 10 Dec 2024 12:42:09 +0000
+Message-ID: <363903.patch.85c1767e3fb3@nixpkgs.nixlore.dev>
+In-Reply-To: <363903@nixpkgs.nixlore.dev>
+References: <363903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363903
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363903/commits/85c1767e3fb3ce26ad98f96c7fa4ba516858a8a5
 X-GitHub-Login: mdorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This module was broken in db321b974ab79d2d50dc5f289816d0968cbcbead when @Stunkymonkey missed converting a number of `lib` functions.  This change adds `lib.` prefixes so the module can be successfully evaluated.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This was broken in db321b974ab79d2d50dc5f289816d0968cbcbead when a
+number of `lib` functions were missed in the conversion.
 ---
+ nixos/modules/services/databases/redis.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/363903
-base-commit: 3dc6caab6c00a6c85481ae6e3da28efc2253861c
+diff --git a/nixos/modules/services/databases/redis.nix b/nixos/modules/services/databases/redis.nix
+index 49990dd736c7..31532646f8ed 100644
+--- a/nixos/modules/services/databases/redis.nix
++++ b/nixos/modules/services/databases/redis.nix
+@@ -275,7 +275,7 @@ in {
+               '';
+             };
+           };
+-          config.settings = mkMerge [
++          config.settings = lib.mkMerge [
+             {
+               inherit (config) port logfile databases maxclients appendOnly;
+               daemonize = false;
+@@ -293,14 +293,14 @@ in {
+               slowlog-log-slower-than = config.slowLogLogSlowerThan;
+               slowlog-max-len = config.slowLogMaxLen;
+             }
+-            (mkIf (config.bind != null) { inherit (config) bind; })
+-            (mkIf (config.unixSocket != null) {
++            (lib.mkIf (config.bind != null) { inherit (config) bind; })
++            (lib.mkIf (config.unixSocket != null) {
+               unixsocket = config.unixSocket;
+               unixsocketperm = toString config.unixSocketPerm;
+             })
+-            (mkIf (config.slaveOf != null) { slaveof = "${config.slaveOf.ip} ${toString config.slaveOf.port}"; })
+-            (mkIf (config.masterAuth != null) { masterauth = config.masterAuth; })
+-            (mkIf (config.requirePass != null) { requirepass = config.requirePass; })
++            (lib.mkIf (config.slaveOf != null) { slaveof = "${config.slaveOf.ip} ${toString config.slaveOf.port}"; })
++            (lib.mkIf (config.masterAuth != null) { masterauth = config.masterAuth; })
++            (lib.mkIf (config.requirePass != null) { requirepass = config.requirePass; })
+           ];
+         }));
+         description = "Configuration of multiple `redis-server` instances.";

@@ -1,17 +1,17 @@
-From: "nadir-ishiguro" <nadir-ishiguro@users.noreply.github.com>
+From: "Patryk27" <Patryk27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pcloud: 1.14.7 -> 1.14.8
-Date: Tue, 10 Dec 2024 20:27:25 +0000
-Message-ID: <356202.c2532805730@nixpkgs.nixlore.dev>
+Date: Tue, 10 Dec 2024 20:51:18 +0000
+Message-ID: <356202.c2532863096@nixpkgs.nixlore.dev>
 In-Reply-To: <356202@nixpkgs.nixlore.dev>
 References: <356202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356202#issuecomment-2532805730
-X-GitHub-Login: nadir-ishiguro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356202#issuecomment-2532863096
+X-GitHub-Login: Patryk27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The [temporary fix that's been posted before](https://gist.github.com/zarelit/c71518fe1272703788d3b5f570ef12e9) stopped working for me with 1.14.8.
+Hi, thanks for reporting - I'll take a look tomorrow!
 
-Just verified that everything still works if I revert to 1.14.7. Should I open an issue for that?
+You can create a separate issue if you have a minute, will be easier to track (just ping me there once you do it).

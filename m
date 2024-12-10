@@ -1,43 +1,43 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python312Packages.rns: 0.8.6 -> 0.8.7
-Date: Tue, 10 Dec 2024 15:34:17 +0000
-Message-ID: <363954.patch.dfe822b99bf6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python312Packages.nomadnet: 0.5.4 -> 0.5.5
+Date: Tue, 10 Dec 2024 15:34:18 +0000
+Message-ID: <363954.patch.c3bf5330e34c@nixpkgs.nixlore.dev>
 In-Reply-To: <363954@nixpkgs.nixlore.dev>
 References: <363954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363954/commits/dfe822b99bf691b53bc66a24c6bf80d2f7ea802f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363954/commits/c3bf5330e34c438311186c6d7fed6ccb0cbb5d2f
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/markqvist/Reticulum/compare/refs/tags/0.8.6...0.8.7
+Diff: https://github.com/markqvist/NomadNet/compare/refs/tags/0.5.4...0.5.5
 
-Changelog: https://github.com/markqvist/Reticulum/releases/tag/0.8.7
+Changelog: https://github.com/markqvist/NomadNet/releases/tag/0.5.5
 ---
- pkgs/development/python-modules/rns/default.nix | 4 ++--
+ pkgs/development/python-modules/nomadnet/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/rns/default.nix b/pkgs/development/python-modules/rns/default.nix
-index 69a879ad6557..c06a270e73bc 100644
---- a/pkgs/development/python-modules/rns/default.nix
-+++ b/pkgs/development/python-modules/rns/default.nix
-@@ -13,7 +13,7 @@
+diff --git a/pkgs/development/python-modules/nomadnet/default.nix b/pkgs/development/python-modules/nomadnet/default.nix
+index 1e0472fb7802..e8106dd87b3a 100644
+--- a/pkgs/development/python-modules/nomadnet/default.nix
++++ b/pkgs/development/python-modules/nomadnet/default.nix
+@@ -12,7 +12,7 @@
  
  buildPythonPackage rec {
-   pname = "rns";
--  version = "0.8.6";
-+  version = "0.8.7";
+   pname = "nomadnet";
+-  version = "0.5.4";
++  version = "0.5.5";
    pyproject = true;
  
    disabled = pythonOlder "3.7";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
+@@ -21,7 +21,7 @@ buildPythonPackage rec {
      owner = "markqvist";
-     repo = "Reticulum";
+     repo = "NomadNet";
      rev = "refs/tags/${version}";
--    hash = "sha256-LvtiK/j6EuXqBOj04x6aWoLOfhukFQxVsEzT/SWvcHU=";
-+    hash = "sha256-QDX+pOzn4o3gNL16e/26VYQAROChxAT5eEFcsokg7uc=";
+-    hash = "sha256-4dHxwTHDe8aE/FFtf9jhOO1Wf3uU7KjBa/ngj8o5iMY=";
++    hash = "sha256-uT5W/jea6vQ3XvtaTFcgvUz6K7FB3rEhtZGpjm0w7WY=";
    };
  
-   patches = [
+   build-system = [ setuptools ];

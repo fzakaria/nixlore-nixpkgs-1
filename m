@@ -1,49 +1,49 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "Victor Engmark" <victor@engmark.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [24.11] Fix cupsd ShellCheck issues
-Date: Tue, 10 Dec 2024 16:05:56 +0000
-Message-ID: <363968@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/printing: fix ShellCheck issues
+Date: Tue, 10 Dec 2024 16:05:57 +0000
+Message-ID: <363968.patch.70d961e65d9e@nixpkgs.nixlore.dev>
+In-Reply-To: <363968@nixpkgs.nixlore.dev>
+References: <363968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363968
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363968/commits/70d961e65d9ef2c85528b4a6fc749253c62637ed
 X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a backport of #357447 and #360022.
+ShellCheck reports the following:
 
-I'm not entirely sure of the process for requesting backport of someone else's PRs...
+> SC2174 (warning): When used with -p, -m only applies to the deepest
+> directory.
 
-## Things done
+Avoid this warning by splitting `mkdir -m MODE -p DIR` into
+`(umask MASK && mkdir -p DIR)`.
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit bfe7bb410f3cad92dd291ba3a97831f7aa04972e)
 ---
+ nixos/modules/services/printing/cupsd.nix | 9 +++------
+ 1 file changed, 3 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/363968
-base-commit: d4b1a42c8806fa49e8bffc9bbe83b031163fde3d
+diff --git a/nixos/modules/services/printing/cupsd.nix b/nixos/modules/services/printing/cupsd.nix
+index a1fb0b3951e4..c916839f126c 100644
+--- a/nixos/modules/services/printing/cupsd.nix
++++ b/nixos/modules/services/printing/cupsd.nix
+@@ -384,14 +384,11 @@ in
+         preStart = lib.optionalString cfg.stateless ''
+           rm -rf /var/cache/cups /var/lib/cups /var/spool/cups
+         '' + ''
+-            mkdir -m 0700 -p /var/cache/cups
+-            mkdir -m 0700 -p /var/spool/cups
+-            mkdir -m 0755 -p ${cfg.tempDir}
+-
+-            mkdir -m 0755 -p /var/lib/cups
++            (umask 077 && mkdir -p /var/cache/cups /var/spool/cups)
++            (umask 022 && mkdir -p ${cfg.tempDir} /var/lib/cups)
+             # While cups will automatically create self-signed certificates if accessed via TLS,
+             # this directory to store the certificates needs to be created manually.
+-            mkdir -m 0700 -p /var/lib/cups/ssl
++            (umask 077 && mkdir -p /var/lib/cups/ssl)
+ 
+             # Backwards compatibility
+             if [ ! -L /etc/cups ]; then

@@ -1,48 +1,46 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "r-vdp" <ramses@well-founded.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] switch-to-configuration-ng: fix clippy issues and run clippy in drv
-Date: Tue, 10 Dec 2024 13:12:11 +0000
-Message-ID: <363912@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] switch-to-configuration-ng: add clippy config
+Date: Tue, 10 Dec 2024 13:12:12 +0000
+Message-ID: <363912.patch.c065a4101962@nixpkgs.nixlore.dev>
+In-Reply-To: <363912@nixpkgs.nixlore.dev>
+References: <363912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363912
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363912/commits/c065a4101962eb43ded3cc6b80cc6109d3e4a1a5
 X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-Relaunch #340803, but also run clippy in the check phase.
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/sw/switch-to-configuration-ng/src/src/main.rs | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/363912
-base-commit: e09964d017754a834c6ea18691ab03fd79a8a5e9
+diff --git a/pkgs/by-name/sw/switch-to-configuration-ng/src/src/main.rs b/pkgs/by-name/sw/switch-to-configuration-ng/src/src/main.rs
+index 489259700d21..5022858b5236 100644
+--- a/pkgs/by-name/sw/switch-to-configuration-ng/src/src/main.rs
++++ b/pkgs/by-name/sw/switch-to-configuration-ng/src/src/main.rs
+@@ -1,3 +1,7 @@
++#![deny(clippy::all)]
++#![allow(clippy::too_many_arguments)]
++#![allow(clippy::type_complexity)]
++
+ use std::{
+     cell::RefCell,
+     collections::HashMap,
+@@ -33,6 +37,7 @@ mod systemd_manager {
+     #![allow(non_camel_case_types)]
+     #![allow(non_snake_case)]
+     #![allow(unused)]
++    #![allow(clippy::all)]
+     include!(concat!(env!("OUT_DIR"), "/systemd_manager.rs"));
+ }
+ 
+@@ -41,6 +46,7 @@ mod logind_manager {
+     #![allow(non_camel_case_types)]
+     #![allow(non_snake_case)]
+     #![allow(unused)]
++    #![allow(clippy::all)]
+     include!(concat!(env!("OUT_DIR"), "/logind_manager.rs"));
+ }
+ 

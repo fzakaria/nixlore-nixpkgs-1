@@ -1,15 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] nixos-option: cleanup and linting
-Date: Tue, 10 Dec 2024 16:05:12 +0000
-Message-ID: <355748.c2532158197@nixpkgs.nixlore.dev>
-In-Reply-To: <355748@nixpkgs.nixlore.dev>
-References: <355748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] doc/manpage-urls.json: sort alphabetically
+Date: Tue, 10 Dec 2024 17:42:09 +0000
+Message-ID: <355678.c2532399828@nixpkgs.nixlore.dev>
+In-Reply-To: <355678@nixpkgs.nixlore.dev>
+References: <355678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355748#issuecomment-2532158197
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355678#issuecomment-2532399828
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This links the tests for nixos-option so it's more obvious what to tests: https://github.com/NixOS/nixpkgs/pull/363967
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4942

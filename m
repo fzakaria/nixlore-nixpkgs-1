@@ -1,41 +1,26 @@
-From: "luzpaz" <luzpaz@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_calculix_2.19_=E2=86=92_2.22?=
-Date: Tue, 10 Dec 2024 13:45:21 +0000
-Message-ID: <363926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tile38: 1.33.4 -> 1.34.0
+Date: Tue, 10 Dec 2024 13:47:09 +0000
+Message-ID: <363806.c2531683888@nixpkgs.nixlore.dev>
+In-Reply-To: <363806@nixpkgs.nixlore.dev>
+References: <363806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/363926
-X-GitHub-Login: luzpaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363806#issuecomment-2531683888
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Package Information
+## `nixpkgs-review` result
 
-- Package name: calculix
-- Latest released version: 2.22
-- Current version on the unstable channel: 2.19
-- Current version on the stable/release channel: 2.19
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-## Checklist
-
-- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)  
-
-## Notify maintainers
-
-@gebner  
-- **Note:** there is an open request to split this package #287052
+Command: `nixpkgs-review pr 363806`
 
 ---
+### `x86_64-darwin`
 
-Note for maintainers: Please tag this issue in your PR.
+  :white_check_mark: 1 package built:
 
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/363926
+- tile38

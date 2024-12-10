@@ -1,39 +1,27 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/hydra: fix hydra-compress-logs choking up on quoting when using zstd
-Date: Tue, 10 Dec 2024 17:01:46 +0000
-Message-ID: <363980.patch.eb46f107af50@nixpkgs.nixlore.dev>
-In-Reply-To: <363980@nixpkgs.nixlore.dev>
-References: <363980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] multipass: 1.14.0 -> 1.15.0
+Date: Tue, 10 Dec 2024 17:02:25 +0000
+Message-ID: <363626.rc1878484317@nixpkgs.nixlore.dev>
+In-Reply-To: <363626.rc1878298181@nixpkgs.nixlore.dev>
+References: <363626@nixpkgs.nixlore.dev> <363626.rc1878298181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363980/commits/eb46f107af50a54d18a9dcc6c8f9327e05507941
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363626#discussion_r1878484317
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../services/continuous-integration/hydra/default.nix     | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/by-name/mu/multipass/multipassd.nix b/pkgs/by-name/mu/multipass/multipassd.nix
+> @@ -118,27 +107,27 @@ stdenv.mkDerivation {
+> [...]
+> -  # We'll build the flutter application seperately using buildFlutterApplication
+> +  # We'll build the flutter application separately using buildFlutterApplication
+>    cmakeFlags = [ "-DMULTIPASS_ENABLE_FLUTTER_GUI=false" ];
+>  
+>    buildInputs = [
+>      gtest
+> +    kdePackages.qtbase
+> +    kdePackages.qtwayland
 
-diff --git a/nixos/modules/services/continuous-integration/hydra/default.nix b/nixos/modules/services/continuous-integration/hydra/default.nix
-index 45d6b2428a46..456bd136d1d9 100644
---- a/nixos/modules/services/continuous-integration/hydra/default.nix
-+++ b/nixos/modules/services/continuous-integration/hydra/default.nix
-@@ -515,12 +515,12 @@ in
-           ''
-             set -eou pipefail
-             compression=$(sed -nr 's/compress_build_logs_compression = ()/\1/p' ${baseDir}/hydra.conf)
--            if [[ $compression == "" ]]; then
--              compression="bzip2"
-+            if [[ $compression == "" || $compression == bzip2 ]]; then
-+              compressionCmd=(bzip2)
-             elif [[ $compression == zstd ]]; then
--              compression="zstd --rm"
-+              compressionCmd=(zstd --rm)
-             fi
--            find ${baseDir}/build-logs -type f -name "*.drv" -mtime +3 -size +0c -print0 | xargs -0 -r "$compression" --force --quiet
-+            find ${baseDir}/build-logs -type f -name "*.drv" -mtime +3 -size +0c -print0 | xargs -0 -r "''${compressionCmd[@]}" --force --quiet
-           '';
-         startAt = "Sun 01:45";
-         serviceConfig.Slice = "system-hydra.slice";
+Okay, figured it out. Using `qt6.qtbase` etc now.

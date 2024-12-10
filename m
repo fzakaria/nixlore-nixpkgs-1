@@ -1,15 +1,30 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] doc/manpage-urls.json: sort alphabetically
-Date: Tue, 10 Dec 2024 21:36:45 +0000
-Message-ID: <355678.c2532941924@nixpkgs.nixlore.dev>
-In-Reply-To: <355678@nixpkgs.nixlore.dev>
-References: <355678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] amulet-map-editor: init at 0.10.37
+Date: Tue, 10 Dec 2024 23:17:14 +0000
+Message-ID: <356035.rc1879055416@nixpkgs.nixlore.dev>
+In-Reply-To: <356035.patch.be117c4c51c2@nixpkgs.nixlore.dev>
+References: <356035@nixpkgs.nixlore.dev> <356035.patch.be117c4c51c2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355678#issuecomment-2532941924
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356035#discussion_r1879055416
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nice!
+> diff --git a/pkgs/by-name/am/amulet-map-editor/package.nix b/pkgs/by-name/am/amulet-map-editor/package.nix
+> @@ -0,0 +1,68 @@
+> [...]
+> +    numpy
+> +  ];
+> +
+> +  buildInputs = [ gtk3 ];
+> +
+> +  dependencies = with python3.pkgs; [
+> +    pillow
+> +    wxpython
+
+```suggestion
+    wxpython
+    numpy
+```

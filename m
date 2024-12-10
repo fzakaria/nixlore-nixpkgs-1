@@ -1,27 +1,15 @@
-From: "ob7" <ob7@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tenere: init at 0.11.2
-Date: Tue, 10 Dec 2024 05:20:19 +0000
-Message-ID: <363556.rc1877334574@nixpkgs.nixlore.dev>
-In-Reply-To: <363556.rc1876880523@nixpkgs.nixlore.dev>
-References: <363556@nixpkgs.nixlore.dev> <363556.rc1876880523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-24.11] matomo_5: 5.1.1 -> 5.1.2
+Date: Tue, 10 Dec 2024 05:21:31 +0000
+Message-ID: <363745.merged.1733808091@nixpkgs.nixlore.dev>
+In-Reply-To: <363745@nixpkgs.nixlore.dev>
+References: <363745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363556#discussion_r1877334574
-X-GitHub-Login: ob7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363745
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/te/tenere/package.nix b/pkgs/by-name/te/tenere/package.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +  '';
-> +
-> +  requiredSystemFeatures = [ "big-parallel" ]; # fat LTO requires ~3.4GB RAM
-> +
-> +  meta = with lib; {
-> +    description = "Terminal interface for large language models (LLMs)";
-> +    homepage = "https://github.com/pythops/tenere";
-> +    platforms = [ "x86_64-linux" ];
-
-x86_64 was the only system I had tested on locally.  I'll remove declaring the platform here and see if any platforms fail to build during the automated PR tests
+Merged into release-24.11 as a0f3e10d94359665dba45b71b4227b0aeb851f8e.

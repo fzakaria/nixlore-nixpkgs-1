@@ -1,79 +1,106 @@
 From: =?utf-8?q?Jan_van_Br=C3=BCgge?= <supermanitu@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] python3Packages.drf-orjson-renderer: init at 1.7.3
-Date: Tue, 10 Dec 2024 13:58:07 +0000
-Message-ID: <363930.patch.6c5c370f5ea4@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] python3Packages.python-kadmin-rs: init at 0.5.2
+Date: Tue, 10 Dec 2024 13:58:08 +0000
+Message-ID: <363930.patch.14f5d0dd5c89@nixpkgs.nixlore.dev>
 In-Reply-To: <363930@nixpkgs.nixlore.dev>
 References: <363930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363930/commits/6c5c370f5ea49a31b4bbb1d67a4a3e4a92c428cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363930/commits/14f5d0dd5c89159b105889f98e718183d09acc4a
 X-GitHub-Login: jvanbruegge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../drf-orjson-renderer/default.nix           | 40 +++++++++++++++++++
+ .../python-kadmin-rs/default.nix              | 67 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/development/python-modules/drf-orjson-renderer/default.nix
+ 2 files changed, 69 insertions(+)
+ create mode 100644 pkgs/development/python-modules/python-kadmin-rs/default.nix
 
-diff --git a/pkgs/development/python-modules/drf-orjson-renderer/default.nix b/pkgs/development/python-modules/drf-orjson-renderer/default.nix
+diff --git a/pkgs/development/python-modules/python-kadmin-rs/default.nix b/pkgs/development/python-modules/python-kadmin-rs/default.nix
 new file mode 100644
-index 000000000000..a234c66c9929
+index 000000000000..25acb0f5eea7
 --- /dev/null
-+++ b/pkgs/development/python-modules/drf-orjson-renderer/default.nix
-@@ -0,0 +1,40 @@
++++ b/pkgs/development/python-modules/python-kadmin-rs/default.nix
+@@ -0,0 +1,67 @@
 +{
 +  lib,
-+  buildPythonPackage,
++  pkgs,
 +  fetchFromGitHub,
++  rustPlatform,
++  pythonImportsCheckHook,
++  buildPythonPackage,
++
++  cargo,
++  rustc,
++  pkg-config,
++  sccache,
 +  setuptools,
-+  django,
-+  djangorestframework,
-+  orjson,
++  setuptools-rust,
++  setuptools-scm,
 +}:
 +
-+buildPythonPackage {
-+  pname = "drf-orjson-renderer";
-+  version = "1.7.3";
++buildPythonPackage rec {
++  pname = "python-kadmin-rs";
++  version = "0.5.2";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "brianjbuck";
-+    repo = "drf_orjson_renderer";
-+    rev = "8885ef748f0152927106ee068375429774a519df";
-+    hash = "sha256-opC7KcuTg7kdl8xy8H8ZszJb5nn8vJCpRUUIizdnYqU=";
++    owner = "authentik-community";
++    repo = "kadmin-rs";
++    rev = "kadmin/version/${version}";
++    hash = "sha256-5sbYnEoT0/3BTJBipEy+DpIDbX6mRIpAE6CuAoJ5bw4=";
 +  };
 +
-+  build-system = [ setuptools ];
++  cargoDeps = rustPlatform.fetchCargoTarball {
++    inherit src;
++    hash = "sha256-QLj7RDoyn8QzExUSnofT8XqHZmh72j87HlzOksBvk7Q=";
++  };
 +
-+  doCheck = false; # Tests are broken upstream (https://github.com/brianjbuck/drf_orjson_renderer/pull/26)
-+  dependencies = [
-+    django
-+    djangorestframework
-+    orjson
++  buildInputs = [
++    pkgs.krb5
 +  ];
 +
-+  pythonImportsCheck = [ "drf_orjson_renderer" ];
++  nativeBuildInputs = [
++    sccache
++    pkg-config
++    pythonImportsCheckHook
++    rustPlatform.bindgenHook
++    rustPlatform.cargoSetupHook
++    cargo
++    rustc
++  ];
++
++  build-system = [
++    setuptools
++    setuptools-rust
++    setuptools-scm
++  ];
++
++  pythonImportsCheck = [
++    "kadmin"
++    "kadmin_local"
++  ];
 +
 +  meta = {
-+    description = "JSON renderer and parser for Django Rest Framework using the orjson library";
-+    homepage = "https://github.com/brianjbuck/drf_orjson_renderer";
++    description = "Rust and Python interfaces to the Kerberos administration interface (kadm5)";
++    homepage = "https://github.com/authentik-community/kadmin-rs";
++    changelog = "https://github.com/authentik-community/kadmin-rs/releases/tag/kadmin%2Fversion%2F${version}";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ jvanbruegge ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1a026f7d4d41..74c64f2cee49 100644
+index 74c64f2cee49..3f9780d093da 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3873,6 +3873,8 @@ self: super: with self; {
+@@ -10725,6 +10725,8 @@ self: super: with self; {
  
-   drf-nested-routers = callPackage ../development/python-modules/drf-nested-routers { };
+   python-juicenet = callPackage ../development/python-modules/python-juicenet { };
  
-+  drf-orjson-renderer = callPackage ../development/python-modules/drf-orjson-renderer { };
++  python-kadmin-rs = callPackage ../development/python-modules/python-kadmin-rs { };
 +
-   drf-spectacular = callPackage ../development/python-modules/drf-spectacular { };
+   python-kasa = callPackage ../development/python-modules/python-kasa { };
  
-   drf-spectacular-sidecar = callPackage ../development/python-modules/drf-spectacular-sidecar { };
+   python-keycloak = callPackage ../development/python-modules/python-keycloak { };

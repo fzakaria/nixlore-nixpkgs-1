@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "itepastra" <itepastra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python312Packages.nicegui: init at 2.5.0
-Date: Tue, 10 Dec 2024 10:54:01 +0000
-Message-ID: <352189.merged.1733828041@nixpkgs.nixlore.dev>
-In-Reply-To: <352189@nixpkgs.nixlore.dev>
-References: <352189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnupg: 2.4.5 -> 2.4.7
+Date: Tue, 10 Dec 2024 11:33:58 +0000
+Message-ID: <352434.c2531315768@nixpkgs.nixlore.dev>
+In-Reply-To: <352434@nixpkgs.nixlore.dev>
+References: <352434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352189
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352434#issuecomment-2531315768
+X-GitHub-Login: itepastra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 865ea49927b8470230308e58dcf9bac312a373c4.
+I've rebased on the current staging branch to get the new CI, no other changes

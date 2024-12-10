@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-lovelace-modules.sankey-chart: 3.5.0 -> 3.6.0
-Date: Tue, 10 Dec 2024 13:22:40 +0000
-Message-ID: <363916.merged.1733836960@nixpkgs.nixlore.dev>
-In-Reply-To: <363916@nixpkgs.nixlore.dev>
-References: <363916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osu-lazer: add native Wayland option
+Date: Tue, 10 Dec 2024 13:23:30 +0000
+Message-ID: <363908.r2492310786@nixpkgs.nixlore.dev>
+In-Reply-To: <363908@nixpkgs.nixlore.dev>
+References: <363908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363916
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363908#pullrequestreview-2492310786
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0101e48c8f2e2f6d5f41b06bc5e476867fcca798.
+Changes requested.
+
+What about `osu-lazer-bin` package?

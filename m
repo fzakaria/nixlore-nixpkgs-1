@@ -1,19 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wireshark: fix build on darwin
-Date: Tue, 10 Dec 2024 07:21:45 +0000
-Message-ID: <363544.r2491247766@nixpkgs.nixlore.dev>
-In-Reply-To: <363544@nixpkgs.nixlore.dev>
-References: <363544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.llama-cpp-python: 0.3.1 -> 0.3.2
+Date: Tue, 10 Dec 2024 07:53:31 +0000
+Message-ID: <363339.c2530709367@nixpkgs.nixlore.dev>
+In-Reply-To: <363339@nixpkgs.nixlore.dev>
+References: <363339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363544#pullrequestreview-2491247766
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363339#issuecomment-2530709367
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> yeah, i never tried to get it working on darwin, so any help appreciated
 
-LGTM.
-
-Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
+I have marked it as darwin because I don't have enough time to look into it. Is that fine for you ?

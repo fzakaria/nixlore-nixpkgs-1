@@ -1,27 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] multipass: 1.14.0 -> 1.15.0
-Date: Tue, 10 Dec 2024 15:18:41 +0000
-Message-ID: <363626.rc1878298181@nixpkgs.nixlore.dev>
-In-Reply-To: <363626.patch.e5fd403ad011@nixpkgs.nixlore.dev>
-References: <363626@nixpkgs.nixlore.dev> <363626.patch.e5fd403ad011@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] nexusmods-app: fix passthru tests
+Date: Tue, 10 Dec 2024 15:18:43 +0000
+Message-ID: <363950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363626#discussion_r1878298181
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363950
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mu/multipass/multipassd.nix b/pkgs/by-name/mu/multipass/multipassd.nix
-> @@ -118,27 +107,27 @@ stdenv.mkDerivation {
-> [...]
-> -  # We'll build the flutter application seperately using buildFlutterApplication
-> +  # We'll build the flutter application separately using buildFlutterApplication
->    cmakeFlags = [ "-DMULTIPASS_ENABLE_FLUTTER_GUI=false" ];
->  
->    buildInputs = [
->      gtest
-> +    kdePackages.qtbase
-> +    kdePackages.qtwayland
+Bot-based backport to `release-24.11`, triggered by a label in #354018.
 
-I don't think that is intended to be used like that. Please stay to the things under qt
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/363950
+base-commit: d4b1a42c8806fa49e8bffc9bbe83b031163fde3d

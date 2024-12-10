@@ -1,21 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dotnet: improve EOL evaluation errors
-Date: Tue, 10 Dec 2024 22:49:20 +0000
-Message-ID: <363439.r2493843942@nixpkgs.nixlore.dev>
-In-Reply-To: <363439@nixpkgs.nixlore.dev>
-References: <363439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] electron{-source,-bin,-chromedriver}: updates
+Date: Tue, 10 Dec 2024 23:23:46 +0000
+Message-ID: <363541.merged.1733873026@nixpkgs.nixlore.dev>
+In-Reply-To: <363541@nixpkgs.nixlore.dev>
+References: <363541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363439#pullrequestreview-2493843942
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363541
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I didn't do in-depth testing but the diff generally LGTM.
-
-This should be improved:
-
-Reviewed-by: Atemu <Atemu@users.noreply.github.com>
+Merged into master as ea8474c17e52a4aa35f1abb94c4c4ac098c516ba.

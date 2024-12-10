@@ -1,17 +1,19 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "eureka-cpu" <eureka-cpu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yao-pkg: init at 6.1.1
-Date: Mon, 09 Dec 2024 23:10:48 +0000
-Message-ID: <362297.r2490321041@nixpkgs.nixlore.dev>
-In-Reply-To: <362297@nixpkgs.nixlore.dev>
-References: <362297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gruvbox-plus-icons: 5.5.0 -> 6.0.2
+Date: Tue, 10 Dec 2024 02:40:24 +0000
+Message-ID: <362406.c2530105579@nixpkgs.nixlore.dev>
+In-Reply-To: <362406@nixpkgs.nixlore.dev>
+References: <362406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362297#pullrequestreview-2490321041
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362406#issuecomment-2530105579
+X-GitHub-Login: eureka-cpu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> There were some changes pushed recently that fix some breakage and some incorrect icons. The hash may have changed, not sure.
+> 
+> See [SylEleuth/gruvbox-plus-icon-pack#112 (comment)](https://github.com/SylEleuth/gruvbox-plus-icon-pack/discussions/112#discussioncomment-11493420)
 
-Reviewed-by: pluiedev <pluiedev@users.noreply.github.com>
+It seems a new release was cut with the aforementioned fixes, v6.0.2

@@ -1,77 +1,38 @@
 From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/2]_sealcurses:_2023-02-06_=E2=86=92_2024-12-02?=
-Date: Tue, 10 Dec 2024 17:49:34 +0000
-Message-ID: <363997.patch.aa4894e388ad@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_2/2]_lagrange:_1.18.3_=E2=86=92_1.18.4?=
+Date: Tue, 10 Dec 2024 17:49:35 +0000
+Message-ID: <363997.patch.4e5452adc436@nixpkgs.nixlore.dev>
 In-Reply-To: <363997@nixpkgs.nixlore.dev>
 References: <363997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363997/commits/aa4894e388adeeb82aaac777e4382b9d198f4d57
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363997/commits/4e5452adc436d493a5b92a607fea7483af8301c5
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/se/sealcurses/package.nix | 38 ++++++++++++++++++--------
- 1 file changed, 26 insertions(+), 12 deletions(-)
+ pkgs/applications/networking/browsers/lagrange/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/se/sealcurses/package.nix b/pkgs/by-name/se/sealcurses/package.nix
-index ad1eb0bb276d..efc40858f655 100644
---- a/pkgs/by-name/se/sealcurses/package.nix
-+++ b/pkgs/by-name/se/sealcurses/package.nix
-@@ -1,28 +1,42 @@
--{ lib, stdenv, fetchFromGitea, cmake, pkg-config, ncurses, the-foundation }:
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitea,
-+  cmake,
-+  pkg-config,
-+  ncurses,
-+  the-foundation,
-+}:
+diff --git a/pkgs/applications/networking/browsers/lagrange/default.nix b/pkgs/applications/networking/browsers/lagrange/default.nix
+index c91d9d1fe91c..80a741f76382 100644
+--- a/pkgs/applications/networking/browsers/lagrange/default.nix
++++ b/pkgs/applications/networking/browsers/lagrange/default.nix
+@@ -22,13 +22,13 @@
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation {
-   pname = "sealcurses";
--  version = "unstable-2023-02-06"; # No release yet
-+  version = "0-unstable-2024-12-02"; # No release yet
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "lagrange";
+-  version = "1.18.3";
++  version = "1.18.4";
  
-   src = fetchFromGitea {
-     domain = "git.skyjake.fi";
+   src = fetchFromGitHub {
      owner = "skyjake";
--    repo = pname;
--    rev = "e11026ca34b03c5ab546512f82a6f705d0c29e95";
--    hash = "sha256-N+Tvg2oIcfa68FC7rKuLxGgEKz1oBEEb8NGCiBuZ8y4=";
-+    repo = "sealcurses";
-+    rev = "310348a6b88678a47d371c7edfcc1e8c76ca1677";
-+    hash = "sha256-SEK3w6pVrYi+h2l5RuULpORYPnm8H78lEVR01cMkku0=";
+     repo = "lagrange";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-ewpSZD+pCr6gbzT+4lW2+6tssPNLq4rqgUx7p8IsjIY=";
++    hash = "sha256-Bty2TRL5blduhucYmI6x3RZVdgrY0/7Dtm5kgQ2N3ec=";
    };
  
--  nativeBuildInputs = [ cmake pkg-config ];
-+  nativeBuildInputs = [
-+    cmake
-+    pkg-config
-+  ];
- 
--  buildInputs = [ ncurses the-foundation ];
-+  buildInputs = [
-+    ncurses
-+    the-foundation
-+  ];
- 
-   cmakeFlags = [ "-DCMAKE_INSTALL_LIBDIR=lib" ];
- 
--  meta = with lib; {
-+  meta = {
-     description = "SDL Emulation and Adaptation Layer for Curses (ncursesw)";
-     homepage = "https://git.skyjake.fi/skyjake/sealcurses";
--    license = licenses.bsd2;
--    maintainers = with maintainers; [ sikmir ];
--    platforms = platforms.unix;
-+    license = lib.licenses.bsd2;
-+    maintainers = with lib.maintainers; [ sikmir ];
-+    platforms = lib.platforms.unix;
-   };
- }
+   nativeBuildInputs = [

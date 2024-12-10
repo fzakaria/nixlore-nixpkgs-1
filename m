@@ -1,15 +1,27 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "ob7" <ob7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] brygada-1918: init at 3.006
-Date: Tue, 10 Dec 2024 05:27:56 +0000
-Message-ID: <363767.c2530441812@nixpkgs.nixlore.dev>
-In-Reply-To: <363767@nixpkgs.nixlore.dev>
-References: <363767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tenere: init at 0.11.2
+Date: Tue, 10 Dec 2024 05:28:50 +0000
+Message-ID: <363556.rc1877341574@nixpkgs.nixlore.dev>
+In-Reply-To: <363556.rc1876873949@nixpkgs.nixlore.dev>
+References: <363556@nixpkgs.nixlore.dev> <363556.rc1876873949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363767#issuecomment-2530441812
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363556#discussion_r1877341574
+X-GitHub-Login: ob7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Feel free to ping me in a couple days if no other reviews come along
+> diff --git a/pkgs/by-name/te/tenere/package.nix b/pkgs/by-name/te/tenere/package.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +  rustPlatform,
+> +  fetchFromGitHub,
+> +  makeWrapper,
+> +}:
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "tenere";
+> +  rev = "0f3181a";
+> +  version = "0.11.2-${rev}";
+
+Thanks for pointing that out.  Question, does this mean the package ends up in nixos-unstable rather than release-25.05 for example?

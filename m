@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "justDeeevin" <justDeeevin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] v2ray-domain-list-community: 20241112092643 -> 20241210004721
-Date: Tue, 10 Dec 2024 03:58:52 +0000
-Message-ID: <363808.merged.1733803132@nixpkgs.nixlore.dev>
-In-Reply-To: <363808@nixpkgs.nixlore.dev>
-References: <363808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] syspower: init at 0-unstable-2024-12-12
+Date: Tue, 10 Dec 2024 04:01:07 +0000
+Message-ID: <363716.c2530228114@nixpkgs.nixlore.dev>
+In-Reply-To: <363716@nixpkgs.nixlore.dev>
+References: <363716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363808
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363716#issuecomment-2530228114
+X-GitHub-Login: justDeeevin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 81bf92cde14004e48c73676b631d24136594954a.
+Thank you for your help here! This is my first time adding a package.

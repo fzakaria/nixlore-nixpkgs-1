@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Guekka" <Guekka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] subversion: 1.14.4 -> 1.14.5
-Date: Tue, 10 Dec 2024 08:52:04 +0000
-Message-ID: <363461.c2530848022@nixpkgs.nixlore.dev>
-In-Reply-To: <363461@nixpkgs.nixlore.dev>
-References: <363461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vcpkg: 2024.10.21 -> 2024.11.16
+Date: Tue, 10 Dec 2024 09:11:17 +0000
+Message-ID: <363143.c2530911059@nixpkgs.nixlore.dev>
+In-Reply-To: <363143@nixpkgs.nixlore.dev>
+References: <363143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363461#issuecomment-2530848022
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363143#issuecomment-2530911059
+X-GitHub-Login: Guekka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #363850
+@gracicot We can now merge ourselves using the following command. For simple updates such as this one, I don't think we need more than one approval
+
+@NixOS/nixpkgs-merge-bot merge

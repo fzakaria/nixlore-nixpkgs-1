@@ -1,19 +1,22 @@
-From: "akgrant43" <akgrant43@users.noreply.github.com>
+From: "fedeinthemix" <fedeinthemix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lunarvim: fix alias neovim is still in node-packages.nix
-Date: Tue, 10 Dec 2024 05:44:24 +0000
-Message-ID: <357119.c2530475705@nixpkgs.nixlore.dev>
-In-Reply-To: <357119@nixpkgs.nixlore.dev>
-References: <357119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] arpack: add ISO C binding and top arpack-mpi attribute
+Date: Tue, 10 Dec 2024 07:51:39 +0000
+Message-ID: <357259.rc1877521045@nixpkgs.nixlore.dev>
+In-Reply-To: <357259.rc1876328532@nixpkgs.nixlore.dev>
+References: <357259@nixpkgs.nixlore.dev> <357259.rc1876328532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357119#issuecomment-2530475705
-X-GitHub-Login: akgrant43
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357259#discussion_r1877521045
+X-GitHub-Login: fedeinthemix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > I hit the issue in 24.11, like @olafkfreund. Given the severity, shouldn't this be submitted for backporting to 24.11? I guess I can create the PR if appropriate (I haven't done created a PR for a backport before).
-> 
-> see #363809
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -1738,6 +1738,8 @@ with pkgs;
+>      stdenv = gccStdenv;
+>    };
+>  
+> +  arpack-mpi = callPackage ../by-name/ar/arpack/package.nix { useMpi = true; };
 
-Thanks!
+Good suggestion. I'll push an update commit.

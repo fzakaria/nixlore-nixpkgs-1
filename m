@@ -1,19 +1,17 @@
 From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.albumentations: 1.4.20 -> 1.4.22
-Date: Tue, 10 Dec 2024 00:18:25 +0000
-Message-ID: <363443.r2490456654@nixpkgs.nixlore.dev>
-In-Reply-To: <363443@nixpkgs.nixlore.dev>
-References: <363443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.multiscale-spatial-image: 2.0.1 -> 2.0.2
+Date: Tue, 10 Dec 2024 00:19:22 +0000
+Message-ID: <363271.r2490457611@nixpkgs.nixlore.dev>
+In-Reply-To: <363271@nixpkgs.nixlore.dev>
+References: <363271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363443#pullrequestreview-2490456654
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363271#pullrequestreview-2490457611
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
-
-LGTM, thanks for addition of `simsimd`.
 
 Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>

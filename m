@@ -1,27 +1,27 @@
 From: "vlaci" <vlaci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] unblob: init at 25.1.8
-Date: Tue, 10 Dec 2024 10:39:23 +0000
-Message-ID: <345554.rc1877838668@nixpkgs.nixlore.dev>
-In-Reply-To: <345554.rc1877809518@nixpkgs.nixlore.dev>
-References: <345554@nixpkgs.nixlore.dev> <345554.rc1877809518@nixpkgs.nixlore.dev>
+Date: Tue, 10 Dec 2024 10:39:41 +0000
+Message-ID: <345554.rc1877839452@nixpkgs.nixlore.dev>
+In-Reply-To: <345554.rc1877808236@nixpkgs.nixlore.dev>
+References: <345554@nixpkgs.nixlore.dev> <345554.rc1877808236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345554#discussion_r1877838668
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345554#discussion_r1877839452
 X-GitHub-Login: vlaci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyfatfs/default.nix b/pkgs/development/python-modules/pyfatfs/default.nix
-> @@ -0,0 +1,51 @@
+> diff --git a/pkgs/development/python-modules/unblob-native/default.nix b/pkgs/development/python-modules/unblob-native/default.nix
+> @@ -0,0 +1,45 @@
 > [...]
+> +    repo = "unblob-native";
+> +    tag = "v${version}";
+> +    hash = "sha256-jpaBxKuQNfU0I3kCs67mM5dzGURSSHvqymhk43P7xXk";
+> +  };
 > +
-> +  nativeCheckInputs = [
-> +    pytestCheckHook
-> +    pytest-mock
-> +  ];
-> +
-> +  env.SETUPTOOLS_SCM_PRETEND_VERSION = version;
-> +
+> +  cargoDeps = rustPlatform.importCargoLock {
+> +    lockFile = ./Cargo.lock;
+> +  };
 
-added
+changed to use `fetchCargoVendor`

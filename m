@@ -1,39 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] emacsPackages.lsp-bridge: 0-unstable-2024-11-14 -> 0-unstable-2024-12-09
-Date: Tue, 10 Dec 2024 16:25:44 +0000
-Message-ID: <363970.patch.9c8b1be6ecd4@nixpkgs.nixlore.dev>
-In-Reply-To: <363970@nixpkgs.nixlore.dev>
-References: <363970@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] jetbrains.plugins: fix adding JAR plugins
+Date: Tue, 10 Dec 2024 16:27:21 +0000
+Message-ID: <363971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363970/commits/9c8b1be6ecd49e64a89acdaac1667858a9b88a8e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363971
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../elisp-packages/manual-packages/lsp-bridge/default.nix   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #321247.
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/lsp-bridge/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/lsp-bridge/default.nix
-index 77b1c095f9b5..c077089f7551 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/lsp-bridge/default.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/lsp-bridge/default.nix
-@@ -30,13 +30,13 @@ let
- in
- melpaBuild {
-   pname = "lsp-bridge";
--  version = "0-unstable-2024-11-14";
-+  version = "0-unstable-2024-12-09";
- 
-   src = fetchFromGitHub {
-     owner = "manateelazycat";
-     repo = "lsp-bridge";
--    rev = "41530f4dfafa63ebb6b510cdcf2bef0e5757b56a";
--    hash = "sha256-oKLkc9Nt1SSXIOn2hjwjzACaAgMAcgghOvm7DwE0WOE=";
-+    rev = "520d253a00d360d7aa47d85a9c4a99ea6702acde";
-+    hash = "sha256-NQ7lkTC8JGfMAsDA//Zj8IGV03b2frOuHuvjRSVNGXE=";
-   };
- 
-   patches = [
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/363971
+base-commit: d4b1a42c8806fa49e8bffc9bbe83b031163fde3d

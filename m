@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] {flexcpp, bisoncpp}: adopt and update
-Date: Mon, 09 Dec 2024 23:04:52 +0000
-Message-ID: <347109.closed.1733785492@nixpkgs.nixlore.dev>
-In-Reply-To: <347109@nixpkgs.nixlore.dev>
-References: <347109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zen-browser: init at 1.0.1-a.22
+Date: Tue, 10 Dec 2024 15:56:22 +0000
+Message-ID: <347222.c2532135766@nixpkgs.nixlore.dev>
+In-Reply-To: <347222@nixpkgs.nixlore.dev>
+References: <347222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347109
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347222#issuecomment-2532135766
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Zen released a new version (aka beta) and I am working on a new pr, and Darwin support will be becoming soon.

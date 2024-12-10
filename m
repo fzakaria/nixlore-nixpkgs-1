@@ -1,15 +1,17 @@
-From: "hustlerone" <hustlerone@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: unl0kr for ZFS encryption
-Date: Sun, 08 Dec 2024 11:05:30 +0000
-Message-ID: <319449.c2525648387@nixpkgs.nixlore.dev>
-In-Reply-To: <319449@nixpkgs.nixlore.dev>
-References: <319449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] roddhjav-apparmor-rules: init at 0-unstable-2024-06-11
+Date: Tue, 10 Dec 2024 10:45:04 +0000
+Message-ID: <319286.c2531199804@nixpkgs.nixlore.dev>
+In-Reply-To: <319286@nixpkgs.nixlore.dev>
+References: <319286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/319449#issuecomment-2525648387
-X-GitHub-Login: hustlerone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319286#issuecomment-2531199804
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In fact, the password agent upstream has changed, and I might look at merging it with the unl0kr module (since it's bespoke, even though it should be functionally identical to the one we have on the module)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/apparmor-on-nixos-roadmap/57217/1

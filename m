@@ -1,19 +1,27 @@
-From: "jnsgruk" <jnsgruk@users.noreply.github.com>
+From: "gaelreyrol" <gaelreyrol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] multipass: 1.14.0 -> 1.15.0
-Date: Tue, 10 Dec 2024 07:54:48 +0000
-Message-ID: <363626.c2530711454@nixpkgs.nixlore.dev>
-In-Reply-To: <363626@nixpkgs.nixlore.dev>
-References: <363626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mago: init at 0.0.9
+Date: Tue, 10 Dec 2024 07:57:10 +0000
+Message-ID: <363602.rc1877527551@nixpkgs.nixlore.dev>
+In-Reply-To: <363602.rc1876861305@nixpkgs.nixlore.dev>
+References: <363602@nixpkgs.nixlore.dev> <363602.rc1876861305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363626#issuecomment-2530711454
-X-GitHub-Login: jnsgruk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363602#discussion_r1877527551
+X-GitHub-Login: gaelreyrol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Also is there a reason to be updating to a release candidate instead of waiting for a stable release?
+> diff --git a/pkgs/by-name/ma/mago/package.nix b/pkgs/by-name/ma/mago/package.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "mago";
+> +  version = "0.0.5";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "carthage-software";
+> +    repo = pname;
+> +    rev = version;
 
-Thanks for the feedback, I'll make those changes today - and nice tip on the desktop file, i'd not spotted that before.
-
-Indeed my intention was to wait until the 1.15.0 release, I meant to mark this as draft while i got feedback on the approach 🤦‍♂️
+Are you sure about that ?

@@ -1,27 +1,27 @@
-From: "ob7" <ob7@users.noreply.github.com>
+From: "rissson" <rissson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tenere: init at 0.11.2
-Date: Tue, 10 Dec 2024 14:45:42 +0000
-Message-ID: <363556.rc1878233127@nixpkgs.nixlore.dev>
-In-Reply-To: <363556.rc1878049347@nixpkgs.nixlore.dev>
-References: <363556@nixpkgs.nixlore.dev> <363556.rc1878049347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] authentik: 2024.6.4 -> 2024.12.1
+Date: Tue, 10 Dec 2024 14:47:12 +0000
+Message-ID: <363930.rc1878237253@nixpkgs.nixlore.dev>
+In-Reply-To: <363930.patch.3702cc6c6be8@nixpkgs.nixlore.dev>
+References: <363930@nixpkgs.nixlore.dev> <363930.patch.3702cc6c6be8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363556#discussion_r1878233127
-X-GitHub-Login: ob7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363930#discussion_r1878237253
+X-GitHub-Login: rissson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/te/tenere/package.nix b/pkgs/by-name/te/tenere/package.nix
-> @@ -0,0 +1,26 @@
+> diff --git a/pkgs/by-name/au/authentik/package.nix b/pkgs/by-name/au/authentik/package.nix
+> @@ -186,76 +182,87 @@ let
 > [...]
-> +  cargoHash = "sha256-u6QCs3RaLeRoVfhRzUG7wwx7kd0O3KyiC5vhZ3mE7UM=";
-> +
-> +  requiredSystemFeatures = [ "big-parallel" ]; # for fat LTO from upstream
-> +
-> +  meta = {
-> +    description = "Terminal interface for large language models (LLMs)";
-> +    homepage = "https://github.com/pythops/tenere";
-> +    license = lib.licenses.gpl3;
+> +            packaging
+> +            paramiko
+> +            psycopg
+> +            pydantic
+> +            pydantic-scim
+> +            pyjwt
+> +            pyrad
+> +            python-kadmin-rs
 
-Thank you, good catch
+In 2024.10, we depend on [python-kadmin](https://github.com/authentik-community/python-kadmin.git), which we're replacing with python-kadmin-rs in 2024.12

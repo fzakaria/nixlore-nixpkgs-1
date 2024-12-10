@@ -1,19 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fmtoy: 0-unstable-2024-06-11 -> 0-unstable-2024-11-13
-Date: Tue, 10 Dec 2024 14:26:23 +0000
-Message-ID: <363833.r2492501192@nixpkgs.nixlore.dev>
-In-Reply-To: <363833@nixpkgs.nixlore.dev>
-References: <363833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ironicclient: 5.8.0 -> 5.9.0
+Date: Tue, 10 Dec 2024 14:26:26 +0000
+Message-ID: <363857.merged.1733840786@nixpkgs.nixlore.dev>
+In-Reply-To: <363857@nixpkgs.nixlore.dev>
+References: <363857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363833#pullrequestreview-2492501192
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363857
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Diff: https://github.com/vampirefrog/fmtoy/compare/17d69350dcd7e2834e69f65420e5e3a8328b7e18...6bf6a72bf35afd2fb3bdf17a97553d122751e391
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as c1a7bb35bdb93e81769ab5101d45ea41bb6805b7.

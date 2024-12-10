@@ -1,40 +1,26 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: workerd
-Date: Tue, 10 Dec 2024 14:13:14 +0000
-Message-ID: <355460.c2531751652@nixpkgs.nixlore.dev>
-In-Reply-To: <355460@nixpkgs.nixlore.dev>
-References: <355460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [24.05] Backport of tutanota-desktop updates
+Date: Tue, 10 Dec 2024 18:21:41 +0000
+Message-ID: <355287.c2532556044@nixpkgs.nixlore.dev>
+In-Reply-To: <355287@nixpkgs.nixlore.dev>
+References: <355287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355460#issuecomment-2531751652
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355287#issuecomment-2532556044
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> There is not much I can do about hashing as they don't provide guides on this stuff in nixpkgs manual.
+## `nixpkgs-review` result
 
-Like how is this useful:
-```
-error:
-       … while calling the 'derivationStrict' builtin
-         at <nix/derivation-internal.nix>:34:12:
-           33|
-           34|   strict = derivationStrict drvAttrs;
-             |            ^
-           35|
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-       … while evaluating derivation 'workerd'
-         whose name attribute is located at /nix/store/lpbh575asd9ygl5dy4fw04hq93pkmcac-source/pkgs/stdenv/generic/make-derivation.nix:336:7
+Command: `nixpkgs-review pr 355287`
 
-       … while evaluating attribute 'deps' of derivation 'workerd'
-         at /nix/store/lpbh575asd9ygl5dy4fw04hq93pkmcac-source/pkgs/build-support/build-bazel-package/default.nix:113:3:
-          112|
-          113|   deps = stdenv.mkDerivation (fFetchAttrs // {
-             |   ^
-          114|     name = "${name}-deps.tar.gz";
+---
+### `x86_64-linux`
 
-       (stack trace truncated; use '--show-trace' to show the full, detailed trace)
+  :white_check_mark: 1 package built:
 
-       error: cannot coerce a set to a string: { hash = «thunk»; owner = "cloudflare"; repo = "workerd"; rev = «thunk»; }
-```
+- tutanota-desktop

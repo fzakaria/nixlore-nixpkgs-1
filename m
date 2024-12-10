@@ -1,20 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] python312Packages.qbittorrent-api: 2024.10.68 -> 2024.11.70
-Date: Tue, 10 Dec 2024 11:11:00 +0000
-Message-ID: <363880@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.qbittorrent-api: 2024.10.68 -> 2024.11.70
+Date: Tue, 10 Dec 2024 11:11:01 +0000
+Message-ID: <363880.patch.a0cce4111cef@nixpkgs.nixlore.dev>
+In-Reply-To: <363880@nixpkgs.nixlore.dev>
+References: <363880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363880
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363880/commits/a0cce4111cef4a99997584464796a7eeab125f60
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #363260.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit d6e49874651160083cc4eea60b7babb70af01841)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/363880
-base-commit: e6aebefe680345c6bab3cf37d1aeca0c1a8320f7
+ pkgs/development/python-modules/qbittorrent-api/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/qbittorrent-api/default.nix b/pkgs/development/python-modules/qbittorrent-api/default.nix
+index 550ce775a572..81a06893badc 100644
+--- a/pkgs/development/python-modules/qbittorrent-api/default.nix
++++ b/pkgs/development/python-modules/qbittorrent-api/default.nix
+@@ -11,13 +11,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "qbittorrent-api";
+-  version = "2024.10.68";
++  version = "2024.11.70";
+   pyproject = true;
+ 
+   src = fetchPypi {
+     pname = "qbittorrent_api";
+     inherit version;
+-    hash = "sha256-nOw/XtHx21njbXAr1fXSuRdn2UY2yoGkJqlZVXLkf3o=";
++    hash = "sha256-4UqOrWhZHyu39pF7aLvZUOFjFgTSpbSlXFLrPPOWrzA=";
+   };
+ 
+   propagatedBuildInputs = [

@@ -1,57 +1,66 @@
-From: "DavHau" <DavHau@users.noreply.github.com>
+From: "DavHau" <hsngrmpf+github@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] holepunch tools: init
-Date: Wed, 11 Dec 2024 14:01:52 +0000
-Message-ID: <364237@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] hyperssh: init at 5.0.3
+Date: Wed, 11 Dec 2024 14:01:53 +0000
+Message-ID: <364237.patch.29787eb92eb1@nixpkgs.nixlore.dev>
+In-Reply-To: <364237@nixpkgs.nixlore.dev>
+References: <364237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364237
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364237/commits/29787eb92eb1e712c9134e8aa5bbcb068b11ee09
 X-GitHub-Login: DavHau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds the following cli tools released by holepunch, see https://docs.pears.com/ for more information.
-`hyperbeam` for example is an alternative for `magic-wormhole` and `hyperssh` a similar tool for establishing ssh connections between machines behind NAT's.
-
-Those are some of the components that have previously been shipped with the deprecated and since removed hyperspace-cli package, see https://github.com/NixOS/nixpkgs/pull/188834
-
-- **hyperssh: init at 5.0.3**
-- **hypershell: init at 0.0.15**
-- **hyper-cmd-utils: init at 1.0.0**
-- **hyperbeam: init at 3.0.2**
-
-See https://docs.pears.com/tools
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/hy/hyperssh/package.nix | 41 ++++++++++++++++++++++++++++
+ 1 file changed, 41 insertions(+)
+ create mode 100644 pkgs/by-name/hy/hyperssh/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/364237
-base-commit: 864cd89202e1f157332fa4bb917912e1bf4adae9
+diff --git a/pkgs/by-name/hy/hyperssh/package.nix b/pkgs/by-name/hy/hyperssh/package.nix
+new file mode 100644
+index 000000000000..55217d2e19aa
+--- /dev/null
++++ b/pkgs/by-name/hy/hyperssh/package.nix
+@@ -0,0 +1,41 @@
++{
++  buildNpmPackage,
++  fetchFromGitHub,
++  fetchurl,
++  lib,
++}:
++
++buildNpmPackage {
++  pname = "hyperssh";
++  version = "5.0.3";
++
++  npmDepsHash = "sha256-nT++cvYbY+zsebIaMZ0hUhK9pAX17GTbQyuixdCjojM=";
++
++  makeCacheWritable = true;
++
++  dontNpmBuild = true;
++
++  src = fetchFromGitHub {
++    owner = "mafintosh";
++    repo = "hyperssh";
++    rev = "v5.0.3";
++    hash = "sha256-vjPSNcQRsqu0ee0hownEE9y8dFf9dqaL7alGRc9WjcI=2";
++  };
++
++  patches = [
++    # TODO: remove after this is merged: https://github.com/mafintosh/hyperssh/pull/16
++    (fetchurl {
++      url = "https://github.com/mafintosh/hyperssh/commit/ad1d0e06a133e71c9df9f59dd5f805c49f46ec70.patch";
++      hash = "sha256-fUjgHHbZHgqokNg2fVVZCjoDA3LqSJiFzBwgA8Tt1m4=";
++    })
++  ];
++
++  meta = {
++    description = "Run SSH over hyperswarm";
++    homepage = "https://github.com/mafintosh/hyperssh";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ davhau ];
++    mainProgram = "hyperssh";
++    platforms = lib.platforms.all;
++  };
++}

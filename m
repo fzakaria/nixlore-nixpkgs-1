@@ -1,15 +1,30 @@
-From: "jiriks74" <jiriks74@users.noreply.github.com>
+From: "poliorcetics" <poliorcetics@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] git-worktree-switcher: init at 0.2.4
-Date: Wed, 11 Dec 2024 11:07:43 +0000
-Message-ID: <355484.c2535545935@nixpkgs.nixlore.dev>
-In-Reply-To: <355484@nixpkgs.nixlore.dev>
-References: <355484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos-install: clear executable cache after entering chroot
+Date: Wed, 11 Dec 2024 14:44:21 +0000
+Message-ID: <355269.c2536195588@nixpkgs.nixlore.dev>
+In-Reply-To: <355269@nixpkgs.nixlore.dev>
+References: <355269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355484#issuecomment-2535545935
-X-GitHub-Login: jiriks74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355269#issuecomment-2536195588
+X-GitHub-Login: poliorcetics
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mateusauler You can make a pr and add yourself as a mainteiner now.
+Using
+```nix
+    overlays = [
+      # <https://github.com/NixOS/nixpkgs/pull/355269>
+      (final: super: {
+        nixos-install = super.nixos-install.overrideAttrs (old: {
+          patches = old.patches or [ ] ++ [ ../patches/nixos-install-no-coreutils-caching.patch ];
+        });
+      })
+    ];
+```
+with the most recent `nixpkgs-unstable` did not work.
+
+I took the patch from https://github.com/NixOS/nixpkgs/pull/355269.patch
+
+I may have done something wrong, but I'm unsure what if so

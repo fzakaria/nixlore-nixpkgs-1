@@ -1,30 +1,42 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/etc-overlay: make the etc overlay compatible with nixos-enter and nixos-install
-Date: Wed, 11 Dec 2024 15:08:18 +0000
-Message-ID: <364239.c2536262778@nixpkgs.nixlore.dev>
-In-Reply-To: <364239@nixpkgs.nixlore.dev>
-References: <364239@nixpkgs.nixlore.dev>
+Subject: Update request: linux-hardened 6.12
+Date: Wed, 11 Dec 2024 15:08:41 +0000
+Message-ID: <364251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364239#issuecomment-2536262778
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/364251
+X-GitHub-Login: surfaceflinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I tried, patch is rejected (unstable?)
-> 
-> ```
-> patching file nixos/modules/system/etc/etc-activation.nix
-> Hunk #1 FAILED at 15.
-> 1 out of 1 hunk FAILED -- saving rejects to file nixos/modules/system/etc/etc-activation.nix.rej
-> patching file nixos/modules/system/etc/etc.nix
-> Hunk #1 FAILED at 250.
-> Hunk #2 FAILED at 321.
-> 2 out of 2 hunks FAILED -- saving rejects to file nixos/modules/system/etc/etc.nix.rej
-> patching file pkgs/by-name/ni/nixos-enter/nixos-enter.sh
-> ```
-> 
-> I will try check / check branch etc
+## Package Information
 
-There is no merge conflict with master...
+New tag/patch for Linux 6.12 came out! https://github.com/anthraxx/linux-hardened/releases/tag/v6.12.4-hardened1
+
+- Package name: linuxKernel.kernels.linux_hardened
+- Latest released version: 6.12.4
+- Current version on the unstable channel: n/a - multiple
+- Current version on the stable/release channel: n/a - multiple
+
+## Checklist
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+## Notify maintainers
+
+@fabianhjr
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/364251

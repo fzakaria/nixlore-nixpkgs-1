@@ -1,27 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovim-node-client: init at 5.3.0
-Date: Wed, 04 Dec 2024 23:26:47 +0000
-Message-ID: <317333.rc1870411068@nixpkgs.nixlore.dev>
-In-Reply-To: <317333.rc1870308585@nixpkgs.nixlore.dev>
-References: <317333@nixpkgs.nixlore.dev> <317333.rc1870308585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [24.05] gnomeExtensions: count naming collisions only for the last three shell versions
+Date: Wed, 11 Dec 2024 20:55:35 +0000
+Message-ID: <317201.c2537147079@nixpkgs.nixlore.dev>
+In-Reply-To: <317201@nixpkgs.nixlore.dev>
+References: <317201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317333#discussion_r1870411068
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317201#issuecomment-2537147079
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ne/neovim-node-client/package.nix b/pkgs/by-name/ne/neovim-node-client/package.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +  postInstall = ''
-> +    mkdir -p $out/bin
-> +    # Overwrite the unwanted wrapper created by buildNpmPackage
-> +    ln -sf $out/lib/node_modules/neovim/bin/cli.js $out/bin/neovim-node-host
-> +  '';
-> +
-> +  meta = {
-> +    mainProgram = "node-client";
+Seems like the intent in backporting was to [allow future updates](https://github.com/NixOS/nixpkgs/pull/314893#issuecomment-2134629855). Might not be relevant at this stage anymore.
 
-#361905
+Should we close it or is this still important?

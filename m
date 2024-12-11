@@ -1,15 +1,21 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goread: 1.7.0 -> 1.7.1
-Date: Wed, 11 Dec 2024 14:09:59 +0000
-Message-ID: <364166.merged.1733926199@nixpkgs.nixlore.dev>
-In-Reply-To: <364166@nixpkgs.nixlore.dev>
-References: <364166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] git-worktree-switcher: add mateusauler as co-maintainer
+Date: Wed, 11 Dec 2024 14:10:35 +0000
+Message-ID: <364236.r2495784619@nixpkgs.nixlore.dev>
+In-Reply-To: <364236@nixpkgs.nixlore.dev>
+References: <364236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364166
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364236#pullrequestreview-2495784619
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cac2897287deb2f8e10520f97bb436de7913730d.
+Approved.
+
+Welcome to Nixpkgs!
+
+(Side note: this is upstream author)
+
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>

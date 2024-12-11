@@ -1,18 +1,51 @@
-From: "poscat0x04" <poscat0x04@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Allow disabling zfs `devNodes` (i.e. disabling the `-d` flag during `zpool import`)
-Date: Wed, 11 Dec 2024 07:56:35 +0000
-Message-ID: <364159@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] curl: 8.11.0 -> 8.11.1
+Date: Wed, 11 Dec 2024 08:02:58 +0000
+Message-ID: <364160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/364159
-X-GitHub-Login: poscat0x04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364160
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By default zfs uses libblkid to find devices to import, this should suffice for most cases so I don't see the necessity of using `devNodes`. In fact zfs [will not use](https://github.com/openzfs/zfs/blob/e0039c70573e455f4745a83b7d5a6a5f6f2e58a8/lib/libzutil/zutil_import.c#L1823-L1840) libblkid if you manually specify a search dir and there are cases where this can lead to problems: https://github.com/NixOS/nixpkgs/issues/156897.
+https://curl.se/docs/CVE-2024-11053.html
 
-I would argue that zfs should default to not using the `-d` flag.
+Fixes CVE-2024-11053
+
+https://curl.se/ch/8.11.1.html
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/364159
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/364160
+base-commit: f7ae1e304b3d554031e3cb174359b71166223790

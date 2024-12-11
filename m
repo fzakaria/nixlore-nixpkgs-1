@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.pyituran: init at 0.1.4
-Date: Wed, 11 Dec 2024 16:50:36 +0000
-Message-ID: <364273@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.pyituran: init at 0.1.4
+Date: Wed, 11 Dec 2024 16:50:37 +0000
+Message-ID: <364273.patch.e45aeef5dca3@nixpkgs.nixlore.dev>
+In-Reply-To: <364273@nixpkgs.nixlore.dev>
+References: <364273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364273
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364273/commits/e45aeef5dca300f866db930034114a15280ba640
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,37 +15,77 @@ Content-Transfer-Encoding: 8bit
 Module to interact with the Ituran web service
 
 https://github.com/shmuelzon/pyituran
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/pyituran/default.nix       | 49 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyituran/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/364273
-base-commit: bbb8998e46a57a91a6457aa300a92a1266827061
+diff --git a/pkgs/development/python-modules/pyituran/default.nix b/pkgs/development/python-modules/pyituran/default.nix
+new file mode 100644
+index 000000000000..ce46b1daceb6
+--- /dev/null
++++ b/pkgs/development/python-modules/pyituran/default.nix
+@@ -0,0 +1,49 @@
++{
++  lib,
++  aiohttp,
++  buildPythonPackage,
++  fetchFromGitHub,
++  pytest-asyncio,
++  pytestCheckHook,
++  pythonOlder,
++  setuptools,
++}:
++
++buildPythonPackage rec {
++  pname = "pyituran";
++  version = "0.1.4";
++  pyproject = true;
++
++  disabled = pythonOlder "3.9";
++
++  src = fetchFromGitHub {
++    owner = "shmuelzon";
++    repo = "pyituran";
++    rev = "refs/tags/${version}";
++    hash = "sha256-rgPW+z70Z9wRzPbPtWUHb80vCccWJlEs18Y6llIeipo=";
++  };
++
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace-fail 'os.environ["VERSION"]' '"${version}"'
++  '';
++
++  build-system = [ setuptools ];
++
++  dependencies = [ aiohttp ];
++
++  nativeCheckInputs = [
++    pytest-asyncio
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [ "pyituran" ];
++
++  meta = {
++    description = "Module to interact with the Ituran web service";
++    homepage = "https://github.com/shmuelzon/pyituran";
++    changelog = "https://github.com/shmuelzon/pyituran/releases/tag/${version}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index fecbbeecaa84..e00bcd16a5c0 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -10500,6 +10500,8 @@ self: super: with self; {
+ 
+   pyisy = callPackage ../development/python-modules/pyisy { };
+ 
++  pyituran = callPackage ../development/python-modules/pyituran { };
++
+   pyixapi = callPackage ../development/python-modules/pyixapi { };
+ 
+   pykcs11 = callPackage ../development/python-modules/pykcs11 { };

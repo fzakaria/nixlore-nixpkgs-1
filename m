@@ -1,49 +1,56 @@
-From: "ribru17" <ribru17@users.noreply.github.com>
+From: "Riley Bruins" <ribru17@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tree-sitter: add shell completions
-Date: Wed, 11 Dec 2024 07:31:11 +0000
-Message-ID: <364155@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tree-sitter: add shell completions
+Date: Wed, 11 Dec 2024 07:31:12 +0000
+Message-ID: <364155.patch.1e284fa5382a@nixpkgs.nixlore.dev>
+In-Reply-To: <364155@nixpkgs.nixlore.dev>
+References: <364155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364155
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364155/commits/1e284fa5382adc67d071b256dcfc16e9c49da81d
 X-GitHub-Login: ribru17
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds shell completions for `bash`, `fish`, and `zsh`. Tree-sitter also supports `elvish` and `powershell`, and will support `nushell` in the next release.
+Adds shell completions for `bash`, `fish`, and `zsh`. Tree-sitter also
+supports `elvish` and `powershell`, and will support `nushell` in the
+next release.
 
 Note that I have only tested the bash completions!
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/parsing/tree-sitter/default.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/364155
-base-commit: 11d0a3968047d9ccedb16d36c64787143de8208b
+diff --git a/pkgs/development/tools/parsing/tree-sitter/default.nix b/pkgs/development/tools/parsing/tree-sitter/default.nix
+index aa876a4d29dd..ec9f973f81b7 100644
+--- a/pkgs/development/tools/parsing/tree-sitter/default.nix
++++ b/pkgs/development/tools/parsing/tree-sitter/default.nix
+@@ -5,6 +5,7 @@
+ , nix-update-script
+ , runCommand
+ , which
++, installShellFiles
+ , rustPlatform
+ , emscripten
+ , Security
+@@ -116,7 +117,7 @@ rustPlatform.buildRustPackage {
+   buildInputs =
+     lib.optionals stdenv.hostPlatform.isDarwin [ Security CoreServices ];
+   nativeBuildInputs =
+-    [ which ]
++    [ which installShellFiles ]
+     ++ lib.optionals webUISupport [ emscripten ];
+ 
+   patches = lib.optionals webUISupport [
+@@ -150,6 +151,11 @@ rustPlatform.buildRustPackage {
+     PREFIX=$out make install
+     ${lib.optionalString (!enableShared) "rm $out/lib/*.so{,.*}"}
+     ${lib.optionalString (!enableStatic) "rm $out/lib/*.a"}
++  '' + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
++    installShellCompletion --cmd tree-sitter \
++      --bash <($out/bin/tree-sitter complete --shell bash) \
++      --fish <($out/bin/tree-sitter complete --shell fish) \
++      --zsh <($out/bin/tree-sitter complete --shell zsh)
+   '';
+ 
+   # test result: FAILED. 120 passed; 13 failed; 0 ignored; 0 measured; 0 filtered out

@@ -1,40 +1,53 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "Moritz Vogel" <moritzv7@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] nixos/ebusd: fix device access
-Date: Wed, 11 Dec 2024 10:25:46 +0000
-Message-ID: <364192@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/ebusd: fix device access
+Date: Wed, 11 Dec 2024 10:25:47 +0000
+Message-ID: <364192.patch.1ed38edcc332@nixpkgs.nixlore.dev>
+In-Reply-To: <364192@nixpkgs.nixlore.dev>
+References: <364192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364192
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364192/commits/1ed38edcc3327f81b34b196a71fd87ac3093eb6b
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manual backport of #352743
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 0c1feac497d4c8c9743cca5f7187515ff680a211)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/364192
-base-commit: 0dc34645169fd296ecdbdadb410a1d25147a10e1
+ nixos/modules/services/home-automation/ebusd.nix | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/modules/services/home-automation/ebusd.nix b/nixos/modules/services/home-automation/ebusd.nix
+index 83e095582d9c..24e421b0272e 100644
+--- a/nixos/modules/services/home-automation/ebusd.nix
++++ b/nixos/modules/services/home-automation/ebusd.nix
+@@ -156,7 +156,11 @@ in
+ 
+   config =
+     let
+-      usesDev = hasPrefix "/" cfg.device;
++      usesDev = lib.any (prefix: lib.hasPrefix prefix cfg.device) [
++        "/"
++        "ens:/"
++        "enh:/"
++      ];
+     in
+     mkIf cfg.enable {
+       systemd.services.ebusd = {
+@@ -201,12 +205,14 @@ in
+ 
+           # Hardening
+           CapabilityBoundingSet = "";
+-          DeviceAllow = optionals usesDev [ cfg.device ];
++          DeviceAllow = lib.optionals usesDev [
++            (lib.removePrefix "ens:" (lib.removePrefix "enh:" cfg.device))
++          ];
+           DevicePolicy = "closed";
+           LockPersonality = true;
+           MemoryDenyWriteExecute = false;
+           NoNewPrivileges = true;
+-          PrivateDevices = usesDev;
++          PrivateDevices = !usesDev;
+           PrivateUsers = true;
+           PrivateTmp = true;
+           ProtectClock = true;

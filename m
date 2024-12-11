@@ -1,36 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "danihek" <danihek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.digitalocean: 2.44.1 -> 2.45.0
-Date: Wed, 11 Dec 2024 22:56:39 +0000
-Message-ID: <364380.patch.fd420ca1bcce@nixpkgs.nixlore.dev>
-In-Reply-To: <364380@nixpkgs.nixlore.dev>
-References: <364380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hellwal: init at 1.0.2
+Date: Wed, 11 Dec 2024 22:58:02 +0000
+Message-ID: <364360.rc1881125049@nixpkgs.nixlore.dev>
+In-Reply-To: <364360.rc1881013352@nixpkgs.nixlore.dev>
+References: <364360@nixpkgs.nixlore.dev> <364360.rc1881013352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364380/commits/fd420ca1bcce0faa91f3f9b10fa8b4c9eb978b5a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364360#discussion_r1881125049
+X-GitHub-Login: danihek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/misc/hellwal/default.nix b/pkgs/applications/misc/hellwal/default.nix
+> @@ -0,0 +1,43 @@
+> +{
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 2d86c818fe67..4c655d768fee 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -345,11 +345,11 @@
-     "vendorHash": "sha256-quoFrJbB1vjz+MdV+jnr7FPACHuUe5Gx9POLubD2IaM="
-   },
-   "digitalocean": {
--    "hash": "sha256-hxY0yg6syB7Dym323MOj6y0ZzLM0jCWO08zJmg4AvGk=",
-+    "hash": "sha256-6oS9RIQYHOJwV0wHvfyZvPUWfK6q+aqXK2CHN06yoLY=",
-     "homepage": "https://registry.terraform.io/providers/digitalocean/digitalocean",
-     "owner": "digitalocean",
-     "repo": "terraform-provider-digitalocean",
--    "rev": "v2.44.1",
-+    "rev": "v2.45.0",
-     "spdx": "MPL-2.0",
-     "vendorHash": null
-   },
+@pluiedev sorry for bothering once again, could you point out what I'm doing wrong? 
+It can't pass [nixpkgs-vet](https://github.com/NixOS/nixpkgs/actions/runs/12286137129/job/34285655226?pr=364360), 
+and also fails here: 
+https://github.com/NixOS/nixpkgs/actions/runs/12286137123/job/34285705423?pr=364360#step:5:576

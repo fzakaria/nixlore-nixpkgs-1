@@ -1,25 +1,21 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/couchdb: Add support for additional config files
-Date: Tue, 10 Dec 2024 17:31:00 +0000
-Message-ID: <358006.rc1878525536@nixpkgs.nixlore.dev>
-In-Reply-To: <358006.rc1868851541@nixpkgs.nixlore.dev>
-References: <358006@nixpkgs.nixlore.dev> <358006.rc1868851541@nixpkgs.nixlore.dev>
+Subject: Re: nixos-24.11 no ordering with samba module settings
+Date: Wed, 11 Dec 2024 03:22:44 +0000
+Message-ID: <357829.c2533540676@nixpkgs.nixlore.dev>
+In-Reply-To: <357829@nixpkgs.nixlore.dev>
+References: <357829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358006#discussion_r1878525536
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357829#issuecomment-2533540676
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/databases/couchdb.nix b/nixos/modules/services/databases/couchdb.nix
-> @@ -173,7 +193,7 @@ in {
->  
->      systemd.services.couchdb = {
->        description = "CouchDB Server";
-> -      wantedBy = [ "multi-user.target" ];
-> +      wantedBy = ["multi-user.target"];
+> > I see it like this, the issue currently is the mapping function settings -> text, the settings idea itself is good. Since we need a order-preserving mapping function for more complex setups [...]
+> 
+> It is conceivable that a user might want to have multiple include directives in one block - just order preservation might not be enough.
 
-Despite the name I don't think nixpkgs-fmt is the right tool (the repo was archived and points to nixfmt).
+Oh that fair. Might not be suitable to use a map then.
 
-You can run nix-shell in the nixpkgs root and then run `nixfmt the-filename.nix`.
+Also, I got sidetracked from this. I did make a patch but am not familiar with the testing/PR process and will not have time short term to look more into it. Feel free to use it if it is easily usable: https://github.com/kkt4/nixpkgs/tree/patch-1

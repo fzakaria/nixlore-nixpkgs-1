@@ -1,15 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libinput: 1.26.2 -> 1.27.0
-Date: Wed, 11 Dec 2024 01:59:12 +0000
-Message-ID: <358633.merged.1733882352@nixpkgs.nixlore.dev>
-In-Reply-To: <358633@nixpkgs.nixlore.dev>
-References: <358633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fastapi-dls: init
+Date: Wed, 11 Dec 2024 11:50:33 +0000
+Message-ID: <358647.rc1880035161@nixpkgs.nixlore.dev>
+In-Reply-To: <358647.patch.857a9b4abf6c@nixpkgs.nixlore.dev>
+References: <358647@nixpkgs.nixlore.dev> <358647.patch.857a9b4abf6c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358633
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358647#discussion_r1880035161
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 78e1d07142ae0de12af3af558c17c1ba48e1ec39.
+> diff --git a/nixos/modules/services/misc/fastapi-dls.nix b/nixos/modules/services/misc/fastapi-dls.nix
+> @@ -0,0 +1,133 @@
+> [...]
+> +      openFirewall = lib.mkEnableOption "opening the firewall for `fastapi-dls`";
+> +    };
+> +  };
+> +
+> +  ##### implementation
+> +  config =
+> +    let
+> +      envFile = pkgs.writeText "fastapi-dls.env" ''
+
+This is not extensible. Also we should probably strip the commented things.

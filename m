@@ -1,17 +1,15 @@
-From: "louis-thevenet" <louis-thevenet@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vault-tasks: 0.5.0 -> 0.6.1
-Date: Wed, 11 Dec 2024 18:30:11 +0000
-Message-ID: <364299.r2496517648@nixpkgs.nixlore.dev>
-In-Reply-To: <364299@nixpkgs.nixlore.dev>
-References: <364299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.hxd: 0.3.2 -> 0.3.3
+Date: Wed, 11 Dec 2024 18:30:58 +0000
+Message-ID: <364231.merged.1733941858@nixpkgs.nixlore.dev>
+In-Reply-To: <364231@nixpkgs.nixlore.dev>
+References: <364231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364299#pullrequestreview-2496517648
-X-GitHub-Login: louis-thevenet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364231
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: louis-thevenet <louis-thevenet@users.noreply.github.com>
+Merged into master as 1ea7c3ffbd4c875d97df40794ae97948df7b425e.

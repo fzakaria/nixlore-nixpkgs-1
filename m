@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] nginxMainline: 1.27.2 -> 1.27.3
-Date: Wed, 11 Dec 2024 08:15:37 +0000
-Message-ID: <363735.merged.1733904937@nixpkgs.nixlore.dev>
-In-Reply-To: <363735@nixpkgs.nixlore.dev>
-References: <363735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ci/eval: add rebuildsByPlatform to the comparison result
+Date: Wed, 11 Dec 2024 08:27:41 +0000
+Message-ID: <363751.c2534930885@nixpkgs.nixlore.dev>
+In-Reply-To: <363751@nixpkgs.nixlore.dev>
+References: <363751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363735
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363751#issuecomment-2534930885
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 6d60fef390f5959497a1475633a367eff2531c6e.
+@Mic92 Need to also push something on the master branch to get the eval there going

@@ -1,63 +1,33 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] gpa: 0.10.0 -> 0.11.0
-Date: Wed, 11 Dec 2024 06:31:46 +0000
-Message-ID: <364132.patch.87f6382ecaa9@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] pinentry_mac: fix build with libassuan 3.0
+Date: Wed, 11 Dec 2024 06:31:47 +0000
+Message-ID: <364132.patch.5e6e65caa883@nixpkgs.nixlore.dev>
 In-Reply-To: <364132@nixpkgs.nixlore.dev>
 References: <364132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364132/commits/87f6382ecaa916d55de86b9d6f738a7c0a2a8b25
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364132/commits/5e6e65caa883f83be096b1967e45fec963f43f5e
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://dev.gnupg.org/source/gpa/browse/master/NEWS%3Bgpa-0.11.0?view=raw
+The autoconf macros shipped with the source need updating to correctly
+detect libassuan 3.0. Once they are updated, pinentry_mac builds again.
 ---
- pkgs/by-name/gp/gpa/package.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ pkgs/tools/security/pinentry/mac.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/by-name/gp/gpa/package.nix b/pkgs/by-name/gp/gpa/package.nix
-index 79b926884288..07f66d22bdf8 100644
---- a/pkgs/by-name/gp/gpa/package.nix
-+++ b/pkgs/by-name/gp/gpa/package.nix
-@@ -4,7 +4,7 @@
-   fetchurl,
-   intltool,
-   pkg-config,
--  gtk2,
-+  gtk3,
-   gpgme,
-   libgpg-error,
-   libassuan,
-@@ -12,25 +12,27 @@
+diff --git a/pkgs/tools/security/pinentry/mac.nix b/pkgs/tools/security/pinentry/mac.nix
+index a6c8395b0a56..28a2750f8a97 100644
+--- a/pkgs/tools/security/pinentry/mac.nix
++++ b/pkgs/tools/security/pinentry/mac.nix
+@@ -29,6 +29,8 @@ stdenv.mkDerivation rec {
+     cp -r ${./mac/Main.nib} macosx/Main.nib
+     cp -r ${./mac/Pinentry.nib} macosx/Pinentry.nib
+     chmod -R u+w macosx/*.nib
++    # pinentry_mac requires updated macros to correctly detect v2 API support in libassuan 3.x.
++    cp '${lib.getDev libassuan}/share/aclocal/libassuan.m4' m4/libassuan.m4
+   '';
  
- stdenv.mkDerivation rec {
-   pname = "gpa";
--  version = "0.10.0";
-+  version = "0.11.0";
- 
-   src = fetchurl {
-     url = "mirror://gnupg/gpa/gpa-${version}.tar.bz2";
--    sha256 = "1cbpc45f8qbdkd62p12s3q2rdq6fa5xdzwmcwd3xrj55bzkspnwm";
-+    hash = "sha256-Jqj6W/cFQct0Hwxxt8/ikbHqVuq2jusHqpYs71zfM8w=";
-   };
- 
-   nativeBuildInputs = [
-     intltool
-     pkg-config
-   ];
-+
-   buildInputs = [
--    gtk2
-+    gtk3
-     gpgme
-     libgpg-error
-     libassuan
-   ];
- 
-   meta = with lib; {
-+    changelog = "https://dev.gnupg.org/source/gpa/browse/master/NEWS;gpa-${version}?view=raw";
-     description = "Graphical user interface for the GnuPG";
-     homepage = "https://www.gnupg.org/related_software/gpa/";
-     license = licenses.gpl3Plus;
+   # Unfortunately, PlistBuddy from xcbuild is not compatible enough pinentry-mac’s build process.

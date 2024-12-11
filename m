@@ -1,21 +1,19 @@
-From: "jnsgruk" <jnsgruk@users.noreply.github.com>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] multipass: 1.14.0 -> 1.15.0
-Date: Wed, 11 Dec 2024 13:14:41 +0000
-Message-ID: <363626.c2535959705@nixpkgs.nixlore.dev>
-In-Reply-To: <363626@nixpkgs.nixlore.dev>
-References: <363626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] fastly: 10.17.0 -> 10.17.1
+Date: Wed, 11 Dec 2024 13:21:57 +0000
+Message-ID: <363807.c2535979137@nixpkgs.nixlore.dev>
+In-Reply-To: <363807@nixpkgs.nixlore.dev>
+References: <363807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363626#issuecomment-2535959705
-X-GitHub-Login: jnsgruk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363807#issuecomment-2535979137
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And some screenshots 😄 
+Result of `nixpkgs-review pr 363807` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-![image](https://github.com/user-attachments/assets/4b160a0b-9b62-48b1-beb2-527512bafe65)
+  1 package built:
 
-![image](https://github.com/user-attachments/assets/624334e8-cd95-4fa0-b7c5-7a709239aa98)
-
-![image](https://github.com/user-attachments/assets/64bc7a53-9c49-4e2c-aacc-2a0f7a3fb539)
+- fastly

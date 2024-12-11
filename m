@@ -1,53 +1,47 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.imap-tools: 1.7.4 -> 1.8.0
-Date: Wed, 11 Dec 2024 18:18:38 +0000
-Message-ID: <364304.patch.dc9c6c0485ad@nixpkgs.nixlore.dev>
-In-Reply-To: <364304@nixpkgs.nixlore.dev>
-References: <364304@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zed-editor: 0.164.2 -> 0.165.4
+Date: Wed, 11 Dec 2024 18:19:15 +0000
+Message-ID: <364305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364304/commits/dc9c6c0485adc211dd6dcf0c213e844915a22e55
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364305
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ikvk/imap_tools/compare/refs/tags/v1.7.4...v1.8.0
+https://github.com/zed-industries/zed/releases/tag/v0.165.4
 
-Changelog: https://github.com/ikvk/imap_tools/blob/v1.8.0/docs/release_notes.rst
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/python-modules/imap-tools/default.nix | 8 ++------
- 1 file changed, 2 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/imap-tools/default.nix b/pkgs/development/python-modules/imap-tools/default.nix
-index c6c0f3f43897..5a65a0741a6c 100644
---- a/pkgs/development/python-modules/imap-tools/default.nix
-+++ b/pkgs/development/python-modules/imap-tools/default.nix
-@@ -1,7 +1,6 @@
- {
-   lib,
-   buildPythonPackage,
--  pythonOlder,
-   fetchFromGitHub,
-   setuptools,
-   pytestCheckHook,
-@@ -9,17 +8,14 @@
- 
- buildPythonPackage rec {
-   pname = "imap-tools";
--  version = "1.7.4";
--
--  disabled = pythonOlder "3.5";
--
-+  version = "1.8.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "ikvk";
-     repo = "imap_tools";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-2qSmnJnjwXNysUh0xeXshLZklCIOd92aM3gXtL8JhlI=";
-+    hash = "sha256-6Vhzwpb5DiSuF1LPUgkE+EfKMkAR4/Ld26zzj2r1/Ic=";
-   };
- 
-   build-system = [ setuptools ];
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/364305
+base-commit: 8eff2ddf98f43046163796ecad4f26c81d22d75b

@@ -1,126 +1,47 @@
-From: "Leah Amelia Chen" <hi@pluie.me>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fotema: init at 2.4.1
-Date: Wed, 11 Dec 2024 23:44:11 +0000
-Message-ID: <364392.patch.903e6a4ff524@nixpkgs.nixlore.dev>
-In-Reply-To: <364392@nixpkgs.nixlore.dev>
-References: <364392@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python313Packages.xnatpy: 0.5.1 -> 0.7.2
+Date: Wed, 11 Dec 2024 23:45:26 +0000
+Message-ID: <364393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364392/commits/903e6a4ff524fd4969b6d6eb6575e283a9a79154
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364393
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fo/fotema/package.nix | 101 +++++++++++++++++++++++++++++
- 1 file changed, 101 insertions(+)
- create mode 100644 pkgs/by-name/fo/fotema/package.nix
+Routine update ([changelog](https://gitlab.com/radiology/infrastructure/xnatpy/-/blob/0.7.0/CHANGELOG?ref_type=tags))
 
-diff --git a/pkgs/by-name/fo/fotema/package.nix b/pkgs/by-name/fo/fotema/package.nix
-new file mode 100644
-index 000000000000..14f9a8ebd2bc
---- /dev/null
-+++ b/pkgs/by-name/fo/fotema/package.nix
-@@ -0,0 +1,101 @@
-+{
-+  lib,
-+  clangStdenv,
-+  fetchFromGitHub,
-+  rustPlatform,
-+
-+  meson,
-+  ninja,
-+  pkg-config,
-+  cargo,
-+  rustc,
-+  appstream,
-+  desktop-file-utils,
-+  glib,
-+  gtk4,
-+  libglycin,
-+  wrapGAppsHook4,
-+
-+  libadwaita,
-+  openssl,
-+  ffmpeg,
-+  onnxruntime,
-+  libshumate,
-+  opencv,
-+  libseccomp,
-+  glycin-loaders,
-+
-+  nix-update-script,
-+}:
-+# Apparently `bindgenHook` + `libclang` is not enough.
-+# opencv-binding-generator *really* wants to execute `clang` itself...
-+clangStdenv.mkDerivation (finalAttrs: {
-+  pname = "fotema";
-+  version = "2.4.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "blissd";
-+    repo = "fotema";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-+fo3g4+dtZlOVpHW0W0ZSBEi5fIR/c1aGAJHVysjJUY=";
-+  };
-+
-+  cargoDeps = rustPlatform.fetchCargoVendor {
-+    inherit (finalAttrs) pname version src;
-+    hash = "sha256-WBKEjNyItMTpkBalLf6OUrbeUiSw6lWO5adR8l4q/bY=";
-+  };
-+
-+  nativeBuildInputs = [
-+    meson
-+    ninja
-+    pkg-config
-+    rustPlatform.cargoSetupHook
-+    rustPlatform.bindgenHook
-+    cargo
-+    rustc
-+    appstream
-+    desktop-file-utils # `desktop-file-validate`
-+    glib # `glib-compile-schemas`
-+    gtk4 # `gtk-update-icon-cache`
-+    wrapGAppsHook4
-+    libglycin.patchVendorHook
-+  ];
-+
-+  buildInputs = [
-+    libadwaita
-+    openssl
-+    ffmpeg
-+    onnxruntime
-+    libshumate
-+    opencv
-+    libseccomp
-+    libglycin.setupHook
-+    glycin-loaders
-+  ];
-+
-+  strictDeps = true;
-+
-+  env = {
-+    OPENSSL_NO_VENDOR = true;
-+    # Use system OnnxRuntime
-+    ORT_LIB_LOCATION = "${onnxruntime}/lib";
-+    ORT_STRATEGY = "system";
-+  };
-+
-+  preFixup = ''
-+    gappsWrapperArgs+=(
-+      --set ORT_DYLIB_PATH "${onnxruntime}/lib/libonnxruntime.so"
-+    )
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Photo gallery for Linux";
-+    homepage = "https://github.com/blissd/fotema";
-+    license = with lib.licenses; [ gpl3Plus ];
-+    platforms = lib.platforms.linux;
-+    maintainers = with lib.maintainers; [ pluiedev ];
-+    mainProgram = "fotema";
-+  };
-+})
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/364393
+base-commit: ac0f45d4fd9ed4238562e41f2df3c87f908aaae8

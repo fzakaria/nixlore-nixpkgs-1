@@ -1,17 +1,31 @@
-From: "htngr" <htngr@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: paperless-ngx
-Date: Wed, 11 Dec 2024 16:03:37 +0000
-Message-ID: <361006.c2536409495@nixpkgs.nixlore.dev>
-In-Reply-To: <361006@nixpkgs.nixlore.dev>
-References: <361006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lumafly: use dotnet sdk 9 as sdk 7 has been marked insecure
+Date: Wed, 11 Dec 2024 16:04:52 +0000
+Message-ID: <360640.rc1880477319@nixpkgs.nixlore.dev>
+In-Reply-To: <360640.patch.3f89fb0eace4@nixpkgs.nixlore.dev>
+References: <360640@nixpkgs.nixlore.dev> <360640.patch.3f89fb0eace4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/361006#issuecomment-2536409495
-X-GitHub-Login: htngr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360640#discussion_r1880477319
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I cannot reproduce it locally. No idea how to proceed.
+> diff --git a/pkgs/by-name/lu/lumafly/package.nix b/pkgs/by-name/lu/lumafly/package.nix
+> @@ -17,18 +18,34 @@ buildDotnetModule rec {
+> [...]
+>      repo = "lumafly";
+> -    rev = "v${version}";
+> +    rev = "refs/tags/v${version}";
+>      hash = "sha256-GVPMAwxbq9XlKjMKd9G5yUol42f+6lSyHukN7NMCVDA=";
+>    };
+>  
+> +  # Use .NET 9.0 since 7.0 is EOL
+> +  postPatch = ''
 
-I upgraded from 24.05 to 24.11 and this error occurred. Rebuilt some minutes later without any config changes and it worked...
+instead of patching the csproj, maybe this would work?
+
+```
+dotnetFlags = [ "-p:TargetFramework=net9.0" ];
+```

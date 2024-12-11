@@ -1,66 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/13] python312Packages.aiounifi: 81 -> 81
-Date: Wed, 11 Dec 2024 17:17:22 +0000
-Message-ID: <364287.patch.5a82527e0655@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/13] python312Packages.deebot-client: 9.2.0 -> 9.3.0
+Date: Wed, 11 Dec 2024 17:17:23 +0000
+Message-ID: <364287.patch.c127489e0c03@nixpkgs.nixlore.dev>
 In-Reply-To: <364287@nixpkgs.nixlore.dev>
 References: <364287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364287/commits/5a82527e06557bb41cfd617c78dd935b806234a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364287/commits/c127489e0c034ea692e9adc791a2719b97cd98cb
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Kane610/aiounifi/releases/tag/v81
+https://github.com/DeebotUniverse/client.py/releases/tag/9.3.0
 ---
- pkgs/development/python-modules/aiounifi/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/deebot-client/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiounifi/default.nix b/pkgs/development/python-modules/aiounifi/default.nix
-index 1d325c1eb803..e8e4bf09195c 100644
---- a/pkgs/development/python-modules/aiounifi/default.nix
-+++ b/pkgs/development/python-modules/aiounifi/default.nix
-@@ -7,6 +7,7 @@
-   orjson,
-   pytest-aiohttp,
-   pytest-asyncio,
-+  pytest-cov-stub,
-   pytestCheckHook,
-   pythonOlder,
-   segno,
-@@ -16,7 +17,7 @@
+diff --git a/pkgs/development/python-modules/deebot-client/default.nix b/pkgs/development/python-modules/deebot-client/default.nix
+index 19771c391496..a1a60d3976d7 100644
+--- a/pkgs/development/python-modules/deebot-client/default.nix
++++ b/pkgs/development/python-modules/deebot-client/default.nix
+@@ -21,7 +21,7 @@
  
  buildPythonPackage rec {
-   pname = "aiounifi";
--  version = "80";
-+  version = "81";
+   pname = "deebot-client";
+-  version = "9.2.0";
++  version = "9.3.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.11";
-@@ -25,15 +26,13 @@ buildPythonPackage rec {
-     owner = "Kane610";
-     repo = "aiounifi";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-320ptaKT+6mKUj9y+MvGovp4/XVbYIlDTb9lLXY7c1w=";
-+    hash = "sha256-QuECmv/xWTNsC42JmPlYwN710Pu6L9jNbtOPJsUdM9k=";
+   disabled = pythonOlder "3.12";
+@@ -30,7 +30,7 @@ buildPythonPackage rec {
+     owner = "DeebotUniverse";
+     repo = "client.py";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-M1O0fSfli/kktfR+RB0pLCiUPriml+NQYbNFa0KZmRE=";
++    hash = "sha256-3+gVtBpOvkqQSA12ive8bbNPwv1Jmc5aZu1uCgWVsm4=";
    };
  
-   postPatch = ''
-     substituteInPlace pyproject.toml \
--      --replace-fail "setuptools==" "setuptools>=" \
-+      --replace-fail "setuptools==75.6.0" "setuptools" \
-       --replace-fail "wheel==" "wheel>="
--
--    sed -i '/--cov=/d' pyproject.toml
-   '';
- 
-   build-system = [ setuptools ];
-@@ -48,6 +47,7 @@ buildPythonPackage rec {
-     aioresponses
-     pytest-aiohttp
-     pytest-asyncio
-+    pytest-cov-stub
-     pytestCheckHook
-     trustme
-   ];
+   pythonRelaxDeps = [

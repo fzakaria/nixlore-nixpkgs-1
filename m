@@ -1,22 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nerd-fonts: Corrupted font files
-Date: Wed, 11 Dec 2024 10:05:09 +0000
-Message-ID: <363677.c2535380304@nixpkgs.nixlore.dev>
-In-Reply-To: <363677@nixpkgs.nixlore.dev>
-References: <363677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libuv: disable flaky darwin test and enable some tests on x64 darwin
+Date: Wed, 11 Dec 2024 10:13:28 +0000
+Message-ID: <364055.closed.1733912008@nixpkgs.nixlore.dev>
+In-Reply-To: <364055@nixpkgs.nixlore.dev>
+References: <364055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/363677#issuecomment-2535380304
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364055
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Duplicate of:
-> > ```
-> > * [Refresh the font cache after a `nixos-rebuild switch` #57780](https://github.com/NixOS/nixpkgs/issues/57780)
-> > ```
-> 
-> Is `home-manager switch` also covered by the linked issue?
-
-Technically, Home manager is not a Nixpkgs program, so it doesn't have to be :), so you can file an issue there or look it up there.
+Closed without merging.

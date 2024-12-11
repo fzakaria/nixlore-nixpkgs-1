@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.mizani: 0.13.0 -> 0.13.1
-Date: Wed, 11 Dec 2024 07:15:54 +0000
-Message-ID: <363988.merged.1733901354@nixpkgs.nixlore.dev>
-In-Reply-To: <363988@nixpkgs.nixlore.dev>
-References: <363988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.{jaeger-client,opentracing}: drop
+Date: Wed, 11 Dec 2024 07:20:07 +0000
+Message-ID: <363656.c2533972973@nixpkgs.nixlore.dev>
+In-Reply-To: <363656@nixpkgs.nixlore.dev>
+References: <363656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363988
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363656#issuecomment-2533972973
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b3438737b45049d9968e8ad510fb1d188d6b13b7.
+Waiting on a reply from @Rakesh4G (not likely, judging from Nixpkgs activity) or for [one week from Sunday to pass](https://github.com/NixOS/nixpkgs/blob/b2e5a099a4d438a3a32b90e6cbf1756d4083ce90/maintainers/README.md?plain=1#L20-L22) (okay to merge this on 2024-12-15).

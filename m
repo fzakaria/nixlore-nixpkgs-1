@@ -1,15 +1,26 @@
-From: "Kernald" <Kernald@users.noreply.github.com>
+From: "uncenter" <uncenter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: paperless-ngx
-Date: Wed, 11 Dec 2024 10:55:58 +0000
-Message-ID: <361006.c2535519691@nixpkgs.nixlore.dev>
-In-Reply-To: <361006@nixpkgs.nixlore.dev>
-References: <361006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] bottom: add gpu recognition, new apple sdk, refactor
+Date: Wed, 11 Dec 2024 11:59:33 +0000
+Message-ID: <360568.c2535797082@nixpkgs.nixlore.dev>
+In-Reply-To: <360568@nixpkgs.nixlore.dev>
+References: <360568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/361006#issuecomment-2535519691
-X-GitHub-Login: Kernald
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360568#issuecomment-2535797082
+X-GitHub-Login: uncenter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do you happen to have sandboxing disabled or anything like that maybe?
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 360568`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- bottom

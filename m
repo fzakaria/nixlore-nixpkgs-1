@@ -1,24 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python312Packages.{jax,jaxlib}: 0.4.28 -> 0.4.38; use jaxlib-bin by default
-Date: Wed, 11 Dec 2024 08:31:34 +0000
-Message-ID: <363130.rc1879609743@nixpkgs.nixlore.dev>
-In-Reply-To: <363130.rc1879167137@nixpkgs.nixlore.dev>
-References: <363130@nixpkgs.nixlore.dev> <363130.rc1879167137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texlive: 2024.20241027 -> 2024.20241210
+Date: Wed, 11 Dec 2024 08:55:54 +0000
+Message-ID: <363301.c2535226516@nixpkgs.nixlore.dev>
+In-Reply-To: <363301@nixpkgs.nixlore.dev>
+References: <363301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363130#discussion_r1879609743
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363301#issuecomment-2535226516
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/jax/default.nix b/pkgs/development/python-modules/jax/default.nix
-> @@ -49,16 +48,16 @@ buildPythonPackage rec {
->    # jaxlib is _not_ included in propagatedBuildInputs because there are
->    # different versions of jaxlib depending on the desired target hardware. The
->    # JAX project ships separate wheels for CPU, GPU, and TPU.
-> -  propagatedBuildInputs = [
-> +  dependencies = [
-> +    jaxlib
-
-Yes, from my understanding, we will be able to get rid of specifying `jaxlib` in downstream packages.
+@JarvisCraft you must change the hash of asymptote in `bin.nix` since TeX Live updated it from 2.92 to 2.94. The tests will fail otherwise. (Also note that the PR name quotes 10 Dec but the commits use 8 Dec.)

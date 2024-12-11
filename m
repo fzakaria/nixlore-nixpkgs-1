@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "kilyanni" <kilyanni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] simple-live-app: init at 1.7.5
-Date: Wed, 11 Dec 2024 06:18:10 +0000
-Message-ID: <360620.c2533733648@nixpkgs.nixlore.dev>
-In-Reply-To: <360620@nixpkgs.nixlore.dev>
-References: <360620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] adaptivecpp: init at 24.06.0
+Date: Wed, 11 Dec 2024 07:10:15 +0000
+Message-ID: <360893.c2533867139@nixpkgs.nixlore.dev>
+In-Reply-To: <360893@nixpkgs.nixlore.dev>
+References: <360893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360620#issuecomment-2533733648
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360893#issuecomment-2533867139
+X-GitHub-Login: kilyanni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Removed the wrapper. I say we merge this for now and move over to a new issue/PR for the AMD stuff.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4945
+There seemed to be some issues with the builds on ofBorg, unsure if those are relevant though.

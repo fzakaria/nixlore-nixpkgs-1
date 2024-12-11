@@ -1,19 +1,17 @@
-From: "chewblacka" <chewblacka@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] remnote: 1.17.21 -> 1.18.17
-Date: Wed, 11 Dec 2024 13:57:44 +0000
-Message-ID: <364067.r2495747752@nixpkgs.nixlore.dev>
-In-Reply-To: <364067@nixpkgs.nixlore.dev>
-References: <364067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] httm: 0.43.2 -> 0.44.0
+Date: Wed, 11 Dec 2024 13:58:20 +0000
+Message-ID: <364087.r2495749472@nixpkgs.nixlore.dev>
+In-Reply-To: <364087@nixpkgs.nixlore.dev>
+References: <364087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364067#pullrequestreview-2495747752
-X-GitHub-Login: chewblacka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364087#pullrequestreview-2495749472
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM
-
-Reviewed-by: chewblacka <chewblacka@users.noreply.github.com>
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

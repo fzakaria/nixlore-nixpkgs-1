@@ -1,87 +1,63 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/11] homeassistant-satellite: drop
-Date: Wed, 11 Dec 2024 16:52:47 +0000
-Message-ID: <364274.patch.3b91b9fbba4b@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/11] wyoming-piper: 1.5.0 -> 1.5.2
+Date: Wed, 11 Dec 2024 16:52:48 +0000
+Message-ID: <364274.patch.11301e9e74c4@nixpkgs.nixlore.dev>
 In-Reply-To: <364274@nixpkgs.nixlore.dev>
 References: <364274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364274/commits/3b91b9fbba4b3bb87a4212f55b6f8bfb682ff0dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364274/commits/11301e9e74c44d22bf5a48ec174ce205f6ae5bdd
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Has been replaced by wyoming-satellite and the module has been migrated
-to that on 2023-12-28.
+https://github.com/rhasspy/wyoming-piper/blob/v1.5.2/CHANGELOG.md
 ---
- .../ho/homeassistant-satellite/package.nix    | 60 -------------------
- 1 file changed, 60 deletions(-)
- delete mode 100644 pkgs/by-name/ho/homeassistant-satellite/package.nix
+ pkgs/tools/audio/wyoming/piper.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/ho/homeassistant-satellite/package.nix b/pkgs/by-name/ho/homeassistant-satellite/package.nix
-deleted file mode 100644
-index 8a07c104c8f5..000000000000
---- a/pkgs/by-name/ho/homeassistant-satellite/package.nix
-+++ /dev/null
-@@ -1,60 +0,0 @@
--{
--  lib,
--  python3,
--  fetchFromGitHub,
--}:
--
--python3.pkgs.buildPythonApplication rec {
--  pname = "homeassistant-satellite";
--  version = "2.3.0";
--  pyproject = true;
--
--  src = fetchFromGitHub {
--    owner = "synesthesiam";
--    repo = "homeassistant-satellite";
+diff --git a/pkgs/tools/audio/wyoming/piper.nix b/pkgs/tools/audio/wyoming/piper.nix
+index f85c634cd343..37118de9d98b 100644
+--- a/pkgs/tools/audio/wyoming/piper.nix
++++ b/pkgs/tools/audio/wyoming/piper.nix
+@@ -6,17 +6,17 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "wyoming-piper";
+-  version = "1.5.0";
++  version = "1.5.2";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "rhasspy";
+     repo = "wyoming-piper";
 -    rev = "v${version}";
--    hash = "sha256-iosutOpkpt0JJIMyALuQSDLj4jk57ITShVyPYlQgMFg=";
--  };
--
--  nativeBuildInputs = with python3.pkgs; [
--    setuptools
--  ];
--
--  pythonRelaxDeps = [
--    "aiohttp"
--  ];
--
--  propagatedBuildInputs = with python3.pkgs; [
--    aiohttp
--  ];
--
--  optional-dependencies = {
--    pulseaudio = with python3.pkgs; [
--      pasimple
--      pulsectl
--    ];
--    silerovad = with python3.pkgs; [
--      numpy
--      onnxruntime
--    ];
--    webrtc = with python3.pkgs; [
--      webrtc-noise-gain
--    ];
--  };
--
--  pythonImportsCheck = [
--    "homeassistant_satellite"
--  ];
--
--  # no tests
--  doCheck = false;
--
--  meta = with lib; {
--    changelog = "https://github.com/synesthesiam/homeassistant-satellite/blob/v${version}/CHANGELOG.md";
--    description = "Streaming audio satellite for Home Assistant";
--    homepage = "https://github.com/synesthesiam/homeassistant-satellite";
--    license = licenses.mit;
--    maintainers = with maintainers; [ hexa ];
--    mainProgram = "homeassistant-satellite";
--  };
--}
+-    hash = "sha256-aI1CWtSpSPX1aK4UR/lsCQZQwNs7qOLKfatlSomJx1Q=";
++    tag = "v${version}";
++    hash = "sha256-HxLs2NH5muYzVfOtfLlV09BQ3waIfZKBCTiK/Tha6r4=";
+   };
+ 
+-  nativeBuildInputs = with python3Packages; [
++  build-system = with python3Packages; [
+     setuptools
+   ];
+ 
+@@ -24,7 +24,7 @@ python3Packages.buildPythonApplication rec {
+     "wyoming"
+   ];
+ 
+-  propagatedBuildInputs = with python3Packages; [
++  dependencies = with python3Packages; [
+     wyoming
+   ];
+ 
+@@ -35,7 +35,7 @@ python3Packages.buildPythonApplication rec {
+   doCheck = false;
+ 
+   meta = with lib; {
+-    changelog = "https://github.com/rhasspy/wyoming-piper/v${version}/master/CHANGELOG.md";
++    changelog = "https://github.com/rhasspy/wyoming-piper/blob/v${version}/CHANGELOG.md";
+     description = "Wyoming Server for Piper";
+     mainProgram = "wyoming-piper";
+     homepage = "https://github.com/rhasspy/wyoming-piper";

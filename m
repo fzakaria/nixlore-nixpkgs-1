@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] enpass: 6.9.2.1563 -> 6.10.1.1661
-Date: Wed, 11 Dec 2024 18:14:16 +0000
-Message-ID: <360804.c2536759043@nixpkgs.nixlore.dev>
-In-Reply-To: <360804@nixpkgs.nixlore.dev>
-References: <360804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stripe-cli: 1.21.10 -> 1.22.0
+Date: Wed, 11 Dec 2024 21:20:19 +0000
+Message-ID: <361049.rc1881018737@nixpkgs.nixlore.dev>
+In-Reply-To: <361049.patch.a76d67e921ff@nixpkgs.nixlore.dev>
+References: <361049@nixpkgs.nixlore.dev> <361049.patch.a76d67e921ff@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360804#issuecomment-2536759043
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361049#discussion_r1881018737
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/st/stripe-cli/package.nix b/pkgs/by-name/st/stripe-cli/package.nix
+> @@ -2,13 +2,13 @@
+> [...]
+>    src = fetchFromGitHub {
+>      owner = "stripe";
+>      repo = pname;
+>      rev = "v${version}";
+> -    hash = "sha256-L2ydkrm2foSIh67LsMYNvV53Hdj9TdV7C4tKeHe+AK0=";
+> +    hash = "sha256-h5Q9+WoMJ5swmyL4GIiWZ9HDnr/w23iBVtp4EQ1yYn0=";
+>    };
+>    vendorHash = "sha256-TuxYJ3u4/5PJYRoRgom+M1au9XerZ+vj9X3jUWTPM58=";
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4947
+I'm amazed the dependencies haven't been updated for 6 months...

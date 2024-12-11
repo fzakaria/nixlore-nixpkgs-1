@@ -1,27 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python312Packages.prettytable: 3.11.0 -> 3.12.0; python312Packages.jupysql: 0.10.13 -> 0.10.16
-Date: Wed, 11 Dec 2024 12:43:49 +0000
-Message-ID: <359274.rc1880132557@nixpkgs.nixlore.dev>
-In-Reply-To: <359274.rc1880051514@nixpkgs.nixlore.dev>
-References: <359274@nixpkgs.nixlore.dev> <359274.rc1880051514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [backport 24.05]: toot: 0.42.0 -> 0.47.0
+Date: Wed, 11 Dec 2024 14:21:12 +0000
+Message-ID: <359547.c2536136587@nixpkgs.nixlore.dev>
+In-Reply-To: <359547@nixpkgs.nixlore.dev>
+References: <359547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359274#discussion_r1880132557
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359547#issuecomment-2536136587
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/jupysql/default.nix b/pkgs/development/python-modules/jupysql/default.nix
-> @@ -81,33 +82,37 @@ buildPythonPackage rec {
-> [...]
-> -    "test_resultset_repr_html_when_feedback_is_2"
-> -    "test_resultset_repr_html_with_reduced_feedback"
-> -    "test_invalid_operation_error"
-> -    "test_resultset_config_autolimit_dict"
-> -    # fails due to strict warnings
-> -    "test_calling_legacy_plotting_functions_displays_warning"
-> -  ];
-> +  pytestFlagsArray = [ "-vvvv" ];
+> @Aleksanaa what is the policy here? I assume we don't backport to 24.05 then?
 
-No, I forgot to remove it.
+No strict policy here. Just ensure that your backported stuff does work and not breaking anything else. You just add term-image commit in this case.

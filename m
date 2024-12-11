@@ -1,53 +1,68 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "Sarah Brofeldt" <sarah@qtr.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] filebeat8: init at 8.16.1
-Date: Wed, 11 Dec 2024 15:39:43 +0000
-Message-ID: <364263@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] filebeat8: init at 8.16.1
+Date: Wed, 11 Dec 2024 15:39:44 +0000
+Message-ID: <364263.patch.dc72483b0aa3@nixpkgs.nixlore.dev>
+In-Reply-To: <364263@nixpkgs.nixlore.dev>
+References: <364263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364263
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364263/commits/dc72483b0aa3dd85001ad60047bd64d05f42b2bd
 X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The old `filebeat7` package is tracking the global `elk7Version` -- a situation that will probably stay as it is until all the elk7 core components become EOL with the release of major version 9 (whenever that happens...)
-
-I have not bumped the `filebeat` "alias" in top-level either.
-
-I think we'd rather not have a repeat of the tight coupling between all those various packages once again, so I've opted to create this new (single) beat in by-name, hoping we can clean up things once elk7 dies.
-
-If this quickfix is unwanted, we can have a chat about how to go about getting newer beats in through some other means. :smile_cat:
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/fi/filebeat8/package.nix | 43 +++++++++++++++++++++++++++
+ 1 file changed, 43 insertions(+)
+ create mode 100644 pkgs/by-name/fi/filebeat8/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/364263
-base-commit: 5ff3f20fc8f72803d8ceb37af71e302887bc8df8
+diff --git a/pkgs/by-name/fi/filebeat8/package.nix b/pkgs/by-name/fi/filebeat8/package.nix
+new file mode 100644
+index 000000000000..1d96209ed89d
+--- /dev/null
++++ b/pkgs/by-name/fi/filebeat8/package.nix
+@@ -0,0 +1,43 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  versionCheckHook,
++  nix-update-script,
++}:
++
++buildGoModule rec {
++  pname = "filebeat";
++  version = "8.16.1";
++
++  src = fetchFromGitHub {
++    owner = "elastic";
++    repo = "beats";
++    tag = "v${version}";
++    hash = "sha256-suzubh5aILiuRe8/wb52fnSujGNhGRXBxE8jv1WDzNc=";
++  };
++
++  vendorHash = "sha256-wspQImG/cxWglwojweuH+h5abTSrtcK6F8cpBeCDH/U=";
++
++  subPackages = [ "filebeat" ];
++
++  nativeInstallCheckInputs = [
++    versionCheckHook
++  ];
++
++  versionCheckProgramArg = [ "version" ];
++  doInstallCheck = true;
++
++  passthru = {
++    updateScript = nix-update-script { };
++  };
++
++  meta = {
++    description = "Tails and ships log files";
++    homepage = "https://github.com/elastic/beats";
++    changelog = "https://www.elastic.co/guide/en/beats/libbeat/${version}/release-notes-${version}.html";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ srhb ];
++    mainProgram = "filebeat";
++  };
++}

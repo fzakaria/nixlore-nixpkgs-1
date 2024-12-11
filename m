@@ -1,27 +1,15 @@
-From: "nartsisss" <nartsisss@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codesnap: init at 0.8.2
-Date: Wed, 11 Dec 2024 16:14:55 +0000
-Message-ID: <364266.rc1880494086@nixpkgs.nixlore.dev>
-In-Reply-To: <364266.rc1880481524@nixpkgs.nixlore.dev>
-References: <364266@nixpkgs.nixlore.dev> <364266.rc1880481524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Foo
+Date: Wed, 11 Dec 2024 16:25:55 +0000
+Message-ID: <364254.c2536473293@nixpkgs.nixlore.dev>
+In-Reply-To: <364254@nixpkgs.nixlore.dev>
+References: <364254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364266#discussion_r1880494086
-X-GitHub-Login: nartsisss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364254#issuecomment-2536473293
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/codesnap/package.nix b/pkgs/by-name/co/codesnap/package.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +rustPlatform.buildRustPackage rec {
-> +  pname = "codesnap";
-> +  version = "0.8.2";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "mistricky";
-> +    repo = "CodeSnap";
-> +    rev = "refs/tags/v${version}";
-
-Thanks!
+It's so easy to mess up the target repo haha

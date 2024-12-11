@@ -1,19 +1,17 @@
-From: "martinetd" <martinetd@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anki: use fetchCargoVendor
-Date: Wed, 11 Dec 2024 21:17:32 +0000
-Message-ID: <364037.r2497028932@nixpkgs.nixlore.dev>
-In-Reply-To: <364037@nixpkgs.nixlore.dev>
-References: <364037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] buf: 1.47.0 -> 1.47.2
+Date: Wed, 11 Dec 2024 21:21:21 +0000
+Message-ID: <363920.r2497035519@nixpkgs.nixlore.dev>
+In-Reply-To: <363920@nixpkgs.nixlore.dev>
+References: <363920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364037#pullrequestreview-2497028932
-X-GitHub-Login: martinetd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363920#pullrequestreview-2497035519
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Thank you!
-
-Reviewed-by: martinetd <martinetd@users.noreply.github.com>
+Reviewed-by: 06kellyjac <06kellyjac@users.noreply.github.com>

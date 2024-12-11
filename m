@@ -1,15 +1,17 @@
-From: "cfhammill" <cfhammill@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.encodec: replace torch*-bin with torch*
-Date: Wed, 11 Dec 2024 19:48:37 +0000
-Message-ID: <364079.c2536971548@nixpkgs.nixlore.dev>
-In-Reply-To: <364079@nixpkgs.nixlore.dev>
-References: <364079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] noto-fonts: 2024.11.01 -> 2024.12.01
+Date: Wed, 11 Dec 2024 20:08:47 +0000
+Message-ID: <364070.r2496732519@nixpkgs.nixlore.dev>
+In-Reply-To: <364070@nixpkgs.nixlore.dev>
+References: <364070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364079#issuecomment-2536971548
-X-GitHub-Login: cfhammill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364070#pullrequestreview-2496732519
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this seems to imply torchaudio is broken (unrelated to this PR) where cudaCapabilities are (likely) null.
+Approved.
+
+Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>

@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] organicmaps: fix rendering issue
-Date: Wed, 11 Dec 2024 20:12:15 +0000
-Message-ID: <363616.c2537013027@nixpkgs.nixlore.dev>
-In-Reply-To: <363616@nixpkgs.nixlore.dev>
-References: <363616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib.types: chore use consistent payload form
+Date: Wed, 11 Dec 2024 20:17:17 +0000
+Message-ID: <363565.c2537028811@nixpkgs.nixlore.dev>
+In-Reply-To: <363565@nixpkgs.nixlore.dev>
+References: <363565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363616#issuecomment-2537013027
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363565#issuecomment-2537028811
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #364342
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/breaking-changes-announcement-for-unstable/17574/73

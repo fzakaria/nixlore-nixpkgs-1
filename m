@@ -1,17 +1,19 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] treewide: load structured attributes in all bash builders consistently
-Date: Wed, 11 Dec 2024 21:23:39 +0000
-Message-ID: <357053.c2537221031@nixpkgs.nixlore.dev>
-In-Reply-To: <357053@nixpkgs.nixlore.dev>
-References: <357053@nixpkgs.nixlore.dev>
+Subject: Re: Lack of reliable feedback channel for PRs
+Date: Wed, 11 Dec 2024 21:27:53 +0000
+Message-ID: <356607.c2537229330@nixpkgs.nixlore.dev>
+In-Reply-To: <356607@nixpkgs.nixlore.dev>
+References: <356607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357053#issuecomment-2537221031
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356607#issuecomment-2537229330
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see, let's try bumping it then. We should ping relevant parties (all Nix implementations) in the PR doing that and give plenty of time to react.
+> I highly doubt anybody actually would do this
 
-We could also consider somehow making the distinction between "version needed for eval" and "version needed for building", because we'll leave the former at 2.3, but the latter will be 2.15.
+It could be done accidentally if the PR author didn't check the maintainer list beforehand, so having a side-channel to provide PR feedback (irrespective of blocking) may still be useful. (If, indeed, the cause is user-blocking one of the maintainers.)
+
+Though, I suppose there already is a side-channel option - create a discourse thread and point it at the PR. Is that workable?

@@ -1,17 +1,17 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker: 27.3.1 -> 27.4.0
-Date: Wed, 11 Dec 2024 08:45:09 +0000
-Message-ID: <363776.r2494798177@nixpkgs.nixlore.dev>
-In-Reply-To: <363776@nixpkgs.nixlore.dev>
-References: <363776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport staging-24.11] python312Packages.pbr: fix python 3.12 compatibility; python312Packages.openstackdocstheme: allow for python 3.12; openstack for python 3.12
+Date: Wed, 11 Dec 2024 08:45:27 +0000
+Message-ID: <363679.c2535174051@nixpkgs.nixlore.dev>
+In-Reply-To: <363679@nixpkgs.nixlore.dev>
+References: <363679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363776#pullrequestreview-2494798177
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363679#issuecomment-2535174051
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> @SuperSandro2000: There's now a conflict that must be resolved.
 
-runc and containerd versions should be bumped as well like in upstream.
+Ah, it's due to d9d87c51960050e89c79e4025082ed965e770d68 ("treewide: format all inactive Nix files").

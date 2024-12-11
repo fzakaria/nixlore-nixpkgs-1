@@ -1,47 +1,117 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] catamaran: expose package
-Date: Wed, 11 Dec 2024 16:29:07 +0000
-Message-ID: <364268@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] catamaran: expose package
+Date: Wed, 11 Dec 2024 16:29:08 +0000
+Message-ID: <364268.patch.5c3ff4bfb647@nixpkgs.nixlore.dev>
+In-Reply-To: <364268@nixpkgs.nixlore.dev>
+References: <364268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364268
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364268/commits/5c3ff4bfb647dac1cf3d884b8e75db56f5fc4fb3
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The maintainer (who no longer exists on GitHub) clearly forgot to put a `callPackage` somewhere...
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ca/catamaran/package.nix | 42 +++++++++++++++++++++++++++
+ pkgs/data/fonts/catamaran/default.nix | 42 ---------------------------
+ 2 files changed, 42 insertions(+), 42 deletions(-)
+ create mode 100644 pkgs/by-name/ca/catamaran/package.nix
+ delete mode 100644 pkgs/data/fonts/catamaran/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/364268
-base-commit: 0f7848bc2522ca9c9babb18644b15467efcf185f
+diff --git a/pkgs/by-name/ca/catamaran/package.nix b/pkgs/by-name/ca/catamaran/package.nix
+new file mode 100644
+index 000000000000..4bb45e008815
+--- /dev/null
++++ b/pkgs/by-name/ca/catamaran/package.nix
+@@ -0,0 +1,42 @@
++{
++  stdenvNoCC,
++  lib,
++  fetchzip,
++}:
++stdenvNoCC.mkDerivation rec {
++  pname = "catamaran";
++  version = "0-unstable-2024-03-02";
++
++  src = fetchzip {
++    url = "https://www.1001fonts.com/download/catamaran.zip";
++    stripRoot = false;
++    hash = "sha256-9s11lZSS4pYJZwl8Uk7qtdwfZ2bkoZkSIf1MkQlv7H4=";
++  };
++
++  stripRoot = false;
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/share/fonts/truetype
++    mv *.ttf $out/share/fonts/truetype/
++
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    homepage = "https://fonts.google.com/specimen/Catamaran";
++    description = "A stylish sans-serif Tamil and Latin typeface";
++    longDescription = ''
++      Catamaran is a Unicode-compliant Latin and Tamil text type family designed for the digital age.
++      The Tamil is monolinear and was designed alongside the sans serif Latin and Devanagari family Palanquin.
++
++      It currently comprises of 9 text weights, making it a versatile family that strikes a balance between typographic conventions and that bit of sparkle.
++      (A catamaran is a multihulled vessel consisting of two parallel hulls of equal size.
++      The catamaran concept is a relative newcomer for Western boat designers, been used since time immemorial among the Dravidian people, in South India.)
++    '';
++    license = licenses.ofl;
++    platforms = platforms.all;
++    maintainers = with maintainers; [ ];
++  };
++}
+diff --git a/pkgs/data/fonts/catamaran/default.nix b/pkgs/data/fonts/catamaran/default.nix
+deleted file mode 100644
+index 1b66f827db9b..000000000000
+--- a/pkgs/data/fonts/catamaran/default.nix
++++ /dev/null
+@@ -1,42 +0,0 @@
+-{
+-  stdenvNoCC,
+-  lib,
+-  fetchzip,
+-}:
+-stdenvNoCC.mkDerivation rec {
+-  pname = "catamaran";
+-  version = "0-unstable-2024-03-02";
+-
+-  src = fetchzip {
+-    url = "https://www.1001fonts.com/download/catamaran.zip";
+-    stripRoot = false;
+-    hash = "sha256-9s11lZSS4pYJZwl8Uk7qtdwfZ2bkoZkSIf1MkQlv7H4=";
+-  };
+-
+-  stripRoot = false;
+-
+-  installPhase = ''
+-    runHook preInstall
+-
+-    mkdir -p $out/share/fonts/truetype
+-    mv *.ttf $out/share/fonts/truetype/
+-
+-    runHook postInstall
+-  '';
+-
+-  meta = with lib; {
+-    homepage = "https://fonts.google.com/specimen/Catamaran";
+-    description = "A stylish sans-serif Tamil and Latin typeface";
+-    longDescription = ''
+-      Catamaran is a Unicode-compliant Latin and Tamil text type family designed for the digital age.
+-      The Tamil is monolinear and was designed alongside the sans serif Latin and Devanagari family Palanquin.
+-
+-      It currently comprises of 9 text weights, making it a versatile family that strikes a balance between typographic conventions and that bit of sparkle.
+-      (A catamaran is a multihulled vessel consisting of two parallel hulls of equal size.
+-      The catamaran concept is a relative newcomer for Western boat designers, been used since time immemorial among the Dravidian people, in South India.)
+-    '';
+-    license = licenses.ofl;
+-    platforms = platforms.all;
+-    maintainers = with maintainers; [ wyred50 ];
+-  };
+-}

@@ -1,15 +1,21 @@
-From: "gauravjuvekar" <gauravjuvekar@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Regression lvm2: 2.03.23 -> 2.03.25 #312314
-Date: Mon, 09 Dec 2024 05:50:45 +0000
-Message-ID: <346935.closed.1733723445@nixpkgs.nixlore.dev>
-In-Reply-To: <346935@nixpkgs.nixlore.dev>
-References: <346935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nginx: add locations."name".uwsgiPass option and use it
+Date: Wed, 11 Dec 2024 00:06:31 +0000
+Message-ID: <346776.c2533268364@nixpkgs.nixlore.dev>
+In-Reply-To: <346776@nixpkgs.nixlore.dev>
+References: <346776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346935
-X-GitHub-Login: gauravjuvekar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346776#issuecomment-2533268364
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> Did you also test the combination with recommendedUwsgiSettings?
+
+I think I forgot that. 🙈 When enabling it for searxng, I get a very similar error.
+
+> So apparently nginx somewhere sets those defaults and our declaration discards these settings?
+
+Yeah, we include ``include ${cfg.package}/conf/uwsgi_params;`` at a higher level and the uwsgi_param directives at the lower level completely overwrite that.

@@ -1,145 +1,50 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/11] nixos/wyoming-piper: refresh module
-Date: Wed, 11 Dec 2024 16:52:53 +0000
-Message-ID: <364274.patch.0ec8d2ab8ef1@nixpkgs.nixlore.dev>
-In-Reply-To: <364274@nixpkgs.nixlore.dev>
-References: <364274@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bitwarden-cli: reduce closure size
+Date: Wed, 11 Dec 2024 16:53:42 +0000
+Message-ID: <364275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364274/commits/0ec8d2ab8ef11ad9381c884ab121694b17523d80
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364275
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../home-automation/wyoming/piper.nix         | 57 ++++++++++++-------
- 1 file changed, 36 insertions(+), 21 deletions(-)
+In particular, `nodejs-20.18.1-source` shouldn't be in the closure.
 
-diff --git a/nixos/modules/services/home-automation/wyoming/piper.nix b/nixos/modules/services/home-automation/wyoming/piper.nix
-index 0f3af57e3aea..7b6993a65dae 100644
---- a/nixos/modules/services/home-automation/wyoming/piper.nix
-+++ b/nixos/modules/services/home-automation/wyoming/piper.nix
-@@ -2,6 +2,7 @@
-   config,
-   lib,
-   pkgs,
-+  utils,
-   ...
- }:
- 
-@@ -9,7 +10,6 @@ let
-   cfg = config.services.wyoming.piper;
- 
-   inherit (lib)
--    escapeShellArgs
-     mkOption
-     mkEnableOption
-     mkPackageOption
-@@ -20,18 +20,19 @@ let
-     toString
-     ;
- 
-+  inherit (utils)
-+    escapeSystemdExecArgs
-+    ;
- in
- 
- {
--  meta.buildDocsInSandbox = false;
--
-   options.services.wyoming.piper = with types; {
-     package = mkPackageOption pkgs "wyoming-piper" { };
- 
-     servers = mkOption {
-       default = { };
-       description = ''
--        Attribute set of piper instances to spawn.
-+        Attribute set of wyoming-piper instances to spawn.
-       '';
-       type = types.attrsOf (
-         types.submodule (
-@@ -69,7 +70,7 @@ in
-               };
- 
-               noiseScale = mkOption {
--                type = float;
-+                type = numbers.between 0.0 1.0;
-                 default = 0.667;
-                 description = ''
-                   Generator noise value.
-@@ -78,7 +79,7 @@ in
-               };
- 
-               noiseWidth = mkOption {
--                type = float;
-+                type = numbers.between 0.0 1.0;
-                 default = 0.333;
-                 description = ''
-                   Phoneme width noise value.
-@@ -87,7 +88,7 @@ in
-               };
- 
-               lengthScale = mkOption {
--                type = float;
-+                type = numbers.between 0.0 1.0;
-                 default = 1.0;
-                 description = ''
-                   Phoneme length value.
-@@ -101,7 +102,6 @@ in
-                 description = ''
-                   Extra arguments to pass to the server commandline.
-                 '';
--                apply = escapeShellArgs;
-               };
-             };
-           }
-@@ -136,20 +136,35 @@ in
-           serviceConfig = {
-             DynamicUser = true;
-             User = "wyoming-piper";
--            StateDirectory = "wyoming/piper";
-+            StateDirectory = [
-+              "wyoming/piper"
-+              "wyoming/piper/models"
-+            ];
-             # https://github.com/home-assistant/addons/blob/master/piper/rootfs/etc/s6-overlay/s6-rc.d/piper/run
--            ExecStart = ''
--              ${cfg.package}/bin/wyoming-piper \
--                --data-dir $STATE_DIRECTORY \
--                --download-dir $STATE_DIRECTORY \
--                --uri ${options.uri} \
--                --piper ${options.piper}/bin/piper \
--                --voice ${options.voice} \
--                --speaker ${options.speaker} \
--                --length-scale ${options.lengthScale} \
--                --noise-scale ${options.noiseScale} \
--                --noise-w ${options.noiseWidth} ${options.extraArgs}
--            '';
-+            ExecStart = escapeSystemdExecArgs (
-+              [
-+                (lib.getExe cfg.package)
-+                "--data-dir"
-+                "/var/lib/wyoming/piper"
-+                "--download-dir"
-+                "/var/lib/wyoming/piper/models"
-+                "--uri"
-+                options.uri
-+                "--piper"
-+                (lib.getExe options.piper)
-+                "--voice"
-+                options.voice
-+                "--speaker"
-+                options.speaker
-+                "--length-scale"
-+                options.lengthScale
-+                "--noise-scale"
-+                options.noiseScale
-+                "--noise-w"
-+                options.noiseWidth
-+              ]
-+              ++ options.extraArgs
-+            );
-             CapabilityBoundingSet = "";
-             DeviceAllow = "";
-             DevicePolicy = "closed";
+fixes https://github.com/NixOS/nixpkgs/issues/364059
+cc @0-a-9-5-6
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/364275
+base-commit: c1334d82ffeba63b0c50fb543a5d0505ea07b188

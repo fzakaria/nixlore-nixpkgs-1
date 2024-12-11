@@ -1,21 +1,27 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brave: 1.73.91 -> 1.73.97
-Date: Wed, 11 Dec 2024 12:18:05 +0000
-Message-ID: <363052.c2535836099@nixpkgs.nixlore.dev>
-In-Reply-To: <363052@nixpkgs.nixlore.dev>
-References: <363052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] spytrap-adb: init at 0.3.3
+Date: Wed, 11 Dec 2024 12:54:55 +0000
+Message-ID: <362940.rc1880149193@nixpkgs.nixlore.dev>
+In-Reply-To: <362940.patch.a9cbefabf37d@nixpkgs.nixlore.dev>
+References: <362940@nixpkgs.nixlore.dev> <362940.patch.a9cbefabf37d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363052#issuecomment-2535836099
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362940#discussion_r1880149193
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@buckley310 (you appear to be the only active maintainer), can you please look into backporting this bump to 24.05?
+> diff --git a/pkgs/by-name/sp/spytrap-adb/package.nix b/pkgs/by-name/sp/spytrap-adb/package.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +
+> +  meta = {
+> +    description = "Test a phone for stalkerware using adb and usb debugging to scan for suspicious apps and configuration";
+> +    homepage = "https://github.com/spytrap-org/spytrap-adb";
+> +    changelog = "https://github.com/spytrap-org/spytrap-adb/releases/tag/v${version}";
+> +    license = with lib.licenses; [ gpl3Plus ];
+> +    maintainers = with lib.maintainers; [ kpcyrd ];
+> +    platforms = lib.platforms.all;
 
-24.05 is not yet EOL and we need to backport security fixes in browsers to all supported channels or if that isn't possible, mark the package as insecure for that particular channel.
-
-Note that browsers are excempt from the breaking change restrictions in stable releases/channels.
-
-Thanks :)
+missing `mainProgram`?

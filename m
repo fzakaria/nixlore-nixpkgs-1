@@ -1,31 +1,17 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kasmvnc: init at 1.3.3
-Date: Wed, 11 Dec 2024 01:03:46 +0000
-Message-ID: <363943.rc1879160334@nixpkgs.nixlore.dev>
-In-Reply-To: <363943.patch.3dbca606e7eb@nixpkgs.nixlore.dev>
-References: <363943@nixpkgs.nixlore.dev> <363943.patch.3dbca606e7eb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-24.11] maturin: 1.7.5 -> 1.7.8
+Date: Wed, 11 Dec 2024 01:03:49 +0000
+Message-ID: <363789.r2494049523@nixpkgs.nixlore.dev>
+In-Reply-To: <363789@nixpkgs.nixlore.dev>
+References: <363789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363943#discussion_r1879160334
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363789#pullrequestreview-2494049523
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ka/kasmvnc/package.nix b/pkgs/by-name/ka/kasmvnc/package.nix
-> @@ -0,0 +1,126 @@
-> [...]
-> +
-> +    patchelf --set-rpath "${lib.makeLibraryPath rpathLibs}" $out/bin/Xkasmvnc
-> +  '';
-> +
-> +  meta = with lib; {
-> +    homepage = "https://kasmweb.com/kasmvnc";
-> +    description = "Modern web-based VNC Server and Client";
-> +    license = licenses.gpl2Plus;
+Approved.
 
-```suggestion
-    license = licenses.gpl2Only;
-```
-
-No mention of license upgrades.
+Reviewed-by: getchoo <getchoo@users.noreply.github.com>

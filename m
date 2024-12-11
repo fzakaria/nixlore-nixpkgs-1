@@ -1,21 +1,19 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/earlyoom: apply upstream security recommendations
-Date: Wed, 11 Dec 2024 12:23:10 +0000
-Message-ID: <363918.r2495494159@nixpkgs.nixlore.dev>
-In-Reply-To: <363918@nixpkgs.nixlore.dev>
-References: <363918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] oci-containers: consolidate capabilities interface
+Date: Wed, 11 Dec 2024 12:31:32 +0000
+Message-ID: <363574.c2535865176@nixpkgs.nixlore.dev>
+In-Reply-To: <363574@nixpkgs.nixlore.dev>
+References: <363574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363918#pullrequestreview-2495494159
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363574#issuecomment-2535865176
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> @benley @roberth Can we backport this to 24.11?
 
-Thanks for taking another shot at this.
-We're most of the way there.
-
-The indentation is still being changed unnecessarily here. I can fix it for you if you'd like.
-Also raised a question
+It's a grey area, but I'd support it for these reasons
+- these two PRs are low risk
+- backporting these changes makes future backports of fixes easier

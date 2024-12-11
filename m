@@ -1,15 +1,22 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "kaindlnetwork" <kaindlnetwork@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: VirtualBox breaks with kernel 6.12
-Date: Tue, 10 Dec 2024 23:56:39 +0000
-Message-ID: <363887.c2533253379@nixpkgs.nixlore.dev>
-In-Reply-To: <363887@nixpkgs.nixlore.dev>
-References: <363887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/earlyoom: apply upstream security recommendations
+Date: Wed, 11 Dec 2024 00:06:55 +0000
+Message-ID: <363918.c2533269085@nixpkgs.nixlore.dev>
+In-Reply-To: <363918@nixpkgs.nixlore.dev>
+References: <363918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/363887#issuecomment-2533253379
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363918#issuecomment-2533269085
+X-GitHub-Login: kaindlnetwork
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I imagne that's just good luck in terms of the module not getting loaded, since again, this incompatibility is far older than 24.05.
+**Hi @06kellyjac,**  
+
+I hope you're doing well!  
+Would you mind taking a look at this PR when you get a chance?  
+Fingers crossed it meets all the best practices now.  
+
+**Best regards,**  
+Fabian

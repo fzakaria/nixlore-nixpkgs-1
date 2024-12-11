@@ -1,27 +1,19 @@
-From: "gaelreyrol" <gaelreyrol@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mago: init at 0.0.9
-Date: Wed, 11 Dec 2024 07:32:36 +0000
-Message-ID: <363602.rc1879492595@nixpkgs.nixlore.dev>
-In-Reply-To: <363602.rc1876861305@nixpkgs.nixlore.dev>
-References: <363602@nixpkgs.nixlore.dev> <363602.rc1876861305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker: 27.3.1 -> 27.4.0
+Date: Wed, 11 Dec 2024 07:37:50 +0000
+Message-ID: <363776.r2494573093@nixpkgs.nixlore.dev>
+In-Reply-To: <363776@nixpkgs.nixlore.dev>
+References: <363776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363602#discussion_r1879492595
-X-GitHub-Login: gaelreyrol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363776#pullrequestreview-2494573093
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/mago/package.nix b/pkgs/by-name/ma/mago/package.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +rustPlatform.buildRustPackage rec {
-> +  pname = "mago";
-> +  version = "0.0.5";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "carthage-software";
-> +    repo = pname;
-> +    rev = version;
+Approved.
 
-done
+LGTM 🦁
+
+Reviewed-by: vdemeester <vdemeester@users.noreply.github.com>

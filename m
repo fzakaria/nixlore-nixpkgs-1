@@ -1,52 +1,43 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] spyder: 6.0.2 -> 6.0.3
-Date: Wed, 11 Dec 2024 08:59:38 +0000
-Message-ID: <364180@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python312Packages.spyder-kernels: 3.0.1 -> 3.0.2
+Date: Wed, 11 Dec 2024 08:59:39 +0000
+Message-ID: <364180.patch.7b19dd79f0e2@nixpkgs.nixlore.dev>
+In-Reply-To: <364180@nixpkgs.nixlore.dev>
+References: <364180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364180
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364180/commits/7b19dd79f0e24a18ffc7d134f27c9191db939610
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+Diff: https://github.com/spyder-ide/spyder-kernels/compare/refs/tags/v3.0.1...v3.0.2
 
-- **python312Packages.spyder-kernels: 3.0.1 -> 3.0.2**
-- **spyder: 6.0.2 -> 6.0.3**
-
-Changelog: https://github.com/spyder-ide/spyder/blob/master/CHANGELOG.md
-
-cc @gebner
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Changelog: https://github.com/spyder-ide/spyder-kernels/blob/v3.0.2/CHANGELOG.md
 ---
+ pkgs/development/python-modules/spyder-kernels/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/364180
-base-commit: e09964d017754a834c6ea18691ab03fd79a8a5e9
+diff --git a/pkgs/development/python-modules/spyder-kernels/default.nix b/pkgs/development/python-modules/spyder-kernels/default.nix
+index c0511c2fc6a7..704554c8fb72 100644
+--- a/pkgs/development/python-modules/spyder-kernels/default.nix
++++ b/pkgs/development/python-modules/spyder-kernels/default.nix
+@@ -18,14 +18,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "spyder-kernels";
+-  version = "3.0.1";
++  version = "3.0.2";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "spyder-ide";
+     repo = "spyder-kernels";
+-    rev = "refs/tags/v${version}";
+-    hash = "sha256-OWdm4ytF9evqMEOOASssMag6QuJq2MwqmIZ+4et5IoI=";
++    tag = "v${version}";
++    hash = "sha256-lze398ZQqI6cEu/rldPqzNQ8jrqI/ixUps/aJat7920=";
+   };
+ 
+   build-system = [ setuptools ];

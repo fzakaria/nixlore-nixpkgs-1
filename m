@@ -1,45 +1,371 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] Foo
-Date: Wed, 11 Dec 2024 15:15:57 +0000
-Message-ID: <364254@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] ci/eval: add rebuildsByPlatform to the comparison result
+Date: Wed, 11 Dec 2024 15:15:58 +0000
+Message-ID: <364254.patch.33282cd9f5ee@nixpkgs.nixlore.dev>
+In-Reply-To: <364254@nixpkgs.nixlore.dev>
+References: <364254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364254
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364254/commits/33282cd9f5ee740fd248a581767fc0d5ecc35845
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ ci/eval/compare/default.nix |  69 +++++++++++-
+ ci/eval/compare/utils.nix   | 203 +++++++++++++++++++++++++-----------
+ 2 files changed, 207 insertions(+), 65 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/364254
-base-commit: de58560d70542060f5132f14b89ba3e59e5f3c59
+diff --git a/ci/eval/compare/default.nix b/ci/eval/compare/default.nix
+index 8b5e9059cd5b..4f3b943a5a13 100644
+--- a/ci/eval/compare/default.nix
++++ b/ci/eval/compare/default.nix
+@@ -3,14 +3,66 @@
+   jq,
+   runCommand,
+   writeText,
+-  supportedSystems,
+   ...
+ }:
+ { beforeResultDir, afterResultDir }:
+ let
++  /*
++    Derivation that computes which packages are affected (added, changed or removed) between two revisions of nixpkgs.
++    Note: "platforms" are "x86_64-linux", "aarch64-darwin", ...
++
++    ---
++    Inputs:
++    - beforeResultDir, afterResultDir: The evaluation result from before and after the change.
++      They can be obtained by running `nix-build -A ci.eval.full` on both revisions.
++
++    ---
++    Outputs:
++      - changed-paths.json: Various information about the changes:
++        {
++          attrdiff: {
++            added: ["package1"],
++            changed: ["package2", "package3"],
++            removed: ["package4"],
++          },
++          labels: [
++            "10.rebuild-darwin: 1-10",
++            "10.rebuild-linux: 1-10"
++          ],
++          rebuildsByKernel: {
++            darwin: ["package1", "package2"],
++            linux: ["package1", "package2", "package3"]
++          },
++          rebuildCountByKernel: {
++            darwin: 2,
++            linux: 3,
++          },
++          rebuildsByPlatform: {
++            aarch64-darwin: ["package1", "package2"],
++            aarch64-linux: ["package1", "package2"],
++            x86_64-linux: ["package1", "package2", "package3"],
++            x86_64-darwin: ["package1"],
++          },
++        }
++      - step-summary.md: A markdown render of the changes
++
++    ---
++    Implementation details:
++
++    Helper functions can be found in ./utils.nix.
++    Two main "types" are important:
++
++    - `packagePlatformPath`: A string of the form "<PACKAGE_PATH>.<PLATFORM>"
++      Example: "python312Packages.numpy.x86_64-linux"
++
++    - `packagePlatformAttr`: An attrs representation of a packagePlatformPath:
++      Example: { name = "python312Packages.numpy"; platform = "x86_64-linux"; }
++  */
+   inherit (import ./utils.nix { inherit lib; })
+     diff
+     groupByKernel
++    convertToPackagePlatformAttrs
++    groupByPlatform
+     extractPackageNames
+     getLabels
+     uniqueStrings
+@@ -20,21 +72,30 @@ let
+   beforeAttrs = getAttrs beforeResultDir;
+   afterAttrs = getAttrs afterResultDir;
+ 
++  # Attrs
++  # - keys: "added", "changed" and "removed"
++  # - values: lists of `packagePlatformPath`s
+   diffAttrs = diff beforeAttrs afterAttrs;
+ 
+   changed-paths =
+     let
+       rebuilds = uniqueStrings (diffAttrs.added ++ diffAttrs.changed);
++      rebuildsPackagePlatformAttrs = convertToPackagePlatformAttrs rebuilds;
+ 
+-      rebuildsByKernel = groupByKernel rebuilds;
++      rebuildsByPlatform = groupByPlatform rebuildsPackagePlatformAttrs;
++      rebuildsByKernel = groupByKernel rebuildsPackagePlatformAttrs;
+       rebuildCountByKernel = lib.mapAttrs (
+         kernel: kernelRebuilds: lib.length kernelRebuilds
+       ) rebuildsByKernel;
+     in
+     writeText "changed-paths.json" (
+       builtins.toJSON {
+-        attrdiff = lib.mapAttrs (_: v: extractPackageNames v) diffAttrs;
+-        inherit rebuildsByKernel rebuildCountByKernel;
++        attrdiff = lib.mapAttrs (_: extractPackageNames) diffAttrs;
++        inherit
++          rebuildsByPlatform
++          rebuildsByKernel
++          rebuildCountByKernel
++          ;
+         labels = getLabels rebuildCountByKernel;
+       }
+     );
+diff --git a/ci/eval/compare/utils.nix b/ci/eval/compare/utils.nix
+index 2794b5eda4ec..d9b773b3fb32 100644
+--- a/ci/eval/compare/utils.nix
++++ b/ci/eval/compare/utils.nix
+@@ -3,55 +3,101 @@ rec {
+   # Borrowed from https://github.com/NixOS/nixpkgs/pull/355616
+   uniqueStrings = list: builtins.attrNames (builtins.groupBy lib.id list);
+ 
+-  _processSystemPath =
+-    packageSystemPath:
++  /*
++    Converts a `packagePlatformPath` into a `packagePlatformAttr`
++
++    Turns
++      "hello.aarch64-linux"
++    into
++      {
++        name = "hello";
++        platform = "aarch64-linux";
++      }
++  */
++  convertToPackagePlatformAttr =
++    packagePlatformPath:
+     let
+-      # python312Packages.torch.aarch64-linux -> ["python312Packages" "torch" "aarch64-linux"]
+-      # splittedPath = lib.splitString "." attrName;
+-      splittedPath = lib.splitString "." packageSystemPath;
++      # python312Packages.numpy.aarch64-linux -> ["python312Packages" "numpy" "aarch64-linux"]
++      splittedPath = lib.splitString "." packagePlatformPath;
+ 
+-      # ["python312Packages" "torch" "aarch64-linux"] -> ["python312Packages" "torch"]
++      # ["python312Packages" "numpy" "aarch64-linux"] -> ["python312Packages" "numpy"]
+       packagePath = lib.sublist 0 (lib.length splittedPath - 1) splittedPath;
+-    in
+-    {
+-      # "python312Packages.torch"
++
++      # "python312Packages.numpy"
+       name = lib.concatStringsSep "." packagePath;
++    in
++    if name == "" then
++      null
++    else
++      {
++        # python312Packages.numpy
++        inherit name;
+ 
+-      # "aarch64-linux"
+-      system = lib.last splittedPath;
+-    };
++        # "aarch64-linux"
++        platform = lib.last splittedPath;
++      };
+ 
+-  # Turns
+-  # [
+-  #   "hello.aarch64-linux"
+-  #   "hello.x86_64-linux"
+-  #   "hello.aarch64-darwin"
+-  #   "hello.x86_64-darwin"
+-  #   "bye.x86_64-darwin"
+-  #   "bye.aarch64-darwin"
+-  # ]
+-  #
+-  # into
+-  #
+-  # [
+-  #   "hello"
+-  #   "bye"
+-  # ]
++  /*
++    Converts a list of `packagePlatformPath`s into a list of `packagePlatformAttr`s
++
++    Turns
++      [
++        "hello.aarch64-linux"
++        "hello.x86_64-linux"
++        "hello.aarch64-darwin"
++        "hello.x86_64-darwin"
++        "bye.x86_64-darwin"
++        "bye.aarch64-darwin"
++        "release-checks"  <- Will be dropped
++      ]
++    into
++      [
++        { name = "hello"; platform = "aarch64-linux"; }
++        { name = "hello"; platform = "x86_64-linux"; }
++        { name = "hello"; platform = "aarch64-darwin"; }
++        { name = "hello"; platform = "x86_64-darwin"; }
++        { name = "bye"; platform = "aarch64-darwin"; }
++        { name = "bye"; platform = "x86_64-darwin"; }
++      ]
++  */
++  convertToPackagePlatformAttrs =
++    packagePlatformPaths:
++    builtins.filter (x: x != null) (builtins.map convertToPackagePlatformAttr packagePlatformPaths);
++
++  /*
++    Converts a list of `packagePlatformPath`s directly to a list of (unique) package names
++
++    Turns
++      [
++        "hello.aarch64-linux"
++        "hello.x86_64-linux"
++        "hello.aarch64-darwin"
++        "hello.x86_64-darwin"
++        "bye.x86_64-darwin"
++        "bye.aarch64-darwin"
++      ]
++    into
++      [
++        "hello"
++        "bye"
++      ]
++  */
+   extractPackageNames =
+-    packageSystemPaths:
+-    builtins.attrNames (
+-      builtins.removeAttrs (builtins.groupBy (
+-        packageSystemPath: (_processSystemPath packageSystemPath).name
+-      ) packageSystemPaths) [ "" ]
+-    );
+-
+-  # Computes a diff between two attrs
+-  # {
+-  #   added: [ <keys only in the second object> ],
+-  #   removed: [ <keys only in the first object> ],
+-  #   changed: [ <keys with different values between the two objects> ],
+-  # }
+-  #
++    packagePlatformPaths:
++    let
++      packagePlatformAttrs = convertToPackagePlatformAttrs (uniqueStrings packagePlatformPaths);
++    in
++    builtins.map (p: p.name) packagePlatformAttrs;
++
++  /*
++    Computes the key difference between two attrs
++
++    {
++      added: [ <keys only in the second object> ],
++      removed: [ <keys only in the first object> ],
++      changed: [ <keys with different values between the two objects> ],
++    }
++  */
+   diff =
+     let
+       filterKeys = cond: attrs: lib.attrNames (lib.filterAttrs cond attrs);
+@@ -69,43 +115,78 @@ rec {
+       ) old;
+     };
+ 
++  /*
++    Group a list of `packagePlatformAttr`s by platforms
++
++    Turns
++      [
++        { name = "hello"; platform = "aarch64-linux"; }
++        { name = "hello"; platform = "x86_64-linux"; }
++        { name = "hello"; platform = "aarch64-darwin"; }
++        { name = "hello"; platform = "x86_64-darwin"; }
++        { name = "bye"; platform = "aarch64-darwin"; }
++        { name = "bye"; platform = "x86_64-darwin"; }
++      ]
++    into
++      {
++        aarch64-linux = [ "hello" ];
++        x86_64-linux = [ "hello" ];
++        aarch64-darwin = [ "hello" "bye" ];
++        x86_64-darwin = [ "hello" "bye" ];
++      }
++  */
++  groupByPlatform =
++    packagePlatformAttrs:
++    let
++      packagePlatformAttrsByPlatform = builtins.groupBy (p: p.platform) packagePlatformAttrs;
++      extractPackageNames = map (p: p.name);
++    in
++    lib.mapAttrs (_: extractPackageNames) packagePlatformAttrsByPlatform;
++
+   # Turns
+   # [
+-  #   "hello.aarch64-linux"
+-  #   "hello.x86_64-linux"
+-  #   "hello.aarch64-darwin"
+-  #   "hello.x86_64-darwin"
+-  #   "bye.x86_64-darwin"
+-  #   "bye.aarch64-darwin"
++  #   { name = "hello"; platform = "aarch64-linux"; }
++  #   { name = "hello"; platform = "x86_64-linux"; }
++  #   { name = "hello"; platform = "aarch64-darwin"; }
++  #   { name = "hello"; platform = "x86_64-darwin"; }
++  #   { name = "bye"; platform = "aarch64-darwin"; }
++  #   { name = "bye"; platform = "x86_64-darwin"; }
+   # ]
+   #
+   # into
+   #
+   # {
+-  #   linux = [
+-  #     "hello"
+-  #   ];
+-  #   darwin = [
+-  #     "hello"
+-  #     "bye"
+-  #   ];
++  #   linux = [ "hello" ];
++  #   darwin = [ "hello" "bye" ];
+   # }
+   groupByKernel =
+-    systemPaths:
++    packagePlatformAttrs:
+     let
+-      systemPaths' = builtins.map _processSystemPath systemPaths;
+-
+       filterKernel =
+         kernel:
+         builtins.attrNames (
+-          builtins.groupBy (systemPath: systemPath.name) (
+-            builtins.filter (systemPath: lib.hasSuffix kernel systemPath.system) systemPaths'
++          builtins.groupBy (p: p.name) (
++            builtins.filter (p: lib.hasSuffix kernel p.platform) packagePlatformAttrs
+           )
+         );
+     in
+     lib.genAttrs [ "linux" "darwin" ] filterKernel;
+ 
+-  getLabels = lib.mapAttrs (
++  /*
++    Maps an attrs of `kernel - rebuild counts` mappings to a list of labels
++
++    Turns
++      {
++        linux = 56;
++        darwin = 8;
++      }
++    into
++      [
++        "10.rebuild-darwin: 1-10"
++        "10.rebuild-linux: 11-100"
++      ]
++  */
++  getLabels = lib.mapAttrsToList (
+     kernel: rebuildCount:
+     let
+       number =

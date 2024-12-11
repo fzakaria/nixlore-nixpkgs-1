@@ -1,13 +1,13 @@
-From: "genga898" <genga898@users.noreply.github.com>
+From: "zimward" <zimward@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] opener: init at 0.1.5
-Date: Wed, 11 Dec 2024 07:14:11 +0000
-Message-ID: <364141.rc1879467408@nixpkgs.nixlore.dev>
+Date: Wed, 11 Dec 2024 07:14:32 +0000
+Message-ID: <364141.rc1879467726@nixpkgs.nixlore.dev>
 In-Reply-To: <364141.rc1879465844@nixpkgs.nixlore.dev>
 References: <364141@nixpkgs.nixlore.dev> <364141.rc1879465844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364141#discussion_r1879467408
-X-GitHub-Login: genga898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364141#discussion_r1879467726
+X-GitHub-Login: zimward
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    license = lib.licenses.mit;
 > +    maintainers = [ lib.maintainers.all ];
 
-Honest mistake sorry
+happens to the best of us ;)

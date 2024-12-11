@@ -1,17 +1,19 @@
-From: "mandos" <mandos@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tmuxPlugins.session-wizard: 1.3.1 -> 1.4.0
-Date: Wed, 11 Dec 2024 02:14:42 +0000
-Message-ID: <363718.r2494132068@nixpkgs.nixlore.dev>
-In-Reply-To: <363718@nixpkgs.nixlore.dev>
-References: <363718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.mizani: 0.13.0 -> 0.13.1
+Date: Wed, 11 Dec 2024 02:38:22 +0000
+Message-ID: <363988.r2494163333@nixpkgs.nixlore.dev>
+In-Reply-To: <363988@nixpkgs.nixlore.dev>
+References: <363988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363718#pullrequestreview-2494132068
-X-GitHub-Login: mandos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363988#pullrequestreview-2494163333
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: mandos <mandos@users.noreply.github.com>
+diff lgtm
+
+Reviewed-by: samuela <samuela@users.noreply.github.com>

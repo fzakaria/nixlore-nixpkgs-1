@@ -1,21 +1,22 @@
-From: "yboettcher" <yboettcher@users.noreply.github.com>
+From: "fabian-thomas" <fabian-thomas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] adaptivecpp: init at 24.06.0
-Date: Wed, 11 Dec 2024 12:08:54 +0000
-Message-ID: <360893.c2535816849@nixpkgs.nixlore.dev>
-In-Reply-To: <360893@nixpkgs.nixlore.dev>
-References: <360893@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: paperless-ngx
+Date: Wed, 11 Dec 2024 12:20:44 +0000
+Message-ID: <361006.c2535841610@nixpkgs.nixlore.dev>
+In-Reply-To: <361006@nixpkgs.nixlore.dev>
+References: <361006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360893#issuecomment-2535816849
-X-GitHub-Login: yboettcher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/361006#issuecomment-2535841610
+X-GitHub-Login: fabian-thomas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> somehow, the example builds and runs fine if I use the provided Makefile, but I haven't been able to even build it using CMake
+I see the same behavior. After I upgraded my nixos-24.05 system to nixos-24.11, paperless-ngx wouldn't build anymore. I then disabled that service and switched to 24.11. Today I tried if I could simply use the 24.05 paperless-ngx package via `services.paperless.pkg`. Switching to that configuration made my entire system unusable because apparenlty also the 24.05 paperless-ngx opens too many files.
 
-Same for me. I tried to also make a wrapped hipcc with the device libs and tried compile the rocm example @illuhad provided, but I just couldn't get any of it to work with cmake (with or without the wrapped hipcc). I initially only tried the cmake version, which looks like CMake failed on `enable_language(HIP)`. With the Makefile however, there was no problem.
+From that I can imagine two sources of this issue:
+- Either nixos-24.11 changed the default file limits somehow that now paperless always triggers the limit (during build and in normal service).
+- or, what I find more probable, paperless triggers some weird behavior in some system package. Pretty sure not kernel because I think that I couldnt build the 24.11 paperless-ngx even on the old 24.05 kernel.
+- In particular, this means that if there is a bug in the paperless package, the bug was there in 24.05 already but only surfaced now. 
 
-> There seemed to be some issues with the builds on ofBorg, unsure if those are relevant though.
-
-I don't know how this is set up, but if nixpkgs is set up in a way that ofborg failures prevent a merge, then I guess they're relevant. I once had issues where adaptivecpp tried to compile the opencl backend (because rocm also provides opencl), but that backend requires network access, which failed, making it necessary to manually disable the opencl backend. But I haven't encountered this issue in your branch.
+I hope that helps somehow in finding the root cause.

@@ -1,15 +1,15 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.11] duplicity: 3.0.2 -> 3.0.3.2
-Date: Wed, 11 Dec 2024 15:44:39 +0000
-Message-ID: <364232.merged.1733931879@nixpkgs.nixlore.dev>
-In-Reply-To: <364232@nixpkgs.nixlore.dev>
-References: <364232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.moonraker: 1.4.0 -> 1.5.0
+Date: Wed, 11 Dec 2024 15:48:10 +0000
+Message-ID: <364245.merged.1733932090@nixpkgs.nixlore.dev>
+In-Reply-To: <364245@nixpkgs.nixlore.dev>
+References: <364245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364232
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364245
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as edec9b15f17ffd362316bbdb65923307555ad669.
+Merged into master as 204afb3d25f51a296b5d4c0ae9d39d5c1e9bdee2.

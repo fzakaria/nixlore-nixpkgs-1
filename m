@@ -1,48 +1,35 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgresqlPackages.sqlite_fdw: 2.4.0 -> 2.5.0
-Date: Wed, 11 Dec 2024 19:58:43 +0000
-Message-ID: <364337.patch.47b88fb0ebbf@nixpkgs.nixlore.dev>
-In-Reply-To: <364337@nixpkgs.nixlore.dev>
-References: <364337@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Consistently condition merge-dependent workflows
+Date: Wed, 11 Dec 2024 20:01:46 +0000
+Message-ID: <364338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364337/commits/47b88fb0ebbf7d40ca5fcd1d9ad03efe97546010
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364338
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog:
-https://github.com/pgspider/sqlite_fdw/releases/tag/v2.5.0
----
- pkgs/servers/sql/postgresql/ext/sqlite_fdw.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+Before this, PRs with conflicts would cause some workflows to fail (e.g. [here](https://github.com/NixOS/nixpkgs/actions/runs/12283869829/job/34278319296)), because they tried to fetch the [test merge commit](https://docs.github.com/en/rest/guides/using-the-rest-api-to-interact-with-your-git-database?apiVersion=2022-11-28#checking-mergeability-of-pull-requests), which doesn't exist when there's a conflict.
 
-diff --git a/pkgs/servers/sql/postgresql/ext/sqlite_fdw.nix b/pkgs/servers/sql/postgresql/ext/sqlite_fdw.nix
-index d33925a5d6bb..bb25a600ecef 100644
---- a/pkgs/servers/sql/postgresql/ext/sqlite_fdw.nix
-+++ b/pkgs/servers/sql/postgresql/ext/sqlite_fdw.nix
-@@ -8,14 +8,13 @@
- 
- buildPostgresqlExtension rec {
-   pname = "sqlite_fdw";
--  # TODO: Check whether PostgreSQL 17 is still broken after next update.
--  version = "2.4.0";
-+  version = "2.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "pgspider";
-     repo = "sqlite_fdw";
-     rev = "v${version}";
--    hash = "sha256-u51rcKUH2nZyZbI2g3crzHt5jiacbTq4xmfP3JgqnnM=";
-+    hash = "sha256-zPVIFzUv6UFFHq0Zi5MeQOcvgsfZAKGkkNIGxkTJ+oo=";
-   };
- 
-   buildInputs = [ sqlite ];
-@@ -29,6 +28,5 @@ buildPostgresqlExtension rec {
-     maintainers = with lib.maintainers; [ apfelkuchen6 ];
-     platforms = lib.platforms.unix;
-     license = lib.licenses.postgresql;
--    broken = lib.versionAtLeast postgresql.version "17";
-   };
- }
+![2024-12-11_20-56](https://github.com/user-attachments/assets/7a3e9ee0-da98-4e96-a716-31b32b6b0627)
+
+This PR fixes that by using the reusable `get-merge-commit` workflow introduced in https://github.com/NixOS/nixpkgs/pull/361494 for all workflows that depend on a successful merge.
+
+Furthermore, a second commit also makes all the merge commit conditionals consistent.
+
+## Things done
+- [x] Tested: https://github.com/tweag/nixpkgs/pull/107?new_mergebox=true
+
+---
+
+This work is funded by [Tweag](https://tweag.io) and [Antithesis](https://antithesis.com/) :sparkles:
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/364338
+base-commit: 27f87b72bde008219997d57f3e481acc45b3d635

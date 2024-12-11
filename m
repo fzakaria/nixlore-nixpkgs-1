@@ -1,16 +1,17 @@
-From: "Zylanx" <Zylanx@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cant boot with ipu6
-Date: Wed, 11 Dec 2024 14:08:05 +0000
-Message-ID: <364221.c2536087603@nixpkgs.nixlore.dev>
-In-Reply-To: <364221@nixpkgs.nixlore.dev>
-References: <364221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pdm-build-locked: 0.3.3 -> 0.3.4
+Date: Wed, 11 Dec 2024 14:08:33 +0000
+Message-ID: <364173.r2495779311@nixpkgs.nixlore.dev>
+In-Reply-To: <364173@nixpkgs.nixlore.dev>
+References: <364173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/364221#issuecomment-2536087603
-X-GitHub-Login: Zylanx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364173#pullrequestreview-2495779311
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had the exact same issue, and disabling the module also worked for me too.
-(LAPBC710)
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

@@ -1,35 +1,15 @@
-From: "Leona Maroni" <dev@leona.is>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitlab: increase node heap size limit
-Date: Wed, 11 Dec 2024 09:50:08 +0000
-Message-ID: <364187.patch.cb68aacc006d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab: increase node heap size limit
+Date: Wed, 11 Dec 2024 09:53:01 +0000
+Message-ID: <364187.c2535352149@nixpkgs.nixlore.dev>
 In-Reply-To: <364187@nixpkgs.nixlore.dev>
 References: <364187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364187/commits/cb68aacc006d4518ebba989b9dc25fc6c7b4ec15
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364187#issuecomment-2535352149
 X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without this change gitlab-ee's gitlab-assets fails to build with
-JavaScript heap out of memory.
-
-GitLab's own CI uses different limits between 5 to 10GBs, but 8GBs for
-asset builds. (see https://gitlab.com/gitlab-org/gitlab/-/blob/master/lib/tasks/gitlab/assets.rake#L130)
----
- pkgs/applications/version-management/gitlab/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/applications/version-management/gitlab/default.nix b/pkgs/applications/version-management/gitlab/default.nix
-index f1cf80ead01e..bf9353f5d15a 100644
---- a/pkgs/applications/version-management/gitlab/default.nix
-+++ b/pkgs/applications/version-management/gitlab/default.nix
-@@ -174,6 +174,7 @@ let
-     FOSS_ONLY = !gitlabEnterprise;
- 
-     SKIP_YARN_INSTALL = 1;
-+    NODE_OPTIONS = "--max-old-space-size=8192";
- 
-     configurePhase = ''
-       runHook preConfigure
+And funny gitlab, they changed it too in their build script for the CI two months ago 🙃  https://gitlab.com/gitlab-org/gitlab/-/commit/e168ed881f8776391c548276cfe926478dd4f7dd

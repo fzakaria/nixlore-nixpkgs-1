@@ -1,27 +1,15 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/etc-overlay: make the etc overlay compatible with nixos-enter and nixos-install
-Date: Wed, 11 Dec 2024 18:56:26 +0000
-Message-ID: <364239.rc1880747862@nixpkgs.nixlore.dev>
-In-Reply-To: <364239.rc1880686097@nixpkgs.nixlore.dev>
-References: <364239@nixpkgs.nixlore.dev> <364239.rc1880686097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] workflows/eval: Improve debuggabilitiy
+Date: Wed, 11 Dec 2024 19:00:03 +0000
+Message-ID: <364308.merged.1733943603@nixpkgs.nixlore.dev>
+In-Reply-To: <364308@nixpkgs.nixlore.dev>
+References: <364308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364239#discussion_r1880747862
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364308
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/etc/etc.nix b/nixos/modules/system/etc/etc.nix
-> @@ -250,69 +250,83 @@ in
-> [...]
-> -            # Move the new temporary /etc mount underneath the current /etc mount.
-> -            #
-> -            # This should eventually use util-linux to perform this move beneath,
-> -            # however, this functionality is not yet in util-linux. See this
-> -            # tracking issue: https://github.com/util-linux/util-linux/issues/2604
-> -            ${pkgs.move-mount-beneath}/bin/move-mount --move --beneath $tmpEtcMount /etc
-> +            # These don't exist yet when we're called by nixos-enter
-> +            mkdir --parents /.rw-etc/upper /.rw-etc/work
-
-Good point, I'll have a look at that tomorrow!
+Merged into master as 1cac0e7d9934a698ba41984b8eee20a5f8e7b159.

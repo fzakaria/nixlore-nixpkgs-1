@@ -1,17 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libuv: disable flaky darwin test and enable some tests on x64 darwin
-Date: Wed, 11 Dec 2024 07:02:37 +0000
-Message-ID: <364055.r2494486520@nixpkgs.nixlore.dev>
-In-Reply-To: <364055@nixpkgs.nixlore.dev>
-References: <364055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.reolink-aio: 0.11.4 -> 0.11.5
+Date: Wed, 11 Dec 2024 07:08:11 +0000
+Message-ID: <363984.merged.1733900891@nixpkgs.nixlore.dev>
+In-Reply-To: <363984@nixpkgs.nixlore.dev>
+References: <363984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364055#pullrequestreview-2494486520
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363984
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Merged into master as 3d4d848a208e3fe68e339ab4bca21fdaf2e7d2fd.

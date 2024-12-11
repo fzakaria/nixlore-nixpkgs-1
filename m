@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] noto-fonts: 2024.11.01 -> 2024.12.01
-Date: Wed, 11 Dec 2024 00:33:29 +0000
-Message-ID: <364070.patch.27ea9bc63788@nixpkgs.nixlore.dev>
-In-Reply-To: <364070@nixpkgs.nixlore.dev>
-References: <364070@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-24.11] dotnet: improve EOL evaluation errors
+Date: Wed, 11 Dec 2024 00:37:04 +0000
+Message-ID: <364071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364070/commits/27ea9bc63788e8ed6bae3bb4eae976f7275ed3c1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364071
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/no/noto-fonts/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #363439.
 
-diff --git a/pkgs/by-name/no/noto-fonts/package.nix b/pkgs/by-name/no/noto-fonts/package.nix
-index a93266fa3e7f..b9d274fcd20b 100644
---- a/pkgs/by-name/no/noto-fonts/package.nix
-+++ b/pkgs/by-name/no/noto-fonts/package.nix
-@@ -20,13 +20,13 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "noto-fonts${suffix}";
--  version = "2024.11.01";
-+  version = "2024.12.01";
- 
-   src = fetchFromGitHub {
-     owner = "notofonts";
-     repo = "notofonts.github.io";
-     rev = "noto-monthly-release-${version}";
--    hash = "sha256-d6xqG+unmFATdwXnRniTtm/ER+NzKi0jPxkgxr+bnhk=";
-+    hash = "sha256-CmYGnQOSABTMir120VWtROiLcEBVj117ZpgwPijoWnI=";
-   };
- 
-   _variants = map (variant: builtins.replaceStrings [ " " ] [ "" ] variant) variants;
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/364071
+base-commit: df99c810dcdac631c3326a3e73c03bdd535b4eed

@@ -1,50 +1,40 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Matthieu C." <886074+teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] vimPlugins: add neovimRequireCheckHook only when needed
-Date: Wed, 11 Dec 2024 22:52:21 +0000
-Message-ID: <364378@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] buildVimPlugin: init doCheck to default ? true
+Date: Wed, 11 Dec 2024 22:52:22 +0000
+Message-ID: <364378.patch.5f1b14cd4273@nixpkgs.nixlore.dev>
+In-Reply-To: <364378@nixpkgs.nixlore.dev>
+References: <364378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364378
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364378/commits/5f1b14cd427305733cae566dfe71490dff04e27c
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-neovim not building should not prevent the build of vim plugins that dont use neovim to run tests
-
-## Things done
-- we now include "neovimRequireCheckHook" only when doCheck is enabled and
-if the derivation has an nvimRequireCheckHook.
-- set doCheck to true in buildVimPlugin (might need to do something similar in buildNeovimPlugin ?)
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+I first tried with config.doCheckByDefault but it's false by default and
+I do want to enable the nvimRequireChecks by default.
 ---
+ pkgs/applications/editors/vim/plugins/build-vim-plugin.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/364378
-base-commit: c61af72ba3713121df3578158dccf12a67e3fddf
+diff --git a/pkgs/applications/editors/vim/plugins/build-vim-plugin.nix b/pkgs/applications/editors/vim/plugins/build-vim-plugin.nix
+index ac5fb20e183b..e95438a37cb2 100644
+--- a/pkgs/applications/editors/vim/plugins/build-vim-plugin.nix
++++ b/pkgs/applications/editors/vim/plugins/build-vim-plugin.nix
+@@ -20,6 +20,7 @@
+       path ? ".",
+       addonInfo ? null,
+       meta ? { },
++      doCheck ? true,
+       ...
+     }@attrs:
+     let
+@@ -30,6 +31,7 @@
+ 
+           __structuredAttrs = true;
+           inherit
++            doCheck
+             unpackPhase
+             configurePhase
+             buildPhase

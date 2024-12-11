@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "hxtmdev" <hxtmdev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nushellPlugins.hcl: init at 0.100.0
-Date: Wed, 11 Dec 2024 10:37:26 +0000
-Message-ID: <363512.c2535480271@nixpkgs.nixlore.dev>
-In-Reply-To: <363512@nixpkgs.nixlore.dev>
-References: <363512@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: xpraWithNvenc
+Date: Wed, 11 Dec 2024 11:32:53 +0000
+Message-ID: <363390.c2535639009@nixpkgs.nixlore.dev>
+In-Reply-To: <363390@nixpkgs.nixlore.dev>
+References: <363390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363512#issuecomment-2535480271
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/363390#issuecomment-2535639009
+X-GitHub-Login: hxtmdev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+I did the last few version bumps but can only add that `xpraWithNvenc` was already broken before, no idea since when, no idea why.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4946
+I suppose one way to tackle this would be to `git bisect` the package build (or find historic build info from the build server) and see when things started going wrong.

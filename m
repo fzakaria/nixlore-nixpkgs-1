@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skeema: 1.12.0 -> 1.12.1
-Date: Wed, 11 Dec 2024 18:02:42 +0000
-Message-ID: <361282.r2496449856@nixpkgs.nixlore.dev>
-In-Reply-To: <361282@nixpkgs.nixlore.dev>
-References: <361282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ci: init get-merge-commit workflow
+Date: Wed, 11 Dec 2024 20:12:36 +0000
+Message-ID: <361494.c2537013753@nixpkgs.nixlore.dev>
+In-Reply-To: <361494@nixpkgs.nixlore.dev>
+References: <361494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361282#pullrequestreview-2496449856
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361494#issuecomment-2537013753
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Follow-up: https://github.com/NixOS/nixpkgs/pull/364338

@@ -1,15 +1,17 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos-install: clear executable cache after entering chroot
-Date: Wed, 11 Dec 2024 01:13:26 +0000
-Message-ID: <355269.c2533391370@nixpkgs.nixlore.dev>
-In-Reply-To: <355269@nixpkgs.nixlore.dev>
-References: <355269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] git-worktree-switcher: init at 0.2.4
+Date: Wed, 11 Dec 2024 10:15:06 +0000
+Message-ID: <355484.r2495041690@nixpkgs.nixlore.dev>
+In-Reply-To: <355484@nixpkgs.nixlore.dev>
+References: <355484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355269#issuecomment-2533391370
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355484#pullrequestreview-2495041690
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @Mic92
+Approved.
+
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>

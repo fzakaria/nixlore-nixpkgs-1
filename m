@@ -1,43 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "alexyao2015" <alexyao2015@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flutter_rust_bridge_codegen: 2.6.0 -> 2.7.0
-Date: Wed, 11 Dec 2024 01:27:25 +0000
-Message-ID: <364085.patch.622f8658b4b5@nixpkgs.nixlore.dev>
-In-Reply-To: <364085@nixpkgs.nixlore.dev>
-References: <364085@nixpkgs.nixlore.dev>
+Subject: calibre text to speech not working
+Date: Wed, 11 Dec 2024 01:30:38 +0000
+Message-ID: <364086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364085/commits/622f8658b4b527a0e11e40ff285a4ff4129106cf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/364086
+X-GitHub-Login: alexyao2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fl/flutter_rust_bridge_codegen/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Describe the bug
 
-diff --git a/pkgs/by-name/fl/flutter_rust_bridge_codegen/package.nix b/pkgs/by-name/fl/flutter_rust_bridge_codegen/package.nix
-index 096368cba962..8c6146706d35 100644
---- a/pkgs/by-name/fl/flutter_rust_bridge_codegen/package.nix
-+++ b/pkgs/by-name/fl/flutter_rust_bridge_codegen/package.nix
-@@ -6,17 +6,17 @@
- }:
- rustPlatform.buildRustPackage rec {
-   pname = "flutter_rust_bridge_codegen";
--  version = "2.6.0";
-+  version = "2.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "fzyzcjy";
-     repo = "flutter_rust_bridge";
-     rev = "v${version}";
--    hash = "sha256-SGbl1l2jtANO9QMNz9GDXI794RY/K+ldpmDxLkqAa+Y=";
-+    hash = "sha256-XHHgKwwGI0v6PD+KQBA8AvUBqUPxefxoJXcZDwjOemQ=";
-     fetchSubmodules = true;
-   };
- 
--  cargoHash = "sha256-b+duVR3vn1HrhUcVucHfzjTDhbru3+IYVNS3ji6LGto=";
-+  cargoHash = "sha256-MDQFHQQWEStBwrwlGti5bY5HwACcrLrSR9Zs9DxTz/A=";
-   cargoBuildFlags = "--package flutter_rust_bridge_codegen";
-   cargoTestFlags = "--package flutter_rust_bridge_codegen";
- 
+Text to speech functionality in calibre does not work
+
+## Steps To Reproduce
+
+1. Open book
+2. Attempt to use read aloud
+3. See error
+
+## Expected behavior
+
+No error
+
+## Additional context
+
+```
+ImportError: cannot import name 'QTextToSpeech' from 'qt.core'
+```
+
+## Notify maintainers
+
+@kilianar @qubitnano 
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/364086

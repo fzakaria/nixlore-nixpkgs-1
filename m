@@ -1,17 +1,19 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terragrunt: 0.69.1 -> 0.69.10
-Date: Wed, 11 Dec 2024 21:13:46 +0000
-Message-ID: <364314.r2497021105@nixpkgs.nixlore.dev>
-In-Reply-To: <364314@nixpkgs.nixlore.dev>
-References: <364314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hellwal: init at 1.0.2
+Date: Wed, 11 Dec 2024 21:14:41 +0000
+Message-ID: <364360.rc1881013352@nixpkgs.nixlore.dev>
+In-Reply-To: <364360.r2497024714@nixpkgs.nixlore.dev>
+References: <364360@nixpkgs.nixlore.dev> <364360.r2497024714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364314#pullrequestreview-2497021105
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364360#discussion_r1881013352
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/misc/hellwal/default.nix b/pkgs/applications/misc/hellwal/default.nix
+> @@ -0,0 +1,43 @@
+> +{
 
-Reviewed-by: 06kellyjac <06kellyjac@users.noreply.github.com>
+Please migrate to use the new by-name system (see pkgs/by-name/README.md)

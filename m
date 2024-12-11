@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] versitygw: 1.0.8 -> 1.0.9
-Date: Wed, 11 Dec 2024 12:39:58 +0000
-Message-ID: <363805.c2535883316@nixpkgs.nixlore.dev>
-In-Reply-To: <363805@nixpkgs.nixlore.dev>
-References: <363805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-24.11] nextcloud29: 29.0.9 -> 29.0.10, update apps
+Date: Wed, 11 Dec 2024 12:42:45 +0000
+Message-ID: <363941.merged.1733920965@nixpkgs.nixlore.dev>
+In-Reply-To: <363941@nixpkgs.nixlore.dev>
+References: <363941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363805#issuecomment-2535883316
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363941
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Merged into release-24.11 as 281ed83eb6e33b9256d0ae6ab8d4d30b2433c1dd.

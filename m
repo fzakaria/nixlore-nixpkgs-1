@@ -1,24 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "yboettcher" <yboettcher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lumafly: use dotnet sdk 9 as sdk 7 has been marked insecure
-Date: Wed, 11 Dec 2024 16:28:03 +0000
-Message-ID: <360640.c2536481925@nixpkgs.nixlore.dev>
-In-Reply-To: <360640@nixpkgs.nixlore.dev>
-References: <360640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] adaptivecpp: init at 24.06.0
+Date: Wed, 11 Dec 2024 17:34:06 +0000
+Message-ID: <360893.c2536651365@nixpkgs.nixlore.dev>
+In-Reply-To: <360893@nixpkgs.nixlore.dev>
+References: <360893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360640#issuecomment-2536481925
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360893#issuecomment-2536651365
+X-GitHub-Login: yboettcher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ```
-> nix-update lumafly
-> $(nix-build . -A lumafly.fetch-deps --no-out-link)
-> ```
-> 
-> @gepbird it occurred to me after we discussed this, that maybe it was a bad idea. Will this result in `fetch-deps` running even when the packages is already up-to-date?
-
-Unfortunately yes :(
-
-Should we stick the the old method where we get the current and latest version, exit if they are the same, else run update-source-version (or nix-update) and the fetch-deps script or do you have a nicer idea?
+I actually had a `/opt/rocm` thing set up, but apparently I ran an out of date version of that workaround from the old(?) wiki https://nixos.wiki/wiki/Amd_Gpu which used `/opt/rocm/hip`. I did have some issues with that when I played around with cmake (cmake complained about things not existing in `/opt/rocm/lib`) and manually added an `/opt/rocm` symlink to clr (outside of nix, just a plain old `ln -s`), which did not help with cmake, but that's probably why the makefile worked.

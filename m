@@ -1,45 +1,96 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hydra: 0-unstable-2024-12-05 -> 0-unstable-2025-02-12
-Date: Wed, 11 Dec 2024 07:03:44 +0000
-Message-ID: <364142@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hydra: 0-unstable-2024-12-05 -> 0-unstable-2025-02-12
+Date: Wed, 11 Dec 2024 07:03:45 +0000
+Message-ID: <364142.patch.7a2f89ea262c@nixpkgs.nixlore.dev>
+In-Reply-To: <364142@nixpkgs.nixlore.dev>
+References: <364142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364142
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364142/commits/7a2f89ea262c37bfc998bb9cddd7370002d488a5
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Diff: https://github.com/NixOS/hydra/compare/250668a19fa4d8ff9a6176ee6c44ca3003adedf1...c6f98202cd1b091475ae51b6a093d00b4c8060d4
 ---
+ pkgs/by-name/hy/hydra/package.nix | 24 +++++++++++++++++++-----
+ 1 file changed, 19 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/364142
-base-commit: a0d0b8e52ee7a5b0e222ee337fddfecd9c291948
+diff --git a/pkgs/by-name/hy/hydra/package.nix b/pkgs/by-name/hy/hydra/package.nix
+index e6b509b67636..d77fcd597f30 100644
+--- a/pkgs/by-name/hy/hydra/package.nix
++++ b/pkgs/by-name/hy/hydra/package.nix
+@@ -42,6 +42,7 @@
+ , glibcLocales
+ , meson
+ , ninja
++, nix-eval-jobs
+ , fetchFromGitHub
+ , nixosTests
+ , unstableGitUpdater
+@@ -122,16 +123,26 @@ let
+         git
+       ];
+   };
++
++  nix-eval-jobs' = nix-eval-jobs.overrideAttrs (_: {
++    version = "2.25.0-unstable-2025-02-13";
++    src = fetchFromGitHub {
++      owner = "nix-community";
++      repo = "nix-eval-jobs";
++      rev = "6d4fd5a93d7bc953ffa4dcd6d53ad7056a71eff7";
++      hash = "sha256-1dZLPw+nlFQzzswfyTxW+8VF1AJ4ZvoYvLTjlHiz1SA=";
++    };
++  });
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "hydra";
+-  version = "0-unstable-2024-12-05";
++  version = "0-unstable-2025-02-12";
+ 
+   src = fetchFromGitHub {
+     owner = "NixOS";
+     repo = "hydra";
+-    rev = "250668a19fa4d8ff9a6176ee6c44ca3003adedf1";
+-    hash = "sha256-r+t/0U8Pp6/Lvi3s3v8nDB9xCggvxFsnCEJ9TuZvVJc=";
++    rev = "c6f98202cd1b091475ae51b6a093d00b4c8060d4";
++    hash = "sha256-CEDUtkA005PiLt1wSo3sgmxfxUBikQSE74ZudyWNxfE=";
+   };
+ 
+   outputs = [ "out" "doc" ];
+@@ -161,6 +172,7 @@ stdenv.mkDerivation (finalAttrs: {
+       subversion
+       openssh
+       nix
++      nix-eval-jobs'
+       coreutils
+       findutils
+       pixz
+@@ -193,6 +205,7 @@ stdenv.mkDerivation (finalAttrs: {
+     glibcLocales
+     python3
+     libressl.nc
++    nix-eval-jobs'
+     openldap
+     postgresql
+   ];
+@@ -202,7 +215,7 @@ stdenv.mkDerivation (finalAttrs: {
+   };
+ 
+   shellHook = ''
+-    PATH=$(pwd)/src/script:$(pwd)/src/hydra-eval-jobs:$(pwd)/src/hydra-queue-runner:$(pwd)/src/hydra-evaluator:$PATH
++    PATH=$(pwd)/src/script:$(pwd)/src/hydra-queue-runner:$(pwd)/src/hydra-evaluator:$PATH
+     PERL5LIB=$(pwd)/src/lib:$PERL5LIB;
+   '';
+ 
+@@ -228,7 +241,8 @@ stdenv.mkDerivation (finalAttrs: {
+             --prefix PATH ':' $out/bin:$hydraPath \
+             --set-default HYDRA_RELEASE ${finalAttrs.version} \
+             --set HYDRA_HOME $out/libexec/hydra \
+-            --set NIX_RELEASE ${nix.name or "unknown"}
++            --set NIX_RELEASE ${nix.name or "unknown"} \
++            --set NIX_EVAL_JOBS_RELEASE ${nix-eval-jobs'.name or "unknown"}
+     done
+   '';
+ 

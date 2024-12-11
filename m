@@ -1,29 +1,31 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zen-browser: init at 1.23.4b
-Date: Wed, 11 Dec 2024 00:29:39 +0000
-Message-ID: <363992.rc1879135054@nixpkgs.nixlore.dev>
-In-Reply-To: <363992.rc1878608590@nixpkgs.nixlore.dev>
-References: <363992@nixpkgs.nixlore.dev> <363992.rc1878608590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cardimpose: init at 0.2.1
+Date: Wed, 11 Dec 2024 00:33:08 +0000
+Message-ID: <363750.rc1879137570@nixpkgs.nixlore.dev>
+In-Reply-To: <363750.rc1877289401@nixpkgs.nixlore.dev>
+References: <363750@nixpkgs.nixlore.dev> <363750.rc1877289401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363992#discussion_r1879135054
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363750#discussion_r1879137570
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ze/zen-browser-unwrapped/package.nix b/pkgs/by-name/ze/zen-browser-unwrapped/package.nix
-> @@ -0,0 +1,436 @@
+> diff --git a/pkgs/development/python-modules/cardimpose/default.nix b/pkgs/development/python-modules/cardimpose/default.nix
+> @@ -0,0 +1,37 @@
 > [...]
-> +
-> +  # To the person reading this wondering what is going on here, this is what
-> +  # happens when a build process relies on Git. Normally you would use `fetchgit`
-> +  # with `leaveDotGit = true`, however that leads to reproducibility issues, so
-> +  # instead we create our own Git repo with a single commit.
-> +  #
-> +  # `surfer` (the build tool made for zen-browser) uses git to read the latest
-> +  # HEAD commit, `git apply`, and likely a few other operations.
+> +  fetchPypi,
+> +  setuptools,
+> +  pymupdf,
+> +}:
+> +buildPythonPackage rec {
+> +  pname = "cardimpose";
+> +  version = "0.2.1";
+> +  pyproject = true;
 
-There are a lot of git uses though: https://github.com/search?q=repo%3Azen-browser%2Fsurfer+%27git%27&type=code
+I've always felt that chapter is a bit vague since "all other formats are deprecated" could be referring to them being deprecated by Python or Nixpkgs itself...but AFAIK there is nothing else in Nixpkgs mentioning `setuptoolsBuildHook`, etc are deprecated. It also goes on to specifically mention the use of hooks right after `setuptools` compat, which I've always taken as advice that it's an alternative 🤷 
 
-~~I have NodeJS experience and could sumit a patch to use [isomorphic-git](https://www.npmjs.com/package/isomorphic-git) instead to remove the git dependency if that would be helpful.~~ Never mind, it doesn't support some git commands that are needed.
+> Note that the pyproject format falls back to using setuptools, so you can use pyproject = true even if the package only has a setup.py. When set to false, you can use the existing [hooks](https://nixos.org/manual/nixpkgs/stable/#setup-hooks) or provide your own logic to build the package.
+
+Since this is sorta unclear (and a nitpick on my part honestly 😆), it's not going to be a blocker ofc. Just a suggestion ;)

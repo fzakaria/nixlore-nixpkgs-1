@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next-24.11 iteration 1 - 2024-11-17
-Date: Wed, 11 Dec 2024 19:14:41 +0000
-Message-ID: <356895.c2536901784@nixpkgs.nixlore.dev>
-In-Reply-To: <356895@nixpkgs.nixlore.dev>
-References: <356895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] treewide: load structured attributes in all bash builders consistently
+Date: Wed, 11 Dec 2024 20:37:59 +0000
+Message-ID: <357053.c2537091021@nixpkgs.nixlore.dev>
+In-Reply-To: <357053@nixpkgs.nixlore.dev>
+References: <357053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356895#issuecomment-2536901784
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357053#issuecomment-2537091021
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's a queue of people wanting Hydra to build different stuff.
+@Ma27 I'm fine with bumping `minver.nix` to say 2.15 myself, but with the fallback it sounds like it's not needed anymore, which is even better :D

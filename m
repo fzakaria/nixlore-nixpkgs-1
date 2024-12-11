@@ -1,40 +1,33 @@
 From: "Mateus Auler" <mateus@auler.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add mateusauler
-Date: Wed, 11 Dec 2024 14:00:24 +0000
-Message-ID: <364236.patch.ac2c2f4cf9e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] git-worktree-switcher: add mateusauler as co-maintainer
+Date: Wed, 11 Dec 2024 14:00:25 +0000
+Message-ID: <364236.patch.3ebe0ca44a68@nixpkgs.nixlore.dev>
 In-Reply-To: <364236@nixpkgs.nixlore.dev>
 References: <364236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364236/commits/ac2c2f4cf9e7d051f9dac3729a4ccb7f2c672c22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364236/commits/3ebe0ca44a6881d8dc2e9c91ce0b4999fdcdcb55
 X-GitHub-Login: mateusauler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ pkgs/by-name/gi/git-worktree-switcher/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 0bfa80425ccd..80478f7b5985 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -13786,6 +13786,17 @@
-     githubId = 28183516;
-     name = "Mateusz Słodkowicz";
-   };
-+  mateusauler = {
-+    email = "mateus@auler.dev";
-+    github = "mateusauler";
-+    githubId = 24767687;
-+    name = "Mateus Auler";
-+    keys = [
-+      {
-+        fingerprint = "A09D C093 3C37 4BFC 2B5A  269F 80A5 D62F 6EB7 D9F0";
-+      }
+diff --git a/pkgs/by-name/gi/git-worktree-switcher/package.nix b/pkgs/by-name/gi/git-worktree-switcher/package.nix
+index 9c9f64e58c96..27a7274e5c93 100644
+--- a/pkgs/by-name/gi/git-worktree-switcher/package.nix
++++ b/pkgs/by-name/gi/git-worktree-switcher/package.nix
+@@ -55,6 +55,9 @@ stdenv.mkDerivation (finalAttrs: {
+     license = lib.licenses.mit;
+     platforms = lib.platforms.all;
+     mainProgram = "wt";
+-    maintainers = with lib.maintainers; [ jiriks74 ];
++    maintainers = with lib.maintainers; [
++      jiriks74
++      mateusauler
 +    ];
-+  };
-   math-42 = {
-     email = "matheus.4200@gmail.com";
-     github = "Math-42";
+   };
+ })

@@ -1,31 +1,31 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/11] wyoming-openwakeword: move to by-name
-Date: Wed, 11 Dec 2024 16:52:50 +0000
-Message-ID: <364274.patch.96633b3bdc1e@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/11] wyoming-piper: move to by-name
+Date: Wed, 11 Dec 2024 16:52:51 +0000
+Message-ID: <364274.patch.2fa61164c840@nixpkgs.nixlore.dev>
 In-Reply-To: <364274@nixpkgs.nixlore.dev>
 References: <364274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364274/commits/96633b3bdc1e05c5098d9ab95fab11d71cb2def4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364274/commits/2fa61164c840b2e330cb7c39140f9ff312a13d85
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../wy/wyoming-openwakeword/package.nix       | 48 +++++++++++++++++++
- pkgs/tools/audio/wyoming/openwakeword.nix     | 48 -------------------
- pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 48 insertions(+), 50 deletions(-)
- create mode 100644 pkgs/by-name/wy/wyoming-openwakeword/package.nix
- delete mode 100644 pkgs/tools/audio/wyoming/openwakeword.nix
+ pkgs/by-name/wy/wyoming-piper/package.nix | 45 +++++++++++++++++++++++
+ pkgs/tools/audio/wyoming/piper.nix        | 45 -----------------------
+ pkgs/top-level/all-packages.nix           |  2 -
+ 3 files changed, 45 insertions(+), 47 deletions(-)
+ create mode 100644 pkgs/by-name/wy/wyoming-piper/package.nix
+ delete mode 100644 pkgs/tools/audio/wyoming/piper.nix
 
-diff --git a/pkgs/by-name/wy/wyoming-openwakeword/package.nix b/pkgs/by-name/wy/wyoming-openwakeword/package.nix
+diff --git a/pkgs/by-name/wy/wyoming-piper/package.nix b/pkgs/by-name/wy/wyoming-piper/package.nix
 new file mode 100644
-index 000000000000..83339d62cee5
+index 000000000000..37118de9d98b
 --- /dev/null
-+++ b/pkgs/by-name/wy/wyoming-openwakeword/package.nix
-@@ -0,0 +1,48 @@
++++ b/pkgs/by-name/wy/wyoming-piper/package.nix
+@@ -0,0 +1,45 @@
 +{
 +  lib,
 +  python3Packages,
@@ -33,18 +33,18 @@ index 000000000000..83339d62cee5
 +}:
 +
 +python3Packages.buildPythonApplication rec {
-+  pname = "wyoming-openwakeword";
-+  version = "1.10.0";
++  pname = "wyoming-piper";
++  version = "1.5.2";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "rhasspy";
-+    repo = "wyoming-openwakeword";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-5suYJ+Z6ofVAysoCdHi5b5K0JTYaqeFZ32Cm76wC5LU=";
++    repo = "wyoming-piper";
++    tag = "v${version}";
++    hash = "sha256-HxLs2NH5muYzVfOtfLlV09BQ3waIfZKBCTiK/Tha6r4=";
 +  };
 +
-+  nativeBuildInputs = with python3Packages; [
++  build-system = with python3Packages; [
 +    setuptools
 +  ];
 +
@@ -52,34 +52,31 @@ index 000000000000..83339d62cee5
 +    "wyoming"
 +  ];
 +
-+  pythonRemoveDeps = [
-+    "tflite-runtime-nightly"
-+  ];
-+
-+  propagatedBuildInputs = with python3Packages; [
-+    tensorflow-bin
++  dependencies = with python3Packages; [
 +    wyoming
 +  ];
 +
 +  pythonImportsCheck = [
-+    "wyoming_openwakeword"
++    "wyoming_piper"
 +  ];
 +
++  doCheck = false;
++
 +  meta = with lib; {
-+    changelog = "https://github.com/rhasspy/wyoming-openwakeword/blob/v${version}/CHANGELOG.md";
-+    description = "Open source voice assistant toolkit for many human languages";
-+    homepage = "https://github.com/rhasspy/wyoming-openwakeword";
++    changelog = "https://github.com/rhasspy/wyoming-piper/blob/v${version}/CHANGELOG.md";
++    description = "Wyoming Server for Piper";
++    mainProgram = "wyoming-piper";
++    homepage = "https://github.com/rhasspy/wyoming-piper";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ hexa ];
-+    mainProgram = "wyoming-openwakeword";
 +  };
 +}
-diff --git a/pkgs/tools/audio/wyoming/openwakeword.nix b/pkgs/tools/audio/wyoming/openwakeword.nix
+diff --git a/pkgs/tools/audio/wyoming/piper.nix b/pkgs/tools/audio/wyoming/piper.nix
 deleted file mode 100644
-index 83339d62cee5..000000000000
---- a/pkgs/tools/audio/wyoming/openwakeword.nix
+index 37118de9d98b..000000000000
+--- a/pkgs/tools/audio/wyoming/piper.nix
 +++ /dev/null
-@@ -1,48 +0,0 @@
+@@ -1,45 +0,0 @@
 -{
 -  lib,
 -  python3Packages,
@@ -87,18 +84,18 @@ index 83339d62cee5..000000000000
 -}:
 -
 -python3Packages.buildPythonApplication rec {
--  pname = "wyoming-openwakeword";
--  version = "1.10.0";
+-  pname = "wyoming-piper";
+-  version = "1.5.2";
 -  pyproject = true;
 -
 -  src = fetchFromGitHub {
 -    owner = "rhasspy";
--    repo = "wyoming-openwakeword";
--    rev = "refs/tags/v${version}";
--    hash = "sha256-5suYJ+Z6ofVAysoCdHi5b5K0JTYaqeFZ32Cm76wC5LU=";
+-    repo = "wyoming-piper";
+-    tag = "v${version}";
+-    hash = "sha256-HxLs2NH5muYzVfOtfLlV09BQ3waIfZKBCTiK/Tha6r4=";
 -  };
 -
--  nativeBuildInputs = with python3Packages; [
+-  build-system = with python3Packages; [
 -    setuptools
 -  ];
 -
@@ -106,38 +103,35 @@ index 83339d62cee5..000000000000
 -    "wyoming"
 -  ];
 -
--  pythonRemoveDeps = [
--    "tflite-runtime-nightly"
--  ];
--
--  propagatedBuildInputs = with python3Packages; [
--    tensorflow-bin
+-  dependencies = with python3Packages; [
 -    wyoming
 -  ];
 -
 -  pythonImportsCheck = [
--    "wyoming_openwakeword"
+-    "wyoming_piper"
 -  ];
 -
+-  doCheck = false;
+-
 -  meta = with lib; {
--    changelog = "https://github.com/rhasspy/wyoming-openwakeword/blob/v${version}/CHANGELOG.md";
--    description = "Open source voice assistant toolkit for many human languages";
--    homepage = "https://github.com/rhasspy/wyoming-openwakeword";
+-    changelog = "https://github.com/rhasspy/wyoming-piper/blob/v${version}/CHANGELOG.md";
+-    description = "Wyoming Server for Piper";
+-    mainProgram = "wyoming-piper";
+-    homepage = "https://github.com/rhasspy/wyoming-piper";
 -    license = licenses.mit;
 -    maintainers = with maintainers; [ hexa ];
--    mainProgram = "wyoming-openwakeword";
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 24a72d1c2b9e..77792d894f1c 100644
+index 77792d894f1c..c563f2cb135f 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
 @@ -16114,8 +16114,6 @@ with pkgs;
  
    phonemizer = with python3Packages; toPythonApplication phonemizer;
  
--  wyoming-openwakeword = callPackage ../tools/audio/wyoming/openwakeword.nix { };
+-  wyoming-piper = callPackage ../tools/audio/wyoming/piper.nix { };
 -
-   wyoming-piper = callPackage ../tools/audio/wyoming/piper.nix { };
- 
    ### GAMES
+ 
+   _2048-cli = _2048-cli-terminal;

@@ -1,23 +1,28 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] epson-escpr2: add archlinux patch for gcc14 compatibility
-Date: Wed, 11 Dec 2024 12:38:16 +0000
-Message-ID: <363259.rc1880125051@nixpkgs.nixlore.dev>
-In-Reply-To: <363259.patch.e6269eaa81d7@nixpkgs.nixlore.dev>
-References: <363259@nixpkgs.nixlore.dev> <363259.patch.e6269eaa81d7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] dart.file_picker: init
+Date: Wed, 11 Dec 2024 13:15:59 +0000
+Message-ID: <363407.rc1880179490@nixpkgs.nixlore.dev>
+In-Reply-To: <363407.patch.9dc84e1150ed@nixpkgs.nixlore.dev>
+References: <363407@nixpkgs.nixlore.dev> <363407.patch.9dc84e1150ed@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363259#discussion_r1880125051
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363407#discussion_r1880179490
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ep/epson-escpr2/package.nix b/pkgs/by-name/ep/epson-escpr2/package.nix
-> @@ -37,6 +37,13 @@ stdenv.mkDerivation rec {
->      cpio
->    ];
->  
-> +  patches = [
-> +    (fetchurl {
+> diff --git a/pkgs/development/compilers/dart/package-source-builders/file_picker/default.nix b/pkgs/development/compilers/dart/package-source-builders/file_picker/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +stdenv.mkDerivation rec {
+> +  pname = "file_picker";
+> +  inherit version src;
+> +  inherit (src) passthru;
+> +
+> +  postPatch = ''
+> +    substituteInPlace lib/src/linux/file_picker_linux.dart \
+> +        --replace-fail "isExecutableOnPath('zenity')" "isExecutableOnPath('${zenity}/bin/zenity')"
 
-Would be nice to add a brief comment on why this exists. Otherwise lgtm.
+Side note: this hack works because isExecutableOnPath uses `which`, and `which` returns the path itself if it's given a full path.
+https://github.com/miguelpruivo/flutter_file_picker/blob/4dc10ccf3d703b92d62f0cc812e71989fd25d58e/lib/src/utils.dart#L57

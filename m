@@ -1,30 +1,18 @@
-From: "poliorcetics" <poliorcetics@users.noreply.github.com>
+From: "Readf0x" <Readf0x@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos-install: clear executable cache after entering chroot
-Date: Wed, 11 Dec 2024 14:44:21 +0000
-Message-ID: <355269.c2536195588@nixpkgs.nixlore.dev>
-In-Reply-To: <355269@nixpkgs.nixlore.dev>
-References: <355269@nixpkgs.nixlore.dev>
+Subject: Re: Kvantum theming broken on qt5
+Date: Wed, 11 Dec 2024 21:28:24 +0000
+Message-ID: <355277.c2537230315@nixpkgs.nixlore.dev>
+In-Reply-To: <355277@nixpkgs.nixlore.dev>
+References: <355277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355269#issuecomment-2536195588
-X-GitHub-Login: poliorcetics
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355277#issuecomment-2537230315
+X-GitHub-Login: Readf0x
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Using
+As a temporary fix, deploy your theme to one of the working kvantum theme paths. For me that looked like:
 ```nix
-    overlays = [
-      # <https://github.com/NixOS/nixpkgs/pull/355269>
-      (final: super: {
-        nixos-install = super.nixos-install.overrideAttrs (old: {
-          patches = old.patches or [ ] ++ [ ../patches/nixos-install-no-coreutils-caching.patch ];
-        });
-      })
-    ];
+home.file.".config/Kvantum/Colloid".source = "${pkgs.colloid-kde}/share/Kvantum/Colloid";
 ```
-with the most recent `nixpkgs-unstable` did not work.
-
-I took the patch from https://github.com/NixOS/nixpkgs/pull/355269.patch
-
-I may have done something wrong, but I'm unsure what if so

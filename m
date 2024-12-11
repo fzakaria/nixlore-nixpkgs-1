@@ -1,15 +1,15 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Electron cross-compilation failed
-Date: Sun, 08 Dec 2024 19:59:50 +0000
-Message-ID: <292346.closed.1733687990@nixpkgs.nixlore.dev>
-In-Reply-To: <292346@nixpkgs.nixlore.dev>
-References: <292346@nixpkgs.nixlore.dev>
+Subject: Re: Building an ISO from a flake doesn't ensure that experimental-feature flakes is enabled, so `<nixpkgs>` does not evaluate
+Date: Wed, 11 Dec 2024 20:11:54 +0000
+Message-ID: <292465.c2537012255@nixpkgs.nixlore.dev>
+In-Reply-To: <292465@nixpkgs.nixlore.dev>
+References: <292465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292346
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292465#issuecomment-2537012255
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Hm just ran into this issue today. I wonder if we should automatically enable flakes in the resulting configuration, or if we should detect whether or not to do the `NIX_PATH` thing in the first place based on whether flakes will be enabled in the resulting system.

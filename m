@@ -1,17 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.elevenlabs: fix meta.changelog
-Date: Wed, 11 Dec 2024 17:41:11 +0000
-Message-ID: <362692.r2496403202@nixpkgs.nixlore.dev>
-In-Reply-To: <362692@nixpkgs.nixlore.dev>
-References: <362692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.courlan: 1.3.1 -> 1.3.2
+Date: Wed, 11 Dec 2024 18:09:32 +0000
+Message-ID: <362910.merged.1733940572@nixpkgs.nixlore.dev>
+In-Reply-To: <362910@nixpkgs.nixlore.dev>
+References: <362910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362692#pullrequestreview-2496403202
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362910
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
+Merged into master as adc5828cc1575c311c4cfe208f9783ed2461778a.

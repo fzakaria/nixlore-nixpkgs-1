@@ -1,19 +1,30 @@
-From: "stephank" <stephank@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: curl: move to hyper backend
-Date: Wed, 11 Dec 2024 10:52:38 +0000
-Message-ID: <357409.c2535512723@nixpkgs.nixlore.dev>
-In-Reply-To: <357409@nixpkgs.nixlore.dev>
-References: <357409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/hot-resize: init
+Date: Wed, 11 Dec 2024 14:11:05 +0000
+Message-ID: <357523.rc1880267560@nixpkgs.nixlore.dev>
+In-Reply-To: <357523.patch.63f92758b14a@nixpkgs.nixlore.dev>
+References: <357523@nixpkgs.nixlore.dev> <357523.patch.63f92758b14a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357409#issuecomment-2535512723
-X-GitHub-Login: stephank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357523#discussion_r1880267560
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could gcc-rs make it easier to introduce Rust in the bootstrap? Though no idea if it's far enough along for building Hyper.
+> diff --git a/nixos/modules/services/system/hot-resize.nix b/nixos/modules/services/system/hot-resize.nix
+> @@ -0,0 +1,140 @@
+> [...]
+> +        pkgs.btrfs-progs
+> +      ];
+> +
+> +      serviceConfig = {
+> +        Type = "oneshot";
+> +        RemainAfterExit = false;
+> +        ExecStart = pkgs.writeShellScript "resize-fs" ''
+> +          set -euo pipefail
 
-There don't currently seem to be any other incentives to add Rust to the bootstrap, looks like? Can't really find anything with a quick search, but perhaps more incentives make the effort more worthwhile.
-
-(Random thoughts)
+```suggestion
+        ExecStart = lib.getExe (pkgs.writeShellApplication ...)
+```
+Since you're already using `-euo pipefail`, might as well add shellcheck to the mix.

@@ -1,15 +1,18 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Zoriot" <Zoriot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] malcontent: 0.12.0 -> 0.13.0
-Date: Wed, 11 Dec 2024 08:11:50 +0000
-Message-ID: <361210.merged.1733904710@nixpkgs.nixlore.dev>
-In-Reply-To: <361210@nixpkgs.nixlore.dev>
-References: <361210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] wasabibackend: 2.0.2.1 -> 2.3.1
+Date: Wed, 11 Dec 2024 09:58:35 +0000
+Message-ID: <361232.c2535365012@nixpkgs.nixlore.dev>
+In-Reply-To: <361232@nixpkgs.nixlore.dev>
+References: <361232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361210
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361232#issuecomment-2535365012
+X-GitHub-Login: Zoriot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0daaba4fbd4e9ff41b06ee5ea0f7697bbf213521.
+> cc @Zoriot for testing
+
+Sorry I don't have any time to test currently. 
+Maybe I can look into it in the first weekend in the new year.

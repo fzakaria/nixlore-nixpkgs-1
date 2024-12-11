@@ -1,15 +1,27 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] s7: 11.2-unstable-2024-11-02 -> 11.2-unstable-2024-12-10
-Date: Wed, 11 Dec 2024 00:23:39 +0000
-Message-ID: <363882.c2533336303@nixpkgs.nixlore.dev>
-In-Reply-To: <363882@nixpkgs.nixlore.dev>
-References: <363882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zen-browser: init at 1.23.4b
+Date: Wed, 11 Dec 2024 00:25:15 +0000
+Message-ID: <363992.rc1879132063@nixpkgs.nixlore.dev>
+In-Reply-To: <363992.rc1878608590@nixpkgs.nixlore.dev>
+References: <363992@nixpkgs.nixlore.dev> <363992.rc1878608590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363882#issuecomment-2533336303
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363992#discussion_r1879132063
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+> diff --git a/pkgs/by-name/ze/zen-browser-unwrapped/package.nix b/pkgs/by-name/ze/zen-browser-unwrapped/package.nix
+> @@ -0,0 +1,436 @@
+> [...]
+> +
+> +  # To the person reading this wondering what is going on here, this is what
+> +  # happens when a build process relies on Git. Normally you would use `fetchgit`
+> +  # with `leaveDotGit = true`, however that leads to reproducibility issues, so
+> +  # instead we create our own Git repo with a single commit.
+> +  #
+> +  # `surfer` (the build tool made for zen-browser) uses git to read the latest
+> +  # HEAD commit, `git apply`, and likely a few other operations.
+
+Yeah I could look at doing that.

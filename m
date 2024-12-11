@@ -1,26 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] twinkle: unstable-2023-03-25 -> unstable-2024-20-11
-Date: Wed, 11 Dec 2024 14:14:53 +0000
-Message-ID: <364092.c2536105412@nixpkgs.nixlore.dev>
+Date: Wed, 11 Dec 2024 14:15:00 +0000
+Message-ID: <364092.merged.1733926500@nixpkgs.nixlore.dev>
 In-Reply-To: <364092@nixpkgs.nixlore.dev>
 References: <364092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364092#issuecomment-2536105412
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364092
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 364092`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- twinkle
+Merged into master as 0dd2c6cc481604ed77e4d92b73f1af41e28cca32.

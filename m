@@ -1,38 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.hxd: 0.3.2 -> 0.3.3
-Date: Wed, 11 Dec 2024 13:50:08 +0000
-Message-ID: <364231.patch.b7e40ecd6499@nixpkgs.nixlore.dev>
-In-Reply-To: <364231@nixpkgs.nixlore.dev>
-References: <364231@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.11] duplicity: 3.0.2 -> 3.0.3.2
+Date: Wed, 11 Dec 2024 13:51:08 +0000
+Message-ID: <364232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364231/commits/b7e40ecd649948d17effac989ce54aadaa48af7a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364232
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/hxd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This includes a backport of the previous minor update, which should have been backported previously.
 
-diff --git a/pkgs/development/ocaml-modules/hxd/default.nix b/pkgs/development/ocaml-modules/hxd/default.nix
-index 54ce87de99ee..d3a8ce7a85bd 100644
---- a/pkgs/development/ocaml-modules/hxd/default.nix
-+++ b/pkgs/development/ocaml-modules/hxd/default.nix
-@@ -5,13 +5,13 @@
- 
- buildDunePackage rec {
-   pname = "hxd";
--  version = "0.3.2";
-+  version = "0.3.3";
- 
-   minimalOCamlVersion = "4.08";
- 
-   src = fetchurl {
-     url = "https://github.com/dinosaure/hxd/releases/download/v${version}/hxd-${version}.tbz";
--    sha256 = "a00290abb8538e79b32ddc22ed9b301b9806bc4c03eb1e5105b14af47dabec9f";
-+    sha256 = "sha256-Tt4jUpal4qJZl3bIvOtIU8Fk735XNXCh7caKTAyQQz4=";
-   };
- 
-   propagatedBuildInputs = lib.optional withLwt lwt;
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/364232
+base-commit: ff2819a5d279ce6e6699dae97a11ca5e0706611c

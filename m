@@ -1,26 +1,26 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildEnv: builder.pl: use signature and move the `ignoreSingleFileOutputs` parameter after the collision-related ones
-Date: Wed, 11 Dec 2024 17:34:03 +0000
-Message-ID: <364203.rc1880626758@nixpkgs.nixlore.dev>
-In-Reply-To: <364203.patch.a3d0d19bb8bf@nixpkgs.nixlore.dev>
-References: <364203@nixpkgs.nixlore.dev> <364203.patch.a3d0d19bb8bf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-sitter: add shell completions
+Date: Wed, 11 Dec 2024 17:35:00 +0000
+Message-ID: <364155.rc1880628381@nixpkgs.nixlore.dev>
+In-Reply-To: <364155.rc1880298004@nixpkgs.nixlore.dev>
+References: <364155@nixpkgs.nixlore.dev> <364155.rc1880298004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364203#discussion_r1880626758
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364155#discussion_r1880628381
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/buildenv/builder.pl b/pkgs/build-support/buildenv/builder.pl
-> @@ -1,6 +1,7 @@
->  #! @perl@ -w
->  
->  use strict;
+> diff --git a/pkgs/development/tools/parsing/tree-sitter/default.nix b/pkgs/development/tools/parsing/tree-sitter/default.nix
+> @@ -150,6 +213,11 @@ rustPlatform.buildRustPackage {
+>      PREFIX=$out make install
+>      ${lib.optionalString (!enableShared) "rm $out/lib/*.so{,.*}"}
+>      ${lib.optionalString (!enableStatic) "rm $out/lib/*.a"}
+> +
+> +    mkdir -p $out/share/{bash-completion/completions,fish/vendor_completions.d,zsh/site-functions}
+> +    $out/bin/tree-sitter complete --shell bash > $out/share/bash-completion/completions/tree-sitter
+> +    $out/bin/tree-sitter complete --shell fish > $out/share/fish/vendor_completions.d/tree-sitter.fish
+> +    $out/bin/tree-sitter complete --shell zsh > $out/share/zsh/site-functions/_tree-sitter
 
-```suggestion
-use v5.40;
-```
-Using `v5.40` also enables strict, and requires that version (or later) of perl, and enables other features like `try/catch`, `say` etc.
-
-Not strictly needed for this PR of course - so feel free to not include this suggestion.
+Yes, forgot to mention

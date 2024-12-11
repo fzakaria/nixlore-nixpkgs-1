@@ -1,15 +1,33 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nomino: 1.3.6 -> 1.3.7
-Date: Wed, 11 Dec 2024 14:07:25 +0000
-Message-ID: <364109.merged.1733926045@nixpkgs.nixlore.dev>
-In-Reply-To: <364109@nixpkgs.nixlore.dev>
-References: <364109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.fints: 4.2.0 -> 4.2.3
+Date: Wed, 11 Dec 2024 14:14:38 +0000
+Message-ID: <364106.c2536104855@nixpkgs.nixlore.dev>
+In-Reply-To: <364106@nixpkgs.nixlore.dev>
+References: <364106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364109
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364106#issuecomment-2536104855
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9e708ac6fa2478ce4545a024f0e1882ef71c541e.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 364106`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- banking
+- home-assistant-component-tests.fints
+- pretix-banktool
+- pretix-banktool.dist
+- python311Packages.fints
+- python311Packages.fints.dist
+- python312Packages.fints
+- python312Packages.fints.dist

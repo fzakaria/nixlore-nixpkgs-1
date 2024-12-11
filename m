@@ -1,44 +1,97 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Kaukov" <Kaukov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chamber: 3.1.0 -> 3.1.1
-Date: Wed, 11 Dec 2024 00:56:28 +0000
-Message-ID: <364076.patch.d9b23fc67721@nixpkgs.nixlore.dev>
-In-Reply-To: <364076@nixpkgs.nixlore.dev>
-References: <364076@nixpkgs.nixlore.dev>
+Subject: caffeine-ng segmentation faults after some time
+Date: Wed, 11 Dec 2024 00:58:17 +0000
+Message-ID: <364077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364076/commits/d9b23fc6772117dfb477ec64e2684c2fbbde8a01
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/364077
+X-GitHub-Login: Kaukov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ch/chamber/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Describe the bug
 
-diff --git a/pkgs/by-name/ch/chamber/package.nix b/pkgs/by-name/ch/chamber/package.nix
-index 4936b4bfd529..b44e62fa674a 100644
---- a/pkgs/by-name/ch/chamber/package.nix
-+++ b/pkgs/by-name/ch/chamber/package.nix
-@@ -2,18 +2,18 @@
- 
- buildGoModule rec {
-   pname = "chamber";
--  version = "3.1.0";
-+  version = "3.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "segmentio";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-BD4gtdlIh5IRgTtrCdEN+o5d00wZsczsH0JbdoFdg4o=";
-+    sha256 = "sha256-1ySOlP0sFk3+IRt/zstZK6lEE2pzoVSiZz3wFxdesgc=";
-   };
- 
-   CGO_ENABLED = 0;
- 
--  vendorHash = "sha256-Rk6doJqLD8ucU+mGDtteCyM/QvnzbIVnFmFW9b09560=";
-+  vendorHash = "sha256-KlouLjW9hVKFi9uz34XHd4CzNOiyO245QNygkB338YQ=";
- 
-   ldflags = [ "-s" "-w" "-X main.Version=v${version}" ];
- 
+I'm using NixOS 24.11 with AwesomeWM, XScreenSaver and xss-lock. I've had this setup on all my previous distributions. I use caffeine-ng to keep the screensaver from activating when watching videos or playing games.
+
+Using the stable version of awesome, xscreensaver, xss-lock and caffeine-ng, caffeine will segfault after some time.
+
+Doesn't matter if xscreensaver and xss-lock are defined as services or just installed as system packages and invoked by the user on session startup. caffeine will always segfault after some random period of time.
+
+I tried with kernels 6.11 and 6.12 - didn't affect behavior.
+
+## Steps To Reproduce
+
+Steps to reproduce the behavior:
+
+1. Install caffeine-ng, xscreensaver, xss-lock and use them
+2. Wait for caffeine to segfault
+3. ...
+
+## Expected behavior
+
+caffeine remains running forever
+
+## Screenshots
+
+## Additional context
+
+A snippet of the last logged lines when I run caffeine in the foreground:
+```
+2693
+2700
+3138
+2693
+2700
+3138
+2693
+2700
+3138
+2693
+2700
+3138
+2693
+2700
+3138
+xscreensaver-command: already inactive, resetting activity time
+
+2693
+2700
+3138
+2693
+2700
+3138
+2693
+2700
+3138
+2693
+2700
+3138
+Segmentation fault (core dumped)
+```
+## Metadata
+```sh
+~ > nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.3, NixOS, 24.11 (Vicuna), 24.11.710486.4dc2fc4e62db`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.10`
+ - channels(root): `"nixos-24.11"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+## Notify maintainers
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/364077

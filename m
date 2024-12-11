@@ -1,49 +1,94 @@
-From: "Saiv46" <Saiv46@users.noreply.github.com>
+From: "Alexander Ivanov" <saiv46.dev@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/zapret: added nftables support
-Date: Wed, 11 Dec 2024 18:45:42 +0000
-Message-ID: <364313@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/zapret: added initial nftables support
+Date: Wed, 11 Dec 2024 18:45:43 +0000
+Message-ID: <364313.patch.215a12e51ebb@nixpkgs.nixlore.dev>
+In-Reply-To: <364313@nixpkgs.nixlore.dev>
+References: <364313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364313
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364313/commits/215a12e51ebb8539c06231170902a1845a9e93a9
 X-GitHub-Login: Saiv46
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #364243 (Cannot build with nftables-enabled firewall)
-
-This PR provides firewall configuration for nftables.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/networking/zapret.nix | 65 ++++++++++++++------
+ 1 file changed, 46 insertions(+), 19 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/364313
-base-commit: 2e261ac62f2abf030eafa6a5c7adfcf1abbb34ff
+diff --git a/nixos/modules/services/networking/zapret.nix b/nixos/modules/services/networking/zapret.nix
+index ee4177736496..684ceab09530 100644
+--- a/nixos/modules/services/networking/zapret.nix
++++ b/nixos/modules/services/networking/zapret.nix
+@@ -191,25 +191,52 @@ in
+       }
+ 
+       # Route system traffic via service for specified ports.
+-      (lib.mkIf cfg.configureFirewall {
+-        networking.firewall.extraCommands =
+-          let
+-            httpParams = lib.optionalString (
+-              cfg.httpMode == "first"
+-            ) "-m connbytes --connbytes-dir=original --connbytes-mode=packets --connbytes 1:6";
+-
+-            udpPorts = lib.concatStringsSep "," cfg.udpPorts;
+-          in
+-          ''
+-            ip46tables -t mangle -I POSTROUTING -p tcp --dport 443 -m connbytes --connbytes-dir=original --connbytes-mode=packets --connbytes 1:6 -m mark ! --mark 0x40000000/0x40000000 -j NFQUEUE --queue-num ${qnum} --queue-bypass
+-          ''
+-          + lib.optionalString (cfg.httpSupport) ''
+-            ip46tables -t mangle -I POSTROUTING -p tcp --dport 80 ${httpParams} -m mark ! --mark 0x40000000/0x40000000 -j NFQUEUE --queue-num ${qnum} --queue-bypass
+-          ''
+-          + lib.optionalString (cfg.udpSupport) ''
+-            ip46tables -t mangle -A POSTROUTING -p udp -m multiport --dports ${udpPorts} -m mark ! --mark 0x40000000/0x40000000 -j NFQUEUE --queue-num ${qnum} --queue-bypass
+-          '';
+-      })
++      (lib.mkIf cfg.configureFirewall (
++        let
++          udpPorts = lib.concatStringsSep "," cfg.udpPorts;
++        in
++        lib.mkMerge [
++          (lib.mkIf config.networking.nftables.enable {
++            networking.nftables.tables.zapret = {
++              content =
++                let
++                  httpParams = lib.optionalString (cfg.httpMode == "first") "ct original packets 1-6";
++                in
++                ''
++                  chain POSTROUTING {
++                    type filter hook postrouting priority mangle;
++                    tcp dport 443 ct original packets 1-6 meta mark and 0x40000000 != 0x40000000 counter queue num ${qnum} bypass
++                ''
++                + lib.optionalString (cfg.httpSupport) ''
++                  tcp dport 80 ${httpParams} meta mark and 0x40000000 != 0x40000000 counter queue num ${qnum} bypass
++                ''
++                + lib.optionalString (cfg.udpSupport) ''
++                  udp dport { ${udpPorts} } meta mark and 0x40000000 != 0x40000000 counter queue num ${qnum} bypass
++                ''
++                + ''
++                  }
++                '';
++            };
++          })
++          (lib.mkIf (!config.networking.nftables.enable) {
++            networking.firewall.extraCommands =
++              let
++                httpParams = lib.optionalString (
++                  cfg.httpMode == "first"
++                ) "-m connbytes --connbytes-dir=original --connbytes-mode=packets --connbytes 1:6";
++              in
++              ''
++                ip46tables -t mangle -I POSTROUTING -p tcp --dport 443 -m connbytes --connbytes-dir=original --connbytes-mode=packets --connbytes 1:6 -m mark ! --mark 0x40000000/0x40000000 -j NFQUEUE --queue-num ${qnum} --queue-bypass
++              ''
++              + lib.optionalString (cfg.httpSupport) ''
++                ip46tables -t mangle -I POSTROUTING -p tcp --dport 80 ${httpParams} -m mark ! --mark 0x40000000/0x40000000 -j NFQUEUE --queue-num ${qnum} --queue-bypass
++              ''
++              + lib.optionalString (cfg.udpSupport) ''
++                ip46tables -t mangle -A POSTROUTING -p udp -m multiport --dports ${udpPorts} -m mark ! --mark 0x40000000/0x40000000 -j NFQUEUE --queue-num ${qnum} --queue-bypass
++              '';
++          })
++        ]
++      ))
+     ]
+   );
+ 

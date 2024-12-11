@@ -1,61 +1,29 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.headerparser: 0.5.1 -> 0.5.2
-Date: Wed, 11 Dec 2024 16:57:31 +0000
-Message-ID: <364276.patch.83af4332d142@nixpkgs.nixlore.dev>
-In-Reply-To: <364276@nixpkgs.nixlore.dev>
-References: <364276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pyituran: init at 0.1.4
+Date: Wed, 11 Dec 2024 16:57:38 +0000
+Message-ID: <364273.c2536552330@nixpkgs.nixlore.dev>
+In-Reply-To: <364273@nixpkgs.nixlore.dev>
+References: <364273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364276/commits/83af4332d142455757a0f1d2ab606df196fcd7a5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364273#issuecomment-2536552330
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/jwodder/headerparser/compare/refs/tags/v0.5.1...v0.5.2
+## `nixpkgs-review` result
 
-Changelog: https://github.com/wheelodex/headerparser/blob/v0.5.2/CHANGELOG.md
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 364273`
+
 ---
- .../python-modules/headerparser/default.nix          | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/headerparser/default.nix b/pkgs/development/python-modules/headerparser/default.nix
-index d75e26f95511..d0322c1a1acb 100644
---- a/pkgs/development/python-modules/headerparser/default.nix
-+++ b/pkgs/development/python-modules/headerparser/default.nix
-@@ -4,29 +4,29 @@
-   buildPythonPackage,
-   deprecated,
-   fetchFromGitHub,
-+  hatchling,
-   pytest-mock,
-   pytestCheckHook,
-   pythonOlder,
--  setuptools,
- }:
- 
- buildPythonPackage rec {
-   pname = "headerparser";
--  version = "0.5.1";
-+  version = "0.5.2";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.7";
-+  disabled = pythonOlder "3.8";
- 
-   src = fetchFromGitHub {
-     owner = "jwodder";
-     repo = "headerparser";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-CWXha7BYVO5JFuhWP8OZ95fhUsZ3Jo0cgPAM+O5bfec=";
-+    hash = "sha256-fn9Nlazte6r5JMmp9ynq0qmkLEoJGv8witgZlD7zJNM=";
-   };
- 
--  nativeBuildInputs = [ setuptools ];
-+  build-system = [ hatchling ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     attrs
-     deprecated
-   ];
+  :white_check_mark: 4 packages built:
+
+- python311Packages.pyituran
+- python311Packages.pyituran.dist
+- python312Packages.pyituran
+- python312Packages.pyituran.dist

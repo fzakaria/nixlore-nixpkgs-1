@@ -1,27 +1,17 @@
-From: "kpcyrd" <kpcyrd@users.noreply.github.com>
+From: "Jo-Blade" <Jo-Blade@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] spytrap-adb: init at 0.3.3
-Date: Wed, 11 Dec 2024 14:46:17 +0000
-Message-ID: <362940.rc1880338189@nixpkgs.nixlore.dev>
-In-Reply-To: <362940.rc1880149193@nixpkgs.nixlore.dev>
-References: <362940@nixpkgs.nixlore.dev> <362940.rc1880149193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] authenticator: 4.4.0 -> 4.5.0
+Date: Wed, 11 Dec 2024 15:46:28 +0000
+Message-ID: <362980.c2536362537@nixpkgs.nixlore.dev>
+In-Reply-To: <362980@nixpkgs.nixlore.dev>
+References: <362980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362940#discussion_r1880338189
-X-GitHub-Login: kpcyrd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362980#issuecomment-2536362537
+X-GitHub-Login: Jo-Blade
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sp/spytrap-adb/package.nix b/pkgs/by-name/sp/spytrap-adb/package.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +
-> +  meta = {
-> +    description = "Test a phone for stalkerware using adb and usb debugging to scan for suspicious apps and configuration";
-> +    homepage = "https://github.com/spytrap-org/spytrap-adb";
-> +    changelog = "https://github.com/spytrap-org/spytrap-adb/releases/tag/v${version}";
-> +    license = with lib.licenses; [ gpl3Plus ];
-> +    maintainers = with lib.maintainers; [ kpcyrd ];
-> +    platforms = lib.platforms.all;
+> Feel free to ping me in a couple days if there are no other reviews :)
 
-thanks, done ✅
+It's a few days later and there is no other reviews ;)

@@ -1,29 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dioxus-cli: 0.5.7 -> 0.6.0
-Date: Wed, 11 Dec 2024 14:38:55 +0000
-Message-ID: <363956.rc1880325300@nixpkgs.nixlore.dev>
-In-Reply-To: <363956.patch.9fbce356852a@nixpkgs.nixlore.dev>
-References: <363956@nixpkgs.nixlore.dev> <363956.patch.9fbce356852a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] microfetch: 0.4.1 -> 0.4.2
+Date: Wed, 11 Dec 2024 14:44:23 +0000
+Message-ID: <364043.c2536195686@nixpkgs.nixlore.dev>
+In-Reply-To: <364043@nixpkgs.nixlore.dev>
+References: <364043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363956#discussion_r1880325300
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364043#issuecomment-2536195686
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/di/dioxus-cli/package.nix b/pkgs/by-name/di/dioxus-cli/package.nix
-> @@ -1,42 +1,49 @@
-> [...]
->    ];
->  
-> +  buildInputs =
-> +    [ openssl ]
-> +    ++ lib.optionals stdenv.hostPlatform.isDarwin [
-> +      darwin.apple_sdk.frameworks.CoreServices
-> +      darwin.apple_sdk.frameworks.SystemConfiguration
-> +    ];
-
-```suggestion
-```
-This whole thing can be dropped thanks to the recent darwin sdk rework.
+It is indeed not necessary, I just wanted to know if they'd be interested. Mold is a neat project :)

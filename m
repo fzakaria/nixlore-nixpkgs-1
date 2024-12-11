@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium: 131.0.6778.108 -> 131.0.6778.139
-Date: Wed, 11 Dec 2024 13:55:23 +0000
-Message-ID: <364063.c2536056270@nixpkgs.nixlore.dev>
-In-Reply-To: <364063@nixpkgs.nixlore.dev>
-References: <364063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yubikey-touch-detector: 1.12.0 -> 1.12.2
+Date: Wed, 11 Dec 2024 13:55:29 +0000
+Message-ID: <364107.merged.1733925329@nixpkgs.nixlore.dev>
+In-Reply-To: <364107@nixpkgs.nixlore.dev>
+References: <364107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364063#issuecomment-2536056270
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364107
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #364234
+Merged into master as 5d8194e9eb2c46554b8db3480e26ab888bfbcd7d.

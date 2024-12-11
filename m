@@ -1,65 +1,49 @@
-From: "aucub" <78630225+aucub@users.noreply.github.com>
+From: "genga898" <genga898@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] calf: 0.90.3 -> 0.90.4
-Date: Wed, 11 Dec 2024 07:01:48 +0000
-Message-ID: <364140.patch.7d5830634d0f@nixpkgs.nixlore.dev>
-In-Reply-To: <364140@nixpkgs.nixlore.dev>
-References: <364140@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] opener: init at 0.1.5
+Date: Wed, 11 Dec 2024 07:02:14 +0000
+Message-ID: <364141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364140/commits/7d5830634d0fff3ff6249894ccb0c4425c7ca88e
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364141
+X-GitHub-Login: genga898
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/calf/default.nix | 18 ++++++++++++------
- 1 file changed, 12 insertions(+), 6 deletions(-)
+Closes #334106
 
-diff --git a/pkgs/applications/audio/calf/default.nix b/pkgs/applications/audio/calf/default.nix
-index e35471d223fb..eee2d7f1b2dd 100644
---- a/pkgs/applications/audio/calf/default.nix
-+++ b/pkgs/applications/audio/calf/default.nix
-@@ -1,7 +1,6 @@
- {
-   lib,
-   stdenv,
--  fetchurl,
-   cairo,
-   expat,
-   fftwSinglePrec,
-@@ -13,14 +12,18 @@
-   libglade,
-   lv2,
-   pkg-config,
-+  fetchFromGitHub,
-+  cmake,
- }:
- stdenv.mkDerivation rec {
-   pname = "calf";
--  version = "0.90.3";
-+  version = "0.90.4";
- 
--  src = fetchurl {
--    url = "https://calf-studio-gear.org/files/${pname}-${version}.tar.gz";
--    sha256 = "17x4hylgq4dn9qycsdacfxy64f5cv57n2qgkvsdp524gnqzw4az3";
-+  src = fetchFromGitHub {
-+    owner = "calf-studio-gear";
-+    repo = "calf";
-+    tag = version;
-+    hash = "sha256-E9H2YG1HAhIN+zJxDKIJTkJapbNz8h9dfd5YfZp9Zp0=";
-   };
- 
-   outputs = [
-@@ -30,7 +33,10 @@ stdenv.mkDerivation rec {
- 
-   enableParallelBuilding = true;
- 
--  nativeBuildInputs = [ pkg-config ];
-+  nativeBuildInputs = [
-+    cmake
-+    pkg-config
-+  ];
- 
-   buildInputs = [
-     cairo
+Add [opener](https://github.com/superbrothers/opener) to nixpkgs.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/364141
+base-commit: dba71e4c2d1958856173485b74e176cdf9f676c5

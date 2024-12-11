@@ -1,17 +1,29 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "MakiseKurisu" <MakiseKurisu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lib.types.functor: use payload for all composed types
-Date: Wed, 11 Dec 2024 13:11:48 +0000
-Message-ID: <358749.c2535953230@nixpkgs.nixlore.dev>
-In-Reply-To: <358749@nixpkgs.nixlore.dev>
-References: <358749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fastapi-dls: init
+Date: Wed, 11 Dec 2024 15:11:23 +0000
+Message-ID: <358647.rc1880382495@nixpkgs.nixlore.dev>
+In-Reply-To: <358647.rc1880043944@nixpkgs.nixlore.dev>
+References: <358647@nixpkgs.nixlore.dev> <358647.rc1880043944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358749#issuecomment-2535953230
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358647#discussion_r1880382495
+X-GitHub-Login: MakiseKurisu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/nixos/modules/services/misc/fastapi-dls.nix b/nixos/modules/services/misc/fastapi-dls.nix
+> @@ -0,0 +1,133 @@
+> [...]
+> +        type = lib.types.str;
+> +        default = "127.0.0.1";
+> +        description = "The IP address on which `fastapi-dls` listens.";
+> +      };
+> +
+> +      listenPort = lib.mkOption {
+> +        type = lib.types.port;
+> +        default = 443;
 
-https://discourse.nixos.org/t/breaking-changes-announcement-for-unstable/17574/72
+Upstream does use 443 though:
+https://git.collinwebdesigns.de/oscar.krause/fastapi-dls/-/blob/main/.DEBIAN/env.default?ref_type=heads#L6
+https://git.collinwebdesigns.de/oscar.krause/fastapi-dls/-/blob/main/Dockerfile?ref_type=heads#L21

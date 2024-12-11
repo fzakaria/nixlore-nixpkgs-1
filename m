@@ -1,17 +1,18 @@
-From: "hoh" <hoh@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/postgresql: change option `enableTCPIP` to actually mean TCP/IP.
-Date: Wed, 11 Dec 2024 14:41:17 +0000
-Message-ID: <353707.rc1880329446@nixpkgs.nixlore.dev>
-In-Reply-To: <353707.rc1829606860@nixpkgs.nixlore.dev>
-References: <353707@nixpkgs.nixlore.dev> <353707.rc1829606860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ryujinx-greemdev: init at 1.2.76
+Date: Wed, 11 Dec 2024 15:08:23 +0000
+Message-ID: <353897.c2536263086@nixpkgs.nixlore.dev>
+In-Reply-To: <353897@nixpkgs.nixlore.dev>
+References: <353897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353707#discussion_r1880329446
-X-GitHub-Login: hoh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353897#issuecomment-2536263086
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/postgresql-listen-addresses.nix b/nixos/tests/postgresql-listen-addresses.nix
+Works fine with XWayland.
 
-Thanks, I will look into that.
+But it won't start if `SDL_VIDEODRIVER` is set to `wayland` (Ryujinx does not support Wayland).
+You may consider forcing `SDL_VIDEODRIVER` to `x11` (this is what the current `ryujinx` package do) to prevent that.

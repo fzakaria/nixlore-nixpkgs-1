@@ -1,24 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab: 17.5.2 -> 17.6.1
-Date: Wed, 11 Dec 2024 18:55:28 +0000
-Message-ID: <359329.c2536866428@nixpkgs.nixlore.dev>
-In-Reply-To: <359329@nixpkgs.nixlore.dev>
-References: <359329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [backport 24.05]: toot: 0.42.0 -> 0.47.0
+Date: Wed, 11 Dec 2024 20:59:50 +0000
+Message-ID: <359547.c2537161709@nixpkgs.nixlore.dev>
+In-Reply-To: <359547@nixpkgs.nixlore.dev>
+References: <359547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359329#issuecomment-2536866428
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359547#issuecomment-2537161709
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.11
-git worktree add -d .worktree/backport-359329-to-release-24.11 origin/release-24.11
-cd .worktree/backport-359329-to-release-24.11
-git switch --create backport-359329-to-release-24.11
-git cherry-pick -x b7eae8cb6ad3dcde8c6a9d19e0a81004c94e2a50
-```
+Backport for term-image here: #364361

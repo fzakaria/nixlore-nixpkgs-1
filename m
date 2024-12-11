@@ -1,76 +1,40 @@
-From: "Volker Diels-Grabsch" <v@njh.eu>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.tls-eio: init at 1.0.4
-Date: Wed, 11 Dec 2024 10:24:29 +0000
-Message-ID: <364191.patch.4f0595d55346@nixpkgs.nixlore.dev>
-In-Reply-To: <364191@nixpkgs.nixlore.dev>
-References: <364191@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] nixos/ebusd: fix device access
+Date: Wed, 11 Dec 2024 10:25:46 +0000
+Message-ID: <364192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364191/commits/4f0595d55346fbf4a9746c7c2670893250424e4e
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364192
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 37dc568acd913fb18235ba71bad8236648effe08)
----
- pkgs/development/ocaml-modules/tls/eio.nix | 36 ++++++++++++++++++++++
- pkgs/top-level/ocaml-packages.nix          |  2 ++
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/tls/eio.nix
+Manual backport of #352743
 
-diff --git a/pkgs/development/ocaml-modules/tls/eio.nix b/pkgs/development/ocaml-modules/tls/eio.nix
-new file mode 100644
-index 000000000000..678893d4da29
---- /dev/null
-+++ b/pkgs/development/ocaml-modules/tls/eio.nix
-@@ -0,0 +1,36 @@
-+{
-+  buildDunePackage,
-+  crowbar,
-+  eio,
-+  eio_main,
-+  logs,
-+  mdx,
-+  mirage-crypto-rng-eio,
-+  ptime,
-+  tls,
-+}:
-+
-+buildDunePackage rec {
-+  pname = "tls-eio";
-+
-+  inherit (tls) src meta version;
-+
-+  minimalOCamlVersion = "5.0";
-+
-+  doCheck = true;
-+  nativeCheckInputs = [
-+    mdx.bin
-+  ];
-+  checkInputs = [
-+    crowbar
-+    eio_main
-+    (mdx.override { inherit logs; })
-+  ];
-+
-+  propagatedBuildInputs = [
-+    ptime
-+    eio
-+    mirage-crypto-rng-eio
-+    tls
-+  ];
-+}
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 3431c113c2fb..618e94b92721 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -1844,6 +1844,8 @@ let
- 
-     tls-async = callPackage ../development/ocaml-modules/tls/async.nix { };
- 
-+    tls-eio = callPackage ../development/ocaml-modules/tls/eio.nix { };
-+
-     tls-lwt = callPackage ../development/ocaml-modules/tls/lwt.nix { };
- 
-     tls-mirage = callPackage ../development/ocaml-modules/tls/mirage.nix { };
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/364192
+base-commit: 0dc34645169fd296ecdbdadb410a1d25147a10e1

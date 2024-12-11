@@ -1,27 +1,15 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "Detegr" <Detegr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] modules/avahi: Sync module defaults with upstream
-Date: Wed, 11 Dec 2024 19:26:00 +0000
-Message-ID: <361191.rc1880789997@nixpkgs.nixlore.dev>
-In-Reply-To: <361191.rc1867914159@nixpkgs.nixlore.dev>
-References: <361191@nixpkgs.nixlore.dev> <361191.rc1867914159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] azure-functions-core-tools: 4.0.5455 -> 4.0.6594
+Date: Wed, 11 Dec 2024 19:48:42 +0000
+Message-ID: <361077.c2536971679@nixpkgs.nixlore.dev>
+In-Reply-To: <361077@nixpkgs.nixlore.dev>
+References: <361077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361191#discussion_r1880789997
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361077#issuecomment-2536971679
+X-GitHub-Login: Detegr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/avahi-daemon.nix b/nixos/modules/services/networking/avahi-daemon.nix
-> @@ -202,22 +202,22 @@ in
-> [...]
->          description = "Whether to announce the locally used domain name for browsing by other hosts.";
->        };
->      };
->  
->      nssmdns4 = lib.mkOption {
->        type = lib.types.bool;
-> -      default = false;
-> +      default = true;
-
-Tracking, mostly. Fingerprinting can involve basically any details of your system, so exposing as little of that as possible is valuable.
+Fixed review comments. I had to left out version check as the software seems to report `4.0.1` for every `4.0.xxxx` version :shrug:

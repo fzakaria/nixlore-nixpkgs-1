@@ -1,17 +1,15 @@
-From: "pwaller" <pwaller@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] llvmPackages: Split tablegen into its own derivation
-Date: Wed, 11 Dec 2024 09:04:07 +0000
-Message-ID: <362384.c2535244256@nixpkgs.nixlore.dev>
-In-Reply-To: <362384@nixpkgs.nixlore.dev>
-References: <362384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/networking: don't add extra names to ::1
+Date: Wed, 11 Dec 2024 10:09:41 +0000
+Message-ID: <362132.merged.1733911781@nixpkgs.nixlore.dev>
+In-Reply-To: <362132@nixpkgs.nixlore.dev>
+References: <362132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362384#issuecomment-2535244256
-X-GitHub-Login: pwaller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362132
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Made it unconditional. For posterity, so we can look back with fond memories:
-
-![Screenshot From 2024-12-11 09-03-40](https://github.com/user-attachments/assets/73f65058-f77d-41c8-ac3c-0c873dd1dfe0)
+Merged into master as e9eff47002ddc00e9f4b0472f7d0972509605e59.

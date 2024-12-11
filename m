@@ -1,33 +1,19 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "stephank" <stephank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/hot-resize: init
-Date: Wed, 11 Dec 2024 09:45:48 +0000
-Message-ID: <357523.c2535336005@nixpkgs.nixlore.dev>
-In-Reply-To: <357523@nixpkgs.nixlore.dev>
-References: <357523@nixpkgs.nixlore.dev>
+Subject: Re: curl: move to hyper backend
+Date: Wed, 11 Dec 2024 10:52:38 +0000
+Message-ID: <357409.c2535512723@nixpkgs.nixlore.dev>
+In-Reply-To: <357409@nixpkgs.nixlore.dev>
+References: <357409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357523#issuecomment-2535336005
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357409#issuecomment-2535512723
+X-GitHub-Login: stephank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-New Usage : 
+Could gcc-rs make it easier to introduce Rust in the bootstrap? Though no idea if it's far enough along for building Hyper.
 
-```
-services.hotResize = {
-  enable = true;
-  devices = [
-    {
-      device = "/dev/vda1";
-      fsType = "ext4";
-      mountPoint = "/";
-    }
-    {
-      device = "/dev/vdb1";
-      fsType = "xfs";
-      mountPoint = "/data";
-    }
-  ];
-};
-```
+There don't currently seem to be any other incentives to add Rust to the bootstrap, looks like? Can't really find anything with a quick search, but perhaps more incentives make the effort more worthwhile.
+
+(Random thoughts)

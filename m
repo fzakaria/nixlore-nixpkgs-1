@@ -1,49 +1,36 @@
-From: "juliuskreutz" <juliuskreutz@users.noreply.github.com>
+From: "Julius Kreutz" <julius@kreutz.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] zoho-mail-desktop: init at 1.7.1
-Date: Wed, 11 Dec 2024 06:39:00 +0000
-Message-ID: <364133@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add juliuskreutz
+Date: Wed, 11 Dec 2024 06:39:01 +0000
+Message-ID: <364133.patch.0605c2fc84c6@nixpkgs.nixlore.dev>
+In-Reply-To: <364133@nixpkgs.nixlore.dev>
+References: <364133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364133
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364133/commits/0605c2fc84c68a9cce8099da19b4d54ed4c443f4
 X-GitHub-Login: juliuskreutz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Desktop mail client](https://www.zoho.com/mail/desktop/) for [Zoho](https://www.zoho.com/)
-
-Closes #289938
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/364133
-base-commit: 1b3c6c05c168b2f9bc7d5fa6476075a45e55284e
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 12819314ff2a..7a75014a2364 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -12999,6 +12999,13 @@
+     github = "JuliusFreudenberger";
+     githubId = 13383409;
+   };
++  juliuskreutz = {
++    name = "Julius Kreutz";
++    email = "julius@kreutz.dev";
++    github = "juliuskreutz";
++    githubId = 47820349;
++    keys = [ { fingerprint = "EBE7 5BC0 5820 6BC9 F440  895F F7D6 E464 4ACD 05A4"; } ];
++  };
+   juliusrickert = {
+     email = "nixpkgs@juliusrickert.de";
+     github = "juliusrickert";

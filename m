@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bup: 0.33.4 -> 0.33.5
-Date: Wed, 11 Dec 2024 12:53:47 +0000
-Message-ID: <364217.patch.3699a3bbe86d@nixpkgs.nixlore.dev>
-In-Reply-To: <364217@nixpkgs.nixlore.dev>
-References: <364217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] batman-adv: 2024.3 -> 2024.4
+Date: Wed, 11 Dec 2024 13:00:23 +0000
+Message-ID: <364206.merged.1733922023@nixpkgs.nixlore.dev>
+In-Reply-To: <364206@nixpkgs.nixlore.dev>
+References: <364206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364217/commits/3699a3bbe86d2054e143b2b46e7a90d3517a0496
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364206
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bu/bup/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/bu/bup/package.nix b/pkgs/by-name/bu/bup/package.nix
-index de3e74f257d1..43d57e39ee81 100644
---- a/pkgs/by-name/bu/bup/package.nix
-+++ b/pkgs/by-name/bu/bup/package.nix
-@@ -15,7 +15,7 @@
- assert par2Support -> par2cmdline != null;
- 
- let
--  version = "0.33.4";
-+  version = "0.33.5";
- 
-   pythonDeps =
-     with python3.pkgs;
-@@ -38,7 +38,7 @@ stdenv.mkDerivation {
-     repo = "bup";
-     owner = "bup";
-     rev = version;
--    hash = "sha256-9rWzHONcu4W/JcnDUGPbuGksroODbhdL6bNF+3Dd2ag=";
-+    hash = "sha256-5CaH7aZTmGgQwXpyORG2/Ne/8uPlGXl7mkzokLhWExU=";
-   };
- 
-   buildInputs = [
+Merged into release-24.11 as 9f3da218907f995ed1645d99b66df5c27f3b2dc2.

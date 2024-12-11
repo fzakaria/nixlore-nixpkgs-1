@@ -1,17 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport staging-24.11] python312Packages.pbr: fix python 3.12 compatibility; python312Packages.openstackdocstheme: allow for python 3.12; openstack for python 3.12
-Date: Wed, 11 Dec 2024 08:45:27 +0000
-Message-ID: <363679.c2535174051@nixpkgs.nixlore.dev>
-In-Reply-To: <363679@nixpkgs.nixlore.dev>
-References: <363679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] cargo-temp: 0.2.22 -> 0.3.0
+Date: Wed, 11 Dec 2024 08:48:05 +0000
+Message-ID: <363888.r2494804700@nixpkgs.nixlore.dev>
+In-Reply-To: <363888@nixpkgs.nixlore.dev>
+References: <363888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363679#issuecomment-2535174051
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363888#pullrequestreview-2494804700
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @SuperSandro2000: There's now a conflict that must be resolved.
+Approved.
 
-Ah, it's due to d9d87c51960050e89c79e4025082ed965e770d68 ("treewide: format all inactive Nix files").
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>

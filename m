@@ -1,36 +1,15 @@
-From: "Freed-Wu" <Freed-Wu@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: hererocks
-Date: Wed, 11 Dec 2024 15:08:43 +0000
-Message-ID: <364252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.cymem: 2.0.8 -> 2.0.10
+Date: Wed, 11 Dec 2024 15:13:58 +0000
+Message-ID: <364172.merged.1733930038@nixpkgs.nixlore.dev>
+In-Reply-To: <364172@nixpkgs.nixlore.dev>
+References: <364172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/364252
-X-GitHub-Login: Freed-Wu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364172
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Project description
-
-Tool to install lua/luarocks and create a virtual environment for lua
-
-## Metadata
-
-* homepage URL: https://pypi.org/project/hererocks/
-* source URL: https://github.com/luarocks/hererocks
-* license: mit
-* platforms: unix, linux, darwin, ...
-
----
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/364252
+Merged into master as de58560d70542060f5132f14b89ba3e59e5f3c59.

@@ -1,53 +1,92 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "Matt Sturgeon" <matt@sturgeon.me.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] jetbrains: fix mismatched versions for source-built packages
-Date: Wed, 11 Dec 2024 15:25:13 +0000
-Message-ID: <364259@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] jetbrains: fix mismatched versions for source-built packages
+Date: Wed, 11 Dec 2024 15:25:14 +0000
+Message-ID: <364259.patch.67f1c7775d84@nixpkgs.nixlore.dev>
+In-Reply-To: <364259@nixpkgs.nixlore.dev>
+References: <364259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364259
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364259/commits/67f1c7775d845e94aac46c436f953cba91824464
 X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #304755.
-
-When `mkJetBrainsProduct` is building a source-built package, it should get the version info from the underlying `communitySources` rather than `versions.json`, as that JSON file relates to version info for binary packages.
-
-As part of this change, the "version" is now supplied to `source/build.nix` alongside the build number.
-
-The `buildVer` argument was renamed `buildNumber` for consistency with upstream jetbrains terminology and also naming elsewhere in the jetbrains packages.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/jetbrains/default.nix        | 5 +++--
+ pkgs/applications/editors/jetbrains/readme.md          | 2 +-
+ pkgs/applications/editors/jetbrains/source/build.nix   | 4 +++-
+ pkgs/applications/editors/jetbrains/source/default.nix | 2 ++
+ 4 files changed, 9 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/364259
-base-commit: 7dca174bfedb5c4373d02e7b6bb56d55d299ccfa
+diff --git a/pkgs/applications/editors/jetbrains/default.nix b/pkgs/applications/editors/jetbrains/default.nix
+index 5f212cc1b679..244ca0a88db8 100644
+--- a/pkgs/applications/editors/jetbrains/default.nix
++++ b/pkgs/applications/editors/jetbrains/default.nix
+@@ -91,8 +91,9 @@ let
+             url = products."${pname}".url;
+             sha256 = products."${pname}".sha256;
+           };
+-      inherit (products."${pname}") version;
+-      buildNumber = products."${pname}".build_number;
++      version = if fromSource then communitySources."${pname}".version else products."${pname}".version;
++      buildNumber =
++        if fromSource then communitySources."${pname}".buildNumber else products."${pname}".build_number;
+       inherit (ideInfo."${pname}") wmClass product;
+       productShort = ideInfo."${pname}".productShort or ideInfo."${pname}".product;
+       meta = mkMeta ideInfo."${pname}".meta fromSource;
+diff --git a/pkgs/applications/editors/jetbrains/readme.md b/pkgs/applications/editors/jetbrains/readme.md
+index c812b1d5b119..14dedbb79f49 100644
+--- a/pkgs/applications/editors/jetbrains/readme.md
++++ b/pkgs/applications/editors/jetbrains/readme.md
+@@ -20,7 +20,7 @@ To test the build process of every IDE (as well as the process for adding plugin
+  - Source builds need a bit more effort, as they **aren't automated at the moment**:
+    - Find the build of the stable release you want to target (usually different for pycharm and idea, should have three components)
+    - I find this at https://jetbrains.com/updates/updates.xml (search for `product name="`, then `fullNumber`)
+-   - Update the `buildVer` field in source/default.nix
++   - Update the `version` & `buildVer` fields in source/default.nix
+    - Empty the `ideaHash`, `androidHash`, `jpsHash` and `restarterHash` (only `ideaHash` and `restarterHash` changes on a regular basis) fields and try to build to get the new hashes
+    - Run `nix build .#jetbrains.(idea/pycharm)-community-src.src.src`, then `./source/build_maven.py source/idea_maven_artefacts.json result/`
+    - Update `source/brokenPlugins.json` (from https://plugins.jetbrains.com/files/brokenPlugins.json)
+diff --git a/pkgs/applications/editors/jetbrains/source/build.nix b/pkgs/applications/editors/jetbrains/source/build.nix
+index 132a2c377c06..b03d450cad76 100644
+--- a/pkgs/applications/editors/jetbrains/source/build.nix
++++ b/pkgs/applications/editors/jetbrains/source/build.nix
+@@ -19,6 +19,7 @@
+ , pkg-config
+ , xorg
+ 
++, version
+ , buildVer
+ , buildType
+ , ideaHash
+@@ -200,7 +201,8 @@ let
+ in
+ stdenvNoCC.mkDerivation rec {
+   pname = "${buildType}-community";
+-  version = buildVer;
++  inherit version;
++  buildNumber = buildVer;
+   name = "${pname}-${version}.tar.gz";
+   inherit src;
+   nativeBuildInputs = [ p7zip jbr jps-bootstrap ];
+diff --git a/pkgs/applications/editors/jetbrains/source/default.nix b/pkgs/applications/editors/jetbrains/source/default.nix
+index 53a64bdfbd95..502383dab8ce 100644
+--- a/pkgs/applications/editors/jetbrains/source/default.nix
++++ b/pkgs/applications/editors/jetbrains/source/default.nix
+@@ -3,6 +3,7 @@
+ 
+ {
+   idea-community = callPackage ./build.nix {
++    version = "2024.1.3";
+     buildVer = "241.17890.1";
+     buildType = "idea";
+     ideaHash = "sha256-jWFnewxRkriSmV6CgGX1r//uaErMINfx3Z+JpkE34jk=";
+@@ -12,6 +13,7 @@
+     mvnDeps = ./idea_maven_artefacts.json;
+   };
+   pycharm-community = callPackage ./build.nix {
++    version = "2024.1.3";
+     buildVer = "241.17890.14";
+     buildType = "pycharm";
+     ideaHash = "sha256-tTB91/RHEWP/ZILPNFAbolVBLvgjLXTdD/uF/pdJ22Y=";

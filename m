@@ -1,19 +1,27 @@
-From: "zimward" <zimward@users.noreply.github.com>
+From: "gaelreyrol" <gaelreyrol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/earlyoom: apply upstream security recommendations
-Date: Wed, 11 Dec 2024 07:27:09 +0000
-Message-ID: <363918.r2494535906@nixpkgs.nixlore.dev>
-In-Reply-To: <363918@nixpkgs.nixlore.dev>
-References: <363918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mago: init at 0.0.9
+Date: Wed, 11 Dec 2024 07:32:36 +0000
+Message-ID: <363602.rc1879492595@nixpkgs.nixlore.dev>
+In-Reply-To: <363602.rc1876861305@nixpkgs.nixlore.dev>
+References: <363602@nixpkgs.nixlore.dev> <363602.rc1876861305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363918#pullrequestreview-2494535906
-X-GitHub-Login: zimward
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363602#discussion_r1879492595
+X-GitHub-Login: gaelreyrol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ma/mago/package.nix b/pkgs/by-name/ma/mago/package.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "mago";
+> +  version = "0.0.5";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "carthage-software";
+> +    repo = pname;
+> +    rev = version;
 
-Looks good, should be pretty uncontroversial IMHO.
-
-Reviewed-by: zimward <zimward@users.noreply.github.com>
+done

@@ -1,26 +1,15 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lxd-ui: 0.12 -> 0.14
-Date: Wed, 11 Dec 2024 20:33:23 +0000
-Message-ID: <358853.c2537078227@nixpkgs.nixlore.dev>
+Date: Wed, 11 Dec 2024 20:33:41 +0000
+Message-ID: <358853.merged.1733949221@nixpkgs.nixlore.dev>
 In-Reply-To: <358853@nixpkgs.nixlore.dev>
 References: <358853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358853#issuecomment-2537078227
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358853
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 358853`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- lxd-ui
+Merged into master as 31bc4ae32eb0111e987b29b3d15d66235d2d0a5a.

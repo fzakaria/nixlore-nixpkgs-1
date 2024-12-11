@@ -1,20 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Darryl Magadzika" <135046711+Daru-san@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] qtscrcpy: 3.0.0 -> 3.0.1
-Date: Wed, 11 Dec 2024 02:44:03 +0000
-Message-ID: <364097@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qtscrcpy: 3.0.0 -> 3.0.1 (#363525)
+Date: Wed, 11 Dec 2024 02:44:04 +0000
+Message-ID: <364097.patch.5395b03f353c@nixpkgs.nixlore.dev>
+In-Reply-To: <364097@nixpkgs.nixlore.dev>
+References: <364097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364097
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364097/commits/5395b03f353c4c95c91df67ee305c2330aaf25b6
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #363525.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 7243daf549a0b69bd0f11a43401cadd86b4f2ef0)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/364097
-base-commit: df99c810dcdac631c3326a3e73c03bdd535b4eed
+ pkgs/by-name/qt/qtscrcpy/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/qt/qtscrcpy/package.nix b/pkgs/by-name/qt/qtscrcpy/package.nix
+index 320ef507d44a..fbaedaaded51 100644
+--- a/pkgs/by-name/qt/qtscrcpy/package.nix
++++ b/pkgs/by-name/qt/qtscrcpy/package.nix
+@@ -14,14 +14,14 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "qtscrcpy";
+-  version = "3.0.0";
++  version = "3.0.1";
+ 
+   src =
+     (fetchFromGitHub {
+       owner = "barry-ran";
+       repo = "QtScrcpy";
+-      rev = "refs/tags/v${version}";
+-      hash = "sha256-RW+7aHcxFEO4H9SVKfAfuwY0IXwThxM29oVS5zhWbpY=";
++      tag = "v${version}";
++      hash = "sha256-uAWVPmULT2aK+XVZ8eAjCbP8TgDlBDTEvKs25yZktCI=";
+       fetchSubmodules = true;
+     }).overrideAttrs
+       (_: {

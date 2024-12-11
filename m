@@ -1,28 +1,15 @@
-From: "gbtb" <gbtb@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webtunnel: init at 0-unstable-2024-07-06
-Date: Wed, 11 Dec 2024 19:34:24 +0000
-Message-ID: <364317.rc1880800290@nixpkgs.nixlore.dev>
-In-Reply-To: <364317.rc1880764586@nixpkgs.nixlore.dev>
-References: <364317@nixpkgs.nixlore.dev> <364317.rc1880764586@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_[Backport_release-24.11]_xen:_4.19.0-unstable-2?= =?utf-8?q?024-11-12_=E2=86=92_4.19.1?=
+Date: Wed, 11 Dec 2024 19:36:23 +0000
+Message-ID: <364320.merged.1733945783@nixpkgs.nixlore.dev>
+In-Reply-To: <364320@nixpkgs.nixlore.dev>
+References: <364320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364317#discussion_r1880800290
-X-GitHub-Login: gbtb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364320
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/we/webtunnel/package.nix b/pkgs/by-name/we/webtunnel/package.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +    rev = "e64b1b3562f3ab50d06141ecd513a21ec74fe8c6";
-> +    hash = "sha256-25ZtoCe1bcN6VrSzMfwzT8xSO3xw2qzE4Me3Gi4GbVs=";
-> +  };
-> +
-> +  vendorHash = "sha256-3AAPySLAoMimXUOiy8Ctl+ghG5q+3dWRNGXHpl9nfG0=";
-> +  passthru.updateScript = unstableGitUpdater {
-> +    url = "https://gitlab.torproject.org/tpo/anti-censorship/pluggable-transports/webtunnel";
-> +  };
-
-Yeah, looks like it - https://github.com/NixOS/nixpkgs/blob/2e261ac62f2abf030eafa6a5c7adfcf1abbb34ff/pkgs/common-updater/unstable-updater.nix#L13
-I copied it from previous PR, so I agree that we can remove this part.
+Merged into release-24.11 as 234c7e641db2080657142b8b7af80ce74e405fe7.

@@ -1,15 +1,17 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update request: linux-hardened 6.12
+Subject: Re: [PATCH 0/1] pysolfc: 3.0.0 -> 3.1.0
 Date: Wed, 11 Dec 2024 20:55:48 +0000
-Message-ID: <364251.c2537147859@nixpkgs.nixlore.dev>
-In-Reply-To: <364251@nixpkgs.nixlore.dev>
-References: <364251@nixpkgs.nixlore.dev>
+Message-ID: <364354.r2496947447@nixpkgs.nixlore.dev>
+In-Reply-To: <364354@nixpkgs.nixlore.dev>
+References: <364354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/364251#issuecomment-2537147859
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364354#pullrequestreview-2496947447
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, will have some time on sunday to look at this request. Thanks for the ping.
+Approved.
+
+Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>

@@ -1,27 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fastapi-dls: init
-Date: Wed, 11 Dec 2024 11:52:19 +0000
-Message-ID: <358647.rc1880045884@nixpkgs.nixlore.dev>
-In-Reply-To: <358647.patch.857a9b4abf6c@nixpkgs.nixlore.dev>
-References: <358647@nixpkgs.nixlore.dev> <358647.patch.857a9b4abf6c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lib.types.functor: use payload for all composed types
+Date: Wed, 11 Dec 2024 13:11:48 +0000
+Message-ID: <358749.c2535953230@nixpkgs.nixlore.dev>
+In-Reply-To: <358749@nixpkgs.nixlore.dev>
+References: <358749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358647#discussion_r1880045884
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358749#issuecomment-2535953230
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/fastapi-dls.nix b/nixos/modules/services/misc/fastapi-dls.nix
-> @@ -0,0 +1,133 @@
-> [...]
-> +  stateDir = "/var/lib/fastapi-dls";
-> +  dls_privkey = "${stateDir}/instance.private.pem";
-> +  dls_pubkey = "${stateDir}/instance.public.pem";
-> +  https_privkey = "${stateDir}/webserver.key";
-> +  https_cert = "${stateDir}/webserver.crt";
-> +in
-> +{
-> +  ##### interface
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Same as below
+https://discourse.nixos.org/t/breaking-changes-announcement-for-unstable/17574/72

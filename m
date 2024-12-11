@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] linuxPackages.openafs: Patch for Linux kernel 6.12
-Date: Wed, 11 Dec 2024 07:43:10 +0000
-Message-ID: <361600.merged.1733902990@nixpkgs.nixlore.dev>
-In-Reply-To: <361600@nixpkgs.nixlore.dev>
-References: <361600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2024-12-04
+Date: Wed, 11 Dec 2024 09:56:25 +0000
+Message-ID: <361878.c2535359968@nixpkgs.nixlore.dev>
+In-Reply-To: <361878@nixpkgs.nixlore.dev>
+References: <361878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361600
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361878#issuecomment-2535359968
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as f68ea492bb19ffe1dad7177b871c0f3522f5a082.
+GHActions exploded from [the mass reformat](https://github.com/NixOS/nixpkgs/pull/364000).

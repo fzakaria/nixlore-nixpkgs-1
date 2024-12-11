@@ -1,15 +1,27 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cardimpose: init at 0.2.1
-Date: Wed, 11 Dec 2024 00:34:12 +0000
-Message-ID: <363750.c2533350516@nixpkgs.nixlore.dev>
-In-Reply-To: <363750@nixpkgs.nixlore.dev>
-References: <363750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] bartender: add `passthru.updateScript`, format with `nixfmt-rfc-style`, use `lib.platforms.darwin`, 5.2.3 -> 5.2.7
+Date: Wed, 11 Dec 2024 00:34:33 +0000
+Message-ID: <363633.rc1879138550@nixpkgs.nixlore.dev>
+In-Reply-To: <363633.rc1879129106@nixpkgs.nixlore.dev>
+References: <363633@nixpkgs.nixlore.dev> <363633.rc1879129106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363750#issuecomment-2533350516
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363633#discussion_r1879138550
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build cardimpose cardimpose.passthru.tests
+> diff --git a/pkgs/by-name/ba/bartender/package.nix b/pkgs/by-name/ba/bartender/package.nix
+> @@ -32,17 +39,37 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+> [...]
+>      sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
+> -    maintainers = with lib.maintainers; [ stepbrobd DimitarNestorov ];
+> -    platforms = [ "aarch64-darwin" "x86_64-darwin" ];
+> +    maintainers = with lib.maintainers; [
+> +      stepbrobd
+> +      DimitarNestorov
+> +    ];
+> +    platforms = lib.platforms.darwin;
+
+idk what the current convention is, if `lib.platforms.darwin` is preferred over explicit listings in other darwin packages then feel free to ignore this

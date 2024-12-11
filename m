@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Backport 312811 to release 24.05
-Date: Tue, 10 Dec 2024 17:30:17 +0000
-Message-ID: <314402.c2532358784@nixpkgs.nixlore.dev>
-In-Reply-To: <314402@nixpkgs.nixlore.dev>
-References: <314402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texlivePackages: add homepage
+Date: Wed, 11 Dec 2024 08:58:00 +0000
+Message-ID: <314355.c2535230790@nixpkgs.nixlore.dev>
+In-Reply-To: <314355@nixpkgs.nixlore.dev>
+References: <314355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314402#issuecomment-2532358784
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314355#issuecomment-2535230790
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should we still merge this so late in 24.05 or can we close it?
+Superseded by #321744.

@@ -1,24 +1,27 @@
-From: "Infinidoge" <Infinidoge@users.noreply.github.com>
+From: "SamLukeYes" <SamLukeYes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] xonsh.xontribs.xontrib-*: init at various
-Date: Tue, 10 Dec 2024 22:50:10 +0000
-Message-ID: <354733.rc1879025818@nixpkgs.nixlore.dev>
-In-Reply-To: <354733.rc1871587634@nixpkgs.nixlore.dev>
-References: <354733@nixpkgs.nixlore.dev> <354733.rc1871587634@nixpkgs.nixlore.dev>
+Date: Wed, 11 Dec 2024 06:04:50 +0000
+Message-ID: <354733.rc1879398001@nixpkgs.nixlore.dev>
+In-Reply-To: <354733.patch.f05513f3af28@nixpkgs.nixlore.dev>
+References: <354733@nixpkgs.nixlore.dev> <354733.patch.f05513f3af28@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354733#discussion_r1879025818
-X-GitHub-Login: Infinidoge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354733#discussion_r1879398001
+X-GitHub-Login: SamLukeYes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/programs/xonsh.nix b/nixos/modules/programs/xonsh.nix
-> @@ -5,6 +5,10 @@
->  let
->  
->    cfg = config.programs.xonsh;
-> +  package = cfg.package.overridePythonAttrs (old: {
-> +    python3 = pkgs.python3.withPackages (ps: cfg.xontribs);
-> +    propagatedBuildInputs = old.propagatedBuildInputs ++ cfg.xontribs;
+> @@ -32,6 +32,38 @@ in
+> [...]
+> +          Take care in using this option along with manually defining the package
+> +          option above, as the two can result in conflicting sets of build dependencies.
+> +          This option assumes that the package option has an overridable argument
+> +          called `extraPackages`, so if you override the package option but also
+> +          intend to use this option, be sure that your resulting package still honors
+> +          the necessary option.
+> +        '';
+> +      };
 
-Alright fixed it to handle that properly, with the caveat that it now bakes in the assumption that the package will have an `extraPackages` overridable argument. (Added a module argument that composes with xontribs as a compromise.)
+Do we need to separate xontribs from other python packages? I think they can be both in one option.

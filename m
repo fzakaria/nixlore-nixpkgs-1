@@ -1,28 +1,19 @@
-From: "a-kenji" <a-kenji@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xdg-desktop-portal-cosmic: 1.0.0-alpha.3 -> 1.0.0-alpha.4
-Date: Wed, 11 Dec 2024 20:54:42 +0000
-Message-ID: <364353.c2537144533@nixpkgs.nixlore.dev>
-In-Reply-To: <364353@nixpkgs.nixlore.dev>
-References: <364353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] albert: 0.26.6 -> 0.26.10
+Date: Wed, 11 Dec 2024 20:54:43 +0000
+Message-ID: <364351.r2496942187@nixpkgs.nixlore.dev>
+In-Reply-To: <364351@nixpkgs.nixlore.dev>
+References: <364351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364353#issuecomment-2537144533
-X-GitHub-Login: a-kenji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364351#pullrequestreview-2496942187
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+worked for me on NixOS x86_64-linux
 
-Command: `nixpkgs-review pr 364353`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- cosmic-session
-- xdg-desktop-portal-cosmic
-- xdg-desktop-portal-cosmic.debug
+Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>

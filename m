@@ -1,22 +1,32 @@
-From: "kaindlnetwork" <kaindlnetwork@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/earlyoom: apply upstream security recommendations
-Date: Wed, 11 Dec 2024 00:06:55 +0000
-Message-ID: <363918.c2533269085@nixpkgs.nixlore.dev>
-In-Reply-To: <363918@nixpkgs.nixlore.dev>
-References: <363918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] conda: fix aarch64-linux
+Date: Wed, 11 Dec 2024 00:11:51 +0000
+Message-ID: <363620.r2493986350@nixpkgs.nixlore.dev>
+In-Reply-To: <363620@nixpkgs.nixlore.dev>
+References: <363620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363918#issuecomment-2533269085
-X-GitHub-Login: kaindlnetwork
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363620#pullrequestreview-2493986350
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Hi @06kellyjac,**  
+Approved.
 
-I hope you're doing well!  
-Would you mind taking a look at this PR when you get a chance?  
-Fingers crossed it meets all the best practices now.  
+Works as expected. Feel free to ping me in a couple days if there are no other reviews
 
-**Best regards,**  
-Fabian
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 363620`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- conda
+
+Reviewed-by: getchoo <getchoo@users.noreply.github.com>

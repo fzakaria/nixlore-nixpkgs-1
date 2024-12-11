@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chamber: 3.1.0 -> 3.1.1
-Date: Wed, 11 Dec 2024 08:20:10 +0000
-Message-ID: <364076.c2534826683@nixpkgs.nixlore.dev>
-In-Reply-To: <364076@nixpkgs.nixlore.dev>
-References: <364076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lint-staged: 15.2.10 -> 15.2.11
+Date: Wed, 11 Dec 2024 08:52:07 +0000
+Message-ID: <364089.merged.1733907127@nixpkgs.nixlore.dev>
+In-Reply-To: <364089@nixpkgs.nixlore.dev>
+References: <364089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364076#issuecomment-2534826683
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364089
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Merged into master as e09964d017754a834c6ea18691ab03fd79a8a5e9.

@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "Erethon" <Erethon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xorg: remove legacy DDX
-Date: Wed, 11 Dec 2024 11:51:10 +0000
-Message-ID: <344600.c2535740462@nixpkgs.nixlore.dev>
-In-Reply-To: <344600@nixpkgs.nixlore.dev>
-References: <344600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llm-ollama: init at 0.8.1
+Date: Wed, 11 Dec 2024 17:17:03 +0000
+Message-ID: <344746.c2536599397@nixpkgs.nixlore.dev>
+In-Reply-To: <344746@nixpkgs.nixlore.dev>
+References: <344746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344600#issuecomment-2535740462
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344746#issuecomment-2536599397
+X-GitHub-Login: Erethon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Absolutely not until xserver is released with a version of modesetting that [implements tearfree](https://gitlab.freedesktop.org/xorg/xserver/-/merge_requests/1006#note_2251230). Even if the GPU-specific drivers are outdated the generic driver is still very subpar.
+I've upgraded the package to the latest version (0.8.0). This now depends on #364280.

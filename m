@@ -1,15 +1,15 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "Ben9986" <Ben9986@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tdl: 0.17.7 -> 0.18.3
-Date: Wed, 11 Dec 2024 18:52:10 +0000
-Message-ID: <363149.merged.1733943130@nixpkgs.nixlore.dev>
-In-Reply-To: <363149@nixpkgs.nixlore.dev>
-References: <363149@nixpkgs.nixlore.dev>
+Subject: Re: ```onedrive v2.5.3``` service does not exist
+Date: Wed, 11 Dec 2024 19:24:29 +0000
+Message-ID: <363336.c2536924237@nixpkgs.nixlore.dev>
+In-Reply-To: <363336@nixpkgs.nixlore.dev>
+References: <363336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363149
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/363336#issuecomment-2536924237
+X-GitHub-Login: Ben9986
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 344f87f26646882b1ff1d80c65aeeddce5ac0980.
+yeh that might be a good idea for now. Sorry I'm out of ideas, i can't reproduce the issue.

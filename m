@@ -1,16 +1,27 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] multiqc: init at 1.25.1
-Date: Wed, 11 Dec 2024 21:23:41 +0000
-Message-ID: <364029.c2537221087@nixpkgs.nixlore.dev>
-In-Reply-To: <364029@nixpkgs.nixlore.dev>
-References: <364029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] bartender: add `passthru.updateScript`, format with `nixfmt-rfc-style`, use `lib.platforms.darwin`, 5.2.3 -> 5.2.7
+Date: Wed, 11 Dec 2024 21:37:00 +0000
+Message-ID: <363633.rc1881036055@nixpkgs.nixlore.dev>
+In-Reply-To: <363633.rc1879129106@nixpkgs.nixlore.dev>
+References: <363633@nixpkgs.nixlore.dev> <363633.rc1879129106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364029#issuecomment-2537221087
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363633#discussion_r1881036055
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Supersedes #284361, #249329
-Closes #154234
+> diff --git a/pkgs/by-name/ba/bartender/package.nix b/pkgs/by-name/ba/bartender/package.nix
+> @@ -32,17 +39,37 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+> [...]
+>      sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
+> -    maintainers = with lib.maintainers; [ stepbrobd DimitarNestorov ];
+> -    platforms = [ "aarch64-darwin" "x86_64-darwin" ];
+> +    maintainers = with lib.maintainers; [
+> +      stepbrobd
+> +      DimitarNestorov
+> +    ];
+> +    platforms = lib.platforms.darwin;
+
+IMO, `meta.badPlatforms` seems pointless here, as those machines *(`armv7a-darwin` and `i686-darwin`)* cannot run Nix to begin with...

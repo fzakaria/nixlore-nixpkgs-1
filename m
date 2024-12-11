@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inkscape: remove unused libsoup dependency
-Date: Wed, 11 Dec 2024 02:29:56 +0000
-Message-ID: <360916.c2533485723@nixpkgs.nixlore.dev>
-In-Reply-To: <360916@nixpkgs.nixlore.dev>
-References: <360916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.safety-schemas: 0.0.5 -> 0.0.9
+Date: Wed, 11 Dec 2024 03:58:03 +0000
+Message-ID: <361039.closed.1733889483@nixpkgs.nixlore.dev>
+In-Reply-To: <361039@nixpkgs.nixlore.dev>
+References: <361039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360916#issuecomment-2533485723
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361039
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It has already been integrated into the bump PR.
+Closed without merging.

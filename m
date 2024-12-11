@@ -1,17 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam no longer starts - complains about issue with steamwebhelper
-Date: Wed, 11 Dec 2024 03:34:37 +0000
-Message-ID: <362525.c2533551738@nixpkgs.nixlore.dev>
-In-Reply-To: <362525@nixpkgs.nixlore.dev>
-References: <362525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] llvmPackages: Split tablegen into its own derivation
+Date: Wed, 11 Dec 2024 05:59:26 +0000
+Message-ID: <362384.c2533709262@nixpkgs.nixlore.dev>
+In-Reply-To: <362384@nixpkgs.nixlore.dev>
+References: <362384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/362525#issuecomment-2533551738
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362384#issuecomment-2533709262
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you've installed some version of steam via nix-env, home-manager or what have you that is not in sync with the rest of NixOS (particularly the graphics driver), that will not work. Fixes for some issues in this are upcoming but even with those fixed, you still wouldn't want to do it.
-
-Use `programs.steam.enable` and install Steam from nowhere else.
+I like this idea a lot! Surprised it just works without cmake modifications from upstream.

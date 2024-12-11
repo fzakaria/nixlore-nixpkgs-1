@@ -1,10 +1,12 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] postgresqlPackages.sqlite_fdw: 2.4.0 -> 2.5.0
-Date: Wed, 11 Dec 2024 19:58:42 +0000
-Message-ID: <364337@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] postgresqlPackages.sqlite_fdw: 2.4.0 -> 2.5.0
+Date: Wed, 11 Dec 2024 19:58:43 +0000
+Message-ID: <364337.patch.47b88fb0ebbf@nixpkgs.nixlore.dev>
+In-Reply-To: <364337@nixpkgs.nixlore.dev>
+References: <364337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364337
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364337/commits/47b88fb0ebbf7d40ca5fcd1d9ad03efe97546010
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,37 +14,35 @@ Content-Transfer-Encoding: 8bit
 
 Changelog:
 https://github.com/pgspider/sqlite_fdw/releases/tag/v2.5.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/sql/postgresql/ext/sqlite_fdw.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/364337
-base-commit: 76e5c86fe5a4c6c4cc68ec04ec210f00d17b4dfd
+diff --git a/pkgs/servers/sql/postgresql/ext/sqlite_fdw.nix b/pkgs/servers/sql/postgresql/ext/sqlite_fdw.nix
+index d33925a5d6bb..bb25a600ecef 100644
+--- a/pkgs/servers/sql/postgresql/ext/sqlite_fdw.nix
++++ b/pkgs/servers/sql/postgresql/ext/sqlite_fdw.nix
+@@ -8,14 +8,13 @@
+ 
+ buildPostgresqlExtension rec {
+   pname = "sqlite_fdw";
+-  # TODO: Check whether PostgreSQL 17 is still broken after next update.
+-  version = "2.4.0";
++  version = "2.5.0";
+ 
+   src = fetchFromGitHub {
+     owner = "pgspider";
+     repo = "sqlite_fdw";
+     rev = "v${version}";
+-    hash = "sha256-u51rcKUH2nZyZbI2g3crzHt5jiacbTq4xmfP3JgqnnM=";
++    hash = "sha256-zPVIFzUv6UFFHq0Zi5MeQOcvgsfZAKGkkNIGxkTJ+oo=";
+   };
+ 
+   buildInputs = [ sqlite ];
+@@ -29,6 +28,5 @@ buildPostgresqlExtension rec {
+     maintainers = with lib.maintainers; [ apfelkuchen6 ];
+     platforms = lib.platforms.unix;
+     license = lib.licenses.postgresql;
+-    broken = lib.versionAtLeast postgresql.version "17";
+   };
+ }

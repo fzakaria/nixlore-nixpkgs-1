@@ -1,66 +1,70 @@
 From: "DavHau" <hsngrmpf+github@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] hyperssh: init at 5.0.3
-Date: Wed, 11 Dec 2024 14:01:53 +0000
-Message-ID: <364237.patch.29787eb92eb1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] hypershell: init at 0.0.15
+Date: Wed, 11 Dec 2024 14:01:54 +0000
+Message-ID: <364237.patch.137c13741416@nixpkgs.nixlore.dev>
 In-Reply-To: <364237@nixpkgs.nixlore.dev>
 References: <364237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364237/commits/29787eb92eb1e712c9134e8aa5bbcb068b11ee09
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364237/commits/137c13741416755b24c2aca55c8232415b6f3f0b
 X-GitHub-Login: DavHau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/hy/hyperssh/package.nix | 41 ++++++++++++++++++++++++++++
- 1 file changed, 41 insertions(+)
- create mode 100644 pkgs/by-name/hy/hyperssh/package.nix
+ pkgs/by-name/hy/hypershell/package.nix | 45 ++++++++++++++++++++++++++
+ 1 file changed, 45 insertions(+)
+ create mode 100644 pkgs/by-name/hy/hypershell/package.nix
 
-diff --git a/pkgs/by-name/hy/hyperssh/package.nix b/pkgs/by-name/hy/hyperssh/package.nix
+diff --git a/pkgs/by-name/hy/hypershell/package.nix b/pkgs/by-name/hy/hypershell/package.nix
 new file mode 100644
-index 000000000000..55217d2e19aa
+index 000000000000..32a394eb7780
 --- /dev/null
-+++ b/pkgs/by-name/hy/hyperssh/package.nix
-@@ -0,0 +1,41 @@
++++ b/pkgs/by-name/hy/hypershell/package.nix
+@@ -0,0 +1,45 @@
 +{
 +  buildNpmPackage,
-+  fetchFromGitHub,
-+  fetchurl,
 +  lib,
++  fetchurl,
++  fetchFromGitHub,
 +}:
 +
-+buildNpmPackage {
-+  pname = "hyperssh";
-+  version = "5.0.3";
++buildNpmPackage rec {
++  pname = "hypershell";
++  version = "0.0.15";
 +
-+  npmDepsHash = "sha256-nT++cvYbY+zsebIaMZ0hUhK9pAX17GTbQyuixdCjojM=";
-+
-+  makeCacheWritable = true;
++  npmDepsHash = "sha256-WBGuJBxuOTBPOLGvO9VfTeVrA4+SMVf8LA+fBDCif1c=";
 +
 +  dontNpmBuild = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "mafintosh";
-+    repo = "hyperssh";
-+    rev = "v5.0.3";
-+    hash = "sha256-vjPSNcQRsqu0ee0hownEE9y8dFf9dqaL7alGRc9WjcI=2";
++    owner = "holepunchto";
++    repo = "hypershell";
++    rev = "v${version}";
++    hash = "sha256-UWXlcY65elw+xKLte5KE5eyFLDZmEVQBSwsSpv9G7ng=";
 +  };
 +
 +  patches = [
-+    # TODO: remove after this is merged: https://github.com/mafintosh/hyperssh/pull/16
++    # TODO: remove after this is merged: https://github.com/holepunchto/hypershell/pull/41
 +    (fetchurl {
-+      url = "https://github.com/mafintosh/hyperssh/commit/ad1d0e06a133e71c9df9f59dd5f805c49f46ec70.patch";
-+      hash = "sha256-fUjgHHbZHgqokNg2fVVZCjoDA3LqSJiFzBwgA8Tt1m4=";
++      url = "https://github.com/holepunchto/hypershell/commit/a1775ee32d93bfe06b839da41d1727a575bccb3a.patch";
++      hash = "sha256-xqQNXKaBN3sVWIEuzB67Ww43mQRkVQl7Div2SCMn0o0=";
 +    })
 +  ];
 +
++  doInstallCheck = true;
++
++  installCheckPhase = ''
++    $out/bin/hypershell --help
++  '';
++
 +  meta = {
-+    description = "Run SSH over hyperswarm";
-+    homepage = "https://github.com/mafintosh/hyperssh";
-+    license = lib.licenses.mit;
++    description = "Spawn shells anywhere. Fully peer-to-peer, authenticated, and end to end encrypted";
++    homepage = "https://github.com/holepunchto/hypershell";
++    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ davhau ];
-+    mainProgram = "hyperssh";
++    mainProgram = "hypershell";
 +    platforms = lib.platforms.all;
 +  };
 +}

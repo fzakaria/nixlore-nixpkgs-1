@@ -1,15 +1,16 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "mastermach50" <mastermach50@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-24.11] nextcloud29: 29.0.9 -> 29.0.10, update apps
-Date: Wed, 11 Dec 2024 12:42:45 +0000
-Message-ID: <363941.merged.1733920965@nixpkgs.nixlore.dev>
-In-Reply-To: <363941@nixpkgs.nixlore.dev>
-References: <363941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] whatsie: Add desktop entry and install icons
+Date: Wed, 11 Dec 2024 12:48:24 +0000
+Message-ID: <363929.c2535901007@nixpkgs.nixlore.dev>
+In-Reply-To: <363929@nixpkgs.nixlore.dev>
+References: <363929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363941
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363929#issuecomment-2535901007
+X-GitHub-Login: mastermach50
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 281ed83eb6e33b9256d0ae6ab8d4d30b2433c1dd.
+@bjornfor Thanks for the remarks, I have fixed them and squashed it.
+@ajgon are the changes now according to nix standards?

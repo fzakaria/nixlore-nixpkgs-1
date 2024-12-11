@@ -1,12 +1,12 @@
 From: "MakiseKurisu" <MakiseKurisu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] fastapi-dls: init
-Date: Wed, 11 Dec 2024 15:11:23 +0000
-Message-ID: <358647.rc1880382495@nixpkgs.nixlore.dev>
-In-Reply-To: <358647.rc1880043944@nixpkgs.nixlore.dev>
-References: <358647@nixpkgs.nixlore.dev> <358647.rc1880043944@nixpkgs.nixlore.dev>
+Date: Wed, 11 Dec 2024 15:24:29 +0000
+Message-ID: <358647.rc1880407627@nixpkgs.nixlore.dev>
+In-Reply-To: <358647.rc1880035161@nixpkgs.nixlore.dev>
+References: <358647@nixpkgs.nixlore.dev> <358647.rc1880035161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358647#discussion_r1880382495
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358647#discussion_r1880407627
 X-GitHub-Login: MakiseKurisu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/misc/fastapi-dls.nix b/nixos/modules/services/misc/fastapi-dls.nix
 > @@ -0,0 +1,133 @@
 > [...]
-> +        type = lib.types.str;
-> +        default = "127.0.0.1";
-> +        description = "The IP address on which `fastapi-dls` listens.";
-> +      };
+> +      openFirewall = lib.mkEnableOption "opening the firewall for `fastapi-dls`";
+> +    };
+> +  };
 > +
-> +      listenPort = lib.mkOption {
-> +        type = lib.types.port;
-> +        default = 443;
+> +  ##### implementation
+> +  config =
+> +    let
+> +      envFile = pkgs.writeText "fastapi-dls.env" ''
 
-Upstream does use 443 though:
-https://git.collinwebdesigns.de/oscar.krause/fastapi-dls/-/blob/main/.DEBIAN/env.default?ref_type=heads#L6
-https://git.collinwebdesigns.de/oscar.krause/fastapi-dls/-/blob/main/Dockerfile?ref_type=heads#L21
+The content (including comments) here is based on the [upstream env file](https://git.collinwebdesigns.de/oscar.krause/fastapi-dls/-/blob/main/.DEBIAN/env.default) and is [how the upstream configure](https://git.collinwebdesigns.de/oscar.krause/fastapi-dls/-/blob/main/.DEBIAN/fastapi-dls.service?ref_type=heads#L13) the service.
+
+These are just environment variables though, so we can definitely use different implementation. Do you have an example in mind?

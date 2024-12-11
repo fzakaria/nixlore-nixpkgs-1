@@ -1,12 +1,12 @@
 From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] kasmvnc: init at 1.3.3
-Date: Wed, 11 Dec 2024 01:03:00 +0000
-Message-ID: <363943.rc1879159880@nixpkgs.nixlore.dev>
-In-Reply-To: <363943.rc1879157242@nixpkgs.nixlore.dev>
-References: <363943@nixpkgs.nixlore.dev> <363943.rc1879157242@nixpkgs.nixlore.dev>
+Date: Wed, 11 Dec 2024 01:03:46 +0000
+Message-ID: <363943.rc1879160334@nixpkgs.nixlore.dev>
+In-Reply-To: <363943.patch.3dbca606e7eb@nixpkgs.nixlore.dev>
+References: <363943@nixpkgs.nixlore.dev> <363943.patch.3dbca606e7eb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363943#discussion_r1879159880
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363943#discussion_r1879160334
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,17 +15,17 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/ka/kasmvnc/package.nix b/pkgs/by-name/ka/kasmvnc/package.nix
 > @@ -0,0 +1,126 @@
 > [...]
-> +in
-> +stdenv.mkDerivation rec {
-> +  pname = "kasmvnc";
-> +  # These two are version linked because they have to be built from the same source, though are different outputs.
-> +  version = kasmvnc-xvnc.version;
 > +
-> +  # We do not build from source because kasmvnc only provides a docker build env. This also does not give
-> +  # us static linked builds. Thus it doesn't really matter.
+> +    patchelf --set-rpath "${lib.makeLibraryPath rpathLibs}" $out/bin/Xkasmvnc
+> +  '';
+> +
+> +  meta = with lib; {
+> +    homepage = "https://kasmweb.com/kasmvnc";
+> +    description = "Modern web-based VNC Server and Client";
+> +    license = licenses.gpl2Plus;
 
-You can probably ignore all the docker stuff and just follow this:
+```suggestion
+    license = licenses.gpl2Only;
+```
 
-https://github.com/kasmtech/KasmVNC/blob/master/BUILDING.txt
-
-Looks like a fairly typical cmake build.
+No mention of license upgrades.

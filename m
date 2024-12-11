@@ -1,13 +1,13 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lumafly: use dotnet sdk 9 as sdk 7 has been marked insecure
-Date: Wed, 11 Dec 2024 16:04:52 +0000
-Message-ID: <360640.rc1880477319@nixpkgs.nixlore.dev>
-In-Reply-To: <360640.patch.3f89fb0eace4@nixpkgs.nixlore.dev>
-References: <360640@nixpkgs.nixlore.dev> <360640.patch.3f89fb0eace4@nixpkgs.nixlore.dev>
+Date: Wed, 11 Dec 2024 16:19:27 +0000
+Message-ID: <360640.rc1880501709@nixpkgs.nixlore.dev>
+In-Reply-To: <360640.rc1880477319@nixpkgs.nixlore.dev>
+References: <360640@nixpkgs.nixlore.dev> <360640.rc1880477319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360640#discussion_r1880477319
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360640#discussion_r1880501709
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  # Use .NET 9.0 since 7.0 is EOL
 > +  postPatch = ''
 
-instead of patching the csproj, maybe this would work?
-
-```
-dotnetFlags = [ "-p:TargetFramework=net9.0" ];
-```
+Yep, that works for this package

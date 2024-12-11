@@ -1,17 +1,27 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "wattmto" <wattmto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] amulet-map-editor: init at 0.10.37
-Date: Tue, 10 Dec 2024 23:28:21 +0000
-Message-ID: <356035.rc1879067551@nixpkgs.nixlore.dev>
-In-Reply-To: <356035.patch.be117c4c51c2@nixpkgs.nixlore.dev>
-References: <356035@nixpkgs.nixlore.dev> <356035.patch.be117c4c51c2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] macskk: init at 1.4.1
+Date: Wed, 11 Dec 2024 06:17:35 +0000
+Message-ID: <355636.rc1879411172@nixpkgs.nixlore.dev>
+In-Reply-To: <355636.rc1876302405@nixpkgs.nixlore.dev>
+References: <355636@nixpkgs.nixlore.dev> <355636.rc1876302405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356035#discussion_r1879067551
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355636#discussion_r1879411172
+X-GitHub-Login: wattmto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/am/amulet-map-editor/package.nix b/pkgs/by-name/am/amulet-map-editor/package.nix
+> diff --git a/pkgs/by-name/ma/macskk/package.nix b/pkgs/by-name/ma/macskk/package.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    mkdir -p "$out/Library/Input Methods"
+> +    mkdir -p "$out/Library/Containers"
+> +    cp -a "Library/Input Methods/macSKK.app" "$out/Library/Input Methods"
+> +    cp -a "Library/Containers/net.mtgto.inputmethod.macSKK" "$out/Library/Containers"
 
-You could also make this a python module and use `python3Packages.toPythonApplication` here -- which would help you avoid so many `with python3.pkgs;`, etc. Up to you though ;)
+Done.

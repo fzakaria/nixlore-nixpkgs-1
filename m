@@ -1,15 +1,27 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elements: 23.2.1 -> 23.2.4
-Date: Wed, 11 Dec 2024 16:35:58 +0000
-Message-ID: <363933.merged.1733934958@nixpkgs.nixlore.dev>
-In-Reply-To: <363933@nixpkgs.nixlore.dev>
-References: <363933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] multipass: 1.14.0 -> 1.15.0
+Date: Wed, 11 Dec 2024 17:00:35 +0000
+Message-ID: <363626.rc1880570086@nixpkgs.nixlore.dev>
+In-Reply-To: <363626.rc1880518254@nixpkgs.nixlore.dev>
+References: <363626@nixpkgs.nixlore.dev> <363626.rc1880518254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363933
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363626#discussion_r1880570086
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a0025bee55d6dd9e66510f31ac60c512171c7119.
+> diff --git a/pkgs/by-name/mu/multipass/gui.nix b/pkgs/by-name/mu/multipass/gui.nix
+> @@ -0,0 +1,79 @@
+> [...]
+> +    qt6.wrapQtAppsHook
+> +  ];
+> +
+> +  preBuild = ''
+> +    mkdir -p lib/generated
+> +
+> +    # Generate the Dart gRPC code for the Multipass GUI.
+> +    ${lib.getExe protobuf} \
+
+done :)

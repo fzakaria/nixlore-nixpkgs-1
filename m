@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bloomeetunes: init at 2.10.9
-Date: Wed, 11 Dec 2024 06:18:10 +0000
-Message-ID: <360306.c2533733637@nixpkgs.nixlore.dev>
-In-Reply-To: <360306@nixpkgs.nixlore.dev>
-References: <360306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] harmony-music: init at 1.10.31
+Date: Wed, 11 Dec 2024 17:54:34 +0000
+Message-ID: <360298.rc1880658318@nixpkgs.nixlore.dev>
+In-Reply-To: <360298.patch.1da8cde7e757@nixpkgs.nixlore.dev>
+References: <360298@nixpkgs.nixlore.dev> <360298.patch.1da8cde7e757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360306#issuecomment-2533733637
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360298#discussion_r1880658318
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/ha/harmony-music/package.nix b/pkgs/by-name/ha/harmony-music/package.nix
+> @@ -0,0 +1,81 @@
+> [...]
+> +  };
+> +
+> +  postInstall = ''
+> +    install -Dm644 ./assets/icons/icon.png $out/share/pixmaps/harmony-music.png
+> +  '';
+> +
+> +  extraWrapProgramArgs = ''
+> +    --prefix LD_LIBRARY_PATH : "$out/app/${pname}/lib:${
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4945
+pname shouldn't be used here

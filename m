@@ -1,57 +1,125 @@
-From: "Majiir" <Majiir@users.noreply.github.com>
+From: "Majiir Paktu" <majiir@nabaal.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/wireguard-networkd: use systemd credentials for privateKeyFile and presharedKeyFile
-Date: Wed, 11 Dec 2024 01:01:39 +0000
-Message-ID: <364078@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/wireguard-networkd: use systemd credentials for privateKeyFile and presharedKeyFile
+Date: Wed, 11 Dec 2024 01:01:40 +0000
+Message-ID: <364078.patch.6bc8dcc6308d@nixpkgs.nixlore.dev>
+In-Reply-To: <364078@nixpkgs.nixlore.dev>
+References: <364078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364078
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364078/commits/6bc8dcc6308d33a0034b3d5afdfa9c9b23a1de80
 X-GitHub-Login: Majiir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use systemd credentials to configure `privateKeyFile` and `presharedKeyFile` in the networkd backend for `networking.wireguard`.
-
-## Testing
-
-- [x] Ran NixOS tests
-  - [x] `wireguard-networkd`
-  - [x] `wireguard-dynamic-refresh-networkd`
-- [x] Manually tested with config using `privateKeyFile`
-  - [x] Verified private key is loaded correctly
-  - [x] Verified `privateKeyFile` no longer needs to be readable by the `systemd-network` user`
-  - [x] Verified everything works with `presharedKeyFile` being null/unconfigured (although a warning is logged)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../manual/release-notes/rl-2505.section.md   |  2 +-
+ .../networking/wireguard-networkd.nix         | 28 ++++++++++++++-----
+ .../modules/services/networking/wireguard.nix |  6 ----
+ 3 files changed, 22 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/364078
-base-commit: 0fc40be15941fe3ac1d01e379b61907d8770fede
+diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
+index 51b62fac69d3..da6d99be690a 100644
+--- a/nixos/doc/manual/release-notes/rl-2505.section.md
++++ b/nixos/doc/manual/release-notes/rl-2505.section.md
+@@ -121,7 +121,7 @@
+ 
+ - Cinnamon has been updated to 6.4.
+ 
+-- `networking.wireguard` now has an optional networkd backend, enabled with `networking.wireguard.useNetworkd`. Some `networking.wireguard` options have slightly different behavior with the networkd and script-based backends, documented in each option. Before upgrading, make sure the `privateKeyFile` and `presharedKeyFile` paths are readable by the `systemd-network` user if using the networkd backend.
++- `networking.wireguard` now has an optional networkd backend, enabled with `networking.wireguard.useNetworkd`. Some `networking.wireguard` options have slightly different behavior with the networkd and script-based backends, documented in each option.
+ 
+ - `services.avahi.ipv6` now defaults to true.
+ 
+diff --git a/nixos/modules/services/networking/wireguard-networkd.nix b/nixos/modules/services/networking/wireguard-networkd.nix
+index 6360f5ec0a5d..26d23b5d26ee 100644
+--- a/nixos/modules/services/networking/wireguard-networkd.nix
++++ b/nixos/modules/services/networking/wireguard-networkd.nix
+@@ -14,14 +14,26 @@ let
+     mapAttrsToList
+     nameValuePair
+     ;
+-  inherit (lib.lists) concatMap concatLists;
++  inherit (lib.lists) concatMap concatLists filter;
+   inherit (lib.modules) mkIf;
+   inherit (lib.options) literalExpression mkOption;
+   inherit (lib.strings) hasInfix;
+-  inherit (lib.trivial) flip;
++  inherit (lib.trivial) flip pipe;
+ 
+   removeNulls = filterAttrs (_: v: v != null);
+ 
++  privateKeyCredential = interfaceName: "wireguard-${interfaceName}-private-key";
++  presharedKeyCredential =
++    interfaceName: peer: "wireguard-${interfaceName}-${peer.name}-preshared-key";
++
++  interfaceCredentials =
++    interfaceName: interface:
++    [ "${privateKeyCredential interfaceName}:${interface.privateKeyFile}" ]
++    ++ pipe interface.peers [
++      (filter (peer: peer.presharedKeyFile != null))
++      (map (peer: "${presharedKeyCredential interfaceName peer}:${peer.presharedKeyFile}"))
++    ];
++
+   generateNetdev =
+     name: interface:
+     nameValuePair "40-${name}" {
+@@ -31,20 +43,20 @@ let
+         MTUBytes = interface.mtu;
+       };
+       wireguardConfig = removeNulls {
+-        PrivateKeyFile = interface.privateKeyFile;
++        PrivateKey = "@${privateKeyCredential name}";
+         ListenPort = interface.listenPort;
+         FirewallMark = interface.fwMark;
+         RouteTable = if interface.allowedIPsAsRoutes then interface.table else null;
+         RouteMetric = interface.metric;
+       };
+-      wireguardPeers = map generateWireguardPeer interface.peers;
++      wireguardPeers = map (generateWireguardPeer name) interface.peers;
+     };
+ 
+   generateWireguardPeer =
+-    peer:
++    interfaceName: peer:
+     removeNulls {
+       PublicKey = peer.publicKey;
+-      PresharedKeyFile = peer.presharedKeyFile;
++      PresharedKey = "@${presharedKeyCredential interfaceName peer}";
+       AllowedIPs = peer.allowedIPs;
+       Endpoint = peer.endpoint;
+       PersistentKeepalive = peer.persistentKeepalive;
+@@ -201,6 +213,8 @@ in
+     };
+ 
+     systemd.timers = mapAttrs' generateRefreshTimer refreshEnabledInterfaces;
+-    systemd.services = mapAttrs' generateRefreshService refreshEnabledInterfaces;
++    systemd.services = (mapAttrs' generateRefreshService refreshEnabledInterfaces) // {
++      systemd-networkd.serviceConfig.LoadCredential = mapAttrsToList interfaceCredentials cfg.interfaces;
++    };
+   };
+ }
+diff --git a/nixos/modules/services/networking/wireguard.nix b/nixos/modules/services/networking/wireguard.nix
+index 613c1ae7d769..a3308a1cd396 100644
+--- a/nixos/modules/services/networking/wireguard.nix
++++ b/nixos/modules/services/networking/wireguard.nix
+@@ -49,9 +49,6 @@ let
+         default = null;
+         description = ''
+           Private key file as generated by {command}`wg genkey`.
+-
+-          When {option}`networking.wireguard.useNetworkd` is enabled, this file
+-          must be readable by the `systemd-network` user.
+         '';
+       };
+ 
+@@ -259,9 +256,6 @@ let
+           Optional, and may be omitted. This option adds an additional layer of
+           symmetric-key cryptography to be mixed into the already existing
+           public-key cryptography, for post-quantum resistance.
+-
+-          When {option}`networking.wireguard.useNetworkd` is enabled, this file
+-          must be readable by the `systemd-network` user.
+         '';
+       };
+ 

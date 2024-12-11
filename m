@@ -1,13 +1,13 @@
-From: "jamesobutler" <jamesobutler@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] slicer3d: init at 5.6.2
-Date: Wed, 11 Dec 2024 03:03:07 +0000
-Message-ID: <355116.rc1879257369@nixpkgs.nixlore.dev>
-In-Reply-To: <355116.patch.1338049e989e@nixpkgs.nixlore.dev>
-References: <355116@nixpkgs.nixlore.dev> <355116.patch.1338049e989e@nixpkgs.nixlore.dev>
+Date: Wed, 11 Dec 2024 07:53:15 +0000
+Message-ID: <355116.rc1879535729@nixpkgs.nixlore.dev>
+In-Reply-To: <355116.rc1879257369@nixpkgs.nixlore.dev>
+References: <355116@nixpkgs.nixlore.dev> <355116.rc1879257369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355116#discussion_r1879257369
-X-GitHub-Login: jamesobutler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355116#discussion_r1879535729
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  desktopItem = makeDesktopItem {
 > +    name = "Slicer3D";
 
-For clarification this application is not named “Slicer 3D”. The name is “3D Slicer”. 
-
-- https://slicer.readthedocs.io/en/latest/user_guide/about.html#the-3d-slicer-name-and-logo
-- https://github.com/Slicer/Slicer/blob/main/README.md
+Somewhat confusingly, the `name` attribute is actually the *filename* (as in this desktop file would be called `Slicer3D.desktop`), and the actual human-readable name is under `desktopName`

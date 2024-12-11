@@ -1,27 +1,15 @@
-From: "gale-explores" <gale-explores@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] slimevr, slimevr-server: init at 0.13.2
-Date: Wed, 11 Dec 2024 21:36:04 +0000
-Message-ID: <356873.rc1881035157@nixpkgs.nixlore.dev>
-In-Reply-To: <356873.rc1851041323@nixpkgs.nixlore.dev>
-References: <356873@nixpkgs.nixlore.dev> <356873.rc1851041323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: remove boot.loader.raspberryPi
+Date: Wed, 11 Dec 2024 21:40:54 +0000
+Message-ID: <356688.c2537250376@nixpkgs.nixlore.dev>
+In-Reply-To: <356688@nixpkgs.nixlore.dev>
+References: <356688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356873#discussion_r1881035157
-X-GitHub-Login: gale-explores
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356688#issuecomment-2537250376
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sl/slimevr/default.nix b/pkgs/by-name/sl/slimevr/default.nix
-> @@ -0,0 +1,221 @@
-> [...]
-> +    inherit version pname src;
-> +
-> +    # `hyper-tls` and `rustls-pemfile` aren't in the upstream lockfile, but are in
-> +    # Tauri's. This lock file is the upstream one with both of those added.
-> +    # `hper-tls` and `rustls-pemfile` are optional dependencies of `reqwest`.
-> +    cargoLock = {
-> +      lockFile = ./Cargo.lock;
-> +    };
-
-Using the merged commit as a patch for now.
+The linked PR was not really that useful for migrating especially because of the lengthy discussions inside of it. The linked commits at the bottom like https://github.com/jakubgs/nixos-config/commit/6f51c9391ce9691b79d6b5e9f2afc9b0252727a3 where way more useful.

@@ -1,19 +1,27 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "gale-explores" <gale-explores@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Lack of reliable feedback channel for PRs
-Date: Wed, 11 Dec 2024 21:27:53 +0000
-Message-ID: <356607.c2537229330@nixpkgs.nixlore.dev>
-In-Reply-To: <356607@nixpkgs.nixlore.dev>
-References: <356607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] slimevr, slimevr-server: init at 0.13.2
+Date: Wed, 11 Dec 2024 21:36:04 +0000
+Message-ID: <356873.rc1881035157@nixpkgs.nixlore.dev>
+In-Reply-To: <356873.rc1851041323@nixpkgs.nixlore.dev>
+References: <356873@nixpkgs.nixlore.dev> <356873.rc1851041323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356607#issuecomment-2537229330
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356873#discussion_r1881035157
+X-GitHub-Login: gale-explores
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I highly doubt anybody actually would do this
+> diff --git a/pkgs/by-name/sl/slimevr/default.nix b/pkgs/by-name/sl/slimevr/default.nix
+> @@ -0,0 +1,221 @@
+> [...]
+> +    inherit version pname src;
+> +
+> +    # `hyper-tls` and `rustls-pemfile` aren't in the upstream lockfile, but are in
+> +    # Tauri's. This lock file is the upstream one with both of those added.
+> +    # `hper-tls` and `rustls-pemfile` are optional dependencies of `reqwest`.
+> +    cargoLock = {
+> +      lockFile = ./Cargo.lock;
+> +    };
 
-It could be done accidentally if the PR author didn't check the maintainer list beforehand, so having a side-channel to provide PR feedback (irrespective of blocking) may still be useful. (If, indeed, the cause is user-blocking one of the maintainers.)
-
-Though, I suppose there already is a side-channel option - create a discourse thread and point it at the PR. Is that workable?
+Using the merged commit as a patch for now.

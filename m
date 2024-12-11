@@ -1,36 +1,20 @@
-From: "waltmck" <waltmck@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: fotema
-Date: Wed, 11 Dec 2024 18:53:51 +0000
-Message-ID: <364318@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] gitlab: 17.6.1 -> 17.6.2
+Date: Wed, 11 Dec 2024 18:53:52 +0000
+Message-ID: <364319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/364318
-X-GitHub-Login: waltmck
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364319
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Project description
+Bot-based backport to `release-24.11`, triggered by a label in #364213.
 
-A photo gallery for Linux written in Rust with GTK4.
-
-## Metadata
-
-* homepage URL: https://github.com/blissd/fotema
-* source URL:
-* license: gpl3+
-* platforms: linux
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
 ---
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/364318
+GitHub: https://github.com/NixOS/nixpkgs/pull/364319
+base-commit: 89b4321a822f4d286052bb5fd56618cf47932853

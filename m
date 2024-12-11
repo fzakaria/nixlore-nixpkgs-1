@@ -1,15 +1,29 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "b-m-f" <b-m-f@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vtk: 9.2.6 -> 9.3.1
-Date: Wed, 11 Dec 2024 11:25:14 +0000
-Message-ID: <354855.c2535609457@nixpkgs.nixlore.dev>
-In-Reply-To: <354855@nixpkgs.nixlore.dev>
-References: <354855@nixpkgs.nixlore.dev>
+Subject: Re: jupyter notebook package is broken and service does not work
+Date: Wed, 11 Dec 2024 14:21:25 +0000
+Message-ID: <355046.c2536137107@nixpkgs.nixlore.dev>
+In-Reply-To: <355046@nixpkgs.nixlore.dev>
+References: <355046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354855#issuecomment-2535609457
-X-GitHub-Login: MatthewCroughan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355046#issuecomment-2536137107
+X-GitHub-Login: b-m-f
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bcdarwin 9.4.0 breaks a lot more, so maybe not.
+Same issue here. Also using the provided service
+
+Edit:
+
+@JohnRTitor I have been able to get it running with the following config:
+
+```
+    package = pkgs.python3.withPackages (
+      ps: with ps; [
+        jupyter
+      ]
+    );
+    command = "jupyter notebook";
+
+```

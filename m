@@ -1,47 +1,40 @@
-From: "mateusauler" <mateusauler@users.noreply.github.com>
+From: "Mateus Auler" <mateus@auler.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] git-worktree-switcher: add mateusauler as co-maintainer
-Date: Wed, 11 Dec 2024 14:00:23 +0000
-Message-ID: <364236@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add mateusauler
+Date: Wed, 11 Dec 2024 14:00:24 +0000
+Message-ID: <364236.patch.ac2c2f4cf9e7@nixpkgs.nixlore.dev>
+In-Reply-To: <364236@nixpkgs.nixlore.dev>
+References: <364236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364236/commits/ac2c2f4cf9e7d051f9dac3729a4ccb7f2c672c22
 X-GitHub-Login: mateusauler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Maintainer ping: @jiriks74
-
 ---
+ maintainers/maintainer-list.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/364236
-base-commit: da949c1e8f76d61180411dbbbf80454483f61b89
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 0bfa80425ccd..80478f7b5985 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -13786,6 +13786,17 @@
+     githubId = 28183516;
+     name = "Mateusz Słodkowicz";
+   };
++  mateusauler = {
++    email = "mateus@auler.dev";
++    github = "mateusauler";
++    githubId = 24767687;
++    name = "Mateus Auler";
++    keys = [
++      {
++        fingerprint = "A09D C093 3C37 4BFC 2B5A  269F 80A5 D62F 6EB7 D9F0";
++      }
++    ];
++  };
+   math-42 = {
+     email = "matheus.4200@gmail.com";
+     github = "Math-42";

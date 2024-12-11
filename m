@@ -1,13 +1,13 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "purepani" <purepani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] slicer3d: init at 5.6.2
-Date: Wed, 11 Dec 2024 07:53:15 +0000
-Message-ID: <355116.rc1879535729@nixpkgs.nixlore.dev>
+Date: Wed, 11 Dec 2024 17:25:38 +0000
+Message-ID: <355116.rc1880613482@nixpkgs.nixlore.dev>
 In-Reply-To: <355116.rc1879257369@nixpkgs.nixlore.dev>
 References: <355116@nixpkgs.nixlore.dev> <355116.rc1879257369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355116#discussion_r1879535729
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355116#discussion_r1880613482
+X-GitHub-Login: purepani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +  desktopItem = makeDesktopItem {
 > +    name = "Slicer3D";
 
-Somewhat confusingly, the `name` attribute is actually the *filename* (as in this desktop file would be called `Slicer3D.desktop`), and the actual human-readable name is under `desktopName`
+I have somehow used this program for like a year and have thought it was slicer 3d this whole time haha
+I'll update that after i finish work today

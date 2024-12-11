@@ -1,55 +1,62 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/doc: document how to allow-list tablespaces
-Date: Wed, 11 Dec 2024 18:42:16 +0000
-Message-ID: <364312@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/doc: document how to allow-list tablespaces
+Date: Wed, 11 Dec 2024 18:42:17 +0000
+Message-ID: <364312.patch.51a6938a44ea@nixpkgs.nixlore.dev>
+In-Reply-To: <364312@nixpkgs.nixlore.dev>
+References: <364312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364312
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364312/commits/51a6938a44eaab83af90c5b7dfb08a6a66b0ad45
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was brought up that the restricted file-system access breaks tablespaces[1]. I'd argue that this is the desired behavior, the whole point of the hardening is the lock the service down and I don't consider tablespaces common enough to elevate privileges again. Especially since the workaround is trivial as shown in the diff.
+It was brought up that the restricted file-system access breaks
+tablespaces[1]. I'd argue that this is the desired behavior, the whole
+point of the hardening is the lock the service down and I don't consider
+tablespaces common enough to elevate privileges again. Especially since
+the workaround is trivial as shown in the diff.
 
-For completeness sake, this adds the necessary `ReadWritePaths` change to the postgresql section of the manual.
+For completeness sake, this adds the necessary `ReadWritePaths` change
+to the postgresql section of the manual.
 
-This also adds a small correction about the state of `ensurePermissions`.
+This also adds a small correction about the state of
+`ensurePermissions`.
 
 [1] https://github.com/NixOS/nixpkgs/pull/344925#issuecomment-2521188907
-
-cc @mweinelt @dali99 @wolfgangwalther
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/databases/postgresql.md | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/364312
-base-commit: 0d2883adc2c63cc5f56eb638494274aae272aca2
+diff --git a/nixos/modules/services/databases/postgresql.md b/nixos/modules/services/databases/postgresql.md
+index f055298499eb..ee906fb6a0be 100644
+--- a/nixos/modules/services/databases/postgresql.md
++++ b/nixos/modules/services/databases/postgresql.md
+@@ -45,9 +45,9 @@ By default, PostgreSQL stores its databases in {file}`/var/lib/postgresql/$psqlS
+ 
+ ## Initializing {#module-services-postgres-initializing}
+ 
+-As of NixOS 23.11,
++As of NixOS 24.05,
+ `services.postgresql.ensureUsers.*.ensurePermissions` has been
+-deprecated, after a change to default permissions in PostgreSQL 15
++removed, after a change to default permissions in PostgreSQL 15
+ invalidated most of its previous use cases:
+ 
+ - In psql < 15, `ALL PRIVILEGES` used to include `CREATE TABLE`, where
+@@ -375,6 +375,14 @@ several common hardening options from `systemd`, most notably:
+ * A stricter default UMask (`0027`).
+ * Only sockets of type `AF_INET`/`AF_INET6`/`AF_NETLINK`/`AF_UNIX` allowed.
+ * Restricted filesystem access (private `/tmp`, most of the file-system hierachy is mounted read-only, only process directories in `/proc` that are owned by the same user).
++  * When using [`TABLESPACE`](https://www.postgresql.org/docs/current/manage-ag-tablespaces.html)s, make sure to add the filesystem paths to `ReadWritePaths` like this:
++    ```nix
++    {
++      systemd.services.postgresql.serviceConfig.ReadWritePaths = [
++        "/path/to/tablespace/location"
++      ];
++    }
++    ```
+ 
+ The NixOS module also contains necessary adjustments for extensions from `nixpkgs`
+ if these are enabled. If an extension or a postgresql feature from `nixpkgs` breaks

@@ -1,19 +1,15 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qlog: 0.40.0 -> 0.40.1
-Date: Wed, 11 Dec 2024 18:09:17 +0000
-Message-ID: <364300.r2496465109@nixpkgs.nixlore.dev>
-In-Reply-To: <364300@nixpkgs.nixlore.dev>
-References: <364300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typstyle: 0.12.9 -> 0.12.10
+Date: Wed, 11 Dec 2024 18:09:54 +0000
+Message-ID: <364296.merged.1733940594@nixpkgs.nixlore.dev>
+In-Reply-To: <364296@nixpkgs.nixlore.dev>
+References: <364296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364300#pullrequestreview-2496465109
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364296
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-works for me on NixOS x86_64-linux
-
-Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
+Merged into master as c6a5dc5ce3156256049379978ef19b819fef46d8.

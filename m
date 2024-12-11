@@ -1,35 +1,17 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gdlauncher-carbon: init at 2.0.20
-Date: Wed, 11 Dec 2024 05:18:49 +0000
-Message-ID: <297096.rc1879361500@nixpkgs.nixlore.dev>
-In-Reply-To: <297096.patch.19ddaceb6068@nixpkgs.nixlore.dev>
-References: <297096@nixpkgs.nixlore.dev> <297096.patch.19ddaceb6068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.torch: set USE_DISTRIBUTED=1 so macOS includes torch.distributed
+Date: Wed, 11 Dec 2024 10:22:24 +0000
+Message-ID: <297293.c2535445397@nixpkgs.nixlore.dev>
+In-Reply-To: <297293@nixpkgs.nixlore.dev>
+References: <297293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297096#discussion_r1879361500
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297293#issuecomment-2535445397
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gd/gdlauncher-carbon/package.nix b/pkgs/by-name/gd/gdlauncher-carbon/package.nix
-> @@ -0,0 +1,132 @@
-> [...]
-> +    makeWrapper
-> +    copyDesktopItems
-> +    autoPatchelfHook
-> +  ];
-> +
-> +  buildInputs = [
-> +    xorg.libxcb
-> +  ];
+This increases the closure size from 467 MB to 1.55 GB, since a reference to the `apple-sdk` is sneaked into `lib/python3.12/site-packages/torch/share/cmake/Tensorpipe/TensorpipeTargets.cmake`.
 
-```suggestion
-  buildInputs = [
-    xorg.libxcb
-    stdenv.cc.cc.lib
-  ];
-
-  strictDeps = true;
-```
-One of the binaries requires libgcc_s. Enable `strictDeps` to make sure we are explicit about dependencies.
+I think we can just remove this file, unless there is a usecase where the CMake definition is relevant.

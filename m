@@ -1,42 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "joepie91" <joepie91@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lint-staged: 15.2.10 -> 15.2.11
-Date: Wed, 11 Dec 2024 01:47:12 +0000
-Message-ID: <364089.patch.579d0cfe8b48@nixpkgs.nixlore.dev>
-In-Reply-To: <364089@nixpkgs.nixlore.dev>
-References: <364089@nixpkgs.nixlore.dev>
+Subject: bookstack: Article titles ending with ".js" result in a 404 error
+Date: Wed, 11 Dec 2024 01:48:38 +0000
+Message-ID: <364090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364089/commits/579d0cfe8b483ff4375fa4bad511d8dbe9e5fceb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/364090
+X-GitHub-Login: joepie91
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/lint-staged/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Describe the bug
 
-diff --git a/pkgs/by-name/li/lint-staged/package.nix b/pkgs/by-name/li/lint-staged/package.nix
-index 8987008c06f5..5a324a3a868d 100644
---- a/pkgs/by-name/li/lint-staged/package.nix
-+++ b/pkgs/by-name/li/lint-staged/package.nix
-@@ -8,16 +8,16 @@
- 
- buildNpmPackage rec {
-   pname = "lint-staged";
--  version = "15.2.10";
-+  version = "15.2.11";
- 
-   src = fetchFromGitHub {
-     owner = "okonet";
-     repo = "lint-staged";
-     rev = "v${version}";
--    hash = "sha256-Mtr3PXV4pSQgtP+RkPmXpDgmW5hFo7a+xb2GAi+wFg4=";
-+    hash = "sha256-f2sHvbReLfX+PtFAZuxK36ZzHmaegqCG/7ADel8YVOA=";
-   };
- 
--  npmDepsHash = "sha256-Br/KlvRkr+jFe8y2KEiE38FYrwgSbY5WpvwVOO4LGuQ=";
-+  npmDepsHash = "sha256-RhR5nexLM5Ah35u/8jhv2PzrMYWYztPf964kQXWNim8=";
- 
-   dontNpmBuild = true;
- 
+When an article title ends with ".js", as in "Getting started with Node.js", then the generated URL will never load; it will always return a 404 error, and show in the error log as a failed attempt at opening a static file. It seems that the included nginx config matches a bit too generously on static asset extensions.
+
+## Steps To Reproduce
+
+Steps to reproduce the behavior:
+
+1. Set up Bookstack via nixpkgs module and let it handle the nginx configuration, standard setup.
+2. Create an article whose title ends with ".js"
+3. Save the article, which attempts to load the article and produces a 404
+
+## Expected behavior
+
+Should show the article correctly.
+
+## Screenshots
+
+## Additional context
+
+## Metadata
+
+Cannot run metadata command for unclear reasons, but the system is running NixOS 24.11 deployed via Morph.
+
+## Notify maintainers
+
+@ymarkus
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/364090

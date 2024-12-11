@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.05] etc.overlay: fix cross-build
-Date: Tue, 03 Dec 2024 21:31:36 +0000
-Message-ID: <322695.merged.1733261496@nixpkgs.nixlore.dev>
-In-Reply-To: <322695@nixpkgs.nixlore.dev>
-References: <322695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib: Document stability guarantee
+Date: Wed, 11 Dec 2024 22:43:04 +0000
+Message-ID: <322733.c2537352402@nixpkgs.nixlore.dev>
+In-Reply-To: <322733@nixpkgs.nixlore.dev>
+References: <322733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322695
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322733#issuecomment-2537352402
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 5bd0976a6bd722658ef0a21e2a0209a071ecd5fe.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/discussion-on-type-functor-changes/57282/3

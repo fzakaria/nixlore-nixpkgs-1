@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Kernald" <Kernald@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.safety-schemas: 0.0.5 -> 0.0.9
-Date: Wed, 11 Dec 2024 03:58:03 +0000
-Message-ID: <361039.closed.1733889483@nixpkgs.nixlore.dev>
-In-Reply-To: <361039@nixpkgs.nixlore.dev>
-References: <361039@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: paperless-ngx
+Date: Wed, 11 Dec 2024 04:39:43 +0000
+Message-ID: <361006.c2533615399@nixpkgs.nixlore.dev>
+In-Reply-To: <361006@nixpkgs.nixlore.dev>
+References: <361006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361039
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/361006#issuecomment-2533615399
+X-GitHub-Login: Kernald
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Weirdly enough, increasing the nix-daemon file limit (`systemd.services.nix-daemon.serviceConfig.LimitNOFILE = lib.mkForce 16777216;`) also doesn't change anything. I have no clue where the limit actually comes from.

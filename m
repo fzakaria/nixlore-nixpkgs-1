@@ -1,15 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coq: making sure coq master and 9.0 compile
-Date: Wed, 11 Dec 2024 07:56:05 +0000
-Message-ID: <363757.c2534442471@nixpkgs.nixlore.dev>
-In-Reply-To: <363757@nixpkgs.nixlore.dev>
-References: <363757@nixpkgs.nixlore.dev>
+Subject: Re: github-runner: add development script
+Date: Wed, 11 Dec 2024 08:03:40 +0000
+Message-ID: <363736.c2534577130@nixpkgs.nixlore.dev>
+In-Reply-To: <363736@nixpkgs.nixlore.dev>
+References: <363736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363757#issuecomment-2534442471
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/363736#issuecomment-2534577130
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks Cyril for working on this! Regarding the coqtop failure, did you try wrapping the binary (like, e.g., `rtop`): https://github.com/NixOS/nixpkgs/blob/b3438737b45049d9968e8ad510fb1d188d6b13b7/pkgs/development/compilers/reason/rtop.nix#L23-L28
+Pinging @veehaitch, @kfollesdal, @aanderse, and @zimbatm as maintainers of `github-runner`.
+
+I'm going to recategorize this as an enhancement, because it would extend another package.

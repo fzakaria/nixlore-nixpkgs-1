@@ -1,15 +1,17 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "luftmensch-luftmensch" <luftmensch-luftmensch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: 0.164.2 -> 0.165.4
-Date: Wed, 11 Dec 2024 19:20:02 +0000
-Message-ID: <364305.c2536911392@nixpkgs.nixlore.dev>
-In-Reply-To: <364305@nixpkgs.nixlore.dev>
-References: <364305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] heptabase: 1.46.1 -> 1.48.1
+Date: Wed, 11 Dec 2024 19:21:41 +0000
+Message-ID: <364285.r2496631154@nixpkgs.nixlore.dev>
+In-Reply-To: <364285@nixpkgs.nixlore.dev>
+References: <364285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364305#issuecomment-2536911392
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364285#pullrequestreview-2496631154
+X-GitHub-Login: luftmensch-luftmensch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that the next _major_ update to 0.166.0 will be implemented in #356757 and bring livekit support
+Approved.
+
+Reviewed-by: luftmensch-luftmensch <luftmensch-luftmensch@users.noreply.github.com>

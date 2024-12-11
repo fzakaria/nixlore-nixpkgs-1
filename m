@@ -1,27 +1,19 @@
 From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] stripe-cli: 1.21.10 -> 1.22.0
-Date: Wed, 11 Dec 2024 21:20:19 +0000
-Message-ID: <361049.rc1881018737@nixpkgs.nixlore.dev>
-In-Reply-To: <361049.patch.a76d67e921ff@nixpkgs.nixlore.dev>
-References: <361049@nixpkgs.nixlore.dev> <361049.patch.a76d67e921ff@nixpkgs.nixlore.dev>
+Date: Wed, 11 Dec 2024 21:20:30 +0000
+Message-ID: <361049.r2497033610@nixpkgs.nixlore.dev>
+In-Reply-To: <361049@nixpkgs.nixlore.dev>
+References: <361049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361049#discussion_r1881018737
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361049#pullrequestreview-2497033610
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/st/stripe-cli/package.nix b/pkgs/by-name/st/stripe-cli/package.nix
-> @@ -2,13 +2,13 @@
-> [...]
->    src = fetchFromGitHub {
->      owner = "stripe";
->      repo = pname;
->      rev = "v${version}";
-> -    hash = "sha256-L2ydkrm2foSIh67LsMYNvV53Hdj9TdV7C4tKeHe+AK0=";
-> +    hash = "sha256-h5Q9+WoMJ5swmyL4GIiWZ9HDnr/w23iBVtp4EQ1yYn0=";
->    };
->    vendorHash = "sha256-TuxYJ3u4/5PJYRoRgom+M1au9XerZ+vj9X3jUWTPM58=";
+Approved.
 
-I'm amazed the dependencies haven't been updated for 6 months...
+LGTM
+
+Reviewed-by: 06kellyjac <06kellyjac@users.noreply.github.com>

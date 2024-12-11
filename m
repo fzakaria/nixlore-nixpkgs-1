@@ -1,15 +1,17 @@
-From: "hustlerone" <hustlerone@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] (pkgs, nixos)/unl0kr - update to accomodate upstream changes
-Date: Wed, 11 Dec 2024 13:05:30 +0000
-Message-ID: <362825.c2535939212@nixpkgs.nixlore.dev>
-In-Reply-To: <362825@nixpkgs.nixlore.dev>
-References: <362825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker-compose: 2.30.3 -> 2.31.0
+Date: Wed, 11 Dec 2024 14:03:28 +0000
+Message-ID: <362974.r2495763916@nixpkgs.nixlore.dev>
+In-Reply-To: <362974@nixpkgs.nixlore.dev>
+References: <362974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362825#issuecomment-2535939212
-X-GitHub-Login: hustlerone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362974#pullrequestreview-2495763916
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test systemd-initrd-luks-unl0kr
+Approved.
+
+Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>

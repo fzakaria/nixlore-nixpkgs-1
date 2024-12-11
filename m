@@ -1,17 +1,15 @@
-From: "dawidd6" <dawidd6@users.noreply.github.com>
+From: "pelme" <pelme@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maintainers/team-list: establish the gnome circle team
-Date: Wed, 11 Dec 2024 20:05:23 +0000
-Message-ID: <364181.r2496725884@nixpkgs.nixlore.dev>
-In-Reply-To: <364181@nixpkgs.nixlore.dev>
-References: <364181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildbot: Remove broken on Darwin.
+Date: Wed, 11 Dec 2024 20:06:53 +0000
+Message-ID: <364340.c2537002655@nixpkgs.nixlore.dev>
+In-Reply-To: <364340@nixpkgs.nixlore.dev>
+References: <364340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364181#pullrequestreview-2496725884
-X-GitHub-Login: dawidd6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364340#issuecomment-2537002655
+X-GitHub-Login: pelme
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: dawidd6 <dawidd6@users.noreply.github.com>
+Not sure what else to test exactly, let me know if there is any other tests/things to look out for!

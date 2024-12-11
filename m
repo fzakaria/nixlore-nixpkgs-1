@@ -1,15 +1,17 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "ein-shved" <ein-shved@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [Backport release-24.11] yandex-music: 5.23.2 -> 5.28.4
-Date: Wed, 11 Dec 2024 16:00:20 +0000
-Message-ID: <364265.c2536401334@nixpkgs.nixlore.dev>
+Date: Wed, 11 Dec 2024 16:06:38 +0000
+Message-ID: <364265.c2536417598@nixpkgs.nixlore.dev>
 In-Reply-To: <364265@nixpkgs.nixlore.dev>
 References: <364265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364265#issuecomment-2536401334
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364265#issuecomment-2536417598
+X-GitHub-Login: ein-shved
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes a currently broken package.
+> Fixes a currently broken package.
+
+What exactly was broken?

@@ -1,31 +1,30 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ant: use upstream launcher script
-Date: Wed, 11 Dec 2024 02:25:20 +0000
-Message-ID: <364094.rc1879225054@nixpkgs.nixlore.dev>
-In-Reply-To: <364094.patch.d6c13b5cf475@nixpkgs.nixlore.dev>
-References: <364094@nixpkgs.nixlore.dev> <364094.patch.d6c13b5cf475@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xen: mark 4.16 as EOL
+Date: Wed, 11 Dec 2024 02:32:26 +0000
+Message-ID: <364095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364094#discussion_r1879225054
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364095
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/an/ant/package.nix b/pkgs/by-name/an/ant/package.nix
-> @@ -11,6 +11,8 @@ stdenv.mkDerivation (finalAttrs: {
->    pname = "ant";
->    version = "1.10.15";
->  
-> +  buildInputs = [ jre ];
+Xen 4.16 has reached its [end of life](https://xenbits.xen.org/docs/unstable/support-matrix.html). We don't build it, but considering the generic nature of the Xen builder, it's good to let downstreams using our builder know that their custom build of Xen 4.16 is now unsupported.
 
-> Also, will this change make it so that we don't actually need to add both jdk and ant into nativeBuildInputs when using ant?
-> 
-> Also also, `jdk` vs `jre`? (I'd say `jdk`)
-> --@TomaSajt
+## Things done
 
-> From my testing, if we use `jdk`, that is the case, but setting it to `jdk` makes it difficult to use a different version of Java without overriding ant.
-> --Me
+- [x] Zero rebuilds.
+- [x] No release notes, as we don't have Xen 4.16; NixOS' release cycle is much faster than Xen's.
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-> Is there a reason that we shouldn't have consumers explicitly specify a JDK?
-> --Me
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/364095
+base-commit: e812c28e811b53479f60ec4f4a4a0450dfb5a5ac

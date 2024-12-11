@@ -1,51 +1,65 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] docker: 27.3.1 -> 27.4.0
-Date: Wed, 11 Dec 2024 14:44:13 +0000
-Message-ID: <364247@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] docker: 27.3.1 -> 27.4.0
+Date: Wed, 11 Dec 2024 14:44:14 +0000
+Message-ID: <364247.patch.8befa2993450@nixpkgs.nixlore.dev>
+In-Reply-To: <364247@nixpkgs.nixlore.dev>
+References: <364247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364247
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364247/commits/8befa299345079229504fb9a707ef583844dd71a
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Built on x86_64-linux:
-- `pkgs.docker_27`
-- `pkgs.docker_27.passthru.tests`
-
-Superseedes https://github.com/NixOS/nixpkgs/pull/363776
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: teutat3s <10206665+teutat3s@users.noreply.github.com>
 ---
+ .../virtualization/docker/default.nix          | 18 +++++++++++-------
+ 1 file changed, 11 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/364247
-base-commit: 75caf18b04ef2c9618cff2627c91bea80369723e
+diff --git a/pkgs/applications/virtualization/docker/default.nix b/pkgs/applications/virtualization/docker/default.nix
+index 37b8c342e51f..2e3f16108309 100644
+--- a/pkgs/applications/virtualization/docker/default.nix
++++ b/pkgs/applications/virtualization/docker/default.nix
+@@ -12,7 +12,7 @@ rec {
+       # package dependencies
+       , stdenv, fetchFromGitHub, fetchpatch, buildGoModule
+       , makeWrapper, installShellFiles, pkg-config, glibc
+-      , go-md2man, go, containerd, runc, tini, libtool
++      , go-md2man, go, containerd, runc, tini, libtool, bash
+       , sqlite, iproute2, docker-buildx, docker-compose, docker-sbom, docker-init
+       , iptables, e2fsprogs, xz, util-linux, xfsprogs, gitMinimal
+       , procps, rootlesskit, slirp4netns, fuse-overlayfs, nixosTests
+@@ -45,6 +45,10 @@ rec {
+         hash = runcHash;
+       };
+ 
++      preBuild = ''
++        substituteInPlace Makefile --replace-warn "/bin/bash" "${lib.getExe bash}"
++      '';
++
+       # docker/runc already include these patches / are not applicable
+       patches = [];
+     };
+@@ -343,15 +347,15 @@ rec {
+   };
+ 
+   docker_27 = callPackage dockerGen rec {
+-    version = "27.3.1";
++    version = "27.4.0";
+     cliRev = "v${version}";
+-    cliHash = "sha256-Iurud1BwswGZCFgJ04/wl1U9AKcsXDmzFXLFCrjfc0Y=";
++    cliHash = "sha256-q6xKERB5K7idExTrwFfX2ORs2G/55s2pybyhPcV5wuo=";
+     mobyRev = "v${version}";
+     mobyHash = "sha256-AKl06k2ePWOFhL3oH086HcLLYs2Da+wLOcGjGnQ0SXE=";
+-    runcRev = "v1.1.14";
+-    runcHash = "sha256-7PYbSZqCQLTaeFppuNz5mxDlwEyLkA5zpdMhWy1tWmc=";
+-    containerdRev = "v1.7.22";
+-    containerdHash = "sha256-8IHBKai4PvvTuHPDTgx9wFEBzz4MM7Mwo8Q/bzFRzfk=";
++    runcRev = "v1.2.2";
++    runcHash = "sha256-hRi7TJP73hRd/v8hisEUx9P2I2J5oF0Wv60NWHORI7Y=";
++    containerdRev = "v1.7.24";
++    containerdHash = "sha256-03vJs61AnTuFAdImZjBfn1izFcoalVJdVs9DZeDcABI=";
+     tiniRev = "v0.19.0";
+     tiniHash = "sha256-ZDKu/8yE5G0RYFJdhgmCdN3obJNyRWv6K/Gd17zc1sI=";
+   };

@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dmarc-report-converter: init at 0.6.5
-Date: Mon, 09 Dec 2024 20:31:39 +0000
-Message-ID: <277524.c2529384237@nixpkgs.nixlore.dev>
-In-Reply-To: <277524@nixpkgs.nixlore.dev>
-References: <277524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webtunnel: init at unstable-2023-10-16
+Date: Wed, 11 Dec 2024 19:06:13 +0000
+Message-ID: <277487.c2536887165@nixpkgs.nixlore.dev>
+In-Reply-To: <277487@nixpkgs.nixlore.dev>
+References: <277487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277524#issuecomment-2529384237
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277487#issuecomment-2536887165
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/how-to-properly-package-a-executable-file/57184/7
+Closing in favor of #364317

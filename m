@@ -1,17 +1,15 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.example-robot-data: 4.1.0 -> 4.2.0
-Date: Wed, 11 Dec 2024 01:11:20 +0000
-Message-ID: <363802.r2494056259@nixpkgs.nixlore.dev>
-In-Reply-To: <363802@nixpkgs.nixlore.dev>
-References: <363802@nixpkgs.nixlore.dev>
+Subject: Re: bug(wyoming-faster-whisper): ValueError: This CTranslate2 package was not compiled with CUDA support
+Date: Wed, 11 Dec 2024 01:34:14 +0000
+Message-ID: <363601.closed.1733880854@nixpkgs.nixlore.dev>
+In-Reply-To: <363601@nixpkgs.nixlore.dev>
+References: <363601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363802#pullrequestreview-2494056259
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/363601
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: nim65s <nim65s@users.noreply.github.com>
+Closed.

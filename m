@@ -1,15 +1,24 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] dart.file_picker: init
-Date: Wed, 11 Dec 2024 14:19:18 +0000
-Message-ID: <363407.merged.1733926758@nixpkgs.nixlore.dev>
-In-Reply-To: <363407@nixpkgs.nixlore.dev>
-References: <363407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openvpn3: 23 -> 24
+Date: Wed, 11 Dec 2024 14:37:10 +0000
+Message-ID: <363360.c2536178164@nixpkgs.nixlore.dev>
+In-Reply-To: <363360@nixpkgs.nixlore.dev>
+References: <363360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363407
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363360#issuecomment-2536178164
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2a720f523f3349e30c3ad79cf4fbc4c41095062a.
+Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.05
+git worktree add -d .worktree/backport-363360-to-release-24.05 origin/release-24.05
+cd .worktree/backport-363360-to-release-24.05
+git switch --create backport-363360-to-release-24.05
+git cherry-pick -x 61dfad04c48226d78f00e2c3a12ff32a7423b39c 339a3006ecd6bee1abc41dbe9aca28151b616794 c45b460d606f8ed56555a9fecfc9eae600f52f95
+```

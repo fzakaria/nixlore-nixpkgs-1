@@ -1,15 +1,1016 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] python312Packages.prettytable: 3.11.0 -> 3.12.0; python312Packages.jupysql: 0.10.13 -> 0.10.16
-Date: Wed, 11 Dec 2024 11:54:10 +0000
-Message-ID: <359274.r2495438545@nixpkgs.nixlore.dev>
+Date: Wed, 11 Dec 2024 12:42:52 +0000
+Message-ID: <359274.c2535889093@nixpkgs.nixlore.dev>
 In-Reply-To: <359274@nixpkgs.nixlore.dev>
 References: <359274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359274#pullrequestreview-2495438545
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359274#issuecomment-2535889093
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Otherwise lgtm
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 359274`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- python311Packages.subunit2sql
+- python311Packages.subunit2sql.dist
+
+  :x: 4 packages failed to build:
+
+- dduper
+- quickgui
+- quickgui.debug
+- quickgui.pubcache
+
+  :white_check_mark: 247 packages built:
+
+- apkleaks
+- apkleaks.dist
+- barbicanclient (python311Packages.python-barbicanclient)
+- barbicanclient.dist (python311Packages.python-barbicanclient.dist)
+- bashate
+- bashate.dist
+- ceph
+- ceph-client
+- ceph-csi
+- ceph.dev
+- ceph.doc
+- libceph (ceph.lib ,libceph.dev ,libceph.doc ,libceph.lib ,libceph.man)
+- ceph.man
+- certbot-full
+- checkov
+- checkov.dist
+- creds
+- creds.dist
+- echidna
+- glanceclient (python311Packages.python-glanceclient)
+- glanceclient.dist (python311Packages.python-glanceclient.dist)
+- glusterfs
+- heatclient (python311Packages.python-heatclient)
+- heatclient.dist (python311Packages.python-heatclient.dist)
+- home-assistant-component-tests.honeywell
+- home-assistant-component-tests.nx584
+- hstsparser
+- hstsparser.dist
+- imdshift
+- imdshift.dist
+- immich-machine-learning
+- immich-machine-learning.dist
+- ironicclient (python311Packages.python-ironicclient)
+- ironicclient.dist (python311Packages.python-ironicclient.dist)
+- jadx
+- kicadAddons.kikit
+- kicadAddons.kikit-library
+- kikit
+- kikit.dist
+- kmymoney
+- kolla
+- kolla.dist
+- kube-hunter
+- kube-hunter.dist
+- lexicon (python312Packages.dns-lexicon)
+- lexicon.dist (python312Packages.dns-lexicon.dist)
+- magnumclient (python311Packages.python-magnumclient)
+- magnumclient.dist (python311Packages.python-magnumclient.dist)
+- manilaclient (python311Packages.python-manilaclient)
+- manilaclient.dist (python311Packages.python-manilaclient.dist)
+- mistralclient (python311Packages.python-mistralclient)
+- mistralclient.dist (python311Packages.python-mistralclient.dist)
+- mud
+- mud.dist
+- nixops_unstablePlugins.nixops-digitalocean
+- nixops_unstablePlugins.nixops-digitalocean.dist
+- nixops_unstablePlugins.nixops-encrypted-links
+- nixops_unstablePlugins.nixops-encrypted-links.dist
+- nixops_unstablePlugins.nixops-hercules-ci
+- nixops_unstablePlugins.nixops-hercules-ci.dist
+- nixops_unstablePlugins.nixops-vbox
+- nixops_unstablePlugins.nixops-vbox.dist
+- nixops_unstablePlugins.nixos-modules-contrib
+- nixops_unstablePlugins.nixos-modules-contrib.dist
+- nixops_unstable_full
+- nixops_unstable_full.dist
+- nixops_unstable_minimal
+- nixops_unstable_minimal.dist
+- nucleiparser
+- nucleiparser.dist
+- openstackclient (python311Packages.python-openstackclient)
+- openstackclient-full
+- openstackclient-full.dist
+- openstackclient.dist (python311Packages.python-openstackclient.dist)
+- patroni
+- patroni.dist
+- polygon-cli
+- polygon-cli.dist
+- pyocd (python312Packages.pyocd)
+- pyocd.dist (python312Packages.pyocd.dist)
+- python311Packages.aigpy
+- python311Packages.aigpy.dist
+- python311Packages.aiosomecomfort
+- python311Packages.aiosomecomfort.dist
+- python311Packages.certbot-dns-ovh
+- python311Packages.certbot-dns-ovh.dist
+- python311Packages.chispa
+- python311Packages.chispa.dist
+- python311Packages.cliff
+- python311Packages.cliff.dist
+- python311Packages.dns-lexicon
+- python311Packages.dns-lexicon.dist
+- python311Packages.fiblary3-fork
+- python311Packages.fiblary3-fork.dist
+- python311Packages.hacking
+- python311Packages.hacking.dist
+- python311Packages.insightface
+- python311Packages.insightface.dist
+- python311Packages.ipython-sql
+- python311Packages.ipython-sql.dist
+- python311Packages.jenkins-job-builder
+- python311Packages.jenkins-job-builder.dist
+- python311Packages.jupysql
+- python311Packages.jupysql.dist
+- python311Packages.keystoneauth1
+- python311Packages.keystoneauth1.dist
+- python311Packages.ldappool
+- python311Packages.ldappool.dist
+- python311Packages.openstacksdk
+- python311Packages.openstacksdk.dist
+- python311Packages.openstacksdk.man
+- python311Packages.os-client-config
+- python311Packages.os-client-config.dist
+- python311Packages.osc-lib
+- python311Packages.osc-lib.dist
+- python311Packages.osc-placement
+- python311Packages.osc-placement.dist
+- python311Packages.oslo-concurrency
+- python311Packages.oslo-concurrency.dist
+- python311Packages.oslo-config
+- python311Packages.oslo-config.dist
+- python311Packages.oslo-context
+- python311Packages.oslo-context.dist
+- python311Packages.oslo-db
+- python311Packages.oslo-db.dist
+- python311Packages.oslo-i18n
+- python311Packages.oslo-i18n.dist
+- python311Packages.oslo-log
+- python311Packages.oslo-log.dist
+- python311Packages.oslo-serialization
+- python311Packages.oslo-serialization.dist
+- python311Packages.oslo-utils
+- python311Packages.oslo-utils.dist
+- python311Packages.osprofiler
+- python311Packages.osprofiler.dist
+- python311Packages.prettytable
+- python311Packages.prettytable.dist
+- python311Packages.pyecharts
+- python311Packages.pyecharts.dist
+- python311Packages.pynx584
+- python311Packages.pynx584.dist
+- python311Packages.pyocd
+- python311Packages.pyocd-pemicro
+- python311Packages.pyocd-pemicro.dist
+- python311Packages.pyocd.dist
+- python311Packages.python-aodhclient
+- python311Packages.python-aodhclient.dist
+- python311Packages.python-cinderclient
+- python311Packages.python-cinderclient.dist
+- python311Packages.python-designateclient
+- python311Packages.python-designateclient.dist
+- python311Packages.python-jenkins
+- python311Packages.python-jenkins.dist
+- python311Packages.python-keystoneclient
+- python311Packages.python-keystoneclient.dist
+- python311Packages.python-neutronclient
+- python311Packages.python-neutronclient.dist
+- python311Packages.python-novaclient
+- python311Packages.python-novaclient.dist
+- python311Packages.python-octaviaclient
+- python311Packages.python-octaviaclient.dist
+- swiftclient (python311Packages.python-swiftclient)
+- swiftclient.dist (python311Packages.python-swiftclient.dist)
+- troveclient (python311Packages.python-troveclient)
+- troveclient.dist (python311Packages.python-troveclient.dist)
+- watcherclient (python311Packages.python-watcherclient)
+- watcherclient.dist (python311Packages.python-watcherclient.dist)
+- python311Packages.python-zaqarclient
+- python311Packages.python-zaqarclient.dist
+- zunclient (python311Packages.python-zunclient)
+- zunclient.dist (python311Packages.python-zunclient.dist)
+- python311Packages.slither-analyzer
+- python311Packages.slither-analyzer.dist
+- python311Packages.softlayer
+- python311Packages.softlayer.dist
+- python311Packages.spsdk
+- python311Packages.spsdk.dist
+- python311Packages.stestr
+- python311Packages.stestr.dist
+- python311Packages.swift
+- python311Packages.swift.dist
+- python311Packages.tempest
+- python311Packages.tempest.dist
+- python311Packages.tern
+- python311Packages.tern.dist
+- python311Packages.toggl-cli
+- python311Packages.toggl-cli.dist
+- python311Packages.woob
+- python311Packages.woob.dist
+- python312Packages.aigpy
+- python312Packages.aigpy.dist
+- python312Packages.aiosomecomfort
+- python312Packages.aiosomecomfort.dist
+- python312Packages.certbot-dns-ovh
+- python312Packages.certbot-dns-ovh.dist
+- python312Packages.chispa
+- python312Packages.chispa.dist
+- python312Packages.fiblary3-fork
+- python312Packages.fiblary3-fork.dist
+- python312Packages.insightface
+- python312Packages.insightface.dist
+- python312Packages.ipython-sql
+- python312Packages.ipython-sql.dist
+- python312Packages.jupysql
+- python312Packages.jupysql.dist
+- python312Packages.ldappool
+- python312Packages.ldappool.dist
+- python312Packages.prettytable
+- python312Packages.prettytable.dist
+- python312Packages.pyecharts
+- python312Packages.pyecharts.dist
+- python312Packages.pynx584
+- python312Packages.pynx584.dist
+- python312Packages.pyocd-pemicro
+- python312Packages.pyocd-pemicro.dist
+- slither-analyzer (python312Packages.slither-analyzer)
+- slither-analyzer.dist (python312Packages.slither-analyzer.dist)
+- python312Packages.softlayer
+- python312Packages.softlayer.dist
+- python312Packages.spsdk
+- python312Packages.spsdk.dist
+- python312Packages.tern
+- python312Packages.tern.dist
+- python312Packages.toggl-cli
+- python312Packages.toggl-cli.dist
+- python312Packages.woob
+- python312Packages.woob.dist
+- qemu_full
+- qemu_full.debug
+- qemu_full.ga
+- quark-engine
+- quark-engine.dist
+- quickemu
+- reno
+- reno.dist
+- samba4Full
+- samba4Full.dev
+- samba4Full.man
+- sigma-cli
+- sigma-cli.dist
+- skypilot
+- skypilot.dist
+- sr2t
+- sr2t.dist
+- tidal-dl
+- tidal-dl.dist
+- weevely
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- python311Packages.subunit2sql
+- python311Packages.subunit2sql.dist
+
+  :x: 1 package failed to build:
+
+- dduper
+
+  :white_check_mark: 239 packages built:
+
+- apkleaks
+- apkleaks.dist
+- barbicanclient (python311Packages.python-barbicanclient)
+- barbicanclient.dist (python311Packages.python-barbicanclient.dist)
+- bashate
+- bashate.dist
+- ceph
+- ceph-client
+- ceph-csi
+- ceph.dev
+- ceph.doc
+- libceph (ceph.lib ,libceph.dev ,libceph.doc ,libceph.lib ,libceph.man)
+- ceph.man
+- certbot-full
+- checkov
+- checkov.dist
+- creds
+- creds.dist
+- echidna
+- glanceclient (python311Packages.python-glanceclient)
+- glanceclient.dist (python311Packages.python-glanceclient.dist)
+- glusterfs
+- heatclient (python311Packages.python-heatclient)
+- heatclient.dist (python311Packages.python-heatclient.dist)
+- home-assistant-component-tests.honeywell
+- home-assistant-component-tests.nx584
+- hstsparser
+- hstsparser.dist
+- imdshift
+- imdshift.dist
+- immich-machine-learning
+- immich-machine-learning.dist
+- ironicclient (python311Packages.python-ironicclient)
+- ironicclient.dist (python311Packages.python-ironicclient.dist)
+- jadx
+- kicadAddons.kikit
+- kicadAddons.kikit-library
+- kikit
+- kikit.dist
+- kmymoney
+- kolla
+- kolla.dist
+- kube-hunter
+- kube-hunter.dist
+- lexicon (python312Packages.dns-lexicon)
+- lexicon.dist (python312Packages.dns-lexicon.dist)
+- magnumclient (python311Packages.python-magnumclient)
+- magnumclient.dist (python311Packages.python-magnumclient.dist)
+- manilaclient (python311Packages.python-manilaclient)
+- manilaclient.dist (python311Packages.python-manilaclient.dist)
+- mistralclient (python311Packages.python-mistralclient)
+- mistralclient.dist (python311Packages.python-mistralclient.dist)
+- mud
+- mud.dist
+- nixops_unstablePlugins.nixops-digitalocean
+- nixops_unstablePlugins.nixops-digitalocean.dist
+- nixops_unstablePlugins.nixops-encrypted-links
+- nixops_unstablePlugins.nixops-encrypted-links.dist
+- nixops_unstablePlugins.nixops-hercules-ci
+- nixops_unstablePlugins.nixops-hercules-ci.dist
+- nixops_unstablePlugins.nixops-vbox
+- nixops_unstablePlugins.nixops-vbox.dist
+- nixops_unstablePlugins.nixos-modules-contrib
+- nixops_unstablePlugins.nixos-modules-contrib.dist
+- nixops_unstable_full
+- nixops_unstable_full.dist
+- nixops_unstable_minimal
+- nixops_unstable_minimal.dist
+- nucleiparser
+- nucleiparser.dist
+- openstackclient (python311Packages.python-openstackclient)
+- openstackclient-full
+- openstackclient-full.dist
+- openstackclient.dist (python311Packages.python-openstackclient.dist)
+- patroni
+- patroni.dist
+- polygon-cli
+- polygon-cli.dist
+- pyocd (python312Packages.pyocd)
+- pyocd.dist (python312Packages.pyocd.dist)
+- python311Packages.aigpy
+- python311Packages.aigpy.dist
+- python311Packages.aiosomecomfort
+- python311Packages.aiosomecomfort.dist
+- python311Packages.certbot-dns-ovh
+- python311Packages.certbot-dns-ovh.dist
+- python311Packages.chispa
+- python311Packages.chispa.dist
+- python311Packages.cliff
+- python311Packages.cliff.dist
+- python311Packages.dns-lexicon
+- python311Packages.dns-lexicon.dist
+- python311Packages.fiblary3-fork
+- python311Packages.fiblary3-fork.dist
+- python311Packages.hacking
+- python311Packages.hacking.dist
+- python311Packages.insightface
+- python311Packages.insightface.dist
+- python311Packages.ipython-sql
+- python311Packages.ipython-sql.dist
+- python311Packages.jenkins-job-builder
+- python311Packages.jenkins-job-builder.dist
+- python311Packages.jupysql
+- python311Packages.jupysql.dist
+- python311Packages.keystoneauth1
+- python311Packages.keystoneauth1.dist
+- python311Packages.ldappool
+- python311Packages.ldappool.dist
+- python311Packages.openstacksdk
+- python311Packages.openstacksdk.dist
+- python311Packages.openstacksdk.man
+- python311Packages.os-client-config
+- python311Packages.os-client-config.dist
+- python311Packages.osc-lib
+- python311Packages.osc-lib.dist
+- python311Packages.osc-placement
+- python311Packages.osc-placement.dist
+- python311Packages.oslo-concurrency
+- python311Packages.oslo-concurrency.dist
+- python311Packages.oslo-config
+- python311Packages.oslo-config.dist
+- python311Packages.oslo-context
+- python311Packages.oslo-context.dist
+- python311Packages.oslo-db
+- python311Packages.oslo-db.dist
+- python311Packages.oslo-i18n
+- python311Packages.oslo-i18n.dist
+- python311Packages.oslo-log
+- python311Packages.oslo-log.dist
+- python311Packages.oslo-serialization
+- python311Packages.oslo-serialization.dist
+- python311Packages.oslo-utils
+- python311Packages.oslo-utils.dist
+- python311Packages.osprofiler
+- python311Packages.osprofiler.dist
+- python311Packages.prettytable
+- python311Packages.prettytable.dist
+- python311Packages.pyecharts
+- python311Packages.pyecharts.dist
+- python311Packages.pynx584
+- python311Packages.pynx584.dist
+- python311Packages.pyocd
+- python311Packages.pyocd-pemicro
+- python311Packages.pyocd-pemicro.dist
+- python311Packages.pyocd.dist
+- python311Packages.python-aodhclient
+- python311Packages.python-aodhclient.dist
+- python311Packages.python-cinderclient
+- python311Packages.python-cinderclient.dist
+- python311Packages.python-designateclient
+- python311Packages.python-designateclient.dist
+- python311Packages.python-jenkins
+- python311Packages.python-jenkins.dist
+- python311Packages.python-keystoneclient
+- python311Packages.python-keystoneclient.dist
+- python311Packages.python-neutronclient
+- python311Packages.python-neutronclient.dist
+- python311Packages.python-novaclient
+- python311Packages.python-novaclient.dist
+- python311Packages.python-octaviaclient
+- python311Packages.python-octaviaclient.dist
+- swiftclient (python311Packages.python-swiftclient)
+- swiftclient.dist (python311Packages.python-swiftclient.dist)
+- troveclient (python311Packages.python-troveclient)
+- troveclient.dist (python311Packages.python-troveclient.dist)
+- watcherclient (python311Packages.python-watcherclient)
+- watcherclient.dist (python311Packages.python-watcherclient.dist)
+- python311Packages.python-zaqarclient
+- python311Packages.python-zaqarclient.dist
+- zunclient (python311Packages.python-zunclient)
+- zunclient.dist (python311Packages.python-zunclient.dist)
+- python311Packages.slither-analyzer
+- python311Packages.slither-analyzer.dist
+- python311Packages.softlayer
+- python311Packages.softlayer.dist
+- python311Packages.stestr
+- python311Packages.stestr.dist
+- python311Packages.swift
+- python311Packages.swift.dist
+- python311Packages.tempest
+- python311Packages.tempest.dist
+- python311Packages.tern
+- python311Packages.tern.dist
+- python311Packages.toggl-cli
+- python311Packages.toggl-cli.dist
+- python311Packages.woob
+- python311Packages.woob.dist
+- python312Packages.aigpy
+- python312Packages.aigpy.dist
+- python312Packages.aiosomecomfort
+- python312Packages.aiosomecomfort.dist
+- python312Packages.certbot-dns-ovh
+- python312Packages.certbot-dns-ovh.dist
+- python312Packages.chispa
+- python312Packages.chispa.dist
+- python312Packages.fiblary3-fork
+- python312Packages.fiblary3-fork.dist
+- python312Packages.insightface
+- python312Packages.insightface.dist
+- python312Packages.ipython-sql
+- python312Packages.ipython-sql.dist
+- python312Packages.jupysql
+- python312Packages.jupysql.dist
+- python312Packages.ldappool
+- python312Packages.ldappool.dist
+- python312Packages.prettytable
+- python312Packages.prettytable.dist
+- python312Packages.pyecharts
+- python312Packages.pyecharts.dist
+- python312Packages.pynx584
+- python312Packages.pynx584.dist
+- python312Packages.pyocd-pemicro
+- python312Packages.pyocd-pemicro.dist
+- slither-analyzer (python312Packages.slither-analyzer)
+- slither-analyzer.dist (python312Packages.slither-analyzer.dist)
+- python312Packages.softlayer
+- python312Packages.softlayer.dist
+- python312Packages.tern
+- python312Packages.tern.dist
+- python312Packages.toggl-cli
+- python312Packages.toggl-cli.dist
+- python312Packages.woob
+- python312Packages.woob.dist
+- qemu_full
+- qemu_full.ga
+- quark-engine
+- quark-engine.dist
+- quickemu
+- reno
+- reno.dist
+- sigma-cli
+- sigma-cli.dist
+- skypilot
+- skypilot.dist
+- sr2t
+- sr2t.dist
+- tidal-dl
+- tidal-dl.dist
+- weevely
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- python311Packages.subunit2sql
+- python311Packages.subunit2sql.dist
+
+  :x: 7 packages failed to build:
+
+- apkleaks
+- apkleaks.dist
+- jadx
+- kicadAddons.kikit
+- kicadAddons.kikit-library
+- kikit
+- kikit.dist
+
+  :white_check_mark: 216 packages built:
+
+- barbicanclient (python311Packages.python-barbicanclient)
+- barbicanclient.dist (python311Packages.python-barbicanclient.dist)
+- bashate
+- bashate.dist
+- certbot-full
+- checkov
+- checkov.dist
+- creds
+- creds.dist
+- echidna
+- glanceclient (python311Packages.python-glanceclient)
+- glanceclient.dist (python311Packages.python-glanceclient.dist)
+- heatclient (python311Packages.python-heatclient)
+- heatclient.dist (python311Packages.python-heatclient.dist)
+- hstsparser
+- hstsparser.dist
+- imdshift
+- imdshift.dist
+- ironicclient (python311Packages.python-ironicclient)
+- ironicclient.dist (python311Packages.python-ironicclient.dist)
+- kolla
+- kolla.dist
+- kube-hunter
+- kube-hunter.dist
+- lexicon (python312Packages.dns-lexicon)
+- lexicon.dist (python312Packages.dns-lexicon.dist)
+- magnumclient (python311Packages.python-magnumclient)
+- magnumclient.dist (python311Packages.python-magnumclient.dist)
+- manilaclient (python311Packages.python-manilaclient)
+- manilaclient.dist (python311Packages.python-manilaclient.dist)
+- mistralclient (python311Packages.python-mistralclient)
+- mistralclient.dist (python311Packages.python-mistralclient.dist)
+- mud
+- mud.dist
+- nixops_unstablePlugins.nixops-digitalocean
+- nixops_unstablePlugins.nixops-digitalocean.dist
+- nixops_unstablePlugins.nixops-encrypted-links
+- nixops_unstablePlugins.nixops-encrypted-links.dist
+- nixops_unstablePlugins.nixops-hercules-ci
+- nixops_unstablePlugins.nixops-hercules-ci.dist
+- nixops_unstablePlugins.nixops-vbox
+- nixops_unstablePlugins.nixops-vbox.dist
+- nixops_unstablePlugins.nixos-modules-contrib
+- nixops_unstablePlugins.nixos-modules-contrib.dist
+- nixops_unstable_full
+- nixops_unstable_full.dist
+- nixops_unstable_minimal
+- nixops_unstable_minimal.dist
+- nucleiparser
+- nucleiparser.dist
+- openstackclient (python311Packages.python-openstackclient)
+- openstackclient-full
+- openstackclient-full.dist
+- openstackclient.dist (python311Packages.python-openstackclient.dist)
+- patroni
+- patroni.dist
+- polygon-cli
+- polygon-cli.dist
+- pyocd (python312Packages.pyocd)
+- pyocd.dist (python312Packages.pyocd.dist)
+- python311Packages.aigpy
+- python311Packages.aigpy.dist
+- python311Packages.aiosomecomfort
+- python311Packages.aiosomecomfort.dist
+- python311Packages.certbot-dns-ovh
+- python311Packages.certbot-dns-ovh.dist
+- python311Packages.chispa
+- python311Packages.chispa.dist
+- python311Packages.cliff
+- python311Packages.cliff.dist
+- python311Packages.dns-lexicon
+- python311Packages.dns-lexicon.dist
+- python311Packages.fiblary3-fork
+- python311Packages.fiblary3-fork.dist
+- python311Packages.hacking
+- python311Packages.hacking.dist
+- python311Packages.insightface
+- python311Packages.insightface.dist
+- python311Packages.ipython-sql
+- python311Packages.ipython-sql.dist
+- python311Packages.jenkins-job-builder
+- python311Packages.jenkins-job-builder.dist
+- python311Packages.jupysql
+- python311Packages.jupysql.dist
+- python311Packages.keystoneauth1
+- python311Packages.keystoneauth1.dist
+- python311Packages.ldappool
+- python311Packages.ldappool.dist
+- python311Packages.openstacksdk
+- python311Packages.openstacksdk.dist
+- python311Packages.openstacksdk.man
+- python311Packages.os-client-config
+- python311Packages.os-client-config.dist
+- python311Packages.osc-lib
+- python311Packages.osc-lib.dist
+- python311Packages.osc-placement
+- python311Packages.osc-placement.dist
+- python311Packages.oslo-concurrency
+- python311Packages.oslo-concurrency.dist
+- python311Packages.oslo-config
+- python311Packages.oslo-config.dist
+- python311Packages.oslo-context
+- python311Packages.oslo-context.dist
+- python311Packages.oslo-db
+- python311Packages.oslo-db.dist
+- python311Packages.oslo-i18n
+- python311Packages.oslo-i18n.dist
+- python311Packages.oslo-log
+- python311Packages.oslo-log.dist
+- python311Packages.oslo-serialization
+- python311Packages.oslo-serialization.dist
+- python311Packages.oslo-utils
+- python311Packages.oslo-utils.dist
+- python311Packages.osprofiler
+- python311Packages.osprofiler.dist
+- python311Packages.prettytable
+- python311Packages.prettytable.dist
+- python311Packages.pyecharts
+- python311Packages.pyecharts.dist
+- python311Packages.pynx584
+- python311Packages.pynx584.dist
+- python311Packages.pyocd
+- python311Packages.pyocd-pemicro
+- python311Packages.pyocd-pemicro.dist
+- python311Packages.pyocd.dist
+- python311Packages.python-aodhclient
+- python311Packages.python-aodhclient.dist
+- python311Packages.python-cinderclient
+- python311Packages.python-cinderclient.dist
+- python311Packages.python-designateclient
+- python311Packages.python-designateclient.dist
+- python311Packages.python-jenkins
+- python311Packages.python-jenkins.dist
+- python311Packages.python-keystoneclient
+- python311Packages.python-keystoneclient.dist
+- python311Packages.python-neutronclient
+- python311Packages.python-neutronclient.dist
+- python311Packages.python-novaclient
+- python311Packages.python-novaclient.dist
+- python311Packages.python-octaviaclient
+- python311Packages.python-octaviaclient.dist
+- swiftclient (python311Packages.python-swiftclient)
+- swiftclient.dist (python311Packages.python-swiftclient.dist)
+- troveclient (python311Packages.python-troveclient)
+- troveclient.dist (python311Packages.python-troveclient.dist)
+- watcherclient (python311Packages.python-watcherclient)
+- watcherclient.dist (python311Packages.python-watcherclient.dist)
+- python311Packages.python-zaqarclient
+- python311Packages.python-zaqarclient.dist
+- zunclient (python311Packages.python-zunclient)
+- zunclient.dist (python311Packages.python-zunclient.dist)
+- python311Packages.slither-analyzer
+- python311Packages.slither-analyzer.dist
+- python311Packages.softlayer
+- python311Packages.softlayer.dist
+- python311Packages.stestr
+- python311Packages.stestr.dist
+- python311Packages.swift
+- python311Packages.swift.dist
+- python311Packages.tempest
+- python311Packages.tempest.dist
+- python311Packages.tern
+- python311Packages.tern.dist
+- python311Packages.toggl-cli
+- python311Packages.toggl-cli.dist
+- python311Packages.woob
+- python311Packages.woob.dist
+- python312Packages.aigpy
+- python312Packages.aigpy.dist
+- python312Packages.aiosomecomfort
+- python312Packages.aiosomecomfort.dist
+- python312Packages.certbot-dns-ovh
+- python312Packages.certbot-dns-ovh.dist
+- python312Packages.chispa
+- python312Packages.chispa.dist
+- python312Packages.fiblary3-fork
+- python312Packages.fiblary3-fork.dist
+- python312Packages.insightface
+- python312Packages.insightface.dist
+- python312Packages.ipython-sql
+- python312Packages.ipython-sql.dist
+- python312Packages.jupysql
+- python312Packages.jupysql.dist
+- python312Packages.ldappool
+- python312Packages.ldappool.dist
+- python312Packages.prettytable
+- python312Packages.prettytable.dist
+- python312Packages.pyecharts
+- python312Packages.pyecharts.dist
+- python312Packages.pynx584
+- python312Packages.pynx584.dist
+- python312Packages.pyocd-pemicro
+- python312Packages.pyocd-pemicro.dist
+- slither-analyzer (python312Packages.slither-analyzer)
+- slither-analyzer.dist (python312Packages.slither-analyzer.dist)
+- python312Packages.softlayer
+- python312Packages.softlayer.dist
+- python312Packages.tern
+- python312Packages.tern.dist
+- python312Packages.toggl-cli
+- python312Packages.toggl-cli.dist
+- python312Packages.woob
+- python312Packages.woob.dist
+- quark-engine
+- quark-engine.dist
+- reno
+- reno.dist
+- sigma-cli
+- sigma-cli.dist
+- skypilot
+- skypilot.dist
+- sr2t
+- sr2t.dist
+- tidal-dl
+- tidal-dl.dist
+- weevely
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- python311Packages.subunit2sql
+- python311Packages.subunit2sql.dist
+
+  :x: 7 packages failed to build:
+
+- apkleaks
+- apkleaks.dist
+- jadx
+- kicadAddons.kikit
+- kicadAddons.kikit-library
+- kikit
+- kikit.dist
+
+  :white_check_mark: 220 packages built:
+
+- barbicanclient (python311Packages.python-barbicanclient)
+- barbicanclient.dist (python311Packages.python-barbicanclient.dist)
+- bashate
+- bashate.dist
+- certbot-full
+- checkov
+- checkov.dist
+- creds
+- creds.dist
+- echidna
+- glanceclient (python311Packages.python-glanceclient)
+- glanceclient.dist (python311Packages.python-glanceclient.dist)
+- heatclient (python311Packages.python-heatclient)
+- heatclient.dist (python311Packages.python-heatclient.dist)
+- hstsparser
+- hstsparser.dist
+- imdshift
+- imdshift.dist
+- ironicclient (python311Packages.python-ironicclient)
+- ironicclient.dist (python311Packages.python-ironicclient.dist)
+- kolla
+- kolla.dist
+- kube-hunter
+- kube-hunter.dist
+- lexicon (python312Packages.dns-lexicon)
+- lexicon.dist (python312Packages.dns-lexicon.dist)
+- magnumclient (python311Packages.python-magnumclient)
+- magnumclient.dist (python311Packages.python-magnumclient.dist)
+- manilaclient (python311Packages.python-manilaclient)
+- manilaclient.dist (python311Packages.python-manilaclient.dist)
+- mistralclient (python311Packages.python-mistralclient)
+- mistralclient.dist (python311Packages.python-mistralclient.dist)
+- mud
+- mud.dist
+- nixops_unstablePlugins.nixops-digitalocean
+- nixops_unstablePlugins.nixops-digitalocean.dist
+- nixops_unstablePlugins.nixops-encrypted-links
+- nixops_unstablePlugins.nixops-encrypted-links.dist
+- nixops_unstablePlugins.nixops-hercules-ci
+- nixops_unstablePlugins.nixops-hercules-ci.dist
+- nixops_unstablePlugins.nixops-vbox
+- nixops_unstablePlugins.nixops-vbox.dist
+- nixops_unstablePlugins.nixos-modules-contrib
+- nixops_unstablePlugins.nixos-modules-contrib.dist
+- nixops_unstable_full
+- nixops_unstable_full.dist
+- nixops_unstable_minimal
+- nixops_unstable_minimal.dist
+- nucleiparser
+- nucleiparser.dist
+- openstackclient (python311Packages.python-openstackclient)
+- openstackclient-full
+- openstackclient-full.dist
+- openstackclient.dist (python311Packages.python-openstackclient.dist)
+- patroni
+- patroni.dist
+- polygon-cli
+- polygon-cli.dist
+- pyocd (python312Packages.pyocd)
+- pyocd.dist (python312Packages.pyocd.dist)
+- python311Packages.aigpy
+- python311Packages.aigpy.dist
+- python311Packages.aiosomecomfort
+- python311Packages.aiosomecomfort.dist
+- python311Packages.certbot-dns-ovh
+- python311Packages.certbot-dns-ovh.dist
+- python311Packages.chispa
+- python311Packages.chispa.dist
+- python311Packages.cliff
+- python311Packages.cliff.dist
+- python311Packages.dns-lexicon
+- python311Packages.dns-lexicon.dist
+- python311Packages.fiblary3-fork
+- python311Packages.fiblary3-fork.dist
+- python311Packages.hacking
+- python311Packages.hacking.dist
+- python311Packages.insightface
+- python311Packages.insightface.dist
+- python311Packages.ipython-sql
+- python311Packages.ipython-sql.dist
+- python311Packages.jenkins-job-builder
+- python311Packages.jenkins-job-builder.dist
+- python311Packages.jupysql
+- python311Packages.jupysql.dist
+- python311Packages.keystoneauth1
+- python311Packages.keystoneauth1.dist
+- python311Packages.ldappool
+- python311Packages.ldappool.dist
+- python311Packages.openstacksdk
+- python311Packages.openstacksdk.dist
+- python311Packages.openstacksdk.man
+- python311Packages.os-client-config
+- python311Packages.os-client-config.dist
+- python311Packages.osc-lib
+- python311Packages.osc-lib.dist
+- python311Packages.osc-placement
+- python311Packages.osc-placement.dist
+- python311Packages.oslo-concurrency
+- python311Packages.oslo-concurrency.dist
+- python311Packages.oslo-config
+- python311Packages.oslo-config.dist
+- python311Packages.oslo-context
+- python311Packages.oslo-context.dist
+- python311Packages.oslo-db
+- python311Packages.oslo-db.dist
+- python311Packages.oslo-i18n
+- python311Packages.oslo-i18n.dist
+- python311Packages.oslo-log
+- python311Packages.oslo-log.dist
+- python311Packages.oslo-serialization
+- python311Packages.oslo-serialization.dist
+- python311Packages.oslo-utils
+- python311Packages.oslo-utils.dist
+- python311Packages.osprofiler
+- python311Packages.osprofiler.dist
+- python311Packages.prettytable
+- python311Packages.prettytable.dist
+- python311Packages.pyecharts
+- python311Packages.pyecharts.dist
+- python311Packages.pynx584
+- python311Packages.pynx584.dist
+- python311Packages.pyocd
+- python311Packages.pyocd-pemicro
+- python311Packages.pyocd-pemicro.dist
+- python311Packages.pyocd.dist
+- python311Packages.python-aodhclient
+- python311Packages.python-aodhclient.dist
+- python311Packages.python-cinderclient
+- python311Packages.python-cinderclient.dist
+- python311Packages.python-designateclient
+- python311Packages.python-designateclient.dist
+- python311Packages.python-jenkins
+- python311Packages.python-jenkins.dist
+- python311Packages.python-keystoneclient
+- python311Packages.python-keystoneclient.dist
+- python311Packages.python-neutronclient
+- python311Packages.python-neutronclient.dist
+- python311Packages.python-novaclient
+- python311Packages.python-novaclient.dist
+- python311Packages.python-octaviaclient
+- python311Packages.python-octaviaclient.dist
+- swiftclient (python311Packages.python-swiftclient)
+- swiftclient.dist (python311Packages.python-swiftclient.dist)
+- troveclient (python311Packages.python-troveclient)
+- troveclient.dist (python311Packages.python-troveclient.dist)
+- watcherclient (python311Packages.python-watcherclient)
+- watcherclient.dist (python311Packages.python-watcherclient.dist)
+- python311Packages.python-zaqarclient
+- python311Packages.python-zaqarclient.dist
+- zunclient (python311Packages.python-zunclient)
+- zunclient.dist (python311Packages.python-zunclient.dist)
+- python311Packages.slither-analyzer
+- python311Packages.slither-analyzer.dist
+- python311Packages.softlayer
+- python311Packages.softlayer.dist
+- python311Packages.spsdk
+- python311Packages.spsdk.dist
+- python311Packages.stestr
+- python311Packages.stestr.dist
+- python311Packages.swift
+- python311Packages.swift.dist
+- python311Packages.tempest
+- python311Packages.tempest.dist
+- python311Packages.tern
+- python311Packages.tern.dist
+- python311Packages.toggl-cli
+- python311Packages.toggl-cli.dist
+- python311Packages.woob
+- python311Packages.woob.dist
+- python312Packages.aigpy
+- python312Packages.aigpy.dist
+- python312Packages.aiosomecomfort
+- python312Packages.aiosomecomfort.dist
+- python312Packages.certbot-dns-ovh
+- python312Packages.certbot-dns-ovh.dist
+- python312Packages.chispa
+- python312Packages.chispa.dist
+- python312Packages.fiblary3-fork
+- python312Packages.fiblary3-fork.dist
+- python312Packages.insightface
+- python312Packages.insightface.dist
+- python312Packages.ipython-sql
+- python312Packages.ipython-sql.dist
+- python312Packages.jupysql
+- python312Packages.jupysql.dist
+- python312Packages.ldappool
+- python312Packages.ldappool.dist
+- python312Packages.prettytable
+- python312Packages.prettytable.dist
+- python312Packages.pyecharts
+- python312Packages.pyecharts.dist
+- python312Packages.pynx584
+- python312Packages.pynx584.dist
+- python312Packages.pyocd-pemicro
+- python312Packages.pyocd-pemicro.dist
+- slither-analyzer (python312Packages.slither-analyzer)
+- slither-analyzer.dist (python312Packages.slither-analyzer.dist)
+- python312Packages.softlayer
+- python312Packages.softlayer.dist
+- python312Packages.spsdk
+- python312Packages.spsdk.dist
+- python312Packages.tern
+- python312Packages.tern.dist
+- python312Packages.toggl-cli
+- python312Packages.toggl-cli.dist
+- python312Packages.woob
+- python312Packages.woob.dist
+- quark-engine
+- quark-engine.dist
+- reno
+- reno.dist
+- sigma-cli
+- sigma-cli.dist
+- skypilot
+- skypilot.dist
+- sr2t
+- sr2t.dist
+- tidal-dl
+- tidal-dl.dist
+- weevely

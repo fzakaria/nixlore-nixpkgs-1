@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] egl-wayland: 1.1.16 -> 1.1.17
-Date: Thu, 12 Dec 2024 15:20:14 +0000
-Message-ID: <363780.c2539265237@nixpkgs.nixlore.dev>
+Date: Thu, 12 Dec 2024 15:20:15 +0000
+Message-ID: <363780.c2539265388@nixpkgs.nixlore.dev>
 In-Reply-To: <363780@nixpkgs.nixlore.dev>
 References: <363780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363780#issuecomment-2539265237
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363780#issuecomment-2539265388
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

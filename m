@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nginx: don't disable IPC
-Date: Thu, 12 Dec 2024 12:40:00 +0000
-Message-ID: <360008.c2538795407@nixpkgs.nixlore.dev>
-In-Reply-To: <360008@nixpkgs.nixlore.dev>
-References: <360008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graphia: 4.2 -> 5.1
+Date: Thu, 12 Dec 2024 13:33:21 +0000
+Message-ID: <359615.merged.1734010401@nixpkgs.nixlore.dev>
+In-Reply-To: <359615@nixpkgs.nixlore.dev>
+References: <359615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360008#issuecomment-2538795407
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359615
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, because isolating which exact regex out of my config caused the issue was out of my available time.
+Merged into master as bd5480654800bcee37ed0851c65e7f55708fe596.

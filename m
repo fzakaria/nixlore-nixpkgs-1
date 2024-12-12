@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ungoogled-chromium: 131.0.6778.108-1 -> 131.0.6778.139-1
-Date: Thu, 12 Dec 2024 15:52:12 +0000
-Message-ID: <364545.c2539347275@nixpkgs.nixlore.dev>
-In-Reply-To: <364545@nixpkgs.nixlore.dev>
-References: <364545@nixpkgs.nixlore.dev>
+Subject: Re: systemd-networkd: Can't set dhcp hostname
+Date: Thu, 12 Dec 2024 15:58:01 +0000
+Message-ID: <364198.c2539361617@nixpkgs.nixlore.dev>
+In-Reply-To: <364198@nixpkgs.nixlore.dev>
+References: <364198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364545#issuecomment-2539347275
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/364198#issuecomment-2539361617
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #364639
+You can always inspect the config via `nixos-option system.nixos.distroId` (without flakes) or `nix eval FLAKE#nixosConfigurations.HOST.config.system.nixos.distroId` (with flakes)

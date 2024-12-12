@@ -1,81 +1,77 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pico-sdk: 2.0.0 -> 2.1.0
-Date: Thu, 12 Dec 2024 00:17:53 +0000
-Message-ID: <364401.patch.ca228f3532a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] picotool: 2.0.0 -> 2.1.0
+Date: Thu, 12 Dec 2024 00:17:54 +0000
+Message-ID: <364401.patch.8b1b464a8246@nixpkgs.nixlore.dev>
 In-Reply-To: <364401@nixpkgs.nixlore.dev>
 References: <364401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364401/commits/ca228f3532a62bdff22dcb921f771bfda90883d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364401/commits/8b1b464a82465ea7a2f1c2c8e2c50249d6606ce9
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pi/pico-sdk/package.nix | 31 +++++++++++++++++++---------
- 1 file changed, 21 insertions(+), 10 deletions(-)
+ pkgs/by-name/pi/picotool/package.nix | 35 +++++++++++++++++++---------
+ 1 file changed, 24 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/by-name/pi/pico-sdk/package.nix b/pkgs/by-name/pi/pico-sdk/package.nix
-index 28a1f2ba6d43..109f11ea04bf 100644
---- a/pkgs/by-name/pi/pico-sdk/package.nix
-+++ b/pkgs/by-name/pi/pico-sdk/package.nix
-@@ -3,6 +3,9 @@
-   stdenv,
-   fetchFromGitHub,
-   cmake,
+diff --git a/pkgs/by-name/pi/picotool/package.nix b/pkgs/by-name/pi/picotool/package.nix
+index 54a8b4f8e6d9..76460c9d24e5 100644
+--- a/pkgs/by-name/pi/picotool/package.nix
++++ b/pkgs/by-name/pi/picotool/package.nix
+@@ -7,17 +7,19 @@
+   libusb1,
+   pico-sdk,
+   mbedtls_2,
 +  versionCheckHook,
-+  nix-update-script,
-+  pico-sdk,
++  gitUpdater,
+ }:
  
-   # Options
- 
-@@ -14,18 +17,18 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "pico-sdk";
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "picotool";
 -  version = "2.0.0";
 +  version = "2.1.0";
  
    src = fetchFromGitHub {
      owner = "raspberrypi";
-     repo = "pico-sdk";
--    rev = finalAttrs.version;
+-    repo = pname;
+-    rev = version;
+-    sha256 = "sha256-z7EFk3qxg1PoKZQpUQqjhttZ2RkhhhiMdYc9TkXzkwk=";
++    repo = "picotool";
 +    tag = finalAttrs.version;
-     fetchSubmodules = withSubmodules;
-     hash =
--      if (withSubmodules) then
--        "sha256-fVSpBVmjeP5pwkSPhhSCfBaEr/FEtA82mQOe/cHFh0A="
-+      if withSubmodules then
-+        "sha256-nLn6H/P79Jbk3/TIowH2WqmHFCXKEy7lgs7ZqhqJwDM="
-       else
--        "sha256-d6mEjuG8S5jvJS4g8e90gFII3sEqUVlT2fgd9M9LUkA=";
-+        "sha256-QKc16Wnx2AvpM0/bklY8CnbsShVR1r5ejtRlvE8f8mM=";
++    hash = "sha256-aGhh19/dl6o/3hbmKJGVh22qSHeCqxST2PoWzxmc7KQ=";
    };
  
-   nativeBuildInputs = [ cmake ];
-@@ -42,11 +45,19 @@ stdenv.mkDerivation (finalAttrs: {
-     runHook postInstall
+   postPatch = ''
+@@ -42,12 +44,23 @@ stdenv.mkDerivation rec {
+     install -Dm444 ../udev/99-picotool.rules -t $out/etc/udev/rules.d
    '';
  
 -  meta = with lib; {
--    homepage = "https://github.com/raspberrypi/pico-sdk";
+-    homepage = "https://github.com/raspberrypi/picotool";
++  nativeInstallCheckInputs = [
++    versionCheckHook
++  ];
++  versionCheckProgramArg = [ "version" ];
++  doInstallCheck = true;
++
 +  passthru = {
-+    updateScript = nix-update-script { };
-+    tests = {
-+      withSubmodules = pico-sdk.override { withSubmodules = true; };
-+    };
++    updateScript = gitUpdater { };
 +  };
 +
 +  meta = {
-     description = "SDK provides the headers, libraries and build system necessary to write programs for the RP2040-based devices";
+     description = "Tool for interacting with RP2040/RP2350 device(s) in BOOTSEL mode, or with an RP2040/RP2350 binary";
++    homepage = "https://github.com/raspberrypi/picotool";
++    changelog = "https://github.com/raspberrypi/picotool/releases/tag/${finalAttrs.version}";
+     mainProgram = "picotool";
 -    license = licenses.bsd3;
 -    maintainers = with maintainers; [ muscaln ];
 -    platforms = platforms.unix;
-+    homepage = "https://github.com/raspberrypi/pico-sdk";
-+    changelog = "https://github.com/raspberrypi/pico-sdk/releases/tag/${finalAttrs.version}";
 +    license = lib.licenses.bsd3;
 +    maintainers = with lib.maintainers; [ muscaln ];
 +    platforms = lib.platforms.unix;
    };
- })
+-}
++})

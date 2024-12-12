@@ -1,15 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_lib2geom:_1.3_=E2=86=92_1.4?=
-Date: Wed, 11 Dec 2024 01:58:42 +0000
-Message-ID: <326652.closed.1733882322@nixpkgs.nixlore.dev>
-In-Reply-To: <326652@nixpkgs.nixlore.dev>
-References: <326652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sdl3: init at 3.1.8
+Date: Thu, 12 Dec 2024 19:26:30 +0000
+Message-ID: <326699.rc1882761991@nixpkgs.nixlore.dev>
+In-Reply-To: <326699.patch.f8db37f3a1bb@nixpkgs.nixlore.dev>
+References: <326699@nixpkgs.nixlore.dev> <326699.patch.f8db37f3a1bb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326652
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326699#discussion_r1882761991
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/sd/sdl3/package.nix b/pkgs/by-name/sd/sdl3/package.nix
+> @@ -0,0 +1,221 @@
+> [...]
+> +  wayland-scanner,
+> +  xorg,
+> +  zenity,
+> +  alsaSupport ? stdenv.hostPlatform.isLinux && !stdenv.hostPlatform.isAndroid,
+> +  dbusSupport ? stdenv.hostPlatform.isLinux && !stdenv.hostPlatform.isAndroid,
+> +  drmSupport ? stdenv.hostPlatform.isLinux && !stdenv.hostPlatform.isAndroid,
+> +  ibusSupport ? stdenv.hostPlatform.isUnix && !stdenv.hostPlatform.isDarwin,
+> +  jackSupport ? stdenv.hostPlatform.isLinux && !stdenv.hostPlatform.isAndroid,
+
+Does it actually cross-compile to this entire zoo of targets?

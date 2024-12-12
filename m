@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "dwt" <dwt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fiji: 20240614-2117 -> 20241114-1317
-Date: Thu, 12 Dec 2024 19:05:51 +0000
-Message-ID: <361288.merged.1734030351@nixpkgs.nixlore.dev>
-In-Reply-To: <361288@nixpkgs.nixlore.dev>
-References: <361288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] release-cross: replace x86_64-darwin with aarch64-darwin
+Date: Thu, 12 Dec 2024 19:31:05 +0000
+Message-ID: <361521.c2539848033@nixpkgs.nixlore.dev>
+In-Reply-To: <361521@nixpkgs.nixlore.dev>
+References: <361521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361288
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361521#issuecomment-2539848033
+X-GitHub-Login: dwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 33c6ddbc484f8a1b183d73078877737ffb8ebf07.
+This looks lovely, as it would make cross compilation from arm-darwin much faster.

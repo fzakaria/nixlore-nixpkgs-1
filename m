@@ -1,65 +1,94 @@
 From: "Ben Gamari" <ben@smart-cactus.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/30] hi
-Date: Thu, 12 Dec 2024 01:59:15 +0000
-Message-ID: <364423.patch.767ffedb9e26@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/30] rocmPackages_6.clang-ocl: Drop it
+Date: Thu, 12 Dec 2024 01:59:16 +0000
+Message-ID: <364423.patch.37a9517056d5@nixpkgs.nixlore.dev>
 In-Reply-To: <364423@nixpkgs.nixlore.dev>
 References: <364423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364423/commits/767ffedb9e26de244a285d5e9b02e726169d5b30
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364423/commits/37a9517056d59abeabdf24edf2c055596a7f803a
 X-GitHub-Login: bgamari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This package has been deprecated.
 ---
- pkgs/development/rocm-modules/6/llvm/base.nix         | 4 ++++
- pkgs/development/rocm-modules/6/llvm/stage-2/libc.nix | 4 ++++
- 2 files changed, 8 insertions(+)
+ .../rocm-modules/6/clang-ocl/default.nix      | 42 -------------------
+ pkgs/development/rocm-modules/6/default.nix   |  7 +---
+ 2 files changed, 2 insertions(+), 47 deletions(-)
+ delete mode 100644 pkgs/development/rocm-modules/6/clang-ocl/default.nix
 
-diff --git a/pkgs/development/rocm-modules/6/llvm/base.nix b/pkgs/development/rocm-modules/6/llvm/base.nix
-index 96b8efd06df7..4e30fe85971a 100644
---- a/pkgs/development/rocm-modules/6/llvm/base.nix
-+++ b/pkgs/development/rocm-modules/6/llvm/base.nix
-@@ -38,6 +38,7 @@
-     else "check-all"
-   )
- )]
-+, extraInstallTargets ? [ ]
- , extraPostInstall ? ""
- , hardeningDisable ? [ ]
- , requiredSystemFeatures ? [ ]
-@@ -119,6 +120,7 @@ in stdenv.mkDerivation (finalAttrs: {
-   ] ++ lib.optionals (targetDir == "runtimes") [
-     # https://github.com/llvm/llvm-project/issues/98440
-     "-DCXX_SUPPORTS_NOSTDLIBXX_FLAG=OFF"
-+    "-DLLVM_LIBC_FULL_BUILD=ON"
-   ] ++ lib.optionals finalAttrs.passthru.isLLVM [
-     "-DLLVM_INSTALL_UTILS=ON"
-     "-DLLVM_INSTALL_GTEST=ON"
-@@ -141,6 +143,8 @@ in stdenv.mkDerivation (finalAttrs: {
-     chmod -R u+w .
-   '';
+diff --git a/pkgs/development/rocm-modules/6/clang-ocl/default.nix b/pkgs/development/rocm-modules/6/clang-ocl/default.nix
+deleted file mode 100644
+index d6850eccd9b0..000000000000
+--- a/pkgs/development/rocm-modules/6/clang-ocl/default.nix
++++ /dev/null
+@@ -1,42 +0,0 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-, rocmUpdateScript
+-, cmake
+-, rocm-cmake
+-, rocm-device-libs
+-}:
+-
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "clang-ocl";
+-  version = "6.1.2";
+-
+-  src = fetchFromGitHub {
+-    owner = "ROCm";
+-    repo = "clang-ocl";
+-    rev = "rocm-${finalAttrs.version}";
+-    hash = "sha256-rf40IXxJH6ZppgIXLOtvwj/B26as3CjlopS/Qx7exJ8=";
+-  };
+-
+-  nativeBuildInputs = [
+-    cmake
+-    rocm-cmake
+-  ];
+-
+-  buildInputs = [ rocm-device-libs ];
+-
+-  passthru.updateScript = rocmUpdateScript {
+-    name = finalAttrs.pname;
+-    owner = finalAttrs.src.owner;
+-    repo = finalAttrs.src.repo;
+-  };
+-
+-  meta = with lib; {
+-    description = "OpenCL compilation with clang compiler";
+-    homepage = "https://github.com/ROCm/clang-ocl";
+-    license = with licenses; [ mit ];
+-    maintainers = teams.rocm.members;
+-    platforms = platforms.linux;
+-    broken = versions.minor finalAttrs.version != versions.minor stdenv.cc.version || versionAtLeast finalAttrs.version "7.0.0";
+-  };
+-})
+diff --git a/pkgs/development/rocm-modules/6/default.nix b/pkgs/development/rocm-modules/6/default.nix
+index 167a9520be05..08d9062cd22a 100644
+--- a/pkgs/development/rocm-modules/6/default.nix
++++ b/pkgs/development/rocm-modules/6/default.nix
+@@ -60,10 +60,7 @@ in rec {
+     stdenv = llvm.rocmClangStdenv;
+   };
  
-+  installTargets = lib.concatStringsSep " " ([ "install" ] ++ extraInstallTargets);
-+
-   postPatch = ''
-     cd ${targetDir}
-   '' + lib.optionalString finalAttrs.passthru.isLLVM ''
-diff --git a/pkgs/development/rocm-modules/6/llvm/stage-2/libc.nix b/pkgs/development/rocm-modules/6/llvm/stage-2/libc.nix
-index 9f6f9b30ad81..46077c1b4363 100644
---- a/pkgs/development/rocm-modules/6/llvm/stage-2/libc.nix
-+++ b/pkgs/development/rocm-modules/6/llvm/stage-2/libc.nix
-@@ -27,8 +27,12 @@ callPackage ../base.nix rec {
+-  clang-ocl = callPackage ./clang-ocl {
+-    inherit rocmUpdateScript rocm-cmake rocm-device-libs;
+-    stdenv = llvm.rocmClangStdenv;
+-  };
++  clang-ocl = throw "clang-ocl has been deprecated";
  
-     # These tests fails
-     export GTEST_FILTER="*:-nan*_test:-utils_test"
-+
-+    substituteInPlace ../libc/utils/HdrGen/CMakeLists.txt \
-+      --replace-fail LibcTableGenUtil "LibcTableGenUtil ncurses"
-   '';
+   # Unfree
+   hsa-amd-aqlprofile-bin = callPackage ./hsa-amd-aqlprofile-bin {
+@@ -260,7 +257,7 @@ in rec {
+   };
  
-+  extraInstallTargets = [ "install-libc-headers" ];
-   checkTargets = [ "check-${targetName}" ];
-   hardeningDisable = [ "fortify" ]; # Prevent `error: "Assumed value of MB_LEN_MAX wrong"`
- }
+   miopen = callPackage ./miopen {
+-    inherit rocmUpdateScript rocm-cmake rocblas clang-ocl composable_kernel rocm-comgr clr rocm-docs-core half roctracer;
++    inherit rocmUpdateScript rocm-cmake rocblas composable_kernel rocm-comgr clr rocm-docs-core half roctracer;
+     inherit (llvm) clang-tools-extra;
+     stdenv = llvm.rocmClangStdenv;
+     rocmlir = rocmlir-rock;

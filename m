@@ -1,47 +1,52 @@
-From: "ghthor" <ghthor@users.noreply.github.com>
+From: "Will Owens" <ghthor@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] remmina: enable gvnc plugin
-Date: Thu, 12 Dec 2024 14:16:18 +0000
-Message-ID: <364609@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] remmina: enable gvnc plugin
+Date: Thu, 12 Dec 2024 14:16:19 +0000
+Message-ID: <364609.patch.7725b666cb86@nixpkgs.nixlore.dev>
+In-Reply-To: <364609@nixpkgs.nixlore.dev>
+References: <364609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364609
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364609/commits/7725b666cb86e4557f7467a36a522344fee6b704
 X-GitHub-Login: ghthor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The Gtk-VNC plugin has broader VNC protocol support so including it can be useful when connecting to VNC servers that the VNC plugin does not gel with.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The Gtk-VNC pluging has broader VNC protocol support so including it can
+be useful when connecting to VNC servers that the VNC plugin does not
+gel with.
 ---
+ pkgs/applications/networking/remote/remmina/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/364609
-base-commit: 1518c6c6fde2a3d0b0c0ed45bb183131d6da60ff
+diff --git a/pkgs/applications/networking/remote/remmina/default.nix b/pkgs/applications/networking/remote/remmina/default.nix
+index 69f773163d0a..ff46e72a6f70 100644
+--- a/pkgs/applications/networking/remote/remmina/default.nix
++++ b/pkgs/applications/networking/remote/remmina/default.nix
+@@ -41,6 +41,8 @@
+   wayland,
+   # The themes here are soft dependencies; only icons are missing without them.
+   adwaita-icon-theme,
++  withGtkVnc ? stdenv.hostPlatform.isLinux,
++  gtk-vnc,
+   withKf5Wallet ? stdenv.hostPlatform.isLinux,
+   libsForQt5,
+   withLibsecret ? stdenv.hostPlatform.isLinux,
+@@ -104,6 +106,7 @@ stdenv.mkDerivation (finalAttrs: {
+       libappindicator-gtk3
+       libdbusmenu-gtk3
+     ]
++    ++ lib.optionals withGtkVnc [ gtk-vnc ]
+     ++ lib.optionals withLibsecret [ libsecret ]
+     ++ lib.optionals withKf5Wallet [ libsForQt5.kwallet ]
+     ++ lib.optionals withWebkitGtk [ webkitgtk_4_1 ]
+@@ -119,6 +122,9 @@ stdenv.mkDerivation (finalAttrs: {
+       "-DWITH_LIBSECRET=${if withLibsecret then "ON" else "OFF"}"
+       "-DWITH_WEBKIT2GTK=${if withWebkitGtk then "ON" else "OFF"}"
+     ]
++    ++ lib.optionals withGtkVnc [
++      "-DWITH_GVNC=ON"
++    ]
+     ++ lib.optionals stdenv.hostPlatform.isDarwin [
+       "-DHAVE_LIBAPPINDICATOR=OFF"
+       "-DWITH_CUPS=OFF"

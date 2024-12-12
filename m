@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libopenmpt: 0.7.11 -> 0.7.12
-Date: Thu, 12 Dec 2024 17:29:27 +0000
-Message-ID: <360991.c2539577282@nixpkgs.nixlore.dev>
-In-Reply-To: <360991@nixpkgs.nixlore.dev>
-References: <360991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stripe-cli: 1.21.10 -> 1.22.0
+Date: Thu, 12 Dec 2024 21:21:23 +0000
+Message-ID: <361049.r2500803549@nixpkgs.nixlore.dev>
+In-Reply-To: <361049@nixpkgs.nixlore.dev>
+References: <361049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360991#issuecomment-2539577282
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361049#pullrequestreview-2500803549
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-24.11`:
-- #364663
+Approved.
+
+Reviewed-by: 06kellyjac <06kellyjac@users.noreply.github.com>

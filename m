@@ -1,17 +1,37 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/pay-respects: add `runtimeRules` and `aiIntegration` options
-Date: Wed, 11 Dec 2024 19:02:43 +0000
-Message-ID: <357425.c2536880688@nixpkgs.nixlore.dev>
-In-Reply-To: <357425@nixpkgs.nixlore.dev>
-References: <357425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ente-auth: 4.0.2 -> 4.1.6
+Date: Thu, 12 Dec 2024 10:51:27 +0000
+Message-ID: <357503.r2498928020@nixpkgs.nixlore.dev>
+In-Reply-To: <357503@nixpkgs.nixlore.dev>
+References: <357503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357425#issuecomment-2536880688
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357503#pullrequestreview-2498928020
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Should the core and the modules split into multiple packages?
+Approved.
 
-I'm not the best at packaging rust monorepos, but I think I can do that. Also need to update this to 0.6.3 anyways so might as well.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 357503`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 3 packages built:
+
+- ente-auth
+- ente-auth.debug
+- ente-auth.pubcache
+
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>

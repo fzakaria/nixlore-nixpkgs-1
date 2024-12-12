@@ -1,22 +1,19 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python312Packages.{jax,jaxlib}: 0.4.28 -> 0.4.38; use jaxlib-bin by default
-Date: Thu, 12 Dec 2024 05:44:49 +0000
-Message-ID: <363130.c2537867021@nixpkgs.nixlore.dev>
-In-Reply-To: <363130@nixpkgs.nixlore.dev>
-References: <363130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyperv-daemons: remove python2
+Date: Thu, 12 Dec 2024 07:33:20 +0000
+Message-ID: <363553.r2498082679@nixpkgs.nixlore.dev>
+In-Reply-To: <363553@nixpkgs.nixlore.dev>
+References: <363553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363130#issuecomment-2537867021
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363553#pullrequestreview-2498082679
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Trying to "build" jaxlib with cudaSupport enabled gives:
+Approved.
 
-Looks like we can just remove it from `pythonImportsChecks` then. I forget why we had it there in the first place... perhaps that's worth figuring out
+4.19 is not an LTS branch (anymore): https://www.kernel.org/category/releases.html
 
-EDIT: bingo 
-https://github.com/NixOS/nixpkgs/blob/c630658157bbbef4619c2119859b9ca27cfd3c1e/pkgs/development/python-modules/jaxlib/default.nix#L484
-
-I think we can safely get rid of it now
+Reviewed-by: Mindavi <Mindavi@users.noreply.github.com>

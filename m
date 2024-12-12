@@ -1,16 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] coqPackages.hierarchy-builder: 1.7.0 -> 1.7.1
-Date: Thu, 12 Dec 2024 09:06:16 +0000
-Message-ID: <362647.c2538274677@nixpkgs.nixlore.dev>
-In-Reply-To: <362647@nixpkgs.nixlore.dev>
-References: <362647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mautrix-gmessages: init at 0.5.2
+Date: Thu, 12 Dec 2024 13:18:03 +0000
+Message-ID: <362958.rc1882046399@nixpkgs.nixlore.dev>
+In-Reply-To: <362958.patch.247f3f8da7db@nixpkgs.nixlore.dev>
+References: <362958@nixpkgs.nixlore.dev> <362958.patch.247f3f8da7db@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362647#issuecomment-2538274677
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362958#discussion_r1882046399
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #364521
+> diff --git a/pkgs/by-name/ma/mautrix-gmessages/package.nix b/pkgs/by-name/ma/mautrix-gmessages/package.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +  };
+> +
+> +  vendorHash = "sha256-8KexkPsRqzlVeYMF0dVgDMS38zQ3i+erQgsdgHDOCF0=";
+> +
+> +  buildInputs = lib.optional (!withGoolm) olm;
+> +  tags = lib.optional withGoolm "goolm";
+> +
+> +  doCheck = false;
+
+Indicate reason like
+
+```suggestion
+  doCheck = false; # Require network access
+```

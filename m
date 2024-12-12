@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] geminicommit: init at 0.1.0, minipom: init at 0.9.4
-Date: Thu, 12 Dec 2024 05:56:51 +0000
-Message-ID: <331478.c2537881439@nixpkgs.nixlore.dev>
-In-Reply-To: <331478@nixpkgs.nixlore.dev>
-References: <331478@nixpkgs.nixlore.dev>
+Subject: Re: OrganicMaps shows only black screen
+Date: Thu, 12 Dec 2024 13:42:47 +0000
+Message-ID: <331344.c2538985264@nixpkgs.nixlore.dev>
+In-Reply-To: <331344@nixpkgs.nixlore.dev>
+References: <331344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331478#issuecomment-2537881439
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331344#issuecomment-2538985264
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM. Please squash the commits for each package :)
+The fix is Nixpkgs master. You can track the progress here for: [NixOS 24.11](https://nixpk.gs/pr-tracker.html?pr=364342) and [NixOS unstable](https://nixpk.gs/pr-tracker.html?pr=363616).

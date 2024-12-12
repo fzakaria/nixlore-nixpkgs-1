@@ -1,53 +1,51 @@
-From: =?utf-8?q?=E8=8E=AF=E5=87=9B?= <1348292515a@gmail.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] waylyrics: 0.3.16 -> 0.3.20
-Date: Thu, 12 Dec 2024 15:29:28 +0000
-Message-ID: <364626.patch.283ad01fcd9f@nixpkgs.nixlore.dev>
-In-Reply-To: <364626@nixpkgs.nixlore.dev>
-References: <364626@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] matomo: default to 5.x, drop 4.x, 5.1.2 -> 5.2.0
+Date: Thu, 12 Dec 2024 15:30:21 +0000
+Message-ID: <364627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364626/commits/283ad01fcd9f2741a84ba487e233e25c0f86200f
-X-GitHub-Login: mokurin000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364627
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wa/waylyrics/package.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+Changelog for 5.2.0: https://matomo.org/changelog/matomo-5-2-0/
 
-diff --git a/pkgs/by-name/wa/waylyrics/package.nix b/pkgs/by-name/wa/waylyrics/package.nix
-index d7d6bad52b10..5cb339592e66 100644
---- a/pkgs/by-name/wa/waylyrics/package.nix
-+++ b/pkgs/by-name/wa/waylyrics/package.nix
-@@ -10,16 +10,18 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "waylyrics";
--  version = "0.3.16";
-+  version = "0.3.20";
- 
-   src = fetchFromGitHub {
-     owner = "waylyrics";
-     repo = "waylyrics";
-     rev = "v${version}";
--    hash = "sha256-/hwx4fe1yjfsLYxsQkUMXrqWhAgp/VJ74N1eSiXuJ54=";
-+    hash = "sha256-NDdZH33tkY+TgDLkT7r+M9uHCeE9/NRQgVZhJ7EuxEc=";
-   };
- 
--  cargoHash = "sha256-Os7djeTDChNWXWbmDuJWJnf7E+U/V14Jg4cLOMAKhu4=";
-+  useFetchCargoVendor = true;
-+
-+  cargoHash = "sha256-dTyUPLwDcT2b3Kw4Q7/DyX6YfFcaOeDq6CCUpG9QUQQ=";
- 
-   nativeBuildInputs = [
-     pkg-config
-@@ -31,6 +33,8 @@ rustPlatform.buildRustPackage rec {
-   ];
- 
-   checkFlags = [
-+    "--skip=tests::lrclib_lyric::get_lrclib_lyric" # Requires network access
-+    "--skip=tests::lrclib_lyric::search_lrclib_lyric" # Requires network access
-     "--skip=tests::netease_lyric::get_netease_lyric" # Requires network access
-   ];
- 
+Making Matomo 5.x the default for `matomo` as Matomo 4 reaches EOL on December 19, 2024.
+
+Also see the according PRs for [24.05](https://github.com/NixOS/nixpkgs/pull/364642) and [24.11](https://github.com/NixOS/nixpkgs/pull/364633).
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [x] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/364627
+base-commit: 4c092f5bcdce63a3dc61862396ed1114622c9e35

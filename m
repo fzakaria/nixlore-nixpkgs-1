@@ -1,19 +1,15 @@
-From: "kusold" <kusold@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/couchdb: Add support for additional config files
-Date: Thu, 12 Dec 2024 13:51:13 +0000
-Message-ID: <358006.rc1882165592@nixpkgs.nixlore.dev>
-In-Reply-To: <358006.rc1853219574@nixpkgs.nixlore.dev>
-References: <358006@nixpkgs.nixlore.dev> <358006.rc1853219574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu: 9.1.1 -> 9.1.2
+Date: Thu, 12 Dec 2024 19:45:29 +0000
+Message-ID: <357770.merged.1734032729@nixpkgs.nixlore.dev>
+In-Reply-To: <357770@nixpkgs.nixlore.dev>
+References: <357770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358006#discussion_r1882165592
-X-GitHub-Login: kusold
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357770
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/databases/couchdb.nix b/nixos/modules/services/databases/couchdb.nix
-> @@ -134,6 +151,13 @@ in {
->            Extra configuration. Overrides any other configuration.
-
-I didn't remove any options, I changed the type of the existing option. Should I have created a new option instead?
+Merged into master as a5c345b6d5e2d7d0e0a8c336a2bd6a0a42ea7623.

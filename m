@@ -1,15 +1,17 @@
-From: "Redhawk18" <Redhawk18@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Ollama does not use custom directory
-Date: Thu, 12 Dec 2024 03:11:24 +0000
-Message-ID: <357604.c2537711930@nixpkgs.nixlore.dev>
-In-Reply-To: <357604@nixpkgs.nixlore.dev>
-References: <357604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pot: 0.9.4 -> 0.9.5
+Date: Thu, 12 Dec 2024 13:37:55 +0000
+Message-ID: <357577.c2538963159@nixpkgs.nixlore.dev>
+In-Reply-To: <357577@nixpkgs.nixlore.dev>
+References: <357577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357604#issuecomment-2537711930
-X-GitHub-Login: Redhawk18
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357577#issuecomment-2538963159
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay I wasn't crazy, thanks.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4951

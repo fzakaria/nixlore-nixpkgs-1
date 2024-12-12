@@ -1,45 +1,120 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "Reno Dakota" <paparodeo@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] uwimap: gcc-14 fixes
-Date: Thu, 12 Dec 2024 22:35:06 +0000
-Message-ID: <364738@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] uwimap: gcc-14 fixes
+Date: Thu, 12 Dec 2024 22:35:07 +0000
+Message-ID: <364738.patch.41b71c40824d@nixpkgs.nixlore.dev>
+In-Reply-To: <364738@nixpkgs.nixlore.dev>
+References: <364738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364738
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364738/commits/41b71c40824d789f76397c984c0b6779666c6ff9
 X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/uw/uwimap/gcc-14-fix.diff | 57 ++++++++++++++++++++++++++
+ pkgs/by-name/uw/uwimap/package.nix     | 24 ++++++++---
+ 2 files changed, 76 insertions(+), 5 deletions(-)
+ create mode 100644 pkgs/by-name/uw/uwimap/gcc-14-fix.diff
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/364738
-base-commit: b492c3439ecffc33b89b9aaeaa2baf9d18f26ba4
+diff --git a/pkgs/by-name/uw/uwimap/gcc-14-fix.diff b/pkgs/by-name/uw/uwimap/gcc-14-fix.diff
+new file mode 100644
+index 000000000000..1cf39630f4b1
+--- /dev/null
++++ b/pkgs/by-name/uw/uwimap/gcc-14-fix.diff
+@@ -0,0 +1,57 @@
++diff --git a/src/mtest/mtest.c b/src/mtest/mtest.c
++index 69af568..8278c60 100644
++--- a/src/mtest/mtest.c
+++++ b/src/mtest/mtest.c
++@@ -39,6 +39,8 @@
++ #include "c-client.h"
++ #include "imap4r1.h"
++ 
+++char *gets(char *s);
+++
++ /* Excellent reasons to hate ifdefs, and why my real code never uses them */
++ 
++ #ifndef unix
++diff --git a/src/osdep/unix/flocklnx.c b/src/osdep/unix/flocklnx.c
++index ca0112a..f4366ee 100644
++--- a/src/osdep/unix/flocklnx.c
+++++ b/src/osdep/unix/flocklnx.c
++@@ -32,6 +32,7 @@
++ #ifndef NFS_SUPER_MAGIC
++ #define NFS_SUPER_MAGIC 0x6969
++ #endif
+++#include "flocklnx.h"
++ 
++ int safe_flock (int fd,int op)
++ {
++diff --git a/src/osdep/unix/flocklnx.h b/src/osdep/unix/flocklnx.h
++new file mode 100644
++index 0000000..03a71f7
++--- /dev/null
+++++ b/src/osdep/unix/flocklnx.h
++@@ -0,0 +1,2 @@
+++
+++int safe_flock (int fd,int op);
++diff --git a/src/osdep/unix/os_lnx.h b/src/osdep/unix/os_lnx.h
++index b5f39ff..963765c 100644
++--- a/src/osdep/unix/os_lnx.h
+++++ b/src/osdep/unix/os_lnx.h
++@@ -60,6 +60,7 @@
++ #define flock safe_flock
++ 
++ 
+++#include "flocklnx.h"
++ #include "env_unix.h"
++ #include "fs.h"
++ #include "ftl.h"
++diff --git a/src/osdep/unix/os_slx.h b/src/osdep/unix/os_slx.h
++index b5f39ff..963765c 100644
++--- a/src/osdep/unix/os_slx.h
+++++ b/src/osdep/unix/os_slx.h
++@@ -60,6 +60,7 @@
++ #define flock safe_flock
++ 
++ 
+++#include "flocklnx.h"
++ #include "env_unix.h"
++ #include "fs.h"
++ #include "ftl.h"
+diff --git a/pkgs/by-name/uw/uwimap/package.nix b/pkgs/by-name/uw/uwimap/package.nix
+index 86a6e1b0cee7..7c2095f25959 100644
+--- a/pkgs/by-name/uw/uwimap/package.nix
++++ b/pkgs/by-name/uw/uwimap/package.nix
+@@ -38,13 +38,27 @@ stdenv.mkDerivation rec {
+     # Required to build with newer versions of clang. Fixes call to undeclared functions errors
+     # and incompatible function pointer conversions.
+     ./clang-fix.patch
++    ./gcc-14-fix.diff
+   ];
+ 
+-  postPatch = ''
+-    sed -i src/osdep/unix/Makefile -e 's,/usr/local/ssl,${openssl.dev},'
+-    sed -i src/osdep/unix/Makefile -e 's,^SSLCERTS=.*,SSLCERTS=/etc/ssl/certs,'
+-    sed -i src/osdep/unix/Makefile -e 's,^SSLLIB=.*,SSLLIB=${lib.getLib openssl}/lib,'
+-  '';
++  postPatch =
++    ''
++      sed -i src/osdep/unix/Makefile -e 's,/usr/local/ssl,${openssl.dev},'
++      sed -i src/osdep/unix/Makefile -e 's,^SSLCERTS=.*,SSLCERTS=/etc/ssl/certs,'
++      sed -i src/osdep/unix/Makefile -e 's,^SSLLIB=.*,SSLLIB=${lib.getLib openssl}/lib,'
++    ''
++    # utime takes a struct utimbuf rather than an array of time_t[2]
++    # convert time_t tp[2] to a struct utimbuf where
++    # tp[0] -> tp.actime and tp[1] -> tp.modtime, where actime and modtime are
++    # type time_t.
++    + ''
++      sed -i \
++        -e 's/time_t tp\[2]/struct utimbuf tp/' \
++        -e 's/\<tp\[0]/tp.actime/g' \
++        -e 's/\<tp\[1]/tp.modtime/g' \
++        -e 's/\(utime *([-a-z>]*\),tp)/\1,\&tp)/' \
++        src/osdep/unix/{mbx.c,mh.c,mmdf.c,mtx.c,mx.c,tenex.c,unix.c}
++    '';
+ 
+   preConfigure = ''
+     makeFlagsArray+=("ARRC=${stdenv.cc.targetPrefix}ar rc")

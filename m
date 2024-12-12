@@ -1,24 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gping: 1.17.3 -> 1.18.0
-Date: Thu, 12 Dec 2024 01:53:05 +0000
-Message-ID: <356624.c2537575151@nixpkgs.nixlore.dev>
-In-Reply-To: <356624@nixpkgs.nixlore.dev>
-References: <356624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] treewide: load structured attributes in all bash builders consistently
+Date: Thu, 12 Dec 2024 02:01:26 +0000
+Message-ID: <357053.c2537585367@nixpkgs.nixlore.dev>
+In-Reply-To: <357053@nixpkgs.nixlore.dev>
+References: <357053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356624#issuecomment-2537575151
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357053#issuecomment-2537585367
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+> We could also consider somehow making the distinction between "version needed for eval" and "version needed for building", because we'll leave the former at 2.3, but the latter will be 2.15.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.11
-git worktree add -d .worktree/backport-356624-to-release-24.11 origin/release-24.11
-cd .worktree/backport-356624-to-release-24.11
-git switch --create backport-356624-to-release-24.11
-git cherry-pick -x b143a809ea1d6ef1a7deb0c3cef895256fc91171
-```
+I'm pretty opposed to this split. It's not clear to me it provides any value. The Nix deprecation story is messy enough as it is. If we bump lib/minver.nix, it should be a thorough bump, I think.
+
+For another thread/PR, though, I suppose.

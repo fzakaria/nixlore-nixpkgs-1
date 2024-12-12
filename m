@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "soywod" <soywod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] htmldoc: 1.9.19 -> 1.9.20
-Date: Thu, 12 Dec 2024 19:15:41 +0000
-Message-ID: <363799.merged.1734030941@nixpkgs.nixlore.dev>
-In-Reply-To: <363799@nixpkgs.nixlore.dev>
-References: <363799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] himalaya: 1.0.0-beta.4 -> 1.0.0
+Date: Thu, 12 Dec 2024 20:06:09 +0000
+Message-ID: <363649.c2539911633@nixpkgs.nixlore.dev>
+In-Reply-To: <363649@nixpkgs.nixlore.dev>
+References: <363649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363799
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363649#issuecomment-2539911633
+X-GitHub-Login: soywod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as aa0e0be8e0a9369b9e808ae1683ae50024340e46.
+> This failed to build on my `aarch64-linux` machine because it seems to be looking for a gpg library:
+
+Interesting, I did not think at all about `dev-dependencies` interfering with tests. As I initially said, all the heavy work is done lib side so better to just skip the check phase. Thank you for pointing it out, I'll push a fix.

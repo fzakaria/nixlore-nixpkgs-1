@@ -1,15 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minion: init at 3.0.12
-Date: Thu, 12 Dec 2024 08:47:25 +0000
-Message-ID: <350303.merged.1733993245@nixpkgs.nixlore.dev>
-In-Reply-To: <350303@nixpkgs.nixlore.dev>
-References: <350303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib/types: make pattern of strMatching accessible
+Date: Thu, 12 Dec 2024 15:42:23 +0000
+Message-ID: <350467.c2539321193@nixpkgs.nixlore.dev>
+In-Reply-To: <350467@nixpkgs.nixlore.dev>
+References: <350467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350303
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350467#issuecomment-2539321193
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b43be1d51804a9c77f791ed1c097d5f2eda9414c.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/use-cases-of-option-type-internals/57317/1

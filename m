@@ -1,79 +1,32 @@
-From: "ob7" <dev@ob7.us>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tenere: init at 0.11.2 (#363556)
-Date: Thu, 12 Dec 2024 11:55:43 +0000
-Message-ID: <364564.patch.bffdc9fcae09@nixpkgs.nixlore.dev>
-In-Reply-To: <364564@nixpkgs.nixlore.dev>
-References: <364564@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ci/eval: Avoid noise for failing attribute evals
+Date: Thu, 12 Dec 2024 11:56:00 +0000
+Message-ID: <364565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364564/commits/bffdc9fcae090bd5638ec61fac0f3a76e9e635d5
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364565
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* maintainers: add ob7
+It's currently annoying to see the actual failure in the attrs step, because `time -v` displays like 20 lines, which get repeated, therefore requiring you to scroll up most of the time:
+https://github.com/NixOS/nixpkgs/actions/runs/12290298121/job/34297218345#step:5:794
 
-* tenere: init at 0.11.2-0f3181a
+This commit fixes that by only displaying the most important stats, the same ones as the chunked system-specific evals.
 
-Terminal interface for large language models (LLMs). Adds a new package
-that provides a TUI for interacting with LLM services like Ollama.
+## Things done
+- [x] Tested: https://github.com/tweag/nixpkgs/pull/108, see the [improved error here](https://github.com/tweag/nixpkgs/actions/runs/12295902817/job/34313770481?pr=108)
 
-https://github.com/pythops/tenere
-(cherry picked from commit 0fc40be15941fe3ac1d01e379b61907d8770fede)
 ---
- maintainers/maintainer-list.nix    |  7 +++++++
- pkgs/by-name/te/tenere/package.nix | 26 ++++++++++++++++++++++++++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/by-name/te/tenere/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 58c68ee5b3ee..3b1da0729580 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -16180,6 +16180,13 @@
-     github = "oaksoaj";
-     githubId = 103952141;
-   };
-+  ob7 = {
-+    name = "ob7";
-+    email = "dev@ob7.us";
-+    github = "ob7";
-+    githubId = 6877929;
-+    keys = [ { fingerprint = "5C1C 0251 FA85 8C62 0E96  7AC5 2766 5625 0571 34E4"; } ];
-+  };
-   obadz = {
-     email = "obadz-nixos@obadz.com";
-     github = "obadz";
-diff --git a/pkgs/by-name/te/tenere/package.nix b/pkgs/by-name/te/tenere/package.nix
-new file mode 100644
-index 000000000000..fd2a56b74331
---- /dev/null
-+++ b/pkgs/by-name/te/tenere/package.nix
-@@ -0,0 +1,26 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+}:
-+rustPlatform.buildRustPackage rec {
-+  pname = "tenere";
-+  version = "0.11.2-unstable-2024-12-05";
-+  src = fetchFromGitHub {
-+    owner = "pythops";
-+    repo = "tenere";
-+    rev = "0f3181ab23066aa69aa4fec387a7e16578078179";
-+    hash = "sha256-HKPCX0bmXkB3LwvgE1li3dlWTgpW5CXuWZNq3mFY6FY=";
-+  };
-+  cargoHash = "sha256-u6QCs3RaLeRoVfhRzUG7wwx7kd0O3KyiC5vhZ3mE7UM=";
-+
-+  requiredSystemFeatures = [ "big-parallel" ]; # for fat LTO from upstream
-+
-+  meta = {
-+    description = "Terminal interface for large language models (LLMs)";
-+    homepage = "https://github.com/pythops/tenere";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [ ob7 ];
-+    mainProgram = "tenere";
-+  };
-+}
+This work is funded by [Tweag](https://tweag.io) and [Antithesis](https://antithesis.com/) :sparkles:
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/364565
+base-commit: f0a890dfa5ed6644a322f4c3105f5a17242df4d6

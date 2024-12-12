@@ -1,38 +1,31 @@
 From: "Ben Gamari" <ben@smart-cactus.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/30] drop clang-ocl
-Date: Thu, 12 Dec 2024 01:59:19 +0000
-Message-ID: <364423.patch.529a990e2c0f@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/30] clr: Update
+Date: Thu, 12 Dec 2024 01:59:20 +0000
+Message-ID: <364423.patch.c4ea2ce44e5b@nixpkgs.nixlore.dev>
 In-Reply-To: <364423@nixpkgs.nixlore.dev>
 References: <364423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364423/commits/529a990e2c0f3e7e10308ad63c58ba8b0bfea0ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364423/commits/c4ea2ce44e5b936e1f84469c3da72b26509c49fd
 X-GitHub-Login: bgamari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/rocm-modules/6/miopen/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/development/rocm-modules/6/clr/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/rocm-modules/6/miopen/default.nix b/pkgs/development/rocm-modules/6/miopen/default.nix
-index 76cab2267362..2c06a9ee6edf 100644
---- a/pkgs/development/rocm-modules/6/miopen/default.nix
-+++ b/pkgs/development/rocm-modules/6/miopen/default.nix
-@@ -11,7 +11,6 @@
- , rocmlir
- , clr
- , clang-tools-extra
--, clang-ocl
- , composable_kernel
- , frugally-deep
- , rocm-docs-core
-@@ -142,7 +141,6 @@ in stdenv.mkDerivation (finalAttrs: {
-   buildInputs = [
-     rocblas
-     rocmlir
--    clang-ocl
-     composable_kernel
-     half
-     boost
+diff --git a/pkgs/development/rocm-modules/6/clr/default.nix b/pkgs/development/rocm-modules/6/clr/default.nix
+index 218a07ffa545..37bfcdbac030 100644
+--- a/pkgs/development/rocm-modules/6/clr/default.nix
++++ b/pkgs/development/rocm-modules/6/clr/default.nix
+@@ -49,7 +49,7 @@ in stdenv.mkDerivation (finalAttrs: {
+     owner = "ROCm";
+     repo = "clr";
+     rev = "rocm-${finalAttrs.version}";
+-    hash = "";
++    hash = "sha256-VFf0kC3mrwiRLY7WWSkCJ/dr9oMNzK2hJocZ55Jwq7o=";
+   };
+ 
+   nativeBuildInputs = [

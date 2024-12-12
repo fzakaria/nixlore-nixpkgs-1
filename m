@@ -1,15 +1,20 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] concessio: init at 0.1.9
-Date: Thu, 12 Dec 2024 09:54:34 +0000
-Message-ID: <364116.merged.1733997274@nixpkgs.nixlore.dev>
-In-Reply-To: <364116@nixpkgs.nixlore.dev>
-References: <364116@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] concessio: init at 0.1.9
+Date: Thu, 12 Dec 2024 09:55:06 +0000
+Message-ID: <364529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364116
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364529
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b011ad12d5d0e00c67dfafa948edc091b7453da5.
+Bot-based backport to `release-24.11`, triggered by a label in #364116.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/364529
+base-commit: 232faf4bb33790ee58c12784a850e11a862ffcc0

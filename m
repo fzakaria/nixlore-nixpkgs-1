@@ -1,17 +1,25 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "Erethon" <Erethon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS 24.11 Plasma6 ISO is broken
-Date: Thu, 12 Dec 2024 08:15:56 +0000
-Message-ID: <363797.c2538122874@nixpkgs.nixlore.dev>
-In-Reply-To: <363797@nixpkgs.nixlore.dev>
-References: <363797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python312Packages.rns: 0.8.6 -> 0.8.7, python312Packages.nomadnet: 0.5.4 -> 0.5.5
+Date: Thu, 12 Dec 2024 08:36:17 +0000
+Message-ID: <363954.rc1881599505@nixpkgs.nixlore.dev>
+In-Reply-To: <363954.patch.c9bd8da9d2bd@nixpkgs.nixlore.dev>
+References: <363954@nixpkgs.nixlore.dev> <363954.patch.c9bd8da9d2bd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/363797#issuecomment-2538122874
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363954#discussion_r1881599505
+X-GitHub-Login: Erethon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> https://releases.nixos.org/nixos/24.11/nixos-24.11.710486.4dc2fc4e62db/nixos-plasma6-24.11.710486.4dc2fc4e62db-x86_64-linux.iso
+> diff --git a/pkgs/development/python-modules/nomadnet/default.nix b/pkgs/development/python-modules/nomadnet/default.nix
+> @@ -12,7 +12,7 @@
+>  
+>  buildPythonPackage rec {
+>    pname = "nomadnet";
+> -  version = "0.5.4";
+> +  version = "0.5.5";
 
-I also get black screen with that plasma6 ISO in virt-manager (with default settings) after that [stage 1 output](https://github.com/NixOS/nixpkgs/issues/363797#issuecomment-2537449061) posted above. Booted the VM twice.
+```suggestion
+  version = "0.5.6";
+```

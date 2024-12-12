@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] brygada-1918: init at 3.006
-Date: Thu, 12 Dec 2024 18:09:32 +0000
-Message-ID: <363767.merged.1734026972@nixpkgs.nixlore.dev>
-In-Reply-To: <363767@nixpkgs.nixlore.dev>
-References: <363767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] node-gyp: 10.3.1 -> 11.0.0
+Date: Thu, 12 Dec 2024 18:10:59 +0000
+Message-ID: <364021.merged.1734027059@nixpkgs.nixlore.dev>
+In-Reply-To: <364021@nixpkgs.nixlore.dev>
+References: <364021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363767
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364021
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fe3617ee38dc760f59576321d079a4bfc69e164e.
+Merged into master as c05adf467db21ef82ee0d08e5a104bf92cb618d4.

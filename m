@@ -1,28 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pebble: 5.0.7 -> 5.1.0
-Date: Thu, 12 Dec 2024 15:06:38 +0000
-Message-ID: <364575.rc1882333166@nixpkgs.nixlore.dev>
-In-Reply-To: <364575.patch.c00cce69f6e3@nixpkgs.nixlore.dev>
-References: <364575@nixpkgs.nixlore.dev> <364575.patch.c00cce69f6e3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [Backport release-24.11] opentabletdriver: 0.6.4.0 -> 0.6.4.0-unstable-2024-11-25
+Date: Thu, 12 Dec 2024 15:10:13 +0000
+Message-ID: <364616.r2499958472@nixpkgs.nixlore.dev>
+In-Reply-To: <364616@nixpkgs.nixlore.dev>
+References: <364616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364575#discussion_r1882333166
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364616#pullrequestreview-2499958472
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pebble/default.nix b/pkgs/development/python-modules/pebble/default.nix
-> @@ -9,15 +9,15 @@
->  
->  buildPythonPackage rec {
->    pname = "pebble";
-> -  version = "5.0.7";
-> +  version = "5.1.0";
->    format = "setuptools";
->  
->    disabled = pythonOlder "3.7";
+Approved.
 
-```suggestion
-  disabled = pythonOlder "3.8";
-```
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>

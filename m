@@ -1,13 +1,13 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "pbek" <pbek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] qownnotes: fix build for macOS
-Date: Thu, 12 Dec 2024 10:11:06 +0000
-Message-ID: <363327.rc1881774385@nixpkgs.nixlore.dev>
-In-Reply-To: <363327.patch.900e2525d7b5@nixpkgs.nixlore.dev>
-References: <363327@nixpkgs.nixlore.dev> <363327.patch.900e2525d7b5@nixpkgs.nixlore.dev>
+Date: Thu, 12 Dec 2024 10:16:54 +0000
+Message-ID: <363327.rc1881783498@nixpkgs.nixlore.dev>
+In-Reply-To: <363327.rc1881774385@nixpkgs.nixlore.dev>
+References: <363327@nixpkgs.nixlore.dev> <363327.rc1881774385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363327#discussion_r1881774385
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363327#discussion_r1881783498
+X-GitHub-Login: pbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,10 @@ Content-Transfer-Encoding: 8bit
 > -  # Wrap application for macOS as lowercase binary
 > +  # Remame application for macOS as lowercase binary
 
-```suggestion
-  # Rename application for macOS as lowercase binary
-```
+Thank you for your typo fix!
 
-(Also why is this needed?)
+> (Also why is this needed?)
+
+I'm not sure. In the original package, there was a step to create a lowercase binary. I was just trying to mimic that again. ️🤷🏻
+
+Also, I don't know why no `.app` file falls out of the build process... Does anyone have experience with Darwin builds on NixOS?

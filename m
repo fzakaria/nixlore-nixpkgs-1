@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "prinzdezibel" <prinzdezibel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hydra: 0-unstable-2024-11-25 -> 0-unstable-2024-12-05
-Date: Thu, 12 Dec 2024 07:07:56 +0000
-Message-ID: <363987.c2537981635@nixpkgs.nixlore.dev>
-In-Reply-To: <363987@nixpkgs.nixlore.dev>
-References: <363987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/44] Enable NixOS cross-compiling from aarch64-linux to x86_64-linux and vice versa
+Date: Thu, 12 Dec 2024 07:53:57 +0000
+Message-ID: <363935.c2538055880@nixpkgs.nixlore.dev>
+In-Reply-To: <363935@nixpkgs.nixlore.dev>
+References: <363935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363987#issuecomment-2537981635
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363935#issuecomment-2538055880
+X-GitHub-Login: prinzdezibel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+> It would be appreciated if you could open a new PR from a new branch on your fork, not master.
+
+@winterqt : I've rebased my changes onto the merge base between master and staging. The PR is now retargeted to staging. Is that sufficient or do you want me to change the head branch from prinzdezibel:master to something else?

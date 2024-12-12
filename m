@@ -1,51 +1,67 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] montserrat: 7.222 -> 9.000
-Date: Thu, 12 Dec 2024 13:58:06 +0000
-Message-ID: <364603@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] montserrat: 7.222 -> 9.000
+Date: Thu, 12 Dec 2024 13:58:07 +0000
+Message-ID: <364603.patch.70287f2041c4@nixpkgs.nixlore.dev>
+In-Reply-To: <364603@nixpkgs.nixlore.dev>
+References: <364603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364603
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364603/commits/70287f2041c403312276b8978385f86873fb7fb4
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/JulietaUla/montserrat/compare/v7.222...v9.000
-
-Moved to finalAttrs pattern
-
-Probably can't backport as woff (not woff2) items are gone.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [X] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/mo/montserrat/package.nix | 23 ++++++++++++-----------
+ 1 file changed, 12 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/364603
-base-commit: a188d1e8818fda6cfd8646b62e0454dea54bec3c
+diff --git a/pkgs/by-name/mo/montserrat/package.nix b/pkgs/by-name/mo/montserrat/package.nix
+index 5251367f5193..cdd11322f13e 100644
+--- a/pkgs/by-name/mo/montserrat/package.nix
++++ b/pkgs/by-name/mo/montserrat/package.nix
+@@ -4,26 +4,27 @@
+   fetchFromGitHub,
+ }:
+ 
+-stdenvNoCC.mkDerivation rec {
++stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "montserrat";
+-  version = "7.222";
++  version = "9.000";
+ 
+   src = fetchFromGitHub {
+     owner = "JulietaUla";
+-    repo = pname;
+-    rev = "v${version}";
+-    hash = "sha256-eVCRn2OtNI5NuYZBQy06HKnMMXhPPnFxI8m8kguZjg0=";
++    repo = "montserrat";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-fKgq3eUxrYBZtJuw2gs0K0wpW4BNqX5cDErF3IQ2ft4=";
+   };
+ 
++  dontBuild = true;
++
+   installPhase = ''
+     runHook preInstall
+ 
+-    mkdir -p $out/share/fonts/{otf,ttf,woff,woff2}
++    mkdir -p $out/share/fonts/
+ 
+-    mv fonts/otf/*.otf $out/share/fonts/otf
+-    mv fonts/ttf/*.ttf $out/share/fonts/ttf
+-    mv fonts/webfonts/*.woff $out/share/fonts/woff
+-    mv fonts/webfonts/*.woff2 $out/share/fonts/woff2
++    mv fonts/otf $out/share/fonts/otf
++    mv fonts/ttf $out/share/fonts/ttf
++    mv fonts/webfonts $out/share/fonts/woff2
+ 
+     runHook postInstall
+   '';
+@@ -38,4 +39,4 @@ stdenvNoCC.mkDerivation rec {
+       jk
+     ];
+   };
+-}
++})

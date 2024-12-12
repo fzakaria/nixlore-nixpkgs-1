@@ -1,42 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rustypaste-cli: 0.9.1 -> 0.9.2
-Date: Thu, 12 Dec 2024 01:17:19 +0000
-Message-ID: <364415.patch.b1bf94a39afc@nixpkgs.nixlore.dev>
-In-Reply-To: <364415@nixpkgs.nixlore.dev>
-References: <364415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libdeltachat: 1.151.4 -> 1.151.6
+Date: Thu, 12 Dec 2024 01:18:01 +0000
+Message-ID: <364301.c2537534530@nixpkgs.nixlore.dev>
+In-Reply-To: <364301@nixpkgs.nixlore.dev>
+References: <364301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364415/commits/b1bf94a39afc92c3b8f1962f43888791d6d96ccb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364301#issuecomment-2537534530
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ru/rustypaste-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ru/rustypaste-cli/package.nix b/pkgs/by-name/ru/rustypaste-cli/package.nix
-index 28723865954b..a68dfcfc9453 100644
---- a/pkgs/by-name/ru/rustypaste-cli/package.nix
-+++ b/pkgs/by-name/ru/rustypaste-cli/package.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "rustypaste-cli";
--  version = "0.9.1";
-+  version = "0.9.2";
- 
-   src = fetchFromGitHub {
-     owner = "orhun";
-     repo = "rustypaste-cli";
-     rev = "v${version}";
--    hash = "sha256-RF4SGqaEx9/OMB5XEJNiPPPGg1uwTM5ta1gwpj8mbho=";
-+    hash = "sha256-NqY3Lp1PNnl8Vf+zJZVrcp+VHe2gZbsoEQKAhpdZzT8=";
-   };
- 
--  cargoHash = "sha256-UaOUEuh7NNIhXOKqHEfVRv1hXld7qmdPdazATalXvQU=";
-+  cargoHash = "sha256-vKPR3Qhnca0etDiV1I77W+J7IpzUQi7Kf7k3WuyhG4w=";
- 
-   buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
-     darwin.apple_sdk.frameworks.Security
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 364301`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 19 packages built:
+
+- deltachat-cursed
+- deltachat-cursed.dist
+- deltachat-repl
+- deltachat-rpc-server
+- deltatouch
+- kdeltachat
+- libdeltachat
+- python311Packages.deltachat
+- python311Packages.deltachat-rpc-client
+- python311Packages.deltachat-rpc-client.dist
+- python311Packages.deltachat.dist
+- python311Packages.deltachat2
+- python311Packages.deltachat2.dist
+- python312Packages.deltachat
+- python312Packages.deltachat-rpc-client
+- python312Packages.deltachat-rpc-client.dist
+- python312Packages.deltachat.dist
+- python312Packages.deltachat2
+- python312Packages.deltachat2.dist

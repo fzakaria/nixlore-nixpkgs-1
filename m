@@ -1,39 +1,32 @@
 From: "6543" <6543@obermui.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] services.mysqlBackup: apply markdown to description
-Date: Thu, 12 Dec 2024 15:39:53 +0000
-Message-ID: <364630.patch.710b189b1477@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] ci/OWNERS: add myselfe as maintainer for mysql-backup
+Date: Thu, 12 Dec 2024 15:39:54 +0000
+Message-ID: <364630.patch.233db85960bc@nixpkgs.nixlore.dev>
 In-Reply-To: <364630@nixpkgs.nixlore.dev>
 References: <364630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364630/commits/710b189b1477656abc6fed7172e12a9a865cce22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364630/commits/233db85960bc6037b25c11af84c278a5eb3812b4
 X-GitHub-Login: 6543
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Silvan Mosberger <github@infinisil.com>
 ---
- nixos/modules/services/backup/mysql-backup.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ ci/OWNERS | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/nixos/modules/services/backup/mysql-backup.nix b/nixos/modules/services/backup/mysql-backup.nix
-index 9819c5bda443..494871acb6d1 100644
---- a/nixos/modules/services/backup/mysql-backup.nix
-+++ b/nixos/modules/services/backup/mysql-backup.nix
-@@ -90,10 +90,13 @@ in
-           Compression level to use for ${lib.concatStringsSep ", " (lib.init (lib.attrNames compressionAlgs))} or ${lib.last (lib.attrNames compressionAlgs)}.
-           ${lib.concatStringsSep "\n" (
-             lib.mapAttrsToList (
--              name: algo: "  For ${name}: ${toString algo.minLevel}-${toString algo.maxLevel}"
-+              name: algo: "- For ${name}: ${toString algo.minLevel}-${toString algo.maxLevel}"
-             ) compressionAlgs
-           )}
--          (note: if compression level is also specified in gzipOptions, the gzipOptions value will be overwritten)
-+          
-+          :::{.note}
-+          If compression level is also specified in gzipOptions, the gzipOptions value will be overwritten
-+          :::
-         '';
-       };
+diff --git a/ci/OWNERS b/ci/OWNERS
+index bf6e070d80e4..53bc85394e46 100644
+--- a/ci/OWNERS
++++ b/ci/OWNERS
+@@ -251,6 +251,9 @@ pkgs/development/python-modules/buildcatrust/ @ajs124 @lukegb @mweinelt
+ /nixos/modules/services/databases/postgresql.nix @NixOS/postgres
+ /nixos/tests/postgresql @NixOS/postgres
  
++# MySQL/MariaDB and related stuff
++/nixos/modules/services/backup/mysql-backup.nix @6543
++
+ # Hardened profile & related modules
+ /nixos/modules/profiles/hardened.nix                       @joachifm
+ /nixos/modules/security/lock-kernel-modules.nix            @joachifm

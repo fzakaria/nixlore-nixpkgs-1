@@ -1,15 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.xiaomi_miot: 0.7.23 -> 1.0.2
-Date: Thu, 12 Dec 2024 03:25:02 +0000
-Message-ID: <362792.closed.1733973902@nixpkgs.nixlore.dev>
-In-Reply-To: <362792@nixpkgs.nixlore.dev>
-References: <362792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] coqPackages.hierarchy-builder: 1.7.0 -> 1.7.1
+Date: Thu, 12 Dec 2024 05:42:35 +0000
+Message-ID: <362647.rc1881413045@nixpkgs.nixlore.dev>
+In-Reply-To: <362647.rc1877783758@nixpkgs.nixlore.dev>
+References: <362647@nixpkgs.nixlore.dev> <362647.rc1877783758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362792
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362647#discussion_r1881413045
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/development/coq-modules/hierarchy-builder/default.nix b/pkgs/development/coq-modules/hierarchy-builder/default.nix
+> @@ -5,15 +5,15 @@ let hb = mkCoqDerivation {
+> [...]
+>      { case = range "8.15" "8.18"; out = "1.5.0"; }
+>      { case = range "8.15" "8.17"; out = "1.4.0"; }
+>      { case = range "8.13" "8.14"; out = "1.2.0"; }
+>      { case = range "8.12" "8.13"; out = "1.1.0"; }
+>      { case = isEq "8.11";         out = "0.10.0"; }
+>    ] null;
+> -  release."1.7.0".sha256  = "sha256-WqSeuJhmqicJgXw/xGjGvbRzfyOK7rmkVRb6tPDTAZg=";
+> +  release."1.7.1".sha256  = "sha256-MCmOzMh/SBTFAoPbbIQ7aqd3hMcSMpAKpiZI7dbRaGs=";
+
+I don’t know (but I do have right).

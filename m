@@ -1,50 +1,134 @@
-From: "ghthor" <ghthor@users.noreply.github.com>
+From: "Will Owens" <ghthor@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/tabby: module updates
-Date: Thu, 12 Dec 2024 13:01:39 +0000
-Message-ID: <364586@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/tabby: remove scheduler systemd service
+Date: Thu, 12 Dec 2024 13:01:40 +0000
+Message-ID: <364586.patch.68d4a7df4998@nixpkgs.nixlore.dev>
+In-Reply-To: <364586@nixpkgs.nixlore.dev>
+References: <364586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364586
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364586/commits/68d4a7df4998cc112d32f38c74bb6004070ee075
 X-GitHub-Login: ghthor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1. removed systemd service that runs tabby scheduler
-2. Add host option to module
-
-This is now fully integrated and configurable from the tabby web GUI and the host enables configuring host listening address
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This is now configurable by the web GUI and that is preferred.
 ---
+ nixos/modules/services/misc/tabby.nix | 69 +++------------------------
+ 1 file changed, 7 insertions(+), 62 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/364586
-base-commit: bd5480654800bcee37ed0851c65e7f55708fe596
+diff --git a/nixos/modules/services/misc/tabby.nix b/nixos/modules/services/misc/tabby.nix
+index 53cd553e649f..22f8ad600ce0 100644
+--- a/nixos/modules/services/misc/tabby.nix
++++ b/nixos/modules/services/misc/tabby.nix
+@@ -5,7 +5,7 @@
+   ...
+ }:
+ let
+-  inherit (lib) types;
++  inherit (lib) types mkRemovedOptionModule;
+ 
+   cfg = config.services.tabby;
+   format = pkgs.formats.toml { };
+@@ -14,6 +14,12 @@ let
+   };
+ in
+ {
++  imports = [
++    (mkRemovedOptionModule [
++      "settings"
++      "indexInterval"
++    ] "These options are now managed within the tabby WebGUI")
++  ];
+   options = {
+     services.tabby = {
+       enable = lib.mkEnableOption "Self-hosted AI coding assistant using large language models";
+@@ -92,29 +98,6 @@ in
+         '';
+       };
+ 
+-      settings = lib.mkOption {
+-        inherit (format) type;
+-        default = { };
+-        description = ''
+-          Tabby scheduler configuration
+-
+-          See for more details:
+-          > https://tabby.tabbyml.com/docs/configuration/#repository-context-for-code-completion
+-        '';
+-        example = lib.literalExpression ''
+-          settings = {
+-            repositories = [
+-              { name = "tabby"; git_url = "https://github.com/TabbyML/tabby.git"; }
+-              { name = "CTranslate2"; git_url = "git@github.com:OpenNMT/CTranslate2.git"; }
+-
+-              # local directory is also supported, but limited by systemd DynamicUser=1
+-              # adding local repositories will need to be done manually
+-              { name = "repository_a"; git_url = "file:///var/lib/tabby/repository_a"; }
+-            ];
+-          };
+-        '';
+-      };
+-
+       usageCollection = lib.mkOption {
+         type = types.bool;
+         default = false;
+@@ -125,22 +108,6 @@ in
+           > https://tabby.tabbyml.com/docs/configuration#usage-collection
+         '';
+       };
+-
+-      indexInterval = lib.mkOption {
+-        type = types.str;
+-        default = "5hours";
+-        example = "5hours";
+-        description = ''
+-          Run tabby scheduler to generate the index database at this interval.
+-          Updates by default every 5 hours. This value applies to
+-          `OnUnitInactiveSec`
+-
+-          The format is described in
+-          {manpage}`systemd.time(7)`.
+-
+-          To disable running `tabby scheduler --now` updates, set to `"never"`
+-        '';
+-      };
+     };
+   };
+ 
+@@ -148,7 +115,6 @@ in
+ 
+   config = lib.mkIf cfg.enable {
+     environment = {
+-      etc."tabby/config.toml".source = format.generate "config.toml" cfg.settings;
+       systemPackages = [ tabbyPackage ];
+     };
+ 
+@@ -185,27 +151,6 @@ in
+             }
+           ];
+         };
+-
+-        services.tabby-scheduler = lib.mkIf (cfg.indexInterval != "never") {
+-          wantedBy = [ "multi-user.target" ];
+-          description = "Tabby repository indexing service";
+-          after = [ "network.target" ];
+-          environment = serviceEnv;
+-          preStart = "cp -f /etc/tabby/config.toml \${TABBY_ROOT}/config.toml";
+-          serviceConfig = lib.mkMerge [
+-            serviceUser
+-            {
+-              # Type = "oneshot";
+-              ExecStart = "${lib.getExe tabbyPackage} scheduler --now";
+-            }
+-          ];
+-        };
+-        timers.tabby-scheduler = lib.mkIf (cfg.indexInterval != "never") {
+-          description = "Update timer for tabby-scheduler";
+-          partOf = [ "tabby-scheduler.service" ];
+-          wantedBy = [ "timers.target" ];
+-          timerConfig.OnUnitInactiveSec = cfg.indexInterval;
+-        };
+       };
+   };
+ 

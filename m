@@ -1,17 +1,17 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos: add option `hardware.enableAllHardware`
-Date: Thu, 12 Dec 2024 14:38:16 +0000
-Message-ID: <364479.rc1882266423@nixpkgs.nixlore.dev>
-In-Reply-To: <364479.patch.08783a39b0fc@nixpkgs.nixlore.dev>
-References: <364479@nixpkgs.nixlore.dev> <364479.patch.08783a39b0fc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codux: 15.37.3 -> 15.39.1
+Date: Thu, 12 Dec 2024 14:38:25 +0000
+Message-ID: <364469.r2499849115@nixpkgs.nixlore.dev>
+In-Reply-To: <364469@nixpkgs.nixlore.dev>
+References: <364469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364479#discussion_r1882266423
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364469#pullrequestreview-2499849115
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/profiles/all-hardware.nix b/nixos/modules/profiles/all-hardware.nix
+Approved.
 
-Maybe want to convert this into a warning.
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

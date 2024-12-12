@@ -1,38 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "DimitarNestorov" <DimitarNestorov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zsh-abbr: 5.8.3 -> 6.0.1
-Date: Thu, 12 Dec 2024 04:43:55 +0000
-Message-ID: <364465.patch.39fb047f2c5c@nixpkgs.nixlore.dev>
-In-Reply-To: <364465@nixpkgs.nixlore.dev>
-References: <364465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yarn-berry: 4.5.2 -> 4.5.3
+Date: Thu, 12 Dec 2024 04:46:57 +0000
+Message-ID: <364183.r2497597654@nixpkgs.nixlore.dev>
+In-Reply-To: <364183@nixpkgs.nixlore.dev>
+References: <364183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364465/commits/39fb047f2c5ca147cb383fd8ccd4eea21f9eda7d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364183#pullrequestreview-2497597654
+X-GitHub-Login: DimitarNestorov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/zs/zsh-abbr/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/zs/zsh-abbr/package.nix b/pkgs/by-name/zs/zsh-abbr/package.nix
-index c9e0e9de85f8..6d77150dc57b 100644
---- a/pkgs/by-name/zs/zsh-abbr/package.nix
-+++ b/pkgs/by-name/zs/zsh-abbr/package.nix
-@@ -6,13 +6,13 @@
- }:
- stdenv.mkDerivation rec {
-   pname = "zsh-abbr";
--  version = "5.8.3";
-+  version = "6.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "olets";
-     repo = "zsh-abbr";
-     rev = "v${version}";
--    hash = "sha256-Kl98S1S4Ds9TF3H1YOjwds38da++/5rpgO/oAfKwRrc=";
-+    hash = "sha256-R/SvXnBhjsUw5u4OYWPrJ/9fgGv5s52N/8oAsu1+Gvo=";
-   };
- 
-   strictDeps = true;
+Result of `nixpkgs-review pr 364183` run on aarch64-darwin
+
+  2 packages built:
+
+- tilt
+- yarn-berry
+
+All good! Tested with the following commands on `aarch64-darwin`:
+```sh
+cd /tmp
+nix build github:r-ryantm/nixpkgs/4e2915239b74735710918ce3ea341775c3972960#yarn-berry
+mkdir test-package
+cd test-package
+../result/bin/yarn -v
+../result/bin/yarn init
+../result/bin/yarn add express
+../result/bin/yarn node -p "require('express/package.json').version"
+```
+
+Reviewed-by: DimitarNestorov <DimitarNestorov@users.noreply.github.com>

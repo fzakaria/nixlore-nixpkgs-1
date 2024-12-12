@@ -1,17 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] golem: 1.0.26 -> 1.0.27
-Date: Thu, 12 Dec 2024 14:10:56 +0000
-Message-ID: <362634.r2499758641@nixpkgs.nixlore.dev>
+Date: Thu, 12 Dec 2024 14:11:35 +0000
+Message-ID: <362634.merged.1734012695@nixpkgs.nixlore.dev>
 In-Reply-To: <362634@nixpkgs.nixlore.dev>
 References: <362634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362634#pullrequestreview-2499758641
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362634
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Merged into master as 52a0e16783ade027abcf95e415ab093343a522d8.

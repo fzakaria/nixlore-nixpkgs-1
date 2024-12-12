@@ -1,17 +1,27 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "rohanssrao" <rohanssrao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stripe-cli: 1.21.10 -> 1.22.0
-Date: Thu, 12 Dec 2024 01:37:36 +0000
-Message-ID: <361049.r2497374474@nixpkgs.nixlore.dev>
-In-Reply-To: <361049@nixpkgs.nixlore.dev>
-References: <361049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lumafly: use dotnet sdk 9 as sdk 7 has been marked insecure
+Date: Thu, 12 Dec 2024 01:58:52 +0000
+Message-ID: <360640.rc1881259569@nixpkgs.nixlore.dev>
+In-Reply-To: <360640.rc1880477319@nixpkgs.nixlore.dev>
+References: <360640@nixpkgs.nixlore.dev> <360640.rc1880477319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361049#pullrequestreview-2497374474
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360640#discussion_r1881259569
+X-GitHub-Login: rohanssrao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/lu/lumafly/package.nix b/pkgs/by-name/lu/lumafly/package.nix
+> @@ -17,18 +18,34 @@ buildDotnetModule rec {
+> [...]
+>      repo = "lumafly";
+> -    rev = "v${version}";
+> +    rev = "refs/tags/v${version}";
+>      hash = "sha256-GVPMAwxbq9XlKjMKd9G5yUol42f+6lSyHukN7NMCVDA=";
+>    };
+>  
+> +  # Use .NET 9.0 since 7.0 is EOL
+> +  postPatch = ''
 
-Reviewed-by: kashw2 <kashw2@users.noreply.github.com>
+Done!

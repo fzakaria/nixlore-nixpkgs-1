@@ -1,15 +1,19 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/grub: add new implementation of `install-grub.pl`
-Date: Sun, 08 Dec 2024 20:27:57 +0000
-Message-ID: <317026.c2526365492@nixpkgs.nixlore.dev>
-In-Reply-To: <317026@nixpkgs.nixlore.dev>
-References: <317026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/less: set default lessopen preprocessor to null
+Date: Thu, 12 Dec 2024 15:35:03 +0000
+Message-ID: <316979.r2500030485@nixpkgs.nixlore.dev>
+In-Reply-To: <316979@nixpkgs.nixlore.dev>
+References: <316979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317026#issuecomment-2526365492
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316979#pullrequestreview-2500030485
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Might have missed a variable reference there when porting? (Note to self: never touch Perl ever again)
+Approved.
+
+The linked issue has 9 :+1: vs. 2 :-1:, so this might be the better default.
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

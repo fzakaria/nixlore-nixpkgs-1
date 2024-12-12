@@ -1,15 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wrapFirefox: wrapped package contains postInstall, but it's not being executed
-Date: Thu, 12 Dec 2024 06:32:39 +0000
-Message-ID: <364056.c2537928696@nixpkgs.nixlore.dev>
-In-Reply-To: <364056@nixpkgs.nixlore.dev>
-References: <364056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes: 1.31.2 -> 1.31.4
+Date: Thu, 12 Dec 2024 09:14:14 +0000
+Message-ID: <364093.c2538292995@nixpkgs.nixlore.dev>
+In-Reply-To: <364093@nixpkgs.nixlore.dev>
+References: <364093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/364056#issuecomment-2537928696
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364093#issuecomment-2538292995
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The real problem is the wrapper uses `buildCommand`, for unknown reasons
+Looks like the tests are broken in unstable, making this hard to check... Trying to bisect that.

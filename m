@@ -1,30 +1,15 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.splunk-sdk: init at 2.1.0
-Date: Thu, 12 Dec 2024 06:18:33 +0000
-Message-ID: <364328.rc1881449959@nixpkgs.nixlore.dev>
-In-Reply-To: <364328.patch.ad253f9d6731@nixpkgs.nixlore.dev>
-References: <364328@nixpkgs.nixlore.dev> <364328.patch.ad253f9d6731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] splash: 3.11.0 -> 3.11.1
+Date: Thu, 12 Dec 2024 06:18:46 +0000
+Message-ID: <364398.merged.1733984326@nixpkgs.nixlore.dev>
+In-Reply-To: <364398@nixpkgs.nixlore.dev>
+References: <364398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364328#discussion_r1881449959
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364398
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/splunk-sdk/default.nix b/pkgs/development/python-modules/splunk-sdk/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +    owner = "splunk";
-> +    repo = "splunk-sdk-python";
-> +    rev = "refs/tags/${version}";
-> +    hash = "sha256-N+QQ4DSkx7yakROhcJ2ISXPWFa7BXDeSUULNquhDPrg=";
-> +  };
-> +
-> +  build-system = [ setuptools ];
-> +
-
-```suggestion
-  dependencies = [ deprecation ];
-```
-https://github.com/splunk/splunk-sdk-python/blob/d36db5ee76b3ba1837ac0157e7386fd17a63ff7f/setup.py#L37
+Merged into master as 419441eddea1792a3a994b9561c62ac34a203a7d.

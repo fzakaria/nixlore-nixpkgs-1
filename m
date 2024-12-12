@@ -1,34 +1,19 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xdg-desktop-portal-cosmic: 1.0.0-alpha.3 -> 1.0.0-alpha.4
-Date: Thu, 12 Dec 2024 09:20:03 +0000
-Message-ID: <364353.r2498547468@nixpkgs.nixlore.dev>
-In-Reply-To: <364353@nixpkgs.nixlore.dev>
-References: <364353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruby_3_3: 3.3.5 -> 3.3.6
+Date: Thu, 12 Dec 2024 09:20:20 +0000
+Message-ID: <364497.c2538328366@nixpkgs.nixlore.dev>
+In-Reply-To: <364497@nixpkgs.nixlore.dev>
+References: <364497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364353#pullrequestreview-2498547468
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364497#issuecomment-2538328366
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+greetings ! ruby 3_3 is already updated to 3.3.6 in https://github.com/NixOS/nixpkgs/pull/356447
 
-LGTM. Feel free to ping in a couple days if there are no other reviews
+due to large number of rebuilds such update goes via staging 
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 364353`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- cosmic-session
-- xdg-desktop-portal-cosmic
-- xdg-desktop-portal-cosmic.debug
-
-Reviewed-by: getchoo <getchoo@users.noreply.github.com>
+see https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#flow-of-merged-pull-requests

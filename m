@@ -1,15 +1,17 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] chromium: 131.0.6778.108 -> 131.0.6778.139
-Date: Thu, 12 Dec 2024 15:36:05 +0000
-Message-ID: <364233.merged.1734017765@nixpkgs.nixlore.dev>
-In-Reply-To: <364233@nixpkgs.nixlore.dev>
-References: <364233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systeroid: 0.4.4 -> 0.4.5
+Date: Thu, 12 Dec 2024 15:36:12 +0000
+Message-ID: <364411.r2500033495@nixpkgs.nixlore.dev>
+In-Reply-To: <364411@nixpkgs.nixlore.dev>
+References: <364411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364233
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364411#pullrequestreview-2500033495
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 64e9404f308e0f0a0d8cdd7c358f74e34802494b.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

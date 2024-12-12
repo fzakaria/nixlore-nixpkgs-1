@@ -1,42 +1,74 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] greenmask: 0.2.5 -> 0.2.6
-Date: Thu, 12 Dec 2024 20:01:25 +0000
-Message-ID: <364705.patch.2500a5089973@nixpkgs.nixlore.dev>
-In-Reply-To: <364705@nixpkgs.nixlore.dev>
-References: <364705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] python312Packages.mypy-boto3-*: updates
+Date: Thu, 12 Dec 2024 20:01:56 +0000
+Message-ID: <364687.c2539903400@nixpkgs.nixlore.dev>
+In-Reply-To: <364687@nixpkgs.nixlore.dev>
+References: <364687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364705/commits/2500a508997390fb842e51149c627b5723eb95b6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364687#issuecomment-2539903400
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gr/greenmask/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gr/greenmask/package.nix b/pkgs/by-name/gr/greenmask/package.nix
-index 8ecc7f25c3bd..5aed93ea5def 100644
---- a/pkgs/by-name/gr/greenmask/package.nix
-+++ b/pkgs/by-name/gr/greenmask/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule rec {
-   pname = "greenmask";
--  version = "0.2.5";
-+  version = "0.2.6";
- 
-   src = fetchFromGitHub {
-     owner = "GreenmaskIO";
-     repo = "greenmask";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-OysYBoS/y4vKoyYpRlbkTvDaSPIIEM7QGI3lNkvNSGA=";
-+    hash = "sha256-gSwXwU0YF+0mqRvq+6D+qosLGUNb6/RIRavZpI1BSQM=";
-   };
- 
--  vendorHash = "sha256-D4XMEFi0uk6ogdo6+G1k/g16QpHynB1OjdoGcY2fSds=";
-+  vendorHash = "sha256-tUrg7cDG7K1um34YLxzA/jtCJpOla333BZTV7ic1Lio=";
- 
-   subPackages = [ "cmd/greenmask/" ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 364687`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- python311Packages.dependency-injector
+- python311Packages.dependency-injector.dist
+- python312Packages.dependency-injector
+- python312Packages.dependency-injector.dist
+
+  :white_check_mark: 42 packages built:
+
+- aws-sam-cli
+- aws-sam-cli.dist
+- python311Packages.mypy-boto3-application-autoscaling
+- python311Packages.mypy-boto3-application-autoscaling.dist
+- python311Packages.mypy-boto3-cloudtrail
+- python311Packages.mypy-boto3-cloudtrail.dist
+- python311Packages.mypy-boto3-cognito-idp
+- python311Packages.mypy-boto3-cognito-idp.dist
+- python311Packages.mypy-boto3-connect
+- python311Packages.mypy-boto3-connect.dist
+- python311Packages.mypy-boto3-emr-serverless
+- python311Packages.mypy-boto3-emr-serverless.dist
+- python311Packages.mypy-boto3-finspace
+- python311Packages.mypy-boto3-finspace.dist
+- python311Packages.mypy-boto3-ivs-realtime
+- python311Packages.mypy-boto3-ivs-realtime.dist
+- python311Packages.mypy-boto3-mgh
+- python311Packages.mypy-boto3-mgh.dist
+- python311Packages.mypy-boto3-s3
+- python311Packages.mypy-boto3-s3.dist
+- python311Packages.mypy-boto3-sesv2
+- python311Packages.mypy-boto3-sesv2.dist
+- python312Packages.mypy-boto3-application-autoscaling
+- python312Packages.mypy-boto3-application-autoscaling.dist
+- python312Packages.mypy-boto3-cloudtrail
+- python312Packages.mypy-boto3-cloudtrail.dist
+- python312Packages.mypy-boto3-cognito-idp
+- python312Packages.mypy-boto3-cognito-idp.dist
+- python312Packages.mypy-boto3-connect
+- python312Packages.mypy-boto3-connect.dist
+- python312Packages.mypy-boto3-emr-serverless
+- python312Packages.mypy-boto3-emr-serverless.dist
+- python312Packages.mypy-boto3-finspace
+- python312Packages.mypy-boto3-finspace.dist
+- python312Packages.mypy-boto3-ivs-realtime
+- python312Packages.mypy-boto3-ivs-realtime.dist
+- python312Packages.mypy-boto3-mgh
+- python312Packages.mypy-boto3-mgh.dist
+- python312Packages.mypy-boto3-s3
+- python312Packages.mypy-boto3-s3.dist
+- python312Packages.mypy-boto3-sesv2
+- python312Packages.mypy-boto3-sesv2.dist

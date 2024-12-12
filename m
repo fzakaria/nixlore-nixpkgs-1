@@ -1,27 +1,27 @@
-From: "rohanssrao" <rohanssrao@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lumafly: use dotnet sdk 9 as sdk 7 has been marked insecure
-Date: Thu, 12 Dec 2024 01:58:52 +0000
-Message-ID: <360640.rc1881259569@nixpkgs.nixlore.dev>
-In-Reply-To: <360640.rc1880477319@nixpkgs.nixlore.dev>
-References: <360640@nixpkgs.nixlore.dev> <360640.rc1880477319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] home-assistant-custom-components.huawei_solar: init at 1.4.1
+Date: Thu, 12 Dec 2024 03:24:01 +0000
+Message-ID: <360835.rc1881328123@nixpkgs.nixlore.dev>
+In-Reply-To: <360835.patch.54e768e5aee8@nixpkgs.nixlore.dev>
+References: <360835@nixpkgs.nixlore.dev> <360835.patch.54e768e5aee8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360640#discussion_r1881259569
-X-GitHub-Login: rohanssrao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360835#discussion_r1881328123
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/lu/lumafly/package.nix b/pkgs/by-name/lu/lumafly/package.nix
-> @@ -17,18 +18,34 @@ buildDotnetModule rec {
+> diff --git a/pkgs/servers/home-assistant/custom-components/huawei_solar/package.nix b/pkgs/servers/home-assistant/custom-components/huawei_solar/package.nix
+> @@ -0,0 +1,33 @@
 > [...]
->      repo = "lumafly";
-> -    rev = "v${version}";
-> +    rev = "refs/tags/v${version}";
->      hash = "sha256-GVPMAwxbq9XlKjMKd9G5yUol42f+6lSyHukN7NMCVDA=";
->    };
->  
-> +  # Use .NET 9.0 since 7.0 is EOL
-> +  postPatch = ''
+> +    repo = "huawei_solar";
+> +    rev = version;
+> +    hash = "sha256-NQusnrXZOmRVVcX6a/GvwOeW62MrkypTG01+y+L6Ihs=";
+> +  };
+> +
+> +  patchPhase = ''
+> +    mkdir -p custom_components/huawei_solar && \
+> +    find . -mindepth 1 -maxdepth 1 -not -name custom_components -exec mv -t custom_components/huawei_solar {} +'';
 
-Done!
+Remove this workaround and rebase onto master, where the installPhase should be fixed.

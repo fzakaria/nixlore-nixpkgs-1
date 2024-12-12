@@ -1,17 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] tacentview: init at 1.0.46
-Date: Wed, 11 Dec 2024 08:10:37 +0000
-Message-ID: <341239.r2494699162@nixpkgs.nixlore.dev>
-In-Reply-To: <341239@nixpkgs.nixlore.dev>
-References: <341239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] splice.nix: inherit from lib
+Date: Thu, 12 Dec 2024 17:14:20 +0000
+Message-ID: <341067.c2539544044@nixpkgs.nixlore.dev>
+In-Reply-To: <341067@nixpkgs.nixlore.dev>
+References: <341067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341239#pullrequestreview-2494699162
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341067#issuecomment-2539544044
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+https://gist.github.com/GrahamcOfBorg/458aadffab9d4c8d51dc191cff93c222
 
-I think that the formatting is wrong.
+Seems to hit every branch on the way down!

@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sesh: 2.6.0 -> 2.7.0
-Date: Thu, 12 Dec 2024 15:20:52 +0000
-Message-ID: <364311.merged.1734016852@nixpkgs.nixlore.dev>
-In-Reply-To: <364311@nixpkgs.nixlore.dev>
-References: <364311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.buildkite: 1.13.0 -> 1.13.1
+Date: Thu, 12 Dec 2024 15:21:56 +0000
+Message-ID: <364402.r2499993338@nixpkgs.nixlore.dev>
+In-Reply-To: <364402@nixpkgs.nixlore.dev>
+References: <364402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364311
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364402#pullrequestreview-2499993338
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 46848b4503b5b8f54753184106ebe03d51aa63c5.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "levigross" <levigross@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/postgresql: Add finalPackage attribute
-Date: Thu, 12 Dec 2024 16:03:33 +0000
-Message-ID: <364261.merged.1734019413@nixpkgs.nixlore.dev>
-In-Reply-To: <364261@nixpkgs.nixlore.dev>
-References: <364261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.splunk-sdk: init at 2.1.0
+Date: Thu, 12 Dec 2024 16:04:58 +0000
+Message-ID: <364328.c2539378296@nixpkgs.nixlore.dev>
+In-Reply-To: <364328@nixpkgs.nixlore.dev>
+References: <364328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364261
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364328#issuecomment-2539378296
+X-GitHub-Login: levigross
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4c092f5bcdce63a3dc61862396ed1114622c9e35.
+Thank you for the review :)

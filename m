@@ -1,19 +1,19 @@
-From: "paradx" <paradx@users.noreply.github.com>
+From: "mpscholten" <mpscholten@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: X11 not starting after upgrade to 24.11
-Date: Thu, 12 Dec 2024 13:14:38 +0000
-Message-ID: <361095.c2538880545@nixpkgs.nixlore.dev>
-In-Reply-To: <361095@nixpkgs.nixlore.dev>
-References: <361095@nixpkgs.nixlore.dev>
+Subject: Re: Implement new haskell-updates workflow
+Date: Thu, 12 Dec 2024 13:24:05 +0000
+Message-ID: <361143.c2538910669@nixpkgs.nixlore.dev>
+In-Reply-To: <361143@nixpkgs.nixlore.dev>
+References: <361143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/361095#issuecomment-2538880545
-X-GitHub-Login: paradx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/361143#issuecomment-2538910669
+X-GitHub-Login: mpscholten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had the same problem with my laptop using intel onboard graphics. 
+In the other thread you suggested getting rid of shellsheck:
 
-Changing `services.xserver.videoDrivers` from `intel` to `modesetting` worked for me as well.
+> Clamp down on the use of writeShellApplication in nixpkgs. Executing shellcheck can be done in passthru.tests for nixpkgs, so I don't really see why it needs to be used in this way, it currently is. Even without the unfortunate situation with haskell-updates, this would reduce rebuild time for a lot of packages probably.
 
-It might be nice to add a warning during upgrade if this is a general issue with that driver?
+Given `this would reduce rebuild time for a lot of packages probably`, why was this idea discarded?

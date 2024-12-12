@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.homematicip: 1.1.3 -> 1.1.5
-Date: Thu, 12 Dec 2024 03:24:39 +0000
-Message-ID: <363589.closed.1733973879@nixpkgs.nixlore.dev>
-In-Reply-To: <363589@nixpkgs.nixlore.dev>
-References: <363589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] syspower: init at 0-unstable-2024-12-12
+Date: Thu, 12 Dec 2024 05:14:25 +0000
+Message-ID: <363716.c2537832771@nixpkgs.nixlore.dev>
+In-Reply-To: <363716@nixpkgs.nixlore.dev>
+References: <363716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363589
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363716#issuecomment-2537832771
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@ofborg build syspower syspower.passthru.tests

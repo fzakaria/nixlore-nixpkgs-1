@@ -1,17 +1,21 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.octave-kernel: init at 0.36.0
-Date: Thu, 12 Dec 2024 05:56:12 +0000
-Message-ID: <364327.rc1881425252@nixpkgs.nixlore.dev>
-In-Reply-To: <364327.patch.5b2b6a1c0bbe@nixpkgs.nixlore.dev>
-References: <364327@nixpkgs.nixlore.dev> <364327.patch.5b2b6a1c0bbe@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildEnv: builder.pl: use signature and move the `ignoreSingleFileOutputs` parameter after the collision-related ones
+Date: Thu, 12 Dec 2024 05:57:05 +0000
+Message-ID: <364203.rc1881426408@nixpkgs.nixlore.dev>
+In-Reply-To: <364203.rc1880626758@nixpkgs.nixlore.dev>
+References: <364203@nixpkgs.nixlore.dev> <364203.rc1880626758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364327#discussion_r1881425252
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364203#discussion_r1881426408
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> diff --git a/pkgs/build-support/buildenv/builder.pl b/pkgs/build-support/buildenv/builder.pl
+> @@ -1,6 +1,7 @@
+>  #! @perl@ -w
+>  
+>  use strict;
 
-Per our [commit conventions](https://github.com/NixOS/nixpkgs/blob/e3f940648e3ff8ceadb13dd27fa30cadd8732a64/CONTRIBUTING.md#commit-conventions), adding yourself to the maintainers list should the first commit, and separate from others
+Since Perl is at `5.40.0` on the stable branch, it should be safe to add such a requirement.

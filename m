@@ -1,47 +1,36 @@
-From: "ulinja" <ulinja@users.noreply.github.com>
+From: "Julian Lobbes" <julian@lobbes.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gobatmon: init at 0.4.0
-Date: Thu, 12 Dec 2024 21:47:57 +0000
-Message-ID: <364726@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add ulinja
+Date: Thu, 12 Dec 2024 21:47:58 +0000
+Message-ID: <364726.patch.eb30a6b668d9@nixpkgs.nixlore.dev>
+In-Reply-To: <364726@nixpkgs.nixlore.dev>
+References: <364726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364726
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364726/commits/eb30a6b668d9bff9a8b06a096e6ccdd4bc016b23
 X-GitHub-Login: ulinja
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds [gobatmon](https://github.com/ulinja/gobatmon), a lightweight battery level monitoring and notification daemon for Linux desktops.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/364726
-base-commit: db3eb30cdf892df77caec6af105d7f53a8ab6fe6
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index b7fc737a9cd4..17e9b60dee1d 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -23141,6 +23141,13 @@
+     github = "uku3lig";
+     githubId = 61147779;
+   };
++  ulinja = {
++    email = "julian@lobbes.dev";
++    github = "ulinja";
++    githubId = 56582668;
++    name = "Julian Lobbes";
++    keys = [ { fingerprint = "24D9 B20A 65C2 DFB9 8E6A  754C 8EC4 6A5E 6743 3524"; } ];
++  };
+   ulrikstrid = {
+     email = "ulrik.strid@outlook.com";
+     github = "ulrikstrid";

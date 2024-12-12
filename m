@@ -1,56 +1,114 @@
-From: "bgamari" <bgamari@users.noreply.github.com>
+From: "Ben Gamari" <ben@smart-cactus.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/30] Update ROCm to 6.3.0
-Date: Thu, 12 Dec 2024 01:59:05 +0000
-Message-ID: <364423@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/30] rocmPackages_6.hipblaslt: init at 6.2.2
+Date: Thu, 12 Dec 2024 01:59:06 +0000
+Message-ID: <364423.patch.81afa0e0556e@nixpkgs.nixlore.dev>
+In-Reply-To: <364423@nixpkgs.nixlore.dev>
+References: <364423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364423
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364423/commits/81afa0e0556e3f6c16b9b63c02cf68bcb495ddc4
 X-GitHub-Login: bgamari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is an attempt to update ROCm to the current release (initially 6.2.1, now 6.3.0).
-
-## Current status
-
-The Clang bootstrap compiles but produces a non-functional toolchain. In particular, any attempt to compile with the toolchain fails with a linking error of the form:
-```
-       >     /nix/store/03pyzaxdm6x0xf01k5a781as7874r92x-rocm-llvm-clang-wrapper-6.3.0/bin/clang CMakeFiles/cmTC_27749.dir/testCCompiler.c.o -o cmTC_27749
-       >     ld.lld: error: undefined symbol: __libc_start_main
-```
-I haven't had the time to investigate further.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/rocm-modules/6/default.nix   |  5 ++
+ .../rocm-modules/6/hipblaslt/default.nix      | 72 +++++++++++++++++++
+ 2 files changed, 77 insertions(+)
+ create mode 100644 pkgs/development/rocm-modules/6/hipblaslt/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/364423
-base-commit: 3f057d2bb0a969aa486b583e8a402bd094a7e242
+diff --git a/pkgs/development/rocm-modules/6/default.nix b/pkgs/development/rocm-modules/6/default.nix
+index 6825a8bf860d..42d0f4b2d6ab 100644
+--- a/pkgs/development/rocm-modules/6/default.nix
++++ b/pkgs/development/rocm-modules/6/default.nix
+@@ -233,6 +233,11 @@ in rec {
+     stdenv = llvm.rocmClangStdenv;
+   };
+ 
++  hipblaslt = callPackage ./hipblaslt {
++    inherit rocmUpdateScript rocm-cmake rocblas rocsolver clr;
++    stdenv = llvm.rocmClangStdenv;
++  };
++
+   # hipBlasLt - Very broken with Tensile at the moment, only supports GFX9
+   # hipTensor - Only supports GFX9
+ 
+diff --git a/pkgs/development/rocm-modules/6/hipblaslt/default.nix b/pkgs/development/rocm-modules/6/hipblaslt/default.nix
+new file mode 100644
+index 000000000000..a53cd5f5a419
+--- /dev/null
++++ b/pkgs/development/rocm-modules/6/hipblaslt/default.nix
+@@ -0,0 +1,72 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, rocmUpdateScript
++, cmake
++, rocm-cmake
++, clr
++, gfortran
++, rocblas
++, rocsolver
++, gtest
++, lapack-reference
++, buildTests ? false
++, buildBenchmarks ? false
++, buildSamples ? false
++}:
++
++# Can also use cuBLAS
++stdenv.mkDerivation (finalAttrs: {
++  pname = "hipblaslt";
++  version = "6.2.2";
++
++  src = fetchFromGitHub {
++    owner = "ROCm";
++    repo = "hipBLAS";
++    rev = "rocm-${finalAttrs.version}";
++    hash = "sha256-Fq7o2sMmHlHIv9UKJw+u/h9K/ZhKVJWwosYTdYIsscA=";
++  };
++
++  nativeBuildInputs = [
++    cmake
++    rocm-cmake
++    clr
++    gfortran
++  ];
++
++  buildInputs = [
++    rocblas
++    rocsolver
++  ];
++
++  cmakeFlags = [
++    "-DCMAKE_C_COMPILER=hipcc"
++    "-DCMAKE_CXX_COMPILER=hipcc"
++    # Manually define CMAKE_INSTALL_<DIR>
++    # See: https://github.com/NixOS/nixpkgs/pull/197838
++    "-DCMAKE_INSTALL_BINDIR=bin"
++    "-DCMAKE_INSTALL_LIBDIR=lib"
++    "-DCMAKE_INSTALL_INCLUDEDIR=include"
++  ] ++ lib.optionals buildTests [
++    "-DBUILD_CLIENTS_TESTS=ON"
++  ] ++ lib.optionals buildBenchmarks [
++    "-DBUILD_CLIENTS_BENCHMARKS=ON"
++  ] ++ lib.optionals buildSamples [
++    "-DBUILD_CLIENTS_SAMPLES=ON"
++  ];
++
++  passthru.updateScript = rocmUpdateScript {
++    name = finalAttrs.pname;
++    owner = finalAttrs.src.owner;
++    repo = finalAttrs.src.repo;
++  };
++
++  meta = with lib; {
++    description = "ROCm BLAS GEMM support";
++    homepage = "https://github.com/ROCm/hipBLASlt";
++    license = with licenses; [ mit ];
++    maintainers = teams.rocm.members;
++    platforms = platforms.linux;
++  };
++})
++

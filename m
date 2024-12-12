@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brave: 1.73.97 -> 1.73.101
-Date: Thu, 12 Dec 2024 19:42:07 +0000
-Message-ID: <364673.c2539867291@nixpkgs.nixlore.dev>
-In-Reply-To: <364673@nixpkgs.nixlore.dev>
-References: <364673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] nixos-rebuild-ng: change copy closure logic when copying from_host -> to_host
+Date: Thu, 12 Dec 2024 19:44:03 +0000
+Message-ID: <364698.c2539870721@nixpkgs.nixlore.dev>
+In-Reply-To: <364698@nixpkgs.nixlore.dev>
+References: <364698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364673#issuecomment-2539867291
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364698#issuecomment-2539870721
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #364699
+CC @jlamur you may be interested to test. With the changes in this PR I think your use case should work (`--target-host == --build-host`).
+
+CC @Scrumplex @r-vdp for review.

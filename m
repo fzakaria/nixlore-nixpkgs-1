@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] egl-wayland: 1.1.16 -> 1.1.17
-Date: Thu, 12 Dec 2024 15:21:59 +0000
-Message-ID: <363780.c2539271668@nixpkgs.nixlore.dev>
-In-Reply-To: <363780@nixpkgs.nixlore.dev>
-References: <363780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] nexusmods-app: fix passthru tests
+Date: Thu, 12 Dec 2024 15:25:47 +0000
+Message-ID: <363950.c2539281296@nixpkgs.nixlore.dev>
+In-Reply-To: <363950@nixpkgs.nixlore.dev>
+References: <363950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363780#issuecomment-2539271668
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363950#issuecomment-2539281296
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-24.11 with exitcode 1
+Yeah, I'm just going to merge this, since it's unlikely to make anything worse, but there's clearly still a problem.

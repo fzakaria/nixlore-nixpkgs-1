@@ -1,12 +1,12 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kuma-cp: 2.9.1 -> 2.9.2
+Subject: [PATCH 1/1] kuma-dp: 2.9.1 -> 2.9.2
 Date: Thu, 12 Dec 2024 02:16:20 +0000
-Message-ID: <364427.patch.659c333cf6b5@nixpkgs.nixlore.dev>
-In-Reply-To: <364427@nixpkgs.nixlore.dev>
-References: <364427@nixpkgs.nixlore.dev>
+Message-ID: <364428.patch.b107719a167a@nixpkgs.nixlore.dev>
+In-Reply-To: <364428@nixpkgs.nixlore.dev>
+References: <364428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364427/commits/659c333cf6b5709ddd4c788242c93f026e1c19dd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364428/commits/b107719a167a2b0967247e1aa0ddd376f2cb2efc
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

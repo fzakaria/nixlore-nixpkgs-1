@@ -1,46 +1,77 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zfs_2_2: 2.2.6 -> 2.2.7
-Date: Thu, 12 Dec 2024 02:59:44 +0000
-Message-ID: <364437.patch.79c6b3b11c17@nixpkgs.nixlore.dev>
-In-Reply-To: <364437@nixpkgs.nixlore.dev>
-References: <364437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/26] home-assistant: refresh custom-components and custom-lovelace-modules
+Date: Thu, 12 Dec 2024 02:59:57 +0000
+Message-ID: <364426.c2537687853@nixpkgs.nixlore.dev>
+In-Reply-To: <364426@nixpkgs.nixlore.dev>
+References: <364426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364437/commits/79c6b3b11c1765eb873bb2a48979e479eca5dfe4
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364426#issuecomment-2537687853
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/openzfs/zfs/compare/zfs-2.2.6...zfs-2.2.7
+## `nixpkgs-review` result
 
-Changelog: https://github.com/openzfs/zfs/releases/tag/zfs-2.2.7
-(cherry picked from commit e0f2595ed33e60380f8d43695972aad8c9b47be3)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 364426`
+
 ---
- pkgs/os-specific/linux/zfs/2_2.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/os-specific/linux/zfs/2_2.nix b/pkgs/os-specific/linux/zfs/2_2.nix
-index 96f4462f22bf..587c7bc8d96a 100644
---- a/pkgs/os-specific/linux/zfs/2_2.nix
-+++ b/pkgs/os-specific/linux/zfs/2_2.nix
-@@ -15,10 +15,10 @@ callPackage ./generic.nix args {
-   # this attribute is the correct one for this package.
-   kernelModuleAttribute = "zfs_2_2";
-   # check the release notes for compatible kernels
--  kernelCompatible = kernel: kernel.kernelOlder "6.11";
-+  kernelCompatible = kernel: kernel.kernelOlder "6.13";
- 
-   # this package should point to the latest release.
--  version = "2.2.6";
-+  version = "2.2.7";
- 
-   tests = {
-     inherit (nixosTests.zfs) installer series_2_2;
-@@ -29,5 +29,5 @@ callPackage ./generic.nix args {
-     amarshall
-   ];
- 
--  hash = "sha256-wkgoYg6uQOHVq8a9sJXzO/QXJ6q28l7JXWkC+BFvOb0=";
-+  hash = "sha256-nFOB0/7YK4e8ODoW9A+RQDkZHG/isp2EBOE48zTaMP4=";
- }
+  :fast_forward: 1 package marked as broken and skipped:
+
+- home-assistant-custom-components.dirigera_platform
+
+  :white_check_mark: 48 packages built:
+
+- home-assistant-custom-components.adaptive_lighting
+- home-assistant-custom-components.alarmo
+- home-assistant-custom-components.auth-header
+- home-assistant-custom-components.average
+- home-assistant-custom-components.awtrix
+- home-assistant-custom-components.better_thermostat
+- home-assistant-custom-components.bodymiscale
+- home-assistant-custom-components.climate_group
+- home-assistant-custom-components.dwd
+- home-assistant-custom-components.elevenlabs_tts
+- home-assistant-custom-components.emporia_vue
+- home-assistant-custom-components.epex_spot
+- home-assistant-custom-components.frigate
+- home-assistant-custom-components.garmin_connect
+- home-assistant-custom-components.govee-lan
+- home-assistant-custom-components.gpio
+- home-assistant-custom-components.homematicip_local
+- home-assistant-custom-components.indego
+- home-assistant-custom-components.local_luftdaten
+- home-assistant-custom-components.localtuya
+- home-assistant-custom-components.mass
+- home-assistant-custom-components.midea-air-appliances-lan
+- home-assistant-custom-components.midea_ac
+- home-assistant-custom-components.midea_ac_lan
+- home-assistant-custom-components.miele
+- home-assistant-custom-components.moonraker
+- home-assistant-custom-components.nest_protect
+- home-assistant-custom-components.ntfy
+- home-assistant-custom-components.omnik_inverter
+- home-assistant-custom-components.philips_airpurifier_coap
+- home-assistant-custom-components.prometheus_sensor
+- home-assistant-custom-components.samsungtv-smart
+- home-assistant-custom-components.sensi
+- home-assistant-custom-components.smartir
+- home-assistant-custom-components.smartthinq-sensors
+- home-assistant-custom-components.solax_modbus
+- home-assistant-custom-components.solis-sensor
+- home-assistant-custom-components.somweb
+- home-assistant-custom-components.spook
+- home-assistant-custom-components.systemair
+- home-assistant-custom-components.tuya_local
+- home-assistant-custom-components.volkswagen_we_connect_id
+- home-assistant-custom-components.volkswagencarnet
+- home-assistant-custom-components.waste_collection_schedule
+- home-assistant-custom-components.xiaomi_gateway3
+- home-assistant-custom-components.xiaomi_miot
+- home-assistant-custom-components.yassi
+- home-assistant-custom-lovelace-modules.weather-chart-card

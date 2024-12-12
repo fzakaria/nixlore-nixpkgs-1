@@ -1,27 +1,25 @@
 From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] treewide: remove uneccessary uses of dotnetCorePackages.combinePackages
-Date: Thu, 12 Dec 2024 15:33:11 +0000
-Message-ID: <362431.rc1882384595@nixpkgs.nixlore.dev>
-In-Reply-To: <362431.rc1874335541@nixpkgs.nixlore.dev>
-References: <362431@nixpkgs.nixlore.dev> <362431.rc1874335541@nixpkgs.nixlore.dev>
+Date: Thu, 12 Dec 2024 15:33:43 +0000
+Message-ID: <362431.rc1882385476@nixpkgs.nixlore.dev>
+In-Reply-To: <362431.rc1873972417@nixpkgs.nixlore.dev>
+References: <362431@nixpkgs.nixlore.dev> <362431.rc1873972417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362431#discussion_r1882384595
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362431#discussion_r1882385476
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ga/garnet/package.nix b/pkgs/by-name/ga/garnet/package.nix
-> @@ -20,12 +20,7 @@ buildDotnetModule rec {
-> [...]
+> diff --git a/pkgs/by-name/be/beatsabermodmanager/package.nix b/pkgs/by-name/be/beatsabermodmanager/package.nix
+> @@ -20,10 +20,7 @@ buildDotnetModule rec {
+>      fetchSubmodules = true; # It vendors BSIPA-Linux
+>    };
 >  
-> -  dotnet-sdk =
-> -    with dotnetCorePackages;
-> -    combinePackages [
-> -      sdk_6_0
-> -      sdk_8_0
-> -    ];
-> +  dotnet-sdk = dotnetCorePackages.sdk_8_0;
+> -  dotnet-sdk = with dotnetCorePackages; combinePackages [
+> -    sdk_7_0
+> -    sdk_6_0
+> -  ];
 
-removed after rebase
+Removed in favour of #339370

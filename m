@@ -1,13 +1,13 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.aiortm: 0.9.42 -> 0.9.43
-Date: Thu, 12 Dec 2024 20:37:52 +0000
-Message-ID: <364683.c2539969634@nixpkgs.nixlore.dev>
-In-Reply-To: <364683@nixpkgs.nixlore.dev>
-References: <364683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cockpit: 329.1 -> 330
+Date: Thu, 12 Dec 2024 20:43:52 +0000
+Message-ID: <364685.c2539978813@nixpkgs.nixlore.dev>
+In-Reply-To: <364685@nixpkgs.nixlore.dev>
+References: <364685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364683#issuecomment-2539969634
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364685#issuecomment-2539978813
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 364683`
+Command: `nixpkgs-review pr 364685`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 test built:
 
-- python312Packages.aiortm
-- python312Packages.aiortm.dist
+- nixosTests.cockpit

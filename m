@@ -1,16 +1,27 @@
-From: "benys" <benys@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/etc-overlay: make the etc overlay compatible with nixos-enter and nixos-install
-Date: Thu, 12 Dec 2024 20:37:20 +0000
-Message-ID: <364239.c2539968828@nixpkgs.nixlore.dev>
-In-Reply-To: <364239@nixpkgs.nixlore.dev>
-References: <364239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hellwal: init at 1.0.2
+Date: Thu, 12 Dec 2024 20:37:54 +0000
+Message-ID: <364360.rc1882853131@nixpkgs.nixlore.dev>
+In-Reply-To: <364360.patch.64b5ea8e481a@nixpkgs.nixlore.dev>
+References: <364360@nixpkgs.nixlore.dev> <364360.patch.64b5ea8e481a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364239#issuecomment-2539968828
-X-GitHub-Login: benys
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364360#discussion_r1882853131
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It works, it doesn't set my password because it doesn't have access to secrets.
-Thank you!
+> diff --git a/pkgs/by-name/he/hellwal/package.nix b/pkgs/by-name/he/hellwal/package.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +    longDescription = ''
+> +      Pywal-like color palette generator, but faster and in C.
+> +    '';
+> +    license = lib.licenses.mit;
+> +    platforms = [
+> +      "x86_64-linux"
+> +      "x86_64-darwin"
+> +    ];
+
+Why x86_64 specifically?

@@ -1,40 +1,40 @@
 From: "Ben Gamari" <ben@smart-cactus.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/30] rocthrust: bump
-Date: Thu, 12 Dec 2024 01:59:30 +0000
-Message-ID: <364423.patch.401c3928ad14@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/30] llvm: bump
+Date: Thu, 12 Dec 2024 01:59:31 +0000
+Message-ID: <364423.patch.66522de2ec43@nixpkgs.nixlore.dev>
 In-Reply-To: <364423@nixpkgs.nixlore.dev>
 References: <364423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364423/commits/401c3928ad14888c0eb72b32bf50bfc9f7d341c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364423/commits/66522de2ec430fa268a04d71ea3c3abfc0f1d60a
 X-GitHub-Login: bgamari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/rocm-modules/6/rocthrust/default.nix | 4 ++--
+ pkgs/development/rocm-modules/6/llvm/base.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/rocm-modules/6/rocthrust/default.nix b/pkgs/development/rocm-modules/6/rocthrust/default.nix
-index c22d61181db5..002e7899a5bc 100644
---- a/pkgs/development/rocm-modules/6/rocthrust/default.nix
-+++ b/pkgs/development/rocm-modules/6/rocthrust/default.nix
-@@ -14,7 +14,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "rocthrust";
--  version = "";
+diff --git a/pkgs/development/rocm-modules/6/llvm/base.nix b/pkgs/development/rocm-modules/6/llvm/base.nix
+index 4e30fe85971a..6cea7e8e0a7d 100644
+--- a/pkgs/development/rocm-modules/6/llvm/base.nix
++++ b/pkgs/development/rocm-modules/6/llvm/base.nix
+@@ -62,7 +62,7 @@ let
+   llvmTargetsToBuild' = [ "AMDGPU" ] ++ builtins.map inferNativeTarget llvmTargetsToBuild;
+ in stdenv.mkDerivation (finalAttrs: {
+   pname = "rocm-llvm-${targetName}${nameSuffix}";
+-  version = "6.2.2";
 +  version = "6.2.4";
  
    outputs = [
      "out"
-@@ -28,7 +28,7 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -79,7 +79,7 @@ in stdenv.mkDerivation (finalAttrs: {
      owner = "ROCm";
-     repo = "rocThrust";
+     repo = "llvm-project";
      rev = "rocm-${finalAttrs.version}";
--    hash = "sha256-AzH1rZFqEH8sovZZfJykvsEmCedEZWigQFHWHl6/PdE=";
-+    hash = "sha256-Gjh6xituRXp8pq40iMJNob5nkLy33oKuugG8IUgtPUM=";
+-    hash = "sha256-SO9Rnt7Jd+suwblf2gXMTqanxytNeWdFmY31xNDv6ZU=";
++    hash = "sha256-AaSrA6YW60bmpaP1DI5eeNHcMzwdKysV79OV6Ct9sPY=";
    };
  
    nativeBuildInputs = [

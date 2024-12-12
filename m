@@ -1,21 +1,29 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildEnv: builder.pl: use signature and move the `ignoreSingleFileOutputs` parameter after the collision-related ones
-Date: Thu, 12 Dec 2024 05:57:05 +0000
-Message-ID: <364203.rc1881426408@nixpkgs.nixlore.dev>
-In-Reply-To: <364203.rc1880626758@nixpkgs.nixlore.dev>
-References: <364203@nixpkgs.nixlore.dev> <364203.rc1880626758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.octave-kernel: init at 0.36.0
+Date: Thu, 12 Dec 2024 05:57:26 +0000
+Message-ID: <364327.rc1881426819@nixpkgs.nixlore.dev>
+In-Reply-To: <364327.patch.9575a71ce795@nixpkgs.nixlore.dev>
+References: <364327@nixpkgs.nixlore.dev> <364327.patch.9575a71ce795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364203#discussion_r1881426408
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364327#discussion_r1881426819
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/buildenv/builder.pl b/pkgs/build-support/buildenv/builder.pl
-> @@ -1,6 +1,7 @@
->  #! @perl@ -w
->  
->  use strict;
+> diff --git a/pkgs/development/python-modules/octave-kernel/default.nix b/pkgs/development/python-modules/octave-kernel/default.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +
+> +  build-system = [ hatchling ];
+> +  dependencies = [
+> +    metakernel
+> +    jupyter-client
+> +    ipykernel
+> +  ];
+> +  disables = pythonOlder "3.7";
 
-Since Perl is at `5.40.0` on the stable branch, it should be safe to add such a requirement.
+```suggestion
+  disabled = pythonOlder "3.7";
+```

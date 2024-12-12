@@ -1,51 +1,33 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "Reno Dakota" <paparodeo@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] libunistring: use gnu libiconv on darwin
-Date: Thu, 12 Dec 2024 07:11:14 +0000
-Message-ID: <364495@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] stdenv/darwin: remove libunistring
+Date: Thu, 12 Dec 2024 07:11:15 +0000
+Message-ID: <364495.patch.5ab79f9898eb@nixpkgs.nixlore.dev>
+In-Reply-To: <364495@nixpkgs.nixlore.dev>
+References: <364495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364495
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364495/commits/5ab79f9898eb375b00f7624074dc87d92a091f17
 X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-libunistring doesn't appear to be used in the stdenv build and thus if it is modified will result in 59k rebuilds. Removing from stdenv reduces rebuilds if libunistring is modified to 37k (tho this PR will still incur 58k rebuilds). of the 37k rebuilds most are due to libpsl / libidn2 and to a lesser amount gnutls and guile.
-
-https://lists.gnu.org/archive/html/bug-gnulib/2024-05/msg00375.html macoOS libiconv 14 & 15 do not work with libunistring and a configure test added in 1.3 rejects even building with it so use gnu libiconv on darwin
-
-reverts 76cca7e72cdc966615f3c157c2c230c640d29c27 as it is now unnecessary
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+libunistring doesn't appear to be used in the stdenv build and thus if
+it is modified will result in 59k rebuilds. Removing from stdenv reduces
+rebuilds if libunistring is modified to 37k.
 ---
+ pkgs/stdenv/darwin/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/364495
-base-commit: c61af72ba3713121df3578158dccf12a67e3fddf
+diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
+index 6cc22dd8bb0d..dd5993b36695 100644
+--- a/pkgs/stdenv/darwin/default.nix
++++ b/pkgs/stdenv/darwin/default.nix
+@@ -1198,7 +1198,6 @@ assert bootstrapTools.passthru.isFromBootstrapFiles or false; # sanity check
+               ld64.out
+               libffi.out
+               libtapi.out
+-              libunistring.out
+               libxml2.out
+               ncurses.dev
+               ncurses.man

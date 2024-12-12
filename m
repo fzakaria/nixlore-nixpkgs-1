@@ -1,37 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ente-auth: 4.0.2 -> 4.1.6
-Date: Thu, 12 Dec 2024 10:51:27 +0000
-Message-ID: <357503.r2498928020@nixpkgs.nixlore.dev>
-In-Reply-To: <357503@nixpkgs.nixlore.dev>
-References: <357503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openslide: expose build system compiler to meson to fix cross build
+Date: Thu, 12 Dec 2024 21:41:30 +0000
+Message-ID: <357339.merged.1734039690@nixpkgs.nixlore.dev>
+In-Reply-To: <357339@nixpkgs.nixlore.dev>
+References: <357339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357503#pullrequestreview-2498928020
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357339
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 357503`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 3 packages built:
-
-- ente-auth
-- ente-auth.debug
-- ente-auth.pubcache
-
-Reviewed-by: gepbird <gepbird@users.noreply.github.com>
+Merged into master as 61a88accd588c3e2e2cb23bdfbc486bd81d7cb84.

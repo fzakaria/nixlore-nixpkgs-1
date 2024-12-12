@@ -1,13 +1,13 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.imap-tools: 1.7.4 -> 1.8.0
-Date: Thu, 12 Dec 2024 19:05:35 +0000
-Message-ID: <364304.c2539801587@nixpkgs.nixlore.dev>
-In-Reply-To: <364304@nixpkgs.nixlore.dev>
-References: <364304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [24.05] moodle: 4.4 -> 4.4.4
+Date: Thu, 12 Dec 2024 19:31:04 +0000
+Message-ID: <364147.c2539848016@nixpkgs.nixlore.dev>
+In-Reply-To: <364147@nixpkgs.nixlore.dev>
+References: <364147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364304#issuecomment-2539801587
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364147#issuecomment-2539848016
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,19 +16,25 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 364304`
+Command: `nixpkgs-review pr 364147`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 9 packages built:
+  :white_check_mark: 1 package built:
 
-- paperless-ngx
-- python311Packages.deltachat
-- python311Packages.deltachat.dist
-- python311Packages.imap-tools
-- python311Packages.imap-tools.dist
-- python312Packages.deltachat
-- python312Packages.deltachat.dist
-- python312Packages.imap-tools
-- python312Packages.imap-tools.dist
+- moodle
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- moodle
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- moodle

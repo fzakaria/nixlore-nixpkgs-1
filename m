@@ -1,17 +1,19 @@
-From: "DaKingof" <DaKingof@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bitwig does not recognize midi controller
-Date: Wed, 11 Dec 2024 23:56:45 +0000
-Message-ID: <364099.c2537443297@nixpkgs.nixlore.dev>
-In-Reply-To: <364099@nixpkgs.nixlore.dev>
-References: <364099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netbeans: 23 -> 24
+Date: Thu, 12 Dec 2024 01:39:41 +0000
+Message-ID: <364075.r2497376109@nixpkgs.nixlore.dev>
+In-Reply-To: <364075@nixpkgs.nixlore.dev>
+References: <364075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/364099#issuecomment-2537443297
-X-GitHub-Login: DaKingof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364075#pullrequestreview-2497376109
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you @bfortz 
+Approved.
 
-This now works just fine for me(seemingly better than before even as my controller actually auto-detects now when it never did before).
+WFM
+
+Reviewed-by: kashw2 <kashw2@users.noreply.github.com>

@@ -1,18 +1,20 @@
-From: "baloo" <baloo@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qemu-vm: implement `virtualization.tpm.provisioning`
-Date: Thu, 12 Dec 2024 03:16:39 +0000
-Message-ID: <364379.c2537717206@nixpkgs.nixlore.dev>
-In-Reply-To: <364379@nixpkgs.nixlore.dev>
-References: <364379@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] zfs_2_1: 2.1.15 -> 2.1.16
+Date: Thu, 12 Dec 2024 03:19:47 +0000
+Message-ID: <364441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364379#issuecomment-2537717206
-X-GitHub-Login: baloo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364441
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@numinit I've added a test to showcase the use of the provisioning mechanism.
-I'm not convinced I see the value of such a test beside demonstrating the purpose of the option though.
+Bot-based backport to `release-24.11`, triggered by a label in #362454.
 
-But essentially this provides a mock EK, having an EK is required to leverage nixosTests for end to end tests relying on remote attestation and activate credentials mechanisms.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/364441
+base-commit: 2ab154094a2310fef41f1d4bdac18588847b099c

@@ -1,47 +1,93 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "aucub" <78630225+aucub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] venera: 1.0.8 -> 1.1.1
-Date: Thu, 12 Dec 2024 16:10:33 +0000
-Message-ID: <364645@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] dart.rhttp: add 0.9.6
+Date: Thu, 12 Dec 2024 16:10:34 +0000
+Message-ID: <364645.patch.020aaf624bb1@nixpkgs.nixlore.dev>
+In-Reply-To: <364645@nixpkgs.nixlore.dev>
+References: <364645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364645
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364645/commits/020aaf624bb12ca337d94ec2cd55e920144faa6f
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/venera-app/venera/releases/tag/v1.1.1
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../package-source-builders/rhttp/cargokit.patch  |  8 ++++----
+ .../package-source-builders/rhttp/default.nix     | 15 ++++++++-------
+ 2 files changed, 12 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/364645
-base-commit: c99ef045eb3e4fd67eefaeb4d3fb7c54f6941f05
+diff --git a/pkgs/development/compilers/dart/package-source-builders/rhttp/cargokit.patch b/pkgs/development/compilers/dart/package-source-builders/rhttp/cargokit.patch
+index bbb4771b6657..78e2678723b2 100644
+--- a/pkgs/development/compilers/dart/package-source-builders/rhttp/cargokit.patch
++++ b/pkgs/development/compilers/dart/package-source-builders/rhttp/cargokit.patch
+@@ -70,21 +70,21 @@
+          # If we have actual cmake target provided create target and make existing
+          # target depend on it
+ -        add_custom_target("${target}_cargokit" DEPENDS ${OUTPUT_LIB})
+-+        add_custom_target("${target}_cargokit" DEPENDS OUTPUT_LIB)
+++        add_custom_target("${target}_cargokit" DEPENDS @output_lib@)
+          add_dependencies("${target}" "${target}_cargokit")
+ -        target_link_libraries("${target}" PRIVATE "${OUTPUT_LIB}${IMPORT_LIB_EXTENSION}")
+-+        target_link_libraries("${target}" PRIVATE OUTPUT_LIB)
+++        target_link_libraries("${target}" PRIVATE @output_lib@)
+          if(WIN32)
+              target_link_options(${target} PRIVATE "/INCLUDE:${any_symbol_name}")
+          endif()
+      else()
+          # Otherwise (FFI) just use ALL to force building always
+ -        add_custom_target("${target}_cargokit" ALL DEPENDS ${OUTPUT_LIB})
+-+        add_custom_target("${target}_cargokit" ALL DEPENDS OUTPUT_LIB)
+++        add_custom_target("${target}_cargokit" ALL DEPENDS @output_lib@)
+      endif()
+  
+      # Allow adding the output library to plugin bundled libraries
+ -    set("${target}_cargokit_lib" ${OUTPUT_LIB} PARENT_SCOPE)
+-+    set("${target}_cargokit_lib" OUTPUT_LIB PARENT_SCOPE)
+++    set("${target}_cargokit_lib" @output_lib@ PARENT_SCOPE)
+  
+  endfunction()
+diff --git a/pkgs/development/compilers/dart/package-source-builders/rhttp/default.nix b/pkgs/development/compilers/dart/package-source-builders/rhttp/default.nix
+index 98f4c82c58be..b87acb6bdb2f 100644
+--- a/pkgs/development/compilers/dart/package-source-builders/rhttp/default.nix
++++ b/pkgs/development/compilers/dart/package-source-builders/rhttp/default.nix
+@@ -2,6 +2,7 @@
+   lib,
+   rustPlatform,
+   stdenv,
++  replaceVars,
+ }:
+ 
+ { version, src, ... }:
+@@ -16,6 +17,7 @@ let
+     cargoHash =
+       {
+         _0_9_1 = "sha256-Gl3ArdSuw3/yi/JX6oloKJqerSJjTfK8HXRNei/LO+4=";
++        _0_9_6 = "sha256-a11UxG8nbIng+6uOWq/BZxdtRmRINl/7UOc6ap2mgrk=";
+       }
+       .${"_" + (lib.replaceStrings [ "." ] [ "_" ] version)} or (throw ''
+         Unsupported version of pub 'rhttp': '${version}'
+@@ -34,17 +36,16 @@ stdenv.mkDerivation {
+   inherit version src;
+   inherit (src) passthru;
+ 
+-  patches = [ ./cargokit.patch ];
+-
+-  postPatch = ''
+-    substituteInPlace ./cargokit/cmake/cargokit.cmake --replace-fail "OUTPUT_LIB" "${rustDep}/${rustDep.passthru.libraryPath}"
+-  '';
++  patches = [
++    (replaceVars ./cargokit.patch {
++      output_lib = "${rustDep}/${rustDep.passthru.libraryPath}";
++    })
++  ];
+ 
+   installPhase = ''
+     runHook preInstall
+ 
+-    mkdir $out/
+-    cp -r ./* $out/
++    cp -r . $out
+ 
+     runHook postInstall
+   '';

@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "codgician" <codgician@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syft: 1.14.0 -> 1.18.0
-Date: Thu, 12 Dec 2024 13:38:57 +0000
-Message-ID: <359269.c2538966881@nixpkgs.nixlore.dev>
-In-Reply-To: <359269@nixpkgs.nixlore.dev>
-References: <359269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] nixos/azure: move image-specific configs from azure-common to azure-image, fix console output
+Date: Thu, 12 Dec 2024 14:38:03 +0000
+Message-ID: <359365.c2539135206@nixpkgs.nixlore.dev>
+In-Reply-To: <359365@nixpkgs.nixlore.dev>
+References: <359365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359269#issuecomment-2538966881
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359365#issuecomment-2539135206
+X-GitHub-Login: codgician
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #364593
+Rebased with latest master branch (where `services.waagent` option module is introduced and replacing `azure-agent.nix`). [Test flake](https://github.com/codgician/azure-aarch64-nixos) also updated.

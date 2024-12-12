@@ -1,47 +1,115 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python312Packages.django-q: fix build
-Date: Thu, 12 Dec 2024 16:58:08 +0000
-Message-ID: <364654@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python312Packages.django-q: fix build
+Date: Thu, 12 Dec 2024 16:58:09 +0000
+Message-ID: <364654.patch.e8aede8883f3@nixpkgs.nixlore.dev>
+In-Reply-To: <364654@nixpkgs.nixlore.dev>
+References: <364654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364654
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364654/commits/e8aede8883f3056b93173f15b735487b87d53879
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes `mailmanPackages.hyperkitty`.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/django-q/default.nix       |  8 ++-
+ .../python-modules/django-q/pep-621.patch     | 50 ++++++++-----------
+ 2 files changed, 27 insertions(+), 31 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/364654
-base-commit: 91bb1c6d75aa8c206a5d08a602f8937e2e58c969
+diff --git a/pkgs/development/python-modules/django-q/default.nix b/pkgs/development/python-modules/django-q/default.nix
+index 51670368c577..fac1bfa327a8 100644
+--- a/pkgs/development/python-modules/django-q/default.nix
++++ b/pkgs/development/python-modules/django-q/default.nix
+@@ -17,6 +17,7 @@
+   pytestCheckHook,
+   pythonOlder,
+   redis,
++  setuptools,
+ }:
+ 
+ buildPythonPackage rec {
+@@ -33,20 +34,23 @@ buildPythonPackage rec {
+     hash = "sha256-gFSrAl3QGoJEJfvTTvLQgViPPjeJ6BfvgEwgLLo+uAA=";
+   };
+ 
+-  # fixes empty version string
+-  # analog to https://github.com/NixOS/nixpkgs/pull/171200
+   patches = [ ./pep-621.patch ];
+ 
+   build-system = [
+     poetry-core
+   ];
+ 
++  pythonRelaxDeps = [
++    "redis"
++  ];
++
+   dependencies = [
+     django-picklefield
+     arrow
+     blessed
+     django
+     future
++    setuptools # for pkg_resources
+   ];
+ 
+   nativeCheckInputs = [
+diff --git a/pkgs/development/python-modules/django-q/pep-621.patch b/pkgs/development/python-modules/django-q/pep-621.patch
+index e0a1568f4825..5f89201e3511 100644
+--- a/pkgs/development/python-modules/django-q/pep-621.patch
++++ b/pkgs/development/python-modules/django-q/pep-621.patch
+@@ -1,32 +1,24 @@
+ diff --git a/pyproject.toml b/pyproject.toml
+-index 9a83e90..0cdffaf 100644
++index 9a83e90..07068ac 100644
+ --- a/pyproject.toml
+ +++ b/pyproject.toml
+-@@ -1,16 +1,12 @@
+--[tool.poetry]
+-+[project]
+- name = "django-q"
+- version = "1.3.9"
+- description = "A multiprocessing distributed task queue for Django"
+--authors = ["Ilan Steemers <koed00@gmail.com>"]
+--maintainers = ["Ilan Steemers <koed00@gmail.com>"]
+--license = "MIT"
+-+authors = [ { name = "Ilan Steemers", email = "koed00@gmail.com"} ]
+-+maintainers = [ { name = "Ilan Steemers", email = "koed00@gmail.com"} ]
+-+license.text = "MIT"
+- readme = 'README.rst'
+-
+--repository = "https://github.com/koed00/django-q"
+--homepage = "https://django-q.readthedocs.org"
+--documentation = "https://django-q.readthedocs.org"
+--
+- keywords = ["django", "distributed", "multiprocessing", "queue", "scheduler"]
+-
+- classifiers = [
+-@@ -31,7 +27,6 @@ classifiers = [
+-     'Topic :: System :: Distributed Computing',
+-     'Topic :: Software Development :: Libraries :: Python Modules',
+- ]
+--include = ['CHANGELOG.md']
+-
+- [tool.poetry.plugins] # Optional super table
++@@ -67,13 +67,15 @@ pytest-cov = "^2.12.0"
++ black = { version = "^21.5b1", allow-prereleases = true }
++ isort = {extras = ["requirements_deprecated_finder"], version = "^5.8.0"}
++ 
++-[tool.poetry.extras]
+++[build-system]
++ requires = ["poetry_core>=1.0.0"]
++-build-backend = ["poetry.core.masonry.api"]
+++build-backend = "poetry.core.masonry.api"
+++
+++[tool.poetry.extras]
++ testing = ["django-redis", "croniter", "hiredis", "psutil", "iron-mq", "boto3", "pymongo"]
++ rollbar = ["django-q-rollbar"]
++ sentry = ["django-q-sentry"]
++ 
++ [tool.isort]
++ profile = "black"
++-multi_line_output = 3
++\ No newline at end of file
+++multi_line_output = 3

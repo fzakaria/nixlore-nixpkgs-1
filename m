@@ -1,15 +1,17 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/steam: increase mmap limit
-Date: Thu, 12 Dec 2024 17:33:13 +0000
-Message-ID: <364443.c2539584875@nixpkgs.nixlore.dev>
-In-Reply-To: <364443@nixpkgs.nixlore.dev>
-References: <364443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.sqlite_fdw: 2.4.0 -> 2.5.0
+Date: Thu, 12 Dec 2024 17:48:29 +0000
+Message-ID: <364337.c2539614774@nixpkgs.nixlore.dev>
+In-Reply-To: <364337@nixpkgs.nixlore.dev>
+References: <364337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364443#issuecomment-2539584875
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364337#issuecomment-2539614774
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@K900 pointed out that we already have increased the limit by default to a higher-than-default limit. I think we should still go ahead with this as upstream Proton recommends a (practically) unlimited limit for Steam.
+> Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+
+Ah, this extension itself wasn't even backported to 24.11, so no need to update it there.

@@ -1,19 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python312Packages.metaphlan: init at 4.1.0
-Date: Mon, 09 Dec 2024 14:26:37 +0000
-Message-ID: <311463.r2488902899@nixpkgs.nixlore.dev>
-In-Reply-To: <311463@nixpkgs.nixlore.dev>
-References: <311463@nixpkgs.nixlore.dev>
+Subject: Re: ironbar systemd support
+Date: Thu, 12 Dec 2024 06:13:39 +0000
+Message-ID: <311084.c2537904916@nixpkgs.nixlore.dev>
+In-Reply-To: <311084@nixpkgs.nixlore.dev>
+References: <311084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311463#pullrequestreview-2488902899
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/311084#issuecomment-2537904916
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thanks, changes LGTM and packages build (excluding the big files)
-
-Reviewed-by: gepbird <gepbird@users.noreply.github.com>
+Pinging maintainers @yavko, @donovanglover, and @jakestanger.

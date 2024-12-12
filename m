@@ -1,15 +1,19 @@
-From: "devusb" <devusb@users.noreply.github.com>
+From: "haze" <haze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Sunshine module - tray icon not loading and apps.json created as read-only.
-Date: Thu, 12 Dec 2024 03:10:52 +0000
-Message-ID: <361790.c2537711342@nixpkgs.nixlore.dev>
-In-Reply-To: <361790@nixpkgs.nixlore.dev>
-References: <361790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs: fix native compilaton on Darwin
+Date: Thu, 12 Dec 2024 05:53:24 +0000
+Message-ID: <361752.c2537877121@nixpkgs.nixlore.dev>
+In-Reply-To: <361752@nixpkgs.nixlore.dev>
+References: <361752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/361790#issuecomment-2537711342
-X-GitHub-Login: devusb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361752#issuecomment-2537877121
+X-GitHub-Login: haze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@velen2077 please try #364438 -- I drafted for now because there is an unrelated issue with the NixOS test that I want to try to get in as well. For what it's worth `xdg-open` doesn't work for me still with `CAP_SYS_ADMIN` running as a service, but it does work when I run Sunshine as an application.
+@antifuchs How were you able to get this to work? I can confirm that my `native-comp-driver-options` contains the `lib` path included by this change, but I still get the compilation errors:
+
+https://github.com/user-attachments/assets/1f533ae4-0f8c-486d-97a4-8386287bfee4
+
+EDIT: I just checked, and `/nix/store/...libSystem-B/{lib,bin}` is empty.

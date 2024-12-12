@@ -1,31 +1,35 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] release-cross.nix: Test cross from `aarch64-darwin` instead of `x86_64-darwin`
-Date: Thu, 12 Dec 2024 19:05:29 +0000
-Message-ID: <364680.patch.45fbfcd78fcd@nixpkgs.nixlore.dev>
-In-Reply-To: <364680@nixpkgs.nixlore.dev>
-References: <364680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode: 1.95.3 -> 1.96.0
+Date: Thu, 12 Dec 2024 19:08:44 +0000
+Message-ID: <364676.c2539807906@nixpkgs.nixlore.dev>
+In-Reply-To: <364676@nixpkgs.nixlore.dev>
+References: <364676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364680/commits/45fbfcd78fcd5f68340066ea219c52a49f34b74a
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364676#issuecomment-2539807906
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/release-cross.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/top-level/release-cross.nix b/pkgs/top-level/release-cross.nix
-index 1ce8f8f709e2..d55514ef4b95 100644
---- a/pkgs/top-level/release-cross.nix
-+++ b/pkgs/top-level/release-cross.nix
-@@ -13,7 +13,7 @@
- */
- 
- { # The platforms *from* which we cross compile.
--  supportedSystems ? [ "x86_64-linux" "x86_64-darwin" "aarch64-linux" ]
-+  supportedSystems ? [ "x86_64-linux" "aarch64-darwin" "aarch64-linux" ]
- , # Strip most of attributes when evaluating to spare memory usage
-   scrubJobs ? true
- , # Attributes passed to nixpkgs. Don't build packages marked as unfree.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 364676`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- vscode
+- vscode-with-extensions
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- vscode
+- vscode-with-extensions

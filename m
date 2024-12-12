@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "murdos" <murdos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] otadump: init at 0.1.2
-Date: Wed, 11 Dec 2024 06:23:41 +0000
-Message-ID: <329129.merged.1733898221@nixpkgs.nixlore.dev>
-In-Reply-To: <329129@nixpkgs.nixlore.dev>
-References: <329129@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Tiling Shell
+Date: Thu, 12 Dec 2024 07:46:59 +0000
+Message-ID: <329224.c2538044362@nixpkgs.nixlore.dev>
+In-Reply-To: <329224@nixpkgs.nixlore.dev>
+References: <329224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329129
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/329224#issuecomment-2538044362
+X-GitHub-Login: murdos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9f41b06c81d3f871adfbef1ee3bed580eb275579.
+Thanks @bashfulrobot ! Then I'm closing the issue.

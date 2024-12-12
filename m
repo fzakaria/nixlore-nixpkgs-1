@@ -1,15 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spotify-qt: 3.11 -> 3.12
-Date: Thu, 12 Dec 2024 14:33:51 +0000
-Message-ID: <364412.closed.1734014031@nixpkgs.nixlore.dev>
-In-Reply-To: <364412@nixpkgs.nixlore.dev>
-References: <364412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reposilite: 3.5.19 -> 3.5.20
+Date: Thu, 12 Dec 2024 14:36:13 +0000
+Message-ID: <364475.c2539130826@nixpkgs.nixlore.dev>
+In-Reply-To: <364475@nixpkgs.nixlore.dev>
+References: <364475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364412
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364475#issuecomment-2539130826
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Followup in https://github.com/NixOS/nixpkgs/pull/364614

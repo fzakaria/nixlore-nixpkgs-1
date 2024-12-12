@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "ahmafi" <ahmafi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/installation-cd-base: add git & rsync
-Date: Mon, 02 Dec 2024 03:20:47 +0000
-Message-ID: <325511.c2510481904@nixpkgs.nixlore.dev>
-In-Reply-To: <325511@nixpkgs.nixlore.dev>
-References: <325511@nixpkgs.nixlore.dev>
+Subject: Re: xmrig-mo: can't enable Cuda backend (libxmrig-cuda.so missing)
+Date: Thu, 12 Dec 2024 19:22:41 +0000
+Message-ID: <325227.c2539833173@nixpkgs.nixlore.dev>
+In-Reply-To: <325227@nixpkgs.nixlore.dev>
+References: <325227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325511#issuecomment-2510481904
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325227#issuecomment-2539833173
+X-GitHub-Login: ahmafi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #360958
+It's also the same for `xmrig` package

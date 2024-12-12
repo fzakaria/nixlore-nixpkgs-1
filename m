@@ -1,24 +1,35 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] just: 1.37.0 -> 1.38.0
-Date: Thu, 12 Dec 2024 13:39:31 +0000
-Message-ID: <364384.c2538969960@nixpkgs.nixlore.dev>
-In-Reply-To: <364384@nixpkgs.nixlore.dev>
-References: <364384@nixpkgs.nixlore.dev>
+Subject: Re: Package request: fastexcel for Python
+Date: Thu, 12 Dec 2024 13:39:33 +0000
+Message-ID: <364552.c2538970043@nixpkgs.nixlore.dev>
+In-Reply-To: <364552@nixpkgs.nixlore.dev>
+References: <364552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364384#issuecomment-2538969960
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/364552#issuecomment-2538970043
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.11
-git worktree add -d .worktree/backport-364384-to-release-24.11 origin/release-24.11
-cd .worktree/backport-364384-to-release-24.11
-git switch --create backport-364384-to-release-24.11
-git cherry-pick -x 75710c1de15f90aee7b63c81c26a7005152177b5
+Here's working example for me:
+```nix
+fastexcel = python.pkgs.buildPythonPackage rec {
+  pname = "fastexcel";
+  version = "v0.12.0";
+  src = pkgs.fetchFromGitHub {
+    owner = "ToucanToco";
+    repo = "fastexcel";
+    rev = version;
+    hash = "sha256-HL3KQ/jSQ/+zMz033eFLfN1Hyq3+FXB2QSYhUyHdFUs=";
+  };
+  cargoDeps = pkgs.rustPlatform.fetchCargoTarball {
+    inherit src;
+    name = "${pname}-${version}";
+    hash = "sha256-MlqOQXVCK7IthS/3FOI7fdn0YNPIkwCbDGXsLZCuE8k=";
+  };
+  format = "pyproject";
+  nativeBuildInputs = with pkgs.rustPlatform; [ cargoSetupHook maturinBuildHook ];
+  propagatedBuildInputs = with python.pkgs; [ pyarrow ];
+};
 ```

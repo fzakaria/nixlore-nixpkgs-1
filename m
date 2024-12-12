@@ -1,21 +1,36 @@
-From: "griffi-gh" <griffi-gh@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xsnow: 3.4.4 -> 3.7.9, use wrapGAppsHook3
-Date: Thu, 12 Dec 2024 14:59:13 +0000
-Message-ID: <360760.c2539200973@nixpkgs.nixlore.dev>
-In-Reply-To: <360760@nixpkgs.nixlore.dev>
-References: <360760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lumafly: use dotnet sdk 9 as sdk 7 has been marked insecure
+Date: Thu, 12 Dec 2024 15:13:38 +0000
+Message-ID: <360640.c2539240883@nixpkgs.nixlore.dev>
+In-Reply-To: <360640@nixpkgs.nixlore.dev>
+References: <360640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360760#issuecomment-2539200973
-X-GitHub-Login: griffi-gh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360640#issuecomment-2539240883
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ```
-> checking whether the C compiler works... no
-> configure: error: in `/build/xsnow-3.7.9':
-> configure: error: C compiler cannot create executables
-> ```
+@rohanssrao could we do this:
 
-huh weird it builds for me
+```diff
+diff --git a/pkgs/by-name/lu/lumafly/package.nix b/pkgs/by-name/lu/lumafly/package.nix
+index 8a05f70ba1c0..910ab26ab4bf 100644
+--- a/pkgs/by-name/lu/lumafly/package.nix
++++ b/pkgs/by-name/lu/lumafly/package.nix
+@@ -39,8 +39,10 @@ buildDotnetModule rec {
+     #!nix-shell --pure -i bash -p bash nix nix-update git cacert
+     set -eo pipefail
+ 
++    prev_version=$(nix eval --raw -f. lumafly.version)
+     nix-update lumafly
+-    $(nix-build . -A lumafly.fetch-deps --no-out-link)
++    [[ $(nix eval --raw -f. lumafly.version) == "$prev_version" ]] ||
++      $(nix-build . -A lumafly.fetch-deps --no-out-link)
+   '';
+ 
+   runtimeDeps = [
+```
+
+to avoid running fetch-deps when the package is up to date?  I did some testing and it seems to work okay.

@@ -1,19 +1,40 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "ralphpig" <ralphpig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] treewide: load structured attributes in all bash builders consistently
-Date: Thu, 12 Dec 2024 02:01:26 +0000
-Message-ID: <357053.c2537585367@nixpkgs.nixlore.dev>
-In-Reply-To: <357053@nixpkgs.nixlore.dev>
-References: <357053@nixpkgs.nixlore.dev>
+Subject: Re: Plasma + Microsoft Edge: install site as app - fails to launch "Could not find the program"
+Date: Thu, 12 Dec 2024 03:23:03 +0000
+Message-ID: <356815.c2537723404@nixpkgs.nixlore.dev>
+In-Reply-To: <356815@nixpkgs.nixlore.dev>
+References: <356815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357053#issuecomment-2537585367
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356815#issuecomment-2537723404
+X-GitHub-Login: ralphpig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We could also consider somehow making the distinction between "version needed for eval" and "version needed for building", because we'll leave the former at 2.3, but the latter will be 2.15.
+@lostmsu 
 
-I'm pretty opposed to this split. It's not clear to me it provides any value. The Nix deprecation story is messy enough as it is. If we bump lib/minver.nix, it should be a thorough bump, I think.
+When you install a PWA, it creates a `.desktop` file in `~/.local/share/applications`.
 
-For another thread/PR, though, I suppose.
+In this `.desktop` file you'll see
+
+```desktop
+Exec=microsoft-edge-stable ...
+```
+
+This tries to execute `microsoft-edge-stable` however the actual binary is `microsoft-edge`
+
+---
+
+I'm sure there something that can be fixed in nixos pkg, but the best workaround I've [found](https://www.reddit.com/r/NixOS/comments/nur5zv/simple_way_to_rename_symlink_or_wrap_a_system/) is to add an alias / wrapper to your `configuration.yml`:
+
+```nix
+environment.systemPackages = with pkgs; [
+  ...
+  microsoft-edge
+  (writeShellScriptBin "microsoft-edge-stable" "exec -a $0 ${microsoft-edge}/bin/microsoft-edge $@")
+  ...
+];
+```
+
+This creates a system bin script `microsoft-edge-stable` that just execs the `microsoft-edge` binary.

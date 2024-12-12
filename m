@@ -1,74 +1,56 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] python312Packages.mypy-boto3-*: updates
-Date: Thu, 12 Dec 2024 20:01:56 +0000
-Message-ID: <364687.c2539903400@nixpkgs.nixlore.dev>
-In-Reply-To: <364687@nixpkgs.nixlore.dev>
-References: <364687@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] discord-canary: {0.0.650 -> 0.0.653, 0.0.538 -> 0.0.541}, discord-development: {0.0.67 -> 0.0.68,0.0.53 -> 0.0.54}
+Date: Thu, 12 Dec 2024 20:03:36 +0000
+Message-ID: <364706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364687#issuecomment-2539903400
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364706
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I would generally wait for a stable release to "justify" an update PR, but
+since Discord has recently added screenshare to the canary and development
+versions for Wayland and is still actively developed, I think it's worth
+keeping up with the canary and development more closely than usual
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+AFAIK, there is no changelog for anything that isn't the monthly stable
+release, so I'm kind of just running with the assumption here that *something*
+in the background was done for the benefit of Wayland screenshare
 
-Command: `nixpkgs-review pr 364687`
+Closes #364690
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `x86_64-linux`
 
-  :fast_forward: 4 packages marked as broken and skipped:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- python311Packages.dependency-injector
-- python311Packages.dependency-injector.dist
-- python312Packages.dependency-injector
-- python312Packages.dependency-injector.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-  :white_check_mark: 42 packages built:
-
-- aws-sam-cli
-- aws-sam-cli.dist
-- python311Packages.mypy-boto3-application-autoscaling
-- python311Packages.mypy-boto3-application-autoscaling.dist
-- python311Packages.mypy-boto3-cloudtrail
-- python311Packages.mypy-boto3-cloudtrail.dist
-- python311Packages.mypy-boto3-cognito-idp
-- python311Packages.mypy-boto3-cognito-idp.dist
-- python311Packages.mypy-boto3-connect
-- python311Packages.mypy-boto3-connect.dist
-- python311Packages.mypy-boto3-emr-serverless
-- python311Packages.mypy-boto3-emr-serverless.dist
-- python311Packages.mypy-boto3-finspace
-- python311Packages.mypy-boto3-finspace.dist
-- python311Packages.mypy-boto3-ivs-realtime
-- python311Packages.mypy-boto3-ivs-realtime.dist
-- python311Packages.mypy-boto3-mgh
-- python311Packages.mypy-boto3-mgh.dist
-- python311Packages.mypy-boto3-s3
-- python311Packages.mypy-boto3-s3.dist
-- python311Packages.mypy-boto3-sesv2
-- python311Packages.mypy-boto3-sesv2.dist
-- python312Packages.mypy-boto3-application-autoscaling
-- python312Packages.mypy-boto3-application-autoscaling.dist
-- python312Packages.mypy-boto3-cloudtrail
-- python312Packages.mypy-boto3-cloudtrail.dist
-- python312Packages.mypy-boto3-cognito-idp
-- python312Packages.mypy-boto3-cognito-idp.dist
-- python312Packages.mypy-boto3-connect
-- python312Packages.mypy-boto3-connect.dist
-- python312Packages.mypy-boto3-emr-serverless
-- python312Packages.mypy-boto3-emr-serverless.dist
-- python312Packages.mypy-boto3-finspace
-- python312Packages.mypy-boto3-finspace.dist
-- python312Packages.mypy-boto3-ivs-realtime
-- python312Packages.mypy-boto3-ivs-realtime.dist
-- python312Packages.mypy-boto3-mgh
-- python312Packages.mypy-boto3-mgh.dist
-- python312Packages.mypy-boto3-s3
-- python312Packages.mypy-boto3-s3.dist
-- python312Packages.mypy-boto3-sesv2
-- python312Packages.mypy-boto3-sesv2.dist
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/364706
+base-commit: 68ec77c13aaf4b6f6eaf7938c2801ddf605b8d6d

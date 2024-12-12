@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wrapFirefox: wrapped package contains postInstall, but it's not being executed
-Date: Thu, 12 Dec 2024 17:20:16 +0000
-Message-ID: <364056.c2539558255@nixpkgs.nixlore.dev>
-In-Reply-To: <364056@nixpkgs.nixlore.dev>
-References: <364056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnu-shepherd: 0.9.3 -> 1.0.0
+Date: Thu, 12 Dec 2024 18:33:14 +0000
+Message-ID: <364073.closed.1734028394@nixpkgs.nixlore.dev>
+In-Reply-To: <364073@nixpkgs.nixlore.dev>
+References: <364073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/364056#issuecomment-2539558255
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364073
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-f3d1410e08859e31bc91463e08666b9642bc9fa4 :shrug:
+Closed without merging.

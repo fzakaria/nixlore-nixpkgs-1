@@ -1,27 +1,27 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] parabolic: 2024.5.0 -> 2024.11.1
-Date: Thu, 12 Dec 2024 05:27:10 +0000
-Message-ID: <363469.rc1881400598@nixpkgs.nixlore.dev>
-In-Reply-To: <363469.patch.4f94109ed469@nixpkgs.nixlore.dev>
-References: <363469@nixpkgs.nixlore.dev> <363469.patch.4f94109ed469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] golden-cheetah-bin: 3.6 -> 3.7DEV2410, add darwin
+Date: Thu, 12 Dec 2024 05:29:29 +0000
+Message-ID: <363290.rc1881402208@nixpkgs.nixlore.dev>
+In-Reply-To: <363290.rc1876463701@nixpkgs.nixlore.dev>
+References: <363290@nixpkgs.nixlore.dev> <363290.rc1876463701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363469#discussion_r1881400598
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363290#discussion_r1881402208
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pa/parabolic/package.nix b/pkgs/by-name/pa/parabolic/package.nix
-> @@ -1,77 +1,94 @@
+> diff --git a/pkgs/by-name/go/golden-cheetah-bin/darwin.nix b/pkgs/by-name/go/golden-cheetah-bin/darwin.nix
+> @@ -0,0 +1,35 @@
 > [...]
-> -    install -Dm444 NickvisionTubeConverter.Shared/Linux/org.nickvision.tubeconverter.desktop.in -T $out/share/applications/org.nickvision.tubeconverter.desktop
-> +    wrapProgram $out/bin/org.nickvision.tubeconverter \
-> +      --prefix PATH : ${lib.makeBinPath finalAttrs.runtimeDependencies}
->    '';
->  
-> -  makeWrapperArgs = [ "--prefix PATH : ${lib.makeBinPath [ pythonEnv ffmpeg ]}" ];
-> -
-> -  passthru.updateScript = ./update.sh;
+> +  dontBuild = true;
+> +  installPhase = ''
+> +    runHook preInstall
+> +    mkdir -p "$out/Applications/GoldenCheetah.app"
+> +    cp -r * "$out/Applications/GoldenCheetah.app/"
+> +    makeWrapper "$out/Applications/GoldenCheetah.app/Contents/MacOS/GoldenCheetah" "$out/bin/GoldenCheetah"
+> +    runHook postInstall
+> +  '';
 
-We can replace this with `passthru.updateScript = nix-update-script { };` as well
+Ah, thanks for the pointer. I was rather clueless. Changed and works 👍

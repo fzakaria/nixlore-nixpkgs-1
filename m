@@ -1,41 +1,17 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "flemzord" <flemzord@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker: 27.3.1 -> 27.4.0
-Date: Thu, 12 Dec 2024 22:34:59 +0000
-Message-ID: <364247.c2540145382@nixpkgs.nixlore.dev>
-In-Reply-To: <364247@nixpkgs.nixlore.dev>
-References: <364247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moon: 1.29.4 -> 1.30.5
+Date: Thu, 12 Dec 2024 22:40:06 +0000
+Message-ID: <364395.r2500917557@nixpkgs.nixlore.dev>
+In-Reply-To: <364395@nixpkgs.nixlore.dev>
+References: <364395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364247#issuecomment-2540145382
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364395#pullrequestreview-2500917557
+X-GitHub-Login: flemzord
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 364247`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 16 packages built:
-
-- airlift
-- airlift.dist
-- charliecloud
-- devcontainer
-- docker (docker_27)
-- docker-client
-- docker-gc
-- docker-sbom
-- docker_25
-- docker_26
-- fn-cli
-- pipework
-- python311Packages.jupyter-repo2docker
-- python311Packages.jupyter-repo2docker.dist
-- python312Packages.jupyter-repo2docker
-- python312Packages.jupyter-repo2docker.dist
+Reviewed-by: flemzord <flemzord@users.noreply.github.com>

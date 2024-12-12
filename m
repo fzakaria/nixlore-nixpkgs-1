@@ -1,40 +1,81 @@
-From: "ob7" <ob7@users.noreply.github.com>
+From: "ob7" <dev@ob7.us>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] (backport release-24.05) tenere: init at 0.11.2 with cargo.lock fix
-Date: Thu, 12 Dec 2024 18:11:34 +0000
-Message-ID: <364671@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tenere: init at 0.11.2 (#363556)
+Date: Thu, 12 Dec 2024 18:11:35 +0000
+Message-ID: <364671.patch.17743b1d3820@nixpkgs.nixlore.dev>
+In-Reply-To: <364671@nixpkgs.nixlore.dev>
+References: <364671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364671
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364671/commits/17743b1d38203413b7ec5dc7e1acb83d51f8794f
 X-GitHub-Login: ob7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backports tenere package from #363556 to release-24.05. Adds a patch to downgrade Cargo.lock to version 3 for compatibility with Cargo 1.77.1 in the release-24.05 branch.
+* maintainers: add ob7
 
-## Things done
+* tenere: init at 0.11.2-0f3181a
 
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+Terminal interface for large language models (LLMs). Adds a new package
+that provides a TUI for interacting with LLM services like Ollama.
 
+https://github.com/pythops/tenere
+(cherry picked from commit 0fc40be15941fe3ac1d01e379b61907d8770fede)
+
+Downgrade Cargo.lock to version 3 for compatibility with Cargo 1.77.1 in 24.05.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/364671
-base-commit: 64e9404f308e0f0a0d8cdd7c358f74e34802494b
+ maintainers/maintainer-list.nix    |  7 +++++++
+ pkgs/by-name/te/tenere/package.nix | 26 ++++++++++++++++++++++++++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/by-name/te/tenere/package.nix
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 9607e1a9c2e2..6a4493598f47 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -14624,6 +14624,13 @@
+     github = "oaksoaj";
+     githubId = 103952141;
+   };
++  ob7 = {
++    name = "ob7";
++    email = "dev@ob7.us";
++    github = "ob7";
++    githubId = 6877929;
++    keys = [ { fingerprint = "5C1C 0251 FA85 8C62 0E96  7AC5 2766 5625 0571 34E4"; } ];
++  };
+   obadz = {
+     email = "obadz-nixos@obadz.com";
+     github = "obadz";
+diff --git a/pkgs/by-name/te/tenere/package.nix b/pkgs/by-name/te/tenere/package.nix
+new file mode 100644
+index 000000000000..fd2a56b74331
+--- /dev/null
++++ b/pkgs/by-name/te/tenere/package.nix
+@@ -0,0 +1,26 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++}:
++rustPlatform.buildRustPackage rec {
++  pname = "tenere";
++  version = "0.11.2-unstable-2024-12-05";
++  src = fetchFromGitHub {
++    owner = "pythops";
++    repo = "tenere";
++    rev = "0f3181ab23066aa69aa4fec387a7e16578078179";
++    hash = "sha256-HKPCX0bmXkB3LwvgE1li3dlWTgpW5CXuWZNq3mFY6FY=";
++  };
++  cargoHash = "sha256-u6QCs3RaLeRoVfhRzUG7wwx7kd0O3KyiC5vhZ3mE7UM=";
++
++  requiredSystemFeatures = [ "big-parallel" ]; # for fat LTO from upstream
++
++  meta = {
++    description = "Terminal interface for large language models (LLMs)";
++    homepage = "https://github.com/pythops/tenere";
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ ob7 ];
++    mainProgram = "tenere";
++  };
++}

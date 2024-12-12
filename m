@@ -1,17 +1,27 @@
-From: "qjoly" <qjoly@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cloudflared: 2024.11.0 -> 2024.11.1
-Date: Wed, 11 Dec 2024 21:30:00 +0000
-Message-ID: <363503.r2497050441@nixpkgs.nixlore.dev>
-In-Reply-To: <363503@nixpkgs.nixlore.dev>
-References: <363503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] golden-cheetah-bin: 3.6 -> 3.7DEV2410, add darwin
+Date: Thu, 12 Dec 2024 05:24:26 +0000
+Message-ID: <363290.rc1881398669@nixpkgs.nixlore.dev>
+In-Reply-To: <363290.rc1876463701@nixpkgs.nixlore.dev>
+References: <363290@nixpkgs.nixlore.dev> <363290.rc1876463701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363503#pullrequestreview-2497050441
-X-GitHub-Login: qjoly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363290#discussion_r1881398669
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/go/golden-cheetah-bin/darwin.nix b/pkgs/by-name/go/golden-cheetah-bin/darwin.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +  dontBuild = true;
+> +  installPhase = ''
+> +    runHook preInstall
+> +    mkdir -p "$out/Applications/GoldenCheetah.app"
+> +    cp -r * "$out/Applications/GoldenCheetah.app/"
+> +    makeWrapper "$out/Applications/GoldenCheetah.app/Contents/MacOS/GoldenCheetah" "$out/bin/GoldenCheetah"
+> +    runHook postInstall
+> +  '';
 
-Reviewed-by: qjoly <qjoly@users.noreply.github.com>
+Ah that's due to the use of `rec` in the other file. Could you change the name of the `meta` argument passed to `callPackage` to something else instead -- maybe `commonMeta`? This would avoid the naming conflict

@@ -1,33 +1,51 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.splunk-sdk: init at 2.1.0
-Date: Thu, 12 Dec 2024 07:09:34 +0000
-Message-ID: <364328.rc1881495989@nixpkgs.nixlore.dev>
-In-Reply-To: <364328.rc1881449590@nixpkgs.nixlore.dev>
-References: <364328@nixpkgs.nixlore.dev> <364328.rc1881449590@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] libunistring: use gnu libiconv on darwin
+Date: Thu, 12 Dec 2024 07:11:14 +0000
+Message-ID: <364495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364328#discussion_r1881495989
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364495
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/splunk-sdk/default.nix b/pkgs/development/python-modules/splunk-sdk/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "splunk";
-> +    repo = "splunk-sdk-python";
-> +    rev = "refs/tags/${version}";
-> +    hash = "sha256-N+QQ4DSkx7yakROhcJ2ISXPWFa7BXDeSUULNquhDPrg=";
-> +  };
-> +
-> +  build-system = [ setuptools ];
+libunistring doesn't appear to be used in the stdenv build and thus if it is modified will result in 59k rebuilds. Removing from stdenv reduces rebuilds if libunistring is modified to 37k (tho this PR will still incur 58k rebuilds). of the 37k rebuilds most are due to libpsl / libidn2 and to a lesser amount gnutls and guile.
 
-> more *technically* correct
+https://lists.gnu.org/archive/html/bug-gnulib/2024-05/msg00375.html macoOS libiconv 14 & 15 do not work with libunistring and a configure test added in 1.3 rejects even building with it so use gnu libiconv on darwin
 
-What does this mean?
-If it means that there is no pyproject.toml, it is correct without changing it because it is specified to fall back to using setuptools as the build-system.
+reverts 76cca7e72cdc966615f3c157c2c230c640d29c27 as it is now unnecessary
 
-https://setuptools.pypa.io/en/latest/build_meta.html#what-is-it
-> Note that if there is no pyproject.toml file or the build-backend parameter is not defined, then the fall-back behaviour is to use setuptools.
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/364495
+base-commit: c61af72ba3713121df3578158dccf12a67e3fddf

@@ -1,15 +1,29 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vpl-gpu-rt: 24.3.3 -> 24.4.3
-Date: Thu, 12 Dec 2024 19:18:36 +0000
-Message-ID: <362034.merged.1734031116@nixpkgs.nixlore.dev>
-In-Reply-To: <362034@nixpkgs.nixlore.dev>
-References: <362034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: 256.8 -> 256.9
+Date: Thu, 12 Dec 2024 19:43:03 +0000
+Message-ID: <361862.r2500629012@nixpkgs.nixlore.dev>
+In-Reply-To: <361862@nixpkgs.nixlore.dev>
+References: <361862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362034
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361862#pullrequestreview-2500629012
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 723764ee1c2f48f238fbb35069568abd8d09fc32.
+Approved.
+
+The following tests don't eval on master:
+
+1. `nixosTests.systemd-initrd-bridge`
+2. `nixosTests.systemd-repart.create-root`
+
+The following tests are failing on master for me:
+
+1. `nixosTests.systemd-initrd-vconsole` (hangs with 100% CPU use)
+2. `nixosTests.systemd-journal-gateway` (fails with error about the service not starting)
+
+The rest of the tests pass. ✅
+
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>

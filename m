@@ -1,15 +1,19 @@
-From: "Erethon" <Erethon@users.noreply.github.com>
+From: "ivankovnatsky" <ivankovnatsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python312Packages.rns: 0.8.6 -> 0.8.7, python312Packages.nomadnet: 0.5.4 -> 0.5.5
-Date: Thu, 12 Dec 2024 08:42:25 +0000
-Message-ID: <363954.r2498327774@nixpkgs.nixlore.dev>
-In-Reply-To: <363954@nixpkgs.nixlore.dev>
-References: <363954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ks: add completions for bash and zsh
+Date: Thu, 12 Dec 2024 08:52:33 +0000
+Message-ID: <364049.r2498418704@nixpkgs.nixlore.dev>
+In-Reply-To: <364049@nixpkgs.nixlore.dev>
+References: <364049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363954#pullrequestreview-2498327774
-X-GitHub-Login: Erethon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364049#pullrequestreview-2498418704
+X-GitHub-Login: ivankovnatsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added suggestions to update to the latest RNS (0.8.8) and nomadnet (0.5.6) versions.
+Approved.
+
+I don't mind, but maybe we can push completion files to upstream?
+
+Reviewed-by: ivankovnatsky <ivankovnatsky@users.noreply.github.com>

@@ -1,16 +1,15 @@
-From: "benys" <benys@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/etc-overlay: make the etc overlay compatible with nixos-enter and nixos-install
-Date: Thu, 12 Dec 2024 13:10:12 +0000
-Message-ID: <364239.c2538866453@nixpkgs.nixlore.dev>
-In-Reply-To: <364239@nixpkgs.nixlore.dev>
-References: <364239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] g-ls: init at 0.30.0
+Date: Thu, 12 Dec 2024 13:11:16 +0000
+Message-ID: <364505.c2538869431@nixpkgs.nixlore.dev>
+In-Reply-To: <364505@nixpkgs.nixlore.dev>
+References: <364505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364239#issuecomment-2538866453
-X-GitHub-Login: benys
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364505#issuecomment-2538869431
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes! this computer was at my office, I restarted it and I cannot login.
-I will try investigate...
+@ofborg build g-ls

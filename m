@@ -1,19 +1,17 @@
-From: "ahirner" <ahirner@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] edgedb: 6.0.0 -> 6.0.2; switch to fetchCargoVendor
-Date: Thu, 12 Dec 2024 18:36:33 +0000
-Message-ID: <364125.r2500498295@nixpkgs.nixlore.dev>
-In-Reply-To: <364125@nixpkgs.nixlore.dev>
-References: <364125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/k3s: make assertions about missing configuration options warnings
+Date: Thu, 12 Dec 2024 18:36:38 +0000
+Message-ID: <364370.r2500498468@nixpkgs.nixlore.dev>
+In-Reply-To: <364370@nixpkgs.nixlore.dev>
+References: <364370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364125#pullrequestreview-2500498295
-X-GitHub-Login: ahirner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364370#pullrequestreview-2500498468
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Thanks for this extra nice contribution 🚀
-
-Reviewed-by: ahirner <ahirner@users.noreply.github.com>
+Reviewed-by: marcusramberg <marcusramberg@users.noreply.github.com>

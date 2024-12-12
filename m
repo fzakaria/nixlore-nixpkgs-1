@@ -1,31 +1,40 @@
-From: "Joachim Ernst" <joachim.ernst@helsinki-systems.de>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sogo: update libwbxml in activesync patch
-Date: Thu, 12 Dec 2024 16:09:02 +0000
-Message-ID: <364643.patch.457842435af1@nixpkgs.nixlore.dev>
-In-Reply-To: <364643@nixpkgs.nixlore.dev>
-References: <364643@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixosTests: remove firefox-esr-115 tests
+Date: Thu, 12 Dec 2024 16:09:45 +0000
+Message-ID: <364644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364643/commits/457842435af1c999e44d04eb4435a96fd5b80cc7
-X-GitHub-Login: helsinki-Jo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364644
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/so/sogo/enable-activesync.patch | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+This version of Firefox has reached EOL.
 
-diff --git a/pkgs/by-name/so/sogo/enable-activesync.patch b/pkgs/by-name/so/sogo/enable-activesync.patch
-index 2c2aba26a211..ede8b23c5ba2 100644
---- a/pkgs/by-name/so/sogo/enable-activesync.patch
-+++ b/pkgs/by-name/so/sogo/enable-activesync.patch
-@@ -5,7 +5,7 @@
-  #import <NGExtensions/NSObject+Logs.h>
-  
- -#include <wbxml/wbxml.h>
--+#include <libwbxml-1.0/wbxml/wbxml.h>
-++#include <libwbxml-1.1/wbxml/wbxml.h>
-  
-  #define WBXMLDEBUG 0
-  
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/364644
+base-commit: 4c092f5bcdce63a3dc61862396ed1114622c9e35

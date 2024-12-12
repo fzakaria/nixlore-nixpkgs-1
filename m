@@ -1,19 +1,26 @@
-From: "haze" <haze@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] emacs: fix native compilaton on Darwin
-Date: Thu, 12 Dec 2024 05:53:24 +0000
-Message-ID: <361752.c2537877121@nixpkgs.nixlore.dev>
+Date: Thu, 12 Dec 2024 06:22:49 +0000
+Message-ID: <361752.c2537916509@nixpkgs.nixlore.dev>
 In-Reply-To: <361752@nixpkgs.nixlore.dev>
 References: <361752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361752#issuecomment-2537877121
-X-GitHub-Login: haze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361752#issuecomment-2537916509
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@antifuchs How were you able to get this to work? I can confirm that my `native-comp-driver-options` contains the `lib` path included by this change, but I still get the compilation errors:
+@haze I failed to see the path this PR added in your picture.
 
-https://github.com/user-attachments/assets/1f533ae4-0f8c-486d-97a4-8386287bfee4
+```console
+nix-repl> "${pkgs.apple-sdk.sdkroot}/usr/lib"
+"/nix/store/hash-apple-sdk-11.3/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/lib"
+```
 
-EDIT: I just checked, and `/nix/store/...libSystem-B/{lib,bin}` is empty.
+Please note that this PR has not reached both `nixos-24.11` and `nixos-unstable` channels.  You can check the progress here:
+- `nixos-unstable`: https://nixpk.gs/pr-tracker.html?pr=361752
+- `nixos-24.11`: https://nixpk.gs/pr-tracker.html?pr=361824
+
+To apply this fix right now, one way is to use the [emacs-overlay](https://github.com/nix-community/emacs-overlay).

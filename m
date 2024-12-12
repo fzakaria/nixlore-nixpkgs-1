@@ -1,15 +1,22 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "poscat0x04" <poscat0x04@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.wled: 0.20.2 -> 0.21.0
-Date: Thu, 12 Dec 2024 04:01:48 +0000
-Message-ID: <364148.merged.1733976108@nixpkgs.nixlore.dev>
-In-Reply-To: <364148@nixpkgs.nixlore.dev>
-References: <364148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/zfs: allow disabling the -d flag during zpool import
+Date: Thu, 12 Dec 2024 04:02:32 +0000
+Message-ID: <364171.rc1881349637@nixpkgs.nixlore.dev>
+In-Reply-To: <364171.rc1881199743@nixpkgs.nixlore.dev>
+References: <364171@nixpkgs.nixlore.dev> <364171.rc1881199743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364148
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364171#discussion_r1881349637
+X-GitHub-Login: poscat0x04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 52f16bc5fd383278ad464b364fa2a635d604d773.
+> diff --git a/nixos/modules/tasks/filesystems/zfs.nix b/nixos/modules/tasks/filesystems/zfs.nix
+> @@ -58,6 +58,7 @@ let
+>    # (eventually) boot even with a degraded pool.
+>    importLib = {zpoolCmd, awkCmd, pool}: let
+>      devNodes = if pool != null && cfgZfs.pools ? ${pool} then cfgZfs.pools.${pool}.devNodes else cfgZfs.devNodes;
+> +    devArgs = if devNodes != null then "-d \"${devNodes}\"" else "";
+
+done

@@ -1,134 +1,47 @@
 From: "Will Owens" <ghthor@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/tabby: remove scheduler systemd service
-Date: Thu, 12 Dec 2024 13:01:40 +0000
-Message-ID: <364586.patch.68d4a7df4998@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/tabby: add host option
+Date: Thu, 12 Dec 2024 13:01:41 +0000
+Message-ID: <364586.patch.822c245dbf7a@nixpkgs.nixlore.dev>
 In-Reply-To: <364586@nixpkgs.nixlore.dev>
 References: <364586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364586/commits/68d4a7df4998cc112d32f38c74bb6004070ee075
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364586/commits/822c245dbf7ad1fb99c6177b02c8e37554ef2d75
 X-GitHub-Login: ghthor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is now configurable by the web GUI and that is preferred.
+Listening host is now configurable with CLI flags.
 ---
- nixos/modules/services/misc/tabby.nix | 69 +++------------------------
- 1 file changed, 7 insertions(+), 62 deletions(-)
+ nixos/modules/services/misc/tabby.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
 diff --git a/nixos/modules/services/misc/tabby.nix b/nixos/modules/services/misc/tabby.nix
-index 53cd553e649f..22f8ad600ce0 100644
+index 22f8ad600ce0..169d058d59b7 100644
 --- a/nixos/modules/services/misc/tabby.nix
 +++ b/nixos/modules/services/misc/tabby.nix
-@@ -5,7 +5,7 @@
-   ...
- }:
- let
--  inherit (lib) types;
-+  inherit (lib) types mkRemovedOptionModule;
+@@ -26,6 +26,14 @@ in
  
-   cfg = config.services.tabby;
-   format = pkgs.formats.toml { };
-@@ -14,6 +14,12 @@ let
-   };
- in
- {
-+  imports = [
-+    (mkRemovedOptionModule [
-+      "settings"
-+      "indexInterval"
-+    ] "These options are now managed within the tabby WebGUI")
-+  ];
-   options = {
-     services.tabby = {
-       enable = lib.mkEnableOption "Self-hosted AI coding assistant using large language models";
-@@ -92,29 +98,6 @@ in
-         '';
-       };
+       package = lib.mkPackageOption pkgs "tabby" { };
  
--      settings = lib.mkOption {
--        inherit (format) type;
--        default = { };
--        description = ''
--          Tabby scheduler configuration
--
--          See for more details:
--          > https://tabby.tabbyml.com/docs/configuration/#repository-context-for-code-completion
--        '';
--        example = lib.literalExpression ''
--          settings = {
--            repositories = [
--              { name = "tabby"; git_url = "https://github.com/TabbyML/tabby.git"; }
--              { name = "CTranslate2"; git_url = "git@github.com:OpenNMT/CTranslate2.git"; }
--
--              # local directory is also supported, but limited by systemd DynamicUser=1
--              # adding local repositories will need to be done manually
--              { name = "repository_a"; git_url = "file:///var/lib/tabby/repository_a"; }
--            ];
--          };
--        '';
--      };
--
-       usageCollection = lib.mkOption {
-         type = types.bool;
-         default = false;
-@@ -125,22 +108,6 @@ in
-           > https://tabby.tabbyml.com/docs/configuration#usage-collection
-         '';
-       };
--
--      indexInterval = lib.mkOption {
--        type = types.str;
--        default = "5hours";
--        example = "5hours";
--        description = ''
--          Run tabby scheduler to generate the index database at this interval.
--          Updates by default every 5 hours. This value applies to
--          `OnUnitInactiveSec`
--
--          The format is described in
--          {manpage}`systemd.time(7)`.
--
--          To disable running `tabby scheduler --now` updates, set to `"never"`
--        '';
--      };
-     };
-   };
- 
-@@ -148,7 +115,6 @@ in
- 
-   config = lib.mkIf cfg.enable {
-     environment = {
--      etc."tabby/config.toml".source = format.generate "config.toml" cfg.settings;
-       systemPackages = [ tabbyPackage ];
-     };
- 
-@@ -185,27 +151,6 @@ in
++      host = lib.mkOption {
++        type = types.str;
++        default = "127.0.0.1";
++        description = ''
++          Specifies the hostname on which the tabby server HTTP interface listens.
++        '';
++      };
++
+       port = lib.mkOption {
+         type = types.port;
+         default = 11029;
+@@ -147,7 +155,7 @@ in
+           serviceConfig = lib.mkMerge [
+             serviceUser
+             {
+-              ExecStart = "${lib.getExe tabbyPackage} serve --model ${cfg.model} --port ${toString cfg.port} --device ${tabbyPackage.featureDevice}";
++              ExecStart = "${lib.getExe tabbyPackage} serve --model ${cfg.model} --host ${cfg.host} --port ${toString cfg.port} --device ${tabbyPackage.featureDevice}";
              }
            ];
          };
--
--        services.tabby-scheduler = lib.mkIf (cfg.indexInterval != "never") {
--          wantedBy = [ "multi-user.target" ];
--          description = "Tabby repository indexing service";
--          after = [ "network.target" ];
--          environment = serviceEnv;
--          preStart = "cp -f /etc/tabby/config.toml \${TABBY_ROOT}/config.toml";
--          serviceConfig = lib.mkMerge [
--            serviceUser
--            {
--              # Type = "oneshot";
--              ExecStart = "${lib.getExe tabbyPackage} scheduler --now";
--            }
--          ];
--        };
--        timers.tabby-scheduler = lib.mkIf (cfg.indexInterval != "never") {
--          description = "Update timer for tabby-scheduler";
--          partOf = [ "tabby-scheduler.service" ];
--          wantedBy = [ "timers.target" ];
--          timerConfig.OnUnitInactiveSec = cfg.indexInterval;
--        };
-       };
-   };
- 

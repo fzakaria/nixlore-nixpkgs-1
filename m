@@ -1,45 +1,15 @@
-From: "mcmah309" <mcmah309@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Ollama CLI Can Access Files But API Endpoint Cannot
-Date: Thu, 12 Dec 2024 17:23:44 +0000
-Message-ID: <364455.c2539565074@nixpkgs.nixlore.dev>
-In-Reply-To: <364455@nixpkgs.nixlore.dev>
-References: <364455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/steam: increase mmap limit
+Date: Thu, 12 Dec 2024 17:33:13 +0000
+Message-ID: <364443.c2539584875@nixpkgs.nixlore.dev>
+In-Reply-To: <364443@nixpkgs.nixlore.dev>
+References: <364443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/364455#issuecomment-2539565074
-X-GitHub-Login: mcmah309
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364443#issuecomment-2539584875
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried the user route manually, by creating a system ollama user
-```nix
-users.ollama = {
-      isSystemUser = true;
-      description = "Used to give the ollama service access to henry's home directory and permissions.";
-    };
-```
-And 
-```nix
-services.ollama = {
-      enable = true;
-      user = "ollama";
-      acceleration = "cuda";
-    };
-```
-
- and could not get it to work with 
-1. chmod
-```
-chmod +r /home/henry/test/Modelfile
-``` 
-2. acl rules
-```
-setfacl -R -m u:ollama:rx /home/henry/test
-```
-3. chown
-```
-sudo chown ollama /home/henry/test/Modelfile
-```
-
-Adding: @mweinelt
+@K900 pointed out that we already have increased the limit by default to a higher-than-default limit. I think we should still go ahead with this as upstream Proton recommends a (practically) unlimited limit for Steam.

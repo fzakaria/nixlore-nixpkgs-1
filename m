@@ -1,15 +1,15 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "jceb" <jceb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] doxygen: clean + python3Packages.doxmlparser: init at 1.12.0
-Date: Tue, 10 Dec 2024 22:37:59 +0000
-Message-ID: <334150.c2533097915@nixpkgs.nixlore.dev>
-In-Reply-To: <334150@nixpkgs.nixlore.dev>
-References: <334150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] screenconfig: init at 0.1.0
+Date: Thu, 12 Dec 2024 09:59:18 +0000
+Message-ID: <334104.c2538419791@nixpkgs.nixlore.dev>
+In-Reply-To: <334104@nixpkgs.nixlore.dev>
+References: <334104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334150#issuecomment-2533097915
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334104#issuecomment-2538419791
+X-GitHub-Login: jceb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From my point of view, nothing is blocking
+@FliegendeWurst apparently, this PR is still blocked due to a change request from you. Not quite sure what it is. Could you take a look, again?

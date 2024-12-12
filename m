@@ -1,15 +1,15 @@
-From: "hustlerone" <hustlerone@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: unl0kr does not work if plymouth is enabled
-Date: Wed, 11 Dec 2024 11:06:27 +0000
-Message-ID: <291935.c2535543166@nixpkgs.nixlore.dev>
-In-Reply-To: <291935@nixpkgs.nixlore.dev>
-References: <291935@nixpkgs.nixlore.dev>
+Subject: Re: Package request: tuxedo-drivers
+Date: Thu, 12 Dec 2024 03:23:59 +0000
+Message-ID: <291669.closed.1733973839@nixpkgs.nixlore.dev>
+In-Reply-To: <291669@nixpkgs.nixlore.dev>
+References: <291669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/291935#issuecomment-2535543166
-X-GitHub-Login: hustlerone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/291669
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The password agent is changed upstream, I'm taking a look at it and it's probably attempting to be compatible
+Closed.

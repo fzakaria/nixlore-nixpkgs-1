@@ -1,27 +1,31 @@
 From: "TheRealGramdalf" <TheRealGramdalf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/vpp: init module
-Date: Thu, 12 Dec 2024 21:23:25 +0000
-Message-ID: <347797.rc1882904305@nixpkgs.nixlore.dev>
-In-Reply-To: <347797.rc1875450660@nixpkgs.nixlore.dev>
-References: <347797@nixpkgs.nixlore.dev> <347797.rc1875450660@nixpkgs.nixlore.dev>
+Date: Thu, 12 Dec 2024 21:28:15 +0000
+Message-ID: <347797.rc1882909976@nixpkgs.nixlore.dev>
+In-Reply-To: <347797.patch.35af73d1d942@nixpkgs.nixlore.dev>
+References: <347797@nixpkgs.nixlore.dev> <347797.patch.35af73d1d942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347797#discussion_r1882904305
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347797#discussion_r1882909976
 X-GitHub-Login: TheRealGramdalf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/vpp.nix b/nixos/modules/services/networking/vpp.nix
-> @@ -0,0 +1,543 @@
+> diff --git a/nixos/tests/vpp.nix b/nixos/tests/vpp.nix
+> @@ -0,0 +1,132 @@
 > [...]
-> +        };
+> +# on another, and a VPP-powered router inbetween connecting the two.
 > +
-> +        settings = mkOption {
-> +          description = ''
-> +            Configuration for VPP, see <https://fd.io/docs/vpp/master/configuration/reference.html> for details.
+> +import ./make-test-python.nix (
+> +  { pkgs, lib, ... }:
+> +  {
+> +    name = "vpp";
 > +
-> +            Nix value declared here will be translated directly to the config format VPP uses. Attributes
-> +            called `extraConfig` will be inserted verbatim into the resulting config file.
+> +    meta.maintainers = with lib.maintainers; [ romner-set ];
 
-If it's necessary for certain configs to be possible (i.e specifying an attribute twice may override one of the definitions) due to the way `vpp` configuration syntax is I might think differently, but I'm inclined to think that `znc` is the outlier here - the code in question hasn't changed in six years, and it still uses the now discouraged `with lib;`. Again, I'm not an authoritative source, but I'm not sure that I see the benefit here.
+More of a nitpick, but I would also simplify this to
+```nix
+meta.maintainers = [ lib.maintainers.romner-set ];
+```
+The `with` isn't really necessary for a single entry.

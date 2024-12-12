@@ -1,15 +1,17 @@
-From: "mcmah309" <mcmah309@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_uv_4.30.0_=E2=86=92_5.8.0?=
-Date: Thu, 12 Dec 2024 20:51:22 +0000
-Message-ID: <364677.c2539990493@nixpkgs.nixlore.dev>
-In-Reply-To: <364677@nixpkgs.nixlore.dev>
-References: <364677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging] unbound: bison is required when cross-compiling
+Date: Thu, 12 Dec 2024 20:51:24 +0000
+Message-ID: <364656.r2500757117@nixpkgs.nixlore.dev>
+In-Reply-To: <364656@nixpkgs.nixlore.dev>
+References: <364656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/364677#issuecomment-2539990493
-X-GitHub-Login: mcmah309
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364656#pullrequestreview-2500757117
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aucub why was this closed as completed?
+Approved.
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

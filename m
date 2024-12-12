@@ -1,37 +1,19 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "chewblacka" <chewblacka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxPackages.nvidiaPackages.vulkan_beta: 550.40.81 -> 550.40.82
-Date: Thu, 12 Dec 2024 21:13:05 +0000
-Message-ID: <364721.patch.4061b426592b@nixpkgs.nixlore.dev>
-In-Reply-To: <364721@nixpkgs.nixlore.dev>
-References: <364721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ytdownloader: 3.18.4 -> 3.18.5
+Date: Thu, 12 Dec 2024 21:13:26 +0000
+Message-ID: <364713.r2500791419@nixpkgs.nixlore.dev>
+In-Reply-To: <364713@nixpkgs.nixlore.dev>
+References: <364713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364721/commits/4061b426592b2207f03fbf3e5dff1f0167c7278a
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364713#pullrequestreview-2500791419
+X-GitHub-Login: chewblacka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/nvidia-x11/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
-index f58b3a67905c..129c672151f1 100644
---- a/pkgs/os-specific/linux/nvidia-x11/default.nix
-+++ b/pkgs/os-specific/linux/nvidia-x11/default.nix
-@@ -70,11 +70,11 @@ rec {
-   # Vulkan developer beta driver
-   # See here for more information: https://developer.nvidia.com/vulkan-driver
-   vulkan_beta = generic rec {
--    version = "550.40.81";
-+    version = "550.40.82";
-     persistencedVersion = "550.54.14";
-     settingsVersion = "550.54.14";
--    sha256_64bit = "sha256-GfufNJ3jJKPyZhbRRPbRAjENRhJWNaZ1lJF7Z6x0h4c=";
--    openSha256 = "sha256-TOQN89yB29g9mka4CiRLSyvNVGP6hpkHWui2aFQPzLU=";
-+    sha256_64bit = "sha256-+lvADY8k3Wfc1wuDLHC8xP1BPK/la3ZJmHvZ3zqQJ+I=";
-+    openSha256 = "sha256-wTNAMI3J83v3lhKJ1yKgrL2V+mzLr3MeCT7oLlEasFw=";
-     settingsSha256 = "sha256-m2rNASJp0i0Ez2OuqL+JpgEF0Yd8sYVCyrOoo/ln2a4=";
-     persistencedSha256 = "sha256-XaPN8jVTjdag9frLPgBtqvO/goB5zxeGzaTU0CdL6C4=";
-     url = "https://developer.nvidia.com/downloads/vulkan-beta-${lib.concatStrings (lib.splitVersion version)}-linux";
+LGTM
+
+Reviewed-by: chewblacka <chewblacka@users.noreply.github.com>

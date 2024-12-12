@@ -1,77 +1,47 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "hzeller" <hzeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/26] home-assistant: refresh custom-components and custom-lovelace-modules
-Date: Thu, 12 Dec 2024 02:36:16 +0000
-Message-ID: <364426.c2537663342@nixpkgs.nixlore.dev>
-In-Reply-To: <364426@nixpkgs.nixlore.dev>
-References: <364426@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bant: fix fixed derivation hash.
+Date: Thu, 12 Dec 2024 02:41:17 +0000
+Message-ID: <364432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364426#issuecomment-2537663342
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364432
+X-GitHub-Login: hzeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+The bazel environment seems to pull in some implicit dependency that makes this change.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 364426`
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `x86_64-linux`
 
-  :fast_forward: 1 package marked as broken and skipped:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- home-assistant-custom-components.dirigera_platform
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-  :white_check_mark: 48 packages built:
-
-- home-assistant-custom-components.adaptive_lighting
-- home-assistant-custom-components.alarmo
-- home-assistant-custom-components.auth-header
-- home-assistant-custom-components.average
-- home-assistant-custom-components.awtrix
-- home-assistant-custom-components.better_thermostat
-- home-assistant-custom-components.bodymiscale
-- home-assistant-custom-components.climate_group
-- home-assistant-custom-components.dwd
-- home-assistant-custom-components.elevenlabs_tts
-- home-assistant-custom-components.emporia_vue
-- home-assistant-custom-components.epex_spot
-- home-assistant-custom-components.frigate
-- home-assistant-custom-components.garmin_connect
-- home-assistant-custom-components.govee-lan
-- home-assistant-custom-components.gpio
-- home-assistant-custom-components.homematicip_local
-- home-assistant-custom-components.indego
-- home-assistant-custom-components.local_luftdaten
-- home-assistant-custom-components.localtuya
-- home-assistant-custom-components.mass
-- home-assistant-custom-components.midea-air-appliances-lan
-- home-assistant-custom-components.midea_ac
-- home-assistant-custom-components.midea_ac_lan
-- home-assistant-custom-components.miele
-- home-assistant-custom-components.moonraker
-- home-assistant-custom-components.nest_protect
-- home-assistant-custom-components.ntfy
-- home-assistant-custom-components.omnik_inverter
-- home-assistant-custom-components.philips_airpurifier_coap
-- home-assistant-custom-components.prometheus_sensor
-- home-assistant-custom-components.samsungtv-smart
-- home-assistant-custom-components.sensi
-- home-assistant-custom-components.smartir
-- home-assistant-custom-components.smartthinq-sensors
-- home-assistant-custom-components.solax_modbus
-- home-assistant-custom-components.solis-sensor
-- home-assistant-custom-components.somweb
-- home-assistant-custom-components.spook
-- home-assistant-custom-components.systemair
-- home-assistant-custom-components.tuya_local
-- home-assistant-custom-components.volkswagen_we_connect_id
-- home-assistant-custom-components.volkswagencarnet
-- home-assistant-custom-components.waste_collection_schedule
-- home-assistant-custom-components.xiaomi_gateway3
-- home-assistant-custom-components.xiaomi_miot
-- home-assistant-custom-components.yassi
-- home-assistant-custom-lovelace-modules.weather-chart-card
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/364432
+base-commit: 0b5d092b49a39ee5e9c2b957413fa571c11ca932

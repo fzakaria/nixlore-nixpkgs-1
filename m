@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stripe-cli: 1.21.10 -> 1.22.0
-Date: Thu, 12 Dec 2024 08:18:31 +0000
-Message-ID: <361049.c2538127775@nixpkgs.nixlore.dev>
-In-Reply-To: <361049@nixpkgs.nixlore.dev>
-References: <361049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cbconvert: use versionCheckHook
+Date: Thu, 12 Dec 2024 13:24:54 +0000
+Message-ID: <360862.c2538912911@nixpkgs.nixlore.dev>
+In-Reply-To: <360862@nixpkgs.nixlore.dev>
+References: <360862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361049#issuecomment-2538127775
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360862#issuecomment-2538912911
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2145
+@ofborg build cbconvert cbconvert-gui

@@ -1,15 +1,24 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vscode: 1.95.3 -> 1.96.0
-Date: Thu, 12 Dec 2024 21:35:34 +0000
-Message-ID: <364676.merged.1734039334@nixpkgs.nixlore.dev>
+Date: Thu, 12 Dec 2024 21:36:48 +0000
+Message-ID: <364676.c2540062297@nixpkgs.nixlore.dev>
 In-Reply-To: <364676@nixpkgs.nixlore.dev>
 References: <364676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364676
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364676#issuecomment-2540062297
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b857eb4b76a4afc973bb0fe15cbd4300d83c9f8a.
+Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.05
+git worktree add -d .worktree/backport-364676-to-release-24.05 origin/release-24.05
+cd .worktree/backport-364676-to-release-24.05
+git switch --create backport-364676-to-release-24.05
+git cherry-pick -x c380c12b61b6b3a5bc35fde24a46609b72d8359a
+```

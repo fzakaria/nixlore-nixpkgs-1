@@ -1,70 +1,108 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/12] nixos-rebuild-ng: add "Breaking changes" section
-Date: Thu, 12 Dec 2024 19:41:11 +0000
-Message-ID: <364698.patch.b1203ae015f8@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/12] nixos-rebuild-ng: support --target-host for build-vm/build-vm-with-bootloader
+Date: Thu, 12 Dec 2024 19:41:12 +0000
+Message-ID: <364698.patch.11bbfac1c9f2@nixpkgs.nixlore.dev>
 In-Reply-To: <364698@nixpkgs.nixlore.dev>
 References: <364698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364698/commits/b1203ae015f84805f73b5824d557faae96c98826
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364698/commits/11bbfac1c9f27310afc56114d145cfc53b57335e
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ni/nixos-rebuild-ng/README.md | 41 ++++++++++++++++++++++
- 1 file changed, 41 insertions(+)
+ pkgs/by-name/ni/nixos-rebuild-ng/README.md    |  5 ---
+ .../src/nixos_rebuild/__init__.py             | 34 +++++++++----------
+ 2 files changed, 17 insertions(+), 22 deletions(-)
 
 diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/README.md b/pkgs/by-name/ni/nixos-rebuild-ng/README.md
-index 0bf680f0cced..f6aa75a12b35 100644
+index f6aa75a12b35..52df11d42400 100644
 --- a/pkgs/by-name/ni/nixos-rebuild-ng/README.md
 +++ b/pkgs/by-name/ni/nixos-rebuild-ng/README.md
-@@ -101,6 +101,47 @@ ruff check --fix .
- ruff format .
- ```
+@@ -136,11 +136,6 @@ not possible to fix, please open an issue and we can discuss a solution.
+   machine. `nixos-rebuild` silently ignored those flags, so this
+   [may cause some issues](https://github.com/NixOS/nixpkgs/pull/363922) for
+   wrappers
+-- For now we are not supporting `build-vm` or `build-vm-with-bootloader` with
+-  `--build-host` anymore. Support for this should be easy to add if you have
+-  a use case, the only reason is that this is not supported is because in the
+-  original the result would not be symlinked in the current directory, making
+-  it kind useless (unless you looked at the result in `/nix/store`)
  
-+## Breaking changes
-+
-+While `nixos-rebuild-ng` tries to be as much of a clone of the original as
-+possible, there are still some breaking changes that were done in other to
-+improve the user experience. If they break your workflow in some way that is
-+not possible to fix, please open an issue and we can discuss a solution.
-+
-+- For `--build-host` and `--target-host`, `nixos-rebuild-ng` does not allocate
-+  a pseudo-TTY via SSH (e.g.: `ssh -t`) anymore. The reason for this is because
-+  pseudo-TTY breaks some expectations from SSH, like it mangles stdout and
-+  stderr, and can
-+  [break terminal output](https://github.com/NixOS/nixpkgs/issues/336967) in
-+  some situations.
-+  The issue is that `sudo` needs a TTY to ask for password, otherwise it will
-+  fail. The solution for this is a new flag, `--ask-sudo-password`, that when
-+  used with `--target-host` (`--build-host` doesn't need `sudo`), will ask for
-+  the `sudo` password for the target host using Python's
-+  [getpass](https://docs.python.org/3/library/getpass.html) and forward it to
-+  every `sudo` request. Keep in mind that there is no check, so if you type
-+  your password wrong, it will fail during activation (this can be improved
-+  though)
-+- When `--build-host` and `--target-host` is used together, we will use `nix
-+  copy` (or 2 `nix-copy-closure` if you're using Nix <2.18) instead of SSH'ing
-+  to build host and using `nix-copy-closure --to target-host`. The reason for
-+  this is documented in PR
-+  [#364698](https://github.com/NixOS/nixpkgs/pull/364698). If you do need the
-+  previous behavior, you can simulate it using `ssh build-host --
-+  nixos-rebuild-ng switch --target-host target-host`. If that is not the case,
-+  please open an issue
-+- We do some additional validation of flags, like exiting with an error when
-+  `--build-host` or `--target-host` is used with `repl`, since the user could
-+  assume that the `repl` would be run remotely while it always run the local
-+  machine. `nixos-rebuild` silently ignored those flags, so this
-+  [may cause some issues](https://github.com/NixOS/nixpkgs/pull/363922) for
-+  wrappers
-+- For now we are not supporting `build-vm` or `build-vm-with-bootloader` with
-+  `--build-host` anymore. Support for this should be easy to add if you have
-+  a use case, the only reason is that this is not supported is because in the
-+  original the result would not be symlinked in the current directory, making
-+  it kind useless (unless you looked at the result in `/nix/store`)
-+
  ## Caveats
  
- - Bugs in the profile manipulation can cause corruption of your profile that
+diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py
+index dec1a5a252d9..d24b1a8afa71 100644
+--- a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py
++++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py
+@@ -240,6 +240,8 @@ def parse_args(
+         Action.BUILD.value,
+         Action.DRY_BUILD.value,
+         Action.DRY_ACTIVATE.value,
++        Action.BUILD_VM.value,
++        Action.BUILD_VM_WITH_BOOTLOADER.value,
+     ):
+         parser.error(
+             f"--target-host/--build-host is not supported with '{args.action}'"
+@@ -337,13 +339,21 @@ def execute(argv: list[str]) -> None:
+             | Action.BUILD
+             | Action.DRY_BUILD
+             | Action.DRY_ACTIVATE
++            | Action.BUILD_VM
++            | Action.BUILD_VM_WITH_BOOTLOADER
+         ):
+             logger.info("building the system configuration...")
+ 
+-            attr = "config.system.build.toplevel"
+             dry_run = action == Action.DRY_BUILD
+             no_link = action in (Action.SWITCH, Action.BOOT)
+             rollback = bool(args.rollback)
++            match action:
++                case Action.BUILD_VM:
++                    attr = "config.system.build.vm"
++                case Action.BUILD_VM_WITH_BOOTLOADER:
++                    attr = "config.system.build.vmWithBootLoader"
++                case _:
++                    attr = "config.system.build.toplevel"
+ 
+             match (action, rollback, build_host, flake):
+                 case (Action.SWITCH | Action.BOOT, True, _, _):
+@@ -413,6 +423,7 @@ def execute(argv: list[str]) -> None:
+                         target_host=target_host,
+                         sudo=args.sudo,
+                     )
++
+             if action in (Action.SWITCH, Action.BOOT, Action.TEST, Action.DRY_ACTIVATE):
+                 nix.switch_to_configuration(
+                     path_to_config,
+@@ -422,23 +433,12 @@ def execute(argv: list[str]) -> None:
+                     specialisation=args.specialisation,
+                     install_bootloader=args.install_bootloader,
+                 )
+-        case Action.BUILD_VM | Action.BUILD_VM_WITH_BOOTLOADER:
+-            logger.info("building the system configuration...")
+-            attr = "vm" if action == Action.BUILD_VM else "vmWithBootLoader"
+-            if flake:
+-                path_to_config = nix.build_flake(
+-                    f"config.system.build.{attr}",
+-                    flake,
+-                    **flake_build_flags,
+-                )
+-            else:
+-                path_to_config = nix.build(
+-                    f"config.system.build.{attr}",
+-                    build_attr,
+-                    **build_flags,
++            elif action in (Action.BUILD_VM, Action.BUILD_VM_WITH_BOOTLOADER):
++                # If you get `not-found`, please open an issue
++                vm_path = next(path_to_config.glob("bin/run-*-vm"), "not-found")
++                print(
++                    f"Done. The virtual machine can be started by running '{vm_path}'"
+                 )
+-            vm_path = next(path_to_config.glob("bin/run-*-vm"), "./result/bin/run-*-vm")
+-            print(f"Done. The virtual machine can be started by running '{vm_path}'")
+         case Action.EDIT:
+             nix.edit(flake, **flake_build_flags)
+         case Action.DRY_RUN:

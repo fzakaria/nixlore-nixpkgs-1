@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] nixos-rebuild-ng: add module changes and port tests from nixos-rebuild
-Date: Thu, 12 Dec 2024 12:46:22 +0000
-Message-ID: <363922.c2538810008@nixpkgs.nixlore.dev>
-In-Reply-To: <363922@nixpkgs.nixlore.dev>
-References: <363922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafana-agent: 0.43.3 -> 0.43.4
+Date: Thu, 12 Dec 2024 12:51:19 +0000
+Message-ID: <363756.merged.1734007879@nixpkgs.nixlore.dev>
+In-Reply-To: <363756@nixpkgs.nixlore.dev>
+References: <363756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363922#issuecomment-2538810008
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363756
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/nixos-rebuild-ng-a-nixos-rebuild-rewrite/55606/28
+Merged into master as 7db9b85056810a5590289ea2a86ba21c458aaec4.

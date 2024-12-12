@@ -1,55 +1,55 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lomiri.telephony-service: Fix NotificationInterface build issue
-Date: Thu, 12 Dec 2024 12:10:30 +0000
-Message-ID: <364571.patch.7d6dc6b95b04@nixpkgs.nixlore.dev>
-In-Reply-To: <364571@nixpkgs.nixlore.dev>
-References: <364571@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] glycin-loaders: replace `glycinPathsPatch` with setup hook
+Date: Thu, 12 Dec 2024 12:11:07 +0000
+Message-ID: <364572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364571/commits/7d6dc6b95b04b7a61828c308228aa460d63f0911
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364572
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3bac114a681f0372b50d2b0a70c77f0c13f8b9b0)
----
- .../services/telephony-service/default.nix     | 18 ++++++++++++++++++
- 1 file changed, 18 insertions(+)
+`glycinPathsPatch` doesn't work with apps that use `rustPlatform.cargoSetupHook` since it assumes a setup where snapshots of GNOME sources already contain vendored Rust dependencies under `vendor/`.
 
-diff --git a/pkgs/desktops/lomiri/services/telephony-service/default.nix b/pkgs/desktops/lomiri/services/telephony-service/default.nix
-index c7b3dbf27aeb..1c43a37dd4d0 100644
---- a/pkgs/desktops/lomiri/services/telephony-service/default.nix
-+++ b/pkgs/desktops/lomiri/services/telephony-service/default.nix
-@@ -5,6 +5,7 @@
-   fetchpatch,
-   gitUpdater,
-   nixosTests,
-+  runCommand,
-   ayatana-indicator-messages,
-   bash,
-   cmake,
-@@ -73,6 +74,23 @@ stdenv.mkDerivation (finalAttrs: {
-       url = "https://gitlab.com/ubports/development/core/lomiri-telephony-service/-/commit/3a387670ed13041db069068292b1f41229e79583.patch";
-       hash = "sha256-b7gxzr6Mmtogclq3hR7a/zl+816H2wmJqv3oHjUJggw=";
-     })
-+
-+    # Remove when version > 0.5.3
-+    # Patched to be compatible with pre-rename code
-+    (runCommand "0004-lomiri-telephony-service-Fix-NotificationInterface-regeneration-backported.patch"
-+      {
-+        src = fetchpatch {
-+          name = "0004-lomiri-telephony-service-Fix-NotificationInterface-regeneration.patch";
-+          url = "https://gitlab.com/ubports/development/core/lomiri-telephony-service/-/commit/9533ce1a9495e5c11e9b78fc0166e903e19519b4.patch";
-+          hash = "sha256-3rsZ08bz2CxKpcwYWCCd6f7gJ22v9jl7Lg7JPnWz50A=";
-+        };
-+      }
-+      ''
-+        cp $src $out
-+        substituteInPlace $out \
-+          --replace-fail 'lomiritelephony' 'telephony'
-+      ''
-+    )
-   ];
- 
-   postPatch =
+`patchHook` instead provides a much more flexible approach that uses the `$cargoDepsCopy` variable provided by `cargoSetupHook`, which points to the local, modifiable copy of Cargo dependencies, to patch `src/sandbox.rs` just like `glycinPathsPatch`. If `$cargoDepsCopy` is not found, then the old behavior is used where Cargo dependencies are assumed to be under `vendor/`.
+
+The `patchHook` also consolidates the various checksum patches and additions to `gappsWrapperArgs`, making packages that use glycin much more DRY. Hopefully, new packages using glycin would be able to simply add `glycin-loaders.patchHook` to their `nativeBuildInputs`, and have it work OOTB.
+
+`glycin-loaders` and its dependents are also reformatted, cleaned up and brought more inline with modern standards and conventions.
+
+Closes #364390
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/364572
+base-commit: c901314de4f45685beb610e3d0ac30d31aa640f2

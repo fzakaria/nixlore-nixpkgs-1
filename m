@@ -1,27 +1,17 @@
-From: "levigross" <levigross@users.noreply.github.com>
+From: "fred441a" <fred441a@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.splunk-sdk: init at 2.1.0
-Date: Thu, 12 Dec 2024 15:48:19 +0000
-Message-ID: <364328.rc1882411614@nixpkgs.nixlore.dev>
-In-Reply-To: <364328.rc1881448969@nixpkgs.nixlore.dev>
-References: <364328@nixpkgs.nixlore.dev> <364328.rc1881448969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.octave-kernel: init at 0.36.0
+Date: Thu, 12 Dec 2024 15:50:20 +0000
+Message-ID: <364327.c2539342548@nixpkgs.nixlore.dev>
+In-Reply-To: <364327@nixpkgs.nixlore.dev>
+References: <364327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364328#discussion_r1882411614
-X-GitHub-Login: levigross
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364327#issuecomment-2539342548
+X-GitHub-Login: fred441a
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/splunk-sdk/default.nix b/pkgs/development/python-modules/splunk-sdk/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +  buildPythonPackage,
-> +  fetchFromGitHub,
-> +  setuptools,
-> +}:
-> +
-> +buildPythonPackage rec {
-> +  pname = "splunk-sdk";
-> +  version = "2.1.0";
+> Also: welcome to Nixpkgs!
 
-As this isn't a pyproject, can ignore this suggestion?
+Thank you! Hope the new commit structure is better :)

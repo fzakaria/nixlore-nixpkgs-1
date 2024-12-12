@@ -1,15 +1,19 @@
-From: "tpwrules" <tpwrules@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aravis: 0.8.33 -> 0.9.0
-Date: Thu, 12 Dec 2024 04:30:59 +0000
-Message-ID: <364433.c2537791767@nixpkgs.nixlore.dev>
-In-Reply-To: <364433@nixpkgs.nixlore.dev>
-References: <364433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [24.11] fetchFromGitHub: expose tag argument
+Date: Thu, 12 Dec 2024 04:37:26 +0000
+Message-ID: <364439.r2497589416@nixpkgs.nixlore.dev>
+In-Reply-To: <364439@nixpkgs.nixlore.dev>
+References: <364439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364433#issuecomment-2537791767
-X-GitHub-Login: tpwrules
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364439#pullrequestreview-2497589416
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still a development release.
+Approved.
+
+Yeah.
+
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>

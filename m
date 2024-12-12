@@ -1,15 +1,15 @@
 From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3.aiotarfile: init at 0.5.1
-Date: Thu, 12 Dec 2024 18:16:49 +0000
-Message-ID: <332301.merged.1734027409@nixpkgs.nixlore.dev>
-In-Reply-To: <332301@nixpkgs.nixlore.dev>
-References: <332301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3.apt-repo: init at 0-unstable-2023-09-27
+Date: Thu, 12 Dec 2024 18:17:45 +0000
+Message-ID: <332292.merged.1734027465@nixpkgs.nixlore.dev>
+In-Reply-To: <332292@nixpkgs.nixlore.dev>
+References: <332292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332301
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332292
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 793d539b288b7138e60c85d64b30eca7fdcfc1f1.
+Merged into master as 380d334e82beb4871599eae928d90d16e25970c7.

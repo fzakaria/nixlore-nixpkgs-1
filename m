@@ -1,15 +1,19 @@
-From: "ob7" <ob7@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] tenere: init at 0.11.2
-Date: Thu, 12 Dec 2024 18:34:52 +0000
-Message-ID: <364563.closed.1734028492@nixpkgs.nixlore.dev>
-In-Reply-To: <364563@nixpkgs.nixlore.dev>
-References: <364563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.fnllm: 0.0.11 -> 0.0.12
+Date: Thu, 12 Dec 2024 18:39:59 +0000
+Message-ID: <364582.r2500504442@nixpkgs.nixlore.dev>
+In-Reply-To: <364582@nixpkgs.nixlore.dev>
+References: <364582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364563
-X-GitHub-Login: ob7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364582#pullrequestreview-2500504442
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

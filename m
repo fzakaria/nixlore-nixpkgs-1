@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "akgrant43" <akgrant43@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] rectangle-pro: refactor, 3.0.19 -> 3.0.37
-Date: Thu, 12 Dec 2024 09:16:36 +0000
-Message-ID: <357245.c2538306902@nixpkgs.nixlore.dev>
-In-Reply-To: <357245@nixpkgs.nixlore.dev>
-References: <357245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lunarvim: fix alias neovim is still in node-packages.nix
+Date: Thu, 12 Dec 2024 10:18:24 +0000
+Message-ID: <357119.c2538464659@nixpkgs.nixlore.dev>
+In-Reply-To: <357119@nixpkgs.nixlore.dev>
+References: <357119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357245#issuecomment-2538306902
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357119#issuecomment-2538464659
+X-GitHub-Login: akgrant43
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-24.11 with exitcode 1
+> The problem is still the same in unstable as well .. Nothing has changed at all.
+
+I've been using it from unstable without any issue for the last couple of days.

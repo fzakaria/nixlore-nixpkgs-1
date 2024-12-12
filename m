@@ -1,47 +1,82 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_ocamlPackages.re:_1.11.0_=E2=86=92_1.12.0?=
-Date: Thu, 12 Dec 2024 04:42:09 +0000
-Message-ID: <364464@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.re:_1.11.0_=E2=86=92_1.12.0?=
+Date: Thu, 12 Dec 2024 04:42:10 +0000
+Message-ID: <364464.patch.365a6940d4a8@nixpkgs.nixlore.dev>
+In-Reply-To: <364464@nixpkgs.nixlore.dev>
+References: <364464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364464
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364464/commits/365a6940d4a8044e593315e24e842b5aa33374e8
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #364242
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/ocaml-modules/dose3/default.nix |  3 ++-
+ pkgs/development/ocaml-modules/re/default.nix    | 16 +++++++++++-----
+ 2 files changed, 13 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/364464
-base-commit: 94b321638afed597e9bb528d45441c3fbfee2662
+diff --git a/pkgs/development/ocaml-modules/dose3/default.nix b/pkgs/development/ocaml-modules/dose3/default.nix
+index 70994c47cca7..e271ea128c7f 100644
+--- a/pkgs/development/ocaml-modules/dose3/default.nix
++++ b/pkgs/development/ocaml-modules/dose3/default.nix
+@@ -42,7 +42,8 @@ buildDunePackage rec {
+   checkInputs = [
+     ounit
+   ];
+-  doCheck = lib.versionAtLeast ocaml.version "4.08";
++  # Check are not compatible with re ≥ 1.12
++  doCheck = lib.versionAtLeast ocaml.version "4.08" && !lib.versionAtLeast ocaml.version "4.12";
+ 
+   meta = with lib; {
+     description = "Dose library (part of Mancoosi tools)";
+diff --git a/pkgs/development/ocaml-modules/re/default.nix b/pkgs/development/ocaml-modules/re/default.nix
+index badee9a3c91d..54bd7a664ae2 100644
+--- a/pkgs/development/ocaml-modules/re/default.nix
++++ b/pkgs/development/ocaml-modules/re/default.nix
+@@ -4,20 +4,26 @@
+   buildDunePackage,
+   ocaml,
+   ounit,
++  ounit2,
+   seq,
+ }:
+ 
+ let
+   version_sha =
+-    if lib.versionAtLeast ocaml.version "4.08" then
++    if lib.versionAtLeast ocaml.version "4.12" then
++      {
++        version = "1.12.0";
++        hash = "sha256-oB8r8i9ywvSrq9jT52NeNcG/a8WkGtbVoAdFTdq60dQ=";
++      }
++    else if lib.versionAtLeast ocaml.version "4.08" then
+       {
+         version = "1.11.0";
+-        sha256 = "sha256-AfwkR4DA9r5yrnlrH7dQ82feGGJP110H7nl4LtbfjU8=";
++        hash = "sha256-AfwkR4DA9r5yrnlrH7dQ82feGGJP110H7nl4LtbfjU8=";
+       }
+     else
+       {
+         version = "1.9.0";
+-        sha256 = "1gas4ky49zgxph3870nffzkr6y41kkpqp4nj38pz1gh49zcf12aj";
++        hash = "sha256:1gas4ky49zgxph3870nffzkr6y41kkpqp4nj38pz1gh49zcf12aj";
+       };
+ in
+ 
+@@ -29,12 +35,12 @@ buildDunePackage rec {
+ 
+   src = fetchurl {
+     url = "https://github.com/ocaml/ocaml-re/releases/download/${version}/re-${version}.tbz";
+-    sha256 = version_sha.sha256;
++    inherit (version_sha) hash;
+   };
+ 
+-  buildInputs = lib.optional doCheck ounit;
+   propagatedBuildInputs = [ seq ];
+   doCheck = lib.versionAtLeast ocaml.version "4.08";
++  checkInputs = [ (if lib.versionAtLeast version "1.12" then ounit2 else ounit) ];
+ 
+   meta = {
+     homepage = "https://github.com/ocaml/ocaml-re";

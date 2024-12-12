@@ -1,20 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.05] gallery-dl: 1.27.7 -> 1.28.1
-Date: Thu, 12 Dec 2024 08:42:27 +0000
-Message-ID: <364512@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gallery-dl: 1.27.7 -> 1.28.1 (#362103)
+Date: Thu, 12 Dec 2024 08:42:28 +0000
+Message-ID: <364512.patch.e2f2f00a2b53@nixpkgs.nixlore.dev>
+In-Reply-To: <364512@nixpkgs.nixlore.dev>
+References: <364512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364512
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364512/commits/e2f2f00a2b53f6e8de8239700def5e2430ff277c
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.05`, triggered by a label in #362103.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+Changelog: https://github.com/mikf/gallery-dl/releases/tag/v1.28.1
+Diff: https://github.com/mikf/gallery-dl/compare/v1.27.7...v1.28.1
+(cherry picked from commit 3b4a8ee93ff75d456e9c2f94bd4c9b93ce462d3c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/364512
-base-commit: ae5f28d135a70276f435e5410aeb0b7165e0e7d0
+ pkgs/applications/misc/gallery-dl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/gallery-dl/default.nix b/pkgs/applications/misc/gallery-dl/default.nix
+index 590ce86a52e7..18891bb8b339 100644
+--- a/pkgs/applications/misc/gallery-dl/default.nix
++++ b/pkgs/applications/misc/gallery-dl/default.nix
+@@ -10,13 +10,13 @@
+ 
+ buildPythonApplication rec {
+   pname = "gallery-dl";
+-  version = "1.27.7";
++  version = "1.28.1";
+   format = "setuptools";
+ 
+   src = fetchPypi {
+     inherit version;
+     pname = "gallery_dl";
+-    hash = "sha256-9YcxD7AH4U2dOhAiUnknwwGFy9pplFFQ7Rn4cOvDdEc=";
++    hash = "sha256-1UxLZZoDJsaiPqb+zaiWb9TyQIknKlrz6RN21B0sNe4=";
+   };
+ 
+   propagatedBuildInputs = [

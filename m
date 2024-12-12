@@ -1,32 +1,20 @@
-From: "Phillip Seeber" <phillip.seeber@googlemail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libvdwxc: update to new homepage
-Date: Thu, 12 Dec 2024 21:22:43 +0000
-Message-ID: <364722.patch.baf087503bbe@nixpkgs.nixlore.dev>
-In-Reply-To: <364722@nixpkgs.nixlore.dev>
-References: <364722@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-24.11] systemd: 256.8 -> 256.9
+Date: Thu, 12 Dec 2024 21:26:43 +0000
+Message-ID: <364723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364722/commits/baf087503bbe6a2b22db0d5e1cc0817907318345
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364723
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream maintainers have informed me, that the old homepage has been taken over and should not be used anymore
----
- pkgs/by-name/li/libvdwxc/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `staging-24.11`, triggered by a label in #361862.
 
-diff --git a/pkgs/by-name/li/libvdwxc/package.nix b/pkgs/by-name/li/libvdwxc/package.nix
-index 20162f7e11d0..63c47dc481a5 100644
---- a/pkgs/by-name/li/libvdwxc/package.nix
-+++ b/pkgs/by-name/li/libvdwxc/package.nix
-@@ -55,7 +55,7 @@ stdenv.mkDerivation rec {
-       lgpl3Plus
-       bsd3
-     ];
--    homepage = "https://libvdwxc.org/";
-+    homepage = "https://libvdwxc.materialsmodeling.org/";
-     platforms = platforms.unix;
-     maintainers = [ maintainers.sheepforce ];
-   };
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/364723
+base-commit: 9c65f3ac55526d135249c18e659b8d155ec39aae

@@ -1,44 +1,42 @@
 From: "Niklas Korz" <niklas@niklaskorz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] matomo: mark 4.x as EOL
-Date: Thu, 12 Dec 2024 15:42:21 +0000
-Message-ID: <364633.patch.4854ac767d79@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] matomo_5: 5.1.2 -> 5.2.0
+Date: Thu, 12 Dec 2024 15:42:22 +0000
+Message-ID: <364633.patch.50b107a462a6@nixpkgs.nixlore.dev>
 In-Reply-To: <364633@nixpkgs.nixlore.dev>
 References: <364633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364633/commits/4854ac767d7900039d1bf6cf446cfa95b6344af1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364633/commits/50b107a462a664eb460b450fde9dcc72aa88a070
 X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/doc/manual/release-notes/rl-2411.section.md | 2 ++
- pkgs/servers/web-apps/matomo/default.nix          | 1 +
- 2 files changed, 3 insertions(+)
+ pkgs/servers/web-apps/matomo/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
-index 15dbea0b1283..378c9c21a36b 100644
---- a/nixos/doc/manual/release-notes/rl-2411.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2411.section.md
-@@ -252,6 +252,8 @@
- 
- - `grafana` has been updated to version 11.3. This version doesn't support setting `http_addr` to a hostname anymore, an IP address is expected.
- 
-+- `matomo` 4.x reached end of life on December 19, 2024. It is recommended to upgrade to `matomo_5`.
-+
- - `deno` has been updated to Deno 2, which has breaking changes.
-   See the [migration guide](https://docs.deno.com/runtime/reference/migration_guide/) for details.
- 
 diff --git a/pkgs/servers/web-apps/matomo/default.nix b/pkgs/servers/web-apps/matomo/default.nix
-index 36c1aeef90d1..c333062d3d5e 100644
+index c333062d3d5e..19ab150bf379 100644
 --- a/pkgs/servers/web-apps/matomo/default.nix
 +++ b/pkgs/servers/web-apps/matomo/default.nix
-@@ -138,6 +138,7 @@ let
-             boozedog
-           ]
-           ++ teams.flyingcircus.members;
-+        knownVulnerabilities = lib.optional (lib.versionOlder finalAttrs.version "5.0") "Support for Matomo 4 ended on 2024-12-19. It is recommended to upgrade to `matomo_5` instead.";
-       };
-     });
- in
+@@ -14,15 +14,15 @@ let
+       hash = "sha256-cGnsxfpvt7FyhxFcA2/gWWe7CyanVGZVKtCDES3XLdI=";
+     };
+     matomo_5 = {
+-      version = "5.1.2";
+-      hash = "sha256-6kR6OOyqwQfV+pRqHO+VMLM1eZQb0om65EilAnIlW9U=";
++      version = "5.2.0";
++      hash = "sha256-0hMbcvntoOWFJ00DytkFfcP7/giqtrhmxawVNzMP2KA=";
+     };
+     matomo-beta = {
+       version = "5.2.0";
+       # `beta` examples: "b1", "rc1", null
+       # when updating: use null if stable version is >= latest beta or release candidate
+-      beta = "rc1";
+-      hash = "sha256-heAd01p8QHkrxQY2MEf//YXNplgL19Opw/WhA2cwZ+c=";
++      beta = null;
++      hash = "sha256-0hMbcvntoOWFJ00DytkFfcP7/giqtrhmxawVNzMP2KA=";
+     };
+   };
+   common =

@@ -1,17 +1,15 @@
-From: "fred441a" <fred441a@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.octave-kernel: init at 0.36.0
-Date: Thu, 12 Dec 2024 15:50:20 +0000
-Message-ID: <364327.c2539342548@nixpkgs.nixlore.dev>
-In-Reply-To: <364327@nixpkgs.nixlore.dev>
-References: <364327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ungoogled-chromium: 131.0.6778.108-1 -> 131.0.6778.139-1
+Date: Thu, 12 Dec 2024 15:51:03 +0000
+Message-ID: <364545.merged.1734018663@nixpkgs.nixlore.dev>
+In-Reply-To: <364545@nixpkgs.nixlore.dev>
+References: <364545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364327#issuecomment-2539342548
-X-GitHub-Login: fred441a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364545
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Also: welcome to Nixpkgs!
-
-Thank you! Hope the new commit structure is better :)
+Merged into master as 59dfbd43931935a235f8ea0fcfb758ded141af6c.

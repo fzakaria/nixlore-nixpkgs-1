@@ -1,15 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] inkscape: 1.3.2 -> 1.4
-Date: Wed, 11 Dec 2024 01:58:41 +0000
-Message-ID: <348253.merged.1733882321@nixpkgs.nixlore.dev>
-In-Reply-To: <348253@nixpkgs.nixlore.dev>
-References: <348253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] qucs-s: 24.1.0 -> 24.4.1
+Date: Thu, 12 Dec 2024 08:56:41 +0000
+Message-ID: <348331.r2498436987@nixpkgs.nixlore.dev>
+In-Reply-To: <348331@nixpkgs.nixlore.dev>
+References: <348331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348253
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348331#pullrequestreview-2498436987
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1c58a084ab4e9c11df6155a52d164d2c769c0c39.
+Approved.
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

@@ -1,15 +1,15 @@
-From: "CohenCyril" <CohenCyril@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] coqPackages.hierarchy-builder: 1.7.0 -> 1.7.1
-Date: Thu, 12 Dec 2024 07:25:09 +0000
-Message-ID: <362647.c2538008625@nixpkgs.nixlore.dev>
-In-Reply-To: <362647@nixpkgs.nixlore.dev>
-References: <362647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] instawow: 4.7.0 -> 4.8.0
+Date: Thu, 12 Dec 2024 07:38:08 +0000
+Message-ID: <362826.c2538028905@nixpkgs.nixlore.dev>
+In-Reply-To: <362826@nixpkgs.nixlore.dev>
+References: <362826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362647#issuecomment-2538008625
-X-GitHub-Login: CohenCyril
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362826#issuecomment-2538028905
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the change is untestable, so you can merge
+Upstream release notes seem to indicate this is mostly small fixes.

@@ -1,12 +1,12 @@
 From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nb: 7.14.6 -> 7.15.0
-Date: Thu, 12 Dec 2024 23:33:39 +0000
-Message-ID: <364732.r2500973456@nixpkgs.nixlore.dev>
-In-Reply-To: <364732@nixpkgs.nixlore.dev>
-References: <364732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-quick-stats: 2.5.7 -> 2.5.8
+Date: Thu, 12 Dec 2024 23:35:50 +0000
+Message-ID: <364718.r2500975338@nixpkgs.nixlore.dev>
+In-Reply-To: <364718@nixpkgs.nixlore.dev>
+References: <364718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364732#pullrequestreview-2500973456
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364718#pullrequestreview-2500975338
 X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

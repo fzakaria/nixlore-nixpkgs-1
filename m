@@ -1,15 +1,15 @@
-From: "a-kenji" <a-kenji@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosmic-settings-daemon: 1.0.0-alpha.2 -> 1.0.0-alpha.3
-Date: Wed, 11 Dec 2024 20:16:17 +0000
-Message-ID: <354781.closed.1733948177@nixpkgs.nixlore.dev>
-In-Reply-To: <354781@nixpkgs.nixlore.dev>
-References: <354781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.graph-tool: 2.78 -> 2.80
+Date: Thu, 12 Dec 2024 07:36:54 +0000
+Message-ID: <354809.merged.1733989014@nixpkgs.nixlore.dev>
+In-Reply-To: <354809@nixpkgs.nixlore.dev>
+References: <354809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354781
-X-GitHub-Login: a-kenji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354809
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 2ca30e6199ce48a5538cde8479c8de1b49f4a65a.

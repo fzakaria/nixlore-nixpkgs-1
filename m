@@ -1,29 +1,33 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: fastexcel for Python
-Date: Thu, 12 Dec 2024 11:14:22 +0000
-Message-ID: <364552@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [release-24.05] lib/tests: Fix after treewide reformat
+Date: Thu, 12 Dec 2024 11:17:27 +0000
+Message-ID: <364553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/364552
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364553
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Project description
+The test checks against line numbers, which changed with https://github.com/NixOS/nixpkgs/pull/327796.
 
-Blazing fast excel sheet reader for Python.
+This is effectively a partial backport of https://github.com/NixOS/nixpkgs/pull/326430.
 
-## Metadata
+Ping @vcunat 
 
-* homepage URL: https://pypi.org/project/fastexcel
-* source URL: https://github.com/ToucanToco/fastexcel
-* license: MIT
-* platforms: unix, linux, darwin
+## Things done
+- [x] Ran `nix-build -A lib/tests/release.nix` successfully on `x86_64-linux`
 
 ---
 
-Note for maintainers: Please tag this issue in your PR.
+This work is funded by [Tweag](https://tweag.io) and [Antithesis](https://antithesis.com/) :sparkles:
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/364552
+GitHub: https://github.com/NixOS/nixpkgs/pull/364553
+base-commit: 4462dc2332f2f37d608b4e8def1577734e016d17

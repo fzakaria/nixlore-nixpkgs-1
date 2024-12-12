@@ -1,39 +1,47 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/26] home-assistant-custom-components.alarmo: 1.10.4 -> 1.10.7
-Date: Thu, 12 Dec 2024 02:16:06 +0000
-Message-ID: <364426.patch.c96b349fcbd5@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/26] home-assistant-custom-components.auth-header: 1.10-unstable-2024-02-26 -> 1.11
+Date: Thu, 12 Dec 2024 02:16:07 +0000
+Message-ID: <364426.patch.8fcc2a1e57b0@nixpkgs.nixlore.dev>
 In-Reply-To: <364426@nixpkgs.nixlore.dev>
 References: <364426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364426/commits/c96b349fcbd5735ede2feb74f1e80c7ff4c5be56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364426/commits/8fcc2a1e57b0d6a835c09d651b8b4c70bf6cb188
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/nielsfaber/alarmo/releases/tag/v1.10.7
+https://github.com/BeryJu/hass-auth-header/releases/tag/v1.11
 ---
- .../home-assistant/custom-components/alarmo/package.nix       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../custom-components/auth-header/package.nix          | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-components/alarmo/package.nix b/pkgs/servers/home-assistant/custom-components/alarmo/package.nix
-index be9a7de1b19e..9e882f22b6dc 100644
---- a/pkgs/servers/home-assistant/custom-components/alarmo/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/alarmo/package.nix
-@@ -7,13 +7,13 @@
+diff --git a/pkgs/servers/home-assistant/custom-components/auth-header/package.nix b/pkgs/servers/home-assistant/custom-components/auth-header/package.nix
+index e5ccefc1ffc4..0d8283d5ef5d 100644
+--- a/pkgs/servers/home-assistant/custom-components/auth-header/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/auth-header/package.nix
+@@ -7,19 +7,17 @@
  buildHomeAssistantComponent rec {
-   owner = "nielsfaber";
-   domain = "alarmo";
--  version = "1.10.4";
-+  version = "1.10.7";
+   owner = "BeryJu";
+   domain = "auth_header";
+-  version = "1.10-unstable-2024-02-26";
++  version = "1.11";
  
    src = fetchFromGitHub {
-     owner = "nielsfaber";
-     repo = "alarmo";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-/hNzGPckLHUX0mrBF3ugAXstrOc1mWdati+nRJCwldc=";
-+    hash = "sha256-EFR8GveMNpwhrIA0nP+Ny3YUTHAOFw+IF72hH1+wMSM=";
+     inherit owner;
+     repo = "hass-auth-header";
+-    rev = "5923cb33b57a9d3c23513d54cc74b02ebd243409";
+-    hash = "sha256-ZYd1EduzoljaY3OnpjsKEAwtf03435zJmZtgqzbdjjA=";
++    tag = "v${version}";
++    hash = "sha256-N2jEFyb/OWsO48rAuQBDHtQ5yKfIrGTcwlEb2P3LyVc=";
    };
  
-   postPatch = ''
+-  # build step just runs linter
+-  dontBuild = true;
+-
+   meta = with lib; {
++    changelog = "https://github.com/BeryJu/hass-auth-header/releases/tag/v${version}";
+     description = "Home Assistant custom component which allows you to delegate authentication to a reverse proxy";
+     homepage = "https://github.com/BeryJu/hass-auth-header";
+     maintainers = with maintainers; [ mjm ];

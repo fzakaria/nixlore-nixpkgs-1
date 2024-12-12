@@ -1,15 +1,15 @@
-From: "Kek5chen" <Kek5chen@users.noreply.github.com>
+From: "Redhawk18" <Redhawk18@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ryujinx-greemdev: init at 1.2.76
-Date: Wed, 11 Dec 2024 15:09:51 +0000
-Message-ID: <353897.c2536266630@nixpkgs.nixlore.dev>
+Date: Thu, 12 Dec 2024 05:31:01 +0000
+Message-ID: <353897.c2537850923@nixpkgs.nixlore.dev>
 In-Reply-To: <353897@nixpkgs.nixlore.dev>
 References: <353897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353897#issuecomment-2536266630
-X-GitHub-Login: Kek5chen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353897#issuecomment-2537850923
+X-GitHub-Login: Redhawk18
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alright then I'll just consider these two fixes to still be relevant.
+Just from the looks of it, it looks like its almost done. Maybe inline the issues that are linked if anyone remembers what they said? But other than that it looks good.

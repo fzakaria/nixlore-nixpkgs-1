@@ -1,21 +1,27 @@
 From: "msm-cert" <msm-cert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mktxp: init at 1.2.9
-Date: Thu, 12 Dec 2024 12:32:28 +0000
-Message-ID: <359136.r2499333077@nixpkgs.nixlore.dev>
-In-Reply-To: <359136@nixpkgs.nixlore.dev>
-References: <359136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bindiff: init at 8
+Date: Thu, 12 Dec 2024 13:12:34 +0000
+Message-ID: <359126.rc1882038786@nixpkgs.nixlore.dev>
+In-Reply-To: <359126.patch.1656872d6225@nixpkgs.nixlore.dev>
+References: <359126@nixpkgs.nixlore.dev> <359126.patch.1656872d6225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359136#pullrequestreview-2499333077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359126#discussion_r1882038786
 X-GitHub-Login: msm-cert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/bi/bindiff/package.nix b/pkgs/by-name/bi/bindiff/package.nix
+> @@ -0,0 +1,78 @@
+> [...]
+> +    inherit desktopItem;
+> +    inherit meta;
+> +  };
+> +in
+> +buildFHSEnv {
+> +  name = "bindiff";
+> +  targetPkgs = pkgs: [ pkg ];
+> +  runScript = "${pkg}/opt/bindiff/bin/bindiff -ui";
 
-One nitpick from @getchoo left to resolve?
-
-But other than that it looks good to me. I can't unfortunately test it since I don't have a Mikrotik RouterOS, but I confirm it builds and starts.
-
-Reviewed-by: msm-cert <msm-cert@users.noreply.github.com>
+Why is `-ui` flag added here automatically? I believe `bindiff` in nixos should behave exactly like `bindiff` in upstream, without non-default flags added - especially since there are use-cases for non-ui processing with bindiff

@@ -1,47 +1,246 @@
-From: "rc-zb" <rc-zb@users.noreply.github.com>
+From: "rczb" <rc-zb@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] writers: add writeGuile[Bin]
-Date: Thu, 12 Dec 2024 09:56:18 +0000
-Message-ID: <364531@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] writers: add writeGuile[Bin]
+Date: Thu, 12 Dec 2024 09:56:19 +0000
+Message-ID: <364531.patch.239a22c9711c@nixpkgs.nixlore.dev>
+In-Reply-To: <364531@nixpkgs.nixlore.dev>
+References: <364531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364531
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364531/commits/239a22c9711c4103e51f15013316ea8f8771a09f
 X-GitHub-Login: rc-zb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add `writeGuile` and `writeGuileBin` to `pkgs.writers`, which write an executable Guile script just like other writers there.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/build-support/writers/scripts.nix | 129 +++++++++++++++++++++++++
+ pkgs/build-support/writers/test.nix    |  55 +++++++++++
+ 2 files changed, 184 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/364531
-base-commit: 81d2c5fb01fdaac2de60deb971bda4f229d0bc9e
+diff --git a/pkgs/build-support/writers/scripts.nix b/pkgs/build-support/writers/scripts.nix
+index f0d7d7393fb8..4450b79a8fa8 100644
+--- a/pkgs/build-support/writers/scripts.nix
++++ b/pkgs/build-support/writers/scripts.nix
+@@ -613,6 +613,135 @@ rec {
+   */
+   writeBabashkaBin = name: writeBabashka "/bin/${name}";
+ 
++  /**
++    `writeGuile` returns a derivation that creates an executable Guile script.
++
++    # Inputs
++
++    `nameOrPath` (String)
++    : Name of or path to the script. The semantics is the same as that of
++     `makeScriptWriter`.
++
++    `config` (AttrSet)
++    : `guile` (Optional, Derivation, Default: `pkgs.guile`)
++      : Guile package used for the script.
++    : `libraries` (Optional, [ Derivation ], Default: [])
++      : Extra Guile libraries exposed to the script.
++    : `r6rs` and `r7rs` (Optional, Boolean, Default: false)
++      : Whether to adapt Guile’s initial environment to better support R6RS/
++        R7RS. See the [Guile Reference Manual](https://www.gnu.org/software/guile/manual/html_node/index.html)
++        for details.
++    : `srfi` (Optional, [ Int ], Default: [])
++      : SRFI module to be loaded into the interpreter before evaluating a
++        script file or starting the REPL. See the Guile Reference Manual to
++        know which SRFI are supported.
++    : Other attributes are directly passed to `makeScriptWriter`.
++
++    `content` (String)
++    : Content of the script.
++
++    # Examples
++
++    :::{.example}
++    ## `pkgs.writers.writeGuile` with default config
++
++    ```nix
++    writeGuile "guile-script" { }
++    ''
++      (display "Hello, world!")
++    ''
++    ```
++    :::
++
++    :::{.example}
++    ## `pkgs.writers.writeGuile` with SRFI-1 enabled and extra libraries
++
++    ```nix
++    writeGuile "guile-script" {
++      libraries = [ pkgs.guile-semver ];
++      srfi = [ 1 ];
++    }
++    ''
++      (use-modules (semver))
++      (make-semver 1 (third '(2 3 4)) 5) ; => #<semver 1.4.5>
++    ''
++    ```
++    :::
++  */
++  writeGuile =
++    nameOrPath:
++    {
++      guile ? pkgs.guile,
++      libraries ? [ ],
++      r6rs ? false,
++      r7rs ? false,
++      srfi ? [ ],
++      ...
++    }@config:
++    content:
++    assert builtins.all builtins.isInt srfi;
++    let
++      finalGuile = pkgs.buildEnv {
++        name = "guile-env";
++        paths = [ guile ] ++ libraries;
++        passthru = {
++          inherit (guile) siteDir siteCcacheDir;
++        };
++        meta.mainProgram = guile.meta.mainProgram or "guile";
++      };
++    in
++    makeScriptWriter
++      (
++        (builtins.removeAttrs config [
++          "guile"
++          "libraries"
++          "r6rs"
++          "r7rs"
++          "srfi"
++        ])
++        // {
++          interpreter = "${lib.getExe finalGuile} \\";
++          makeWrapperArgs = [
++            "--set"
++            "GUILE_LOAD_PATH"
++            "${finalGuile}/${finalGuile.siteDir}:${finalGuile}/lib/scheme-libs"
++            "--set"
++            "GUILE_LOAD_COMPILED_PATH"
++            "${finalGuile}/${finalGuile.siteCcacheDir}:${finalGuile}/lib/libobj"
++            "--set"
++            "LD_LIBRARY_PATH"
++            "${finalGuile}/lib/ffi"
++            "--set"
++            "DYLD_LIBRARY_PATH"
++            "${finalGuile}/lib/ffi"
++          ];
++        }
++      )
++      nameOrPath
++      /*
++        Spaces, newlines and tabs are significant for the "meta switch" of Guile, so
++        certain complication must be made to ensure correctness.
++      */
++      (
++        lib.concatStringsSep "\n" [
++          (lib.concatStringsSep " " (
++            [ "--no-auto-compile" ]
++            ++ lib.optional r6rs "--r6rs"
++            ++ lib.optional r7rs "--r7rs"
++            ++ lib.optional (srfi != [ ]) ("--use-srfi=" + concatMapStringsSep "," builtins.toString srfi)
++            ++ [ "-s" ]
++          ))
++          "!#"
++          content
++        ]
++      );
++
++  /**
++    writeGuileBin takes the same arguments as writeGuile but outputs a directory
++    (like writeScriptBin)
++  */
++  writeGuileBin = name: writeGuile "/bin/${name}";
++
+   /**
+     writeHaskell takes a name, an attrset with libraries and haskell version (both optional)
+     and some haskell source code and returns an executable.
+diff --git a/pkgs/build-support/writers/test.nix b/pkgs/build-support/writers/test.nix
+index 50419d532c40..47c35ef5448f 100644
+--- a/pkgs/build-support/writers/test.nix
++++ b/pkgs/build-support/writers/test.nix
+@@ -1,6 +1,8 @@
+ {
+   haskellPackages,
+   lib,
++  guile-lib,
++  akkuPackages,
+   nodePackages,
+   perlPackages,
+   python3Packages,
+@@ -26,6 +28,8 @@ let
+     writeFish
+     writeFishBin
+     writeFSharp
++    writeGuile
++    writeGuileBin
+     writeHaskell
+     writeHaskellBin
+     writeJS
+@@ -109,6 +113,12 @@ recurseIntoAttrs {
+       ''
+     );
+ 
++    guile = expectSuccessBin (
++      writeGuileBin "test-writers-guile-bin" { } ''
++        (display "success\n")
++      ''
++    );
++
+     rust = expectSuccessBin (
+       writeRustBin "test-writers-rust-bin" { } ''
+         fn main(){
+@@ -249,6 +259,51 @@ recurseIntoAttrs {
+       ''
+     );
+ 
++    guile = expectSuccess (
++      writeGuile "test-writers-guile"
++        {
++          libraries = [ guile-lib ];
++          srfi = [ 1 ];
++        }
++        ''
++          (use-modules (unit-test))
++          (assert-true (= (second '(1 2 3))
++                       2))
++          (display "success\n")
++        ''
++    );
++
++    guileR6RS = expectSuccess (
++      writeGuile "test-writers-guile-r6rs"
++        {
++          r6rs = true;
++          libraries = with akkuPackages; [ r6rs-slice ];
++        }
++        ''
++          (import (rnrs base (6))
++                  (rnrs io simple (6))
++                  (slice))
++          (assert (equal? (slice '(1 2 3) 0 2)
++                          '(1 2)))
++          (display "success\n")
++        ''
++    );
++
++    guileR7RS = expectSuccess (
++      writeGuile "test-writers-guile-r7rs"
++        {
++          r7rs = true;
++        }
++        ''
++          (import (scheme write)
++                  (srfi 1))
++          (unless (= (second '(1 2 3))
++                     2)
++                  (error "The value should be 2."))
++          (display "success\n")
++        ''
++    );
++
+     haskell = expectSuccess (
+       writeHaskell "test-writers-haskell" { libraries = [ haskellPackages.acme-default ]; } ''
+         import Data.Default

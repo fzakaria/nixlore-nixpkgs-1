@@ -1,39 +1,39 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/26] home-assistant-custom-components.waste_collection_schedule: 2.4.0 -> 2.5.0
+Subject: [PATCH 1/1] kuma-cp: 2.9.1 -> 2.9.2
 Date: Thu, 12 Dec 2024 02:16:20 +0000
-Message-ID: <364426.patch.377ce0abc4d8@nixpkgs.nixlore.dev>
-In-Reply-To: <364426@nixpkgs.nixlore.dev>
-References: <364426@nixpkgs.nixlore.dev>
+Message-ID: <364427.patch.659c333cf6b5@nixpkgs.nixlore.dev>
+In-Reply-To: <364427@nixpkgs.nixlore.dev>
+References: <364427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364426/commits/377ce0abc4d858396a926c4b047904aa4409b046
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364427/commits/659c333cf6b5709ddd4c788242c93f026e1c19dd
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mampfes/hacs_waste_collection_schedule/releases/tag/2.5.0
 ---
- .../custom-components/waste_collection_schedule/package.nix   | 4 ++--
+ pkgs/applications/networking/cluster/kuma/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-components/waste_collection_schedule/package.nix b/pkgs/servers/home-assistant/custom-components/waste_collection_schedule/package.nix
-index a51f827456d1..782143835849 100644
---- a/pkgs/servers/home-assistant/custom-components/waste_collection_schedule/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/waste_collection_schedule/package.nix
-@@ -13,13 +13,13 @@
- buildHomeAssistantComponent rec {
-   owner = "mampfes";
-   domain = "waste_collection_schedule";
--  version = "2.4.0";
-+  version = "2.5.0";
+diff --git a/pkgs/applications/networking/cluster/kuma/default.nix b/pkgs/applications/networking/cluster/kuma/default.nix
+index ff34804e7d9a..44a91c5cb7c9 100644
+--- a/pkgs/applications/networking/cluster/kuma/default.nix
++++ b/pkgs/applications/networking/cluster/kuma/default.nix
+@@ -15,14 +15,14 @@
+ 
+ buildGoModule rec {
+   inherit pname;
+-  version = "2.9.1";
++  version = "2.9.2";
+   tags = lib.optionals enableGateway [ "gateway" ];
  
    src = fetchFromGitHub {
-     inherit owner;
-     repo = "hacs_waste_collection_schedule";
-     rev = "refs/tags/${version}";
--    hash = "sha256-2WUwUifRCIhz+QmhpY8VGx/USEImpPX0K511xDJWP1I=";
-+    hash = "sha256-8AUaVcVCZ+WCLrmEQhIEohEWmeG6g7t3EjVdF9FUyJQ=";
+     owner = "kumahq";
+     repo = "kuma";
+     rev = version;
+-    hash = "sha256-aU1YYYnE7hkVL7f5zd/FXgAW95PpLCIGF4+Ulh3Dq4Q=";
++    hash = "sha256-c7ps2J15Hms1sM3e4uPvKZwYjhudEdw+220jNQemxag=";
    };
  
-   dependencies = [
+   vendorHash = "sha256-++oL9OetEApRdfjypknPE3GFjLZbKexjtnySIOZJg8U=";

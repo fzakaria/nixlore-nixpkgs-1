@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] debootstrap: 1.0.137 -> 1.0.137_bpo12+1
-Date: Sun, 08 Dec 2024 12:44:41 +0000
-Message-ID: <343419.closed.1733661881@nixpkgs.nixlore.dev>
-In-Reply-To: <343419@nixpkgs.nixlore.dev>
-References: <343419@nixpkgs.nixlore.dev>
+Subject: Re: musescore: none of the panels that dock appear when I try to toggle it (like Timeline, Mixer, etc)
+Date: Thu, 12 Dec 2024 06:18:06 +0000
+Message-ID: <343456.c2537910865@nixpkgs.nixlore.dev>
+In-Reply-To: <343456@nixpkgs.nixlore.dev>
+References: <343456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343419
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343456#issuecomment-2537910865
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Note also the 4.4.4 update at:
+
+- https://github.com/NixOS/nixpkgs/pull/364424

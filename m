@@ -1,13 +1,13 @@
-From: "Patryk27" <Patryk27@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pcloud: fix download link
-Date: Thu, 12 Dec 2024 09:57:03 +0000
-Message-ID: <364293.rc1881749371@nixpkgs.nixlore.dev>
+Date: Thu, 12 Dec 2024 09:58:44 +0000
+Message-ID: <364293.rc1881752111@nixpkgs.nixlore.dev>
 In-Reply-To: <364293.rc1881732309@nixpkgs.nixlore.dev>
 References: <364293@nixpkgs.nixlore.dev> <364293.rc1881732309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364293#discussion_r1881749371
-X-GitHub-Login: Patryk27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364293#discussion_r1881752111
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >      url = "https://api.pcloud.com/getpubzip?code=${code}&filename=pcloud-${version}.zip";
 > -    hash = "sha256-o26HI1v6VzF14d261M1rWp8wlM4O6uL4YJ/cmkwqRXU=";
 
-It is changed 👀
+Oh I see

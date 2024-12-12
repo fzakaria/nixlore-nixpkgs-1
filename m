@@ -1,62 +1,15 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] freerdp3: 3.9.0 -> 3.10.0
-Date: Thu, 12 Dec 2024 14:22:51 +0000
-Message-ID: <364611.patch.9b65618239c8@nixpkgs.nixlore.dev>
-In-Reply-To: <364611@nixpkgs.nixlore.dev>
-References: <364611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] marble-marcher-ce: 1.4.5 -> 1.4.6
+Date: Thu, 12 Dec 2024 14:24:07 +0000
+Message-ID: <364594.r2499805871@nixpkgs.nixlore.dev>
+In-Reply-To: <364594@nixpkgs.nixlore.dev>
+References: <364594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364611/commits/9b65618239c8f6368c72f03d6082050d7e0cbd48
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364594#pullrequestreview-2499805871
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/remote/freerdp/3.nix | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/applications/networking/remote/freerdp/3.nix b/pkgs/applications/networking/remote/freerdp/3.nix
-index 26c0567c666e..1a420c6914be 100644
---- a/pkgs/applications/networking/remote/freerdp/3.nix
-+++ b/pkgs/applications/networking/remote/freerdp/3.nix
-@@ -2,7 +2,6 @@
-   stdenv,
-   lib,
-   fetchFromGitHub,
--  fetchpatch,
-   cmake,
-   docbook-xsl-nons,
-   libxslt,
-@@ -62,20 +61,19 @@
-   # tries to compile and run generate_argument_docbook.c
-   withManPages ? stdenv.buildPlatform.canExecute stdenv.hostPlatform,
- 
--  buildPackages,
-   gnome,
-   remmina,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "freerdp";
--  version = "3.9.0";
-+  version = "3.10.0";
- 
-   src = fetchFromGitHub {
-     owner = "FreeRDP";
-     repo = "FreeRDP";
-     rev = finalAttrs.version;
--    hash = "sha256-oThlqUpEmhcLpMMYExMA3GbtB2+lq6oc5TRZt0eKRLA=";
-+    hash = "sha256-E+H0yNGlDpXmEjscbKxdo7bxZuKSmoSenEf6MIvUj9s=";
-   };
- 
-   postPatch =
-@@ -84,7 +82,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-       # skip NIB file generation on darwin
-       substituteInPlace "client/Mac/CMakeLists.txt" "client/Mac/cli/CMakeLists.txt" \
--        --replace-fail "if (NOT IS_XCODE)" "if (FALSE)"
-+        --replace-fail "if(NOT IS_XCODE)" "if (FALSE)"
- 
-       substituteInPlace "libfreerdp/freerdp.pc.in" \
-         --replace-fail "Requires:" "Requires: @WINPR_PKG_CONFIG_FILENAME@"
+starts and I see the menu but the game is just a white screen

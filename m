@@ -1,17 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "TsubakiDev" <TsubakiDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.torch: set USE_DISTRIBUTED=1 so macOS includes torch.distributed
-Date: Wed, 11 Dec 2024 10:22:24 +0000
-Message-ID: <297293.c2535445397@nixpkgs.nixlore.dev>
-In-Reply-To: <297293@nixpkgs.nixlore.dev>
-References: <297293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gdlauncher-carbon: init at 2.0.20
+Date: Thu, 12 Dec 2024 07:25:32 +0000
+Message-ID: <297096.r2498052786@nixpkgs.nixlore.dev>
+In-Reply-To: <297096@nixpkgs.nixlore.dev>
+References: <297096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297293#issuecomment-2535445397
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297096#pullrequestreview-2498052786
+X-GitHub-Login: TsubakiDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This increases the closure size from 467 MB to 1.55 GB, since a reference to the `apple-sdk` is sneaked into `lib/python3.12/site-packages/torch/share/cmake/Tensorpipe/TensorpipeTargets.cmake`.
+Approved.
 
-I think we can just remove this file, unless there is a usecase where the CMake definition is relevant.
+Reviewed-by: TsubakiDev <TsubakiDev@users.noreply.github.com>

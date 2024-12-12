@@ -1,55 +1,127 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "Johannes Kirschbauer" <hsjobeki@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lib.types: init mergeTypes
-Date: Thu, 12 Dec 2024 15:20:28 +0000
-Message-ID: <364620@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lib.types: init mergeTypes
+Date: Thu, 12 Dec 2024 15:20:29 +0000
+Message-ID: <364620.patch.3c911b2aca05@nixpkgs.nixlore.dev>
+In-Reply-To: <364620@nixpkgs.nixlore.dev>
+References: <364620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364620
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364620/commits/3c911b2aca0599b15b9d58f7339d73666ffb394a
 X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Expose a utility for merging types together manually
-
-Related: https://github.com/NixOS/nixpkgs/pull/363565
-
-Sometimes downstream projects want to extend an enum and it is quite complicated to understand which attributes of a type are meant to be internal.
-
-https://github.com/catppuccin/nix/pull/400
-
-This PR help to reduce downstream reliance on type attributes by adding this function as abstraction.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ lib/tests/misc.nix | 41 ++++++++++++++++++++++++++++++++++++++++
+ lib/types.nix      | 47 ++++++++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 88 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/364620
-base-commit: e2c7f6abc95188d9f04226fce4a22a700f6c2e88
+diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
+index 62f231cc51fd..add76539ea31 100644
+--- a/lib/tests/misc.nix
++++ b/lib/tests/misc.nix
+@@ -2564,4 +2564,45 @@ runTests {
+     };
+     expected = "c";
+   };
++
++  testMergeTypesSimple =
++    let
++      mergedType = types.mergeTypes types.str types.str;
++    in
++  {
++    expr = mergedType.name;
++    expected = "str";
++  };
++
++  testMergeTypesFail =
++    let
++      mergedType = types.mergeTypes types.str types.int;
++    in
++  {
++    expr = types.isType "merge-error" mergedType;
++    expected = true;
++  };
++
++  testMergeTypesEnum =
++    let
++      enumAB = lib.types.enum ["A" "B"];
++      enumXY = lib.types.enum ["X" "Y"];
++      merged = lib.types.mergeTypes enumAB enumXY; # -> enum [ "A" "B" "X" "Y" ]
++    in
++  {
++    expr = {
++      checkA = merged.check "A";
++      checkB = merged.check "B";
++      checkX = merged.check "X";
++      checkY = merged.check "Y";
++      checkC = merged.check "C";
++    };
++    expected = {
++      checkA = true;
++      checkB = true;
++      checkX = true;
++      checkY = true;
++      checkC = false;
++    };
++  };
+ }
+diff --git a/lib/types.nix b/lib/types.nix
+index 43ace4a3f6a5..35335bb81aad 100644
+--- a/lib/types.nix
++++ b/lib/types.nix
+@@ -1107,6 +1107,53 @@ rec {
+     addCheck = elemType: check: elemType // { check = x: elemType.check x && check x; };
+ 
+   };
++
++  /**
++    Merges two option types together.
++
++    :::{.note}
++    Uses the type merge function of the first type, to merge it with the second type.
++
++    Usually types can only be merged if they are of the same type
++    :::
++
++    # Inputs
++
++    : `a` (option type): The first option type.
++    : `b` (option type): The second option type.
++
++    # Returns
++
++    - The merged option type.
++    - `{ _type = "merge-error"; error = "Cannot merge types"; }` if the types can't be merged.
++
++    # Examples
++    :::{.example}
++    ## `lib.types.mergeTypes` usage example
++    ```nix
++    let
++      enumAB = lib.types.enum ["A" "B"];
++      enumXY = lib.types.enum ["X" "Y"];
++      # This operation could be notated as: [ A ] | [ B ] -> [ A B ]
++      merged = lib.types.mergeTypes enumAB enumXY; # -> enum [ "A" "B" "X" "Y" ]
++    in
++      assert merged.check "A"; # true
++      assert merged.check "B"; # true
++      assert merged.check "X"; # true
++      assert merged.check "Y"; # true
++      merged.check "C" # false
++    ```
++    :::
++  */
++  mergeTypes = a: b:
++    assert isOptionType a && isOptionType b;
++    let
++      merged = a.typeMerge b.functor;
++    in
++    if merged == null then
++      setType "merge-error" { error = "Cannot merge types"; }
++    else
++      merged;
+ };
+ 
+ in outer_types // outer_types.types

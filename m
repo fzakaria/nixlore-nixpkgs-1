@@ -1,17 +1,19 @@
-From: "danihek" <danihek@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hellwal: init at 1.0.2
-Date: Thu, 12 Dec 2024 05:34:37 +0000
-Message-ID: <364360.c2537855697@nixpkgs.nixlore.dev>
-In-Reply-To: <364360@nixpkgs.nixlore.dev>
-References: <364360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.heatzypy: 2.5.5 -> 2.5.6
+Date: Thu, 12 Dec 2024 05:38:36 +0000
+Message-ID: <364472.r2497652807@nixpkgs.nixlore.dev>
+In-Reply-To: <364472@nixpkgs.nixlore.dev>
+References: <364472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364360#issuecomment-2537855697
-X-GitHub-Login: danihek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364472#pullrequestreview-2497652807
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks you all for helping me :D
+Approved.
 
-I think it's ready right?
+Built on aarch64-linux
+
+Reviewed-by: getchoo <getchoo@users.noreply.github.com>

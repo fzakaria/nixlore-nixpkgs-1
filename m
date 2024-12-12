@@ -1,13 +1,13 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.monzopy: 1.4.2 -> 1.5.0
-Date: Thu, 12 Dec 2024 19:32:16 +0000
-Message-ID: <364688.c2539850118@nixpkgs.nixlore.dev>
-In-Reply-To: <364688@nixpkgs.nixlore.dev>
-References: <364688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] signal-desktop: 7.35.0 -> 7.36.0; signal-desktop(darwin): 7.35.0 -> 7.36.0; signal-desktop(aarch64-linux): 7.34.0 -> 7.36.0
+Date: Thu, 12 Dec 2024 19:35:34 +0000
+Message-ID: <364691.c2539855788@nixpkgs.nixlore.dev>
+In-Reply-To: <364691@nixpkgs.nixlore.dev>
+References: <364691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364688#issuecomment-2539850118
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364691#issuecomment-2539855788
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,15 +16,18 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 364688`
+Command: `nixpkgs-review pr 364691`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 5 packages built:
+  :white_check_mark: 1 package built:
 
-- home-assistant-component-tests.monzo
-- python311Packages.monzopy
-- python311Packages.monzopy.dist
-- python312Packages.monzopy
-- python312Packages.monzopy.dist
+- signal-desktop
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- signal-desktop

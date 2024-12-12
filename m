@@ -1,17 +1,26 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] webull-desktop: init at 8.2.0
-Date: Thu, 12 Dec 2024 21:24:02 +0000
-Message-ID: <360043.r2500807655@nixpkgs.nixlore.dev>
-In-Reply-To: <360043@nixpkgs.nixlore.dev>
-References: <360043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] navicat-premium: init at 17.1.6
+Date: Thu, 12 Dec 2024 21:44:36 +0000
+Message-ID: <359921.c2540073742@nixpkgs.nixlore.dev>
+In-Reply-To: <359921@nixpkgs.nixlore.dev>
+References: <359921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360043#pullrequestreview-2500807655
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359921#issuecomment-2540073742
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 359921`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- navicat-premium

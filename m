@@ -1,15 +1,15 @@
-From: "msanft" <msanft@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/perlless: disable NixOS documentation
-Date: Thu, 12 Dec 2024 10:37:50 +0000
-Message-ID: <364544.c2538507908@nixpkgs.nixlore.dev>
-In-Reply-To: <364544@nixpkgs.nixlore.dev>
-References: <364544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers/team-list: Fix gnome-circle shortName
+Date: Thu, 12 Dec 2024 10:39:34 +0000
+Message-ID: <364542.merged.1733999974@nixpkgs.nixlore.dev>
+In-Reply-To: <364542@nixpkgs.nixlore.dev>
+References: <364542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364544#issuecomment-2538507908
-X-GitHub-Login: msanft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364542
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test activation-perlless
+Merged into master as 69a17d3baf7bd248bd41a667d119f0e676206c92.

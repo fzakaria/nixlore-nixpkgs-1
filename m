@@ -1,47 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] systeroid: 0.4.4 -> 0.4.5
-Date: Thu, 12 Dec 2024 01:00:46 +0000
-Message-ID: <364411.patch.a591e7e9f91c@nixpkgs.nixlore.dev>
-In-Reply-To: <364411@nixpkgs.nixlore.dev>
-References: <364411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] home-assistant: 2024.12.1 -> 2024.12.2
+Date: Thu, 12 Dec 2024 01:00:47 +0000
+Message-ID: <364287.merged.1733965247@nixpkgs.nixlore.dev>
+In-Reply-To: <364287@nixpkgs.nixlore.dev>
+References: <364287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364411/commits/a591e7e9f91c141eb88320d66bbd76ce8369a8e7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364287
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sy/systeroid/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/sy/systeroid/package.nix b/pkgs/by-name/sy/systeroid/package.nix
-index bd483e5ae86f..42eb209f5aad 100644
---- a/pkgs/by-name/sy/systeroid/package.nix
-+++ b/pkgs/by-name/sy/systeroid/package.nix
-@@ -8,13 +8,13 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "systeroid";
--  version = "0.4.4";
-+  version = "0.4.5";
- 
-   src = fetchFromGitHub {
-     owner = "orhun";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-FnUXf2Ia/XIu9ESs71p0UrXC7y7n7SYpfU0+Es7KYqM=";
-+    sha256 = "sha256-nyQFNPmPcguPGeArd+w1Jexj4/J53PXAeGDvoRSsh/k=";
-   };
- 
-   postPatch = ''
-@@ -22,7 +22,7 @@ rustPlatform.buildRustPackage rec {
-       --replace '"/usr/share/doc/kernel-doc-*/Documentation/*",' '"${linux-doc}/share/doc/linux-doc/*",'
-   '';
- 
--  cargoHash = "sha256-TTxvkRRVPCycEtAmm5BIOVc9bUmdqQBPSORBxHzm9ms=";
-+  cargoHash = "sha256-ErNSsObo4Tbt9uvbIqOgR6dnSsL25urqocSGN/Won4A=";
- 
-   buildInputs = [
-     xorg.libxcb
+Merged into staging-next as ea0f90c3f660d1b162bd3f88e9f015c41bbd49ff.

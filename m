@@ -1,15 +1,15 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "ymarkus" <ymarkus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes: 1.31.2 -> 1.31.4
-Date: Thu, 12 Dec 2024 12:22:15 +0000
-Message-ID: <364093.c2538758200@nixpkgs.nixlore.dev>
-In-Reply-To: <364093@nixpkgs.nixlore.dev>
-References: <364093@nixpkgs.nixlore.dev>
+Subject: Re: bookstack: Article titles ending with ".js" result in a 404 error
+Date: Thu, 12 Dec 2024 13:53:02 +0000
+Message-ID: <364090.c2539020093@nixpkgs.nixlore.dev>
+In-Reply-To: <364090@nixpkgs.nixlore.dev>
+References: <364090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364093#issuecomment-2538758200
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/364090#issuecomment-2539020093
+X-GitHub-Login: ymarkus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/364558 -- in case I don't have time to finish. Right now I've no idea why that works/doesn't work in the original case, but leaving for holidays very soon
+Please try with the changes in #363581. It should be fixed now.

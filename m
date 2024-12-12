@@ -1,33 +1,27 @@
 From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] parabolic: 2024.5.0 -> 2024.11.1
-Date: Thu, 12 Dec 2024 05:26:39 +0000
-Message-ID: <363469.rc1881400246@nixpkgs.nixlore.dev>
-In-Reply-To: <363469.patch.2acc66e10449@nixpkgs.nixlore.dev>
-References: <363469@nixpkgs.nixlore.dev> <363469.patch.2acc66e10449@nixpkgs.nixlore.dev>
+Date: Thu, 12 Dec 2024 05:27:10 +0000
+Message-ID: <363469.rc1881400598@nixpkgs.nixlore.dev>
+In-Reply-To: <363469.patch.4f94109ed469@nixpkgs.nixlore.dev>
+References: <363469@nixpkgs.nixlore.dev> <363469.patch.4f94109ed469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363469#discussion_r1881400246
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363469#discussion_r1881400598
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/maddy-markdown/package.nix b/pkgs/by-name/ma/maddy-markdown/package.nix
-> @@ -0,0 +1,33 @@
+> diff --git a/pkgs/by-name/pa/parabolic/package.nix b/pkgs/by-name/pa/parabolic/package.nix
+> @@ -1,77 +1,94 @@
 > [...]
-> +    hash = "sha256-sVUXACT94PSPcohnOyIp7KK8baCBuf6ZNMIyk6Cfdjg=";
-> +  };
-> +
-> +  postInstall = ''
-> +    mkdir $out
-> +    mv include $out/include
-> +  '';
-> +
+> -    install -Dm444 NickvisionTubeConverter.Shared/Linux/org.nickvision.tubeconverter.desktop.in -T $out/share/applications/org.nickvision.tubeconverter.desktop
+> +    wrapProgram $out/bin/org.nickvision.tubeconverter \
+> +      --prefix PATH : ${lib.makeBinPath finalAttrs.runtimeDependencies}
+>    '';
+>  
+> -  makeWrapperArgs = [ "--prefix PATH : ${lib.makeBinPath [ pythonEnv ffmpeg ]}" ];
+> -
+> -  passthru.updateScript = ./update.sh;
 
-```suggestion
-
-  passthru = {
-    updateScript = nix-update-script { };
-  };
-
-```
+We can replace this with `passthru.updateScript = nix-update-script { };` as well

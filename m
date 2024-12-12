@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vscode: 1.95.3 -> 1.96.0
-Date: Thu, 12 Dec 2024 21:36:48 +0000
-Message-ID: <364676.c2540062297@nixpkgs.nixlore.dev>
+Date: Thu, 12 Dec 2024 21:36:50 +0000
+Message-ID: <364676.c2540062352@nixpkgs.nixlore.dev>
 In-Reply-To: <364676@nixpkgs.nixlore.dev>
 References: <364676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364676#issuecomment-2540062297
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364676#issuecomment-2540062352
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

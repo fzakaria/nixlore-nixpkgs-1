@@ -1,13 +1,13 @@
-From: "vlaci" <vlaci@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] unblob: init at 25.1.8
-Date: Thu, 12 Dec 2024 21:33:31 +0000
-Message-ID: <345554.rc1882916016@nixpkgs.nixlore.dev>
-In-Reply-To: <345554.rc1882552679@nixpkgs.nixlore.dev>
-References: <345554@nixpkgs.nixlore.dev> <345554.rc1882552679@nixpkgs.nixlore.dev>
+Date: Thu, 12 Dec 2024 21:34:29 +0000
+Message-ID: <345554.rc1882917818@nixpkgs.nixlore.dev>
+In-Reply-To: <345554.patch.0d8676b6a426@nixpkgs.nixlore.dev>
+References: <345554@nixpkgs.nixlore.dev> <345554.patch.0d8676b6a426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345554#discussion_r1882916016
-X-GitHub-Login: vlaci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345554#discussion_r1882917818
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,13 +15,18 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/un/unblob/package.nix b/pkgs/by-name/un/unblob/package.nix
 > @@ -0,0 +1,129 @@
 > [...]
-> +    "--prefix PATH : ${lib.makeBinPath runtimeDeps}"
+> +    "-k 'not test_all_handlers[filesystem.extfs]'"
 > +  ];
 > +
-> +  nativeCheckInputs =
-> +    with python3.pkgs;
-> +    [
-> +      pytestCheckHook
-> +      pytest-cov
+> +  doInstallCheck = true;
+> +
+> +  nativeInstallCheckInputs = with python3.pkgs; [
+> +    versionCheckHook
+> +  ];
 
-(background: tests need to setup coverage to work in subprocesses with signals, see https://pytest-cov.readthedocs.io/en/latest/subprocess-support.html#signal-handlers)
+I'm not sure how this worked before
+```suggestion
+  nativeInstallCheckInputs = [
+    versionCheckHook
+  ];
+```

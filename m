@@ -1,94 +1,40 @@
 From: "Ben Gamari" <ben@smart-cactus.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/30] rocmPackages_6.clang-ocl: Drop it
-Date: Thu, 12 Dec 2024 01:59:16 +0000
-Message-ID: <364423.patch.37a9517056d5@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/30] bump clr
+Date: Thu, 12 Dec 2024 01:59:17 +0000
+Message-ID: <364423.patch.0347d33c3cfd@nixpkgs.nixlore.dev>
 In-Reply-To: <364423@nixpkgs.nixlore.dev>
 References: <364423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364423/commits/37a9517056d59abeabdf24edf2c055596a7f803a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364423/commits/0347d33c3cfd4697dc4c9f6292441a02ed5cc0ad
 X-GitHub-Login: bgamari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This package has been deprecated.
 ---
- .../rocm-modules/6/clang-ocl/default.nix      | 42 -------------------
- pkgs/development/rocm-modules/6/default.nix   |  7 +---
- 2 files changed, 2 insertions(+), 47 deletions(-)
- delete mode 100644 pkgs/development/rocm-modules/6/clang-ocl/default.nix
+ pkgs/development/rocm-modules/6/clr/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/rocm-modules/6/clang-ocl/default.nix b/pkgs/development/rocm-modules/6/clang-ocl/default.nix
-deleted file mode 100644
-index d6850eccd9b0..000000000000
---- a/pkgs/development/rocm-modules/6/clang-ocl/default.nix
-+++ /dev/null
-@@ -1,42 +0,0 @@
--{ lib
--, stdenv
--, fetchFromGitHub
--, rocmUpdateScript
--, cmake
--, rocm-cmake
--, rocm-device-libs
--}:
--
--stdenv.mkDerivation (finalAttrs: {
--  pname = "clang-ocl";
--  version = "6.1.2";
--
--  src = fetchFromGitHub {
--    owner = "ROCm";
--    repo = "clang-ocl";
--    rev = "rocm-${finalAttrs.version}";
--    hash = "sha256-rf40IXxJH6ZppgIXLOtvwj/B26as3CjlopS/Qx7exJ8=";
--  };
--
--  nativeBuildInputs = [
--    cmake
--    rocm-cmake
--  ];
--
--  buildInputs = [ rocm-device-libs ];
--
--  passthru.updateScript = rocmUpdateScript {
--    name = finalAttrs.pname;
--    owner = finalAttrs.src.owner;
--    repo = finalAttrs.src.repo;
--  };
--
--  meta = with lib; {
--    description = "OpenCL compilation with clang compiler";
--    homepage = "https://github.com/ROCm/clang-ocl";
--    license = with licenses; [ mit ];
--    maintainers = teams.rocm.members;
--    platforms = platforms.linux;
--    broken = versions.minor finalAttrs.version != versions.minor stdenv.cc.version || versionAtLeast finalAttrs.version "7.0.0";
--  };
--})
-diff --git a/pkgs/development/rocm-modules/6/default.nix b/pkgs/development/rocm-modules/6/default.nix
-index 167a9520be05..08d9062cd22a 100644
---- a/pkgs/development/rocm-modules/6/default.nix
-+++ b/pkgs/development/rocm-modules/6/default.nix
-@@ -60,10 +60,7 @@ in rec {
-     stdenv = llvm.rocmClangStdenv;
+diff --git a/pkgs/development/rocm-modules/6/clr/default.nix b/pkgs/development/rocm-modules/6/clr/default.nix
+index cae62b55e32b..218a07ffa545 100644
+--- a/pkgs/development/rocm-modules/6/clr/default.nix
++++ b/pkgs/development/rocm-modules/6/clr/default.nix
+@@ -38,7 +38,7 @@ let
+ 
+ in stdenv.mkDerivation (finalAttrs: {
+   pname = "clr";
+-  version = "6.2.2";
++  version = "6.2.4";
+ 
+   outputs = [
+     "out"
+@@ -49,7 +49,7 @@ in stdenv.mkDerivation (finalAttrs: {
+     owner = "ROCm";
+     repo = "clr";
+     rev = "rocm-${finalAttrs.version}";
+-    hash = "sha256-VFf0kC3mrwiRLY7WWSkCJ/dr9oMNzK2hJocZ55Jwq7o=";
++    hash = "";
    };
  
--  clang-ocl = callPackage ./clang-ocl {
--    inherit rocmUpdateScript rocm-cmake rocm-device-libs;
--    stdenv = llvm.rocmClangStdenv;
--  };
-+  clang-ocl = throw "clang-ocl has been deprecated";
- 
-   # Unfree
-   hsa-amd-aqlprofile-bin = callPackage ./hsa-amd-aqlprofile-bin {
-@@ -260,7 +257,7 @@ in rec {
-   };
- 
-   miopen = callPackage ./miopen {
--    inherit rocmUpdateScript rocm-cmake rocblas clang-ocl composable_kernel rocm-comgr clr rocm-docs-core half roctracer;
-+    inherit rocmUpdateScript rocm-cmake rocblas composable_kernel rocm-comgr clr rocm-docs-core half roctracer;
-     inherit (llvm) clang-tools-extra;
-     stdenv = llvm.rocmClangStdenv;
-     rocmlir = rocmlir-rock;
+   nativeBuildInputs = [

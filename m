@@ -1,29 +1,16 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.local-attention: init at 1.9.15
-Date: Thu, 12 Dec 2024 13:35:01 +0000
-Message-ID: <359494.rc1882108461@nixpkgs.nixlore.dev>
-In-Reply-To: <359494.patch.f6def22d89df@nixpkgs.nixlore.dev>
-References: <359494@nixpkgs.nixlore.dev> <359494.patch.f6def22d89df@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syft: 1.14.0 -> 1.18.0
+Date: Thu, 12 Dec 2024 13:38:57 +0000
+Message-ID: <359269.c2538966881@nixpkgs.nixlore.dev>
+In-Reply-To: <359269@nixpkgs.nixlore.dev>
+References: <359269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359494#discussion_r1882108461
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359269#issuecomment-2538966881
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/local-attention/default.nix b/pkgs/development/python-modules/local-attention/default.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +  lib,
-> +  buildPythonPackage,
-> +  torch,
-> +  einops,
-> +  fetchurl,
-> +  setuptools,
-> +}:
-> +buildPythonPackage {
-
-```suggestion
-buildPythonPackage rec {
-```
+Successfully created backport PR for `release-24.11`:
+- #364593

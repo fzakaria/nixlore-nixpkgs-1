@@ -1,54 +1,24 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Conni2461" <Conni2461@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_cataclysm-dda:_0.G_=E2=86=92_0.H,_clean_up_buil?= =?utf-8?q?dInputs,_fix_curses_build?=
-Date: Thu, 12 Dec 2024 09:01:51 +0000
-Message-ID: <353372.c2538264358@nixpkgs.nixlore.dev>
-In-Reply-To: <353372@nixpkgs.nixlore.dev>
-References: <353372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keydb: skip flaky "Active defrag edge case" test
+Date: Thu, 12 Dec 2024 11:03:21 +0000
+Message-ID: <353417.rc1881856524@nixpkgs.nixlore.dev>
+In-Reply-To: <353417.rc1830241018@nixpkgs.nixlore.dev>
+References: <353417@nixpkgs.nixlore.dev> <353417.rc1830241018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353372#issuecomment-2538264358
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353417#discussion_r1881856524
+X-GitHub-Login: Conni2461
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ke/keydb/package.nix b/pkgs/by-name/ke/keydb/package.nix
+> @@ -89,7 +89,8 @@ stdenv.mkDerivation (finalAttrs: {
+>        --no-latency \
+>        --timeout 2000 \
+>        --clients $NIX_BUILD_CORES \
+> -      --tags -leaks ${if tlsSupport then "--tls" else ""}
+> +      --tags -leaks \
+> +      --skiptest "Active defrag edge case" ${if tlsSupport then "--tls" else ""}
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 353372`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- cataclysm-dda
-- cataclysm-dda-git
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- cataclysm-dda
-- cataclysm-dda-git
-
----
-### `x86_64-darwin`
-
-  :x: 2 packages failed to build:
-
-- cataclysm-dda
-- cataclysm-dda-git
-
----
-### `aarch64-darwin`
-
-  :x: 1 package failed to build:
-
-- cataclysm-dda-git
-
-  :white_check_mark: 1 package built:
-
-- cataclysm-dda
+should be better readable

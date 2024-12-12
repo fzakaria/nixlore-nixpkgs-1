@@ -1,38 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mlh-csis" <mlh-csis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pantheon.elementary-iconbrowser: 2.2.0 -> 8.0.0
-Date: Thu, 12 Dec 2024 14:11:58 +0000
-Message-ID: <364607.patch.3b3d8c03cd1d@nixpkgs.nixlore.dev>
-In-Reply-To: <364607@nixpkgs.nixlore.dev>
-References: <364607@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] m1-terraform-provider-helper: init at 0.9.0
+Date: Thu, 12 Dec 2024 14:14:03 +0000
+Message-ID: <364608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364607/commits/3b3d8c03cd1d95045a8171f2d8351ff344c4f0e4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364608
+X-GitHub-Login: mlh-csis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../desktops/pantheon/apps/elementary-iconbrowser/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Introducing m1-terraform-provider-helper package, which helps build older terraform providers for Apple Silicon. This tool is particularly useful for developers using M1/M2 Macs who are stuck with terraform providers that don't have native ARM builds.
 
-diff --git a/pkgs/desktops/pantheon/apps/elementary-iconbrowser/default.nix b/pkgs/desktops/pantheon/apps/elementary-iconbrowser/default.nix
-index ff865688c4fe..4ada52722230 100644
---- a/pkgs/desktops/pantheon/apps/elementary-iconbrowser/default.nix
-+++ b/pkgs/desktops/pantheon/apps/elementary-iconbrowser/default.nix
-@@ -18,13 +18,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "elementary-iconbrowser";
--  version = "2.2.0";
-+  version = "8.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "elementary";
-     repo = "iconbrowser";
-     rev = version;
--    sha256 = "sha256-F0HxwyXAMAQyGRMhtsuKdmyyrCweM+ImJokN/KN3Kiw=";
-+    sha256 = "sha256-T0VCpk3pdq+2gr/UblLu8mRX7TKJrAtyyFk4i+tAVfI=";
-   };
- 
-   nativeBuildInputs = [
+This program needs `git` and `go` installed since it checks out and compiles providers with them, but they are not detected as runtime dependencies as they are not linked directly.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+
+- For non-Linux: Is sandboxing enabled in `nix.conf`?
+  - [x] `sandbox = false` 
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+  - Verified that the tool successfully builds terraform providers
+  - Tested the built providers with terraform
+  - The package now runs the functional testsuite too.
+
+- [25.05 Release Notes]
+  - [x] (Package updates) N/A - This is a new package
+  - [ ] (Module updates) N/A
+  - [ ] (Module addition) N/A
+
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/364608
+base-commit: 287fd17090bba8072025cf5a5240d876c5fa25e8

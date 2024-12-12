@@ -1,58 +1,197 @@
-From: "prinzdezibel" <prinzdezibel@users.noreply.github.com>
+From: "Michael Jenny" <michael.jenny@projekt-und-partner.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/12] cloudinit: Enable cross compiling for cloudinit
-Date: Thu, 12 Dec 2024 08:39:32 +0000
-Message-ID: <364509@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/12] Enable full qemu emulation with TCG fallback when cross compiling images via make-disk-image
+Date: Thu, 12 Dec 2024 08:39:33 +0000
+Message-ID: <364509.patch.c474f6bfd14c@nixpkgs.nixlore.dev>
+In-Reply-To: <364509@nixpkgs.nixlore.dev>
+References: <364509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364509
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364509/commits/c474f6bfd14c9b5df6f83f342e4c0fd9665cd719
 X-GitHub-Login: prinzdezibel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## This PR is part of a larger [PR](https://github.com/NixOS/nixpkgs/pull/363935). It was split to allow for easier reviewing. This part is about cross compiling cloud-init and network-manager.
-
-## Testing/Reviewing
-Example for cross compiling from aarch64 to x86_64:
-```
-nix-build '<nixpkgs>' -I nixpkgs=https://github.com/prinzdezibel/NixOS?ref=nixos-cross-compile-cloudinit    -A pkgsCross.gnu64.maturin
-nix-build '<nixpkgs>' -I nixpkgs=https://github.com/prinzdezibel/NixOS?ref=nixos-cross-compile-cloudinit    -A pkgsCross.gnu64.openfortivpn
-nix-build '<nixpkgs>' -I nixpkgs=https://github.com/prinzdezibel/NixOS?ref=nixos-cross-compile-cloudinit    -A pkgsCross.gnu64.networkmanager-fortisslvpn
-nix-build '<nixpkgs>' -I nixpkgs=https://github.com/prinzdezibel/NixOS?ref=nixos-cross-compile-cloudinit    -A pkgsCross.gnu64.networkmanager-iodine
-nix-build '<nixpkgs>' -I nixpkgs=https://github.com/prinzdezibel/NixOS?ref=nixos-cross-compile-cloudinit    -A pkgsCross.gnu64.cloud-init
-nix-build '<nixpkgs>' -I nixpkgs=https://github.com/prinzdezibel/NixOS?ref=nixos-cross-compile-cloudinit    -A pkgsCross.gnu64.python312Packages.rpds-py
-
-```
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/lib/make-disk-image.nix                 | 15 ++++++++--
+ pkgs/build-support/rust/hooks/default.nix     |  8 +++++-
+ .../rust/hooks/maturin-build-hook.sh          |  1 +
+ pkgs/build-support/vm/default.nix             | 28 +++++++++++++++++--
+ pkgs/by-name/ma/maturin/package.nix           |  3 +-
+ .../python-modules/rpds-py/default.nix        |  2 ++
+ 6 files changed, 49 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/364509
-base-commit: f8898a1f31c148710c3e0bc9f1a2698c701d8187
+diff --git a/nixos/lib/make-disk-image.nix b/nixos/lib/make-disk-image.nix
+index 5efa4e51dc06..aed681e0540a 100644
+--- a/nixos/lib/make-disk-image.nix
++++ b/nixos/lib/make-disk-image.nix
+@@ -327,9 +327,11 @@ let format' = format; in let
+       nixos-enter
+       nix
+       systemdMinimal
++      coreutils
++      findutils
++      util-linux
+     ]
+-    ++ lib.optional deterministic gptfdisk
+-    ++ stdenv.initialPath);
++    ++ lib.optional deterministic gptfdisk);
+ 
+   # I'm preserving the line below because I'm going to search for it across nixpkgs to consolidate
+   # image building logic. The comment right below this now appears in 4 different places in nixpkgs :)
+@@ -541,9 +543,16 @@ let format' = format; in let
+     mkdir -p $out/nix-support
+     echo "file ${format}-image $out/${filename}" >> $out/nix-support/hydra-build-products
+   '';
++  
++  buildSystem = pkgs.stdenv.buildPlatform.system;
++  hostSystem = pkgs.stdenv.hostPlatform.system;
++  crossPkgs = if (hostSystem != buildSystem) then
++      import ../.. /*nixpkgs*/ { system = hostSystem; }
++    else
++      pkgs;
+ 
+   buildImage = pkgs.vmTools.runInLinuxVM (
+-    pkgs.runCommand name {
++    crossPkgs.runCommand name {
+       preVM = prepareImage + lib.optionalString touchEFIVars createEFIVars;
+       buildInputs = with pkgs; [ util-linux e2fsprogs dosfstools ];
+       postVM = moveOrConvertImage + createHydraBuildProducts + postVM;
+diff --git a/pkgs/build-support/rust/hooks/default.nix b/pkgs/build-support/rust/hooks/default.nix
+index 37d1b6686255..fd0455796b30 100644
+--- a/pkgs/build-support/rust/hooks/default.nix
++++ b/pkgs/build-support/rust/hooks/default.nix
+@@ -9,13 +9,17 @@
+ , rust
+ , rustc
+ , stdenv
++, python3
+ 
+ # This confusingly-named parameter indicates the *subdirectory of
+ # `target/` from which to copy the build artifacts.  It is derived
+ # from a stdenv platform (or a JSON file).
+ , target ? stdenv.hostPlatform.rust.cargoShortTarget
+ }:
+-
++let
++ inherit (python3) pythonOnBuildForHost;
++ pythonInterpreter = pythonOnBuildForHost.interpreter;
++in
+ {
+   cargoBuildHook = callPackage ({ }:
+     makeSetupHook {
+@@ -76,6 +80,7 @@
+       };
+     } ./cargo-setup-hook.sh) {};
+ 
++
+   maturinBuildHook = callPackage ({ pkgsHostTarget }:
+     makeSetupHook {
+       name = "maturin-build-hook.sh";
+@@ -86,6 +91,7 @@
+       ];
+       substitutions = {
+         inherit (rust.envVars) rustTargetPlatformSpec setEnv;
++        pythonInterpreter = builtins.elemAt (builtins.match "([0-9]+\.[0-9]+)\.*" python3.version) 0;
+       };
+     } ./maturin-build-hook.sh) {};
+ 
+diff --git a/pkgs/build-support/rust/hooks/maturin-build-hook.sh b/pkgs/build-support/rust/hooks/maturin-build-hook.sh
+index 2eab2124e70b..172104ee857a 100644
+--- a/pkgs/build-support/rust/hooks/maturin-build-hook.sh
++++ b/pkgs/build-support/rust/hooks/maturin-build-hook.sh
+@@ -14,6 +14,7 @@ maturinBuildHook() {
+ 
+     local flagsArray=(
+         "--jobs=$NIX_BUILD_CORES"
++        "--interpreter=@pythonInterpreter@"
+         "--offline"
+         "--target" "@rustTargetPlatformSpec@"
+         "--manylinux" "off"
+diff --git a/pkgs/build-support/vm/default.nix b/pkgs/build-support/vm/default.nix
+index 1f4f8b35b663..ecd25fcc28df 100644
+--- a/pkgs/build-support/vm/default.nix
++++ b/pkgs/build-support/vm/default.nix
+@@ -16,7 +16,7 @@ in
+ rec {
+   qemu-common = import ../../../nixos/lib/qemu-common.nix { inherit lib pkgs; };
+ 
+-  qemu = buildPackages.qemu_kvm;
++  qemu = buildPackages.qemu;
+ 
+   modulesClosure = pkgs.makeModulesClosure {
+     inherit kernel rootModules;
+@@ -161,6 +161,27 @@ rec {
+     ];
+   };
+ 
++ # Switch standard build environment to target host platform
++ stage2Stdenv = 
++    let
++      buildSystem = pkgs.stdenv.buildPlatform.system;
++      hostSystem = pkgs.stdenv.hostPlatform.system;
++    in  if (buildSystem == hostSystem) then stdenv else 
++      let
++        targetArch = if ( hostSystem == "x86_64-linux") then  
++        "gnu64" else
++        "aarch64-multiplatform";
++      in 
++      pkgs.stdenv.override {
++         buildPlatform = pkgs.stdenv.hostPlatform;
++         cc = null;
++         preHook = "";
++         allowedRequisites = null;
++         initialPath = [pkgs.pkgsCross.${targetArch}.busybox];
++         shell = "${pkgs.pkgsCross.${targetArch}.bash}/bin/bash";
++         extraNativeBuildInputs = [];
++        }
++     ;
+ 
+   stage2Init = writeScript "vm-run-stage2" ''
+     #! ${bash}/bin/sh
+@@ -178,8 +199,9 @@ rec {
+     export PATH=/empty
+     cd "$NIX_BUILD_TOP"
+ 
+-    source $stdenv/setup
+-
++    source ${stage2Stdenv}/setup
++    export stdenv=${stage2Stdenv}
++    
+     if ! test -e /bin/sh; then
+       ${coreutils}/bin/mkdir -p /bin
+       ${coreutils}/bin/ln -s ${bash}/bin/sh /bin/sh
+diff --git a/pkgs/by-name/ma/maturin/package.nix b/pkgs/by-name/ma/maturin/package.nix
+index 482861c75067..43512ea1b91e 100644
+--- a/pkgs/by-name/ma/maturin/package.nix
++++ b/pkgs/by-name/ma/maturin/package.nix
+@@ -24,7 +24,8 @@ rustPlatform.buildRustPackage rec {
+ 
+   cargoHash = "sha256-yLKt/Xml7ig6QG3T5Qn39tW7U5NIN1hSOaLiSRMiy5I=";
+ 
+-  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
++
++  buildInputs = [python3] ++ lib.optionals stdenv.hostPlatform.isDarwin [
+     darwin.apple_sdk.frameworks.Security
+     libiconv
+   ];
+diff --git a/pkgs/development/python-modules/rpds-py/default.nix b/pkgs/development/python-modules/rpds-py/default.nix
+index 3b6747759867..c5272d45004e 100644
+--- a/pkgs/development/python-modules/rpds-py/default.nix
++++ b/pkgs/development/python-modules/rpds-py/default.nix
+@@ -9,6 +9,7 @@
+   rustc,
+   rustPlatform,
+   libiconv,
++  python3
+ }:
+ 
+ buildPythonPackage rec {
+@@ -35,6 +36,7 @@ buildPythonPackage rec {
+     rustPlatform.maturinBuildHook
+     cargo
+     rustc
++    python3
+   ];
+ 
+   buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ libiconv ];

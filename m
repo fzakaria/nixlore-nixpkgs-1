@@ -1,15 +1,43 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [24.05] moodle: 4.4 -> 4.4.4
-Date: Thu, 12 Dec 2024 19:31:19 +0000
-Message-ID: <364147.merged.1734031879@nixpkgs.nixlore.dev>
-In-Reply-To: <364147@nixpkgs.nixlore.dev>
-References: <364147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] gallery-dl: 1.27.7 -> 1.28.1
+Date: Thu, 12 Dec 2024 19:32:09 +0000
+Message-ID: <364512.c2539849907@nixpkgs.nixlore.dev>
+In-Reply-To: <364512@nixpkgs.nixlore.dev>
+References: <364512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364147
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364512#issuecomment-2539849907
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 261826d5715cfb5725a905ed694ae56910d184ee.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 364512`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- gallery-dl
+- gallery-dl.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- gallery-dl
+- gallery-dl.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- gallery-dl
+- gallery-dl.dist

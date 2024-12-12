@@ -1,87 +1,45 @@
-From: "Ruixi-rebirth" <ruixirebirth@gmail.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] g-ls: init at 0.29.0
-Date: Thu, 12 Dec 2024 07:23:44 +0000
-Message-ID: <364499.patch.57a119fa8939@nixpkgs.nixlore.dev>
-In-Reply-To: <364499@nixpkgs.nixlore.dev>
-References: <364499@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [WIP] darwin/stdenv: remove libunistring
+Date: Thu, 12 Dec 2024 07:26:16 +0000
+Message-ID: <364500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364499/commits/57a119fa89390d5cf915bb35d287c58d8df60d75
-X-GitHub-Login: Ruixi-rebirth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364500
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/g-/g-ls/package.nix | 62 ++++++++++++++++++++++++++++++++
- 1 file changed, 62 insertions(+)
- create mode 100644 pkgs/by-name/g-/g-ls/package.nix
+## Things done
 
-diff --git a/pkgs/by-name/g-/g-ls/package.nix b/pkgs/by-name/g-/g-ls/package.nix
-new file mode 100644
-index 000000000000..1b49301f157a
---- /dev/null
-+++ b/pkgs/by-name/g-/g-ls/package.nix
-@@ -0,0 +1,62 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  fetchurl,
-+  nix-update-script,
-+  installShellFiles,
-+}:
-+
-+buildGoModule rec {
-+  pname = "g-ls";
-+  version = "0.29.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "Equationzhao";
-+    repo = "g";
-+    rev = "v${version}";
-+    hash = "sha256-nQzeMlJwvGUAX53QRe4zcRx8OoTu65uHpmD2vkPkJac=";
-+  };
-+
-+  vendorHash = "sha256-pAr/A731tzrWsCogaXD4fVSdC4kF+B2E+QXOSjHU18g=";
-+
-+  subPackages = [ "." ];
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+  ];
-+
-+  zshCompletion = fetchurl {
-+    url = "https://raw.githubusercontent.com/Equationzhao/g/v${version}/completions/zsh/_g";
-+    sha256 = "sha256-ICETDPReNIi0I3EaZWuNbj3YXRg8ihIRIAx3dVZDa/4=";
-+  };
-+
-+  bashCompletion = fetchurl {
-+    url = "https://raw.githubusercontent.com/Equationzhao/g/v${version}/completions/bash/g-completion.bash";
-+    sha256 = "sha256-iVKvGKGe3X6SikbimFYttzriEHrzx2BQGXffEI48vk8=";
-+  };
-+
-+  fishCompletion = fetchurl {
-+    url = "https://raw.githubusercontent.com/Equationzhao/g/v${version}/completions/fish/g.fish";
-+    sha256 = "sha256-Ub7zaT+O7v3XyVbRX6vYJ2XJkUoptfLLkHiKJZFE2A8=";
-+  };
-+
-+  nativeBuildInputs = [ installShellFiles ];
-+
-+  postInstall = ''
-+    installShellCompletion --zsh ${zshCompletion}
-+    installShellCompletion --bash ${bashCompletion}
-+    installShellCompletion --fish ${fishCompletion}
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "A powerful ls alternative written in Go";
-+    homepage = "https://github.com/Equationzhao/g";
-+    license = lib.licenses.mit;
-+    mainProgram = "g";
-+    maintainers = with lib.maintainers; [ Ruixi-rebirth ];
-+  };
-+}
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/364500
+base-commit: c632f054a773b12e7806f0e0d1a863255c5fab94

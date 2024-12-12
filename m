@@ -1,44 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "benys" <benys@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] v2ray: 5.22.0 -> 5.23.0
-Date: Thu, 12 Dec 2024 10:52:00 +0000
-Message-ID: <364548.patch.87338e185c47@nixpkgs.nixlore.dev>
-In-Reply-To: <364548@nixpkgs.nixlore.dev>
-References: <364548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/etc-overlay: make the etc overlay compatible with nixos-enter and nixos-install
+Date: Thu, 12 Dec 2024 10:53:38 +0000
+Message-ID: <364239.c2538544422@nixpkgs.nixlore.dev>
+In-Reply-To: <364239@nixpkgs.nixlore.dev>
+References: <364239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364548/commits/87338e185c4799b89abf972342627b97a4e88351
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364239#issuecomment-2538544422
+X-GitHub-Login: benys
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/v2/v2ray/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I looks now like this:
+```
+remounting /etc...
+warning: /root/.nix-defexpr/channels exists, but channels have been disabled.
+warning: /nix/var/nix/profiles/per-user/root/channels exists, but channels have been disabled.
+Due to https://github.com/NixOS/nix/issues/9574, Nix may still use these channels when NIX_PATH is unset.
+Delete the above directory or directories to prevent this.
+Copied "/nix/store/3abwqv1a1bdycmgaydzfw3a0qzxwk8am-systemd-256.8/lib/systemd/boot/efi/systemd-bootx64.efi" to "/boot/EFI/systemd/systemd-bootx64.efi".
+Copied "/nix/store/3abwqv1a1bdycmgaydzfw3a0qzxwk8am-systemd-256.8/lib/systemd/boot/efi/systemd-bootx64.efi" to "/boot/EFI/BOOT/BOOTX64.EFI".
+Random seed file /boot/loader/random-seed successfully refreshed (32 bytes).
+Created EFI boot entry "Linux Boot Manager".
+warning: the group 'nixbld' specified in 'build-users-group' does not exist
+remounting /etc...
+warning: /root/.nix-defexpr/channels exists, but channels have been disabled.
+warning: /nix/var/nix/profiles/per-user/root/channels exists, but channels have been disabled.
+Due to https://github.com/NixOS/nix/issues/9574, Nix may still use these channels when NIX_PATH is unset.
+Delete the above directory or directories to prevent this.
+remounting /etc...
+warning: /root/.nix-defexpr/channels exists, but channels have been disabled.
+warning: /nix/var/nix/profiles/per-user/root/channels exists, but channels have been disabled.
+Due to https://github.com/NixOS/nix/issues/9574, Nix may still use these channels when NIX_PATH is unset.
+Delete the above directory or directories to prevent this.
+setting root password...
+passwd: Cannot determine your user name.
+Setting a root password failed with the above printed error.
+You can set the root password manually by executing `nixos-enter --root '/mnt'` and then running `passwd` in the shell of the new system.
+```
 
-diff --git a/pkgs/by-name/v2/v2ray/package.nix b/pkgs/by-name/v2/v2ray/package.nix
-index fd435aea9f2d..6d2ddf71be9c 100644
---- a/pkgs/by-name/v2/v2ray/package.nix
-+++ b/pkgs/by-name/v2/v2ray/package.nix
-@@ -16,18 +16,18 @@
- 
- buildGoModule rec {
-   pname = "v2ray-core";
--  version = "5.22.0";
-+  version = "5.23.0";
- 
-   src = fetchFromGitHub {
-     owner = "v2fly";
-     repo = "v2ray-core";
-     rev = "v${version}";
--    hash = "sha256-fDlZFBq5TiyLEriZdPonF/ifwiOu3vYtXWzNlmAik38=";
-+    hash = "sha256-V7/dhTJWd9Qf+80xYpfPJtm4VdH9vVQoL84RKAcyoVo=";
-   };
- 
-   # `nix-update` doesn't support `vendorHash` yet.
-   # https://github.com/Mic92/nix-update/pull/95
--  vendorHash = "sha256-9JJjpAvmeXBAauu58eQuE262XN1TIK2SwLUlPQBbwYA=";
-+  vendorHash = "sha256-z0ScEkXQu6YSXESdaTAs3vkPPlHEDmJ5xAwJQERwhWo=";
- 
-   ldflags = [
-     "-s"
+but now I started install from empty disk, so I will update you

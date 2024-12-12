@@ -1,15 +1,27 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/bat: init bat module
-Date: Tue, 10 Dec 2024 20:33:34 +0000
-Message-ID: <350079.merged.1733862814@nixpkgs.nixlore.dev>
-In-Reply-To: <350079@nixpkgs.nixlore.dev>
-References: <350079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] git-lfs-transfer: init at 0.1.0-unstable-2024-10-07
+Date: Thu, 12 Dec 2024 05:53:59 +0000
+Message-ID: <350130.rc1881422865@nixpkgs.nixlore.dev>
+In-Reply-To: <350130.rc1826895934@nixpkgs.nixlore.dev>
+References: <350130@nixpkgs.nixlore.dev> <350130.rc1826895934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350079
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350130#discussion_r1881422865
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 22b87b1b7ee220bc0abad0b29e5ee1c8b995960a.
+> diff --git a/pkgs/by-name/gi/git-lfs-transfer/package.nix b/pkgs/by-name/gi/git-lfs-transfer/package.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +    owner = "charmbracelet";
+> +    repo = "git-lfs-transfer";
+> +    rev = "422d24414fe4b803849b3f6fe7c4d8ab1b40803b";
+> +    hash = "sha256-YsplPW3i4W1RfkWQI1eGXFXb3JofQwKe+9LbjxeL1cM=";
+> +  };
+> +
+> +  vendorHash = "sha256-1cGlhLdnU6yTqzcB3J1cq3gawncbtdgkb3LFh2ZmXbM=";
+> +
+
+Unfortunately the binary has no --version

@@ -1,49 +1,34 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.pglast: 7.2 -> 7.3
-Date: Thu, 12 Dec 2024 21:43:30 +0000
-Message-ID: <361982.c2540072175@nixpkgs.nixlore.dev>
+Date: Thu, 12 Dec 2024 21:46:04 +0000
+Message-ID: <361982.c2540076038@nixpkgs.nixlore.dev>
 In-Reply-To: <361982@nixpkgs.nixlore.dev>
 References: <361982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361982#issuecomment-2540072175
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361982#issuecomment-2540076038
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 361982`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python311Packages.pglast
-- python311Packages.pglast.dist
-- python312Packages.pglast
-- python312Packages.pglast.dist
-
----
-### `x86_64-darwin`
-
-  :x: 4 packages failed to build:
-
-- python311Packages.pglast
-- python311Packages.pglast.dist
-- python312Packages.pglast
-- python312Packages.pglast.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python311Packages.pglast
-- python311Packages.pglast.dist
-- python312Packages.pglast
-- python312Packages.pglast.dist
+```
+compiling src/pg_query.c
+compiling src/pg_query_deparse.c
+compiling src/pg_query_fingerprint.c
+compiling src/pg_query_json_plpgsql.c
+In file included from src/pg_query_json_plpgsql.c:2:
+In file included from src/pg_query_json_plpgsql.h:5:
+In file included from ./src/postgres/include/plpgsql.h:21:
+In file included from ./src/postgres/include/commands/trigger.h:16:
+In file included from ./src/postgres/include/access/tableam.h:24:
+In file included from ./src/postgres/include/storage/read_stream.h:17:
+In file included from ./src/postgres/include/storage/bufmgr.h:17:
+./src/postgres/include/port/pg_iovec.h:54:10: error: call to undeclared function 'preadv'; ISO C99 and later do not support implicit function declarations [-Wi>
+                return preadv(fd, iov, iovcnt, offset);
+                       ^
+./src/postgres/include/port/pg_iovec.h:93:10: error: call to undeclared function 'pwritev'; ISO C99 and later do not support implicit function declarations [-W>
+                return pwritev(fd, iov, iovcnt, offset);
+                       ^
+2 errors generated.
+```

@@ -1,32 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "danihek" <danihek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.yalexs-ble: refactor
-Date: Thu, 12 Dec 2024 05:31:36 +0000
-Message-ID: <364467.c2537851738@nixpkgs.nixlore.dev>
-In-Reply-To: <364467@nixpkgs.nixlore.dev>
-References: <364467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hellwal: init at 1.0.2
+Date: Thu, 12 Dec 2024 05:34:37 +0000
+Message-ID: <364360.c2537855697@nixpkgs.nixlore.dev>
+In-Reply-To: <364360@nixpkgs.nixlore.dev>
+References: <364360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364467#issuecomment-2537851738
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364360#issuecomment-2537855697
+X-GitHub-Login: danihek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Thanks you all for helping me :D
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 364467`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 7 packages built:
-
-- home-assistant-component-tests.august
-- home-assistant-component-tests.yale
-- home-assistant-component-tests.yalexs_ble
-- python311Packages.yalexs-ble
-- python311Packages.yalexs-ble.dist
-- python312Packages.yalexs-ble
-- python312Packages.yalexs-ble.dist
+I think it's ready right?

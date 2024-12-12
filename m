@@ -1,38 +1,58 @@
-From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
+From: "prinzdezibel" <prinzdezibel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] soundsource: 5.7.4 -> 5.7.5 (#363347)
-Date: Thu, 12 Dec 2024 08:38:32 +0000
-Message-ID: <364508.patch.45e2fb4660ce@nixpkgs.nixlore.dev>
-In-Reply-To: <364508@nixpkgs.nixlore.dev>
-References: <364508@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/12] cloudinit: Enable cross compiling for cloudinit
+Date: Thu, 12 Dec 2024 08:39:32 +0000
+Message-ID: <364509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364508/commits/45e2fb4660cef7d1463ce962339ce46ad959e846
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364509
+X-GitHub-Login: prinzdezibel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 72fcf2a884733650d737a2136348da69a6a32fa3)
----
- pkgs/by-name/so/soundsource/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## This PR is part of a larger [PR](https://github.com/NixOS/nixpkgs/pull/363935). It was split to allow for easier reviewing. This part is about cross compiling cloud-init and network-manager.
 
-diff --git a/pkgs/by-name/so/soundsource/package.nix b/pkgs/by-name/so/soundsource/package.nix
-index a3c3ee528546..94e1e1bd5668 100644
---- a/pkgs/by-name/so/soundsource/package.nix
-+++ b/pkgs/by-name/so/soundsource/package.nix
-@@ -6,11 +6,11 @@
- }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "soundsource";
--  version = "5.7.4";
-+  version = "5.7.5";
- 
-   src = fetchurl {
--    url = "https://web.archive.org/web/20241204215222/https://cdn.rogueamoeba.com/soundsource/download/SoundSource.zip";
--    hash = "sha256-zDIlhwczwXVPOV90EKF9pjO2CKlOEeFsqx17nIXaElw=";
-+    url = "https://web.archive.org/web/20241208194405/https://cdn.rogueamoeba.com/soundsource/download/SoundSource.zip";
-+    hash = "sha256-KjyhccLAAa/atSpw/H2IVt23huEY6lxC5BVAaqSG3JI=";
-   };
- 
-   dontUnpack = true;
+## Testing/Reviewing
+Example for cross compiling from aarch64 to x86_64:
+```
+nix-build '<nixpkgs>' -I nixpkgs=https://github.com/prinzdezibel/NixOS?ref=nixos-cross-compile-cloudinit    -A pkgsCross.gnu64.maturin
+nix-build '<nixpkgs>' -I nixpkgs=https://github.com/prinzdezibel/NixOS?ref=nixos-cross-compile-cloudinit    -A pkgsCross.gnu64.openfortivpn
+nix-build '<nixpkgs>' -I nixpkgs=https://github.com/prinzdezibel/NixOS?ref=nixos-cross-compile-cloudinit    -A pkgsCross.gnu64.networkmanager-fortisslvpn
+nix-build '<nixpkgs>' -I nixpkgs=https://github.com/prinzdezibel/NixOS?ref=nixos-cross-compile-cloudinit    -A pkgsCross.gnu64.networkmanager-iodine
+nix-build '<nixpkgs>' -I nixpkgs=https://github.com/prinzdezibel/NixOS?ref=nixos-cross-compile-cloudinit    -A pkgsCross.gnu64.cloud-init
+nix-build '<nixpkgs>' -I nixpkgs=https://github.com/prinzdezibel/NixOS?ref=nixos-cross-compile-cloudinit    -A pkgsCross.gnu64.python312Packages.rpds-py
+
+```
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/364509
+base-commit: f8898a1f31c148710c3e0bc9f1a2698c701d8187

@@ -1,36 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] reposilite: 3.5.19 -> 3.5.20
-Date: Thu, 12 Dec 2024 05:09:40 +0000
-Message-ID: <364475.patch.01f5b20f8d85@nixpkgs.nixlore.dev>
-In-Reply-To: <364475@nixpkgs.nixlore.dev>
-References: <364475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.garth: 0.4.47 -> 0.5.1
+Date: Thu, 12 Dec 2024 05:13:31 +0000
+Message-ID: <364473.c2537831896@nixpkgs.nixlore.dev>
+In-Reply-To: <364473@nixpkgs.nixlore.dev>
+References: <364473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364475/commits/01f5b20f8d85d244efb904635458626b78e6026b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364473#issuecomment-2537831896
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/reposilite/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/re/reposilite/package.nix b/pkgs/by-name/re/reposilite/package.nix
-index 0340e1cfac1c..426da3db55eb 100644
---- a/pkgs/by-name/re/reposilite/package.nix
-+++ b/pkgs/by-name/re/reposilite/package.nix
-@@ -8,11 +8,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "Reposilite";
--  version = "3.5.19";
-+  version = "3.5.20";
- 
-   src = fetchurl {
-     url = "https://maven.reposilite.com/releases/com/reposilite/reposilite/${finalAttrs.version}/reposilite-${finalAttrs.version}-all.jar";
--    hash = "sha256-EA8YCJy7iQKG4FuGfmWx0NkEb5+UqklCcPEsO6DvSf4=";
-+    hash = "sha256-IdUHtulkSKvXatAs+BmzXgwv9oJz1XeRVtpEyIZ7BY4=";
-   };
- 
-   dontUnpack = true;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 364473`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 13 packages built:
+
+- home-assistant-custom-components.garmin_connect
+- python311Packages.garminconnect
+- python311Packages.garminconnect.dist
+- python311Packages.garth
+- python311Packages.garth.dist
+- python311Packages.withings-sync
+- python311Packages.withings-sync.dist
+- python312Packages.garminconnect
+- python312Packages.garminconnect.dist
+- python312Packages.garth
+- python312Packages.garth.dist
+- python312Packages.withings-sync
+- python312Packages.withings-sync.dist

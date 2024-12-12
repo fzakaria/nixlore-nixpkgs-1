@@ -1,52 +1,49 @@
-From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
+From: "benys" <benys@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lib/tests: Fix after treewide reformat
-Date: Thu, 12 Dec 2024 11:17:28 +0000
-Message-ID: <364553.patch.1422b32dfc08@nixpkgs.nixlore.dev>
-In-Reply-To: <364553@nixpkgs.nixlore.dev>
-References: <364553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/etc-overlay: make the etc overlay compatible with nixos-enter and nixos-install
+Date: Thu, 12 Dec 2024 11:18:19 +0000
+Message-ID: <364239.c2538600171@nixpkgs.nixlore.dev>
+In-Reply-To: <364239@nixpkgs.nixlore.dev>
+References: <364239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364553/commits/1422b32dfc08e0bfae9f1d3bb244e40cbf2fb311
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364239#issuecomment-2538600171
+X-GitHub-Login: benys
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The test checks against line numbers, which changed with 776b0b45a36ec8e9bcae8e8e93085dac5d8b5a3c.
-
-This is effectively a partial backport of 8f425c25adc365ccddab932cae96cdbed96c115b
----
- lib/tests/modules.sh | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/lib/tests/modules.sh b/lib/tests/modules.sh
-index 750b1d025e02..ca0b42c8a27d 100755
---- a/lib/tests/modules.sh
-+++ b/lib/tests/modules.sh
-@@ -497,21 +497,21 @@ checkConfigOutput '^"pear\\npear"$' config.twice.raw ./merge-module-with-key.nix
- 
- # Declaration positions
- # Line should be present for direct options
--checkConfigOutput '^10$' options.imported.line10.declarationPositions.0.line ./declaration-positions.nix
-+checkConfigOutput '^14$' options.imported.line10.declarationPositions.0.line ./declaration-positions.nix
- checkConfigOutput '/declaration-positions.nix"$' options.imported.line10.declarationPositions.0.file ./declaration-positions.nix
- # Generated options may not have line numbers but they will at least get the
- # right file
- checkConfigOutput '/declaration-positions.nix"$' options.generated.line18.declarationPositions.0.file ./declaration-positions.nix
- checkConfigOutput '^null$' options.generated.line18.declarationPositions.0.line ./declaration-positions.nix
- # Submodules don't break it
--checkConfigOutput '^39$' config.submoduleLine34.submodDeclLine39.0.line ./declaration-positions.nix
-+checkConfigOutput '^45$' config.submoduleLine34.submodDeclLine39.0.line ./declaration-positions.nix
- checkConfigOutput '/declaration-positions.nix"$' config.submoduleLine34.submodDeclLine39.0.file ./declaration-positions.nix
- # New options under freeform submodules get collected into the parent submodule
- # (consistent with .declarations behaviour, but weird; notably appears in system.build)
--checkConfigOutput '^34|23$' options.submoduleLine34.declarationPositions.0.line ./declaration-positions.nix
--checkConfigOutput '^34|23$' options.submoduleLine34.declarationPositions.1.line ./declaration-positions.nix
-+checkConfigOutput '^38|27$' options.submoduleLine34.declarationPositions.0.line ./declaration-positions.nix
-+checkConfigOutput '^38|27$' options.submoduleLine34.declarationPositions.1.line ./declaration-positions.nix
- # nested options work
--checkConfigOutput '^30$' options.nested.nestedLine30.declarationPositions.0.line ./declaration-positions.nix
-+checkConfigOutput '^34$' options.nested.nestedLine30.declarationPositions.0.line ./declaration-positions.nix
- 
- cat <<EOF
- ====== module tests ======
+I look good:
+```
+installing the boot loader...
+remounting /etc...
+warning: /root/.nix-defexpr/channels exists, but channels have been disabled.
+warning: /nix/var/nix/profiles/per-user/root/channels exists, but channels have been disabled.
+Due to https://github.com/NixOS/nix/issues/9574, Nix may still use these channels when NIX_PATH is unset.
+Delete the above directory or directories to prevent this.
+Initializing machine ID from random generator.
+Created "/boot/EFI".
+Created "/boot/EFI/systemd".
+Created "/boot/EFI/BOOT".
+Created "/boot/loader".
+Created "/boot/loader/entries".
+Created "/boot/EFI/Linux".
+Copied "/nix/store/3abwqv1a1bdycmgaydzfw3a0qzxwk8am-systemd-256.8/lib/systemd/boot/efi/systemd-bootx64.efi" to "/boot/EFI/systemd/systemd-bootx64.efi".
+Copied "/nix/store/3abwqv1a1bdycmgaydzfw3a0qzxwk8am-systemd-256.8/lib/systemd/boot/efi/systemd-bootx64.efi" to "/boot/EFI/BOOT/BOOTX64.EFI".
+Random seed file /boot/loader/random-seed successfully written (32 bytes).
+Created EFI boot entry "Linux Boot Manager".
+warning: the group 'nixbld' specified in 'build-users-group' does not exist
+remounting /etc...
+warning: /root/.nix-defexpr/channels exists, but channels have been disabled.
+warning: /nix/var/nix/profiles/per-user/root/channels exists, but channels have been disabled.
+Due to https://github.com/NixOS/nix/issues/9574, Nix may still use these channels when NIX_PATH is unset.
+Delete the above directory or directories to prevent this.
+remounting /etc...
+warning: /root/.nix-defexpr/channels exists, but channels have been disabled.
+warning: /nix/var/nix/profiles/per-user/root/channels exists, but channels have been disabled.
+Due to https://github.com/NixOS/nix/issues/9574, Nix may still use these channels when NIX_PATH is unset.
+Delete the above directory or directories to prevent this.
+setting root password...
+passwd: Cannot determine your user name.
+Setting a root password failed with the above printed error.
+You can set the root password manually by executing `nixos-enter --root '/mnt'` and then running `passwd` in the shell of the new system.
+```

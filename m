@@ -1,15 +1,27 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "danihek" <danihek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] edgedb: 6.0.0 -> 6.0.2; switch to fetchCargoVendor
-Date: Thu, 12 Dec 2024 21:04:39 +0000
-Message-ID: <364125.c2540011553@nixpkgs.nixlore.dev>
-In-Reply-To: <364125@nixpkgs.nixlore.dev>
-References: <364125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hellwal: init at 1.0.2
+Date: Thu, 12 Dec 2024 21:05:58 +0000
+Message-ID: <364360.rc1882885078@nixpkgs.nixlore.dev>
+In-Reply-To: <364360.rc1882853131@nixpkgs.nixlore.dev>
+References: <364360@nixpkgs.nixlore.dev> <364360.rc1882853131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364125#issuecomment-2540011553
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364360#discussion_r1882885078
+X-GitHub-Login: danihek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ah, 24.11 didn't have 6.0
+> diff --git a/pkgs/by-name/he/hellwal/package.nix b/pkgs/by-name/he/hellwal/package.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +    longDescription = ''
+> +      Pywal-like color palette generator, but faster and in C.
+> +    '';
+> +    license = lib.licenses.mit;
+> +    platforms = [
+> +      "x86_64-linux"
+> +      "x86_64-darwin"
+> +    ];
+
+Okay it passed, I feel dumb.

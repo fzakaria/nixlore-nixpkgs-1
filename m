@@ -1,17 +1,19 @@
-From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] treewide: remove uneccessary uses of dotnetCorePackages.combinePackages
-Date: Thu, 12 Dec 2024 15:35:04 +0000
-Message-ID: <362431.r2500030494@nixpkgs.nixlore.dev>
+Date: Thu, 12 Dec 2024 15:37:11 +0000
+Message-ID: <362431.c2539308742@nixpkgs.nixlore.dev>
 In-Reply-To: <362431@nixpkgs.nixlore.dev>
 References: <362431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362431#pullrequestreview-2500030494
-X-GitHub-Login: GGG-KILLER
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362431#issuecomment-2539308742
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> I mean, whether we like it or not, those are unsupported and possibly vulnerable. If we marked the SDK and runtime as vulnerable, all of its packages should be vulnerable as well. And since the EOL of .NET 6 and 7 got backported, this marking as vulnerable should as well.
 
-Reviewed-by: GGG-KILLER <GGG-KILLER@users.noreply.github.com>
+@GGG-KILLER now that the packages are marked insecure, this should be okay.
+
+I verified that `naps2` remains insecure with this change.

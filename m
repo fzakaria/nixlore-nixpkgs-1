@@ -1,58 +1,55 @@
 From: "NewDawn0" <newdawn.v0.0+git@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/20] Add ansi cheatsheet
-Date: Fri, 13 Dec 2024 17:37:30 +0000
-Message-ID: <364975.patch.0155c289b3cb@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/20] Add ascii Weather
+Date: Fri, 13 Dec 2024 17:37:31 +0000
+Message-ID: <364975.patch.05d31ad9162c@nixpkgs.nixlore.dev>
 In-Reply-To: <364975@nixpkgs.nixlore.dev>
 References: <364975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364975/commits/0155c289b3cb83545a623de21490469ddc8e64c6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364975/commits/05d31ad9162c95bf9a7485141fff4dfe0a732011
 X-GitHub-Login: NewDawn0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-An ansi escape code cheatsheet
+An extensible terminal screensaver displaying weather inspired by rain.c
 ---
- pkgs/by-name/an/ansi-cheatsheet/package.nix | 34 +++++++++++++++++++++
- 1 file changed, 34 insertions(+)
- create mode 100644 pkgs/by-name/an/ansi-cheatsheet/package.nix
+ pkgs/by-name/as/ascii-weather/package.nix | 31 +++++++++++++++++++++++
+ 1 file changed, 31 insertions(+)
+ create mode 100644 pkgs/by-name/as/ascii-weather/package.nix
 
-diff --git a/pkgs/by-name/an/ansi-cheatsheet/package.nix b/pkgs/by-name/an/ansi-cheatsheet/package.nix
+diff --git a/pkgs/by-name/as/ascii-weather/package.nix b/pkgs/by-name/as/ascii-weather/package.nix
 new file mode 100644
-index 000000000000..6b4fb15f250e
+index 000000000000..3728b82ce9f1
 --- /dev/null
-+++ b/pkgs/by-name/an/ansi-cheatsheet/package.nix
-@@ -0,0 +1,34 @@
++++ b/pkgs/by-name/as/ascii-weather/package.nix
+@@ -0,0 +1,31 @@
 +{
 +  fetchFromGitHub,
++  gcc,
++  gnumake,
 +  lib,
++  ncurses,
 +  stdenv,
-+  zig,
 +}:
 +stdenv.mkDerivation {
-+  pname = "ansi";
++  name = "ascii-weather";
 +  version = "1.0.0";
 +  src = fetchFromGitHub {
 +    owner = "NewDawn0";
-+    repo = "ansi";
-+    rev = "6b6d3b991706247af90f3f72c67238144f77a928";
-+    hash = "sha256-/JRG5qZlEOUJ/R37bl8x8okwlVLjlXUcSg7VMkulY0M=";
++    repo = "asciiWeather";
++    rev = "70bf111647d064c3fcd0fe672b9fa697f4d060e4";
++    hash = "sha256-Dcosx6iEnvFCMrmUS7gSLg8re5zl1BXWX/Nu6hr4Pgw=";
 +  };
-+  buildInputs = [zig];
-+  buildPhase = ''
-+    export LIBRARY_PATH=/usr/lib
-+    export DYLD_LIBRARY_PATH=/usr/lib
-+    cacheDir=$(mktemp -d)
-+    zig build --global-cache-dir $cacheDir
-+  '';
++  buildInputs = [gcc gnumake ncurses];
++  buildPhase = "make build";
 +  installPhase = ''
 +    mkdir -p $out/bin
-+    cp zig-out/bin/ansi $out/bin
++    cp ascii-weather $out/bin
 +  '';
 +  meta = with lib; {
-+    description = "A cheatsheet for ansi escape codes";
-+    homepage = "https://github.com/NewDawn0/ansi";
++    description = "An ascii screensaver displaying different weather types";
++    homepage = "https://github.com/NewDawn0/asciiWeather";
 +    license = licenses.mit;
 +    maintainers = [NewDawn0];
 +    platforms = platforms.all;

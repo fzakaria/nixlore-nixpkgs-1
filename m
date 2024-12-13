@@ -1,16 +1,32 @@
-From: "MisileLab" <MisileLab@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uv: 0.5.7 -> 0.5.8
-Date: Fri, 13 Dec 2024 00:28:48 +0000
-Message-ID: <364694.c2540278499@nixpkgs.nixlore.dev>
-In-Reply-To: <364694@nixpkgs.nixlore.dev>
-References: <364694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] ungoogled-chromium: 131.0.6778.108-1 -> 131.0.6778.139-1
+Date: Fri, 13 Dec 2024 00:29:34 +0000
+Message-ID: <364637.c2540279369@nixpkgs.nixlore.dev>
+In-Reply-To: <364637@nixpkgs.nixlore.dev>
+References: <364637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364694#issuecomment-2540278499
-X-GitHub-Login: MisileLab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364637#issuecomment-2540279369
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GaetanLepage this is not issue about this pr, but many people thinks uv isn't updated (because It doesn't on master), and I targeted `staging` at first pr(0.4 -> 0.5) because 24.11 release schedule restricted breaking release.
-24.11 released now and maybe this pr can target master?
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 364637`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- ungoogled-chromium
+- ungoogled-chromium.sandbox
+
+~~~bash
+# nix-build -A ungoogled nixos/tests/chromium.nix
+/nix/store/k8rr7zqc00z5vxwixnhvxrrvlkl94wgc-vm-test-run-chromium-ungoogled
+~~~

@@ -1,47 +1,38 @@
 From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] vrcadvert: add update script
-Date: Fri, 13 Dec 2024 20:02:46 +0000
-Message-ID: <365007.patch.58c0be8a93a9@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] vrcadvert: refactor
+Date: Fri, 13 Dec 2024 20:02:47 +0000
+Message-ID: <365007.patch.3ff58f5e65c6@nixpkgs.nixlore.dev>
 In-Reply-To: <365007@nixpkgs.nixlore.dev>
 References: <365007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365007/commits/58c0be8a93a9092e8314c10d754cd51ecd6cbedd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365007/commits/3ff58f5e65c6a0eed2315d0b2bac3f85cec6de6d
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/vr/vrcadvert/package.nix | 2 ++
- pkgs/by-name/vr/vrcadvert/update.sh   | 8 ++++++++
- 2 files changed, 10 insertions(+)
- create mode 100755 pkgs/by-name/vr/vrcadvert/update.sh
+ pkgs/by-name/vr/vrcadvert/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/vr/vrcadvert/package.nix b/pkgs/by-name/vr/vrcadvert/package.nix
-index c331ad47f68f..3870aad0d857 100644
+index 3870aad0d857..cac7a9d85fd3 100644
 --- a/pkgs/by-name/vr/vrcadvert/package.nix
 +++ b/pkgs/by-name/vr/vrcadvert/package.nix
-@@ -29,6 +29,8 @@ buildDotnetModule rec {
-   ];
-   versionCheckProgram = "${placeholder "out"}/bin/VrcAdvert";
+@@ -7,13 +7,13 @@
+ }:
  
-+  passthru.updateScript = ./update.sh;
-+
-   meta = {
-     description = "Advertise your OSC app through OSCQuery";
-     homepage = "https://github.com/galister/VrcAdvert";
-diff --git a/pkgs/by-name/vr/vrcadvert/update.sh b/pkgs/by-name/vr/vrcadvert/update.sh
-new file mode 100755
-index 000000000000..874b5bb8e525
---- /dev/null
-+++ b/pkgs/by-name/vr/vrcadvert/update.sh
-@@ -0,0 +1,8 @@
-+#!/usr/bin/env nix-shell
-+#!nix-shell --pure -i bash -p bash nix nix-update git cacert
-+set -eo pipefail
-+
-+prev_version=$(nix eval --raw -f. vrcadvert.version)
-+nix-update vrcadvert
-+[[ $(nix eval --raw -f. vrcadvert.version) == "$prev_version" ]] ||
-+  $(nix-build . -A vrcadvert.fetch-deps --no-out-link)
+ buildDotnetModule rec {
+-  pname = "VrcAdvert";
++  pname = "vrcadvert";
+   version = "1.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "galister";
+     repo = "VrcAdvert";
+-    rev = "v${version}";
++    rev = "refs/tags/v${version}";
+     hash = "sha256-noIu5LV0yva94Kmdr39zb0kKXDaIrQ8DIplCj3aTIbQ=";
+   };
+ 

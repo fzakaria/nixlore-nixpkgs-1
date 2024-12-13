@@ -1,69 +1,60 @@
 From: "NewDawn0" <newdawn.v0.0+git@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/20] Add dirstack package
-Date: Fri, 13 Dec 2024 17:37:36 +0000
-Message-ID: <364975.patch.ffd6fb824d11@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/20] Add ex package
+Date: Fri, 13 Dec 2024 17:37:37 +0000
+Message-ID: <364975.patch.6b842f1e0d30@nixpkgs.nixlore.dev>
 In-Reply-To: <364975@nixpkgs.nixlore.dev>
 References: <364975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364975/commits/ffd6fb824d1146410ad2ff5aabb67681a7ca10a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364975/commits/6b842f1e0d303a6a872d470860e42f97e64de098
 X-GitHub-Login: NewDawn0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A cd quicklist interface
+A wrapper to extract common archive types
 ---
- pkgs/by-name/di/dirstack/package.nix | 43 ++++++++++++++++++++++++++++
- 1 file changed, 43 insertions(+)
- create mode 100644 pkgs/by-name/di/dirstack/package.nix
+ pkgs/by-name/ex/extract/package.nix | 34 +++++++++++++++++++++++++++++
+ 1 file changed, 34 insertions(+)
+ create mode 100644 pkgs/by-name/ex/extract/package.nix
 
-diff --git a/pkgs/by-name/di/dirstack/package.nix b/pkgs/by-name/di/dirstack/package.nix
+diff --git a/pkgs/by-name/ex/extract/package.nix b/pkgs/by-name/ex/extract/package.nix
 new file mode 100644
-index 000000000000..fde4f61b6d70
+index 000000000000..83236578dcc5
 --- /dev/null
-+++ b/pkgs/by-name/di/dirstack/package.nix
-@@ -0,0 +1,43 @@
++++ b/pkgs/by-name/ex/extract/package.nix
+@@ -0,0 +1,34 @@
 +{
 +  fetchFromGitHub,
-+  fzf,
++  gnutar,
++  gzip,
 +  lib,
-+  rustPlatform,
++  libarchive,
++  p7zip,
 +  stdenv,
++  unzip,
++  zstd,
 +}: let
 +  src = fetchFromGitHub {
 +    owner = "NewDawn0";
-+    repo = "dirStack";
-+    rev = "8ef0f19ae366868fb046f6acb0d396bc8436ef31";
-+    hash = "sha256-mzw3uDZ0eM81WJM0YNcOlMHs4fNMUBgwxS6VBSS+VS8=";
-+  };
-+  meta = with lib; {
-+    description = "A cd quicklist";
-+    homepage = "https://github.com/NewDawn0/dirStack";
-+    maintainers = with maintainers; [NewDawn0];
-+    license = licenses.mit;
-+  };
-+  pkg = rustPlatform.buildRustPackage {
-+    inherit meta src;
-+    pname = "dirStack";
-+    version = "1.0.0";
-+    propagatedBuildInputs = [fzf];
-+    cargoLock.lockFile = "${src}/Cargo.lock";
++    repo = "ex";
++    rev = "136389950b0f60de5c84b5535663c237da7f0908";
++    hash = "sha256-XDCBlaWTreKd3R10njsrhv7j0/OIsco7tcFjeG85mpE=";
 +  };
 +in
 +  stdenv.mkDerivation {
-+    inherit meta;
-+    name = "dirStack-wrapped";
++    pname = "ex";
 +    version = "1.0.0";
-+    phases = ["installPhase"];
++    inherit src;
++    propagatedBuildInputs = [gnutar gzip libarchive p7zip unzip zstd];
 +    installPhase = ''
-+      mkdir -p $out/bin $out/lib
-+      cp ${pkg}/bin/dirStack $out/bin/
-+      echo "#!/usr/bin/env bash" > $out/lib/SOURCE_ME.sh
-+      $out/bin/dirStack --init >> $out/lib/SOURCE_ME.sh
-+      chmod +x $out/lib/SOURCE_ME.sh
++      mkdir -p "$out/bin";
++      cp "${src}/ex" $out/bin/ex
 +    '';
-+    shellHook = ''
-+      source $out/lib/SOURCE_ME.sh
-+    '';
++    meta = with lib; {
++      description = "A wrapper around extracting common archive formats";
++      homepage = "https://github.com/NewDawn0/ex";
++      license = licenses.mit;
++      maintainers = [NewDawn0];
++    };
 +  }

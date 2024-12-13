@@ -1,37 +1,37 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nextcloud30: 30.0.2 -> 30.0.4
-Date: Fri, 13 Dec 2024 11:43:44 +0000
-Message-ID: <364875.patch.dff631fd1e35@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nextcloud28: 28.0.12 -> 28.0.14
+Date: Fri, 13 Dec 2024 11:43:45 +0000
+Message-ID: <364875.patch.a8b76182efef@nixpkgs.nixlore.dev>
 In-Reply-To: <364875@nixpkgs.nixlore.dev>
 References: <364875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364875/commits/dff631fd1e35d516b2be9690e678215cbdbeb896
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364875/commits/a8b76182efefa1f5724bb721975a1c93b92c37d9
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/nextcloud/server/releases/tag/v30.0.4
+Changelog: https://github.com/nextcloud/server/releases/tag/v28.0.14
 
-Diff: https://github.com/nextcloud/server/compare/v30.0.2...v30.0.4
-(cherry picked from commit 812125bbf57e16bd47036ea8b9c8534008b46a02)
+Diff: https://github.com/nextcloud/server/compare/v28.0.12...v28.0.14
+(cherry picked from commit f3df13265bdfba76d9963a566ae9dc7840a83de4)
 ---
  pkgs/servers/nextcloud/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/servers/nextcloud/default.nix b/pkgs/servers/nextcloud/default.nix
-index c5df24cfdf42..ec607fcad224 100644
+index ec607fcad224..bcaf8b622490 100644
 --- a/pkgs/servers/nextcloud/default.nix
 +++ b/pkgs/servers/nextcloud/default.nix
-@@ -63,8 +63,8 @@ in {
+@@ -51,8 +51,8 @@ in {
    };
  
-   nextcloud30 = generic {
--    version = "30.0.2";
--    hash = "sha256-kpu4BF6WIW/iKmXc1mJ55b17oauynZm/QB1CO2RqRF8=";
-+    version = "30.0.4";
-+    hash = "sha256-62qrqazvRC8rPkqZa37ope0kRC+bumgSN/so7ZcOH6U=";
-     packages = nextcloud30Packages;
+   nextcloud28 = generic {
+-    version = "28.0.12";
+-    hash = "sha256-KgDKT3mTYPCYf8vIXZmywlj30sz35vfgxMzxehJ/AQU=";
++    version = "28.0.14";
++    hash = "sha256-SpN/GIJIZCbJcD5Z7EspP2Ib6NCAt/hQFvYpkDw68zY=";
+     packages = nextcloud28Packages;
    };
  

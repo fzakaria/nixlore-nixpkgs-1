@@ -1,13 +1,13 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] muvm: init from krun as 0.2.0
-Date: Fri, 13 Dec 2024 23:52:07 +0000
-Message-ID: <347792.rc1884659168@nixpkgs.nixlore.dev>
+Date: Fri, 13 Dec 2024 23:53:26 +0000
+Message-ID: <347792.rc1884659810@nixpkgs.nixlore.dev>
 In-Reply-To: <347792.rc1884656265@nixpkgs.nixlore.dev>
 References: <347792@nixpkgs.nixlore.dev> <347792.rc1884656265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347792#discussion_r1884659168
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347792#discussion_r1884659810
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    owner = "AsahiLinux";
 >      repo = pname;
 
-Is this change really necessary? `pname` is already `muvm`.
+Purely cosmetic now, but can be problematic in combination with finalAttrs in the future: https://github.com/NixOS/nixpkgs/issues/310373

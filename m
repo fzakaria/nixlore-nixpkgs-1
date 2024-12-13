@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netscanner: 0.6.1 -> 0.6.2
-Date: Fri, 13 Dec 2024 14:31:15 +0000
-Message-ID: <364801.merged.1734100275@nixpkgs.nixlore.dev>
-In-Reply-To: <364801@nixpkgs.nixlore.dev>
-References: <364801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubefetch: 0.8.0 -> 0.8.1
+Date: Fri, 13 Dec 2024 14:31:34 +0000
+Message-ID: <364800.r2502433871@nixpkgs.nixlore.dev>
+In-Reply-To: <364800@nixpkgs.nixlore.dev>
+References: <364800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364801
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364800#pullrequestreview-2502433871
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as efd064589298fba859b3647833f6c0cebaa80c13.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

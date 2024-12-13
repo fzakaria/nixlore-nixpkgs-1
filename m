@@ -1,17 +1,16 @@
-From: "maevii" <maevii@users.noreply.github.com>
+From: "Gerg-L" <Gerg-L@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] vpp: 24.06 -> 24.10
-Date: Fri, 13 Dec 2024 19:45:19 +0000
-Message-ID: <364762.r2503071742@nixpkgs.nixlore.dev>
-In-Reply-To: <364762@nixpkgs.nixlore.dev>
-References: <364762@nixpkgs.nixlore.dev>
+Subject: Re: dynamicBoost option breaks nixos-rebuild switch when new kernel comes out
+Date: Fri, 13 Dec 2024 19:46:55 +0000
+Message-ID: <364986.c2542171076@nixpkgs.nixlore.dev>
+In-Reply-To: <364986@nixpkgs.nixlore.dev>
+References: <364986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364762#pullrequestreview-2503071742
-X-GitHub-Login: maevii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/364986#issuecomment-2542171076
+X-GitHub-Login: Gerg-L
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: maevii <maevii@users.noreply.github.com>
+Yeah you just need to `nixos-rebuild boot && reboot`
+You're switching graphics drivers... That requires a reboot

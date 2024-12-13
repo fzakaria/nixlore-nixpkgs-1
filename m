@@ -1,27 +1,38 @@
-From: "steeleduncan" <steeleduncan@users.noreply.github.com>
+From: "LeaderbotX400" <LeaderbotX400@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shadow-launcher: init at 9.9.10132
-Date: Fri, 13 Dec 2024 23:27:34 +0000
-Message-ID: <365034.rc1884645920@nixpkgs.nixlore.dev>
-In-Reply-To: <365034.r2503386461@nixpkgs.nixlore.dev>
-References: <365034@nixpkgs.nixlore.dev> <365034.r2503386461@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_GlobalProtect-openconnect_`1.4.6`_=E2=86=92_`2.?= =?utf-8?q?3.9`?=
+Date: Fri, 13 Dec 2024 23:27:53 +0000
+Message-ID: <365050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365034#discussion_r1884645920
-X-GitHub-Login: steeleduncan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365050
+X-GitHub-Login: LeaderbotX400
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sh/shadow-pc/package.nix b/pkgs/by-name/sh/shadow-pc/package.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +    libinput
-> +    libva
-> +    xorg.libX11
-> +    xorg.libXau
-> +    xorg.libXdmcp
-> +  ];
-> +  
-> +  meta = with lib; {
+## Package Information
 
-`with lib` is deprecated #208242
+- Package name: GlobalProtect-openconnect
+- Latest released version: `2.3.9`
+- Current version on the unstable channel: `1.4.9`
+- Current version on the stable/release channel: `1.4.9`
+
+## Checklist
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+## Notify maintainers
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/365050

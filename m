@@ -1,13 +1,13 @@
-From: "minfrin" <minfrin@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] redwax-tool: 0.9.1 -> 0.9.7
-Date: Thu, 12 Dec 2024 23:05:42 +0000
-Message-ID: <360341.rc1883007981@nixpkgs.nixlore.dev>
+Date: Fri, 13 Dec 2024 05:37:09 +0000
+Message-ID: <360341.rc1883324949@nixpkgs.nixlore.dev>
 In-Reply-To: <360341.rc1882906447@nixpkgs.nixlore.dev>
 References: <360341@nixpkgs.nixlore.dev> <360341.rc1882906447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360341#discussion_r1883007981
-X-GitHub-Login: minfrin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360341#discussion_r1883324949
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > -    sha256 = "sha256-MWSB1AkkRS18UUHGq8EWv3OIXPSVHpmrdD5Eq1VdbkA=";
 > +    sha256 = "sha256-fill-me-in";
 
-Had no clue as to where the hash came from, it appears to be a hash of a directory?
+The hash is used as parameter to fetchsvn. It is computed by checking out the redwax source at a specific version and hashing all files.
+
+You can get the right hash by putting in `sha256 = lib.fakeHash;`, running the build and then copying the hash from the error message.

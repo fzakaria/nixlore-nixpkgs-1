@@ -1,26 +1,19 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] azure-functions-core-tools: 4.0.5455 -> 4.0.6594
-Date: Fri, 13 Dec 2024 18:29:32 +0000
-Message-ID: <364982.c2542023038@nixpkgs.nixlore.dev>
-In-Reply-To: <364982@nixpkgs.nixlore.dev>
-References: <364982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proton-ge-bin: GE-Proton9-20 -> GE-Proton9-21
+Date: Fri, 13 Dec 2024 18:32:31 +0000
+Message-ID: <364756.r2502900436@nixpkgs.nixlore.dev>
+In-Reply-To: <364756@nixpkgs.nixlore.dev>
+References: <364756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364982#issuecomment-2542023038
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364756#pullrequestreview-2502900436
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+LGTM
 
-Command: `nixpkgs-review pr 364982`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- azure-functions-core-tools
+Reviewed-by: NotAShelf <NotAShelf@users.noreply.github.com>

@@ -1,47 +1,136 @@
-From: "confusedalex" <confusedalex@users.noreply.github.com>
+From: "confusedalex" <alex@confusedalex.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ask-mai: init at 0.19.0
-Date: Fri, 13 Dec 2024 21:24:50 +0000
-Message-ID: <365024@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ask-mai: init at 0.20.0
+Date: Fri, 13 Dec 2024 21:24:51 +0000
+Message-ID: <365024.patch.3c31af96034c@nixpkgs.nixlore.dev>
+In-Reply-To: <365024@nixpkgs.nixlore.dev>
+References: <365024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365024/commits/3c31af96034c1d1805e87d178edc02d2f936eff0
 X-GitHub-Login: confusedalex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-inits [ask-mai](github.com/rainu/ask-mai) at version 0.2.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/as/ask-mai/package.nix | 111 ++++++++++++++++++++++++++++
+ 1 file changed, 111 insertions(+)
+ create mode 100644 pkgs/by-name/as/ask-mai/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/365024
-base-commit: 5c941122be79638306e2c7d6a9d11908242add19
+diff --git a/pkgs/by-name/as/ask-mai/package.nix b/pkgs/by-name/as/ask-mai/package.nix
+new file mode 100644
+index 000000000000..bd14cc49b463
+--- /dev/null
++++ b/pkgs/by-name/as/ask-mai/package.nix
+@@ -0,0 +1,111 @@
++{
++  autoPatchelfHook,
++  buildGoModule,
++  fetchFromGitHub,
++  fetchNpmDeps,
++  lib,
++  nodejs,
++  npmHooks,
++  pkg-config,
++  stdenv,
++  wails,
++  webkitgtk_4_0,
++  wrapGAppsHook3,
++  electron,
++}:
++let
++  pname = "ask-mai";
++  version = "0.20.0";
++  src = fetchFromGitHub {
++    owner = "rainu";
++    repo = "ask-mai";
++    tag = "v${version}";
++    hash = "sha256-T1COWFAPSnpmJ1GXoHHdoUxEsRtakdTX14Db5g8hQq8=";
++  };
++  frontend = stdenv.mkDerivation (finalAttrs: {
++    inherit pname version src;
++
++    nativeBuildInputs = [
++      nodejs
++      npmHooks.npmConfigHook
++      electron
++    ];
++
++    npmDeps = fetchNpmDeps {
++      inherit (finalAttrs) pname version src;
++      sourceRoot = "${finalAttrs.src.name}/frontend";
++      hash = "sha256-abTTyvTFgPTMA3U0XgCi7irchZK3s9aHSr0hGFKf0QM=";
++    };
++
++    sourceRoot = "${finalAttrs.src.name}/frontend";
++    npmPackFlags = [ "--ignore-scripts" ];
++    dontNpmInstall = true;
++
++    ELECTRON_SKIP_BINARY_DOWNLOAD = 1;
++
++    buildPhase = ''
++      runHook preBuild
++
++      npm run build
++
++      runHook postBuild
++    '';
++
++    installPhase = ''
++      runHook preInstall
++
++      npm install --verbose
++
++      mkdir $out/
++      cp -r ./dist/* $out/
++
++      runHook postInstall
++    '';
++  });
++in
++buildGoModule {
++  inherit pname version src;
++
++  vendorHash = "sha256-iVXanxnpSpIGC30NkPZgurb7+Kf0tf2h/DciH0eMIbA=";
++
++  nativeBuildInputs = [
++    wails
++    pkg-config
++    wrapGAppsHook3
++    autoPatchelfHook
++  ];
++
++  buildInputs = [
++    webkitgtk_4_0
++  ];
++
++  postUnpack = ''
++    cp -r ${frontend} $sourceRoot/frontend/dist
++  '';
++
++  buildPhase = ''
++    runHook preBuild
++
++    wails build -m -s -trimpath -skipbindings -devtools -tags webkit2_40 -o ask-mai
++
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out
++    cp -r ./build/bin $out/bin
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "A little UI-Application for asking Gen-AI";
++    homepage = "https://github.com/rainu/ask-mai";
++    mainProgram = "ask-mai";
++    license = with lib.licenses; [ mit ];
++    maintainers = with lib.maintainers; [ confusedalex ];
++    platforms = lib.platforms.linux;
++  };
++}

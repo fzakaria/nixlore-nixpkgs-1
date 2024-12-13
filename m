@@ -1,12 +1,12 @@
 From: "Yarny0" <Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] socat: 1.8.0.1 -> 1.8.0.2
-Date: Fri, 13 Dec 2024 11:26:17 +0000
-Message-ID: <364407.c2541236776@nixpkgs.nixlore.dev>
-In-Reply-To: <364407@nixpkgs.nixlore.dev>
-References: <364407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asterisk: 20.9.3 -> 20.11.0
+Date: Fri, 13 Dec 2024 11:27:54 +0000
+Message-ID: <364368.c2541239345@nixpkgs.nixlore.dev>
+In-Reply-To: <364368@nixpkgs.nixlore.dev>
+References: <364368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364407#issuecomment-2541236776
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364368#issuecomment-2541239345
 X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,20 +20,22 @@ Everything tested after cherry-picking the commit onto [recent nixos-unstable](h
 
 - [x] package name fits guidelines
 - [x] package version fits guidelines
-- [x] package builds on *x86-64*
-- [x] executables tested on *x86-64*
-- [ ] all depending packages build (*too many*)
+- [x] package builds on x86-64
+- [x] executables tested on x86-64
+- [x] all depending packages build
 
-not applicable:
+not touched by this pull request:
 
 - [ ] patches have a comment describing either the upstream URL or a reason why the patch wasn't upstreamed
 - [ ] patches that are remotely available are fetched rather than vendored
 
 more tests:
 
-- [x] `socat tcp-listen:12345 -` works fine
-- [x] `socat pty,link=/dev/modem,ignoreeof /dev/null,ignoreeof` works fine (used by one of my vm tests to simulate a broken serial modem)
+- [x] used asterisk with iaxmodem client to send/receive some faxes
+- [x] used dialplan functions `Busy`, `Wait`, `Answer`, `Playback`, `Goto`, `Dial`
 
 ##### Comments
 
-Note that this release fixes [CVE-2024-54661](http://www.dest-unreach.org/socat/contrib/socat-secadv9.html).  However, from skimming over that advisory, I get the impression that this CVE only affects the build process.  Nevertheless, I approve and recommend merging this.
+Only tested version 18 (this pull request apparently updates all versions supported by nixpkgs).
+
+Looks good, I approve, can be merged!

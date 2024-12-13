@@ -1,15 +1,20 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nextcloud30: 30.0.2 -> 30.0.4
-Date: Fri, 13 Dec 2024 11:43:10 +0000
-Message-ID: <364566.merged.1734090190@nixpkgs.nixlore.dev>
-In-Reply-To: <364566@nixpkgs.nixlore.dev>
-References: <364566@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.05] nextcloud30: 30.0.2 -> 30.0.4
+Date: Fri, 13 Dec 2024 11:43:43 +0000
+Message-ID: <364875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364566
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364875
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3f56d4a7c7850211f3d9555a84c6e52c9d3b6e23.
+Bot-based backport to `release-24.05`, triggered by a label in #364566.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/364875
+base-commit: e27fb1f53bbebc0552d2d87b5faf2ccbdd60f0fe

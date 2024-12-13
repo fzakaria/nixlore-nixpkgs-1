@@ -1,15 +1,19 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/cinnamon: Do not set QT_QPA_PLATFORMTHEME
-Date: Fri, 13 Dec 2024 21:00:28 +0000
-Message-ID: <364267.merged.1734123628@nixpkgs.nixlore.dev>
-In-Reply-To: <364267@nixpkgs.nixlore.dev>
-References: <364267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] tone: 0.1.5 -> 0.2.3
+Date: Fri, 13 Dec 2024 21:27:41 +0000
+Message-ID: <364325.rc1884561161@nixpkgs.nixlore.dev>
+In-Reply-To: <364325.rc1884381939@nixpkgs.nixlore.dev>
+References: <364325@nixpkgs.nixlore.dev> <364325.rc1884381939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364267
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364325#discussion_r1884561161
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 84bd8b0172a7c5523f0d8b9a8b73165a2146ac05.
+> diff --git a/pkgs/by-name/to/tone/package.nix b/pkgs/by-name/to/tone/package.nix
+> @@ -22,12 +29,18 @@ buildDotnetModule rec {
+>    dotnet-sdk = dotnetCorePackages.sdk_6_0;
+
+Until upstream doesn't officially supports .NET 8/9, I think we should use the above override

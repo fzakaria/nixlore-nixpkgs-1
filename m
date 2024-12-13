@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mailpit: 1.21.5 -> 1.21.6
-Date: Fri, 13 Dec 2024 14:42:30 +0000
-Message-ID: <364852.merged.1734100950@nixpkgs.nixlore.dev>
-In-Reply-To: <364852@nixpkgs.nixlore.dev>
-References: <364852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yggdrasil: 0.5.10 -> 0.5.11
+Date: Fri, 13 Dec 2024 14:44:25 +0000
+Message-ID: <364792.c2541613590@nixpkgs.nixlore.dev>
+In-Reply-To: <364792@nixpkgs.nixlore.dev>
+References: <364792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364852
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364792#issuecomment-2541613590
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2b40b5ce63bdc08ff3b5d0ee6451055fdb19de5f.
+`yggdrasil.passthru.tests.basic` passes.

@@ -1,50 +1,49 @@
 From: "NewDawn0" <newdawn.v0.0+git@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/20] Add vocab package
-Date: Fri, 13 Dec 2024 17:37:34 +0000
-Message-ID: <364975.patch.e5626b72d89d@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/20] Add notify package
+Date: Fri, 13 Dec 2024 17:37:35 +0000
+Message-ID: <364975.patch.e9eeea3b3853@nixpkgs.nixlore.dev>
 In-Reply-To: <364975@nixpkgs.nixlore.dev>
 References: <364975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364975/commits/e5626b72d89ddb7c5df5c26b29e12a3cb2ea4bb1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364975/commits/e9eeea3b38531d1bb63625f317f24b3d9b955542
 X-GitHub-Login: NewDawn0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A vocabulary learning tool
+Send notifications and forms from your terminal
 ---
- pkgs/by-name/vo/vocab/package.nix | 25 +++++++++++++++++++++++++
- 1 file changed, 25 insertions(+)
- create mode 100644 pkgs/by-name/vo/vocab/package.nix
+ pkgs/by-name/cl/cli-notify/package.nix | 24 ++++++++++++++++++++++++
+ 1 file changed, 24 insertions(+)
+ create mode 100644 pkgs/by-name/cl/cli-notify/package.nix
 
-diff --git a/pkgs/by-name/vo/vocab/package.nix b/pkgs/by-name/vo/vocab/package.nix
+diff --git a/pkgs/by-name/cl/cli-notify/package.nix b/pkgs/by-name/cl/cli-notify/package.nix
 new file mode 100644
-index 000000000000..cd51fb625146
+index 000000000000..e49924d5321b
 --- /dev/null
-+++ b/pkgs/by-name/vo/vocab/package.nix
-@@ -0,0 +1,25 @@
++++ b/pkgs/by-name/cl/cli-notify/package.nix
+@@ -0,0 +1,24 @@
 +{
++  buildGoModule,
 +  fetchFromGitHub,
 +  lib,
-+  python3Packages,
-+  translate,
 +}:
-+python3Packages.buildPythonPackage {
-+  name = "vocab";
++buildGoModule {
++  pname = "notify";
 +  version = "1.0.0";
-+  propagagedBuildInputs = [translate];
-+  buildInputs = with python3Packages; [setuptools];
++
 +  src = fetchFromGitHub {
 +    owner = "NewDawn0";
-+    repo = "vocab";
-+    rev = "e1c11d2570b5f9e8d1a18652391cb6ab7623c574";
-+    hash = "sha256-3aPc+ivec8M+iD8ZDL+rWJrL+2jVhmcp2Bdc9jxpi3Y=";
++    repo = "notify";
++    rev = "b40a50df9464602b21b25c48a99197af842270f3";
++    hash = "sha256-PnNrb5qd8qJlR3pRkgf3pgG66KqlzBjzXg1LyfKbav4=";
 +  };
++  vendorHash = "sha256-pyNBOPzzJ+ZcIlGP0DP+MEbQt52XyqJJ/bo+OsmPwUk=";
 +
 +  meta = with lib; {
-+    description = "Learn vocabulary efficiently using the CLI";
-+    homepage = "https://github.com/NewDawn0/vocab";
++    description = "Create forms and send notifications from the CLI";
++    homepage = "https://github.com/NewDawn0/notify";
 +    maintainers = with maintainers; [NewDawn0];
 +    license = licenses.mit;
 +  };

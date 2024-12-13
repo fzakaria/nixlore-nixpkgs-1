@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.unstructured: 0.16.8 -> 0.16.11
-Date: Fri, 13 Dec 2024 14:16:33 +0000
-Message-ID: <364719.r2502401385@nixpkgs.nixlore.dev>
+Date: Fri, 13 Dec 2024 14:16:41 +0000
+Message-ID: <364719.merged.1734099401@nixpkgs.nixlore.dev>
 In-Reply-To: <364719@nixpkgs.nixlore.dev>
 References: <364719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364719#pullrequestreview-2502401385
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364719
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as b7597ac21fa443e8e126a69f7e1d4cafdc5db90b.

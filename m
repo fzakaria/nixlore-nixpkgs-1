@@ -1,49 +1,41 @@
-From: "illustris" <illustris@users.noreply.github.com>
+From: "illustris" <rharikrishnan95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] nixos/hadoop: fix, hadoop: 3.4.0 -> 3.4.1
-Date: Fri, 13 Dec 2024 18:50:59 +0000
-Message-ID: <364992@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] nixos/hadoop: fix lib function calls
+Date: Fri, 13 Dec 2024 18:51:00 +0000
+Message-ID: <364992.patch.61dd3fdae252@nixpkgs.nixlore.dev>
+In-Reply-To: <364992@nixpkgs.nixlore.dev>
+References: <364992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364992
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364992/commits/61dd3fdae2528e2344f4c3a675883af0b5e547f7
 X-GitHub-Login: illustris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- fix YARN module broken by https://github.com/NixOS/nixpkgs/pull/335647
-- fix YARN nixos test
-- bump hadoop package
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/cluster/hadoop/yarn.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/364992
-base-commit: 3a0de0544cc4102ef06a4dee193d4f0325b530be
+diff --git a/nixos/modules/services/cluster/hadoop/yarn.nix b/nixos/modules/services/cluster/hadoop/yarn.nix
+index 7c0bc8e972d9..cae6d9c1ad4f 100644
+--- a/nixos/modules/services/cluster/hadoop/yarn.nix
++++ b/nixos/modules/services/cluster/hadoop/yarn.nix
+@@ -188,15 +188,15 @@ in
+ 
+       services.hadoop.yarnSiteInternal =
+         with cfg.yarn.nodemanager;
+-        mkMerge [
++        lib.mkMerge [
+           ({
+-            "yarn.nodemanager.local-dirs" = mkIf (localDir != null) (concatStringsSep "," localDir);
++            "yarn.nodemanager.local-dirs" = lib.mkIf (localDir != null) (concatStringsSep "," localDir);
+             "yarn.scheduler.maximum-allocation-vcores" = resource.maximumAllocationVCores;
+             "yarn.scheduler.maximum-allocation-mb" = resource.maximumAllocationMB;
+             "yarn.nodemanager.resource.cpu-vcores" = resource.cpuVCores;
+             "yarn.nodemanager.resource.memory-mb" = resource.memoryMB;
+           })
+-          (mkIf useCGroups {
++          (lib.mkIf useCGroups {
+             "yarn.nodemanager.linux-container-executor.cgroups.hierarchy" = "/hadoop-yarn";
+             "yarn.nodemanager.linux-container-executor.resources-handler.class" =
+               "org.apache.hadoop.yarn.server.nodemanager.util.CgroupsLCEResourcesHandler";

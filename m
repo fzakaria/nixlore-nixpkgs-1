@@ -1,17 +1,17 @@
-From: "mokurin000" <mokurin000@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] waylyrics: 0.3.16 -> 0.3.20
-Date: Fri, 13 Dec 2024 14:32:04 +0000
-Message-ID: <364626.c2541588714@nixpkgs.nixlore.dev>
-In-Reply-To: <364626@nixpkgs.nixlore.dev>
-References: <364626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yggdrasil: 0.5.10 -> 0.5.11
+Date: Fri, 13 Dec 2024 14:32:50 +0000
+Message-ID: <364792.r2502436809@nixpkgs.nixlore.dev>
+In-Reply-To: <364792@nixpkgs.nixlore.dev>
+References: <364792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364626#issuecomment-2541588714
-X-GitHub-Login: mokurin000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364792#pullrequestreview-2502436809
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Commit message should be `waylyrics: 0.3.16 -> 0.3.20`, otherwise LGTM.
+Approved.
 
-thanks, will force-push later
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

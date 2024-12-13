@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protonmail-bridge: 3.15.0 -> 3.15.1
-Date: Fri, 13 Dec 2024 14:05:55 +0000
-Message-ID: <364665.merged.1734098755@nixpkgs.nixlore.dev>
-In-Reply-To: <364665@nixpkgs.nixlore.dev>
-References: <364665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.python-gvm: 24.11.0 -> 24.12.0
+Date: Fri, 13 Dec 2024 14:07:00 +0000
+Message-ID: <364661.r2502380317@nixpkgs.nixlore.dev>
+In-Reply-To: <364661@nixpkgs.nixlore.dev>
+References: <364661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364665
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364661#pullrequestreview-2502380317
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b11a670b6b48aee22fb6c43879513849cbefd4a9.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

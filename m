@@ -1,15 +1,17 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Removing libsoup 2.4
-Date: Fri, 13 Dec 2024 04:21:38 +0000
-Message-ID: <360897.c2540520956@nixpkgs.nixlore.dev>
-In-Reply-To: <360897@nixpkgs.nixlore.dev>
-References: <360897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] remind: use gitUpdater
+Date: Fri, 13 Dec 2024 07:11:23 +0000
+Message-ID: <360976.r2501524149@nixpkgs.nixlore.dev>
+In-Reply-To: <360976@nixpkgs.nixlore.dev>
+References: <360976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/360897#issuecomment-2540520956
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360976#pullrequestreview-2501524149
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`libnice` is unmaintained(!!). Pinging `dino` maintainers @alyssais and @tomfitzhenry so they're aware.
+Approved.
+
+Reviewed-by: 7c6f434c <7c6f434c@users.noreply.github.com>

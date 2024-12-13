@@ -1,102 +1,53 @@
-From: "rohanssrao" <rohanssrao@gmail.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lumafly: use dotnet sdk 9 as sdk 7 has been marked insecure
-Date: Fri, 13 Dec 2024 14:48:02 +0000
-Message-ID: <364942.patch.1501286bab13@nixpkgs.nixlore.dev>
-In-Reply-To: <364942@nixpkgs.nixlore.dev>
-References: <364942@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] prs: build-in skim, maintainers: s/dotlambda/colemickens/
+Date: Fri, 13 Dec 2024 14:48:09 +0000
+Message-ID: <364943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364942/commits/1501286bab1330eb6bd135fc18edd6226572cf51
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364943
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3f89fb0eace4b9c6214ac29e96268278c0929e27)
----
- pkgs/by-name/lu/lumafly/package.nix | 42 +++++++++++++++++++++--------
- 1 file changed, 31 insertions(+), 11 deletions(-)
+This:
+* removes @dotlambda as maintainer
+* adds @colemickens as maintainer
+* removes `fzf` feature entirely from `prs`
+* builds in `skim` natively into `prs` instead of having it shell out
 
-diff --git a/pkgs/by-name/lu/lumafly/package.nix b/pkgs/by-name/lu/lumafly/package.nix
-index 24e45cb08708..910ab26ab4bf 100644
---- a/pkgs/by-name/lu/lumafly/package.nix
-+++ b/pkgs/by-name/lu/lumafly/package.nix
-@@ -9,6 +9,7 @@
-   icoutils,
-   copyDesktopItems,
-   makeDesktopItem,
-+  writeScript,
- }:
- buildDotnetModule rec {
-   pname = "lumafly";
-@@ -17,18 +18,33 @@ buildDotnetModule rec {
-   src = fetchFromGitHub {
-     owner = "TheMulhima";
-     repo = "lumafly";
--    rev = "v${version}";
-+    rev = "refs/tags/v${version}";
-     hash = "sha256-GVPMAwxbq9XlKjMKd9G5yUol42f+6lSyHukN7NMCVDA=";
-   };
- 
-+  # Use .NET 9.0 since 7.0 is EOL
-+  dotnetFlags = [ "-p:TargetFramework=net9.0" ];
-+
-   projectFile = "Lumafly/Lumafly.csproj";
- 
-   nugetDeps = ./deps.nix;
- 
--  dotnet-sdk = dotnetCorePackages.sdk_7_0;
-+  dotnet-sdk = dotnetCorePackages.sdk_9_0;
-+  dotnet-runtime = dotnetCorePackages.sdk_9_0;
- 
-   selfContainedBuild = true;
- 
-+  passthru.updateScript = writeScript "update-lumafly" ''
-+    #!/usr/bin/env nix-shell
-+    #!nix-shell --pure -i bash -p bash nix nix-update git cacert
-+    set -eo pipefail
-+
-+    prev_version=$(nix eval --raw -f. lumafly.version)
-+    nix-update lumafly
-+    [[ $(nix eval --raw -f. lumafly.version) == "$prev_version" ]] ||
-+      $(nix-build . -A lumafly.fetch-deps --no-out-link)
-+  '';
-+
-   runtimeDeps = [
-     zlib
-     icu
-@@ -40,21 +56,25 @@ buildDotnetModule rec {
-     copyDesktopItems
-   ];
- 
-+  executables = [ "Lumafly" ];
-+
-   postFixup = ''
-     # Icon for the desktop file
-     icotool -x $src/Lumafly/Assets/Lumafly.ico
-     install -D Lumafly_1_32x32x32.png $out/share/icons/hicolor/32x32/apps/lumafly.png
-   '';
- 
--  desktopItems = [(makeDesktopItem {
--    desktopName = "Lumafly";
--    name = "lumafly";
--    exec = "Lumafly";
--    icon = "lumafly";
--    comment = meta.description;
--    type = "Application";
--    categories = [ "Game" ];
--  })];
-+  desktopItems = [
-+    (makeDesktopItem {
-+      desktopName = "Lumafly";
-+      name = "lumafly";
-+      exec = "Lumafly";
-+      icon = "lumafly";
-+      comment = "A cross platform mod manager for Hollow Knight written in Avalonia";
-+      type = "Application";
-+      categories = [ "Game" ];
-+    })
-+  ];
- 
-   meta = {
-     description = "A cross platform mod manager for Hollow Knight written in Avalonia";
+Fixes: #364057
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/364943
+base-commit: 2aa4a2817803497c91d0d96401594e2bf5d9ec1a

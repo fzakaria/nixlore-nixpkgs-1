@@ -1,17 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jenkins-job-builder: add passthru.tests
-Date: Fri, 13 Dec 2024 14:59:12 +0000
-Message-ID: <364884.r2502496022@nixpkgs.nixlore.dev>
-In-Reply-To: <364884@nixpkgs.nixlore.dev>
-References: <364884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] fsautocomplete: 0.73.2 -> 0.75.0
+Date: Fri, 13 Dec 2024 15:03:16 +0000
+Message-ID: <364736.c2541651123@nixpkgs.nixlore.dev>
+In-Reply-To: <364736@nixpkgs.nixlore.dev>
+References: <364736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364884#pullrequestreview-2502496022
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364736#issuecomment-2541651123
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> I think, yes if sdk6, sdk7 were removed in 24.11 release otherwise need to research implication.
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+not removed, but they are marked insecure, so we've generally been backporting things that remove the insecure dependencies.
+
+I would generally consider 0.x version upgrades to be okay to backport.  I just wanted to check.

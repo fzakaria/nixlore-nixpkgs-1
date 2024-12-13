@@ -1,40 +1,29 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jenkins-job-builder: add passthru.tests
-Date: Fri, 13 Dec 2024 15:20:42 +0000
-Message-ID: <364949.patch.8370e6ee7c1e@nixpkgs.nixlore.dev>
-In-Reply-To: <364949@nixpkgs.nixlore.dev>
-References: <364949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.google-cloud-workstations: 0.5.10 -> 0.5.11
+Date: Fri, 13 Dec 2024 15:26:19 +0000
+Message-ID: <364900.c2541697473@nixpkgs.nixlore.dev>
+In-Reply-To: <364900@nixpkgs.nixlore.dev>
+References: <364900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364949/commits/8370e6ee7c1e4c83d47790aff8e46018feac9e2f
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364900#issuecomment-2541697473
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit fb3449bd17db599056af6cf975edebd8730f3a49)
----
- .../development/python-modules/jenkins-job-builder/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/jenkins-job-builder/default.nix b/pkgs/development/python-modules/jenkins-job-builder/default.nix
-index 479abaffd66f..3f9d0187105d 100644
---- a/pkgs/development/python-modules/jenkins-job-builder/default.nix
-+++ b/pkgs/development/python-modules/jenkins-job-builder/default.nix
-@@ -14,6 +14,7 @@
-   fetchpatch,
-   testtools,
-   pytest-mock,
-+  nixosTests,
- }:
- 
- buildPythonPackage rec {
-@@ -54,6 +55,8 @@ buildPythonPackage rec {
-     pytest-mock
-   ];
- 
-+  passthru.tests = { inherit (nixosTests) jenkins; };
-+
-   meta = {
-     description = "Jenkins Job Builder is a system for configuring Jenkins jobs using simple YAML files stored in Git";
-     mainProgram = "jenkins-jobs";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 364900`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python311Packages.google-cloud-workstations
+- python311Packages.google-cloud-workstations.dist
+- python312Packages.google-cloud-workstations
+- python312Packages.google-cloud-workstations.dist

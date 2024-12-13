@@ -1,40 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yaralyzer: 0.9.4 -> 0.9.5
-Date: Fri, 13 Dec 2024 11:47:54 +0000
-Message-ID: <364879.patch.7d8f9ce5fc35@nixpkgs.nixlore.dev>
-In-Reply-To: <364879@nixpkgs.nixlore.dev>
-References: <364879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nextcloud30: 30.0.2 -> 30.0.4
+Date: Fri, 13 Dec 2024 11:47:56 +0000
+Message-ID: <364566.c2541271383@nixpkgs.nixlore.dev>
+In-Reply-To: <364566@nixpkgs.nixlore.dev>
+References: <364566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364879/commits/7d8f9ce5fc357b2618a3cdfab55bd0d3e460b124
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364566#issuecomment-2541271383
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ya/yaralyzer/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> I'd like to test this as well, more coverage in actual environments is always good here. Perhaps this evening.
 
-diff --git a/pkgs/by-name/ya/yaralyzer/package.nix b/pkgs/by-name/ya/yaralyzer/package.nix
-index fe97dc6ec303..eb37d44c79e7 100644
---- a/pkgs/by-name/ya/yaralyzer/package.nix
-+++ b/pkgs/by-name/ya/yaralyzer/package.nix
-@@ -6,14 +6,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "yaralyzer";
--  version = "0.9.4";
-+  version = "0.9.5";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "michelcrypt4d4mus";
-     repo = "yaralyzer";
--    rev = "refs/tags/v${version}";
--    hash = "sha256-rDb09XJOGWNARR0hhQQ91KXWepsLyR2a6/o3jagh6nA=";
-+    tag = "v${version}";
-+    hash = "sha256-A9JFUaBG4SwOkYPo/1p1i6mA47PyKiT+ngEYlfYAAE8=";
-   };
- 
-   pythonRelaxDeps = [
+Thanks a lot :)
+
+
+
+> Also, why didn't you update nextcloud28?
+
+Done !
+
+
+
+> Also, do note that the package itself is super boring: it's basically PHP code copied into an out-path with meta attached to it (and patches from time to time). So for testing, you want to run the test-suite at the very least.
+
+Sure, all the tests pass except one: `vm-test-run-nextcloud-with-postgresql-and-redis28`, which is also failing on `master`.

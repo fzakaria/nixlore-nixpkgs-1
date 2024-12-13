@@ -1,12 +1,12 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] helmfile: 0.169.1 -> 0.169.2
+Subject: [PATCH 1/1] helmfile-wrapped: 0.169.1 -> 0.169.2
 Date: Fri, 13 Dec 2024 07:10:02 +0000
-Message-ID: <364822.patch.ec7c864e35d7@nixpkgs.nixlore.dev>
-In-Reply-To: <364822@nixpkgs.nixlore.dev>
-References: <364822@nixpkgs.nixlore.dev>
+Message-ID: <364823.patch.30d7a9ef6a6a@nixpkgs.nixlore.dev>
+In-Reply-To: <364823@nixpkgs.nixlore.dev>
+References: <364823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364822/commits/ec7c864e35d7188decf8a2ee54ccc88ffde1da76
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364823/commits/30d7a9ef6a6a4c97d336c629f9b0a7f05d93125c
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

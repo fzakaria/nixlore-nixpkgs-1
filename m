@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "smorimoto" <smorimoto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pinentry_mac: fix strictDeps
-Date: Fri, 13 Dec 2024 10:33:00 +0000
-Message-ID: <361859.merged.1734085980@nixpkgs.nixlore.dev>
-In-Reply-To: <361859@nixpkgs.nixlore.dev>
-References: <361859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dune_3: 3.16.1 -> 3.17.0
+Date: Fri, 13 Dec 2024 15:00:40 +0000
+Message-ID: <361854.c2541645833@nixpkgs.nixlore.dev>
+In-Reply-To: <361854@nixpkgs.nixlore.dev>
+References: <361854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361859
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361854#issuecomment-2541645833
+X-GitHub-Login: smorimoto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 41e34e0c2e6a7e26d62634075fc4362d6e3bdc4c.
+Thanks a lot!

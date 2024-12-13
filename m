@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prometheus-mongodb-exporter: 0.42.0 -> 0.43.0
-Date: Fri, 13 Dec 2024 08:54:12 +0000
-Message-ID: <364845.patch.6f85944a5efa@nixpkgs.nixlore.dev>
-In-Reply-To: <364845@nixpkgs.nixlore.dev>
-References: <364845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [Backport release-24.11] opentabletdriver: 0.6.4.0 -> 0.6.4.0-unstable-2024-11-25
+Date: Fri, 13 Dec 2024 08:56:28 +0000
+Message-ID: <364616.r2501763888@nixpkgs.nixlore.dev>
+In-Reply-To: <364616@nixpkgs.nixlore.dev>
+References: <364616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364845/commits/6f85944a5efa3a775ea9cdd305630d47c2b84c44
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364616#pullrequestreview-2501763888
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/monitoring/prometheus/mongodb-exporter.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/servers/monitoring/prometheus/mongodb-exporter.nix b/pkgs/servers/monitoring/prometheus/mongodb-exporter.nix
-index 5b61a585a75c..0b481422db39 100644
---- a/pkgs/servers/monitoring/prometheus/mongodb-exporter.nix
-+++ b/pkgs/servers/monitoring/prometheus/mongodb-exporter.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "mongodb_exporter";
--  version = "0.42.0";
-+  version = "0.43.0";
- 
-   src = fetchFromGitHub {
-     owner = "percona";
-     repo = "mongodb_exporter";
-     rev = "v${version}";
--    hash = "sha256-cxC60kV95B2fcD6fuqWe0+KEVhcwWuaUDKpcmaQshO0=";
-+    hash = "sha256-MmevWy5RJaSC1ocuuxqFYpagyjIaHBbd5PQ8HfCF0R0=";
-   };
- 
--  vendorHash = "sha256-/aSP4bn4wiJtgLKKfdLTYl2FLUatrV02wAZZfzJwVqw=";
-+  vendorHash = "sha256-VHQdmEOCHTwszUUOF5JTbBWacgLM6MyuxAC6FNFD5PI=";
- 
-   ldflags = [
-     "-s"
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>

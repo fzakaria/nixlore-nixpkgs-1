@@ -1,25 +1,26 @@
 From: "nipsy" <nipsy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: networking `wakeOnLan` broken networkd DHCP
-Date: Thu, 12 Dec 2024 08:15:13 +0000
-Message-ID: <339082.c2538121260@nixpkgs.nixlore.dev>
+Date: Fri, 13 Dec 2024 07:34:18 +0000
+Message-ID: <339082.c2540782012@nixpkgs.nixlore.dev>
 In-Reply-To: <339082@nixpkgs.nixlore.dev>
 References: <339082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/339082#issuecomment-2538121260
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/339082#issuecomment-2540782012
 X-GitHub-Login: nipsy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seems more widespread even than your description.  I just ran into this problem on four identical systems where I'm using the default value of `true` for `networking.useDHCP`, I'm not using `networking.useNetworkd` as you are and all four systems have `networking.interfaces.enp2s0f0.wakeOnLan.enable` set to `true`, per my unified flake at https://arrakis.bitgnome.net/nipsy/git/nix/tree/hosts/jupiter/default.nix#n43 (the other three are saturn, uranus and neptune).  But all four show it disabled:
+@Majiir I believe patched in the most recent functionality to nixos/modules/tasks/network-interfaces.nix regarding this.  Looking at that code, I see it defining this:
 
 ```
-# uname -a
-Linux jupiter 6.12.4 #1-NixOS SMP PREEMPT_DYNAMIC Mon Dec  9 09:41:16 UTC 2024 x86_64 GNU/Linux
+# cat /etc/systemd/network/40-enp2s0f0.link
+[Match]
+OriginalName=enp2s0f0
 
-# ethtool enp2s0f0 | grep -i wake-on | tail -1
-        Wake-on: d
+[Link]
+WakeOnLan=magic
 ```
 
-So it seems the wakeOnLan option in general might be having some problems at the moment.  However, I know this was all working as recently as November 13 as I blogged about this exact feature ( https://nipsy.bitgnome.net/blog/2024/11/13/NixOS-laptop-homelab/ ).  Something has changed between now and then.
+But that clearly isn't working, presumably because I'm not actually using systemd-networkd I assume.  But I'm unsure where it was being set otherwise previously.  I don't see any obvious difference in the wakeOnLan option appearing in nixpkgs from the November time frame, so I'm guessing it was something else somewhat more indirect that changed that has broken this.

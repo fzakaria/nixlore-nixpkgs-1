@@ -1,15 +1,28 @@
-From: "acmelabrat" <acmelabrat@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxKernel.kernels.linux_6_12: Set kvm.enable_virt_at_load to false by default
-Date: Fri, 13 Dec 2024 10:56:41 +0000
-Message-ID: <364860.c2541185879@nixpkgs.nixlore.dev>
-In-Reply-To: <364860@nixpkgs.nixlore.dev>
-References: <364860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] zeno-backends-*/plugins-*: init at 1.1.0
+Date: Fri, 13 Dec 2024 10:56:49 +0000
+Message-ID: <364855.rc1883753605@nixpkgs.nixlore.dev>
+In-Reply-To: <364855.patch.6ed895d5553e@nixpkgs.nixlore.dev>
+References: <364855@nixpkgs.nixlore.dev> <364855.patch.6ed895d5553e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364860#issuecomment-2541185879
-X-GitHub-Login: acmelabrat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364855#discussion_r1883753605
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It would be nice if someone could add a backport release-24.11 label. :slightly_smiling_face:
+> diff --git a/pkgs/by-name/ze/zenoh-backend-influxdb/package.nix b/pkgs/by-name/ze/zenoh-backend-influxdb/package.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +  };
+> +
+> +  cargoHash = "sha256-kaaOcRDqqZvVNfCuIKYJAPK+KLUE41/1R/Cih4cpVjw=";
+> +
+> +  buildInputs = lib.optionals stdenv.isDarwin [
+> +    darwin.apple_sdk.frameworks.Security
+> +    darwin.apple_sdk.frameworks.SystemConfiguration
+> +  ];
+
+```suggestion
+```

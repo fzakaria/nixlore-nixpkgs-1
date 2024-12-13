@@ -1,27 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "athyfr" <athyfr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] modules/avahi: Sync module defaults with upstream
-Date: Thu, 12 Dec 2024 14:58:59 +0000
-Message-ID: <361191.rc1882317350@nixpkgs.nixlore.dev>
-In-Reply-To: <361191.patch.12c3e679d6e3@nixpkgs.nixlore.dev>
-References: <361191@nixpkgs.nixlore.dev> <361191.patch.12c3e679d6e3@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Stable Diffusion.cpp
+Date: Fri, 13 Dec 2024 16:33:00 +0000
+Message-ID: <361182.c2541822250@nixpkgs.nixlore.dev>
+In-Reply-To: <361182@nixpkgs.nixlore.dev>
+References: <361182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361191#discussion_r1882317350
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/361182#issuecomment-2541822250
+X-GitHub-Login: athyfr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/avahi-daemon.nix b/nixos/modules/services/networking/avahi-daemon.nix
-> @@ -175,25 +175,25 @@ in
-> [...]
->        };
->  
->        userServices = lib.mkOption {
->          type = lib.types.bool;
-> -        default = false;
-> +        default = true;
->          description = "Whether to publish user services. Will set `addresses=true`.";
->        };
+As it turns out, this was already worked on a bit. (Not merged, but progress)
 
-this reads like it is security relevant https://github.com/avahi/avahi/blob/1dade81cbf4d3e3f49784e44e543cd77046c79df/man/avahi-daemon.conf.5.xml.in#L226-L230
+https://github.com/NixOS/nixpkgs/pull/251000

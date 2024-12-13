@@ -1,21 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [Backport release-24.11] ps3-disc-dumper: .NET 6 -> .NET 9
-Date: Fri, 13 Dec 2024 18:39:52 +0000
-Message-ID: <364983.r2502911016@nixpkgs.nixlore.dev>
-In-Reply-To: <364983@nixpkgs.nixlore.dev>
-References: <364983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] azure-functions-core-tools: 4.0.5455 -> 4.0.6594
+Date: Fri, 13 Dec 2024 18:40:29 +0000
+Message-ID: <364982.merged.1734115229@nixpkgs.nixlore.dev>
+In-Reply-To: <364982@nixpkgs.nixlore.dev>
+References: <364982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364983#pullrequestreview-2502911016
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364982
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thanks!
-
-This is a backport of https://github.com/NixOS/nixpkgs/pull/361506 without the package version bump.
-
-Reviewed-by: gepbird <gepbird@users.noreply.github.com>
+Merged into release-24.11 as 6a67d91b2bb65f1355d452a5860c61cbcc7654c7.

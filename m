@@ -1,20 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes: 1.31.2 -> 1.32.0
-Date: Fri, 13 Dec 2024 11:57:27 +0000
-Message-ID: <364848.c2541288324@nixpkgs.nixlore.dev>
-In-Reply-To: <364848@nixpkgs.nixlore.dev>
-References: <364848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] zeno-backends-*/plugins-*: init at 1.1.0
+Date: Fri, 13 Dec 2024 11:57:52 +0000
+Message-ID: <364855.r2502017670@nixpkgs.nixlore.dev>
+In-Reply-To: <364855@nixpkgs.nixlore.dev>
+References: <364855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364848#issuecomment-2541288324
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364855#pullrequestreview-2502017670
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cafkafk please consider adding link to release notes and/or diff to PR description and commit message
-
-```
-git log | grep -i changelog
-git log | grep -i diff
-```
+We are currently working on removing usages of `darwin.apple_sdk.frameworksn see #354146.

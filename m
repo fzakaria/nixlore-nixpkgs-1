@@ -1,15 +1,19 @@
-From: "dwt" <dwt@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] release-cross: replace x86_64-darwin with aarch64-darwin
-Date: Fri, 13 Dec 2024 07:09:37 +0000
-Message-ID: <361521.c2540718940@nixpkgs.nixlore.dev>
-In-Reply-To: <361521@nixpkgs.nixlore.dev>
-References: <361521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] ps3-disc-dumper: 3.2.3 -> 4.2.5, .NET 6 -> 9
+Date: Fri, 13 Dec 2024 09:24:56 +0000
+Message-ID: <361506.c2540969201@nixpkgs.nixlore.dev>
+In-Reply-To: <361506@nixpkgs.nixlore.dev>
+References: <361506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361521#issuecomment-2540718940
-X-GitHub-Login: dwt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361506#issuecomment-2540969201
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[How about the documentation of Nixpkgs](https://github.com/NixOS/nixpkgs/blob/75dc9e08e9efd78b211c98e7b51382f28d996b43/doc/preface.chapter.md?plain=1#L43)? I know of that thing, but there are probably more places?
+I prefer the current commit style, but again if there's a stronger opinion on how it should be changed let me know.
+
+10 days have passed and @evanjs hasn't responded whether the replacement of the CLI project to a GUI one is acceptable (as decided by upstream where an issue was raised about this). If anyone reports the same in nixpkgs we can add the CLI project that is pinned to an older, non-maintained version. For now I think this PR is ready to merge.
+
+cc @GGG-KILLER @corngood

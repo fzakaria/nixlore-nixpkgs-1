@@ -1,17 +1,15 @@
-From: "qbit" <qbit@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: home-assistant extraComponents "starlink" fails at runtime because of missing "starlink_grpc" dependency
-Date: Tue, 10 Dec 2024 15:23:47 +0000
-Message-ID: <310129.c2532025647@nixpkgs.nixlore.dev>
-In-Reply-To: <310129@nixpkgs.nixlore.dev>
-References: <310129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pub2nix.generatePackageConfig: Use logical paths for pubspec.yaml
+Date: Fri, 13 Dec 2024 09:33:43 +0000
+Message-ID: <310059.merged.1734082423@nixpkgs.nixlore.dev>
+In-Reply-To: <310059@nixpkgs.nixlore.dev>
+References: <310059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/310129#issuecomment-2532025647
-X-GitHub-Login: qbit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310059
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here's a link to the stuff I had: https://github.com/qbit/xin/blob/d1891e7dd0066cd1a46daf57f1e65ceced510f3a/pkgs/starlink-grpc.nix
-
-I don't have starlilnk anymore, but that should be enough to get someone started :D
+Merged into master as 75caf18b04ef2c9618cff2627c91bea80369723e.

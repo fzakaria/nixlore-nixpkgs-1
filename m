@@ -1,174 +1,121 @@
 From: "Tristan Ross" <tristan.ross@midstall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] lib.systems: introduce cc, bintools, cxxlib, unwinderlib, and rtlib attributes
-Date: Fri, 13 Dec 2024 23:58:28 +0000
-Message-ID: <365057.patch.10ca9eac5035@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] lib.systems.examples: add toolchain attrs
+Date: Fri, 13 Dec 2024 23:58:29 +0000
+Message-ID: <365057.patch.93200bdb1707@nixpkgs.nixlore.dev>
 In-Reply-To: <365057@nixpkgs.nixlore.dev>
 References: <365057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365057/commits/10ca9eac5035c4613283372eb648875f176b3f90
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365057/commits/93200bdb1707f657550a442fb4be622a96a1b041
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/systems/default.nix   | 15 +++++++
- lib/systems/toolchain.nix | 87 +++++++++++++++++++++++++++++++++++++++
- 2 files changed, 102 insertions(+)
- create mode 100644 lib/systems/toolchain.nix
+ lib/systems/examples.nix | 48 ++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 48 insertions(+)
 
-diff --git a/lib/systems/default.nix b/lib/systems/default.nix
-index 60fa5832efa9..d9681d565d0a 100644
---- a/lib/systems/default.nix
-+++ b/lib/systems/default.nix
-@@ -26,6 +26,7 @@ let
-   platforms = import ./platforms.nix { inherit lib; };
-   examples = import ./examples.nix { inherit lib; };
-   architectures = import ./architectures.nix { inherit lib; };
-+  toolchain = import ./toolchain.nix { inherit lib; };
+diff --git a/lib/systems/examples.nix b/lib/systems/examples.nix
+index a3ac648dee18..550e4787803f 100644
+--- a/lib/systems/examples.nix
++++ b/lib/systems/examples.nix
+@@ -93,6 +93,12 @@ rec {
+     libc = "bionic";
+     useAndroidPrebuilt = false;
+     useLLVM = true;
++    cc = "clang";
++    bintools = "llvm";
++    cxxlib = "libcxx";
++    cxxrtlib = "libcxxabi";
++    unwindlib = "libunwind";
++    rtlib = "compiler-rt";
+   };
  
-   /**
-     Elaborated systems contain functions, which means that they don't satisfy
-@@ -83,6 +84,15 @@ let
-       # TODO: deprecate args.rustc in favour of args.rust after 23.05 is EOL.
-       rust = args.rust or args.rustc or { };
+   pogoplug4 = {
+@@ -370,6 +376,12 @@ rec {
+     libc = "ucrt";
+     rust.rustcTarget = "aarch64-pc-windows-gnullvm";
+     useLLVM = true;
++    cc = "clang";
++    bintools = "llvm";
++    cxxlib = "libcxx";
++    cxxrtlib = "libcxxabi";
++    unwindlib = "libunwind";
++    rtlib = "compiler-rt";
+   };
  
-+      toolchainSet = {
-+        cc = toolchain.chooseComponent "cc" final;
-+        bintools = toolchain.chooseComponent "bintools" final;
-+        cxxlib = toolchain.chooseComponent "cxxlib" final;
-+        cxxrtlib = toolchain.chooseComponent "cxxrtlib" final;
-+        unwindlib = toolchain.chooseComponent "unwindlib" final;
-+        rtlib = toolchain.chooseComponent "rtlib" final;
-+      };
-+
-       final = {
-         # Prefer to parse `config` as it is strictly more informative.
-         parsed = parse.mkSystemFromString (args.config or allArgs.system);
-@@ -116,6 +126,8 @@ let
-           throw "2022-05-23: isCompatible has been removed in favor of canExecute, refer to the 22.11 changelog for details";
-         # Derived meta-data
-         useLLVM = final.isFreeBSD || final.isOpenBSD;
-+        useArocc = false;
-+        useZig = false;
+   # Target the MSVC ABI
+@@ -388,11 +400,23 @@ rec {
+   aarch64-freebsd = {
+     config = "aarch64-unknown-freebsd";
+     useLLVM = true;
++    cc = "clang";
++    bintools = "llvm";
++    cxxlib = "libcxx";
++    cxxrtlib = "libcxxabi";
++    unwindlib = "libunwind";
++    rtlib = "compiler-rt";
+   };
  
-         libc =
-           if final.isDarwin then
-@@ -413,6 +425,7 @@ let
-       // mapAttrs (n: v: v final.parsed) inspect.predicates
-       // mapAttrs (n: v: v final.gcc.arch or "default") architectures.predicates
-       // args
-+      // toolchainSet
-       // {
-         rust = rust // {
-           # Once args.rustc.platform.target-family is deprecated and
-@@ -569,6 +582,7 @@ let
-     assert foldl (pass: { assertion, message }: if assertion final then pass else throw message) true (
-       final.parsed.abi.assertions or [ ]
-     );
-+    assert toolchainSet == lib.mapAttrs (key: _: final.${key}) toolchainSet;
-     final;
+   x86_64-freebsd = {
+     config = "x86_64-unknown-freebsd";
+     useLLVM = true;
++    cc = "clang";
++    bintools = "llvm";
++    cxxlib = "libcxx";
++    cxxrtlib = "libcxxabi";
++    unwindlib = "libunwind";
++    rtlib = "compiler-rt";
+   };
  
- in
-@@ -585,6 +599,7 @@ in
-     inspect
-     parse
-     platforms
-+    toolchain
-     systemToAttrs
-     ;
- }
-diff --git a/lib/systems/toolchain.nix b/lib/systems/toolchain.nix
-new file mode 100644
-index 000000000000..fdcf384fc3a2
---- /dev/null
-+++ b/lib/systems/toolchain.nix
-@@ -0,0 +1,87 @@
-+{ lib }:
-+let
-+  inherit (lib)
-+    isAttrs
-+    ;
-+
-+  cc = {
-+    llvm = "clang";
-+    arocc = "arocc";
-+    zig = "zig";
-+    gnu = "gcc";
-+    default = null;
-+  };
-+
-+  bintools = {
-+    llvm = "llvm";
-+    gnu = "gnu";
-+    default = null;
-+  };
-+
-+  cxxlib = {
-+    llvm = "libcxx";
-+    gnu = "libstdcxx";
-+    default = null;
-+  };
-+
-+  cxxrtlib = {
-+    llvm = "libcxxabi";
-+    gnu = {
-+      linux = "libsupcxx";
-+      default = "libcxxrt";
-+    };
-+    default = null;
-+  };
-+
-+  unwindlib = {
-+    llvm = {
-+      darwin = "libunwind-system";
-+      default = "libunwind";
-+    };
-+    gnu = "libgcc";
-+    default = null;
-+  };
-+
-+  rtlib = {
-+    llvm = "compiler-rt";
-+    gnu = "libgcc";
-+    default = null;
-+  };
-+
-+  components = {
-+    inherit
-+      cc
-+      bintools
-+      cxxlib
-+      cxxrtlib
-+      unwindlib
-+      rtlib
-+      ;
-+  };
-+
-+  getToolchain =
-+    platform:
-+    if platform.useLLVM || platform.useArocc || platform.useZig || platform.isDarwin then
-+      "llvm"
-+    else
-+      # TODO: don't imply GNU when nothing else is specified.
-+      # Return null once we allow toolchain attributes to be changed.
-+      "gnu";
-+
-+  chooseComponent =
-+    componentName: platform:
-+    let
-+      toolchain = getToolchain platform;
-+
-+      componentSet =
-+        components."${componentName}"."${toolchain}" or components."${componentName}".default;
-+    in
-+    if isAttrs componentSet then
-+      componentSet."${platform.parsed.kernel.name}" or componentSet.default
-+    else
-+      componentSet;
-+in
-+components
-+// {
-+  inherit chooseComponent;
-+}
+   x86_64-netbsd = {
+@@ -403,11 +427,23 @@ rec {
+   x86_64-netbsd-llvm = {
+     config = "x86_64-unknown-netbsd";
+     useLLVM = true;
++    cc = "clang";
++    bintools = "llvm";
++    cxxlib = "libcxx";
++    cxxrtlib = "libcxxabi";
++    unwindlib = "libunwind";
++    rtlib = "compiler-rt";
+   };
+ 
+   x86_64-openbsd = {
+     config = "x86_64-unknown-openbsd";
+     useLLVM = true;
++    cc = "clang";
++    bintools = "llvm";
++    cxxlib = "libcxx";
++    cxxrtlib = "libcxxabi";
++    unwindlib = "libunwind";
++    rtlib = "compiler-rt";
+   };
+ 
+   #
+@@ -417,12 +453,24 @@ rec {
+   wasi32 = {
+     config = "wasm32-unknown-wasi";
+     useLLVM = true;
++    cc = "clang";
++    bintools = "llvm";
++    cxxlib = "libcxx";
++    cxxrtlib = "libcxxabi";
++    unwindlib = "libunwind";
++    rtlib = "compiler-rt";
+   };
+ 
+   wasm32-unknown-none = {
+     config = "wasm32-unknown-none";
+     rust.rustcTarget = "wasm32-unknown-unknown";
+     useLLVM = true;
++    cc = "clang";
++    bintools = "llvm";
++    cxxlib = "libcxx";
++    cxxrtlib = "libcxxabi";
++    unwindlib = "libunwind";
++    rtlib = "compiler-rt";
+   };
+ 
+   # Ghcjs

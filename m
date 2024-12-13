@@ -1,17 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_flutter_3.24.4_=E2=86=92_3.27.0?=
-Date: Fri, 13 Dec 2024 16:48:21 +0000
-Message-ID: <364874.c2541848935@nixpkgs.nixlore.dev>
-In-Reply-To: <364874@nixpkgs.nixlore.dev>
-References: <364874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] organicmaps: 2024.11.12-7 -> 2024.11.27-12
+Date: Fri, 13 Dec 2024 16:49:35 +0000
+Message-ID: <364615.merged.1734108575@nixpkgs.nixlore.dev>
+In-Reply-To: <364615@nixpkgs.nixlore.dev>
+References: <364615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/364874#issuecomment-2541848935
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364615
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/tree/master/pkgs/development/compilers/flutter/versions/3_27
-
-We already 3.27, what are we missing?
+Merged into master as 5c941d4463d46b982fb9ae1a465a203f75750905.

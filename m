@@ -1,55 +1,71 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] bruno: 1.34.2 -> 1.37.0
-Date: Fri, 13 Dec 2024 17:28:20 +0000
-Message-ID: <364971@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] bruno: 1.34.2 -> 1.37.0
+Date: Fri, 13 Dec 2024 17:28:21 +0000
+Message-ID: <364971.patch.a94800f573e3@nixpkgs.nixlore.dev>
+In-Reply-To: <364971@nixpkgs.nixlore.dev>
+References: <364971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364971
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364971/commits/a94800f573e3d85927b681f5b96fc7679d871d28
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Releases:
-- https://github.com/usebruno/bruno/releases/tag/v1.35.0
-- https://github.com/usebruno/bruno/releases/tag/v1.36.0
-- https://github.com/usebruno/bruno/releases/tag/v1.36.1 (failed to build due to bad lockfile, fixed in 1.37.0)
-- https://github.com/usebruno/bruno/releases/tag/v1.37.0
-
-Added a check for `canvas` dependency as [r-ryantm failed to update](https://r.ryantm.com/log/bruno/2024-12-11.log) failed to build it: upstream keeps adding (https://github.com/usebruno/bruno/commit/cc8f3de8b) and removing (https://github.com/usebruno/bruno/commit/bb18c532da823c6854b7f82bb919462a754c9830 and https://github.com/usebruno/bruno/commit/cef6f8584564881a7745938cde606e4eff475e58) the `canvas` dependency.
-
-~~`bruno` doesn't build on this PR: `next build` wants to download `@next/swc-linux-x64-gnu` for some reason, I won't have the capacity to debug this for a few days, feel free to take this over.~~ This only applies to v1.36.1, v1.36.0 works.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/br/bruno/package.nix | 18 ++++++++++--------
+ 1 file changed, 10 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/364971
-base-commit: 52248ea94bd1de9a705ae12eca73e9bbe582a288
+diff --git a/pkgs/by-name/br/bruno/package.nix b/pkgs/by-name/br/bruno/package.nix
+index 2e3591d8e8ef..7d1290f92f81 100644
+--- a/pkgs/by-name/br/bruno/package.nix
++++ b/pkgs/by-name/br/bruno/package.nix
+@@ -18,20 +18,20 @@
+ 
+ buildNpmPackage rec {
+   pname = "bruno";
+-  version = "1.34.2";
++  version = "1.37.0";
+ 
+   src = fetchFromGitHub {
+     owner = "usebruno";
+     repo = "bruno";
+-    rev = "v${version}";
+-    hash = "sha256-ydb80+FP2IsobvCZiIKzbErAJNakVoSoYrhddmPmYkc=";
++    tag = "v${version}";
++    hash = "sha256-+CLop9fU0fk5n5jNkLbTXZfXyfOXyigukRhTHnML4t0=";
+ 
+     postFetch = ''
+       ${lib.getExe npm-lockfile-fix} $out/package-lock.json
+     '';
+   };
+ 
+-  npmDepsHash = "sha256-ODE8GLIgdUEOiniki8jzkHfU5TKHWoIIbjGJjNzMZCI=";
++  npmDepsHash = "sha256-K7M4eZQpI79TUI2rf0UP2hEipqaOVjhjMRjIVlcy7c8=";
+   npmFlags = [ "--legacy-peer-deps" ];
+ 
+   nativeBuildInputs =
+@@ -81,9 +81,12 @@ buildNpmPackage rec {
+   # remove giflib dependency
+   npmRebuildFlags = [ "--ignore-scripts" ];
+   preBuild = ''
+-    substituteInPlace node_modules/canvas/binding.gyp \
+-      --replace-fail "'with_gif%': '<!(node ./util/has_lib.js gif)'" "'with_gif%': 'false'"
+-    npm rebuild
++    # upstream keeps removing and adding back canvas, only patch it when it is present
++    if [[ -e node_modules/canvas/binding.gyp ]]; then
++      substituteInPlace node_modules/canvas/binding.gyp \
++        --replace-fail "'with_gif%': '<!(node ./util/has_lib.js gif)'" "'with_gif%': 'false'"
++      npm rebuild
++    fi
+   '';
+ 
+   buildPhase = ''
+@@ -137,7 +140,6 @@ buildNpmPackage rec {
+   installPhase = ''
+     runHook preInstall
+ 
+-
+     ${
+       if stdenv.hostPlatform.isDarwin then
+         ''

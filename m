@@ -1,17 +1,15 @@
-From: "9999years" <9999years@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Drop nix 2.18
-Date: Thu, 12 Dec 2024 23:22:35 +0000
-Message-ID: <359215.c2540204843@nixpkgs.nixlore.dev>
-In-Reply-To: <359215@nixpkgs.nixlore.dev>
-References: <359215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mktxp: init at 1.2.9
+Date: Fri, 13 Dec 2024 02:09:19 +0000
+Message-ID: <359136.merged.1734055759@nixpkgs.nixlore.dev>
+In-Reply-To: <359136@nixpkgs.nixlore.dev>
+References: <359136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359215#issuecomment-2540204843
-X-GitHub-Login: 9999years
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359136
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> There is no other nix version that is lower than 2.24 to migrate to. The proper fix is to upgrade it to the new API.
-
-This would be a lot more reasonable if Nix versions above 2.18 weren't full of bugs and regressions. See: https://github.com/NixOS/nix/issues/11756#issuecomment-2540202316
+Merged into master as c99ef045eb3e4fd67eefaeb4d3fb7c54f6941f05.

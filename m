@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnu-shepherd: 0.9.3 -> 1.0.0
-Date: Thu, 12 Dec 2024 18:33:14 +0000
-Message-ID: <364073.closed.1734028394@nixpkgs.nixlore.dev>
-In-Reply-To: <364073@nixpkgs.nixlore.dev>
-References: <364073@nixpkgs.nixlore.dev>
+Subject: Re: prs: no longer able to find skim at runtime
+Date: Fri, 13 Dec 2024 14:49:19 +0000
+Message-ID: <364057.c2541623793@nixpkgs.nixlore.dev>
+In-Reply-To: <364057@nixpkgs.nixlore.dev>
+References: <364057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364073
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/364057#issuecomment-2541623793
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Thanks @dotlambda. PR: https://github.com/NixOS/nixpkgs/pull/364943
+
+> Why was this left empty?
+
+No good reason, just a result of filing this impromptu quickly while in the midst of other hectic-ness. Sorry about that.

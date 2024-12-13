@@ -1,17 +1,16 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "ionutnechita" <ionutnechita@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goose: 3.23.0 -> 3.23.1
-Date: Fri, 13 Dec 2024 14:23:26 +0000
-Message-ID: <364781.r2502416040@nixpkgs.nixlore.dev>
-In-Reply-To: <364781@nixpkgs.nixlore.dev>
-References: <364781@nixpkgs.nixlore.dev>
+Subject: traps: MongoDB Compass libglib-2.0.so.0.8200.1 - 1.45.0
+Date: Fri, 13 Dec 2024 14:23:31 +0000
+Message-ID: <364933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364781#pullrequestreview-2502416040
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/364933
+X-GitHub-Login: ionutnechita
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+traps: MongoDB Compass[27679] trap int3 ip:7f75ec6efd57 sp:7fff382ffbd0 error:0 in libglib-2.0.so.0.8200.1[6ad57,7f75ec6a8000+a1000]
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/364933

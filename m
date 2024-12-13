@@ -1,52 +1,40 @@
-From: "paschoal" <paschoal@users.noreply.github.com>
+From: "Matheus Paschoal" <paschoal@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pyfa: 2.61.0 -> 2.61.3
-Date: Fri, 13 Dec 2024 18:26:55 +0000
-Message-ID: <364987@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pyfa: 2.61.0 -> 2.61.3
+Date: Fri, 13 Dec 2024 18:26:56 +0000
+Message-ID: <364987.patch.86f46d7cb21c@nixpkgs.nixlore.dev>
+In-Reply-To: <364987@nixpkgs.nixlore.dev>
+References: <364987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364987
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364987/commits/86f46d7cb21c95eb9e43b441612212b244b9eb81
 X-GitHub-Login: paschoal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-update release from 2.61.0 to latest 2.61.3
-
-Pyfa changelogs:
-https://github.com/pyfa-org/Pyfa/releases/tag/v2.61.1
-https://github.com/pyfa-org/Pyfa/releases/tag/v2.61.2
-https://github.com/pyfa-org/Pyfa/releases/tag/v2.61.3
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/py/pyfa/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/364987
-base-commit: 474104e3c3c29b5799d0f51f883a8cadae31ad85
+diff --git a/pkgs/by-name/py/pyfa/package.nix b/pkgs/by-name/py/pyfa/package.nix
+index 949f99618882..f91b7acfe0b7 100644
+--- a/pkgs/by-name/py/pyfa/package.nix
++++ b/pkgs/by-name/py/pyfa/package.nix
+@@ -8,7 +8,7 @@
+   gdk-pixbuf,
+ }:
+ let
+-  version = "2.61.0";
++  version = "2.61.3";
+ in
+ python3Packages.buildPythonApplication rec {
+   inherit version;
+@@ -19,7 +19,7 @@ python3Packages.buildPythonApplication rec {
+     owner = "pyfa-org";
+     repo = "Pyfa";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-VSuRQugUODc+LbhKbzsA09pnqPEIAt0pQS2An/p7r9A=";
++    hash = "sha256-i8NcRTn817gqwQP6j0RPUJkq09eTI4nfe3EVqYnWRpo=";
+   };
+ 
+   build-system = [ python3Packages.setuptools ];

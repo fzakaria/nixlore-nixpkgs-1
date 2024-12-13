@@ -1,15 +1,27 @@
-From: "jsoo1" <jsoo1@users.noreply.github.com>
+From: "steeleduncan" <steeleduncan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tpm2-tss: enable darwin builds
-Date: Fri, 13 Dec 2024 23:48:41 +0000
-Message-ID: <365010.c2542558978@nixpkgs.nixlore.dev>
-In-Reply-To: <365010@nixpkgs.nixlore.dev>
-References: <365010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maildir-rank-addr: init at 1.4.1
+Date: Fri, 13 Dec 2024 23:51:51 +0000
+Message-ID: <364888.rc1884659038@nixpkgs.nixlore.dev>
+In-Reply-To: <364888.patch.a88eedeec72e@nixpkgs.nixlore.dev>
+References: <364888@nixpkgs.nixlore.dev> <364888.patch.a88eedeec72e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365010#issuecomment-2542558978
-X-GitHub-Login: jsoo1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364888#discussion_r1884659038
+X-GitHub-Login: steeleduncan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you! Cheers!
+> diff --git a/pkgs/by-name/ma/maildir-rank-addr/package.nix b/pkgs/by-name/ma/maildir-rank-addr/package.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +buildGoModule rec {
+> +  pname = "maildir-rank-addr";
+> +  version = "1.3.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "ferdinandyb";
+> +    repo = "maildir-rank-addr";
+> +    rev = "v${version}";
+
+`tag="v${version}"`

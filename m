@@ -1,41 +1,20 @@
-From: "mcmah309" <mcmah309@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Module request: llama-cpp cuda
-Date: Fri, 13 Dec 2024 08:41:17 +0000
-Message-ID: <364842@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] flyctl: 0.3.40 -> 0.3.49
+Date: Fri, 13 Dec 2024 08:49:50 +0000
+Message-ID: <364843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/364842
-X-GitHub-Login: mcmah309
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364843
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description
+Bot-based backport to `release-24.11`, triggered by a label in #364324.
 
-llama-cpp with cuda support
-
-current llama-cpp module: https://github.com/NixOS/nixpkgs/blob/nixos-unstable/nixos/modules/services/misc/llama-cpp.nix
-project flake file: https://github.com/mcmah309/llama.cpp/blob/master/.devops/nix/package.nix
-ollama module as reference: https://github.com/NixOS/nixpkgs/blob/nixos-unstable/nixos/modules/services/misc/ollama.nix
-
-## Notify maintainers
-
-@newAM
-@philiptaron
-@SomeoneSerge
-@onny
-@abysssol
-
------
-
-Note for maintainers: Please tag this issue in your PR.
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
 ---
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/364842
+GitHub: https://github.com/NixOS/nixpkgs/pull/364843
+base-commit: 8e21c38b7d24eadf3ef672a65a1cc927015d2197

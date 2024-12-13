@@ -1,27 +1,21 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] olympus{,-unwrapped}: init at 25.04.20.01
-Date: Thu, 12 Dec 2024 22:40:35 +0000
-Message-ID: <309327.rc1882986362@nixpkgs.nixlore.dev>
-In-Reply-To: <309327.patch.3be662c31b6c@nixpkgs.nixlore.dev>
-References: <309327@nixpkgs.nixlore.dev> <309327.patch.3be662c31b6c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/nginx: default kTLS to on, disable sendfile when http2 is used to avoid performance regressions
+Date: Fri, 13 Dec 2024 08:28:16 +0000
+Message-ID: <309392.r2501701660@nixpkgs.nixlore.dev>
+In-Reply-To: <309392@nixpkgs.nixlore.dev>
+References: <309392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309327#discussion_r1882986362
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309392#pullrequestreview-2501701660
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ol/olympus/package.nix b/pkgs/by-name/ol/olympus/package.nix
-> @@ -0,0 +1,170 @@
-> [...]
-> +    else if wrapper != null then
-> +      wrapper
-> +    else
-> +      "";
-> +
-> +  miniinstaller-wrapper =
-> +    if miniinstallerWrapper == null then
-> +      (writeShellScript "miniinstaller-wrapper" "${miniinstaller-fhs}/bin/${miniinstaller-fhs.name} -c \"$@\"")
+> Note, that when using sendfile, the download speed of files via the HTTP/2 protocol decreases.
 
-Prefixing with `exec` command may be better.
+I found a relevant [ML thread](https://mailman.nginx.org/pipermail/nginx-devel/2021-December/014600.html): ([1](https://mailman.nginx.org/pipermail/nginx-devel/2021-December/014601.html))
+> That's expected, because of HTTP/2 framing.  Unfortunately, HTTP/2 
+isn't designed to work with sendfile(), and sending large files 
+over HTTP/2 require a lot of sendfile() syscalls.  In general, for 
+HTTP/2 it is better to keep sendfile() disabled.

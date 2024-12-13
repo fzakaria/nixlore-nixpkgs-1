@@ -1,15 +1,17 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "NewDawn0" <NewDawn0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] azure-functions-core-tools: 4.0.5455 -> 4.0.6594
-Date: Fri, 13 Dec 2024 18:40:29 +0000
-Message-ID: <364982.merged.1734115229@nixpkgs.nixlore.dev>
-In-Reply-To: <364982@nixpkgs.nixlore.dev>
-References: <364982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] Add newdawn pkgs
+Date: Fri, 13 Dec 2024 18:40:46 +0000
+Message-ID: <364975.c2542039773@nixpkgs.nixlore.dev>
+In-Reply-To: <364975@nixpkgs.nixlore.dev>
+References: <364975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364982
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364975#issuecomment-2542039773
+X-GitHub-Login: NewDawn0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 6a67d91b2bb65f1355d452a5860c61cbcc7654c7.
+I’m facing an issue with some failing tests, specifically the `Eval / Outpaths (<system>)`, where `<system>` is any of the tested systems like `aarch64-linux`, for example. It seems to fail because it can't `NewDawn0` in `maintainer-list.nix`, but I’ve double-checked and confirmed that it is correctly listed there.
+
+Could someone help me debug this? Thanks in advance!

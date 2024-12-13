@@ -1,36 +1,17 @@
-From: "sofiasmnk" <sofiasmnk@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: Allusion
-Date: Fri, 13 Dec 2024 16:44:00 +0000
-Message-ID: <364964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luarocks-packages-updater: fix keyword argument name
+Date: Fri, 13 Dec 2024 16:46:37 +0000
+Message-ID: <364834.r2502714128@nixpkgs.nixlore.dev>
+In-Reply-To: <364834@nixpkgs.nixlore.dev>
+References: <364834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/364964
-X-GitHub-Login: sofiasmnk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364834#pullrequestreview-2502714128
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Project description
+Changes requested.
 
-Visual library manager, for tagging and organizing reference images.
-
-## Metadata
-
-* homepage URL: https://allusion-app.github.io/
-* source URL: https://github.com/allusion-app/Allusion
-* license: gpl-3.0
-* platforms: cross platform (electron)
-
----
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/364964
+This variable is used on line 145, please rename it there as well

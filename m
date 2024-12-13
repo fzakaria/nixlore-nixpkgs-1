@@ -1,15 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "stephank" <stephank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] coqPackages.stdlib: init at master (future 9.0)
-Date: Fri, 13 Dec 2024 09:45:26 +0000
-Message-ID: <364617.c2541011280@nixpkgs.nixlore.dev>
-In-Reply-To: <364617@nixpkgs.nixlore.dev>
-References: <364617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mailpit: 1.21.5 -> 1.21.6
+Date: Fri, 13 Dec 2024 09:50:27 +0000
+Message-ID: <364852.r2501871244@nixpkgs.nixlore.dev>
+In-Reply-To: <364852@nixpkgs.nixlore.dev>
+References: <364852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364617#issuecomment-2541011280
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364852#pullrequestreview-2501871244
+X-GitHub-Login: stephank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is the first commit fixing the build of coq-master? Thank you for that!
+Approved.
+
+Reviewed-by: stephank <stephank@users.noreply.github.com>

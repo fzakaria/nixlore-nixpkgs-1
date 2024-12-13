@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zmap: 4.2.0 -> 4.3.1
-Date: Fri, 13 Dec 2024 11:12:57 +0000
-Message-ID: <364578.merged.1734088377@nixpkgs.nixlore.dev>
-In-Reply-To: <364578@nixpkgs.nixlore.dev>
-References: <364578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] OWNERS, teams: jetbrains: add theCapypara, create jetbrains team
+Date: Fri, 13 Dec 2024 11:13:58 +0000
+Message-ID: <364861.c2541216420@nixpkgs.nixlore.dev>
+In-Reply-To: <364861@nixpkgs.nixlore.dev>
+References: <364861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364578
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364861#issuecomment-2541216420
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5800c4e1f0876c03e7eb59aeb7bbbbf49475de49.
+You need to be in the org. Can you add an entry for yourself in the `maintainers/maintainer-list.nix` in an extra commit, please. Then a bot will add you to the NixOS GitHub org.

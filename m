@@ -1,28 +1,18 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] zeno-backends-*/plugins-*: init at 1.1.0
-Date: Fri, 13 Dec 2024 10:57:12 +0000
-Message-ID: <364855.rc1883754165@nixpkgs.nixlore.dev>
-In-Reply-To: <364855.patch.8a79f48ea641@nixpkgs.nixlore.dev>
-References: <364855@nixpkgs.nixlore.dev> <364855.patch.8a79f48ea641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kompose: 1.34.0 -> 1.35.0
+Date: Fri, 13 Dec 2024 10:57:17 +0000
+Message-ID: <364764.c2541186949@nixpkgs.nixlore.dev>
+In-Reply-To: <364764@nixpkgs.nixlore.dev>
+References: <364764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364855#discussion_r1883754165
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364764#issuecomment-2541186949
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ze/zenoh-backend-rocksdb/package.nix b/pkgs/by-name/ze/zenoh-backend-rocksdb/package.nix
-> @@ -0,0 +1,55 @@
-> [...]
-> +
-> +  buildInputs =
-> +    [
-> +      bzip2
-> +      zstd
-> +    ]
-> +    ++ lib.optionals stdenv.isDarwin [
-> +      darwin.apple_sdk.frameworks.Security
-
-```suggestion
+@vdemeester merge failed:
+```
+403 Forbidden: {"message":"Resource not accessible by integration","documentation_url":"https://docs.github.com/rest/pulls/pulls#merge-a-pull-request","status":"403"}
 ```

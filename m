@@ -1,42 +1,55 @@
 From: "Harsh Shandilya" <me@msfjarvis.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] gradle: remove unused jdk11 argument
-Date: Fri, 13 Dec 2024 11:16:30 +0000
-Message-ID: <364871.patch.bc1dc4c6db39@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gradle: add support for the new file-events library format
+Date: Fri, 13 Dec 2024 11:16:31 +0000
+Message-ID: <364871.patch.edfdc11f7add@nixpkgs.nixlore.dev>
 In-Reply-To: <364871@nixpkgs.nixlore.dev>
 References: <364871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364871/commits/bc1dc4c6db3904926a254b58a235f75893646045
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364871/commits/edfdc11f7add8f77ed57b2056e4170802bc70147
 X-GitHub-Login: msfjarvis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/build-managers/gradle/default.nix | 2 +-
- pkgs/top-level/all-packages.nix                          | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ .../tools/build-managers/gradle/default.nix   | 19 ++++++++++++++-----
+ 1 file changed, 14 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/tools/build-managers/gradle/default.nix b/pkgs/development/tools/build-managers/gradle/default.nix
-index 5f34894e8dc3..9c2eb8517907 100644
+index 9c2eb8517907..087b2d303952 100644
 --- a/pkgs/development/tools/build-managers/gradle/default.nix
 +++ b/pkgs/development/tools/build-managers/gradle/default.nix
-@@ -1,4 +1,4 @@
--{ jdk11, jdk17, jdk21 }:
-+{ jdk17, jdk21 }:
+@@ -104,7 +104,9 @@ rec {
  
- rec {
-   gen =
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9a81e3ccada7..5bc05229965c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8182,7 +8182,7 @@ with pkgs;
+       dontFixup = !stdenv.hostPlatform.isLinux;
  
-   gnumake = callPackage ../development/tools/build-managers/gnumake { };
-   gradle-packages = import ../development/tools/build-managers/gradle {
--    inherit jdk11 jdk17 jdk21;
-+    inherit jdk17 jdk21;
-   };
-   gradleGen = gradle-packages.gen;
-   wrapGradle = callPackage gradle-packages.wrapGradle { };
+-      fixupPhase = let arch = if stdenv.hostPlatform.is64bit then "amd64" else "i386";
++      fixupPhase = let
++        arch = if stdenv.hostPlatform.is64bit then "amd64" else "i386";
++        newFileEvents = toString (lib.versionAtLeast version "8.12");
+       in ''
+         . ${./patching.sh}
+ 
+@@ -117,10 +119,17 @@ rec {
+ 
+         # The file-events library _seems_ to follow the native-platform version, but
+         # we won’t assume that.
+-        fileEventsVersion="$(extractVersion file-events $out/lib/gradle/lib/file-events-*.jar)"
+-        autoPatchelfInJar \
+-          $out/lib/gradle/lib/file-events-linux-${arch}-''${fileEventsVersion}.jar \
+-          "${lib.getLib stdenv.cc.cc}/lib64:${lib.makeLibraryPath [ stdenv.cc.cc ]}"
++        if [ -n "${newFileEvents}" ]; then
++          fileEventsVersion="$(extractVersion gradle-fileevents $out/lib/gradle/lib/gradle-fileevents-*.jar)"
++          autoPatchelfInJar \
++            $out/lib/gradle/lib/gradle-fileevents-''${fileEventsVersion}.jar \
++            "${lib.getLib stdenv.cc.cc}/lib64:${lib.makeLibraryPath [ stdenv.cc.cc ]}"
++        else
++          fileEventsVersion="$(extractVersion file-events $out/lib/gradle/lib/file-events-*.jar)"
++          autoPatchelfInJar \
++            $out/lib/gradle/lib/file-events-linux-${arch}-''${fileEventsVersion}.jar \
++            "${lib.getLib stdenv.cc.cc}/lib64:${lib.makeLibraryPath [ stdenv.cc.cc ]}"
++        fi
+ 
+         # The scanner doesn't pick up the runtime dependency in the jar.
+         # Manually add a reference where it will be found.

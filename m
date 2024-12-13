@@ -1,19 +1,15 @@
-From: "jwillikers" <jwillikers@users.noreply.github.com>
+From: "danihek" <danihek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] tone: 0.1.5 -> 0.2.3
-Date: Fri, 13 Dec 2024 21:38:44 +0000
-Message-ID: <364325.rc1884570271@nixpkgs.nixlore.dev>
-In-Reply-To: <364325.rc1884381939@nixpkgs.nixlore.dev>
-References: <364325@nixpkgs.nixlore.dev> <364325.rc1884381939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hellwal: init at 1.0.2
+Date: Fri, 13 Dec 2024 21:54:13 +0000
+Message-ID: <364360.c2542442114@nixpkgs.nixlore.dev>
+In-Reply-To: <364360@nixpkgs.nixlore.dev>
+References: <364360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364325#discussion_r1884570271
-X-GitHub-Login: jwillikers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364360#issuecomment-2542442114
+X-GitHub-Login: danihek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/to/tone/package.nix b/pkgs/by-name/to/tone/package.nix
-> @@ -22,12 +29,18 @@ buildDotnetModule rec {
->    dotnet-sdk = dotnetCorePackages.sdk_6_0;
-
-That's not so bad, thanks! That works great!
+@pluiedev Thank you very much for helping me :)

@@ -1,17 +1,15 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/conduwuit: init
-Date: Fri, 13 Dec 2024 20:33:40 +0000
-Message-ID: <353651.r2503205043@nixpkgs.nixlore.dev>
-In-Reply-To: <353651@nixpkgs.nixlore.dev>
-References: <353651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpg123: 1.32.8 -> 1.32.9
+Date: Fri, 13 Dec 2024 21:32:45 +0000
+Message-ID: <353587.c2542416299@nixpkgs.nixlore.dev>
+In-Reply-To: <353587@nixpkgs.nixlore.dev>
+References: <353587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353651#pullrequestreview-2503205043
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353587#issuecomment-2542416299
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: nyabinary <nyabinary@users.noreply.github.com>
+Fixes CVE-2024-10573.

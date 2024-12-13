@@ -1,40 +1,27 @@
-From: "Matheus Paschoal" <paschoal@gmail.com>
+From: "r17x" <r17x@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pyfa: 2.61.0 -> 2.61.3
-Date: Fri, 13 Dec 2024 18:26:56 +0000
-Message-ID: <364987.patch.86f46d7cb21c@nixpkgs.nixlore.dev>
-In-Reply-To: <364987@nixpkgs.nixlore.dev>
-References: <364987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rewatch: init at 1.0.9
+Date: Fri, 13 Dec 2024 18:29:12 +0000
+Message-ID: <364886.rc1884329225@nixpkgs.nixlore.dev>
+In-Reply-To: <364886@nixpkgs.nixlore.dev>
+References: <364886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364987/commits/86f46d7cb21c95eb9e43b441612212b244b9eb81
-X-GitHub-Login: paschoal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364886#discussion_r1884329225
+X-GitHub-Login: r17x
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/py/pyfa/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/tools/rescript/rewatch/default.nix b/pkgs/development/tools/rescript/rewatch/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "rewatch";
+> +  version = "1.0.9";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "rescript-lang";
+> +    repo = "rewatch";
+> +    rev = "v${version}";
 
-diff --git a/pkgs/by-name/py/pyfa/package.nix b/pkgs/by-name/py/pyfa/package.nix
-index 949f99618882..f91b7acfe0b7 100644
---- a/pkgs/by-name/py/pyfa/package.nix
-+++ b/pkgs/by-name/py/pyfa/package.nix
-@@ -8,7 +8,7 @@
-   gdk-pixbuf,
- }:
- let
--  version = "2.61.0";
-+  version = "2.61.3";
- in
- python3Packages.buildPythonApplication rec {
-   inherit version;
-@@ -19,7 +19,7 @@ python3Packages.buildPythonApplication rec {
-     owner = "pyfa-org";
-     repo = "Pyfa";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-VSuRQugUODc+LbhKbzsA09pnqPEIAt0pQS2An/p7r9A=";
-+    hash = "sha256-i8NcRTn817gqwQP6j0RPUJkq09eTI4nfe3EVqYnWRpo=";
-   };
- 
-   build-system = [ python3Packages.setuptools ];
+Done & I have been added to top-level.

@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openslide: expose build system compiler to meson to fix cross build
-Date: Thu, 12 Dec 2024 21:42:25 +0000
-Message-ID: <357339.c2540070643@nixpkgs.nixlore.dev>
-In-Reply-To: <357339@nixpkgs.nixlore.dev>
-References: <357339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] koodo-reader: 1.6.7 -> 1.7.2
+Date: Fri, 13 Dec 2024 19:23:37 +0000
+Message-ID: <357541.merged.1734117817@nixpkgs.nixlore.dev>
+In-Reply-To: <357541@nixpkgs.nixlore.dev>
+References: <357541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357339#issuecomment-2540070643
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357541
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #364724
+Merged into master as 2b1e533d60e053daf70eb4e4ffa203b796784fb5.

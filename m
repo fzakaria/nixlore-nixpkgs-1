@@ -1,15 +1,17 @@
-From: "benley" <benley@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] melonDS: 1.0rc-unstable-2024-11-27 -> 1.0rc-unstable-2024-12-05
-Date: Fri, 13 Dec 2024 17:52:24 +0000
-Message-ID: <364697.merged.1734112344@nixpkgs.nixlore.dev>
-In-Reply-To: <364697@nixpkgs.nixlore.dev>
-References: <364697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] discord-canary: {0.0.650 -> 0.0.653, 0.0.538 -> 0.0.541}, discord-development: {0.0.67 -> 0.0.68,0.0.53 -> 0.0.54}
+Date: Fri, 13 Dec 2024 17:52:33 +0000
+Message-ID: <364706.r2502839707@nixpkgs.nixlore.dev>
+In-Reply-To: <364706@nixpkgs.nixlore.dev>
+References: <364706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364697
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364706#pullrequestreview-2502839707
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bef38c59f3f4f14ba7cdce2dd85aefe607139a7d.
+Approved.
+
+Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>

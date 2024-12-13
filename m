@@ -1,33 +1,20 @@
-From: "Adam Dinwoodie" <me-and@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] cardimpose: add pythonImportsCheck
-Date: Fri, 13 Dec 2024 02:40:34 +0000
-Message-ID: <364775.patch.2935f60ce07e@nixpkgs.nixlore.dev>
-In-Reply-To: <364775@nixpkgs.nixlore.dev>
-References: <364775@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] systemd-netlogd: 1.4.2 -> 1.4.3
+Date: Fri, 13 Dec 2024 02:44:05 +0000
+Message-ID: <364776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364775/commits/2935f60ce07e697b8ea6bbaad51ea0e96e423825
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364776
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: seth <getchoo@tuta.io>
-(cherry picked from commit 247078a22e2c836b12b200605143fe78e8db77bc)
----
- pkgs/development/python-modules/cardimpose/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Bot-based backport to `release-24.11`, triggered by a label in #361665.
 
-diff --git a/pkgs/development/python-modules/cardimpose/default.nix b/pkgs/development/python-modules/cardimpose/default.nix
-index 2534ca7a01e1..fc4382b2af3b 100644
---- a/pkgs/development/python-modules/cardimpose/default.nix
-+++ b/pkgs/development/python-modules/cardimpose/default.nix
-@@ -19,6 +19,8 @@ buildPythonPackage rec {
- 
-   dependencies = [ pymupdf ];
- 
-+  pythonImportsCheck = [ "cardimpose" ];
-+
-   meta = {
-     mainProgram = "cardimpose";
-     description = "Library for imposing PDF files";
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/364776
+base-commit: 7de507113ea2b7bc688dcd7dc0a5e50acf03b147

@@ -1,12 +1,12 @@
 From: "Henri Rosten" <henri.rosten@unikie.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] vulnix: 1.10.1-unstable-2024-04-02 -> 1.10.2
-Date: Fri, 13 Dec 2024 11:44:58 +0000
-Message-ID: <364877.patch.ee4d933d36ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] vulnix: Make henrirosten a maintainer
+Date: Fri, 13 Dec 2024 11:44:59 +0000
+Message-ID: <364877.patch.53c361bd7a3f@nixpkgs.nixlore.dev>
 In-Reply-To: <364877@nixpkgs.nixlore.dev>
 References: <364877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364877/commits/ee4d933d36ad2adfb9f45f3abbd396b2f074a0e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364877/commits/53c361bd7a3f575eac7ade5d3a828e14c7f40382
 X-GitHub-Login: henrirosten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,27 +14,18 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Henri Rosten <henri.rosten@unikie.com>
 ---
- pkgs/by-name/vu/vulnix/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/vu/vulnix/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/vu/vulnix/package.nix b/pkgs/by-name/vu/vulnix/package.nix
-index e124fffbbe07..23e9c13ed400 100644
+index 23e9c13ed400..89b361bbff78 100644
 --- a/pkgs/by-name/vu/vulnix/package.nix
 +++ b/pkgs/by-name/vu/vulnix/package.nix
-@@ -8,13 +8,13 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "vulnix";
--  version = "1.10.1-unstable-2024-04-02";
-+  version = "1.10.2";
- 
-   src = fetchFromGitHub {
-     owner = "nix-community";
-     repo = "vulnix";
--    rev = "ebd8ea84553c0fd95bc3042584b495560821500f";
--    hash = "sha256-huC520cLPjcmnbh+qOamyVfiIJNrCUpwK+orEp+X2LQ=";
-+    rev = "9abfc80da0b4135e982332e448a3969f3b28785b";
-+    hash = "sha256-gSgAGN7LlciW4uY3VS49CbZ9WuRUcduJ5V7JesA8OVo=";
+@@ -67,6 +67,6 @@ python3Packages.buildPythonApplication rec {
+     mainProgram = "vulnix";
+     homepage = "https://github.com/nix-community/vulnix";
+     license = licenses.bsd3;
+-    maintainers = with maintainers; [ ckauhaus ];
++    maintainers = with maintainers; [ henrirosten ];
    };
- 
-   postPatch = ''
+ }

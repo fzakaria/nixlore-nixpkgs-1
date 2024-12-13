@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nextcloud30: 30.0.2 -> 30.0.4
-Date: Fri, 13 Dec 2024 17:09:01 +0000
-Message-ID: <364566.c2541884879@nixpkgs.nixlore.dev>
-In-Reply-To: <364566@nixpkgs.nixlore.dev>
-References: <364566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] umr: 1.0.10 -> 1.0.8
+Date: Fri, 13 Dec 2024 17:14:40 +0000
+Message-ID: <364938.c2541894424@nixpkgs.nixlore.dev>
+In-Reply-To: <364938@nixpkgs.nixlore.dev>
+References: <364938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364566#issuecomment-2541884879
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364938#issuecomment-2541894424
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Sure, all the tests pass except one: vm-test-run-nextcloud-with-postgresql-and-redis28, which is also failing on master.
+Welp, that’s a downgrade

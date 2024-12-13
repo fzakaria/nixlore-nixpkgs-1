@@ -1,33 +1,17 @@
-From: "maevii" <maevii@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] touche: init at 2.0.14
-Date: Fri, 13 Dec 2024 16:13:23 +0000
-Message-ID: <364692.rc1884165255@nixpkgs.nixlore.dev>
-In-Reply-To: <364692.patch.25b756da95ef@nixpkgs.nixlore.dev>
-References: <364692@nixpkgs.nixlore.dev> <364692.patch.25b756da95ef@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-24.11] nixos/tests/jenkins: increase disk size to 2 GiB
+Date: Fri, 13 Dec 2024 16:14:17 +0000
+Message-ID: <364948.r2502653864@nixpkgs.nixlore.dev>
+In-Reply-To: <364948@nixpkgs.nixlore.dev>
+References: <364948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364692#discussion_r1884165255
-X-GitHub-Login: maevii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364948#pullrequestreview-2502653864
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/to/touche/package.nix b/pkgs/by-name/to/touche/package.nix
-> @@ -0,0 +1,85 @@
-> [...]
-> +  gtk3,
-> +  python3,
-> +  wrapGAppsHook4,
-> +
-> +  libadwaita,
-> +  xorg,
-> +}:
-> +let
+Approved.
 
-```suggestion
-  xorg,
-}:
-
-let
-```
-Formatting nitpick.
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>

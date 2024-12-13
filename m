@@ -1,15 +1,19 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "jwillikers" <jwillikers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trealla: 2.60.18 -> 2.62.1
-Date: Fri, 13 Dec 2024 21:35:32 +0000
-Message-ID: <364376.c2542419762@nixpkgs.nixlore.dev>
-In-Reply-To: <364376@nixpkgs.nixlore.dev>
-References: <364376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] tone: 0.1.5 -> 0.2.3
+Date: Fri, 13 Dec 2024 21:38:44 +0000
+Message-ID: <364325.rc1884570271@nixpkgs.nixlore.dev>
+In-Reply-To: <364325.rc1884381939@nixpkgs.nixlore.dev>
+References: <364325@nixpkgs.nixlore.dev> <364325.rc1884381939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364376#issuecomment-2542419762
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364325#discussion_r1884570271
+X-GitHub-Login: jwillikers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+> diff --git a/pkgs/by-name/to/tone/package.nix b/pkgs/by-name/to/tone/package.nix
+> @@ -22,12 +29,18 @@ buildDotnetModule rec {
+>    dotnet-sdk = dotnetCorePackages.sdk_6_0;
+
+That's not so bad, thanks! That works great!

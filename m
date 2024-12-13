@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] joypixels: 8.0.0 -> 9.0.0
-Date: Fri, 06 Dec 2024 09:59:39 +0000
-Message-ID: <349056.merged.1733479179@nixpkgs.nixlore.dev>
-In-Reply-To: <349056@nixpkgs.nixlore.dev>
-References: <349056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] bandwhich: 0.23.0 -> 0.23.1; move to by-name; nixfmt
+Date: Fri, 13 Dec 2024 08:50:32 +0000
+Message-ID: <349084.c2540901461@nixpkgs.nixlore.dev>
+In-Reply-To: <349084@nixpkgs.nixlore.dev>
+References: <349084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349056
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349084#issuecomment-2540901461
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 00c682e77086187919b0728aa07aed9e89869bb3.
+Done in #356934.

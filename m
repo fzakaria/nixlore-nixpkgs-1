@@ -1,17 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.melange: disable checks & disable for OCaml 5.0
-Date: Fri, 13 Dec 2024 15:06:55 +0000
-Message-ID: <363369.c2541658382@nixpkgs.nixlore.dev>
-In-Reply-To: <363369@nixpkgs.nixlore.dev>
-References: <363369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] insync: 3.9.3.60019 -> 3.9.4.60020
+Date: Fri, 13 Dec 2024 15:54:25 +0000
+Message-ID: <363380.c2541751199@nixpkgs.nixlore.dev>
+In-Reply-To: <363380@nixpkgs.nixlore.dev>
+References: <363380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363369#issuecomment-2541658382
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363380#issuecomment-2541751199
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Gentle reminder
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-To whom?
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2146

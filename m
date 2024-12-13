@@ -1,17 +1,27 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] librist: fix darwin
-Date: Fri, 13 Dec 2024 22:04:31 +0000
-Message-ID: <365036.r2503313949@nixpkgs.nixlore.dev>
-In-Reply-To: <365036@nixpkgs.nixlore.dev>
-References: <365036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pycdc: init at 0-unstable-2024-10-13
+Date: Fri, 13 Dec 2024 22:05:11 +0000
+Message-ID: <364760.rc1884592482@nixpkgs.nixlore.dev>
+In-Reply-To: <364760.rc1883350781@nixpkgs.nixlore.dev>
+References: <364760@nixpkgs.nixlore.dev> <364760.rc1883350781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365036#pullrequestreview-2503313949
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364760#discussion_r1884592482
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/py/pycdc/package.nix b/pkgs/by-name/py/pycdc/package.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +    repo = "pycdc";
+> +    rev = "5e1c4037a96b966e4e6728c55b2d7ee8076a13c3";
+> +    hash = "sha256-c/mfM2I8Rw136aQ3IAQOkkrOEtZ5LC/xKuWXzCItW2w=";
+> +  };
+> +
+> +  nativeBuildInputs = [ cmake ];
+> +
+> +  meta = with lib; {
 
-Reviewed-by: trofi <trofi@users.noreply.github.com>
+cant fix everything everywhere,  one package at the time :-)

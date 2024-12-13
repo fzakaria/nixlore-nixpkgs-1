@@ -1,31 +1,27 @@
-From: "Felix Zieger" <67903933+felixzieger@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] mkenable requires name
-Date: Fri, 13 Dec 2024 22:03:25 +0000
-Message-ID: <365038.patch.3d9112203798@nixpkgs.nixlore.dev>
-In-Reply-To: <365038@nixpkgs.nixlore.dev>
-References: <365038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pycdc: init at 0-unstable-2024-10-13
+Date: Fri, 13 Dec 2024 22:04:25 +0000
+Message-ID: <364760.rc1884591928@nixpkgs.nixlore.dev>
+In-Reply-To: <364760.rc1883349920@nixpkgs.nixlore.dev>
+References: <364760@nixpkgs.nixlore.dev> <364760.rc1883349920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365038/commits/3d911220379884cf5c5187e875f658415e8dffca
-X-GitHub-Login: felixzieger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364760#discussion_r1884591928
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/web-apps/nostr-rs-relay.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/py/pycdc/package.nix b/pkgs/by-name/py/pycdc/package.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +  stdenv,
+> +  fetchFromGitHub,
+> +  cmake,
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "pycdc";
+> +  version = "unstable-2024-10-13";
 
-diff --git a/nixos/modules/services/web-apps/nostr-rs-relay.nix b/nixos/modules/services/web-apps/nostr-rs-relay.nix
-index 75ed75cb96fd..ffc6564a5716 100644
---- a/nixos/modules/services/web-apps/nostr-rs-relay.nix
-+++ b/nixos/modules/services/web-apps/nostr-rs-relay.nix
-@@ -21,7 +21,7 @@ let
- in
- {
-   options.services.nostr-rs-relay = {
--    enable = lib.mkEnableOption { };
-+    enable = lib.mkEnableOption "nostr-rs-relay";
- 
-     package = lib.mkPackageOption pkgs "nostr-rs-relay" { };
- 
+can you also update commit message and PR title

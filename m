@@ -1,26 +1,17 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python312Packages.{jax,jaxlib}: 0.4.28 -> 0.4.38; use jaxlib-bin by default
-Date: Fri, 13 Dec 2024 21:13:22 +0000
-Message-ID: <363130.rc1884548892@nixpkgs.nixlore.dev>
-In-Reply-To: <363130.rc1879167137@nixpkgs.nixlore.dev>
-References: <363130@nixpkgs.nixlore.dev> <363130.rc1879167137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] insync: 3.9.3.60019 -> 3.9.4.60020
+Date: Fri, 13 Dec 2024 21:43:17 +0000
+Message-ID: <363380.r2503290345@nixpkgs.nixlore.dev>
+In-Reply-To: <363380@nixpkgs.nixlore.dev>
+References: <363380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363130#discussion_r1884548892
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363380#pullrequestreview-2503290345
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/jax/default.nix b/pkgs/development/python-modules/jax/default.nix
-> @@ -49,16 +48,16 @@ buildPythonPackage rec {
->    # jaxlib is _not_ included in propagatedBuildInputs because there are
->    # different versions of jaxlib depending on the desired target hardware. The
->    # JAX project ships separate wheels for CPU, GPU, and TPU.
-> -  propagatedBuildInputs = [
-> +  dependencies = [
-> +    jaxlib
+Approved.
 
-> Do you mean to add in the release notes that it is not necessary to explicitly add jaxlib as a dependency for packages that depend on jax?
-
-Precisely
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>

@@ -1,27 +1,15 @@
-From: "MakiseKurisu" <MakiseKurisu@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fastapi-dls: init
-Date: Thu, 12 Dec 2024 04:49:59 +0000
-Message-ID: <358647.rc1881377978@nixpkgs.nixlore.dev>
-In-Reply-To: <358647.rc1880035161@nixpkgs.nixlore.dev>
-References: <358647@nixpkgs.nixlore.dev> <358647.rc1880035161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] build-support: fix nix-prefetch-* on macOS
+Date: Fri, 13 Dec 2024 13:23:48 +0000
+Message-ID: <358685.c2541457478@nixpkgs.nixlore.dev>
+In-Reply-To: <358685@nixpkgs.nixlore.dev>
+References: <358685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358647#discussion_r1881377978
-X-GitHub-Login: MakiseKurisu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358685#issuecomment-2541457478
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/fastapi-dls.nix b/nixos/modules/services/misc/fastapi-dls.nix
-> @@ -0,0 +1,133 @@
-> [...]
-> +      openFirewall = lib.mkEnableOption "opening the firewall for `fastapi-dls`";
-> +    };
-> +  };
-> +
-> +  ##### implementation
-> +  config =
-> +    let
-> +      envFile = pkgs.writeText "fastapi-dls.env" ''
-
-Switched to `systemd.services.fastapi-dls.environment` but I'm not sure how this is more extensible.
+Tested those prefetchers and they seem to work. Will bring up the bug in Nix again in the next meeting.

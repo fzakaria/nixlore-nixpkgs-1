@@ -1,27 +1,15 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "confusedalex" <confusedalex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] touche: init at 2.0.14
-Date: Fri, 13 Dec 2024 20:50:39 +0000
-Message-ID: <364692.rc1884528776@nixpkgs.nixlore.dev>
-In-Reply-To: <364692.rc1884180261@nixpkgs.nixlore.dev>
-References: <364692@nixpkgs.nixlore.dev> <364692.rc1884180261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] wails: 2.9.1 -> 2.9.2
+Date: Fri, 13 Dec 2024 20:50:50 +0000
+Message-ID: <365016.closed.1734123050@nixpkgs.nixlore.dev>
+In-Reply-To: <365016@nixpkgs.nixlore.dev>
+References: <365016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364692#discussion_r1884528776
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365016
+X-GitHub-Login: confusedalex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/to/touche/package.nix b/pkgs/by-name/to/touche/package.nix
-> @@ -0,0 +1,85 @@
-> [...]
-> +    # To work around this, we manually set the the name
-> +    sed -i "1 a imports.package._findEffectiveEntryPointName = () => '${fqpn}';" $out/bin/${fqpn}
-> +  '';
-> +
-> +  meta = {
-> +    description = "Desktop application to configure Touchégg";
-> +    homepage = "https://github.com/JoseExposito/touche";
-> +    license = with lib.licenses; [ gpl3Plus ];
-
-I personally prefer it this way.
+Closed without merging.

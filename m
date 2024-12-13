@@ -1,27 +1,19 @@
-From: "maevii" <maevii@users.noreply.github.com>
+From: "9999years" <9999years@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] touche: init at 2.0.14
-Date: Fri, 13 Dec 2024 16:28:07 +0000
-Message-ID: <364692.rc1884184095@nixpkgs.nixlore.dev>
-In-Reply-To: <364692.patch.25b756da95ef@nixpkgs.nixlore.dev>
-References: <364692@nixpkgs.nixlore.dev> <364692.patch.25b756da95ef@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-prefetch-git: Fix on macOS
+Date: Fri, 13 Dec 2024 16:28:35 +0000
+Message-ID: <364757.c2541814423@nixpkgs.nixlore.dev>
+In-Reply-To: <364757@nixpkgs.nixlore.dev>
+References: <364757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364692#discussion_r1884184095
-X-GitHub-Login: maevii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364757#issuecomment-2541814423
+X-GitHub-Login: 9999years
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/to/touche/package.nix b/pkgs/by-name/to/touche/package.nix
-> @@ -0,0 +1,85 @@
-> [...]
-> +  python3,
-> +  wrapGAppsHook4,
-> +
-> +  libadwaita,
-> +  xorg,
-> +}:
-> +let
-> +  fqpn = "com.github.joseexposito.touche";
+> [Lix] suddenly could behave slightly different than the package build
 
-Why isn't the binary's name just `touche`? This makes it quite annoying to launch, especially since it has no `desktopItem` (which you should also consider adding, if possible).
+@SuperSandro2000 That's just not true — Lix is 100% drop-in compatible with CppNix. If the differences between Lix and CppNix 2.18 are too big for the Nixpkgs' maintainers' appetite, please re-add the non-broken versions of CppNix back into Nixpkgs so that we can continue to use `cabal2nix`.
+
+It is not reasonable to expect every macOS user to add overlays to fix an extremely widely used script.

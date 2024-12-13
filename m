@@ -1,17 +1,36 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] zeno-backends-*/plugins-*: init at 1.1.0
-Date: Fri, 13 Dec 2024 12:38:20 +0000
-Message-ID: <364855.c2541359274@nixpkgs.nixlore.dev>
-In-Reply-To: <364855@nixpkgs.nixlore.dev>
-References: <364855@nixpkgs.nixlore.dev>
+Subject: Package request: part-db
+Date: Fri, 13 Dec 2024 12:38:21 +0000
+Message-ID: <364907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364855#issuecomment-2541359274
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/364907
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We are currently working on removing usages of `darwin.apple_sdk.frameworksn see #354146.
+## Project description
 
-I generated the packages with `nix-init`, which has put the darwin framework there. I removed it and restricted the platform to Linux for now (the zenoh main package is also restricted to Linux).
+Part-DB is an Open source inventory management system for your electronic components
+
+## Metadata
+
+* homepage URL: https://docs.part-db.de/
+* source URL: https://github.com/Part-DB/Part-DB-server
+* license: `agpl3Only`
+* platforms: unix, linux
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/364907

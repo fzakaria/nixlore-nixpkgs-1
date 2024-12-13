@@ -1,51 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.fastcore: 1.7.25 -> 1.7.26
-Date: Fri, 13 Dec 2024 12:45:23 +0000
-Message-ID: <364905.c2541388023@nixpkgs.nixlore.dev>
-In-Reply-To: <364905@nixpkgs.nixlore.dev>
-References: <364905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-prefetch-git: Fix on macOS
+Date: Fri, 13 Dec 2024 12:46:59 +0000
+Message-ID: <364757.c2541391424@nixpkgs.nixlore.dev>
+In-Reply-To: <364757@nixpkgs.nixlore.dev>
+References: <364757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364905#issuecomment-2541388023
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364757#issuecomment-2541391424
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+IMO as a short term people can write this into their overlays but that change is really unexpected for anyone using nix-prefetch-git as it suddenly could behave slightly different than the package build which would be very hard to debug because no on is going to assume that it is using a forked package.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 364905`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 26 packages built:
-
-- ghdorker
-- ghdorker.dist
-- python311Packages.execnb
-- python311Packages.execnb.dist
-- python311Packages.fastai
-- python311Packages.fastai.dist
-- python311Packages.fastcore
-- python311Packages.fastcore.dist
-- python311Packages.fastdownload
-- python311Packages.fastdownload.dist
-- python311Packages.ghapi
-- python311Packages.ghapi.dist
-- python311Packages.nbdev
-- python311Packages.nbdev.dist
-- python312Packages.execnb
-- python312Packages.execnb.dist
-- python312Packages.fastai
-- python312Packages.fastai.dist
-- python312Packages.fastcore
-- python312Packages.fastcore.dist
-- python312Packages.fastdownload
-- python312Packages.fastdownload.dist
-- python312Packages.ghapi
-- python312Packages.ghapi.dist
-- python312Packages.nbdev
-- python312Packages.nbdev.dist
+IMO we cannot merge this like that.

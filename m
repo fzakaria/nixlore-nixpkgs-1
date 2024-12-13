@@ -1,47 +1,88 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "Moraxyc" <i@qaq.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nezha-theme-nazhua: init at 0.4.19
-Date: Fri, 13 Dec 2024 07:08:09 +0000
-Message-ID: <364820@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nezha-theme-nazhua: init at 0.4.19
+Date: Fri, 13 Dec 2024 07:08:10 +0000
+Message-ID: <364820.patch.351126875500@nixpkgs.nixlore.dev>
+In-Reply-To: <364820@nixpkgs.nixlore.dev>
+References: <364820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364820
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364820/commits/351126875500889be8f2d2064b9a305a7f849c4f
 X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related PR: https://github.com/NixOS/nixpkgs/pull/361515
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../by-name/ne/nezha-theme-nazhua/package.nix | 63 +++++++++++++++++++
+ 1 file changed, 63 insertions(+)
+ create mode 100644 pkgs/by-name/ne/nezha-theme-nazhua/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/364820
-base-commit: 8cb0cd700b47bb7c6e61fd1946d9dee8d6ad02d8
+diff --git a/pkgs/by-name/ne/nezha-theme-nazhua/package.nix b/pkgs/by-name/ne/nezha-theme-nazhua/package.nix
+new file mode 100644
+index 000000000000..19497aaf5d1d
+--- /dev/null
++++ b/pkgs/by-name/ne/nezha-theme-nazhua/package.nix
+@@ -0,0 +1,63 @@
++{
++  lib,
++  stdenvNoCC,
++  fetchFromGitHub,
++  yarnConfigHook,
++  yarnBuildHook,
++  yarnInstallHook,
++  fetchYarnDeps,
++  nodejs,
++  nix-update-script,
++}:
++
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "nezha-theme-nazhua";
++  version = "0.4.19";
++
++  src = fetchFromGitHub {
++    owner = "hi2shark";
++    repo = "nazhua";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-0104g2HldjMDvd4F9krhx7h6qLiYmzQ2cRprvFJcZeU=";
++  };
++
++  yarnOfflineCache = fetchYarnDeps {
++    yarnLock = finalAttrs.src + "/yarn.lock";
++    hash = "sha256-Wy4xtLjDNkBLeESJCbfq9GhT0mSTAfGBN0A3oHX5BuE=";
++  };
++
++  nativeBuildInputs = [
++    yarnConfigHook
++    yarnBuildHook
++    yarnInstallHook
++    # Needed for executing package.json scripts
++    nodejs
++  ];
++
++  # Copied from .github/workflows/release.yml
++  env = {
++    VITE_NEZHA_VERSION = "v1";
++    VITE_SARASA_TERM_SC_USE_CDN = "1";
++    VITE_USE_CDN = "1";
++    VITE_CDN_LIB_TYPE = "jsdelivr";
++  };
++
++  dontNpmInstall = true;
++  installPhase = ''
++    runHook preInstall
++
++    cp -r dist $out
++
++    runHook postInstall
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Nezha monitoring theme called Nazhua";
++    changelog = "https://github.com/hi2shark/nazhua/releases/tag/v${finalAttrs.version}";
++    homepage = "https://github.com/hi2shark/nazhua";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ moraxyc ];
++  };
++})

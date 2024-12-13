@@ -1,27 +1,33 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] zeno-backends-*/plugins-*: init at 1.1.0
-Date: Fri, 13 Dec 2024 12:36:12 +0000
-Message-ID: <364855.rc1883876036@nixpkgs.nixlore.dev>
-In-Reply-To: <364855.rc1883769616@nixpkgs.nixlore.dev>
-References: <364855@nixpkgs.nixlore.dev> <364855.rc1883769616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lua-language-server: 3.13.3 -> 3.13.4
+Date: Fri, 13 Dec 2024 12:37:32 +0000
+Message-ID: <364882.c2541357934@nixpkgs.nixlore.dev>
+In-Reply-To: <364882@nixpkgs.nixlore.dev>
+References: <364882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364855#discussion_r1883876036
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364882#issuecomment-2541357934
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ze/zenoh-backend-influxdb/package.nix b/pkgs/by-name/ze/zenoh-backend-influxdb/package.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +rustPlatform.buildRustPackage rec {
-> +  pname = "zenoh-backend-influxdb";
-> +  version = "1.1.0";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "eclipse-zenoh";
-> +    repo = "zenoh-backend-influxdb";
-> +    rev = version;
+## `nixpkgs-review` result
 
-fixed
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 364882`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- lua-language-server
+- lua51Packages.llscheck
+- lua52Packages.llscheck
+- lua53Packages.llscheck
+- lua54Packages.llscheck
+- luajitPackages.llscheck
+- lunarvim
+- vscode-extensions.sumneko.lua

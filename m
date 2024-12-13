@@ -1,15 +1,39 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Yarny0" <Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Ollama CLI Can Access Files But API Endpoint Cannot
-Date: Fri, 13 Dec 2024 10:53:12 +0000
-Message-ID: <364455.c2541179150@nixpkgs.nixlore.dev>
-In-Reply-To: <364455@nixpkgs.nixlore.dev>
-References: <364455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] socat: 1.8.0.1 -> 1.8.0.2
+Date: Fri, 13 Dec 2024 11:26:17 +0000
+Message-ID: <364407.c2541236776@nixpkgs.nixlore.dev>
+In-Reply-To: <364407@nixpkgs.nixlore.dev>
+References: <364407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/364455#issuecomment-2541179150
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364407#issuecomment-2541236776
+X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We enable `PrivateTmp` because services tend to leak random things into `/tmp`, that should not be available to other services. You are of course free to opt out of that, but please try `ReadWritePaths` for some other path first.
+#### Review per https://github.com/NixOS/nixpkgs/tree/a73246e2eef4c6ed172979932bc80e1404ba2d56/pkgs#package-updates
+
+##### Reviewed points
+
+Everything tested after cherry-picking the commit onto [recent nixos-unstable](https://github.com/NixOS/nixpkgs/commit/a73246e2eef4c6ed172979932bc80e1404ba2d56):
+
+- [x] package name fits guidelines
+- [x] package version fits guidelines
+- [x] package builds on *x86-64*
+- [x] executables tested on *x86-64*
+- [ ] all depending packages build (*too many*)
+
+not applicable:
+
+- [ ] patches have a comment describing either the upstream URL or a reason why the patch wasn't upstreamed
+- [ ] patches that are remotely available are fetched rather than vendored
+
+more tests:
+
+- [x] `socat tcp-listen:12345 -` works fine
+- [x] `socat pty,link=/dev/modem,ignoreeof /dev/null,ignoreeof` works fine (used by one of my vm tests to simulate a broken serial modem)
+
+##### Comments
+
+Note that this release fixes [CVE-2024-54661](http://www.dest-unreach.org/socat/contrib/socat-secadv9.html).  However, from skimming over that advisory, I get the impression that this CVE only affects the build process.  Nevertheless, I approve and recommend merging this.

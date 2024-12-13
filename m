@@ -1,36 +1,20 @@
-From: "istimaldar" <istimaldar@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: CasaOS
-Date: Fri, 13 Dec 2024 13:22:18 +0000
-Message-ID: <364920@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.11] build-support: fix nix-prefetch-* on macOS
+Date: Fri, 13 Dec 2024 13:24:28 +0000
+Message-ID: <364921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/364920
-X-GitHub-Login: istimaldar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364921
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Project description
+Bot-based backport to `release-24.11`, triggered by a label in #358685.
 
-A simple, easy-to-use, elegant open-source Personal Cloud system. 
-
-## Metadata
-
-* homepage URL: https://casaos.io/
-* source URL: https://github.com/IceWhaleTech/CasaOS
-* license: apache2
-* platforms: linux
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
 ---
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/364920
+GitHub: https://github.com/NixOS/nixpkgs/pull/364921
+base-commit: 0de09206bd735c1465363b96fcc99140f5d1ccf5

@@ -1,27 +1,32 @@
-From: "mlh-csis" <mlh-csis@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] m1-terraform-provider-helper: init at 0.9.0
-Date: Fri, 13 Dec 2024 09:21:47 +0000
-Message-ID: <364608.rc1883617331@nixpkgs.nixlore.dev>
-In-Reply-To: <364608.rc1883605959@nixpkgs.nixlore.dev>
-References: <364608@nixpkgs.nixlore.dev> <364608.rc1883605959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vault-ssh-plus: 0.7.5 -> 0.7.6
+Date: Fri, 13 Dec 2024 09:24:44 +0000
+Message-ID: <364790.r2501818957@nixpkgs.nixlore.dev>
+In-Reply-To: <364790@nixpkgs.nixlore.dev>
+References: <364790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364608#discussion_r1883617331
-X-GitHub-Login: mlh-csis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364790#pullrequestreview-2501818957
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/m1/m1-terraform-provider-helper/package.nix b/pkgs/by-name/m1/m1-terraform-provider-helper/package.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +
-> +  installPhase = ''
-> +    mkdir -p $out/bin
-> +    cp dist/release/m1-terraform-provider-helper $out/bin/
-> +  '';
-> +
-> +  # testtarget in makefile relies on git
-> +  doCheck = false;
+Approved.
 
-No, the git command will still fail since `fetchFromGithub` leaves a dir, not a local repo. I will look into replacing the test target from the Makefile.
+Changes look good.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 364790`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vault-ssh-plus
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>

@@ -1,50 +1,70 @@
 From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] zenoh-backend-influxdb: init at 1.1.0
-Date: Fri, 13 Dec 2024 09:59:48 +0000
-Message-ID: <364855.patch.6ed895d5553e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] zenoh-backend-rocksdb: init at 1.1.0
+Date: Fri, 13 Dec 2024 09:59:49 +0000
+Message-ID: <364855.patch.8a79f48ea641@nixpkgs.nixlore.dev>
 In-Reply-To: <364855@nixpkgs.nixlore.dev>
 References: <364855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364855/commits/6ed895d5553ebdf1696244bee9b44664ec2cd710
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364855/commits/8a79f48ea6410b2bdb80cd3b95ade6c62518e3c9
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ze/zenoh-backend-influxdb/package.nix     | 30 +++++++++++++++++++
- 1 file changed, 30 insertions(+)
- create mode 100644 pkgs/by-name/ze/zenoh-backend-influxdb/package.nix
+ .../ze/zenoh-backend-rocksdb/package.nix      | 50 +++++++++++++++++++
+ 1 file changed, 50 insertions(+)
+ create mode 100644 pkgs/by-name/ze/zenoh-backend-rocksdb/package.nix
 
-diff --git a/pkgs/by-name/ze/zenoh-backend-influxdb/package.nix b/pkgs/by-name/ze/zenoh-backend-influxdb/package.nix
+diff --git a/pkgs/by-name/ze/zenoh-backend-rocksdb/package.nix b/pkgs/by-name/ze/zenoh-backend-rocksdb/package.nix
 new file mode 100644
-index 000000000000..0da5f92644e2
+index 000000000000..f47ab1cd931b
 --- /dev/null
-+++ b/pkgs/by-name/ze/zenoh-backend-influxdb/package.nix
-@@ -0,0 +1,30 @@
++++ b/pkgs/by-name/ze/zenoh-backend-rocksdb/package.nix
+@@ -0,0 +1,50 @@
 +{
 +  lib,
 +  rustPlatform,
 +  fetchFromGitHub,
++  pkg-config,
++  bzip2,
++  zstd,
++  rocksdb_8_11,
 +}:
 +
 +rustPlatform.buildRustPackage rec {
-+  pname = "zenoh-backend-influxdb";
++  pname = "zenoh-backend-rocksdb";
 +  version = "1.1.0";
 +
 +  src = fetchFromGitHub {
 +    owner = "eclipse-zenoh";
-+    repo = "zenoh-backend-influxdb";
++    repo = "zenoh-backend-rocksdb";
 +    tag = version;
-+    hash = "sha256-VQoJO+9DYDkIKTTqLy/i2uBeFPuXO2Y0NnYrJTa1tvc=";
++    hash = "sha256-QCUS3jiWa2gbD/X/Va8s5WX4+3RKFOizh8FB/nsqWGM=";
 +  };
 +
-+  cargoHash = "sha256-kaaOcRDqqZvVNfCuIKYJAPK+KLUE41/1R/Cih4cpVjw=";
++  cargoHash = "sha256-k7u4P3ropwgzaqN/bom4mfOsXvNHmn3VQc7NUakgusA=";
++
++  nativeBuildInputs = [
++    pkg-config
++    rustPlatform.bindgenHook
++  ];
++
++  buildInputs = [
++    bzip2
++    zstd
++  ];
++
++  env = {
++    ROCKSDB_INCLUDE_DIR = "${rocksdb_8_11}/include";
++    ROCKSDB_LIB_DIR = "${rocksdb_8_11}/lib";
++    ZSTD_SYS_USE_PKG_CONFIG = true;
++  };
 +
 +  meta = {
-+    description = "Backend and Storages for zenoh using InfluxDB";
-+    homepage = "https://github.com/eclipse-zenoh/zenoh-backend-influxdb";
++    description = "Backend and Storages for zenoh using RocksDB";
++    homepage = "https://github.com/eclipse-zenoh/zenoh-backend-rocksdb";
 +    license = with lib.licenses; [
 +      epl20
 +      asl20

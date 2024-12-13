@@ -1,17 +1,29 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.11] build-support: fix nix-prefetch-* on macOS
-Date: Fri, 13 Dec 2024 13:27:17 +0000
-Message-ID: <364921.r2502297908@nixpkgs.nixlore.dev>
-In-Reply-To: <364921@nixpkgs.nixlore.dev>
-References: <364921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.google-cloud-shell: 1.10.1 -> 1.11.0
+Date: Fri, 13 Dec 2024 13:36:59 +0000
+Message-ID: <364904.c2541483213@nixpkgs.nixlore.dev>
+In-Reply-To: <364904@nixpkgs.nixlore.dev>
+References: <364904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364921#pullrequestreview-2502297908
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364904#issuecomment-2541483213
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: Mic92 <Mic92@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 364904`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python311Packages.google-cloud-shell
+- python311Packages.google-cloud-shell.dist
+- python312Packages.google-cloud-shell
+- python312Packages.google-cloud-shell.dist

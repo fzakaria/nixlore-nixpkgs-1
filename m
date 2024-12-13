@@ -1,17 +1,19 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [24.05] gnomeExtensions: count naming collisions only for the last three shell versions
-Date: Wed, 11 Dec 2024 20:55:35 +0000
-Message-ID: <317201.c2537147079@nixpkgs.nixlore.dev>
-In-Reply-To: <317201@nixpkgs.nixlore.dev>
-References: <317201@nixpkgs.nixlore.dev>
+Subject: Re: Tracking issue: remove `http-parser`
+Date: Fri, 13 Dec 2024 04:49:19 +0000
+Message-ID: <317263.c2540546068@nixpkgs.nixlore.dev>
+In-Reply-To: <317263@nixpkgs.nixlore.dev>
+References: <317263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317201#issuecomment-2537147079
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/317263#issuecomment-2540546068
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems like the intent in backporting was to [allow future updates](https://github.com/NixOS/nixpkgs/pull/314893#issuecomment-2134629855). Might not be relevant at this stage anymore.
-
-Should we close it or is this still important?
+* nodejs's usage of http-parser is now optional, afaict: https://github.com/nodejs/node/issues/31441
+* `purple-matrix` is now deprecated and could probably be dropped, assuming nothing in-tree needs it: https://github.com/matrix-org/purple-matrix?tab=readme-ov-file#update-20220411
+* `zammad` uses a Gem called `http-parser`, which doesn't use the `http-parser` package
+* `python3Packages.bjoern` uses a vendored `http-parser`, which is even more worrying.
+* In `slurm`, `http-parser` is technically optional, but a component cannot be built without it: https://slurm.schedmd.com/quickstart_admin.html#prereqs

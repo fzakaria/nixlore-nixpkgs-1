@@ -1,22 +1,17 @@
-From: "steeleduncan" <steeleduncan@users.noreply.github.com>
+From: "lostmsu" <lostmsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] repomix: init at 0.2.6
-Date: Fri, 13 Dec 2024 23:37:12 +0000
-Message-ID: <365006.rc1884651478@nixpkgs.nixlore.dev>
-In-Reply-To: <365006.patch.f3b4ae748dca@nixpkgs.nixlore.dev>
-References: <365006@nixpkgs.nixlore.dev> <365006.patch.f3b4ae748dca@nixpkgs.nixlore.dev>
+Subject: Re: Nix-rebuild fail: error: attribute 'man' missing
+Date: Fri, 13 Dec 2024 23:37:37 +0000
+Message-ID: <365004.c2542550878@nixpkgs.nixlore.dev>
+In-Reply-To: <365004@nixpkgs.nixlore.dev>
+References: <365004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365006#discussion_r1884651478
-X-GitHub-Login: steeleduncan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365004#issuecomment-2542550878
+X-GitHub-Login: lostmsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -22384,6 +22384,11 @@
->      github = "thilobillerbeck";
->      githubId = 7442383;
->    };
-> +  thinnerthinker = {
+@Ben9986 here: https://gist.github.com/lostmsu/fc63b707674ce1e9b3ff8dbca454fc6a
 
-changes to the maintainer file should be in a separate commit titled `thinnerthinker`. That commit should preceed the commit adding the package
+I don't think I made any changes to the config.

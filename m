@@ -1,58 +1,39 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/11] pantheon.elementary-settings-daemon: 8.1.0 -> 8.1.1
-Date: Fri, 13 Dec 2024 15:30:11 +0000
-Message-ID: <364951.patch.11c06cbb2568@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/11] pantheon.appcenter: 8.0.0 -> 8.0.1
+Date: Fri, 13 Dec 2024 15:30:12 +0000
+Message-ID: <364951.patch.5359b7061466@nixpkgs.nixlore.dev>
 In-Reply-To: <364951@nixpkgs.nixlore.dev>
 References: <364951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364951/commits/11c06cbb25682d445ee1af5a8b71af313d2397c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364951/commits/5359b7061466baeec406d4679d6b008bb0e23ed0
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/elementary/settings-daemon/compare/8.1.0...8.1.1
+https://github.com/elementary/appcenter/compare/8.0.0...8.0.1
 ---
- .../elementary-settings-daemon/default.nix         | 14 ++------------
- 1 file changed, 2 insertions(+), 12 deletions(-)
+ pkgs/desktops/pantheon/apps/appcenter/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/services/elementary-settings-daemon/default.nix b/pkgs/desktops/pantheon/services/elementary-settings-daemon/default.nix
-index 3252834c8433..5d2052b055f7 100644
---- a/pkgs/desktops/pantheon/services/elementary-settings-daemon/default.nix
-+++ b/pkgs/desktops/pantheon/services/elementary-settings-daemon/default.nix
-@@ -2,7 +2,6 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
--  fetchpatch,
-   nix-update-script,
-   meson,
-   ninja,
-@@ -27,24 +26,15 @@
+diff --git a/pkgs/desktops/pantheon/apps/appcenter/default.nix b/pkgs/desktops/pantheon/apps/appcenter/default.nix
+index cddec98892f4..eebd9fc55bdc 100644
+--- a/pkgs/desktops/pantheon/apps/appcenter/default.nix
++++ b/pkgs/desktops/pantheon/apps/appcenter/default.nix
+@@ -26,13 +26,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "elementary-settings-daemon";
--  version = "8.1.0";
-+  version = "8.1.1";
+   pname = "appcenter";
+-  version = "8.0.0";
++  version = "8.0.1";
  
    src = fetchFromGitHub {
      owner = "elementary";
-     repo = "settings-daemon";
+     repo = pname;
      rev = version;
--    sha256 = "sha256-w5dRQPRsM52wqusTLLPmKmVwoBFS+pHOokfDmCDxVWM=";
-+    sha256 = "sha256-HOmV3RBVn8xah/Bzt7OOXVE145uwn1SEFzvcVSLMHtE=";
+-    hash = "sha256-j2S8E/sdtkir3lhN1yg4qOjcvxlriXpapsPuANPqhcc=";
++    hash = "sha256-1YZ7vtPPTYI4w9zTxXVzmcdDJNOLqFlSRfnxy5aBZTo=";
    };
  
--  patches = [
--    # Fix build with fwupd 2.0.0
--    # https://github.com/elementary/settings-daemon/pull/169
--    (fetchpatch {
--      url = "https://github.com/elementary/settings-daemon/commit/f9f9e6c49ef89451ad45aa8314769a0358a5e481.patch";
--      hash = "sha256-zLONUqRwODK3JXaoymztEfOIJONJpwcTp5AWv0Vl+EI=";
--    })
--  ];
--
    nativeBuildInputs = [
-     desktop-file-utils
-     gobject-introspection

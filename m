@@ -1,56 +1,43 @@
 From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] n8n: cleanup
-Date: Fri, 13 Dec 2024 15:19:08 +0000
-Message-ID: <364947.patch.e426adf4b63d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] n8n: remove unnecessary files
+Date: Fri, 13 Dec 2024 15:19:09 +0000
+Message-ID: <364947.patch.2b4adf795fa2@nixpkgs.nixlore.dev>
 In-Reply-To: <364947@nixpkgs.nixlore.dev>
 References: <364947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364947/commits/e426adf4b63d61152bb8a066c4d264eec84d933c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364947/commits/2b4adf795fa2ae424c9a77da5544d21d3839ed62
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/n8/n8n/package.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ pkgs/by-name/n8/n8n/package.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/n8/n8n/package.nix b/pkgs/by-name/n8/n8n/package.nix
-index ccb07376bbf7..248933811cfa 100644
+index 248933811cfa..824c99e6f8f8 100644
 --- a/pkgs/by-name/n8/n8n/package.nix
 +++ b/pkgs/by-name/n8/n8n/package.nix
-@@ -7,7 +7,6 @@
-   pnpm,
-   python3,
-   node-gyp,
--  cacert,
-   xcbuild,
-   libkrb5,
-   libmongocrypt,
-@@ -22,7 +21,7 @@ stdenv.mkDerivation (finalAttrs: {
-   src = fetchFromGitHub {
-     owner = "n8n-io";
-     repo = "n8n";
--    rev = "n8n@${finalAttrs.version}";
-+    tag = "n8n@${finalAttrs.version}";
-     hash = "sha256-GIA2y81nuKWe1zuZQ99oczQtQWStyT1Qh3bZ1oe8me4=";
-   };
+@@ -58,13 +58,17 @@ stdenv.mkDerivation (finalAttrs: {
+   '';
  
-@@ -35,7 +34,6 @@ stdenv.mkDerivation (finalAttrs: {
-     pnpm.configHook
-     python3 # required to build sqlite3 bindings
-     node-gyp # required to build sqlite3 bindings
--    cacert # required for rustls-native-certs (dependency of turbo build tool)
-     makeWrapper
-   ] ++ lib.optional stdenv.hostPlatform.isDarwin [ xcbuild ];
+   preInstall = ''
+-    echo "Removing non-deterministic files"
++    echo "Removing non-deterministic and unnecessary files"
  
-@@ -95,7 +93,7 @@ stdenv.mkDerivation (finalAttrs: {
-       Easily automate tasks across different services.
-     '';
-     homepage = "https://n8n.io";
--    changelog = "https://github.com/n8n-io/n8n/releases/tag/${finalAttrs.src.rev}";
-+    changelog = "https://github.com/n8n-io/n8n/releases/tag/n8n@${finalAttrs.version}";
-     maintainers = with lib.maintainers; [
-       gepbird
-     ];
+-    rm -r $(find -type d -name .turbo)
++    find -type d -name .turbo -exec rm -rf {} +
+     rm node_modules/.modules.yaml
+     rm packages/nodes-base/dist/types/nodes.json
+ 
+-    echo "Removed non-deterministic files"
++    pnpm --ignore-scripts prune --prod
++    find -type f \( -name "*.ts" -o -name "*.map" \) -exec rm -rf {} +
++    rm -rf node_modules/.pnpm/{typescript*,prettier*}
++
++    echo "Removed non-deterministic and unnecessary files"
+   '';
+ 
+   installPhase = ''

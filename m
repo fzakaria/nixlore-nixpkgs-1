@@ -1,55 +1,42 @@
-From: "msfjarvis" <msfjarvis@users.noreply.github.com>
+From: "Harsh Shandilya" <me@msfjarvis.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gradle: add support for the new file events library
-Date: Fri, 13 Dec 2024 11:16:29 +0000
-Message-ID: <364871@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gradle: remove unused jdk11 argument
+Date: Fri, 13 Dec 2024 11:16:30 +0000
+Message-ID: <364871.patch.bc1dc4c6db39@nixpkgs.nixlore.dev>
+In-Reply-To: <364871@nixpkgs.nixlore.dev>
+References: <364871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364871
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364871/commits/bc1dc4c6db3904926a254b58a235f75893646045
 X-GitHub-Login: msfjarvis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Gradle 8.12 (currently in release candidate phase) switches from the old file-events library to a [new one](https://github.com/gradle/gradle-fileevents) that has a different name. The update is yet to land in Nixpkgs but this prepares us in advance.
-
-I've tested that I can build Gradle 8.12 RC1 with this change by adding the following to `all-packages.nix`:
-```nix
-gradle_8_12 = wrapGradle (callPackage (gradleGen { version = "8.12-rc-1"; hash = "sha256-TZ161M+IQvJ5ZJIT0vh9j36aA651rEOJUXqldLFASyo="; defaultJava = jdk23; }) {}) null;
-```
-I've also confirmed that Gradle 7 and 8 continue to build as before, I have `nixpkgs-review` still running just in case I've angered the gods somehow.
-
-Looks like this PR will conflict with #356109 so I'm okay to wait it out if that is going to be merged soon.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/build-managers/gradle/default.nix | 2 +-
+ pkgs/top-level/all-packages.nix                          | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/364871
-base-commit: 5800c4e1f0876c03e7eb59aeb7bbbbf49475de49
+diff --git a/pkgs/development/tools/build-managers/gradle/default.nix b/pkgs/development/tools/build-managers/gradle/default.nix
+index 5f34894e8dc3..9c2eb8517907 100644
+--- a/pkgs/development/tools/build-managers/gradle/default.nix
++++ b/pkgs/development/tools/build-managers/gradle/default.nix
+@@ -1,4 +1,4 @@
+-{ jdk11, jdk17, jdk21 }:
++{ jdk17, jdk21 }:
+ 
+ rec {
+   gen =
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9a81e3ccada7..5bc05229965c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8182,7 +8182,7 @@ with pkgs;
+ 
+   gnumake = callPackage ../development/tools/build-managers/gnumake { };
+   gradle-packages = import ../development/tools/build-managers/gradle {
+-    inherit jdk11 jdk17 jdk21;
++    inherit jdk17 jdk21;
+   };
+   gradleGen = gradle-packages.gen;
+   wrapGradle = callPackage gradle-packages.wrapGradle { };

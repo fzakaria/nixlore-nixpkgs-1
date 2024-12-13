@@ -1,15 +1,17 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "DavHau" <DavHau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] woodpecker-server: 2.7.3 -> 2.8.0
-Date: Fri, 13 Dec 2024 04:48:18 +0000
-Message-ID: <364524.merged.1734065298@nixpkgs.nixlore.dev>
-In-Reply-To: <364524@nixpkgs.nixlore.dev>
-References: <364524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos: add option `hardware.enableAllHardware`
+Date: Fri, 13 Dec 2024 05:10:40 +0000
+Message-ID: <364479.rc1883301681@nixpkgs.nixlore.dev>
+In-Reply-To: <364479.rc1882266423@nixpkgs.nixlore.dev>
+References: <364479@nixpkgs.nixlore.dev> <364479.rc1882266423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364524
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364479#discussion_r1883301681
+X-GitHub-Login: DavHau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2cf707c042986bb0093791be0eaf3ad008035cf6.
+> diff --git a/nixos/modules/profiles/all-hardware.nix b/nixos/modules/profiles/all-hardware.nix
+
+I lean towards not doing that, as this would make a lot of noise, while there is no real need to deprecate it.

@@ -1,15 +1,25 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calibre: 7.21.0 -> 7.22.0
-Date: Fri, 13 Dec 2024 03:05:13 +0000
-Message-ID: <362473.merged.1734059113@nixpkgs.nixlore.dev>
-In-Reply-To: <362473@nixpkgs.nixlore.dev>
-References: <362473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] megacmd: add ffmpeg and freeimage support; add darwin support
+Date: Fri, 13 Dec 2024 06:42:42 +0000
+Message-ID: <362308.c2540663819@nixpkgs.nixlore.dev>
+In-Reply-To: <362308@nixpkgs.nixlore.dev>
+References: <362308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362473
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362308#issuecomment-2540663819
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 123d780a895647c7378c98d4a5774bc541df7245.
+```
+In file included from ./include/mega/types.h:45,
+                 from ./include/mega/proxy.h:25,
+                 from ./include/mega/osx/osxutils.h:4,
+                 from src/osx/osxutils.mm:1:
+./include/mega/posix/megasys.h:116:10: fatal error: curl/curl.h: No such file or directory
+  116 | #include <curl/curl.h>
+      |          ^~~~~~~~~~~~~
+compilation terminated.
+```
+This is truly curious. Help needed.

@@ -1,28 +1,27 @@
-From: "ThinkChaos" <ThinkChaos@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] {apache,caddy,nginx}: not "before" ACME certs using DNS validation
-Date: Fri, 06 Dec 2024 03:18:37 +0000
-Message-ID: <336412.rc1872515362@nixpkgs.nixlore.dev>
-In-Reply-To: <336412.rc1864246934@nixpkgs.nixlore.dev>
-References: <336412@nixpkgs.nixlore.dev> <336412.rc1864246934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nix: move nix.nixPath into nix.settings.nix-path
+Date: Fri, 13 Dec 2024 13:48:45 +0000
+Message-ID: <336545.rc1883964113@nixpkgs.nixlore.dev>
+In-Reply-To: <336545.rc1730395693@nixpkgs.nixlore.dev>
+References: <336545@nixpkgs.nixlore.dev> <336545.rc1730395693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336412#discussion_r1872515362
-X-GitHub-Login: ThinkChaos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/336545#discussion_r1883964113
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/apache-httpd/default.nix b/nixos/modules/services/web-servers/apache-httpd/default.nix
-> @@ -641,10 +643,10 @@ in
->          '';
->        }
->      ] ++ map (name: mkCertOwnershipAssertion {
-> -      inherit (cfg) group user;
->        cert = config.security.acme.certs.${name};
->        groups = config.users.groups;
-> -    }) dependentCertNames;
-> +      services = [ config.systemd.services.httpd ] ++ lib.optional (vhostCertNames != []) config.systemd.services.httpd-config-reload;
+> diff --git a/nixos/modules/config/nix.nix b/nixos/modules/config/nix.nix
+> @@ -221,6 +221,32 @@ in
+> [...]
+> +              '';
+> +              description = ''
+> +                The default Nix expression search path, used by the Nix
+> +                evaluator to look up paths enclosed in angle brackets
+> +                (e.g. `<nixpkgs>`).
+> +              '';
+> +            };
+> +
 
-I opened a simple PR to fix just the assert message: https://github.com/NixOS/nixpkgs/pull/362271
-
-I didn't take your commit, instead made a PR to go a step further and remove the `*-config-reload` services: https://github.com/NixOS/nixpkgs/pull/362296
+Good catch. This makes the change actually quite small in the end.

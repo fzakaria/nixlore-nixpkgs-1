@@ -1,27 +1,17 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pycdc: init at 0-unstable-2024-10-13
-Date: Fri, 13 Dec 2024 22:05:11 +0000
-Message-ID: <364760.rc1884592482@nixpkgs.nixlore.dev>
-In-Reply-To: <364760.rc1883350781@nixpkgs.nixlore.dev>
-References: <364760@nixpkgs.nixlore.dev> <364760.rc1883350781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oscavmgr: 0.4.2 -> 0.4.3
+Date: Fri, 13 Dec 2024 22:05:12 +0000
+Message-ID: <364959.c2542456497@nixpkgs.nixlore.dev>
+In-Reply-To: <364959@nixpkgs.nixlore.dev>
+References: <364959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364760#discussion_r1884592482
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364959#issuecomment-2542456497
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/py/pycdc/package.nix b/pkgs/by-name/py/pycdc/package.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +    repo = "pycdc";
-> +    rev = "5e1c4037a96b966e4e6728c55b2d7ee8076a13c3";
-> +    hash = "sha256-c/mfM2I8Rw136aQ3IAQOkkrOEtZ5LC/xKuWXzCItW2w=";
-> +  };
-> +
-> +  nativeBuildInputs = [ cmake ];
-> +
-> +  meta = with lib; {
+Don't really have a way to test it but I took a glance at the diff between the versions and it looks sane.
 
-cant fix everything everywhere,  one package at the time :-)
+@NixOS/nixpkgs-merge-bot merge

@@ -1,25 +1,19 @@
-From: "ob7" <ob7@users.noreply.github.com>
+From: "Thra11" <Thra11@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/xserver: warn about `services.xserver.autorun` needing multiple steps to take effect
-Date: Fri, 13 Dec 2024 09:58:34 +0000
-Message-ID: <362902.rc1883669699@nixpkgs.nixlore.dev>
-In-Reply-To: <362902.rc1874564122@nixpkgs.nixlore.dev>
-References: <362902@nixpkgs.nixlore.dev> <362902.rc1874564122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libpostal: Use real 1.1 release, add data files and enable tests
+Date: Fri, 13 Dec 2024 17:41:33 +0000
+Message-ID: <362841.r2502822094@nixpkgs.nixlore.dev>
+In-Reply-To: <362841@nixpkgs.nixlore.dev>
+References: <362841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362902#discussion_r1883669699
-X-GitHub-Login: ob7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362841#pullrequestreview-2502822094
+X-GitHub-Login: Thra11
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/xserver.nix b/nixos/modules/services/x11/xserver.nix
-> @@ -220,6 +220,11 @@ in
->          default = true;
->          description = ''
->            Whether to start the X server automatically.
-> +
-> +          ::: {.note}
-> +          If false, `systemd.defaultUnit = lib.mkForce "multi-user.target";`
-> +          may need to be set for this option to take effect.
+Approved.
 
-https://github.com/NixOS/nixpkgs/pull/362902#issuecomment-2541032437
+Looks good to me. Thanks!
+
+Reviewed-by: Thra11 <Thra11@users.noreply.github.com>

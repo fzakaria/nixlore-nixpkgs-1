@@ -1,17 +1,15 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "michaelglass" <michaelglass@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] organicmaps: 2024.11.12-7 -> 2024.11.27-12
-Date: Fri, 13 Dec 2024 16:41:25 +0000
-Message-ID: <364615.r2502704769@nixpkgs.nixlore.dev>
-In-Reply-To: <364615@nixpkgs.nixlore.dev>
-References: <364615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mydumper: 0.16.9-1 -> 0.17.0-1
+Date: Fri, 13 Dec 2024 16:42:27 +0000
+Message-ID: <364864.c2541838751@nixpkgs.nixlore.dev>
+In-Reply-To: <364864@nixpkgs.nixlore.dev>
+References: <364864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364615#pullrequestreview-2502704769
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364864#issuecomment-2541838751
+X-GitHub-Login: michaelglass
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: fgaz <fgaz@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge

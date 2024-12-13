@@ -1,15 +1,26 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libfmvoice: 0-unstable-2024-11-08 -> 0-unstable-2024-12-11
-Date: Fri, 13 Dec 2024 14:47:22 +0000
-Message-ID: <364919.merged.1734101242@nixpkgs.nixlore.dev>
-In-Reply-To: <364919@nixpkgs.nixlore.dev>
-References: <364919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] fsautocomplete: 0.73.2 -> 0.75.0
+Date: Fri, 13 Dec 2024 14:47:37 +0000
+Message-ID: <364736.c2541619780@nixpkgs.nixlore.dev>
+In-Reply-To: <364736@nixpkgs.nixlore.dev>
+References: <364736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364919
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364736#issuecomment-2541619780
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ae599fb94b578271278ab8870c392655b52013a3.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 364736`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- fsautocomplete

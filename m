@@ -1,17 +1,17 @@
-From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: boot.zfs.extraPools doesn't work after merge of #352391
-Date: Fri, 13 Dec 2024 19:24:22 +0000
-Message-ID: <364995.c2542103470@nixpkgs.nixlore.dev>
-In-Reply-To: <364995@nixpkgs.nixlore.dev>
-References: <364995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rops: init at 0.1.4
+Date: Fri, 13 Dec 2024 19:24:39 +0000
+Message-ID: <364869.r2502978929@nixpkgs.nixlore.dev>
+In-Reply-To: <364869@nixpkgs.nixlore.dev>
+References: <364869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/364995#issuecomment-2542103470
-X-GitHub-Login: surfaceflinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364869#pullrequestreview-2502978929
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diffed both builds and the entire `/etc/systemd/system/zfs-import.target.requires/` directory is missing after merge
+Approved.
 
-`/etc/systemd/system/zfs-import-*.service@` files do exist on both builds
+Reviewed-by: ghost <ghost@users.noreply.github.com>

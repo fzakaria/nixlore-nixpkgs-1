@@ -1,64 +1,35 @@
 From: "quinneden" <quinnyxboy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] betterdisplaycli: init at v1.0.1
-Date: Fri, 13 Dec 2024 05:44:40 +0000
-Message-ID: <364804.patch.f0d443e3c8ba@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] maintainers: add quinneden
+Date: Fri, 13 Dec 2024 05:44:41 +0000
+Message-ID: <364804.patch.14e2545991a9@nixpkgs.nixlore.dev>
 In-Reply-To: <364804@nixpkgs.nixlore.dev>
 References: <364804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364804/commits/f0d443e3c8ba2fd7dc100ecefab1d839eecd08dd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364804/commits/14e2545991a9ca7dccd64e3fd65676fe68bf09a1
 X-GitHub-Login: quinneden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/be/betterdisplaycli/package.nix | 39 ++++++++++++++++++++
- 1 file changed, 39 insertions(+)
- create mode 100644 pkgs/by-name/be/betterdisplaycli/package.nix
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/by-name/be/betterdisplaycli/package.nix b/pkgs/by-name/be/betterdisplaycli/package.nix
-new file mode 100644
-index 000000000000..74ce4fe27d0f
---- /dev/null
-+++ b/pkgs/by-name/be/betterdisplaycli/package.nix
-@@ -0,0 +1,39 @@
-+{
-+  fetchFromGitHub,
-+  lib,
-+  nix-update-script,
-+  stdenv,
-+  swift,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "betterdisplaycli";
-+  version = "1.0.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "waydabber";
-+    repo = "betterdisplaycli";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-rfJDoPzIsBaKkGhgsGciErAoDycMDojxjYnT+oQZjnA=";
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 5983b712b81f..c88c21502df0 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -18361,6 +18361,12 @@
+     githubId = 1332289;
+     name = "Quentin Machu";
+   };
++  quinneden = {
++    email = "quinnyxboy@gmail.com";
++    github = "Quinn Edenfield";
++    githubId = 125415641;
++    name = "Quinn Edenfield";
 +  };
-+
-+  buildInputs = [ swift ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+    mkdir -p $out/bin
-+    cp betterdisplaycli $out/bin
-+    runHook postInstall
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Simple CLI access for BetterDisplay";
-+    homepage = "https://github.com/waydabber/betterdisplaycli";
-+    license = lib.licenses.mit;
-+    mainProgram = "betterdisplaycli";
-+    maintainers = [ ];
-+    platforms = [ "aarch64-darwin" ];
-+  };
-+})
+   quincepie = {
+     email = "flaky@quincepie.dev";
+     github = "Quince-Pie";

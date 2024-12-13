@@ -1,36 +1,27 @@
-From: "felbinger" <felbinger@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: part-db
-Date: Fri, 13 Dec 2024 12:38:21 +0000
-Message-ID: <364907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnucash: add libsecret to support db password storage in keychain
+Date: Fri, 13 Dec 2024 12:40:03 +0000
+Message-ID: <364868.c2541369921@nixpkgs.nixlore.dev>
+In-Reply-To: <364868@nixpkgs.nixlore.dev>
+References: <364868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/364907
-X-GitHub-Login: felbinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364868#issuecomment-2541369921
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Project description
+Before
 
-Part-DB is an Open source inventory management system for your electronic components
+```
+-- Checking for module 'libsecret-1>=0.18'
+--   No package 'libsecret-1' found
+```
 
-## Metadata
+After
 
-* homepage URL: https://docs.part-db.de/
-* source URL: https://github.com/Part-DB/Part-DB-server
-* license: `agpl3Only`
-* platforms: unix, linux
-
----
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/364907
+```
+-- Checking for module 'libsecret-1>=0.18'
+--   Found libsecret-1, version 0.21.4
+```

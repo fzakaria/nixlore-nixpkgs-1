@@ -1,47 +1,23 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "szlend" <szlend@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] firefox-bin, thunderbird-bin: tweak updater's formatting
-Date: Fri, 13 Dec 2024 07:24:40 +0000
-Message-ID: <364828.patch.ee493425f05a@nixpkgs.nixlore.dev>
-In-Reply-To: <364828@nixpkgs.nixlore.dev>
-References: <364828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: update reference to Hydra-built architectures
+Date: Fri, 13 Dec 2024 07:28:34 +0000
+Message-ID: <364826.rc1883480692@nixpkgs.nixlore.dev>
+In-Reply-To: <364826.patch.d6373fecb3b1@nixpkgs.nixlore.dev>
+References: <364826@nixpkgs.nixlore.dev> <364826.patch.d6373fecb3b1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364828/commits/ee493425f05a6fd4adc307a4c8c277dc4a903d8a
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364826#discussion_r1883480692
+X-GitHub-Login: szlend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This tiny change should make the result nixfmt-conformant.
+> diff --git a/doc/preface.chapter.md b/doc/preface.chapter.md
+> @@ -42,7 +42,7 @@ shows the status of tests for the `nixpkgs-unstable` channel.
+>  
+>  The tests are conducted by a cluster called [Hydra](https://nixos.org/hydra/),
+>  which also builds binary packages from the Nix expressions in Nixpkgs for
+> -`x86_64-linux`, `i686-linux` and `x86_64-darwin`.
+> +`x86_64-linux`, `i686-linux` and `aarch64-darwin`.
 
-(cherry picked from commit 3067835b64aea64d029d989f9414141125d61f0c)
----
- pkgs/applications/networking/browsers/firefox-bin/update.nix   | 3 ++-
- .../networking/mailreaders/thunderbird-bin/release_sources.nix | 2 +-
- 2 files changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/firefox-bin/update.nix b/pkgs/applications/networking/browsers/firefox-bin/update.nix
-index 3934fe5610ff..6f8448a18a30 100644
---- a/pkgs/applications/networking/browsers/firefox-bin/update.nix
-+++ b/pkgs/applications/networking/browsers/firefox-bin/update.nix
-@@ -79,7 +79,8 @@ writeScript "update-${pname}" ''
-                  tr " " ":"`; do
-       # create an entry for every locale
-       cat >> $tmpfile <<EOF
--      { url = "$url$version/`echo $line | cut -d":" -f3`";
-+      {
-+        url = "$url$version/`echo $line | cut -d":" -f3`";
-         locale = "`echo $line | cut -d":" -f3 | sed "s/$arch\///" | sed "s/\/.*//"`";
-         arch = "$arch";
-         sha256 = "`echo $line | cut -d":" -f1`";
-diff --git a/pkgs/applications/networking/mailreaders/thunderbird-bin/release_sources.nix b/pkgs/applications/networking/mailreaders/thunderbird-bin/release_sources.nix
-index 78c56f5a1ab0..76255bea585b 100644
---- a/pkgs/applications/networking/mailreaders/thunderbird-bin/release_sources.nix
-+++ b/pkgs/applications/networking/mailreaders/thunderbird-bin/release_sources.nix
-@@ -793,5 +793,5 @@
-       arch = "linux-i686";
-       sha256 = "f3ba1f101bc1cc33fbca683c2d3999e5ee24790a8492f08fd7cfeaea9d451ae5";
-     }
--    ];
-+  ];
- }
+I don't think this is related to the change in https://github.com/NixOS/nixpkgs/pull/361521 which is just for building cross toolchains. This should probably mention all 4 platforms since we still build and cache `x86_64-darwin`.

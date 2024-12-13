@@ -1,38 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gr-framework: 0.73.8 -> 0.73.10
-Date: Fri, 13 Dec 2024 20:24:54 +0000
-Message-ID: <365015.patch.d61d83868901@nixpkgs.nixlore.dev>
-In-Reply-To: <365015@nixpkgs.nixlore.dev>
-References: <365015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oversteer: fix udev rule package paths
+Date: Fri, 13 Dec 2024 20:25:39 +0000
+Message-ID: <364728.rc1884505677@nixpkgs.nixlore.dev>
+In-Reply-To: <364728.patch.41135a0fd842@nixpkgs.nixlore.dev>
+References: <364728@nixpkgs.nixlore.dev> <364728.patch.41135a0fd842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365015/commits/d61d838689010f121913753782abdbfe02b0eb6d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364728#discussion_r1884505677
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gr/gr-framework/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ov/oversteer/package.nix b/pkgs/by-name/ov/oversteer/package.nix
+> @@ -86,7 +88,9 @@ stdenv.mkDerivation {
+>  
+>    postInstall = ''
+>      substituteInPlace $out/lib/udev/rules.d/* \
+> -      --replace /bin/sh ${bash}/bin/sh
+> +      --replace-warn /bin/sh ${bash}/bin/sh
 
-diff --git a/pkgs/by-name/gr/gr-framework/package.nix b/pkgs/by-name/gr/gr-framework/package.nix
-index a6719d56c1ad..51d63e78d187 100644
---- a/pkgs/by-name/gr/gr-framework/package.nix
-+++ b/pkgs/by-name/gr/gr-framework/package.nix
-@@ -22,13 +22,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gr-framework";
--  version = "0.73.8";
-+  version = "0.73.10";
- 
-   src = fetchFromGitHub {
-     owner = "sciapp";
-     repo = "gr";
-     rev = "v${version}";
--    hash = "sha256-6RgNFGRprke7AUu24VS9iYUcWMWJ/DQ/LIvleyQgza4=";
-+    hash = "sha256-vCcXWgoaWcaNRgIk9CrXp8eTII/CBOHR1iDncC/Cd4k=";
-   };
- 
-   nativeBuildInputs = [
+I thought you said this one could be `--replace-fail`?

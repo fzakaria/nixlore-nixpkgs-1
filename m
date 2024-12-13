@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] insync: 3.9.3.60019 -> 3.9.4.60020
-Date: Fri, 13 Dec 2024 15:54:25 +0000
-Message-ID: <363380.c2541751199@nixpkgs.nixlore.dev>
-In-Reply-To: <363380@nixpkgs.nixlore.dev>
-References: <363380@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_minetest_/_lunati_5.9.1_=E2=86=92_5.10?=
+Date: Fri, 13 Dec 2024 16:34:55 +0000
+Message-ID: <363254.closed.1734107695@nixpkgs.nixlore.dev>
+In-Reply-To: <363254@nixpkgs.nixlore.dev>
+References: <363254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363380#issuecomment-2541751199
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/363254
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2146
+Closed as not planned.

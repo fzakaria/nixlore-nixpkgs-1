@@ -1,89 +1,17 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "daniel-fahey" <daniel-fahey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/firmware: make compression configurable
-Date: Fri, 13 Dec 2024 13:46:45 +0000
-Message-ID: <364924.patch.0a9dd5612dbd@nixpkgs.nixlore.dev>
-In-Reply-To: <364924@nixpkgs.nixlore.dev>
-References: <364924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protonmail-bridge: 3.15.0 -> 3.15.1
+Date: Fri, 13 Dec 2024 13:47:20 +0000
+Message-ID: <364665.r2502338844@nixpkgs.nixlore.dev>
+In-Reply-To: <364665@nixpkgs.nixlore.dev>
+References: <364665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364924/commits/0a9dd5612dbd6c574628618d2294c5d141b3ab1c
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364665#pullrequestreview-2502338844
+X-GitHub-Login: daniel-fahey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In nixos-images for nixos-anywhere, we optimize for the smallest
-possible image size because our installer is loaded into RAM.
----
- nixos/modules/services/hardware/udev.nix | 44 +++++++++++++++++++-----
- 1 file changed, 35 insertions(+), 9 deletions(-)
+Approved.
 
-diff --git a/nixos/modules/services/hardware/udev.nix b/nixos/modules/services/hardware/udev.nix
-index a532f629efd0..b0c68c41cd1c 100644
---- a/nixos/modules/services/hardware/udev.nix
-+++ b/nixos/modules/services/hardware/udev.nix
-@@ -162,15 +162,9 @@ let
-     '';
- 
-   compressFirmware = firmware:
--    let
--      inherit (config.boot.kernelPackages) kernelAtLeast;
--    in
--      if ! (firmware.compressFirmware or true) then
--        firmware
--      else
--        if kernelAtLeast "5.19" then pkgs.compressFirmwareZstd firmware
--        else if kernelAtLeast "5.3" then pkgs.compressFirmwareXz firmware
--        else firmware;
-+    if config.hardware.firmwareCompression == "none" || (firmware.compressFirmware or false) == false then firmware
-+    else if config.hardware.firmwareCompression == "zstd" then pkgs.compressFirmwareZstd firmware
-+    else pkgs.compressFirmwareXz firmware;
- 
-   # Udev has a 512-character limit for ENV{PATH}, so create a symlink
-   # tree to work around this.
-@@ -279,6 +273,21 @@ in
-       };
-     };
- 
-+    hardware.firmwareCompression = lib.mkOption {
-+      type = lib.types.enum [ "xz" "zstd" "none" ];
-+      default = if config.boot.kernelPackages.kernelAtLeast "5.19" then "zstd"
-+        else if config.boot.kernelPackages.kernelAtLeast "5.3" then "xz"
-+        else "none";
-+      defaultText = "auto";
-+      description = ''
-+        Whether to compress firmware files.
-+        Defaults depend on the kernel version.
-+        For kernels older than 5.3, firmware files are not compressed.
-+        For kernels 5.3 and newer, firmware files are compressed with xz.
-+        For kernels 5.19 and newer, firmware files are compressed with zstd.
-+      '';
-+    };
-+
-     networking.usePredictableInterfaceNames = lib.mkOption {
-       default = true;
-       type = lib.types.bool;
-@@ -346,6 +355,23 @@ in
- 
-   config = lib.mkIf cfg.enable {
- 
-+    assertions = [
-+      {
-+        assertion = config.hardware.firmwareCompression == "zstd" -> config.boot.kernelPackages.kernelAtLeast "5.19";
-+        message = ''
-+          The firmware compression method is set to zstd, but the kernel version is too old.
-+          The kernel version must be at least 5.3 to use zstd compression.
-+        '';
-+      }
-+      {
-+        assertion = config.hardware.firmwareCompression == "xz" -> config.boot.kernelPackages.kernelAtLeast "5.3";
-+        message = ''
-+          The firmware compression method is set to xz, but the kernel version is too old.
-+          The kernel version must be at least 5.3 to use xz compression.
-+        '';
-+      }
-+    ];
-+
-     services.udev.extraRules = nixosRules;
- 
-     services.udev.packages = [ extraUdevRules extraHwdbFile ];
+Reviewed-by: daniel-fahey <daniel-fahey@users.noreply.github.com>

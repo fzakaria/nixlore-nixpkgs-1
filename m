@@ -1,43 +1,33 @@
 From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] n8n: remove unnecessary files
-Date: Fri, 13 Dec 2024 15:19:09 +0000
-Message-ID: <364947.patch.2b4adf795fa2@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] n8n: speed up fixup phase
+Date: Fri, 13 Dec 2024 15:19:10 +0000
+Message-ID: <364947.patch.d2b3fd14719d@nixpkgs.nixlore.dev>
 In-Reply-To: <364947@nixpkgs.nixlore.dev>
 References: <364947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364947/commits/2b4adf795fa2ae424c9a77da5544d21d3839ed62
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364947/commits/d2b3fd14719d9dd3f043740263321046ac4e1951
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/n8/n8n/package.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ pkgs/by-name/n8/n8n/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/by-name/n8/n8n/package.nix b/pkgs/by-name/n8/n8n/package.nix
-index 248933811cfa..824c99e6f8f8 100644
+index 824c99e6f8f8..90b969fd484a 100644
 --- a/pkgs/by-name/n8/n8n/package.nix
 +++ b/pkgs/by-name/n8/n8n/package.nix
-@@ -58,13 +58,17 @@ stdenv.mkDerivation (finalAttrs: {
-   '';
+@@ -88,7 +88,10 @@ stdenv.mkDerivation (finalAttrs: {
+     updateScript = ./update.sh;
+   };
  
-   preInstall = ''
--    echo "Removing non-deterministic files"
-+    echo "Removing non-deterministic and unnecessary files"
++  # this package has ~80000 files, these take too long and seem to be unnecessary
+   dontStrip = true;
++  dontPatchELF = true;
++  dontRewriteSymlinks = true;
  
--    rm -r $(find -type d -name .turbo)
-+    find -type d -name .turbo -exec rm -rf {} +
-     rm node_modules/.modules.yaml
-     rm packages/nodes-base/dist/types/nodes.json
- 
--    echo "Removed non-deterministic files"
-+    pnpm --ignore-scripts prune --prod
-+    find -type f \( -name "*.ts" -o -name "*.map" \) -exec rm -rf {} +
-+    rm -rf node_modules/.pnpm/{typescript*,prettier*}
-+
-+    echo "Removed non-deterministic and unnecessary files"
-   '';
- 
-   installPhase = ''
+   meta = {
+     description = "Free and source-available fair-code licensed workflow automation tool";

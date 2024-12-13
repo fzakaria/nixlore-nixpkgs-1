@@ -1,42 +1,58 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Anton Mosich" <anton@mosich.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.pyvicare: 2.37.0 -> 2.38.0
+Subject: [PATCH 1/1] addr-book-combine: init at 0-unstable-2022-12-14
 Date: Fri, 13 Dec 2024 12:20:14 +0000
-Message-ID: <364889.patch.1cfdf7ebbba2@nixpkgs.nixlore.dev>
-In-Reply-To: <364889@nixpkgs.nixlore.dev>
-References: <364889@nixpkgs.nixlore.dev>
+Message-ID: <364890.patch.f5125251a726@nixpkgs.nixlore.dev>
+In-Reply-To: <364890@nixpkgs.nixlore.dev>
+References: <364890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364889/commits/1cfdf7ebbba2e31c6e196369afa3ba55344727b4
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364890/commits/f5125251a7268217c9c21ad41af398d81e0d78eb
+X-GitHub-Login: antonmosich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/openviess/PyViCare/compare/refs/tags/2.37.0...2.38.0
-
-Changelog: https://github.com/openviess/PyViCare/releases/tag/2.38.0
+Co-authored-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
- pkgs/development/python-modules/pyvicare/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ad/addr-book-combine/package.nix | 32 +++++++++++++++++++
+ 1 file changed, 32 insertions(+)
+ create mode 100644 pkgs/by-name/ad/addr-book-combine/package.nix
 
-diff --git a/pkgs/development/python-modules/pyvicare/default.nix b/pkgs/development/python-modules/pyvicare/default.nix
-index 9fa7ed9030d1..c292d4f03ae8 100644
---- a/pkgs/development/python-modules/pyvicare/default.nix
-+++ b/pkgs/development/python-modules/pyvicare/default.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage rec {
-   pname = "pyvicare";
--  version = "2.37.0";
-+  version = "2.38.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "openviess";
-     repo = "PyViCare";
-     rev = "refs/tags/${version}";
--    hash = "sha256-v+fRlyR4UZJs3yVFSaJfExFDOHVxOA0aCEXEbTxyZ7E=";
-+    hash = "sha256-LxQaqT4NwJxyyZ3XB14DPM8ASqem3Yb7J7HLswZ8bE4=";
-   };
- 
-   postPatch = ''
+diff --git a/pkgs/by-name/ad/addr-book-combine/package.nix b/pkgs/by-name/ad/addr-book-combine/package.nix
+new file mode 100644
+index 000000000000..23f69f5e24d7
+--- /dev/null
++++ b/pkgs/by-name/ad/addr-book-combine/package.nix
+@@ -0,0 +1,32 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromSourcehut,
++  nix-update-script,
++}:
++buildGoModule {
++  pname = "addr-book-combine";
++  version = "0-unstable-2022-12-14";
++
++  src = fetchFromSourcehut {
++    owner = "~jcc";
++    repo = "addr-book-combine";
++    rev = "11696f4726b981c774ad1d4858f1a935ac71e9ac";
++    hash = "sha256-SENur3p5LxMNnjo/+qiVdrEs+i+rI1PT1wYYdLLqWrg=";
++  };
++
++  vendorHash = null;
++
++  passthru.updateScript = nix-update-script {
++    extraArgs = [ "--version=branch" ];
++  };
++
++  meta = {
++    description = "Combine multiple aerc-style address books into a single address book";
++    homepage = "https://jasoncarloscox.com/creations/addr-book-combine/";
++    downloadPage = "https://git.sr.ht/~jcc/addr-book-combine";
++    license = lib.licenses.gpl3Only;
++    mainProgram = "addr-book-combine";
++    maintainers = with lib.maintainers; [ antonmosich ];
++  };
++}

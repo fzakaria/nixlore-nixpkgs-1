@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] lib/types: init {types.attrsWith}
-Date: Thu, 12 Dec 2024 15:42:22 +0000
-Message-ID: <354738.c2539321173@nixpkgs.nixlore.dev>
-In-Reply-To: <354738@nixpkgs.nixlore.dev>
-References: <354738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zsh: only run shell initialization in /etc/zshenv when RCs are enabled
+Date: Fri, 13 Dec 2024 12:53:29 +0000
+Message-ID: <354559.c2541402371@nixpkgs.nixlore.dev>
+In-Reply-To: <354559@nixpkgs.nixlore.dev>
+References: <354559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354738#issuecomment-2539321173
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354559#issuecomment-2541402371
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> so that it is possible to use `zsh -f` to get a subshell without NixOS' initialization.
 
-https://discourse.nixos.org/t/use-cases-of-option-type-internals/57317/1
+Those shells would still have a parent process with all the required envs, right? Otherwise things will probably break on NixOS.
+
+How does that interact with updates? Would we then need to re-open all shells or even relog to get new envs?

@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] strawberry: 1.2.2 -> 1.2.3
-Date: Fri, 13 Dec 2024 23:17:54 +0000
-Message-ID: <365048.patch.0e67a90615b1@nixpkgs.nixlore.dev>
-In-Reply-To: <365048@nixpkgs.nixlore.dev>
-References: <365048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPluginsUpdater: run using @r-ryantm
+Date: Fri, 13 Dec 2024 23:20:18 +0000
+Message-ID: <364758.c2542537142@nixpkgs.nixlore.dev>
+In-Reply-To: <364758@nixpkgs.nixlore.dev>
+References: <364758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365048/commits/0e67a90615b1eae601f02af6b57cc3718ead1b34
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364758#issuecomment-2542537142
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/strawberry/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+>  r-ryantm doesn't open a PR if it triggers more than 100 rebuilds.
 
-diff --git a/pkgs/applications/audio/strawberry/default.nix b/pkgs/applications/audio/strawberry/default.nix
-index bd85eef99f50..98b2f1311a00 100644
---- a/pkgs/applications/audio/strawberry/default.nix
-+++ b/pkgs/applications/audio/strawberry/default.nix
-@@ -40,13 +40,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "strawberry";
--  version = "1.2.2";
-+  version = "1.2.3";
- 
-   src = fetchFromGitHub {
-     owner = "jonaski";
-     repo = pname;
-     rev = version;
--    hash = "sha256-X752GsP2b7rumQHzw52zI7PeE8tdM9Scgl3nHVcpO/s=";
-+    hash = "sha256-90gnPw21oBHrRslJmB2hUId0WI7Gf+I4bvdS+dvAHdI=";
-   };
- 
-   # the big strawberry shown in the context menu is *very* much in your face, so use the grey version instead
+This only applies to `buildPythonPackages`. The only other rebuild condition is if a PR causes > 500 rebuilds on x86_64-linux it will open the PR on staging instead of master.

@@ -1,19 +1,15 @@
-From: "arthsmn" <arthsmn@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Module request: programs.librewolf
-Date: Fri, 13 Dec 2024 14:10:58 +0000
-Message-ID: <364819.c2541547472@nixpkgs.nixlore.dev>
-In-Reply-To: <364819@nixpkgs.nixlore.dev>
-References: <364819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snipaste: 2.10.2 -> 2.10.3
+Date: Fri, 13 Dec 2024 14:11:50 +0000
+Message-ID: <364747.merged.1734099110@nixpkgs.nixlore.dev>
+In-Reply-To: <364747@nixpkgs.nixlore.dev>
+References: <364747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/364819#issuecomment-2541547472
-X-GitHub-Login: arthsmn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364747
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> have you tried using the firefox config and then adding `programs.firefox.package = pkgs.librewolf;`? I think that might just do what you want to achieve
-> 
-> Note: I haven't tried this myself but I think this should work
-
-Librewolf does read Firefox's default policy file (`/etc/firefox/policies.json`), so this should work.
+Merged into master as 5e3d949227e3ba7f636690a05127bae2d140116b.

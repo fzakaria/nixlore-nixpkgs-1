@@ -1,43 +1,47 @@
 From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] vrcadvert: add version checking
-Date: Fri, 13 Dec 2024 20:02:45 +0000
-Message-ID: <365007.patch.32d09a7f4a8f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] vrcadvert: add update script
+Date: Fri, 13 Dec 2024 20:02:46 +0000
+Message-ID: <365007.patch.58c0be8a93a9@nixpkgs.nixlore.dev>
 In-Reply-To: <365007@nixpkgs.nixlore.dev>
 References: <365007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365007/commits/32d09a7f4a8f330c241912be884001be7c870bc9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365007/commits/58c0be8a93a9092e8314c10d754cd51ecd6cbedd
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/vr/vrcadvert/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/by-name/vr/vrcadvert/package.nix | 2 ++
+ pkgs/by-name/vr/vrcadvert/update.sh   | 8 ++++++++
+ 2 files changed, 10 insertions(+)
+ create mode 100755 pkgs/by-name/vr/vrcadvert/update.sh
 
 diff --git a/pkgs/by-name/vr/vrcadvert/package.nix b/pkgs/by-name/vr/vrcadvert/package.nix
-index 006f5f7cb97f..c331ad47f68f 100644
+index c331ad47f68f..3870aad0d857 100644
 --- a/pkgs/by-name/vr/vrcadvert/package.nix
 +++ b/pkgs/by-name/vr/vrcadvert/package.nix
-@@ -3,6 +3,7 @@
-   dotnetCorePackages,
-   fetchFromGitHub,
-   lib,
-+  versionCheckHook,
- }:
+@@ -29,6 +29,8 @@ buildDotnetModule rec {
+   ];
+   versionCheckProgram = "${placeholder "out"}/bin/VrcAdvert";
  
- buildDotnetModule rec {
-@@ -22,6 +23,12 @@ buildDotnetModule rec {
- 
-   executables = [ "VrcAdvert" ];
- 
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [
-+    versionCheckHook
-+  ];
-+  versionCheckProgram = "${placeholder "out"}/bin/VrcAdvert";
++  passthru.updateScript = ./update.sh;
 +
    meta = {
      description = "Advertise your OSC app through OSCQuery";
      homepage = "https://github.com/galister/VrcAdvert";
+diff --git a/pkgs/by-name/vr/vrcadvert/update.sh b/pkgs/by-name/vr/vrcadvert/update.sh
+new file mode 100755
+index 000000000000..874b5bb8e525
+--- /dev/null
++++ b/pkgs/by-name/vr/vrcadvert/update.sh
+@@ -0,0 +1,8 @@
++#!/usr/bin/env nix-shell
++#!nix-shell --pure -i bash -p bash nix nix-update git cacert
++set -eo pipefail
++
++prev_version=$(nix eval --raw -f. vrcadvert.version)
++nix-update vrcadvert
++[[ $(nix eval --raw -f. vrcadvert.version) == "$prev_version" ]] ||
++  $(nix-build . -A vrcadvert.fetch-deps --no-out-link)

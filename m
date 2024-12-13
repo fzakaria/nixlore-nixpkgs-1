@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruff: 0.8.2 -> 0.8.3
-Date: Fri, 13 Dec 2024 12:36:05 +0000
-Message-ID: <364672.c2541355514@nixpkgs.nixlore.dev>
-In-Reply-To: <364672@nixpkgs.nixlore.dev>
-References: <364672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] zeno-backends-*/plugins-*: init at 1.1.0
+Date: Fri, 13 Dec 2024 12:36:12 +0000
+Message-ID: <364855.rc1883876036@nixpkgs.nixlore.dev>
+In-Reply-To: <364855.rc1883769616@nixpkgs.nixlore.dev>
+References: <364855@nixpkgs.nixlore.dev> <364855.rc1883769616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364672#issuecomment-2541355514
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364855#discussion_r1883876036
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ruff-lsp fails to build because of broken nox.
+> diff --git a/pkgs/by-name/ze/zenoh-backend-influxdb/package.nix b/pkgs/by-name/ze/zenoh-backend-influxdb/package.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "zenoh-backend-influxdb";
+> +  version = "1.1.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "eclipse-zenoh";
+> +    repo = "zenoh-backend-influxdb";
+> +    rev = version;
+
+fixed

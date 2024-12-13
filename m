@@ -1,15 +1,21 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "x123" <x123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] fsautocomplete: 0.73.2 -> 0.75.0
-Date: Fri, 13 Dec 2024 15:03:44 +0000
-Message-ID: <364736.merged.1734102224@nixpkgs.nixlore.dev>
-In-Reply-To: <364736@nixpkgs.nixlore.dev>
-References: <364736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] m1-terraform-provider-helper: init at 0.9.0
+Date: Fri, 13 Dec 2024 15:08:48 +0000
+Message-ID: <364608.r2502516687@nixpkgs.nixlore.dev>
+In-Reply-To: <364608@nixpkgs.nixlore.dev>
+References: <364608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364736
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364608#pullrequestreview-2502516687
+X-GitHub-Login: x123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 1f218d4badf234d30467b2ab42e8f361f00d92b0.
+Changes requested.
+
+Commit message itself still needs to be adjusted.
+
+From https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions
+
+"When adding yourself as maintainer in the same pull request, make a separate commit with the message `maintainers: add <handle>`. Add the commit before those making changes to the package or module. See [Nixpkgs Maintainers](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) for details."

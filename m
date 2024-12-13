@@ -1,47 +1,59 @@
 From: "NewDawn0" <newdawn.v0.0+git@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/20] Add shredder package
-Date: Fri, 13 Dec 2024 17:37:40 +0000
-Message-ID: <364975.patch.480c61d16370@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/20] Add translate
+Date: Fri, 13 Dec 2024 17:37:41 +0000
+Message-ID: <364975.patch.415c3aab2d7e@nixpkgs.nixlore.dev>
 In-Reply-To: <364975@nixpkgs.nixlore.dev>
 References: <364975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364975/commits/480c61d16370efe4cc3d8ddec4f67c6692d47c82
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364975/commits/415c3aab2d7e88f4087a909afad59b0079c626eb
 X-GitHub-Login: NewDawn0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Securely delete files
+Translate text using the cli
 ---
- pkgs/by-name/sh/shredder/package.nix | 21 +++++++++++++++++++++
- 1 file changed, 21 insertions(+)
- create mode 100644 pkgs/by-name/sh/shredder/package.nix
+ pkgs/by-name/tr/translate/package.nix | 33 +++++++++++++++++++++++++++
+ 1 file changed, 33 insertions(+)
+ create mode 100644 pkgs/by-name/tr/translate/package.nix
 
-diff --git a/pkgs/by-name/sh/shredder/package.nix b/pkgs/by-name/sh/shredder/package.nix
+diff --git a/pkgs/by-name/tr/translate/package.nix b/pkgs/by-name/tr/translate/package.nix
 new file mode 100644
-index 000000000000..fa559ec38a10
+index 000000000000..aa4ca9777469
 --- /dev/null
-+++ b/pkgs/by-name/sh/shredder/package.nix
-@@ -0,0 +1,21 @@
++++ b/pkgs/by-name/tr/translate/package.nix
+@@ -0,0 +1,33 @@
 +{
-+  buildGoModule,
++  darwin,
 +  fetchFromGitHub,
 +  lib,
-+}:
-+buildGoModule {
-+  name = "shredder";
++  libiconv,
++  rustPlatform,
++  stdenv,
++}: let
 +  src = fetchFromGitHub {
 +    owner = "NewDawn0";
-+    repo = "shredder";
-+    rev = "5b5dd3506e0917341105b57edd98851a69dd5935";
-+    hash = "sha256-T/IVEutcEnMkMHiM2KEp4d8UzA06xsYbeMvRnBj2Me8=";
++    repo = "tl";
++    rev = "2e104c44e7afeda9d310acbcad1abb6f2571179a";
++    sha256 = "sha256-WFTB2cQxR8wvdwSzA1yLkEjahrjUWXcJy7tkpRjerBQ=";
 +  };
-+  vendorHash = null;
-+  meta = with lib; {
-+    description = "Secure file deletion for the paranoid ones";
-+    homepage = "https://github.com/NewDawn0/shredder";
-+    maintainers = with maintainers; [NewDawn0];
-+    license = licenses.mit;
-+  };
-+}
++in
++  rustPlatform.buildRustPackage {
++    pname = "tl";
++    version = "1.0.0";
++    inherit src;
++
++    cargoLock.lockFile = "${src}/Cargo.lock";
++    buildInputs =
++      [libiconv]
++      ++ lib.optional stdenv.hostPlatform.isDarwin
++      darwin.apple_sdk.frameworks.SystemConfiguration;
++
++    meta = with lib; {
++      description = "A cli translator using Google Translate";
++      homepage = "https://github.com/NewDawn0/tl";
++      license = licenses.mit;
++      maintainers = with maintainers; [NewDawn0];
++    };
++  }

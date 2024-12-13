@@ -1,59 +1,38 @@
 From: "NewDawn0" <newdawn.v0.0+git@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/20] Add translate
-Date: Fri, 13 Dec 2024 17:37:41 +0000
-Message-ID: <364975.patch.415c3aab2d7e@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/20] add NewDawn0 to maintainers
+Date: Fri, 13 Dec 2024 17:37:42 +0000
+Message-ID: <364975.patch.16c0b6296e2d@nixpkgs.nixlore.dev>
 In-Reply-To: <364975@nixpkgs.nixlore.dev>
 References: <364975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364975/commits/415c3aab2d7e88f4087a909afad59b0079c626eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364975/commits/16c0b6296e2dbc853953ef4ac371a7a470603a8c
 X-GitHub-Login: NewDawn0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Translate text using the cli
 ---
- pkgs/by-name/tr/translate/package.nix | 33 +++++++++++++++++++++++++++
- 1 file changed, 33 insertions(+)
- create mode 100644 pkgs/by-name/tr/translate/package.nix
+ maintainers/maintainer-list.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/by-name/tr/translate/package.nix b/pkgs/by-name/tr/translate/package.nix
-new file mode 100644
-index 000000000000..aa4ca9777469
---- /dev/null
-+++ b/pkgs/by-name/tr/translate/package.nix
-@@ -0,0 +1,33 @@
-+{
-+  darwin,
-+  fetchFromGitHub,
-+  lib,
-+  libiconv,
-+  rustPlatform,
-+  stdenv,
-+}: let
-+  src = fetchFromGitHub {
-+    owner = "NewDawn0";
-+    repo = "tl";
-+    rev = "2e104c44e7afeda9d310acbcad1abb6f2571179a";
-+    sha256 = "sha256-WFTB2cQxR8wvdwSzA1yLkEjahrjUWXcJy7tkpRjerBQ=";
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index b7fc737a9cd4..1e445516b430 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -15804,6 +15804,15 @@
+     githubId = 7845120;
+     name = "Alex Martens";
+   };
++  NewDawn0 = {
++    name = "Tom Suter";
++    email = "newdawn.v0.0+nixpkgs@gmail.com";
++    github = "NewDawn0";
++    githubId = 92283105;
++    keys = [{
++      fingerprint = "4E9A 21D3 494C DA43 7B0E  C24D F407 CF2A 2834 53F3";
++    }];
 +  };
-+in
-+  rustPlatform.buildRustPackage {
-+    pname = "tl";
-+    version = "1.0.0";
-+    inherit src;
-+
-+    cargoLock.lockFile = "${src}/Cargo.lock";
-+    buildInputs =
-+      [libiconv]
-+      ++ lib.optional stdenv.hostPlatform.isDarwin
-+      darwin.apple_sdk.frameworks.SystemConfiguration;
-+
-+    meta = with lib; {
-+      description = "A cli translator using Google Translate";
-+      homepage = "https://github.com/NewDawn0/tl";
-+      license = licenses.mit;
-+      maintainers = with maintainers; [NewDawn0];
-+    };
-+  }
+   nezia = {
+     email = "anthony@nezia.dev";
+     github = "nezia1";

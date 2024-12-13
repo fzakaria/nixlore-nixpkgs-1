@@ -1,49 +1,43 @@
-From: "alerque" <alerque@users.noreply.github.com>
+From: "Caleb Maclennan" <caleb@alerque.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_sile:_0.15.7_=E2=86=92_0.15.8?=
-Date: Fri, 13 Dec 2024 11:21:47 +0000
-Message-ID: <364873@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_sile:_0.15.7_=E2=86=92_0.15.8?=
+Date: Fri, 13 Dec 2024 11:21:48 +0000
+Message-ID: <364873.patch.aa8d8dfc5515@nixpkgs.nixlore.dev>
+In-Reply-To: <364873@nixpkgs.nixlore.dev>
+References: <364873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364873
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364873/commits/aa8d8dfc551569cf67b6258e48be4ccb2ad0f44b
 X-GitHub-Login: alerque
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This *should* be a simple version bump, but upstream changes do affect the library modules build that was broken before on Darwine. This PR removes the broken flag but we should actually wait for CI to finish and confirm it works this time to avoid a repeat of the broken master scenario from the last bump.
-
-c.f. #361005
-
-c.f. Upstream [release notes](https://github.com/sile-typesetter/sile/releases/tag/v0.15.8) and [checklist](https://github.com/sile-typesetter/sile/issues/2197)
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/si/sile/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/364873
-base-commit: 7d907cf58a3a5f9fa046329f6eac4ad708aed128
+diff --git a/pkgs/by-name/si/sile/package.nix b/pkgs/by-name/si/sile/package.nix
+index 8fb9f4e89e0b..3407db382801 100644
+--- a/pkgs/by-name/si/sile/package.nix
++++ b/pkgs/by-name/si/sile/package.nix
+@@ -29,17 +29,17 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "sile";
+-  version = "0.15.7";
++  version = "0.15.8";
+ 
+   src = fetchurl {
+     url = "https://github.com/sile-typesetter/sile/releases/download/v${finalAttrs.version}/sile-${finalAttrs.version}.tar.zst";
+-    hash = "sha256-PjU6Qfn+FTL3vt66mkIAn/uXWMPPlH8iK6B264ekIis=";
++    hash = "sha256-ZMF6uv1bHvMEGagbAAmYhwwbCBtjctVbwx35w7g/D2o=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoTarball {
+     inherit (finalAttrs) pname version src;
+     nativeBuildInputs = [ zstd ];
+-    hash = "sha256-iPkXEUC4U1m/ComIDo/J5kwkmM1QdowioNtnSnmMhJ0=";
++    hash = "sha256-xv411fxOkjsbVNCNEIaopjLHbUCWdw+1JWePXHdrKBc=";
+   };
+ 
+   nativeBuildInputs = [

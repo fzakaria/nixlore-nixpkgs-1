@@ -1,17 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openbao: init at 2.0.3
-Date: Thu, 12 Dec 2024 19:58:57 +0000
-Message-ID: <354366.r2500658025@nixpkgs.nixlore.dev>
-In-Reply-To: <354366@nixpkgs.nixlore.dev>
-References: <354366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] akkoma: update tzdata 1.1.1 -> 1.1.2
+Date: Fri, 13 Dec 2024 06:05:26 +0000
+Message-ID: <354228.merged.1734069926@nixpkgs.nixlore.dev>
+In-Reply-To: <354228@nixpkgs.nixlore.dev>
+References: <354228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354366#pullrequestreview-2500658025
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354228
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please rebase your branch and squash the commits, so that you end up with two commits:
-- `maintainers: add brianmay`
-- `openbao: init at 2.0.3`
+Merged into master as 950ac96aaa49c6165940053771f6760db905db7f.

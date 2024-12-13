@@ -1,34 +1,68 @@
 From: "thinnerthinker" <thinnrthinkr@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add thinnerthinker
-Date: Fri, 13 Dec 2024 19:58:34 +0000
-Message-ID: <365006.patch.f3b4ae748dca@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] repomix: init at 0.2.6
+Date: Fri, 13 Dec 2024 19:58:35 +0000
+Message-ID: <365006.patch.ffde3ffade3d@nixpkgs.nixlore.dev>
 In-Reply-To: <365006@nixpkgs.nixlore.dev>
 References: <365006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365006/commits/f3b4ae748dca4da1b33a493199788b0ea88c542e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365006/commits/ffde3ffade3d99fe6cb3192da1b82af93ecc32f9
 X-GitHub-Login: boralg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/re/repomix/package.nix | 43 +++++++++++++++++++++++++++++
+ 1 file changed, 43 insertions(+)
+ create mode 100644 pkgs/by-name/re/repomix/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 3b4da4e8850e..51878646eac5 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -22384,6 +22384,11 @@
-     github = "thilobillerbeck";
-     githubId = 7442383;
-   };
-+  thinnerthinker = {
-+    name = "thinnerthinker";
-+    github = "thinnerthinker";
-+    githubId = 144260188;
+diff --git a/pkgs/by-name/re/repomix/package.nix b/pkgs/by-name/re/repomix/package.nix
+new file mode 100644
+index 000000000000..d5c5e01cab0c
+--- /dev/null
++++ b/pkgs/by-name/re/repomix/package.nix
+@@ -0,0 +1,43 @@
++{
++  lib,
++  buildNpmPackage,
++  fetchFromGitHub,
++  nix-update-script,
++  versionCheckHook,
++}:
++
++buildNpmPackage rec {
++  pname = "repomix";
++  version = "0.2.6";
++
++  src = fetchFromGitHub {
++    owner = "yamadashy";
++    repo = "repomix";
++    tag = "v${version}";
++    hash = "sha256-ZYU85782Z6O69KkKu4h3OqJqAgaxktEgHkcfs2ms9xg=";
 +  };
-   thled = {
-     name = "Thomas Le Duc";
-     email = "dev@tleduc.de";
++
++  npmDepsHash = "sha256-r+RIa7ACXJv4/CutnN/3S36US6r7w0EkM9dA4ShWPdU=";
++
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = true;
++
++  doCheck = true;
++
++  checkPhase = ''
++    runHook preCheck
++    npx vitest run
++    runHook postCheck
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Tool to pack repository contents to single file for AI consumption";
++    homepage = "https://github.com/yamadashy/repomix";
++    changelog = "https://github.com/yamadashy/repomix/releases/tag/v${version}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ thinnerthinker ];
++    mainProgram = "repomix";
++  };
++}

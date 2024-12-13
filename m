@@ -1,19 +1,15 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "honnip" <honnip@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking issue: remove `http-parser`
-Date: Fri, 13 Dec 2024 04:49:19 +0000
-Message-ID: <317263.c2540546068@nixpkgs.nixlore.dev>
-In-Reply-To: <317263@nixpkgs.nixlore.dev>
-References: <317263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [24.05] gnomeExtensions: count naming collisions only for the last three shell versions
+Date: Fri, 13 Dec 2024 08:40:23 +0000
+Message-ID: <317201.c2540883504@nixpkgs.nixlore.dev>
+In-Reply-To: <317201@nixpkgs.nixlore.dev>
+References: <317201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/317263#issuecomment-2540546068
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317201#issuecomment-2540883504
+X-GitHub-Login: honnip
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* nodejs's usage of http-parser is now optional, afaict: https://github.com/nodejs/node/issues/31441
-* `purple-matrix` is now deprecated and could probably be dropped, assuming nothing in-tree needs it: https://github.com/matrix-org/purple-matrix?tab=readme-ov-file#update-20220411
-* `zammad` uses a Gem called `http-parser`, which doesn't use the `http-parser` package
-* `python3Packages.bjoern` uses a vendored `http-parser`, which is even more worrying.
-* In `slurm`, `http-parser` is technically optional, but a component cannot be built without it: https://slurm.schedmd.com/quickstart_admin.html#prereqs
+I agree.

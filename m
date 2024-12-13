@@ -1,16 +1,15 @@
-From: "Gerg-L" <Gerg-L@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dynamicBoost option breaks nixos-rebuild switch when new kernel comes out
-Date: Fri, 13 Dec 2024 19:46:55 +0000
-Message-ID: <364986.c2542171076@nixpkgs.nixlore.dev>
-In-Reply-To: <364986@nixpkgs.nixlore.dev>
-References: <364986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oversteer: fix udev rule package paths
+Date: Fri, 13 Dec 2024 19:47:06 +0000
+Message-ID: <364728.c2542171474@nixpkgs.nixlore.dev>
+In-Reply-To: <364728@nixpkgs.nixlore.dev>
+References: <364728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/364986#issuecomment-2542171076
-X-GitHub-Login: Gerg-L
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364728#issuecomment-2542171474
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah you just need to `nixos-rebuild boot && reboot`
-You're switching graphics drivers... That requires a reboot
+Why `--replace-warn` instead of `--replace-fail`?

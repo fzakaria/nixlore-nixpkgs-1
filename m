@@ -1,17 +1,18 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "boltzmannrain" <boltzmannrain@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildInLinuxVM: switch from 9p to virtiofs
-Date: Fri, 13 Dec 2024 11:44:04 +0000
-Message-ID: <362081.r2502104618@nixpkgs.nixlore.dev>
-In-Reply-To: <362081@nixpkgs.nixlore.dev>
-References: <362081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazel_8: init at 8.1.1
+Date: Fri, 13 Dec 2024 11:48:12 +0000
+Message-ID: <362414.c2541271799@nixpkgs.nixlore.dev>
+In-Reply-To: <362414@nixpkgs.nixlore.dev>
+References: <362414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362081#pullrequestreview-2502104618
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362414#issuecomment-2541271799
+X-GitHub-Login: boltzmannrain
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: alyssais <alyssais@users.noreply.github.com>
+on x86_64-darwin following looks like a build agent setup issue?
+```
+       > FATAL: mkdir('/var/tmp/_bazel__nixbld1'): (error: 13): Permission denied
+```

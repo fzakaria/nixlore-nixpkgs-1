@@ -1,27 +1,17 @@
-From: "mlh-csis" <mlh-csis@users.noreply.github.com>
+From: "ShadowRZ" <ShadowRZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] m1-terraform-provider-helper: init at 0.9.0
-Date: Fri, 13 Dec 2024 09:39:46 +0000
-Message-ID: <364608.rc1883643229@nixpkgs.nixlore.dev>
-In-Reply-To: <364608.rc1883605959@nixpkgs.nixlore.dev>
-References: <364608@nixpkgs.nixlore.dev> <364608.rc1883605959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waylyrics: 0.3.16 -> 0.3.20
+Date: Fri, 13 Dec 2024 09:39:59 +0000
+Message-ID: <364626.r2501850451@nixpkgs.nixlore.dev>
+In-Reply-To: <364626@nixpkgs.nixlore.dev>
+References: <364626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364608#discussion_r1883643229
-X-GitHub-Login: mlh-csis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364626#pullrequestreview-2501850451
+X-GitHub-Login: ShadowRZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/m1/m1-terraform-provider-helper/package.nix b/pkgs/by-name/m1/m1-terraform-provider-helper/package.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +
-> +  installPhase = ''
-> +    mkdir -p $out/bin
-> +    cp dist/release/m1-terraform-provider-helper $out/bin/
-> +  '';
-> +
-> +  # testtarget in makefile relies on git
-> +  doCheck = false;
+Approved.
 
-Actually git is not required at all for this. Will fix.
+Reviewed-by: ShadowRZ <ShadowRZ@users.noreply.github.com>

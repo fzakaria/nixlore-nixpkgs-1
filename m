@@ -1,13 +1,13 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "beardhatcode" <beardhatcode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] nextcloud: add recognize app
-Date: Fri, 13 Dec 2024 09:56:51 +0000
-Message-ID: <333545.rc1883667258@nixpkgs.nixlore.dev>
+Date: Fri, 13 Dec 2024 13:34:59 +0000
+Message-ID: <333545.rc1883945875@nixpkgs.nixlore.dev>
 In-Reply-To: <333545.rc1880528738@nixpkgs.nixlore.dev>
 References: <333545@nixpkgs.nixlore.dev> <333545.rc1880528738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333545#discussion_r1883667258
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333545#discussion_r1883945875
+X-GitHub-Login: beardhatcode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    # Test tfjs returns exit code 0
 > +    ${nodejs}/bin/node src/test_libtensorflow.js
 
-`nodejs` still needs to be moved to `nativeBuildInputs`.
+Done :slightly_smiling_face:

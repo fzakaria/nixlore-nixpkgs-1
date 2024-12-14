@@ -1,31 +1,30 @@
-From: "Davis Schirmer" <git@djds.dev>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openbao: Build with native go compiler
-Date: Sat, 14 Dec 2024 19:29:28 +0000
-Message-ID: <365234.patch.caf82104284c@nixpkgs.nixlore.dev>
-In-Reply-To: <365234@nixpkgs.nixlore.dev>
-References: <365234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/archtika: init at 1.0.1
+Date: Sat, 14 Dec 2024 19:29:35 +0000
+Message-ID: <365218.rc1885365009@nixpkgs.nixlore.dev>
+In-Reply-To: <365218.patch.5f7664a53b51@nixpkgs.nixlore.dev>
+References: <365218@nixpkgs.nixlore.dev> <365218.patch.5f7664a53b51@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365234/commits/caf82104284cd40048f6df1fe2105f68299031e0
-X-GitHub-Login: djds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365218#discussion_r1885365009
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/openbao/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/nixos/modules/services/web-apps/archtika.nix b/nixos/modules/services/web-apps/archtika.nix
+> @@ -0,0 +1,312 @@
+> [...]
+> +      '';
+> +    };
+> +
+> +    services.postgresql = {
+> +      enable = true;
+> +      package = pkgs.postgresql_16;
+> +      ensureDatabases = [ cfg.databaseName ];
+> +      authentication = lib.mkForce ''
 
-diff --git a/pkgs/by-name/op/openbao/package.nix b/pkgs/by-name/op/openbao/package.nix
-index 6990e97cca54..00c54c7eb5c5 100644
---- a/pkgs/by-name/op/openbao/package.nix
-+++ b/pkgs/by-name/op/openbao/package.nix
-@@ -27,6 +27,8 @@ buildGoModule rec {
-     "bao"
-   ];
- 
-+  CGO_ENABLED = 0;
-+
-   ldflags = [
-     "-s"
-     "-w"
+```suggestion
+      authentication = lib.mkOverride 51''
+```
+It's a good idea to allow users to override this with `mkForce`.

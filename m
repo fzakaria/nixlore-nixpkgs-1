@@ -1,27 +1,47 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] golds: 0.7.1 -> 0.7.2, gocovsh: minor refactor
-Date: Sat, 14 Dec 2024 13:54:41 +0000
-Message-ID: <365107.r2503879138@nixpkgs.nixlore.dev>
+Date: Sat, 14 Dec 2024 13:56:32 +0000
+Message-ID: <365107.c2543119540@nixpkgs.nixlore.dev>
 In-Reply-To: <365107@nixpkgs.nixlore.dev>
 References: <365107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365107#pullrequestreview-2503879138
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365107#issuecomment-2543119540
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## `nixpkgs-review` result
 
-- Hasn't the `vendorHash` changed ?
-- Could you replace `tests.testVersion` with:
-```nix
-nativeCheckInputs = [
-  versionCheckHook
-];
-versionCheckProgramArg = [ "--version" ];
-doInstallCheck = true;
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-It runs at build time and is thus more robus.
+Command: `nixpkgs-review pr 365107`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- golds
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- golds
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- golds
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- golds

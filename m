@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cadvisor: 0.49.1 -> 0.49.2
-Date: Sat, 14 Dec 2024 11:40:27 +0000
-Message-ID: <363910.merged.1734176427@nixpkgs.nixlore.dev>
-In-Reply-To: <363910@nixpkgs.nixlore.dev>
-References: <363910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zen-browser: init at 1.23.4b
+Date: Sat, 14 Dec 2024 12:37:20 +0000
+Message-ID: <363992.c2543090187@nixpkgs.nixlore.dev>
+In-Reply-To: <363992@nixpkgs.nixlore.dev>
+References: <363992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363910
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363992#issuecomment-2543090187
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 654cdcc7fe23e4416a005c7049bd13128a514f95.
+Working on darwin support, but a lot of libraries used that are linux based, is there an easier route of finding out what is using a linux thing directly.

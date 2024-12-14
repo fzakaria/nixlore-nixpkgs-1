@@ -1,47 +1,50 @@
-From: "Intuinewin" <Intuinewin@users.noreply.github.com>
+From: "Antoine Labarussias" <antoinelabarussias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] omnictl: 0.38.3 -> 0.44.1
-Date: Sat, 14 Dec 2024 13:16:02 +0000
-Message-ID: <365182@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] omnictl: 0.38.3 -> 0.44.1
+Date: Sat, 14 Dec 2024 13:16:03 +0000
+Message-ID: <365182.patch.77a69f54eda6@nixpkgs.nixlore.dev>
+In-Reply-To: <365182@nixpkgs.nixlore.dev>
+References: <365182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365182
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365182/commits/77a69f54eda641932a54d0eb014b892df66f5625
 X-GitHub-Login: Intuinewin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/siderolabs/omni/releases/tag/v0.44.1
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/om/omnictl/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/365182
-base-commit: f0d92c87265753a3400e0e93037450f214192403
+diff --git a/pkgs/by-name/om/omnictl/package.nix b/pkgs/by-name/om/omnictl/package.nix
+index c7669b06b418..e870792172f1 100644
+--- a/pkgs/by-name/om/omnictl/package.nix
++++ b/pkgs/by-name/om/omnictl/package.nix
+@@ -7,23 +7,23 @@
+ 
+ buildGoModule rec {
+   pname = "omnictl";
+-  version = "0.38.3";
++  version = "0.44.1";
+ 
+   src = fetchFromGitHub {
+     owner = "siderolabs";
+     repo = "omni";
+     rev = "v${version}";
+-    hash = "sha256-8AqXF7bBgn8br3mooh1BHvN2wWQnmpvVeBHbbJ5shGA=";
++    hash = "sha256-+yN2s8LQbOlN1vkovU0pEl5O9s8NZ8u0TYMh2bTbYCM=";
+   };
+ 
+-  vendorHash = "sha256-BF/F/siVIYJT4abOlwQjpnQpmNFdOo566VGPIo08PO0=";
++  vendorHash = "sha256-5K2ZmWYU8+M044mzrqYJv1aZ/E7aRsFWfq19W658SZ4=";
+ 
+   ldflags = [
+     "-s"
+     "-w"
+   ];
+ 
+-  GOWORK = "off";
++  env.GOWORK = "off";
+ 
+   subPackages = [ "cmd/omnictl" ];
+ 

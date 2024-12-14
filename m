@@ -1,15 +1,17 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "Julia-Roman" <Julia-Roman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libpeas2: fix cross compilation
-Date: Sat, 14 Dec 2024 13:18:15 +0000
-Message-ID: <345305.merged.1734182295@nixpkgs.nixlore.dev>
-In-Reply-To: <345305@nixpkgs.nixlore.dev>
-References: <345305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Chatterino7: init at 7.5.1
+Date: Sat, 14 Dec 2024 15:35:26 +0000
+Message-ID: <345298.r2503906302@nixpkgs.nixlore.dev>
+In-Reply-To: <345298@nixpkgs.nixlore.dev>
+References: <345298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345305
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345298#pullrequestreview-2503906302
+X-GitHub-Login: Julia-Roman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 65dcbb7320af3bb75d83582190eac9139d445b1f.
+Approved.
+
+Reviewed-by: Julia-Roman <Julia-Roman@users.noreply.github.com>

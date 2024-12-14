@@ -1,15 +1,17 @@
-From: "pwaller" <pwaller@users.noreply.github.com>
+From: "xanderio" <xanderio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Kernel updates for 2024-12-09
-Date: Sat, 14 Dec 2024 09:18:51 +0000
-Message-ID: <363839.c2543019674@nixpkgs.nixlore.dev>
-In-Reply-To: <363839@nixpkgs.nixlore.dev>
-References: <363839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dioxus-cli: 0.5.7 -> 0.6.0
+Date: Sat, 14 Dec 2024 11:01:40 +0000
+Message-ID: <363956.c2543056389@nixpkgs.nixlore.dev>
+In-Reply-To: <363956@nixpkgs.nixlore.dev>
+References: <363956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363839#issuecomment-2543019674
-X-GitHub-Login: pwaller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363956#issuecomment-2543056389
+X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have bisected the non-functioning of cloud-hypervisor to this minor linux bump, in https://github.com/astro/microvm.nix/issues/312#issuecomment-2543017324.
+> The ofborg failure seams unrelated, I'm going to check it when i'm at my Laptop if so i'm going to merge this.
+
+This was fixed in #364542.

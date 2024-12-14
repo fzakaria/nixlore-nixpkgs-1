@@ -1,17 +1,19 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "wahjava" <wahjava@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iamb: cleaning
-Date: Sat, 14 Dec 2024 10:53:32 +0000
-Message-ID: <365160.r2503789279@nixpkgs.nixlore.dev>
-In-Reply-To: <365160@nixpkgs.nixlore.dev>
-References: <365160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wush: 0.3.0 -> 0.4.0
+Date: Sat, 14 Dec 2024 11:05:08 +0000
+Message-ID: <365099.r2503793999@nixpkgs.nixlore.dev>
+In-Reply-To: <365099@nixpkgs.nixlore.dev>
+References: <365099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365160#pullrequestreview-2503789279
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365099#pullrequestreview-2503793999
+X-GitHub-Login: wahjava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>
+Thanks!
+
+Reviewed-by: wahjava <wahjava@users.noreply.github.com>

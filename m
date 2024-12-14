@@ -1,47 +1,38 @@
-From: "jrick" <jrick@users.noreply.github.com>
+From: "Josh Rickmar" <jrick@zettaport.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] oksh: 7.5 -> 7.6
-Date: Sat, 14 Dec 2024 20:49:20 +0000
-Message-ID: <365246@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] oksh: 7.5 -> 7.6
+Date: Sat, 14 Dec 2024 20:49:21 +0000
+Message-ID: <365246.patch.66ee521b92e2@nixpkgs.nixlore.dev>
+In-Reply-To: <365246@nixpkgs.nixlore.dev>
+References: <365246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365246
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365246/commits/66ee521b92e252d260941631cf7e01ad347048d1
 X-GitHub-Login: jrick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates oksh to the portable version matching that from OpenBSD 7.6.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ok/oksh/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/365246
-base-commit: 5e28b3fe1a979e365d90172558616c08d114d753
+diff --git a/pkgs/by-name/ok/oksh/package.nix b/pkgs/by-name/ok/oksh/package.nix
+index 8d73437a0cbe..b89897261658 100644
+--- a/pkgs/by-name/ok/oksh/package.nix
++++ b/pkgs/by-name/ok/oksh/package.nix
+@@ -8,13 +8,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "oksh";
+-  version = "7.5";
++  version = "7.6";
+ 
+   src = fetchFromGitHub {
+     owner = "ibara";
+     repo = pname;
+     rev = "${pname}-${version}";
+-    sha256 = "sha256-r75jjH1E7/36b0ebjsZK7rAuOHEyaIta5Bi8nB4zVjo=";
++    hash = "sha256-iEV0ibEXwJioBaKN2Tuy0+SaVs8q0Ac4bImP8zhI7oI=";
+   };
+ 
+   strictDeps = true;

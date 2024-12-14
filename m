@@ -1,19 +1,15 @@
-From: "Thra11" <Thra11@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libpostal: Use real 1.1 release, add data files and enable tests
-Date: Fri, 13 Dec 2024 17:41:33 +0000
-Message-ID: <362841.r2502822094@nixpkgs.nixlore.dev>
-In-Reply-To: <362841@nixpkgs.nixlore.dev>
-References: <362841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] GNOME updates 2024-12-07
+Date: Sat, 14 Dec 2024 09:10:07 +0000
+Message-ID: <362830.c2543016646@nixpkgs.nixlore.dev>
+In-Reply-To: <362830@nixpkgs.nixlore.dev>
+References: <362830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362841#pullrequestreview-2502822094
-X-GitHub-Login: Thra11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362830#issuecomment-2543016646
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good to me. Thanks!
-
-Reviewed-by: Thra11 <Thra11@users.noreply.github.com>
+Shouldn't this be backported to release-24.11? (I know https://github.com/NixOS/nixpkgs/issues/361163 isn't fixed by this update, but I have hopes it will be part of a 47.x update soon.)

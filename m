@@ -1,15 +1,15 @@
-From: "NickHu" <NickHu@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aerospace: init at 0.9.0-beta
-Date: Sat, 12 Oct 2024 10:38:48 +0000
-Message-ID: <299099.closed.1728729528@nixpkgs.nixlore.dev>
-In-Reply-To: <299099@nixpkgs.nixlore.dev>
-References: <299099@nixpkgs.nixlore.dev>
+Subject: Re: Package request: kneaddata
+Date: Sat, 14 Dec 2024 05:35:18 +0000
+Message-ID: <299224.closed.1734154518@nixpkgs.nixlore.dev>
+In-Reply-To: <299224@nixpkgs.nixlore.dev>
+References: <299224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299099
-X-GitHub-Login: NickHu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299224
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.

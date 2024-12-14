@@ -1,32 +1,73 @@
 From: "piegames" <git@piegames.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/16] treewide: Fix wrong string indentations
-Date: Sat, 14 Dec 2024 13:24:53 +0000
-Message-ID: <365186.patch.515a6a3386fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/16] treewide: Fix invalid string escapes
+Date: Sat, 14 Dec 2024 13:24:54 +0000
+Message-ID: <365186.patch.591861f2b10f@nixpkgs.nixlore.dev>
 In-Reply-To: <365186@nixpkgs.nixlore.dev>
 References: <365186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365186/commits/515a6a3386fe4b7b7dea97d72f41684d657c8235
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365186/commits/591861f2b10f446efb5871d1467b245983b7e829
 X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/aliases.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/build-support/trivial-builders/default.nix                | 2 +-
+ pkgs/pkgs-lib/formats/hocon/test/comprehensive/default.nix     | 2 +-
+ pkgs/pkgs-lib/formats/java-properties/test/default.nix         | 2 +-
+ pkgs/pkgs-lib/formats/libconfig/test/comprehensive/default.nix | 2 +-
+ 4 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index b54542048572..2656b5769c25 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -864,7 +864,8 @@ mapAliases {
-   nextcloud27Packages = throw "Nextcloud27 is EOL!"; # Added 2024-06-25
-   nagiosPluginsOfficial = monitoring-plugins;
-   neochat = libsForQt5.kdeGear.neochat; # added 2022-05-10
--  nerdfonts = throw ''nerdfonts has been separated into individual font packages under the namespace nerd-fonts.
-+  nerdfonts = throw ''
-+    nerdfonts has been separated into individual font packages under the namespace nerd-fonts.
-     For example change:
-       fonts.packages = [
-         ...
+diff --git a/pkgs/build-support/trivial-builders/default.nix b/pkgs/build-support/trivial-builders/default.nix
+index 65685d44c75f..be67b7b177ac 100644
+--- a/pkgs/build-support/trivial-builders/default.nix
++++ b/pkgs/build-support/trivial-builders/default.nix
+@@ -719,7 +719,7 @@ rec {
+           (name: value:
+             {
+               inherit value;
+-              name = lib.head (builtins.match "${builtins.storeDir}/[${nixHashChars}]+-(.*)\.drv" name);
++              name = lib.head (builtins.match "${builtins.storeDir}/[${nixHashChars}]+-(.*)\\.drv" name);
+             })
+           derivations;
+       # The syntax of output paths differs between outputs named `out`
+diff --git a/pkgs/pkgs-lib/formats/hocon/test/comprehensive/default.nix b/pkgs/pkgs-lib/formats/hocon/test/comprehensive/default.nix
+index 14b708140eb5..c184b6bc72e4 100644
+--- a/pkgs/pkgs-lib/formats/hocon/test/comprehensive/default.nix
++++ b/pkgs/pkgs-lib/formats/hocon/test/comprehensive/default.nix
+@@ -37,7 +37,7 @@ let
+         "b"
+       ]
+     ];
+-    nasty_string = "\"@\n\\\t^*\b\f\n\0\";'''$";
++    nasty_string = "\"@\n\\\t^*bf\n0\";'''$";
+ 
+     "misc attrs" = {
+       x = 1;
+diff --git a/pkgs/pkgs-lib/formats/java-properties/test/default.nix b/pkgs/pkgs-lib/formats/java-properties/test/default.nix
+index fdc589d2c1cd..2ea787a90341 100644
+--- a/pkgs/pkgs-lib/formats/java-properties/test/default.nix
++++ b/pkgs/pkgs-lib/formats/java-properties/test/default.nix
+@@ -73,7 +73,7 @@ stdenv.mkDerivation {
+   );
+ 
+   src = lib.sourceByRegex ./. [
+-    ".*\.java"
++    ".*\\.java"
+   ];
+   # On Linux, this can be C.UTF-8, but darwin + zulu requires en_US.UTF-8
+   LANG = "en_US.UTF-8";
+diff --git a/pkgs/pkgs-lib/formats/libconfig/test/comprehensive/default.nix b/pkgs/pkgs-lib/formats/libconfig/test/comprehensive/default.nix
+index 94b782f94328..efcee72117a9 100644
+--- a/pkgs/pkgs-lib/formats/libconfig/test/comprehensive/default.nix
++++ b/pkgs/pkgs-lib/formats/libconfig/test/comprehensive/default.nix
+@@ -61,7 +61,7 @@ let
+         1
+       ])
+     ];
+-    nasty_string = "\"@\n\\\t^*\b\f\n\0\";'''$";
++    nasty_string = "\"@\n\\\t^*bf\n0\";'''$";
+ 
+     weirderTypes = {
+       _includes = [ include_file ];

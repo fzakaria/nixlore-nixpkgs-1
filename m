@@ -1,30 +1,29 @@
 From: "PopeRigby" <poperigby@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/26] inflate64: init at 1.0.0
-Date: Sat, 14 Dec 2024 05:03:32 +0000
-Message-ID: <365111.patch.3ce8ae1c5f0f@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/26] multivolumefile: init at 0.2.3
+Date: Sat, 14 Dec 2024 05:03:33 +0000
+Message-ID: <365111.patch.d6b47d3bc6f4@nixpkgs.nixlore.dev>
 In-Reply-To: <365111@nixpkgs.nixlore.dev>
 References: <365111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365111/commits/3ce8ae1c5f0f6c61e56f4f089e44b71340b1bcd7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365111/commits/d6b47d3bc6f4b913b7b10377864f3fad63fd84b1
 X-GitHub-Login: poperigby
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/inflate64/default.nix          | 15 +++++++--------
- 1 file changed, 7 insertions(+), 8 deletions(-)
+ .../python-modules/multivolumefile/default.nix    | 15 ++++++++-------
+ 1 file changed, 8 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/inflate64/default.nix b/pkgs/development/python-modules/inflate64/default.nix
-index 01a31c00b3cb..8befd68f54a9 100644
---- a/pkgs/development/python-modules/inflate64/default.nix
-+++ b/pkgs/development/python-modules/inflate64/default.nix
-@@ -1,9 +1,9 @@
+diff --git a/pkgs/development/python-modules/multivolumefile/default.nix b/pkgs/development/python-modules/multivolumefile/default.nix
+index c2309aa7cef4..8b1b92ce76bb 100644
+--- a/pkgs/development/python-modules/multivolumefile/default.nix
++++ b/pkgs/development/python-modules/multivolumefile/default.nix
+@@ -1,15 +1,16 @@
 -{ lib
 -, buildPythonPackage
 -, fetchPypi
--
 -, setuptools
 -, setuptools-scm
 +{
@@ -36,20 +35,19 @@ index 01a31c00b3cb..8befd68f54a9 100644
  }:
  
  buildPythonPackage rec {
-@@ -14,7 +14,6 @@ buildPythonPackage rec {
+   pname = "multivolumefile";
+   version = "0.2.3";
+ 
+-  format = "pyproject";
++  pyproject = true;
  
    src = fetchPypi {
      inherit pname version;
--
-     hash = "sha256-MniCe4A88Aah3yUfPhM3TH0m23eeWjMynMEXibgEvC0=";
+@@ -29,6 +30,6 @@ buildPythonPackage rec {
+     homepage = "https://codeberg.org/miurahr/multivolume";
+     description = "Library to provide a file-object wrapping multiple files as virtually like as a single file";
+     license = licenses.gpl2Plus;
+-    maintainers = with maintainers; [ ByteSudoer ];
++    maintainers = with maintainers; [ PopeRigby ];
    };
-   build-system = [
-@@ -28,7 +27,7 @@ buildPythonPackage rec {
-     homepage = "https://codeberg.org/miurahr/inflate64";
-     description = "Compress and decompress with Enhanced Deflate compression algorithm";
-     license = lib.licenses.gpl2Plus;
--    maintainers = with lib.maintainers; [ ByteSudoer ];
-+    maintainers = with lib.maintainers; [ PopeRigby ];
-   };
- 
  }

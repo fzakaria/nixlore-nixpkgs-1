@@ -1,115 +1,42 @@
 From: "rczb" <rc-zb@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] racket: add updateScript
-Date: Sat, 14 Dec 2024 14:18:20 +0000
-Message-ID: <365194.patch.b0c8f7e40ae1@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] racket: 8.14 -> 8.15
+Date: Sat, 14 Dec 2024 14:18:21 +0000
+Message-ID: <365194.patch.0babbe77c4a8@nixpkgs.nixlore.dev>
 In-Reply-To: <365194@nixpkgs.nixlore.dev>
 References: <365194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365194/commits/b0c8f7e40ae13cc4f09411b3c7133697b278c240
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365194/commits/0babbe77c4a8271c4af59de84fee5966c518d748
 X-GitHub-Login: rc-zb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../interpreters/racket/default.nix           |  5 ++
- .../development/interpreters/racket/update.py | 73 +++++++++++++++++++
- 2 files changed, 78 insertions(+)
- create mode 100755 pkgs/development/interpreters/racket/update.py
+Release note: https://blog.racket-lang.org/2024/11/racket-v8-15.html
 
-diff --git a/pkgs/development/interpreters/racket/default.nix b/pkgs/development/interpreters/racket/default.nix
-index b6ee981c0077..1a096dd8b589 100644
---- a/pkgs/development/interpreters/racket/default.nix
-+++ b/pkgs/development/interpreters/racket/default.nix
-@@ -180,6 +180,11 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   passthru = {
-     # Functionalities #
-+    updateScript = {
-+      command = ./update.py;
-+      attrPath = "racket";
-+      supportedFeatures = [ "commit" ];
-+    };
-     writeScript =
-       nameOrPath:
-       {
-diff --git a/pkgs/development/interpreters/racket/update.py b/pkgs/development/interpreters/racket/update.py
-new file mode 100755
-index 000000000000..284c77bce1d6
---- /dev/null
-+++ b/pkgs/development/interpreters/racket/update.py
-@@ -0,0 +1,73 @@
-+#! /usr/bin/env nix-shell
-+#! nix-shell -i python3 --packages 'python3.withPackages (ps: with ps; [ requests beautifulsoup4 ])'
-+import os
-+import re
-+import json
-+import requests
-+from bs4 import BeautifulSoup
-+
-+SITE = "https://download.racket-lang.org"
-+MANIFEST_FILENAME = "manifest.json"
-+
-+def find_info(table, group_name, subgroup_name):
-+    group = table.find(
-+        string=re.compile("^{}\\s*".format(group_name))
-+       ).find_parent("tr", class_="group")
-+    subgroup = group.find_next(
-+        string=re.compile("^{}\\s*".format(subgroup_name))
-+       ).find_parent(class_="subgroup")
-+    link = subgroup.find_next(
-+        "a",
-+        class_="installer",
-+        string="Source"
-+       )
-+    filename = link["href"].split("/")[1]
-+    sha256 = link.find_next(class_="checksum").string
-+
-+    return {
-+        "filename": filename,
-+        "sha256": sha256,
-+    }
-+
-+os.chdir(os.path.dirname(os.path.abspath(__file__)))
-+
-+prev_version = os.environ["UPDATE_NIX_OLD_VERSION"]
-+
-+homepage = BeautifulSoup(requests.get(SITE).text, "html.parser")
-+
-+version = homepage.find(
-+    "h3",
-+    string=re.compile("^Version \\d+\\.\\d+")
-+).string.split()[1]
-+if version == prev_version:
-+    raise Exception("no newer version available")
-+
-+down_page_path = homepage.find(
-+    "a",
-+    string="More Installers and Checksums"
-+)["href"]
-+down_page = BeautifulSoup(requests.get(SITE + "/" + down_page_path).text, "html.parser")
-+down_table = down_page.find(class_="download-table")
-+
-+full = find_info(down_table, "Racket", "Unix")
-+minimal = find_info(down_table, "Minimal Racket", "All Platforms")
-+
-+with open(MANIFEST_FILENAME, "w", encoding="utf-8") as f:
-+    json.dump({
-+        "version": version,
-+        "full": full,
-+        "minimal": minimal,
-+    }, f, indent=2, ensure_ascii=False)
-+    f.write("\n")
-+
-+print(json.dumps(
-+    [
-+        {
-+            "attrPath": os.environ["UPDATE_NIX_ATTR_PATH"],
-+            "oldVersion": prev_version,
-+            "newVersion": version,
-+            "files": [ os.path.abspath(MANIFEST_FILENAME) ],
-+        },
-+    ],
-+    indent=2, ensure_ascii=False
-+))
+Close #360765.
+---
+ pkgs/development/interpreters/racket/manifest.json | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/interpreters/racket/manifest.json b/pkgs/development/interpreters/racket/manifest.json
+index 2870cfa3cb05..adb19437139a 100644
+--- a/pkgs/development/interpreters/racket/manifest.json
++++ b/pkgs/development/interpreters/racket/manifest.json
+@@ -1,11 +1,11 @@
+ {
+-  "version": "8.14",
++  "version": "8.15",
+   "full": {
+-    "filename": "racket-8.14-src.tgz",
+-    "sha256": "aab8cc0db336ed2d382803c708ad55a95fc52a4436c912f616f7c49d4845ae2c"
++    "filename": "racket-8.15-src.tgz",
++    "sha256": "602b848459daf1b2222a46a9094e85ae2d28e480067219957fa46af8400e1233"
+   },
+   "minimal": {
+-    "filename": "racket-minimal-8.14-src.tgz",
+-    "sha256": "fc1867c88c38410d9a30a5bc143265b1a9525b7a532ea3fbe025c9d79b5de6ca"
++    "filename": "racket-minimal-8.15-src.tgz",
++    "sha256": "1ac132c56bc52312049fa4f0849237f66713e8e0a7ab6c4780504633ee8f1dc3"
+   }
+ }

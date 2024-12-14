@@ -1,16 +1,15 @@
-From: "griffi-gh" <griffi-gh@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: sharkey
-Date: Sat, 14 Dec 2024 11:17:25 +0000
-Message-ID: <365073.c2543062367@nixpkgs.nixlore.dev>
-In-Reply-To: <365073@nixpkgs.nixlore.dev>
-References: <365073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gst_all_1.*: 1.24.7 -> 1.24.10
+Date: Sat, 14 Dec 2024 11:18:59 +0000
+Message-ID: <365154.c2543062802@nixpkgs.nixlore.dev>
+In-Reply-To: <365154@nixpkgs.nixlore.dev>
+References: <365154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365073#issuecomment-2543062367
-X-GitHub-Login: griffi-gh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365154#issuecomment-2543062802
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-huh i thought i checked prs
-but ig this issue should stay up (for tracking)
+See also #358564.

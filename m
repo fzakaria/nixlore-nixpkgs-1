@@ -1,50 +1,77 @@
-From: "GeoffreyFrogeye" <GeoffreyFrogeye@users.noreply.github.com>
+From: =?utf-8?b?R2VvZmZyZXkg4oCcRnJvZ2V5ZeKAnSBQcmV1ZCdob21tZQ==?= <geoffrey@frogeye.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/powerdns-admin: adapt for newer flask-session
-Date: Sat, 14 Dec 2024 22:29:23 +0000
-Message-ID: <365257@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/powerdns-admin: adapt for newer flask-session
+Date: Sat, 14 Dec 2024 22:29:24 +0000
+Message-ID: <365257.patch.95ebb0ea4b8a@nixpkgs.nixlore.dev>
+In-Reply-To: <365257@nixpkgs.nixlore.dev>
+References: <365257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365257
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365257/commits/95ebb0ea4b8a87d36382ac88a2c060cd246388ea
 X-GitHub-Login: GeoffreyFrogeye
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The module and its tests broke somewhere between NixOS 24.05 and 24.11 due to flask-session being upgraded. It now requires an explicit value and an empty string will no longer do.
-cachelib's SimpleCache was chosen as it doesn't require any other configuration, and keeps previous behaviour.
-
-I haven't implemented a way to inform the user they might need to change the config, as I don't really know how to do that without being hacky / informing all the time. I guess this whole package could use more TLC (users have to change the config and nothing tells them to) but given [the state of the project](https://github.com/PowerDNS-Admin/PowerDNS-Admin/discussions/1708) and that I haven't seen anyone report this issue, I can't really be bothered.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+It broke somewhere between NixOS 24.05 and 24.11 due to flask-session
+being upgraded. It now requires an explicit value and an empty string
+will no longer do.
+cachelib's SimpleCache was chosen as it doesn't require any other
+configuration, and keeps previous behaviour.
 ---
+ nixos/modules/services/web-apps/powerdns-admin.nix | 9 ++++++++-
+ nixos/tests/powerdns-admin.nix                     | 4 ++++
+ 2 files changed, 12 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/365257
-base-commit: fbcc3353b8d5c088f205f8e60d490c3905437864
+diff --git a/nixos/modules/services/web-apps/powerdns-admin.nix b/nixos/modules/services/web-apps/powerdns-admin.nix
+index 7c23cd10efad..e142711555ca 100644
+--- a/nixos/modules/services/web-apps/powerdns-admin.nix
++++ b/nixos/modules/services/web-apps/powerdns-admin.nix
+@@ -42,14 +42,21 @@ in
+       type = types.str;
+       default = "";
+       example = ''
++        import cachelib
++
+         BIND_ADDRESS = '127.0.0.1'
+         PORT = 8000
+         SQLALCHEMY_DATABASE_URI = 'postgresql://powerdnsadmin@/powerdnsadmin?host=/run/postgresql'
++        SESSION_TYPE = 'cachelib'
++        SESSION_CACHELIB = cachelib.simple.SimpleCache()
+       '';
+       description = ''
+         Configuration python file.
+         See [the example configuration](https://github.com/ngoduykhanh/PowerDNS-Admin/blob/v${pkgs.powerdns-admin.version}/configs/development.py)
+         for options.
++        Also see [Flask Session configuration](https://flask-session.readthedocs.io/en/latest/config.html#SESSION_TYPE)
++        as the version shipped with NixOS is more recent than the one PowerDNS-Admin expects
++        and it requires explicit configuration.
+       '';
+     };
+ 
+@@ -85,7 +92,7 @@ in
+       serviceConfig = {
+         ExecStart = "${pkgs.powerdns-admin}/bin/powerdns-admin --pid /run/powerdns-admin/pid ${escapeShellArgs cfg.extraArgs}";
+         # Set environment variables only for starting flask database upgrade
+-        ExecStartPre = "${pkgs.coreutils}/bin/env FLASK_APP=${pkgs.powerdns-admin}/share/powerdnsadmin/__init__.py SESSION_TYPE= ${pkgs.python3Packages.flask}/bin/flask db upgrade -d ${pkgs.powerdns-admin}/share/migrations";
++        ExecStartPre = "${pkgs.coreutils}/bin/env FLASK_APP=${pkgs.powerdns-admin}/share/powerdnsadmin/__init__.py ${pkgs.python3Packages.flask}/bin/flask db upgrade -d ${pkgs.powerdns-admin}/share/migrations";
+         ExecReload = "${pkgs.coreutils}/bin/kill -HUP $MAINPID";
+         ExecStop = "${pkgs.coreutils}/bin/kill -TERM $MAINPID";
+         PIDFile = "/run/powerdns-admin/pid";
+diff --git a/nixos/tests/powerdns-admin.nix b/nixos/tests/powerdns-admin.nix
+index 1f9354927acd..0ed31f46607f 100644
+--- a/nixos/tests/powerdns-admin.nix
++++ b/nixos/tests/powerdns-admin.nix
+@@ -9,9 +9,13 @@ with import ../lib/testing-python.nix { inherit system pkgs; };
+ with pkgs.lib;
+ let
+   defaultConfig = ''
++    import cachelib
++
+     BIND_ADDRESS = '127.0.0.1'
+     PORT = 8000
+     CAPTCHA_ENABLE = False
++    SESSION_TYPE = 'cachelib'
++    SESSION_CACHELIB = cachelib.simple.SimpleCache()
+   '';
+ 
+   makeAppTest =

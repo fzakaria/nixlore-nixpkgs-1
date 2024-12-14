@@ -1,15 +1,15 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can not nixos-install a system with `system.etc.overlay.enable = true`
-Date: Wed, 11 Dec 2024 14:12:56 +0000
-Message-ID: <319533.c2536100632@nixpkgs.nixlore.dev>
-In-Reply-To: <319533@nixpkgs.nixlore.dev>
-References: <319533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] enzyme: init at 0.0.165
+Date: Sat, 14 Dec 2024 14:10:48 +0000
+Message-ID: <319163.merged.1734185448@nixpkgs.nixlore.dev>
+In-Reply-To: <319163@nixpkgs.nixlore.dev>
+References: <319163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/319533#issuecomment-2536100632
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319163
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I proposed a potential fix in #364239
+Merged into master as 15ea0e9d231597f7430f0509744b54c3e30c5466.

@@ -1,47 +1,75 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "aucub" <78630225+aucub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] zathura: 0.5.8 -> 0.5.11
-Date: Sat, 14 Dec 2024 22:13:25 +0000
-Message-ID: <365255@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] girara: 0.4.3 -> 0.4.5
+Date: Sat, 14 Dec 2024 22:13:26 +0000
+Message-ID: <365255.patch.ad3fc738de5f@nixpkgs.nixlore.dev>
+In-Reply-To: <365255@nixpkgs.nixlore.dev>
+References: <365255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365255
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365255/commits/ad3fc738de5f4b645acaa8c0a9effb2704c66305
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #365235 #360374
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/girara/default.nix | 19 +++++++++----------
+ 1 file changed, 9 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/365255
-base-commit: 12e3af0008337ca2117950b4048364ce2292fdb9
+diff --git a/pkgs/applications/misc/girara/default.nix b/pkgs/applications/misc/girara/default.nix
+index 56354f205f24..20c7b060a78e 100644
+--- a/pkgs/applications/misc/girara/default.nix
++++ b/pkgs/applications/misc/girara/default.nix
+@@ -1,7 +1,7 @@
+ {
+   lib,
+   stdenv,
+-  fetchFromGitLab,
++  fetchFromGitHub,
+   meson,
+   ninja,
+   pkg-config,
+@@ -19,19 +19,18 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "girara";
+-  version = "0.4.3";
++  version = "0.4.5";
+ 
+   outputs = [
+     "out"
+     "dev"
+   ];
+ 
+-  src = fetchFromGitLab {
+-    domain = "git.pwmt.org";
++  src = fetchFromGitHub {
+     owner = "pwmt";
+     repo = "girara";
+-    rev = version;
+-    hash = "sha256-/bJXdLXksTxUFC3w7zuBZY6Zh7tJxUJVbS87ENDQbDE=";
++    tag = version;
++    hash = "sha256-XjRmGgljlkvxwcbPmA9ZFAPAjbClSQDdmQU/GFeLLxI=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -79,15 +78,15 @@ stdenv.mkDerivation rec {
+     inherit zathura;
+   };
+ 
+-  meta = with lib; {
+-    homepage = "https://git.pwmt.org/pwmt/girara";
++  meta = {
++    homepage = "https://pwmt.org/projects/girara";
+     description = "User interface library";
+     longDescription = ''
+       girara is a library that implements a GTK based VIM-like user interface
+       that focuses on simplicity and minimalism.
+     '';
+-    license = licenses.zlib;
+-    platforms = platforms.linux ++ platforms.darwin;
++    license = lib.licenses.zlib;
++    platforms = lib.platforms.linux ++ lib.platforms.darwin;
+     maintainers = [ ];
+   };
+ }

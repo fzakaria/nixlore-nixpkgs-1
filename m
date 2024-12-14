@@ -1,102 +1,44 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
+From: "bugsbugsbux" <bugsbugsbux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.netcdf4: 1.7.1.post2 -> 1.7.2
-Date: Sat, 14 Dec 2024 20:31:00 +0000
-Message-ID: <365242.patch.a8f9a8d18feb@nixpkgs.nixlore.dev>
-In-Reply-To: <365242@nixpkgs.nixlore.dev>
-References: <365242@nixpkgs.nixlore.dev>
+Subject: Package request: hp-uld
+Date: Sat, 14 Dec 2024 20:31:57 +0000
+Message-ID: <365243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365242/commits/a8f9a8d18febe4179defb145a7d426f4051e7694
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365243
+X-GitHub-Login: bugsbugsbux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Unidata/netcdf4-python/compare/v1.7.1.post2...v1.7.2rel
+## Project description
 
-Changelog: https://github.com/Unidata/netcdf4-python/raw/v1.7.2rel/Changelog
+hp-uld is the "unified linux driver" required for some hp printers running with spl ("samsung printer language"); check out debian-wiki's description: <https://wiki.debian.org/CUPSPrintQueues#hpuld>
+
+this is developed by hp based on the "samsung unified linux driver" after aquireing samsung's printer division. there is a repo for these drivers, maybe they should be packaged too? <https://www.bchemnet.com/suldr/repository.html>
+
+## Metadata
+
+this is based on the archlinux AUR pkgbuild <https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=hpuld>
+
+* homepage URL: support.hp.com
+* source URL: "https://ftp.hp.com/pub/softlib/software13/printers/MFP170/uld-hp_V1.00.39.12_00.15.tar.gz"
+	"https://ftp.hp.com/pub/softlib/software13/printers/IPG/M433/uld-hp.tar.gz"
+* license: custom?
+* platforms: linux: i386 amd64
+
 ---
- .../python-modules/netcdf4/default.nix        | 32 +++++++++++++------
- 1 file changed, 23 insertions(+), 9 deletions(-)
+Note for maintainers: Please tag this issue in your PR.
 
-diff --git a/pkgs/development/python-modules/netcdf4/default.nix b/pkgs/development/python-modules/netcdf4/default.nix
-index 056949ef2f97..1ce4ac8c01f3 100644
---- a/pkgs/development/python-modules/netcdf4/default.nix
-+++ b/pkgs/development/python-modules/netcdf4/default.nix
-@@ -5,7 +5,7 @@
-   cftime,
-   curl,
-   cython,
--  fetchPypi,
-+  fetchFromGitHub,
-   hdf5,
-   isPyPy,
-   libjpeg,
-@@ -20,16 +20,23 @@
-   zlib,
- }:
- 
--buildPythonPackage rec {
-+let
-+  version = "1.7.2";
-+  suffix = lib.optionalString (lib.match ''.*\.post[0-9]+'' version == null) "rel";
-+  tag = "v${version}${suffix}";
-+in
-+buildPythonPackage {
-   pname = "netcdf4";
--  version = "1.7.1.post2";
-+  inherit version;
-   pyproject = true;
- 
-   disabled = isPyPy || pythonOlder "3.8";
- 
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-N9VX42ZUiJ1wIBkr+1b51fk4lMsymX64N65YbFOP17Y=";
-+  src = fetchFromGitHub {
-+    owner = "Unidata";
-+    repo = "netcdf4-python";
-+    inherit tag;
-+    hash = "sha256-orwCHKOSam+2eRY/yAduFYWREOkJlWIJGIZPZwQZ/RI=";
-   };
- 
-   postPatch = ''
-@@ -43,20 +50,27 @@ buildPythonPackage rec {
-     wheel
-   ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     certifi
-     cftime
-+    numpy
-+  ];
-+
-+  buildInputs = [
-     curl
-     hdf5
-     libjpeg
-     netcdf
--    numpy
-     zlib
-   ];
- 
-   checkPhase = ''
-+    runHook preCheck
-+
-     pushd test/
-     NO_NET=1 NO_CDL=1 ${python.interpreter} run_all.py
-+
-+    runHook postCheck
-   '';
- 
-   env = {
-@@ -73,7 +87,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Interface to netCDF library (versions 3 and 4)";
-     homepage = "https://github.com/Unidata/netcdf4-python";
--    changelog = "https://github.com/Unidata/netcdf4-python/raw/v${version}/Changelog";
-+    changelog = "https://github.com/Unidata/netcdf4-python/raw/${tag}/Changelog";
-     maintainers = [ ];
-     license = licenses.mit;
-   };
+---
+
+original request: <https://discourse.nixos.org/t/hp-uld-unified-linux-driver-package-request/57347>
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/365243

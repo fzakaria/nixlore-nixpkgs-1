@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] strawberry: 1.2.2 -> 1.2.3
-Date: Sat, 14 Dec 2024 14:05:33 +0000
-Message-ID: <365048.merged.1734185133@nixpkgs.nixlore.dev>
-In-Reply-To: <365048@nixpkgs.nixlore.dev>
-References: <365048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.postgresql: 1.24.0 -> 1.25.0
+Date: Sat, 14 Dec 2024 14:06:04 +0000
+Message-ID: <365047.r2503881369@nixpkgs.nixlore.dev>
+In-Reply-To: <365047@nixpkgs.nixlore.dev>
+References: <365047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365048
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365047#pullrequestreview-2503881369
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4764de9277b111a66e8f5dd0cdc5445a988adfd8.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

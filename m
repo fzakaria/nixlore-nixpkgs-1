@@ -1,56 +1,30 @@
 From: "nigelhaney" <nigel.haney27@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] vimPlugins.roslyn-nvim: switched to maintained fork
-Date: Sat, 14 Dec 2024 02:22:40 +0000
-Message-ID: <365083.patch.6e12fff17e4b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] vimPlugins.roslyn-nvim: remove lspconfig from dependencies
+Date: Sat, 14 Dec 2024 02:22:41 +0000
+Message-ID: <365083.patch.cffcb2560be8@nixpkgs.nixlore.dev>
 In-Reply-To: <365083@nixpkgs.nixlore.dev>
 References: <365083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365083/commits/6e12fff17e4b8a3c26d61e4a2f14064e5b4362c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365083/commits/cffcb2560be84d27c16f529311600d0f41455340
 X-GitHub-Login: nhaney
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/vim/plugins/generated.nix    | 10 +++++-----
- pkgs/applications/editors/vim/plugins/vim-plugin-names |  2 +-
- 2 files changed, 6 insertions(+), 6 deletions(-)
+ pkgs/applications/editors/vim/plugins/overrides.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index 8f5c998f7c81..21caf389d7d1 100644
---- a/pkgs/applications/editors/vim/plugins/generated.nix
-+++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -11016,14 +11016,14 @@ final: prev:
- 
-   roslyn-nvim = buildVimPlugin {
-     pname = "roslyn.nvim";
--    version = "2024-10-13";
-+    version = "2024-12-13";
-     src = fetchFromGitHub {
--      owner = "jmederosalvarado";
-+      owner = "seblj";
-       repo = "roslyn.nvim";
--      rev = "5a2df70f8b78cca3732bacdf51eaa21a861fe3df";
--      sha256 = "11226pwyfz2xadir41lafr6p6khlc4w5awd6bgr2zrwvsf5wf0aa";
-+      rev = "6d591af98e0fac1d382de15de88d26df53ec8b67";
-+      sha256 = "0v7x0a0xld34n3bklbxhqna0hcwpxph6l2pfq8h2v2dfswid0015";
-     };
--    meta.homepage = "https://github.com/jmederosalvarado/roslyn.nvim/";
-+    meta.homepage = "https://github.com/seblj/roslyn.nvim/";
+diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+index 465d3dd7b588..8a7b99cbe68f 100644
+--- a/pkgs/applications/editors/vim/plugins/overrides.nix
++++ b/pkgs/applications/editors/vim/plugins/overrides.nix
+@@ -2738,7 +2738,6 @@ in
    };
  
-   rspec-vim = buildVimPlugin {
-diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index c09a939083c2..f74b3eb85468 100644
---- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
-+++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -914,7 +914,7 @@ https://github.com/kevinhwang91/rnvimr/,,
- https://github.com/mfukar/robotframework-vim/,,
- https://github.com/ron-rs/ron.vim/,,
- https://github.com/rose-pine/neovim/,main,rose-pine
--https://github.com/jmederosalvarado/roslyn.nvim/,HEAD,
-+https://github.com/seblj/roslyn.nvim/,HEAD,
- https://github.com/keith/rspec.vim/,,
- https://github.com/ccarpita/rtorrent-syntax-file/,,
- https://github.com/simrat39/rust-tools.nvim/,,
+   roslyn-nvim = super.roslyn-nvim.overrideAttrs {
+-    dependencies = [ self.nvim-lspconfig ];
+     nvimRequireCheck = "roslyn";
+   };
+ 

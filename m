@@ -1,17 +1,17 @@
-From: "Jonas-Sander" <Jonas-Sander@users.noreply.github.com>
+From: "CHN-beta" <CHN-beta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: plasma6: black screen with a cursor after login
-Date: Sat, 14 Dec 2024 13:11:16 +0000
-Message-ID: <315246.c2543104419@nixpkgs.nixlore.dev>
+Date: Sat, 14 Dec 2024 16:58:04 +0000
+Message-ID: <315246.c2543184113@nixpkgs.nixlore.dev>
 In-Reply-To: <315246@nixpkgs.nixlore.dev>
 References: <315246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/315246#issuecomment-2543104419
-X-GitHub-Login: Jonas-Sander
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/315246#issuecomment-2543184113
+X-GitHub-Login: CHN-beta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Try to find some packages that are installed on your machine but merely installed on other people's machines.
+> I don't understand what you're saying.
 
-I don't understand what you're saying.
+Some packages are only installed by very few people (mostly some theme packages), so they may be still packaged using qt5 instead of qt6, and the problem may not be reported. Install these packages together with kde6 will cause problem discussed in this issue.

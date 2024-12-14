@@ -1,54 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ilyagr" <ilyagr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.django-types: 0.19.1 -> 0.20.0
-Date: Sat, 14 Dec 2024 23:09:01 +0000
-Message-ID: <365263.patch.b348a66ba79d@nixpkgs.nixlore.dev>
-In-Reply-To: <365263@nixpkgs.nixlore.dev>
-References: <365263@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rclone: use tag in version output to match upstream pre build binaries
+Date: Sat, 14 Dec 2024 23:15:29 +0000
+Message-ID: <365264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365263/commits/b348a66ba79d31445147f255a30e654f9ebb1e20
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365264
+X-GitHub-Login: ilyagr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/django-types/default.nix       | 15 ++++++++-------
- 1 file changed, 8 insertions(+), 7 deletions(-)
+Currently, `rclone version | head` reads `rclone 1.68.2`. In the official rclone build, it reads `rclone v1.68.2`.
 
-diff --git a/pkgs/development/python-modules/django-types/default.nix b/pkgs/development/python-modules/django-types/default.nix
-index bbcf238a10f2..d9f4776bf293 100644
---- a/pkgs/development/python-modules/django-types/default.nix
-+++ b/pkgs/development/python-modules/django-types/default.nix
-@@ -8,23 +8,24 @@
- 
- buildPythonPackage rec {
-   pname = "django-types";
--  version = "0.19.1";
-+  version = "0.20.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "django_types";
-     inherit version;
--    hash = "sha256-WueYhhLPb7w1ewGLvDs6h4tl4EJ1zEbg011mpwja/xI=";
-+    hash = "sha256-TlXSxWFV49addd756x2VqJEwPyrBn8z2/oBW2kKT+uc=";
-   };
- 
--  nativeBuildInputs = [ poetry-core ];
-+  build-system = [ poetry-core ];
- 
--  propagatedBuildInputs = [ types-psycopg2 ];
-+  dependencies = [ types-psycopg2 ];
- 
--  meta = with lib; {
-+  meta = {
-     description = "Type stubs for Django";
-     homepage = "https://github.com/sbdchd/django-types";
--    license = licenses.mit;
--    maintainers = [ ];
-+    changelog = "https://github.com/sbdchd/django-types/blob/main/CHANGELOG.md";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ nickcao ];
-   };
- }
+Currently, it's missing a `v`, which caused minor problems: https://github.com/fish-shell/fish-shell/commit/cc8fa0f7808130ece03f1c2ac0c95f9ede2aaa1d.
+
+This matches https://github.com/rclone/rclone/blob/master/VERSION .
+
+I am not sure whether it's safe to change `$version`, so I went for the minimal change. If possible, it might be better to change `$version`.
+
+This is the part of https://github.com/NixOS/nixpkgs/issues/365135 that's easily fixable.
+
+It's not tested yet.
+
+@SuperSandro2000
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/365264
+base-commit: 58ca8d6864799e3ad54cb7073ffa05627ac2caf5

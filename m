@@ -1,13 +1,13 @@
-From: "thohlt" <thohlt@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/archtika: init at 1.0.1
-Date: Sat, 14 Dec 2024 21:15:13 +0000
-Message-ID: <365218.rc1885391450@nixpkgs.nixlore.dev>
+Date: Sat, 14 Dec 2024 21:16:14 +0000
+Message-ID: <365218.rc1885391624@nixpkgs.nixlore.dev>
 In-Reply-To: <365218.rc1885364608@nixpkgs.nixlore.dev>
 References: <365218@nixpkgs.nixlore.dev> <365218.rc1885364608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365218#discussion_r1885391450
-X-GitHub-Login: thohlt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365218#discussion_r1885391624
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    systemd.services.archtika-api = {
 
-Oh okay, no, that is not the case, which is why the units had to be explicitly declared in the module.
+A shame. Feel free to mark this as resolved then.

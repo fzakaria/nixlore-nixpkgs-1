@@ -1,17 +1,15 @@
-From: "alkeryn" <alkeryn@users.noreply.github.com>
+From: "JohannesEbke" <JohannesEbke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sdrangel: 7.22.4 -> 7.22.5
-Date: Sat, 14 Dec 2024 20:41:57 +0000
-Message-ID: <363746.r2504252226@nixpkgs.nixlore.dev>
-In-Reply-To: <363746@nixpkgs.nixlore.dev>
-References: <363746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Kernel updates for 2024-12-09
+Date: Sat, 14 Dec 2024 21:44:38 +0000
+Message-ID: <363839.c2543353227@nixpkgs.nixlore.dev>
+In-Reply-To: <363839@nixpkgs.nixlore.dev>
+References: <363839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363746#pullrequestreview-2504252226
-X-GitHub-Login: alkeryn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363839#issuecomment-2543353227
+X-GitHub-Login: JohannesEbke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: alkeryn <alkeryn@users.noreply.github.com>
+adding to that, we bisected non-functioning of cloud-hypervisor to the commit [83d123e27623713dd69eed2569eacf5f1b3c9033](https://github.com/gregkh/linux/commit/83d123e27623713dd69eed2569eacf5f1b3c9033)

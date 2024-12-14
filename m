@@ -1,27 +1,15 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/conduwuit: init
-Date: Sat, 14 Dec 2024 06:51:48 +0000
-Message-ID: <353651.rc1884865578@nixpkgs.nixlore.dev>
-In-Reply-To: <353651.rc1871642273@nixpkgs.nixlore.dev>
-References: <353651@nixpkgs.nixlore.dev> <353651.rc1871642273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ryujinx-greemdev: init at 1.2.76
+Date: Sat, 14 Dec 2024 08:20:00 +0000
+Message-ID: <353897.c2542999010@nixpkgs.nixlore.dev>
+In-Reply-To: <353897@nixpkgs.nixlore.dev>
+References: <353897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353651#discussion_r1884865578
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353897#issuecomment-2542999010
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/matrix/conduwuit.nix b/nixos/modules/services/matrix/conduwuit.nix
-> @@ -0,0 +1,299 @@
-> [...]
-> +
-> +    # DynamicUser requires both user and group to exist or both not to exist.
-> +    # If we're configured to run under a different user or group, ensure
-> +    # the other default exists.
-> +    users =
-> +      lib.mkIf
-> +        (
-> +          cfg.settings.global.unix_socket_path != null || cfg.group != defaultGroup || cfg.user != defaultUser
-
-If that's the case, then the guards below for each option are wrong. They explicitly *prevent* creating both when only one of the conditions (cfg.group != defaultGroup or cfg.user != defaultUser) are satisfied
+@ofborg build ryujinx-greemdev

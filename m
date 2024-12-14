@@ -1,17 +1,15 @@
-From: "felixscheinost" <felixscheinost@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] runInLinuxVM: add `hostPkgs`
-Date: Fri, 13 Dec 2024 17:09:06 +0000
-Message-ID: <352946.c2541885013@nixpkgs.nixlore.dev>
-In-Reply-To: <352946@nixpkgs.nixlore.dev>
-References: <352946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] darwin.libpcap: disable condition on PRIVATE to expose symbol; mullvad: fix darwin build
+Date: Sat, 14 Dec 2024 10:58:58 +0000
+Message-ID: <352747.merged.1734173938@nixpkgs.nixlore.dev>
+In-Reply-To: <352747@nixpkgs.nixlore.dev>
+References: <352747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352946#issuecomment-2541885013
-X-GitHub-Login: felixscheinost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352747
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll add a branch to the code to revert Darwin to 9p while Linux can use using virtiofs 😃
-
-Who knows, maybe there will be a way to use virtiofs on Darwin in the future.
+Merged into master as 8d1d3e76a5d1dea79ddc68ceb6fff7423eef084d.

@@ -1,168 +1,49 @@
-From: "Lan Tian" <xuyh0120@outlook.com>
+From: "itepastra" <itepastra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/13] python3Packages.fish-speech: init at 1.4.3
-Date: Sat, 14 Dec 2024 08:52:55 +0000
-Message-ID: <365139.patch.a6b5ea596a87@nixpkgs.nixlore.dev>
-In-Reply-To: <365139@nixpkgs.nixlore.dev>
-References: <365139@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [staging-next] python312Packages.inkex: fix build
+Date: Sat, 14 Dec 2024 08:53:01 +0000
+Message-ID: <365140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365139/commits/a6b5ea596a8771da9b3239138f46b97ab7d47ddc
-X-GitHub-Login: xddxdd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365140
+X-GitHub-Login: itepastra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/fish-speech/default.nix    | 129 ++++++++++++++++++
- pkgs/top-level/python-packages.nix            |   2 +
- 2 files changed, 131 insertions(+)
- create mode 100644 pkgs/development/python-modules/fish-speech/default.nix
+Inkex broke since it didn't fully support numpy 2 yet. Upstream had a patch at https://gitlab.com/inkscape/extensions/-/commit/13ebc1e957573fea2c3360f676b0f1680fad395d.
+I tried to use it with `fetchpatch2` but since the derivation uses the inkscape source this didn't work,
+so I copied and minimally modified the patch file to work for nixpkgs
 
-diff --git a/pkgs/development/python-modules/fish-speech/default.nix b/pkgs/development/python-modules/fish-speech/default.nix
-new file mode 100644
-index 000000000000..7016a3091e15
---- /dev/null
-+++ b/pkgs/development/python-modules/fish-speech/default.nix
-@@ -0,0 +1,129 @@
-+{
-+  fetchFromGitHub,
-+  lib,
-+  buildPythonPackage,
-+  # Dependencies
-+  cachetools,
-+  datasets,
-+  einops,
-+  einx,
-+  faster-whisper,
-+  funasr,
-+  gradio,
-+  grpcio,
-+  hydra-core,
-+  kui,
-+  librosa,
-+  loguru,
-+  loralib,
-+  modelscope,
-+  natsort,
-+  numpy,
-+  opencc-python-reimplemented,
-+  ormsgpack,
-+  pyaudio,
-+  pydantic,
-+  pydub,
-+  pytorch-lightning,
-+  resampy,
-+  rich,
-+  setuptools-scm,
-+  silero-vad,
-+  tensorboard,
-+  tiktoken,
-+  torch,
-+  transformers,
-+  uvicorn,
-+  vector-quantize-pytorch,
-+  wandb,
-+  zstandard,
-+}:
-+let
-+  lightning = pytorch-lightning.overrideAttrs (old: {
-+    propagatedBuildInputs = (old.propagatedBuildInputs or [ ]) ++ [ pytorch-lightning ];
-+    preConfigure = lib.replaceStrings [ "pytorch" ] [ "lightning" ] old.preConfigure;
-+    pythonImportsCheck = [ "lightning" ];
-+  });
-+in
-+buildPythonPackage rec {
-+  pname = "fish-speech";
-+  version = "1.4.3";
-+  src = fetchFromGitHub {
-+    owner = "fishaudio";
-+    repo = "fish-speech";
-+    tag = "v${version}";
-+    hash = "sha256-5uzox/yVASKyAEmpy92BgscMzMWUm+cLw4rnxWFUqkY=";
-+  };
-+
-+  pyproject = true;
-+
-+  pythonRelaxDeps = true;
-+
-+  postPatch = ''
-+    sed -i "/pyrootutils/d" pyproject.toml
-+
-+    find . -name \*.py -exec sed -i \
-+      -e "/pyrootutils/d" \
-+      {} \;
-+  '';
-+
-+  propagatedBuildInputs = [
-+    cachetools
-+    datasets
-+    einops
-+    einx
-+    faster-whisper
-+    funasr
-+    gradio
-+    grpcio
-+    hydra-core
-+    kui
-+    librosa
-+    lightning
-+    loguru
-+    loralib
-+    modelscope
-+    natsort
-+    numpy
-+    opencc-python-reimplemented
-+    ormsgpack
-+    pyaudio
-+    pydantic
-+    pydub
-+    resampy
-+    rich
-+    setuptools-scm
-+    silero-vad
-+    tensorboard
-+    tiktoken
-+    torch
-+    transformers
-+    uvicorn
-+    vector-quantize-pytorch
-+    wandb
-+    zstandard
-+  ];
-+
-+  postInstall = ''
-+    mkdir -p $out/bin
-+    for F in tools/*.py; do
-+      CMD=$(basename "$F")
-+      CMD=''${CMD%.py}
-+      makeWrapper $(command -v -- python) $out/bin/fish-speech-$CMD \
-+        --suffix PYTHONPATH : "$PYTHONPATH" \
-+        --add-flags "-m tools.$CMD"
-+    done
-+  '';
-+
-+  pythonImportsCheck = [ "fish_speech" ];
-+
-+  meta = {
-+    mainProgram = "fish-speech-api";
-+    maintainers = with lib.maintainers; [ xddxdd ];
-+    description = "SOTA Open Source TTS";
-+    homepage = "https://speech.fish.audio/";
-+    license = with lib.licenses; [ cc-by-nc-sa-40 ];
-+    # Fish-speech requires CUDA
-+    broken = !torch.cudaSupport;
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 175e04591099..2d2fe0a17d66 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -4583,6 +4583,8 @@ self: super: with self; {
- 
-   first = callPackage ../development/python-modules/first { };
- 
-+  fish-speech = callPackage ../development/python-modules/fish-speech { };
-+
-   fissix = callPackage ../development/python-modules/fissix { };
- 
-   fitbit = callPackage ../development/python-modules/fitbit { };
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/365140
+base-commit: 5995859e1c5f07575327b5fd40df2b176eba728a

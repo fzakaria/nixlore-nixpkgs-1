@@ -1,49 +1,47 @@
-From: "itepastra" <itepastra@users.noreply.github.com>
+From: "Noa Aarts" <noa@voorwaarts.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [staging-next] python312Packages.inkex: fix build
-Date: Sat, 14 Dec 2024 08:53:01 +0000
-Message-ID: <365140@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.inkex: fix build using numpy 2 support patch
+Date: Sat, 14 Dec 2024 08:53:02 +0000
+Message-ID: <365140.patch.497a93b67b04@nixpkgs.nixlore.dev>
+In-Reply-To: <365140@nixpkgs.nixlore.dev>
+References: <365140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365140
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365140/commits/497a93b67b04e2bb4abe511d37e4d19fb87c2931
 X-GitHub-Login: itepastra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Inkex broke since it didn't fully support numpy 2 yet. Upstream had a patch at https://gitlab.com/inkscape/extensions/-/commit/13ebc1e957573fea2c3360f676b0f1680fad395d.
-I tried to use it with `fetchpatch2` but since the derivation uses the inkscape source this didn't work,
-so I copied and minimally modified the patch file to work for nixpkgs
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/inkex/default.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/365140
-base-commit: 5995859e1c5f07575327b5fd40df2b176eba728a
+diff --git a/pkgs/development/python-modules/inkex/default.nix b/pkgs/development/python-modules/inkex/default.nix
+index a623a9af873f..ae013099ba75 100644
+--- a/pkgs/development/python-modules/inkex/default.nix
++++ b/pkgs/development/python-modules/inkex/default.nix
+@@ -17,6 +17,7 @@
+   gobject-introspection,
+   pytestCheckHook,
+   gtk3,
++  fetchpatch2,
+ }:
+ 
+ buildPythonPackage {
+@@ -27,6 +28,16 @@ buildPythonPackage {
+ 
+   inherit (inkscape) src;
+ 
++  patches = [
++    (fetchpatch2 {
++      name = "add-numpy-2-support.patch";
++      url = "https://gitlab.com/inkscape/extensions/-/commit/13ebc1e957573fea2c3360f676b0f1680fad395d.patch";
++      hash = "sha256-0n8L8dUaYYPBsmHlAxd60c5zqfK6NmXJfWZVBXPbiek=";
++      stripLen = 1;
++      extraPrefix = "share/extensions/";
++    })
++  ];
++
+   nativeBuildInputs = [ poetry-core ];
+ 
+   pythonRelaxDeps = [ "numpy" ];

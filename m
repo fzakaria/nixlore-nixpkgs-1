@@ -1,29 +1,16 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "oddlama" <oddlama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/bonsaid: init
-Date: Sat, 14 Dec 2024 11:58:52 +0000
-Message-ID: <347818.rc1885045984@nixpkgs.nixlore.dev>
-In-Reply-To: <347818.patch.26553428ce61@nixpkgs.nixlore.dev>
-References: <347818@nixpkgs.nixlore.dev> <347818.patch.26553428ce61@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/actual: init at 24.10.1
+Date: Sat, 14 Dec 2024 12:20:02 +0000
+Message-ID: <347825.c2543083543@nixpkgs.nixlore.dev>
+In-Reply-To: <347825@nixpkgs.nixlore.dev>
+References: <347825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347818#discussion_r1885045984
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347825#issuecomment-2543083543
+X-GitHub-Login: oddlama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/desktops/bonsaid.nix b/nixos/modules/services/desktops/bonsaid.nix
-> @@ -0,0 +1,167 @@
-> [...]
-> +          [
-> +            (lib.getExe' cfg.package "bonsaid")
-> +            "-t"
-> +            cfg.settingsFile
-> +          ]
-> +          ++ cfg.extraFlags
-> +        );
-> +        Type = "simple";
-
-It's `simple` by default
-```suggestion
-```
+- Switched to nodejs_18 as this is the recommended version by actual
+- Rebased on master

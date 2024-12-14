@@ -1,77 +1,74 @@
 From: "Lan Tian" <xuyh0120@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/13] python3Packages.kui: init at 1.8.1
-Date: Sat, 14 Dec 2024 08:52:52 +0000
-Message-ID: <365139.patch.d14d8a972c0e@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/13] python3Packages.kaldiio: init at 2.18.0
+Date: Sat, 14 Dec 2024 08:52:53 +0000
+Message-ID: <365139.patch.fb24ebba82cd@nixpkgs.nixlore.dev>
 In-Reply-To: <365139@nixpkgs.nixlore.dev>
 References: <365139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365139/commits/d14d8a972c0e1f50e10b892ffb8f7ffb1805bcaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365139/commits/fb24ebba82cd0c8c5ae820daa1deb0ea44d021d2
 X-GitHub-Login: xddxdd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/kui/default.nix            | 38 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/development/python-modules/kui/default.nix
+ .../python-modules/kaldiio/default.nix        | 35 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/python-modules/kaldiio/default.nix
 
-diff --git a/pkgs/development/python-modules/kui/default.nix b/pkgs/development/python-modules/kui/default.nix
+diff --git a/pkgs/development/python-modules/kaldiio/default.nix b/pkgs/development/python-modules/kaldiio/default.nix
 new file mode 100644
-index 000000000000..800b356c31eb
+index 000000000000..3e5e85927044
 --- /dev/null
-+++ b/pkgs/development/python-modules/kui/default.nix
-@@ -0,0 +1,38 @@
++++ b/pkgs/development/python-modules/kaldiio/default.nix
+@@ -0,0 +1,35 @@
 +{
 +  fetchFromGitHub,
 +  lib,
 +  buildPythonPackage,
 +  # Dependencies
-+  baize,
-+  pdm-pep517,
-+  pydantic,
-+  typing-extensions,
++  numpy,
 +}:
 +buildPythonPackage rec {
-+  pname = "kui";
-+  version = "1.8.1";
++  pname = "kaldiio";
++  version = "2.18.0";
 +  src = fetchFromGitHub {
-+    owner = "abersheeran";
-+    repo = "kui";
++    owner = "nttcslab-sp";
++    repo = "kaldiio";
 +    tag = "v${version}";
-+    hash = "sha256-NgjOBIBfXTnsCq8eaD+EgaHkI7i+1NR1Te0e8au6NpU=";
++    hash = "sha256-B7jkz7GK3emgVrAFTKV5+CS1BWKnxk608rHWRLCBX8o=";
 +  };
 +
-+  pyproject = true;
-+
 +  propagatedBuildInputs = [
-+    baize
-+    pdm-pep517
-+    pydantic
-+    typing-extensions
++    numpy
 +  ];
 +
-+  pythonImportsCheck = [ "kui" ];
++  postPatch = ''
++    substituteInPlace "setup.py" \
++      --replace-fail '"pytest-runner"' ""
++  '';
++
++  pythonImportsCheck = [ "kaldiio" ];
 +
 +  meta = {
 +    maintainers = with lib.maintainers; [ xddxdd ];
-+    description = "Easy-to-use web framework";
-+    homepage = "https://kui.aber.sh/";
-+    license = with lib.licenses; [ asl20 ];
++    description = "Pure python module for reading and writing kaldi ark files";
++    homepage = "https://github.com/nttcslab-sp/kaldiio";
++    license = with lib.licenses; [ unfreeRedistributable ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b8019c5de270..e6238b0ab970 100644
+index e6238b0ab970..97d7e131f9bf 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -7023,6 +7023,8 @@ self: super: with self; {
+@@ -6871,6 +6871,8 @@ self: super: with self; {
  
-   kubernetes-asyncio = callPackage ../development/python-modules/kubernetes-asyncio { };
+   kaldi-active-grammar = callPackage ../development/python-modules/kaldi-active-grammar { };
  
-+  kui = callPackage ../development/python-modules/kui { };
++  kaldiio = callPackage ../development/python-modules/kaldiio { };
 +
-   kurbopy = callPackage ../development/python-modules/kurbopy { };
+   kaleido = callPackage ../development/python-modules/kaleido { };
  
-   l18n = callPackage ../development/python-modules/l18n { };
+   kalshi-python = callPackage ../development/python-modules/kalshi-python {};

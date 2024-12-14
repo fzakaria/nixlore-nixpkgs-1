@@ -1,27 +1,27 @@
-From: "Morxemplum" <Morxemplum@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mcpelauncher-{client,ui-qt}: init at 1.1.2
-Date: Sat, 14 Dec 2024 20:44:23 +0000
-Message-ID: <365142.rc1885383785@nixpkgs.nixlore.dev>
-In-Reply-To: <365142.rc1885111135@nixpkgs.nixlore.dev>
-References: <365142@nixpkgs.nixlore.dev> <365142.rc1885111135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Add GnuPG 2.5.2
+Date: Sat, 14 Dec 2024 20:45:02 +0000
+Message-ID: <365221.rc1885383942@nixpkgs.nixlore.dev>
+In-Reply-To: <365221.patch.35ed161b3b81@nixpkgs.nixlore.dev>
+References: <365221@nixpkgs.nixlore.dev> <365221.patch.35ed161b3b81@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365142#discussion_r1885383785
-X-GitHub-Login: Morxemplum
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365221#discussion_r1885383942
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mc/mcpelauncher-ui-qt/package.nix b/pkgs/by-name/mc/mcpelauncher-ui-qt/package.nix
-> @@ -0,0 +1,67 @@
+> diff --git a/pkgs/by-name/gn/gnupg_2_5/package.nix b/pkgs/by-name/gn/gnupg_2_5/package.nix
+> @@ -0,0 +1,159 @@
 > [...]
-> +    qt6.qtsvg
-> +    qt6.qtwayland
-> +    glfw
-> +  ];
+> +  withTpm2Tss ? !stdenv.hostPlatform.isDarwin && !enableMinimal,
+> +  tpm2-tss,
+> +  nixosTests,
+> +}:
 > +
-> +  cmakeFlags = [
-> +    "-Wno-dev"
-> +    "-DCMAKE_BUILD_TYPE=Release"
+> +assert guiSupport -> !enableMinimal;
+> +let
+> +  libassuan = libassuan_3;
 
-My bad. I set this flag early on when I was basically trying to figure out why the project wasn't building and wanted to make sure that I was following the instructions to a T. I can remove this in some clean up.
+see https://github.com/NixOS/nixpkgs/pull/364132

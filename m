@@ -1,25 +1,24 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] treewide: String escape fixes
-Date: Sat, 14 Dec 2024 18:38:34 +0000
-Message-ID: <365186.rc1885351898@nixpkgs.nixlore.dev>
-In-Reply-To: <365186.rc1885329161@nixpkgs.nixlore.dev>
-References: <365186@nixpkgs.nixlore.dev> <365186.rc1885329161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gst_all_1.*: 1.24.7 -> 1.24.10
+Date: Sat, 14 Dec 2024 18:38:36 +0000
+Message-ID: <365154.c2543306672@nixpkgs.nixlore.dev>
+In-Reply-To: <365154@nixpkgs.nixlore.dev>
+References: <365154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365186#discussion_r1885351898
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365154#issuecomment-2543306672
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/pkgs-lib/formats/hocon/test/comprehensive/default.nix b/pkgs/pkgs-lib/formats/hocon/test/comprehensive/default.nix
-> @@ -37,7 +37,7 @@ let
->          "b"
->        ]
->      ];
-> -    nasty_string = "\"@\n\\\t^*\b\f\n\0\";'''$";
-> +    nasty_string = "\"@\n\\\t^*bf\n0\";'''$";
+Backport failed for `staging-24.05`, because it was unable to cherry-pick the commit(s).
 
-This is especially hilarious because if you look at the expected output, it "correctly" contains b, f and 0. Which means that nobody bothered actually checking it?
-
-I think it would be more interesting if that string actually contained the characters it intended to contain (except the NUL byte, because that horribly breaks Nix …), but I couldn't figure out how to easily put a line feed into a string without actually putting verbatim into the file, so …
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin staging-24.05
+git worktree add -d .worktree/backport-365154-to-staging-24.05 origin/staging-24.05
+cd .worktree/backport-365154-to-staging-24.05
+git switch --create backport-365154-to-staging-24.05
+git cherry-pick -x 5af5812fd49d93e1bca04333dd1afb250a321eb6 38f521dc42da45a1131493834b3f9bd6cf11ef7f
+```

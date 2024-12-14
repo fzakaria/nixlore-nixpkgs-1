@@ -1,15 +1,15 @@
-From: "jwillikers" <jwillikers@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] tone: 0.1.5 -> 0.2.3
-Date: Sat, 14 Dec 2024 15:00:11 +0000
-Message-ID: <364325.c2543143526@nixpkgs.nixlore.dev>
-In-Reply-To: <364325@nixpkgs.nixlore.dev>
-References: <364325@nixpkgs.nixlore.dev>
+Subject: Re: Update request: linux-hardened 6.12
+Date: Sat, 14 Dec 2024 16:53:05 +0000
+Message-ID: <364251.c2543182758@nixpkgs.nixlore.dev>
+In-Reply-To: <364251@nixpkgs.nixlore.dev>
+References: <364251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364325#issuecomment-2543143526
-X-GitHub-Login: jwillikers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/364251#issuecomment-2543182758
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated to 0.2.3
+Had some time, could you help test https://github.com/NixOS/nixpkgs/pull/365214?

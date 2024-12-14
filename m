@@ -1,15 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.11] nextcloud30: 30.0.2 -> 30.0.4
-Date: Sat, 14 Dec 2024 12:12:55 +0000
-Message-ID: <364876.merged.1734178375@nixpkgs.nixlore.dev>
-In-Reply-To: <364876@nixpkgs.nixlore.dev>
-References: <364876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] strawberry: 1.2.2 -> 1.2.3
+Date: Sat, 14 Dec 2024 12:17:08 +0000
+Message-ID: <365048.r2503812406@nixpkgs.nixlore.dev>
+In-Reply-To: <365048@nixpkgs.nixlore.dev>
+References: <365048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364876
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365048#pullrequestreview-2503812406
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 80ae6bec2f1b73d1d84aa02944acb15d8669e879.
+Approved.
+
+Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>

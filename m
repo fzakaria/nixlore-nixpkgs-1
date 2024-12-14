@@ -1,75 +1,61 @@
 From: "aucub" <78630225+aucub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] girara: 0.4.3 -> 0.4.5
-Date: Sat, 14 Dec 2024 22:13:26 +0000
-Message-ID: <365255.patch.ad3fc738de5f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] zathura: 0.5.8 -> 0.5.10
+Date: Sat, 14 Dec 2024 22:13:27 +0000
+Message-ID: <365255.patch.123ff530c3b8@nixpkgs.nixlore.dev>
 In-Reply-To: <365255@nixpkgs.nixlore.dev>
 References: <365255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365255/commits/ad3fc738de5f4b645acaa8c0a9effb2704c66305
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365255/commits/123ff530c3b8ef605bbed8f3ae3150fcd5abbc86
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/girara/default.nix | 19 +++++++++----------
- 1 file changed, 9 insertions(+), 10 deletions(-)
+ .../misc/zathura/core/default.nix             | 22 +++++--------------
+ 1 file changed, 5 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/applications/misc/girara/default.nix b/pkgs/applications/misc/girara/default.nix
-index 56354f205f24..20c7b060a78e 100644
---- a/pkgs/applications/misc/girara/default.nix
-+++ b/pkgs/applications/misc/girara/default.nix
-@@ -1,7 +1,7 @@
+diff --git a/pkgs/applications/misc/zathura/core/default.nix b/pkgs/applications/misc/zathura/core/default.nix
+index 7aa63a9b6dde..7d1652cac932 100644
+--- a/pkgs/applications/misc/zathura/core/default.nix
++++ b/pkgs/applications/misc/zathura/core/default.nix
+@@ -1,8 +1,7 @@
  {
    lib,
    stdenv,
--  fetchFromGitLab,
-+  fetchFromGitHub,
+-  fetchFromGitHub,
+-  fetchpatch,
++  fetchurl,
    meson,
    ninja,
-   pkg-config,
-@@ -19,19 +19,18 @@
+   wrapGAppsHook3,
+@@ -33,24 +32,13 @@
  
- stdenv.mkDerivation rec {
-   pname = "girara";
--  version = "0.4.3";
-+  version = "0.4.5";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "zathura";
+-  version = "0.5.8";
++  version = "0.5.10";
  
+-  src = fetchFromGitHub {
+-    owner = "pwmt";
+-    repo = "zathura";
+-    rev = finalAttrs.version;
+-    hash = "sha256-k6DEJpUA3s0mGxE38aYnX7uea98LrzevJhWW1abHo/c=";
++  src = fetchurl {
++    url = "https://pwmt.org/projects/zathura/download/zathura-${finalAttrs.version}.tar.xz";
++    hash = "sha256-+0mOyXJJEIM/avPSF9qDD8+qW3ViBIvpP+T3S4Ye810=";
+   };
+ 
+-  patches = [
+-    # https://github.com/pwmt/zathura/issues/664
+-    (fetchpatch {
+-      name = "fix-build-on-macos.patch";
+-      url = "https://github.com/pwmt/zathura/commit/53f151f775091abec55ccc4b63893a8f9a668588.patch";
+-      hash = "sha256-d8lRdlBN1Kfw/aTjz8x0gvTKy+SqSYWHLQCjV7hF5MI=";
+-    })
+-  ];
+-
    outputs = [
-     "out"
-     "dev"
-   ];
- 
--  src = fetchFromGitLab {
--    domain = "git.pwmt.org";
-+  src = fetchFromGitHub {
-     owner = "pwmt";
-     repo = "girara";
--    rev = version;
--    hash = "sha256-/bJXdLXksTxUFC3w7zuBZY6Zh7tJxUJVbS87ENDQbDE=";
-+    tag = version;
-+    hash = "sha256-XjRmGgljlkvxwcbPmA9ZFAPAjbClSQDdmQU/GFeLLxI=";
-   };
- 
-   nativeBuildInputs = [
-@@ -79,15 +78,15 @@ stdenv.mkDerivation rec {
-     inherit zathura;
-   };
- 
--  meta = with lib; {
--    homepage = "https://git.pwmt.org/pwmt/girara";
-+  meta = {
-+    homepage = "https://pwmt.org/projects/girara";
-     description = "User interface library";
-     longDescription = ''
-       girara is a library that implements a GTK based VIM-like user interface
-       that focuses on simplicity and minimalism.
-     '';
--    license = licenses.zlib;
--    platforms = platforms.linux ++ platforms.darwin;
-+    license = lib.licenses.zlib;
-+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
-     maintainers = [ ];
-   };
- }
+     "bin"
+     "man"

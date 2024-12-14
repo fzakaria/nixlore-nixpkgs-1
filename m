@@ -1,17 +1,20 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: pkgsCross.mingwW64.windows.mingw_w64_pthreads
-Date: Sat, 14 Dec 2024 00:23:45 +0000
-Message-ID: <362550.c2542583895@nixpkgs.nixlore.dev>
-In-Reply-To: <362550@nixpkgs.nixlore.dev>
-References: <362550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] llvmPackages: Split tablegen into its own derivation
+Date: Sat, 14 Dec 2024 01:04:09 +0000
+Message-ID: <362384.rc1884692007@nixpkgs.nixlore.dev>
+In-Reply-To: <362384.rc1879394070@nixpkgs.nixlore.dev>
+References: <362384@nixpkgs.nixlore.dev> <362384.rc1879394070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/362550#issuecomment-2542583895
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362384#discussion_r1884692007
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for catching this!
+> diff --git a/pkgs/development/compilers/llvm/common/llvm/default.nix b/pkgs/development/compilers/llvm/common/llvm/default.nix
+> @@ -382,7 +382,7 @@ stdenv.mkDerivation (finalAttrs: {
+>      "-DCAN_TARGET_i386=false"
+>    ] ++ optionals ((stdenv.hostPlatform != stdenv.buildPlatform) && !(stdenv.buildPlatform.canExecute stdenv.hostPlatform)) [
 
-Seems this was an issues with the headers using the wrong CRT, causing its dependents to fail. Should be fixed with the above
+I'm confused. I want this one to be unconditional too. Is something holding that up?

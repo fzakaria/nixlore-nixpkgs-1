@@ -1,27 +1,18 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/archtika: init at 1.0.1
+Subject: Re: nixos 24.11 hardware.nvidia.prime.amdgpuBusId's type only allows pci bus id's that would be decimal not hexadecimal
 Date: Sat, 14 Dec 2024 22:10:20 +0000
-Message-ID: <365218.rc1885404681@nixpkgs.nixlore.dev>
-In-Reply-To: <365218.rc1885365569@nixpkgs.nixlore.dev>
-References: <365218@nixpkgs.nixlore.dev> <365218.rc1885365569@nixpkgs.nixlore.dev>
+Message-ID: <365241.c2543359178@nixpkgs.nixlore.dev>
+In-Reply-To: <365241@nixpkgs.nixlore.dev>
+References: <365241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365218#discussion_r1885404681
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365241#issuecomment-2543359178
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ar/archtika/package.nix b/pkgs/by-name/ar/archtika/package.nix
-> @@ -0,0 +1,57 @@
-> [...]
-> +  api = stdenv.mkDerivation {
-> +    name = "api";
-> +    src = "${src}/rest-api";
-> +    installPhase = ''
-> +      mkdir -p $out/rest-api/db/migrations
-> +      cp -r db/migrations/* $out/rest-api/db/migrations
-> +    '';
-> +  };
+Try 107 instead of 6b
+> Before putting them into your configuration, however, they must first be reformatted — take the last three numbers, convert them from hexadecimal to decimal, remove the leading zeroes, concatenate them with colons, and then add a PCI: prefix. Then, they can be set under intelBusId, nvidiaBusId, or amdgpuBusId in hardware.nvidia.prime, depending on the manufacturer of the GPU:
 
-Yes. The full `symlinkJoin`ed package could probably also be put in the module, with individual package options for the web part and the API part that get combined in a single derivation with the module.
+https://wiki.nixos.org/wiki/NVIDIA

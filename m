@@ -1,22 +1,21 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "tobiasbaehr" <tobiasbaehr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fetchPypi - predicted wheel urls return error 404 and pypi.org resets connection
-Date: Thu, 12 Dec 2024 16:35:55 +0000
-Message-ID: <344218.c2539451904@nixpkgs.nixlore.dev>
-In-Reply-To: <344218@nixpkgs.nixlore.dev>
-References: <344218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ddev: match upstream usage of git tag in ldflags version constants
+Date: Sat, 14 Dec 2024 17:11:21 +0000
+Message-ID: <344503.c2543187926@nixpkgs.nixlore.dev>
+In-Reply-To: <344503@nixpkgs.nixlore.dev>
+References: <344503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344218#issuecomment-2539451904
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344503#issuecomment-2543187926
+X-GitHub-Login: tobiasbaehr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have the same issue with mediapipe
+@montchr 
 
-```
-https://files.pythonhosted.org/packages/py2.py3/m/mediapipe/mediapipe-0.10.18-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl -> 404
-https://files.pythonhosted.org/packages/py2.py3/s/serpy/serpy-0.3.1-py2.py3-none-any.whl  -> OK
-```
+Could you rebase this please? 
 
-I don't think this is an issue with nix, npkgs, pypi is not hosting these properly. (my workaround is, fetchurl with url from pypi downloads)
+Such a small change would make the phpstorm-plugin working also in nixos. \o/
+
+I just need to find out, how I can patch/build my current package (atm 1.23.5).

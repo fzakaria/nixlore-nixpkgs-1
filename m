@@ -1,15 +1,29 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] stalwart-mail: 0.10.6 -> 0.10.7
-Date: Sat, 14 Dec 2024 15:29:02 +0000
-Message-ID: <365040.merged.1734190142@nixpkgs.nixlore.dev>
-In-Reply-To: <365040@nixpkgs.nixlore.dev>
-References: <365040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sla2pdf: init at 0.0.1
+Date: Sat, 14 Dec 2024 15:44:54 +0000
+Message-ID: <364909.rc1885101795@nixpkgs.nixlore.dev>
+In-Reply-To: <364909.patch.5a04e3634938@nixpkgs.nixlore.dev>
+References: <364909@nixpkgs.nixlore.dev> <364909.patch.5a04e3634938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365040
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364909#discussion_r1885101795
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 96e7226519ae9ad90d7a44cdc96eaaec8308f0a1.
+> diff --git a/pkgs/by-name/sl/sla2pdf/package.nix b/pkgs/by-name/sl/sla2pdf/package.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +  nativeBuildInputs = [ python3.pkgs.setuptools ];
+> +
+> +  makeWrapperArgs = [
+> +    "--prefix PATH : ${lib.makeBinPath [ scribus ]}"
+> +  ];
+> +
+> +  meta = {
+> +    description = "Convert Scribus SLA files to PDF from the command line.";
+
+```suggestion
+    description = "Convert Scribus SLA files to PDF from the command line";
+```

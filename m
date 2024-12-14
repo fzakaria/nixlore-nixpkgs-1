@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "xddxdd" <xddxdd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: SASM
-Date: Sat, 14 Dec 2024 05:27:21 +0000
-Message-ID: <363707.closed.1734154041@nixpkgs.nixlore.dev>
-In-Reply-To: <363707@nixpkgs.nixlore.dev>
-References: <363707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.edge-tts: init at 7.0.0
+Date: Sat, 14 Dec 2024 07:52:00 +0000
+Message-ID: <363824.c2542987558@nixpkgs.nixlore.dev>
+In-Reply-To: <363824@nixpkgs.nixlore.dev>
+References: <363824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/363707
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363824#issuecomment-2542987558
+X-GitHub-Login: xddxdd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Moved package to `python3Packages` since it can be better packages as a Python module

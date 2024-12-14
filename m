@@ -1,37 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "t0rx" <t0rx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] octave: 9.2.0 -> 9.3.0
-Date: Sat, 14 Dec 2024 13:31:05 +0000
-Message-ID: <365188.patch.4223d4c5fbcc@nixpkgs.nixlore.dev>
-In-Reply-To: <365188@nixpkgs.nixlore.dev>
-References: <365188@nixpkgs.nixlore.dev>
+Subject: Package request: OWASP dependency-check-cli
+Date: Sat, 14 Dec 2024 13:40:53 +0000
+Message-ID: <365189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365188/commits/4223d4c5fbcc7258523b38328d07c6695af0a6ac
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365189
+X-GitHub-Login: t0rx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/octave/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Project description
 
-diff --git a/pkgs/development/interpreters/octave/default.nix b/pkgs/development/interpreters/octave/default.nix
-index 25be9fc6f2e6..9b0fb1eeeb9b 100644
---- a/pkgs/development/interpreters/octave/default.nix
-+++ b/pkgs/development/interpreters/octave/default.nix
-@@ -98,12 +98,12 @@ let
-   allPkgs = pkgs;
- in
- stdenv.mkDerivation (finalAttrs: {
--  version = "9.2.0";
-+  version = "9.3.0";
-   pname = "octave";
- 
-   src = fetchurl {
-     url = "mirror://gnu/octave/octave-${finalAttrs.version}.tar.gz";
--    sha256 = "sha256-BjZVSwWZaZfkMcqtRCLAA4bS18aJAEcnAP7PX/63yZE=";
-+    sha256 = "sha256-gJ+jmnrMhIFb9NxNLX5rIoznWgfzskE/MxOqjgqqMoc=";
-   };
- 
-   buildInputs =
+OWASP dependency-check-cli is an command line tool that uses dependency-check-core to detect publicly disclosed vulnerabilities associated with the scanned project dependencies. The tool will generate a report listing the dependency, any identified Common Platform Enumeration (CPE) identifiers, and the associated Common Vulnerability and Exposure (CVE) entries.
+
+## Metadata
+
+* homepage URL: https://jeremylong.github.io/DependencyCheck/dependency-check-cli/index.html
+* source URL: https://github.com/jeremylong/DependencyCheck/tree/main/cli
+* license: Apache 2.0
+* platforms: unix, linux, windows
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/365189

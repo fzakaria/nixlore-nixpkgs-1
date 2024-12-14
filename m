@@ -1,38 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "griffi-gh" <griffi-gh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] anilibria-winmaclinux: 2.2.22 -> 2.2.23
-Date: Sat, 14 Dec 2024 00:36:02 +0000
-Message-ID: <365072.patch.d1dab99ee37b@nixpkgs.nixlore.dev>
-In-Reply-To: <365072@nixpkgs.nixlore.dev>
-References: <365072@nixpkgs.nixlore.dev>
+Subject: Package request: sharkey
+Date: Sat, 14 Dec 2024 00:38:03 +0000
+Message-ID: <365073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365072/commits/d1dab99ee37bee0b9b9b9de98c7dd49f411c80ea
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365073
+X-GitHub-Login: griffi-gh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/anilibria-winmaclinux/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Project description
 
-diff --git a/pkgs/applications/video/anilibria-winmaclinux/default.nix b/pkgs/applications/video/anilibria-winmaclinux/default.nix
-index 217b4b9b80d2..4fa096bd60c7 100644
---- a/pkgs/applications/video/anilibria-winmaclinux/default.nix
-+++ b/pkgs/applications/video/anilibria-winmaclinux/default.nix
-@@ -21,13 +21,13 @@
- 
- mkDerivation rec {
-   pname = "anilibria-winmaclinux";
--  version = "2.2.22";
-+  version = "2.2.23";
- 
-   src = fetchFromGitHub {
-     owner = "anilibria";
-     repo = "anilibria-winmaclinux";
-     rev = version;
--    hash = "sha256-dWjd+wf4yBX63+IsJwY49I/ofL9FSfbWZJ1IhyDc+Z0=";
-+    hash = "sha256-RF0pe2G4K0uiqlOiAVESOi6bgwO0gJOh1VFkF7V3Wnc=";
-   };
- 
-   sourceRoot = "${src.name}/src";
+An open source, decentralized social media platform (Misskey fork)
+
+## Metadata
+
+* homepage URL: https://joinsharkey.org/
+* source URL: https://activitypub.software/TransFem-org/Sharkey
+* license: AGPLv3
+* platforms: linux
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/365073

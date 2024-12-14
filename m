@@ -1,287 +1,45 @@
-From: "Nico Felbinger" <nico@felbinger.eu>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/part-db: init module
-Date: Sat, 14 Dec 2024 21:27:09 +0000
-Message-ID: <365249.patch.c4568961089f@nixpkgs.nixlore.dev>
-In-Reply-To: <365249@nixpkgs.nixlore.dev>
-References: <365249@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.compiledb: move to pkgs/by-name
+Date: Sat, 14 Dec 2024 21:27:17 +0000
+Message-ID: <365250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365249/commits/c4568961089f5d3448a4348612ae5377e4883a90
-X-GitHub-Login: felbinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365250
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sandro <7258858+supersandro2000@users.noreply.github.com>
-Co-authored-by: Tert0 <62036464+tert0@users.noreply.github.com>
----
- nixos/modules/module-list.nix               |   1 +
- nixos/modules/services/web-apps/part-db.nix | 247 ++++++++++++++++++++
- 2 files changed, 248 insertions(+)
- create mode 100644 nixos/modules/services/web-apps/part-db.nix
+## Things done
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 6408c97d222f..06b7abc8fc0f 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -1493,6 +1493,7 @@
-   ./services/web-apps/gotify-server.nix
-   ./services/web-apps/gotosocial.nix
-   ./services/web-apps/grocy.nix
-+  ./services/web-apps/part-db.nix
-   ./services/web-apps/pixelfed.nix
-   ./services/web-apps/goatcounter.nix
-   ./services/web-apps/guacamole-client.nix
-diff --git a/nixos/modules/services/web-apps/part-db.nix b/nixos/modules/services/web-apps/part-db.nix
-new file mode 100644
-index 000000000000..c165969aa620
---- /dev/null
-+++ b/nixos/modules/services/web-apps/part-db.nix
-@@ -0,0 +1,247 @@
-+{
-+  pkgs,
-+  config,
-+  lib,
-+  ...
-+}:
-+let
-+  cfg = config.services.part-db;
-+  pkg = cfg.package;
-+
-+  inherit (lib)
-+    mkEnableOption
-+    mkPackageOption
-+    mkOption
-+    types
-+    mkIf
-+    ;
-+in
-+{
-+  meta.maintainers = with lib.maintainers; [ felbinger ];
-+
-+  options.services.part-db = {
-+    enable = mkEnableOption "PartDB";
-+
-+    package = mkPackageOption pkgs "part-db" { };
-+
-+    phpPackage = mkPackageOption pkgs "php" { } // {
-+      apply =
-+        pkg:
-+        pkg.override {
-+          extraConfig = ''
-+            memory_limit = 256M;
-+          '';
-+        };
-+    };
-+
-+    enableNginx = mkOption {
-+      type = types.bool;
-+      default = true;
-+      description = ''
-+        Whether to enable nginx or not. If enabled, an nginx virtual host will
-+        be created for access to part-db. If not enabled, then you may use
-+        `''${config.services.part-db.package}/public` as your document root in
-+        whichever webserver you wish to setup.
-+      '';
-+    };
-+
-+    enablePostgresql = mkOption {
-+      type = types.bool;
-+      default = true;
-+      description = ''
-+        Whether to configure the postgresql database for part-db. If enabled,
-+        a database and user will be created for part-db.
-+      '';
-+    };
-+
-+    virtualHost = mkOption {
-+      type = types.str;
-+      default = "localhost";
-+      description = ''
-+        The virtualHost at which you wish part-db to be served.
-+      '';
-+    };
-+
-+    poolConfig = lib.mkOption {
-+      type = lib.types.attrsOf (
-+        lib.types.oneOf [
-+          lib.types.str
-+          lib.types.int
-+          lib.types.bool
-+        ]
-+      );
-+      default = { };
-+      defaultText = ''
-+        {
-+          "pm" = "dynamic";
-+          "pm.max_children" = 32;
-+          "pm.start_servers" = 2;
-+          "pm.min_spare_servers" = 2;
-+          "pm.max_spare_servers" = 4;
-+          "pm.max_requests" = 500;
-+        }
-+      '';
-+      description = ''
-+        Options for the PartDB PHP pool. See the documentation on <literal>php-fpm.conf</literal>
-+        for details on configuration directives.
-+      '';
-+    };
-+
-+    settings = lib.mkOption {
-+      default = { };
-+      description = ''
-+        Options for part-db configuration. Refer to
-+        <https://github.com/Part-DB/Part-DB-server/blob/master/.env> for
-+        details on supported values. All <option>_FILE values supported by
-+        upstream are supported here.
-+      '';
-+      example = lib.literalExpression ''
-+        {
-+          DATABASE_URL = "postgresql://db_user@localhost/db_name?serverVersion=16.6&charset=utf8&host=/var/run/postgresql";
-+        }
-+      '';
-+      type = lib.types.submodule {
-+        freeformType = lib.types.attrsOf (
-+          with lib.types;
-+          oneOf [
-+            str
-+            int
-+            bool
-+          ]
-+        );
-+        options = {
-+          DATABASE_URL = lib.mkOption {
-+            type = lib.types.str;
-+            default = "postgresql://part-db@localhost/part-db?serverVersion=${config.services.postgresql.package.version}&host=/run/postgresql";
-+            defaultText = "postgresql://part-db@localhost/part-db?serverVersion=\${config.services.postgresql.package.version}&host=/run/postgresql";
-+            description = ''
-+              The postgresql database server to connect to.
-+              Defauls to local postgresql unix socket
-+            '';
-+          };
-+        };
-+      };
-+    };
-+  };
-+
-+  config = mkIf cfg.enable {
-+    users.groups.part-db = { };
-+    users.users.part-db = {
-+      group = "part-db";
-+      isSystemUser = true;
-+    };
-+
-+    services = {
-+      phpfpm.pools.part-db = {
-+        user = "part-db";
-+        group = "part-db";
-+        phpPackage = cfg.phpPackage;
-+        phpOptions = ''
-+          log_errors = on
-+        '';
-+        settings = {
-+          "listen.mode" = lib.mkDefault "0660";
-+          "listen.owner" = lib.mkDefault "part-db";
-+          "listen.group" = lib.mkDefault "part-db";
-+          "pm" = lib.mkDefault "dynamic";
-+          "pm.max_children" = lib.mkDefault 32;
-+          "pm.start_servers" = lib.mkDefault 2;
-+          "pm.min_spare_servers" = lib.mkDefault 2;
-+          "pm.max_spare_servers" = lib.mkDefault 4;
-+          "pm.max_requests" = lib.mkDefault 500;
-+        } // cfg.poolConfig;
-+      };
-+
-+      postgresql = mkIf cfg.enablePostgresql {
-+        enable = true;
-+        ensureUsers = [
-+          {
-+            name = "part-db";
-+            ensureDBOwnership = true;
-+          }
-+        ];
-+        ensureDatabases = [ "part-db" ];
-+      };
-+
-+      nginx = mkIf cfg.enableNginx {
-+        enable = true;
-+        recommendedTlsSettings = lib.mkDefault true;
-+        recommendedOptimisation = lib.mkDefault true;
-+        recommendedGzipSettings = lib.mkDefault true;
-+        virtualHosts.${cfg.virtualHost} = {
-+          root = "${pkg}/public";
-+          locations = {
-+            "/" = {
-+              tryFiles = "$uri $uri/ /index.php";
-+              index = "index.php";
-+              extraConfig = ''
-+                sendfile off;
-+              '';
-+            };
-+            "~ \.php$" = {
-+              extraConfig = ''
-+                include ${config.services.nginx.package}/conf/fastcgi_params ;
-+                fastcgi_param SCRIPT_FILENAME $request_filename;
-+                fastcgi_param modHeadersAvailable true; #Avoid sending the security headers twice
-+                fastcgi_pass unix:${config.services.phpfpm.pools.part-db.socket};
-+              '';
-+            };
-+          };
-+        };
-+      };
-+    };
-+
-+    systemd = {
-+      services = {
-+        part-db-migrate = {
-+          before = [ "phpfpm-part-db.service" ];
-+          after = [ "postgresql.service" ];
-+          requires = [ "postgresql.service" ];
-+          wantedBy = [ "multi-user.target" ];
-+          serviceConfig = {
-+            Type = "oneshot";
-+            RemainAfterExit = true;
-+            User = "part-db";
-+          };
-+          restartTriggers = [
-+            cfg.package
-+          ];
-+          script = ''
-+            set -euo pipefail
-+            ${lib.getExe cfg.phpPackage} ${lib.getExe' cfg.package "console"} doctrine:migrations:migrate --no-interaction
-+          '';
-+        };
-+
-+        phpfpm-part-db = {
-+          after = [ "part-db-migrate.service" ];
-+          requires = [
-+            "part-db-migrate.service"
-+            "postgresql.service"
-+          ];
-+          # ensure nginx can access the php-fpm socket
-+          postStart = ''
-+            ${lib.getExe' pkgs.acl "setfacl"} -m 'u:${config.services.nginx.user}:rw' ${config.services.phpfpm.pools.part-db.socket}
-+          '';
-+        };
-+      };
-+
-+      tmpfiles.settings."part-db" = {
-+        "/var/cache/part-db/".d = {
-+          mode = "0750";
-+          user = "part-db";
-+          group = "part-db";
-+        };
-+        "/var/lib/part-db/env.local"."L+" = {
-+          argument = "${pkgs.writeText "part-db-env" (
-+            lib.concatStringsSep "\n" (lib.mapAttrsToList (key: value: "${key}=\"${value}\"") cfg.settings)
-+          )}";
-+        };
-+        "/var/log/part-db/".d = {
-+          mode = "0750";
-+          user = "part-db";
-+          group = "part-db";
-+        };
-+      };
-+    };
-+  };
-+}
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/365250
+base-commit: 5b3caa64a8d418636574137dc436236fe99396c0

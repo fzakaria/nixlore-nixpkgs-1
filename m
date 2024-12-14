@@ -1,39 +1,15 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "gnome-weather: remove absolute path in desktop entry"
-Date: Sat, 14 Dec 2024 02:15:55 +0000
-Message-ID: <365082.patch.f765c4f4e62a@nixpkgs.nixlore.dev>
-In-Reply-To: <365082@nixpkgs.nixlore.dev>
-References: <365082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] zfs_unstable: 2.3.0-rc3 -> 2.3.0-rc4
+Date: Sat, 14 Dec 2024 02:21:02 +0000
+Message-ID: <365080.merged.1734142862@nixpkgs.nixlore.dev>
+In-Reply-To: <365080@nixpkgs.nixlore.dev>
+References: <365080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365082/commits/f765c4f4e62a6ff0a70b71774f7cf373e0bfd1d4
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365080
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This mostly reverts commit dc278337657dcdfd (except the "--replace" ->
-"--replace-fail" part).
-
-Same as d37e098e8dc8ccf6 ('Revert "gnome-maps: remove absolute path in
-desktop entry"'), this is not a desktop entry and dbus files should
-contain full path to the application to start.
-
-Closes #357955.
----
- pkgs/by-name/gn/gnome-weather/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/gn/gnome-weather/package.nix b/pkgs/by-name/gn/gnome-weather/package.nix
-index edbfa6503a97..05b4eb9564c3 100644
---- a/pkgs/by-name/gn/gnome-weather/package.nix
-+++ b/pkgs/by-name/gn/gnome-weather/package.nix
-@@ -55,7 +55,7 @@ stdenv.mkDerivation rec {
-     # entry point to the wrapped binary we get back to a wrapped
-     # binary.
-     substituteInPlace "data/org.gnome.Weather.service.in" \
--        --replace-fail "Exec=@DATA_DIR@/@APP_ID@" "Exec=gnome-weather"
-+        --replace-fail "Exec=@DATA_DIR@/@APP_ID@" "Exec=$out/bin/gnome-weather"
- 
-     chmod +x meson_post_install.py
-     patchShebangs meson_post_install.py
+Merged into release-24.11 as 64d3c76c05fb2d5511d86d522640bb58e4b18ea4.

@@ -1,56 +1,49 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.openwebifpy: 4.2.7 -> 4.3.0
-Date: Sat, 14 Dec 2024 14:42:03 +0000
-Message-ID: <365197.patch.f0388f0aa522@nixpkgs.nixlore.dev>
-In-Reply-To: <365197@nixpkgs.nixlore.dev>
-References: <365197@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.yalexs-ble: 2.5.2 -> 2.5.4
+Date: Sat, 14 Dec 2024 14:42:11 +0000
+Message-ID: <365198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365197/commits/f0388f0aa522d8efbaa00606a6fd5a265e2ad47b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365198
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/autinerd/openwebifpy/releases/tag/4.3.0
----
- .../development/python-modules/openwebifpy/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Diff: https://github.com/bdraco/yalexs-ble/compare/refs/tags/v2.5.2...v2.5.4
 
-diff --git a/pkgs/development/python-modules/openwebifpy/default.nix b/pkgs/development/python-modules/openwebifpy/default.nix
-index 1dd4ab8a8f2b..937dd2a2a0fd 100644
---- a/pkgs/development/python-modules/openwebifpy/default.nix
-+++ b/pkgs/development/python-modules/openwebifpy/default.nix
-@@ -5,7 +5,7 @@
-   pythonOlder,
- 
-   # build-system
--  setuptools,
-+  hatchling,
- 
-   # dependencies
-   aiohttp,
-@@ -17,19 +17,19 @@
- 
- buildPythonPackage rec {
-   pname = "openwebifpy";
--  version = "4.2.7";
-+  version = "4.3.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.11";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-MoTSfoO6km3jAaF9oIDxhxhMI8jqZAyPD6yBYcYxhd4=";
-+    hash = "sha256-fsGHTmi+dWP0SBPvF51RdL2zBMHtjry/XTGjyU5jKpI=";
-   };
- 
--  nativeBuildInputs = [ setuptools ];
-+  build-system = [ hatchling ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     aiohttp
-     yarl
-   ];
+Changelog: https://github.com/bdraco/yalexs-ble/blob/v2.5.4/CHANGELOG.md
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/365198
+base-commit: 119bb2941c87b630c56b5e36b9ed63e3daa0e2d3

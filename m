@@ -1,15 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: azure-functions-core-tools: 4.0.5455
-Date: Sat, 14 Dec 2024 10:53:37 +0000
-Message-ID: <364653.c2543053927@nixpkgs.nixlore.dev>
-In-Reply-To: <364653@nixpkgs.nixlore.dev>
-References: <364653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paperless-ngx: re-add xdist
+Date: Sat, 14 Dec 2024 10:54:46 +0000
+Message-ID: <364966.c2543054207@nixpkgs.nixlore.dev>
+In-Reply-To: <364966@nixpkgs.nixlore.dev>
+References: <364966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/364653#issuecomment-2543053927
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364966#issuecomment-2543054207
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This package was updated in https://github.com/NixOS/nixpkgs/pull/361077, but it's not the latest version. Can you check if that fixed the error you're getting?
+@ofborg build paperless-ngx

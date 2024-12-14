@@ -1,15 +1,15 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update request: linux-hardened 6.12
-Date: Sat, 14 Dec 2024 16:53:05 +0000
-Message-ID: <364251.c2543182758@nixpkgs.nixlore.dev>
-In-Reply-To: <364251@nixpkgs.nixlore.dev>
-References: <364251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.type-infer: unpin py3langid and run tests
+Date: Sat, 14 Dec 2024 19:24:37 +0000
+Message-ID: <364403.merged.1734204277@nixpkgs.nixlore.dev>
+In-Reply-To: <364403@nixpkgs.nixlore.dev>
+References: <364403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/364251#issuecomment-2543182758
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364403
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Had some time, could you help test https://github.com/NixOS/nixpkgs/pull/365214?
+Merged into master as f0d048402899da59f047b02dfb51c57b796b36d4.

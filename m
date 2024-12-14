@@ -1,50 +1,73 @@
-From: "nartsisss" <nartsisss@users.noreply.github.com>
+From: "nartsisss" <nartsiss+git@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cargo-modules: 0.20.2 -> 0.21.1
-Date: Sat, 14 Dec 2024 01:01:02 +0000
-Message-ID: <365077@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cargo-modules: 0.20.2 -> 0.21.1
+Date: Sat, 14 Dec 2024 01:01:03 +0000
+Message-ID: <365077.patch.6898e5e1c80f@nixpkgs.nixlore.dev>
+In-Reply-To: <365077@nixpkgs.nixlore.dev>
+References: <365077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365077/commits/6898e5e1c80ff1b4375a8b80ae6e2d5b80a451de
 X-GitHub-Login: nartsisss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Changelog](https://github.com/regexident/cargo-modules/blob/v0.21.1/CHANGELOG.md)
-- Use `tag` instead of `rev = "refs/tags/..."`
-- Add version check hook
-- Fix changelog url
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ca/cargo-modules/package.nix | 23 +++++++++++------------
+ 1 file changed, 11 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/365077
-base-commit: 9bdcd51ed66cfc5828dbd59cd3b722e7ca771ea1
+diff --git a/pkgs/by-name/ca/cargo-modules/package.nix b/pkgs/by-name/ca/cargo-modules/package.nix
+index b89478820144..2084275ec1ba 100644
+--- a/pkgs/by-name/ca/cargo-modules/package.nix
++++ b/pkgs/by-name/ca/cargo-modules/package.nix
+@@ -2,26 +2,20 @@
+   lib,
+   rustPlatform,
+   fetchFromGitHub,
+-  stdenv,
+-  darwin,
++  versionCheckHook,
+ }:
+-
+ rustPlatform.buildRustPackage rec {
+   pname = "cargo-modules";
+-  version = "0.20.2";
++  version = "0.21.1";
+ 
+   src = fetchFromGitHub {
+     owner = "regexident";
+     repo = "cargo-modules";
+-    rev = "refs/tags/v${version}";
+-    hash = "sha256-GrkAEblelLWIGYdOlbRWNBibNnb+/eA3e8aM5+L7Z7g=";
++    tag = "v${version}";
++    hash = "sha256-QVG/N+t6fify6I9uvLAqWLagmEnhd5i5Iz9HWdysmzk=";
+   };
+ 
+-  cargoHash = "sha256-/CQWVrXwkg0xVFAC2nYHtGlWYxU2TIkCLb6+NgmarDw=";
+-
+-  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
+-    darwin.apple_sdk.frameworks.CoreServices
+-  ];
++  cargoHash = "sha256-9SzM9jkAcnRctNedImoH+32hVAtPAkXLzxgmOo3Dcxc=";
+ 
+   checkFlags = [
+     "--skip=cfg_test::with_tests::smoke"
+@@ -45,12 +39,17 @@ rustPlatform.buildRustPackage rec {
+     "--skip=selection::no_modules::smoke"
+     "--skip=selection::no_traits::smoke"
+     "--skip=selection::no_types::smoke"
++    "--skip=selection::no_owns::smoke"
+   ];
+ 
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = true;
++  versionCheckProgramArg = [ "--version" ];
++
+   meta = {
+     description = "Cargo plugin for showing a tree-like overview of a crate's modules";
+     homepage = "https://github.com/regexident/cargo-modules";
+-    changelog = "https://github.com/regexident/cargo-modules/blob/${version}/CHANGELOG.md";
++    changelog = "https://github.com/regexident/cargo-modules/blob/${src.tag}/CHANGELOG.md";
+     license = lib.licenses.mpl20;
+     maintainers = with lib.maintainers; [
+       figsoda

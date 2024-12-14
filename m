@@ -1,37 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.py-machineid: 0.6.0 -> 0.7.0
-Date: Sat, 14 Dec 2024 22:53:12 +0000
-Message-ID: <365259.patch.52e22b932080@nixpkgs.nixlore.dev>
-In-Reply-To: <365259@nixpkgs.nixlore.dev>
-References: <365259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iamb: cleaning
+Date: Sat, 14 Dec 2024 22:54:51 +0000
+Message-ID: <365160.rc1885415671@nixpkgs.nixlore.dev>
+In-Reply-To: <365160.rc1885414412@nixpkgs.nixlore.dev>
+References: <365160@nixpkgs.nixlore.dev> <365160.rc1885414412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365259/commits/52e22b9320805b9a61e62fe9b7fa969969c15d21
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365160#discussion_r1885415671
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/py-machineid/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ia/iamb/package.nix b/pkgs/by-name/ia/iamb/package.nix
+> @@ -14,29 +15,53 @@ rustPlatform.buildRustPackage rec {
+> [...]
+> -    darwin.apple_sdk.frameworks.AppKit
+> -    darwin.apple_sdk.frameworks.Cocoa
+> +
+> +  preBuild = ''
+> +    export HOME=$(mktemp -d)
+> +  '';
+> +
+> +  # preCheck = ''
 
-diff --git a/pkgs/development/python-modules/py-machineid/default.nix b/pkgs/development/python-modules/py-machineid/default.nix
-index 80db186a7429..9c634e6a1ab6 100644
---- a/pkgs/development/python-modules/py-machineid/default.nix
-+++ b/pkgs/development/python-modules/py-machineid/default.nix
-@@ -7,12 +7,12 @@
- 
- buildPythonPackage rec {
-   pname = "py-machineid";
--  version = "0.6.0";
-+  version = "0.7.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-AMONhSHUKaRTm92SlnI02yihorSyYwYrNRygAjMuYz8=";
-+    hash = "sha256-WnSoEOOLV7BDsUXHVsHmrBYVKct9g/4gCZ/LmGrMV3s=";
-   };
- 
-   build-system = [ setuptools ];
+Yep, that's a mistake. Removed.

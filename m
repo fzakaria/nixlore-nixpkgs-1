@@ -1,73 +1,82 @@
 From: "Lan Tian" <xuyh0120@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/13] python3Packages.pytorch-wpe: init at 0.0.1
-Date: Sat, 14 Dec 2024 08:52:47 +0000
-Message-ID: <365139.patch.1e06221c5da2@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/13] python3Packages.ormsgpack: init at 1.7.0
+Date: Sat, 14 Dec 2024 08:52:48 +0000
+Message-ID: <365139.patch.22d9a501068b@nixpkgs.nixlore.dev>
 In-Reply-To: <365139@nixpkgs.nixlore.dev>
 References: <365139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365139/commits/1e06221c5da2c29db0d8f65fd9a89f5829acf6a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365139/commits/22d9a501068b703d447039a410eb860ef7898df4
 X-GitHub-Login: xddxdd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pytorch-wpe/default.nix    | 34 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/development/python-modules/pytorch-wpe/default.nix
+ .../python-modules/ormsgpack/default.nix      | 43 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/development/python-modules/ormsgpack/default.nix
 
-diff --git a/pkgs/development/python-modules/pytorch-wpe/default.nix b/pkgs/development/python-modules/pytorch-wpe/default.nix
+diff --git a/pkgs/development/python-modules/ormsgpack/default.nix b/pkgs/development/python-modules/ormsgpack/default.nix
 new file mode 100644
-index 000000000000..05e322a62881
+index 000000000000..1db4344871f1
 --- /dev/null
-+++ b/pkgs/development/python-modules/pytorch-wpe/default.nix
-@@ -0,0 +1,34 @@
++++ b/pkgs/development/python-modules/ormsgpack/default.nix
+@@ -0,0 +1,43 @@
 +{
 +  fetchFromGitHub,
 +  lib,
 +  buildPythonPackage,
-+  # Dependencies
-+  numpy,
-+  torch,
-+  torch-complex,
++  rustPlatform,
 +}:
 +buildPythonPackage rec {
-+  pname = "pytorch-wpe";
-+  version = "0.0.1";
++  pname = "ormsgpack";
++  version = "1.7.0";
 +  src = fetchFromGitHub {
-+    owner = "nttcslab-sp";
-+    repo = "dnn_wpe";
-+    tag = "v${version}";
-+    hash = "sha256-DcT0NnnbcSYYyVpH7JqAnpjOANS2INBYQLV9Qx3BwZw=";
++    owner = "aviramha";
++    repo = "ormsgpack";
++    tag = version;
++    hash = "sha256-YVkG5XyJ3eBgAwvLwJaCcL+584NhGVFMZ4/XbQ9UZWc=";
 +  };
 +
-+  propagatedBuildInputs = [
-+    numpy
-+    torch
-+    torch-complex
++  pyproject = true;
++
++  cargoDeps = rustPlatform.fetchCargoTarball {
++    inherit src;
++    hash = "sha256-8KSneEQ/yu/UocBs5ZiY17NMh/TGayrdQTKYqF1mmtY=";
++  };
++
++  # Enable nightly features for Rust compiler
++  RUSTC_BOOTSTRAP = 1;
++
++  nativeBuildInputs = [
++    rustPlatform.cargoSetupHook
++    rustPlatform.maturinBuildHook
 +  ];
 +
-+  pythonImportsCheck = [ "pytorch_wpe" ];
++  pythonImportsCheck = [ "ormsgpack" ];
 +
 +  meta = {
 +    maintainers = with lib.maintainers; [ xddxdd ];
-+    description = "WPE implementation using PyTorch";
-+    homepage = "https://github.com/nttcslab-sp/dnn_wpe";
-+    license = with lib.licenses; [ unfreeRedistributable ];
++    description = "Msgpack serialization/deserialization library for Python, written in Rust using PyO3 and rust-msgpack";
++    homepage = "https://github.com/aviramha/ormsgpack";
++    license = with lib.licenses; [
++      asl20
++      mit
++    ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 148bd0a9c282..dfa7e33e9b5f 100644
+index dfa7e33e9b5f..299f1fb6e558 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -13357,6 +13357,8 @@ self: super: with self; {
+@@ -10215,6 +10215,8 @@ self: super: with self; {
+     alembic = pkgs.alembic;
+   };
  
-   pytorch-pfn-extras = callPackage ../development/python-modules/pytorch-pfn-extras { };
- 
-+  pytorch-wpe = callPackage ../development/python-modules/pytorch-wpe { };
++  ormsgpack = callPackage ../development/python-modules/ormsgpack { };
 +
-   pytraccar = callPackage ../development/python-modules/pytraccar { };
+   outlines = callPackage ../development/python-modules/outlines { };
  
-   pytradfri = callPackage ../development/python-modules/pytradfri { };
+   overly = callPackage ../development/python-modules/overly { };

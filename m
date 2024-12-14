@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/vault: implement RFC0042
-Date: Thu, 12 Dec 2024 20:55:20 +0000
-Message-ID: <328002.closed.1734036920@nixpkgs.nixlore.dev>
-In-Reply-To: <328002@nixpkgs.nixlore.dev>
-References: <328002@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Zen Browser
+Date: Sat, 14 Dec 2024 18:31:43 +0000
+Message-ID: <327982.c2543303449@nixpkgs.nixlore.dev>
+In-Reply-To: <327982@nixpkgs.nixlore.dev>
+References: <327982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328002
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327982#issuecomment-2543303449
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I would expect that all the version bumps would be backported as per the backport criterion for packages that need to be up to date to work properly.

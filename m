@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openbugs: switch to new upstream
-Date: Fri, 13 Dec 2024 13:30:59 +0000
-Message-ID: <316714.merged.1734096659@nixpkgs.nixlore.dev>
-In-Reply-To: <316714@nixpkgs.nixlore.dev>
-References: <316714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/networkmanager: split modemmanager into a separate module
+Date: Sat, 14 Dec 2024 11:26:45 +0000
+Message-ID: <316824.r2503799182@nixpkgs.nixlore.dev>
+In-Reply-To: <316824@nixpkgs.nixlore.dev>
+References: <316824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316714
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316824#pullrequestreview-2503799182
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0ac0220f7d2186b1ab81da97e195a45f05ab7f7f.
+Needs a release notes entry and nixfmt, LGTM otherwise

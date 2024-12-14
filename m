@@ -1,27 +1,29 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/archtika: init at 1.0.1
-Date: Sat, 14 Dec 2024 19:17:40 +0000
-Message-ID: <365218.rc1885362242@nixpkgs.nixlore.dev>
-In-Reply-To: <365218.patch.5f7664a53b51@nixpkgs.nixlore.dev>
-References: <365218@nixpkgs.nixlore.dev> <365218.patch.5f7664a53b51@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] racket: refactor and add features, 8.14 -> 8.15, mark Darwin as `badPlatforms`
+Date: Sat, 14 Dec 2024 19:17:49 +0000
+Message-ID: <365194.rc1885362277@nixpkgs.nixlore.dev>
+In-Reply-To: <365194.patch.1f9350c3e465@nixpkgs.nixlore.dev>
+References: <365194@nixpkgs.nixlore.dev> <365194.patch.1f9350c3e465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365218#discussion_r1885362242
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365194#discussion_r1885362277
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/archtika.nix b/nixos/modules/services/web-apps/archtika.nix
-> @@ -0,0 +1,312 @@
+> diff --git a/pkgs/development/interpreters/racket/minimal.nix b/pkgs/development/interpreters/racket/minimal.nix
+> @@ -1,25 +1,137 @@
 > [...]
-> +      description = "User account under which archtika runs.";
-> +    };
+> -    hash = "sha256-/BhnyIw4QQ2aMKW8FDJlsalSW3pTLqP74CXJ15td5so=";
+> -  };
+> +  version = "8.14";
 > +
-> +    group = mkOption {
-> +      type = types.str;
-> +      default = "archtika";
-> +      description = "Group under which archtika runs.";
-> +    };
+> +  src = lib.makeOverridable (
+> +    { hash }:
+> +    fetchurl {
+> +      url = "https://mirror.racket-lang.org/installers/${finalAttrs.version}/${finalAttrs.pname}-${finalAttrs.version}-src.tgz";
 
-Might be a stupid question (I don't know how Archtika works), but could this be replaced by [those fancy dynamic users systemd makes](https://0pointer.net/blog/dynamic-users-with-systemd.html)? Do we need to explicitly create an user here?
+```suggestion
+      url = "https://mirror.racket-lang.org/installers/${finalAttrs.version}/racket-minimal-${finalAttrs.version}-src.tgz";
+```

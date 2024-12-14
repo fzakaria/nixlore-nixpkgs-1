@@ -1,30 +1,31 @@
 From: "test" <lunaticare@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/12] fix
-Date: Sat, 14 Dec 2024 17:34:15 +0000
-Message-ID: <365221.patch.414edc802550@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/12] fix
+Date: Sat, 14 Dec 2024 17:34:16 +0000
+Message-ID: <365221.patch.138cca28d552@nixpkgs.nixlore.dev>
 In-Reply-To: <365221@nixpkgs.nixlore.dev>
 References: <365221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365221/commits/414edc8025500f5284794983db3f72b2f16605ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365221/commits/138cca28d552e6ca4d779757730b912d610b94ce
 X-GitHub-Login: lunaticare
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/gnupg_2_5/default.nix | 144 ++++++++++++++++++++++
- pkgs/tools/security/gnupg_2_5/package.nix | 144 ----------------------
- 2 files changed, 144 insertions(+), 144 deletions(-)
- create mode 100644 pkgs/tools/security/gnupg_2_5/default.nix
- delete mode 100644 pkgs/tools/security/gnupg_2_5/package.nix
+ pkgs/by-name/gn/gnupg_2_5/package.nix     | 143 +++++++++++++++++++++
+ pkgs/by-name/li/libassuan_3/package.nix   |   4 +-
+ pkgs/tools/security/gnupg_2_5/default.nix | 144 ----------------------
+ 3 files changed, 145 insertions(+), 146 deletions(-)
+ create mode 100644 pkgs/by-name/gn/gnupg_2_5/package.nix
+ delete mode 100644 pkgs/tools/security/gnupg_2_5/default.nix
 
-diff --git a/pkgs/tools/security/gnupg_2_5/default.nix b/pkgs/tools/security/gnupg_2_5/default.nix
+diff --git a/pkgs/by-name/gn/gnupg_2_5/package.nix b/pkgs/by-name/gn/gnupg_2_5/package.nix
 new file mode 100644
-index 000000000000..849bd1dabe90
+index 000000000000..062e4af9d626
 --- /dev/null
-+++ b/pkgs/tools/security/gnupg_2_5/default.nix
-@@ -0,0 +1,144 @@
++++ b/pkgs/by-name/gn/gnupg_2_5/package.nix
+@@ -0,0 +1,143 @@
 +{ lib
 +, stdenv
 +, fetchurl
@@ -60,9 +61,8 @@ index 000000000000..849bd1dabe90
 +assert guiSupport -> !enableMinimal;
 +let
 +  libassuan = libassuan_3;
-+
 +  pinentry = if stdenv.hostPlatform.isDarwin then pinentry_mac else pinentry-gtk2;
-+
++  oldPath = "../../../tools/security/gnupg";
 +in
 +stdenv.mkDerivation rec {
 +  pname = "gnupg_2_5";
@@ -95,11 +95,11 @@ index 000000000000..849bd1dabe90
 +  ] ++ lib.optionals withTpm2Tss [ tpm2-tss ];
 +
 +  patches = [
-+    ./fix-libusb-include-path.patch
-+    ./tests-add-test-cases-for-import-without-uid.patch
-+    ./accept-subkeys-with-a-good-revocation-but-no-self-sig.patch
-+    ./24-allow-import-of-previously-known-keys-even-without-UI.patch
-+    ./24-revert-rfc4880bis-defaults.patch
++    "${oldPath}/fix-libusb-include-path.patch"
++    "${oldPath}/tests-add-test-cases-for-import-without-uid.patch"
++    "${oldPath}/accept-subkeys-with-a-good-revocation-but-no-self-sig.patch"
++    "${oldPath}/24-allow-import-of-previously-known-keys-even-without-UI.patch"
++    "${oldPath}/24-revert-rfc4880bis-defaults.patch"
 +  ];
 +
 +  postPatch = ''
@@ -169,10 +169,30 @@ index 000000000000..849bd1dabe90
 +    mainProgram = "gpg";
 +  };
 +}
-diff --git a/pkgs/tools/security/gnupg_2_5/package.nix b/pkgs/tools/security/gnupg_2_5/package.nix
+diff --git a/pkgs/by-name/li/libassuan_3/package.nix b/pkgs/by-name/li/libassuan_3/package.nix
+index f53e43ff72a5..81e67d77b5b0 100644
+--- a/pkgs/by-name/li/libassuan_3/package.nix
++++ b/pkgs/by-name/li/libassuan_3/package.nix
+@@ -11,13 +11,13 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  pname = "libassuan_3";
++  pname = "libassuan";
+   version = "3.0.1";
+ 
+   src = fetchgit {
+     url = "git://git.gnupg.org/libassuan.git";
+     rev = "69069bc63e6b1152e34e39bc322132fd4fd7284d";
+-    sha256 = "sha256-chCOvSzkkUnO1h/BKzcuNyiDTVcnt63tRJ9e/smDjcQ=";
++    sha256 = "sha256-VPIjnate9TB0guadj30dy2wTpeLkY5y65WRLr1IiY0Y=";
+     name = "${pname}-${version}";
+   };
+ 
+diff --git a/pkgs/tools/security/gnupg_2_5/default.nix b/pkgs/tools/security/gnupg_2_5/default.nix
 deleted file mode 100644
 index 849bd1dabe90..000000000000
---- a/pkgs/tools/security/gnupg_2_5/package.nix
+--- a/pkgs/tools/security/gnupg_2_5/default.nix
 +++ /dev/null
 @@ -1,144 +0,0 @@
 -{ lib

@@ -1,61 +1,72 @@
 From: "aucub" <78630225+aucub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] zathura: 0.5.8 -> 0.5.10
-Date: Sat, 14 Dec 2024 22:13:27 +0000
-Message-ID: <365255.patch.123ff530c3b8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] zathura: wrap zathura-sandbox
+Date: Sat, 14 Dec 2024 22:13:28 +0000
+Message-ID: <365255.patch.d152a71090cc@nixpkgs.nixlore.dev>
 In-Reply-To: <365255@nixpkgs.nixlore.dev>
 References: <365255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365255/commits/123ff530c3b8ef605bbed8f3ae3150fcd5abbc86
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365255/commits/d152a71090cc8ce005d41a1eea29a8a76e18a977
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../misc/zathura/core/default.nix             | 22 +++++--------------
- 1 file changed, 5 insertions(+), 17 deletions(-)
+ pkgs/applications/misc/zathura/wrapper.nix | 20 +++++++++++++-------
+ 1 file changed, 13 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/applications/misc/zathura/core/default.nix b/pkgs/applications/misc/zathura/core/default.nix
-index 7aa63a9b6dde..7d1652cac932 100644
---- a/pkgs/applications/misc/zathura/core/default.nix
-+++ b/pkgs/applications/misc/zathura/core/default.nix
-@@ -1,8 +1,7 @@
- {
-   lib,
-   stdenv,
--  fetchFromGitHub,
--  fetchpatch,
-+  fetchurl,
-   meson,
-   ninja,
-   wrapGAppsHook3,
-@@ -33,24 +32,13 @@
+diff --git a/pkgs/applications/misc/zathura/wrapper.nix b/pkgs/applications/misc/zathura/wrapper.nix
+index 282034cc6b38..6f5d5bcee4e1 100644
+--- a/pkgs/applications/misc/zathura/wrapper.nix
++++ b/pkgs/applications/misc/zathura/wrapper.nix
+@@ -16,6 +16,7 @@
+     zathura_cb
+     (if useMupdf then zathura_pdf_mupdf else zathura_pdf_poppler)
+   ],
++  stdenv,
+ }:
+ symlinkJoin {
+   inherit (zathura_core) version;
+@@ -36,7 +37,12 @@ symlinkJoin {
+     let
+       fishCompletion = "share/fish/vendor_completions.d/zathura.fish";
+     in
+-    ''
++    (lib.optionalString stdenv.hostPlatform.isLinux ''
++      makeWrapper ${zathura_core.bin}/bin/zathura-sandbox $out/bin/zathura-sandbox \
++        --prefix PATH ":" "${lib.makeBinPath [ file ]}" \
++        --prefix ZATHURA_PLUGINS_PATH : "$out/lib/zathura"
++    '')
++    + ''
+       makeWrapper ${zathura_core.bin}/bin/zathura $out/bin/zathura \
+         --prefix PATH ":" "${lib.makeBinPath [ file ]}" \
+         --prefix ZATHURA_PLUGINS_PATH : "$out/lib/zathura"
+@@ -46,11 +52,11 @@ symlinkJoin {
+       # so we need to fix the path to reference $out instead.
+       rm "$out/${fishCompletion}"
+       substitute "${zathura_core.out}/${fishCompletion}" "$out/${fishCompletion}" \
+-        --replace "${zathura_core.out}" "$out"
++        --replace-fail "${zathura_core.out}" "$out"
+     '';
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "zathura";
--  version = "0.5.8";
-+  version = "0.5.10";
- 
--  src = fetchFromGitHub {
--    owner = "pwmt";
--    repo = "zathura";
--    rev = finalAttrs.version;
--    hash = "sha256-k6DEJpUA3s0mGxE38aYnX7uea98LrzevJhWW1abHo/c=";
-+  src = fetchurl {
-+    url = "https://pwmt.org/projects/zathura/download/zathura-${finalAttrs.version}.tar.xz";
-+    hash = "sha256-+0mOyXJJEIM/avPSF9qDD8+qW3ViBIvpP+T3S4Ye810=";
-   };
- 
--  patches = [
--    # https://github.com/pwmt/zathura/issues/664
--    (fetchpatch {
--      name = "fix-build-on-macos.patch";
--      url = "https://github.com/pwmt/zathura/commit/53f151f775091abec55ccc4b63893a8f9a668588.patch";
--      hash = "sha256-d8lRdlBN1Kfw/aTjz8x0gvTKy+SqSYWHLQCjV7hF5MI=";
--    })
--  ];
--
-   outputs = [
-     "bin"
-     "man"
+-  meta = with lib; {
+-    homepage = "https://pwmt.org/projects/zathura/";
++  meta = {
++    homepage = "https://pwmt.org/projects/zathura";
+     description = "Highly customizable and functional PDF viewer";
+     longDescription = ''
+       Zathura is a highly customizable and functional PDF viewer based on the
+@@ -58,9 +64,9 @@ symlinkJoin {
+       is an application that provides a minimalistic and space saving interface
+       as well as an easy usage that mainly focuses on keyboard interaction.
+     '';
+-    license = licenses.zlib;
+-    platforms = platforms.unix;
+-    maintainers = with maintainers; [
++    license = lib.licenses.zlib;
++    platforms = lib.platforms.unix;
++    maintainers = with lib.maintainers; [
+       smironov
+       globin
+       TethysSvensson

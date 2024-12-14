@@ -1,27 +1,24 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] firefox-unwrapped: re-enable elf-hack with LTO/LLD, disable with musl
-Date: Sat, 14 Dec 2024 18:38:21 +0000
-Message-ID: <365185.rc1885351832@nixpkgs.nixlore.dev>
-In-Reply-To: <365185.patch.d692fcb5096c@nixpkgs.nixlore.dev>
-References: <365185@nixpkgs.nixlore.dev> <365185.patch.d692fcb5096c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gst_all_1.*: 1.24.7 -> 1.24.10
+Date: Sat, 14 Dec 2024 18:38:34 +0000
+Message-ID: <365154.c2543306655@nixpkgs.nixlore.dev>
+In-Reply-To: <365154@nixpkgs.nixlore.dev>
+References: <365154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365185#discussion_r1885351832
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365154#issuecomment-2543306655
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
-> @@ -402,9 +408,7 @@ buildStdenv.mkDerivation {
->       "--enable-lto=cross" # Cross-Language LTO
->       "--enable-linker=lld"
->    ]
-> -  # elf-hack is broken when using clang+lld:
-> -  # https://bugzilla.mozilla.org/show_bug.cgi?id=1482204
-> -  ++ lib.optional (ltoSupport && (buildStdenv.hostPlatform.isAarch32 || buildStdenv.hostPlatform.isi686 || buildStdenv.hostPlatform.isx86_64)) "--disable-elf-hack"
-> +  ++ lib.optional (isElfhackPlatform stdenv) (if elfhackSupport then ["--enable-elf-hack"] else ["--disable-elf-hack"])
+Backport failed for `staging-24.05`, because it was unable to cherry-pick the commit(s).
 
-```suggestion
-  ++ lib.optional (isElfhackPlatform stdenv) (enableFeature elfhackSupport "elf-hack")
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin staging-24.05
+git worktree add -d .worktree/backport-365154-to-staging-24.05 origin/staging-24.05
+cd .worktree/backport-365154-to-staging-24.05
+git switch --create backport-365154-to-staging-24.05
+git cherry-pick -x 5af5812fd49d93e1bca04333dd1afb250a321eb6 38f521dc42da45a1131493834b3f9bd6cf11ef7f
 ```

@@ -1,15 +1,26 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clash-verge-rev: 1.7.7 -> 2.0.2
-Date: Sat, 14 Dec 2024 07:59:10 +0000
-Message-ID: <358877.c2542989323@nixpkgs.nixlore.dev>
-In-Reply-To: <358877@nixpkgs.nixlore.dev>
-References: <358877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darkradiant: init at 3.9.0
+Date: Sat, 14 Dec 2024 08:53:39 +0000
+Message-ID: <358833.c2543009068@nixpkgs.nixlore.dev>
+In-Reply-To: <358833@nixpkgs.nixlore.dev>
+References: <358833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358877#issuecomment-2542989323
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358833#issuecomment-2543009068
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@HHR2020 See https://github.com/NixOS/nixpkgs/pull/363005
+Build fails on Darwin, please mark as broken or fix.
+```
+-- Checking for module 'gl'
+--   No package 'gl' found
+CMake Error at /nix/store/6paqqjczjfv8z2i6qr7gdfq21n0rbglr-cmake-3.30.5/share/cmake-3.30/Modules/FindPkgConfig.cmake:645 (message):
+  The following required packages were not found:
+   - gl
+Call Stack (most recent call first):
+  /nix/store/6paqqjczjfv8z2i6qr7gdfq21n0rbglr-cmake-3.30.5/share/cmake-3.30/Modules/FindPkgConfig.cmake:873 (_pkg_check_modules_internal)
+  CMakeLists.txt:56 (pkg_check_modules)
+-- Configuring incomplete, errors occurred!
+```

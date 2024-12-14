@@ -1,27 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sakuexe" <sakuexe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/xkb: extract from xserver
-Date: Fri, 13 Dec 2024 13:23:55 +0000
-Message-ID: <308475.rc1883932073@nixpkgs.nixlore.dev>
-In-Reply-To: <308475.rc1723105653@nixpkgs.nixlore.dev>
-References: <308475@nixpkgs.nixlore.dev> <308475.rc1723105653@nixpkgs.nixlore.dev>
+Subject: Re: Plasma 6: Pinned kde application icons go blank after a while
+Date: Sat, 14 Dec 2024 10:38:19 +0000
+Message-ID: <308252.c2543048917@nixpkgs.nixlore.dev>
+In-Reply-To: <308252@nixpkgs.nixlore.dev>
+References: <308252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308475#discussion_r1883932073
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/308252#issuecomment-2543048917
+X-GitHub-Login: sakuexe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/xkb.nix b/nixos/modules/config/xkb.nix
-> @@ -57,17 +57,29 @@ in
-> [...]
-> +        ''
-> +          ${lib.optionalString (
-> +            config.environment.sessionVariables ? XKB_CONFIG_ROOT
-> +          ) "export XKB_CONFIG_ROOT=${config.environment.sessionVariables.XKB_CONFIG_ROOT}"}
-> +          XKB_CONFIG_ROOT="$dir" xkbvalidate "$model" "$layout" "$variant" "$options"
-> +          touch "$out"
-> +        ''
-> +    );
+If someone comes across this on Google, I found a work around for this. The original fix was from here: [Plasma 6.1.3: Pinned kde application icons go blank after GC(NixOS)](https://discuss.kde.org/t/plasma-6-1-3-pinned-kde-application-icons-go-blank-after-gc-nixos/19444)
 
-This PR is going to get less and less commits the more often I rebase and the more review feedback there is going to be because it is super hard to keep track of all of those changes and more than once I fixed up the commits into the wrong one.
+This command will replace the `/nix/store/.../applications/` parts of the icons with `applications:`. This way they are not tied to a specific generation of the packages. It will also reload the plasmashell, so that the changes should be visible right away.
+
+```bash
+sed -i 's/file:\/\/\/nix\/store\/[^\/]*\/share\/applications\//applications:/gi' \
+      ~/.config/plasma-org.kde.plasma.desktop-appletsrc \
+      && systemctl restart --user plasma-plasmashell
+```

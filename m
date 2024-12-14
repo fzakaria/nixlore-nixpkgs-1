@@ -1,100 +1,49 @@
-From: "Davis Schirmer" <git@djds.dev>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Remove with lib from minimal profile; group config
-Date: Sat, 14 Dec 2024 20:13:55 +0000
-Message-ID: <365239.patch.26e66c536c5b@nixpkgs.nixlore.dev>
-In-Reply-To: <365239@nixpkgs.nixlore.dev>
-References: <365239@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] google-chrome: 131.0.6778.108/109 -> 131.0.6778.139/140
+Date: Sat, 14 Dec 2024 20:19:13 +0000
+Message-ID: <365240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365239/commits/26e66c536c5b223c8489c24af19245f7a3b8aa1b
-X-GitHub-Login: djds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365240
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/profiles/minimal.nix | 68 ++++++++++++++++--------------
- 1 file changed, 37 insertions(+), 31 deletions(-)
+Fixes CVE-2024-12381 and CVE-2024-12382.
 
-diff --git a/nixos/modules/profiles/minimal.nix b/nixos/modules/profiles/minimal.nix
-index 4ca2b8cc207f..f4b0ea0668a6 100644
---- a/nixos/modules/profiles/minimal.nix
-+++ b/nixos/modules/profiles/minimal.nix
-@@ -1,40 +1,46 @@
- # This module defines a small NixOS configuration.  It does not
- # contain any graphical stuff.
- 
--{ config, lib, ... }:
--
--with lib;
--
- {
--  documentation.enable = mkDefault false;
--
--  documentation.doc.enable = mkDefault false;
--
--  documentation.info.enable = mkDefault false;
--
--  documentation.man.enable = mkDefault false;
--
--  documentation.nixos.enable = mkDefault false;
--
--  # Perl is a default package.
--  environment.defaultPackages = mkDefault [ ];
--
--  environment.stub-ld.enable = mkDefault false;
--
--  # The lessopen package pulls in Perl.
--  programs.less.lessopen = mkDefault null;
-+  lib,
-+  ...
-+}:
-+let
-+  inherit (lib) mkDefault;
-+in
-+{
-+  documentation = {
-+    enable = mkDefault false;
-+    doc.enable = mkDefault false;
-+    info.enable = mkDefault false;
-+    man.enable = mkDefault false;
-+    nixos.enable = mkDefault false;
-+  };
-+
-+  environment = {
-+    # Perl is a default package.
-+    defaultPackages = mkDefault [ ];
-+    stub-ld.enable = mkDefault false;
-+  };
-+
-+  programs = {
-+    # The lessopen package pulls in Perl.
-+    less.lessopen = mkDefault null;
-+    command-not-found.enable = mkDefault false;
-+  };
- 
-   # This pulls in nixos-containers which depends on Perl.
-   boot.enableContainers = mkDefault false;
- 
--  programs.command-not-found.enable = mkDefault false;
--
--  services.logrotate.enable = mkDefault false;
--
--  services.udisks2.enable = mkDefault false;
--
--  xdg.autostart.enable = mkDefault false;
--  xdg.icons.enable = mkDefault false;
--  xdg.mime.enable = mkDefault false;
--  xdg.sounds.enable = mkDefault false;
-+  services = {
-+    logrotate.enable = mkDefault false;
-+    udisks2.enable = mkDefault false;
-+  };
-+
-+  xdg = {
-+    autostart.enable = mkDefault false;
-+    icons.enable = mkDefault false;
-+    mime.enable = mkDefault false;
-+    sounds.enable = mkDefault false;
-+  };
- }
+https://chromereleases.googleblog.com/2024/12/stable-channel-update-for-desktop_10.html
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/365240
+base-commit: ee2ab5b1d541055db36325ad4c288240377f1d25

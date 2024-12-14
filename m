@@ -1,49 +1,151 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.nox: apply backport for wntrblm/nox#903
-Date: Sat, 14 Dec 2024 21:27:17 +0000
-Message-ID: <365251@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.compiledb: move to pkgs/by-name
+Date: Sat, 14 Dec 2024 21:27:18 +0000
+Message-ID: <365250.patch.c742cdf8335c@nixpkgs.nixlore.dev>
+In-Reply-To: <365250@nixpkgs.nixlore.dev>
+References: <365250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365251
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365250/commits/c742cdf8335c63133e225439ca6704be19971c71
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A backported patch for https://github.com/wntrblm/nox/pull/903 (original patch fails due to other changes) , which fixes the failing test for https://hydra.nixos.org/build/281191188/nixlog/1
-
-ref: https://github.com/NixOS/nixpkgs/pull/361878
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+a
 ---
+ pkgs/by-name/co/compiledb/package.nix         | 50 +++++++++++++++++
+ .../python-modules/compiledb/default.nix      | 53 -------------------
+ pkgs/top-level/python-packages.nix            |  2 -
+ 3 files changed, 50 insertions(+), 55 deletions(-)
+ create mode 100644 pkgs/by-name/co/compiledb/package.nix
+ delete mode 100644 pkgs/development/python-modules/compiledb/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/365251
-base-commit: 5a424e8acb1b5e8c17318e68e2e85169dbbbf1ee
+diff --git a/pkgs/by-name/co/compiledb/package.nix b/pkgs/by-name/co/compiledb/package.nix
+new file mode 100644
+index 000000000000..469a99baed76
+--- /dev/null
++++ b/pkgs/by-name/co/compiledb/package.nix
+@@ -0,0 +1,50 @@
++{
++  lib,
++  fetchFromGitHub,
++  gcc,
++  coreutils,
++  python3Packages,
++}:
++
++python3Packages.buildPythonApplication rec {
++  pname = "compiledb";
++  version = "0.10.1";
++  format = "setuptools";
++
++  src = fetchFromGitHub {
++    owner = "nickdiego";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "0qricdgqzry7j3rmgwyd43av3c2kxpzkh6f9zcqbzrjkn78qbpd4";
++  };
++
++  # fix the tests
++  patchPhase = ''
++    substituteInPlace tests/data/multiple_commands_oneline.txt \
++                      --replace /bin/echo ${coreutils}/bin/echo
++  '';
++
++  nativeCheckInputs = [
++    python3Packages.pytest
++    gcc
++    coreutils
++  ];
++
++  propagatedBuildInputs = with python3Packages; [
++    click
++    bashlex
++    shutilwhich
++  ];
++
++  checkPhase = ''
++    pytest
++  '';
++
++  meta = with lib; {
++    description = "Tool for generating Clang's JSON Compilation Database files";
++    mainProgram = "compiledb";
++    license = licenses.gpl3;
++    homepage = "https://github.com/nickdiego/compiledb";
++    maintainers = with maintainers; [ multun ];
++  };
++}
+diff --git a/pkgs/development/python-modules/compiledb/default.nix b/pkgs/development/python-modules/compiledb/default.nix
+deleted file mode 100644
+index 984365481285..000000000000
+--- a/pkgs/development/python-modules/compiledb/default.nix
++++ /dev/null
+@@ -1,53 +0,0 @@
+-{
+-  lib,
+-  buildPythonPackage,
+-  fetchFromGitHub,
+-  pytest,
+-  bashlex,
+-  click,
+-  shutilwhich,
+-  gcc,
+-  coreutils,
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "compiledb";
+-  version = "0.10.1";
+-  format = "setuptools";
+-
+-  src = fetchFromGitHub {
+-    owner = "nickdiego";
+-    repo = pname;
+-    rev = "v${version}";
+-    sha256 = "0qricdgqzry7j3rmgwyd43av3c2kxpzkh6f9zcqbzrjkn78qbpd4";
+-  };
+-
+-  # fix the tests
+-  patchPhase = ''
+-    substituteInPlace tests/data/multiple_commands_oneline.txt \
+-                      --replace /bin/echo ${coreutils}/bin/echo
+-  '';
+-
+-  nativeCheckInputs = [
+-    pytest
+-    gcc
+-    coreutils
+-  ];
+-  propagatedBuildInputs = [
+-    click
+-    bashlex
+-    shutilwhich
+-  ];
+-
+-  checkPhase = ''
+-    pytest
+-  '';
+-
+-  meta = with lib; {
+-    description = "Tool for generating Clang's JSON Compilation Database files";
+-    mainProgram = "compiledb";
+-    license = licenses.gpl3;
+-    homepage = "https://github.com/nickdiego/compiledb";
+-    maintainers = with maintainers; [ multun ];
+-  };
+-}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index bb471da1ef51..b2f5f34b7b9d 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2548,8 +2548,6 @@ self: super: with self; {
+ 
+   commonmark = callPackage ../development/python-modules/commonmark { };
+ 
+-  compiledb = callPackage ../development/python-modules/compiledb { };
+-
+   complycube = callPackage ../development/python-modules/complycube { };
+ 
+   compreffor = callPackage ../development/python-modules/compreffor { };

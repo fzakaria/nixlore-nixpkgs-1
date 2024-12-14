@@ -1,38 +1,27 @@
-From: "griffi-gh" <griffi-gh@users.noreply.github.com>
+From: "drawnwren" <drawnwren@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: `lada`
-Date: Sat, 14 Dec 2024 00:47:44 +0000
-Message-ID: <365074@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] python3Packages.fastapi-cli: handle missing optional-dependencies in uvicorn
+Date: Sat, 14 Dec 2024 00:48:39 +0000
+Message-ID: <365075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365074
-X-GitHub-Login: griffi-gh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365075
+X-GitHub-Login: drawnwren
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Project description
+This package breaks my python project because optional-dependencies doesn't always exist on uvicorn.
 
-Remove and restore videos with pixelated/mosaic regions
+## Things done
 
-(includes both libadwaita app and a cli `lada-cli`)
+I made its dependency on optional-dependency account for them being potentially empty.
 
-## Metadata
-
-* homepage URL: https://github.com/ladaapp/lada
-* source URL: https://github.com/ladaapp/lada
-* license: AGPL-3.0
-* platforms: linux
-
----
-
-Note for maintainers: Please tag this issue in your PR.
+- Built on platform(s)
+  - [x ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
 
 ---
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/365074
+GitHub: https://github.com/NixOS/nixpkgs/pull/365075
+base-commit: 9a5c9fb07412bf180b6c91d12b4bfaa06596f92c

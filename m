@@ -1,19 +1,15 @@
-From: "aviallon" <aviallon@users.noreply.github.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: openai-whisper-cpp with VULKAN support
-Date: Fri, 13 Dec 2024 21:05:33 +0000
-Message-ID: <349669.c2542379862@nixpkgs.nixlore.dev>
-In-Reply-To: <349669@nixpkgs.nixlore.dev>
-References: <349669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libunistring: 1.2 -> 1.3
+Date: Sat, 14 Dec 2024 00:19:14 +0000
+Message-ID: <349697.c2542580875@nixpkgs.nixlore.dev>
+In-Reply-To: <349697@nixpkgs.nixlore.dev>
+References: <349697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349669#issuecomment-2542379862
-X-GitHub-Login: aviallon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349697#issuecomment-2542580875
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@amalgame21 I'm currently reworking whisper-cpp to make it more in-line with what llama-cpp does.
-I also added ROCm support.
-From my tests, the Vulkan backend is very slow (for some reason). It looks like some preprocessing steps are very expensive.
-
-Here is my PR: https://github.com/NixOS/nixpkgs/pull/365033
+https://github.com/NixOS/nixpkgs/pull/364495 uses gnu libiconv for darwin. if tests were enabled they would pass

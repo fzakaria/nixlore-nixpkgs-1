@@ -1,51 +1,149 @@
-From: "felbinger" <felbinger@users.noreply.github.com>
+From: "Nico Felbinger" <nico@felbinger.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] part-db: init at 1.14.5
-Date: Sat, 14 Dec 2024 21:27:07 +0000
-Message-ID: <365249@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] part-db: init at 1.14.5
+Date: Sat, 14 Dec 2024 21:27:08 +0000
+Message-ID: <365249.patch.10e92c183213@nixpkgs.nixlore.dev>
+In-Reply-To: <365249@nixpkgs.nixlore.dev>
+References: <365249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365249
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365249/commits/10e92c1832132e1a52735508ccdcdd8728f21884
 X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-closes https://github.com/NixOS/nixpkgs/issues/364907
-
-content hash in patch/diff can be updated using: `nix run nixpkgs#php84Packages.composer update --ignore-platform-req=ext-xsl symfony/stopwatch` in the cloned repository
-
-To be usable in a adequate way a nixos module is required. I will try to implement this too in this pr; until done this pr is just a draft.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Sandro <7258858+supersandro2000@users.noreply.github.com>
+Co-authored-by: Tert0 <62036464+tert0@users.noreply.github.com>
 ---
+ .../pa/part-db/fix-composer-validate.diff     | 24 +++++
+ pkgs/by-name/pa/part-db/package.nix           | 90 +++++++++++++++++++
+ 2 files changed, 114 insertions(+)
+ create mode 100644 pkgs/by-name/pa/part-db/fix-composer-validate.diff
+ create mode 100644 pkgs/by-name/pa/part-db/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/365249
-base-commit: 4ffa25f0414686e6341cdcc958ec840aac56a6c0
+diff --git a/pkgs/by-name/pa/part-db/fix-composer-validate.diff b/pkgs/by-name/pa/part-db/fix-composer-validate.diff
+new file mode 100644
+index 000000000000..73060f3e0591
+--- /dev/null
++++ b/pkgs/by-name/pa/part-db/fix-composer-validate.diff
+@@ -0,0 +1,24 @@
++diff --git a/composer.json b/composer.json
++index 0659f2ee..5a2dee70 100644
++--- a/composer.json
+++++ b/composer.json
++@@ -1,4 +1,6 @@
++ {
+++    "name": "part-db/part-db-server",
+++    "description": "Part-DB is an Open source inventory management system for your electronic components",
++     "type": "project",
++     "license": "AGPL-3.0-or-later",
++     "require": {
++diff --git a/composer.lock b/composer.lock
++index 614a35f7..e0c949eb 100644
++--- a/composer.lock
+++++ b/composer.lock
++@@ -4,7 +4,7 @@
++         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
++         "This file is @generated automatically"
++     ],
++-    "content-hash": "465fa2ab7f9f8dad2b8cfbeaa640c136",
+++    "content-hash": "cec123f8cbf51820ba08c5c69ec2ded4",
++     "packages": [
++         {
++             "name": "amphp/amp",
+diff --git a/pkgs/by-name/pa/part-db/package.nix b/pkgs/by-name/pa/part-db/package.nix
+new file mode 100644
+index 000000000000..1d00c12f4228
+--- /dev/null
++++ b/pkgs/by-name/pa/part-db/package.nix
+@@ -0,0 +1,90 @@
++{
++  stdenv,
++  php,
++  lib,
++  fetchFromGitHub,
++  fetchYarnDeps,
++  nodejs,
++  yarnConfigHook,
++  yarnBuildHook,
++  yarnInstallHook,
++  envLocalPath ? "/var/lib/part-db/env.local",
++  cachePath ? "/var/cache/part-db/",
++  logPath ? "/var/log/part-db/",
++}:
++let
++  pname = "part-db";
++  version = "1.14.5";
++
++  srcWithVendor = php.buildComposerProject ({
++    inherit pname version;
++
++    src = fetchFromGitHub {
++      owner = "Part-DB";
++      repo = "Part-DB-server";
++      tag = "v${version}";
++      hash = "sha256-KtNWog4aSnmgJsFckDuBrlnd9cj1f8kmSFi+nv2cZOg=";
++    };
++
++    patches = [
++      ./fix-composer-validate.diff
++    ];
++
++    php = php.buildEnv {
++      extensions = (
++        { enabled, all }:
++        enabled
++        ++ (with all; [
++          xsl
++        ])
++      );
++    };
++
++    vendorHash = "sha256-PJtm/3Vdm2zomUklVMKlDAe/vziJN4e+JNNf/u8N3B4=";
++
++    composerNoPlugins = false;
++
++    postInstall = ''
++      mv "$out"/share/php/part-db/* $out/
++      mv "$out"/share/php/part-db/.* $out/
++      cd $out/
++      php -d memory_limit=256M bin/console cache:warmup
++    '';
++  });
++in
++stdenv.mkDerivation (finalAttrs: {
++  inherit pname version;
++
++  src = srcWithVendor;
++
++  yarnOfflineCache = fetchYarnDeps {
++    yarnLock = finalAttrs.src + "/yarn.lock";
++    hash = "sha256-Mjss2UUHVUdJ4UAI3GkG6HB6g7LbJTqvgrIXFhZmw1Q=";
++  };
++
++  nativeBuildInputs = [
++    yarnConfigHook
++    yarnBuildHook
++    nodejs
++  ];
++
++  installPhase = ''
++    rm -r node_modules
++    mkdir $out
++    mv * .* $out/
++
++    rm -rf $out/var/{cache,log}
++    ln -s ${envLocalPath} $out/.env.local
++    ln -s ${logPath} $out/var/log
++    ln -s ${cachePath} $out/var/cache
++  '';
++
++  meta = {
++    description = "Open source inventory management system for your electronic components";
++    homepage = "https://docs.part-db.de/";
++    changelog = "https://github.com/Part-DB/Part-DB-server/releases/tag/v${version}";
++    license = lib.licenses.agpl3Plus;
++    maintainers = with lib.maintainers; [ felbinger ];
++    platforms = lib.platforms.linux;
++  };
++})

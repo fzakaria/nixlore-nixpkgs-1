@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.argcomplete: 3.5.1 -> 3.5.2
-Date: Sat, 14 Dec 2024 19:12:37 +0000
-Message-ID: <362545.merged.1734203557@nixpkgs.nixlore.dev>
-In-Reply-To: <362545@nixpkgs.nixlore.dev>
-References: <362545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Fix cross eval issues
+Date: Sat, 14 Dec 2024 21:14:53 +0000
+Message-ID: <362546.merged.1734210893@nixpkgs.nixlore.dev>
+In-Reply-To: <362546@nixpkgs.nixlore.dev>
+References: <362546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362545
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362546
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as aeaec7cba99796b2a5669f86742f2d7572a2b9f4.
+Merged into master as a0a35b6c240fc60497c1cfa36b7926a205d6d3fb.

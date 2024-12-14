@@ -1,13 +1,13 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] dotnet: migrate nuget lockfiles to JSON
-Date: Sat, 14 Dec 2024 02:57:36 +0000
-Message-ID: <362278.rc1884746913@nixpkgs.nixlore.dev>
+Date: Sat, 14 Dec 2024 02:59:43 +0000
+Message-ID: <362278.rc1884747915@nixpkgs.nixlore.dev>
 In-Reply-To: <362278.rc1884744703@nixpkgs.nixlore.dev>
 References: <362278@nixpkgs.nixlore.dev> <362278.rc1884744703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362278#discussion_r1884746913
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362278#discussion_r1884747915
+X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,7 @@ Content-Transfer-Encoding: 8bit
 > -@nixfmt@/bin/nixfmt deps.nix
 > +    mv deps.nix "$LOCKFILE_OUTPUT"
 
-> it's better to avoid any unintended breaking changes.
+> I can get behind this argument for not `nixfmt`ing. Maybe leave this thread unresolved for now for visibility, maybe corngood will have an opinion?
 
-I can get behind this argument for not `nixfmt`ing. Maybe leave this thread unresolved for now for visibility, @corngood might have an opinion?
+Honestly, I'd rather just have full compatibility with the previous version of `fetch-deps` to avoid any possible issues.
+Given that we'll remove nix-based lockfiles next release, it'll only be there for a short while anyways.

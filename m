@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Bump jetbrains idea-ultimate -> 2024.3.1, etc
-Date: Sat, 14 Dec 2024 11:14:00 +0000
-Message-ID: <363622.c2543060713@nixpkgs.nixlore.dev>
-In-Reply-To: <363622@nixpkgs.nixlore.dev>
-References: <363622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wiremock: 3.9.2 -> 3.10.0
+Date: Sat, 14 Dec 2024 11:39:05 +0000
+Message-ID: <363841.merged.1734176345@nixpkgs.nixlore.dev>
+In-Reply-To: <363841@nixpkgs.nixlore.dev>
+References: <363841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363622#issuecomment-2543060713
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363841
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #365162
+Merged into master as 850c9b66d4ee5e97b0415c7f76cc17aff8cb72c7.

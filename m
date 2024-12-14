@@ -1,46 +1,44 @@
-From: "Nishimara" <me@nishimara.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ntfs2btrfs: set updateScript
-Date: Sat, 14 Dec 2024 02:11:29 +0000
-Message-ID: <365081.patch.aaa48a9065ff@nixpkgs.nixlore.dev>
-In-Reply-To: <365081@nixpkgs.nixlore.dev>
-References: <365081@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "gnome-weather: remove absolute path in desktop entry"
+Date: Sat, 14 Dec 2024 02:15:54 +0000
+Message-ID: <365082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365081/commits/aaa48a9065ffae7e4964d61bd860123de1dc9aa3
-X-GitHub-Login: Nishimara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365082
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nt/ntfs2btrfs/package.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+This mostly reverts commit dc278337657dcdfd (except the "--replace" -> "--replace-fail" part).
 
-diff --git a/pkgs/by-name/nt/ntfs2btrfs/package.nix b/pkgs/by-name/nt/ntfs2btrfs/package.nix
-index 651a9b73209e..2031938b40c6 100644
---- a/pkgs/by-name/nt/ntfs2btrfs/package.nix
-+++ b/pkgs/by-name/nt/ntfs2btrfs/package.nix
-@@ -2,10 +2,13 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  nix-update-script,
-+
-   cmake,
-+  pkg-config,
-+
-   fmt,
-   lzo,
--  pkg-config,
-   zlib,
-   zstd,
- }:
-@@ -33,6 +36,8 @@ stdenv.mkDerivation rec {
-     zstd
-   ];
- 
-+  passthru.updateScript = nix-update-script { };
-+
-   meta = {
-     description = "CLI tool which does in-place conversion of Microsoft's NTFS filesystem to the open-source filesystem Btrfs";
-     homepage = "https://github.com/maharmstone/ntfs2btrfs";
+Same as d37e098e8dc8ccf6 ('Revert "gnome-maps: remove absolute path in desktop entry"'), this is not a desktop entry and dbus files should contain full path to the application to start.
+
+## Things done
+
+Reproduced the original issue and tested again with this branch.
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/365082
+base-commit: 9a5c9fb07412bf180b6c91d12b4bfaa06596f92c

@@ -1,17 +1,15 @@
-From: "schnow265" <schnow265@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ente-auth: 4.0.2 -> 4.1.6
-Date: Sat, 14 Dec 2024 14:19:35 +0000
-Message-ID: <357503.r2503886750@nixpkgs.nixlore.dev>
-In-Reply-To: <357503@nixpkgs.nixlore.dev>
-References: <357503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/hot-resize: init
+Date: Sat, 14 Dec 2024 19:52:51 +0000
+Message-ID: <357523.c2543326532@nixpkgs.nixlore.dev>
+In-Reply-To: <357523@nixpkgs.nixlore.dev>
+References: <357523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357503#pullrequestreview-2503886750
-X-GitHub-Login: schnow265
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357523#issuecomment-2543326532
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: schnow265 <schnow265@users.noreply.github.com>
+@ofborg eval

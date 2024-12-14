@@ -1,74 +1,118 @@
 From: "Lan Tian" <xuyh0120@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/13] python3Packages.kaldiio: init at 2.18.0
-Date: Sat, 14 Dec 2024 08:52:53 +0000
-Message-ID: <365139.patch.fb24ebba82cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/13] python3Packages.funasr: init at 0-unstable-2024-12-13
+Date: Sat, 14 Dec 2024 08:52:54 +0000
+Message-ID: <365139.patch.0a93d2156d94@nixpkgs.nixlore.dev>
 In-Reply-To: <365139@nixpkgs.nixlore.dev>
 References: <365139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365139/commits/fb24ebba82cd0c8c5ae820daa1deb0ea44d021d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365139/commits/0a93d2156d94334200818a903e1e21fa7e3cd0a9
 X-GitHub-Login: xddxdd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/kaldiio/default.nix        | 35 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/development/python-modules/kaldiio/default.nix
+ .../python-modules/funasr/default.nix         | 79 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 81 insertions(+)
+ create mode 100644 pkgs/development/python-modules/funasr/default.nix
 
-diff --git a/pkgs/development/python-modules/kaldiio/default.nix b/pkgs/development/python-modules/kaldiio/default.nix
+diff --git a/pkgs/development/python-modules/funasr/default.nix b/pkgs/development/python-modules/funasr/default.nix
 new file mode 100644
-index 000000000000..3e5e85927044
+index 000000000000..32539101eb46
 --- /dev/null
-+++ b/pkgs/development/python-modules/kaldiio/default.nix
-@@ -0,0 +1,35 @@
++++ b/pkgs/development/python-modules/funasr/default.nix
+@@ -0,0 +1,79 @@
 +{
 +  fetchFromGitHub,
 +  lib,
 +  buildPythonPackage,
 +  # Dependencies
-+  numpy,
++  editdistance,
++  hydra-core,
++  jaconv,
++  jamo,
++  jieba,
++  kaldiio,
++  librosa,
++  modelscope,
++  onnx,
++  onnxconverter-common,
++  oss2,
++  pydub,
++  pytorch-wpe,
++  pyyaml,
++  requests,
++  scipy,
++  sentencepiece,
++  soundfile,
++  tensorboardx,
++  torch-complex,
++  torchaudio,
++  tqdm,
++  umap-learn,
 +}:
 +buildPythonPackage rec {
-+  pname = "kaldiio";
-+  version = "2.18.0";
++  pname = "funasr";
++  version = "0-unstable-2024-12-13";
 +  src = fetchFromGitHub {
-+    owner = "nttcslab-sp";
-+    repo = "kaldiio";
-+    tag = "v${version}";
-+    hash = "sha256-B7jkz7GK3emgVrAFTKV5+CS1BWKnxk608rHWRLCBX8o=";
++    owner = "modelscope";
++    repo = "FunASR";
++    rev = "7263fb08e9170e90e67cb9b48884cc6a35cb3b62";
++    hash = "sha256-iSOlvjs5/cZXPmaHzY7miL1PwFLgb/kJczLKjSkPxBQ=";
 +  };
 +
 +  propagatedBuildInputs = [
-+    numpy
++    editdistance
++    hydra-core
++    jaconv
++    jamo
++    jieba
++    kaldiio
++    librosa
++    modelscope
++    onnx
++    onnxconverter-common
++    oss2
++    pydub
++    pytorch-wpe
++    pyyaml
++    requests
++    scipy
++    sentencepiece
++    soundfile
++    tensorboardx
++    torch-complex
++    torchaudio
++    tqdm
++    umap-learn
 +  ];
 +
 +  postPatch = ''
 +    substituteInPlace "setup.py" \
-+      --replace-fail '"pytest-runner"' ""
++      --replace-fail '"pytest-runner",' ""
 +  '';
 +
-+  pythonImportsCheck = [ "kaldiio" ];
++  pythonImportsCheck = [ "funasr" ];
 +
 +  meta = {
 +    maintainers = with lib.maintainers; [ xddxdd ];
-+    description = "Pure python module for reading and writing kaldi ark files";
-+    homepage = "https://github.com/nttcslab-sp/kaldiio";
-+    license = with lib.licenses; [ unfreeRedistributable ];
++    description = "Fundamental End-to-End Speech Recognition Toolkit and Open Source SOTA Pretrained Models";
++    homepage = "https://www.funasr.com/";
++    license = with lib.licenses; [ mit ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e6238b0ab970..97d7e131f9bf 100644
+index 97d7e131f9bf..175e04591099 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6871,6 +6871,8 @@ self: super: with self; {
+@@ -4950,6 +4950,8 @@ self: super: with self; {
  
-   kaldi-active-grammar = callPackage ../development/python-modules/kaldi-active-grammar { };
+   fugashi = callPackage ../development/python-modules/fugashi { };
  
-+  kaldiio = callPackage ../development/python-modules/kaldiio { };
++  funasr = callPackage ../development/python-modules/funasr { };
 +
-   kaleido = callPackage ../development/python-modules/kaleido { };
+   func-timeout = callPackage ../development/python-modules/func-timeout { };
  
-   kalshi-python = callPackage ../development/python-modules/kalshi-python {};
+   funcparserlib = callPackage ../development/python-modules/funcparserlib { };

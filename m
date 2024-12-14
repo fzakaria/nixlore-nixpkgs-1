@@ -1,22 +1,27 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "jrick" <jrick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.nox: apply backport for wntrblm/nox#903
-Date: Sat, 14 Dec 2024 21:48:24 +0000
-Message-ID: <365251.rc1885399629@nixpkgs.nixlore.dev>
-In-Reply-To: <365251.patch.1d423154ab19@nixpkgs.nixlore.dev>
-References: <365251@nixpkgs.nixlore.dev> <365251.patch.1d423154ab19@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oksh: 7.5 -> 7.6
+Date: Sat, 14 Dec 2024 21:49:12 +0000
+Message-ID: <365246.rc1885399906@nixpkgs.nixlore.dev>
+In-Reply-To: <365246.rc1885399163@nixpkgs.nixlore.dev>
+References: <365246@nixpkgs.nixlore.dev> <365246.rc1885399163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365251#discussion_r1885399629
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365246#discussion_r1885399906
+X-GitHub-Login: jrick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/nox/default.nix b/pkgs/development/python-modules/nox/default.nix
-> @@ -29,6 +30,11 @@ buildPythonPackage rec {
->      hash = "sha256-GdNz34A8IKwPG/270sY5t3SoggGCZMWfDq/Wyhk0ez8=";
->    };
+> diff --git a/pkgs/by-name/ok/oksh/package.nix b/pkgs/by-name/ok/oksh/package.nix
+> @@ -8,13 +8,13 @@
+> [...]
+> +  version = "7.6";
 >  
-> +  patches = [
+>    src = fetchFromGitHub {
+>      owner = "ibara";
+>      repo = pname;
+>      rev = "${pname}-${version}";
+> -    sha256 = "sha256-r75jjH1E7/36b0ebjsZK7rAuOHEyaIta5Bi8nB4zVjo=";
+> +    sha256 = "sha256-iEV0ibEXwJioBaKN2Tuy0+SaVs8q0Ac4bImP8zhI7oI=";
 
-using fetchpatch is preferred
+thanks, changed.

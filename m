@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.spacy-models: fix model builds
-Date: Sat, 14 Dec 2024 08:29:37 +0000
-Message-ID: <356705.c2543001892@nixpkgs.nixlore.dev>
-In-Reply-To: <356705@nixpkgs.nixlore.dev>
-References: <356705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] {libllvm,isl,libiberty,libmpc}: fix references to /usr/bin/uname on native FreeBSD
+Date: Sat, 14 Dec 2024 11:02:45 +0000
+Message-ID: <356763.merged.1734174165@nixpkgs.nixlore.dev>
+In-Reply-To: <356763@nixpkgs.nixlore.dev>
+References: <356763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356705#issuecomment-2543001892
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356763
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4956
+Merged into staging as 4a30ef65f2587c8de75b99576e941faa6878b67a.

@@ -1,15 +1,29 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] artalk: build frontend from source
-Date: Sat, 14 Dec 2024 14:18:07 +0000
-Message-ID: <357762.merged.1734185887@nixpkgs.nixlore.dev>
-In-Reply-To: <357762@nixpkgs.nixlore.dev>
-References: <357762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vuetorrent: init at 2.18.0
+Date: Sat, 14 Dec 2024 18:05:49 +0000
+Message-ID: <358030.rc1885212530@nixpkgs.nixlore.dev>
+In-Reply-To: <358030.patch.5021abb7ecd3@nixpkgs.nixlore.dev>
+References: <358030@nixpkgs.nixlore.dev> <358030.patch.5021abb7ecd3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357762
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358030#discussion_r1885212530
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8f34efc81a6342f22a9f34a2aa8bc98f1d1cec29.
+> diff --git a/pkgs/by-name/vu/vuetorrent/package.nix b/pkgs/by-name/vu/vuetorrent/package.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +buildNpmPackage rec {
+> +  pname = "vuetorrent";
+> +  version = "2.18.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "VueTorrent";
+> +    repo = "VueTorrent";
+> +    rev = "refs/tags/v${version}";
+
+```suggestion
+    tag = "v${version}";
+```

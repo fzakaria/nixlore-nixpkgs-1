@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gearlever: 2.1.0 -> 2.3.2
-Date: Sat, 14 Dec 2024 14:39:07 +0000
-Message-ID: <360661.c2543137137@nixpkgs.nixlore.dev>
-In-Reply-To: <360661@nixpkgs.nixlore.dev>
-References: <360661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] replaceVarsWith: init
+Date: Sat, 14 Dec 2024 18:41:52 +0000
+Message-ID: <360771.rc1885352881@nixpkgs.nixlore.dev>
+In-Reply-To: <360771.r2504237041@nixpkgs.nixlore.dev>
+References: <360771@nixpkgs.nixlore.dev> <360771.r2504237041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360661#issuecomment-2543137137
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360771#discussion_r1885352881
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build gearlever
+> diff --git a/pkgs/build-support/replace-vars/short.nix b/pkgs/build-support/replace-vars/short.nix
+
+In order to keep [the documentation](https://noogle.dev/f/pkgs/replaceVars) we'll have to copy a lot of text. Let's do that. Documentation is usually repetitive for wrappers, and this function deserves to have good documentation, IMO.

@@ -1,45 +1,61 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.approvaltests: 14.0.0 -> 14.3.0
-Date: Sat, 14 Dec 2024 22:58:18 +0000
-Message-ID: <365260.patch.197d613ff834@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.mrjob: unbreak
+Date: Sat, 14 Dec 2024 22:58:19 +0000
+Message-ID: <365260.patch.b07befddc334@nixpkgs.nixlore.dev>
 In-Reply-To: <365260@nixpkgs.nixlore.dev>
 References: <365260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365260/commits/197d613ff8340ce9730803cfff5caad8b2079d57
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365260/commits/b07befddc3348b441d79db69ab22c7bac50b3772
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/approvals/ApprovalTests.Python/compare/refs/tags/v14.0.0...v14.3.0
-
-Changelog: https://github.com/approvals/ApprovalTests.Python/releases/tag/v14.1.0
-           https://github.com/approvals/ApprovalTests.Python/releases/tag/v14.2.0
-           https://github.com/approvals/ApprovalTests.Python/releases/tag/v14.3.0
 ---
- pkgs/development/python-modules/approvaltests/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/mrjob/default.nix            | 17 +++++++++++++----
+ 1 file changed, 13 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/approvaltests/default.nix b/pkgs/development/python-modules/approvaltests/default.nix
-index 2b3ed4f45c19..9f175dbd1a60 100644
---- a/pkgs/development/python-modules/approvaltests/default.nix
-+++ b/pkgs/development/python-modules/approvaltests/default.nix
-@@ -21,7 +21,7 @@
+diff --git a/pkgs/development/python-modules/mrjob/default.nix b/pkgs/development/python-modules/mrjob/default.nix
+index 35af2272ff58..7e84de8bc866 100644
+--- a/pkgs/development/python-modules/mrjob/default.nix
++++ b/pkgs/development/python-modules/mrjob/default.nix
+@@ -4,7 +4,11 @@
+   pythonAtLeast,
+   fetchFromGitHub,
  
++  # build-system
++  setuptools,
++
+   # propagates
++  distutils,
+   pyyaml,
+ 
+   # optionals
+@@ -26,9 +30,7 @@
  buildPythonPackage rec {
-   pname = "approvaltests";
--  version = "14.0.0";
-+  version = "14.3.0";
-   pyproject = true;
+   pname = "mrjob";
+   version = "0.7.4";
+-
+-  # https://github.com/Yelp/mrjob/issues/2222
+-  disabled = pythonAtLeast "3.12";
++  pyproject = true;
  
-   disabled = pythonOlder "3.8";
-@@ -30,7 +30,7 @@ buildPythonPackage rec {
-     owner = "approvals";
-     repo = "ApprovalTests.Python";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-BTTmmtmFjYBfzbVf/Fi8PwnpVJBcOOBTdFBmGowGez4=";
-+    hash = "sha256-HcF4SjAdAPxINB0+kI1RWtKQ3VBhMNpFk6BECup7E+w=";
+   src = fetchFromGitHub {
+     owner = "Yelp";
+@@ -37,7 +39,14 @@ buildPythonPackage rec {
+     hash = "sha256-Yp4yUx6tkyGB622I9y+AWK2AkIDVGKQPMM+LtB/M3uo=";
    };
  
-   build-system = [ setuptools ];
+-  propagatedBuildInputs = [ pyyaml ];
++  build-system = [
++    setuptools
++  ];
++
++  dependencies = [
++    distutils
++    pyyaml
++  ];
+ 
+   optional-dependencies = {
+     aws = [

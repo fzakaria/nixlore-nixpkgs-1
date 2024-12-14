@@ -1,45 +1,45 @@
 From: "ByteSudoer" <ByteSudoer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/26] pybcj: init at 1.0.2
-Date: Sat, 14 Dec 2024 05:03:27 +0000
-Message-ID: <365111.patch.54163510642a@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/26] pyppmd: init at 1.1.0
+Date: Sat, 14 Dec 2024 05:03:28 +0000
+Message-ID: <365111.patch.68888a7be317@nixpkgs.nixlore.dev>
 In-Reply-To: <365111@nixpkgs.nixlore.dev>
 References: <365111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365111/commits/54163510642a1812fd0e1cec0b0e6d1100b8738c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365111/commits/68888a7be317f378fb83aa9094b2bbddd03cb103
 X-GitHub-Login: poperigby
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pybcj/default.nix          | 35 +++++++++++++++++++
- 1 file changed, 35 insertions(+)
- create mode 100644 pkgs/development/python-modules/pybcj/default.nix
+ .../python-modules/pyppmd/default.nix         | 36 +++++++++++++++++++
+ 1 file changed, 36 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyppmd/default.nix
 
-diff --git a/pkgs/development/python-modules/pybcj/default.nix b/pkgs/development/python-modules/pybcj/default.nix
+diff --git a/pkgs/development/python-modules/pyppmd/default.nix b/pkgs/development/python-modules/pyppmd/default.nix
 new file mode 100644
-index 000000000000..c28c02847e81
+index 000000000000..e802173140d5
 --- /dev/null
-+++ b/pkgs/development/python-modules/pybcj/default.nix
-@@ -0,0 +1,35 @@
++++ b/pkgs/development/python-modules/pyppmd/default.nix
+@@ -0,0 +1,36 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
++
 +, setuptools
 +, setuptools-scm
-+
-+, pytest
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "pybcj";
-+  version = "1.0.2";
++buildPythonPackage rec{
++  pname = "pyppmd";
++  version = "1.1.0";
++
 +  format = "pyproject";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    hash = "sha256-x/W+9/R3I8U0ION3vGTSVThDvui8rF8K0HarFSR4ABg=";
++    hash = "sha256-HTjOLkt+uEtTvIpSOAuU9mumw5MouIALMMK1vzFpOXM=";
 +  };
 +
 +
@@ -49,12 +49,13 @@ index 000000000000..c28c02847e81
 +  ];
 +
 +
-+  pythonImportsCheck = [ "bcj" "lzma" ];
++  pythonImportsCheck = [ "pyppmd" ];
 +
 +  meta = with lib; {
-+    homepage = "https://codeberg.org/miurahr/pybcj";
-+    description = "BCJ(Branch-Call-Jump) filter for python";
++    homepage = "https://codeberg.org/miurahr/pyppmd";
++    description = "PPMd compression/decompression library";
 +    license = licenses.gpl2Plus;
 +    maintainers = with maintainers; [ ByteSudoer ];
 +  };
++
 +}

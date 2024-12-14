@@ -1,51 +1,47 @@
-From: "Egor Savkin" <es@m-labs.hk>
+From: "Zocker1999NET" <Zocker1999NET@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tests: network: update `nixosTests.networking.scripted.virtual` to match correct behavior
-Date: Sat, 14 Dec 2024 14:49:50 +0000
-Message-ID: <365199.patch.501356fc14d8@nixpkgs.nixlore.dev>
-In-Reply-To: <365199@nixpkgs.nixlore.dev>
-References: <365199@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] taskserver: let description reflect support for taskwarrior 2 only
+Date: Sat, 14 Dec 2024 14:53:53 +0000
+Message-ID: <365200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365199/commits/501356fc14d82fe9e839293c8645080ba1d79085
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365200
+X-GitHub-Login: Zocker1999NET
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-First, `stop network-addresses-X` should clean up the addresses without deleting the interfaces. And only `stop tap0-netdev` should fully delete the interfaces.
+to make it more obvious whats the difference between taskserver and taskchampion-sync-server, being both official sync server implementations
 
-Signed-off-by: Egor Savkin <es@m-labs.hk>
-(cherry picked from commit 8bda6ea01c1aea2e905301e36a1e1bf126ac2ea7)
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- nixos/tests/networking/networkd-and-scripted.nix | 14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/tests/networking/networkd-and-scripted.nix b/nixos/tests/networking/networkd-and-scripted.nix
-index 4b2b026af7d0..6924c8c78c47 100644
---- a/nixos/tests/networking/networkd-and-scripted.nix
-+++ b/nixos/tests/networking/networkd-and-scripted.nix
-@@ -851,11 +851,23 @@ let
-               assert "02:de:ad:be:ef:01" in machine.succeed("ip link show dev tap0")
-         '' # network-addresses-* only exist in scripted networking
-         + lib.optionalString (!networkd) ''
--          with subtest("Test interfaces clean up"):
-+          with subtest("Test interfaces' addresses clean up"):
-               machine.succeed("systemctl stop network-addresses-tap0")
-               machine.sleep(10)
-               machine.succeed("systemctl stop network-addresses-tun0")
-               machine.sleep(10)
-+              residue = machine.succeed("ip tuntap list | sort").strip()
-+              assert (
-+                  residue == targetList
-+              ), "Some virtual interface has been removed:\n{}".format(residue)
-+              assert "192.168.1.1" not in machine.succeed("ip address show dev tap0"), "tap0 interface address has not been removed"
-+              assert "192.168.1.2" not in machine.succeed("ip address show dev tun0"), "tun0 interface address has not been removed"
-+
-+          with subtest("Test interfaces clean up"):
-+              machine.succeed("systemctl stop tap0-netdev")
-+              machine.sleep(10)
-+              machine.succeed("systemctl stop tun0-netdev")
-+              machine.sleep(10)
-               residue = machine.succeed("ip tuntap list")
-               assert (
-                   residue == ""
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/365200
+base-commit: 6358b5e6ebdb5d4f1fbaba34fb544a747ed051b8

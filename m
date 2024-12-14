@@ -1,69 +1,73 @@
 From: "Lan Tian" <xuyh0120@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/13] python3Packages.rootutils: init at 1.0.7
-Date: Sat, 14 Dec 2024 08:52:46 +0000
-Message-ID: <365139.patch.b908f9082519@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/13] python3Packages.pytorch-wpe: init at 0.0.1
+Date: Sat, 14 Dec 2024 08:52:47 +0000
+Message-ID: <365139.patch.1e06221c5da2@nixpkgs.nixlore.dev>
 In-Reply-To: <365139@nixpkgs.nixlore.dev>
 References: <365139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365139/commits/b908f9082519a3cfb43bcebec0a68e37b148550d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365139/commits/1e06221c5da2c29db0d8f65fd9a89f5829acf6a4
 X-GitHub-Login: xddxdd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/rootutils/default.nix      | 30 +++++++++++++++++++
+ .../python-modules/pytorch-wpe/default.nix    | 34 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/development/python-modules/rootutils/default.nix
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pytorch-wpe/default.nix
 
-diff --git a/pkgs/development/python-modules/rootutils/default.nix b/pkgs/development/python-modules/rootutils/default.nix
+diff --git a/pkgs/development/python-modules/pytorch-wpe/default.nix b/pkgs/development/python-modules/pytorch-wpe/default.nix
 new file mode 100644
-index 000000000000..fb32b97be992
+index 000000000000..05e322a62881
 --- /dev/null
-+++ b/pkgs/development/python-modules/rootutils/default.nix
-@@ -0,0 +1,30 @@
++++ b/pkgs/development/python-modules/pytorch-wpe/default.nix
+@@ -0,0 +1,34 @@
 +{
 +  fetchFromGitHub,
 +  lib,
 +  buildPythonPackage,
 +  # Dependencies
-+  python-dotenv,
++  numpy,
++  torch,
++  torch-complex,
 +}:
 +buildPythonPackage rec {
-+  pname = "rootutils";
-+  version = "1.0.7";
++  pname = "pytorch-wpe";
++  version = "0.0.1";
 +  src = fetchFromGitHub {
-+    owner = "ashleve";
-+    repo = "rootutils";
++    owner = "nttcslab-sp";
++    repo = "dnn_wpe";
 +    tag = "v${version}";
-+    hash = "sha256-MY6kYB3IhMvyLCVVC2kdpMvbwKY4XyTfq9cXxbqbnPI=";
++    hash = "sha256-DcT0NnnbcSYYyVpH7JqAnpjOANS2INBYQLV9Qx3BwZw=";
 +  };
 +
 +  propagatedBuildInputs = [
-+    python-dotenv
++    numpy
++    torch
++    torch-complex
 +  ];
 +
-+  pythonImportsCheck = [ "rootutils" ];
++  pythonImportsCheck = [ "pytorch_wpe" ];
 +
 +  meta = {
 +    maintainers = with lib.maintainers; [ xddxdd ];
-+    description = "Simple python package to solve all your problems with pythonpath, work dir, file paths, module imports and environment variables";
-+    homepage = "https://pypi.org/project/rootutils/";
-+    license = with lib.licenses; [ mit ];
++    description = "WPE implementation using PyTorch";
++    homepage = "https://github.com/nttcslab-sp/dnn_wpe";
++    license = with lib.licenses; [ unfreeRedistributable ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index cf9e9a43204f..148bd0a9c282 100644
+index 148bd0a9c282..dfa7e33e9b5f 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -14147,6 +14147,8 @@ self: super: with self; {
+@@ -13357,6 +13357,8 @@ self: super: with self; {
  
-   roonapi = callPackage ../development/python-modules/roonapi { };
+   pytorch-pfn-extras = callPackage ../development/python-modules/pytorch-pfn-extras { };
  
-+  rootutils = callPackage ../development/python-modules/rootutils { };
++  pytorch-wpe = callPackage ../development/python-modules/pytorch-wpe { };
 +
-   rope = callPackage ../development/python-modules/rope { };
+   pytraccar = callPackage ../development/python-modules/pytraccar { };
  
-   ropgadget = callPackage ../development/python-modules/ropgadget { };
+   pytradfri = callPackage ../development/python-modules/pytradfri { };

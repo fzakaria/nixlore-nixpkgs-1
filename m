@@ -1,38 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "OptimoSupreme" <OptimoSupreme@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libp11: 0.4.12 -> 0.4.13
-Date: Sat, 14 Dec 2024 02:42:53 +0000
-Message-ID: <365084.patch.64ca37859e77@nixpkgs.nixlore.dev>
-In-Reply-To: <365084@nixpkgs.nixlore.dev>
-References: <365084@nixpkgs.nixlore.dev>
+Subject: Module request: auto-upgrade
+Date: Sat, 14 Dec 2024 02:44:13 +0000
+Message-ID: <365085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365084/commits/64ca37859e77c4ed0f746d9519922653d5d9b932
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365085
+X-GitHub-Login: OptimoSupreme
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libp11/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description
 
-diff --git a/pkgs/by-name/li/libp11/package.nix b/pkgs/by-name/li/libp11/package.nix
-index 5bfaffacfb10..4b12b2bda7dc 100644
---- a/pkgs/by-name/li/libp11/package.nix
-+++ b/pkgs/by-name/li/libp11/package.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libp11";
--  version = "0.4.12";
-+  version = "0.4.13";
- 
-   src = fetchFromGitHub {
-     owner = "OpenSC";
-     repo = "libp11";
-     rev = "${pname}-${version}";
--    sha256 = "sha256-Xqjl12xT30ZXWYzPWNN3jWY9pxojhd7Kq0OC7rABt4M=";
-+    sha256 = "sha256-teYXlPtCt6ifQDArbCJWGrYl9pdr6V7HVpU4HXTPIco=";
-   };
- 
-   configureFlags = [
+I think the [auto-upgrade](https://github.com/NixOS/nixpkgs/blob/nixos-24.11/nixos/modules/tasks/auto-upgrade.nix) module could really use a WakeSystem option. It's important for many desktop systems that sleep to still be able to upgrade during downtime. The persistent option is fine for some people, but for lower end systems or systems with limited bandwidth, upgrading right when someone gets on the computer will lead to poor performance.
+
+I tried to implement this myself but couldn't get it to work. Perhaps I was close, perhaps I was way off. Here's what I tried adding:
+```
+...
+      wakeSystem = lib.mkOption {
+        type = lib.types.bool;
+        default = false;
+        description = ''
+          Whether to allow the system to wake from sleep to perform automatic upgrades.
+          If true, the systemd timer will have `WakeSystem=true` set.
+        '';
+      };
+...
+```
+and
+```
+...
+    systemd.timers.nixos-upgrade = {
+      timerConfig = {
+        RandomizedDelaySec = cfg.randomizedDelaySec;
+        FixedRandomDelay = cfg.fixedRandomDelay;
+        Persistent = cfg.persistent;
+        WakeSystem = cfg.wakeSystem;
+      };
+    };
+...
+```
+## Notify maintainers
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/365085

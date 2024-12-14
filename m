@@ -1,27 +1,47 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] iamb: cleaning
-Date: Sat, 14 Dec 2024 22:54:51 +0000
-Message-ID: <365160.rc1885415671@nixpkgs.nixlore.dev>
-In-Reply-To: <365160.rc1885414412@nixpkgs.nixlore.dev>
-References: <365160@nixpkgs.nixlore.dev> <365160.rc1885414412@nixpkgs.nixlore.dev>
+Date: Sat, 14 Dec 2024 22:57:48 +0000
+Message-ID: <365160.c2543368468@nixpkgs.nixlore.dev>
+In-Reply-To: <365160@nixpkgs.nixlore.dev>
+References: <365160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365160#discussion_r1885415671
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365160#issuecomment-2543368468
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ia/iamb/package.nix b/pkgs/by-name/ia/iamb/package.nix
-> @@ -14,29 +15,53 @@ rustPlatform.buildRustPackage rec {
-> [...]
-> -    darwin.apple_sdk.frameworks.AppKit
-> -    darwin.apple_sdk.frameworks.Cocoa
-> +
-> +  preBuild = ''
-> +    export HOME=$(mktemp -d)
-> +  '';
-> +
-> +  # preCheck = ''
+## `nixpkgs-review` result
 
-Yep, that's a mistake. Removed.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 365160`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- iamb
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- iamb
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- iamb
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- iamb

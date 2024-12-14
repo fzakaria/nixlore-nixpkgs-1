@@ -1,17 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.imageio: 2.36.0 -> 2.36.1
-Date: Sat, 14 Dec 2024 14:37:46 +0000
-Message-ID: <359832.c2543136752@nixpkgs.nixlore.dev>
-In-Reply-To: <359832@nixpkgs.nixlore.dev>
-References: <359832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] libpq: init at 17.2
+Date: Sat, 14 Dec 2024 15:01:56 +0000
+Message-ID: <359659.c2543144211@nixpkgs.nixlore.dev>
+In-Reply-To: <359659@nixpkgs.nixlore.dev>
+References: <359659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359832#issuecomment-2543136752
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359659#issuecomment-2543144211
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> test_gif should be reenabled
+Rebased to resolve the many merge conflicts after nixfmt has been run on a lot files in the meantime.
 
-Good point. Done.
+@ma27 will still review, so not ready, yet.

@@ -1,19 +1,17 @@
-From: "msanft" <msanft@users.noreply.github.com>
+From: "bbenno" <bbenno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nvidia: make VA-API support optional
-Date: Sat, 14 Dec 2024 09:01:44 +0000
-Message-ID: <364945.c2543013885@nixpkgs.nixlore.dev>
-In-Reply-To: <364945@nixpkgs.nixlore.dev>
-References: <364945@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-24.11]_meilisearch:_1.11.1_?= =?utf-8?q?=E2=86=92_1.11.3?=
+Date: Sat, 14 Dec 2024 09:13:43 +0000
+Message-ID: <364955.r2503758917@nixpkgs.nixlore.dev>
+In-Reply-To: <364955@nixpkgs.nixlore.dev>
+References: <364955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364945#issuecomment-2543013885
-X-GitHub-Login: msanft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364955#pullrequestreview-2503758917
+X-GitHub-Login: bbenno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`videoAcceleration == true` (default):
-![image](https://github.com/user-attachments/assets/8c3e99d0-bfd0-40d3-ae7d-f6e7af163f62)
+Approved.
 
-`videoAcceleration == false`:
-![image](https://github.com/user-attachments/assets/54ff7da9-4947-43d3-8709-88abfc7baf2a)
+Reviewed-by: bbenno <bbenno@users.noreply.github.com>

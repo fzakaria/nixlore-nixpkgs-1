@@ -1,21 +1,21 @@
-From: "alerque" <alerque@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/1]_sile:_0.15.7_=E2=86=92_0.15.8?=
-Date: Sat, 14 Dec 2024 20:47:22 +0000
-Message-ID: <364873.c2543340434@nixpkgs.nixlore.dev>
+Date: Sat, 14 Dec 2024 20:57:49 +0000
+Message-ID: <364873.c2543342619@nixpkgs.nixlore.dev>
 In-Reply-To: <364873@nixpkgs.nixlore.dev>
 References: <364873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364873#issuecomment-2543340434
-X-GitHub-Login: alerque
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364873#issuecomment-2543342619
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Still there's an error on Darwin:
+> but somehow it's using generated code from the system that built the source tarball instead of the configure-time discovered values.
 
-Ya she's broke.
+I suspect that something is not done correct when the release tarball is generated on a Linux machine, and then it is being extracted on a Darwin machine.
 
-I've been debugging this CI runs half the day and still haven't nailed it down. I do know I can build it just fine from source myself on macOS with Homebrew supplied dependencies, but building the Homebrew formula is throwing this same error. I think the difference is it builds from Git using autotools from scratch, but not from the release source tarball. Inspecting the config status after `./configure` shows it set the right vars for `*.dylib` support, but somehow it's using generated code from the system that built the source tarball instead of the configure-time discovered values.
+> I'm still working on it. We can either put this on hold or mark it as still broken on Darwin.
 
-I'm still working on it. We can either put this on hold or mark it as still broken on Darwin.
+That sounds like a hard issue to debug. I'd still mark it as broken for now, and you can keep debugging this via a private nixpkgs checkout on your macOS.

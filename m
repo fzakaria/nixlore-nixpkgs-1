@@ -1,44 +1,39 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Revert "gnome-weather: remove absolute path in desktop entry"
-Date: Sat, 14 Dec 2024 02:15:54 +0000
-Message-ID: <365082@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Revert "gnome-weather: remove absolute path in desktop entry"
+Date: Sat, 14 Dec 2024 02:15:55 +0000
+Message-ID: <365082.patch.f765c4f4e62a@nixpkgs.nixlore.dev>
+In-Reply-To: <365082@nixpkgs.nixlore.dev>
+References: <365082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365082
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365082/commits/f765c4f4e62a6ff0a70b71774f7cf373e0bfd1d4
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This mostly reverts commit dc278337657dcdfd (except the "--replace" -> "--replace-fail" part).
+This mostly reverts commit dc278337657dcdfd (except the "--replace" ->
+"--replace-fail" part).
 
-Same as d37e098e8dc8ccf6 ('Revert "gnome-maps: remove absolute path in desktop entry"'), this is not a desktop entry and dbus files should contain full path to the application to start.
+Same as d37e098e8dc8ccf6 ('Revert "gnome-maps: remove absolute path in
+desktop entry"'), this is not a desktop entry and dbus files should
+contain full path to the application to start.
 
-## Things done
-
-Reproduced the original issue and tested again with this branch.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Closes #357955.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/365082
-base-commit: 9a5c9fb07412bf180b6c91d12b4bfaa06596f92c
+ pkgs/by-name/gn/gnome-weather/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/gn/gnome-weather/package.nix b/pkgs/by-name/gn/gnome-weather/package.nix
+index edbfa6503a97..05b4eb9564c3 100644
+--- a/pkgs/by-name/gn/gnome-weather/package.nix
++++ b/pkgs/by-name/gn/gnome-weather/package.nix
+@@ -55,7 +55,7 @@ stdenv.mkDerivation rec {
+     # entry point to the wrapped binary we get back to a wrapped
+     # binary.
+     substituteInPlace "data/org.gnome.Weather.service.in" \
+-        --replace-fail "Exec=@DATA_DIR@/@APP_ID@" "Exec=gnome-weather"
++        --replace-fail "Exec=@DATA_DIR@/@APP_ID@" "Exec=$out/bin/gnome-weather"
+ 
+     chmod +x meson_post_install.py
+     patchShebangs meson_post_install.py

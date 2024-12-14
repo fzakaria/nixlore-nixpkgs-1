@@ -1,15 +1,15 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.ibis-framework: add missing `packaging` dep to duckdb optional-dependencies
-Date: Tue, 10 Dec 2024 04:39:33 +0000
-Message-ID: <348856.merged.1733805573@nixpkgs.nixlore.dev>
-In-Reply-To: <348856@nixpkgs.nixlore.dev>
-References: <348856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] easyroam-connect-desktop: init at 1.3.5
+Date: Sat, 14 Dec 2024 10:15:01 +0000
+Message-ID: <348785.merged.1734171301@nixpkgs.nixlore.dev>
+In-Reply-To: <348785@nixpkgs.nixlore.dev>
+References: <348785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348856
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348785
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 631ac8b6b44d164abe01a0d05e6f805c3f440007.
+Merged into master as e83dcc5347cce9ed0128a8e91b8dc0b8342a32b4.

@@ -1,47 +1,63 @@
-From: "quinneden" <quinneden@users.noreply.github.com>
+From: "JustAnotherCodemonkey" <JustAnotherCodemonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] betterdisplaycli: init at v1.0.1
-Date: Sat, 14 Dec 2024 08:46:40 +0000
-Message-ID: <365137@nixpkgs.nixlore.dev>
+Subject: Tenacity does not recognise ffmpeg included
+Date: Sat, 14 Dec 2024 08:51:13 +0000
+Message-ID: <365138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365137
-X-GitHub-Login: quinneden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365138
+X-GitHub-Login: JustAnotherCodemonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Init betterdisplaycli: command line utility for BetterDisplay (darwin).
+## Describe the bug
 
-## Things done
+On attempting to load many audio file types as well as video, Tenacity complains with "Tenacity did not recognize the type of the file {file}. Try installing FFmpeg. For uncompressed files, also try File > Import > Raw Data."
 
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+## Steps To Reproduce
+
+Steps to reproduce the behavior:
+
+1. Use `tenacity` from nixpkgs.
+2. Attempt to open/import an audio file of a not completely ubiquitous format (for example, opus) or a video file.
+3. Get error message.
+
+## Expected behavior
+
+The file is imported successfully and I can see, play, and edit the audio as intended.
+
+## Screenshots
+
+![20241214_00h43m27s_grim](https://github.com/user-attachments/assets/242d0142-0821-466c-abf1-2b7bdf36744c)
+
+## Additional context
+
+I haven't tried many formats but I know it likes ogg but opus is a no-no.
+
+## Metadata
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.63, NixOS, 25.05 (Warbler), 25.05beta720697.5d67ea6b4b63`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.10`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+## Notify maintainers
+
+@IreneKnapp
 
 ---
 
-Add a :+1: [reaction] to [pull requests you find important].
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/365137
-base-commit: 9e9e145f4038912e406f9579b131d2252fb7fb0d
+GitHub: https://github.com/NixOS/nixpkgs/issues/365138

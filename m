@@ -1,13 +1,13 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] dotnet: migrate nuget lockfiles to JSON
-Date: Sat, 14 Dec 2024 02:51:20 +0000
-Message-ID: <362278.rc1884744703@nixpkgs.nixlore.dev>
-In-Reply-To: <362278.patch.c94c5087cc19@nixpkgs.nixlore.dev>
-References: <362278@nixpkgs.nixlore.dev> <362278.patch.c94c5087cc19@nixpkgs.nixlore.dev>
+Date: Sat, 14 Dec 2024 02:54:31 +0000
+Message-ID: <362278.rc1884745889@nixpkgs.nixlore.dev>
+In-Reply-To: <362278.rc1884744703@nixpkgs.nixlore.dev>
+References: <362278@nixpkgs.nixlore.dev> <362278.rc1884744703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362278#discussion_r1884744703
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362278#discussion_r1884745889
+X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,15 +24,5 @@ Content-Transfer-Encoding: 8bit
 > -@nixfmt@/bin/nixfmt deps.nix
 > +    mv deps.nix "$LOCKFILE_OUTPUT"
 
-Sorry I didn't spot this earlier:
-
-This reverts #361579 - is that intended?
-
-If it's not intended, we should add `nixfmt-rfc-style` to `binPath` and then do:
-
-```suggestion
-    nixfmt deps.nix
-    mv deps.nix "$LOCKFILE_OUTPUT"
-```
-
-Unless `nuget-to-nix --convert` is guaranteed to already be nixfmt compliant? After a quick skim through the code it looks like it isn't.
+That does revert it. I'd leave it out since we only added it to appease the CI check, but it's better to avoid any unintended breaking changes.
+Good catch, thanks!

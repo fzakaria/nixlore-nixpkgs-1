@@ -1,47 +1,59 @@
-From: "poperigby" <poperigby@users.noreply.github.com>
+From: "ByteSudoer" <ByteSudoer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/26] py7zr: init at 0.22.0
-Date: Sat, 14 Dec 2024 05:03:24 +0000
-Message-ID: <365111@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/26] inflate64: init at 1.0.0
+Date: Sat, 14 Dec 2024 05:03:25 +0000
+Message-ID: <365111.patch.9871b10d7808@nixpkgs.nixlore.dev>
+In-Reply-To: <365111@nixpkgs.nixlore.dev>
+References: <365111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365111
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365111/commits/9871b10d78080d1de05aff2a0a97f68f0c069ea3
 X-GitHub-Login: poperigby
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Continues the work done by @ByteSudoer in #324293
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/inflate64/default.nix      | 34 +++++++++++++++++++
+ 1 file changed, 34 insertions(+)
+ create mode 100644 pkgs/development/python-modules/inflate64/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/365111
-base-commit: 04785d767a86b499612e7a86099afa5aba9dfca9
+diff --git a/pkgs/development/python-modules/inflate64/default.nix b/pkgs/development/python-modules/inflate64/default.nix
+new file mode 100644
+index 000000000000..0012b0719e49
+--- /dev/null
++++ b/pkgs/development/python-modules/inflate64/default.nix
+@@ -0,0 +1,34 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++
++, setuptools
++, setuptools-scm
++}:
++
++buildPythonPackage rec {
++  pname = "inflate64";
++  version = "1.0.0";
++
++  format = "pyproject";
++
++  src = fetchPypi {
++    inherit pname version;
++
++    hash = "sha256-MniCe4A88Aah3yUfPhM3TH0m23eeWjMynMEXibgEvC0=";
++  };
++  build-system = [
++    setuptools
++    setuptools-scm
++  ];
++
++  pythonImportsCheck = [ "inflate64" ];
++
++  meta = with lib; {
++    homepage = "https://codeberg.org/miurahr/inflate64";
++    description = "Compress and decompress with Enhanced Deflate compression algorithm";
++    license = licenses.gpl2Plus;
++    maintainers = with maintainers; [ ByteSudoer ];
++  };
++
++}

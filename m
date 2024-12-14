@@ -1,15 +1,15 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amazon-cloudwatch-agent: let users specify configuration file paths
-Date: Sat, 14 Dec 2024 08:35:47 +0000
-Message-ID: <358559.c2543003800@nixpkgs.nixlore.dev>
-In-Reply-To: <358559@nixpkgs.nixlore.dev>
-References: <358559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] {gst_all_1.*,python3Packages.gst-python}: 1.24.7 -> 1.24.9
+Date: Sat, 14 Dec 2024 18:38:52 +0000
+Message-ID: <358564.c2543306756@nixpkgs.nixlore.dev>
+In-Reply-To: <358564@nixpkgs.nixlore.dev>
+References: <358564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358559#issuecomment-2543003800
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358564#issuecomment-2543306756
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-you can use codeowners instead for modules. it's indeed not supported
+Bump to 1.24.10 was done in #365154

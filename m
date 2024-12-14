@@ -1,22 +1,15 @@
-From: "jlamur" <jlamur@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild-ng: GC race condition with --build-host
-Date: Sat, 14 Dec 2024 18:31:23 +0000
-Message-ID: <365225.c2543301961@nixpkgs.nixlore.dev>
-In-Reply-To: <365225@nixpkgs.nixlore.dev>
-References: <365225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gst_all_1.*: 1.24.7 -> 1.24.10
+Date: Sat, 14 Dec 2024 18:35:53 +0000
+Message-ID: <365154.merged.1734201353@nixpkgs.nixlore.dev>
+In-Reply-To: <365154@nixpkgs.nixlore.dev>
+References: <365154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365225#issuecomment-2543301961
-X-GitHub-Login: jlamur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365154
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The reason I didn't do this is because this is slightly tricker than it looks, since we are talking in the remote host we can't use e.g.: Python's `TemporaryDirectory`.
-
-I completely agree, it is far from trivial! For the local warning, a TemporaryDirectory is still usable, right?
-
-> This is only a problem for non-Flakes, in Flakes we use `nix build ` that doesn't trigger this warning.
-
-Speaking of that, isn't there a `--no-link` missing here? I just tried `nixos-rebuild-ng build --flake whatever --build-host bob` and it created a `result` in my host home directory.
-https://github.com/NixOS/nixpkgs/blob/c27b1c401ae659d20e4ed5bd6a50d31f7872fdce/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py#L118-L129
+Merged into staging-next as 73621525b649db8c220511ec15e2efeeb90f98a0.

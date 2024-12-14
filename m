@@ -1,17 +1,17 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] podman-desktop: 1.13.2 -> 1.15.0
-Date: Sat, 14 Dec 2024 16:29:47 +0000
-Message-ID: <361460.c2543176129@nixpkgs.nixlore.dev>
-In-Reply-To: <361460@nixpkgs.nixlore.dev>
-References: <361460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] dev86: unstable-2022-07-19 -> unstable-2024-03-28
+Date: Sat, 14 Dec 2024 18:52:15 +0000
+Message-ID: <361439.c2543310380@nixpkgs.nixlore.dev>
+In-Reply-To: <361439@nixpkgs.nixlore.dev>
+References: <361439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361460#issuecomment-2543176129
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361439#issuecomment-2543310380
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for the PR; thanks for including helpful details about particular changes in the commit message.
+> This should go in staging-next or master as it fixes the build.
 
-The code change look good, and I was able to build both for linux and darwin. The darwin version starts and seems to work fine. My only concern is that the commit message lines are not as wrapped as it could be (I don't see a lot of commits in the repo that have such long lines). But I'm new to nixpkgs maintenance, maybe it's acceptable here. Let me know what you think. Other than that, this is good to go.
+As a committer, you should be able to change the branch through the web interface.

@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pkgs: add Motorcomm YT6801 out of tree kernel module
-Date: Sat, 14 Dec 2024 15:33:18 +0000
-Message-ID: <354347.c2543156682@nixpkgs.nixlore.dev>
-In-Reply-To: <354347@nixpkgs.nixlore.dev>
-References: <354347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/81] haskellPackages: update stackage and hackage
+Date: Sat, 14 Dec 2024 17:39:04 +0000
+Message-ID: <354270.c2543197287@nixpkgs.nixlore.dev>
+In-Reply-To: <354270@nixpkgs.nixlore.dev>
+References: <354270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354347#issuecomment-2543156682
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354270#issuecomment-2543197287
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/utiliser-un-driver-de-carte-reseau-tiers/57408/1
+Solved merge conflict due to reformat of `haskell-packages.nix`.

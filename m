@@ -1,27 +1,17 @@
-From: "jrick" <jrick@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oksh: 7.5 -> 7.6
-Date: Sat, 14 Dec 2024 21:49:12 +0000
-Message-ID: <365246.rc1885399906@nixpkgs.nixlore.dev>
-In-Reply-To: <365246.rc1885399163@nixpkgs.nixlore.dev>
-References: <365246@nixpkgs.nixlore.dev> <365246.rc1885399163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pinocchio: 3.3.0 -> 3.3.1
+Date: Sat, 14 Dec 2024 21:49:21 +0000
+Message-ID: <365101.r2504258884@nixpkgs.nixlore.dev>
+In-Reply-To: <365101@nixpkgs.nixlore.dev>
+References: <365101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365246#discussion_r1885399906
-X-GitHub-Login: jrick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365101#pullrequestreview-2504258884
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ok/oksh/package.nix b/pkgs/by-name/ok/oksh/package.nix
-> @@ -8,13 +8,13 @@
-> [...]
-> +  version = "7.6";
->  
->    src = fetchFromGitHub {
->      owner = "ibara";
->      repo = pname;
->      rev = "${pname}-${version}";
-> -    sha256 = "sha256-r75jjH1E7/36b0ebjsZK7rAuOHEyaIta5Bi8nB4zVjo=";
-> +    sha256 = "sha256-iEV0ibEXwJioBaKN2Tuy0+SaVs8q0Ac4bImP8zhI7oI=";
+Approved.
 
-thanks, changed.
+Reviewed-by: nim65s <nim65s@users.noreply.github.com>

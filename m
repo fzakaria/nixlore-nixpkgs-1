@@ -1,45 +1,46 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] iproute2mac: use finalAttrs
-Date: Sat, 14 Dec 2024 10:46:31 +0000
-Message-ID: <365157@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] iproute2mac: use finalAttrs
+Date: Sat, 14 Dec 2024 10:46:32 +0000
+Message-ID: <365157.patch.ca2e1f021268@nixpkgs.nixlore.dev>
+In-Reply-To: <365157@nixpkgs.nixlore.dev>
+References: <365157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365157/commits/ca2e1f021268593fedc7afcd070d56c85cfb5c70
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ip/iproute2mac/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/365157
-base-commit: 382e7cbf49c0778abd4475991d72897f60e13f46
+diff --git a/pkgs/by-name/ip/iproute2mac/package.nix b/pkgs/by-name/ip/iproute2mac/package.nix
+index 8149580703c8..a6c5003492a5 100644
+--- a/pkgs/by-name/ip/iproute2mac/package.nix
++++ b/pkgs/by-name/ip/iproute2mac/package.nix
+@@ -7,14 +7,14 @@
+   python3,
+ }:
+ 
+-stdenv.mkDerivation rec {
+-  version = "1.5.4";
++stdenv.mkDerivation (finalAttrs: {
+   pname = "iproute2mac";
++  version = "1.5.4";
+ 
+   src = fetchFromGitHub {
+     owner = "brona";
+     repo = "iproute2mac";
+-    rev = "v${version}";
++    rev = "v${finalAttrs.version}";
+     hash = "sha256-hmSqJ2gc0DOXUuFrp1ZG8usjFdo07zjV/1JLs5r/E04=";
+   };
+ 
+@@ -52,4 +52,4 @@ stdenv.mkDerivation rec {
+     maintainers = with lib.maintainers; [ jiegec ];
+     platforms = lib.platforms.darwin;
+   };
+-}
++})

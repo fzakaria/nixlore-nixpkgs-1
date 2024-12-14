@@ -1,58 +1,59 @@
 From: "ByteSudoer" <ByteSudoer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/26] multivolumefile: init at 0.2.3
-Date: Sat, 14 Dec 2024 05:03:26 +0000
-Message-ID: <365111.patch.c72c175ea863@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/26] pybcj: init at 1.0.2
+Date: Sat, 14 Dec 2024 05:03:27 +0000
+Message-ID: <365111.patch.54163510642a@nixpkgs.nixlore.dev>
 In-Reply-To: <365111@nixpkgs.nixlore.dev>
 References: <365111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365111/commits/c72c175ea863b3a0259bb62d084bb96ee589f87b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365111/commits/54163510642a1812fd0e1cec0b0e6d1100b8738c
 X-GitHub-Login: poperigby
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../multivolumefile/default.nix               | 34 +++++++++++++++++++
- 1 file changed, 34 insertions(+)
- create mode 100644 pkgs/development/python-modules/multivolumefile/default.nix
+ .../python-modules/pybcj/default.nix          | 35 +++++++++++++++++++
+ 1 file changed, 35 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pybcj/default.nix
 
-diff --git a/pkgs/development/python-modules/multivolumefile/default.nix b/pkgs/development/python-modules/multivolumefile/default.nix
+diff --git a/pkgs/development/python-modules/pybcj/default.nix b/pkgs/development/python-modules/pybcj/default.nix
 new file mode 100644
-index 000000000000..c2309aa7cef4
+index 000000000000..c28c02847e81
 --- /dev/null
-+++ b/pkgs/development/python-modules/multivolumefile/default.nix
-@@ -0,0 +1,34 @@
++++ b/pkgs/development/python-modules/pybcj/default.nix
+@@ -0,0 +1,35 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
 +, setuptools
 +, setuptools-scm
++
++, pytest
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "multivolumefile";
-+  version = "0.2.3";
-+
++  pname = "pybcj";
++  version = "1.0.2";
 +  format = "pyproject";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    hash = "sha256-oGSNCq+8luWRmNXBfprK1+tTGr6lEDXQjOgGDcrXCdY=";
++    hash = "sha256-x/W+9/R3I8U0ION3vGTSVThDvui8rF8K0HarFSR4ABg=";
 +  };
++
 +
 +  build-system = [
 +    setuptools
 +    setuptools-scm
 +  ];
 +
-+  pythonImportsCheck = [ "multivolumefile" ];
 +
-+  doCheck = true;
++  pythonImportsCheck = [ "bcj" "lzma" ];
 +
 +  meta = with lib; {
-+    homepage = "https://codeberg.org/miurahr/multivolume";
-+    description = "Library to provide a file-object wrapping multiple files as virtually like as a single file";
++    homepage = "https://codeberg.org/miurahr/pybcj";
++    description = "BCJ(Branch-Call-Jump) filter for python";
 +    license = licenses.gpl2Plus;
 +    maintainers = with maintainers; [ ByteSudoer ];
 +  };

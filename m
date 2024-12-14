@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mountpoint-s3: 1.12.0 -> 1.13.0
-Date: Sat, 14 Dec 2024 07:47:33 +0000
-Message-ID: <364837.c2542973365@nixpkgs.nixlore.dev>
-In-Reply-To: <364837@nixpkgs.nixlore.dev>
-References: <364837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freetube: 0.22.0 -> 0.22.1
+Date: Sat, 14 Dec 2024 07:51:47 +0000
+Message-ID: <364791.c2542987305@nixpkgs.nixlore.dev>
+In-Reply-To: <364791@nixpkgs.nixlore.dev>
+References: <364791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364837#issuecomment-2542973365
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364791#issuecomment-2542987305
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+We should probably backport this version to stable since it fixes the broken local API issue.

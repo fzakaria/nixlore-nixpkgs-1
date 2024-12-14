@@ -1,63 +1,101 @@
 From: "Lan Tian" <xuyh0120@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/13] python3Packages.opencc-python-reimplemented: init at 0-unstable-2023-02-11
-Date: Sat, 14 Dec 2024 08:52:49 +0000
-Message-ID: <365139.patch.8d2939690215@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/13] python3Packages.modelscope: init at 1.21.0
+Date: Sat, 14 Dec 2024 08:52:50 +0000
+Message-ID: <365139.patch.d14b8e175345@nixpkgs.nixlore.dev>
 In-Reply-To: <365139@nixpkgs.nixlore.dev>
 References: <365139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365139/commits/8d29396902154c550b3c18684762fd5e411ae1bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365139/commits/d14b8e1753450a59051067f3a6982b90fdd039f9
 X-GitHub-Login: xddxdd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../opencc-python-reimplemented/default.nix   | 24 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/development/python-modules/opencc-python-reimplemented/default.nix
+ .../python-modules/modelscope/default.nix     | 62 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 64 insertions(+)
+ create mode 100644 pkgs/development/python-modules/modelscope/default.nix
 
-diff --git a/pkgs/development/python-modules/opencc-python-reimplemented/default.nix b/pkgs/development/python-modules/opencc-python-reimplemented/default.nix
+diff --git a/pkgs/development/python-modules/modelscope/default.nix b/pkgs/development/python-modules/modelscope/default.nix
 new file mode 100644
-index 000000000000..dedca68e1ab1
+index 000000000000..1efd3eb14020
 --- /dev/null
-+++ b/pkgs/development/python-modules/opencc-python-reimplemented/default.nix
-@@ -0,0 +1,24 @@
++++ b/pkgs/development/python-modules/modelscope/default.nix
+@@ -0,0 +1,62 @@
 +{
 +  fetchFromGitHub,
 +  lib,
 +  buildPythonPackage,
++  # Dependencies
++  addict,
++  attrs,
++  datasets,
++  einops,
++  oss2,
++  pillow,
++  python-dateutil,
++  requests,
++  scipy,
++  setuptools,
++  simplejson,
++  sortedcontainers,
++  tqdm,
++  transformers,
++  urllib3,
 +}:
 +buildPythonPackage rec {
-+  pname = "opencc-python-reimplemented";
-+  version = "0-unstable-2023-02-11";
++  pname = "modelscope";
++  version = "1.21.0";
 +  src = fetchFromGitHub {
-+    owner = "yichen0831";
-+    repo = "opencc-python";
-+    rev = "b85452e384a3650109809fe5fefacb2ae4fe89d2";
-+    hash = "sha256-47BW23SmZcSfjrEhUd7hIUAt451Ci2n8MEMaL0ngb04=";
++    owner = "modelscope";
++    repo = "modelscope";
++    tag = "v${version}";
++    hash = "sha256-2Ydi6ijsdfBZJBMHqn7/hs1vvaiKvcuoWHtuHbkc1Ok=";
 +  };
 +
-+  pythonImportsCheck = [ "opencc" ];
++  propagatedBuildInputs = [
++    addict
++    attrs
++    datasets
++    einops
++    oss2
++    pillow
++    python-dateutil
++    requests
++    scipy
++    setuptools
++    simplejson
++    sortedcontainers
++    tqdm
++    transformers
++    urllib3
++  ];
++
++  preInstall = ''
++    pushd package
++  '';
++
++  pythonImportsCheck = [ "modelscope" ];
 +
 +  meta = {
 +    maintainers = with lib.maintainers; [ xddxdd ];
-+    description = "OpenCC made with Python";
-+    homepage = "https://github.com/yichen0831/opencc-python";
++    description = "Bring the notion of Model-as-a-Service to life";
++    homepage = "https://www.modelscope.cn/";
 +    license = with lib.licenses; [ asl20 ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 299f1fb6e558..7787050fd0a4 100644
+index 7787050fd0a4..92d8a1f917ee 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -10209,6 +10209,8 @@ self: super: with self; {
+@@ -8334,6 +8334,8 @@ self: super: with self; {
  
-   openapi-core = callPackage ../development/python-modules/openapi-core { };
+   moderngl-window = callPackage ../development/python-modules/moderngl-window { };
  
-+  opencc-python-reimplemented = callPackage ../development/python-modules/opencc-python-reimplemented { };
++  modelscope = callPackage ../development/python-modules/modelscope { };
 +
-   opentype-feature-freezer = callPackage ../development/python-modules/opentype-feature-freezer { };
+   modestmaps = callPackage ../development/python-modules/modestmaps { };
  
-   openusd = callPackage ../development/python-modules/openusd {
+   mohawk = callPackage ../development/python-modules/mohawk { };

@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Clicking on the weather button on gnome's calendar/notifications dropdown doesn't open Weather
-Date: Sat, 14 Dec 2024 02:32:16 +0000
-Message-ID: <357955.closed.1734143536@nixpkgs.nixlore.dev>
-In-Reply-To: <357955@nixpkgs.nixlore.dev>
-References: <357955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] artalk: build frontend from source
+Date: Sat, 14 Dec 2024 14:18:07 +0000
+Message-ID: <357762.merged.1734185887@nixpkgs.nixlore.dev>
+In-Reply-To: <357762@nixpkgs.nixlore.dev>
+References: <357762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357955
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357762
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 8f34efc81a6342f22a9f34a2aa8bc98f1d1cec29.

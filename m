@@ -1,17 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "steeleduncan" <steeleduncan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discordo: 0-unstable-2024-11-30 -> 0-unstable-2024-12-12
-Date: Sat, 14 Dec 2024 14:09:36 +0000
-Message-ID: <365019.r2503881964@nixpkgs.nixlore.dev>
-In-Reply-To: <365019@nixpkgs.nixlore.dev>
-References: <365019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] repomix: init at 0.2.6
+Date: Sat, 14 Dec 2024 14:09:44 +0000
+Message-ID: <365006.c2543123517@nixpkgs.nixlore.dev>
+In-Reply-To: <365006@nixpkgs.nixlore.dev>
+References: <365006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365019#pullrequestreview-2503881964
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365006#issuecomment-2543123517
+X-GitHub-Login: steeleduncan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@thinnerthinker I am so sorry, the title of the maintainer adding commit should be `maintainers: add thinnerthinker`
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Apologies, I mistyped in the review

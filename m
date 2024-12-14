@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "steeleduncan" <steeleduncan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] waveterm: 0.9.3 -> 0.10.1
-Date: Sat, 14 Dec 2024 14:16:01 +0000
-Message-ID: <364769.merged.1734185761@nixpkgs.nixlore.dev>
-In-Reply-To: <364769@nixpkgs.nixlore.dev>
-References: <364769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ask-mai: init at 0.19.0
+Date: Sat, 14 Dec 2024 14:17:00 +0000
+Message-ID: <365024.r2503886312@nixpkgs.nixlore.dev>
+In-Reply-To: <365024@nixpkgs.nixlore.dev>
+References: <365024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364769
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365024#pullrequestreview-2503886312
+X-GitHub-Login: steeleduncan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9560ddf3c2bbfd6afb45ea5bab20bde3245df921.
+I'm not a maintainer of any node packages, so I don't think it is appropriate for me to leave an approving review, but thanks for making that change, looks good to me!

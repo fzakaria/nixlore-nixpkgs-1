@@ -1,10 +1,12 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] standardnotes: 3.181.23 -> 3.195.13
-Date: Sat, 14 Dec 2024 23:37:12 +0000
-Message-ID: <365265@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] standardnotes: 3.181.23 -> 3.195.13
+Date: Sat, 14 Dec 2024 23:37:13 +0000
+Message-ID: <365265.patch.1c29bf1dd4a2@nixpkgs.nixlore.dev>
+In-Reply-To: <365265@nixpkgs.nixlore.dev>
+References: <365265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365265
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365265/commits/1c29bf1dd4a28ba2c1e290095732573faff40ee1
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,37 +17,57 @@ Closes #360697
 
 "Changelog":
 https://github.com/standardnotes/app/compare/%40standardnotes/desktop%403.181.23...%40standardnotes/desktop%403.195.14
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`) (UI starts)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/standardnotes/default.nix |  8 ++++++++
+ pkgs/applications/editors/standardnotes/src.json    | 10 +++++-----
+ 2 files changed, 13 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/365265
-base-commit: 484c9cc569d7f26fe99c32cdce6594c758d47ac4
+diff --git a/pkgs/applications/editors/standardnotes/default.nix b/pkgs/applications/editors/standardnotes/default.nix
+index 61eb5f885852..064f2e0832af 100644
+--- a/pkgs/applications/editors/standardnotes/default.nix
++++ b/pkgs/applications/editors/standardnotes/default.nix
+@@ -7,6 +7,7 @@
+   electron,
+   libsecret,
+   asar,
++  python3,
+   glib,
+   desktop-file-utils,
+   callPackage,
+@@ -53,6 +54,13 @@ stdenv.mkDerivation rec {
+       mkdir -p $out/bin $out/share/standardnotes
+       cp -R usr/share/{applications,icons} $out/share
+       cp -R opt/Standard\ Notes/resources/app.asar $out/share/standardnotes/
++      cp -R opt/Standard\ Notes/resources/app.asar.unpacked $out/share/standardnotes/
++      rm $out/share/standardnotes/app.asar.unpacked/node_modules/cbor-extract/build/node_gyp_bins/python3
++      ln -s ${python3.interpreter} $out/share/standardnotes/app.asar.unpacked/node_modules/cbor-extract/build/node_gyp_bins/python3
++      ${lib.optionalString stdenv.hostPlatform.isAarch64 ''
++        rm $out/share/standardnotes/app.asar.unpacked/node_modules/microtime/build/node_gyp_bins/python3
++        ln -s ${python3.interpreter} $out/share/standardnotes/app.asar.unpacked/node_modules/microtime/build/node_gyp_bins/python3
++      ''}
+       asar e $out/share/standardnotes/app.asar asar-unpacked
+       find asar-unpacked -name '*.node' -exec patchelf \
+         --add-rpath "${libPath}" \
+diff --git a/pkgs/applications/editors/standardnotes/src.json b/pkgs/applications/editors/standardnotes/src.json
+index 62e1ae0d9525..078074d06ab7 100644
+--- a/pkgs/applications/editors/standardnotes/src.json
++++ b/pkgs/applications/editors/standardnotes/src.json
+@@ -1,13 +1,13 @@
+ {
+-  "version": "3.181.23",
++  "version": "3.195.13",
+   "deb": {
+     "x86_64-linux": {
+-      "url": "https://github.com/standardnotes/app/releases/download/%40standardnotes/desktop%403.181.23/standard-notes-3.181.23-linux-amd64.deb",
+-      "hash": "sha512-zWjST3guI0qifvZIwSLJ0nIpU12Mu3+m25Xdoqv0BQC7tscChEdCGUAJRUKHEf0b8l4uvp8qBGHiBOfbrIi//w=="
++      "url": "https://github.com/standardnotes/app/releases/download/%40standardnotes/desktop%403.195.13/standard-notes-3.195.13-linux-amd64.deb",
++      "hash": "sha512-z7tZkOvzYzEPhu3rz8PG7mWdEua1z2ToVoj6l2wmvZUx/nS6lQ3yIFhEvpnMyXRZ2qDn4ihnBT20fyZttvkjMQ=="
+     },
+     "aarch64-linux": {
+-      "url": "https://github.com/standardnotes/app/releases/download/%40standardnotes/desktop%403.181.23/standard-notes-3.181.23-linux-arm64.deb",
+-      "hash": "sha512-7R5Ym44mrVgUiqdt6NL8F9uUUOroQRxwn30xKThyIQm2HGRUJivRfOws98El9zV8bKG1khk4DZaMiLQSMjrtaQ=="
++      "url": "https://github.com/standardnotes/app/releases/download/%40standardnotes/desktop%403.195.13/standard-notes-3.195.13-linux-arm64.deb",
++      "hash": "sha512-c9p7aLCkcqdtx/X2vrmb5GCyc7JtR9O9GVwrkgGPJpZ0FdSR5zhX0nI9sJFHBIA/GuPuDYOM4fimyfpQzy0Nfw=="
+     }
+   }
+ }

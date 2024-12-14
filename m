@@ -1,27 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] vimPlugins: add neovimRequireCheckHook only when needed
-Date: Sat, 14 Dec 2024 01:23:36 +0000
-Message-ID: <364378.rc1884702647@nixpkgs.nixlore.dev>
-In-Reply-To: <364378.rc1884694582@nixpkgs.nixlore.dev>
-References: <364378@nixpkgs.nixlore.dev> <364378.rc1884694582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] readarr: 0.4.4.2686 -> 0.4.5.2699
+Date: Sat, 14 Dec 2024 02:05:07 +0000
+Message-ID: <364546.r2503469724@nixpkgs.nixlore.dev>
+In-Reply-To: <364546@nixpkgs.nixlore.dev>
+References: <364546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364378#discussion_r1884702647
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364546#pullrequestreview-2503469724
+X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/vim-utils.nix b/pkgs/applications/editors/vim/plugins/vim-utils.nix
-> @@ -488,34 +488,37 @@ rec {
-> [...]
-> -    });
-> +        nativeCheckInputs =
-> +          oldAttrs.nativeCheckInputs or [ ]
-> +          ++ lib.optionals (stdenv.buildPlatform.canExecute stdenv.hostPlatform) (
-> +            [
-> +              vimCommandCheckHook
-> +            ]
-> +            ++ lib.optional (finalAttrs.finalPackage ? nvimRequireCheck) neovimRequireCheckHook
+Approved.
 
-Looks like this just reverts https://github.com/NixOS/nixpkgs/pull/352277 essentially
+Reviewed-by: devusb <devusb@users.noreply.github.com>

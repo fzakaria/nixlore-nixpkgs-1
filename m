@@ -1,45 +1,31 @@
 From: "piegames" <git@piegames.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/16] klee: Fix invalid string escape
-Date: Sat, 14 Dec 2024 13:24:39 +0000
-Message-ID: <365186.patch.772ad025ecec@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/16] mlton: Fix invalid string escape
+Date: Sat, 14 Dec 2024 13:24:40 +0000
+Message-ID: <365186.patch.ac27331127ab@nixpkgs.nixlore.dev>
 In-Reply-To: <365186@nixpkgs.nixlore.dev>
 References: <365186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365186/commits/772ad025ecec551be8d09a26514092f5d7b9e740
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365186/commits/ac27331127ab250e61442aae10db18aad642bd38
 X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/science/logic/klee/default.nix     | 2 +-
- pkgs/applications/science/logic/klee/klee-uclibc.nix | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/compilers/mlton/20210117-binary.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/science/logic/klee/default.nix b/pkgs/applications/science/logic/klee/default.nix
-index 54c9cdc30c80..fd618fec2026 100644
---- a/pkgs/applications/science/logic/klee/default.nix
-+++ b/pkgs/applications/science/logic/klee/default.nix
-@@ -133,7 +133,7 @@ llvmPackages.stdenv.mkDerivation rec {
-     updateScript = nix-update-script {
-       extraArgs = [
-         "--version-regex"
--        "v(\d\.\d)"
-+        "v(\\d\\.\\d)"
-       ];
-     };
-     # Let the user access the chosen uClibc outside the derivation.
-diff --git a/pkgs/applications/science/logic/klee/klee-uclibc.nix b/pkgs/applications/science/logic/klee/klee-uclibc.nix
-index 61cb5892edd5..695ff369d96c 100644
---- a/pkgs/applications/science/logic/klee/klee-uclibc.nix
-+++ b/pkgs/applications/science/logic/klee/klee-uclibc.nix
-@@ -99,7 +99,7 @@ llvmPackages.stdenv.mkDerivation rec {
-   passthru.updateScript = nix-update-script {
-     extraArgs = [
-       "--version-regex"
--      "v(\d\.\d)"
-+      "v(\\d\\.\\d)"
-     ];
-   };
- 
+diff --git a/pkgs/development/compilers/mlton/20210117-binary.nix b/pkgs/development/compilers/mlton/20210117-binary.nix
+index 523d46ed8c39..f95c6e330b6f 100644
+--- a/pkgs/development/compilers/mlton/20210117-binary.nix
++++ b/pkgs/development/compilers/mlton/20210117-binary.nix
+@@ -36,7 +36,7 @@ stdenv.mkDerivation rec {
+     (fetchpatch {
+       name = "remove-duplicate-if.patch";
+       url = "https://github.com/MLton/mlton/commit/22002cd0a53a1ab84491d74cb8dc6a4e50c1f7b7.patch";
+-      decode = "sed -e 's|Makefile\.binary|Makefile|g'";
++      decode = "sed -e 's|Makefile\\.binary|Makefile|g'";
+       hash = "sha256-Gtmc+OIh+m7ordSn74fpOKVDQDtYyLHe6Le2snNCBYQ=";
+     })
+   ];

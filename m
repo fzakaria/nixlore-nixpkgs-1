@@ -1,47 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] golds: 0.7.1 -> 0.7.2, gocovsh: minor refactor
-Date: Sat, 14 Dec 2024 17:25:06 +0000
-Message-ID: <365107.c2543192893@nixpkgs.nixlore.dev>
+Date: Sat, 14 Dec 2024 17:26:48 +0000
+Message-ID: <365107.c2543193461@nixpkgs.nixlore.dev>
 In-Reply-To: <365107@nixpkgs.nixlore.dev>
 References: <365107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365107#issuecomment-2543192893
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365107#issuecomment-2543193461
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 365107`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- golds
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- golds
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- golds
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- golds
+I pushed one more commit, didn't expect this quick response, apologies. if you want me to I can remove that from this pr.

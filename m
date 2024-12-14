@@ -1,31 +1,29 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] muvm: init from krun as 0.2.0
-Date: Sat, 14 Dec 2024 03:57:57 +0000
-Message-ID: <347792.c2542759827@nixpkgs.nixlore.dev>
-In-Reply-To: <347792@nixpkgs.nixlore.dev>
-References: <347792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/actual: init at 24.10.1
+Date: Sat, 14 Dec 2024 05:51:32 +0000
+Message-ID: <347825.rc1884825579@nixpkgs.nixlore.dev>
+In-Reply-To: <347825.patch.3bbabb4932e2@nixpkgs.nixlore.dev>
+References: <347825@nixpkgs.nixlore.dev> <347825.patch.3bbabb4932e2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347792#issuecomment-2542759827
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347825#discussion_r1884825579
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can't even get muvm working:
-```
-Thread 4 "fc_vcpu 0" received signal SIG34, Real-time event 34.
-[Switching to Thread 0xffffea21ef40 (LWP 415922)]
-0x0000fffff7a425a8 in syscall () from /nix/store/5a2rdj5i1338isqdvivsn6yk7hyw4r4i-glibc-2.40-36/lib/libc.so.6
-(gdb) bt
-#0  0x0000fffff7a425a8 in syscall () from /nix/store/5a2rdj5i1338isqdvivsn6yk7hyw4r4i-glibc-2.40-36/lib/libc.so.6
-#1  0x0000fffff7db1ae4 in std::thread::park () from /nix/store/xi2ad885wwcjy71gn0wzacwaj0nay5rr-libkrun-1.9.8/lib/libkrun.so.1
-#2  0x0000fffff7ca9f30 in crossbeam_channel::context::Context::wait_until () from /nix/store/xi2ad885wwcjy71gn0wzacwaj0nay5rr-libkrun-1.9.8/lib/libkrun.so.1
-#3  0x0000fffff7dd7a68 in crossbeam_channel::flavors::list::Channel<T>::recv::{{closure}} () from /nix/store/xi2ad885wwcjy71gn0wzacwaj0nay5rr-libkrun-1.9.8/lib/libkrun.so.1
-#4  0x0000fffff7deaa20 in vmm::linux::vstate::Vcpu::paused () from /nix/store/xi2ad885wwcjy71gn0wzacwaj0nay5rr-libkrun-1.9.8/lib/libkrun.so.1
-#5  0x0000fffff7ddb848 in std::sys::backtrace::__rust_begin_short_backtrace () from /nix/store/xi2ad885wwcjy71gn0wzacwaj0nay5rr-libkrun-1.9.8/lib/libkrun.so.1
-#6  0x0000fffff7ddf5fc in core::ops::function::FnOnce::call_once{{vtable.shim}} () from /nix/store/xi2ad885wwcjy71gn0wzacwaj0nay5rr-libkrun-1.9.8/lib/libkrun.so.1
-#7  0x0000fffff7db0580 in std::sys::pal::unix::thread::Thread::new::thread_start () from /nix/store/xi2ad885wwcjy71gn0wzacwaj0nay5rr-libkrun-1.9.8/lib/libkrun.so.1
-#8  0x0000fffff79d86bc in start_thread () from /nix/store/5a2rdj5i1338isqdvivsn6yk7hyw4r4i-glibc-2.40-36/lib/libc.so.6
-#9  0x0000fffff7a44c8c in thread_start () from /nix/store/5a2rdj5i1338isqdvivsn6yk7hyw4r4i-glibc-2.40-36/lib/libc.so.6
+> diff --git a/pkgs/by-name/ac/actual-server/package.nix b/pkgs/by-name/ac/actual-server/package.nix
+> @@ -0,0 +1,119 @@
+> [...]
+> +}:
+> +let
+> +  version = "24.11.0";
+> +  src = fetchFromGitHub {
+> +    owner = "actualbudget";
+> +    repo = "actual-server";
+> +    rev = "v${version}";
+> +    hash = "sha256-tEanuY2GRufLbyjkhwFcsn8Nl3wlf/PbVJjzJfTTk7g=";
+
+```suggestion
+    hash = "sha256-GwtJ42dBJXrOBIxwdrSvNeqQCl91m1XrtS3RBpEuZX0=";
 ```

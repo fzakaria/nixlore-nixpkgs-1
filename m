@@ -1,97 +1,250 @@
-From: "Emily" <vcs@emily.moe>
+From: "Reno Dakota" <paparodeo@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/13] gst_all_1.gst-plugins-bad: add patch for macOS < 12 SDK
-Date: Sat, 14 Dec 2024 20:47:57 +0000
-Message-ID: <365245.patch.20b409608ae5@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/13] gst_all_1.*: 1.24.7 -> 1.24.10
+Date: Sat, 14 Dec 2024 20:47:58 +0000
+Message-ID: <365245.patch.b9067b763e5f@nixpkgs.nixlore.dev>
 In-Reply-To: <365245@nixpkgs.nixlore.dev>
 References: <365245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365245/commits/20b409608ae56709feb634f3dd2c2a0a1834db93
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365245/commits/b9067b763e5f461d46c3c6726fb8502d2778e9a9
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This now references `kVTVideoDecoderReferenceMissingErr`, which was
-added in the macOS 12 SDK. Unfortunately, our 12.3 SDK doesn’t work
-to build this package currently. This should hopefully be fixed after
-the SDK rework.
-
-(cherry picked from commit 69b18ff3ea8b8df4b85b0ce58ff2ce26f0e38163)
+https://discourse.gstreamer.org/t/gstreamer-1-24-10-stable-bug-fix-release/3683
+(cherry picked from commit 5af5812fd49d93e1bca04333dd1afb250a321eb6)
 ---
- .../gstreamer/bad/darwin-old-sdk-fix.patch    | 49 +++++++++++++++++++
- .../libraries/gstreamer/bad/default.nix       |  5 ++
- 2 files changed, 54 insertions(+)
- create mode 100644 pkgs/development/libraries/gstreamer/bad/darwin-old-sdk-fix.patch
+ pkgs/development/libraries/gstreamer/bad/default.nix         | 4 ++--
+ pkgs/development/libraries/gstreamer/base/default.nix        | 4 ++--
+ pkgs/development/libraries/gstreamer/core/default.nix        | 4 ++--
+ pkgs/development/libraries/gstreamer/devtools/default.nix    | 4 ++--
+ pkgs/development/libraries/gstreamer/ges/default.nix         | 4 ++--
+ pkgs/development/libraries/gstreamer/good/default.nix        | 4 ++--
+ pkgs/development/libraries/gstreamer/libav/default.nix       | 4 ++--
+ pkgs/development/libraries/gstreamer/rtsp-server/default.nix | 4 ++--
+ pkgs/development/libraries/gstreamer/ugly/default.nix        | 4 ++--
+ pkgs/development/libraries/gstreamer/vaapi/default.nix       | 4 ++--
+ pkgs/development/python-modules/gst-python/default.nix       | 4 ++--
+ 11 files changed, 22 insertions(+), 22 deletions(-)
 
-diff --git a/pkgs/development/libraries/gstreamer/bad/darwin-old-sdk-fix.patch b/pkgs/development/libraries/gstreamer/bad/darwin-old-sdk-fix.patch
-new file mode 100644
-index 000000000000..b525eaa7d55b
---- /dev/null
-+++ b/pkgs/development/libraries/gstreamer/bad/darwin-old-sdk-fix.patch
-@@ -0,0 +1,49 @@
-+From 816f2ccad16413a4961a0001fc02d8874d4fde47 Mon Sep 17 00:00:00 2001
-+From: Alessandro Bono <alessandro.bono369@gmail.com>
-+Date: Wed, 10 Jul 2024 15:33:34 +0200
-+Subject: [PATCH] vtdec: Use kVTVideoDecoderReferenceMissingErr only when
-+ defined
-+
-+The enum value is declared present since macOS 10.8+[1]. Howerver,
-+the compilation now fails with the 10.15 SDK:
-+```
-+../sys/applemedia/vtdec.c:1219:12: error: use of undeclared identifier 'kVTVideoDecoderReferenceMissingErr'; did you mean 'kVTVideoDecoderMalfunctionErr'?
-+      case kVTVideoDecoderReferenceMissingErr:
-+           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-+           kVTVideoDecoderMalfunctionErr
-+/Library/Developer/CommandLineTools/SDKs/MacOSX10.15.sdk/System/Library/Frameworks/VideoToolbox.framework/Headers/VTErrors.h:40:2: note: 'kVTVideoDecoderMalfunctionErr' declared here
-+        kVTVideoDecoderMalfunctionErr                   = -12911, // c.f. -8960
-+        ^
-+1 error generated.
-+```
-+
-+Put the enum usage under #ifdef. When missing, the behavior will be
-+the same as before commit a5c437c6430cdce603e46e09400beb4c5b9f5374.
-+
-+[1] https://developer.apple.com/documentation/videotoolbox/kvtvideodecoderreferencemissingerr?language=objc
-+---
-+ sys/applemedia/vtdec.c | 2 ++
-+ 1 file changed, 2 insertions(+)
-+
-+diff --git a/sys/applemedia/vtdec.c b/sys/applemedia/vtdec.c
-+index 57fcbf9928a5..517c15365b52 100644
-+--- a/sys/applemedia/vtdec.c
-++++ b/sys/applemedia/vtdec.c
-+@@ -1216,12 +1216,14 @@ gst_vtdec_session_output_callback (void *decompression_output_ref_con,
-+ 
-+   if (status != noErr) {
-+     switch (status) {
-++#ifdef kVTVideoDecoderReferenceMissingErr
-+       case kVTVideoDecoderReferenceMissingErr:
-+         /* ReferenceMissingErr is not critical, when it occurs the frame
-+          * usually has the kVTDecodeInfo_FrameDropped flag set. Log only for debugging purposes. */
-+         GST_DEBUG_OBJECT (vtdec, "ReferenceMissingErr when decoding frame %d",
-+             frame->decode_frame_number);
-+         break;
-++#endif
-+ #ifndef HAVE_IOS
-+       case codecBadDataErr:    /* SW decoder on macOS uses a different code from the hardware one... */
-+ #endif
-+-- 
-+GitLab
-+
 diff --git a/pkgs/development/libraries/gstreamer/bad/default.nix b/pkgs/development/libraries/gstreamer/bad/default.nix
-index 4ec3c898314a..46fc02a7b358 100644
+index 46fc02a7b358..02543b993ede 100644
 --- a/pkgs/development/libraries/gstreamer/bad/default.nix
 +++ b/pkgs/development/libraries/gstreamer/bad/default.nix
-@@ -127,6 +127,11 @@ stdenv.mkDerivation rec {
-       src = ./fix-paths.patch;
-       inherit (addOpenGLRunpath) driverLink;
-     })
-+
-+    # vtdec: Use kVTVideoDecoderReferenceMissingErr only when defined
-+    # <https://gitlab.freedesktop.org/gstreamer/gstreamer/-/merge_requests/7157>
-+    # TODO: Remove this when the build with the newer SDK works.
-+    ./darwin-old-sdk-fix.patch
-   ];
+@@ -112,13 +112,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "gst-plugins-bad";
+-  version = "1.24.7";
++  version = "1.24.10";
+ 
+   outputs = [ "out" "dev" ];
+ 
+   src = fetchurl {
+     url = "https://gstreamer.freedesktop.org/src/${pname}/${pname}-${version}.tar.xz";
+-    hash = "sha256-ddUT/AumNfsfOXhtiQtz+6xfS8iP858qn/YvS49CjyI=";
++    hash = "sha256-FwfjEDlQybrtNkqK8roEldaxE/zTbhBi3aX1grj4kE0=";
+   };
+ 
+   patches = [
+diff --git a/pkgs/development/libraries/gstreamer/base/default.nix b/pkgs/development/libraries/gstreamer/base/default.nix
+index 1cb841f69ef6..f0543fb85cb3 100644
+--- a/pkgs/development/libraries/gstreamer/base/default.nix
++++ b/pkgs/development/libraries/gstreamer/base/default.nix
+@@ -46,7 +46,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "gst-plugins-base";
+-  version = "1.24.7";
++  version = "1.24.10";
+ 
+   outputs = [ "out" "dev" ];
+ 
+@@ -54,7 +54,7 @@ stdenv.mkDerivation (finalAttrs: {
+     inherit (finalAttrs) pname version;
+   in fetchurl {
+     url = "https://gstreamer.freedesktop.org/src/${pname}/${pname}-${version}.tar.xz";
+-    hash = "sha256-FSjRdGo5Mpn1rBfr8ToypmAgLx4p0KhSoiUPagWaL9o=";
++    hash = "sha256-69V7G+kkxuJPMn3VW6udj7quvl4dyPynhBgqsrEtI+s=";
+   };
+ 
+   strictDeps = true;
+diff --git a/pkgs/development/libraries/gstreamer/core/default.nix b/pkgs/development/libraries/gstreamer/core/default.nix
+index b43ca9bf774e..368755237e17 100644
+--- a/pkgs/development/libraries/gstreamer/core/default.nix
++++ b/pkgs/development/libraries/gstreamer/core/default.nix
+@@ -25,7 +25,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "gstreamer";
+-  version = "1.24.7";
++  version = "1.24.10";
+ 
+   outputs = [
+     "bin"
+@@ -37,7 +37,7 @@ stdenv.mkDerivation (finalAttrs: {
+     inherit (finalAttrs) pname version;
+   in fetchurl {
+     url = "https://gstreamer.freedesktop.org/src/${pname}/${pname}-${version}.tar.xz";
+-    hash = "sha256-wOdbEkxSu3oMPc23NLKtJg6nKGqHRc8upinUyEnmqVg=";
++    hash = "sha256-n8RbGjMuj4EvCelcKBzXWWn20WgtBiqBXbDnvAR1GP0=";
+   };
+ 
+   depsBuildBuild = [
+diff --git a/pkgs/development/libraries/gstreamer/devtools/default.nix b/pkgs/development/libraries/gstreamer/devtools/default.nix
+index 82e5c7d48ea2..9c431dc51d0f 100644
+--- a/pkgs/development/libraries/gstreamer/devtools/default.nix
++++ b/pkgs/development/libraries/gstreamer/devtools/default.nix
+@@ -17,11 +17,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "gst-devtools";
+-  version = "1.24.7";
++  version = "1.24.10";
+ 
+   src = fetchurl {
+     url = "https://gstreamer.freedesktop.org/src/${pname}/${pname}-${version}.tar.xz";
+-    hash = "sha256-56p6I/pYfVjcWnu1Hvta159vKkxZh1ZMZvYztbvTixc=";
++    hash = "sha256-KYNTcUiwqNUrrSo/TJ3MqAj9WqEvzO4lrMSkJ38HgOw=";
+   };
+ 
+   outputs = [
+diff --git a/pkgs/development/libraries/gstreamer/ges/default.nix b/pkgs/development/libraries/gstreamer/ges/default.nix
+index f715afa66f07..1e7bdb1d611a 100644
+--- a/pkgs/development/libraries/gstreamer/ges/default.nix
++++ b/pkgs/development/libraries/gstreamer/ges/default.nix
+@@ -18,7 +18,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "gst-editing-services";
+-  version = "1.24.7";
++  version = "1.24.10";
+ 
+   outputs = [
+     "out"
+@@ -27,7 +27,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "https://gstreamer.freedesktop.org/src/${pname}/${pname}-${version}.tar.xz";
+-    hash = "sha256-sjzDEqI/q3F+S2A/ByvkIJhPucndIHfiBraqmxHfKdg=";
++    hash = "sha256-bwCxG05eNMKjLWTfUh3Kd1GdYm/MXjhjwCGL0SNn4XQ=";
+   };
  
    nativeBuildInputs = [
+diff --git a/pkgs/development/libraries/gstreamer/good/default.nix b/pkgs/development/libraries/gstreamer/good/default.nix
+index 3f50c5f1d944..7273b38eec1d 100644
+--- a/pkgs/development/libraries/gstreamer/good/default.nix
++++ b/pkgs/development/libraries/gstreamer/good/default.nix
+@@ -58,13 +58,13 @@ assert raspiCameraSupport -> (stdenv.isLinux && stdenv.isAarch32);
+ 
+ stdenv.mkDerivation rec {
+   pname = "gst-plugins-good";
+-  version = "1.24.7";
++  version = "1.24.10";
+ 
+   outputs = [ "out" "dev" ];
+ 
+   src = fetchurl {
+     url = "https://gstreamer.freedesktop.org/src/${pname}/${pname}-${version}.tar.xz";
+-    hash = "sha256-dZrLEebeg3P/jLteerjrmjhjG+gc8kIgJnsAHrVVk8E=";
++    hash = "sha256-/OdI+mbXqO4fsmFInlnQHj+nh2I9bVw1BoQW/nzQrLM=";
+   };
+ 
+   patches = [
+diff --git a/pkgs/development/libraries/gstreamer/libav/default.nix b/pkgs/development/libraries/gstreamer/libav/default.nix
+index 8cd77a19725c..4721f5e894aa 100644
+--- a/pkgs/development/libraries/gstreamer/libav/default.nix
++++ b/pkgs/development/libraries/gstreamer/libav/default.nix
+@@ -18,11 +18,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "gst-libav";
+-  version = "1.24.7";
++  version = "1.24.10";
+ 
+   src = fetchurl {
+     url = "https://gstreamer.freedesktop.org/src/${pname}/${pname}-${version}.tar.xz";
+-    hash = "sha256-w+QXm6GDwtMQHt+H/3DdB+cox2al/uNObs3tdspYAt8=";
++    hash = "sha256-TPLi2CBOVLqK+VGai5t/+m6VGnCHr6Df6DwSXUm7tfs=";
+   };
+ 
+   outputs = [ "out" "dev" ];
+diff --git a/pkgs/development/libraries/gstreamer/rtsp-server/default.nix b/pkgs/development/libraries/gstreamer/rtsp-server/default.nix
+index 15c41f0de697..3967ad169652 100644
+--- a/pkgs/development/libraries/gstreamer/rtsp-server/default.nix
++++ b/pkgs/development/libraries/gstreamer/rtsp-server/default.nix
+@@ -15,11 +15,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "gst-rtsp-server";
+-  version = "1.24.7";
++  version = "1.24.10";
+ 
+   src = fetchurl {
+     url = "https://gstreamer.freedesktop.org/src/${pname}/${pname}-${version}.tar.xz";
+-    hash = "sha256-2ceOXNC+rTC/XnSvgOQefVAGGUYX/b9EuIvibla76Pk=";
++    hash = "sha256-2yHf3Xvy5xhWTVVzeK2lNYtBHv4qPonp8Ph6dFN+Ktw=";
+   };
+ 
+   outputs = [
+diff --git a/pkgs/development/libraries/gstreamer/ugly/default.nix b/pkgs/development/libraries/gstreamer/ugly/default.nix
+index 1aa0657a3b17..781ef1872401 100644
+--- a/pkgs/development/libraries/gstreamer/ugly/default.nix
++++ b/pkgs/development/libraries/gstreamer/ugly/default.nix
+@@ -25,13 +25,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "gst-plugins-ugly";
+-  version = "1.24.7";
++  version = "1.24.10";
+ 
+   outputs = [ "out" "dev" ];
+ 
+   src = fetchurl {
+     url = "https://gstreamer.freedesktop.org/src/${pname}/${pname}-${version}.tar.xz";
+-    hash = "sha256-PclU/FP+GIg2cDIqHCFePGUpA24KabMPZHgc1AwmhZM=";
++    hash = "sha256-nfb9haclYkHvuyX4SzN1deOzRSZvXas4STceRpR3nxg=";
+   };
+ 
+   nativeBuildInputs = [
+diff --git a/pkgs/development/libraries/gstreamer/vaapi/default.nix b/pkgs/development/libraries/gstreamer/vaapi/default.nix
+index bdbc511b86e3..fc23aaa23998 100644
+--- a/pkgs/development/libraries/gstreamer/vaapi/default.nix
++++ b/pkgs/development/libraries/gstreamer/vaapi/default.nix
+@@ -24,11 +24,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "gstreamer-vaapi";
+-  version = "1.24.7";
++  version = "1.24.10";
+ 
+   src = fetchurl {
+     url = "https://gstreamer.freedesktop.org/src/${pname}/${pname}-${version}.tar.xz";
+-    hash = "sha256-OqXtnX9LWny2DYsDcNmD1ZOV3lRu52cEQBGA/Q/V7oY=";
++    hash = "sha256-IVk9veXGvNz+mRld7748P02gHLhfjsEKrpQ4h9Odikw=";
+   };
+ 
+   outputs = [
+diff --git a/pkgs/development/python-modules/gst-python/default.nix b/pkgs/development/python-modules/gst-python/default.nix
+index cfa05acb076e..a5fd895521d6 100644
+--- a/pkgs/development/python-modules/gst-python/default.nix
++++ b/pkgs/development/python-modules/gst-python/default.nix
+@@ -15,7 +15,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "gst-python";
+-  version = "1.24.7";
++  version = "1.24.10";
+ 
+   format = "other";
+ 
+@@ -26,7 +26,7 @@ buildPythonPackage rec {
+ 
+   src = fetchurl {
+     url = "https://gstreamer.freedesktop.org/src/gst-python/${pname}-${version}.tar.xz";
+-    hash = "sha256-bD7gKyDICobiQkWwYQLa4A4BdobydAdib0TcA6w8pTo=";
++    hash = "sha256-E1vPi28UaLwx5WYECf6O04EJ8B3sRHQ1FKovprOGMwk";
+   };
+ 
+   # Python 2.x is not supported.

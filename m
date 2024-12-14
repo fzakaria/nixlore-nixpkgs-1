@@ -1,69 +1,77 @@
 From: "Lan Tian" <xuyh0120@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/13] python3Packages.loralib: init at 0-unstable-2024-01-09
-Date: Sat, 14 Dec 2024 08:52:51 +0000
-Message-ID: <365139.patch.9ba9bf4ebba2@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/13] python3Packages.kui: init at 1.8.1
+Date: Sat, 14 Dec 2024 08:52:52 +0000
+Message-ID: <365139.patch.d14d8a972c0e@nixpkgs.nixlore.dev>
 In-Reply-To: <365139@nixpkgs.nixlore.dev>
 References: <365139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365139/commits/9ba9bf4ebba2cdb5709484412f1dc16e47d45238
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365139/commits/d14d8a972c0e1f50e10b892ffb8f7ffb1805bcaa
 X-GitHub-Login: xddxdd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/loralib/default.nix        | 30 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/development/python-modules/loralib/default.nix
+ .../python-modules/kui/default.nix            | 38 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/development/python-modules/kui/default.nix
 
-diff --git a/pkgs/development/python-modules/loralib/default.nix b/pkgs/development/python-modules/loralib/default.nix
+diff --git a/pkgs/development/python-modules/kui/default.nix b/pkgs/development/python-modules/kui/default.nix
 new file mode 100644
-index 000000000000..a64531fa4fa8
+index 000000000000..800b356c31eb
 --- /dev/null
-+++ b/pkgs/development/python-modules/loralib/default.nix
-@@ -0,0 +1,30 @@
++++ b/pkgs/development/python-modules/kui/default.nix
+@@ -0,0 +1,38 @@
 +{
 +  fetchFromGitHub,
 +  lib,
 +  buildPythonPackage,
 +  # Dependencies
-+  torch,
++  baize,
++  pdm-pep517,
++  pydantic,
++  typing-extensions,
 +}:
 +buildPythonPackage rec {
-+  pname = "loralib";
-+  version = "0-unstable-2024-01-09";
++  pname = "kui";
++  version = "1.8.1";
 +  src = fetchFromGitHub {
-+    owner = "microsoft";
-+    repo = "LoRA";
-+    rev = "4c0333854cb905966f8cc4e9a74068c1e507c7b7";
-+    hash = "sha256-zx2IXcQcLCuVytMhGDhYEZGAV7AuQ6QWlOPlueUZjzM=";
++    owner = "abersheeran";
++    repo = "kui";
++    tag = "v${version}";
++    hash = "sha256-NgjOBIBfXTnsCq8eaD+EgaHkI7i+1NR1Te0e8au6NpU=";
 +  };
 +
++  pyproject = true;
++
 +  propagatedBuildInputs = [
-+    torch
++    baize
++    pdm-pep517
++    pydantic
++    typing-extensions
 +  ];
 +
-+  pythonImportsCheck = [ "loralib" ];
++  pythonImportsCheck = [ "kui" ];
 +
 +  meta = {
 +    maintainers = with lib.maintainers; [ xddxdd ];
-+    description = "Implementation of \"LoRA: Low-Rank Adaptation of Large Language Models\"";
-+    homepage = "https://arxiv.org/abs/2106.09685";
-+    license = with lib.licenses; [ mit ];
++    description = "Easy-to-use web framework";
++    homepage = "https://kui.aber.sh/";
++    license = with lib.licenses; [ asl20 ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 92d8a1f917ee..b8019c5de270 100644
+index b8019c5de270..e6238b0ab970 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -7671,6 +7671,8 @@ self: super: with self; {
+@@ -7023,6 +7023,8 @@ self: super: with self; {
  
-   loqedapi = callPackage ../development/python-modules/loqedapi { };
+   kubernetes-asyncio = callPackage ../development/python-modules/kubernetes-asyncio { };
  
-+  loralib = callPackage ../development/python-modules/loralib { };
++  kui = callPackage ../development/python-modules/kui { };
 +
-   losant-rest = callPackage ../development/python-modules/losant-rest { };
+   kurbopy = callPackage ../development/python-modules/kurbopy { };
  
-   lottie = callPackage ../development/python-modules/lottie { };
+   l18n = callPackage ../development/python-modules/l18n { };

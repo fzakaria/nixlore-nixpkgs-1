@@ -1,17 +1,55 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: musescore: none of the panels that dock appear when I try to toggle it (like Timeline, Mixer, etc)
-Date: Thu, 12 Dec 2024 06:18:06 +0000
-Message-ID: <343456.c2537910865@nixpkgs.nixlore.dev>
-In-Reply-To: <343456@nixpkgs.nixlore.dev>
-References: <343456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cuberite: init at 0-unstable-2024-09-08
+Date: Sat, 14 Dec 2024 05:55:39 +0000
+Message-ID: <343336.c2542841301@nixpkgs.nixlore.dev>
+In-Reply-To: <343336@nixpkgs.nixlore.dev>
+References: <343336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/343456#issuecomment-2537910865
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343336#issuecomment-2542841301
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note also the 4.4.4 update at:
-
-- https://github.com/NixOS/nixpkgs/pull/364424
+Hmm.. are you sure there are supposed to be this many binaries?
+```
+/nix/store/5jpmq4d4lf74qdsrdml95kwfcym15ljs-cuberite-0-unstable-2024-09-08/
+├── bin
+│   ├── arraystocoords
+│   ├── BoundingBox
+│   ├── ByteBuffer
+│   ├── CompositeChat
+│   ├── coordinates
+│   ├── copies
+│   ├── creatable
+│   ├── cuberite -> Cuberite
+│   ├── Cuberite
+│   ├── EchoServer
+│   ├── EnumInterfaces
+│   ├── FastRandom
+│   ├── Google
+│   ├── GrownBiomeGenVisualiser
+│   ├── HTTPMessageParser_file
+│   ├── LoadablePieces
+│   ├── LuaThreadStress
+│   ├── MCADefrag
+│   ├── NameLookup
+│   ├── PieceGeneratorBFSTree
+│   ├── PieceRotation
+│   ├── ProtoProxy
+│   ├── SchematicFileSerializer
+│   ├── StressEvent
+│   ├── test
+│   │   ├── BasicGeneratorTest
+│   │   ├── BlockStateTest
+│   │   ├── BlockTypePaletteTest
+│   │   ├── BlockTypeRegistryTest
+│   │   ├── NoiseSpeedTest
+│   │   ├── PalettedBlockAreaTest
+│   │   └── UUIDTest
+│   └── UrlClientTest
+└── include
+    ├── BuildInfo.h
+    └── Globals.h
+```

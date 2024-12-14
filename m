@@ -1,203 +1,115 @@
 From: "rczb" <rc-zb@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] racket: add tests
-Date: Sat, 14 Dec 2024 14:18:19 +0000
-Message-ID: <365194.patch.e53c03c0e155@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] racket: add updateScript
+Date: Sat, 14 Dec 2024 14:18:20 +0000
+Message-ID: <365194.patch.b0c8f7e40ae1@nixpkgs.nixlore.dev>
 In-Reply-To: <365194@nixpkgs.nixlore.dev>
 References: <365194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365194/commits/e53c03c0e155743b07b05da45204c439c2ccd861
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365194/commits/b0c8f7e40ae13cc4f09411b3c7133697b278c240
 X-GitHub-Login: rc-zb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../interpreters/racket/default.nix           | 18 +++++++++++++
- .../racket/tests/draw-crossing.nix            | 18 +++++++++++++
- .../racket/tests/get-version-and-variant.nix  | 27 +++++++++++++++++++
- .../racket/tests/load-openssl.nix             | 15 +++++++++++
- .../racket/tests/nix-write-script.nix         | 26 ++++++++++++++++++
- .../racket/tests/write-greeting.nix           | 23 ++++++++++++++++
- 6 files changed, 127 insertions(+)
- create mode 100644 pkgs/development/interpreters/racket/tests/draw-crossing.nix
- create mode 100644 pkgs/development/interpreters/racket/tests/get-version-and-variant.nix
- create mode 100644 pkgs/development/interpreters/racket/tests/load-openssl.nix
- create mode 100644 pkgs/development/interpreters/racket/tests/nix-write-script.nix
- create mode 100644 pkgs/development/interpreters/racket/tests/write-greeting.nix
+ .../interpreters/racket/default.nix           |  5 ++
+ .../development/interpreters/racket/update.py | 73 +++++++++++++++++++
+ 2 files changed, 78 insertions(+)
+ create mode 100755 pkgs/development/interpreters/racket/update.py
 
 diff --git a/pkgs/development/interpreters/racket/default.nix b/pkgs/development/interpreters/racket/default.nix
-index 0b6d722e8c8d..b6ee981c0077 100644
+index b6ee981c0077..1a096dd8b589 100644
 --- a/pkgs/development/interpreters/racket/default.nix
 +++ b/pkgs/development/interpreters/racket/default.nix
-@@ -28,6 +28,7 @@
+@@ -180,6 +180,11 @@ stdenv.mkDerivation (finalAttrs: {
  
-   disableDocs ? false,
- 
-+  callPackage,
-   writers,
- }:
- 
-@@ -193,6 +194,23 @@ stdenv.mkDerivation (finalAttrs: {
-         }
-       ) nameOrPath;
-     writeScriptBin = name: finalAttrs.passthru.writeScript "/bin/${name}";
-+
-+    # Tests #
-+    tests = builtins.mapAttrs (name: path: callPackage path { racket = finalAttrs.finalPackage; }) (
-+      {
-+        ## Basic ##
-+        write-greeting = ./tests/write-greeting.nix;
-+        get-version-and-variant = ./tests/get-version-and-variant.nix;
-+        load-openssl = ./tests/load-openssl.nix;
-+
-+        ## Nixpkgs supports ##
-+        nix-write-script = ./tests/nix-write-script.nix;
-+      }
-+      // lib.optionalAttrs (!isMinimal) {
-+        ## `main-distribution` ##
-+        draw-crossing = ./tests/draw-crossing.nix;
-+      }
-+    );
-   };
- 
-   meta = {
-diff --git a/pkgs/development/interpreters/racket/tests/draw-crossing.nix b/pkgs/development/interpreters/racket/tests/draw-crossing.nix
-new file mode 100644
-index 000000000000..a4f0fabfe685
+   passthru = {
+     # Functionalities #
++    updateScript = {
++      command = ./update.py;
++      attrPath = "racket";
++      supportedFeatures = [ "commit" ];
++    };
+     writeScript =
+       nameOrPath:
+       {
+diff --git a/pkgs/development/interpreters/racket/update.py b/pkgs/development/interpreters/racket/update.py
+new file mode 100755
+index 000000000000..284c77bce1d6
 --- /dev/null
-+++ b/pkgs/development/interpreters/racket/tests/draw-crossing.nix
-@@ -0,0 +1,18 @@
-+{ runCommandLocal, racket }:
++++ b/pkgs/development/interpreters/racket/update.py
+@@ -0,0 +1,73 @@
++#! /usr/bin/env nix-shell
++#! nix-shell -i python3 --packages 'python3.withPackages (ps: with ps; [ requests beautifulsoup4 ])'
++import os
++import re
++import json
++import requests
++from bs4 import BeautifulSoup
 +
-+runCommandLocal "racket-test-draw-crossing"
-+  {
-+    nativeBuildInputs = [ racket ];
-+  }
-+  ''
-+    racket -f - <<EOF
-+    (require racket/draw)
++SITE = "https://download.racket-lang.org"
++MANIFEST_FILENAME = "manifest.json"
 +
-+    (define target (make-bitmap 64 64))
-+    (define dc (new bitmap-dc% [bitmap target]))
-+    (send dc draw-line 0 0 64 64)
-+    (send dc draw-line 0 64 64 0)
++def find_info(table, group_name, subgroup_name):
++    group = table.find(
++        string=re.compile("^{}\\s*".format(group_name))
++       ).find_parent("tr", class_="group")
++    subgroup = group.find_next(
++        string=re.compile("^{}\\s*".format(subgroup_name))
++       ).find_parent(class_="subgroup")
++    link = subgroup.find_next(
++        "a",
++        class_="installer",
++        string="Source"
++       )
++    filename = link["href"].split("/")[1]
++    sha256 = link.find_next(class_="checksum").string
 +
-+    (send target save-file (getenv "out") 'png)
-+    EOF
-+  ''
-diff --git a/pkgs/development/interpreters/racket/tests/get-version-and-variant.nix b/pkgs/development/interpreters/racket/tests/get-version-and-variant.nix
-new file mode 100644
-index 000000000000..c81cb7719380
---- /dev/null
-+++ b/pkgs/development/interpreters/racket/tests/get-version-and-variant.nix
-@@ -0,0 +1,27 @@
-+{ runCommandLocal, racket }:
++    return {
++        "filename": filename,
++        "sha256": sha256,
++    }
 +
-+runCommandLocal "racket-test-get-version-and-variant"
-+  {
-+    nativeBuildInputs = [ racket ];
-+  }
-+  ''
-+    expectation="${racket.version}"
++os.chdir(os.path.dirname(os.path.abspath(__file__)))
 +
-+    output="$(racket -e '(display (version))')"
++prev_version = os.environ["UPDATE_NIX_OLD_VERSION"]
 +
-+    if test "$output" != "$expectation"; then
-+        echo "output mismatch: expected ''${expectation}, but got ''${output}"
-+        exit 1
-+    fi
++homepage = BeautifulSoup(requests.get(SITE).text, "html.parser")
 +
-+    expectation="cs"
++version = homepage.find(
++    "h3",
++    string=re.compile("^Version \\d+\\.\\d+")
++).string.split()[1]
++if version == prev_version:
++    raise Exception("no newer version available")
 +
-+    output="$(racket -e '(require launcher/launcher) (display (current-launcher-variant))')"
++down_page_path = homepage.find(
++    "a",
++    string="More Installers and Checksums"
++)["href"]
++down_page = BeautifulSoup(requests.get(SITE + "/" + down_page_path).text, "html.parser")
++down_table = down_page.find(class_="download-table")
 +
-+    if test "$output" != "$expectation"; then
-+        echo "output mismatch: expected ''${expectation}, but got ''${output}"
-+        exit 1
-+    fi
++full = find_info(down_table, "Racket", "Unix")
++minimal = find_info(down_table, "Minimal Racket", "All Platforms")
 +
-+    touch $out
-+  ''
-diff --git a/pkgs/development/interpreters/racket/tests/load-openssl.nix b/pkgs/development/interpreters/racket/tests/load-openssl.nix
-new file mode 100644
-index 000000000000..1306f2179586
---- /dev/null
-+++ b/pkgs/development/interpreters/racket/tests/load-openssl.nix
-@@ -0,0 +1,15 @@
-+{ runCommandLocal, racket }:
++with open(MANIFEST_FILENAME, "w", encoding="utf-8") as f:
++    json.dump({
++        "version": version,
++        "full": full,
++        "minimal": minimal,
++    }, f, indent=2, ensure_ascii=False)
++    f.write("\n")
 +
-+runCommandLocal "racket-test-load-openssl"
-+  {
-+    nativeBuildInputs = [ racket ];
-+  }
-+  ''
-+    racket -f - <<EOF
-+    (require openssl)
-+    (unless ssl-available?
-+      (raise ssl-load-fail-reason))
-+    EOF
-+
-+    touch $out
-+  ''
-diff --git a/pkgs/development/interpreters/racket/tests/nix-write-script.nix b/pkgs/development/interpreters/racket/tests/nix-write-script.nix
-new file mode 100644
-index 000000000000..5fa50ea19587
---- /dev/null
-+++ b/pkgs/development/interpreters/racket/tests/nix-write-script.nix
-@@ -0,0 +1,26 @@
-+{ runCommandLocal, racket }:
-+
-+let
-+  script = racket.writeScript "racket-test-nix-write-script-the-script" { } ''
-+    #lang racket/base
-+    (display "success")
-+    (newline)
-+  '';
-+in
-+
-+runCommandLocal "racket-test-nix-write-script"
-+  {
-+    nativeBuildInputs = [ racket ];
-+  }
-+  ''
-+    expectation="success"
-+
-+    output="$(${script})"
-+
-+    if test "$output" != "$expectation"; then
-+        echo "output mismatch: expected ''${expectation}, but got ''${output}"
-+        exit 1
-+    fi
-+
-+    touch $out
-+  ''
-diff --git a/pkgs/development/interpreters/racket/tests/write-greeting.nix b/pkgs/development/interpreters/racket/tests/write-greeting.nix
-new file mode 100644
-index 000000000000..33ccdc924d6b
---- /dev/null
-+++ b/pkgs/development/interpreters/racket/tests/write-greeting.nix
-@@ -0,0 +1,23 @@
-+{ runCommandLocal, racket }:
-+
-+runCommandLocal "racket-test-write-greeting"
-+  {
-+    nativeBuildInputs = [ racket ];
-+  }
-+  ''
-+    expectation="Hello, world!"
-+
-+    racket -f - <<EOF
-+    (with-output-to-file (getenv "out")
-+      (lambda ()
-+        (display "Hello, world!")
-+        (newline)))
-+    EOF
-+
-+    output="$(cat $out)"
-+
-+    if test "$output" != "$expectation"; then
-+        echo "output mismatch: expected ''${expectation}, but got ''${output}"
-+        exit 1
-+    fi
-+  ''
++print(json.dumps(
++    [
++        {
++            "attrPath": os.environ["UPDATE_NIX_ATTR_PATH"],
++            "oldVersion": prev_version,
++            "newVersion": version,
++            "files": [ os.path.abspath(MANIFEST_FILENAME) ],
++        },
++    ],
++    indent=2, ensure_ascii=False
++))

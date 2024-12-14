@@ -1,54 +1,48 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "seth" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] windows.mingw_w64_headers: fix building against msvcrt
-Date: Sat, 14 Dec 2024 00:05:33 +0000
-Message-ID: <365060@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] windows.mingw_w64_headers: fix building against msvcrt
+Date: Sat, 14 Dec 2024 00:05:34 +0000
+Message-ID: <365060.patch.6f73c037aada@nixpkgs.nixlore.dev>
+In-Reply-To: <365060@nixpkgs.nixlore.dev>
+References: <365060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365060
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365060/commits/6f73c037aadacd6631c5cbcff85ea676772d5ea7
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes https://github.com/NixOS/nixpkgs/issues/362550
+Previously we relied on the default CRT selected by upstream. This
+broke builds against MSVCRT starting with 12.0, as the default was
+changed to UCRT
 
-Looks like I missed this in #335067, as I only tested the update on the UCRT-based aarch64-windows target. Oops!
-
-See commit message for more context
-```console
-$ nix-build -A pkgsCross.mingwW64.windows.mingw_w64_pthreads
-/nix/store/m1543p5wrfwbrkgbm3cpvjssv5w9w7fr-mingw_w64-pthreads-x86_64-w64-mingw32-12.0.0
-```
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+We can instead manually configure the CRT based on our `stdenv` to
+ensure there is no discrepancy between the CRT we want to use and that
+being targeted by the build
 ---
+ pkgs/os-specific/windows/mingw-w64/headers.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/365060
-base-commit: 6069757ab07ffd043846142b20b541c889bea6dd
+diff --git a/pkgs/os-specific/windows/mingw-w64/headers.nix b/pkgs/os-specific/windows/mingw-w64/headers.nix
+index daae7ee0aa42..34d9a37b6217 100644
+--- a/pkgs/os-specific/windows/mingw-w64/headers.nix
++++ b/pkgs/os-specific/windows/mingw-w64/headers.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenvNoCC,
+   fetchurl,
++  crt ? stdenvNoCC.hostPlatform.libc,
+ }:
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+@@ -13,6 +14,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     hash = "sha256-zEGJiqxLbo3Vz/1zMbnZUVuRLfRCCjphK16ilVu+7S8=";
+   };
+ 
++  configureFlags = [
++    (lib.withFeatureAs true "default-msvcrt" crt)
++  ];
++
+   preConfigure = ''
+     cd mingw-w64-headers
+   '';

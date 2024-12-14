@@ -1,15 +1,15 @@
-From: "benley" <benley@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ipa: Add default and fallback shell
-Date: Fri, 13 Dec 2024 17:57:17 +0000
-Message-ID: <356269.c2541972349@nixpkgs.nixlore.dev>
-In-Reply-To: <356269@nixpkgs.nixlore.dev>
-References: <356269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/i18n: add `extraLocales` option
+Date: Sat, 14 Dec 2024 00:12:23 +0000
+Message-ID: <356477.c2542575633@nixpkgs.nixlore.dev>
+In-Reply-To: <356477@nixpkgs.nixlore.dev>
+References: <356477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356269#issuecomment-2541972349
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356477#issuecomment-2542575633
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm trying to figure out if this has security implications.  Can `shell_fallback` allow someone whose shell is set to `/usr/sbin/nologin` or `/bin/false` to login when they otherwise would be denied?
+``supportedLocales = lib.mkDefault [ "...." ]`` is not working for this usecase?

@@ -1,43 +1,27 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.safety: 3.2.11 -> 3.12.13
-Date: Sat, 14 Dec 2024 22:49:04 +0000
-Message-ID: <365258.patch.0c576cc210f7@nixpkgs.nixlore.dev>
-In-Reply-To: <365258@nixpkgs.nixlore.dev>
-References: <365258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iamb: cleaning
+Date: Sat, 14 Dec 2024 22:49:13 +0000
+Message-ID: <365160.rc1885414412@nixpkgs.nixlore.dev>
+In-Reply-To: <365160.patch.cf7a5af378f5@nixpkgs.nixlore.dev>
+References: <365160@nixpkgs.nixlore.dev> <365160.patch.cf7a5af378f5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365258/commits/0c576cc210f7a7673d95c1bf6237e9fa48a64193
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365160#discussion_r1885414412
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pyupio/safety/compare/refs/tags/3.2.11...3.12.13
+> diff --git a/pkgs/by-name/ia/iamb/package.nix b/pkgs/by-name/ia/iamb/package.nix
+> @@ -14,29 +15,53 @@ rustPlatform.buildRustPackage rec {
+> [...]
+> -    darwin.apple_sdk.frameworks.AppKit
+> -    darwin.apple_sdk.frameworks.Cocoa
+> +
+> +  preBuild = ''
+> +    export HOME=$(mktemp -d)
+> +  '';
+> +
+> +  # preCheck = ''
 
-Changelog: https://github.com/pyupio/safety/blob/3.12.13/CHANGELOG.md
----
- pkgs/development/python-modules/safety/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/safety/default.nix b/pkgs/development/python-modules/safety/default.nix
-index 84e7ea123084..b3acfb3834bd 100644
---- a/pkgs/development/python-modules/safety/default.nix
-+++ b/pkgs/development/python-modules/safety/default.nix
-@@ -26,7 +26,7 @@
- 
- buildPythonPackage rec {
-   pname = "safety";
--  version = "3.2.11";
-+  version = "3.12.13";
- 
-   disabled = pythonOlder "3.7";
- 
-@@ -36,7 +36,7 @@ buildPythonPackage rec {
-     owner = "pyupio";
-     repo = "safety";
-     rev = "refs/tags/${version}";
--    hash = "sha256-ekJ0o+KWS8Fih1M/scboGEjETX0/2Uh6h/zne4h+3wI=";
-+    hash = "sha256-pE1J2hoV4glB1PisDrhCE/4m0J1gEHz/Tp/GJE83lBc=";
-   };
- 
-   postPatch = ''
+Do we need to keep this?

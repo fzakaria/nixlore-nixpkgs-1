@@ -1,48 +1,87 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "liberodark" <liberodark@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dtbloader: init at 1.2.2
-Date: Sat, 14 Dec 2024 12:35:57 +0000
-Message-ID: <365174@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dtbloader: init at 1.2.2
+Date: Sat, 14 Dec 2024 12:35:58 +0000
+Message-ID: <365174.patch.eac962017005@nixpkgs.nixlore.dev>
+In-Reply-To: <365174@nixpkgs.nixlore.dev>
+References: <365174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365174
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365174/commits/eac96201700540904779898ae96b0583b8892bef
 X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix : https://github.com/NixOS/nixpkgs/issues/365172
-Help : https://github.com/kuruczgy/x1e-nixos-config/issues/45
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/dt/dtbloader/package.nix | 62 +++++++++++++++++++++++++++
+ 1 file changed, 62 insertions(+)
+ create mode 100644 pkgs/by-name/dt/dtbloader/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/365174
-base-commit: a3bcbb0b7142abaa00105e6b8ecb3e919b0cd756
+diff --git a/pkgs/by-name/dt/dtbloader/package.nix b/pkgs/by-name/dt/dtbloader/package.nix
+new file mode 100644
+index 000000000000..e2d559a40637
+--- /dev/null
++++ b/pkgs/by-name/dt/dtbloader/package.nix
+@@ -0,0 +1,62 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  llvmPackages,
++  nix-update-script,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "dtbloader";
++  version = "1.2.2";
++
++  src = fetchFromGitHub {
++    owner = "TravMurav";
++    repo = "dtbloader";
++    tag = finalAttrs.version;
++    hash = "sha256-5Efxi0cojhq9mqB5VMShXx/Sp4CE6Cvr1pcwnUm5zlo=";
++    fetchSubmodules = true;
++  };
++
++  nativeBuildInputs = with llvmPackages; [
++    clang
++    lld
++    llvm
++  ];
++
++  # Disable hardening which adds incompatible flags like -fPIC
++  hardeningDisable = [ "all" ];
++
++  buildPhase = ''
++    make -j$NIX_BUILD_CORES
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/share/dtbloader/efi
++    cp build-aarch64/dtbloader.efi $out/share/dtbloader/efi/
++
++    mkdir -p $out/share/doc/dtbloader
++    cp README.md $out/share/doc/dtbloader/
++
++    runHook postInstall
++  '';
++
++  passthru = {
++    updateScript = nix-update-script { };
++  };
++
++  meta = {
++    description = "EFI driver that finds and installs DeviceTree into the UEFI configuration table";
++    homepage = "https://github.com/TravMurav/dtbloader";
++    changelog = "https://github.com/TravMurav/dtbloader/releases/tag/${finalAttrs.version}";
++    license = lib.licenses.bsd3;
++    platforms = [
++      # EFI file only works on aarch64 platforms
++      "aarch64-linux"
++    ];
++    maintainers = with lib.maintainers; [ liberodark ];
++    mainProgram = "dtbloader.efi";
++  };
++})

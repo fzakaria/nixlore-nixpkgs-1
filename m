@@ -1,25 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "genga898" <genga898@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jhentai: 8.0.5 -> 8.0.6+274
-Date: Sat, 14 Dec 2024 00:23:40 +0000
-Message-ID: <364636.rc1884674100@nixpkgs.nixlore.dev>
-In-Reply-To: <364636.patch.74da25808e33@nixpkgs.nixlore.dev>
-References: <364636@nixpkgs.nixlore.dev> <364636.patch.74da25808e33@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rattler-build: 0.31.1 -> 0.32.1
+Date: Sat, 14 Dec 2024 00:27:00 +0000
+Message-ID: <364795.c2542585944@nixpkgs.nixlore.dev>
+In-Reply-To: <364795@nixpkgs.nixlore.dev>
+References: <364795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364636#discussion_r1884674100
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364795#issuecomment-2542585944
+X-GitHub-Login: genga898
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/jh/jhentai/pubspec.lock.json b/pkgs/by-name/jh/jhentai/pubspec.lock.json
-> @@ -4,28 +4,34 @@
->        "dependency": "transitive",
->        "description": {
->          "name": "_fe_analyzer_shared",
-> -        "sha256": "0b2f2bd91ba804e53a61d757b986f89f1f9eaed5b11e4b2f5a2468d86d6c9fc7",
-> -        "url": "https://pub.dev"
-> +        "sha256": "16e298750b6d0af7ce8a3ba7c18c69c3785d11b15ec83f6dcd0ad2a0009b3cab",
-> +        "url": "https://pub.flutter-io.cn"
-
-Do we want to use the chinese flutter proxy?
+@NixOS/nixpkgs-merge-bot merge

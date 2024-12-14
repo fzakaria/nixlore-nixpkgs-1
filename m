@@ -1,45 +1,94 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] iamb: cleaning
-Date: Sat, 14 Dec 2024 10:52:49 +0000
-Message-ID: <365160@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] iamb: cleaning
+Date: Sat, 14 Dec 2024 10:52:50 +0000
+Message-ID: <365160.patch.cf7a5af378f5@nixpkgs.nixlore.dev>
+In-Reply-To: <365160@nixpkgs.nixlore.dev>
+References: <365160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365160
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365160/commits/cf7a5af378f5f57f9c38f4c13f4279084b2d7b38
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ia/iamb/package.nix | 41 ++++++++++++++++++++++++--------
+ 1 file changed, 31 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/365160
-base-commit: fbcc3353b8d5c088f205f8e60d490c3905437864
+diff --git a/pkgs/by-name/ia/iamb/package.nix b/pkgs/by-name/ia/iamb/package.nix
+index 02d51b9b3089..e0baeeb050cb 100644
+--- a/pkgs/by-name/ia/iamb/package.nix
++++ b/pkgs/by-name/ia/iamb/package.nix
+@@ -1,10 +1,11 @@
+ {
+   lib,
++  stdenv,
+   rustPlatform,
+   fetchFromGitHub,
+   installShellFiles,
+-  darwin,
+-  stdenv,
++  versionCheckHook,
++  nix-update-script,
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+@@ -14,16 +15,28 @@ rustPlatform.buildRustPackage rec {
+   src = fetchFromGitHub {
+     owner = "ulyssa";
+     repo = "iamb";
+-    rev = "v${version}";
++    tag = "v${version}";
+     hash = "sha256-cjBSWUBgfwdLnpneJ5XW2TdOFkNc+Rc/wyUp9arZzwg=";
+   };
+ 
+   cargoHash = "sha256-a5y8nNFixOxJPNDOzvFFRqVrY2jsirCud2ZJJ8OvRhQ=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+-  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
+-    darwin.apple_sdk.frameworks.AppKit
+-    darwin.apple_sdk.frameworks.Cocoa
++
++  preBuild = ''
++    export HOME=$(mktemp -d)
++  '';
++
++  checkFlags = lib.optionals stdenv.isDarwin [
++    # Attempted to create a NULL object.
++    "--skip=base::tests::test_complete_cmdbar"
++    "--skip=base::tests::test_complete_msgbar"
++
++    # Attempted to create a NULL object.
++    "--skip=windows::room::scrollback::tests::test_cursorpos"
++    "--skip=windows::room::scrollback::tests::test_dirscroll"
++    "--skip=windows::room::scrollback::tests::test_movement"
++    "--skip=windows::room::scrollback::tests::test_search_messages"
+   ];
+ 
+   postInstall = ''
+@@ -31,12 +44,20 @@ rustPlatform.buildRustPackage rec {
+     installManPage $OUT_DIR/iamb.{1,5}
+   '';
+ 
+-  meta = with lib; {
++  nativeInstallCheckInputs = [
++    versionCheckHook
++  ];
++  versionCheckProgramArg = [ "--version" ];
++  doInstallCheck = true;
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
+     description = "Matrix client for Vim addicts";
+     mainProgram = "iamb";
+     homepage = "https://github.com/ulyssa/iamb";
+-    changelog = "https://github.com/ulyssa/iamb/releases/tag/${src.rev}";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ meain ];
++    changelog = "https://github.com/ulyssa/iamb/releases/tag/${src.tag}";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ meain ];
+   };
+ }

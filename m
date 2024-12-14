@@ -1,15 +1,39 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "luxus" <luxus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] python3Packages.unstructured: 0.16.8 -> 0.16.10
-Date: Sat, 14 Dec 2024 10:20:54 +0000
-Message-ID: <363317.c2543043640@nixpkgs.nixlore.dev>
-In-Reply-To: <363317@nixpkgs.nixlore.dev>
-References: <363317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Update aider
+Date: Sat, 14 Dec 2024 10:24:43 +0000
+Message-ID: <363275.r2503781128@nixpkgs.nixlore.dev>
+In-Reply-To: <363275@nixpkgs.nixlore.dev>
+References: <363275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363317#issuecomment-2543043640
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363275#pullrequestreview-2503781128
+X-GitHub-Login: luxus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This needs to be rebased on top of master branch now that it has been updated to 0.16.11 by ofborg. I'll set it to draft in the meantime, feel free to mark it as ready when you feel it is ready to be reviewed again.
+Changes requested.
+
+`nurl https://github.com/BerriAI/litellm v1.55.2 2>/dev/null`
+
+```nix
+fetchFromGitHub {
+  owner = "BerriAI";
+  repo = "litellm";
+  rev = "v1.55.2";
+  hash = "sha256-XPQLOhnodgvxwbrS86k48BbNdhqk9K9u06/w1Nbla3E=";
+}
+```
+
+`nurl https://github.com/Aider-AI/aider v0.69.0 2>/dev/null`
+
+```nix
+fetchFromGitHub {
+  owner = "Aider-AI";
+  repo = "aider";
+  rev = "v0.69.0";
+  hash = "sha256-fJLLWL31BLEpgBrYDq0E8t7GN9TyOA5pwt42H/Hqh58=";
+}
+```
+
+here are the hashes of the newest versions

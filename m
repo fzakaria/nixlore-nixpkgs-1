@@ -1,19 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Update archived roslyn.nvim plugin to maintained fork.
-Date: Sat, 14 Dec 2024 03:38:58 +0000
-Message-ID: <365083.r2503507664@nixpkgs.nixlore.dev>
-In-Reply-To: <365083@nixpkgs.nixlore.dev>
-References: <365083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [24.05] brave: 1.73.91 -> 1.73.101
+Date: Sat, 14 Dec 2024 03:53:28 +0000
+Message-ID: <365066.merged.1734148408@nixpkgs.nixlore.dev>
+In-Reply-To: <365066@nixpkgs.nixlore.dev>
+References: <365066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365083#pullrequestreview-2503507664
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365066
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM, thanks for updating us!
-
-Reviewed-by: khaneliman <khaneliman@users.noreply.github.com>
+Merged into release-24.05 as ca1ba2d9ddb4f1feb8c9102ec330484234604350.

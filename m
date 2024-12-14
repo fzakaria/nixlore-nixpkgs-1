@@ -1,17 +1,15 @@
-From: "paschoal" <paschoal@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyfa: 2.61.0 -> 2.61.3
-Date: Sat, 14 Dec 2024 03:51:29 +0000
-Message-ID: <364987.c2542733316@nixpkgs.nixlore.dev>
-In-Reply-To: <364987@nixpkgs.nixlore.dev>
-References: <364987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] Pantheon updates 2024-12-13 (pantheon-wayland 1.0.0)
+Date: Sat, 14 Dec 2024 04:38:55 +0000
+Message-ID: <364951.merged.1734151135@nixpkgs.nixlore.dev>
+In-Reply-To: <364951@nixpkgs.nixlore.dev>
+References: <364951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364987#issuecomment-2542733316
-X-GitHub-Login: paschoal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364951
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @paschoal once @ToasterUwU approved and ofborg checks are through you can try merging it with `@NixOS/nixpkgs-merge-bot merge` haven't tried this yet, but I presume this should work
-
-yeap! definitely a good plan, thanks!
+Merged into master as 04785d767a86b499612e7a86099afa5aba9dfca9.

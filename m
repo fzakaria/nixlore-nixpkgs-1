@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_calf_0.90.3_=E2=86=92_0.90.4?=
-Date: Sat, 14 Dec 2024 00:43:26 +0000
-Message-ID: <364130.closed.1734137006@nixpkgs.nixlore.dev>
-In-Reply-To: <364130@nixpkgs.nixlore.dev>
-References: <364130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] vimPlugins: add neovimRequireCheckHook only when needed
+Date: Sat, 14 Dec 2024 01:06:12 +0000
+Message-ID: <364378.rc1884692733@nixpkgs.nixlore.dev>
+In-Reply-To: <364378.rc1884664057@nixpkgs.nixlore.dev>
+References: <364378@nixpkgs.nixlore.dev> <364378.rc1884664057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/364130
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364378#discussion_r1884692733
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/applications/editors/vim/plugins/vim-utils.nix b/pkgs/applications/editors/vim/plugins/vim-utils.nix
+> @@ -488,34 +488,37 @@ rec {
+> [...]
+> -        vimPlugin = true;
+> -      };
+> -    });
+> +        nativeCheckInputs =
+> +          oldAttrs.nativeCheckInputs or [ ]
+> +          ++ lib.optionals (stdenv.buildPlatform.canExecute stdenv.hostPlatform) (
+> +            [
+> +              vimCommandCheckHook
+
+Hmm... might need to get updated to use vim instead for the goal of this work? We can do that in a separate PR though if that's the direction.

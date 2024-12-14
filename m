@@ -1,39 +1,19 @@
-From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] linux/hardened/patches/6.6: v6.6.63-hardened1 -> v6.6.64-hardened1
-Date: Sat, 14 Dec 2024 16:52:18 +0000
-Message-ID: <365214.patch.c9d3bcdad35e@nixpkgs.nixlore.dev>
-In-Reply-To: <365214@nixpkgs.nixlore.dev>
-References: <365214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] golds: 0.7.1 -> 0.7.2, gocovsh: minor refactor
+Date: Sat, 14 Dec 2024 17:17:06 +0000
+Message-ID: <365107.c2543190369@nixpkgs.nixlore.dev>
+In-Reply-To: <365107@nixpkgs.nixlore.dev>
+References: <365107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365214/commits/c9d3bcdad35e4c2a7e2b2c4503acf8c1b9c42a2c
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365107#issuecomment-2543190369
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/hardened/patches.json | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+> versionCheckHook
 
-diff --git a/pkgs/os-specific/linux/kernel/hardened/patches.json b/pkgs/os-specific/linux/kernel/hardened/patches.json
-index f2dd29cc2101..661b6bdf9e97 100644
---- a/pkgs/os-specific/linux/kernel/hardened/patches.json
-+++ b/pkgs/os-specific/linux/kernel/hardened/patches.json
-@@ -62,11 +62,11 @@
-     "6.6": {
-         "patch": {
-             "extra": "-hardened1",
--            "name": "linux-hardened-v6.6.63-hardened1.patch",
--            "sha256": "1nsg9f6fgh1yfa95gwrdh8g8kwywbczl2rv8j06qsk0y6b79kmw1",
--            "url": "https://github.com/anthraxx/linux-hardened/releases/download/v6.6.63-hardened1/linux-hardened-v6.6.63-hardened1.patch"
-+            "name": "linux-hardened-v6.6.64-hardened1.patch",
-+            "sha256": "12zm0irxdl9iqihpnk9vwxqrraak3mf894s5pa7y62qan3xghc57",
-+            "url": "https://github.com/anthraxx/linux-hardened/releases/download/v6.6.64-hardened1/linux-hardened-v6.6.64-hardened1.patch"
-         },
--        "sha256": "0d8q0vwv3lcix3wiq2n53rir3h298flg2l0ghpify4rlh2s4l1fi",
--        "version": "6.6.63"
-+        "sha256": "1cbag4wzv5fpjdcl0rpp158ch1q17rfz2qxm1xjjyhnblqzxjpq6",
-+        "version": "6.6.64"
-     }
- }
+thanks for pointing this out, I agree, objectively better.
+
+Also one more package I maintian has this, pushed it to this pr as well.

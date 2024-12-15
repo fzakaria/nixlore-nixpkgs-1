@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] v2raya: 2.2.5.8 -> 2.2.6.3
-Date: Sun, 15 Dec 2024 17:25:58 +0000
-Message-ID: <365252.c2543960949@nixpkgs.nixlore.dev>
-In-Reply-To: <365252@nixpkgs.nixlore.dev>
-References: <365252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] taterclient-ddnet: fix tests, enable strictDeps, cleanup
+Date: Sun, 15 Dec 2024 17:28:02 +0000
+Message-ID: <365390.merged.1734283682@nixpkgs.nixlore.dev>
+In-Reply-To: <365390@nixpkgs.nixlore.dev>
+References: <365390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365252#issuecomment-2543960949
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365390
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4958
+Merged into master as f0a6a2ce0dbedf8e5765280068e143036e42d479.

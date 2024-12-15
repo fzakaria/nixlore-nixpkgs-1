@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] factorio: 2.0.22 -> 2.0.23
-Date: Sun, 15 Dec 2024 18:27:46 +0000
-Message-ID: <361212.merged.1734287266@nixpkgs.nixlore.dev>
-In-Reply-To: <361212@nixpkgs.nixlore.dev>
-References: <361212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] siege: 4.1.6 -> 4.1.7
+Date: Sun, 15 Dec 2024 18:47:59 +0000
+Message-ID: <361111.merged.1734288479@nixpkgs.nixlore.dev>
+In-Reply-To: <361111@nixpkgs.nixlore.dev>
+References: <361111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361212
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361111
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 97c297854f051a4097b8baf2604060a2569dfc97.
+Merged into master as 1db9ef24c0eb80557f2e287fa85ccac2c9061dbc.

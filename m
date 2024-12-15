@@ -1,42 +1,56 @@
-From: "Moraxyc" <i@qaq.li>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] python312Packages.mcdreforged: 2.14.3 -> 2.14.4
-Date: Sun, 15 Dec 2024 13:51:25 +0000
-Message-ID: <365373.patch.ce39a776aa92@nixpkgs.nixlore.dev>
-In-Reply-To: <365373@nixpkgs.nixlore.dev>
-References: <365373@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/30] [24.11] Backport gnome updates/fixes
+Date: Sun, 15 Dec 2024 13:51:48 +0000
+Message-ID: <365374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365373/commits/ce39a776aa92d7d2556926bb3696e011efb80cf6
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365374
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/MCDReforged/MCDReforged/compare/refs/tags/v2.14.3...v2.14.4
+## Things done
 
-Changelog: https://github.com/MCDReforged/MCDReforged/releases/tag/v2.14.4
+This patch set is made by manually cherry-picking these commits, if
+they applied cleanly:
+
+  git log --no-merges --oneline --grep=gnome $(git merge-base origin/master origin/release-24.11)..origin/master
+
+Commit 785f561ddc30fdadf3fb2bccbecc348d5024602b
+("gnome: replace alias with throw") was deliberately skipped, as I
+think it is intended for the next NixOS release.
+
+And then some were dropped as they had more dependencies (with conflicts), or would cause known regressions (as pointed out in code review).
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/python-modules/mcdreforged/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mcdreforged/default.nix b/pkgs/development/python-modules/mcdreforged/default.nix
-index 1bafab17641b..5797bd47e7f7 100644
---- a/pkgs/development/python-modules/mcdreforged/default.nix
-+++ b/pkgs/development/python-modules/mcdreforged/default.nix
-@@ -21,14 +21,14 @@
- 
- buildPythonPackage rec {
-   pname = "mcdreforged";
--  version = "2.14.3";
-+  version = "2.14.4";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "MCDReforged";
-     repo = "MCDReforged";
-     tag = "v${version}";
--    hash = "sha256-sNpQIG41YxzXvEkckabYevAYrlCcdN9wS5tanKq8VPs=";
-+    hash = "sha256-R9zM86ohABEaxj7NYj8FCPIYsMDJp0sKjOhWzit69B8=";
-   };
- 
-   build-system = [ setuptools ];
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/365374
+base-commit: 20f0f59fa2c157028025f84155fe6815ec7286a7

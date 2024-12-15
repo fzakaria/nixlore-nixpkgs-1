@@ -1,15 +1,15 @@
-From: "JohannesEbke" <JohannesEbke@users.noreply.github.com>
+From: "juanarbol" <juanarbol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Kernel updates for 2024-12-09
-Date: Sat, 14 Dec 2024 21:44:38 +0000
-Message-ID: <363839.c2543353227@nixpkgs.nixlore.dev>
-In-Reply-To: <363839@nixpkgs.nixlore.dev>
-References: <363839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libuv: disable flaky darwin test and enable some tests on x64 darwin
+Date: Sun, 15 Dec 2024 03:37:11 +0000
+Message-ID: <364055.c2543432669@nixpkgs.nixlore.dev>
+In-Reply-To: <364055@nixpkgs.nixlore.dev>
+References: <364055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363839#issuecomment-2543353227
-X-GitHub-Login: JohannesEbke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364055#issuecomment-2543432669
+X-GitHub-Login: juanarbol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-adding to that, we bisected non-functioning of cloud-hypervisor to the commit [83d123e27623713dd69eed2569eacf5f1b3c9033](https://github.com/gregkh/linux/commit/83d123e27623713dd69eed2569eacf5f1b3c9033)
+Intended to be fixed in https://github.com/libuv/libuv/pull/4652, sorry for the inconveniences.

@@ -1,84 +1,72 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.reverse-geocode: init at 1.6.5
-Date: Sun, 15 Dec 2024 14:48:50 +0000
-Message-ID: <365383.patch.05ae54ee9905@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.geocachingapi: 0.2.3 -> 0.3.0
+Date: Sun, 15 Dec 2024 14:48:51 +0000
+Message-ID: <365383.patch.5fe5c22a20e8@nixpkgs.nixlore.dev>
 In-Reply-To: <365383@nixpkgs.nixlore.dev>
 References: <365383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365383/commits/05ae54ee9905b38e1b2d6af05edb4d2559225ef3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365383/commits/5fe5c22a20e8376d77a1ee8f84eecc2319707e0c
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reverse geocode the given latitude/longitude
+Diff: https://github.com/Sholofly/geocachingapi-python/compare/refs/tags/0.2.3...0.3.0
 
-https://pypi.org/project/reverse-geocode/
+Changelog: https://github.com/Sholofly/geocachingapi-python/releases/tag/0.3.0
 ---
- .../reverse-geocode/default.nix               | 42 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 44 insertions(+)
- create mode 100644 pkgs/development/python-modules/reverse-geocode/default.nix
+ .../python-modules/geocachingapi/default.nix      | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/reverse-geocode/default.nix b/pkgs/development/python-modules/reverse-geocode/default.nix
-new file mode 100644
-index 000000000000..8c87d9b7c5b0
---- /dev/null
-+++ b/pkgs/development/python-modules/reverse-geocode/default.nix
-@@ -0,0 +1,42 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchPypi,
-+  setuptools,
-+  pythonOlder,
-+  numpy,
-+  scipy,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "reverse-geocode";
-+  version = "1.6.5";
+diff --git a/pkgs/development/python-modules/geocachingapi/default.nix b/pkgs/development/python-modules/geocachingapi/default.nix
+index 55e817ce2748..c20c548f77f7 100644
+--- a/pkgs/development/python-modules/geocachingapi/default.nix
++++ b/pkgs/development/python-modules/geocachingapi/default.nix
+@@ -5,14 +5,15 @@
+   buildPythonPackage,
+   fetchFromGitHub,
+   pythonOlder,
++  reverse-geocode,
+   setuptools-scm,
+   yarl,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "geocachingapi";
+-  version = "0.2.3";
+-  format = "setuptools";
++  version = "0.3.0";
 +  pyproject = true;
-+
-+  disabled = pythonOlder "3.10";
-+
-+  src = fetchPypi {
-+    pname = "reverse_geocode";
-+    inherit version;
-+    hash = "sha256-AyqkLnbHa8ZylVfrJHpsxLeBfLTl6u9IQ3EV8grXrkE=";
-+  };
-+
-+  build-system = [ setuptools ];
-+
+ 
+   disabled = pythonOlder "3.7";
+ 
+@@ -20,14 +21,15 @@ buildPythonPackage rec {
+     owner = "Sholofly";
+     repo = "geocachingapi-python";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-C4nj4KFEwsY5V5f0Q1x+9sD8Ihz5m7b3jg2pOyB/pDg=";
++    hash = "sha256-zme1jqn3qtoo39zyj4dKxt9M7gypMqJu0bfgY1iYhjs=";
+   };
+ 
+-  nativeBuildInputs = [ setuptools-scm ];
++  build-system = [ setuptools-scm ];
+ 
+-  propagatedBuildInputs = [
 +  dependencies = [
-+    numpy
-+    scipy
-+  ];
-+
-+  #
-+  doCheck = false;
-+
-+  pythonImportsCheck = [ "reverse_geocode" ];
-+
-+  meta = {
-+    description = "Reverse geocode the given latitude/longitude";
-+    homepage = "https://pypi.org/project/reverse-geocode/";
-+    license = lib.licenses.lgpl2Only;
-+    maintainers = with lib.maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index bb471da1ef51..400fe9c6d502 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -14001,6 +14001,8 @@ self: super: with self; {
+     aiohttp
+     backoff
++    reverse-geocode
+     yarl
+   ];
  
-   reuse = callPackage ../development/python-modules/reuse { };
- 
-+  reverse-geocode = callPackage ../development/python-modules/reverse-geocode { };
-+
-   rfc3339 = callPackage ../development/python-modules/rfc3339 { };
- 
-   rfc3339-validator = callPackage ../development/python-modules/rfc3339-validator { };
+@@ -39,7 +41,8 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Python API to control the Geocaching API";
+     homepage = "https://github.com/Sholofly/geocachingapi-python";
+-    license = with licenses; [ mit ];
++    changelog = "https://github.com/Sholofly/geocachingapi-python/releases/tag/${version}";
++    license = licenses.mit;
+     maintainers = with maintainers; [ fab ];
+   };
+ }

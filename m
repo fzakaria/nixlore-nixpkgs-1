@@ -1,13 +1,13 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "oddlama" <oddlama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/actual: init at 24.10.1
-Date: Sun, 15 Dec 2024 10:27:15 +0000
-Message-ID: <347825.rc1885646135@nixpkgs.nixlore.dev>
-In-Reply-To: <347825.patch.3bbabb4932e2@nixpkgs.nixlore.dev>
-References: <347825@nixpkgs.nixlore.dev> <347825.patch.3bbabb4932e2@nixpkgs.nixlore.dev>
+Date: Sun, 15 Dec 2024 12:18:21 +0000
+Message-ID: <347825.rc1885684623@nixpkgs.nixlore.dev>
+In-Reply-To: <347825.rc1885646135@nixpkgs.nixlore.dev>
+References: <347825@nixpkgs.nixlore.dev> <347825.rc1885646135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347825#discussion_r1885646135
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347825#discussion_r1885684623
+X-GitHub-Login: oddlama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +      yarn config set --json supportedArchitectures "$SUPPORTED_ARCHITECTURES"
 > +      yarn
 
-Unfortunately this will only build the native libraries for the current platform, meaning the content hash will vary (as seen by ofborg).
+The solution would be to use `fetchYarnDeps` but we can't since it doesn't support v2/berry lockfiles yet. So i guess the best workaround we have is to set the output hash conditionally, at least this is what is done in the grafana build which also does that.
 
-I already tried to fix it (by building in the package derivation), but couldn't make it work.
+I guess this will make updates a bit more tedious, but we probably have no other choice.

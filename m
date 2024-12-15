@@ -1,15 +1,15 @@
-From: "kpcyrd" <kpcyrd@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] spytrap-adb: init at 0.3.3
-Date: Sun, 15 Dec 2024 13:09:45 +0000
-Message-ID: <362940.c2543868298@nixpkgs.nixlore.dev>
-In-Reply-To: <362940@nixpkgs.nixlore.dev>
-References: <362940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] GNOME updates 2024-12-07
+Date: Sun, 15 Dec 2024 13:53:56 +0000
+Message-ID: <362830.c2543883151@nixpkgs.nixlore.dev>
+In-Reply-To: <362830@nixpkgs.nixlore.dev>
+References: <362830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362940#issuecomment-2543868298
-X-GitHub-Login: kpcyrd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362830#issuecomment-2543883151
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Friendly ping, is there anything I can do here? :)
+@jtojnar: I made a PR with manual cherry-picks here: https://github.com/NixOS/nixpkgs/pull/365374

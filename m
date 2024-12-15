@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "ilyagr" <ilyagr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `rootfs-builder` omits `/usr/lib/gcc` directory from FHSEnv
-Date: Sun, 15 Dec 2024 07:58:41 +0000
-Message-ID: <365267.c2543544138@nixpkgs.nixlore.dev>
-In-Reply-To: <365267@nixpkgs.nixlore.dev>
-References: <365267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rclone: use tag in version output to match upstream pre build binaries
+Date: Sun, 15 Dec 2024 08:01:22 +0000
+Message-ID: <365264.c2543545659@nixpkgs.nixlore.dev>
+In-Reply-To: <365264@nixpkgs.nixlore.dev>
+References: <365264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365267#issuecomment-2543544138
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365264#issuecomment-2543545659
+X-GitHub-Login: ilyagr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`libgcc` does not contain `lib/gcc` though? It only contains `lib/libgcc_s.so.1`.
+I double-checked that this compiles and adds the `v` to `rclone version` as expected, via `nix shell github:NixOS/nixpkgs/79485aa5919759a611a36851948f9bc24e52ff34#rclone` (not sure what the "official" way to do it is, but I'm hoping the CI will take care of the rest).

@@ -1,40 +1,40 @@
 From: "qubitnano" <146656568+qubitnano@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.pydantic-core: fix aarch64-linux cross compilation
-Date: Sun, 15 Dec 2024 19:28:37 +0000
-Message-ID: <365422.patch.aa788a5f1fc8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.watchfiles: fix aarch64-linux cross compilation
+Date: Sun, 15 Dec 2024 19:28:38 +0000
+Message-ID: <365422.patch.f4ee239a9878@nixpkgs.nixlore.dev>
 In-Reply-To: <365422@nixpkgs.nixlore.dev>
 References: <365422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365422/commits/aa788a5f1fc898f7081135c63aa29bff930741bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365422/commits/f4ee239a9878c6ad9afb9880627af8a3f7c5ce8a
 X-GitHub-Login: qubitnano
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pydantic-core/default.nix | 4 ++++
+ pkgs/development/python-modules/watchfiles/default.nix | 4 ++++
  1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/python-modules/pydantic-core/default.nix b/pkgs/development/python-modules/pydantic-core/default.nix
-index 9e71bbec8a87..cefbc3baf9b4 100644
---- a/pkgs/development/python-modules/pydantic-core/default.nix
-+++ b/pkgs/development/python-modules/pydantic-core/default.nix
-@@ -13,6 +13,7 @@
-   pytest-timeout,
-   pytest-mock,
-   dirty-equals,
+diff --git a/pkgs/development/python-modules/watchfiles/default.nix b/pkgs/development/python-modules/watchfiles/default.nix
+index 705be5e6c047..469bd8216f89 100644
+--- a/pkgs/development/python-modules/watchfiles/default.nix
++++ b/pkgs/development/python-modules/watchfiles/default.nix
+@@ -14,6 +14,7 @@
+   pytestCheckHook,
+   CoreServices,
+   libiconv,
 +  python,
  }:
  
- let
-@@ -36,6 +37,9 @@ let
-       hash = "sha256-kY+XSiwfh1ao0vvqz1M23CONeh/T8uN8YpHf/GOphTk=";
-     };
+ buildPythonPackage rec {
+@@ -35,6 +36,9 @@ buildPythonPackage rec {
+     outputHashes."notify-6.1.1" = "sha256-lT3R5ZQpjx52NVMEKTTQI90EWT16YnbqphqvZmNpw/I=";
+   };
  
-+    # Fixes cross compilation to aarch64-linux
-+    maturinBuildFlags = [ "--interpreter ${python.executable}" ];
++  # Fixes cross compilation to aarch64-linux
++  maturinBuildFlags = [ "--interpreter ${python.executable}" ];
 +
-     nativeBuildInputs = [
-       cargo
-       rustPlatform.cargoSetupHook
+   buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
+     CoreServices
+     libiconv

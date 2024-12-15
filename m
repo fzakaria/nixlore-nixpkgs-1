@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocmPackages.rocm-docs-core: 0.34.0 -> 1.11.0
-Date: Sun, 15 Dec 2024 17:46:52 +0000
-Message-ID: <277582.merged.1734284812@nixpkgs.nixlore.dev>
-In-Reply-To: <277582@nixpkgs.nixlore.dev>
-References: <277582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.torch: unroll recursive git retrieval
+Date: Sun, 15 Dec 2024 19:21:47 +0000
+Message-ID: <277789.merged.1734290507@nixpkgs.nixlore.dev>
+In-Reply-To: <277789@nixpkgs.nixlore.dev>
+References: <277789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277582
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277789
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 612838e8a864360eb7a39caca21304196eec0df8.
+Merged into master as 2bdbe4c988cd40b48253ca1f799624ca1d975ece.

@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fidgetingbits" <fidgetingbits@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_meilisearch:_1.11.1_=E2=86=92_1.11.3?=
-Date: Fri, 13 Dec 2024 15:58:46 +0000
-Message-ID: <356001.c2541758931@nixpkgs.nixlore.dev>
-In-Reply-To: <356001@nixpkgs.nixlore.dev>
-References: <356001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vmlinux-to-elf: init at 0-unstable-2024-07-20
+Date: Sun, 15 Dec 2024 12:30:20 +0000
+Message-ID: <355647.c2543855072@nixpkgs.nixlore.dev>
+In-Reply-To: <355647@nixpkgs.nixlore.dev>
+References: <355647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356001#issuecomment-2541758931
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355647#issuecomment-2543855072
+X-GitHub-Login: fidgetingbits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #364955
+This should be good for another review pass when one of you gets the chance @SuperSandro2000 @pluiedev

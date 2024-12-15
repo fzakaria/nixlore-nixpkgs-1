@@ -1,44 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] forgejo-cli: 0.1.1 -> 0.2.0
+Subject: [PATCH 0/1] [Backport release-24.11] ecapture: 0.8.10 -> 0.9.0
 Date: Sun, 15 Dec 2024 12:49:27 +0000
-Message-ID: <365356.patch.b9d27b89a2eb@nixpkgs.nixlore.dev>
-In-Reply-To: <365356@nixpkgs.nixlore.dev>
-References: <365356@nixpkgs.nixlore.dev>
+Message-ID: <365357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365356/commits/b9d27b89a2eb18396645f3d032fe13a244a3b04a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365357
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fo/forgejo-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #361082.
 
-diff --git a/pkgs/by-name/fo/forgejo-cli/package.nix b/pkgs/by-name/fo/forgejo-cli/package.nix
-index ee49edd29110..aa21a9e937dd 100644
---- a/pkgs/by-name/fo/forgejo-cli/package.nix
-+++ b/pkgs/by-name/fo/forgejo-cli/package.nix
-@@ -11,7 +11,7 @@
-   darwin,
- }:
- let
--  version = "0.1.1";
-+  version = "0.2.0";
- in
- rustPlatform.buildRustPackage {
-   pname = "forgejo-cli";
-@@ -22,10 +22,10 @@ rustPlatform.buildRustPackage {
-     owner = "Cyborus";
-     repo = "forgejo-cli";
-     rev = "v${version}";
--    hash = "sha256-367O4SpGA0gWM/IIJjIbCoi4+N/Vl58T5Jw/NVsE+7o=";
-+    hash = "sha256-rHyPncAARIPakkv2/CD1/aF2G5AS9bb3T2x8QCQWl5o=";
-   };
- 
--  cargoHash = "sha256-F7UBLqMXYS8heJs1mdmiFTHUfgoMKEb+KV4tiDsIRDY=";
-+  cargoHash = "sha256-kIOEUDJg7/08L9c/qt7NrT8U+xN3Ya5PBWPWmWj0Yx8=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/365357
+base-commit: 8126e1380db06ad5aff052bc8726bb9f03a4e0cf

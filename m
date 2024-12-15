@@ -1,16 +1,23 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "FabianRig" <FabianRig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] k3s_1_30: 1.30.5+k3s1 -> 1.30.7+k3s1
-Date: Sun, 15 Dec 2024 20:18:51 +0000
-Message-ID: <365394.c2544040943@nixpkgs.nixlore.dev>
-In-Reply-To: <365394@nixpkgs.nixlore.dev>
-References: <365394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] technitium-dns-server: undo split / re-merge library and server
+Date: Sun, 15 Dec 2024 20:20:07 +0000
+Message-ID: <365428.rc1885842229@nixpkgs.nixlore.dev>
+In-Reply-To: <365428.rc1885839675@nixpkgs.nixlore.dev>
+References: <365428@nixpkgs.nixlore.dev> <365428.rc1885839675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365394#issuecomment-2544040943
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365428#discussion_r1885842229
+X-GitHub-Login: FabianRig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CI complains on errors on the `cherry-pick`.
-A part from that, I don't see a problem here.
+> diff --git a/pkgs/by-name/te/technitium-dns-server/package.nix b/pkgs/by-name/te/technitium-dns-server/package.nix
+> @@ -29,7 +50,7 @@ buildDotnetModule rec {
+>    # move dependencies from TechnitiumLibrary to the expected directory
+>    preBuild = ''
+>      mkdir -p ../TechnitiumLibrary/bin
+> -    cp -r ${technitium-dns-server-library}/lib/${technitium-dns-server-library.pname}/* ../TechnitiumLibrary/bin/
+> +    cp -r ${technitium-library}/lib/TechnitiumLibrary/* ../TechnitiumLibrary/bin/
+
+Why do you think this might be helpful? I assume that the library will not be renamed by the original author?!

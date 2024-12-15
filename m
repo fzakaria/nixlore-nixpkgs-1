@@ -1,49 +1,29 @@
-From: "Reno Dakota" <paparodeo@proton.me>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] boxes: drop gccStdenv
-Date: Sun, 15 Dec 2024 21:48:58 +0000
-Message-ID: <365444.patch.769052299885@nixpkgs.nixlore.dev>
-In-Reply-To: <365444@nixpkgs.nixlore.dev>
-References: <365444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] replaceVarsWith: fix checkPhase with dir set
+Date: Sun, 15 Dec 2024 21:51:16 +0000
+Message-ID: <365347.rc1885895242@nixpkgs.nixlore.dev>
+In-Reply-To: <365347.rc1885863268@nixpkgs.nixlore.dev>
+References: <365347@nixpkgs.nixlore.dev> <365347.rc1885863268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365444/commits/7690522998850db15c5f65cc5314f3a1eb6cbb32
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365347#discussion_r1885895242
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-boxes compiles and runs fine with clang so no need to pin to gcc
----
- pkgs/by-name/bo/boxes/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/system/boot/stage-2.nix b/nixos/modules/system/boot/stage-2.nix
+> @@ -11,26 +11,28 @@ let
+>  
+>    useHostResolvConf = config.networking.resolvconf.enable && config.networking.useHostResolvConf;
+>  
+> -  bootStage2 = pkgs.substituteAll {
+> +  bootStage2 = pkgs.replaceVarsWith {
+>      src = ./stage-2-init.sh;
+> -    shellDebug = "${pkgs.bashInteractive}/bin/bash";
 
-diff --git a/pkgs/by-name/bo/boxes/package.nix b/pkgs/by-name/bo/boxes/package.nix
-index fcbdaf627789..476eae96fe76 100644
---- a/pkgs/by-name/bo/boxes/package.nix
-+++ b/pkgs/by-name/bo/boxes/package.nix
-@@ -1,6 +1,6 @@
- {
-   lib,
--  gccStdenv,
-+  stdenv,
-   fetchFromGitHub,
-   bison,
-   flex,
-@@ -9,7 +9,7 @@
-   ncurses,
- }:
- 
--gccStdenv.mkDerivation rec {
-+stdenv.mkDerivation rec {
-   pname = "boxes";
-   version = "2.3.1";
- 
-@@ -43,7 +43,7 @@ gccStdenv.mkDerivation rec {
-                 "GLOBALCONF=${placeholder "out"}/share/boxes/boxes-config"
-   '';
- 
--  makeFlags = [ "CC=${gccStdenv.cc.targetPrefix}cc" ];
-+  makeFlags = [ "CC=${stdenv.cc.targetPrefix}cc" ];
- 
-   installPhase = ''
-     install -Dm755 -t $out/bin out/boxes
+Introduced here: https://github.com/NixOS/nixpkgs/commit/ee163c2c8012cdc5cdd8efce06a380e38e3018d7
+
+Made ineffective here: https://github.com/NixOS/nixpkgs/commit/ac53b25f167746cff0885ee28c6a172a43b81984
+
+Things like this are my rationale for desiring the checkPhase that blows up if the thing substituted isn't there. It's so easy to keep things entangled for literal decades when they're dead as a doornail.

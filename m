@@ -1,13 +1,13 @@
-From: "ralismark" <ralismark@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.pyfdt: init at 0.3
-Date: Sun, 15 Dec 2024 07:14:01 +0000
-Message-ID: <322590.rc1885525360@nixpkgs.nixlore.dev>
+Date: Sun, 15 Dec 2024 07:16:16 +0000
+Message-ID: <322590.rc1885525996@nixpkgs.nixlore.dev>
 In-Reply-To: <322590.rc1885499256@nixpkgs.nixlore.dev>
 References: <322590@nixpkgs.nixlore.dev> <322590.rc1885499256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322590#discussion_r1885525360
-X-GitHub-Login: ralismark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322590#discussion_r1885525996
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  };
 > +
 
-`doCheck = false;` would disable the import check, would it not?
+No, that is still run.

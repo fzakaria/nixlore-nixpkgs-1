@@ -1,37 +1,27 @@
-From: =?utf-8?q?=E0=B9=82=E0=B8=97=E0=B8=AA=E0=B8=95=E0=B8=B1=E0=B8=A5?= <toastal@posteo.net>
+From: "woffs" <woffs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] allow the ability to skip the database
-Date: Sun, 15 Dec 2024 11:41:53 +0000
-Message-ID: <365342.patch.3284305eb31c@nixpkgs.nixlore.dev>
-In-Reply-To: <365342@nixpkgs.nixlore.dev>
-References: <365342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] frr: 10.1 -> 10.2.1, libyang: 2.1.148 -> 3.4.2
+Date: Sun, 15 Dec 2024 11:51:51 +0000
+Message-ID: <365164.rc1885677208@nixpkgs.nixlore.dev>
+In-Reply-To: <365164.patch.bb868d767431@nixpkgs.nixlore.dev>
+References: <365164@nixpkgs.nixlore.dev> <365164.patch.bb868d767431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365342/commits/3284305eb31c89291fee4a1e17e97df7cbe820a3
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365164#discussion_r1885677208
+X-GitHub-Login: woffs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/biboumi.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/fr/frr/package.nix b/pkgs/by-name/fr/frr/package.nix
+> @@ -86,23 +85,15 @@ lib.warnIf (!(stdenv.buildPlatform.canExecute stdenv.hostPlatform))
+> [...]
+>      rev = "${finalAttrs.pname}-${finalAttrs.version}";
+> -    hash = "sha256-pmFdxL8QpyXvpX2YiSOZ+KIoNaj1OOH6/qnVAWZLE9s=";
+> +    hash = "sha256-X0pyV7pvFcSyrBM2c3wQyBfGoZBtTBB31zIJoyBKEsY=";
+>    };
+>  
+> -  patches = [
+> -    (fetchpatch {
+> -      name = "CVE-2024-44070.patch";
 
-diff --git a/nixos/modules/services/networking/biboumi.nix b/nixos/modules/services/networking/biboumi.nix
-index cb083bdd8b9f..ec28cadd8da2 100644
---- a/nixos/modules/services/networking/biboumi.nix
-+++ b/nixos/modules/services/networking/biboumi.nix
-@@ -64,10 +64,13 @@ in
-             '';
-           };
-           options.db_name = lib.mkOption {
--            type = with lib.types; either path str;
-+            type = with lib.types; nullOr (either path str);
-             default = "${stateDir}/biboumi.sqlite";
-             description = ''
-               The name of the database to use.
-+
-+              Set it to null and use [credentialsFile](#opt-services.biboumi.credentialsFile)
-+              if you do not want this connection string to go into the Nix store.
-             '';
-             example = "postgresql://user:secret@localhost";
-           };
+This patch/commit seems not to be included in 10.2, and I don't find CVE-2024-44070 at all in upstream commit messages. I don't know much about what is upstream doing here, though.

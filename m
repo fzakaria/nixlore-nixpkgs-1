@@ -1,17 +1,15 @@
-From: "j1nxie" <j1nxie@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ntfs2btrfs: set updateScript
-Date: Sun, 15 Dec 2024 12:54:15 +0000
-Message-ID: <365081.r2504550467@nixpkgs.nixlore.dev>
-In-Reply-To: <365081@nixpkgs.nixlore.dev>
-References: <365081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.11] lockbook: init at 0.9.15
+Date: Sun, 15 Dec 2024 12:54:25 +0000
+Message-ID: <365064.merged.1734267265@nixpkgs.nixlore.dev>
+In-Reply-To: <365064@nixpkgs.nixlore.dev>
+References: <365064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365081#pullrequestreview-2504550467
-X-GitHub-Login: j1nxie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365064
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: j1nxie <j1nxie@users.noreply.github.com>
+Merged into release-24.11 as 019d0f5c1012e664a6fdf9a699c1eec4b46da767.

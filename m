@@ -1,15 +1,15 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ecapture: 0.8.10 -> 0.9.0
-Date: Sun, 15 Dec 2024 12:20:50 +0000
-Message-ID: <361082.c2543852020@nixpkgs.nixlore.dev>
+Date: Sun, 15 Dec 2024 12:25:29 +0000
+Message-ID: <361082.c2543853448@nixpkgs.nixlore.dev>
 In-Reply-To: <361082@nixpkgs.nixlore.dev>
 References: <361082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361082#issuecomment-2543852020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361082#issuecomment-2543853448
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build ecapture
+Have you tested functionality?

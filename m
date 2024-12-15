@@ -1,32 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.yalexs-ble: 2.5.4 -> 2.5.5
-Date: Sun, 15 Dec 2024 09:33:04 +0000
-Message-ID: <365323.c2543646659@nixpkgs.nixlore.dev>
-In-Reply-To: <365323@nixpkgs.nixlore.dev>
-References: <365323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.nox: apply backport for wntrblm/nox#903
+Date: Sun, 15 Dec 2024 09:36:34 +0000
+Message-ID: <365251.merged.1734255394@nixpkgs.nixlore.dev>
+In-Reply-To: <365251@nixpkgs.nixlore.dev>
+References: <365251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365323#issuecomment-2543646659
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365251
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 365323`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 7 packages built:
-
-- home-assistant-component-tests.august
-- home-assistant-component-tests.yale
-- home-assistant-component-tests.yalexs_ble
-- python311Packages.yalexs-ble
-- python311Packages.yalexs-ble.dist
-- python312Packages.yalexs-ble
-- python312Packages.yalexs-ble.dist
+Merged into staging-next as 1879ba3ffdc799ffe8bbc04f0eeb93e42e0bf7b7.

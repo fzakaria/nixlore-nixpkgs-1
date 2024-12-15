@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update request: conda 4.11.0 -> 24.5.0
-Date: Mon, 09 Dec 2024 12:36:53 +0000
-Message-ID: <325622.closed.1733747813@nixpkgs.nixlore.dev>
-In-Reply-To: <325622@nixpkgs.nixlore.dev>
-References: <325622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unar: 1.10.7 -> 1.10.8
+Date: Sun, 15 Dec 2024 18:10:24 +0000
+Message-ID: <325790.merged.1734286224@nixpkgs.nixlore.dev>
+In-Reply-To: <325790@nixpkgs.nixlore.dev>
+References: <325790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325622
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325790
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as a17ed415fbeb66d4cfe6fec9e5c839430267afde.

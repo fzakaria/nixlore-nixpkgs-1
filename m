@@ -1,15 +1,16 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "themg95" <themg95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] inputmodule: init inputmodule-control (pkg), init inputmodule (module)
-Date: Fri, 13 Dec 2024 16:19:11 +0000
-Message-ID: <307293.merged.1734106751@nixpkgs.nixlore.dev>
-In-Reply-To: <307293@nixpkgs.nixlore.dev>
-References: <307293@nixpkgs.nixlore.dev>
+Subject: Re: protonvpn-gui: timeout
+Date: Sun, 15 Dec 2024 14:06:58 +0000
+Message-ID: <307462.c2543887873@nixpkgs.nixlore.dev>
+In-Reply-To: <307462@nixpkgs.nixlore.dev>
+References: <307462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307293
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/307462#issuecomment-2543887873
+X-GitHub-Login: themg95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7534f2428edb4588da17c17959868d0a3c6daf9a.
+@Steinhagen I've attached my logs below. The logs show me attempting to connect to WireGuard, OpenVPN (TCP) and OpenVPN (UDP) in order.
+[vpn-app.log](https://github.com/user-attachments/files/18140656/vpn-app.log)

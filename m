@@ -1,42 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.commoncode: 32.0.0 -> 32.1.0
-Date: Sun, 15 Dec 2024 22:09:29 +0000
-Message-ID: <365447.patch.88e6208a0cc6@nixpkgs.nixlore.dev>
-In-Reply-To: <365447@nixpkgs.nixlore.dev>
-References: <365447@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/doc: update the status of Intel Graphics
+Date: Sun, 15 Dec 2024 22:09:37 +0000
+Message-ID: <365448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365447/commits/88e6208a0cc6e61e20db25a007c71fb407b25132
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365448
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/commoncode/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+"Fixes" issue #342763
 
-diff --git a/pkgs/development/python-modules/commoncode/default.nix b/pkgs/development/python-modules/commoncode/default.nix
-index 3e8c1eb0182e..dcb222a9f530 100644
---- a/pkgs/development/python-modules/commoncode/default.nix
-+++ b/pkgs/development/python-modules/commoncode/default.nix
-@@ -17,7 +17,7 @@
- 
- buildPythonPackage rec {
-   pname = "commoncode";
--  version = "32.0.0";
-+  version = "32.1.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -25,8 +25,8 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "nexB";
-     repo = "commoncode";
--    rev = "refs/tags/v${version}";
--    hash = "sha256-yqvsBJHrxVkSqp3QnYmHDJr3sef/g4pkSlkSioYuOc4=";
-+    tag = "v${version}";
-+    hash = "sha256-TzQmAJlgcHaarUhicIH4EbOIn+3feu43QQlLq+Z5ERA=";
-   };
- 
-   dontConfigure = true;
+xf86-video-intel is now incompatible with the latest Mesa: it may fix screen tearing, but this is not really worth the other downsides, so we should stop recommending it.
+
+We recommend `modesetting` unless the GPU is so old to be unsupported, and mention picom if screen tearing is too bad. Hopefully the next Xorg release will fix this.
+
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Built manual with `nix build -f nixos/release.nix manual.x86_64-linux` and inspected output
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/365448
+base-commit: e692059d778e3262cc5df504324d31049e4c2743

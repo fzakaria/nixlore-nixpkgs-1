@@ -1,12 +1,12 @@
 From: "lucc" <lucc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python313Packages.standard-mailcap: init at 3.13.0
-Date: Sun, 15 Dec 2024 22:17:59 +0000
-Message-ID: <365443.rc1885904335@nixpkgs.nixlore.dev>
-In-Reply-To: <365443.rc1885900109@nixpkgs.nixlore.dev>
-References: <365443@nixpkgs.nixlore.dev> <365443.rc1885900109@nixpkgs.nixlore.dev>
+Date: Sun, 15 Dec 2024 22:19:08 +0000
+Message-ID: <365443.rc1885904818@nixpkgs.nixlore.dev>
+In-Reply-To: <365443.rc1885900209@nixpkgs.nixlore.dev>
+References: <365443@nixpkgs.nixlore.dev> <365443.rc1885900209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365443#discussion_r1885904335
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365443#discussion_r1885904818
 X-GitHub-Login: lucc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  disabled = pythonOlder "3.13";
 > +  src = fetchPypi {
 
-pyproject=true is in line 17. Did you miss it or do you want it further at the top?
+But the github repo has many subfolders with different "dead batteries" in each subfolder. So I would have to pull one subfolder from the github repo. Is that still preferred?

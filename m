@@ -1,15 +1,22 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] datovka: 4.24.1 -> 4.24.2
-Date: Sun, 15 Dec 2024 18:23:28 +0000
-Message-ID: <362230.merged.1734287008@nixpkgs.nixlore.dev>
-In-Reply-To: <362230@nixpkgs.nixlore.dev>
-References: <362230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvidia-container-toolkit: add `suppressNvidiaDriverAssertion` option
+Date: Sun, 15 Dec 2024 19:08:21 +0000
+Message-ID: <362197.rc1885813096@nixpkgs.nixlore.dev>
+In-Reply-To: <362197.patch.6f481dc218ff@nixpkgs.nixlore.dev>
+References: <362197@nixpkgs.nixlore.dev> <362197.patch.6f481dc218ff@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362230
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362197#discussion_r1885813096
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fd1ef6dd4f6f435f6d586eba318e9a559459683a.
+> diff --git a/nixos/modules/services/hardware/nvidia-container-toolkit/default.nix b/nixos/modules/services/hardware/nvidia-container-toolkit/default.nix
+> @@ -37,6 +37,15 @@
+>          '';
+>        };
+>  
+> +      noNvidiaDriverAssertion = lib.mkOption {
+
+Maybe something more specific like `useExternalNvidiaDriver` or so?

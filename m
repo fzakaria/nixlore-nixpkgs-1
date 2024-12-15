@@ -1,17 +1,39 @@
-From: "timschumi" <timschumi@users.noreply.github.com>
+From: "Moraxyc" <i@qaq.li>
 To: nixpkgs@nixlore.dev
-Subject: Re: `rootfs-builder` omits `/usr/lib/gcc` directory from FHSEnv
+Subject: [PATCH 4/7] python312Packages.mcdreforged: add updateScript
 Date: Sun, 15 Dec 2024 13:51:22 +0000
-Message-ID: <365267.c2543882305@nixpkgs.nixlore.dev>
-In-Reply-To: <365267@nixpkgs.nixlore.dev>
-References: <365267@nixpkgs.nixlore.dev>
+Message-ID: <365373.patch.7aac4f4921d7@nixpkgs.nixlore.dev>
+In-Reply-To: <365373@nixpkgs.nixlore.dev>
+References: <365373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365267#issuecomment-2543882305
-X-GitHub-Login: timschumi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365373/commits/7aac4f4921d7416be1ed6ec0e8598ebbe202e404
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is probably getting a bit off-topic, but is there a notable difference between `libgcc` and `libgcc.out` in this context? According to the [stdenv definition](https://github.com/NixOS/nixpkgs/blob/master/pkgs/stdenv/generic/check-meta.nix#L464-L482) and [the documentation](https://nixos.org/manual/nixpkgs/unstable/#chap-multiple-output) the installed outputs should default to `out` and `man`, given that `bin` is not available on `libgcc`.
+---
+ pkgs/development/python-modules/mcdreforged/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-As for this issue in particular, I suppose it has shifted from "broken behavior" to "undocumented behavior change"
+diff --git a/pkgs/development/python-modules/mcdreforged/default.nix b/pkgs/development/python-modules/mcdreforged/default.nix
+index c86318481bcf..6fe6d1dafcdd 100644
+--- a/pkgs/development/python-modules/mcdreforged/default.nix
++++ b/pkgs/development/python-modules/mcdreforged/default.nix
+@@ -16,6 +16,7 @@
+   pathspec,
+   pytestCheckHook,
+   versionCheckHook,
++  nix-update-script,
+ }:
+ 
+ buildPythonPackage rec {
+@@ -53,6 +54,8 @@ buildPythonPackage rec {
+ 
+   versionCheckProgramArg = [ "--version" ];
+ 
++  passthru.updateScript = nix-update-script { };
++
+   meta = {
+     description = "Rewritten version of MCDaemon, a python tool to control your Minecraft server";
+     homepage = "https://mcdreforged.com";

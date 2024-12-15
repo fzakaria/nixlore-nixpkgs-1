@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixVersions.nix_2_24: 2.24.10 -> 2.24.11
-Date: Sun, 15 Dec 2024 10:54:19 +0000
-Message-ID: <364176.c2543821239@nixpkgs.nixlore.dev>
-In-Reply-To: <364176@nixpkgs.nixlore.dev>
-References: <364176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixVersions.nix_2_25: 2.25.2 -> 2.25.3
+Date: Sun, 15 Dec 2024 11:01:37 +0000
+Message-ID: <364175.merged.1734260497@nixpkgs.nixlore.dev>
+In-Reply-To: <364175@nixpkgs.nixlore.dev>
+References: <364175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364176#issuecomment-2543821239
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364175
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-24.11 with exitcode 1
+Merged into master as f5a372cf95ae1ee305a087c70d0a3f4374370fbf.

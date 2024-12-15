@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "devhell" <devhell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnutls: fixup tpm support
-Date: Sun, 15 Dec 2024 08:15:39 +0000
-Message-ID: <363705.c2543551922@nixpkgs.nixlore.dev>
-In-Reply-To: <363705@nixpkgs.nixlore.dev>
-References: <363705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tinty: init at 0.23.0
+Date: Sun, 15 Dec 2024 09:50:30 +0000
+Message-ID: <363568.c2543691340@nixpkgs.nixlore.dev>
+In-Reply-To: <363568@nixpkgs.nixlore.dev>
+References: <363568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363705#issuecomment-2543551922
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363568#issuecomment-2543691340
+X-GitHub-Login: devhell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure what `tpmSupport = true` is supposed to do on non-Linux, but I guess noone cares really.
+Awesome, thanks @pluiedev!

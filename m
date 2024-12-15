@@ -1,46 +1,42 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] weston: add patch allowing neatvnc 0.9.0
-Date: Sun, 15 Dec 2024 00:40:56 +0000
-Message-ID: <365270.patch.95590e9c1e7f@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] nats-top: 0.6.2 -> 0.6.3
+Date: Sun, 15 Dec 2024 00:40:57 +0000
+Message-ID: <365270.patch.22af71fab67b@nixpkgs.nixlore.dev>
 In-Reply-To: <365270@nixpkgs.nixlore.dev>
 References: <365270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365270/commits/95590e9c1e7fd28aeb1b7d9c3cb5fa3bf69ebf65
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365270/commits/22af71fab67b15e86d906ba3d1d6777aa2c546ac
 X-GitHub-Login: alexnils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/we/weston/package.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ pkgs/by-name/na/nats-top/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/we/weston/package.nix b/pkgs/by-name/we/weston/package.nix
-index 6d3029025e55..38ffb0112b98 100644
---- a/pkgs/by-name/we/weston/package.nix
-+++ b/pkgs/by-name/we/weston/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchurl,
-+  fetchpatch2,
-   meson,
-   ninja,
-   pkg-config,
-@@ -55,6 +56,15 @@ stdenv.mkDerivation rec {
-     hash = "sha256-qBUFBbEmpZ33gf6MMMjm+H2nAT4XkDnrhEpbu8x8ebM=";
+diff --git a/pkgs/by-name/na/nats-top/package.nix b/pkgs/by-name/na/nats-top/package.nix
+index cb24d0fe98d7..bd0bd9dc56cf 100644
+--- a/pkgs/by-name/na/nats-top/package.nix
++++ b/pkgs/by-name/na/nats-top/package.nix
+@@ -8,16 +8,16 @@
+ 
+ buildGoModule rec {
+   pname = "nats-top";
+-  version = "0.6.2";
++  version = "0.6.3";
+ 
+   src = fetchFromGitHub {
+     owner = "nats-io";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-zOo+f4NVFvx9deV1QY7mCi6Q0EJRMRwPu12maFDlnCU=";
++    hash = "sha256-NOU0U1hyP9FCSLK0ulf28cx1K0/KWKQd+t3KtaVqWWo=";
    };
  
-+  patches = [
-+    (fetchpatch2 {
-+      # vnc: Allow neatvnc in version 0.9.0
-+      # https://gitlab.freedesktop.org/wayland/weston/-/merge_requests/1649
-+      url = "https://gitlab.freedesktop.org/wayland/weston/-/commit/b4386289d614f26e89e1c6eb17e048826e925ed1.patch";
-+      hash = "sha256-mkIOup44C9Kp42tFMXz8Sis4URmPi4t605MQG672nJU=";
-+    })
-+  ];
-+
-   depsBuildBuild = [ pkg-config ];
-   nativeBuildInputs = [
-     meson
+-  vendorHash = "sha256-oPapBYm3gJtPpVP0lmsVijAdjK6M8/kOx/7QIeInOlM=";
++  vendorHash = "sha256-BQzOlX7Zrtlcd6+O92JoouzC1QCCbgRAeJoYn/runYA=";
+ 
+   ldflags = [
+     "-s"

@@ -1,50 +1,53 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/30] gnome-secrets: 9.6 -> 10.3
-Date: Sun, 15 Dec 2024 13:52:01 +0000
-Message-ID: <365374.patch.aa628dff5e56@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_14/30]_gnome-control-center:_47.1.1_=E2=86=92_47.2?=
+Date: Sun, 15 Dec 2024 13:52:02 +0000
+Message-ID: <365374.patch.a531bc0c7cd3@nixpkgs.nixlore.dev>
 In-Reply-To: <365374@nixpkgs.nixlore.dev>
 References: <365374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365374/commits/aa628dff5e563ec8a396fbfb5de439b68c62b8c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365374/commits/a531bc0c7cd3773c92acd6ee779f95a8c78119d9
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 60ea1e34e590b2e43696147f685e7c9864493c79)
----
- pkgs/by-name/gn/gnome-secrets/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+https://gitlab.gnome.org/GNOME/gnome-control-center/-/compare/47.1.1...47.2
 
-diff --git a/pkgs/by-name/gn/gnome-secrets/package.nix b/pkgs/by-name/gn/gnome-secrets/package.nix
-index fe11ececd611..26bee490ac4a 100644
---- a/pkgs/by-name/gn/gnome-secrets/package.nix
-+++ b/pkgs/by-name/gn/gnome-secrets/package.nix
-@@ -18,7 +18,7 @@
+* gst-plugins-bad no longer needed:
+  https://gitlab.gnome.org/GNOME/gnome-control-center/-/commit/625f1e7a4ef87ed02e14605b567f98217f01a3e1
+  https://gitlab.gnome.org/GNOME/gnome-control-center/-/commit/dd4e25ab6983230238e923e71c6695f158fb7113
+
+(cherry picked from commit c7905a1531809709089e93bd06c990f3cb8260c6)
+---
+ pkgs/by-name/gn/gnome-control-center/package.nix | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/gn/gnome-control-center/package.nix b/pkgs/by-name/gn/gnome-control-center/package.nix
+index 9600b529c888..090250d0cd23 100644
+--- a/pkgs/by-name/gn/gnome-control-center/package.nix
++++ b/pkgs/by-name/gn/gnome-control-center/package.nix
+@@ -74,11 +74,11 @@
  
- python3Packages.buildPythonApplication rec {
-   pname = "gnome-secrets";
--  version = "9.6";
-+  version = "10.3";
-   format = "other";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "gnome-control-center";
+-  version = "47.1.1";
++  version = "47.2";
  
-   src = fetchFromGitLab {
-@@ -26,7 +26,7 @@ python3Packages.buildPythonApplication rec {
-     owner = "World";
-     repo = "secrets";
-     rev = version;
--    hash = "sha256-iF2AQYAwwIr/sCZUz1pdqEa74DH4y4Nts6aJj3mS2f4=";
-+    hash = "sha256-UcTLngBVp5L8Y1LmBxoxPuH5Zag2YfHA2Y+ByPBkh8A=";
+   src = fetchurl {
+     url = "mirror://gnome/sources/gnome-control-center/${lib.versions.major finalAttrs.version}/gnome-control-center-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-BR/UBXFX9LIzcBP778luPRKWVOP8lg1ISdNUJSQAvnc=";
++    hash = "sha256-Q0oyLcN0OFi4nYFl2J+J3AWWi2t740AJRM7UJxJQ0+k=";
    };
  
-   nativeBuildInputs = [
-@@ -55,7 +55,7 @@ python3Packages.buildPythonApplication rec {
-     pyotp
-     validators
-     yubico
--    zxcvbn
-+    zxcvbn-rs-py
+   patches = [
+@@ -151,9 +151,6 @@ stdenv.mkDerivation (finalAttrs: {
+     # For animations in Mouse panel.
+     gst_all_1.gst-plugins-base
+     gst_all_1.gst-plugins-good
+-    # vp9alphadecodebin, observed from GST_DEBUG="*:3" warnings.
+-    # https://github.com/NixOS/nixpkgs/pull/333911#issuecomment-2409233470
+-    gst_all_1.gst-plugins-bad
    ];
  
-   # Prevent double wrapping, let the Python wrapper use the args in preFixup.
+   nativeCheckInputs = [

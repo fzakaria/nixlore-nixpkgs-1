@@ -1,50 +1,54 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/35] python312Packages.oralb-ble: migrate to pytest-cov-stub
-Date: Sun, 15 Dec 2024 11:13:10 +0000
-Message-ID: <365338.patch.bcb8ca139a5d@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/35] python312Packages.govee-ble: migrate to pytest-cov-stub
+Date: Sun, 15 Dec 2024 11:13:11 +0000
+Message-ID: <365338.patch.74bd4b9fe610@nixpkgs.nixlore.dev>
 In-Reply-To: <365338@nixpkgs.nixlore.dev>
 References: <365338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365338/commits/bcb8ca139a5d92cfe0d0c8271eafc7a3f275225b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365338/commits/74bd4b9fe610b4120dcc0714c3d4378d1992ccc9
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/oralb-ble/default.nix | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/govee-ble/default.nix | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/oralb-ble/default.nix b/pkgs/development/python-modules/oralb-ble/default.nix
-index 8a8b82ff9ef3..22498f872d6d 100644
---- a/pkgs/development/python-modules/oralb-ble/default.nix
-+++ b/pkgs/development/python-modules/oralb-ble/default.nix
-@@ -9,6 +9,7 @@
+diff --git a/pkgs/development/python-modules/govee-ble/default.nix b/pkgs/development/python-modules/govee-ble/default.nix
+index 840c0d0ae65f..49ceb0c1d124 100644
+--- a/pkgs/development/python-modules/govee-ble/default.nix
++++ b/pkgs/development/python-modules/govee-ble/default.nix
+@@ -6,6 +6,7 @@
+   fetchFromGitHub,
    home-assistant-bluetooth,
    poetry-core,
-   pytest-asyncio,
 +  pytest-cov-stub,
    pytestCheckHook,
    pythonOlder,
- }:
-@@ -27,11 +28,6 @@ buildPythonPackage rec {
-     hash = "sha256-e6L8HXpqOAHnEktIJ1N1atC5QXno669W3c/S7cISa48=";
+   sensor-state-data,
+@@ -25,11 +26,6 @@ buildPythonPackage rec {
+     hash = "sha256-w21paR1VTV/ZFnl9SKkJmFFDZMPgA3d7P6blceVvnVk=";
    };
  
 -  postPatch = ''
 -    substituteInPlace pyproject.toml \
--      --replace-fail " --cov=oralb_ble --cov-report=term-missing:skip-covered" ""
+-      --replace-fail " --cov=govee_ble --cov-report=term-missing:skip-covered" ""
 -  '';
 -
    build-system = [ poetry-core ];
  
    dependencies = [
-@@ -44,6 +40,7 @@ buildPythonPackage rec {
- 
-   nativeCheckInputs = [
-     pytest-asyncio
-+    pytest-cov-stub
-     pytestCheckHook
+@@ -39,7 +35,10 @@ buildPythonPackage rec {
+     sensor-state-data
    ];
+ 
+-  nativeCheckInputs = [ pytestCheckHook ];
++  nativeCheckInputs = [
++    pytest-cov-stub
++    pytestCheckHook
++  ];
+ 
+   pythonImportsCheck = [ "govee_ble" ];
  

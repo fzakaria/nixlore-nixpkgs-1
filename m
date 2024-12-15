@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tiddit: init at 3.6.1
-Date: Thu, 05 Dec 2024 07:50:07 +0000
-Message-ID: <312995.merged.1733385007@nixpkgs.nixlore.dev>
-In-Reply-To: <312995@nixpkgs.nixlore.dev>
-References: <312995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloudpan189-go: init at 0.1.3
+Date: Sun, 15 Dec 2024 19:16:20 +0000
+Message-ID: <312964.merged.1734290180@nixpkgs.nixlore.dev>
+In-Reply-To: <312964@nixpkgs.nixlore.dev>
+References: <312964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312995
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312964
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 54f3a0cc7ff73a66285faac0b3ca2485c1f8ccc4.
+Merged into master as 5d3e6fd125ee1e197914dae7cccd85b9f36a9340.

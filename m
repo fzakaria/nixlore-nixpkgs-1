@@ -1,15 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "baloo" <baloo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsStatic: Allow commutation with pkgsLLVM
-Date: Sun, 15 Dec 2024 18:26:39 +0000
-Message-ID: <363855.c2543991025@nixpkgs.nixlore.dev>
-In-Reply-To: <363855@nixpkgs.nixlore.dev>
-References: <363855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnutls: fixup tpm support
+Date: Sun, 15 Dec 2024 18:28:47 +0000
+Message-ID: <363705.c2543991712@nixpkgs.nixlore.dev>
+In-Reply-To: <363705@nixpkgs.nixlore.dev>
+References: <363705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363855#issuecomment-2543991025
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363705#issuecomment-2543991712
+X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I could merge this but we also have #303849, both PR's are awaiting review and I'm not sure what we want to land. Either way, well have conflicts.
+That is actually used for provisioning an Endorsement Key with swtpm. I don’t use it myself, I have another provisioning procedure. But I see it used on macOS for testing/ci purposes.

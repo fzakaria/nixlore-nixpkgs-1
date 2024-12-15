@@ -1,47 +1,63 @@
-From: "sharpchen" <sharpchen@users.noreply.github.com>
+From: "sharpchen" <rui.chen.sharp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] powershell-editor-services: init at 4.1.0
-Date: Sun, 15 Dec 2024 08:36:16 +0000
-Message-ID: <365312@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] powershell-editor-services: init at 4.1.0
+Date: Sun, 15 Dec 2024 08:36:17 +0000
+Message-ID: <365312.patch.c0c964d8ae68@nixpkgs.nixlore.dev>
+In-Reply-To: <365312@nixpkgs.nixlore.dev>
+References: <365312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365312
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365312/commits/c0c964d8ae68a87a9dd2af578f881f44137a8ddb
 X-GitHub-Login: sharpchen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolve #349443
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../po/powershell-editor-services/package.nix | 38 +++++++++++++++++++
+ 1 file changed, 38 insertions(+)
+ create mode 100644 pkgs/by-name/po/powershell-editor-services/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/365312
-base-commit: f5d12e5ccecc50098c40bc5b72a5a38761ba567c
+diff --git a/pkgs/by-name/po/powershell-editor-services/package.nix b/pkgs/by-name/po/powershell-editor-services/package.nix
+new file mode 100644
+index 000000000000..cea882e0d8f7
+--- /dev/null
++++ b/pkgs/by-name/po/powershell-editor-services/package.nix
+@@ -0,0 +1,38 @@
++{
++  stdenvNoCC,
++  fetchzip,
++  lib,
++  powershell,
++  runtimeShell,
++}:
++stdenvNoCC.mkDerivation rec {
++  pname = "powershell-editor-services";
++  version = "4.1.0";
++
++  src = fetchzip {
++    url = "https://github.com/PowerShell/PowerShellEditorServices/releases/download/v${version}/PowerShellEditorServices.zip";
++    hash = "sha256-B6RF4RoJB+C5i6puZhfy6FZzyZ9eMo81dd0XsaIEK6Q=";
++    stripRoot = false;
++  };
++
++  installPhase = ''
++    mkdir -p $out/lib/powershell-editor-services/ $out/bin
++    mv * $out/lib/powershell-editor-services/
++    cat > $out/bin/powershell-editor-services <<EOF
++    #! ${runtimeShell} -e
++    exec ${lib.getExe' powershell "pwsh"} -noprofile -nologo -c "& '$out/lib/powershell-editor-services/PowerShellEditorServices/Start-EditorServices.ps1' \$@"
++    EOF
++    chmod +x $out/bin/powershell-editor-services
++  '';
++
++  meta = with lib; {
++    description = "Common platform for PowerShell development support in any editor or application";
++    homepage = "https://github.com/PowerShell/PowerShellEditorServices";
++    changelog = "https://github.com/PowerShell/PowerShellEditorServices/releases/tag/v${version}";
++    platforms = platforms.unix;
++    license = licenses.mit;
++    maintainers = with maintainers; [ sharpchen ];
++    mainProgram = "powershell-editor-services";
++    sourceProvenance = with sourceTypes; [ binaryBytecode ];
++  };
++}

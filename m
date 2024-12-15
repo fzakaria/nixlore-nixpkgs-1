@@ -1,25 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nix: simplify overrides, move out libgit2 patches
-Date: Sun, 15 Dec 2024 20:44:49 +0000
-Message-ID: <363834.rc1885853529@nixpkgs.nixlore.dev>
-In-Reply-To: <363834.rc1878192962@nixpkgs.nixlore.dev>
-References: <363834@nixpkgs.nixlore.dev> <363834.rc1878192962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libuv: disable flaky darwin test and enable some tests on x64 darwin
+Date: Sun, 15 Dec 2024 23:34:44 +0000
+Message-ID: <364055.c2544185123@nixpkgs.nixlore.dev>
+In-Reply-To: <364055@nixpkgs.nixlore.dev>
+References: <364055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363834#discussion_r1885853529
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364055#issuecomment-2544185123
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libgit2/default.nix b/pkgs/development/libraries/libgit2/default.nix
-> @@ -46,14 +47,31 @@ stdenv.mkDerivation (finalAttrs: {
->      "-DCMAKE_LIBRARY_PATH=${stdenv.cc.libc}/lib"
->    ];
->  
-> -  nativeBuildInputs = [ cmake python3 pkg-config ];
-> +  nativeBuildInputs = [ cmake python3 pkg-config ] ++ lib.optionals (!stdenv.hostPlatform.isWindows) [
-> +    # Needed for `git apply`; see `prePatch`
-> +    buildPackages.gitMinimal
-
-Done.
+Would be better to backport the patch — it'll be noticed when updating, whereas a manually disabled test is unlikely to be.

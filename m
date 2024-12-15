@@ -1,15 +1,15 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.uvloop: disable flaky test
-Date: Sun, 15 Dec 2024 12:58:57 +0000
-Message-ID: <358435.merged.1734267537@nixpkgs.nixlore.dev>
-In-Reply-To: <358435@nixpkgs.nixlore.dev>
-References: <358435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pymanopt: 2.2.0-unstable-2024-07-10 -> 2.2.1
+Date: Sun, 15 Dec 2024 21:40:36 +0000
+Message-ID: <358232.merged.1734298836@nixpkgs.nixlore.dev>
+In-Reply-To: <358232@nixpkgs.nixlore.dev>
+References: <358232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358435
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358232
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 436b2295ee43841b2e8a0dab2b8b34ac45199368.
+Merged into master as d2fdb4818da7e5eeef7f1f2e7e9a46ee4ce1fa7d.

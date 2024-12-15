@@ -1,39 +1,67 @@
-From: "wxt" <3264117476@qq.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ecapture: 0.8.9 -> 0.8.10
-Date: Sun, 15 Dec 2024 12:36:34 +0000
-Message-ID: <365349.patch.b2ca7fcf274c@nixpkgs.nixlore.dev>
-In-Reply-To: <365349@nixpkgs.nixlore.dev>
-References: <365349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] postgresqlPackages.pg_cron: 1.6.4 -> 1.6.5
+Date: Sun, 15 Dec 2024 12:36:38 +0000
+Message-ID: <365344.c2543857150@nixpkgs.nixlore.dev>
+In-Reply-To: <365344@nixpkgs.nixlore.dev>
+References: <365344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365349/commits/b2ca7fcf274cd42ecc072aa7c8444eff9978e839
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365344#issuecomment-2543857150
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 95fc06c959446938021835bd5054bdae64347611)
----
- pkgs/by-name/ec/ecapture/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ec/ecapture/package.nix b/pkgs/by-name/ec/ecapture/package.nix
-index 379a7d5061d8..bd29649bfb5f 100644
---- a/pkgs/by-name/ec/ecapture/package.nix
-+++ b/pkgs/by-name/ec/ecapture/package.nix
-@@ -21,13 +21,13 @@
- 
- buildGoModule rec {
-   pname = "ecapture";
--  version = "0.8.9";
-+  version = "0.8.10";
- 
-   src = fetchFromGitHub {
-     owner = "gojue";
-     repo = "ecapture";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-snq6ypEEyIVxD19pdc2qw/j6FPgmRS9l6lmdDcUljKw=";
-+    hash = "sha256-vaksl9Bt7Yu62MDGtgkFB4nhH0zdZ29JhE0ypQkuv74=";
-     fetchSubmodules = true;
-   };
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 365344`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- postgresql13JitPackages.pg_cron
+- postgresql13Packages.pg_cron
+- postgresql14JitPackages.pg_cron
+- postgresql14Packages.pg_cron
+- postgresql15JitPackages.pg_cron
+- postgresql15Packages.pg_cron
+- postgresql16JitPackages.pg_cron
+- postgresql16Packages.pg_cron
+- postgresql17JitPackages.pg_cron
+- postgresql17Packages.pg_cron
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 10 packages built:
+
+- postgresql13JitPackages.pg_cron
+- postgresql13Packages.pg_cron
+- postgresql14JitPackages.pg_cron
+- postgresql14Packages.pg_cron
+- postgresql15JitPackages.pg_cron
+- postgresql15Packages.pg_cron
+- postgresql16JitPackages.pg_cron
+- postgresql16Packages.pg_cron
+- postgresql17JitPackages.pg_cron
+- postgresql17Packages.pg_cron
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 10 packages built:
+
+- postgresql13JitPackages.pg_cron
+- postgresql13Packages.pg_cron
+- postgresql14JitPackages.pg_cron
+- postgresql14Packages.pg_cron
+- postgresql15JitPackages.pg_cron
+- postgresql15Packages.pg_cron
+- postgresql16JitPackages.pg_cron
+- postgresql16Packages.pg_cron
+- postgresql17JitPackages.pg_cron
+- postgresql17Packages.pg_cron

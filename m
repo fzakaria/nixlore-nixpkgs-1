@@ -1,43 +1,25 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "Morxemplum" <Morxemplum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] anyrun: 0-unstable-2023-12-01 -> 0-unstable-2024-11-08
-Date: Sun, 15 Dec 2024 05:27:48 +0000
-Message-ID: <365298.patch.4f8e075ba162@nixpkgs.nixlore.dev>
-In-Reply-To: <365298@nixpkgs.nixlore.dev>
-References: <365298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mcpelauncher-{client,ui-qt}: init at 1.1.2
+Date: Sun, 15 Dec 2024 05:36:27 +0000
+Message-ID: <365142.c2543456478@nixpkgs.nixlore.dev>
+In-Reply-To: <365142@nixpkgs.nixlore.dev>
+References: <365142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365298/commits/4f8e075ba1624137549196f0b95bcebeb19168b2
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365142#issuecomment-2543456478
+X-GitHub-Login: Morxemplum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/an/anyrun/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Here is some further showcase of the client and the Qt UI at work. Attached below are screenshots, and a full showcase video can be seen [here](https://youtu.be/DUt0OA5IqPk).
 
-diff --git a/pkgs/by-name/an/anyrun/package.nix b/pkgs/by-name/an/anyrun/package.nix
-index cfb7efdcc56c..5153009bde93 100644
---- a/pkgs/by-name/an/anyrun/package.nix
-+++ b/pkgs/by-name/an/anyrun/package.nix
-@@ -17,16 +17,16 @@
- 
- rustPlatform.buildRustPackage {
-   pname = "anyrun";
--  version = "0-unstable-2023-12-01";
-+  version = "0-unstable-2024-11-08";
- 
-   src = fetchFromGitHub {
-     owner = "kirottu";
-     repo = "anyrun";
--    rev = "e14da6c37337ffa3ee1bc66965d58ef64c1590e5";
--    hash = "sha256-hI9+KBShsSfvWX7bmRa/1VI20WGat3lDXmbceMZzMS4=";
-+    rev = "d2017f224b2bfd7e33573c7070e7c3e2960c7dcc";
-+    hash = "sha256-L1hLXf4IDZ0KoXbFiSNNZJ7IrReEr/J+CLt6Rl4Ea3M=";
-   };
- 
--  cargoHash = "sha256-apOQc9Z6YANoaeKcbNxBfAv7mmGFB+CagrYRPgC5wLY=";
-+  cargoHash = "sha256-DgUNSRr2Hs+GeYeR2ex8WiwotmT12G1cjSvQVK2py3c=";
- 
-   strictDeps = true;
-   enableParallelBuilding = true;
+![60841367-fde0-4eb9-96c4-1972d23375bb](https://github.com/user-attachments/assets/e464dc36-c71e-413b-a667-d5060370e1ef)
+
+![Screenshot From 2024-12-14 14-26-39](https://github.com/user-attachments/assets/affa7acd-243f-443b-ba35-9842eaca53f4)
+
+![Screenshot From 2024-12-14 14-27-00](https://github.com/user-attachments/assets/60cbe807-2e13-467a-be0c-7f8f11f685c3)
+
+![Screenshot From 2024-12-14 22-27-50](https://github.com/user-attachments/assets/a5ea2088-2154-4f41-a5a8-bf6313f79ab4)
+
+![Screenshot From 2024-12-14 22-28-16](https://github.com/user-attachments/assets/a838aa13-4ee9-49db-8a7f-d4b71b896f56)

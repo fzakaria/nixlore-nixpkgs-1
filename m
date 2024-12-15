@@ -1,17 +1,31 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.nox: apply backport for wntrblm/nox#903
-Date: Sun, 15 Dec 2024 09:25:55 +0000
-Message-ID: <365251.r2504429544@nixpkgs.nixlore.dev>
-In-Reply-To: <365251@nixpkgs.nixlore.dev>
-References: <365251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.socid-extractor: 0.0.26 -> 0.0.27
+Date: Sun, 15 Dec 2024 09:26:37 +0000
+Message-ID: <365289.c2543636011@nixpkgs.nixlore.dev>
+In-Reply-To: <365289@nixpkgs.nixlore.dev>
+References: <365289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365251#pullrequestreview-2504429544
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365289#issuecomment-2543636011
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: alyssais <alyssais@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 365289`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- maigret
+- maigret.dist
+- python311Packages.socid-extractor
+- python311Packages.socid-extractor.dist
+- python312Packages.socid-extractor
+- python312Packages.socid-extractor.dist

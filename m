@@ -1,54 +1,77 @@
-From: "lucc" <lucc@users.noreply.github.com>
+From: "Lucas Hoffmann" <lucc@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python313Packages.standard-mailcap: init at 3.13.0
-Date: Sun, 15 Dec 2024 21:45:37 +0000
-Message-ID: <365443@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python313Packages.standard-mailcap: init at 3.13.0
+Date: Sun, 15 Dec 2024 21:45:38 +0000
+Message-ID: <365443.patch.d5e921608751@nixpkgs.nixlore.dev>
+In-Reply-To: <365443@nixpkgs.nixlore.dev>
+References: <365443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365443
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365443/commits/d5e92160875179dd44f70ef517835ed79201f55c
 X-GitHub-Login: lucc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a replacement for the mailcap module from the python standard lib which was removed for python 3.13.  This package will be needed for alot to work under python 3.13.
-
-Repo: https://github.com/youknowone/python-deadlib
-PyPI: https://pypi.org/project/standard-mailcap/
-
-(There is no proper homepage)
-
-This fixes #362878.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../standard-mailcap/default.nix              | 37 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  3 ++
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/development/python-modules/standard-mailcap/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/365443
-base-commit: 8f8048f2c17ad84686619bd5e424de26e128ddba
+diff --git a/pkgs/development/python-modules/standard-mailcap/default.nix b/pkgs/development/python-modules/standard-mailcap/default.nix
+new file mode 100644
+index 000000000000..8544a7f06dd3
+--- /dev/null
++++ b/pkgs/development/python-modules/standard-mailcap/default.nix
+@@ -0,0 +1,37 @@
++{
++  buildPythonPackage,
++  fetchFromGitHub,
++  lib,
++  pytestCheckHook,
++  pythonOlder,
++  setuptools,
++}:
++
++buildPythonPackage rec {
++  pname = "standard-mailcap";
++  version = "3.13.0";
++  pyproject = true;
++
++  disabled = pythonOlder "3.13";
++
++  src = fetchFromGitHub {
++    owner = "youknowone";
++    repo = "python-deadlib";
++    tag = "v${version}";
++    hash = "sha256-9mtQi5ufxP6xRonTrFC3oWFpWLbJraAmdQYozP3evgc=";
++    sparseCheckout = [ "mailcap" ];
++  };
++
++  build-system = [ setuptools ];
++  sourceRoot = "${src.name}/mailcap";
++
++  nativeCheckInputs = [ pytestCheckHook ];
++  pythonImportsCheck = [ "mailcap" ];
++
++  meta = {
++    description = "Standard library mailcap redistribution";
++    homepage = "https://github.com/youknowone/python-deadlib";
++    license = lib.licenses.psfl;
++    maintainers = [ lib.maintainers.lucc ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 3aad48eeb4c9..6db91e8cd305 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -16749,6 +16749,9 @@ self: super: with self; {
+     else
+       null;
+ 
++  standard-mailcap =
++    if pythonOlder "3.13" then null else callPackage ../development/python-modules/standard-mailcap { };
++
+   standard-pipes =
+     if pythonAtLeast "3.13" then callPackage ../development/python-modules/standard-pipes { } else null;
+ 

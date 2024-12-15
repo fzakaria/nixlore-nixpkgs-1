@@ -1,15 +1,16 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: sleek
-Date: Sun, 15 Dec 2024 18:33:22 +0000
-Message-ID: <347108.closed.1734287602@nixpkgs.nixlore.dev>
-In-Reply-To: <347108@nixpkgs.nixlore.dev>
-References: <347108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos-rebuild: init build-image subcommand
+Date: Sun, 15 Dec 2024 23:45:08 +0000
+Message-ID: <347275.c2544193034@nixpkgs.nixlore.dev>
+In-Reply-To: <347275@nixpkgs.nixlore.dev>
+References: <347275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347108
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347275#issuecomment-2544193034
+X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Resolved the merge conflicts in release notes, didn't change anything in the code.
+Good to merge in my, arguably biased, opinion ;)

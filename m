@@ -1,50 +1,102 @@
-From: "qubitnano" <qubitnano@users.noreply.github.com>
+From: "qubitnano" <146656568+qubitnano@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] glances: fix traceback on startup, fix test_105_network_plugin_method failing on aarch64-linux
-Date: Sun, 15 Dec 2024 19:00:44 +0000
-Message-ID: <365414@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] glances: fix traceback on startup
+Date: Sun, 15 Dec 2024 19:00:45 +0000
+Message-ID: <365414.patch.fb8d7f095d6b@nixpkgs.nixlore.dev>
+In-Reply-To: <365414@nixpkgs.nixlore.dev>
+References: <365414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365414
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365414/commits/fb8d7f095d6b3912a0053ee36f9d46f128f92218
 X-GitHub-Login: qubitnano
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cherry pick two commits from develop:
-
-https://github.com/nicolargo/glances/commit/07656fd7ff67e4b189aa14ca1645c90a580d72f1 fixes traceback on launch
-https://github.com/nicolargo/glances/commit/d9725d623f7d459232c2eb7a4887080772982447 fixes test_105_network_plugin_method failing on aarch64-linux
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Traceback (most recent call last):
+File
+"/nix/store/857bk3bj8pg8jvvz7nikmxcqxvnz8k7r-glances-4.2.1/bin/.glances-wrapped",
+line 9, in <module>
+sys.exit(main())
+^^^^^^
+File
+"/nix/store/857bk3bj8pg8jvvz7nikmxcqxvnz8k7r-glances-4.2.1/lib/python3.12/site-packages/glances/__init__.py",
+line 173, in main
+start(config=core.get_config(), args=core.get_args())
+File
+"/nix/store/857bk3bj8pg8jvvz7nikmxcqxvnz8k7r-glances-4.2.1/lib/python3.12/site-packages/glances/__init__.py",
+line 121, in start
+mode.serve_forever()
+File
+"/nix/store/857bk3bj8pg8jvvz7nikmxcqxvnz8k7r-glances-4.2.1/lib/python3.12/site-packages/glances/standalone.py",
+line 186, in serve_forever
+while self.__serve_once():
+^^^^^^^^^^^^^^^^^^^
+File
+"/nix/store/857bk3bj8pg8jvvz7nikmxcqxvnz8k7r-glances-4.2.1/lib/python3.12/site-packages/glances/standalone.py",
+line 158, in __serve_once
+ret = not self.screen.update(self.stats, duration=adapted_refresh)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File
+"/nix/store/857bk3bj8pg8jvvz7nikmxcqxvnz8k7r-glances-4.2.1/lib/python3.12/site-packages/glances/outputs/glances_curses.py",
+line 1099, in update
+self.flush(stats, cs_status=cs_status)
+File
+"/nix/store/857bk3bj8pg8jvvz7nikmxcqxvnz8k7r-glances-4.2.1/lib/python3.12/site-packages/glances/outputs/glances_curses.py",
+line 1080, in flush
+self.display(stats, cs_status=cs_status)
+File
+"/nix/store/857bk3bj8pg8jvvz7nikmxcqxvnz8k7r-glances-4.2.1/lib/python3.12/site-packages/glances/outputs/glances_curses.py",
+line 521, in display
+__stat_display = self.__get_stat_display(stats, layer=cs_status)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File
+"/nix/store/857bk3bj8pg8jvvz7nikmxcqxvnz8k7r-glances-4.2.1/lib/python3.12/site-packages/glances/outputs/glances_curses.py",
+line 497, in __get_stat_display
+ret[p] = stats.get_plugin(p).get_stats_display(args=self.args,
+max_width=plugin_max_width)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File
+"/nix/store/857bk3bj8pg8jvvz7nikmxcqxvnz8k7r-glances-4.2.1/lib/python3.12/site-packages/glances/plugins/plugin/model.py",
+line 892, in get_stats_display
+ret = {'display': display_curse, 'msgdict': self.msg_curse(args,
+max_width=max_width), 'align': align_curse}
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+File
+"/nix/store/857bk3bj8pg8jvvz7nikmxcqxvnz8k7r-glances-4.2.1/lib/python3.12/site-packages/glances/plugins/network/__init__.py",
+line 308, in msg_curse
+tx = self.auto_unit(int(i['bytes_sent_rate_per_sec'] * to_bit)) + unit
+~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'bytes_sent_rate_per_sec'
 ---
+ pkgs/applications/system/glances/default.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/365414
-base-commit: e3271d31042fed675b3d9ccfc2a3f5901d20df7e
+diff --git a/pkgs/applications/system/glances/default.nix b/pkgs/applications/system/glances/default.nix
+index b06a83dab70b..9fa8f0777043 100644
+--- a/pkgs/applications/system/glances/default.nix
++++ b/pkgs/applications/system/glances/default.nix
+@@ -2,6 +2,7 @@
+   stdenv,
+   buildPythonApplication,
+   fetchFromGitHub,
++  fetchpatch,
+   isPyPy,
+   lib,
+   defusedxml,
+@@ -35,6 +36,16 @@ buildPythonApplication rec {
+     hash = "sha256-8Jm6DE3B7OQkaNwX/KwXMNZHUyvPtln8mJYaD6yzJRM=";
+   };
+ 
++  patches = [
++    # Fixes KeyError: 'bytes_sent_rate_per_sec' traceback on startup
++    # Remove on releases after 4.2.1
++    (fetchpatch {
++      name = "KeyError_bytes_sent_rate_per_sec.patch";
++      url = "https://github.com/nicolargo/glances/commit/07656fd7ff67e4b189aa14ca1645c90a580d72f1.patch";
++      hash = "sha256-laE4pYGiaLqJh1CmGYkVHsFD2/4C5t0PfTLrGPVzvEs=";
++    })
++  ];
++
+   build-system = [ setuptools ];
+ 
+   # On Darwin this package segfaults due to mismatch of pure and impure

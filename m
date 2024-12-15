@@ -1,53 +1,40 @@
-From: "benbot" <benbot@users.noreply.github.com>
+From: "htkarabulut" <htkarabulut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] makes symlinks for wgpu-native library where odin expects
-Date: Sun, 15 Dec 2024 21:56:04 +0000
-Message-ID: <365445@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_screen-pipe_0.1.48_=E2=86=92_0.2.16?=
+Date: Sun, 15 Dec 2024 21:57:53 +0000
+Message-ID: <365446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365445
-X-GitHub-Login: benbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365446
+X-GitHub-Login: htkarabulut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Odin expects the backing libraries for its `vendor` packages to exist in specific locations. For wgpu specifically, it defaults to using the static build of wgpu-native.
+## Package Information
 
-This PR adds a flag to the odin package which, when enabled, includes the correct version of wgpu-native and symlinks the library files to the locations that odin expected.
+- Package name: screen-pipe
+- Latest released version: 0.2.16
+- Current version on the unstable channel: 0.1.48
+- Current version on the stable/release channel: 0.1.48
 
-I also removed a line in wgpu-native which deleted the static wgpu-native library. It's built along with the shared library anyway. I can put that change behind a flag as well, if needed.
+## Checklist
 
-These changes are specifically for linux and scoped as such.
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
 
-## Things done
+## Notify maintainers
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+- @dit7ya [Mostly Void](https://github.com/dit7ya) <[7rat13@gmail.com](mailto:7rat13@gmail.com)>
 
 ---
 
-Add a :+1: [reaction] to [pull requests you find important].
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/365445
-base-commit: 9d941491e26ac7e82969c60a01f77427a89d572f
+GitHub: https://github.com/NixOS/nixpkgs/issues/365446

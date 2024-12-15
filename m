@@ -1,19 +1,25 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "timschumi" <timschumi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] 6.4.22 --> 6.4.25
-Date: Sun, 15 Dec 2024 12:30:48 +0000
-Message-ID: <365270.c2543855226@nixpkgs.nixlore.dev>
-In-Reply-To: <365270@nixpkgs.nixlore.dev>
-References: <365270@nixpkgs.nixlore.dev>
+Subject: Re: `rootfs-builder` omits `/usr/lib/gcc` directory from FHSEnv
+Date: Sun, 15 Dec 2024 12:33:50 +0000
+Message-ID: <365267.c2543856215@nixpkgs.nixlore.dev>
+In-Reply-To: <365267@nixpkgs.nixlore.dev>
+References: <365267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365270#issuecomment-2543855226
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365267#issuecomment-2543856215
+X-GitHub-Login: timschumi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you amend your commit message to follow [Commit conventions](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#commit-conventions)? In this case, the commit should look like this: `praat: 6.4.22 -> 6.4.25`.
+Interesting, `nix-locate` output (at least in my understanding) seems to indicate that it's directly contained, although I have seen by now that it actually specifies a `gcc` path when asked:
 
-Additionally, your PR currently targets the branch `nixos-24.11`. For changes like these you should first target `master` and then someone can add the `backport release-24.11` label to bring this change to 24.11.
+```
+$ nix-locate -w crtendS.o
+[...]
+libgcc.out  1,160 r /nix/store/xzfmarrq8x8s4ivpya24rrndqsq2ndiz-gcc-13.3.0/lib/gcc/x86_64-unknown-linux-gnu/13.3.0/crtendS.o
+[...]
+```
 
-You can change the base branch of your PR using a rebase, but make sure to mark this PR as a draft before you push your rebased changes, as it might cause mass-pings to other people. If you need more help, feel free to ask here or in any of our community channels.
+For what it's worth, replacing `libgcc` with `gcc` in the (now edited) reproducer yields the exact same result.
+The only package that works as "expected" is `gcc-unwrapped`.

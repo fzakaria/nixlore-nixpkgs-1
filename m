@@ -1,35 +1,29 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pied: init at 0.3.0
-Date: Sun, 15 Dec 2024 14:46:52 +0000
-Message-ID: <357976.rc1885728421@nixpkgs.nixlore.dev>
-In-Reply-To: <357976.patch.f14c946931a6@nixpkgs.nixlore.dev>
-References: <357976@nixpkgs.nixlore.dev> <357976.patch.f14c946931a6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vuetorrent: init at 2.18.0
+Date: Sun, 15 Dec 2024 16:54:38 +0000
+Message-ID: <358030.rc1885766089@nixpkgs.nixlore.dev>
+In-Reply-To: <358030.patch.5021abb7ecd3@nixpkgs.nixlore.dev>
+References: <358030@nixpkgs.nixlore.dev> <358030.patch.5021abb7ecd3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357976#discussion_r1885728421
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358030#discussion_r1885766089
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pi/pied/package.nix b/pkgs/by-name/pi/pied/package.nix
-> @@ -0,0 +1,43 @@
+> diff --git a/pkgs/by-name/vu/vuetorrent/package.nix b/pkgs/by-name/vu/vuetorrent/package.nix
+> @@ -0,0 +1,40 @@
 > [...]
+> +
+> +    runHook postInstall
+> +  '';
+> +
+> +  passthru.updateScript = nix-update-script { };
+> +
 > +  meta = {
-> +    description = "Piper text-to-speech voice manager for use with Speech Dispatcher";
-> +    homepage = "https://github.com/Elleo/pied";
-> +    changelog = "https://github.com/Elleo/pied/releases/tag/${src.tag}";
-> +    license = lib.licenses.gpl3Only;
-> +    maintainers = with lib.maintainers; [ genga898 ];
-> +    mainProgram = "pied";
-> +  };
+> +    description = "A full-featured BitTorrent client written in Vue";
 
 ```suggestion
-    mainProgram = "pied";
-    badPlatforms = [
-      # Silently fails in dartConfigHook
-      lib.systems.inspect.patterns.isDarwin
-    ];
-  };
+    description = "Full-featured BitTorrent client written in Vue";
 ```
-If you don't have a specific idea on how to fix the build on darwin, let's properly mark it as broken.

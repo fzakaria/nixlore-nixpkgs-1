@@ -1,15 +1,22 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dar: 2.7.15 -> 2.7.16
-Date: Sun, 15 Dec 2024 14:05:17 +0000
-Message-ID: <363766.merged.1734271517@nixpkgs.nixlore.dev>
-In-Reply-To: <363766@nixpkgs.nixlore.dev>
-References: <363766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rustls-libssl: init at 0.2.1
+Date: Sun, 15 Dec 2024 14:50:00 +0000
+Message-ID: <363932.rc1885729424@nixpkgs.nixlore.dev>
+In-Reply-To: <363932.patch.9b67b79b6e99@nixpkgs.nixlore.dev>
+References: <363932@nixpkgs.nixlore.dev> <363932.patch.9b67b79b6e99@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363766
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363932#discussion_r1885729424
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 45f735bb79fadee7e9224d370f0deb11112b7c73.
+> diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+> @@ -892,6 +892,7 @@ in {
+>    rsyncd = handleTest ./rsyncd.nix {};
+>    rsyslogd = handleTest ./rsyslogd.nix {};
+>    rtorrent = handleTest ./rtorrent.nix {};
+> +  rustls-libssl = handleTest ./rustls-libssl.nix {};
+
+You could add this to passthru.tests of the package, then ofborg will build it automatically :)

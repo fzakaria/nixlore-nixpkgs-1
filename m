@@ -1,36 +1,49 @@
-From: "qubitnano" <146656568+qubitnano@users.noreply.github.com>
+From: "qubitnano" <qubitnano@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] glances: fix test_105_network_plugin_method failing on aarch64-linux
-Date: Sun, 15 Dec 2024 19:00:46 +0000
-Message-ID: <365414.patch.d781099f1a7e@nixpkgs.nixlore.dev>
-In-Reply-To: <365414@nixpkgs.nixlore.dev>
-References: <365414@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pyqt6: build PyQT6.QtTextToSpeech
+Date: Sun, 15 Dec 2024 19:06:17 +0000
+Message-ID: <365415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365414/commits/d781099f1a7ec3cec93e767ac90363adfce8b33b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365415
 X-GitHub-Login: qubitnano
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/system/glances/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+Fixes https://github.com/NixOS/nixpkgs/issues/364086
 
-diff --git a/pkgs/applications/system/glances/default.nix b/pkgs/applications/system/glances/default.nix
-index 9fa8f0777043..9082c8cfb2ce 100644
---- a/pkgs/applications/system/glances/default.nix
-+++ b/pkgs/applications/system/glances/default.nix
-@@ -44,6 +44,13 @@ buildPythonApplication rec {
-       url = "https://github.com/nicolargo/glances/commit/07656fd7ff67e4b189aa14ca1645c90a580d72f1.patch";
-       hash = "sha256-laE4pYGiaLqJh1CmGYkVHsFD2/4C5t0PfTLrGPVzvEs=";
-     })
-+    # Fixes test_105_network_plugin_method failing on aarch64-linux
-+    # Remove on releases after 4.2.1
-+    (fetchpatch {
-+      name = "aarch64_linux-test_105_network_plugin_method.patch";
-+      url = "https://github.com/nicolargo/glances/commit/d9725d623f7d459232c2eb7a4887080772982447.patch";
-+      hash = "sha256-xLDAO8QmgvO9BnRbIs3nSROrJ2tIL9B/S/2vpS53hwQ=";
-+    })
-   ];
- 
-   build-system = [ setuptools ];
+Build PyQT6.QtTextToSpeech to fix `ImportError: cannot import name 'QTextToSpeech' from 'qt.core'` when loading the read aloud menu in calibre.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/365415
+base-commit: b8c672931965114fb37aae1ec17008e49b966d06

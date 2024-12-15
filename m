@@ -1,46 +1,65 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/35] python312Pacakges.sensirion-ble: refactor
-Date: Sun, 15 Dec 2024 11:12:59 +0000
-Message-ID: <365338.patch.e3065e63cefa@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/35] python312Packages.sensirion-ble: enable tests
+Date: Sun, 15 Dec 2024 11:13:00 +0000
+Message-ID: <365338.patch.dbf39d72a92a@nixpkgs.nixlore.dev>
 In-Reply-To: <365338@nixpkgs.nixlore.dev>
 References: <365338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365338/commits/e3065e63cefac21daa9cf7f937777507659d90ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365338/commits/dbf39d72a92af8809f7b2db8338ab068b0845396
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/sensirion-ble/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../python-modules/sensirion-ble/default.nix   | 18 ++++++++++--------
+ 1 file changed, 10 insertions(+), 8 deletions(-)
 
 diff --git a/pkgs/development/python-modules/sensirion-ble/default.nix b/pkgs/development/python-modules/sensirion-ble/default.nix
-index 8dea1faea5e9..460d9bd2b1ad 100644
+index 460d9bd2b1ad..17e583d6b0f0 100644
 --- a/pkgs/development/python-modules/sensirion-ble/default.nix
 +++ b/pkgs/development/python-modules/sensirion-ble/default.nix
-@@ -13,9 +13,9 @@
+@@ -1,13 +1,15 @@
+ {
+   lib,
++  bluetooth-data-tools,
++  bluetooth-sensor-state-data,
+   buildPythonPackage,
+   fetchFromGitHub,
+   hatchling,
+-  bluetooth-data-tools,
+-  bluetooth-sensor-state-data,
+   home-assistant-bluetooth,
+-  sensor-state-data,
++  pytest-cov-stub,
++  pytestCheckHook,
+   pythonOlder,
++  sensor-state-data,
+ }:
+ 
  buildPythonPackage rec {
-   pname = "sensirion-ble";
-   version = "0.1.1";
--  format = "pyproject";
-+  pyproject = true;
+@@ -24,11 +26,6 @@ buildPythonPackage rec {
+     hash = "sha256-VeUfrQ/1Hqs9yueUKcv/ZpCDEEy84VDcZpuTT4fXSGw=";
+   };
  
--  disabled = pythonOlder "3.8";
-+  disabled = pythonOlder "3.9";
+-  postPatch = ''
+-    substituteInPlace pyproject.toml \
+-      --replace " --cov=sensirion_ble --cov-report=term-missing:skip-covered" ""
+-  '';
+-
+   build-system = [ hatchling ];
  
-   src = fetchFromGitHub {
-     owner = "akx";
-@@ -29,9 +29,9 @@ buildPythonPackage rec {
-       --replace " --cov=sensirion_ble --cov-report=term-missing:skip-covered" ""
-   '';
+   dependencies = [
+@@ -38,6 +35,11 @@ buildPythonPackage rec {
+     sensor-state-data
+   ];
  
--  nativeBuildInputs = [ hatchling ];
-+  build-system = [ hatchling ];
++  nativeCheckInputs = [
++    pytest-cov-stub
++    pytestCheckHook
++  ];
++
+   pythonImportsCheck = [ "sensirion_ble" ];
  
--  propagatedBuildInputs = [
-+  dependencies = [
-     bluetooth-data-tools
-     bluetooth-sensor-state-data
-     home-assistant-bluetooth
+   meta = with lib; {

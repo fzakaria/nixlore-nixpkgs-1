@@ -1,17 +1,17 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Please rename calculix to calculix-ccx in order to distinguish from calculix-cgx
-Date: Tue, 10 Dec 2024 14:52:25 +0000
-Message-ID: <287052.c2531866912@nixpkgs.nixlore.dev>
-In-Reply-To: <287052@nixpkgs.nixlore.dev>
-References: <287052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos: drop scripted initrd networking
+Date: Sun, 15 Dec 2024 17:14:46 +0000
+Message-ID: <287043.c2543954022@nixpkgs.nixlore.dev>
+In-Reply-To: <287043@nixpkgs.nixlore.dev>
+References: <287043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/287052#issuecomment-2531866912
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287043#issuecomment-2543954022
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> soft bump
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-You could open a PR with the renaming. if @gebner can comment on the PR in case there are objections.
+https://discourse.nixos.org/t/systemd-networkd-cant-read-wireguard-key/57441/6

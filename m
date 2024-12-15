@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.virtio_vmmci: 0.6.0 -> 0.6.2
-Date: Sun, 15 Dec 2024 20:58:52 +0000
-Message-ID: <362447.merged.1734296332@nixpkgs.nixlore.dev>
-In-Reply-To: <362447@nixpkgs.nixlore.dev>
-References: <362447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] {folly,fizz,mvfst,wangle,fbthrift,fb303,edencommon,watchman}: 2024.11.18.00 -> 2024.12.09.00
+Date: Sun, 15 Dec 2024 21:50:48 +0000
+Message-ID: <362234.r2504757860@nixpkgs.nixlore.dev>
+In-Reply-To: <362234@nixpkgs.nixlore.dev>
+References: <362234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362447
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362234#pullrequestreview-2504757860
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9f4fa04169fa2d2a569e424bc6d918bc1349328f.
+Approved.
+
+Reviewed-by: paparodeo <paparodeo@users.noreply.github.com>

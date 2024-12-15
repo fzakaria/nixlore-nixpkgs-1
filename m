@@ -1,15 +1,34 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] anyrun: 0-unstable-2023-12-01 -> 0-unstable-2024-11-08
-Date: Sun, 15 Dec 2024 16:13:21 +0000
-Message-ID: <365298.merged.1734279201@nixpkgs.nixlore.dev>
-In-Reply-To: <365298@nixpkgs.nixlore.dev>
-References: <365298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.reverse-geocode: init at 1.6.5, python312Packages.geocachingapi: 0.2.3 -> 0.3.0
+Date: Sun, 15 Dec 2024 16:14:58 +0000
+Message-ID: <365383.c2543933760@nixpkgs.nixlore.dev>
+In-Reply-To: <365383@nixpkgs.nixlore.dev>
+References: <365383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365298
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365383#issuecomment-2543933760
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0e9a28402c7b49cc11aaa72ad03f6c43b4a3f8f2.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 365383`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 9 packages built:
+
+- home-assistant-component-tests.geocaching
+- python311Packages.geocachingapi
+- python311Packages.geocachingapi.dist
+- python311Packages.reverse-geocode
+- python311Packages.reverse-geocode.dist
+- python312Packages.geocachingapi
+- python312Packages.geocachingapi.dist
+- python312Packages.reverse-geocode
+- python312Packages.reverse-geocode.dist

@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.sourcery.sourcery: 1.24.0 -> 1.25.0
-Date: Sun, 15 Dec 2024 15:01:35 +0000
-Message-ID: <363283.merged.1734274895@nixpkgs.nixlore.dev>
-In-Reply-To: <363283@nixpkgs.nixlore.dev>
-References: <363283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyenv: 2.4.14 -> 2.4.22
+Date: Sun, 15 Dec 2024 16:22:48 +0000
+Message-ID: <363286.r2504596930@nixpkgs.nixlore.dev>
+In-Reply-To: <363286@nixpkgs.nixlore.dev>
+References: <363286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363283
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363286#pullrequestreview-2504596930
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c2e48b5fc0b99f264d5be6a2989efbe41032a864.
+Approved.
+
+Reviewed-by: tjni <tjni@users.noreply.github.com>

@@ -1,27 +1,27 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "Petingoso" <Petingoso@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] olympus{,-unwrapped}: init at 25.04.20.01
-Date: Sat, 14 Dec 2024 22:28:01 +0000
-Message-ID: <309327.rc1885409679@nixpkgs.nixlore.dev>
-In-Reply-To: <309327@nixpkgs.nixlore.dev>
-References: <309327@nixpkgs.nixlore.dev>
+Date: Sun, 15 Dec 2024 16:55:00 +0000
+Message-ID: <309327.rc1885766219@nixpkgs.nixlore.dev>
+In-Reply-To: <309327.rc1882986362@nixpkgs.nixlore.dev>
+References: <309327@nixpkgs.nixlore.dev> <309327.rc1882986362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309327#discussion_r1885409679
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309327#discussion_r1885766219
+X-GitHub-Login: Petingoso
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ol/olympus/update.sh b/pkgs/by-name/ol/olympus/update.sh
-> @@ -0,0 +1,33 @@
+> diff --git a/pkgs/by-name/ol/olympus/package.nix b/pkgs/by-name/ol/olympus/package.nix
+> @@ -0,0 +1,170 @@
 > [...]
+> +    else if wrapper != null then
+> +      wrapper
+> +    else
+> +      "";
 > +
-> +run=$(api pipelines/$pipeline_id/runs/$run_id)
-> +commit=$(echo "$run" | jq -r '.resources.repositories.self.version')
-> +version=$(echo "$run" | jq -r '.name')
-> +update-source-version $attr $version --rev=$commit
-> +
-> +"$(nix-build --attr $attr.fetch-deps --no-out-link)"
-> +nixfmt $(dirname $nix_file)/deps.nix # NixOS/nixpkgs#358025
+> +  miniinstaller-wrapper =
+> +    if miniinstallerWrapper == null then
+> +      (writeShellScript "miniinstaller-wrapper" "${miniinstaller-fhs}/bin/${miniinstaller-fhs.name} -c \"$@\"")
 
-Remove the `nixfmt` call because #361579 has been merged.
+Can you elaborate? Doesn't exec replace the shell completely? We would still need to pass the argument somehow right as `exec foobar abc` would have the issues of not actually running it.  `exec foobar -c`?  Instead?

@@ -1,25 +1,67 @@
-From: "timschumi" <timschumi@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `rootfs-builder` omits `/usr/lib/gcc` directory from FHSEnv
-Date: Sun, 15 Dec 2024 12:33:50 +0000
-Message-ID: <365267.c2543856215@nixpkgs.nixlore.dev>
-In-Reply-To: <365267@nixpkgs.nixlore.dev>
-References: <365267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] postgresqlPackages.pg_net: 0.13.0 -> 0.14.0
+Date: Sun, 15 Dec 2024 12:36:13 +0000
+Message-ID: <365345.c2543857006@nixpkgs.nixlore.dev>
+In-Reply-To: <365345@nixpkgs.nixlore.dev>
+References: <365345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365267#issuecomment-2543856215
-X-GitHub-Login: timschumi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365345#issuecomment-2543857006
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Interesting, `nix-locate` output (at least in my understanding) seems to indicate that it's directly contained, although I have seen by now that it actually specifies a `gcc` path when asked:
+## `nixpkgs-review` result
 
-```
-$ nix-locate -w crtendS.o
-[...]
-libgcc.out  1,160 r /nix/store/xzfmarrq8x8s4ivpya24rrndqsq2ndiz-gcc-13.3.0/lib/gcc/x86_64-unknown-linux-gnu/13.3.0/crtendS.o
-[...]
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-For what it's worth, replacing `libgcc` with `gcc` in the (now edited) reproducer yields the exact same result.
-The only package that works as "expected" is `gcc-unwrapped`.
+Command: `nixpkgs-review pr 365345`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- postgresql13JitPackages.pg_net
+- postgresql13Packages.pg_net
+- postgresql14JitPackages.pg_net
+- postgresql14Packages.pg_net
+- postgresql15JitPackages.pg_net
+- postgresql15Packages.pg_net
+- postgresql16JitPackages.pg_net
+- postgresql16Packages.pg_net
+- postgresql17JitPackages.pg_net
+- postgresql17Packages.pg_net
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 10 packages built:
+
+- postgresql13JitPackages.pg_net
+- postgresql13Packages.pg_net
+- postgresql14JitPackages.pg_net
+- postgresql14Packages.pg_net
+- postgresql15JitPackages.pg_net
+- postgresql15Packages.pg_net
+- postgresql16JitPackages.pg_net
+- postgresql16Packages.pg_net
+- postgresql17JitPackages.pg_net
+- postgresql17Packages.pg_net
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 10 packages built:
+
+- postgresql13JitPackages.pg_net
+- postgresql13Packages.pg_net
+- postgresql14JitPackages.pg_net
+- postgresql14Packages.pg_net
+- postgresql15JitPackages.pg_net
+- postgresql15Packages.pg_net
+- postgresql16JitPackages.pg_net
+- postgresql16Packages.pg_net
+- postgresql17JitPackages.pg_net
+- postgresql17Packages.pg_net

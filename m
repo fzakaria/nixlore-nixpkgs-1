@@ -1,46 +1,111 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/doc: update the status of Intel Graphics
-Date: Sun, 15 Dec 2024 22:09:37 +0000
-Message-ID: <365448@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/doc: update the status of Intel Graphics
+Date: Sun, 15 Dec 2024 22:09:38 +0000
+Message-ID: <365448.patch.3faf0171a036@nixpkgs.nixlore.dev>
+In-Reply-To: <365448@nixpkgs.nixlore.dev>
+References: <365448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365448
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365448/commits/3faf0171a036aa0e5782fc0b3cf3cfe5b55c8926
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-"Fixes" issue #342763
+xf86-video-intel is now incompatible with the latest Mesa: it may fix
+screen tearing, but this is not really worth the other downsides, so we
+should stop recommending it.
 
-xf86-video-intel is now incompatible with the latest Mesa: it may fix screen tearing, but this is not really worth the other downsides, so we should stop recommending it.
-
-We recommend `modesetting` unless the GPU is so old to be unsupported, and mention picom if screen tearing is too bad. Hopefully the next Xorg release will fix this.
-
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Built manual with `nix build -f nixos/release.nix manual.x86_64-linux` and inspected output
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+We recommend `modesetting` unless the GPU is so old to be unsupported,
+and mention picom is screen tearing is too bad. Hopefully the next Xorg
+release will fix this.
 ---
+ .../manual/configuration/x-windows.chapter.md | 50 +++++++------------
+ .../manual/release-notes/rl-2411.section.md   |  3 ++
+ 2 files changed, 21 insertions(+), 32 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/365448
-base-commit: e692059d778e3262cc5df504324d31049e4c2743
+diff --git a/nixos/doc/manual/configuration/x-windows.chapter.md b/nixos/doc/manual/configuration/x-windows.chapter.md
+index 362ae5d7e5df..2c77c638ca2d 100644
+--- a/nixos/doc/manual/configuration/x-windows.chapter.md
++++ b/nixos/doc/manual/configuration/x-windows.chapter.md
+@@ -116,48 +116,34 @@ using lightdm for a user `alice`:
+ 
+ ## Intel Graphics drivers {#sec-x11--graphics-cards-intel}
+ 
+-There are two choices for Intel Graphics drivers in X.org: `modesetting`
+-(included in the xorg-server itself) and `intel` (provided by the
+-package xf86-video-intel).
+-
+-The default and recommended is `modesetting`. It is a generic driver
+-which uses the kernel [mode
+-setting](https://en.wikipedia.org/wiki/Mode_setting) (KMS) mechanism. It
++The default and recommended driver for Intel Graphics in X.org is `modesetting`
++(included in the xorg-server package itself).
++This is a generic driver which uses the kernel [mode
++setting](https://en.wikipedia.org/wiki/Mode_setting) (KMS) mechanism, it
+ supports Glamor (2D graphics acceleration via OpenGL) and is actively
+-maintained but may perform worse in some cases (like in old chipsets).
+-
+-The second driver, `intel`, is specific to Intel GPUs, but not
+-recommended by most distributions: it lacks several modern features (for
+-example, it doesn't support Glamor) and the package hasn't been
+-officially updated since 2015.
+-
+-The results vary depending on the hardware, so you may have to try both
+-drivers. Use the option
+-[](#opt-services.xserver.videoDrivers)
+-to set one. The recommended configuration for modern systems is:
++maintained, it may perform worse in some cases (like in old chipsets).
+ 
+-```nix
+-{
+-  services.xserver.videoDrivers = [ "modesetting" ];
+-}
+-```
++::: {.note}
++The `modesetting` driver doesn't currently provide a `TearFree` option (this
++will become available in an upcoming X.org release), So, without using a
++compositor (for example, see [](#opt-services.picom.enable)) you will
++experience screen tearing.
++:::
+ 
+-If you experience screen tearing no matter what, this configuration was
+-reported to resolve the issue:
++There also used to be a second driver, `intel` (provided by the
++xf86-video-intel package), specific to older Intel iGPUs from generation 2 to
++9.
++This driver hasn't been maintained in years and was removed in NixOS 24.11
++after it stopped working. If you chipset is too old to be supported by
++`modesetting` and have no other choice you may try an unsupported NixOS version
++(reportedly working up to NixOS 24.05) and set
+ 
+ ```nix
+ {
+   services.xserver.videoDrivers = [ "intel" ];
+-  services.xserver.deviceSection = ''
+-    Option "DRI" "2"
+-    Option "TearFree" "true"
+-  '';
+ }
+ ```
+ 
+-Note that this will likely downgrade the performance compared to
+-`modesetting` or `intel` with DRI 3 (default).
+-
+ ## Proprietary NVIDIA drivers {#sec-x11-graphics-cards-nvidia}
+ 
+ NVIDIA provides a proprietary driver for its graphics cards that has
+diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
+index 84c2f6fe344a..22a0b5a2093f 100644
+--- a/nixos/doc/manual/release-notes/rl-2411.section.md
++++ b/nixos/doc/manual/release-notes/rl-2411.section.md
+@@ -227,6 +227,9 @@
+ 
+ - The NVIDIA driver no longer defaults to the proprietary kernel module with versions >= 560. You will need to manually set `hardware.nvidia.open` to select the proprietary or open modules.
+ 
++- The `intel` driver for the X server (`services.xserver.videoDrives = [ "intel" ]`) is no longer functional due to incompatibilities with the latest Mesa version.
++  All users are strongly encouraged to switch to the generic `modesetting` driver (the default one) whenever possible, for more information see the manual chapter on [Intel Graphics](#sec-x11--graphics-cards-intel) and issue [#342763](https://github.com/NixOS/nixpkgs/issues/342763).
++
+ - The `(buildPythonPackage { ... }).override` and `(buildPythonPackage { ... }).overrideDerivation` attributes is now deprecated and removed in favour of `overridePythonAttrs` and `lib.overrideDerivation`.
+   This change does not affect the override interface of most Python packages, as [`<pkg>.override`](https://nixos.org/manual/nixpkgs/unstable/#sec-pkg-override) provided by `callPackage` shadows such a locally-defined `override` attribute.
+   The `<pkg>.overrideDerivation` attribute of Python packages called with `callPackage` will also remain available after this change.

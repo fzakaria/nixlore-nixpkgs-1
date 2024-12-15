@@ -1,51 +1,70 @@
-From: "marius851000" <marius851000@users.noreply.github.com>
+From: "marius david" <marius@mariusdavid.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] services.flannel: add an extraNetworkConfig configuration, add missing kernel module
-Date: Sun, 15 Dec 2024 09:07:38 +0000
-Message-ID: <365317@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] services.flannel: add an extraNetworkConfig configuration, add br_netfilter kernel module
+Date: Sun, 15 Dec 2024 09:07:39 +0000
+Message-ID: <365317.patch.0c032a628cdf@nixpkgs.nixlore.dev>
+In-Reply-To: <365317@nixpkgs.nixlore.dev>
+References: <365317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365317
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365317/commits/0c032a628cdfdf2d5f5e237939967fc783d1b518
 X-GitHub-Login: marius851000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added an option to add more custom configuration, like the configuration needed for an IPv6 network.
-Also, add the br_netfilter kernel module. From the nixos test, it appears to be required, but is also enabled by docker.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-    - [x] nixosTests.flannel (fixed)
-    - [x] nixosTests.k3s
-    - [x] nixosTests.kubernetes (the systemd services restart many time, like on my server, but they eventually stabilize once the other services have done their initialisation)
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/networking/flannel.nix | 27 ++++++++++++++-----
+ 1 file changed, 20 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/365317
-base-commit: a2e35fd6c6bf95cfb55aa46adbf02944530cd0c4
+diff --git a/nixos/modules/services/networking/flannel.nix b/nixos/modules/services/networking/flannel.nix
+index 95ad9d8374c0..08f07902f7af 100644
+--- a/nixos/modules/services/networking/flannel.nix
++++ b/nixos/modules/services/networking/flannel.nix
+@@ -7,13 +7,15 @@
+ let
+   cfg = config.services.flannel;
+ 
+-  networkConfig = lib.filterAttrs (n: v: v != null) {
+-    Network = cfg.network;
+-    SubnetLen = cfg.subnetLen;
+-    SubnetMin = cfg.subnetMin;
+-    SubnetMax = cfg.subnetMax;
+-    Backend = cfg.backend;
+-  };
++  networkConfig =
++    (lib.filterAttrs (n: v: v != null) {
++      Network = cfg.network;
++      SubnetLen = cfg.subnetLen;
++      SubnetMin = cfg.subnetMin;
++      SubnetMax = cfg.subnetMax;
++      Backend = cfg.backend;
++    })
++    // cfg.extraNetworkConfig;
+ in
+ {
+   options.services.flannel = {
+@@ -139,6 +141,15 @@ in
+         Type = "vxlan";
+       };
+     };
++
++    extraNetworkConfig = lib.mkOption {
++      description = "Extra configuration to be added to the net-conf.json/etcd-backed network configuration.";
++      type = (pkgs.formats.json { }).type;
++      default = { };
++      example = {
++        EnableIPv6 = true;
++      };
++    };
+   };
+ 
+   config = lib.mkIf cfg.enable {
+@@ -184,6 +195,8 @@ in
+       };
+     };
+ 
++    boot.kernelModules = [ "br_netfilter" ];
++
+     services.etcd.enable = lib.mkDefault (
+       cfg.storageBackend == "etcd" && cfg.etcd.endpoints == [ "http://127.0.0.1:2379" ]
+     );

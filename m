@@ -1,75 +1,47 @@
-From: "Daniel Baker" <daniel.n.baker@gmail.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] genemichaels: apply patch to only write files if changed
-Date: Sun, 15 Dec 2024 06:01:48 +0000
-Message-ID: <365303.patch.1fe3502e9590@nixpkgs.nixlore.dev>
-In-Reply-To: <365303@nixpkgs.nixlore.dev>
-References: <365303@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mpg123: 1.32.9 -> 1.32.10
+Date: Sun, 15 Dec 2024 06:15:30 +0000
+Message-ID: <365304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365303/commits/1fe3502e9590477be84ed3b739df956bc666d11b
-X-GitHub-Login: djacu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365304
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When formatting rust files with `genemichaels`, the timestamp of the
-file is always modified whether or not the file was changed. This is
-problematic for detecting whether a file has been reformatted or not,
-such as when using tools such as `pre-commit`, `treefmt`, and
-`treefmt-nix`.
+Changes: https://www.mpg123.de/#2024-12-14
 
-See the following:
-https://github.com/andrewbaxter/genemichaels/issues/95
-https://github.com/andrewbaxter/genemichaels/pull/96
-https://github.com/numtide/treefmt-nix/pull/277
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../genemichaels-only-write-if-changed.patch  | 20 +++++++++++++++++++
- pkgs/by-name/ge/genemichaels/package.nix      |  8 ++++++++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/by-name/ge/genemichaels/genemichaels-only-write-if-changed.patch
 
-diff --git a/pkgs/by-name/ge/genemichaels/genemichaels-only-write-if-changed.patch b/pkgs/by-name/ge/genemichaels/genemichaels-only-write-if-changed.patch
-new file mode 100644
-index 000000000000..65841f8bbe4c
---- /dev/null
-+++ b/pkgs/by-name/ge/genemichaels/genemichaels-only-write-if-changed.patch
-@@ -0,0 +1,20 @@
-+diff --git a/crates/genemichaels/src/main.rs b/crates/genemichaels/src/main.rs
-+index 724b38a..2fb23d0 100644
-+--- a/crates/genemichaels/src/main.rs
-++++ b/crates/genemichaels/src/main.rs
-+@@ -348,10 +348,11 @@ impl FormatPool {
-+                     log.log_with(loga::INFO, "Skipping due to skip comment", ea!());
-+                     return Ok(());
-+                 }
-+-                fs::write(
-+-                    &file,
-+-                    process_file_contents(log, &config, &source).context("Error doing formatting")?.as_bytes(),
-+-                ).context("Error writing formatted code back")?;
-++                let processed = process_file_contents(log, &config, &source).context("Error doing formatting")?;
-++                if source != processed {
-++                    log.log_with(loga::INFO, "Writing newly file", ea!());
-++                    fs::write(&file, processed.as_bytes()).context("Error writing formatted code back")?;
-++                }
-+                 return Ok(());
-+             }).stack_context(log, "Error formatting file");
-+             match res {
-diff --git a/pkgs/by-name/ge/genemichaels/package.nix b/pkgs/by-name/ge/genemichaels/package.nix
-index 557e17934a28..2daa4dbbc74f 100644
---- a/pkgs/by-name/ge/genemichaels/package.nix
-+++ b/pkgs/by-name/ge/genemichaels/package.nix
-@@ -15,6 +15,14 @@ rustPlatform.buildRustPackage rec {
-     hash = "sha256-qPyIC9AbRQI+inBft7Dd5R5v+tXtJcZdiV4lBIBwpyM=";
-   };
- 
-+  patches = [
-+    # TODO(@djacu): remove this if this patch is merged and the version is
-+    # bumped to a release that has this change
-+    # See: https://github.com/andrewbaxter/genemichaels/issues/95
-+    # See: https://github.com/andrewbaxter/genemichaels/pull/96
-+    ./genemichaels-only-write-if-changed.patch
-+  ];
-+
-   cargoHash = "sha256-yPxgYf8N3Dqns/uKhdM++jpzG7zTPhCVVq+7WA9G/SM=";
- 
-   cargoBuildFlags = [ "--package ${pname}" ];
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/365304
+base-commit: 009c39c92b4291969917df0fde04720bc4abc3d0

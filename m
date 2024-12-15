@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asterisk: 20.9.3 -> 20.11.0
-Date: Sun, 15 Dec 2024 08:27:58 +0000
-Message-ID: <364368.c2543555768@nixpkgs.nixlore.dev>
-In-Reply-To: <364368@nixpkgs.nixlore.dev>
-References: <364368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] socat: 1.8.0.1 -> 1.8.0.2
+Date: Sun, 15 Dec 2024 08:27:59 +0000
+Message-ID: <364407.c2543555776@nixpkgs.nixlore.dev>
+In-Reply-To: <364407@nixpkgs.nixlore.dev>
+References: <364407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364368#issuecomment-2543555768
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364407#issuecomment-2543555776
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

@@ -1,33 +1,23 @@
-From: "K900" <me@0upti.me>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] linux_5_4: 5.4.286 -> 5.4.287
-Date: Sun, 15 Dec 2024 07:51:11 +0000
-Message-ID: <365310.patch.29066c02380e@nixpkgs.nixlore.dev>
-In-Reply-To: <365310@nixpkgs.nixlore.dev>
-References: <365310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cryptpad: add missing `x2t.js`
+Date: Sun, 15 Dec 2024 07:56:30 +0000
+Message-ID: <365126.rc1885542682@nixpkgs.nixlore.dev>
+In-Reply-To: <365126.rc1885061241@nixpkgs.nixlore.dev>
+References: <365126@nixpkgs.nixlore.dev> <365126.rc1885061241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365310/commits/29066c02380eaab007e501cfb36f03e1810e639d
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365126#discussion_r1885542682
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/cr/cryptpad/package.nix b/pkgs/by-name/cr/cryptpad/package.nix
+> @@ -59,6 +61,17 @@ let
+>      }
+>    ];
+>  
+> +  x2t_version = "v7.3+1";
+> +  x2t = fetchurl {
 
-diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index a638e763faa2..fa689d1e9dd0 100644
---- a/pkgs/os-specific/linux/kernel/kernels-org.json
-+++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -16,8 +16,8 @@
-         "hash": "sha256:0xcnlz5ib4b368z5cyp4qwys3jsbm18wlvwn73rzj2j6rj1lhnjn"
-     },
-     "5.4": {
--        "version": "5.4.286",
--        "hash": "sha256:0z48n7vahg318bgkccy8xqgl87vfb8zmn995cqh7z38fvzrm81qq"
-+        "version": "5.4.287",
-+        "hash": "sha256:082bq26bwi8jxfbk840wf9awm5l65aya4bg43im9qvqfpzjzl3qd"
-     },
-     "6.6": {
-         "version": "6.6.66",
+@martinetd can we address this before merging ?

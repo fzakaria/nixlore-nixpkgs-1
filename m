@@ -1,38 +1,42 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_15/30]_gnome-initial-setup:_47.1_=E2=86=92_47.2?=
-Date: Sun, 15 Dec 2024 13:52:03 +0000
-Message-ID: <365374.patch.b15e4012707a@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_16/30]_gnome-online-accounts:_3.52.1_=E2=86=92_3.52.2?=
+Date: Sun, 15 Dec 2024 13:52:04 +0000
+Message-ID: <365374.patch.f2267edec5cc@nixpkgs.nixlore.dev>
 In-Reply-To: <365374@nixpkgs.nixlore.dev>
 References: <365374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365374/commits/b15e4012707a7371a25cf554bd03a47e8392d5e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365374/commits/f2267edec5ccd9144fd2b9fcd121f122309bb9f7
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-initial-setup/-/compare/47.1...47.2
-(cherry picked from commit 82ad008e922ba02d18913d09d9b2b4e32667ce20)
+https://gitlab.gnome.org/GNOME/gnome-online-accounts/-/compare/3.52.1...3.52.2
+(cherry picked from commit 54d2aad3477c95864a648077bfd106bfbf675fa4)
 ---
- pkgs/by-name/gn/gnome-initial-setup/package.nix | 4 ++--
+ pkgs/by-name/gn/gnome-online-accounts/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gn/gnome-initial-setup/package.nix b/pkgs/by-name/gn/gnome-initial-setup/package.nix
-index 5f3b90677679..0d96d8c1b701 100644
---- a/pkgs/by-name/gn/gnome-initial-setup/package.nix
-+++ b/pkgs/by-name/gn/gnome-initial-setup/package.nix
-@@ -37,11 +37,11 @@
+diff --git a/pkgs/by-name/gn/gnome-online-accounts/package.nix b/pkgs/by-name/gn/gnome-online-accounts/package.nix
+index ac339e7170d4..49c2042498dd 100644
+--- a/pkgs/by-name/gn/gnome-online-accounts/package.nix
++++ b/pkgs/by-name/gn/gnome-online-accounts/package.nix
+@@ -32,7 +32,7 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "gnome-initial-setup";
--  version = "47.1";
-+  version = "47.2";
+   pname = "gnome-online-accounts";
+-  version = "3.52.1";
++  version = "3.52.2";
+ 
+   outputs =
+     [
+@@ -46,7 +46,7 @@ stdenv.mkDerivation (finalAttrs: {
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gnome-initial-setup/${lib.versions.major finalAttrs.version}/gnome-initial-setup-${finalAttrs.version}.tar.xz";
--    hash = "sha256-KTeKVkQG7Lzn8IzzklqA3TCCWoQ/kfzwWF45mecDUw0=";
-+    hash = "sha256-T00Y61YnXMVqGZOlofTRPVpkJoad5nCWuS8rKcryIjw=";
+     url = "mirror://gnome/sources/gnome-online-accounts/${lib.versions.majorMinor finalAttrs.version}/gnome-online-accounts-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-N8dSL/lFT4NxtahyW7p27XQwyVsfnvx/66YmjwUtHrc=";
++    hash = "sha256-+0E/SN7vu5/DACqRV53ulHzu7UH0nC9RMXr3SJtnb2c=";
    };
  
-   patches = [
+   mesonFlags = [

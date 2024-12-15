@@ -1,19 +1,30 @@
-From: "yzx9" <yzx9@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mpv can not be opened on x86_64-darwin
-Date: Sun, 15 Dec 2024 12:27:09 +0000
-Message-ID: <356860.c2543854046@nixpkgs.nixlore.dev>
-In-Reply-To: <356860@nixpkgs.nixlore.dev>
-References: <356860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] upbound: 0.34.0 -> 0.35.3
+Date: Sun, 15 Dec 2024 12:33:42 +0000
+Message-ID: <356864.rc1885689010@nixpkgs.nixlore.dev>
+In-Reply-To: <356864@nixpkgs.nixlore.dev>
+References: <356864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356860#issuecomment-2543854046
-X-GitHub-Login: yzx9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356864#discussion_r1885689010
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems to be the same issue that Kitty encountered previously (#352795).
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -18861,4 +18861,12 @@ with pkgs;
+> [...]
+> +
+> +  upbound = callPackage ../by-name/up/upbound/package.nix {
+> +    version-channel = "stable";
+> +  };
+> +
+> +  upbound-main = callPackage ../by-name/up/upbound/package.nix {
+> +    version-channel = "main";
+> +  };
 
----
-
-sorry for that I miss the PR has been linked
+There is a merge conflict here.
+You can avoid it by:
+1. ~specifying version-channel to be "stable" by default~ (already done)
+2. creating upbound-main in pkgs/by-name and overriding upbound there

@@ -1,15 +1,34 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/30] [24.11] Backport gnome updates/fixes
-Date: Sun, 15 Dec 2024 17:28:49 +0000
-Message-ID: <365374.c2543967493@nixpkgs.nixlore.dev>
-In-Reply-To: <365374@nixpkgs.nixlore.dev>
-References: <365374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] weechat: 4.4.4 -> 4.5.1
+Date: Sun, 15 Dec 2024 17:30:19 +0000
+Message-ID: <365341.c2543968021@nixpkgs.nixlore.dev>
+In-Reply-To: <365341@nixpkgs.nixlore.dev>
+References: <365341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365374#issuecomment-2543967493
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365341#issuecomment-2543968021
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also 162f4339ef33f8b1bec9de8e652c455e81e3f4d1 depends on 8fe87559a9040cba66cbacfc60f6f1b1fc84cf1c.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 365341`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 9 packages built:
+
+- weechat
+- weechat-unwrapped
+- weechat-unwrapped.guile
+- weechat-unwrapped.lua
+- weechat-unwrapped.man
+- weechat-unwrapped.perl
+- weechat-unwrapped.python
+- weechat-unwrapped.ruby
+- weechat-unwrapped.tcl

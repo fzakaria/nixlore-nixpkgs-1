@@ -1,39 +1,55 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/nix-fallback-paths: 2.24.10 -> 2.24.11
-Date: Sun, 15 Dec 2024 10:54:06 +0000
-Message-ID: <365335.patch.da42e430a945@nixpkgs.nixlore.dev>
-In-Reply-To: <365335@nixpkgs.nixlore.dev>
-References: <365335@nixpkgs.nixlore.dev>
+Subject: biboumi: lacks compiler flags / libs for PostgreSQL support
+Date: Sun, 15 Dec 2024 10:54:48 +0000
+Message-ID: <365336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365335/commits/da42e430a945304949cedec03eff2bacce4182e6
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365336
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://releases.nixos.org/nix/nix-2.24.11/fallback-paths.nix
-(cherry picked from commit 6c706f9549122a70cc21172233477f716eef4e04)
----
- nixos/modules/installer/tools/nix-fallback-paths.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+## Describe the bug
 
-diff --git a/nixos/modules/installer/tools/nix-fallback-paths.nix b/nixos/modules/installer/tools/nix-fallback-paths.nix
-index 36ce0fb728f0..6248f80d9f0a 100644
---- a/nixos/modules/installer/tools/nix-fallback-paths.nix
-+++ b/nixos/modules/installer/tools/nix-fallback-paths.nix
-@@ -1,8 +1,8 @@
- {
--  x86_64-linux = "/nix/store/hdy82qidsybc3fg561pqfwagv44vschb-nix-2.24.10";
--  i686-linux = "/nix/store/dyx4p79q6blva585bf90wbjjb7iyq8ra-nix-2.24.10";
--  aarch64-linux = "/nix/store/30gnc15nig1awa11vii9yz3z8518rnr3-nix-2.24.10";
--  riscv64-linux = "/nix/store/bxc2pyp1vj8kr77khyx5nglw73jqb98w-nix-riscv64-unknown-linux-gnu-2.24.10";
--  x86_64-darwin = "/nix/store/6mrkghigrci6dz2lnncqpgf80yi8gl7h-nix-2.24.10";
--  aarch64-darwin = "/nix/store/3f81gjiv836rjmsb29zab0pbjwf9did8-nix-2.24.10";
-+  x86_64-linux = "/nix/store/wsa13yx6kl6zzjlhjb8vmcqb6msbxym3-nix-2.24.11";
-+  i686-linux = "/nix/store/rn1449hjxh77f723m5rc1skgv4paknic-nix-2.24.11";
-+  aarch64-linux = "/nix/store/psrkach0v2s66rw30nxzpz7hgsqrvg28-nix-2.24.11";
-+  riscv64-linux = "/nix/store/zc8clmxxi9zr7vx7y8v8kg1rsmhwsp42-nix-riscv64-unknown-linux-gnu-2.24.11";
-+  x86_64-darwin = "/nix/store/nc81g85wlkzqck5mxdfbnxscavg2xh09-nix-2.24.11";
-+  aarch64-darwin = "/nix/store/nqzxb4h7sbkk6876zx8yc88ahlgl5kkl-nix-2.24.11";
- }
+https://doc.biboumi.louiz.org/install.html#choosing-the-dependencies
+
+When trying to use PostgreSQL as a backend, I was given the error that `biboumi is not compiled with libpq.`
+
+## Steps To Reproduce
+
+Steps to reproduce the behavior:
+
+1. Use `db_name` in cfg file
+
+## Expected behavior
+
+An overrideable `withPSQL` flag that adds `libpq` to the build. Adjacent, the ability to turns `sqlite` off if not in user.
+
+## Screenshots
+
+## Additional context
+
+## Metadata
+
+## Notify maintainers
+
+@woffs
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+[^1]
+
+[^1]: Please consider [giving up MS GitHub](https://sfconservancy.org/GiveUpGitHub/) or offering a non-proprietary, non-US-corporate-controlled mirror for this free software project. I wish to delete this Microsoft account in the future, but I need more projects like this to support alternative methods to send patches & contribute.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/365336

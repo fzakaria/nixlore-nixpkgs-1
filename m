@@ -1,26 +1,17 @@
-From: "tobiasbaehr" <tobiasbaehr@users.noreply.github.com>
+From: "devurandom" <devurandom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ddev: match upstream usage of git tag in ldflags version constants
-Date: Sat, 14 Dec 2024 17:42:45 +0000
-Message-ID: <344503.c2543199764@nixpkgs.nixlore.dev>
-In-Reply-To: <344503@nixpkgs.nixlore.dev>
-References: <344503@nixpkgs.nixlore.dev>
+Subject: Re: bitwarden-desktop: System Authentication Broken
+Date: Sun, 15 Dec 2024 00:18:58 +0000
+Message-ID: <344073.c2543386302@nixpkgs.nixlore.dev>
+In-Reply-To: <344073@nixpkgs.nixlore.dev>
+References: <344073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344503#issuecomment-2543199764
-X-GitHub-Login: tobiasbaehr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344073#issuecomment-2543386302
+X-GitHub-Login: devurandom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> Modify native messaging configuration `.mozilla/native-messaging-hosts/com.8bit.bitwarden.json`
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 344503`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ddev
+Where did that file come from on your system?  I do not have that.  (Is this related to https://github.com/NixOS/nixpkgs/issues/347350 ?)

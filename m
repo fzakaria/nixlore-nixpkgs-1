@@ -1,15 +1,17 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes: 1.31.2 -> 1.32.0
-Date: Sun, 15 Dec 2024 05:36:06 +0000
-Message-ID: <364848.merged.1734240966@nixpkgs.nixlore.dev>
-In-Reply-To: <364848@nixpkgs.nixlore.dev>
-References: <364848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] zeno-backends-*/plugins-*: init at 1.1.0
+Date: Sun, 15 Dec 2024 07:52:55 +0000
+Message-ID: <364855.r2504369364@nixpkgs.nixlore.dev>
+In-Reply-To: <364855@nixpkgs.nixlore.dev>
+References: <364855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364848
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364855#pullrequestreview-2504369364
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as db6973f9752ffa2e730c564bd75a80537658768b.
+Approved.
+
+Reviewed-by: ck3d <ck3d@users.noreply.github.com>

@@ -1,16 +1,32 @@
-From: "themg95" <themg95@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: protonvpn-gui: timeout
-Date: Sun, 15 Dec 2024 14:06:58 +0000
-Message-ID: <307462.c2543887873@nixpkgs.nixlore.dev>
-In-Reply-To: <307462@nixpkgs.nixlore.dev>
-References: <307462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] responsively-app: init at 1.15.0
+Date: Sun, 15 Dec 2024 16:17:47 +0000
+Message-ID: <307444.rc1885754317@nixpkgs.nixlore.dev>
+In-Reply-To: <307444@nixpkgs.nixlore.dev>
+References: <307444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/307462#issuecomment-2543887873
-X-GitHub-Login: themg95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307444#discussion_r1885754317
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Steinhagen I've attached my logs below. The logs show me attempting to connect to WireGuard, OpenVPN (TCP) and OpenVPN (UDP) in order.
-[vpn-app.log](https://github.com/user-attachments/files/18140656/vpn-app.log)
+> diff --git a/pkgs/by-name/re/responsively-desktop/package.nix b/pkgs/by-name/re/responsively-desktop/package.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +    substituteInPlace $out/share/applications/responsivelyapp.desktop \
+> +      --replace 'Exec=AppRun' 'Exec=${pname}'
+> +  '';
+> +
+> +  meta = {
+> +    description = "Modified web browser that helps in responsive web development";
+> +    mainProgram = "responsively-desktop";
+> +    homepage = "https://responsively.app/";
+
+Please add changelog:
+
+```suggestion
+    homepage = "https://responsively.app/";
+    changelog = "https://github.com/responsively-org/responsively-app/releases/tag/v${version}";
+```

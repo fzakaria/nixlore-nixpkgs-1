@@ -1,53 +1,267 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] replaceVarsWith: fix checkPhase with dir set
-Date: Sun, 15 Dec 2024 12:22:06 +0000
-Message-ID: <365347@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] replaceVarsWith: fix checkPhase with dir set
+Date: Sun, 15 Dec 2024 12:22:07 +0000
+Message-ID: <365347.patch.321bd31b6064@nixpkgs.nixlore.dev>
+In-Reply-To: <365347@nixpkgs.nixlore.dev>
+References: <365347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365347
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365347/commits/321bd31b60641009ac87e1b934d6bfde1f4c1d9e
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The [newly introduced](https://github.com/NixOS/nixpkgs/pull/360771) replaceVarsWith didn't run the checkPhase properly when `dir` was set. Extended the test-suite to cover those cases, too.
-
-Also move all the remaining cases of "substituteAll + isExecutable" to replaceVarsWith.
-
-Working towards #237216.
-
-CC @philiptaron
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../replace-vars/replace-vars-with.nix        |   6 +-
+ pkgs/test/replace-vars/default.nix            | 203 ++++++++++--------
+ 2 files changed, 112 insertions(+), 97 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/365347
-base-commit: 63eeb8a47c3ff5e9e97c8fab62a1138998e6c0e4
+diff --git a/pkgs/build-support/replace-vars/replace-vars-with.nix b/pkgs/build-support/replace-vars/replace-vars-with.nix
+index 90ccf508f7ba..14a1e6a8e1e3 100644
+--- a/pkgs/build-support/replace-vars/replace-vars-with.nix
++++ b/pkgs/build-support/replace-vars/replace-vars-with.nix
+@@ -111,9 +111,9 @@ let
+       in
+       ''
+         runHook preCheck
+-        if grep -Pqe ${regex} "$out"; then
+-          echo The following look like unsubstituted Nix identifiers that remain in "$out":
+-          grep -Poe ${regex} "$out"
++        if grep -Pqe ${regex} "$target"; then
++          echo The following look like unsubstituted Nix identifiers that remain in "$target":
++          grep -Poe ${regex} "$target"
+           echo Use the more precise '`substitute`' function if this check is in error.
+           exit 1
+         fi
+diff --git a/pkgs/test/replace-vars/default.nix b/pkgs/test/replace-vars/default.nix
+index 115836ba22ed..45d0ce52b7b0 100644
+--- a/pkgs/test/replace-vars/default.nix
++++ b/pkgs/test/replace-vars/default.nix
+@@ -1,117 +1,132 @@
+ {
+   replaceVars,
++  replaceVarsWith,
+   emptyDirectory,
+   emptyFile,
++  lib,
+   runCommand,
+   testers,
+ }:
+ let
+   inherit (testers) testEqualContents testBuildFailure;
+-in
+-{
+-  # Success case for `replaceVars`.
+-  replaceVars = testEqualContents {
+-    assertion = "replaceVars";
+-    actual = replaceVars ./source.txt {
+-      free = "free";
+-      "equal in" = "are the same in";
+-      brotherhood = "shared humanity";
+-    };
+ 
+-    expected = builtins.toFile "expected" ''
+-      All human beings are born free and are the same in dignity and rights.
+-      They are endowed with reason and conscience and should act towards
+-      one another in a spirit of shared humanity.
++  mkTests =
++    callReplaceVars:
++    lib.recurseIntoAttrs {
++      succeeds = testEqualContents {
++        assertion = "replaceVars-succeeds";
++        actual = callReplaceVars ./source.txt {
++          free = "free";
++          "equal in" = "are the same in";
++          brotherhood = "shared humanity";
++        };
+ 
+-        -- eroosevelt@humanrights.un.org
+-    '';
+-  };
++        expected = builtins.toFile "expected" ''
++          All human beings are born free and are the same in dignity and rights.
++          They are endowed with reason and conscience and should act towards
++          one another in a spirit of shared humanity.
+ 
+-  # There might eventually be a usecase for this, but it's not supported at the moment.
+-  replaceVars-fails-on-directory =
+-    runCommand "replaceVars-fails" { failed = testBuildFailure (replaceVars emptyDirectory { }); }
+-      ''
+-        grep -e "ERROR: file.*empty-directory.*does not exist" $failed/testBuildFailure.log
+-        touch $out
+-      '';
++            -- eroosevelt@humanrights.un.org
++        '';
++      };
+ 
+-  replaceVars-fails-in-build-phase =
+-    runCommand "replaceVars-fails"
+-      { failed = testBuildFailure (replaceVars emptyFile { not-found = "boo~"; }); }
+-      ''
+-        grep -e "ERROR: pattern @not-found@ doesn't match anything in file.*empty-file" $failed/testBuildFailure.log
+-        touch $out
+-      '';
++      # There might eventually be a usecase for this, but it's not supported at the moment.
++      fails-on-directory =
++        runCommand "replaceVars-fails" { failed = testBuildFailure (callReplaceVars emptyDirectory { }); }
++          ''
++            grep -e "ERROR: file.*empty-directory.*does not exist" $failed/testBuildFailure.log
++            touch $out
++          '';
+ 
+-  replaceVars-fails-in-check-phase =
+-    runCommand "replaceVars-fails"
+-      {
+-        failed =
+-          let
+-            src = builtins.toFile "source.txt" ''
+-              Header.
+-              before @whatIsThis@ middle @It'sOdd2Me@ after.
+-              @cannot detect due to space@
+-              Trailer.
+-            '';
+-          in
+-          testBuildFailure (replaceVars src { });
+-      }
+-      ''
+-        grep -e "unsubstituted Nix identifiers.*source.txt" $failed/testBuildFailure.log
+-        grep -F "@whatIsThis@" $failed/testBuildFailure.log
+-        grep -F "@It'sOdd2Me@" $failed/testBuildFailure.log
+-        grep -F 'more precise `substitute` function' $failed/testBuildFailure.log
++      fails-in-build-phase =
++        runCommand "replaceVars-fails"
++          { failed = testBuildFailure (callReplaceVars emptyFile { not-found = "boo~"; }); }
++          ''
++            grep -e "ERROR: pattern @not-found@ doesn't match anything in file.*empty-file" $failed/testBuildFailure.log
++            touch $out
++          '';
+ 
+-        # Shouldn't see irrelevant details.
+-        ! grep -q -E -e "Header|before|middle|after|Trailer" $failed/testBuildFailure.log
++      fails-in-check-phase =
++        runCommand "replaceVars-fails"
++          {
++            failed =
++              let
++                src = builtins.toFile "source.txt" ''
++                  Header.
++                  before @whatIsThis@ middle @It'sOdd2Me@ after.
++                  @cannot detect due to space@
++                  Trailer.
++                '';
++              in
++              testBuildFailure (callReplaceVars src { });
++          }
++          ''
++            grep -e "unsubstituted Nix identifiers.*source.txt" $failed/testBuildFailure.log
++            grep -F "@whatIsThis@" $failed/testBuildFailure.log
++            grep -F "@It'sOdd2Me@" $failed/testBuildFailure.log
++            grep -F 'more precise `substitute` function' $failed/testBuildFailure.log
+ 
+-        # Shouldn't see the "cannot detect" version.
+-        ! grep -q -F "cannot detect due to space" $failed/testBuildFailure.log
++            # Shouldn't see irrelevant details.
++            ! grep -q -E -e "Header|before|middle|after|Trailer" $failed/testBuildFailure.log
+ 
+-        touch $out
+-      '';
++            # Shouldn't see the "cannot detect" version.
++            ! grep -q -F "cannot detect due to space" $failed/testBuildFailure.log
+ 
+-  replaceVars-succeeds-with-exemption = testEqualContents {
+-    assertion = "replaceVars-succeeds-with-exemption";
+-    actual = replaceVars ./source.txt {
+-      free = "free";
+-      "equal in" = "are the same in";
+-      brotherhood = null;
+-    };
++            touch $out
++          '';
+ 
+-    expected = builtins.toFile "expected" ''
+-      All human beings are born free and are the same in dignity and rights.
+-      They are endowed with reason and conscience and should act towards
+-      one another in a spirit of @brotherhood@.
++      succeeds-with-exemption = testEqualContents {
++        assertion = "replaceVars-succeeds";
++        actual = callReplaceVars ./source.txt {
++          free = "free";
++          "equal in" = "are the same in";
++          brotherhood = null;
++        };
+ 
+-        -- eroosevelt@humanrights.un.org
+-    '';
+-  };
++        expected = builtins.toFile "expected" ''
++          All human beings are born free and are the same in dignity and rights.
++          They are endowed with reason and conscience and should act towards
++          one another in a spirit of @brotherhood@.
+ 
+-  replaceVars-fails-in-check-phase-with-exemption =
+-    runCommand "replaceVars-fails-with-exemption"
+-      {
+-        failed =
+-          let
+-            src = builtins.toFile "source.txt" ''
+-              @a@
+-              @b@
+-              @c@
+-            '';
+-          in
+-          testBuildFailure (
+-            replaceVars src {
+-              a = "a";
+-              b = null;
+-            }
+-          );
+-      }
+-      ''
+-        grep -e "unsubstituted Nix identifiers.*source.txt" $failed/testBuildFailure.log
+-        grep -F "@c@" $failed/testBuildFailure.log
+-        ! grep -F "@b@" $failed/testBuildFailure.log
++            -- eroosevelt@humanrights.un.org
++        '';
++      };
+ 
+-        touch $out
+-      '';
++      fails-in-check-phase-with-exemption =
++        runCommand "replaceVars-fails"
++          {
++            failed =
++              let
++                src = builtins.toFile "source.txt" ''
++                  @a@
++                  @b@
++                  @c@
++                '';
++              in
++              testBuildFailure (
++                callReplaceVars src {
++                  a = "a";
++                  b = null;
++                }
++              );
++          }
++          ''
++            grep -e "unsubstituted Nix identifiers.*source.txt" $failed/testBuildFailure.log
++            grep -F "@c@" $failed/testBuildFailure.log
++            ! grep -F "@b@" $failed/testBuildFailure.log
++
++            touch $out
++          '';
++    };
++in
++{
++  replaceVars = mkTests replaceVars;
++  replaceVarsWith = mkTests (
++    src: replacements:
++    replaceVarsWith {
++      inherit src replacements;
++      dir = "bin";
++      isExecutable = true;
++    }
++  );
+ }

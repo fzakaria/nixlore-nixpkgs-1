@@ -1,15 +1,15 @@
-From: "FabianRig" <FabianRig@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] technititum-dns-server: 13.2 -> 13.2.2
-Date: Sun, 15 Dec 2024 19:46:13 +0000
-Message-ID: <363529.closed.1734291973@nixpkgs.nixlore.dev>
-In-Reply-To: <363529@nixpkgs.nixlore.dev>
-References: <363529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blivet-gui: 2.5.0 -> 2.6.0
+Date: Sun, 15 Dec 2024 20:03:31 +0000
+Message-ID: <363222.merged.1734293011@nixpkgs.nixlore.dev>
+In-Reply-To: <363222@nixpkgs.nixlore.dev>
+References: <363222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363529
-X-GitHub-Login: FabianRig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363222
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 50cc943a6c78b656b9042364c60d0af2bbf27b48.

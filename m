@@ -1,30 +1,29 @@
 From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] mcpelauncher-{client,ui-qt}: init at 1.1.2
-Date: Sun, 15 Dec 2024 08:18:38 +0000
-Message-ID: <365142.rc1885548876@nixpkgs.nixlore.dev>
-In-Reply-To: <365142.patch.90267ec8ee7b@nixpkgs.nixlore.dev>
-References: <365142@nixpkgs.nixlore.dev> <365142.patch.90267ec8ee7b@nixpkgs.nixlore.dev>
+Date: Sun, 15 Dec 2024 08:19:33 +0000
+Message-ID: <365142.rc1885549116@nixpkgs.nixlore.dev>
+In-Reply-To: <365142.patch.ab633cfc15c9@nixpkgs.nixlore.dev>
+References: <365142@nixpkgs.nixlore.dev> <365142.patch.ab633cfc15c9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365142#discussion_r1885548876
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365142#discussion_r1885549116
 X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mc/mcpelauncher-client/package.nix b/pkgs/by-name/mc/mcpelauncher-client/package.nix
-> @@ -0,0 +1,120 @@
+> diff --git a/pkgs/by-name/mc/mcpelauncher-ui-qt/package.nix b/pkgs/by-name/mc/mcpelauncher-ui-qt/package.nix
+> @@ -0,0 +1,62 @@
 > [...]
-> +    ))
-> +    (lib.cmakeBool "USE_OWN_CURL" false)
-> +    (lib.cmakeBool "ENABLE_DEV_PATHS" false)
-> +    (lib.cmakeFeature "GAMEWINDOW_SYSTEM" "GLFW")
-> +    (lib.cmakeBool "USE_SDL3_AUDIO" false)
-> +    (lib.cmakeBool "BUILD_WEBVIEW" withQtWebview)
-> +    (lib.cmakeBool "XAL_WEBVIEW_USE_CLI" (!withQtWebview))
-> +    (lib.cmakeBool "XAL_WEBVIEW_USE_QT=OFF" withQtWebview)
+> +  ];
+> +
+> +  # the program refuses to start when QT_STYLE_OVERRIDE is set
+> +  # https://github.com/minecraft-linux/mcpelauncher-ui-qt/issues/25
+> +  preFixup = ''
+> +    qtWrapperArgs+=(
+> +      --prefix PATH : ${lib.makeBinPath [ mcpelauncher-client ]}
+> +      --set QT_STYLE_OVERRIDE ""
 
-Is this what you mean? Or something else?
 ```suggestion
-    (lib.cmakeBool "XAL_WEBVIEW_USE_QT" false)
+      --unset QT_STYLE_OVERRIDE
 ```

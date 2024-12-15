@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] wayvnc: 0.8.0 -> 0.9.1
-Date: Sat, 14 Dec 2024 02:51:53 +0000
-Message-ID: <357285.merged.1734144713@nixpkgs.nixlore.dev>
-In-Reply-To: <357285@nixpkgs.nixlore.dev>
-References: <357285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] decktape: init at 3.14.0
+Date: Sun, 15 Dec 2024 12:28:40 +0000
+Message-ID: <357118.c2543854528@nixpkgs.nixlore.dev>
+In-Reply-To: <357118@nixpkgs.nixlore.dev>
+References: <357118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357285
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357118#issuecomment-2543854528
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bfda77b1c95f7a49c33613bdda7bdf51054ef8e1.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2150

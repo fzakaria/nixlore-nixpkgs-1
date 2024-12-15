@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/librenms: use db socket when set and add package option
-Date: Sat, 14 Dec 2024 17:23:49 +0000
-Message-ID: <359182.c2543192498@nixpkgs.nixlore.dev>
-In-Reply-To: <359182@nixpkgs.nixlore.dev>
-References: <359182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] envision: autopatchelf after build
+Date: Sun, 15 Dec 2024 03:27:02 +0000
+Message-ID: <359156.c2543430551@nixpkgs.nixlore.dev>
+In-Reply-To: <359156@nixpkgs.nixlore.dev>
+References: <359156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359182#issuecomment-2543192498
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359156#issuecomment-2543430551
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #365217
+Rebased; I think the staging I was based off of was broken.

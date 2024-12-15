@@ -1,39 +1,34 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] grimblast: unstable-2024-01-11 -> 0.1-unstable-2024-12-01
-Date: Sun, 15 Dec 2024 03:37:22 +0000
-Message-ID: <365291.patch.f75eb9192021@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] grimblast: add khaneliman maintainer
+Date: Sun, 15 Dec 2024 03:37:23 +0000
+Message-ID: <365291.patch.e0360b488138@nixpkgs.nixlore.dev>
 In-Reply-To: <365291@nixpkgs.nixlore.dev>
 References: <365291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365291/commits/f75eb9192021c78c1d0f25356ad76d1bc8e566d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365291/commits/e0360b4881389e7727bdb360f860cdbdee488f4e
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gr/grimblast/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/gr/grimblast/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/gr/grimblast/package.nix b/pkgs/by-name/gr/grimblast/package.nix
-index 09e88f1bbcac..c2f8dd49be22 100644
+index c2f8dd49be22..fa7bab1cde8b 100644
 --- a/pkgs/by-name/gr/grimblast/package.nix
 +++ b/pkgs/by-name/gr/grimblast/package.nix
-@@ -18,13 +18,13 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "grimblast";
--  version = "unstable-2024-01-11";
-+  version = "0.1-unstable-2024-12-01";
- 
-   src = fetchFromGitHub {
-     owner = "hyprwm";
-     repo = "contrib";
--    rev = "89c56351e48785070b60e224ea1717ac50c3befb";
--    hash = "sha256-EjdQsk5VIQs7INBugbgX1I9Q3kPAOZSwkXXqEjZL0E0=";
-+    rev = "d7c55140f1785b8d9fef351f1cd2a4c9e1eaa466";
-+    hash = "sha256-sp14z0mrqrtmouz1+bU4Jh8/0xi+xwQHF2l7mhGSSVU=";
+@@ -64,7 +64,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     description = "Helper for screenshots within Hyprland, based on grimshot";
+     license = licenses.mit;
+     platforms = platforms.unix;
+-    maintainers = with maintainers; [ donovanglover ];
++    maintainers = with maintainers; [
++      donovanglover
++      khaneliman
++    ];
+     mainProgram = "grimblast";
    };
- 
-   strictDeps = true;
+ })

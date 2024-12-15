@@ -1,17 +1,17 @@
-From: "sdht0" <sdht0@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] taglib: 1.13.1 -> 2.0.2
-Date: Sun, 15 Dec 2024 02:38:30 +0000
-Message-ID: <295648.c2543420174@nixpkgs.nixlore.dev>
-In-Reply-To: <295648@nixpkgs.nixlore.dev>
-References: <295648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python312Packages.aiohttp-json-rpc: init at 0.13.3
+Date: Sun, 15 Dec 2024 18:11:46 +0000
+Message-ID: <295960.rc1885792750@nixpkgs.nixlore.dev>
+In-Reply-To: <295960.patch.fc4305e00cff@nixpkgs.nixlore.dev>
+References: <295960@nixpkgs.nixlore.dev> <295960.patch.fc4305e00cff@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295648#issuecomment-2543420174
-X-GitHub-Login: sdht0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295960#discussion_r1885792750
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for taking a look. Yeah it does seem like packages without explicit support for 2.0 will break. 
+> diff --git a/pkgs/development/python-modules/aiohttp-json-rpc/default.nix b/pkgs/development/python-modules/aiohttp-json-rpc/default.nix
 
-Guess will need to preserve the 1.x version for these packages...
+You need to reference this in `pkgs/top-level/python-packages.nix`.

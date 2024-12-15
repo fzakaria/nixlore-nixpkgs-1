@@ -1,65 +1,27 @@
-From: "Cryo" <cryo@disroot.org>
+From: "rc-zb" <rc-zb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dns-over-https: init at 2.3.7
-Date: Sun, 15 Dec 2024 08:38:41 +0000
-Message-ID: <365313.patch.64372b2717f6@nixpkgs.nixlore.dev>
-In-Reply-To: <365313@nixpkgs.nixlore.dev>
-References: <365313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] racket: refactor and add features, 8.14 -> 8.15, mark Darwin as `badPlatforms`
+Date: Sun, 15 Dec 2024 08:42:35 +0000
+Message-ID: <365194.rc1885555064@nixpkgs.nixlore.dev>
+In-Reply-To: <365194.rc1885362744@nixpkgs.nixlore.dev>
+References: <365194@nixpkgs.nixlore.dev> <365194.rc1885362744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365313/commits/64372b2717f694d3395857626ab97920e12342ff
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365194#discussion_r1885555064
+X-GitHub-Login: rc-zb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dn/dns-over-https/package.nix | 40 ++++++++++++++++++++++
- 1 file changed, 40 insertions(+)
- create mode 100644 pkgs/by-name/dn/dns-over-https/package.nix
+> diff --git a/pkgs/development/interpreters/racket/default.nix b/pkgs/development/interpreters/racket/default.nix
+> @@ -1,209 +1,109 @@
+> [...]
+> +
+> +    src = previousAttrs.src.override {
+> +      hash = "sha256-qrjMDbM27S04KAPHCK1VqV/FKkQ2yRL2FvfEnUhFriw=";
+> +    };
+> +
+> +    FONTCONFIG_FILE = makeFontsConf { fontDirectories = [ freefont_ttf ]; };
+> +
+> +    libraries =
 
-diff --git a/pkgs/by-name/dn/dns-over-https/package.nix b/pkgs/by-name/dn/dns-over-https/package.nix
-new file mode 100644
-index 000000000000..73998f2b96c4
---- /dev/null
-+++ b/pkgs/by-name/dn/dns-over-https/package.nix
-@@ -0,0 +1,40 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  buildGoModule,
-+  nix-update-script,
-+}:
-+buildGoModule rec {
-+  pname = "dns-over-https";
-+  version = "2.3.7";
-+
-+  src = fetchFromGitHub {
-+    owner = "m13253";
-+    repo = "dns-over-https";
-+    tag = "v${version}";
-+    hash = "sha256-3mg4kDlIqv+psQU/FxA9TksGVAYaOymEDpAhMBZuqKI=";
-+  };
-+
-+  vendorHash = "sha256-Dun1HWjV44PTpnijWBpGXqmKxtUw+Qu8rqsyMhEpkb4=";
-+
-+  ldflags = [
-+    "-w"
-+    "-s"
-+  ];
-+
-+  subPackages = [
-+    "doh-client"
-+    "doh-server"
-+  ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    homepage = "https://github.com/m13253/dns-over-https";
-+    changelog = "https://github.com/m13253/dns-over-https/releases/tag/v${version}";
-+    description = "High performance DNS over HTTPS client & server";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ cryo ];
-+    platforms = lib.platforms.all;
-+  };
-+}
+The builder of Racket packages can't find `libfontconfig.so.1` in absence of `LD_LIBRARY_PATH`, even if `fontconfig` is put in `buildInputs`. `autoPatchelfHook` works only at the fixup phase and does nothing helpful.

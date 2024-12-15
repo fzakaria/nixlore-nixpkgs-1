@@ -1,13 +1,13 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "dblsaiko" <dblsaiko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] cplex: meta.mainProgram, desktop entry, fix oplide GUI, misc fixes
-Date: Sun, 15 Dec 2024 19:16:44 +0000
-Message-ID: <361105.rc1885815667@nixpkgs.nixlore.dev>
-In-Reply-To: <361105.patch.e7db63fb2c11@nixpkgs.nixlore.dev>
-References: <361105@nixpkgs.nixlore.dev> <361105.patch.e7db63fb2c11@nixpkgs.nixlore.dev>
+Date: Sun, 15 Dec 2024 20:54:46 +0000
+Message-ID: <361105.rc1885858330@nixpkgs.nixlore.dev>
+In-Reply-To: <361105.rc1885815667@nixpkgs.nixlore.dev>
+References: <361105@nixpkgs.nixlore.dev> <361105.rc1885815667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361105#discussion_r1885815667
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361105#discussion_r1885858330
+X-GitHub-Login: dblsaiko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,10 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -  '';
 > +    sh $name LAX_VM "$(command -v java)" -i silent -DLICENSE_ACCEPTED=TRUE -DUSER_INSTALL_DIR=$out
 
-Uhm, why `command -v` and not just this?
-
-```suggestion
-    sh $name LAX_VM java -i silent -DLICENSE_ACCEPTED=TRUE -DUSER_INSTALL_DIR=$out
-```
-
-If command -v can find it, it should be in PATH, right?
+I think I tested it and it wants an absolute path.

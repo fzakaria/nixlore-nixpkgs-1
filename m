@@ -1,91 +1,22 @@
-From: "wxt" <3264117476@qq.com>
+From: "antoniocorbi" <antoniocorbi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.picos: 2.0 -> 2.5
-Date: Sun, 15 Dec 2024 11:54:04 +0000
-Message-ID: <365343.patch.1186e7e8ddbc@nixpkgs.nixlore.dev>
-In-Reply-To: <365343@nixpkgs.nixlore.dev>
-References: <365343@nixpkgs.nixlore.dev>
+Subject: Re: Inkscape crashes on start-up when wacom tablet is plugged
+Date: Sun, 15 Dec 2024 11:58:24 +0000
+Message-ID: <365168.c2543844409@nixpkgs.nixlore.dev>
+In-Reply-To: <365168@nixpkgs.nixlore.dev>
+References: <365168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365343/commits/1186e7e8ddbc603f835a72a43dd2032d9f872fc6
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365168#issuecomment-2543844409
+X-GitHub-Login: antoniocorbi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/picos/default.nix          | 38 +++++++++++++------
- 1 file changed, 27 insertions(+), 11 deletions(-)
+> This looks like https://gitlab.com/inkscape/inkscape/-/issues/4649, which should be fixed in Inkscape 1.4 (#348253), already in nixos-unstable.
+> 
+> Not sure if we can backport the update, though.
 
-diff --git a/pkgs/development/python-modules/picos/default.nix b/pkgs/development/python-modules/picos/default.nix
-index 5d5e715ec648..0dbc12aa42a4 100644
---- a/pkgs/development/python-modules/picos/default.nix
-+++ b/pkgs/development/python-modules/picos/default.nix
-@@ -1,41 +1,57 @@
- {
-   lib,
-   buildPythonPackage,
--  fetchFromGitLab,
-+  fetchPypi,
-   numpy,
-   cvxopt,
-   python,
-   networkx,
-+  scipy,
-+  pythonOlder,
-+  stdenv,
- }:
- 
- buildPythonPackage rec {
-   pname = "picos";
--  version = "2.0";
-+  version = "2.5.1";
-   format = "setuptools";
- 
--  src = fetchFromGitLab {
--    owner = "picos-api";
--    repo = "picos";
--    rev = "v${version}";
--    sha256 = "1k65iq791k5r08gh2kc6iz0xw1wyzqik19j6iam8ip732r7jm607";
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-Zmtzhfeu0FURK7pCDJ7AsZc6ElZfrt73rVH3g8OkkCs=";
-   };
- 
-   # Needed only for the tests
-   nativeCheckInputs = [ networkx ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     numpy
-     cvxopt
-+    scipy
-   ];
- 
-+  postPatch =
-+    lib.optionalString (pythonOlder "3.12") ''
-+      substituteInPlace picos/modeling/problem.py \
-+        --replace-fail "mappingproxy(OrderedDict({'x': <3×1 Real Variable: x>}))" "mappingproxy(OrderedDict([('x', <3×1 Real Variable: x>)]))"
-+    ''
-+    # TypeError: '<=' not supported between instances of 'ComplexAffineExpression' and 'float'
-+    + lib.optionalString (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64) ''
-+      rm tests/ptest_quantentr.py
-+    '';
-+
-   checkPhase = ''
-+    runHook preCheck
-+
-     ${python.interpreter} test.py
-+
-+    runHook postCheck
-   '';
- 
--  meta = with lib; {
-+  meta = {
-     description = "Python interface to conic optimization solvers";
-     homepage = "https://gitlab.com/picos-api/picos";
--    license = licenses.gpl3;
--    maintainers = with maintainers; [ tobiasBora ];
-+    license = lib.licenses.gpl3;
-+    maintainers = with lib.maintainers; [ tobiasBora ];
-   };
- }
+Hi @jtojnar,
+
+Just checked **with inkscape-1.4** and I can confirm that **it works flawlessly**.
+So thanks for packaging version 1.4.

@@ -1,31 +1,30 @@
-From: "Drewry Pope" <drewrypope@gmail.com>
+From: "RicArch97" <RicArch97@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] typo: loosing=>losing
-Date: Sun, 15 Dec 2024 03:49:58 +0000
-Message-ID: <365294.patch.9b8349baf7e3@nixpkgs.nixlore.dev>
-In-Reply-To: <365294@nixpkgs.nixlore.dev>
-References: <365294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] labwc: 0.8.1 -> 0.8.2
+Date: Sun, 15 Dec 2024 03:53:14 +0000
+Message-ID: <365079.c2543435943@nixpkgs.nixlore.dev>
+In-Reply-To: <365079@nixpkgs.nixlore.dev>
+References: <365079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365294/commits/9b8349baf7e35e3f3de82e86196207c007ee04fa
-X-GitHub-Login: dezren39
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365079#issuecomment-2543435943
+X-GitHub-Login: RicArch97
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/misc/label.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Tested nested and from TTY. Works well.
 
-diff --git a/nixos/modules/misc/label.nix b/nixos/modules/misc/label.nix
-index 3c4c84057dcd..251b77c20f98 100644
---- a/nixos/modules/misc/label.nix
-+++ b/nixos/modules/misc/label.nix
-@@ -48,7 +48,7 @@ in
-         Strings to prefix to the default
-         {option}`system.nixos.label`.
- 
--        Useful for not loosing track of configurations built with
-+        Useful for not losing track of configurations built with
-         different options, e.g.:
- 
-         ```
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 365079`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- labwc
+- labwc.doc
+- labwc.man

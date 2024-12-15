@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GitHub actions may fail with refs/pull/<number>/merge not found when PR is merged immediately after changing title
-Date: Sun, 15 Dec 2024 15:01:08 +0000
-Message-ID: <365382.c2543905416@nixpkgs.nixlore.dev>
-In-Reply-To: <365382@nixpkgs.nixlore.dev>
-References: <365382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] awsume: propagate setuptools build input
+Date: Sun, 15 Dec 2024 15:03:20 +0000
+Message-ID: <365376.merged.1734275000@nixpkgs.nixlore.dev>
+In-Reply-To: <365376@nixpkgs.nixlore.dev>
+References: <365376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365382#issuecomment-2543905416
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365376
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is related - changing the title will re-trigger CI.
+Merged into release-24.05 as 173cbb1252d516ed0f2ccf877fb94bc285a4d627.

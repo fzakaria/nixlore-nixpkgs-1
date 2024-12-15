@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] ecapture: 0.8.10 -> 0.9.0
-Date: Sun, 15 Dec 2024 13:29:23 +0000
-Message-ID: <365357.merged.1734269363@nixpkgs.nixlore.dev>
-In-Reply-To: <365357@nixpkgs.nixlore.dev>
-References: <365357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proton-pass: 1.25.0 -> 1.26.0
+Date: Sun, 15 Dec 2024 13:31:45 +0000
+Message-ID: <365212.merged.1734269505@nixpkgs.nixlore.dev>
+In-Reply-To: <365212@nixpkgs.nixlore.dev>
+References: <365212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365357
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365212
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 4f78bf28de51a595ac3af852e0613755c0c15b60.
+Merged into master as 972a936b6fc5e988d974a79bb0a12b14b087bfd9.

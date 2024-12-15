@@ -1,15 +1,17 @@
-From: "NobbZ" <NobbZ@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.drawille: 0.1.0 -> 0.2.0
-Date: Sun, 15 Dec 2024 13:31:49 +0000
-Message-ID: <365331.closed.1734269509@nixpkgs.nixlore.dev>
-In-Reply-To: <365331@nixpkgs.nixlore.dev>
-References: <365331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mcpelauncher-{client,ui-qt}: init at 1.1.2
+Date: Sun, 15 Dec 2024 13:36:15 +0000
+Message-ID: <365142.r2504559327@nixpkgs.nixlore.dev>
+In-Reply-To: <365142@nixpkgs.nixlore.dev>
+References: <365142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365331
-X-GitHub-Login: NobbZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365142#pullrequestreview-2504559327
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: pluiedev <pluiedev@users.noreply.github.com>

@@ -1,15 +1,45 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Grraahaam" <Grraahaam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texlive.tlpdb.nix: escape special characters in short description
-Date: Sun, 15 Dec 2024 19:45:02 +0000
-Message-ID: <365418.merged.1734291902@nixpkgs.nixlore.dev>
-In-Reply-To: <365418@nixpkgs.nixlore.dev>
-References: <365418@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] doc: add declarative gnome extensions management using dconf
+Date: Sun, 15 Dec 2024 19:45:26 +0000
+Message-ID: <365427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365418
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365427
+X-GitHub-Login: Grraahaam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as b85f80421e481affb2b1eea8bf304eddd5c5f82b.
+Add install and enable instructions for Gnome extensions in NixOS.
+
+Why? Because the corresponding [current manual section](https://nixos.org/manual/nixos/stable/#sec-gnome-shell-extensions) is probably not up-to-date with the latest changes (https://github.com/NixOS/nixpkgs/issues/54150).
+
+Related threads :
+- https://discourse.nixos.org/t/changing-gdm-gsettings-declaratively/49579/8
+- https://github.com/NixOS/nixpkgs/pull/46433
+
+## Things done
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/365427
+base-commit: 046d26e57898ea7660e4758e01c6f3fd65de789c

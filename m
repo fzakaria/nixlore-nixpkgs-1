@@ -1,15 +1,29 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mpv can not be opened on x86_64-darwin
-Date: Sun, 15 Dec 2024 08:42:05 +0000
-Message-ID: <356860.c2543560248@nixpkgs.nixlore.dev>
-In-Reply-To: <356860@nixpkgs.nixlore.dev>
-References: <356860@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_juce:_7.0.11_=E2=86=92_8.0.4?=
+Date: Sun, 15 Dec 2024 11:50:27 +0000
+Message-ID: <356771.rc1885676878@nixpkgs.nixlore.dev>
+In-Reply-To: <356771.patch.30463d9064d9@nixpkgs.nixlore.dev>
+References: <356771@nixpkgs.nixlore.dev> <356771.patch.30463d9064d9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356860#issuecomment-2543560248
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356771#discussion_r1885676878
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think we need a treewide fix replacing `makeWrapper` with `makeBinaryWrapper` in the affected apps @NixOS/darwin-maintainers
+> diff --git a/pkgs/development/misc/juce/default.nix b/pkgs/development/misc/juce/default.nix
+> @@ -43,28 +57,47 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +      libXdmcp
+> +      libxkbcommon
+> +      libXtst
+> +    ]
+> +    ++ lib.optionals stdenv.hostPlatform.isDarwin [
+> +      darwin.apple_sdk.frameworks.Cocoa
+> +      darwin.apple_sdk.frameworks.MetalKit
+> +      darwin.apple_sdk.frameworks.WebKit
+
+```suggestion
+```
+Not required since recent SDK rework.

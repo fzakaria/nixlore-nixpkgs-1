@@ -1,20 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Alexis Hildebrandt" <afh@surryhill.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] stripe-cli: 1.21.10 -> 1.22.0
-Date: Sun, 15 Dec 2024 12:41:36 +0000
-Message-ID: <365351@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stripe-cli: 1.21.10 -> 1.22.0
+Date: Sun, 15 Dec 2024 12:41:37 +0000
+Message-ID: <365351.patch.19cd49ef1c9e@nixpkgs.nixlore.dev>
+In-Reply-To: <365351@nixpkgs.nixlore.dev>
+References: <365351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365351
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365351/commits/19cd49ef1c9e053fb08930e40eca9f3f1c5cbd3a
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #361049.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit a76d67e921ff473ac82712513045aec3047d0ed6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/365351
-base-commit: cc0b1e927226e4a1aea12ea4dbf3d8f31f0423b8
+ pkgs/by-name/st/stripe-cli/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/st/stripe-cli/package.nix b/pkgs/by-name/st/stripe-cli/package.nix
+index 6f1fa3ff291f..08c4efd0e3b4 100644
+--- a/pkgs/by-name/st/stripe-cli/package.nix
++++ b/pkgs/by-name/st/stripe-cli/package.nix
+@@ -2,13 +2,13 @@
+ 
+ buildGoModule rec {
+   pname = "stripe-cli";
+-  version = "1.21.10";
++  version = "1.22.0";
+ 
+   src = fetchFromGitHub {
+     owner = "stripe";
+-    repo = pname;
++    repo = "stripe-cli";
+     rev = "v${version}";
+-    hash = "sha256-L2ydkrm2foSIh67LsMYNvV53Hdj9TdV7C4tKeHe+AK0=";
++    hash = "sha256-h5Q9+WoMJ5swmyL4GIiWZ9HDnr/w23iBVtp4EQ1yYn0=";
+   };
+   vendorHash = "sha256-TuxYJ3u4/5PJYRoRgom+M1au9XerZ+vj9X3jUWTPM58=";
+ 

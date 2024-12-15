@@ -1,45 +1,112 @@
-From: "Grraahaam" <Grraahaam@users.noreply.github.com>
+From: "Grraahaam" <72856427+Grraahaam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] doc: add declarative gnome extensions management using dconf
-Date: Sun, 15 Dec 2024 19:45:26 +0000
-Message-ID: <365427@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doc: add declarative gnome extensions management using dconf
+Date: Sun, 15 Dec 2024 19:45:27 +0000
+Message-ID: <365427.patch.d585c845c21b@nixpkgs.nixlore.dev>
+In-Reply-To: <365427@nixpkgs.nixlore.dev>
+References: <365427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365427
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365427/commits/d585c845c21be6a635965d905184ca5f7c381159
 X-GitHub-Login: Grraahaam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add install and enable instructions for Gnome extensions in NixOS.
-
-Why? Because the corresponding [current manual section](https://nixos.org/manual/nixos/stable/#sec-gnome-shell-extensions) is probably not up-to-date with the latest changes (https://github.com/NixOS/nixpkgs/issues/54150).
-
-Related threads :
-- https://discourse.nixos.org/t/changing-gdm-gsettings-declaratively/49579/8
-- https://github.com/NixOS/nixpkgs/pull/46433
-
-## Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/365427
-base-commit: 046d26e57898ea7660e4758e01c6f3fd65de789c
+ .../services/x11/desktop-managers/gnome.md    | 79 +++++++++++++++++--
+ 1 file changed, 72 insertions(+), 7 deletions(-)
+
+diff --git a/nixos/modules/services/x11/desktop-managers/gnome.md b/nixos/modules/services/x11/desktop-managers/gnome.md
+index f959c0912652..e513ad4cc73b 100644
+--- a/nixos/modules/services/x11/desktop-managers/gnome.md
++++ b/nixos/modules/services/x11/desktop-managers/gnome.md
+@@ -120,17 +120,82 @@ You can install them like any other package:
+ 
+ ```nix
+ {
+-  environment.systemPackages = [
+-    gnomeExtensions.dash-to-dock
+-    gnomeExtensions.gsconnect
+-    gnomeExtensions.mpris-indicator-button
++  environment.systemPackages = with pkgs.gnomeExtensions; [
++    dash-to-dock
++    gsconnect
++    mpris-indicator-button
+   ];
+ }
+ ```
+ 
+-Unfortunately, we lack a way for these to be managed in a completely declarative way.
+-So you have to enable them manually with an Extensions application.
+-It is possible to use a [GSettings override](#sec-gnome-gsettings-overrides) for this on `org.gnome.shell.enabled-extensions`, but that will only influence the default value.
++Enable them with the `dconf` module:
++
++```nix
++programs.dconf = {
++  enable = true;
++  profiles.user.databases = [{
++    settings = with lib.gvariant; {
++      "org/gnome/shell" = {
++        enabled-extensions = [
++          pkgs.gnomeExtensions.dash-to-dock.extensionUuid
++          pkgs.gnomeExtensions.gsconnect.extensionUuid
++          pkgs.gnomeExtensions.mpris-indicator-button.extensionUuid
++        ];
++      };
++    };
++  }];
++}
++```
++
++Here's an example to install and enable all your Gnome extensions dynamically:
++
++```nix
++{ pkgs, lib, ... }:
++
++let
++  # all gnome extensions to install and enable 
++  extensions = with pkgs.gnomeExtensions; [
++    dask-to-dock
++    blur-my-shell
++  ];
++in
++{
++  environment.systemPackages = extensions;
++  
++  programs.dconf = {
++    enable = true;
++    profiles.user.databases = [{
++      settings = with lib.gvariant; {
++        "org/gnome/shell" = {
++          enabled-extensions =
++            builtins.map
++              (x: x.extensionUuid)
++              (lib.filter (p: p ? extensionUuid) extensions);
++        };
++      };
++    }];
++  };
++}
++```
++
++Editing your extensions' settings can be done through `dconf`:
++```nix
++programs.dconf = {
++  enable = true;
++  profiles.user.databases = [{
++    settings = with lib.gvariant; {
++      "org/gnome/shell/extensions/system-monitor" = {
++          disk-display = true;
++          disk-graph-width = graphWidth;
++      };
++    };
++  }];
++}
++``` 
++
++::: {.tip}
++If your extensions aren't enabled after a `nixos-rebuild switch`, run `dconf reset /org/gnome/shell/disabled-extensions` and `dconf reset /org/gnome/shell/enabled-extensions`, to make sure `dconf` follows what's in your config.
++:::
+ 
+ ## GSettings Overrides {#sec-gnome-gsettings-overrides}
+ 

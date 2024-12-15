@@ -1,15 +1,15 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rdkafka: switch to cmake, split outputs, remove static library from non-static targets, fix static build
-Date: Sat, 14 Dec 2024 17:14:03 +0000
-Message-ID: <349725.c2543188610@nixpkgs.nixlore.dev>
-In-Reply-To: <349725@nixpkgs.nixlore.dev>
-References: <349725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dpdk: 23.11 -> 24.07
+Date: Sun, 15 Dec 2024 18:00:14 +0000
+Message-ID: <349587.merged.1734285614@nixpkgs.nixlore.dev>
+In-Reply-To: <349587@nixpkgs.nixlore.dev>
+References: <349587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349725#issuecomment-2543188610
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349587
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm still in favor of merging this. @jcaesar can you resolve the conflict?
+Merged into master as 05441f3b6c9fe279bc5002be0e81b65ba5f2f06d.

@@ -1,15 +1,17 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wstunnel: 10.1.7 -> 10.1.8
-Date: Sun, 15 Dec 2024 14:19:17 +0000
-Message-ID: <365360.c2543891955@nixpkgs.nixlore.dev>
-In-Reply-To: <365360@nixpkgs.nixlore.dev>
-References: <365360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlcmd: 1.8.1 -> 1.8.2
+Date: Sun, 15 Dec 2024 14:20:24 +0000
+Message-ID: <365272.r2504568664@nixpkgs.nixlore.dev>
+In-Reply-To: <365272@nixpkgs.nixlore.dev>
+References: <365272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365360#issuecomment-2543891955
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365272#pullrequestreview-2504568664
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build wstunnel wstunnel.passthru.tests.nixosTest
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

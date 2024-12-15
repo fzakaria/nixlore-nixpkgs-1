@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "pwaller" <pwaller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ch9344: 2.0 -> 0-unstable-2024-11-15
-Date: Thu, 12 Dec 2024 19:51:19 +0000
-Message-ID: <354536.merged.1734033079@nixpkgs.nixlore.dev>
-In-Reply-To: <354536@nixpkgs.nixlore.dev>
-References: <354536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages: Fix update-git.py
+Date: Sun, 15 Dec 2024 16:14:54 +0000
+Message-ID: <354472.c2543933740@nixpkgs.nixlore.dev>
+In-Reply-To: <354472@nixpkgs.nixlore.dev>
+References: <354472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354536
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354472#issuecomment-2543933740
+X-GitHub-Login: pwaller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cfd4bedd3d23dd3abff636279d85941434f6f644.
+cc @RossComputerGuy any chance of landing this fix? I know you had ambitions to make update-git even more capable, but it would be nice to have something that works today.

@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgresqlPackages.pgroonga: 3.2.4 -> 3.2.5
-Date: Sun, 15 Dec 2024 14:10:47 +0000
-Message-ID: <365378.patch.3c07255d99eb@nixpkgs.nixlore.dev>
-In-Reply-To: <365378@nixpkgs.nixlore.dev>
-References: <365378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mcpelauncher-{client,ui-qt}: init at 1.1.2
+Date: Sun, 15 Dec 2024 14:11:09 +0000
+Message-ID: <365142.merged.1734271869@nixpkgs.nixlore.dev>
+In-Reply-To: <365142@nixpkgs.nixlore.dev>
+References: <365142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365378/commits/3c07255d99ebbf94139aabe6390ad3930ab2f5cb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365142
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/postgresql/ext/pgroonga.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/sql/postgresql/ext/pgroonga.nix b/pkgs/servers/sql/postgresql/ext/pgroonga.nix
-index 028ec517f56f..c8696b67e674 100644
---- a/pkgs/servers/sql/postgresql/ext/pgroonga.nix
-+++ b/pkgs/servers/sql/postgresql/ext/pgroonga.nix
-@@ -12,13 +12,13 @@
- 
- buildPostgresqlExtension rec {
-   pname = "pgroonga";
--  version = "3.2.4";
-+  version = "3.2.5";
- 
-   src = fetchFromGitHub {
-     owner = "pgroonga";
-     repo = "pgroonga";
-     rev = "${version}";
--    hash = "sha256-ZHACMsQ+hneU68Y2jOpz16Mo0jzgXKaVSCZ/qAqCDdI=";
-+    hash = "sha256-mWpgBoKj7wm7Tb+raL+sjAQqTdzF23SH/wQRYn5bLhw=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
+Merged into master as 6096cd5965558e4992ef3b63b86ec3e0cb5bdfe0.

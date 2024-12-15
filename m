@@ -1,38 +1,38 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_25/30]_localsearch:_3.8.0_=E2=86=92_3.8.1?=
-Date: Sun, 15 Dec 2024 13:52:13 +0000
-Message-ID: <365374.patch.76bba56baa95@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_26/30]_loupe:_47.1_=E2=86=92_47.2?=
+Date: Sun, 15 Dec 2024 13:52:14 +0000
+Message-ID: <365374.patch.3da1fbe6d55f@nixpkgs.nixlore.dev>
 In-Reply-To: <365374@nixpkgs.nixlore.dev>
 References: <365374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365374/commits/76bba56baa955093d06cfbe4e558324eccc3b49d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365374/commits/3da1fbe6d55f202f89927b88426d0bb52f55d5da
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/localsearch/-/compare/3.8.0...3.8.1
-(cherry picked from commit 45961f32d77f0ca8a47906c23b9042863d893b3c)
+https://gitlab.gnome.org/GNOME/loupe/-/compare/47.1...47.2
+(cherry picked from commit 2ba447b765b43659b68cd694becd5cda7214d318)
 ---
- pkgs/by-name/lo/localsearch/package.nix | 4 ++--
+ pkgs/by-name/lo/loupe/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/lo/localsearch/package.nix b/pkgs/by-name/lo/localsearch/package.nix
-index 9fd2b48b009f..e00828be0865 100644
---- a/pkgs/by-name/lo/localsearch/package.nix
-+++ b/pkgs/by-name/lo/localsearch/package.nix
-@@ -50,11 +50,11 @@
+diff --git a/pkgs/by-name/lo/loupe/package.nix b/pkgs/by-name/lo/loupe/package.nix
+index ee3c98a4ccfa..2dca4a4638c4 100644
+--- a/pkgs/by-name/lo/loupe/package.nix
++++ b/pkgs/by-name/lo/loupe/package.nix
+@@ -23,11 +23,11 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "localsearch";
--  version = "3.8.0";
-+  version = "3.8.1";
+   pname = "loupe";
+-  version = "47.1";
++  version = "47.2";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/localsearch/${lib.versions.majorMinor finalAttrs.version}/localsearch-${finalAttrs.version}.tar.xz";
--    hash = "sha256-5Og6Ha67UmORW0W3GXMeP3BB2VnL1jfqKa++kQySu/k=";
-+    hash = "sha256-p7JKTweAXfdUOk3QI2hPzeXuaZygDrWwkSOgSdOuzNg=";
+     url = "mirror://gnome/sources/loupe/${lib.versions.major finalAttrs.version}/loupe-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-9gNWmpThcwHy2sNLAsEsbY48pq65vmq1uYM5P5Ve2Ho=";
++    hash = "sha256-bgRu/k965X7idI1S0dBzVsdEnSBKPTHQtCNnqAGXShU=";
    };
  
    patches = [

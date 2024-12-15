@@ -1,15 +1,27 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "poperigby" <poperigby@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] source-han-serif: 2.001 -> 2.003, source-han-serif-vf-{otf,ttf}: 2.002 -> 2.003
-Date: Sun, 15 Dec 2024 03:03:44 +0000
-Message-ID: <365130.merged.1734231824@nixpkgs.nixlore.dev>
-In-Reply-To: <365130@nixpkgs.nixlore.dev>
-References: <365130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/26] py7zr: init at 0.22.0
+Date: Sun, 15 Dec 2024 03:07:38 +0000
+Message-ID: <365111.rc1885469876@nixpkgs.nixlore.dev>
+In-Reply-To: <365111.rc1885007760@nixpkgs.nixlore.dev>
+References: <365111@nixpkgs.nixlore.dev> <365111.rc1885007760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365130
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365111#discussion_r1885469876
+X-GitHub-Login: poperigby
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ffc38505c3e1de86ee68dabfc906f2cdaee2084b.
+> diff --git a/pkgs/development/python-modules/multivolumefile/default.nix b/pkgs/development/python-modules/multivolumefile/default.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +  build-system = [
+> +    setuptools
+> +    setuptools-scm
+> +  ];
+> +
+> +  pythonImportsCheck = [ "multivolumefile" ];
+> +
+> +  doCheck = true;
+
+User error. Fixed.

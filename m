@@ -1,27 +1,30 @@
 From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] mcpelauncher-{client,ui-qt}: init at 1.1.2
-Date: Sun, 15 Dec 2024 08:17:16 +0000
-Message-ID: <365142.rc1885548544@nixpkgs.nixlore.dev>
-In-Reply-To: <365142.patch.ab633cfc15c9@nixpkgs.nixlore.dev>
-References: <365142@nixpkgs.nixlore.dev> <365142.patch.ab633cfc15c9@nixpkgs.nixlore.dev>
+Date: Sun, 15 Dec 2024 08:18:38 +0000
+Message-ID: <365142.rc1885548876@nixpkgs.nixlore.dev>
+In-Reply-To: <365142.patch.90267ec8ee7b@nixpkgs.nixlore.dev>
+References: <365142@nixpkgs.nixlore.dev> <365142.patch.90267ec8ee7b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365142#discussion_r1885548544
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365142#discussion_r1885548876
 X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mc/mcpelauncher-ui-qt/dont_download_glfw_ui.patch b/pkgs/by-name/mc/mcpelauncher-ui-qt/dont_download_glfw_ui.patch
-> @@ -0,0 +1,24 @@
+> diff --git a/pkgs/by-name/mc/mcpelauncher-client/package.nix b/pkgs/by-name/mc/mcpelauncher-client/package.nix
+> @@ -0,0 +1,120 @@
 > [...]
-> +-
-> +-set(GLFW_BUILD_DOCS OFF CACHE BOOL "" FORCE)
-> +-set(GLFW_BUILD_TESTS OFF CACHE BOOL "" FORCE)
-> +-set(GLFW_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
-> +-set(GLFW_INSTALL OFF CACHE BOOL "" FORCE)
-> +-set(GLFW_BUILD_WAYLAND OFF CACHE BOOL "" FORCE)
-> +-
-> +-FetchContent_Declare(
+> +    ))
+> +    (lib.cmakeBool "USE_OWN_CURL" false)
+> +    (lib.cmakeBool "ENABLE_DEV_PATHS" false)
+> +    (lib.cmakeFeature "GAMEWINDOW_SYSTEM" "GLFW")
+> +    (lib.cmakeBool "USE_SDL3_AUDIO" false)
+> +    (lib.cmakeBool "BUILD_WEBVIEW" withQtWebview)
+> +    (lib.cmakeBool "XAL_WEBVIEW_USE_CLI" (!withQtWebview))
+> +    (lib.cmakeBool "XAL_WEBVIEW_USE_QT=OFF" withQtWebview)
 
-Ditto
+Is this what you mean? Or something else?
+```suggestion
+    (lib.cmakeBool "XAL_WEBVIEW_USE_QT" false)
+```

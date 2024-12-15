@@ -1,17 +1,15 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Graphical freeze on boot
-Date: Sun, 15 Dec 2024 17:08:42 +0000
-Message-ID: <328972.c2543952262@nixpkgs.nixlore.dev>
-In-Reply-To: <328972@nixpkgs.nixlore.dev>
-References: <328972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes-helmPlugins.helm-dt: init at 0.4.1
+Date: Sun, 15 Dec 2024 17:57:58 +0000
+Message-ID: <328979.merged.1734285478@nixpkgs.nixlore.dev>
+In-Reply-To: <328979@nixpkgs.nixlore.dev>
+References: <328979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/328972#issuecomment-2543952262
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328979
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@laycookie I've tested this with Niri (also a Wayland compositor) since I already have a specialisation with that. Working fine.
-Maybe the GTX 1080 is slightly different than the GTX 1050Ti?
-Do you have a config I can take a look? Your dotfiles repo seems to be outdated
+Merged into master as 5d77e1c7add741acf835100b77bfb2a0f36f6925.

@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpExtensions.redis: 6.0.2 -> 6.1.0
-Date: Sun, 15 Dec 2024 00:19:42 +0000
-Message-ID: <365053.c2543386488@nixpkgs.nixlore.dev>
-In-Reply-To: <365053@nixpkgs.nixlore.dev>
-References: <365053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] nixos-rebuild-ng: change copy closure logic when copying from_host -> to_host
+Date: Sun, 15 Dec 2024 00:26:10 +0000
+Message-ID: <364698.c2543388367@nixpkgs.nixlore.dev>
+In-Reply-To: <364698@nixpkgs.nixlore.dev>
+References: <364698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365053#issuecomment-2543386488
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364698#issuecomment-2543388367
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #365268
+@jlamur Since #365222 fix is trivial I pushed it in this PR. Can you test?

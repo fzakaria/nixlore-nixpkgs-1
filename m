@@ -1,15 +1,17 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "rraval" <rraval@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport staging-24.11] gst_all_1.*: 1.24.7 -> 1.24.10
-Date: Sun, 15 Dec 2024 02:26:53 +0000
-Message-ID: <365230.c2543417304@nixpkgs.nixlore.dev>
-In-Reply-To: <365230@nixpkgs.nixlore.dev>
-References: <365230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-nomad: 0.7.1 -> 0.8.0
+Date: Sun, 15 Dec 2024 02:35:20 +0000
+Message-ID: <365279.r2504286367@nixpkgs.nixlore.dev>
+In-Reply-To: <365279@nixpkgs.nixlore.dev>
+References: <365279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365230#issuecomment-2543417304
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365279#pullrequestreview-2504286367
+X-GitHub-Login: rraval
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build gst_all_1.gst-devtools gst_all_1.gst-plugins-base gst_all_1.gst-editing-services gst_all_1.gst-plugins-good gst_all_1.gst-rtsp-server gst_all_1.gst-libav gst_all_1.gst-plugins-rs gst_all_1.gst-vaapi gst_all_1.gst-plugins-bad gst_all_1.gst-plugins-ugly gst_all_1.gstreamer
+Approved.
+
+Reviewed-by: rraval <rraval@users.noreply.github.com>

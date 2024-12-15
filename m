@@ -1,39 +1,34 @@
 From: "Moraxyc" <i@qaq.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] python312Packages.mcdreforged: add updateScript
-Date: Sun, 15 Dec 2024 13:51:22 +0000
-Message-ID: <365373.patch.7aac4f4921d7@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] python312Packages.mcdreforged: 2.14.0 -> 2.14.2
+Date: Sun, 15 Dec 2024 13:51:23 +0000
+Message-ID: <365373.patch.803cf376b1e3@nixpkgs.nixlore.dev>
 In-Reply-To: <365373@nixpkgs.nixlore.dev>
 References: <365373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365373/commits/7aac4f4921d7416be1ed6ec0e8598ebbe202e404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365373/commits/803cf376b1e35cff4708b74a0b0f9cdb9b7069be
 X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/MCDReforged/MCDReforged/compare/refs/tags/v2.14.0...v2.14.2
+
+Changelog: https://github.com/MCDReforged/MCDReforged/releases/tag/v2.14.2
 ---
- pkgs/development/python-modules/mcdreforged/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/development/python-modules/mcdreforged/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/mcdreforged/default.nix b/pkgs/development/python-modules/mcdreforged/default.nix
-index c86318481bcf..6fe6d1dafcdd 100644
+index 6fe6d1dafcdd..47616ee254e8 100644
 --- a/pkgs/development/python-modules/mcdreforged/default.nix
 +++ b/pkgs/development/python-modules/mcdreforged/default.nix
-@@ -16,6 +16,7 @@
-   pathspec,
-   pytestCheckHook,
-   versionCheckHook,
-+  nix-update-script,
- }:
+@@ -21,7 +21,7 @@
  
  buildPythonPackage rec {
-@@ -53,6 +54,8 @@ buildPythonPackage rec {
+   pname = "mcdreforged";
+-  version = "2.14.0";
++  version = "2.14.2";
+   pyproject = true;
  
-   versionCheckProgramArg = [ "--version" ];
- 
-+  passthru.updateScript = nix-update-script { };
-+
-   meta = {
-     description = "Rewritten version of MCDaemon, a python tool to control your Minecraft server";
-     homepage = "https://mcdreforged.com";
+   src = fetchFromGitHub {

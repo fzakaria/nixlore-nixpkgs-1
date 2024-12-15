@@ -1,36 +1,38 @@
-From: =?utf-8?q?=E5=A4=9C=E5=9D=82=E9=9B=85?= <23130178+ShadowRZ@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] kotlin: 2.0.0 -> 2.0.21
-Date: Sun, 15 Dec 2024 00:41:19 +0000
-Message-ID: <365270.patch.5a9ed73f7015@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] cinnamon-settings-daemon: 6.4.1 -> 6.4.2
+Date: Sun, 15 Dec 2024 00:41:20 +0000
+Message-ID: <365270.patch.6fe896e3159c@nixpkgs.nixlore.dev>
 In-Reply-To: <365270@nixpkgs.nixlore.dev>
 References: <365270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365270/commits/5a9ed73f7015ef15a2f8589ba05712bb7deab440
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365270/commits/6fe896e3159c87084e322d68909a0f1d0f4b13ed
 X-GitHub-Login: alexnils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/kotlin/default.nix | 4 ++--
+ pkgs/by-name/ci/cinnamon-settings-daemon/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/compilers/kotlin/default.nix b/pkgs/development/compilers/kotlin/default.nix
-index b8967d64794f..df3a59ffb537 100644
---- a/pkgs/development/compilers/kotlin/default.nix
-+++ b/pkgs/development/compilers/kotlin/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/by-name/ci/cinnamon-settings-daemon/package.nix b/pkgs/by-name/ci/cinnamon-settings-daemon/package.nix
+index 9df141706587..5d7046b657e5 100644
+--- a/pkgs/by-name/ci/cinnamon-settings-daemon/package.nix
++++ b/pkgs/by-name/ci/cinnamon-settings-daemon/package.nix
+@@ -33,13 +33,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "kotlin";
--  version = "2.0.0";
-+  version = "2.0.21";
+   pname = "cinnamon-settings-daemon";
+-  version = "6.4.1";
++  version = "6.4.2";
  
-   src = fetchurl {
-     url = "https://github.com/JetBrains/kotlin/releases/download/v${version}/kotlin-compiler-${version}.zip";
--    sha256 = "sha256-71eHMJdhVP0sWWjXWvjCcDs96Ep43/6RP2cDJuFJ2js=";
-+    sha256 = "sha256-A1LApFvSL4D2sm5IXNBNqAR7ql3lSGUoH7n4mkp7zyo=";
+   src = fetchFromGitHub {
+     owner = "linuxmint";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-GY5uq+CLBKhHYr5RTVlE3vqCfP6+2Tmztw0ymwT4jKU=";
++    hash = "sha256-VnplZ9HDmrBuDybV5YJBbqaETdUQHdUfgsTZ+Zj1/4c=";
    };
  
-   propagatedBuildInputs = [ jre ] ;
+   patches = [

@@ -1,15 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.{jaeger-client,opentracing}: drop
-Date: Sun, 15 Dec 2024 19:53:45 +0000
-Message-ID: <363656.merged.1734292425@nixpkgs.nixlore.dev>
-In-Reply-To: <363656@nixpkgs.nixlore.dev>
-References: <363656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nix: simplify overrides, move out libgit2 patches
+Date: Sun, 15 Dec 2024 20:44:42 +0000
+Message-ID: <363834.rc1885853492@nixpkgs.nixlore.dev>
+In-Reply-To: <363834.rc1878193746@nixpkgs.nixlore.dev>
+References: <363834@nixpkgs.nixlore.dev> <363834.rc1878193746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363656
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363834#discussion_r1885853492
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dd0af4fc6ae72c172261ce01e54b04723c3c79c7.
+> diff --git a/pkgs/development/libraries/libgit2/default.nix b/pkgs/development/libraries/libgit2/default.nix
+> @@ -46,14 +47,31 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +    ./patches/libgit2-mempack-thin-packfile.patch
+> +  ] ++ lib.optionals (!stdenv.hostPlatform.isWindows) [
+> +    ./patches/libgit2-packbuilder-callback-interruptible.patch
+> +  ];
+> +
+> +  # Only `git apply` can handle git binary patches
+> +  prePatch = lib.optionalString (!stdenv.hostPlatform.isWindows) ''
+> +    patch() {
+
+Done.

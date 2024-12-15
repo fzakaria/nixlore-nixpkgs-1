@@ -1,47 +1,35 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: =?utf-8?q?Dominik_Xaver_H=C3=B6rl?= <hoe.dom@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos-install: source /etc/profile to account for changed PATH
-Date: Sun, 15 Dec 2024 17:50:44 +0000
-Message-ID: <365403@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos-install: source /etc/profile to account for changed PATH
+Date: Sun, 15 Dec 2024 17:50:45 +0000
+Message-ID: <365403.patch.d36f480be4ef@nixpkgs.nixlore.dev>
+In-Reply-To: <365403@nixpkgs.nixlore.dev>
+References: <365403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365403
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365403/commits/d36f480be4ef7f0881cd8f634c32fbc0566aedd0
 X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-5d470b88351c1970b12849c251c899460415f656 did not fix all problems with nixos-install, since nixos-install / nixos-enter actually did not source the target systems /etc/profile at all. So binaries with differing paths between the host and target system of the chroot were still not found. Sourcing it the profile also resets the executable cache of bash as a side effect, because PATH changes.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+5d470b88351c1970b12849c251c899460415f656 did not fix all problems with nixos-install, since nixos-install / nixos-enter actually did not source the target systems /etc/profile at all. So binaries with differing paths between the host and target system of the chroot were still not found.
+Sourcing it the profile also resets the executable cache of bash as a side effect, because PATH changes.
 ---
+ pkgs/by-name/ni/nixos-install/nixos-install.sh | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/365403
-base-commit: 37802302da9b3b1f1493bfd6eeedbfa4d819876a
+diff --git a/pkgs/by-name/ni/nixos-install/nixos-install.sh b/pkgs/by-name/ni/nixos-install/nixos-install.sh
+index 2a592223a921..a6598ca9a0e8 100755
+--- a/pkgs/by-name/ni/nixos-install/nixos-install.sh
++++ b/pkgs/by-name/ni/nixos-install/nixos-install.sh
+@@ -246,8 +246,8 @@ if [[ -z $noBootLoader ]]; then
+     export mountPoint
+     NIXOS_INSTALL_BOOTLOADER=1 nixos-enter --root "$mountPoint" -c "$(cat <<'EOF'
+       set -e
+-      # Clear the cache for executable locations. They were invalidated by the chroot.
+-      hash -r
++      # We need the right PATH from the target system and nixos-enter -c [...] does not call bash with --profile, so we source it here.
++      . /etc/profile
+       # Create a bind mount for each of the mount points inside the target file
+       # system. This preserves the validity of their absolute paths after changing
+       # the root with `nixos-enter`.

@@ -1,48 +1,80 @@
-From: "codifryed" <codifryed@users.noreply.github.com>
+From: "Guy Boldon" <gb@guyboldon.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] coolercontrol.*: 1.4.4 -> 1.4.5
-Date: Sun, 15 Dec 2024 12:53:32 +0000
-Message-ID: <365358@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] coolercontrol.*: 1.4.4 -> 1.4.5
+Date: Sun, 15 Dec 2024 12:53:33 +0000
+Message-ID: <365358.patch.81806e544fac@nixpkgs.nixlore.dev>
+In-Reply-To: <365358@nixpkgs.nixlore.dev>
+References: <365358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365358
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365358/commits/81806e544faca8bb85bdfd79e8212a61709e0d58
 X-GitHub-Login: codifryed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: (Minor)
-https://gitlab.com/coolercontrol/coolercontrol/-/releases/1.4.5
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/system/coolercontrol/coolercontrol-gui.nix  | 2 +-
+ .../system/coolercontrol/coolercontrol-ui-data.nix            | 2 +-
+ pkgs/applications/system/coolercontrol/coolercontrold.nix     | 2 +-
+ pkgs/applications/system/coolercontrol/default.nix            | 4 ++--
+ 4 files changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/365358
-base-commit: 3e3e6afbad5a0ac7c93032514e30449c3ee5a23d
+diff --git a/pkgs/applications/system/coolercontrol/coolercontrol-gui.nix b/pkgs/applications/system/coolercontrol/coolercontrol-gui.nix
+index f6f9c95c0e95..1f1fec06f319 100644
+--- a/pkgs/applications/system/coolercontrol/coolercontrol-gui.nix
++++ b/pkgs/applications/system/coolercontrol/coolercontrol-gui.nix
+@@ -24,7 +24,7 @@ rustPlatform.buildRustPackage {
+   inherit version src;
+   sourceRoot = "${src.name}/coolercontrol-ui/src-tauri";
+ 
+-  cargoHash = "sha256-nS67ABuI2/C08X+TWWoOx7bptIPF1fsvBC1Ucoky1/4=";
++  cargoHash = "sha256-gjR54dZjVonyznfBGb3iNNdmPalE+a53MmkOEZj3+sY=";
+ 
+   buildFeatures = [ "custom-protocol" ];
+ 
+diff --git a/pkgs/applications/system/coolercontrol/coolercontrol-ui-data.nix b/pkgs/applications/system/coolercontrol/coolercontrol-ui-data.nix
+index 6906769b44ad..19475bc7572e 100644
+--- a/pkgs/applications/system/coolercontrol/coolercontrol-ui-data.nix
++++ b/pkgs/applications/system/coolercontrol/coolercontrol-ui-data.nix
+@@ -11,7 +11,7 @@ buildNpmPackage {
+   inherit version src;
+   sourceRoot = "${src.name}/coolercontrol-ui";
+ 
+-  npmDepsHash = "sha256-j+bGOGIG9H/1z0dN8BfvWSi6gPvYmCV7l0ZNH8h3yeU=";
++  npmDepsHash = "sha256-t+QShKaXpQuEzeeu/ljBBEzeYsxqvMpx5waDZ2gyPAI=";
+ 
+   preBuild = ''
+     autoPatchelf node_modules/sass-embedded-linux-x64/dart-sass/src/dart
+diff --git a/pkgs/applications/system/coolercontrol/coolercontrold.nix b/pkgs/applications/system/coolercontrol/coolercontrold.nix
+index 76c42cf30039..ee9af95a0ddf 100644
+--- a/pkgs/applications/system/coolercontrol/coolercontrold.nix
++++ b/pkgs/applications/system/coolercontrol/coolercontrold.nix
+@@ -18,7 +18,7 @@ rustPlatform.buildRustPackage {
+   sourceRoot = "${src.name}/coolercontrold";
+ 
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-ZAjaegUgNkKygXqskyeUkWpcqi1Jt7pE8GtqWlaP6/I=";
++  cargoHash = "sha256-5gqtSZs/unFobEl1MHec2uhGDrWnO6ITlYbB78VasZg=";
+ 
+   buildInputs = [ libdrm ];
+ 
+diff --git a/pkgs/applications/system/coolercontrol/default.nix b/pkgs/applications/system/coolercontrol/default.nix
+index 89cb7f0e9c37..066be7abb8ff 100644
+--- a/pkgs/applications/system/coolercontrol/default.nix
++++ b/pkgs/applications/system/coolercontrol/default.nix
+@@ -5,13 +5,13 @@
+ }:
+ 
+ let
+-  version = "1.4.4";
++  version = "1.4.5";
+ 
+   src = fetchFromGitLab {
+     owner = "coolercontrol";
+     repo = "coolercontrol";
+     rev = version;
+-    hash = "sha256-9l10X4uDv3KJz582QQMhqh38bwDtQVHm9HdAVNC6Kfg=";
++    hash = "sha256-lRw5IcSrLM6aUajt2Ny1IUuGYcAjY1oUDZENyz0wVJI=";
+   };
+ 
+   meta = {

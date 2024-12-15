@@ -1,8 +1,8 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Build failure: quickgui
-Date: Sun, 15 Dec 2024 01:28:50 +0000
-Message-ID: <365276.closed.1734226130@nixpkgs.nixlore.dev>
+Date: Sun, 15 Dec 2024 01:29:35 +0000
+Message-ID: <365276.closed.1734226175@nixpkgs.nixlore.dev>
 In-Reply-To: <365276@nixpkgs.nixlore.dev>
 References: <365276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed as not planned.

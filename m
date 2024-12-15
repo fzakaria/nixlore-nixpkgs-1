@@ -1,42 +1,55 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/30] vte: 0.78.1 -> 0.78.2
-Date: Sun, 15 Dec 2024 13:51:57 +0000
-Message-ID: <365374.patch.6478cd89f6b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/30] Revert "gnome-maps: remove absolute path in desktop entry"
+Date: Sun, 15 Dec 2024 13:51:58 +0000
+Message-ID: <365374.patch.413ca19c62a2@nixpkgs.nixlore.dev>
 In-Reply-To: <365374@nixpkgs.nixlore.dev>
 References: <365374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365374/commits/6478cd89f6b45c1bf5edfbaa8b42d959de1cb1f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365374/commits/413ca19c62a2deca5a99a2d23f5a2b76d73c132e
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://gitlab.gnome.org/GNOME/vte/-/compare/0.78.1...0.78.2?from_project_id=1893&straight=false
-(cherry picked from commit a18fac9e1a0f010c2756408041a293d600d216a2)
----
- pkgs/by-name/vt/vte/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This reverts commit 8816be7bdaa297e6b4448473f8e23e08b0ed1a0b.
 
-diff --git a/pkgs/by-name/vt/vte/package.nix b/pkgs/by-name/vt/vte/package.nix
-index cecf4c1389ef..8d19671fc6c4 100644
---- a/pkgs/by-name/vt/vte/package.nix
-+++ b/pkgs/by-name/vt/vte/package.nix
-@@ -34,7 +34,7 @@
+Well this is not a desktop entry... I think.
+
+This fixes opening Maps in GNOME (from the activity view) for me:
+"JS ERROR: Error: Requiring GLib, version 2.0: Typelib file for namespace 'GLib',
+version '2.0' not found".
+
+I learned from the KDE docs[1] that *unlike desktop files*, dbus files should contain
+full path to the application to start. I tried not using full path previously in a
+sticky PR[2] and it just fails to start with `org.freedesktop.DBus.Error.Spawn.ExecFailed`.
+
+[1]: https://develop.kde.org/docs/features/d-bus/dbus_autostart_services/#creating-a-service-file
+[2]: https://github.com/linuxmint/sticky/pull/118
+
+(cherry picked from commit d37e098e8dc8ccf6562122b33d54f509c9b089f2)
+---
+ pkgs/by-name/gn/gnome-maps/package.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/pkgs/by-name/gn/gnome-maps/package.nix b/pkgs/by-name/gn/gnome-maps/package.nix
+index 863ffb85cbe6..2add8e28306f 100644
+--- a/pkgs/by-name/gn/gnome-maps/package.nix
++++ b/pkgs/by-name/gn/gnome-maps/package.nix
+@@ -76,6 +76,16 @@ stdenv.mkDerivation (finalAttrs: {
+     ''}"
+   ];
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "vte";
--  version = "0.78.1";
-+  version = "0.78.2";
- 
-   outputs = [
-     "out"
-@@ -46,7 +46,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "GNOME";
-     repo = "vte";
-     rev = finalAttrs.version;
--    hash = "sha256-dVCvf4eTIJlrSzG6xLdKU47N9uAtHDwRrGkWtSmqbEU=";
-+    hash = "sha256-ZUECInBRNYkXJtGveLq8SR6YdWqJA0y9UJSxmc8mVNk=";
-   };
- 
-   patches = [
++  postPatch = ''
++    # The .service file isn't wrapped with the correct environment
++    # so misses GIR files when started. By re-pointing from the gjs
++    # entry point to the wrapped binary we get back to a wrapped
++    # binary.
++    substituteInPlace "data/org.gnome.Maps.service.in" \
++      --replace-fail "Exec=@pkgdatadir@/@app-id@" \
++                     "Exec=$out/bin/gnome-maps"
++  '';
++
+   preCheck = ''
+     # “time.js” included by “timeTest” and “translationsTest” depends on “org.gnome.desktop.interface” schema.
+     export XDG_DATA_DIRS="${gsettings-desktop-schemas}/share/gsettings-schemas/${gsettings-desktop-schemas.name}:$XDG_DATA_DIRS"

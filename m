@@ -1,27 +1,37 @@
-From: "samueltardieu" <samueltardieu@users.noreply.github.com>
+From: "lostmsu" <lostmsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_juce:_7.0.11_=E2=86=92_8.0.4?=
-Date: Sun, 15 Dec 2024 15:56:00 +0000
-Message-ID: <356771.rc1885748245@nixpkgs.nixlore.dev>
-In-Reply-To: <356771.rc1885677245@nixpkgs.nixlore.dev>
-References: <356771@nixpkgs.nixlore.dev> <356771.rc1885677245@nixpkgs.nixlore.dev>
+Subject: Re: Plasma + Microsoft Edge: install site as app - fails to launch "Could not find the program"
+Date: Sun, 15 Dec 2024 19:10:04 +0000
+Message-ID: <356815.c2544007822@nixpkgs.nixlore.dev>
+In-Reply-To: <356815@nixpkgs.nixlore.dev>
+References: <356815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356771#discussion_r1885748245
-X-GitHub-Login: samueltardieu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356815#issuecomment-2544007822
+X-GitHub-Login: lostmsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/misc/juce/default.nix b/pkgs/development/misc/juce/default.nix
-> @@ -43,28 +57,47 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +  propagatedBuildInputs = [ fontconfig ];
->  
->    meta = with lib; {
->      description = "Cross-platform C++ application framework";
->      mainProgram = "juceaide";
-> -    longDescription = "JUCE is an open-source cross-platform C++ application framework for desktop and mobile applications, including VST, VST3, AU, AUv3, RTAS and AAX audio plug-ins";
-> +    longDescription = "Open-source cross-platform C++ application framework for creating desktop and mobile applications, including VST, VST3, AU, AUv3, AAX and LV2 audio plug-ins";
->      homepage = "https://github.com/juce-framework/JUCE";
+@ralphpig I just tried this, and it still does not seem to work. From the menu it does not start. When I copy arguments from the menu item and run from terminal like this:
 
-Done
+```bash
+$ microsoft-edge-stable '--profile-directory=Profile 1' \
+  --app-id=bbdeiblfgdokhlblpgeaokenkfknecgl --app-url=https://xxx.xyz/
+```
+
+It shows "Opening in existing browser session." and nothing happens.
+
+But 
+```bash
+$ microsoft-edge '--profile-directory=Profile 1' \
+  --app-id=bbdeiblfgdokhlblpgeaokenkfknecgl --app-url=https://xxx.xyz/
+```
+
+(notice `-stable` removed) actually launches the app.
+
+I also tried to use regular invocation (e.g. no exec), same result:
+```
+(writeShellScriptBin "microsoft-edge-stable" ''
+    ${pkgs.microsoft-edge}/bin/microsoft-edge $@
+    '')
+```

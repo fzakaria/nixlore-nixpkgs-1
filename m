@@ -1,15 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] taterclient-ddnet: 9.0.1 -> 9.0.2
-Date: Sun, 15 Dec 2024 15:46:41 +0000
-Message-ID: <364258.merged.1734277601@nixpkgs.nixlore.dev>
-In-Reply-To: <364258@nixpkgs.nixlore.dev>
-References: <364258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nezha-theme-admin: init at 1.1.3
+Date: Sun, 15 Dec 2024 16:39:56 +0000
+Message-ID: <364131.r2504602063@nixpkgs.nixlore.dev>
+In-Reply-To: <364131@nixpkgs.nixlore.dev>
+References: <364131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364258
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364131#pullrequestreview-2504602063
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 52af6223520a471bf962c88a7db66ee8a5d5fcc3.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

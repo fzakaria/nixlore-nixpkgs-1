@@ -1,54 +1,56 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/35] python312Packages.thermobeacon-ble: migrate to pytest-cov-stub
-Date: Sun, 15 Dec 2024 11:12:56 +0000
-Message-ID: <365338.patch.5788aba07366@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/35] python312Packages.thermopro-ble: refactor
+Date: Sun, 15 Dec 2024 11:12:57 +0000
+Message-ID: <365338.patch.e104c2fc1a29@nixpkgs.nixlore.dev>
 In-Reply-To: <365338@nixpkgs.nixlore.dev>
 References: <365338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365338/commits/5788aba073660d99fb87f4e37268c8f4c29e282b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365338/commits/e104c2fc1a29e4a52c5be43f8acd7bbeed71b6d3
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/thermobeacon-ble/default.nix       | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+ .../python-modules/thermopro-ble/default.nix           | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/thermobeacon-ble/default.nix b/pkgs/development/python-modules/thermobeacon-ble/default.nix
-index 935fc419ccc5..e3ea50474612 100644
---- a/pkgs/development/python-modules/thermobeacon-ble/default.nix
-+++ b/pkgs/development/python-modules/thermobeacon-ble/default.nix
-@@ -5,6 +5,7 @@
-   buildPythonPackage,
-   fetchFromGitHub,
-   poetry-core,
-+  pytest-cov-stub,
-   pytestCheckHook,
-   pythonOlder,
-   sensor-state-data,
-@@ -24,11 +25,6 @@ buildPythonPackage rec {
-     hash = "sha256-XeLTY78zg+5HR+GH9bHl2t86ifcWm7AA4zSwJOknsdc=";
+diff --git a/pkgs/development/python-modules/thermopro-ble/default.nix b/pkgs/development/python-modules/thermopro-ble/default.nix
+index 1308da232617..a3fbf15c4973 100644
+--- a/pkgs/development/python-modules/thermopro-ble/default.nix
++++ b/pkgs/development/python-modules/thermopro-ble/default.nix
+@@ -13,20 +13,20 @@
+ buildPythonPackage rec {
+   pname = "thermopro-ble";
+   version = "0.10.0";
+-  format = "pyproject";
++  pyproject = true;
+ 
+   disabled = pythonOlder "3.9";
+ 
+   src = fetchFromGitHub {
+     owner = "bluetooth-devices";
+-    repo = pname;
++    repo = "thermopro-ble";
+     rev = "refs/tags/v${version}";
+     hash = "sha256-xaRbp9XLCDGJ0NE0TzJygn2OzqvSFszs97vGHawCkzU=";
    };
  
--  postPatch = ''
--    substituteInPlace pyproject.toml \
--      --replace " --cov=thermobeacon_ble --cov-report=term-missing:skip-covered" ""
--  '';
--
-   build-system = [ poetry-core ];
+-  nativeBuildInputs = [ poetry-core ];
++  build-system = [ poetry-core ];
  
-   dependencies = [
-@@ -37,7 +33,10 @@ buildPythonPackage rec {
+-  propagatedBuildInputs = [
++  dependencies = [
+     bluetooth-data-tools
+     bluetooth-sensor-state-data
      sensor-state-data
-   ];
- 
--  nativeCheckInputs = [ pytestCheckHook ];
-+  nativeCheckInputs = [
-+    pytest-cov-stub
-+    pytestCheckHook
-+  ];
- 
-   pythonImportsCheck = [ "thermobeacon_ble" ];
- 
+@@ -45,7 +45,7 @@ buildPythonPackage rec {
+     description = "Library for Thermopro BLE devices";
+     homepage = "https://github.com/bluetooth-devices/thermopro-ble";
+     changelog = "https://github.com/Bluetooth-Devices/thermopro-ble/blob/v${version}/CHANGELOG.md";
+-    license = with licenses; [ mit ];
++    license = licenses.mit;
+     maintainers = with maintainers; [ fab ];
+   };
+ }

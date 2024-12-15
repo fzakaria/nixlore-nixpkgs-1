@@ -1,15 +1,19 @@
-From: "arthsmn" <arthsmn@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lime3ds: 2119 -> 2119.1
-Date: Fri, 13 Dec 2024 01:17:12 +0000
-Message-ID: <354981.closed.1734052632@nixpkgs.nixlore.dev>
-In-Reply-To: <354981@nixpkgs.nixlore.dev>
-References: <354981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iro: init at 0-unstable-2024-10-24
+Date: Sun, 15 Dec 2024 05:57:50 +0000
+Message-ID: <354947.r2504309186@nixpkgs.nixlore.dev>
+In-Reply-To: <354947@nixpkgs.nixlore.dev>
+References: <354947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354981
-X-GitHub-Login: arthsmn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354947#pullrequestreview-2504309186
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+LGTM, thanks.
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

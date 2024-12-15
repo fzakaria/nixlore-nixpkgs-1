@@ -1,15 +1,30 @@
-From: "itepastra" <itepastra@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] python312Packages.inkex: fix build
-Date: Sun, 15 Dec 2024 08:58:55 +0000
-Message-ID: <365140.c2543580018@nixpkgs.nixlore.dev>
-In-Reply-To: <365140@nixpkgs.nixlore.dev>
-References: <365140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.openwebifpy: 4.2.7 -> 4.3.0
+Date: Sun, 15 Dec 2024 08:59:05 +0000
+Message-ID: <365197.c2543580248@nixpkgs.nixlore.dev>
+In-Reply-To: <365197@nixpkgs.nixlore.dev>
+References: <365197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365140#issuecomment-2543580018
-X-GitHub-Login: itepastra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365197#issuecomment-2543580248
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Found the problem, I needed to add `stripLen = 1` as well
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 365197`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- home-assistant-component-tests.enigma2
+- python311Packages.openwebifpy
+- python311Packages.openwebifpy.dist
+- python312Packages.openwebifpy
+- python312Packages.openwebifpy.dist

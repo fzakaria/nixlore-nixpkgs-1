@@ -1,27 +1,28 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] hyprlang: 0.5.2 -> 0.6.0; hyprgraphics: init at 0.1.1; hyprpaper: 0.7.1 -> 0.7.2; xdg-desktop-portal: 1.3.6 -> 1.3.8
-Date: Sun, 15 Dec 2024 04:12:46 +0000
-Message-ID: <365295.rc1885482422@nixpkgs.nixlore.dev>
-In-Reply-To: <365295.patch.c9d5661658e6@nixpkgs.nixlore.dev>
-References: <365295@nixpkgs.nixlore.dev> <365295.patch.c9d5661658e6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] zathura: 0.5.8 -> 0.5.11
+Date: Sun, 15 Dec 2024 04:23:15 +0000
+Message-ID: <365255.rc1885484429@nixpkgs.nixlore.dev>
+In-Reply-To: <365255.patch.ad3fc738de5f@nixpkgs.nixlore.dev>
+References: <365255@nixpkgs.nixlore.dev> <365255.patch.ad3fc738de5f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365295#discussion_r1885482422
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365255#discussion_r1885484429
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/hy/hyprgraphics/package.nix b/pkgs/by-name/hy/hyprgraphics/package.nix
-> @@ -0,0 +1,58 @@
+> diff --git a/pkgs/applications/misc/girara/default.nix b/pkgs/applications/misc/girara/default.nix
+> @@ -19,19 +19,16 @@
 > [...]
-> +
-> +  meta = {
-> +    homepage = "https://github.com/hyprwm/hyprlang";
-> +    description = "Official implementation library for the hypr config language";
-> +    license = lib.licenses.lgpl3Only;
-> +    platforms = lib.platforms.all;
-> +    maintainers = with lib.maintainers; [
-> +      khaneliman
+> +  version = "0.4.5";
+>  
+>    outputs = [
+>      "out"
+>      "dev"
+>    ];
+>  
+> -  src = fetchFromGitLab {
 
-@fufexan want me to add you in here right away?
+What's the problem with using a git checkout rather than upstream's tarball. I think we generally prefer the former due to incidents like xz.
+You just have to switch to `fetchFromGitHub`: https://github.com/pwmt/girara

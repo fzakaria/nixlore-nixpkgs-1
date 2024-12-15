@@ -1,57 +1,85 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: =?utf-8?q?=E0=B9=82=E0=B8=97=E0=B8=AA=E0=B8=95=E0=B8=B1=E0=B8=A5?= <toastal@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] nixos/biboumi + biboumi: fixup module + make optional libraries optional
-Date: Sun, 15 Dec 2024 11:41:49 +0000
-Message-ID: <365342@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] biboumi: add optional libraries (including PostgreSQL)
+Date: Sun, 15 Dec 2024 11:41:50 +0000
+Message-ID: <365342.patch.fdbfc8232d79@nixpkgs.nixlore.dev>
+In-Reply-To: <365342@nixpkgs.nixlore.dev>
+References: <365342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365342
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365342/commits/fdbfc8232d795a2aa1e8bce5695c41b504561ec1
 X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some of these libraries are entirely optional (but recommended) according to the documentation. PostgreSQL support wasn’t even added to Nixpkgs despite technically the NixOS module allowing it.
+Some of these libraries are entirely optional (but recommended)
+according to the documentation. PostgreSQL support wasn’t even added to
+Nixpkgs despite technically the NixOS module allowing it.
 
 Note that Botan2, I was not able to get the GCrypt fallback to work
-
-fixes Nixpkgs issue #365336 on proprietary, privacy-invasive Microsoft GitHub
-
-Additionally, touched on some issues with the NixOS module
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/bi/biboumi/package.nix | 37 +++++++++++++++++++----------
+ 1 file changed, 24 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
-[^1]
-
-[^1]: Please consider [giving up MS GitHub](https://sfconservancy.org/GiveUpGitHub/) or offering a non-proprietary, non-US-corporate-controlled mirror for this free software project. I wish to delete this Microsoft account in the future, but I need more projects like this to support alternative methods to send patches & contribute.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/365342
-base-commit: 982377a5c0519c0f80f28d94f12ecbebbce4717c
+diff --git a/pkgs/by-name/bi/biboumi/package.nix b/pkgs/by-name/bi/biboumi/package.nix
+index 2228ae64ac1e..cdcd493aa2f5 100644
+--- a/pkgs/by-name/bi/biboumi/package.nix
++++ b/pkgs/by-name/bi/biboumi/package.nix
+@@ -6,16 +6,25 @@
+   cmake,
+   libuuid,
+   expat,
+-  sqlite,
+-  libidn,
+   libiconv,
+   botan2,
+   systemd,
+   pkg-config,
+-  udns,
+   python3Packages,
++  withIDN ? true,
++  libidn,
++  withPostgreSQL ? false,
++  postgresql,
++  withSQLite ? true,
++  sqlite,
++  withUDNS ? true,
++  udns,
+ }:
+ 
++assert lib.assertMsg (
++  withPostgreSQL || withSQLite
++) "At least one Biboumi database provider required";
++
+ let
+   louiz_catch = fetchgit {
+     url = "https://lab.louiz.org/louiz/Catch.git";
+@@ -39,16 +48,18 @@ stdenv.mkDerivation rec {
+     pkg-config
+     python3Packages.sphinx
+   ];
+-  buildInputs = [
+-    libuuid
+-    expat
+-    sqlite
+-    libiconv
+-    libidn
+-    botan2
+-    systemd
+-    udns
+-  ];
++  buildInputs =
++    [
++      libuuid
++      expat
++      libiconv
++      systemd
++      botan2
++    ]
++    ++ lib.optional withIDN libidn
++    ++ lib.optional withPostgreSQL postgresql
++    ++ lib.optional withSQLite sqlite
++    ++ lib.optional withUDNS udns;
+ 
+   buildFlags = [
+     "all"

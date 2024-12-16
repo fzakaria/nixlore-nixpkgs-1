@@ -1,15 +1,19 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update request: linux-hardened 6.12
-Date: Mon, 16 Dec 2024 21:27:31 +0000
-Message-ID: <364251.closed.1734384451@nixpkgs.nixlore.dev>
-In-Reply-To: <364251@nixpkgs.nixlore.dev>
-References: <364251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages.copy-webpack-plugin: drop
+Date: Mon, 16 Dec 2024 21:38:28 +0000
+Message-ID: <364321.r2507410133@nixpkgs.nixlore.dev>
+In-Reply-To: <364321@nixpkgs.nixlore.dev>
+References: <364321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/364251
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364321#pullrequestreview-2507410133
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Diff lgtm, thank you ❤️
+
+Reviewed-by: tomodachi94 <tomodachi94@users.noreply.github.com>

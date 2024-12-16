@@ -1,52 +1,31 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/10] nixos-rebuild-ng: add Final annotations for some constants
-Date: Mon, 16 Dec 2024 12:55:35 +0000
-Message-ID: <365592.patch.ed7136fee403@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/10] nixos-rebuild-ng: tweak reexec warning message
+Date: Mon, 16 Dec 2024 12:55:36 +0000
+Message-ID: <365592.patch.c2dc57aec415@nixpkgs.nixlore.dev>
 In-Reply-To: <365592@nixpkgs.nixlore.dev>
 References: <365592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365592/commits/ed7136fee403ffb559bb57e2b2df9301d0e99bf3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365592/commits/c2dc57aec41513ffe106f2b5bf9dd1b880f197fa
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/process.py | 4 ++--
- pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/tmpdir.py | 5 +++--
- 2 files changed, 5 insertions(+), 4 deletions(-)
+ pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/process.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/process.py
-index f7c83f714937..54c8b71036e9 100644
---- a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/process.py
-+++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/process.py
-@@ -5,13 +5,13 @@ import shlex
- import subprocess
- from dataclasses import dataclass
- from getpass import getpass
--from typing import Self, Sequence, TypedDict, Unpack
-+from typing import Final, Self, Sequence, TypedDict, Unpack
+diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py
+index f99dadd1d319..8727f77df96a 100644
+--- a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py
++++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py
+@@ -275,7 +275,7 @@ def reexec(
+             build_attr = BuildAttr.from_arg(args.attr, args.file)
+             drv = nix.build(attr, build_attr, **build_flags, no_out_link=True)
+     except CalledProcessError:
+-        logger.warning("could not find a newer version of nixos-rebuild")
++        logger.warning("could not build a newer version of nixos-rebuild")
  
- from . import tmpdir
- 
- logger = logging.getLogger(__name__)
- 
--SSH_DEFAULT_OPTS = [
-+SSH_DEFAULT_OPTS: Final = [
-     "-o",
-     "ControlMaster=auto",
-     "-o",
-diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/tmpdir.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/tmpdir.py
-index ca71a6ddd8c3..521af84ce464 100644
---- a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/tmpdir.py
-+++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/tmpdir.py
-@@ -1,5 +1,6 @@
- from pathlib import Path
- from tempfile import TemporaryDirectory
-+from typing import Final
- 
--TMPDIR = TemporaryDirectory(prefix="nixos-rebuild.")
--TMPDIR_PATH = Path(TMPDIR.name)
-+TMPDIR: Final = TemporaryDirectory(prefix="nixos-rebuild.")
-+TMPDIR_PATH: Final = Path(TMPDIR.name)
+     if drv:
+         new = drv / f"bin/{EXECUTABLE}"

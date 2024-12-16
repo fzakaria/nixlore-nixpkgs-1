@@ -1,29 +1,15 @@
-From: "benbot" <benbot@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] makes symlinks for wgpu-native library where odin expects
-Date: Mon, 16 Dec 2024 12:11:46 +0000
-Message-ID: <365445.rc1886712865@nixpkgs.nixlore.dev>
-In-Reply-To: <365445.rc1886444223@nixpkgs.nixlore.dev>
-References: <365445@nixpkgs.nixlore.dev> <365445.rc1886444223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xed-editor: 3.6.9 -> 3.8.1
+Date: Mon, 16 Dec 2024 12:12:00 +0000
+Message-ID: <365498.merged.1734351120@nixpkgs.nixlore.dev>
+In-Reply-To: <365498@nixpkgs.nixlore.dev>
+References: <365498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365445#discussion_r1886712865
-X-GitHub-Login: benbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365498
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/od/odin/package.nix b/pkgs/by-name/od/odin/package.nix
-> @@ -8,10 +8,14 @@
-> [...]
->    which,
-> +  wgpu-native,
-> +  wgpu ? false,
->  }:
->  
->  let
->    inherit (llvmPackages) stdenv;
-> +  useWgpu = stdenv.hostPlatform.isLinux && wgpu;
-
-It's not, but I can only test on linux.
-
-Not sure what the standard practice is, so I locked it down to where I tested it to be on the safe side.
+Merged into master as bf17cda7a49edfc0e925439f8b9e5cb321aa9b25.

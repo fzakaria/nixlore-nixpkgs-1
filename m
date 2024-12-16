@@ -1,27 +1,27 @@
 From: "pitkling" <pitkling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nixos/espanso: fix wayland problems due to missing capabilities
-Date: Mon, 16 Dec 2024 19:13:59 +0000
-Message-ID: <328890.rc1887365383@nixpkgs.nixlore.dev>
-In-Reply-To: <328890.rc1885914636@nixpkgs.nixlore.dev>
-References: <328890@nixpkgs.nixlore.dev> <328890.rc1885914636@nixpkgs.nixlore.dev>
+Date: Mon, 16 Dec 2024 19:14:47 +0000
+Message-ID: <328890.rc1887366289@nixpkgs.nixlore.dev>
+In-Reply-To: <328890.rc1885915001@nixpkgs.nixlore.dev>
+References: <328890@nixpkgs.nixlore.dev> <328890.rc1885915001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328890#discussion_r1887365383
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328890#discussion_r1887366289
 X-GitHub-Login: pitkling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/espanso-capdacoverride/default.nix b/nixos/modules/programs/espanso-capdacoverride/default.nix
+> diff --git a/nixos/modules/programs/espanso-capdacoverride/espanso-capdacoverride.nix b/nixos/modules/programs/espanso-capdacoverride/espanso-capdacoverride.nix
 > @@ -0,0 +1,60 @@
 > [...]
-> +          espanso-wayland = pkgs.callPackage ./espanso-capdacoverride.nix {
-> +            capDacOverrideWrapperDir = "${config.security.wrapperDir}";
-> +            espanso = cfg.package;
-> +          };
-> +        })
-> +      ];
+> +  wrapperLib = stdenv.mkDerivation {
+> +    name = "${pname}-${version}-wrapper-lib";
 > +
-> +      security.wrappers."${pkgs.espanso-wayland.meta.mainProgram}" = {
+> +    src = builtins.path {
+> +      name = "${pname}-${version}-wrapper-lib-source";
+> +      path = ./.;
+> +      filter = path: type: baseNameOf path == wrapperLibSource;
+> +    };
 
-done
+Ah, makes sense, thanks for the tip! Done.

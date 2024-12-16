@@ -1,27 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/doc: update the status of Intel Graphics
-Date: Mon, 16 Dec 2024 13:49:23 +0000
-Message-ID: <365448.rc1886848506@nixpkgs.nixlore.dev>
-In-Reply-To: <365448.rc1886814695@nixpkgs.nixlore.dev>
-References: <365448@nixpkgs.nixlore.dev> <365448.rc1886814695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] remind: ignore beta versions in updateScript
+Date: Mon, 16 Dec 2024 13:50:36 +0000
+Message-ID: <365538.c2545684372@nixpkgs.nixlore.dev>
+In-Reply-To: <365538@nixpkgs.nixlore.dev>
+References: <365538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365448#discussion_r1886848506
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365538#issuecomment-2545684372
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/configuration/x-windows.chapter.md b/nixos/doc/manual/configuration/x-windows.chapter.md
-> @@ -116,48 +116,37 @@ using lightdm for a user `alice`:
-> [...]
-> -example, it doesn't support Glamor) and the package hasn't been
-> -officially updated since 2015.
-> -
-> -The results vary depending on the hardware, so you may have to try both
-> -drivers. Use the option
-> -[](#opt-services.xserver.videoDrivers)
-> -to set one. The recommended configuration for modern systems is:
-> +maintained, however it still lacks Vsync and may perform worse in some cases
+The point of `.*` at the end is to ignore the beta version from remind beta tags (see [list of tags](https://salsa.debian.org/dskoll/remind/-/tags)).
 
-I've mentioned that you will need a compositor in the "note" block below.
+A more precise regex would be `-BETA-[0-9]+`, but I didn't want to be too limiting. Happy to make the necessary adjustments if you think they are beneficial.

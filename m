@@ -1,74 +1,34 @@
 From: "Jeremy Kolb" <kjeremy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] open-vm-tools: remove with lib
-Date: Mon, 16 Dec 2024 19:51:31 +0000
-Message-ID: <365675.patch.fb04895bee11@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] open-vm-tools: add missing license
+Date: Mon, 16 Dec 2024 19:51:32 +0000
+Message-ID: <365675.patch.fa24aa68b98c@nixpkgs.nixlore.dev>
 In-Reply-To: <365675@nixpkgs.nixlore.dev>
 References: <365675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365675/commits/fb04895bee114cc25541e5b25b8aa4fd00953d6a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365675/commits/fa24aa68b98c7d577ab2467b3090786b19c03c9d
 X-GitHub-Login: kjeremy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/op/open-vm-tools/package.nix | 17 +++++++++++++----
- 1 file changed, 13 insertions(+), 4 deletions(-)
+ pkgs/by-name/op/open-vm-tools/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/op/open-vm-tools/package.nix b/pkgs/by-name/op/open-vm-tools/package.nix
-index 8a039edbfba6..8ce2bd828869 100644
+index 8ce2bd828869..aa5290520a8c 100644
 --- a/pkgs/by-name/op/open-vm-tools/package.nix
 +++ b/pkgs/by-name/op/open-vm-tools/package.nix
-@@ -39,6 +39,15 @@
-   xmlsec,
-   withX ? true,
- }:
-+let
-+  inherit (lib)
-+    licenses
-+    maintainers
-+    makeBinPath
-+    optional
-+    optionals
-+    ;
-+in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "open-vm-tools";
-@@ -83,7 +92,7 @@ stdenv.mkDerivation (finalAttrs: {
-       xercesc
-       xmlsec
-     ]
--    ++ lib.optionals withX [
-+    ++ optionals withX [
-       gdk-pixbuf-xlib
-       gtk3
-       gtkmm3
-@@ -127,7 +136,7 @@ stdenv.mkDerivation (finalAttrs: {
-     "--without-kernel-modules"
-     "--with-udev-rules-dir=${placeholder "out"}/lib/udev/rules.d"
-     "--with-fuse=fuse3"
--  ] ++ lib.optional (!withX) "--without-x";
-+  ] ++ optional (!withX) "--without-x";
- 
-   enableParallelBuilding = true;
- 
-@@ -138,7 +147,7 @@ stdenv.mkDerivation (finalAttrs: {
-   postInstall = ''
-     wrapProgram "$out/etc/vmware-tools/scripts/vmware/network" \
-       --prefix PATH ':' "${
--        lib.makeBinPath [
-+        makeBinPath [
-           iproute2
-           dbus
-           systemd
-@@ -148,7 +157,7 @@ stdenv.mkDerivation (finalAttrs: {
-     substituteInPlace "$out/lib/udev/rules.d/99-vmware-scsi-udev.rules" --replace-fail "/bin/sh" "${bash}/bin/sh"
-   '';
- 
--  meta = with lib; {
-+  meta = {
-     homepage = "https://github.com/vmware/open-vm-tools";
-     changelog = "https://github.com/vmware/open-vm-tools/releases/tag/stable-${finalAttrs.version}";
-     description = "Set of tools for VMWare guests to improve host-guest interaction";
+@@ -165,7 +165,10 @@ stdenv.mkDerivation (finalAttrs: {
+       A set of services and modules that enable several features in VMware products for
+       better management of, and seamless user interactions with, guests.
+     '';
+-    license = licenses.gpl2;
++    license = with licenses; [
++      gpl2
++      lgpl21Only
++    ];
+     platforms = [
+       "x86_64-linux"
+       "i686-linux"

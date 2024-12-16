@@ -1,67 +1,44 @@
 From: "aucub" <78630225+aucub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] libpg_query: 16-5.1.0 -> 17-6.0.0
-Date: Mon, 16 Dec 2024 19:16:25 +0000
-Message-ID: <365668.patch.e32d6c0b5cba@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] pgroll: format
+Date: Mon, 16 Dec 2024 19:16:26 +0000
+Message-ID: <365668.patch.dcb9589644e7@nixpkgs.nixlore.dev>
 In-Reply-To: <365668@nixpkgs.nixlore.dev>
 References: <365668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365668/commits/e32d6c0b5cba9a49ad7083a9ed9ba5ae8e44cbf3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365668/commits/dcb9589644e79f4200d281f0cf57cd3d0a5b2b1f
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libpg_query/package.nix | 24 ++++++++++++++++++------
- 1 file changed, 18 insertions(+), 6 deletions(-)
+ pkgs/by-name/pg/pgroll/package.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/li/libpg_query/package.nix b/pkgs/by-name/li/libpg_query/package.nix
-index 293504c5d9bc..fd39d60da250 100644
---- a/pkgs/by-name/li/libpg_query/package.nix
-+++ b/pkgs/by-name/li/libpg_query/package.nix
-@@ -4,16 +4,18 @@
+diff --git a/pkgs/by-name/pg/pgroll/package.nix b/pkgs/by-name/pg/pgroll/package.nix
+index 0adbe0481b98..a6652e3d0992 100644
+--- a/pkgs/by-name/pg/pgroll/package.nix
++++ b/pkgs/by-name/pg/pgroll/package.nix
+@@ -3,7 +3,6 @@
    fetchFromGitHub,
-   which,
-   squawk,
-+  protobufc,
-+  xxHash,
+   lib,
  }:
- stdenv.mkDerivation rec {
-   pname = "libpg_query";
--  version = "16-5.1.0";
-+  version = "17-6.0.0";
+-
+ buildGoModule rec {
+   pname = "pgroll";
+   version = "0.7.0";
+@@ -20,10 +19,10 @@ buildGoModule rec {
+   # Tests require a running docker daemon
+   doCheck = false;
  
-   src = fetchFromGitHub {
-     owner = "pganalyze";
-     repo = "libpg_query";
--    rev = version;
--    hash = "sha256-X48wjKdgkAc4wUubQ5ip1zZYiCKzQJyQTgGvO/pOY3I=";
-+    tag = version;
-+    hash = "sha256-hwF3kowuMmc1eXMdvhoCpBxT6++wp29MRYhy4S5Jhfg=";
+-  meta = with lib; {
++  meta = {
+     description = "PostgreSQL zero-downtime migrations made easy";
+-    license = licenses.asl20;
++    license = lib.licenses.asl20;
+     homepage = "https://github.com/xataio/pgroll";
+-    maintainers = with maintainers; [ ilyakooo0 ];
++    maintainers = with lib.maintainers; [ ilyakooo0 ];
    };
- 
-   nativeBuildInputs = [ which ];
-@@ -24,9 +26,19 @@ stdenv.mkDerivation rec {
-   ];
- 
-   installPhase = ''
--    install -Dm644 -t $out/lib libpg_query.a
--    install -Dm644 -t $out/include pg_query.h
--    install -Dm644 -t $out/lib libpg_query${stdenv.hostPlatform.extensions.sharedLibrary}
-+    runHook preInstall
-+
-+    install -Dm644 libpg_query.a -t $out/lib
-+    install -Dm644 libpg_query${stdenv.hostPlatform.extensions.sharedLibrary} -t $out/lib
-+    cp -r src/include $out/include
-+    cp -r src/postgres/include/* $out/include
-+    cp -r protobuf $out/include/protobuf
-+    ln -s ${protobufc.dev}/include/protobuf-c $out/include/protobuf-c
-+    cp -r ${protobufc.dev}/include/protobuf-c/* $out/include
-+    ln -s ${xxHash}/include $out/include/xxhash
-+    install -Dm644 pg_query.h -t $out/include
-+
-+    runHook postInstall
-   '';
- 
-   doCheck = true;
+ }

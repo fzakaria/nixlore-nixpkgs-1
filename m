@@ -1,15 +1,21 @@
-From: "zimward" <zimward@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: proton-ge isn't automatically installed to steam
-Date: Mon, 16 Dec 2024 13:07:36 +0000
-Message-ID: <365497.c2545588949@nixpkgs.nixlore.dev>
-In-Reply-To: <365497@nixpkgs.nixlore.dev>
-References: <365497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coolercontrol.*: 1.4.4 -> 1.4.5
+Date: Mon, 16 Dec 2024 13:10:15 +0000
+Message-ID: <365358.r2506152337@nixpkgs.nixlore.dev>
+In-Reply-To: <365358@nixpkgs.nixlore.dev>
+References: <365358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365497#issuecomment-2545588949
-X-GitHub-Login: zimward
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365358#pullrequestreview-2506152337
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ping @NotAShelf @Shawn8901
+Approved.
+
+![Bildschirmfoto_2024-12-16_14-08-38](https://github.com/user-attachments/assets/764ee89b-cc76-4017-b49b-9339089cd8f5)
+
+LGTM. Let's backport this to stable too: Listed changes seem fine, and having https://gitlab.com/coolercontrol/coolercontrol/-/issues/238 fixed again would be nice.
+
+Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>

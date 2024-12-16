@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] findup: 1.1.1 -> 1.1.2
-Date: Mon, 16 Dec 2024 23:03:54 +0000
-Message-ID: <365109.c2547065871@nixpkgs.nixlore.dev>
-In-Reply-To: <365109@nixpkgs.nixlore.dev>
-References: <365109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] texlive.tlpdb.nix: change hasRunfiles to default true and omit hashes if not required
+Date: Mon, 16 Dec 2024 23:05:12 +0000
+Message-ID: <365219.r2507527733@nixpkgs.nixlore.dev>
+In-Reply-To: <365219@nixpkgs.nixlore.dev>
+References: <365219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365109#issuecomment-2547065871
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365219#pullrequestreview-2507527733
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #365722
+Needs a rebase

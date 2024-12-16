@@ -1,24 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coolercontrol.*: 1.4.4 -> 1.4.5
-Date: Mon, 16 Dec 2024 13:11:06 +0000
-Message-ID: <365358.c2545596474@nixpkgs.nixlore.dev>
-In-Reply-To: <365358@nixpkgs.nixlore.dev>
-References: <365358@nixpkgs.nixlore.dev>
+Subject: Re: proton-ge isn't automatically installed to steam
+Date: Mon, 16 Dec 2024 13:13:35 +0000
+Message-ID: <365497.c2545602137@nixpkgs.nixlore.dev>
+In-Reply-To: <365497@nixpkgs.nixlore.dev>
+References: <365497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365358#issuecomment-2545596474
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365497#issuecomment-2545602137
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.11
-git worktree add -d .worktree/backport-365358-to-release-24.11 origin/release-24.11
-cd .worktree/backport-365358-to-release-24.11
-git switch --create backport-365358-to-release-24.11
-git cherry-pick -x 81806e544faca8bb85bdfd79e8212a61709e0d58
-```
+That is how I currently install proton ge, and it is available under GE-Proton. Can you please confirk that is *not* in the list of compatibility tools?

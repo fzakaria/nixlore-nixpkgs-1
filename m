@@ -1,17 +1,27 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dune_3: 3.16.1 -> 3.17.0
-Date: Mon, 16 Dec 2024 07:34:52 +0000
-Message-ID: <361854.r2505359203@nixpkgs.nixlore.dev>
-In-Reply-To: <361854@nixpkgs.nixlore.dev>
-References: <361854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/glpi-agent: init
+Date: Mon, 16 Dec 2024 08:48:54 +0000
+Message-ID: <361759.rc1886410046@nixpkgs.nixlore.dev>
+In-Reply-To: <361759.rc1885915717@nixpkgs.nixlore.dev>
+References: <361759@nixpkgs.nixlore.dev> <361759.rc1885915717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361854#pullrequestreview-2505359203
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361759#discussion_r1886410046
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/monitoring/glpi-agent.nix b/nixos/modules/services/monitoring/glpi-agent.nix
+> @@ -0,0 +1,118 @@
+> [...]
+> +      after = [ "network.target" ];
+> +
+> +      serviceConfig = {
+> +        ExecStart = "${cfg.package}/bin/glpi-agent --conf-file /etc/glpi-agent/agent.cfg --vardir /var/lib/glpi-agent/var --daemon --no-fork";
+> +        User = "glpi-agent";
+> +        Group = "glpi-agent";
+> +        Restart = "on-failure";
+> +        RestartSec = "60s";
 
-Reviewed-by: vbgl <vbgl@users.noreply.github.com>
+Yes no need to leave this.

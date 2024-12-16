@@ -1,23 +1,27 @@
 From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] dotnet: migrate nuget lockfiles to JSON
-Date: Mon, 16 Dec 2024 15:42:47 +0000
-Message-ID: <362278.rc1887051941@nixpkgs.nixlore.dev>
-In-Reply-To: <362278.rc1886948930@nixpkgs.nixlore.dev>
-References: <362278@nixpkgs.nixlore.dev> <362278.rc1886948930@nixpkgs.nixlore.dev>
+Date: Mon, 16 Dec 2024 15:43:06 +0000
+Message-ID: <362278.rc1887052435@nixpkgs.nixlore.dev>
+In-Reply-To: <362278.rc1886961388@nixpkgs.nixlore.dev>
+References: <362278@nixpkgs.nixlore.dev> <362278.rc1886961388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362278#discussion_r1887051941
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362278#discussion_r1887052435
 X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/dotnet.section.md b/doc/languages-frameworks/dotnet.section.md
-> @@ -99,9 +99,9 @@ The `dotnetCorePackages.sdk` contains both a runtime and the full sdk of a given
->  To package Dotnet applications, you can use `buildDotnetModule`. This has similar arguments to `stdenv.mkDerivation`, with the following additions:
->  
->  * `projectFile` is used for specifying the dotnet project file, relative to the source root. These have `.sln` (entire solution) or `.csproj` (single project) file extensions. This can be a list of multiple projects as well. When omitted, will attempt to find and build the solution (`.sln`). If running into problems, make sure to set it to a file (or a list of files) with the `.csproj` extension - building applications as entire solutions is not fully supported by the .NET CLI.
-> -* `nugetDeps` takes either a path to a `deps.nix` file, or a derivation. The `deps.nix` file can be generated using the script attached to `passthru.fetch-deps`. For compatibility, if the argument is a list of derivations, they will be added to `buildInputs`.
-> +* `nugetDeps` takes a file path (to a JSON file, or, previously, a nix file), a derivation or a list of derivations. A `deps.json` file can be generated using the script attached to `passthru.fetch-deps`, which is the preferred method. All `nugetDeps` packages are added to `buildInputs`.
+> diff --git a/pkgs/build-support/dotnet/add-nuget-deps/default.nix b/pkgs/build-support/dotnet/add-nuget-deps/default.nix
+> @@ -20,16 +47,17 @@ let
+> [...]
+> -        callPackage nugetDeps { fetchNuGet = fetchNupkg; }
+> +    if nugetDeps == null then
+> +      [ ]
+> +    else if lib.isDerivation nugetDeps then
+> +      [ nugetDeps ]
+> +    else if lib.isList nugetDeps then
+> +      nugetDeps
+> +    else if lib.hasSuffix ".json" nugetDeps then
 
-Done!
+Switched them around.

@@ -1,15 +1,19 @@
-From: "vincentbernat" <vincentbernat@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] caddy: add suport for compiling Caddy with plugins
-Date: Mon, 16 Dec 2024 05:07:49 +0000
-Message-ID: <358586.c2544608418@nixpkgs.nixlore.dev>
-In-Reply-To: <358586@nixpkgs.nixlore.dev>
-References: <358586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovim: add 'autowrapRuntimeDeps' to append
+Date: Mon, 16 Dec 2024 23:05:17 +0000
+Message-ID: <358587.c2547069012@nixpkgs.nixlore.dev>
+In-Reply-To: <358587@nixpkgs.nixlore.dev>
+References: <358587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358586#issuecomment-2544608418
-X-GitHub-Login: vincentbernat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358587#issuecomment-2547069012
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased.
+Until we coordinate with vim such that they do the same as us, we should use autowrapRuntimeDeps for neovim plugins exclusively OR to add software we dont patch already, like the LSP servers. 
+
+We can unpatch plugins later  if nixpkgs vim maintainers agree, discussion at: https://github.com/NixOS/nixpkgs/issues/352738#issuecomment-2547064119
+
+I am tempted to merge under these conditions what do you think ?

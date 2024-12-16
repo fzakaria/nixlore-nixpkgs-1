@@ -1,42 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] redocly: 1.25.11 -> 1.26.0
-Date: Mon, 16 Dec 2024 19:45:00 +0000
-Message-ID: <365672.patch.0ef1b4172ae7@nixpkgs.nixlore.dev>
-In-Reply-To: <365672@nixpkgs.nixlore.dev>
-References: <365672@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [release-24.11] Consistently condition merge-dependent workflows
+Date: Mon, 16 Dec 2024 19:45:21 +0000
+Message-ID: <365673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365672/commits/0ef1b4172ae75f15ed25483c35416a40dae57fcd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365673
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/redocly/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Manual backport of https://github.com/NixOS/nixpkgs/pull/364338
 
-diff --git a/pkgs/by-name/re/redocly/package.nix b/pkgs/by-name/re/redocly/package.nix
-index 04a0d7f32bd1..1e4f43b3b4d8 100644
---- a/pkgs/by-name/re/redocly/package.nix
-+++ b/pkgs/by-name/re/redocly/package.nix
-@@ -9,16 +9,16 @@
- 
- buildNpmPackage rec {
-   pname = "redocly";
--  version = "1.25.11";
-+  version = "1.26.0";
- 
-   src = fetchFromGitHub {
-     owner = "Redocly";
-     repo = "redocly-cli";
-     rev = "@redocly/cli@${version}";
--    hash = "sha256-mZrD+ex1AZfQopnroA9gu7z5DeuC79k90KIWGhgAgrQ=";
-+    hash = "sha256-jBfAMrmJ9+k1Fx2gZoQ8UiTT13tSvxXUKXNCW3vmuUY=";
-   };
- 
--  npmDepsHash = "sha256-pavWVmCOM40eaYgIcese/XTumV8Jsb8nKU86AyNdsz4=";
-+  npmDepsHash = "sha256-IcyX+LmMduE8CY6wNSTv0D4c3vCZu48EXsUSsqfOqFQ=";
- 
-   npmBuildScript = "prepare";
- 
+Prevents such failures on release-24.11: https://github.com/NixOS/nixpkgs/actions/runs/12359159471/job/34491259676
+
+Ping @FliegendeWurst @wolfgangwalther
+
+## Things done
+- [x] Confirmed that it works fine on master and there's nothing substantially different on release-24.11
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/365673
+base-commit: 56c0d09b76608a7fa28127a37d81d9003e46acf6

@@ -1,72 +1,87 @@
-From: "Reno Dakota" <paparodeo@proton.me>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lirc: fix build on ubuntu
-Date: Mon, 16 Dec 2024 04:25:44 +0000
-Message-ID: <365491.patch.d8e708a95a82@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lirc: fix build on ubuntu
+Date: Mon, 16 Dec 2024 04:28:28 +0000
+Message-ID: <365491.c2544570812@nixpkgs.nixlore.dev>
 In-Reply-To: <365491@nixpkgs.nixlore.dev>
 References: <365491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365491/commits/d8e708a95a8284178e168161389950f9a9f9d0bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365491#issuecomment-2544570812
 X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-autoconf looks in /proc/version for `Ubuntu` and on match overrides the
-`--with-systemdsystemunitdir` value set in `configureFlags` causing the
-build to fail.
+ran nixpkgs-review as part of another PR and everything passed. https://github.com/NixOS/nixpkgs/pull/364816#issuecomment-2544568786
 
-> mkdir -p '/lib/systemd/system'
-> mkdir: cannot create directory '/lib': Permission denied
+[edit] ran on this PR only as well.
 
-patch `configure.ac` to prevent the override when building on ubuntu
 ---
- pkgs/by-name/li/lirc/package.nix |  5 +++++
- pkgs/by-name/li/lirc/ubuntu.diff | 22 ++++++++++++++++++++++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/by-name/li/lirc/ubuntu.diff
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/li/lirc/package.nix b/pkgs/by-name/li/lirc/package.nix
-index 69cc919a8d00..3ea393f77409 100644
---- a/pkgs/by-name/li/lirc/package.nix
-+++ b/pkgs/by-name/li/lirc/package.nix
-@@ -46,6 +46,11 @@ stdenv.mkDerivation rec {
-     # Add a workaround for linux-headers-5.18 until upstream adapts:
-     #   https://sourceforge.net/p/lirc/git/merge-requests/45/
-     ./linux-headers-5.18.patch
-+
-+    # remove check for `Ubuntu` in /proc/version which will override
-+    # --with-systemdsystemunitdir
-+    # https://sourceforge.net/p/lirc/tickets/385/
-+    ./ubuntu.diff
-   ];
- 
-   postPatch = ''
-diff --git a/pkgs/by-name/li/lirc/ubuntu.diff b/pkgs/by-name/li/lirc/ubuntu.diff
-new file mode 100644
-index 000000000000..ff5cf048f85f
---- /dev/null
-+++ b/pkgs/by-name/li/lirc/ubuntu.diff
-@@ -0,0 +1,22 @@
-+diff --git a/configure.ac b/configure.ac
-+index d28c673..1cd0548 100644
-+--- a/configure.ac
-++++ b/configure.ac
-+@@ -434,16 +434,7 @@ AC_CHECK_LIB([udev], [udev_device_new_from_device_id], [
-+   LIBS="$LIBS $LIBUDEV_LIBS"
-+ ])
-+ 
-+-dnl Ubuntu's systemd pkg-config seems broken beyond repair. So:
-+-kernelversion=`cat /proc/version || echo "non-linux"`
-+-AS_CASE([$kernelversion],
-+-  [*Ubuntu*],[
-+-    AC_MSG_NOTICE([Hardwiring Ubuntu systemd setup])
-+-    AC_SUBST([systemdsystemunitdir], [/lib/systemd/system])
-+-    AM_CONDITIONAL([WITH_SYSTEMDSYSTEMUNITDIR], [true])
-+-  ],[*],[
-+-    SYSTEMD_SYSTEMUNITDIR
-+-])
-++SYSTEMD_SYSTEMUNITDIR
-+ 
-+ AC_ARG_WITH(lockdir,
-+   [  --with-lockdir=DIR      Old-school device lock files in DIR (/var/lock{/lockdev})],
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 365491`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 57 packages built:
+
+- audacious
+- audacious-plugins
+- dvdstyler
+- fbida
+- fgallery
+- geeqie
+- gjay
+- kodi (kodiPackages.kodi)
+- kodi-gbm
+- kodi-wayland
+- kodiPackages.a4ksubtitles
+- kodiPackages.archive_tool
+- kodiPackages.iagl
+- kodiPackages.inputstream-adaptive
+- kodiPackages.inputstream-ffmpegdirect
+- kodiPackages.inputstream-rtmp
+- kodiPackages.invidious
+- kodiPackages.joystick
+- kodiPackages.kodi-platform
+- kodiPackages.libretro
+- kodiPackages.libretro-2048
+- kodiPackages.libretro-fuse
+- kodiPackages.libretro-genplus
+- kodiPackages.libretro-mgba
+- kodiPackages.libretro-nestopia
+- kodiPackages.libretro-snes9x
+- kodiPackages.netflix
+- kodiPackages.orftvthek
+- kodiPackages.pvr-hdhomerun
+- kodiPackages.pvr-hts
+- kodiPackages.pvr-iptvsimple
+- kodiPackages.pvr-vdr-vnsi
+- kodiPackages.steam-controller
+- kodiPackages.vfs-libarchive
+- kodiPackages.vfs-rar
+- kodiPackages.vfs-sftp
+- kodiPackages.visualization-fishbmc
+- kodiPackages.visualization-goom
+- kodiPackages.visualization-matrix
+- kodiPackages.visualization-pictureit
+- kodiPackages.visualization-projectm
+- kodiPackages.visualization-shadertoy
+- kodiPackages.visualization-spectrum
+- kodiPackages.visualization-starburst
+- kodiPackages.visualization-waveform
+- kodiPackages.youtube
+- lirc (python312Packages.lirc)
+- paprefs
+- pulseaudioFull
+- pulseaudioFull.dev
+- python311Packages.lirc
+- rhythmbox
+- rosegarden
+- xine-ui
+- xine-ui.dev
+- xine-ui.lib
+- xine-ui.man

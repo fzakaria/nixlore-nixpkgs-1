@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `nixos-rebuild switch` (or `nixos-rebuild switch`) fails to start kanata when enabling `services.kanata` for the first time, a second run of `nixos-rebuild switch` succeeds
-Date: Mon, 16 Dec 2024 18:22:34 +0000
-Message-ID: <317282.c2546336490@nixpkgs.nixlore.dev>
-In-Reply-To: <317282@nixpkgs.nixlore.dev>
-References: <317282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vtk: add vtk-dicom module
+Date: Mon, 16 Dec 2024 22:07:21 +0000
+Message-ID: <317335.r2507452835@nixpkgs.nixlore.dev>
+In-Reply-To: <317335@nixpkgs.nixlore.dev>
+References: <317335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/317282#issuecomment-2546336490
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317335#pullrequestreview-2507452835
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/best-way-to-remap-caps-lock-to-esc-with-wayland/39707/13
+Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>

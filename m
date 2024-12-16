@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libxc: 6.2.2 -> 7.0.0
-Date: Mon, 16 Dec 2024 17:42:45 +0000
-Message-ID: <365654.patch.97f57ea4fe7d@nixpkgs.nixlore.dev>
-In-Reply-To: <365654@nixpkgs.nixlore.dev>
-References: <365654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] python312Packages.scapy: 2.6.0 -> 2.6.1
+Date: Mon, 16 Dec 2024 17:46:04 +0000
+Message-ID: <365633.c2546264090@nixpkgs.nixlore.dev>
+In-Reply-To: <365633@nixpkgs.nixlore.dev>
+References: <365633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365654/commits/97f57ea4fe7d89a877ab994f7089def29acb3b61
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365633#issuecomment-2546264090
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libxc/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> 4 packages failed to build:
 
-diff --git a/pkgs/by-name/li/libxc/package.nix b/pkgs/by-name/li/libxc/package.nix
-index 29af5687a171..9d7e7d6b6b35 100644
---- a/pkgs/by-name/li/libxc/package.nix
-+++ b/pkgs/by-name/li/libxc/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libxc";
--  version = "6.2.2";
-+  version = "7.0.0";
- 
-   src = fetchFromGitLab {
-     owner = "libxc";
-     repo = "libxc";
-     rev = version;
--    hash = "sha256-JYhuyW95I7Q0edLIe7H//+ej5vh6MdAGxXjmNxDMuhQ=";
-+    hash = "sha256-mGyGtKDurOrSS0AYrtwhF62pJGPBLbPPNBgFV7fyyug=";
-   };
- 
-   # Timeout increase has already been included upstream in master.
+3 of them failed on the base branch, one of passed when I rebuilt it (`home-assistant-component-tests.govee_ble`). So this PR seem regression free.

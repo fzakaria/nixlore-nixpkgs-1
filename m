@@ -1,27 +1,20 @@
-From: "commiterate" <commiterate@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amazon-ec2-metadata-mock: init at 1.13.0
-Date: Mon, 16 Dec 2024 21:24:34 +0000
-Message-ID: <365690.rc1887603455@nixpkgs.nixlore.dev>
-In-Reply-To: <365690.patch.9a02ca1c76e6@nixpkgs.nixlore.dev>
-References: <365690@nixpkgs.nixlore.dev> <365690.patch.9a02ca1c76e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-24.11] Linux Hardened Kernel Updates 2024-12-14
+Date: Mon, 16 Dec 2024 21:28:21 +0000
+Message-ID: <365699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365690#discussion_r1887603455
-X-GitHub-Login: commiterate
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365699
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/am/amazon-ec2-metadata-mock/package.nix b/pkgs/by-name/am/amazon-ec2-metadata-mock/package.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +
-> +  vendorHash = "sha256-jRJX4hvfRuhR5TlZe7LsXaOlUCwmQGem2QKlX3vuk8c=";
-> +
-> +  subPackages = [ "cmd/" ];
-> +
-> +  postBuild = ''
-> +    mv "$GOPATH/bin/cmd" "$GOPATH/bin/$mainProgram"
-> +  '';
+Bot-based backport to `release-24.11`, triggered by a label in #365214.
 
-Do we need to enumerate each `cmd/{command}` in `subPackages` to automatically get the binary in `$out/bin`?
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/365699
+base-commit: 5ef28e241687062cffbce2dcba6c47e98b5dc551

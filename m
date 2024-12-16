@@ -1,17 +1,28 @@
-From: "genga898" <genga898@users.noreply.github.com>
+From: "malte-v" <malte-v@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] noriskclient-launcher: init at 0.5.16
-Date: Mon, 16 Dec 2024 09:42:48 +0000
-Message-ID: <350966.c2545081324@nixpkgs.nixlore.dev>
-In-Reply-To: <350966@nixpkgs.nixlore.dev>
-References: <350966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] whoogle-search: init at 0.9.0, add module
+Date: Mon, 16 Dec 2024 10:37:50 +0000
+Message-ID: <350730.rc1886577819@nixpkgs.nixlore.dev>
+In-Reply-To: <350730.rc1886199890@nixpkgs.nixlore.dev>
+References: <350730@nixpkgs.nixlore.dev> <350730.rc1886199890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350966#issuecomment-2545081324
-X-GitHub-Login: genga898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350730#discussion_r1886577819
+X-GitHub-Login: malte-v
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hey, official maintainer of https://github.com/NoRiskClient/noriskclient-launcher here. If you have more technical questions feel free to tag me here ^^
+> diff --git a/nixos/modules/services/networking/whoogle-search.nix b/nixos/modules/services/networking/whoogle-search.nix
+> @@ -0,0 +1,77 @@
+> [...]
+> +        description = "Address to listen on for the web interface.";
+> +      };
+> +
+> +      httpsOnly = lib.mkOption {
+> +        type = lib.types.bool;
+> +        default = false;
+> +        description = "Enforce HTTPS redirects for all requests.";
+> +      };
 
-We've got it building, just need to find a way to patch in java so that it uses the nixpkgs one and joygnu said there's a few errors with glfw.
+yeah, I think it's for reverse proxy usage: https://github.com/benbusby/whoogle-search#https-enforcement
+Since there is no real use for it in NixOS, I think we should remove this option to avoid confusion.

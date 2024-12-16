@@ -1,28 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "LostAttractor" <LostAttractor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.python-box: 7.2.0 -> 7.3.0
-Date: Mon, 16 Dec 2024 14:46:40 +0000
-Message-ID: <365431.rc1886944934@nixpkgs.nixlore.dev>
-In-Reply-To: <365431.patch.623299a79b04@nixpkgs.nixlore.dev>
-References: <365431@nixpkgs.nixlore.dev> <365431.patch.623299a79b04@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2024-12-15
+Date: Mon, 16 Dec 2024 14:46:43 +0000
+Message-ID: <365420.r2506398536@nixpkgs.nixlore.dev>
+In-Reply-To: <365420@nixpkgs.nixlore.dev>
+References: <365420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365431#discussion_r1886944934
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365420#pullrequestreview-2506398536
+X-GitHub-Login: LostAttractor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/python-box/default.nix b/pkgs/development/python-modules/python-box/default.nix
-> @@ -16,16 +16,16 @@
->  
->  buildPythonPackage rec {
->    pname = "python-box";
-> -  version = "7.2.0";
-> +  version = "7.3.0";
->    format = "setuptools";
->  
->    disabled = pythonOlder "3.8";
+Approved.
 
-```suggestion
-  disabled = pythonOlder "3.9";
-```
+Reviewed-by: LostAttractor <LostAttractor@users.noreply.github.com>

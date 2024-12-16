@@ -1,13 +1,13 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "fidgetingbits" <fidgetingbits@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] decktape: init at 3.14.0
-Date: Mon, 16 Dec 2024 00:15:55 +0000
-Message-ID: <357118.rc1885980250@nixpkgs.nixlore.dev>
-In-Reply-To: <357118.patch.5cb3a67038e2@nixpkgs.nixlore.dev>
-References: <357118@nixpkgs.nixlore.dev> <357118.patch.5cb3a67038e2@nixpkgs.nixlore.dev>
+Date: Mon, 16 Dec 2024 02:15:57 +0000
+Message-ID: <357118.rc1886058969@nixpkgs.nixlore.dev>
+In-Reply-To: <357118.rc1885980250@nixpkgs.nixlore.dev>
+References: <357118@nixpkgs.nixlore.dev> <357118.rc1885980250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357118#discussion_r1885980250
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357118#discussion_r1886058969
+X-GitHub-Login: fidgetingbits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    export PUPPETEER_SKIP_DOWNLOAD=1
 > +  '';
 
-(Not blocking) Why not
-
-```suggestion
-  env.PUPPETEER_SKIP_DOWNLOAD = 1;
-```
+Fixed. Makes sense

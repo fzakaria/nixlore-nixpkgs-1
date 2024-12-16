@@ -1,15 +1,15 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "xokdvium" <xokdvium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] synlig: 2024-08-07 -> 2024-11-29
-Date: Mon, 16 Dec 2024 06:02:51 +0000
-Message-ID: <362744.merged.1734328971@nixpkgs.nixlore.dev>
-In-Reply-To: <362744@nixpkgs.nixlore.dev>
-References: <362744@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: gsl, with gcc.arch and gcc.tune set to icelake-client
+Date: Mon, 16 Dec 2024 12:55:50 +0000
+Message-ID: <362759.c2545563152@nixpkgs.nixlore.dev>
+In-Reply-To: <362759@nixpkgs.nixlore.dev>
+References: <362759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362744
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/362759#issuecomment-2545563152
+X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 80122f1de63017e1a097ddf2034900380af6c39c.
+Out of curiosity, I tried this on `znver3` arch and could not reproduce. Judging from the logs, this is a slight floating-point error. I guess it could be some sort of `avx512` miscompilation, which leads to the observed error?`gsl_spmatrix_complex_float_scale_rows` does basic floating-point multiplication, which the compiler might be auto-vectorizing. Sadly, I don't have an avx512 capable cpu to debug this on.

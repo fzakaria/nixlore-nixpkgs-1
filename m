@@ -1,35 +1,15 @@
-From: "AchmadFathoni" <AchmadFathoni@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: xorg.lib.libxcb-cursor
-Date: Mon, 02 Dec 2024 00:27:23 +0000
-Message-ID: <269138.c2510333032@nixpkgs.nixlore.dev>
-In-Reply-To: <269138@nixpkgs.nixlore.dev>
-References: <269138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] awk-language-server: init at 0.10.6
+Date: Mon, 16 Dec 2024 07:23:27 +0000
+Message-ID: <269164.merged.1734333807@nixpkgs.nixlore.dev>
+In-Reply-To: <269164@nixpkgs.nixlore.dev>
+References: <269164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269138#issuecomment-2510333032
-X-GitHub-Login: AchmadFathoni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269164
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Using matplotlib that installed from pip requires this
-
-I manage to run matplotlib with these additional packages:
-```
-        pkgs.glib
-        pkgs.zlib
-        pkgs.zstd
-        pkgs.libGL
-        pkgs.fontconfig
-        pkgs.libxkbcommon
-        pkgs.freetype
-        pkgs.dbus
-
-        #xorg
-        pkgs.xcb-util-cursor
-        pkgs.xorg.libxcb
-        pkgs.xorg.xcbutilwm
-        pkgs.xorg.xcbutilimage
-        pkgs.xorg.xcbutilkeysyms
-        pkgs.xorg.xcbutilrenderutil
-```
+Merged into master as a4e3ba822748b6cee9f1cf235dfec7c70d5c766d.

@@ -1,20 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] linuxKernels.linux_lqx: fix build by removing SCHED_CLASS_EXT option
-Date: Mon, 16 Dec 2024 12:35:58 +0000
-Message-ID: <365585@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linuxKernels.linux_lqx: fix build by removing SCHED_CLASS_EXT option
+Date: Mon, 16 Dec 2024 12:35:59 +0000
+Message-ID: <365585.patch.1422d4bc9d06@nixpkgs.nixlore.dev>
+In-Reply-To: <365585@nixpkgs.nixlore.dev>
+References: <365585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365585
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365585/commits/1422d4bc9d0601c988b4f4d577b3ac95e69a054d
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #365166.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 98b7c502797c5769513e62b8a023c0e16d75a8d2)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/365585
-base-commit: 08c0c493b8976996b15fd7016c5a0e82cbcda78e
+ pkgs/os-specific/linux/kernel/zen-kernels.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/os-specific/linux/kernel/zen-kernels.nix b/pkgs/os-specific/linux/kernel/zen-kernels.nix
+index 9a5b34e742ad..2b4a130467ea 100644
+--- a/pkgs/os-specific/linux/kernel/zen-kernels.nix
++++ b/pkgs/os-specific/linux/kernel/zen-kernels.nix
+@@ -124,6 +124,7 @@ let
+             PSI = lib.mkForce (option no);
+             RT_GROUP_SCHED = lib.mkForce (option no);
+             SCHED_AUTOGROUP = lib.mkForce (option no);
++            SCHED_CLASS_EXT = lib.mkForce (option no);
+             SCHED_CORE = lib.mkForce (option no);
+             UCLAMP_TASK = lib.mkForce (option no);
+             UCLAMP_TASK_GROUP = lib.mkForce (option no);

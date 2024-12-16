@@ -1,47 +1,56 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pdi: 1.7.1 -> 1.8.0; disable on darwin
-Date: Mon, 16 Dec 2024 20:12:39 +0000
-Message-ID: <365680@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pdi: 1.7.1 -> 1.8.0
+Date: Mon, 16 Dec 2024 20:12:40 +0000
+Message-ID: <365680.patch.7527e5b8bff3@nixpkgs.nixlore.dev>
+In-Reply-To: <365680@nixpkgs.nixlore.dev>
+References: <365680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365680
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365680/commits/7527e5b8bff3ab244cfb58b4ee8b786786fe8d78
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+Diff: https://github.com/pdidev/pdi/compare/1.7.1-gh...1.8.0
 
 Changelog: https://github.com/pdidev/pdi/releases/tag/1.8.0
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/pd/pdi/package.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/365680
-base-commit: 3ca572976704b113bece98645282ce04914c773f
+diff --git a/pkgs/by-name/pd/pdi/package.nix b/pkgs/by-name/pd/pdi/package.nix
+index 519b72594a10..7b7cad6e15f3 100644
+--- a/pkgs/by-name/pd/pdi/package.nix
++++ b/pkgs/by-name/pd/pdi/package.nix
+@@ -32,13 +32,13 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "pdi";
+-  version = "1.7.1";
++  version = "1.8.0";
+ 
+   src = fetchFromGitHub {
+     owner = "pdidev";
+     repo = "pdi";
+-    rev = "refs/tags/${version}-gh";
+-    hash = "sha256-VTbXsUUJb/6zNyn4QXNHajgzzgjSwdW/d+bTSDcpRaE=";
++    tag = version;
++    hash = "sha256-l4vKWIitP0BqSRPxpv0UgjAOgHJ3Aecm1hT+f9BeqRA=";
+   };
+ 
+   # Current hdf5 version in nixpkgs is 1.14.4.3 which is 4 numbers long and doesn't match the 3 number regex. :')
+@@ -81,8 +81,13 @@ stdenv.mkDerivation rec {
+   meta = {
+     description = "PDI supports loose coupling of simulation codes with data handling libraries";
+     homepage = "https://pdi.dev/master/";
++    changelog = "https://github.com/pdidev/pdi/releases/tag/${src.tag}";
+     license = lib.licenses.bsd3;
+     mainProgram = "pdirun";
+     maintainers = with lib.maintainers; [ GaetanLepage ];
++    badPlatforms = [
++      # fatal error: 'link.h' file not found
++      lib.systems.inspect.patterns.isDarwin
++    ];
+   };
+ }

@@ -1,26 +1,15 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] responsively-app: init at 1.15.0
-Date: Mon, 16 Dec 2024 18:57:20 +0000
-Message-ID: <307444.c2546401145@nixpkgs.nixlore.dev>
+Date: Mon, 16 Dec 2024 18:57:37 +0000
+Message-ID: <307444.merged.1734375457@nixpkgs.nixlore.dev>
 In-Reply-To: <307444@nixpkgs.nixlore.dev>
 References: <307444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307444#issuecomment-2546401145
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307444
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 307444`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- responsively-app
+Merged into master as cf6ac4f8ac9da308255966183527f6913f00a3ed.

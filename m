@@ -1,33 +1,31 @@
 From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] dotnet: migrate nuget lockfiles to JSON
-Date: Mon, 16 Dec 2024 15:32:48 +0000
-Message-ID: <362278.rc1887031866@nixpkgs.nixlore.dev>
-In-Reply-To: <362278.rc1886968140@nixpkgs.nixlore.dev>
-References: <362278@nixpkgs.nixlore.dev> <362278.rc1886968140@nixpkgs.nixlore.dev>
+Date: Mon, 16 Dec 2024 15:34:43 +0000
+Message-ID: <362278.rc1887034725@nixpkgs.nixlore.dev>
+In-Reply-To: <362278.rc1886961388@nixpkgs.nixlore.dev>
+References: <362278@nixpkgs.nixlore.dev> <362278.rc1886961388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362278#discussion_r1887031866
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362278#discussion_r1887034725
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/nu/nuget-to-json/nuget-to-json.sh b/pkgs/by-name/nu/nuget-to-json/nuget-to-json.sh
-> @@ -0,0 +1,119 @@
+> diff --git a/pkgs/build-support/dotnet/add-nuget-deps/default.nix b/pkgs/build-support/dotnet/add-nuget-deps/default.nix
+> @@ -20,16 +47,17 @@ let
 > [...]
-> +            echo '  }'
-> +            first=false
-> +        done
-> +        cd ..
-> +    done
-> +
-> +    echo ']'
-> +) | jq .
+> -        callPackage nugetDeps { fetchNuGet = fetchNupkg; }
+> +    if nugetDeps == null then
+> +      [ ]
+> +    else if lib.isDerivation nugetDeps then
+> +      [ nugetDeps ]
+> +    else if lib.isList nugetDeps then
+> +      nugetDeps
+> +    else if lib.hasSuffix ".json" nugetDeps then
 
-Yeah, I don't see any thing concerning in the docs.  It would be a shame if they drastically changed the output all of a sudden, but that seems unlikely.
+Yeah, I'm not bothered about which one is the default:
 
-There is something in the docs for `debug`:
+> Theoretically, someone may use a directory with a default.nix as their nugetDeps
 
-> where <input-value> is a compact rendition of the input value. *This format may change in the future.*
-
-Which indicates that they are at least conscious enough of output potentially changing to warn about it.
+I don't think I ever tested this.  I assume it would break `fetch-deps`, even if it could still be used...

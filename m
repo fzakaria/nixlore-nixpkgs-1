@@ -1,98 +1,185 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/10] nixos-rebuild-ng: move TMPDIR to its own file
-Date: Mon, 16 Dec 2024 12:55:29 +0000
-Message-ID: <365592.patch.927d182d908e@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/10] nixos-rebuild-ng: add --add-root in nix.remote_build
+Date: Mon, 16 Dec 2024 12:55:30 +0000
+Message-ID: <365592.patch.3c6acbe080d9@nixpkgs.nixlore.dev>
 In-Reply-To: <365592@nixpkgs.nixlore.dev>
 References: <365592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365592/commits/927d182d908eee6648e4e0b237a78f3f31cd697d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365592/commits/3c6acbe080d9f78681a70092a218aaba7b86508e
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Fix: #365225
 ---
- .../ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py |  5 ++++-
- .../ni/nixos-rebuild-ng/src/nixos_rebuild/process.py  | 11 ++++-------
- .../ni/nixos-rebuild-ng/src/nixos_rebuild/tmpdir.py   |  5 +++++
- 3 files changed, 13 insertions(+), 8 deletions(-)
- create mode 100644 pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/tmpdir.py
+ .../nixos-rebuild-ng/src/nixos_rebuild/nix.py | 38 ++++++++++++--
+ .../ni/nixos-rebuild-ng/src/tests/test_nix.py | 51 ++++++++++++++++---
+ 2 files changed, 76 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py
-index 50c4d9ba787f..ab406e7e0d87 100644
---- a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py
-+++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/__init__.py
-@@ -8,7 +8,7 @@ from pathlib import Path
- from subprocess import CalledProcessError, run
- from typing import assert_never
- 
--from . import nix
-+from . import nix, tmpdir
- from .constants import EXECUTABLE, WITH_NIX_2_18, WITH_REEXEC, WITH_SHELL_FILES
- from .models import Action, BuildAttr, Flake, NRError, Profile
- from .process import Remote, cleanup_ssh
-@@ -280,7 +280,10 @@ def reexec(
-                 argv[0],
-                 new,
-             )
-+            # Manually call clean-up functions since os.execve() will replace
-+            # the process immediately
-             cleanup_ssh()
-+            tmpdir.TMPDIR.cleanup()
-             os.execve(new, argv, os.environ | {"_NIXOS_REBUILD_REEXEC": "1"})
- 
- 
-diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/process.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/process.py
-index 10666b47d657..337fae18b2ff 100644
---- a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/process.py
-+++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/process.py
-@@ -4,19 +4,17 @@ import shlex
- import subprocess
- from dataclasses import dataclass
- from getpass import getpass
--from pathlib import Path
--from tempfile import TemporaryDirectory
- from typing import Self, Sequence, TypedDict, Unpack
+diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py
+index c1f2e5d5c711..c26a771c26f8 100644
+--- a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py
++++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py
+@@ -7,7 +7,9 @@ from pathlib import Path
+ from string import Template
+ from subprocess import PIPE, CalledProcessError
+ from typing import Final
++from uuid import uuid4
  
 +from . import tmpdir
+ from .constants import WITH_NIX_2_18
+ from .models import (
+     Action,
+@@ -76,24 +78,50 @@ def remote_build(
+     instantiate_flags: dict[str, Args] | None = None,
+     copy_flags: dict[str, Args] | None = None,
+ ) -> Path:
++    # We need to use `--add-root` otherwise Nix will print this warning:
++    # > warning: you did not specify '--add-root'; the result might be removed
++    # > by the garbage collector
+     r = run_wrapper(
+         [
+             "nix-instantiate",
+             build_attr.path,
+             "--attr",
+             build_attr.to_attr(attr),
++            "--add-root",
++            tmpdir.TMPDIR_PATH / uuid4().hex,
+             *dict_to_flags(instantiate_flags or {}),
+         ],
+         stdout=PIPE,
+     )
+-    drv = Path(r.stdout.strip())
++    drv = Path(r.stdout.strip()).resolve()
+     copy_closure(drv, to_host=build_host, from_host=None, **(copy_flags or {}))
 +
- logger = logging.getLogger(__name__)
++    # Need a temporary directory in remote to use in `nix-store --add-root`
+     r = run_wrapper(
+-        ["nix-store", "--realise", drv, *dict_to_flags(build_flags or {})],
+-        remote=build_host,
+-        stdout=PIPE,
++        ["mktemp", "-d", "-t", "nixos-rebuild.XXXXX"], remote=build_host, stdout=PIPE
+     )
+-    return Path(r.stdout.strip())
++    remote_tmpdir = Path(r.stdout.strip())
++    try:
++        r = run_wrapper(
++            [
++                "nix-store",
++                "--realise",
++                drv,
++                "--add-root",
++                remote_tmpdir / uuid4().hex,
++                *dict_to_flags(build_flags or {}),
++            ],
++            remote=build_host,
++            stdout=PIPE,
++        )
++        # When you use `--add-root`, `nix-store` returns the root and not the
++        # path inside Nix store
++        r = run_wrapper(
++            ["readlink", "-f", r.stdout.strip()], remote=build_host, stdout=PIPE
++        )
++        return Path(r.stdout.strip())
++    finally:
++        run_wrapper(["rm", "-rf", remote_tmpdir], remote=build_host, check=False)
  
--TMPDIR = TemporaryDirectory(prefix="nixos-rebuild.")
--TMPDIR_PATH = Path(TMPDIR.name)
- SSH_DEFAULT_OPTS = [
-     "-o",
-     "ControlMaster=auto",
-     "-o",
--    f"ControlPath={TMPDIR_PATH / "ssh-%n"}",
-+    f"ControlPath={tmpdir.TMPDIR_PATH / "ssh-%n"}",
-     "-o",
-     "ControlPersist=60",
- ]
-@@ -70,13 +68,12 @@ class RunKwargs(TypedDict, total=False):
  
- def cleanup_ssh() -> None:
-     "Close SSH ControlMaster connection."
--    for ctrl in TMPDIR_PATH.glob("ssh-*"):
-+    for ctrl in tmpdir.TMPDIR_PATH.glob("ssh-*"):
-         run_wrapper(
-             ["ssh", "-o", f"ControlPath={ctrl}", "-O", "exit", "dummyhost"],
-             check=False,
-             capture_output=True,
-         )
--    TMPDIR.cleanup()
+ def remote_build_flake(
+diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_nix.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_nix.py
+index 34f47029c103..6245aa5cd196 100644
+--- a/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_nix.py
++++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_nix.py
+@@ -5,6 +5,7 @@ from typing import Any
+ from unittest.mock import ANY, call, patch
+ 
+ import pytest
++import uuid
+ 
+ import nixos_rebuild.models as m
+ import nixos_rebuild.nix as n
+@@ -73,14 +74,27 @@ def test_build_flake(mock_run: Any) -> None:
+     )
  
  
- def run_wrapper(
-diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/tmpdir.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/tmpdir.py
-new file mode 100644
-index 000000000000..ca71a6ddd8c3
---- /dev/null
-+++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/tmpdir.py
-@@ -0,0 +1,5 @@
-+from pathlib import Path
-+from tempfile import TemporaryDirectory
+-@patch(
+-    get_qualified_name(n.run_wrapper, n),
+-    autospec=True,
+-    return_value=CompletedProcess([], 0, stdout=" \n/path/to/file\n "),
+-)
+-def test_remote_build(mock_run: Any, monkeypatch: Any) -> None:
++@patch(get_qualified_name(n.run_wrapper, n), autospec=True)
++@patch(get_qualified_name(n.uuid4, n), autospec=True)
++def test_remote_build(mock_uuid4: Any, mock_run: Any, monkeypatch: Any) -> None:
+     build_host = m.Remote("user@host", [], None)
+     monkeypatch.setenv("NIX_SSHOPTS", "--ssh opts")
 +
-+TMPDIR = TemporaryDirectory(prefix="nixos-rebuild.")
-+TMPDIR_PATH = Path(TMPDIR.name)
++    def run_wrapper_side_effect(args, **kwargs):  # type: ignore
++        if args[0] == "nix-instantiate":
++            return CompletedProcess([], 0, stdout=" \n/path/to/file\n ")
++        elif args[0] == "mktemp":
++            return CompletedProcess([], 0, stdout=" \n/tmp/tmpdir\n ")
++        elif args[0] == "nix-store":
++            return CompletedProcess([], 0, stdout=" \n/tmp/tmpdir/00000000000000000000000000000000\n ")
++        elif args[0] == "readlink":
++            return CompletedProcess([], 0, stdout=" \n/path/to/config\n ")
++        else:
++            return CompletedProcess([], 0)
++
++    mock_run.side_effect = run_wrapper_side_effect
++    mock_uuid4.return_value = uuid.UUID(int=0)
++
+     assert n.remote_build(
+         "config.system.build.toplevel",
+         m.BuildAttr("<nixpkgs/nixos>", "preAttr"),
+@@ -88,7 +102,8 @@ def test_remote_build(mock_run: Any, monkeypatch: Any) -> None:
+         build_flags={"build": True},
+         instantiate_flags={"inst": True},
+         copy_flags={"copy": True},
+-    ) == Path("/path/to/file")
++    ) == Path("/path/to/config")
++
+     mock_run.assert_has_calls(
+         [
+             call(
+@@ -97,6 +112,8 @@ def test_remote_build(mock_run: Any, monkeypatch: Any) -> None:
+                     "<nixpkgs/nixos>",
+                     "--attr",
+                     "preAttr.config.system.build.toplevel",
++                    "--add-root",
++                    n.tmpdir.TMPDIR_PATH / "00000000000000000000000000000000",
+                     "--inst",
+                 ],
+                 stdout=PIPE,
+@@ -114,10 +131,28 @@ def test_remote_build(mock_run: Any, monkeypatch: Any) -> None:
+                 },
+             ),
+             call(
+-                ["nix-store", "--realise", Path("/path/to/file"), "--build"],
++                ["mktemp", "-d", "-t", "nixos-rebuild.XXXXX"],
++                remote=build_host,
++                stdout=PIPE,
++            ),
++            call(
++                [
++                    "nix-store",
++                    "--realise",
++                    Path("/path/to/file"),
++                    "--add-root",
++                    Path("/tmp/tmpdir/00000000000000000000000000000000"),
++                    "--build",
++                ],
++                remote=build_host,
++                stdout=PIPE,
++            ),
++            call(
++                ["readlink", "-f", "/tmp/tmpdir/00000000000000000000000000000000"],
+                 remote=build_host,
+                 stdout=PIPE,
+             ),
++            call(["rm", "-rf", Path("/tmp/tmpdir")], remote=build_host, check=False),
+         ]
+     )
+ 

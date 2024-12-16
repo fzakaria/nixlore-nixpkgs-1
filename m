@@ -1,20 +1,29 @@
-From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
+From: "benbot" <benbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxKernels.linux_lqx: fix build by removing SCHED_CLASS_EXT option
-Date: Mon, 16 Dec 2024 12:09:19 +0000
-Message-ID: <365166.r2506011240@nixpkgs.nixlore.dev>
-In-Reply-To: <365166@nixpkgs.nixlore.dev>
-References: <365166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] makes symlinks for wgpu-native library where odin expects
+Date: Mon, 16 Dec 2024 12:11:46 +0000
+Message-ID: <365445.rc1886712865@nixpkgs.nixlore.dev>
+In-Reply-To: <365445.rc1886444223@nixpkgs.nixlore.dev>
+References: <365445@nixpkgs.nixlore.dev> <365445.rc1886444223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365166#pullrequestreview-2506011240
-X-GitHub-Login: GGG-KILLER
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365445#discussion_r1886712865
+X-GitHub-Login: benbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/od/odin/package.nix b/pkgs/by-name/od/odin/package.nix
+> @@ -8,10 +8,14 @@
+> [...]
+>    which,
+> +  wgpu-native,
+> +  wgpu ? false,
+>  }:
+>  
+>  let
+>    inherit (llvmPackages) stdenv;
+> +  useWgpu = stdenv.hostPlatform.isLinux && wgpu;
 
-Fixes the issue I was having and other issues don't seem to be related.
-Thank you very much!
+It's not, but I can only test on linux.
 
-Reviewed-by: GGG-KILLER <GGG-KILLER@users.noreply.github.com>
+Not sure what the standard practice is, so I locked it down to where I tested it to be on the safe side.

@@ -1,42 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "prinzdezibel" <prinzdezibel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.pyquil: 4.14.3 -> 4.15.0
-Date: Mon, 16 Dec 2024 10:41:36 +0000
-Message-ID: <365570.patch.8885b3ba1756@nixpkgs.nixlore.dev>
-In-Reply-To: <365570@nixpkgs.nixlore.dev>
-References: <365570@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cloud-init: fix maturin error when cross building
+Date: Mon, 16 Dec 2024 10:49:17 +0000
+Message-ID: <365571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365570/commits/8885b3ba1756a656171460513cdb5569ad8c5e20
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365571
+X-GitHub-Login: prinzdezibel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyquil/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+# Cloud-init cross-compiling from aarch64 to x86_64 fails with error when executing maturin build hook.
 
-diff --git a/pkgs/development/python-modules/pyquil/default.nix b/pkgs/development/python-modules/pyquil/default.nix
-index efc9368907df..0e2d63d80c50 100644
---- a/pkgs/development/python-modules/pyquil/default.nix
-+++ b/pkgs/development/python-modules/pyquil/default.nix
-@@ -25,7 +25,7 @@
- 
- buildPythonPackage rec {
-   pname = "pyquil";
--  version = "4.14.3";
-+  version = "4.15.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -33,8 +33,8 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "rigetti";
-     repo = "pyquil";
--    rev = "refs/tags/v${version}";
--    hash = "sha256-kGrOvec2q1GoVweu5tTbz8kvnjG6RAfjlF64Uf3RTxw=";
-+    tag = "v${version}";
-+    hash = "sha256-zRXIMSgcFlTZQ5Y/1pSC30ZhvKj1Pn1+7SbTetEdzio=";
-   };
- 
-   pythonRelaxDeps = [
+Not working:
+```
+ nix-build '<nixpkgs>' -I nixpkgs=https://github.com/NixOS/nixpkgs/archive/master.tar.gz -A pkgsCross.gnu64.cloud-init
+```
+Working version:
+```
+nix-build '<nixpkgs>' -I nixpkgs=https://github.com/prinzdezibel/nixpkgs/archive/maturin.tar.gz -A pkgsCross.gnu64.cloud-init
+```
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/365571
+base-commit: a36414b569020d1ca603e160229ef160d288b237

@@ -1,15 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update ryujinx to use fork.
-Date: Mon, 16 Dec 2024 13:27:20 +0000
-Message-ID: <365389.closed.1734355640@nixpkgs.nixlore.dev>
-In-Reply-To: <365389@nixpkgs.nixlore.dev>
-References: <365389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coolercontrol.*: 1.4.4 -> 1.4.5
+Date: Mon, 16 Dec 2024 13:29:50 +0000
+Message-ID: <365358.c2545638473@nixpkgs.nixlore.dev>
+In-Reply-To: <365358@nixpkgs.nixlore.dev>
+References: <365358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365389
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365358#issuecomment-2545638473
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+#365598

@@ -1,15 +1,17 @@
-From: "TimLohrer" <TimLohrer@users.noreply.github.com>
+From: "genga898" <genga898@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] noriskclient-launcher: init at 0.5.16
-Date: Mon, 16 Dec 2024 09:19:21 +0000
-Message-ID: <350966.c2545029302@nixpkgs.nixlore.dev>
+Date: Mon, 16 Dec 2024 09:42:48 +0000
+Message-ID: <350966.c2545081324@nixpkgs.nixlore.dev>
 In-Reply-To: <350966@nixpkgs.nixlore.dev>
 References: <350966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350966#issuecomment-2545029302
-X-GitHub-Login: TimLohrer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350966#issuecomment-2545081324
+X-GitHub-Login: genga898
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey, official maintainer of <https://github.com/NoRiskClient/noriskclient-launcher> here. If you have more technical questions feel free to tag me here ^^
+> Hey, official maintainer of https://github.com/NoRiskClient/noriskclient-launcher here. If you have more technical questions feel free to tag me here ^^
+
+We've got it building, just need to find a way to patch in java so that it uses the nixpkgs one and joygnu said there's a few errors with glfw.

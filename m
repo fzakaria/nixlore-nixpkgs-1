@@ -1,23 +1,20 @@
-From: "corbinwunderlich" <corbinwunderlich@users.noreply.github.com>
+From: "hxtmdev" <hxtmdev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Build failure: xpraWithNvenc
-Date: Mon, 16 Dec 2024 16:41:18 +0000
-Message-ID: <363390.c2546118376@nixpkgs.nixlore.dev>
+Date: Mon, 16 Dec 2024 18:41:07 +0000
+Message-ID: <363390.c2546371842@nixpkgs.nixlore.dev>
 In-Reply-To: <363390@nixpkgs.nixlore.dev>
 References: <363390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/363390#issuecomment-2546118376
-X-GitHub-Login: corbinwunderlich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/363390#issuecomment-2546371842
+X-GitHub-Login: hxtmdev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > I do not understand why the version was bumped if the package is broken
-> 
-> I also don't know why no action (marking as broken etc.) was taken during the bump that initially broke it.
-> 
-> The reason for the bumps is that the `xpraWithNvenc` bump is a byproduct of bumping `xpra` which was working the whole time and is needed in a recent version if the other systems you interface with have recent xpra versions (not to mention security aspects).
-> 
-> For easy reference, here are the last bump PRs: #354429, #346860, #332295, #303930 (note that all of them mention that `xpraWithNvenc` was already broken before)
+I did some bisecting too now, the situation is more nuanced than any of us realized:
+1. it was indeed broken in 2dc21c3042ff
+2. neither me nor the reviewer noticed that it was unexpectedly fixed in 3c129699a435
+3. since we assumed it was still broken we didn't notice that 2004f7c00f346eca5917c3f1cacaeca347fa2498 broke it again :( (edit: the fixing PR was merged between commit and approval, bad timing)
 
-I do not really understand the error it is still throwing at me when I build it. It comes up with a file not found error, then when I substitute ./ for $src, it still says file not found (despite its clear existence...). I wonder if buildPythonApplication got updated and is doing something weird. The next thing I will try is not using buildPythonApplication but instead using a regular stdenv build and just change the build phase to use setup.py.
+I assume the error you mentioned is `FileNotFoundError: [Errno 2] No such file or directory: './fs/bin/build_cuda_kernels.py'`?

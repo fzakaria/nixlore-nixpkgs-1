@@ -1,15 +1,25 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.ocsigen-toolkit: 3.3.4 -> 4.1.0
-Date: Sun, 15 Dec 2024 17:57:30 +0000
-Message-ID: <348379.merged.1734285450@nixpkgs.nixlore.dev>
-In-Reply-To: <348379@nixpkgs.nixlore.dev>
-References: <348379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/godns: init module
+Date: Mon, 16 Dec 2024 20:05:42 +0000
+Message-ID: <348290.rc1887522139@nixpkgs.nixlore.dev>
+In-Reply-To: <348290.r2507255440@nixpkgs.nixlore.dev>
+References: <348290@nixpkgs.nixlore.dev> <348290.r2507255440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348379
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348290#discussion_r1887522139
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b21d7dc32d212e400979f10827419fa60e16f6ea.
+> diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
+> @@ -207,6 +207,8 @@
+>  
+>  - [Glances](https://github.com/nicolargo/glances), an open-source system cross-platform monitoring tool. Available as [services.glances](option.html#opt-services.glances).
+>  
+> +- [GoDNS](https://github.com/TimothyYe/godns), a dynamic DNS client written in Go, which supports multiple DNS providers. Available as [services.godns](#opt-services.godns.enable).
+
+The 24.11 is already released, you should add this to the 25.05 release notes.
+```suggestion
+- [GoDNS](https://github.com/TimothyYe/godns), a dynamic DNS client written in Go, which supports multiple DNS providers. Available as [services.godns](option.html#opt-services.godns.enable).
+```

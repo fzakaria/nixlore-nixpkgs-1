@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] insomnia: 10.0.0 -> 10.2.0
-Date: Mon, 16 Dec 2024 15:41:30 +0000
-Message-ID: <365579.c2545966897@nixpkgs.nixlore.dev>
-In-Reply-To: <365579@nixpkgs.nixlore.dev>
-References: <365579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ecmel.vscode-html-css: 2.0.9 -> 2.0.11
+Date: Mon, 16 Dec 2024 15:41:31 +0000
+Message-ID: <365582.c2545966926@nixpkgs.nixlore.dev>
+In-Reply-To: <365582@nixpkgs.nixlore.dev>
+References: <365582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365579#issuecomment-2545966897
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365582#issuecomment-2545966926
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

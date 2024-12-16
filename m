@@ -1,31 +1,22 @@
 From: "camillemndn" <camillemndn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] jellyseerr: 1.9.2 -> 2.1.0
-Date: Mon, 16 Dec 2024 05:17:36 +0000
-Message-ID: <360844.c2544618773@nixpkgs.nixlore.dev>
+Date: Mon, 16 Dec 2024 05:36:17 +0000
+Message-ID: <360844.r2505190193@nixpkgs.nixlore.dev>
 In-Reply-To: <360844@nixpkgs.nixlore.dev>
 References: <360844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360844#issuecomment-2544618773
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360844#pullrequestreview-2505190193
 X-GitHub-Login: camillemndn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Changes requested.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Thank you for updating the Jellyseerr build system, `pnpm` makes it blazing fast.
+Here are some suggestions:
+- moving it to `by-name`
+- reverting to `rec` (your `finalAttrs` trick was breaking the update script for me).
 
-Command: `nixpkgs-review pr 360844`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 1 package built:
-
-- jellyseerr
+For example: https://github.com/coonce/nixpkgs/compare/jellyseerr...camillemndn:coonce/jellyseerr

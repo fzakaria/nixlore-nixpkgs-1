@@ -1,17 +1,32 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Linux Hardened Kernel Updates 2024-12-14
-Date: Mon, 16 Dec 2024 14:15:10 +0000
-Message-ID: <365214.c2545742386@nixpkgs.nixlore.dev>
-In-Reply-To: <365214@nixpkgs.nixlore.dev>
-References: <365214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/doc: update the status of Intel Graphics
+Date: Mon, 16 Dec 2024 14:23:27 +0000
+Message-ID: <365448.rc1886905581@nixpkgs.nixlore.dev>
+In-Reply-To: <365448.patch.63f2d160a6ad@nixpkgs.nixlore.dev>
+References: <365448@nixpkgs.nixlore.dev> <365448.patch.63f2d160a6ad@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365214#issuecomment-2545742386
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365448#discussion_r1886905581
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Those are not the same `option yes` and `yes` are different in one regard: one will fail if it cannot be set during config.
+> diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
+> @@ -1020,26 +1020,10 @@ self: super:
+> [...]
+> -    meta = attrs.meta // {
+> -      platforms = ["i686-linux" "x86_64-linux"];
+> -    };
+> -  });
+> +  xf86videointel = throw ''
+> +    xf86videointel has been removed as the package is unmaintained and the driver is no longer functional.
+> +    Please remove "intel" from `services.xserver.videoDrivers` and switch to the "modesetting" driver.
+> +  ''; # Added 2024-12-16;
 
-As to not change the semantics of the common config but hardened being unable to config with `yes` hardened ended up with `option yes.`
+This results in this error:
+```
+ error: xf86videointel has been removed as the package is unmaintained and the driver is no longer functional.
+ Please remove "intel" from `services.xserver.videoDrivers` and switch to the "modesetting" driver.
+```
+if you specified `services.xserver.videoDrivers = [ "intel" ];`

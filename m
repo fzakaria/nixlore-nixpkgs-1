@@ -1,42 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "martinetd" <martinetd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.incomfort-client: 0.6.3-1 -> 0.6.4
-Date: Mon, 16 Dec 2024 07:54:09 +0000
-Message-ID: <365530.patch.a5731428c051@nixpkgs.nixlore.dev>
-In-Reply-To: <365530@nixpkgs.nixlore.dev>
-References: <365530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cryptpad: verify that we've installed the correct versions of OnlyOffice
+Date: Mon, 16 Dec 2024 07:58:26 +0000
+Message-ID: <365514.rc1886334074@nixpkgs.nixlore.dev>
+In-Reply-To: <365514.patch.ca965ec64f5c@nixpkgs.nixlore.dev>
+References: <365514@nixpkgs.nixlore.dev> <365514.patch.ca965ec64f5c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365530/commits/a5731428c05158fbe6b475b51a4d708b0b493719
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365514#discussion_r1886334074
+X-GitHub-Login: martinetd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/incomfort-client/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/cr/cryptpad/package.nix b/pkgs/by-name/cr/cryptpad/package.nix
+> @@ -121,7 +130,11 @@ buildNpmPackage {
+>      mkdir -p "$out_cryptpad/www/common/onlyoffice/dist"
+>      ${lib.concatMapStringsSep "\n" onlyoffice_install onlyoffice_versions}
+>      ${x2t_install}
+> -    rdfind -makehardlinks true -makeresultsfile false "$out_cryptpad/www/common/onlyoffice/dist"
 
-diff --git a/pkgs/development/python-modules/incomfort-client/default.nix b/pkgs/development/python-modules/incomfort-client/default.nix
-index 7af06bcc0368..414aa327007f 100644
---- a/pkgs/development/python-modules/incomfort-client/default.nix
-+++ b/pkgs/development/python-modules/incomfort-client/default.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage rec {
-   pname = "incomfort-client";
--  version = "0.6.3-1";
-+  version = "0.6.4";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -20,8 +20,8 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "zxdavb";
-     repo = "incomfort-client";
--    rev = "refs/tags/v${version}";
--    hash = "sha256-I6MAFvODkw2QadzXJacFl/TwA6exfBB1PSDslmT7Ysw=";
-+    tag = "v${version}";
-+    hash = "sha256-fyQKkwHQEvRNTh1IBqE0/YSskBfrFEequ+VxoHSeShA=";
-   };
- 
-   build-system = [ setuptools ];
+(I'd argue that it is unexpected for --check-only to run rdfind, but it's not like this has any impact to the actual content so I'm fine with that)

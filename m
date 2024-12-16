@@ -1,17 +1,17 @@
-From: "LostAttractor" <LostAttractor@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2024-12-15
-Date: Mon, 16 Dec 2024 14:46:43 +0000
-Message-ID: <365420.r2506398536@nixpkgs.nixlore.dev>
-In-Reply-To: <365420@nixpkgs.nixlore.dev>
-References: <365420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] watchexec: 2.2.0 -> 2.2.1
+Date: Mon, 16 Dec 2024 14:47:38 +0000
+Message-ID: <365496.r2506400937@nixpkgs.nixlore.dev>
+In-Reply-To: <365496@nixpkgs.nixlore.dev>
+References: <365496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365420#pullrequestreview-2506398536
-X-GitHub-Login: LostAttractor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365496#pullrequestreview-2506400937
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: LostAttractor <LostAttractor@users.noreply.github.com>
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

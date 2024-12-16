@@ -1,33 +1,47 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: open-vm-tools: missing lib
-Date: Mon, 16 Dec 2024 16:46:37 +0000
-Message-ID: <365587.c2546130607@nixpkgs.nixlore.dev>
-In-Reply-To: <365587@nixpkgs.nixlore.dev>
-References: <365587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.publicsuffixlist: 1.0.2.20241213 -> 1.0.2.20241216
+Date: Mon, 16 Dec 2024 16:53:45 +0000
+Message-ID: <365639.c2546147178@nixpkgs.nixlore.dev>
+In-Reply-To: <365639@nixpkgs.nixlore.dev>
+References: <365639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365587#issuecomment-2546130607
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365639#issuecomment-2546147178
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Debian does not explicitly enable pam: https://salsa.debian.org/vmware-packaging-team/pkg-open-vm-tools/-/blob/master/debian/rules?ref_type=heads#L16.
-> 
-> When I run the `configurePhase` I see that pam is picked up: `checking for pam_start in -lpam... yes`
+## `nixpkgs-review` result
 
-Yes have see on my side too this : 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-```
-checking for security/pam_appl.h... yes
-checking for pam_start in -lpam... yes
-```
+Command: `nixpkgs-review pr 365639`
 
-On Gentoo interesting point : 
+---
+### `x86_64-linux`
 
-```
-if use pam; then
-		rm "${ED}"/etc/pam.d/vmtoolsd || die
-		pamd_mimic_system vmtoolsd auth account
-	fi
-```
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- python311Packages.parsedmarc
+- python311Packages.parsedmarc.dist
+- python312Packages.parsedmarc
+- python312Packages.parsedmarc.dist
+
+  :white_check_mark: 15 packages built:
+
+- parsedmarc
+- parsedmarc.dist
+- pretalx
+- pretalx.dist
+- pretalx.static
+- python311Packages.checkdmarc
+- python311Packages.checkdmarc.dist
+- python311Packages.publicsuffixlist
+- python311Packages.publicsuffixlist.dist
+- python312Packages.checkdmarc
+- python312Packages.checkdmarc.dist
+- python312Packages.publicsuffixlist
+- python312Packages.publicsuffixlist.dist
+- trustymail
+- trustymail.dist

@@ -1,63 +1,68 @@
 From: "Marco Rebhan" <me@dblsaiko.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] cplex: use autoPatchelfHook
-Date: Mon, 16 Dec 2024 16:18:47 +0000
-Message-ID: <365641.patch.019d754134f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] cplex: use makeWrapper instead of wrapProgram
+Date: Mon, 16 Dec 2024 16:18:48 +0000
+Message-ID: <365641.patch.a33fe37ea809@nixpkgs.nixlore.dev>
 In-Reply-To: <365641@nixpkgs.nixlore.dev>
 References: <365641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365641/commits/019d754134f23da1898f9a9fb097c5c040d57166
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365641/commits/a33fe37ea80984ada480c43f8220c39827d406ba
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a4f8586a70208c5c579d80dea03910f91771bd86)
+(cherry picked from commit 7c3295abd5bcce3fd9570d59dbd64898bbb5826c)
 ---
- .../applications/science/math/cplex/default.nix | 17 +++--------------
- 1 file changed, 3 insertions(+), 14 deletions(-)
+ .../science/math/cplex/default.nix            | 29 ++++++++-----------
+ 1 file changed, 12 insertions(+), 17 deletions(-)
 
 diff --git a/pkgs/applications/science/math/cplex/default.nix b/pkgs/applications/science/math/cplex/default.nix
-index 70f5cbbb266a..1293a3235e3c 100644
+index 1293a3235e3c..0a209560e9f5 100644
 --- a/pkgs/applications/science/math/cplex/default.nix
 +++ b/pkgs/applications/science/math/cplex/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, makeDesktopItem, copyDesktopItems, makeWrapper, openjdk, gtk2, xorg, glibcLocales, releasePath ? null }:
-+{ lib, stdenv, autoPatchelfHook, makeDesktopItem, copyDesktopItems, makeWrapper, alsa-lib, openjdk, sqlite, unixODBC, gtk2, xorg, glibcLocales, releasePath ? null }:
+@@ -48,12 +48,17 @@ stdenv.mkDerivation rec {
+     runHook preInstall
  
- # To use this package, you need to download your own cplex installer from IBM
- # and override the releasePath attribute to point to the location of the file.
-@@ -26,8 +26,8 @@ stdenv.mkDerivation rec {
-     else
-       releasePath;
+     mkdir -p $out/bin
+-    ln -s $out/opl/bin/x86-64_linux/oplrun\
+-      $out/opl/bin/x86-64_linux/oplrunjava\
+-      $out/opl/oplide/oplide\
+-      $out/cplex/bin/x86-64_linux/cplex\
+-      $out/cpoptimizer/bin/x86-64_linux/cpoptimizer\
+-      $out/bin
++
++    for pgm in \
++      $out/opl/bin/x86-64_linux/oplrun \
++      $out/opl/bin/x86-64_linux/oplrunjava \
++      $out/opl/oplide/oplide \
++      $out/cplex/bin/x86-64_linux/cplex \
++      $out/cpoptimizer/bin/x86-64_linux/cpoptimizer
++    do
++      makeWrapper "$pgm" "$out/bin/$(basename "$pgm")" \
++        --set-default LOCALE_ARCHIVE ${glibcLocales}/lib/locale/locale-archive
++    done
  
--  nativeBuildInputs = [ copyDesktopItems makeWrapper openjdk ];
--  buildInputs = [ gtk2 xorg.libXtst glibcLocales ];
-+  nativeBuildInputs = [ autoPatchelfHook copyDesktopItems makeWrapper openjdk ];
-+  buildInputs = [ alsa-lib gtk2 sqlite unixODBC xorg.libXtst glibcLocales ];
+     mkdir -p $out/share/pixmaps
+     ln -s $out/opl/oplide/icon.xpm $out/share/pixmaps/oplide.xpm
+@@ -78,21 +83,11 @@ stdenv.mkDerivation rec {
+     })
+   ];
  
-   unpackPhase = "cp $src $name";
- 
-@@ -86,24 +86,13 @@ stdenv.mkDerivation rec {
+-  fixupPhase =
+-  let
+-    libraryPath = lib.makeLibraryPath [ stdenv.cc.cc gtk2 xorg.libXtst ];
+-  in ''
++  fixupPhase = ''
+     runHook preFixup
  
      rm -r $out/Uninstall
  
--    interpreter=${stdenv.cc.libc}/lib/ld-linux-x86-64.so.2
--
-     for pgm in $out/opl/bin/x86-64_linux/oplrun $out/opl/bin/x86-64_linux/oplrunjava $out/opl/oplide/oplide;
-     do
--      patchelf --set-interpreter "$interpreter" $pgm;
-       wrapProgram $pgm \
-         --prefix LD_LIBRARY_PATH : $out/opl/bin/x86-64_linux:${libraryPath} \
-         --set LOCALE_ARCHIVE ${glibcLocales}/lib/locale/locale-archive;
-     done
- 
--    for pgm in $out/cplex/bin/x86-64_linux/cplex $out/cpoptimizer/bin/x86-64_linux/cpoptimizer $out/opl/oplide/jre/bin/*;
+-    for pgm in $out/opl/bin/x86-64_linux/oplrun $out/opl/bin/x86-64_linux/oplrunjava $out/opl/oplide/oplide;
 -    do
--      if grep ELF $pgm > /dev/null;
--      then
--        patchelf --set-interpreter "$interpreter" $pgm;
--      fi
+-      wrapProgram $pgm \
+-        --prefix LD_LIBRARY_PATH : $out/opl/bin/x86-64_linux:${libraryPath} \
+-        --set LOCALE_ARCHIVE ${glibcLocales}/lib/locale/locale-archive;
 -    done
 -
      runHook postFixup

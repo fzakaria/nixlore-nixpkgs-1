@@ -1,46 +1,27 @@
-From: "lucastso10" <lucastso10@gmail.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] granian: 1.6.1 -> 1.7.0
-Date: Mon, 16 Dec 2024 21:33:09 +0000
-Message-ID: <365701.patch.a46ae72feefd@nixpkgs.nixlore.dev>
-In-Reply-To: <365701@nixpkgs.nixlore.dev>
-References: <365701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amazon-ec2-metadata-mock: init at 1.13.0
+Date: Mon, 16 Dec 2024 21:33:25 +0000
+Message-ID: <365690.rc1887611823@nixpkgs.nixlore.dev>
+In-Reply-To: <365690.rc1887603455@nixpkgs.nixlore.dev>
+References: <365690@nixpkgs.nixlore.dev> <365690.rc1887603455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365701/commits/a46ae72feefdbfa10afc1122a072ff6c194db16b
-X-GitHub-Login: lucastso10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365690#discussion_r1887611823
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gr/granian/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/am/amazon-ec2-metadata-mock/package.nix b/pkgs/by-name/am/amazon-ec2-metadata-mock/package.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +
+> +  vendorHash = "sha256-jRJX4hvfRuhR5TlZe7LsXaOlUCwmQGem2QKlX3vuk8c=";
+> +
+> +  subPackages = [ "cmd/" ];
+> +
+> +  postBuild = ''
+> +    mv "$GOPATH/bin/cmd" "$GOPATH/bin/$mainProgram"
+> +  '';
 
-diff --git a/pkgs/by-name/gr/granian/package.nix b/pkgs/by-name/gr/granian/package.nix
-index 53d601c0ee77..c5884fdce8b0 100644
---- a/pkgs/by-name/gr/granian/package.nix
-+++ b/pkgs/by-name/gr/granian/package.nix
-@@ -8,20 +8,20 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "granian";
--  version = "1.6.2";
-+  version = "1.7.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "emmett-framework";
-     repo = "granian";
-     rev = "v${version}";
--    hash = "sha256-BuGavjNgA2xsp1f1KGQ9JYmAYVL779EC5jDzuRXAjYg=";
-+    hash = "sha256-OjyDwfp0d779oFQ7wUdR1eRPP35kcJa3wIdcYGrGGME=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoTarball {
-     inherit src;
-     name = "${pname}-${version}";
--    hash = "sha256-x/qyNnIUqEgh8fyzn7g4dw7KQxn71l+vlar04PaVI7c=";
-+    hash = "sha256-NiDGVQGKo+aku1is8OpRavuSalxLc5XfLai0XdtxUMA=";
-   };
- 
-   nativeBuildInputs = with rustPlatform; [
+There is only one package named `cmd`.  They don't have a `cmd/ec2-metadata-mock` folder as would be idiomatic. This is why I need this workaround.

@@ -1,43 +1,39 @@
 From: "misuzu" <bakalolka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] rustPlatform.maturinBuildHook: specify the interpreter name
-Date: Mon, 16 Dec 2024 09:19:09 +0000
-Message-ID: <365540.patch.5e06bab18773@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] python3Packages.orjson: the maturin fix is no longer needed
+Date: Mon, 16 Dec 2024 09:19:10 +0000
+Message-ID: <365540.patch.daa4397bae9b@nixpkgs.nixlore.dev>
 In-Reply-To: <365540@nixpkgs.nixlore.dev>
 References: <365540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365540/commits/5e06bab1877380f9163467fe1828d6b6ddcfcdfa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365540/commits/daa4397bae9bc59563411886e4337782ed037d4e
 X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Required for cross-compilation.
 ---
- pkgs/build-support/rust/hooks/maturin-build-hook.sh | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/development/python-modules/orjson/default.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
-diff --git a/pkgs/build-support/rust/hooks/maturin-build-hook.sh b/pkgs/build-support/rust/hooks/maturin-build-hook.sh
-index 2eab2124e70b..899fc9e32e21 100644
---- a/pkgs/build-support/rust/hooks/maturin-build-hook.sh
-+++ b/pkgs/build-support/rust/hooks/maturin-build-hook.sh
-@@ -12,6 +12,11 @@ maturinBuildHook() {
-         pushd "${buildAndTestSubdir}"
-     fi
+diff --git a/pkgs/development/python-modules/orjson/default.nix b/pkgs/development/python-modules/orjson/default.nix
+index 5476d86dab19..0086612c56b6 100644
+--- a/pkgs/development/python-modules/orjson/default.nix
++++ b/pkgs/development/python-modules/orjson/default.nix
+@@ -19,7 +19,6 @@
+   python-dateutil,
+   pytz,
+   xxhash,
+-  python,
  
-+    # This is a huge hack, but it's the least invasive way
-+    # to get the required interpreter name for maturin.
-+    local interpreter_path="$(command -v python3 || command -v pypy3)"
-+    local interpreter_name="$($interpreter_path -c 'import os; import sysconfig; print(os.path.basename(sysconfig.get_config_var('\''INCLUDEPY'\'')))')"
-+
-     local flagsArray=(
-         "--jobs=$NIX_BUILD_CORES"
-         "--offline"
-@@ -20,6 +25,7 @@ maturinBuildHook() {
-         "--strip"
-         "--release"
-         "--out" "$dist"
-+        "--interpreter" "$interpreter_name"
-     )
+   # for passthru.tests
+   falcon,
+@@ -49,8 +48,6 @@ buildPythonPackage rec {
+     hash = "sha256-HlvsV3Bsxa4Ud1+RrEnDWKX82DRyfgBS7GvK9827/wE=";
+   };
  
-     concatTo flagsArray maturinBuildFlags
+-  maturinBuildFlags = [ "--interpreter ${python.executable}" ];
+-
+   nativeBuildInputs =
+     [ cffi ]
+     ++ (with rustPlatform; [

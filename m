@@ -1,42 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.pontos: 24.12.0 -> 24.12.3
-Date: Mon, 16 Dec 2024 08:50:00 +0000
-Message-ID: <365537.patch.0c198f86eece@nixpkgs.nixlore.dev>
-In-Reply-To: <365537@nixpkgs.nixlore.dev>
-References: <365537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cryptpad: verify that we've installed the correct versions of OnlyOffice
+Date: Mon, 16 Dec 2024 08:55:36 +0000
+Message-ID: <365514.rc1886422311@nixpkgs.nixlore.dev>
+In-Reply-To: <365514.rc1886342515@nixpkgs.nixlore.dev>
+References: <365514@nixpkgs.nixlore.dev> <365514.rc1886342515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365537/commits/0c198f86eece1657d411c0334b86d2e6b05cd03a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365514#discussion_r1886422311
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pontos/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/cr/cryptpad/package.nix b/pkgs/by-name/cr/cryptpad/package.nix
+> @@ -121,7 +130,11 @@ buildNpmPackage {
+>      mkdir -p "$out_cryptpad/www/common/onlyoffice/dist"
+>      ${lib.concatMapStringsSep "\n" onlyoffice_install onlyoffice_versions}
+>      ${x2t_install}
+> -    rdfind -makehardlinks true -makeresultsfile false "$out_cryptpad/www/common/onlyoffice/dist"
+> +    # Run upstream's `install-onlyoffice.sh` script in `--check-only` mode to
+> +    # verify that we've installed the correct versions of the various
+> +    # OnlyOffice components.
+> +    patchShebangs --build $out_cryptpad/install-onlyoffice.sh
 
-diff --git a/pkgs/development/python-modules/pontos/default.nix b/pkgs/development/python-modules/pontos/default.nix
-index 677b7f7a3c71..e99f07ab0062 100644
---- a/pkgs/development/python-modules/pontos/default.nix
-+++ b/pkgs/development/python-modules/pontos/default.nix
-@@ -19,7 +19,7 @@
- 
- buildPythonPackage rec {
-   pname = "pontos";
--  version = "24.12.0";
-+  version = "24.12.3";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -27,8 +27,8 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "greenbone";
-     repo = "pontos";
--    rev = "refs/tags/v${version}";
--    hash = "sha256-+zlc23NRTDtPRaRnnvlf0tb3kkk+0TYPxACBUR/JWvw=";
-+    tag = "v${version}";
-+    hash = "sha256-ezU525MPiQkW7nmm/SUdG1dsOfybosdlL1Uf1rHIDFE=";
-   };
- 
-   build-system = [ poetry-core ];
+I don't think I can? IIUC, I'm patching a file that's created by the `npm run install:components` command we ran earlier in the `postInstall` that we're inside of.

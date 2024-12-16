@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "x123" <x123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libftdi1: fix build with swig 4.3.0
-Date: Mon, 16 Dec 2024 08:38:11 +0000
-Message-ID: <364816.merged.1734338291@nixpkgs.nixlore.dev>
-In-Reply-To: <364816@nixpkgs.nixlore.dev>
-References: <364816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] narsil: 1.3.0-350-ga51756908 -> 0360f09304cb1d76be8bf5a8b9abf34d05892fbc
+Date: Mon, 16 Dec 2024 09:00:08 +0000
+Message-ID: <364872.c2544984939@nixpkgs.nixlore.dev>
+In-Reply-To: <364872@nixpkgs.nixlore.dev>
+References: <364872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364816
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364872#issuecomment-2544984939
+X-GitHub-Login: x123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a9a3e341c6bc326e5a3de9324c33ba283f7ce242.
+Closing this one, as we need to get https://github.com/NixOS/nixpkgs/pull/360714 merged instead.

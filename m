@@ -1,17 +1,17 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] vrcadvert: .NET 6 -> .NET 8
-Date: Mon, 16 Dec 2024 20:28:18 +0000
-Message-ID: <365007.r2507295524@nixpkgs.nixlore.dev>
-In-Reply-To: <365007@nixpkgs.nixlore.dev>
-References: <365007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.openai: 1.56.1 -> 1.57.4
+Date: Mon, 16 Dec 2024 20:30:03 +0000
+Message-ID: <364674.r2507299185@nixpkgs.nixlore.dev>
+In-Reply-To: <364674@nixpkgs.nixlore.dev>
+References: <364674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365007#pullrequestreview-2507295524
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364674#pullrequestreview-2507299185
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>
+Reviewed-by: drupol <drupol@users.noreply.github.com>

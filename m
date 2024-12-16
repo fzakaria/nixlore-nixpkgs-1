@@ -1,37 +1,21 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python312Packages.rns: 0.8.6 -> 0.8.7, python312Packages.nomadnet: 0.5.4 -> 0.5.5
-Date: Mon, 16 Dec 2024 18:19:49 +0000
-Message-ID: <363954.c2546331286@nixpkgs.nixlore.dev>
-In-Reply-To: <363954@nixpkgs.nixlore.dev>
-References: <363954@nixpkgs.nixlore.dev>
+Subject: Re: Settings button doesn't work in GSConnect extension interface (GNOME Extensions App)
+Date: Mon, 16 Dec 2024 18:44:29 +0000
+Message-ID: <363724.c2546378213@nixpkgs.nixlore.dev>
+In-Reply-To: <363724@nixpkgs.nixlore.dev>
+References: <363724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363954#issuecomment-2546331286
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/363724#issuecomment-2546378213
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Oh, looks like the the `prefs.js` invokes a separate program:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+https://github.com/GSConnect/gnome-shell-extension-gsconnect/blob/ab119d9d3e273de9f9813eb9b1449198ce2dcd00/src/prefs.js#L29
 
-Command: `nixpkgs-review pr 363954`
+So we need to also patch https://github.com/GSConnect/gnome-shell-extension-gsconnect/blob/v58/src/gsconnect-preferences
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 12 packages built:
-
-- python311Packages.lxmf
-- python311Packages.lxmf.dist
-- python311Packages.nomadnet
-- python311Packages.nomadnet.dist
-- python311Packages.rns
-- python311Packages.rns.dist
-- python312Packages.lxmf
-- python312Packages.lxmf.dist
-- python312Packages.nomadnet
-- python312Packages.nomadnet.dist
-- python312Packages.rns
-- python312Packages.rns.dist
+Or we could even probably wrap that.

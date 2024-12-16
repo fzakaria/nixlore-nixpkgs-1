@@ -1,119 +1,49 @@
-From: "06kellyjac" <dev@j-k.io>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ryujinx: drop update script
-Date: Mon, 16 Dec 2024 14:20:02 +0000
-Message-ID: <365614.patch.f1c84c20f7f3@nixpkgs.nixlore.dev>
-In-Reply-To: <365614@nixpkgs.nixlore.dev>
-References: <365614@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.plotnine: 0.14.3 -> 0.14.4
+Date: Mon, 16 Dec 2024 14:23:08 +0000
+Message-ID: <365615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365614/commits/f1c84c20f7f3b995518c1cfcfad8ad407417ccac
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365615
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since ryujinx is very unlikely to see updates and the repo is gone we
-can drop the update script.
----
- pkgs/by-name/ry/ryujinx/package.nix |  2 -
- pkgs/by-name/ry/ryujinx/updater.sh  | 78 -----------------------------
- 2 files changed, 80 deletions(-)
- delete mode 100755 pkgs/by-name/ry/ryujinx/updater.sh
+## Things done
 
-diff --git a/pkgs/by-name/ry/ryujinx/package.nix b/pkgs/by-name/ry/ryujinx/package.nix
-index 5b24e80d34bc..af9c9902e79e 100644
---- a/pkgs/by-name/ry/ryujinx/package.nix
-+++ b/pkgs/by-name/ry/ryujinx/package.nix
-@@ -103,8 +103,6 @@ buildDotnetModule rec {
-     popd
-   '';
- 
--  passthru.updateScript = ./updater.sh;
--
-   meta = with lib; {
-     homepage = "https://ryujinx.org/";
-     changelog = "https://github.com/Ryujinx/Ryujinx/wiki/Changelog";
-diff --git a/pkgs/by-name/ry/ryujinx/updater.sh b/pkgs/by-name/ry/ryujinx/updater.sh
-deleted file mode 100755
-index bf6a41aa3e15..000000000000
---- a/pkgs/by-name/ry/ryujinx/updater.sh
-+++ /dev/null
-@@ -1,78 +0,0 @@
--#! /usr/bin/env nix-shell
--#! nix-shell -I nixpkgs=./. -i bash -p coreutils gnused curl common-updater-scripts nix-prefetch-git jq
--# shellcheck shell=bash
--set -euo pipefail
--cd "$(dirname "${BASH_SOURCE[0]}")"
--
--# provide a github token so you don't get rate limited
--# if you use gh cli you can use:
--#     `export GITHUB_TOKEN="$(cat ~/.config/gh/config.yml | yq '.hosts."github.com".oauth_token' -r)"`
--# or just set your token by hand:
--#     `read -s -p "Enter your token: " GITHUB_TOKEN; export GITHUB_TOKEN`
--#     (we use read so it doesn't show in our shell history and in secret mode so the token you paste isn't visible)
--if [ -z "${GITHUB_TOKEN:-}" ]; then
--    echo "no GITHUB_TOKEN provided - you could meet API request limiting" >&2
--fi
--
--# or provide the new version manually
--# manually modify and uncomment or export these env vars in your shell so they're accessable within the script
--# make sure you don't commit your changes here
--#
--# NEW_VERSION=""
--# COMMIT=""
--
--if [ -z ${NEW_VERSION+x} ] && [ -z ${COMMIT+x} ]; then
--    RELEASE_JOB_DATA=$(
--        curl -s -H "Accept: application/vnd.github.v3+json" \
--            ${GITHUB_TOKEN:+ -H "Authorization: bearer $GITHUB_TOKEN"} \
--            https://api.github.com/repos/Ryujinx/Ryujinx/actions/workflows
--    )
--    if [ -z "$RELEASE_JOB_DATA" ] || [[ $RELEASE_JOB_DATA =~ "rate limit exceeded" ]]; then
--        echo "failed to get release job data" >&2
--        exit 1
--    fi
--    RELEASE_JOB_ID=$(echo "$RELEASE_JOB_DATA" | jq -r '.workflows[] | select(.name == "Release job") | .id')
--    RELEASE_JOB_FILE=$(echo "$RELEASE_JOB_DATA" | jq -r '.workflows[] | select(.name == "Release job") | .path')
--
--    LATEST_RELEASE_JOB_DATA=$(
--        curl -s -H "Accept: application/vnd.github.v3+json" \
--            ${GITHUB_TOKEN:+ -H "Authorization: bearer $GITHUB_TOKEN"} \
--            "https://api.github.com/repos/Ryujinx/Ryujinx/actions/workflows/${RELEASE_JOB_ID}/runs"
--    )
--    if [ -z "$LATEST_RELEASE_JOB_DATA" ] || [[ $LATEST_RELEASE_JOB_DATA =~ "rate limit exceeded" ]]; then
--        echo "failed to get latest release job data" >&2
--        exit 1
--    fi
--    COMMIT=$(echo "$LATEST_RELEASE_JOB_DATA" | jq -r '.workflow_runs[0] | .head_sha')
--    PATCH_VERSION=$(echo "$LATEST_RELEASE_JOB_DATA" | jq -r '.workflow_runs[0] | .run_number')
--
--    BASE_VERSION=$(
--        curl -s "https://raw.githubusercontent.com/Ryujinx/Ryujinx/master/${RELEASE_JOB_FILE}" |
--            grep -Po 'RYUJINX_BASE_VERSION:.*?".*"' |
--            sed 's/RYUJINX_BASE_VERSION: "\(.*\)"/\1/'
--    )
--
--    NEW_VERSION="${BASE_VERSION}.${PATCH_VERSION}"
--fi
--
--OLD_VERSION="$(sed -nE 's/\s*version = "(.*)".*/\1/p' ./package.nix)"
--
--echo "comparing versions $OLD_VERSION -> $NEW_VERSION"
--if [[ "$OLD_VERSION" == "$NEW_VERSION" ]]; then
--    echo "Already up to date!"
--    if [[ "${1-default}" != "--deps-only" ]]; then
--      exit 0
--    fi
--fi
--
--cd ../../../..
--
--if [[ "${1-default}" != "--deps-only" ]]; then
--    SHA="$(nix-prefetch-git https://github.com/ryujinx/ryujinx --rev "$COMMIT" --quiet | jq -r '.sha256')"
--    SRI=$(nix --experimental-features nix-command hash to-sri "sha256:$SHA")
--    update-source-version ryujinx "$NEW_VERSION" "$SRI" --rev="$COMMIT"
--fi
--
--echo "building Nuget lockfile"
--
--eval "$(nix-build -A ryujinx.fetch-deps --no-out-link)"
+Changelog: https://github.com/has2k1/plotnine/releases/tag/v0.14.4
+
+cc @onny
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/365615
+base-commit: af4c15c6360596a78cb12d717efee4c4ccc2e0e2

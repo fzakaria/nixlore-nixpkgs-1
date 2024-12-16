@@ -1,15 +1,26 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.llama-index-embeddings-ollama: 0.4.0 -> 0.5.0
-Date: Mon, 16 Dec 2024 18:33:27 +0000
-Message-ID: <365504.merged.1734374007@nixpkgs.nixlore.dev>
-In-Reply-To: <365504@nixpkgs.nixlore.dev>
-References: <365504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] davfs2: 1.7.0 -> 1.7.1
+Date: Mon, 16 Dec 2024 18:42:15 +0000
+Message-ID: <365533.c2546374181@nixpkgs.nixlore.dev>
+In-Reply-To: <365533@nixpkgs.nixlore.dev>
+References: <365533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365504
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365533#issuecomment-2546374181
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 12b005ba4c30f44ab58757ee3dedfbcbac18f9fd.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 365533`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- davfs2

@@ -1,27 +1,19 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/doc: update the status of Intel Graphics
-Date: Mon, 16 Dec 2024 14:02:48 +0000
-Message-ID: <365448.rc1886872232@nixpkgs.nixlore.dev>
-In-Reply-To: <365448.rc1886815311@nixpkgs.nixlore.dev>
-References: <365448@nixpkgs.nixlore.dev> <365448.rc1886815311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xorg.libXxf86vm: 1.1.5 -> 1.1.6
+Date: Mon, 16 Dec 2024 14:09:26 +0000
+Message-ID: <365306.r2506295964@nixpkgs.nixlore.dev>
+In-Reply-To: <365306@nixpkgs.nixlore.dev>
+References: <365306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365448#discussion_r1886872232
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365306#pullrequestreview-2506295964
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/configuration/x-windows.chapter.md b/nixos/doc/manual/configuration/x-windows.chapter.md
-> @@ -116,48 +116,37 @@ using lightdm for a user `alice`:
-> [...]
-> +available in an upcoming X.org release), So, without using a compositor (for
-> +example, see [](#opt-services.picom.enable)) you will experience screen
-> +tearing.
-> +:::
->  
-> -If you experience screen tearing no matter what, this configuration was
-> -reported to resolve the issue:
-> +There also used to be a second driver, `intel` (provided by the
+Approved.
 
-Ok, It makes sense to remove `xf86-video-intel` if it's broken.
+Diff: https://gitlab.freedesktop.org/xorg/lib/libxxf86vm/-/compare/libXxf86vm-1.1.5...libXxf86vm-1.1.6
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

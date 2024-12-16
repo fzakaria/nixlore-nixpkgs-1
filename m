@@ -1,130 +1,62 @@
 From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] uiua{,-unstable}: use lib.fix to reference self
-Date: Mon, 16 Dec 2024 22:11:50 +0000
-Message-ID: <365712.patch.f8b8916a5939@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] uiua{,-unstable}: rename unstable flag to uiua_versionType
+Date: Mon, 16 Dec 2024 22:11:51 +0000
+Message-ID: <365712.patch.7af555c95771@nixpkgs.nixlore.dev>
 In-Reply-To: <365712@nixpkgs.nixlore.dev>
 References: <365712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365712/commits/f8b8916a593957dd639e09239936db3d0a91009f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365712/commits/7af555c957716abd0a36603ff390acd647249895
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ui/uiua/package.nix | 89 +++++++++++++++++---------------
- 1 file changed, 46 insertions(+), 43 deletions(-)
+ pkgs/by-name/ui/uiua/package.nix | 11 ++++++++---
+ pkgs/top-level/all-packages.nix  |  2 +-
+ 2 files changed, 9 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/ui/uiua/package.nix b/pkgs/by-name/ui/uiua/package.nix
-index 98395017fb67..2de2eba66bd9 100644
+index 2de2eba66bd9..b0a59ab2cab7 100644
 --- a/pkgs/by-name/ui/uiua/package.nix
 +++ b/pkgs/by-name/ui/uiua/package.nix
-@@ -10,9 +10,7 @@
-   alsa-lib,
+@@ -1,4 +1,6 @@
+ {
++  uiua_versionType ? "stable",
++
+   lib,
+   stdenv,
+   rustPlatform,
+@@ -11,12 +13,15 @@
    webcamSupport ? false,
  
--  # passthru.tests.run
    runCommand,
--  uiua,
- 
-   unstable ? false,
+-
+-  unstable ? false,
  }:
-@@ -20,51 +18,56 @@
+ 
  let
-   versionInfo = import (if unstable then ./unstable.nix else ./stable.nix);
+-  versionInfo = import (if unstable then ./unstable.nix else ./stable.nix);
++  versionInfo =
++    {
++      "stable" = import ./stable.nix;
++      "unstable" = import ./unstable.nix;
++    }
++    .${uiua_versionType};
  in
--rustPlatform.buildRustPackage rec {
--  pname = "uiua";
--  inherit (versionInfo) version cargoHash;
  
--  src = fetchFromGitHub {
--    owner = "uiua-lang";
--    repo = "uiua";
--    inherit (versionInfo) rev hash;
--  };
-+# buildRustPackage doesn't support finalAttrs, so we can't use finalPackage for the tests
-+lib.fix (
-+  uiua:
-+  rustPlatform.buildRustPackage rec {
-+    pname = "uiua";
-+    inherit (versionInfo) version cargoHash;
+ # buildRustPackage doesn't support finalAttrs, so we can't use finalPackage for the tests
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d203cce4a970..34460d58e7b2 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7090,7 +7090,7 @@ with pkgs;
+   babashka-unwrapped = callPackage ../development/interpreters/babashka { };
+   babashka = callPackage ../development/interpreters/babashka/wrapped.nix { };
  
--  nativeBuildInputs =
--    lib.optionals (webcamSupport || stdenv.hostPlatform.isDarwin) [ rustPlatform.bindgenHook ]
--    ++ lib.optionals audioSupport [ pkg-config ];
-+    src = fetchFromGitHub {
-+      owner = "uiua-lang";
-+      repo = "uiua";
-+      inherit (versionInfo) rev hash;
-+    };
+-  uiua-unstable = callPackage ../by-name/ui/uiua/package.nix { unstable = true; };
++  uiua-unstable = callPackage ../by-name/ui/uiua/package.nix { uiua_versionType = "unstable"; };
  
--  buildInputs =
--    [ libffi ] # we force dynamic linking our own libffi below
--    ++ lib.optionals (audioSupport && stdenv.hostPlatform.isLinux) [ alsa-lib ];
-+    nativeBuildInputs =
-+      lib.optionals (webcamSupport || stdenv.hostPlatform.isDarwin) [ rustPlatform.bindgenHook ]
-+      ++ lib.optionals audioSupport [ pkg-config ];
+   # BQN interpreters and compilers
  
--  buildFeatures =
--    [ "libffi/system" ] # force libffi to be linked dynamically instead of rebuilding it
--    ++ lib.optional audioSupport "audio"
--    ++ lib.optional webcamSupport "webcam";
-+    buildInputs =
-+      [ libffi ] # we force dynamic linking our own libffi below
-+      ++ lib.optionals (audioSupport && stdenv.hostPlatform.isLinux) [ alsa-lib ];
- 
--  passthru.updateScript = versionInfo.updateScript;
--  passthru.tests.run = runCommand "uiua-test-run" { nativeBuildInputs = [ uiua ]; } ''
--    uiua init
--    diff -U3 --color=auto <(uiua run main.ua) <(echo '"Hello, World!"')
--    touch $out
--  '';
-+    buildFeatures =
-+      [ "libffi/system" ] # force libffi to be linked dynamically instead of rebuilding it
-+      ++ lib.optional audioSupport "audio"
-+      ++ lib.optional webcamSupport "webcam";
- 
--  meta = {
--    changelog = "https://github.com/uiua-lang/uiua/blob/${src.rev}/changelog.md";
--    description = "Stack-oriented array programming language with a focus on simplicity, beauty, and tacit code";
--    longDescription = ''
--      Uiua combines the stack-oriented and array-oriented paradigms in a single
--      language. Combining these already terse paradigms results in code with a very
--      high information density and little syntactic noise.
-+    passthru.updateScript = versionInfo.updateScript;
-+    passthru.tests.run = runCommand "uiua-test-run" { nativeBuildInputs = [ uiua ]; } ''
-+      uiua init
-+      diff -U3 --color=auto <(uiua run main.ua) <(echo '"Hello, World!"')
-+      touch $out
-     '';
--    homepage = "https://www.uiua.org/";
--    license = lib.licenses.mit;
--    mainProgram = "uiua";
--    maintainers = with lib.maintainers; [
--      cafkafk
--      tomasajt
--      defelo
--    ];
--  };
--}
-+
-+    meta = {
-+      changelog = "https://github.com/uiua-lang/uiua/blob/${src.rev}/changelog.md";
-+      description = "Stack-oriented array programming language with a focus on simplicity, beauty, and tacit code";
-+      longDescription = ''
-+        Uiua combines the stack-oriented and array-oriented paradigms in a single
-+        language. Combining these already terse paradigms results in code with a very
-+        high information density and little syntactic noise.
-+      '';
-+      homepage = "https://www.uiua.org/";
-+      license = lib.licenses.mit;
-+      mainProgram = "uiua";
-+      maintainers = with lib.maintainers; [
-+        cafkafk
-+        tomasajt
-+        defelo
-+      ];
-+    };
-+  }
-+)

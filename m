@@ -1,35 +1,15 @@
-From: "eval-exec" <eval-exec@users.noreply.github.com>
+From: "rorosen" <rorosen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: quickemu
-Date: Mon, 16 Dec 2024 06:35:54 +0000
-Message-ID: <365513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] k3s_1_30: 1.30.5+k3s1 -> 1.30.7+k3s1
+Date: Mon, 16 Dec 2024 06:36:59 +0000
+Message-ID: <365394.c2544724542@nixpkgs.nixlore.dev>
+In-Reply-To: <365394@nixpkgs.nixlore.dev>
+References: <365394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365513
-X-GitHub-Login: eval-exec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365394#issuecomment-2544724542
+X-GitHub-Login: rorosen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Project description
-
-Quickly create and run optimised Windows, macOS and Linux virtual machines
-
-## Metadata
-
-* homepage URL: https://github.com/quickemu-project/quickemu
-* source URL: https://github.com/quickemu-project/quickemu
-* license: MIT
-* platforms: unix, linux, darwin
----
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/365513
+I think the cherry pick check fails because `1.30.6+k3s1` was never available on `release-24.11`, this is also the reason why automatic backport fails. Unfortunately, the same thing will happen for all other k3s versions.

@@ -1,29 +1,17 @@
 From: "xanderio" <xanderio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.falconpy: init at v1.4.6
-Date: Mon, 16 Dec 2024 16:30:45 +0000
-Message-ID: <365455.c2546090548@nixpkgs.nixlore.dev>
+Date: Mon, 16 Dec 2024 16:31:00 +0000
+Message-ID: <365455.r2506704506@nixpkgs.nixlore.dev>
 In-Reply-To: <365455@nixpkgs.nixlore.dev>
 References: <365455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365455#issuecomment-2546090548
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365455#pullrequestreview-2506704506
 X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 365455`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python311Packages.falconpy
-- python311Packages.falconpy.dist
-- python312Packages.falconpy
-- python312Packages.falconpy.dist
+Reviewed-by: xanderio <xanderio@users.noreply.github.com>

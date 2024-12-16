@@ -1,13 +1,13 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] dotnet: migrate nuget lockfiles to JSON
-Date: Mon, 16 Dec 2024 15:28:50 +0000
-Message-ID: <362278.rc1887022984@nixpkgs.nixlore.dev>
+Date: Mon, 16 Dec 2024 15:31:35 +0000
+Message-ID: <362278.rc1887029786@nixpkgs.nixlore.dev>
 In-Reply-To: <362278.rc1886952521@nixpkgs.nixlore.dev>
 References: <362278@nixpkgs.nixlore.dev> <362278.rc1886952521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362278#discussion_r1887022984
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362278#discussion_r1887029786
+X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,6 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +- `buildDotnetModule` now uses JSON-based instead of nix-based lockfiles.
 > +  Support for nix-based lockfiles was kept for compatibility, however this support will be dropped in the future.
 
-well, you can say 'deprecated, and will be removed in release XX.YY'.
-
-it's a common term that's used throughout the docs
+Okay, will do that!

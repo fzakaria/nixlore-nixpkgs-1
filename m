@@ -1,15 +1,19 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "a1994sc" <a1994sc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.nodriver: 0.37 -> 0.38.post1
-Date: Mon, 16 Dec 2024 12:29:57 +0000
-Message-ID: <365119.merged.1734352197@nixpkgs.nixlore.dev>
-In-Reply-To: <365119@nixpkgs.nixlore.dev>
-References: <365119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes-helmPlugins.helm-dt: 0.4.1 -> 0.4.3
+Date: Mon, 16 Dec 2024 12:30:29 +0000
+Message-ID: <365483.r2506058838@nixpkgs.nixlore.dev>
+In-Reply-To: <365483@nixpkgs.nixlore.dev>
+References: <365483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365119
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365483#pullrequestreview-2506058838
+X-GitHub-Login: a1994sc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 49cd840a173c6751d05815d77a975f92e1a83b57.
+Approved.
+
+LGTM
+
+Reviewed-by: a1994sc <a1994sc@users.noreply.github.com>

@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "martinetd" <martinetd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dita-ot: 4.2.3 -> 4.2.4
-Date: Mon, 16 Dec 2024 09:16:00 +0000
-Message-ID: <365469.c2545022012@nixpkgs.nixlore.dev>
-In-Reply-To: <365469@nixpkgs.nixlore.dev>
-References: <365469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cryptpad: verify that we've installed the correct versions of OnlyOffice
+Date: Mon, 16 Dec 2024 09:17:18 +0000
+Message-ID: <365514.r2505589021@nixpkgs.nixlore.dev>
+In-Reply-To: <365514@nixpkgs.nixlore.dev>
+References: <365514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365469#issuecomment-2545022012
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365514#pullrequestreview-2505589021
+X-GitHub-Login: martinetd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Approved.
+
+Reviewed-by: martinetd <martinetd@users.noreply.github.com>

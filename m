@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nom: 2.6.1 -> 2.6.2
-Date: Mon, 16 Dec 2024 15:08:58 +0000
-Message-ID: <365608.c2545879774@nixpkgs.nixlore.dev>
-In-Reply-To: <365608@nixpkgs.nixlore.dev>
-References: <365608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.cytoolz: 1.0.0 -> 1.0.1
+Date: Mon, 16 Dec 2024 15:09:04 +0000
+Message-ID: <365580.r2506462395@nixpkgs.nixlore.dev>
+In-Reply-To: <365580@nixpkgs.nixlore.dev>
+References: <365580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365608#issuecomment-2545879774
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365580#pullrequestreview-2506462395
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

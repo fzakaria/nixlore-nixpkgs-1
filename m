@@ -1,40 +1,20 @@
-From: "PapayaJackal" <145766029+PapayaJackal@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/keycloak: fix broken links in assertions
-Date: Mon, 16 Dec 2024 16:20:48 +0000
-Message-ID: <365642.patch.51d3af589afd@nixpkgs.nixlore.dev>
-In-Reply-To: <365642@nixpkgs.nixlore.dev>
-References: <365642@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] ocamlPackages.melange: disable checks & disable for OCaml 5.0
+Date: Mon, 16 Dec 2024 16:22:57 +0000
+Message-ID: <365643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365642/commits/51d3af589afdb9f0bc2af3467d7bdccbddb8071d
-X-GitHub-Login: PapayaJackal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365643
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/web-apps/keycloak.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #363369.
 
-diff --git a/nixos/modules/services/web-apps/keycloak.nix b/nixos/modules/services/web-apps/keycloak.nix
-index 406b978d6704..fd99c832e439 100644
---- a/nixos/modules/services/web-apps/keycloak.nix
-+++ b/nixos/modules/services/web-apps/keycloak.nix
-@@ -512,7 +512,7 @@ in
-           message = ''
-             The option `services.keycloak.settings.hostname-url' has been removed.
-             Set `services.keycloak.settings.hostname' instead.
--            See [New Hostname options](https://www.keycloak.org/docs/25.0.0/upgrading/#new-hostname-options) for details.
-+            See [New Hostname options](https://www.keycloak.org/docs/latest/upgrading/#new-hostname-options) for details.
-           '';
-         }
-         {
-@@ -520,7 +520,7 @@ in
-           message = ''
-             The option `services.keycloak.settings.hostname-strict-backchannel' has been removed.
-             Set `services.keycloak.settings.hostname-backchannel-dynamic' instead.
--            See [New Hostname options](https://www.keycloak.org/docs/25.0.0/upgrading/#new-hostname-options) for details.
-+            See [New Hostname options](https://www.keycloak.org/docs/latest/upgrading/#new-hostname-options) for details.
-           '';
-         }
-         {
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/365643
+base-commit: 48d12d5e70ee91fe8481378e540433a7303dbf6a

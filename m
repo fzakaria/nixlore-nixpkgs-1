@@ -1,91 +1,47 @@
-From: "DataHearth" <dev@antoine-langlois.net>
+From: "DataHearth" <DataHearth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git-secret: 0.5.0 -> 0.5.0-unstable-09-12-2024
-Date: Mon, 16 Dec 2024 15:23:59 +0000
-Message-ID: <365629.patch.4097e5e72677@nixpkgs.nixlore.dev>
-In-Reply-To: <365629@nixpkgs.nixlore.dev>
-References: <365629@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.kestra: init at 0.20.0
+Date: Mon, 16 Dec 2024 15:25:26 +0000
+Message-ID: <365630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365629/commits/4097e5e7267740dd129800daeed221e9efeb72a5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365630
 X-GitHub-Login: DataHearth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/git-secret/package.nix | 47 +++++++++++++++-----------
- 1 file changed, 28 insertions(+), 19 deletions(-)
+Added kestra python library: <https://github.com/kestra-io/libs/tree/v0.20.0/python>
 
-diff --git a/pkgs/by-name/gi/git-secret/package.nix b/pkgs/by-name/gi/git-secret/package.nix
-index 774eb3f825ba..de44cf13d015 100644
---- a/pkgs/by-name/gi/git-secret/package.nix
-+++ b/pkgs/by-name/gi/git-secret/package.nix
-@@ -6,40 +6,49 @@
-   git,
-   gnupg,
-   gawk,
-+  installShellFiles,
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation {
-   pname = "git-secret";
--  version = "0.5.0";
-+  version = "0.5.0-unstable-2024-12-09";
- 
-   src = fetchFromGitHub {
-     repo = "git-secret";
-     owner = "sobolevn";
--    rev = "v${version}";
--    sha256 = "sha256-Vdlv3H99BZcT1O66ZCpq5olENOaUSubx58B1PQ/OlMU=";
-+    rev = "fdc5e755b34569b0ad3d84a85e611afbb86c4db5";
-+    hash = "sha256-SN6Xpkc8bd1yuvUMlKaXb5M1ts1JxZynVa5GHBKyOjw=";
-   };
- 
--  nativeBuildInputs = [ makeWrapper ];
-+  nativeBuildInputs = [
-+    makeWrapper
-+    installShellFiles
-+  ];
- 
--  installPhase = ''
--    install -D git-secret $out/bin/git-secret
-+  installPhase =
-+    let
-+      binPath = lib.makeBinPath [
-+        git
-+        gnupg
-+        gawk
-+      ];
-+    in
-+    ''
-+      runHook preInstall
- 
--    wrapProgram $out/bin/git-secret \
--      --prefix PATH : "${
--        lib.makeBinPath [
--          git
--          gnupg
--          gawk
--        ]
--      }"
-+      installBin git-secret
-+      wrapProgram "$out/bin/git-secret" --prefix PATH : "${binPath}"
- 
--    mkdir $out/share
--    cp -r man $out/share
--  '';
-+      shopt -s extglob
-+      installManPage man/**/!(*.md)
-+      shopt -u extglob
-+
-+      runHook postInstall
-+    '';
- 
-   meta = {
-     description = "Bash-tool to store your private data inside a git repository";
--    homepage = "https://git-secret.io";
-+    homepage = "https://sobolevn.me/git-secret/";
-     license = lib.licenses.mit;
-     maintainers = [ lib.maintainers.lo1tuma ];
-     platforms = lib.platforms.all;
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/365630
+base-commit: 1d19e288c1b681374df68ef2e56cac1431093f5f

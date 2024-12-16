@@ -1,15 +1,16 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] descent3: init at 1.5.0-beta-unstable-2024-10-29
-Date: Mon, 16 Dec 2024 13:12:57 +0000
-Message-ID: <355710.merged.1734354777@nixpkgs.nixlore.dev>
-In-Reply-To: <355710@nixpkgs.nixlore.dev>
-References: <355710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.scapy: 2.6.0 -> 2.6.1
+Date: Mon, 16 Dec 2024 15:38:41 +0000
+Message-ID: <355586.c2545959866@nixpkgs.nixlore.dev>
+In-Reply-To: <355586@nixpkgs.nixlore.dev>
+References: <355586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355710
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355586#issuecomment-2545959866
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c8110db2e1c82c23932ca81c9c61b098a8530d87.
+Successfully created backport PR for `release-24.11`:
+- #365633

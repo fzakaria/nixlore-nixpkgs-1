@@ -1,52 +1,130 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] uiua{,-unstable}: use lib.fix to reference self, rename unstable flag to uiua_versionType
-Date: Mon, 16 Dec 2024 22:11:49 +0000
-Message-ID: <365712@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] uiua{,-unstable}: use lib.fix to reference self
+Date: Mon, 16 Dec 2024 22:11:50 +0000
+Message-ID: <365712.patch.f8b8916a5939@nixpkgs.nixlore.dev>
+In-Reply-To: <365712@nixpkgs.nixlore.dev>
+References: <365712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365712
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365712/commits/f8b8916a593957dd639e09239936db3d0a91009f
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I made uiua use `lib.fix` to reference itself for running the tests.
-I could have used `let uiua = ...; in uiua`, but `lib.fix` is a bit closer to the `finalAttrs` pattern.
-
-Also, I renamed the `unstable` flag, to not accidentally interfere with people's overlays.
-
-This is rebased on my previous PR, so ideally, that should be merged first.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ui/uiua/package.nix | 89 +++++++++++++++++---------------
+ 1 file changed, 46 insertions(+), 43 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/365712
-base-commit: d2c749a0785b36648c86403bd27a28af61ef400f
+diff --git a/pkgs/by-name/ui/uiua/package.nix b/pkgs/by-name/ui/uiua/package.nix
+index 98395017fb67..2de2eba66bd9 100644
+--- a/pkgs/by-name/ui/uiua/package.nix
++++ b/pkgs/by-name/ui/uiua/package.nix
+@@ -10,9 +10,7 @@
+   alsa-lib,
+   webcamSupport ? false,
+ 
+-  # passthru.tests.run
+   runCommand,
+-  uiua,
+ 
+   unstable ? false,
+ }:
+@@ -20,51 +18,56 @@
+ let
+   versionInfo = import (if unstable then ./unstable.nix else ./stable.nix);
+ in
+-rustPlatform.buildRustPackage rec {
+-  pname = "uiua";
+-  inherit (versionInfo) version cargoHash;
+ 
+-  src = fetchFromGitHub {
+-    owner = "uiua-lang";
+-    repo = "uiua";
+-    inherit (versionInfo) rev hash;
+-  };
++# buildRustPackage doesn't support finalAttrs, so we can't use finalPackage for the tests
++lib.fix (
++  uiua:
++  rustPlatform.buildRustPackage rec {
++    pname = "uiua";
++    inherit (versionInfo) version cargoHash;
+ 
+-  nativeBuildInputs =
+-    lib.optionals (webcamSupport || stdenv.hostPlatform.isDarwin) [ rustPlatform.bindgenHook ]
+-    ++ lib.optionals audioSupport [ pkg-config ];
++    src = fetchFromGitHub {
++      owner = "uiua-lang";
++      repo = "uiua";
++      inherit (versionInfo) rev hash;
++    };
+ 
+-  buildInputs =
+-    [ libffi ] # we force dynamic linking our own libffi below
+-    ++ lib.optionals (audioSupport && stdenv.hostPlatform.isLinux) [ alsa-lib ];
++    nativeBuildInputs =
++      lib.optionals (webcamSupport || stdenv.hostPlatform.isDarwin) [ rustPlatform.bindgenHook ]
++      ++ lib.optionals audioSupport [ pkg-config ];
+ 
+-  buildFeatures =
+-    [ "libffi/system" ] # force libffi to be linked dynamically instead of rebuilding it
+-    ++ lib.optional audioSupport "audio"
+-    ++ lib.optional webcamSupport "webcam";
++    buildInputs =
++      [ libffi ] # we force dynamic linking our own libffi below
++      ++ lib.optionals (audioSupport && stdenv.hostPlatform.isLinux) [ alsa-lib ];
+ 
+-  passthru.updateScript = versionInfo.updateScript;
+-  passthru.tests.run = runCommand "uiua-test-run" { nativeBuildInputs = [ uiua ]; } ''
+-    uiua init
+-    diff -U3 --color=auto <(uiua run main.ua) <(echo '"Hello, World!"')
+-    touch $out
+-  '';
++    buildFeatures =
++      [ "libffi/system" ] # force libffi to be linked dynamically instead of rebuilding it
++      ++ lib.optional audioSupport "audio"
++      ++ lib.optional webcamSupport "webcam";
+ 
+-  meta = {
+-    changelog = "https://github.com/uiua-lang/uiua/blob/${src.rev}/changelog.md";
+-    description = "Stack-oriented array programming language with a focus on simplicity, beauty, and tacit code";
+-    longDescription = ''
+-      Uiua combines the stack-oriented and array-oriented paradigms in a single
+-      language. Combining these already terse paradigms results in code with a very
+-      high information density and little syntactic noise.
++    passthru.updateScript = versionInfo.updateScript;
++    passthru.tests.run = runCommand "uiua-test-run" { nativeBuildInputs = [ uiua ]; } ''
++      uiua init
++      diff -U3 --color=auto <(uiua run main.ua) <(echo '"Hello, World!"')
++      touch $out
+     '';
+-    homepage = "https://www.uiua.org/";
+-    license = lib.licenses.mit;
+-    mainProgram = "uiua";
+-    maintainers = with lib.maintainers; [
+-      cafkafk
+-      tomasajt
+-      defelo
+-    ];
+-  };
+-}
++
++    meta = {
++      changelog = "https://github.com/uiua-lang/uiua/blob/${src.rev}/changelog.md";
++      description = "Stack-oriented array programming language with a focus on simplicity, beauty, and tacit code";
++      longDescription = ''
++        Uiua combines the stack-oriented and array-oriented paradigms in a single
++        language. Combining these already terse paradigms results in code with a very
++        high information density and little syntactic noise.
++      '';
++      homepage = "https://www.uiua.org/";
++      license = lib.licenses.mit;
++      mainProgram = "uiua";
++      maintainers = with lib.maintainers; [
++        cafkafk
++        tomasajt
++        defelo
++      ];
++    };
++  }
++)

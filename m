@@ -1,27 +1,15 @@
-From: "genga898" <genga898@users.noreply.github.com>
+From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opener: init at 0.1.5
-Date: Mon, 16 Dec 2024 13:38:28 +0000
-Message-ID: <364141.rc1886832018@nixpkgs.nixlore.dev>
-In-Reply-To: <364141.rc1886036753@nixpkgs.nixlore.dev>
-References: <364141@nixpkgs.nixlore.dev> <364141.rc1886036753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asterisk: 20.9.3 -> 20.11.0
+Date: Mon, 16 Dec 2024 13:42:04 +0000
+Message-ID: <364368.c2545665500@nixpkgs.nixlore.dev>
+In-Reply-To: <364368@nixpkgs.nixlore.dev>
+References: <364368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364141#discussion_r1886832018
-X-GitHub-Login: genga898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364368#issuecomment-2545665500
+X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/opener/package.nix b/pkgs/by-name/op/opener/package.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +buildGoModule rec {
-> +  pname = "opener";
-> +  version = "0.1.5";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "superbrothers";
-> +    repo = "opener";
-> +    rev = "refs/tags/v${version}";
-
-I'll leave it as, thanks for the heads up
+This should probably be backported as well. It also appears to add version 22, which we should test.

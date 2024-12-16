@@ -1,17 +1,55 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "axodentally" <axodentally@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.kestra: init at 0.20.0
-Date: Mon, 16 Dec 2024 15:41:32 +0000
-Message-ID: <365630.c2545966981@nixpkgs.nixlore.dev>
-In-Reply-To: <365630@nixpkgs.nixlore.dev>
-References: <365630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wireshark: 4.2.8 -> 4.2.9
+Date: Mon, 16 Dec 2024 15:44:12 +0000
+Message-ID: <365607.c2545973602@nixpkgs.nixlore.dev>
+In-Reply-To: <365607@nixpkgs.nixlore.dev>
+References: <365607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365630#issuecomment-2545966981
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365607#issuecomment-2545973602
+X-GitHub-Login: axodentally
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+## `nixpkgs-review` result
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4961
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 365607`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 28 packages built:
+
+- compactor
+- credslayer
+- credslayer.dist
+- dbmonster
+- haka
+- hfinger
+- hfinger.dist
+- ostinato
+- python311Packages.dissect-cobaltstrike
+- python311Packages.dissect-cobaltstrike.dist
+- python311Packages.manuf
+- python311Packages.manuf.dist
+- python311Packages.pyshark
+- python311Packages.pyshark.dist
+- python312Packages.dissect-cobaltstrike
+- python312Packages.dissect-cobaltstrike.dist
+- python312Packages.manuf
+- python312Packages.manuf.dist
+- python312Packages.pyshark
+- python312Packages.pyshark.dist
+- qtwirediff
+- termshark
+- tshark
+- tshark.dev
+- wifite2
+- wifite2.dist
+- wireshark
+- wireshark.dev
+
+why are there builds failing for your setup @philiptaron? For me it seems to work fine.

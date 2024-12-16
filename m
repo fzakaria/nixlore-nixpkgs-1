@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] immich: update geodata
-Date: Mon, 16 Dec 2024 17:16:42 +0000
-Message-ID: <365307.merged.1734369402@nixpkgs.nixlore.dev>
-In-Reply-To: <365307@nixpkgs.nixlore.dev>
-References: <365307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] genemichaels: apply patch to only write files if changed
+Date: Mon, 16 Dec 2024 17:23:39 +0000
+Message-ID: <365303.c2546214019@nixpkgs.nixlore.dev>
+In-Reply-To: <365303@nixpkgs.nixlore.dev>
+References: <365303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365307
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365303#issuecomment-2546214019
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5a15c1a1aaf121ae174d6ebddfbdf84276c80b60.
+Looks like the patch was merged and included in the latest tag! Can we bump that in this PR?

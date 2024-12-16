@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Update NixOS Module evremap
-Date: Sun, 15 Dec 2024 22:27:42 +0000
-Message-ID: <362661.c2544136864@nixpkgs.nixlore.dev>
-In-Reply-To: <362661@nixpkgs.nixlore.dev>
-References: <362661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] synlig: 2024-08-07 -> 2024-11-29
+Date: Mon, 16 Dec 2024 06:02:43 +0000
+Message-ID: <362744.r2505223837@nixpkgs.nixlore.dev>
+In-Reply-To: <362744@nixpkgs.nixlore.dev>
+References: <362744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362661#issuecomment-2544136864
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362744#pullrequestreview-2505223837
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2151
+Reviewed-by: thoughtpolice <thoughtpolice@users.noreply.github.com>

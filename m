@@ -1,47 +1,83 @@
-From: "dakshjotwani" <dakshjotwani@users.noreply.github.com>
+From: "Daksh Jotwani" <dakshjotwani@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/prometheus: add nvidia-gpu exporter
-Date: Mon, 16 Dec 2024 07:18:02 +0000
-Message-ID: <365522@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/prometheus: add nvidia-gpu exporter
+Date: Mon, 16 Dec 2024 07:18:03 +0000
+Message-ID: <365522.patch.aa8a2577f1da@nixpkgs.nixlore.dev>
+In-Reply-To: <365522@nixpkgs.nixlore.dev>
+References: <365522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365522
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365522/commits/aa8a2577f1da37310f2c23943014f5d73a71874b
 X-GitHub-Login: dakshjotwani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This exporter allows prometheus-nvidia-gpu-exporter to be installed as a systemd service.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This exporter allows prometheus-nvidia-gpu-exporter to be installed as a
+systemd service.
 ---
+ .../manual/release-notes/rl-2505.section.md   |  2 ++
+ .../monitoring/prometheus/exporters.nix       |  1 +
+ .../prometheus/exporters/nvidia-gpu.nix       | 29 +++++++++++++++++++
+ 3 files changed, 32 insertions(+)
+ create mode 100644 nixos/modules/services/monitoring/prometheus/exporters/nvidia-gpu.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/365522
-base-commit: 804ccca48befde7643d11afd5fd765744020090f
+diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
+index 5f3ac5d12f1b..24e37aa420ac 100644
+--- a/nixos/doc/manual/release-notes/rl-2505.section.md
++++ b/nixos/doc/manual/release-notes/rl-2505.section.md
+@@ -42,6 +42,8 @@
+ 
+ - [mqtt-exporter](https://github.com/kpetremann/mqtt-exporter/), a Prometheus exporter for exposing messages from MQTT. Available as [services.prometheus.exporters.mqtt](#opt-services.prometheus.exporters.mqtt.enable).
+ 
++- [nvidia-gpu](https://github.com/utkuozdemir/nvidia_gpu_exporter), a Prometheus exporter that scrapes `nvidia-smi` for GPU metrics. Available as [services.prometheus.exporters.nvidia-gpu](#opt-services.prometheus.exporters.nvidia-gpu.enable).
++
+ - [Buffyboard](https://gitlab.postmarketos.org/postmarketOS/buffybox/-/tree/master/buffyboard), a framebuffer on-screen keyboard. Available as [services.buffyboard](option.html#opt-services.buffyboard).
+ 
+ - [KanBoard](https://github.com/kanboard/kanboard), a project management tool that focuses on the Kanban methodology. Available as [services.kanboard](#opt-services.kanboard.enable).
+diff --git a/nixos/modules/services/monitoring/prometheus/exporters.nix b/nixos/modules/services/monitoring/prometheus/exporters.nix
+index 26a59c317d8e..1b0a8777324d 100644
+--- a/nixos/modules/services/monitoring/prometheus/exporters.nix
++++ b/nixos/modules/services/monitoring/prometheus/exporters.nix
+@@ -66,6 +66,7 @@ let
+     "nginxlog"
+     "node"
+     "nut"
++    "nvidia-gpu"
+     "pgbouncer"
+     "php-fpm"
+     "pihole"
+diff --git a/nixos/modules/services/monitoring/prometheus/exporters/nvidia-gpu.nix b/nixos/modules/services/monitoring/prometheus/exporters/nvidia-gpu.nix
+new file mode 100644
+index 000000000000..bf3d6ffa8ec9
+--- /dev/null
++++ b/nixos/modules/services/monitoring/prometheus/exporters/nvidia-gpu.nix
+@@ -0,0 +1,29 @@
++{
++  config,
++  lib,
++  pkgs,
++  ...
++}:
++
++let
++  cfg = config.services.prometheus.exporters.nvidia-gpu;
++  inherit (lib)
++    types
++    concatStringsSep
++    ;
++in
++{
++  port = 9835;
++  serviceOpts = {
++    serviceConfig = {
++      ExecStart = ''
++        ${pkgs.prometheus-nvidia-gpu-exporter}/bin/nvidia_gpu_exporter \
++          --web.listen-address ${cfg.listenAddress}:${toString cfg.port} \
++          --nvidia-smi-command ${config.hardware.nvidia.package.bin}/bin/nvidia-smi \
++          ${concatStringsSep " " cfg.extraFlags}
++      '';
++      PrivateDevices = false;
++    };
++    wantedBy = [ "multi-user.target" ];
++  };
++}

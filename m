@@ -1,21 +1,30 @@
-From: "Spiker985" <Spiker985@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] megasync: 4.9.1.0 -> 5.6.1.0
-Date: Mon, 16 Dec 2024 05:32:38 +0000
-Message-ID: <352162.c2544634548@nixpkgs.nixlore.dev>
-In-Reply-To: <352162@nixpkgs.nixlore.dev>
-References: <352162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.sphinx-jsonschema: init at 1.19.1
+Date: Mon, 16 Dec 2024 07:02:46 +0000
+Message-ID: <352098.rc1886275677@nixpkgs.nixlore.dev>
+In-Reply-To: <352098.patch.eda3fb95bd5c@nixpkgs.nixlore.dev>
+References: <352098@nixpkgs.nixlore.dev> <352098.patch.eda3fb95bd5c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352162#issuecomment-2544634548
-X-GitHub-Login: Spiker985
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352098#discussion_r1886275677
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It appears that `legacyPackages.x86_64-linux.xorg.xrdb` is required in order to use Megasync 4.9.1+
+> diff --git a/pkgs/development/python-modules/sphinx-jsonschema/default.nix b/pkgs/development/python-modules/sphinx-jsonschema/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +  jsonpointer,
+> +  pyyaml,
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "sphinx-jsonschema";
+> +  version = "1.19.1";
+> +  format = "setuptools";
 
-Attempting to run `megasync --version` in a terminal results in:
+```suggestion
+  pyproject = true;
 ```
-Avoiding wayland
-Error for "xrdb -query" command: "/run/current-system/sw/bin/bash: line 1: xrdb: command not found\n"
-MEGAsync v4.9.1 (4aea5a1)
+I recently learned this is preferred even for setuptools packaged libraries.

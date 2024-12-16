@@ -1,15 +1,15 @@
-From: "keatonhasse" <keatonhasse@users.noreply.github.com>
+From: "hackerncoder" <hackerncoder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jellyseerr: 1.9.2 -> 2.0.1
-Date: Mon, 16 Dec 2024 17:49:24 +0000
-Message-ID: <352533.closed.1734371364@nixpkgs.nixlore.dev>
-In-Reply-To: <352533@nixpkgs.nixlore.dev>
-References: <352533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] megasync: 4.9.1.0 -> 5.6.1.0
+Date: Mon, 16 Dec 2024 20:46:51 +0000
+Message-ID: <352162.c2546713538@nixpkgs.nixlore.dev>
+In-Reply-To: <352162@nixpkgs.nixlore.dev>
+References: <352162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352533
-X-GitHub-Login: keatonhasse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352162#issuecomment-2546713538
+X-GitHub-Login: hackerncoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I have tried to wrap xrdb, it compiles without errors, but I have xrdb in my path so I don't know if it actually works.

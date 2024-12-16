@@ -1,15 +1,32 @@
-From: "Julius-Babies" <Julius-Babies@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] android-studio 2024.2.1.9 > 2024.2.1.11 (stable); 2024.2.1.8 > 2024.2.2.10 (beta)
-Date: Mon, 16 Dec 2024 06:07:17 +0000
-Message-ID: <357521.closed.1734329237@nixpkgs.nixlore.dev>
-In-Reply-To: <357521@nixpkgs.nixlore.dev>
-References: <357521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/hot-resize: init
+Date: Mon, 16 Dec 2024 08:55:50 +0000
+Message-ID: <357523.rc1886422623@nixpkgs.nixlore.dev>
+In-Reply-To: <357523.rc1885371182@nixpkgs.nixlore.dev>
+References: <357523@nixpkgs.nixlore.dev> <357523.rc1885371182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357521
-X-GitHub-Login: Julius-Babies
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357523#discussion_r1886422623
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/nixos/modules/services/system/hot-resize.nix b/nixos/modules/services/system/hot-resize.nix
+> @@ -0,0 +1,143 @@
+> [...]
+> +
+> +        echo "Current size:"
+> +        df -h "$mountpoint"
+> +        echo "---"
+> +      }
+> +
+> +      process_device "$@"
+> +    '';
+
+Hi,
+
+Yes i can if you want ?
+If you think is really needed.
+
+Best Regards

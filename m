@@ -1,15 +1,21 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] qemu: 9.1.1 -> 9.1.2
-Date: Mon, 16 Dec 2024 13:53:38 +0000
-Message-ID: <364701.c2545692108@nixpkgs.nixlore.dev>
-In-Reply-To: <364701@nixpkgs.nixlore.dev>
-References: <364701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plexRaw: 1.41.2.9200-c6bbc1b53 -> 1.41.3.9292-bc7397402
+Date: Mon, 16 Dec 2024 13:54:53 +0000
+Message-ID: <364606.r2506259035@nixpkgs.nixlore.dev>
+In-Reply-To: <364606@nixpkgs.nixlore.dev>
+References: <364606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364701#issuecomment-2545692108
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364606#pullrequestreview-2506259035
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build qemu
+Approved.
+
+plex crashed after I updated (nixos-rebuild switch) but force stopping systemd service and restarting does work.
+
+LGTM
+
+Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>

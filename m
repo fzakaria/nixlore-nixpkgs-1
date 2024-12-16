@@ -1,17 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "PapayaJackal" <PapayaJackal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fzf-make: 0.37.0 -> 0.47.0
-Date: Mon, 16 Dec 2024 16:46:00 +0000
-Message-ID: <362936.r2506745270@nixpkgs.nixlore.dev>
-In-Reply-To: <362936@nixpkgs.nixlore.dev>
-References: <362936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/dhcpcd: fix when ipv6 is disabled
+Date: Mon, 16 Dec 2024 16:56:04 +0000
+Message-ID: <362568.c2546152645@nixpkgs.nixlore.dev>
+In-Reply-To: <362568@nixpkgs.nixlore.dev>
+References: <362568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362936#pullrequestreview-2506745270
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362568#issuecomment-2546152645
+X-GitHub-Login: PapayaJackal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
+needs a backport to 24.11

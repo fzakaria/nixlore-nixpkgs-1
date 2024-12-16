@@ -1,13 +1,13 @@
-From: "michaelvanstraten" <michaelvanstraten@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/godns: init module
-Date: Mon, 16 Dec 2024 21:25:32 +0000
-Message-ID: <348290.rc1887604397@nixpkgs.nixlore.dev>
+Date: Mon, 16 Dec 2024 21:32:12 +0000
+Message-ID: <348290.rc1887610691@nixpkgs.nixlore.dev>
 In-Reply-To: <348290.rc1887535801@nixpkgs.nixlore.dev>
 References: <348290@nixpkgs.nixlore.dev> <348290.rc1887535801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348290#discussion_r1887604397
-X-GitHub-Login: michaelvanstraten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348290#discussion_r1887610691
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    additionalRestartTriggers = mkOption {
 
-When using something like `sops-nix` templates, the answer is sadly yes. Because the path of the generated template does not change even if the secret changes.
+> Because the path of the generated template does not change even if the secret changes.
+
+How does this option help then?

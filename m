@@ -1,27 +1,15 @@
 From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] treewide: handle *Phases variables __structuredAttrs-agnostically (round 2)
-Date: Mon, 16 Dec 2024 17:39:42 +0000
-Message-ID: <352709.rc1887243576@nixpkgs.nixlore.dev>
-In-Reply-To: <352709.rc1826548919@nixpkgs.nixlore.dev>
-References: <352709@nixpkgs.nixlore.dev> <352709.rc1826548919@nixpkgs.nixlore.dev>
+Date: Mon, 16 Dec 2024 17:43:03 +0000
+Message-ID: <352709.c2546257896@nixpkgs.nixlore.dev>
+In-Reply-To: <352709@nixpkgs.nixlore.dev>
+References: <352709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352709#discussion_r1887243576
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352709#issuecomment-2546257896
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/glib/setup-hook.sh b/pkgs/development/libraries/glib/setup-hook.sh
-> @@ -26,9 +26,9 @@ glibPreFixupPhase() {
-> [...]
-> -    preFixupPhases="${preFixupPhases/ gappsWrapperArgsHook / glibPreFixupPhase gappsWrapperArgsHook }"
-> +if [[ " ${preFixupPhases[*]:-} " =~ " gappsWrapperArgsHook " ]]; then
-> +    # Insert glibPreFixupPhase before gappsWrapperArgsHook
-> +    replaceElement preFixupPhases gappsWrapperArgsHook glibPreFixupPhase gappsWrapperArgsHook
->  else
-> -    preFixupPhases+=" glibPreFixupPhase"
-> +    appendToVar preFixupPhases glibPreFixupPhase
->  fi
-
-Fixed in #360450.
+There are still a lot of rebuilds. I'll re-target this feature branch to staging.

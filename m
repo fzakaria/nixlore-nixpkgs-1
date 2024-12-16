@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "msanft" <msanft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nordzy-cursor-theme: 0.6.0 -> 2.3.0
-Date: Mon, 16 Dec 2024 07:36:59 +0000
-Message-ID: <354971.merged.1734334619@nixpkgs.nixlore.dev>
-In-Reply-To: <354971@nixpkgs.nixlore.dev>
-References: <354971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ropper: 1.3.8 -> 1.3.10
+Date: Mon, 16 Dec 2024 07:48:19 +0000
+Message-ID: <355042.c2544829844@nixpkgs.nixlore.dev>
+In-Reply-To: <355042@nixpkgs.nixlore.dev>
+References: <355042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354971
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355042#issuecomment-2544829844
+X-GitHub-Login: msanft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aaa46e39ae100a2657af8b9e29cf3c0ba40e6b66.
+ping @natsukium

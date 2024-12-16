@@ -1,22 +1,32 @@
-From: "kurnevsky" <kurnevsky@users.noreply.github.com>
+From: "Granddave" <Granddave@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vtk: add vtk-dicom module
-Date: Mon, 16 Dec 2024 10:01:45 +0000
-Message-ID: <317335.rc1886526200@nixpkgs.nixlore.dev>
-In-Reply-To: <317335.rc1714012869@nixpkgs.nixlore.dev>
-References: <317335@nixpkgs.nixlore.dev> <317335.rc1714012869@nixpkgs.nixlore.dev>
+Subject: Re: `nixos-rebuild switch` (or `nixos-rebuild switch`) fails to start kanata when enabling `services.kanata` for the first time, a second run of `nixos-rebuild switch` succeeds
+Date: Mon, 16 Dec 2024 17:07:24 +0000
+Message-ID: <317282.c2546177752@nixpkgs.nixlore.dev>
+In-Reply-To: <317282@nixpkgs.nixlore.dev>
+References: <317282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317335#discussion_r1886526200
-X-GitHub-Login: kurnevsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/317282#issuecomment-2546177752
+X-GitHub-Login: Granddave
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/vtk/generic.nix b/pkgs/development/libraries/vtk/generic.nix
-> @@ -23,6 +24,18 @@ in stdenv.mkDerivation {
->      sha256 = sourceSha256;
->    };
->  
-> +  preConfigure = let
+I had the same problem with getting errors about `uinput` permissions.
 
-Moved to postPatch.
+My solution:
+
+1.Enable uinput with `hardware.uinput.enable = true;`, add groups to user `extraGroups = [ "input" "uinput" ];`
+2. `nixos-rebuild switch`
+3. Reboot the system
+4. Add Kanata config
+5. `nixos-rebuild switch`
+
+system details
+- system: `"x86_64-linux"`
+ - host os: `Linux 6.6.64, NixOS, 24.11 (Vicuna), 24.11.711150.314e12ba369c`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.10`
+ - channels(root): `"nixos-24.11"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`

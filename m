@@ -1,15 +1,15 @@
-From: "rvl" <rvl@users.noreply.github.com>
+From: "farnoy" <farnoy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/rtkit: Add option for rtkit-daemon command-line args
-Date: Thu, 12 Dec 2024 06:17:45 +0000
-Message-ID: <299696.c2537910438@nixpkgs.nixlore.dev>
-In-Reply-To: <299696@nixpkgs.nixlore.dev>
-References: <299696@nixpkgs.nixlore.dev>
+Subject: Re: Hardware acceleration for Chromium fails while Vulkan and VA-API are available
+Date: Mon, 16 Dec 2024 17:22:41 +0000
+Message-ID: <299773.c2546210693@nixpkgs.nixlore.dev>
+In-Reply-To: <299773@nixpkgs.nixlore.dev>
+References: <299773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299696#issuecomment-2537910438
-X-GitHub-Login: rvl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299773#issuecomment-2546210693
+X-GitHub-Login: farnoy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @FliegendeWurst and @wegank.
+Does Vulkan generally work on chromium now? I use brave and I see it doesn't have a patch like #293063. I can't get Vulkan enabled in chrome://gpu on either browser

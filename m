@@ -1,27 +1,17 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] vrcadvert: .NET 6 -> .NET 8
-Date: Mon, 16 Dec 2024 15:48:19 +0000
-Message-ID: <365007.rc1887061522@nixpkgs.nixlore.dev>
-In-Reply-To: <365007.rc1887002168@nixpkgs.nixlore.dev>
-References: <365007@nixpkgs.nixlore.dev> <365007.rc1887002168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] signal-desktop: 7.35.0 -> 7.36.0; signal-desktop(darwin): 7.35.0 -> 7.36.0; signal-desktop(aarch64-linux): 7.34.0 -> 7.36.0
+Date: Mon, 16 Dec 2024 15:53:42 +0000
+Message-ID: <364691.r2506600715@nixpkgs.nixlore.dev>
+In-Reply-To: <364691@nixpkgs.nixlore.dev>
+References: <364691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365007#discussion_r1887061522
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364691#pullrequestreview-2506600715
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/vr/vrcadvert/deps.nix b/pkgs/by-name/vr/vrcadvert/deps.nix
-> @@ -8,11 +8,81 @@
-> [...]
-> +  })
-> +  (fetchNuGet {
-> +    pname = "Microsoft.AspNetCore.App.Runtime.linux-arm64";
-> +    version = "6.0.36";
-> +    hash = "sha256-JQULJyF0ivLoUU1JaFfK/HHg+/qzpN7V2RR2Cc+WlQ4=";
-> +  })
-> +  (fetchNuGet {
-> +    pname = "Microsoft.AspNetCore.App.Runtime.linux-x64";
+Approved.
 
-Running fetch-deps again got rid of those, thanks!
+Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>

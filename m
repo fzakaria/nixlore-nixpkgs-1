@@ -1,17 +1,15 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.accelerate: 1.2.0 -> 1.2.1
-Date: Mon, 16 Dec 2024 22:18:58 +0000
-Message-ID: <365612.r2507469157@nixpkgs.nixlore.dev>
-In-Reply-To: <365612@nixpkgs.nixlore.dev>
-References: <365612@nixpkgs.nixlore.dev>
+Subject: Re: framework-tool: /dev/cros_ec not found error for most commands
+Date: Mon, 16 Dec 2024 22:20:00 +0000
+Message-ID: <365709.c2546968650@nixpkgs.nixlore.dev>
+In-Reply-To: <365709@nixpkgs.nixlore.dev>
+References: <365709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365612#pullrequestreview-2507469157
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365709#issuecomment-2546968650
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>
+Adding `boot.kernelPackages = pkgs.linuxKernel.packages.linux_6_11;` to my NixOS configuration seems to get this working again; I'm not sure if there's any good way to note a package is only compatible with certain kernel versions. At the very least, maybe it would be sensible to wrap the executable with a script that checks the kernel version?

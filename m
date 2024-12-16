@@ -1,15 +1,26 @@
-From: "zimward" <zimward@users.noreply.github.com>
+From: "uncenter" <uncenter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Microphone not working on NixOS 24.11
-Date: Mon, 16 Dec 2024 13:03:39 +0000
-Message-ID: <365577.c2545580538@nixpkgs.nixlore.dev>
-In-Reply-To: <365577@nixpkgs.nixlore.dev>
-References: <365577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] television: 0.6.2 -> 0.7.1
+Date: Mon, 16 Dec 2024 13:09:56 +0000
+Message-ID: <365566.c2545593850@nixpkgs.nixlore.dev>
+In-Reply-To: <365566@nixpkgs.nixlore.dev>
+References: <365566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365577#issuecomment-2545580538
-X-GitHub-Login: zimward
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365566#issuecomment-2545593850
+X-GitHub-Login: uncenter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What laptop are you using? Do you use `pulseaudio` or `pipewire`?
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 365566`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- television

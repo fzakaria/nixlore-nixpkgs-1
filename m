@@ -1,15 +1,15 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: proton-ge isn't automatically installed to steam
-Date: Mon, 16 Dec 2024 13:13:35 +0000
-Message-ID: <365497.c2545602137@nixpkgs.nixlore.dev>
-In-Reply-To: <365497@nixpkgs.nixlore.dev>
-References: <365497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coolercontrol.*: 1.4.4 -> 1.4.5
+Date: Mon, 16 Dec 2024 13:15:11 +0000
+Message-ID: <365358.c2545606059@nixpkgs.nixlore.dev>
+In-Reply-To: <365358@nixpkgs.nixlore.dev>
+References: <365358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365497#issuecomment-2545602137
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365358#issuecomment-2545606059
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That is how I currently install proton ge, and it is available under GE-Proton. Can you please confirk that is *not* in the list of compatibility tools?
+Ahh, #358289 isn't backported yet… Let's send that too then.

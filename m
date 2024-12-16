@@ -1,40 +1,47 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.publicsuffixlist: 1.0.2.20241213 -> 1.0.2.20241216
-Date: Mon, 16 Dec 2024 15:56:19 +0000
-Message-ID: <365639.patch.fc639d33b2b2@nixpkgs.nixlore.dev>
-In-Reply-To: <365639@nixpkgs.nixlore.dev>
-References: <365639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typstyle: 0.12.10 -> 0.12.12
+Date: Mon, 16 Dec 2024 15:58:36 +0000
+Message-ID: <365636.c2546011120@nixpkgs.nixlore.dev>
+In-Reply-To: <365636@nixpkgs.nixlore.dev>
+References: <365636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365639/commits/fc639d33b2b2932de3824486a09166c9b6a365c6
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365636#issuecomment-2546011120
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/ko-zu/psl/blob/v1.0.2.20241216-gha/CHANGES.md
----
- pkgs/development/python-modules/publicsuffixlist/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/publicsuffixlist/default.nix b/pkgs/development/python-modules/publicsuffixlist/default.nix
-index 4e6d52aa0a6e..9b8974759df4 100644
---- a/pkgs/development/python-modules/publicsuffixlist/default.nix
-+++ b/pkgs/development/python-modules/publicsuffixlist/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage rec {
-   pname = "publicsuffixlist";
--  version = "1.0.2.20241213";
-+  version = "1.0.2.20241216";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-DL+V4VBWsEZO39LLPxEbmwL82ICTk8brNjeRdmAV16o=";
-+    hash = "sha256-t04snjgebEOHAMipwxtTNs58BYTlFieQsQS1/SfAomI=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 365636`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- typstyle
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- typstyle
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- typstyle
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- typstyle

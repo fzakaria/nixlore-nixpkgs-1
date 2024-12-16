@@ -1,15 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coqPackages.Perennial: init at unstable-2024-10-17
-Date: Mon, 16 Dec 2024 05:43:25 +0000
-Message-ID: <349328.c2544650621@nixpkgs.nixlore.dev>
-In-Reply-To: <349328@nixpkgs.nixlore.dev>
-References: <349328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.yt6801: init at 1.0.29
+Date: Mon, 16 Dec 2024 06:19:37 +0000
+Message-ID: <349513.c2544700983@nixpkgs.nixlore.dev>
+In-Reply-To: <349513@nixpkgs.nixlore.dev>
+References: <349513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349328#issuecomment-2544650621
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349513#issuecomment-2544700983
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The problem might be that it tries to overwrite stuff in /nix/store for other packages, which is not allowed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/utiliser-un-driver-de-carte-reseau-tiers/57408/5

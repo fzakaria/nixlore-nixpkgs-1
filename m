@@ -1,23 +1,72 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "genga898" <genga898@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/movim: fixups
-Date: Mon, 16 Dec 2024 20:14:10 +0000
-Message-ID: <364229.rc1887531366@nixpkgs.nixlore.dev>
-In-Reply-To: <364229.patch.180c953138c3@nixpkgs.nixlore.dev>
-References: <364229@nixpkgs.nixlore.dev> <364229.patch.180c953138c3@nixpkgs.nixlore.dev>
+Subject: Re: Package request: gauntlet
+Date: Mon, 16 Dec 2024 20:55:38 +0000
+Message-ID: <364534.c2546740194@nixpkgs.nixlore.dev>
+In-Reply-To: <364534@nixpkgs.nixlore.dev>
+References: <364534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364229#discussion_r1887531366
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/364534#issuecomment-2546740194
+X-GitHub-Login: genga898
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/movim.nix b/nixos/modules/services/web-apps/movim.nix
-> @@ -60,16 +60,16 @@ let
->        let
->          appDir = "$out/share/php/${finalAttrs.pname}";
->  
-> -        stateDirectories = ''
-> +        stateDirectories = /* sh */ ''
+```nix 
+{
+  lib,
+  callPackage,
+  fetchFromGitHub,
+  rustPlatform,
+  fetchNpmDeps,
+  cmake,
+  pkg-config,
+  libxkbcommon,
+  protox,
+  nodejs,
+  openssl,
+  librusty_v8 ? callPackage ./librusty_v8.nix {
+    inherit (callPackage ./fetchers.nix { }) fetchLibrustyV8;
+  },
+}:
 
-is this a new convention in nixpkgs, or a style you decided to use?
+rustPlatform.buildRustPackage rec {
+  pname = "gauntlet";
+  version = "11";
+
+  src = fetchFromGitHub {
+    owner = "project-gauntlet";
+    repo = "gauntlet";
+    rev = "refs/tags/v${version}";
+    hash = "sha256-lptkIUu0lutRGv1S16dPbQoQWyLlqUAfEhRJNJe57cY=";
+  };
+
+  npmDeps = fetchNpmDeps {
+    name = "${pname}-${version}-npm-deps";
+    inherit src;
+    forceGitDeps = true;
+    hash = "sha256-ZaVtPKunssM2PFgvy3dxZ5+RCWZGtVxVLXASJemFv50=";
+  };
+
+  useFetchCargoVendor = true;
+  cargoHash = "sha256-BD2aLix7ndTK2M3FvGfzQp3Ec4FRy0aP4BmKl55IndU=";
+
+  # The v8 package will try to download a `librusty_v8.a` release at build time to our read-only filesystem
+  # To avoid this we pre-download the file and export it via RUSTY_V8_ARCHIVE
+  env.RUSTY_V8_ARCHIVE = librusty_v8;
+
+  nativeBuildInputs = [
+    nodejs
+    cmake
+    pkg-config
+    protox
+  ];
+
+  buildInputs = [
+    libxkbcommon
+    openssl
+  ];
+}
+```
+
+Got this far but I get an openssl error

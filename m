@@ -1,15 +1,17 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uiua-unstable: 0.14.0-dev.6 -> 0.14.0-rc.2
-Date: Mon, 16 Dec 2024 19:55:09 +0000
-Message-ID: <365067.merged.1734378909@nixpkgs.nixlore.dev>
-In-Reply-To: <365067@nixpkgs.nixlore.dev>
-References: <365067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/wireguard-networkd: fix systemd credentials not working with multiple keys per interface
+Date: Mon, 16 Dec 2024 20:03:18 +0000
+Message-ID: <365407.r2507251111@nixpkgs.nixlore.dev>
+In-Reply-To: <365407@nixpkgs.nixlore.dev>
+References: <365407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365067
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365407#pullrequestreview-2507251111
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 00442d00176c35594de25f22fc82cb9d8fb8757e.
+Approved.
+
+Reviewed-by: misuzu <misuzu@users.noreply.github.com>

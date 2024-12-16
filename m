@@ -1,47 +1,92 @@
-From: "DataHearth" <DataHearth@users.noreply.github.com>
+From: "DataHearth" <dev@antoine-langlois.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.kestra: init at 0.20.0
-Date: Mon, 16 Dec 2024 15:25:26 +0000
-Message-ID: <365630@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.kestra: init at 0.20.0
+Date: Mon, 16 Dec 2024 15:25:27 +0000
+Message-ID: <365630.patch.5b5048daf4be@nixpkgs.nixlore.dev>
+In-Reply-To: <365630@nixpkgs.nixlore.dev>
+References: <365630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365630
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365630/commits/5b5048daf4bef2cb89e5e5b9447d2a11f4a3390d
 X-GitHub-Login: DataHearth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added kestra python library: <https://github.com/kestra-io/libs/tree/v0.20.0/python>
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/kestra/default.nix         | 53 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 55 insertions(+)
+ create mode 100644 pkgs/development/python-modules/kestra/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/365630
-base-commit: 1d19e288c1b681374df68ef2e56cac1431093f5f
+diff --git a/pkgs/development/python-modules/kestra/default.nix b/pkgs/development/python-modules/kestra/default.nix
+new file mode 100644
+index 000000000000..474b7fa0024f
+--- /dev/null
++++ b/pkgs/development/python-modules/kestra/default.nix
+@@ -0,0 +1,53 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  setuptools,
++  requests,
++  pytestCheckHook,
++  requests-mock,
++}:
++buildPythonPackage rec {
++  pname = "kestra";
++  version = "0.20.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "kestra-io";
++    repo = "libs";
++    rev = "v${version}";
++    hash = "sha256-Ck0eM3YZRRoORN77e46J9CG5Uj6Y7fNdVWAErT7LbpA=";
++  };
++
++  sourceRoot = "${src.name}/python";
++
++  build-system = [
++    setuptools
++  ];
++
++  preBuild = ''
++    # Required for building the library (https://github.com/kestra-io/libs/blob/v0.20.0/python/setup.py#L20)
++    # The path resolve to CWD, so README.md isn't picked in the parent folder
++    ln -s ../README.md README.md
++  '';
++
++  dependencies = [
++    requests
++  ];
++
++  pythonImportsCheck = [
++    "kestra"
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    requests-mock
++  ];
++
++  meta = {
++    description = "Infinitely scalable orchestration and scheduling platform, creating, running, scheduling, and monitoring millions of complex pipelines";
++    homepage = "https://github.com/kestra-io/libs";
++    license = lib.licenses.apsl20;
++    maintainers = with lib.maintainers; [ DataHearth ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 639d37ce3575..6988aa16a8a6 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6925,6 +6925,8 @@ self: super: with self; {
+ 
+   kerberos = callPackage ../development/python-modules/kerberos { };
+ 
++  kestra = callPackage ../development/python-modules/kestra { };
++
+   keyboard = callPackage ../development/python-modules/keyboard { };
+ 
+   keyring = callPackage ../development/python-modules/keyring { };

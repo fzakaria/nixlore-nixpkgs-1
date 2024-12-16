@@ -1,15 +1,17 @@
-From: "benpye" <benpye@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] display3d: init at 0.2.1
-Date: Mon, 16 Dec 2024 18:57:37 +0000
-Message-ID: <365657.r2506998891@nixpkgs.nixlore.dev>
-In-Reply-To: <365657@nixpkgs.nixlore.dev>
-References: <365657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libxc: 6.2.2 -> 7.0.0
+Date: Mon, 16 Dec 2024 18:58:03 +0000
+Message-ID: <365654.c2546402393@nixpkgs.nixlore.dev>
+In-Reply-To: <365654@nixpkgs.nixlore.dev>
+References: <365654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365657#pullrequestreview-2506998891
-X-GitHub-Login: benpye
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365654#issuecomment-2546402393
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Converting to draft, Libxc-7 breaks all packages.
+
+Please do not close this PR.

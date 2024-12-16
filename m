@@ -1,27 +1,28 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/doc: update the status of Intel Graphics
-Date: Mon, 16 Dec 2024 13:26:24 +0000
-Message-ID: <365448.rc1886815311@nixpkgs.nixlore.dev>
-In-Reply-To: <365448.patch.3faf0171a036@nixpkgs.nixlore.dev>
-References: <365448@nixpkgs.nixlore.dev> <365448.patch.3faf0171a036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update ryujinx to use fork.
+Date: Mon, 16 Dec 2024 13:27:16 +0000
+Message-ID: <365389.c2545632810@nixpkgs.nixlore.dev>
+In-Reply-To: <365389@nixpkgs.nixlore.dev>
+References: <365389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365448#discussion_r1886815311
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365389#issuecomment-2545632810
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/configuration/x-windows.chapter.md b/nixos/doc/manual/configuration/x-windows.chapter.md
-> @@ -116,48 +116,37 @@ using lightdm for a user `alice`:
-> [...]
-> +available in an upcoming X.org release), So, without using a compositor (for
-> +example, see [](#opt-services.picom.enable)) you will experience screen
-> +tearing.
-> +:::
->  
-> -If you experience screen tearing no matter what, this configuration was
-> -reported to resolve the issue:
-> +There also used to be a second driver, `intel` (provided by the
+Hello
 
-Can we just drop this entire thing? It's really not worth it.
+Firstly thank you for your intention to keep ryujinx up to date for users.
+The greemdev fork is actually packaged now under `ryujinx-greemdev`. As of writing it's on it's way to `nixpkgs-unstable` and `nixos-unstable` but is already in `nixos-unstable-small` and of course `master`
+
+Check progress here: https://nixpk.gs/pr-tracker.html?pr=353897
+
+There has been a discussion in the PR regarding og ryujinx, ryujinx-mirror, and ryujinx-greemdev which may be of interest to you.
+#353897
+
+Also please be aware you have checked "Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md)." but the commit and PR title aren't in the correct format.
+For your last 2 PRs the reviewers have had to manually change your PR titles and commit messages.
+
+Kind regards

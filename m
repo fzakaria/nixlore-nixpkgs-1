@@ -1,40 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.google-cloud-securitycenter: 1.35.1 -> 1.36.0
-Date: Mon, 16 Dec 2024 05:30:30 +0000
-Message-ID: <365500.patch.437d9f5a9a57@nixpkgs.nixlore.dev>
-In-Reply-To: <365500@nixpkgs.nixlore.dev>
-References: <365500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aliases: add deprecation warning to buildFHSUserEnv*
+Date: Mon, 16 Dec 2024 05:31:50 +0000
+Message-ID: <365499.r2505185082@nixpkgs.nixlore.dev>
+In-Reply-To: <365499@nixpkgs.nixlore.dev>
+References: <365499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365500/commits/437d9f5a9a57ea10a74b56a1fb5bec859501e357
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365499#pullrequestreview-2505185082
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/google-cloud-securitycenter/default.nix    | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/google-cloud-securitycenter/default.nix b/pkgs/development/python-modules/google-cloud-securitycenter/default.nix
-index 4c81865ed897..cd31bf8e9e48 100644
---- a/pkgs/development/python-modules/google-cloud-securitycenter/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-securitycenter/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-securitycenter";
--  version = "1.35.1";
-+  version = "1.36.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "google_cloud_securitycenter";
-     inherit version;
--    hash = "sha256-V9IRsInFIEuaNJKoCnl+PcFQHOCN1z6FPnD3113omx0=";
-+    hash = "sha256-z5Q9ScyCLfNQlByW0xgBb9XtDLx/ZZngiwO8FUZFCAI=";
-   };
- 
-   build-system = [ setuptools ];
+Perhaps state that the alias will be removed?
+
+Reviewed-by: Atemu <Atemu@users.noreply.github.com>

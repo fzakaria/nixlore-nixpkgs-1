@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: OrganicMaps shows only black screen
-Date: Thu, 12 Dec 2024 13:42:47 +0000
-Message-ID: <331344.c2538985264@nixpkgs.nixlore.dev>
-In-Reply-To: <331344@nixpkgs.nixlore.dev>
-References: <331344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] penguin-subtitle-player: init at 1.6.0
+Date: Mon, 16 Dec 2024 11:54:29 +0000
+Message-ID: <331312.merged.1734350069@nixpkgs.nixlore.dev>
+In-Reply-To: <331312@nixpkgs.nixlore.dev>
+References: <331312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331344#issuecomment-2538985264
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331312
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The fix is Nixpkgs master. You can track the progress here for: [NixOS 24.11](https://nixpk.gs/pr-tracker.html?pr=364342) and [NixOS unstable](https://nixpk.gs/pr-tracker.html?pr=363616).
+Merged into master as 3cf4242c051a782d6509d43195916081c37fe157.

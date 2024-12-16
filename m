@@ -1,22 +1,41 @@
-From: "jfly" <jfly@users.noreply.github.com>
+From: "Kommynct" <Kommynct@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cryptpad: add missing `x2t.js`
-Date: Mon, 16 Dec 2024 05:00:37 +0000
-Message-ID: <365126.rc1886172521@nixpkgs.nixlore.dev>
-In-Reply-To: <365126.rc1885015234@nixpkgs.nixlore.dev>
-References: <365126@nixpkgs.nixlore.dev> <365126.rc1885015234@nixpkgs.nixlore.dev>
+Subject: proton-ge isn't automatically installed to steam
+Date: Mon, 16 Dec 2024 05:02:59 +0000
+Message-ID: <365497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365126#discussion_r1886172521
-X-GitHub-Login: jfly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365497
+X-GitHub-Login: Kommynct
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cr/cryptpad/package.nix b/pkgs/by-name/cr/cryptpad/package.nix
-> @@ -59,6 +61,17 @@ let
->      }
->    ];
->  
-> +  x2t_version = "v7.3+1";
+## Describe the bug
 
-I'll implement this in a followup PR!
+If you install proton-ge-bin as an extracompatpackage for steam, it doesn't do anything
+
+## Steps To Reproduce
+
+Steps to reproduce the behavior:
+
+programs.steam.extraCompatPackages = with pkgs; [ proton-ge-bin ];
+
+go to steam settings > compatibility, notice proton-ge isn't listed
+
+## Expected behavior
+
+the most recent version of proton-ge should be listed as a compatibility tool. If that's not how that works, then the documentation needs updated, i got this information from: https://wiki.nixos.org/wiki/Steam
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/365497

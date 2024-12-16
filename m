@@ -1,41 +1,19 @@
-From: "Kommynct" <Kommynct@users.noreply.github.com>
+From: "jeholliday" <jeholliday@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: proton-ge isn't automatically installed to steam
-Date: Mon, 16 Dec 2024 05:02:59 +0000
-Message-ID: <365497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Linux Hardened Kernel Updates 2024-12-14
+Date: Mon, 16 Dec 2024 05:03:14 +0000
+Message-ID: <365214.c2544603867@nixpkgs.nixlore.dev>
+In-Reply-To: <365214@nixpkgs.nixlore.dev>
+References: <365214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365497
-X-GitHub-Login: Kommynct
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365214#issuecomment-2544603867
+X-GitHub-Login: jeholliday
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Describe the bug
+I also tried running these changes on v6.12, and I haven't had any issues with it running.
 
-If you install proton-ge-bin as an extracompatpackage for steam, it doesn't do anything
+I am however confused by all of the changes to the kernel config. I see the comment `Use a lower priority to allow these options to be overridden in hardened/config.nix`, but as far as I can tell you're just setting the same the value in both places. If that is the case, would it not be better to not make unnecessary changes?
 
-## Steps To Reproduce
-
-Steps to reproduce the behavior:
-
-programs.steam.extraCompatPackages = with pkgs; [ proton-ge-bin ];
-
-go to steam settings > compatibility, notice proton-ge isn't listed
-
-## Expected behavior
-
-the most recent version of proton-ge should be listed as a compatibility tool. If that's not how that works, then the documentation needs updated, i got this information from: https://wiki.nixos.org/wiki/Steam
-
----
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/365497
+It seems like maybe the two Rust related config options might actually cause problems to be configured for the hardened profile unconditionally because they are only conditionally defined in the common config.

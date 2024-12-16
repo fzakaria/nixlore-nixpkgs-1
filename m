@@ -1,25 +1,28 @@
 From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] dotnet: migrate nuget lockfiles to JSON
-Date: Mon, 16 Dec 2024 14:49:05 +0000
-Message-ID: <362278.rc1886948930@nixpkgs.nixlore.dev>
-In-Reply-To: <362278.patch.bccae9e7c0f2@nixpkgs.nixlore.dev>
-References: <362278@nixpkgs.nixlore.dev> <362278.patch.bccae9e7c0f2@nixpkgs.nixlore.dev>
+Date: Mon, 16 Dec 2024 14:50:57 +0000
+Message-ID: <362278.rc1886952521@nixpkgs.nixlore.dev>
+In-Reply-To: <362278@nixpkgs.nixlore.dev>
+References: <362278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362278#discussion_r1886948930
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362278#discussion_r1886952521
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/dotnet.section.md b/doc/languages-frameworks/dotnet.section.md
-> @@ -99,9 +99,9 @@ The `dotnetCorePackages.sdk` contains both a runtime and the full sdk of a given
->  To package Dotnet applications, you can use `buildDotnetModule`. This has similar arguments to `stdenv.mkDerivation`, with the following additions:
+> diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
+> @@ -146,6 +146,12 @@
 >  
->  * `projectFile` is used for specifying the dotnet project file, relative to the source root. These have `.sln` (entire solution) or `.csproj` (single project) file extensions. This can be a list of multiple projects as well. When omitted, will attempt to find and build the solution (`.sln`). If running into problems, make sure to set it to a file (or a list of files) with the `.csproj` extension - building applications as entire solutions is not fully supported by the .NET CLI.
-> -* `nugetDeps` takes either a path to a `deps.nix` file, or a derivation. The `deps.nix` file can be generated using the script attached to `passthru.fetch-deps`. For compatibility, if the argument is a list of derivations, they will be added to `buildInputs`.
-> +* `nugetDeps` takes a file path (to a JSON file, or, previously, a nix file), a derivation or a list of derivations. A `deps.json` file can be generated using the script attached to `passthru.fetch-deps`, which is the preferred method. All `nugetDeps` packages are added to `buildInputs`.
+>  - `networking.wireguard` now has an optional networkd backend. It is enabled by default when `networking.useNetworkd` is enabled, and it can be enabled alongside scripted networking with `networking.wireguard.useNetworkd`. Some `networking.wireguard` options have slightly different behavior with the networkd and script-based backends, documented in each option.
+>  
+> +- `buildDotnetModule` now uses JSON-based instead of nix-based lockfiles.
+> +  Support for nix-based lockfiles was kept for compatibility, however this support will be dropped in the future.
 
-> or, previously, a nix file
+> however this support will be dropped in the future
 
-I think this is a little misleading, because it can still be a .nix file.  Maybe just say that it can take a path to a .json file, but still supports .nix files for backwards compatibility?
+I think it would be better to just say 'deprecated'.  Something like:
+
+
+now uses json *by default*  [...] Support for nix-based lockfiles is deprecated.

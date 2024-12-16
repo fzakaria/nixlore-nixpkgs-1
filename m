@@ -1,17 +1,17 @@
-From: "kjeremy" <kjeremy@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: open-vm-tools: missing lib
-Date: Mon, 16 Dec 2024 15:17:26 +0000
-Message-ID: <365587.c2545902821@nixpkgs.nixlore.dev>
-In-Reply-To: <365587@nixpkgs.nixlore.dev>
-References: <365587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.plotnine: 0.14.3 -> 0.14.4
+Date: Mon, 16 Dec 2024 15:18:51 +0000
+Message-ID: <365615.r2506493438@nixpkgs.nixlore.dev>
+In-Reply-To: <365615@nixpkgs.nixlore.dev>
+References: <365615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365587#issuecomment-2545902821
-X-GitHub-Login: kjeremy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365615#pullrequestreview-2506493438
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Debian does not explicitly enable pam: https://salsa.debian.org/vmware-packaging-team/pkg-open-vm-tools/-/blob/master/debian/rules?ref_type=heads#L16.
+Approved.
 
-When I run the `configurePhase` I see that pam is picked up: `checking for pam_start in -lpam... yes`
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

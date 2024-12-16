@@ -1,47 +1,45 @@
-From: "kjeremy" <kjeremy@users.noreply.github.com>
+From: "Jeremy Kolb" <kjeremy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vmware-guest: Add required kernel config
-Date: Mon, 16 Dec 2024 21:23:06 +0000
-Message-ID: <365698@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vmware-guest: Add required kernel config
+Date: Mon, 16 Dec 2024 21:23:07 +0000
+Message-ID: <365698.patch.4f0a9b90934e@nixpkgs.nixlore.dev>
+In-Reply-To: <365698@nixpkgs.nixlore.dev>
+References: <365698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365698
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365698/commits/4f0a9b90934e78fce54b96d5609c590053449b50
 X-GitHub-Login: kjeremy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Check for the presence of the appropriate kernel options
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/virtualisation/vmware-guest.nix | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/365698
-base-commit: 169063d02f71ecd90a00c65bd46322cd9c4750bb
+diff --git a/nixos/modules/virtualisation/vmware-guest.nix b/nixos/modules/virtualisation/vmware-guest.nix
+index 5b9f309f153a..f423a45ba429 100644
+--- a/nixos/modules/virtualisation/vmware-guest.nix
++++ b/nixos/modules/virtualisation/vmware-guest.nix
+@@ -57,6 +57,22 @@ in
+     boot.initrd.availableKernelModules = [ "mptspi" ];
+     boot.initrd.kernelModules = optionals pkgs.stdenv.hostPlatform.isx86 [ "vmw_pvscsi" ];
+ 
++    system.requiredKernelConfig =
++      with config.lib.kernelConfig;
++      [
++        (isEnabled "HYPERVISOR_GUEST")
++        (isEnabled "VMWARE_VMCI")
++        (isEnabled "VMWARE_VMCI_SOCKETS")
++        (isEnabled "VMXNET3")
++        (isEnabled "INFINIBAND_VMWARE_PVRDMA")
++      ]
++      ++ lib.optionals pkgs.stdenv.hostPlatform.isx86 [
++        (isEnabled "VMWARE_BALLOON")
++      ]
++      ++ lib.optionals (!cfg.headless) [
++        (isEnabled "FUSE_FS")
++      ];
++
+     environment.systemPackages = [ cfg.package ];
+ 
+     systemd.services.vmware = {

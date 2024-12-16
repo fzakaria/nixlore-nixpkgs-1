@@ -1,20 +1,43 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "misuzu" <bakalolka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] makes symlinks for wgpu-native library where odin expects
+Subject: [PATCH 1/6] rustPlatform.maturinBuildHook: specify the interpreter name
 Date: Mon, 16 Dec 2024 09:19:09 +0000
-Message-ID: <365445.r2505596717@nixpkgs.nixlore.dev>
-In-Reply-To: <365445@nixpkgs.nixlore.dev>
-References: <365445@nixpkgs.nixlore.dev>
+Message-ID: <365540.patch.5e06bab18773@nixpkgs.nixlore.dev>
+In-Reply-To: <365540@nixpkgs.nixlore.dev>
+References: <365540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365445#pullrequestreview-2505596717
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365540/commits/5e06bab1877380f9163467fe1828d6b6ddcfcdfa
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Required for cross-compilation.
+---
+ pkgs/build-support/rust/hooks/maturin-build-hook.sh | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-The commits must be restrucutred:
-
-- Make one commit for the change in odin, and a separate one for the change in wgpu-native
-- Prefix the commit messages with the package name they affect, for example `odin: add optional wgpu feature` and `wgpu-native: provide build version as env var`
+diff --git a/pkgs/build-support/rust/hooks/maturin-build-hook.sh b/pkgs/build-support/rust/hooks/maturin-build-hook.sh
+index 2eab2124e70b..899fc9e32e21 100644
+--- a/pkgs/build-support/rust/hooks/maturin-build-hook.sh
++++ b/pkgs/build-support/rust/hooks/maturin-build-hook.sh
+@@ -12,6 +12,11 @@ maturinBuildHook() {
+         pushd "${buildAndTestSubdir}"
+     fi
+ 
++    # This is a huge hack, but it's the least invasive way
++    # to get the required interpreter name for maturin.
++    local interpreter_path="$(command -v python3 || command -v pypy3)"
++    local interpreter_name="$($interpreter_path -c 'import os; import sysconfig; print(os.path.basename(sysconfig.get_config_var('\''INCLUDEPY'\'')))')"
++
+     local flagsArray=(
+         "--jobs=$NIX_BUILD_CORES"
+         "--offline"
+@@ -20,6 +25,7 @@ maturinBuildHook() {
+         "--strip"
+         "--release"
+         "--out" "$dist"
++        "--interpreter" "$interpreter_name"
+     )
+ 
+     concatTo flagsArray maturinBuildFlags

@@ -1,13 +1,13 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "jwillikers" <jwillikers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] tone: 0.1.5 -> 0.2.3
-Date: Mon, 16 Dec 2024 14:31:52 +0000
-Message-ID: <364325.rc1886919762@nixpkgs.nixlore.dev>
+Date: Mon, 16 Dec 2024 15:02:04 +0000
+Message-ID: <364325.rc1886972622@nixpkgs.nixlore.dev>
 In-Reply-To: <364325.rc1885429897@nixpkgs.nixlore.dev>
 References: <364325@nixpkgs.nixlore.dev> <364325.rc1885429897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364325#discussion_r1886919762
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364325#discussion_r1886972622
+X-GitHub-Login: jwillikers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    platforms = with lib.platforms; linux ++ darwin ++ windows;
 > +    broken = !stdenv.hostPlatform.isLinux;
 
-I just tested this on both darwin archs, and it works at least enough to do `--help` and `--version`.
-
-I think we should remove `broken` and let it be added if/when actual problems are discovered.
+Thank you for testing, I've updated this as suggested.

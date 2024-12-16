@@ -1,76 +1,128 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] python312Packages.precisely: init at 0.1.9
-Date: Mon, 16 Dec 2024 20:13:09 +0000
-Message-ID: <365681.patch.a78b932d8a0a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] python312Packages.funk: init at 0.5.0
+Date: Mon, 16 Dec 2024 20:13:10 +0000
+Message-ID: <365681.patch.eb0f6a6d7e9c@nixpkgs.nixlore.dev>
 In-Reply-To: <365681@nixpkgs.nixlore.dev>
 References: <365681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365681/commits/a78b932d8a0a87dd70544c7847574a97d0383a4c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365681/commits/eb0f6a6d7e9c02fe33de6a8f833ad7821dbc778a
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/precisely/default.nix      | 37 +++++++++++++++++++
+ .../python-modules/funk/default.nix           | 40 ++++++++++++++++++
+ .../python-modules/tempman/default.nix        | 41 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/development/python-modules/precisely/default.nix
+ 3 files changed, 83 insertions(+)
+ create mode 100644 pkgs/development/python-modules/funk/default.nix
+ create mode 100644 pkgs/development/python-modules/tempman/default.nix
 
-diff --git a/pkgs/development/python-modules/precisely/default.nix b/pkgs/development/python-modules/precisely/default.nix
+diff --git a/pkgs/development/python-modules/funk/default.nix b/pkgs/development/python-modules/funk/default.nix
 new file mode 100644
-index 000000000000..76300d76ff67
+index 000000000000..74a619639211
 --- /dev/null
-+++ b/pkgs/development/python-modules/precisely/default.nix
-@@ -0,0 +1,37 @@
++++ b/pkgs/development/python-modules/funk/default.nix
+@@ -0,0 +1,40 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +  setuptools,
-+  pytestCheckHook,
++  precisely,
 +  gitUpdater,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "precisely";
-+  version = "0.1.9";
++  pname = "funk";
++  version = "0.5.0";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "mwilliamson";
-+    repo = "python-precisely";
++    repo = "funk";
 +    tag = version;
-+    hash = "sha256-jvvRreSGpRgDk1bbqC8Z/UEfvxwKilfc/sm7nxdJU6k=";
++    hash = "sha256-dEq3zyA8rtNt0sui2TfQ3OUSCZ0XDMOdthcqt/QrCsU=";
 +  };
 +
 +  build-system = [ setuptools ];
 +
-+  pythonImportsCheck = [ "precisely" ];
++  dependencies = [ precisely ];
 +
-+  # Tests are outdated and based on Nose, which is not supported anymore.
++  pythonImportsCheck = [ "funk" ];
++
++  # Disabling tests, they rely on Nose which is outdated and not supported
 +  doCheck = false;
 +
 +  passthru.updateScripts = gitUpdater { };
 +
 +  meta = {
-+    description = "Matcher library for Python";
-+    homepage = "https://github.com/mwilliamson/python-precisely";
++    description = "A mocking framework for Python, influenced by JMock";
++    homepage = "https://github.com/mwilliamson/funk";
++    changelog = "https://github.com/mwilliamson/funk/blob/${src.tag}/NEWS";
++    license = lib.licenses.bsd2;
++    maintainers = with lib.maintainers; [ drupol ];
++  };
++}
+diff --git a/pkgs/development/python-modules/tempman/default.nix b/pkgs/development/python-modules/tempman/default.nix
+new file mode 100644
+index 000000000000..8941d3e73313
+--- /dev/null
++++ b/pkgs/development/python-modules/tempman/default.nix
+@@ -0,0 +1,41 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  setuptools,
++  wheel,
++}:
++
++buildPythonPackage rec {
++  pname = "tempman";
++  version = "0.1.3";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "mwilliamson";
++    repo = "python-tempman";
++    rev = version;
++    hash = "sha256-EHTnlT3vcmyjyyS3QCJXjAuZqOEc0i11rEb6zfX6rDY=";
++  };
++
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace-fail 'read("README")' '""'
++  '';
++
++  build-system = [
++    setuptools
++    wheel
++  ];
++
++  pythonImportsCheck = [
++    "tempman"
++  ];
++
++  meta = {
++    description = "Create and clean up temporary directories";
++    homepage = "https://github.com/mwilliamson/python-tempman";
 +    license = lib.licenses.bsd2;
 +    maintainers = with lib.maintainers; [ drupol ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7066958e5e22..2301eb0d2cb9 100644
+index 2301eb0d2cb9..16f7bafdb851 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -10404,6 +10404,8 @@ self: super: with self; {
+@@ -4965,6 +4965,8 @@ self: super: with self; {
  
-   ppk2-api = callPackage ../development/python-modules/ppk2-api { };
+   funcy = callPackage ../development/python-modules/funcy { };
  
-+  precisely = callPackage ../development/python-modules/precisely { };
++  funk = callPackage ../development/python-modules/funk { };
 +
-   primp = callPackage ../development/python-modules/primp {
-     inherit (pkgs.darwin.apple_sdk.frameworks) SystemConfiguration;
-   };
+   funsor = callPackage ../development/python-modules/funsor { };
+ 
+   furl = callPackage ../development/python-modules/furl { };

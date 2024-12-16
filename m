@@ -1,23 +1,16 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] upbound: 0.34.0 -> 0.35.3
-Date: Mon, 16 Dec 2024 05:29:13 +0000
-Message-ID: <356864.rc1886193304@nixpkgs.nixlore.dev>
-In-Reply-To: <356864.rc1886193156@nixpkgs.nixlore.dev>
-References: <356864@nixpkgs.nixlore.dev> <356864.rc1886193156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/apparmor: policy activation tristate and policy path support
+Date: Mon, 16 Dec 2024 07:41:46 +0000
+Message-ID: <356796.c2544818024@nixpkgs.nixlore.dev>
+In-Reply-To: <356796@nixpkgs.nixlore.dev>
+References: <356796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356864#discussion_r1886193304
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356796#issuecomment-2544818024
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/up/upbound-main/package.nix b/pkgs/by-name/up/upbound-main/package.nix
-> @@ -0,0 +1,5 @@
-> +{ callPackage }:
-> +
-> +callPackage ../upbound/package-common.nix {
-> +  version-channel = "main";
-> +}
-
-Packages in pkgs/by-name must be isolated, they are not allowed to refer to outside files.
+i fixed merge conflicts (again).
+I also noticed the test being flaky because hexdump wouldn't match the profile properly, fixed by matching against `/nix/store/*/bin/hexdump` for now.

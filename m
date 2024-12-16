@@ -1,15 +1,15 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "alexnils" <alexnils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Linux Hardened Kernel Updates 2024-12-14
-Date: Mon, 16 Dec 2024 21:30:28 +0000
-Message-ID: <365214.c2546840129@nixpkgs.nixlore.dev>
-In-Reply-To: <365214@nixpkgs.nixlore.dev>
-References: <365214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] 6.4.22 --> 6.4.25
+Date: Mon, 16 Dec 2024 21:56:09 +0000
+Message-ID: <365270.c2546907355@nixpkgs.nixlore.dev>
+In-Reply-To: <365270@nixpkgs.nixlore.dev>
+References: <365270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365214#issuecomment-2546840129
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365270#issuecomment-2546907355
+X-GitHub-Login: alexnils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Created a followup tracking issue: https://github.com/NixOS/nixpkgs/issues/365700
+I see. Well, this PR can be closed now. Thank you so much for helping me out! I've learned a lot. Hopefully next PR will go smoother, now that I know how it works.

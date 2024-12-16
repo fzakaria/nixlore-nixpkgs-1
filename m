@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qutebrowser: 3.3.1 -> 3.4.0
-Date: Mon, 16 Dec 2024 13:18:10 +0000
-Message-ID: <365247.c2545613032@nixpkgs.nixlore.dev>
-In-Reply-To: <365247@nixpkgs.nixlore.dev>
-References: <365247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/doc: update the status of Intel Graphics
+Date: Mon, 16 Dec 2024 13:25:56 +0000
+Message-ID: <365448.rc1886814695@nixpkgs.nixlore.dev>
+In-Reply-To: <365448.patch.3faf0171a036@nixpkgs.nixlore.dev>
+References: <365448@nixpkgs.nixlore.dev> <365448.patch.3faf0171a036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365247#issuecomment-2545613032
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365448#discussion_r1886814695
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-24.11 with exitcode 1
+> diff --git a/nixos/doc/manual/configuration/x-windows.chapter.md b/nixos/doc/manual/configuration/x-windows.chapter.md
+> @@ -116,48 +116,37 @@ using lightdm for a user `alice`:
+> [...]
+> -example, it doesn't support Glamor) and the package hasn't been
+> -officially updated since 2015.
+> -
+> -The results vary depending on the hardware, so you may have to try both
+> -drivers. Use the option
+> -[](#opt-services.xserver.videoDrivers)
+> -to set one. The recommended configuration for modern systems is:
+> +maintained, however it still lacks Vsync and may perform worse in some cases
+
+It doesn't really "lack vsync", it just doesn't do the stupid triple buffering without an external compositor.

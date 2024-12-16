@@ -1,31 +1,20 @@
-From: "seth" <getchoo@tuta.io>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] skim: update meta.homepage
-Date: Mon, 16 Dec 2024 10:24:43 +0000
-Message-ID: <365563.patch.55ad89082d58@nixpkgs.nixlore.dev>
-In-Reply-To: <365563@nixpkgs.nixlore.dev>
-References: <365563@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] nfs-ganesha: 6.3 -> 6.4
+Date: Mon, 16 Dec 2024 10:24:52 +0000
+Message-ID: <365564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365563/commits/55ad89082d5892ec8693184cbf2292fd52cc4525
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365564
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sk/skim/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-24.11`, triggered by a label in #365485.
 
-diff --git a/pkgs/by-name/sk/skim/package.nix b/pkgs/by-name/sk/skim/package.nix
-index 58b0f145a68d..e819ec8f53b7 100644
---- a/pkgs/by-name/sk/skim/package.nix
-+++ b/pkgs/by-name/sk/skim/package.nix
-@@ -64,7 +64,7 @@ rustPlatform.buildRustPackage rec {
- 
-   meta = {
-     description = "Command-line fuzzy finder written in Rust";
--    homepage = "https://github.com/lotabout/skim";
-+    homepage = "https://github.com/skim-rs/skim";
-     changelog = "https://github.com/skim-rs/skim/releases/tag/v${version}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/365564
+base-commit: 08c0c493b8976996b15fd7016c5a0e82cbcda78e

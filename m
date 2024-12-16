@@ -1,15 +1,16 @@
-From: "toast003" <toast003@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] handheld-daemon-ui: 3.3.0 -> 3.3.3
-Date: Mon, 16 Dec 2024 22:37:28 +0000
-Message-ID: <364541.closed.1734388648@nixpkgs.nixlore.dev>
-In-Reply-To: <364541@nixpkgs.nixlore.dev>
-References: <364541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] vimPlugins: add neovimRequireCheckHook only when needed
+Date: Mon, 16 Dec 2024 22:40:55 +0000
+Message-ID: <364378.c2547014536@nixpkgs.nixlore.dev>
+In-Reply-To: <364378@nixpkgs.nixlore.dev>
+References: <364378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364541
-X-GitHub-Login: toast003
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364378#issuecomment-2547014536
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+closing since the required changes were already in staging, sorry for wasting your time (It did prompt me to find the nvimRequirecheck typos so there is that).
+As for the initial issue, see https://github.com/NixOS/nixpkgs/pull/364378#discussion_r1887665342

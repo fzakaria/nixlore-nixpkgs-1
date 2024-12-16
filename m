@@ -1,16 +1,27 @@
-From: "zvolin" <zvolin@users.noreply.github.com>
+From: "thelissimus" <thelissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium: fix read out of range on aarch64 16k pages builds
-Date: Mon, 16 Dec 2024 11:16:00 +0000
-Message-ID: <365364.c2545337693@nixpkgs.nixlore.dev>
-In-Reply-To: <365364@nixpkgs.nixlore.dev>
-References: <365364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cubical-mini: init at nightly-20241214
+Date: Mon, 16 Dec 2024 11:22:57 +0000
+Message-ID: <365340.rc1886649468@nixpkgs.nixlore.dev>
+In-Reply-To: <365340.rc1885920989@nixpkgs.nixlore.dev>
+References: <365340@nixpkgs.nixlore.dev> <365340.rc1885920989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365364#issuecomment-2545337693
-X-GitHub-Login: zvolin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365340#discussion_r1886649468
+X-GitHub-Login: thelissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alright, tested youtube and slack huddles and everything works, undrafting.
-I think my issue with youtube was with the sound handling as I was testing before with `nix run .#chromium` in nixpkgs rather than by including chromium in my nixos config, which applies asahi overlay magic with sound drivers etc.
+> diff --git a/pkgs/development/libraries/agda/cubical-mini/default.nix b/pkgs/development/libraries/agda/cubical-mini/default.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +
+> +  nativeBuildInputs = [
+> +    ghc
+> +    cabal-install
+> +  ];
+> +
+> +  buildPhase = ''
+> +    export HOME=$TMP
+
+Done.

@@ -1,134 +1,385 @@
 From: "Gavin John" <gavinnjohn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] auto-patchelf: Fix missing defaults and add --no-add-existing option
-Date: Mon, 16 Dec 2024 15:58:40 +0000
-Message-ID: <365640.patch.c7f706dff867@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] envision: autopatchelf after build
+Date: Mon, 16 Dec 2024 15:58:41 +0000
+Message-ID: <365640.patch.4f63c7c033e4@nixpkgs.nixlore.dev>
 In-Reply-To: <365640@nixpkgs.nixlore.dev>
 References: <365640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365640/commits/c7f706dff86705add3999cda4e8cf03727f99e0b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365640/commits/4f63c7c033e4e41680a446aa3e1045280c2d133d
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 62b63369425bdede6d6f9a4092f39d8283dfcc46)
+(cherry picked from commit cb45ad8681f07c57ebff47a7b827cb9927f6d028)
 ---
- .../au/auto-patchelf/source/auto-patchelf.py  | 49 ++++++++++++++-----
- 1 file changed, 38 insertions(+), 11 deletions(-)
+ pkgs/by-name/en/envision/autopatchelf.patch | 205 ++++++++++++++++++++
+ pkgs/by-name/en/envision/package.nix        | 108 +++++++----
+ 2 files changed, 278 insertions(+), 35 deletions(-)
+ create mode 100644 pkgs/by-name/en/envision/autopatchelf.patch
 
-diff --git a/pkgs/by-name/au/auto-patchelf/source/auto-patchelf.py b/pkgs/by-name/au/auto-patchelf/source/auto-patchelf.py
-index 2a1090302ee9..cafb761ef870 100644
---- a/pkgs/by-name/au/auto-patchelf/source/auto-patchelf.py
-+++ b/pkgs/by-name/au/auto-patchelf/source/auto-patchelf.py
-@@ -320,6 +320,7 @@ def auto_patchelf(
-         ignore_missing: list[str] = [],
-         append_rpaths: list[Path] = [],
-         keep_libc: bool = False,
-+        add_existing: bool = True,
-         extra_args: list[str] = []) -> None:
+diff --git a/pkgs/by-name/en/envision/autopatchelf.patch b/pkgs/by-name/en/envision/autopatchelf.patch
+new file mode 100644
+index 000000000000..d1999e70cea6
+--- /dev/null
++++ b/pkgs/by-name/en/envision/autopatchelf.patch
+@@ -0,0 +1,205 @@
++diff --git a/src/builders/build_basalt.rs b/src/builders/build_basalt.rs
++index e67e081..9ae1966 100644
++--- a/src/builders/build_basalt.rs
+++++ b/src/builders/build_basalt.rs
++@@ -6,6 +6,7 @@ use crate::{
++     util::file_utils::rm_rf,
++ };
++ use std::collections::{HashMap, VecDeque};
+++use std::env;
++ 
++ pub fn get_build_basalt_jobs(profile: &Profile, clean_build: bool) -> VecDeque<WorkerJob> {
++     let mut jobs = VecDeque::<WorkerJob>::new();
++@@ -101,6 +102,21 @@ pub fn get_build_basalt_jobs(profile: &Profile, clean_build: bool) -> VecDeque<W
++                 .to_string(),
++         ]),
++     ));
+++    jobs.push_back(WorkerJob::new_cmd(
+++        None,
+++        "auto-patchelf".into(),
+++        Some(
+++            [
+++                vec![
+++                    "--ignore-existing",
+++                    "--paths".into(),
+++                    build_dir.into_os_string().into_string().unwrap(),
+++                    "--libs".into(),
+++                ],
+++                env::var("libs").unwrap_or_default().split(":").map(|s| s.to_string()).collect(),
+++            ].concat()
+++        ),
+++    ));
++ 
++     jobs
++ }
++diff --git a/src/builders/build_libsurvive.rs b/src/builders/build_libsurvive.rs
++index b4b0dc3..69871d4 100644
++--- a/src/builders/build_libsurvive.rs
+++++ b/src/builders/build_libsurvive.rs
++@@ -9,6 +9,7 @@ use std::{
++     collections::{HashMap, VecDeque},
++     path::Path,
++ };
+++use std::env;
++ 
++ pub fn get_build_libsurvive_jobs(profile: &Profile, clean_build: bool) -> VecDeque<WorkerJob> {
++     let mut jobs = VecDeque::<WorkerJob>::new();
++@@ -71,6 +72,21 @@ pub fn get_build_libsurvive_jobs(profile: &Profile, clean_build: bool) -> VecDeq
++     }
++     jobs.push_back(cmake.get_build_job());
++     jobs.push_back(cmake.get_install_job());
+++    jobs.push_back(WorkerJob::new_cmd(
+++        None,
+++        "auto-patchelf".into(),
+++        Some(
+++            [
+++                vec![
+++                    "--ignore-existing",
+++                    "--paths".into(),
+++                    build_dir.into_os_string().into_string().unwrap(),
+++                    "--libs".into(),
+++                ],
+++                env::var("libs").unwrap_or_default().split(":").map(|s| s.to_string()).collect(),
+++            ].concat()
+++        ),
+++    ));
++ 
++     jobs
++ }
++diff --git a/src/builders/build_monado.rs b/src/builders/build_monado.rs
++index f379d6f..5710add 100644
++--- a/src/builders/build_monado.rs
+++++ b/src/builders/build_monado.rs
++@@ -9,6 +9,7 @@ use std::{
++     collections::{HashMap, VecDeque},
++     path::Path,
++ };
+++use std::env;
++ 
++ pub fn get_build_monado_jobs(profile: &Profile, clean_build: bool) -> VecDeque<WorkerJob> {
++     let mut jobs = VecDeque::<WorkerJob>::new();
++@@ -83,6 +84,21 @@ pub fn get_build_monado_jobs(profile: &Profile, clean_build: bool) -> VecDeque<W
++     }
++     jobs.push_back(cmake.get_build_job());
++     jobs.push_back(cmake.get_install_job());
+++    jobs.push_back(WorkerJob::new_cmd(
+++        None,
+++        "auto-patchelf".into(),
+++        Some(
+++            [
+++                vec![
+++                    "--ignore-existing",
+++                    "--paths".into(),
+++                    build_dir.into_os_string().into_string().unwrap(),
+++                    "--libs".into(),
+++                ],
+++                env::var("libs").unwrap_or_default().split(":").map(|s| s.to_string()).collect(),
+++            ].concat()
+++        ),
+++    ));
++ 
++     jobs
++ }
++diff --git a/src/builders/build_opencomposite.rs b/src/builders/build_opencomposite.rs
++index 631b69f..72e8a73 100644
++--- a/src/builders/build_opencomposite.rs
+++++ b/src/builders/build_opencomposite.rs
++@@ -9,6 +9,7 @@ use std::{
++     collections::{HashMap, VecDeque},
++     path::Path,
++ };
+++use std::env;
++ 
++ pub fn get_build_opencomposite_jobs(profile: &Profile, clean_build: bool) -> VecDeque<WorkerJob> {
++     let mut jobs = VecDeque::<WorkerJob>::new();
++@@ -48,6 +49,21 @@ pub fn get_build_opencomposite_jobs(profile: &Profile, clean_build: bool) -> Vec
++         jobs.push_back(cmake.get_prepare_job());
++     }
++     jobs.push_back(cmake.get_build_job());
+++    jobs.push_back(WorkerJob::new_cmd(
+++        None,
+++        "auto-patchelf".into(),
+++        Some(
+++            [
+++                vec![
+++                    "--ignore-existing",
+++                    "--paths".into(),
+++                    build_dir.into_os_string().into_string().unwrap(),
+++                    "--libs".into(),
+++                ],
+++                env::var("libs").unwrap_or_default().split(":").map(|s| s.to_string()).collect(),
+++            ].concat()
+++        ),
+++    ));
++ 
++     jobs
++ }
++diff --git a/src/builders/build_openhmd.rs b/src/builders/build_openhmd.rs
++index 1157eca..534a895 100644
++--- a/src/builders/build_openhmd.rs
+++++ b/src/builders/build_openhmd.rs
++@@ -3,6 +3,7 @@ use crate::{
++     util::file_utils::rm_rf,
++ };
++ use std::{collections::VecDeque, path::Path};
+++use std::env;
++ 
++ pub fn get_build_openhmd_jobs(profile: &Profile, clean_build: bool) -> VecDeque<WorkerJob> {
++     let mut jobs = VecDeque::<WorkerJob>::new();
++@@ -80,6 +81,22 @@ pub fn get_build_openhmd_jobs(profile: &Profile, clean_build: bool) -> VecDeque<
++             "install".into(),
++         ]),
++     ));
+++    // autopatchelf job
+++    jobs.push_back(WorkerJob::new_cmd(
+++        None,
+++        "auto-patchelf".into(),
+++        Some(
+++            [
+++                vec![
+++                    "--ignore-existing",
+++                    "--paths".into(),
+++                    build_dir.into_os_string().into_string().unwrap(),
+++                    "--libs".into(),
+++                ],
+++                env::var("libs").unwrap_or_default().split(":").map(|s| s.to_string()).collect(),
+++            ].concat()
+++        ),
+++    ));
++ 
++     jobs
++ }
++diff --git a/src/builders/build_wivrn.rs b/src/builders/build_wivrn.rs
++index f2a415d..a160186 100644
++--- a/src/builders/build_wivrn.rs
+++++ b/src/builders/build_wivrn.rs
++@@ -9,6 +9,7 @@ use std::{
++     collections::{HashMap, VecDeque},
++     path::Path,
++ };
+++use std::env;
++ 
++ pub fn get_build_wivrn_jobs(profile: &Profile, clean_build: bool) -> VecDeque<WorkerJob> {
++     let mut jobs = VecDeque::<WorkerJob>::new();
++@@ -60,6 +61,21 @@ pub fn get_build_wivrn_jobs(profile: &Profile, clean_build: bool) -> VecDeque<Wo
++     }
++     jobs.push_back(cmake.get_build_job());
++     jobs.push_back(cmake.get_install_job());
+++    jobs.push_back(WorkerJob::new_cmd(
+++        None,
+++        "auto-patchelf".into(),
+++        Some(
+++            [
+++                vec![
+++                    "--no-add-existing",
+++                    "--paths".into(),
+++                    build_dir.into_os_string().into_string().unwrap(),
+++                    "--libs".into(),
+++                ],
+++                env::var("libs").unwrap_or_default().split(":").map(|s| s.to_string()).collect(),
+++            ].concat()
+++        ),
+++    ));
++ 
++     jobs
++ }
+diff --git a/pkgs/by-name/en/envision/package.nix b/pkgs/by-name/en/envision/package.nix
+index 665206d44740..cdcaf01400da 100644
+--- a/pkgs/by-name/en/envision/package.nix
++++ b/pkgs/by-name/en/envision/package.nix
+@@ -1,45 +1,36 @@
+ {
++  lib,
++  pkgs,
+   buildFHSEnv,
+   envision-unwrapped,
+ }:
  
-     if not paths_to_patch:
-@@ -327,7 +328,9 @@ def auto_patchelf(
- 
-     # Add all shared objects of the current output path to the cache,
-     # before lib_dirs, so that they are chosen first in find_dependency.
--    populate_cache(paths_to_patch, recursive)
-+    if add_existing:
-+        populate_cache(paths_to_patch, recursive)
+-buildFHSEnv {
+-  name = "envision";
+-
+-  extraOutputsToInstall = [ "dev" ];
+-
+-  strictDeps = true;
+-
+-  # TODO: I'm pretty suspicious of this list of additonal required dependencies. Are they all really needed?
+-  targetPkgs =
+-    pkgs:
+-    [ pkgs.envision-unwrapped ]
+-    ++ (with pkgs; [
+-      stdenv.cc.libc
+-      gcc
+-    ])
+-    ++ (
+-      # OpenHMD dependencies
+-      pkgs.openhmd.buildInputs ++ pkgs.openhmd.nativeBuildInputs
+-    )
+-    ++ (
+-      # OpenComposite dependencies
+-      pkgs.opencomposite.buildInputs ++ pkgs.opencomposite.nativeBuildInputs
+-    )
+-    ++ (
+-      # Monado dependencies
++let
++  runtimeBuildDeps =
++    pkgs':
++    with pkgs';
++    (
+       (
+-        pkgs.monado.buildInputs
+-        ++ pkgs.monado.nativeBuildInputs
+-        ++ (with pkgs; [
++        # OpenHMD dependencies
++        openhmd.buildInputs ++ openhmd.nativeBuildInputs
++      )
++      ++ (
++        # OpenComposite dependencies
++        opencomposite.buildInputs ++ opencomposite.nativeBuildInputs ++ [ boost ]
++      )
++      ++ (
++        # Monado dependencies
++        monado.buildInputs
++        ++ monado.nativeBuildInputs
++        ++ [
+           # Additional dependencies required by Monado when built using Envision
+-          mesa
+-          shaderc
++          mesa # TODO: Does this really need "mesa-common-dev"?
+           xorg.libX11
+           xorg.libxcb
+           xorg.libXrandr
+           xorg.libXrender
+           xorg.xorgproto
 +
-     populate_cache(lib_dirs)
- 
-     dependencies = []
-@@ -360,35 +363,51 @@ def main() -> None:
-         prog="auto-patchelf",
-         description='auto-patchelf tries as hard as possible to patch the'
-                     ' provided binary files by looking for compatible'
--                    'libraries in the provided paths.')
-+                    ' libraries in the provided paths.')
-     parser.add_argument(
-         "--ignore-missing",
-         nargs="*",
-         type=str,
--        help="Do not fail when some dependencies are not found.")
-+        default=[],
-+        help="Do not fail when some dependencies are not found."
-+    )
-     parser.add_argument(
-         "--no-recurse",
-         dest="recursive",
-         action="store_false",
--        help="Disable the recursive traversal of paths to patch.")
-+        help="Disable the recursive traversal of paths to patch."
-+    )
-     parser.add_argument(
--        "--paths", nargs="*", type=Path,
-+        "--paths",
-+        nargs="*",
-+        type=Path,
-+        required=True,
-         help="Paths whose content needs to be patched."
-              " Single files and directories are accepted."
--             " Directories are traversed recursively by default.")
-+             " Directories are traversed recursively by default."
-+    )
-     parser.add_argument(
--        "--libs", nargs="*", type=Path,
-+        "--libs",
-+        nargs="*",
-+        type=Path,
-+        default=[],
-         help="Paths where libraries are searched for."
-              " Single files and directories are accepted."
--             " Directories are not searched recursively.")
-+             " Directories are not searched recursively."
-+    )
-     parser.add_argument(
--        "--runtime-dependencies", nargs="*", type=Path,
-+        "--runtime-dependencies",
-+        nargs="*",
-+        type=Path,
-+        default=[],
-         help="Paths to prepend to the runtime path of executable binaries."
--             " Subject to deduplication, which may imply some reordering.")
-+             " Subject to deduplication, which may imply some reordering."
-+    )
-     parser.add_argument(
-         "--append-rpaths",
-         nargs="*",
-         type=Path,
-+        default=[],
-         help="Paths to append to all runtime paths unconditionally",
+           # Additional dependencies required for Monado WMR support
+           bc
+           fmt
+@@ -51,7 +42,17 @@ buildFHSEnv {
+           lz4.dev
+           tbb
+           libxkbcommon
+-        ])
++
++          # Not required for build, but autopatchelf requires them
++          glibc
++          SDL2
++          bluez
++          librealsense
++          onnxruntime
++          libusb1
++          libjpeg
++          libGL
++        ]
+       )
      )
-     parser.add_argument(
-@@ -397,6 +416,12 @@ def main() -> None:
-         action="store_true",
-         help="Attempt to search for and relink libc dependencies.",
-     )
-+    parser.add_argument(
-+        "--ignore-existing",
-+        dest="add_existing",
-+        action="store_false",
-+        help="Do not add the existing rpaths of the patched files to the list of directories to search for dependencies.",
-+    )
-     parser.add_argument(
-         "--extra-args",
-         # Undocumented Python argparse feature: consume all remaining arguments
-@@ -404,7 +429,8 @@ def main() -> None:
-         # last.
-         nargs="...",
-         type=str,
--        help="Extra arguments to pass to patchelf. This argument should always come last."
-+        default=[],
-+        help="Extra arguments to pass to patchelf. This argument should always come last.",
-     )
+     ++ (
+@@ -63,13 +64,47 @@ buildFHSEnv {
+       ++ pkgs.wivrn.nativeBuildInputs
+       ++ (with pkgs; [
+         glib
++        avahi
++        cmake
++        cli11
++        ffmpeg
++        git
++        gst_all_1.gstreamer
++        gst_all_1.gst-plugins-base
+         libmd
+         ninja
+-      ])
+-      ++ (with pkgs; [
+-        android-tools # For adb installing WiVRn APKs
++        nlohmann_json
++        openxr-loader
++        pipewire
++        systemdLibs # udev
++        vulkan-loader
++        vulkan-headers
++        x264
+       ])
+     );
++in
++buildFHSEnv rec {
++  name = "envision";
++  inherit (envision-unwrapped) version;
++
++  extraOutputsToInstall = [
++    "dev"
++    "lib"
++  ];
++
++  strictDeps = true;
++
++  targetPkgs =
++    pkgs':
++    [
++      (pkgs'.envision-unwrapped.overrideAttrs (oldAttrs: {
++        patches = (oldAttrs.patches or [ ]) ++ [ ./autopatchelf.patch ]; # Adds an envision build step to run autopatchelf
++      }))
++      pkgs'.auto-patchelf
++      pkgs'.gcc
++      pkgs'.android-tools # For adb installing WiVRn APKs
++    ]
++    ++ (runtimeBuildDeps pkgs');
  
-     print("automatically fixing dependencies for ELF files")
-@@ -419,6 +445,7 @@ def main() -> None:
-         args.ignore_missing,
-         append_rpaths=args.append_rpaths,
-         keep_libc=args.keep_libc,
-+        add_existing=args.add_existing,
-         extra_args=args.extra_args)
+   profile = ''
+     export CMAKE_LIBRARY_PATH=/usr/lib
+@@ -81,7 +116,10 @@ buildFHSEnv {
+     ln -s ${envision-unwrapped}/share $out/share
+   '';
  
+-  runScript = "envision";
++  # Putting libgcc.lib in runtimeBuildDeps causes error "ld: cannot find crt1.o: No such file or directory"
++  runScript = "env libs=${
++    lib.makeLibraryPath ((runtimeBuildDeps pkgs) ++ [ pkgs.libgcc.lib ])
++  } envision --skip-dependency-check";
  
+   meta = envision-unwrapped.meta // {
+     description = "${envision-unwrapped.meta.description} (with build environment)";

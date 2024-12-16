@@ -1,17 +1,40 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/murmur: Drop CAP_NET_BIND_SERVICE capability
-Date: Mon, 16 Dec 2024 20:24:46 +0000
-Message-ID: <363816.c2546653625@nixpkgs.nixlore.dev>
-In-Reply-To: <363816@nixpkgs.nixlore.dev>
-References: <363816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signalbackup-tools: 20241205 -> 20241216
+Date: Mon, 16 Dec 2024 20:28:07 +0000
+Message-ID: <363682.c2546661035@nixpkgs.nixlore.dev>
+In-Reply-To: <363682@nixpkgs.nixlore.dev>
+References: <363682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363816#issuecomment-2546653625
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363682#issuecomment-2546661035
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It might be a good idea to add in an assertion error if `services.murmur.port` is below 1024 and change the description accordingly.
+## `nixpkgs-review` result
 
-I don't see such a check in most (any?) other modules. It seems unusual to do that here.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 363682`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- signalbackup-tools
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- signalbackup-tools
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- signalbackup-tools

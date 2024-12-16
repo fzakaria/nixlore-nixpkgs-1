@@ -1,16 +1,17 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "gray-heron" <gray-heron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/iso-image: improved grub and media config
-Date: Fri, 13 Dec 2024 20:02:07 +0000
-Message-ID: <279994.r2503155001@nixpkgs.nixlore.dev>
+Date: Mon, 16 Dec 2024 14:19:21 +0000
+Message-ID: <279994.c2545752892@nixpkgs.nixlore.dev>
 In-Reply-To: <279994@nixpkgs.nixlore.dev>
 References: <279994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279994#pullrequestreview-2503155001
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279994#issuecomment-2545752892
+X-GitHub-Login: gray-heron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had another look and I don't think I like it. The `isoImage.bootContents` seems redundant given there's already `isoImage.contents` and this change also doesn't handle the syslinux menu.
-I think something like [this](https://github.com/NixOS/nixpkgs/pull/292357) but which also handles the syslinux part would be a right way and would also allow replacing all entries and not just adding extra stuff. It won't be easy though...
+When you say redundant do you mean it's possible to write to the [El Torito boot catalog](https://wiki.osdev.org/El-Torito) with just `isoImage.contents`? How?
+
+Okay, I will look into the bootloader entries, it shouldn't be _that_ difficult to make something like `grubEntries` and `syslinuxEntries`. Just a question what to expose so it makes most sense. Any ideas appreciated.

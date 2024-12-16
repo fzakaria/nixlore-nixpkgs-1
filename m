@@ -1,20 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Marco Rebhan" <me@dblsaiko.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] [Backport release-24.11] cplex: meta.mainProgram, desktop entry, fix oplide GUI, misc fixes
-Date: Mon, 16 Dec 2024 16:18:41 +0000
-Message-ID: <365641@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] cplex: set meta.mainProgram
+Date: Mon, 16 Dec 2024 16:18:42 +0000
+Message-ID: <365641.patch.7f1581a574fb@nixpkgs.nixlore.dev>
+In-Reply-To: <365641@nixpkgs.nixlore.dev>
+References: <365641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365641
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365641/commits/7f1581a574fb5ea9e01176ce0ed47b91297dbbc3
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #361105.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 1c4001f9cbb52de31412ab52b3951551a4ae007e)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/365641
-base-commit: 48d12d5e70ee91fe8481378e540433a7303dbf6a
+ pkgs/applications/science/math/cplex/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/applications/science/math/cplex/default.nix b/pkgs/applications/science/math/cplex/default.nix
+index e80444b70b27..bdb8afb9dc02 100644
+--- a/pkgs/applications/science/math/cplex/default.nix
++++ b/pkgs/applications/science/math/cplex/default.nix
+@@ -81,6 +81,7 @@ stdenv.mkDerivation rec {
+   meta = with lib; {
+     description = "Optimization solver for mathematical programming";
+     homepage = "https://www.ibm.com/be-en/marketplace/ibm-ilog-cplex";
++    mainProgram = "cplex";
+     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+     license = licenses.unfree;
+     platforms = [ "x86_64-linux" ];

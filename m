@@ -1,45 +1,59 @@
 From: "Jeremy Kolb" <kjeremy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] vmware-guest: Add required kernel config
-Date: Mon, 16 Dec 2024 21:23:07 +0000
-Message-ID: <365698.patch.4f0a9b90934e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/vmware-guest: comment on kernel options
+Date: Mon, 16 Dec 2024 21:23:08 +0000
+Message-ID: <365698.patch.ddf51624ffbf@nixpkgs.nixlore.dev>
 In-Reply-To: <365698@nixpkgs.nixlore.dev>
 References: <365698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365698/commits/4f0a9b90934e78fce54b96d5609c590053449b50
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365698/commits/ddf51624ffbf438d50eede7ae2c4c02285f72f2f
 X-GitHub-Login: kjeremy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/virtualisation/vmware-guest.nix | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+ nixos/modules/virtualisation/vmware-guest.nix | 17 ++++++++++++++++-
+ 1 file changed, 16 insertions(+), 1 deletion(-)
 
 diff --git a/nixos/modules/virtualisation/vmware-guest.nix b/nixos/modules/virtualisation/vmware-guest.nix
-index 5b9f309f153a..f423a45ba429 100644
+index f423a45ba429..517751b1a9d4 100644
 --- a/nixos/modules/virtualisation/vmware-guest.nix
 +++ b/nixos/modules/virtualisation/vmware-guest.nix
-@@ -57,6 +57,22 @@ in
+@@ -57,20 +57,35 @@ in
      boot.initrd.availableKernelModules = [ "mptspi" ];
      boot.initrd.kernelModules = optionals pkgs.stdenv.hostPlatform.isx86 [ "vmw_pvscsi" ];
  
-+    system.requiredKernelConfig =
-+      with config.lib.kernelConfig;
-+      [
-+        (isEnabled "HYPERVISOR_GUEST")
-+        (isEnabled "VMWARE_VMCI")
-+        (isEnabled "VMWARE_VMCI_SOCKETS")
-+        (isEnabled "VMXNET3")
-+        (isEnabled "INFINIBAND_VMWARE_PVRDMA")
-+      ]
-+      ++ lib.optionals pkgs.stdenv.hostPlatform.isx86 [
-+        (isEnabled "VMWARE_BALLOON")
-+      ]
-+      ++ lib.optionals (!cfg.headless) [
-+        (isEnabled "FUSE_FS")
-+      ];
++    # See https://wiki.archlinux.org/title/VMware/Install_Arch_Linux_as_a_guest
+     system.requiredKernelConfig =
+       with config.lib.kernelConfig;
+       [
++        # Required to detect hypervisor presence
+         (isEnabled "HYPERVISOR_GUEST")
 +
-     environment.systemPackages = [ cfg.package ];
++        # Allows high-speed communication between host and guest
+         (isEnabled "VMWARE_VMCI")
+-        (isEnabled "VMWARE_VMCI_SOCKETS")
++
++        # VMCI transport for virtual sockets on guests
++        (isEnabled "VMWARE_VMCI_VSOCKETS")
++
++        # Virtual Ethernet NIC
+         (isEnabled "VMXNET3")
++
++        # VMWare Paravirtual RDMA adapter
+         (isEnabled "INFINIBAND_VMWARE_PVRDMA")
+       ]
+       ++ lib.optionals pkgs.stdenv.hostPlatform.isx86 [
++        # Allows host to claim and reclaim memory from the VM
+         (isEnabled "VMWARE_BALLOON")
+       ]
+       ++ lib.optionals (!cfg.headless) [
++        # Used by drag-and-drop and copy-and-paste
+         (isEnabled "FUSE_FS")
++
++        # DRM Driver
++        (isEnabled "VMWGFX")
+       ];
  
-     systemd.services.vmware = {
+     environment.systemPackages = [ cfg.package ];

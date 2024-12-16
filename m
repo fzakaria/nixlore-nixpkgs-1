@@ -1,68 +1,146 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] qemu: 9.1.1 -> 9.1.2
-Date: Sun, 15 Dec 2024 23:12:49 +0000
-Message-ID: <364701.c2544163468@nixpkgs.nixlore.dev>
-In-Reply-To: <364701@nixpkgs.nixlore.dev>
-References: <364701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libftdi1: fix build with swig 4.3.0
+Date: Mon, 16 Dec 2024 04:26:43 +0000
+Message-ID: <364816.c2544568786@nixpkgs.nixlore.dev>
+In-Reply-To: <364816@nixpkgs.nixlore.dev>
+References: <364816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364701#issuecomment-2544163468
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364816#issuecomment-2544568786
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-TL:DR: I think at least on `linux` the PR is fine.
+> so it seems to me like the failures are due to `lirc` which for some reason builds on hydra correctly but when trying `nix-build -A lirc --check` on master fails.
 
-At least on `darwin` it's a build timeout (overloaded builder?):
+looking at `lirc` more it seems that the failure is due to autoconf looking in `/proc/versions` for `Ubuntu` and overriding a configuration value which then will cause the build to fail. was able to fix the build on ubuntu with https://github.com/NixOS/nixpkgs/pull/365491
 
-> error: building of '/nix/store/9rk2k87rir15g5mxd2dbmjzln7pf5564-qemu-9.1.2.drv^out' from .drv file timed out after 3600 seconds
+with that patch for `lirc` everything builds fine.
 
-`linux` one also look like a test timeout (also overloaded builder?):
+## `nixpkgs-review` result
 
-```diff
-+ write failed: Connection timed out
-- wrote 524288/524288 bytes at offset 524288
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I run `9.1.2` locally from `master` for a few days, thus it's ont completely broken:
+Command: `nixpkgs-review`
 
-```
-$ qemu-system-x86_64 --version
-QEMU emulator version 9.1.2
-Copyright (c) 2003-2024 Fabrice Bellard and the QEMU Project developers
-```
+---
+### `x86_64-linux`
 
-Running test on `x86_64-linux` locally now.
+  :white_check_mark: 115 packages built:
 
-`master` is fine:
-
-```
-$ nix build --no-link github:NixOS/nixpkgs/master#qemu{,.tests.{qemu-tests,qemu-utils-builds}} --print-out-paths
-/nix/store/y1rb8mp6r8qla6n1w1v6m9bm9jgy8wfq-qemu-9.1.2
-/nix/store/wgx1k0fkp2s1cwwgmksiqnqqfyhk5ffa-qemu-9.1.2
-/nix/store/3qikg12i0sxgcji1sw623m9bxidsskk0-qemu-utils-9.1.2
-```
-
-`24.11` release before the PR also works (though some tests are timing out occasionally):
-
-```
-$ nix build --no-link github:NixOS/nixpkgs/release-24.11#qemu{,.tests.{qemu-tests,qemu-utils-builds}} --print-out-paths
-/nix/store/6h61kv9h9pazb1y2kmy915izhjhnvc3r-qemu-9.1.1
-/nix/store/ni6qihmn9qraqj6fy4widfg2hq8dngc0-qemu-9.1.1
-/nix/store/sli3p52rqg8rbgwy0q6g136b1wnlmqrw-qemu-utils-9.1.1
-```
-
-This PR also passes for me both before and after the merge (same hash):
-
-```
-$ nix build --no-link github:NixOS/nixpkgs/pull/364701/head#qemu{,.tests.{qemu-tests,qemu-utils-builds}} --print-out-paths
-/nix/store/qj0z9jn23gmdidsvr3m9vwkf9yda2fa4-qemu-9.1.2
-/nix/store/8gvc6nxihyr2iigk9802dpdasq1jwby3-qemu-9.1.2
-/nix/store/sr4c9s1v1n61nc42fnnbly9g0jnq9jaz-qemu-utils-9.1.2
-
-$ nix build --no-link github:NixOS/nixpkgs/pull/364701/merge#qemu{,.tests.{qemu-tests,qemu-utils-builds}} --print-out-paths
-/nix/store/qj0z9jn23gmdidsvr3m9vwkf9yda2fa4-qemu-9.1.2
-/nix/store/8gvc6nxihyr2iigk9802dpdasq1jwby3-qemu-9.1.2
-/nix/store/sr4c9s1v1n61nc42fnnbly9g0jnq9jaz-qemu-utils-9.1.2
-```
+- arachne-pnr
+- audacious
+- audacious-plugins
+- avrdude
+- avrdudess
+- blackmagic
+- brainflow
+- collectd
+- dvdstyler
+- fbida
+- fgallery
+- flashprog
+- flashrom
+- fujprog
+- fw-ectool
+- geeqie
+- gjay
+- glasgow
+- glasgow.dist
+- icestorm
+- indi-3rdparty.indi-mgen
+- indi-3rdparty.indi-nightscape
+- indi-3rdparty.indi-qsi
+- indi-full-nonfree
+- jtag-remote-server
+- klipper-firmware
+- klipper-flash
+- kodi (kodiPackages.kodi)
+- kodi-gbm
+- kodi-wayland
+- kodiPackages.a4ksubtitles
+- kodiPackages.archive_tool
+- kodiPackages.iagl
+- kodiPackages.inputstream-adaptive
+- kodiPackages.inputstream-ffmpegdirect
+- kodiPackages.inputstream-rtmp
+- kodiPackages.invidious
+- kodiPackages.joystick
+- kodiPackages.kodi-platform
+- kodiPackages.libretro
+- kodiPackages.libretro-2048
+- kodiPackages.libretro-fuse
+- kodiPackages.libretro-genplus
+- kodiPackages.libretro-mgba
+- kodiPackages.libretro-nestopia
+- kodiPackages.libretro-snes9x
+- kodiPackages.netflix
+- kodiPackages.orftvthek
+- kodiPackages.pvr-hdhomerun
+- kodiPackages.pvr-hts
+- kodiPackages.pvr-iptvsimple
+- kodiPackages.pvr-vdr-vnsi
+- kodiPackages.steam-controller
+- kodiPackages.vfs-libarchive
+- kodiPackages.vfs-rar
+- kodiPackages.vfs-sftp
+- kodiPackages.visualization-fishbmc
+- kodiPackages.visualization-goom
+- kodiPackages.visualization-matrix
+- kodiPackages.visualization-pictureit
+- kodiPackages.visualization-projectm
+- kodiPackages.visualization-shadertoy
+- kodiPackages.visualization-spectrum
+- kodiPackages.visualization-starburst
+- kodiPackages.visualization-waveform
+- kodiPackages.youtube
+- libexsid
+- libexsid.doc
+- libftdi1
+- libsidplayfp
+- libsidplayfp.doc
+- libsigrok
+- lirc (python312Packages.lirc)
+- nextpnr
+- nextpnrWithGui
+- ola
+- openfpgaloader
+- openocd
+- openocd-rp2040
+- opentx
+- paprefs
+- pulseaudioFull
+- pulseaudioFull.dev
+- pulseview
+- python311Packages.brainflow
+- python311Packages.brainflow.dist
+- python311Packages.lirc
+- python311Packages.pylibftdi
+- python311Packages.pylibftdi.dist
+- python311Packages.sigrok
+- python312Packages.brainflow
+- python312Packages.brainflow.dist
+- python312Packages.pylibftdi
+- python312Packages.pylibftdi.dist
+- python312Packages.sigrok
+- qlcplus
+- qmk
+- qmk.dist
+- qmmp
+- qmplay2 (qmplay2-qt6)
+- qmplay2-qt5
+- raspberrypi-eeprom
+- ravedude
+- rhythmbox
+- rosegarden
+- sd-mux-ctrl
+- sidplayfp
+- sigrok-cli
+- smuview
+- tinygo
+- urjtag
+- xine-ui
+- xine-ui.dev
+- xine-ui.lib
+- xine-ui.man

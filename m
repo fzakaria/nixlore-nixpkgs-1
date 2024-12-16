@@ -1,15 +1,20 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.wrf-python: mark broken
-Date: Mon, 16 Dec 2024 04:00:08 +0000
-Message-ID: <365463.merged.1734321608@nixpkgs.nixlore.dev>
-In-Reply-To: <365463@nixpkgs.nixlore.dev>
-References: <365463@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] python312Packages.wrf-python: mark broken
+Date: Mon, 16 Dec 2024 04:00:38 +0000
+Message-ID: <365487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365463
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365487
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8e56405630b43d06369921cd1201fea04b8eff15.
+Bot-based backport to `release-24.11`, triggered by a label in #365463.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/365487
+base-commit: eb919d9300b6a18f8583f58aef16db458fbd7bec

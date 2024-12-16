@@ -1,52 +1,129 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "Arian van Putten" <arian.vanputten@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Make ec2 tests a channel blocker
-Date: Mon, 16 Dec 2024 15:05:38 +0000
-Message-ID: <365623@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] nixos/tests/ec2: remove ec2-config test
+Date: Mon, 16 Dec 2024 15:05:39 +0000
+Message-ID: <365623.patch.448b9932dfbc@nixpkgs.nixlore.dev>
+In-Reply-To: <365623@nixpkgs.nixlore.dev>
+References: <365623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365623
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365623/commits/448b9932dfbcc88cb58481240fc739b5793158fc
 X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is to catch issues like https://github.com/NixOS/nixpkgs/pull/340489#issuecomment-253149474
-We do not want to push NixOS updates that break SSH access on EC2 instances.
-
-I also took the liberty to clean up the tests a little bit. And remove a test that has been broken since forever.
-
-If someone has a good idea how to fix the `ec2-config` test I'm all ears. Perhaps `system.includeBuilDependencies = true;` ?
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+It has been broken for as long as I know
 ---
+ nixos/tests/all-tests.nix |  3 +-
+ nixos/tests/ec2.nix       | 71 +--------------------------------------
+ 2 files changed, 2 insertions(+), 72 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/365623
-base-commit: 64d047a9cea4fa55930effcab241e3139c8f1566
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 1eed27e00a54..d43b601b5dee 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -489,9 +489,8 @@ in
+   early-mount-options = runTest ./early-mount-options.nix;
+   earlyoom = runTestOn [ "x86_64-linux" ] ./earlyoom.nix;
+   easytier = runTest ./easytier.nix;
+-  ec2-config = (handleTestOn [ "x86_64-linux" ] ./ec2.nix { }).boot-ec2-config or { };
+   ec2-image = runTest ./ec2-image.nix;
+-  ec2-nixops = (handleTestOn [ "x86_64-linux" ] ./ec2.nix { }).boot-ec2-nixops or { };
++  ec2-nixops = (handleTestOn [ "x86_64-linux" ] ./ec2.nix { }).ec2-nixops or { };
+   echoip = runTest ./echoip.nix;
+   ejabberd = runTest ./xmpp/ejabberd.nix;
+   elk = handleTestOn [ "x86_64-linux" ] ./elk.nix { };
+diff --git a/nixos/tests/ec2.nix b/nixos/tests/ec2.nix
+index ae9a79db5403..e38057e6d8ae 100644
+--- a/nixos/tests/ec2.nix
++++ b/nixos/tests/ec2.nix
+@@ -31,30 +31,6 @@ let
+           # the configuration in virtualisation/amazon-image.nix.
+           systemd.services."serial-getty@ttyS0".enable = mkForce false;
+ 
+-          # Needed by nixos-rebuild due to the lack of network
+-          # access. Determined by trial and error.
+-          system.extraDependencies = with pkgs; [
+-            # Needed for a nixos-rebuild.
+-            busybox
+-            cloud-utils
+-            desktop-file-utils
+-            libxslt.bin
+-            mkinitcpio-nfs-utils
+-            stdenv
+-            stdenvNoCC
+-            texinfo
+-            unionfs-fuse
+-            lndir
+-
+-            # These are used in the configure-from-userdata tests
+-            # for EC2. Httpd and valgrind are requested by the
+-            # configuration.
+-            apacheHttpd
+-            apacheHttpd.doc
+-            apacheHttpd.man
+-            valgrind.doc
+-          ];
+-
+           nixpkgs.pkgs = pkgs;
+         }
+       ];
+@@ -68,7 +44,7 @@ let
+ 
+ in
+ {
+-  boot-ec2-nixops = makeEc2Test {
++  ec2-nixops = makeEc2Test {
+     name = "nixops-userdata";
+     meta.timeout = 600;
+     inherit image;
+@@ -116,49 +92,4 @@ in
+       machine.wait_for_file("/etc/ec2-metadata/user-data")
+     '';
+   };
+-
+-  boot-ec2-config = makeEc2Test {
+-    name = "config-userdata";
+-    meta.broken = true; # amazon-init wants to download from the internet while building the system
+-    inherit image;
+-    sshPublicKey = snakeOilPublicKey;
+-
+-    # ### https://channels.nixos.org/nixos-unstable nixos
+-    userData = ''
+-      { pkgs, ... }:
+-
+-      {
+-        imports = [
+-          <nixpkgs/nixos/modules/virtualisation/amazon-image.nix>
+-          <nixpkgs/nixos/modules/testing/test-instrumentation.nix>
+-          <nixpkgs/nixos/modules/profiles/qemu-guest.nix>
+-        ];
+-        environment.etc.testFile = {
+-          text = "whoa";
+-        };
+-
+-        networking.hostName = "ec2-test-vm"; # required by services.httpd
+-
+-        services.httpd = {
+-          enable = true;
+-          adminAddr = "test@example.org";
+-          virtualHosts.localhost.documentRoot = "''${pkgs.valgrind.doc}/share/doc/valgrind/html";
+-        };
+-        networking.firewall.allowedTCPPorts = [ 80 ];
+-      }
+-    '';
+-    script = ''
+-      machine.start()
+-
+-      # amazon-init must succeed. if it fails, make the test fail
+-      # immediately instead of timing out in wait_for_file.
+-      machine.wait_for_unit("amazon-init.service")
+-
+-      machine.wait_for_file("/etc/testFile")
+-      assert "whoa" in machine.succeed("cat /etc/testFile")
+-
+-      machine.wait_for_unit("httpd.service")
+-      assert "Valgrind" in machine.succeed("curl http://localhost")
+-    '';
+-  };
+ }

@@ -1,15 +1,17 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k3s_1_28: remove
-Date: Mon, 16 Dec 2024 06:58:18 +0000
-Message-ID: <365391.merged.1734332298@nixpkgs.nixlore.dev>
-In-Reply-To: <365391@nixpkgs.nixlore.dev>
-References: <365391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eask-cli: 0.10.1 -> 0.10.2
+Date: Mon, 16 Dec 2024 06:59:29 +0000
+Message-ID: <365480.r2505303201@nixpkgs.nixlore.dev>
+In-Reply-To: <365480@nixpkgs.nixlore.dev>
+References: <365480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365391
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365480#pullrequestreview-2505303201
+X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6c5c3ce0d2232a11d8734275592f61e8d34038c7.
+Approved.
+
+Reviewed-by: piotrkwiecinski <piotrkwiecinski@users.noreply.github.com>

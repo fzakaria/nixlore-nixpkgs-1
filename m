@@ -1,22 +1,31 @@
 From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cryptpad: verify that we've installed the correct versions of OnlyOffice
-Date: Mon, 16 Dec 2024 08:45:25 +0000
-Message-ID: <365514.rc1886402121@nixpkgs.nixlore.dev>
-In-Reply-To: <365514.rc1886334074@nixpkgs.nixlore.dev>
-References: <365514@nixpkgs.nixlore.dev> <365514.rc1886334074@nixpkgs.nixlore.dev>
+Date: Mon, 16 Dec 2024 08:47:38 +0000
+Message-ID: <365514.rc1886407358@nixpkgs.nixlore.dev>
+In-Reply-To: <365514.rc1886337389@nixpkgs.nixlore.dev>
+References: <365514@nixpkgs.nixlore.dev> <365514.rc1886337389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365514#discussion_r1886402121
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365514#discussion_r1886407358
 X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/cr/cryptpad/package.nix b/pkgs/by-name/cr/cryptpad/package.nix
-> @@ -121,7 +130,11 @@ buildNpmPackage {
->      mkdir -p "$out_cryptpad/www/common/onlyoffice/dist"
->      ${lib.concatMapStringsSep "\n" onlyoffice_install onlyoffice_versions}
->      ${x2t_install}
-> -    rdfind -makehardlinks true -makeresultsfile false "$out_cryptpad/www/common/onlyoffice/dist"
+> @@ -90,12 +92,19 @@ buildNpmPackage {
+> [...]
+>    patches = [
+>      # fix httpSafePort setting
+>      # https://github.com/cryptpad/cryptpad/pull/1571
+>      ./0001-env.js-fix-httpSafePort-handling.patch
+> +    # https://github.com/cryptpad/cryptpad/pull/1740
+> +    (fetchpatch {
+> +      name = "Add a `--check-only` command to `install-onlyoffice.sh`";
+> +      url = "https://patch-diff.githubusercontent.com/raw/cryptpad/cryptpad/pull/1740.patch";
 
-Ah, good point. I've updated my patch to try to make this clearer: it's now called `--check` rather than `--check-only`, and I've added `--rdfind` and `--no-rdfind` options to make it obvious that we're doing a rdfind here. A side benefit of this is that if we somehow forgot to install `rdfind`, we'll fail to build, rather than silently stop running rdfind.
+I've updated this to be a permalink, as you suggest. I *think* that's preferable to try to keep the size of nixpkgs down?
+
+> If I had any hope it would get merged quickly I wouldn't mind, but I haven't had much luck in the past with contributing to cryptpad, I wish you more success! It's great to strive to upstream things like this
+
+That's a bummer to hear. :crossed_fingers:

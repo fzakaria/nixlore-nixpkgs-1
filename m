@@ -1,40 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "luzpaz" <luzpaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.coinmetrics-api-client: 2024.11.21.20 -> 2024.12.11.19
-Date: Mon, 16 Dec 2024 00:34:11 +0000
-Message-ID: <365467.patch.d35906e1646a@nixpkgs.nixlore.dev>
-In-Reply-To: <365467@nixpkgs.nixlore.dev>
-References: <365467@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_gnucash_5.9_=E2=86=92_5.10?=
+Date: Mon, 16 Dec 2024 00:44:04 +0000
+Message-ID: <365468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365467/commits/d35906e1646a3af26e893f1879c597de7b8275e5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365468
+X-GitHub-Login: luzpaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/coinmetrics-api-client/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Package Information
 
-diff --git a/pkgs/development/python-modules/coinmetrics-api-client/default.nix b/pkgs/development/python-modules/coinmetrics-api-client/default.nix
-index a3cb5c207feb..2d1acee4e2d4 100644
---- a/pkgs/development/python-modules/coinmetrics-api-client/default.nix
-+++ b/pkgs/development/python-modules/coinmetrics-api-client/default.nix
-@@ -17,7 +17,7 @@
- 
- buildPythonPackage rec {
-   pname = "coinmetrics-api-client";
--  version = "2024.11.21.20";
-+  version = "2024.12.11.19";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     inherit version;
-     pname = "coinmetrics_api_client";
--    hash = "sha256-Xa5eWzckhlAGyfA1c0+Cs11ClOrRfYks2mdz2wBuPyo=";
-+    hash = "sha256-ETEKQ3PC+wKD92QYKqly4EGge9tJgome0N3Vv7qf214=";
-   };
- 
-   pythonRelaxDeps = [ "typer" ];
+- Package name: gnucash
+- Latest released version: 5.10
+- Current version on the unstable channel: 5.9
+- Current version on the stable/release channel: 5.9
+
+## Checklist
+
+- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+## Notify maintainers
+
+@domenkozar  
+@AndersonTorres  
+@rski  
+@nevivurn
+
+https://github.com/Gnucash/gnucash/blob/stable/NEWS
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/365468

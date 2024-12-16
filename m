@@ -1,13 +1,13 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/doc: update the status of Intel Graphics
-Date: Mon, 16 Dec 2024 13:56:05 +0000
-Message-ID: <365448.rc1886861613@nixpkgs.nixlore.dev>
+Date: Mon, 16 Dec 2024 14:02:48 +0000
+Message-ID: <365448.rc1886872232@nixpkgs.nixlore.dev>
 In-Reply-To: <365448.rc1886815311@nixpkgs.nixlore.dev>
 References: <365448@nixpkgs.nixlore.dev> <365448.rc1886815311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365448#discussion_r1886861613
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365448#discussion_r1886872232
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -reported to resolve the issue:
 > +There also used to be a second driver, `intel` (provided by the
 
-We can't remove `videoDrivers` because Nvidia, but we can remove the Intel DDX and the option value (and probably same for amdgpu, which is also very not recommended).
+Ok, It makes sense to remove `xf86-video-intel` if it's broken.

@@ -1,15 +1,15 @@
-From: "chewblacka" <chewblacka@users.noreply.github.com>
+From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: quickemu
-Date: Mon, 16 Dec 2024 11:13:14 +0000
-Message-ID: <365513.closed.1734347594@nixpkgs.nixlore.dev>
-In-Reply-To: <365513@nixpkgs.nixlore.dev>
-References: <365513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxKernels.linux_lqx: fix build by removing SCHED_CLASS_EXT option
+Date: Mon, 16 Dec 2024 11:13:38 +0000
+Message-ID: <365166.c2545331754@nixpkgs.nixlore.dev>
+In-Reply-To: <365166@nixpkgs.nixlore.dev>
+References: <365166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365513
-X-GitHub-Login: chewblacka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365166#issuecomment-2545331754
+X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@ofborg build linux_lqx

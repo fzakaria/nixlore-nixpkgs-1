@@ -1,27 +1,27 @@
-From: "jwillikers" <jwillikers@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matio: avoid ac_cv_av_copy check to fix cross building
-Date: Mon, 16 Dec 2024 12:05:53 +0000
-Message-ID: <357235.rc1886704694@nixpkgs.nixlore.dev>
-In-Reply-To: <357235.rc1886238188@nixpkgs.nixlore.dev>
-References: <357235@nixpkgs.nixlore.dev> <357235.rc1886238188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] decktape: init at 3.14.0
+Date: Mon, 16 Dec 2024 16:25:23 +0000
+Message-ID: <357118.rc1887127496@nixpkgs.nixlore.dev>
+In-Reply-To: <357118.rc1885980250@nixpkgs.nixlore.dev>
+References: <357118@nixpkgs.nixlore.dev> <357118.rc1885980250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357235#discussion_r1886704694
-X-GitHub-Login: jwillikers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357118#discussion_r1887127496
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/matio/package.nix b/pkgs/by-name/ma/matio/package.nix
-> @@ -1,18 +1,52 @@
+> diff --git a/pkgs/by-name/de/decktape/package.nix b/pkgs/by-name/de/decktape/package.nix
+> @@ -0,0 +1,45 @@
 > [...]
-> +}:
->  stdenv.mkDerivation rec {
->    pname = "matio";
->    version = "1.5.27";
->    src = fetchurl {
-> -    url = "mirror://sourceforge/matio/${pname}-${version}.tar.gz";
-> +    url = "mirror://sourceforge/matio/matio-${version}.tar.gz";
->      sha256 = "sha256-CmqgCxjEUStjqNJ5BrB5yMbtQdSyhE96SuWY4Y0i07M=";
+> +  npmDepsHash = "sha256-rahrIhB0GhqvzN2Vu6137Cywr19aQ70gVbNSSYzFD+s=";
+> +  npmPackFlags = [ "--ignore-scripts" ];
+> +
+> +  dontNpmBuild = true;
+> +
+> +  postPatch = ''
+> +    export PUPPETEER_SKIP_DOWNLOAD=1
+> +  '';
 
-Fixed.
+Heads up, it looks like you forgot to push the change

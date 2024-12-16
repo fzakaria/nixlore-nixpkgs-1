@@ -1,35 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] arcticons-sans: 0.590 -> 0.591
-Date: Mon, 16 Dec 2024 12:40:17 +0000
-Message-ID: <365586.patch.11f0fc5467b0@nixpkgs.nixlore.dev>
-In-Reply-To: <365586@nixpkgs.nixlore.dev>
-References: <365586@nixpkgs.nixlore.dev>
+Subject: open-vm-tools: missing lib
+Date: Mon, 16 Dec 2024 12:42:31 +0000
+Message-ID: <365587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365586/commits/11f0fc5467b0e7b840b698d6ccdf819feba6aa05
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365587
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ar/arcticons-sans/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Describe the bug
 
-diff --git a/pkgs/by-name/ar/arcticons-sans/package.nix b/pkgs/by-name/ar/arcticons-sans/package.nix
-index cb16a684ba29..5905d8bfa784 100644
---- a/pkgs/by-name/ar/arcticons-sans/package.nix
-+++ b/pkgs/by-name/ar/arcticons-sans/package.nix
-@@ -6,10 +6,10 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "arcticons-sans";
--  version = "0.590";
-+  version = "0.591";
- 
-   src = fetchzip {
--    hash = "sha256-0iSkTfUMgrKi6LF+9KAihPus0biGuOFsYN51ydYAF5E=";
-+    hash = "sha256-fMsAvrH4NVdXoywW66fJhNWDDY5JxDxPJgvaUD9lEpw=";
-     url = "https://github.com/arcticons-team/arcticons-font/archive/refs/tags/${finalAttrs.version}.zip";
-   };
- 
+Have lib missing :
+[open-vm-tools](https://github.com/NixOS/nixpkgs/blob/nixos-24.11/pkgs/by-name/op/open-vm-tools/package.nix)
+
+## Steps To Reproduce
+
+Im try to connect to open-vm-tools that fail because `libpam.so.0` is needed
+You can see this message :
+```
+[2024-12-09T14:12:24.671Z] [ warning] [VCGA] [615] System PAM libraries are unusable: libpam.so.0: cannot open shared object file: No such file or directory
+```
+## How to fix ?
+
+We probably need to add : (but have try that and i think need more than just add this)
+
+`"--with-pam=pam"` in `configureFlags`
+Also you can see : https://gitweb.gentoo.org/repo/gentoo.git/tree/app-emulation/open-vm-tools/open-vm-tools-12.5.0.ebuild
+
+## Expected behavior
+
+## Screenshots
+
+## Additional context
+
+## Metadata
+
+## Notify maintainers
+
+@joamaki @kjeremy
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/365587

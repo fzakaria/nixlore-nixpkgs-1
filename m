@@ -1,55 +1,58 @@
-From: "prinzdezibel" <prinzdezibel@users.noreply.github.com>
+From: "Michael Jenny" <michael.jenny@projekt-und-partner.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cloud-init: fix maturin error when cross building
-Date: Mon, 16 Dec 2024 10:49:17 +0000
-Message-ID: <365571@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cloud-init: fix maturin error when cross building
+Date: Mon, 16 Dec 2024 10:49:18 +0000
+Message-ID: <365571.patch.1ae1491763c1@nixpkgs.nixlore.dev>
+In-Reply-To: <365571@nixpkgs.nixlore.dev>
+References: <365571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365571
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365571/commits/1ae1491763c1deab3908341c6272b127c763f07c
 X-GitHub-Login: prinzdezibel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-# Cloud-init cross-compiling from aarch64 to x86_64 fails with error when executing maturin build hook.
-
-Not working:
-```
- nix-build '<nixpkgs>' -I nixpkgs=https://github.com/NixOS/nixpkgs/archive/master.tar.gz -A pkgsCross.gnu64.cloud-init
-```
-Working version:
-```
-nix-build '<nixpkgs>' -I nixpkgs=https://github.com/prinzdezibel/nixpkgs/archive/maturin.tar.gz -A pkgsCross.gnu64.cloud-init
-```
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/build-support/rust/hooks/default.nix           | 3 ++-
+ pkgs/build-support/rust/hooks/maturin-build-hook.sh | 1 +
+ 2 files changed, 3 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/365571
-base-commit: a36414b569020d1ca603e160229ef160d288b237
+diff --git a/pkgs/build-support/rust/hooks/default.nix b/pkgs/build-support/rust/hooks/default.nix
+index 37d1b6686255..3e08517331f7 100644
+--- a/pkgs/build-support/rust/hooks/default.nix
++++ b/pkgs/build-support/rust/hooks/default.nix
+@@ -9,13 +9,13 @@
+ , rust
+ , rustc
+ , stdenv
++, python3
+ 
+ # This confusingly-named parameter indicates the *subdirectory of
+ # `target/` from which to copy the build artifacts.  It is derived
+ # from a stdenv platform (or a JSON file).
+ , target ? stdenv.hostPlatform.rust.cargoShortTarget
+ }:
+-
+ {
+   cargoBuildHook = callPackage ({ }:
+     makeSetupHook {
+@@ -86,6 +86,7 @@
+       ];
+       substitutions = {
+         inherit (rust.envVars) rustTargetPlatformSpec setEnv;
++        pythonExecutable = python3.executable;
+       };
+     } ./maturin-build-hook.sh) {};
+ 
+diff --git a/pkgs/build-support/rust/hooks/maturin-build-hook.sh b/pkgs/build-support/rust/hooks/maturin-build-hook.sh
+index 2eab2124e70b..608857ed5b92 100644
+--- a/pkgs/build-support/rust/hooks/maturin-build-hook.sh
++++ b/pkgs/build-support/rust/hooks/maturin-build-hook.sh
+@@ -14,6 +14,7 @@ maturinBuildHook() {
+ 
+     local flagsArray=(
+         "--jobs=$NIX_BUILD_CORES"
++        "--interpreter=@pythonExecutable@"
+         "--offline"
+         "--target" "@rustTargetPlatformSpec@"
+         "--manylinux" "off"

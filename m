@@ -1,37 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rabbitmq-server: 4.0.4 -> 4.0.5
-Date: Mon, 16 Dec 2024 12:52:29 +0000
-Message-ID: <365591.patch.0164b2b29315@nixpkgs.nixlore.dev>
-In-Reply-To: <365591@nixpkgs.nixlore.dev>
-References: <365591@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/10] nixos-rebuild-ng: add --add-root in nix.remote_build
+Date: Mon, 16 Dec 2024 12:55:28 +0000
+Message-ID: <365592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365591/commits/0164b2b29315e69bc22920f06653053d66e595d5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365592
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ra/rabbitmq-server/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Fix: #365225.
 
-diff --git a/pkgs/by-name/ra/rabbitmq-server/package.nix b/pkgs/by-name/ra/rabbitmq-server/package.nix
-index 949198944872..690cba3501bc 100644
---- a/pkgs/by-name/ra/rabbitmq-server/package.nix
-+++ b/pkgs/by-name/ra/rabbitmq-server/package.nix
-@@ -42,12 +42,12 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "rabbitmq-server";
--  version = "4.0.4";
-+  version = "4.0.5";
- 
-   # when updating, consider bumping elixir version in all-packages.nix
-   src = fetchurl {
-     url = "https://github.com/rabbitmq/rabbitmq-server/releases/download/v${version}/${pname}-${version}.tar.xz";
--    hash = "sha256-7ff/BFXH0MiMEV+GsfCnBPGGlgPht6gM0K43V2ogtHc=";
-+    hash = "sha256-Jn6DvSvegezhq+zjZbUdHR/b6Kgg+QqZwDDrxu21+0g=";
-   };
- 
-   nativeBuildInputs = [
+Untested since I have no non-Flakes systems.
+
+The idea of this PR is not really to remove the race conditions, only to hide the warnings. The race condition situation is really unlikely to happen, and doesn't seem to be an issue in `nixos-rebuild` right now, so I think we can ignore at least until someone starts having actual issues with it.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/365592
+base-commit: 96ec91155148c857617fbf98ec1eabc61485181b

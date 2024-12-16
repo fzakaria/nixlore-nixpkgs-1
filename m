@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "booniepepper" <booniepepper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] davfs2: 1.7.0 -> 1.7.1
-Date: Mon, 16 Dec 2024 18:42:43 +0000
-Message-ID: <365533.merged.1734374563@nixpkgs.nixlore.dev>
-In-Reply-To: <365533@nixpkgs.nixlore.dev>
-References: <365533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] findup: 1.1.1 -> 1.1.2
+Date: Mon, 16 Dec 2024 18:50:22 +0000
+Message-ID: <365109.r2507009121@nixpkgs.nixlore.dev>
+In-Reply-To: <365109@nixpkgs.nixlore.dev>
+References: <365109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365533
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365109#pullrequestreview-2507009121
+X-GitHub-Login: booniepepper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as b5e88649f686f59c9b8c532cb9d783bca75965b8.
+Approved.
+
+Reviewed-by: booniepepper <booniepepper@users.noreply.github.com>

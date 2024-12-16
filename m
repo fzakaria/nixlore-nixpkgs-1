@@ -1,50 +1,31 @@
 From: "seth" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] skim: 0.15.0 -> 0.15.5
-Date: Mon, 16 Dec 2024 10:24:42 +0000
-Message-ID: <365563.patch.d6772756e441@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] skim: update meta.homepage
+Date: Mon, 16 Dec 2024 10:24:43 +0000
+Message-ID: <365563.patch.55ad89082d58@nixpkgs.nixlore.dev>
 In-Reply-To: <365563@nixpkgs.nixlore.dev>
 References: <365563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365563/commits/d6772756e4417ca7cb88552232a8f2d1f2637af4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365563/commits/55ad89082d5892ec8693184cbf2292fd52cc4525
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/skim-rs/skim/releases/tag/v0.15.5
-Diff: https://github.com/skim-rs/skim/compare/v0.15.0...v0.15.5
 ---
- pkgs/by-name/sk/skim/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/sk/skim/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/sk/skim/package.nix b/pkgs/by-name/sk/skim/package.nix
-index ff5ab7bcb3da..58b0f145a68d 100644
+index 58b0f145a68d..e819ec8f53b7 100644
 --- a/pkgs/by-name/sk/skim/package.nix
 +++ b/pkgs/by-name/sk/skim/package.nix
-@@ -12,7 +12,7 @@
+@@ -64,7 +64,7 @@ rustPlatform.buildRustPackage rec {
  
- rustPlatform.buildRustPackage rec {
-   pname = "skim";
--  version = "0.15.0";
-+  version = "0.15.5";
- 
-   outputs = [
-     "out"
-@@ -24,14 +24,14 @@ rustPlatform.buildRustPackage rec {
-     owner = "skim-rs";
-     repo = "skim";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-Y/MVjwpNyYXjQWB3s8WRblCukBr0z81k3gf3bf58KGE=";
-+    hash = "sha256-ijuzEfoYSVLfWiBq4Wnxy3LbX0viDZZ6FZ4EvvUHf1M=";
-   };
- 
-   postPatch = ''
-     sed -i -e "s|expand('<sfile>:h:h')|'$out'|" plugin/skim.vim
-   '';
- 
--  cargoHash = "sha256-llpNnZdIFHCmyyVla+tZOgpMTavu/m3ZGFZaS5EbiVo=";
-+  cargoHash = "sha256-JGsKz361hnRoDDq5zpA64jkk8MB3fqrh8xA3l0ZV1Bs=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+   meta = {
+     description = "Command-line fuzzy finder written in Rust";
+-    homepage = "https://github.com/lotabout/skim";
++    homepage = "https://github.com/skim-rs/skim";
+     changelog = "https://github.com/skim-rs/skim/releases/tag/v${version}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [

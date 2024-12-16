@@ -1,15 +1,22 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] lirc: fix build on ubuntu
-Date: Mon, 16 Dec 2024 08:37:24 +0000
-Message-ID: <365528.merged.1734338244@nixpkgs.nixlore.dev>
-In-Reply-To: <365528@nixpkgs.nixlore.dev>
-References: <365528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cryptpad: verify that we've installed the correct versions of OnlyOffice
+Date: Mon, 16 Dec 2024 08:45:25 +0000
+Message-ID: <365514.rc1886402121@nixpkgs.nixlore.dev>
+In-Reply-To: <365514.rc1886334074@nixpkgs.nixlore.dev>
+References: <365514@nixpkgs.nixlore.dev> <365514.rc1886334074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365528
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365514#discussion_r1886402121
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 08c0c493b8976996b15fd7016c5a0e82cbcda78e.
+> diff --git a/pkgs/by-name/cr/cryptpad/package.nix b/pkgs/by-name/cr/cryptpad/package.nix
+> @@ -121,7 +130,11 @@ buildNpmPackage {
+>      mkdir -p "$out_cryptpad/www/common/onlyoffice/dist"
+>      ${lib.concatMapStringsSep "\n" onlyoffice_install onlyoffice_versions}
+>      ${x2t_install}
+> -    rdfind -makehardlinks true -makeresultsfile false "$out_cryptpad/www/common/onlyoffice/dist"
+
+Ah, good point. I've updated my patch to try to make this clearer: it's now called `--check` rather than `--check-only`, and I've added `--rdfind` and `--no-rdfind` options to make it obvious that we're doing a rdfind here. A side benefit of this is that if we somehow forgot to install `rdfind`, we'll fail to build, rather than silently stop running rdfind.

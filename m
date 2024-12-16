@@ -1,63 +1,49 @@
-From: "Bartosz Stebel" <bartoszstebel@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.sphinx: re-enable cython test
-Date: Mon, 16 Dec 2024 21:53:53 +0000
-Message-ID: <365705.patch.df3a05ee34ef@nixpkgs.nixlore.dev>
-In-Reply-To: <365705@nixpkgs.nixlore.dev>
-References: <365705@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.axis: 63 -> 64
+Date: Mon, 16 Dec 2024 21:54:32 +0000
+Message-ID: <365706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365705/commits/df3a05ee34efb5bf6e41598b8629227ec67462ae
-X-GitHub-Login: implr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365706
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-6cad926 updated cython, which fixes the test failure here.
----
- pkgs/development/python-modules/sphinx/default.nix | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+Diff: https://github.com/Kane610/axis/compare/refs/tags/v63...v64
 
-diff --git a/pkgs/development/python-modules/sphinx/default.nix b/pkgs/development/python-modules/sphinx/default.nix
-index 72e199987a19..05e2166bbd5a 100644
---- a/pkgs/development/python-modules/sphinx/default.nix
-+++ b/pkgs/development/python-modules/sphinx/default.nix
-@@ -31,6 +31,8 @@
-   tomli,
- 
-   # check phase
-+  cython,
-+  setuptools,
-   defusedxml,
-   filelock,
-   html5lib,
-@@ -63,6 +65,12 @@ buildPythonPackage rec {
-     hash = "sha256-FoyCpDGDKNN2GMhE7gDpJLmWRWhbMCYlcVEaBTfXSEw=";
-   };
- 
-+  prePatch = ''
-+    # Import setuptools before distutils to use setuptools' distutils.
-+    # This avoids a dependency loop on Python >=3.12, where distutils was removed from the stdlib.
-+    sed -i '/import pyximport/i\    import setuptools' tests/test_extensions/test_ext_autodoc.py
-+  '';
-+
-   build-system = [ flit-core ];
- 
-   dependencies =
-@@ -92,6 +100,8 @@ buildPythonPackage rec {
-   __darwinAllowLocalNetworking = true;
- 
-   nativeCheckInputs = [
-+    cython
-+    setuptools
-     defusedxml
-     filelock
-     html5lib
-@@ -125,8 +135,6 @@ buildPythonPackage rec {
-       "test_document_toc_only"
-       # Assertion error
-       "test_gettext_literalblock_additional"
--      # requires cython_0, but fails miserably on 3.11
--      "test_cython"
-       # Could not fetch remote image: http://localhost:7777/sphinx.png
-       "test_copy_images"
-       # ModuleNotFoundError: No module named 'fish_licence.halibut'
+Changelog: https://github.com/Kane610/axis/releases/tag/v64
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/365706
+base-commit: f8fa46d73d7b92989d3a687c4a9b659c3ce26a4d

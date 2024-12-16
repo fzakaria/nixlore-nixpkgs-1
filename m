@@ -1,90 +1,96 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] python312Packages.cobble: init at 0.1.4
-Date: Mon, 16 Dec 2024 20:13:12 +0000
-Message-ID: <365681.patch.c0f482463366@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] python312Packages.mammoth: init at 1.8.0
+Date: Mon, 16 Dec 2024 20:13:13 +0000
+Message-ID: <365681.patch.cd4dff895ef3@nixpkgs.nixlore.dev>
 In-Reply-To: <365681@nixpkgs.nixlore.dev>
 References: <365681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365681/commits/c0f482463366418c13a1134d68a75384a9ca42b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365681/commits/cd4dff895ef367479c1501ce669251e7a51aae60
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/cobble/default.nix         | 51 +++++++++++++++++++
+ .../python-modules/mammoth/default.nix        | 57 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 53 insertions(+)
- create mode 100644 pkgs/development/python-modules/cobble/default.nix
+ 2 files changed, 59 insertions(+)
+ create mode 100644 pkgs/development/python-modules/mammoth/default.nix
 
-diff --git a/pkgs/development/python-modules/cobble/default.nix b/pkgs/development/python-modules/cobble/default.nix
+diff --git a/pkgs/development/python-modules/mammoth/default.nix b/pkgs/development/python-modules/mammoth/default.nix
 new file mode 100644
-index 000000000000..efdbee174342
+index 000000000000..edb1a5299e50
 --- /dev/null
-+++ b/pkgs/development/python-modules/cobble/default.nix
-@@ -0,0 +1,51 @@
++++ b/pkgs/development/python-modules/mammoth/default.nix
+@@ -0,0 +1,57 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +  setuptools,
++  cobble,
++  funk,
 +  pytestCheckHook,
++  spur,
++  tempman,
 +  gitUpdater,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "cobble";
-+  version = "0.1.4";
++  pname = "mammoth";
++  version = "1.8.0";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "mwilliamson";
-+    repo = "python-cobble";
++    repo = "python-mammoth";
 +    tag = version;
-+    hash = "sha256-xi6cCSUnMYc5Tp6+TQlC9Oo9kpam5C7QGCul/IoTW1k=";
++    hash = "sha256-mIvzEyKpy1j7tZti+QTXgsbqqZAhYs7N+p5sQFsLhBg=";
 +  };
++
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace-fail 'read("README")' '""'
++  '';
 +
 +  build-system = [ setuptools ];
 +
-+  pythonImportsCheck = [ "cobble" ];
++  dependencies = [ cobble ];
++
++  pythonImportsCheck = [ "mammoth" ];
 +
 +  nativeCheckInputs = [
++    funk
 +    pytestCheckHook
++    spur
++    tempman
 +  ];
 +
-+  pytestFlagsArray = [ "tests.py" ];
-+
-+  disabledTests = [
-+    # Broken tests
-+    #
-+    # left = "Can't instantiate abstract class Evaluator with abstract method visit_add"
-+    # right = "Can't instantiate abstract class Evaluator without an implementation for abstract method 'visit_add'"
-+    "test_error_if_visitor_is_missing_methods"
-+    # left = "Can't instantiate abstract class Evaluator with abstract method visit_literal"
-+    # right = "Can't instantiate abstract class Evaluator without an implementation for abstract method 'visit_literal'"
-+    "test_sub_sub_classes_are_included_in_abc"
-+  ];
++  preCheck = ''
++    export PATH=$out/bin:$PATH
++  '';
 +
 +  passthru.updateScripts = gitUpdater { };
 +
 +  meta = {
-+    description = "Create Python data objects";
-+    homepage = "https://github.com/mwilliamson/python-cobble";
++    description = "Convert Word documents (.docx files) to HTML";
++    homepage = "https://github.com/mwilliamson/python-mammoth";
++    changelog = "https://github.com/mwilliamson/python-mammoth/blob/${src.tag}/NEWS";
 +    license = lib.licenses.bsd2;
 +    maintainers = with lib.maintainers; [ drupol ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index af7312a53c76..700a02c64aa6 100644
+index 700a02c64aa6..4a807b9781e5 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2480,6 +2480,8 @@ self: super: with self; {
+@@ -7807,6 +7807,8 @@ self: super: with self; {
  
-   coapthon3 = callPackage ../development/python-modules/coapthon3 { };
+   malduck = callPackage ../development/python-modules/malduck { };
  
-+  cobble = callPackage ../development/python-modules/cobble { };
++  mammoth = callPackage ../development/python-modules/mammoth { };
 +
-   coconut = callPackage ../development/python-modules/coconut { };
+   mamba-ssm = callPackage ../development/python-modules/mamba-ssm { };
  
-   cocotb = callPackage ../development/python-modules/cocotb { };
+   managesieve = callPackage ../development/python-modules/managesieve { };

@@ -1,27 +1,17 @@
-From: "jwillikers" <jwillikers@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] tone: 0.1.5 -> 0.2.3
-Date: Mon, 16 Dec 2024 15:02:04 +0000
-Message-ID: <364325.rc1886972622@nixpkgs.nixlore.dev>
-In-Reply-To: <364325.rc1885429897@nixpkgs.nixlore.dev>
-References: <364325@nixpkgs.nixlore.dev> <364325.rc1885429897@nixpkgs.nixlore.dev>
+Date: Mon, 16 Dec 2024 15:23:19 +0000
+Message-ID: <364325.r2506508340@nixpkgs.nixlore.dev>
+In-Reply-To: <364325@nixpkgs.nixlore.dev>
+References: <364325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364325#discussion_r1886972622
-X-GitHub-Login: jwillikers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364325#pullrequestreview-2506508340
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/to/tone/package.nix b/pkgs/by-name/to/tone/package.nix
-> @@ -1,33 +1,46 @@
-> [...]
-> -    license = licenses.asl20;
-> -    maintainers = [ maintainers.jvanbruegge ];
-> -    platforms = platforms.linux;
-> +    changelog = "https://github.com/sandreas/tone/releases/tag/v${version}";
-> +    license = lib.licenses.asl20;
-> +    maintainers = with lib.maintainers; [ jvanbruegge jwillikers ];
-> +    platforms = with lib.platforms; linux ++ darwin ++ windows;
-> +    broken = !stdenv.hostPlatform.isLinux;
+Approved.
 
-Thank you for testing, I've updated this as suggested.
+Reviewed-by: corngood <corngood@users.noreply.github.com>

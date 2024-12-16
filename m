@@ -1,19 +1,27 @@
-From: "mergify" <mergify@users.noreply.github.com>
+From: "stephank" <stephank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kaldi: 0-unstable-2024-10-04 -> 0-unstable-2024-11-29
-Date: Mon, 16 Dec 2024 19:57:35 +0000
-Message-ID: <364045.c2546605275@nixpkgs.nixlore.dev>
-In-Reply-To: <364045@nixpkgs.nixlore.dev>
-References: <364045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rustls-libssl: init at 0.2.1
+Date: Mon, 16 Dec 2024 20:00:08 +0000
+Message-ID: <363932.rc1887515562@nixpkgs.nixlore.dev>
+In-Reply-To: <363932.rc1885730620@nixpkgs.nixlore.dev>
+References: <363932@nixpkgs.nixlore.dev> <363932.rc1885730620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364045#issuecomment-2546605275
-X-GitHub-Login: mergify
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363932#discussion_r1887515562
+X-GitHub-Login: stephank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> queue
+> diff --git a/pkgs/by-name/ru/rustls-libssl/package.nix b/pkgs/by-name/ru/rustls-libssl/package.nix
+> @@ -0,0 +1,84 @@
+> [...]
+> +    pkg-config # for openssl-sys
+> +    llvmPackages.lld # build.rs specifies LLD as linker
+> +  ];
+> +  buildInputs = [
+> +    openssl
+> +  ];
+> +
+> +  doCheck = false; # TODO: can't find libcrypto
 
-#### ⚠️ Cannot use the command `queue`
-
-⚠ The product [Merge queue](https://dashboard.mergify.com/queues?repository=nixpkgs&login=NixOS) needs to be activated to enable this feature.
+Oh, great suggestion, that did the trick!

@@ -1,15 +1,29 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "xanderio" <xanderio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: proton-ge isn't automatically installed to steam
-Date: Mon, 16 Dec 2024 16:26:58 +0000
-Message-ID: <365497.c2546081910@nixpkgs.nixlore.dev>
-In-Reply-To: <365497@nixpkgs.nixlore.dev>
-References: <365497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.falconpy: init at v1.4.6
+Date: Mon, 16 Dec 2024 16:30:45 +0000
+Message-ID: <365455.c2546090548@nixpkgs.nixlore.dev>
+In-Reply-To: <365455@nixpkgs.nixlore.dev>
+References: <365455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365497#issuecomment-2546081910
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365455#issuecomment-2546090548
+X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see that you have stem added manually to your systemPackages https://gitlab.com/that1communist/dotfiles/-/blob/master/etc/nixos/sys.nix#L124 steam normally uses a wrapper and via said wrapper the proton stuff is injected. I suspect that you are running the non-wrapped steam.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 365455`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python311Packages.falconpy
+- python311Packages.falconpy.dist
+- python312Packages.falconpy
+- python312Packages.falconpy.dist

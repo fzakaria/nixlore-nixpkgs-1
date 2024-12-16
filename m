@@ -1,45 +1,20 @@
-From: "seth" <getchoo@tuta.io>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] textpieces: 4.1.0 -> 4.1.1-1
-Date: Mon, 16 Dec 2024 10:10:36 +0000
-Message-ID: <365559.patch.7483bbf900fb@nixpkgs.nixlore.dev>
-In-Reply-To: <365559@nixpkgs.nixlore.dev>
-References: <365559@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] pmix: 5.0.4 -> 5.0.5
+Date: Mon, 16 Dec 2024 10:14:02 +0000
+Message-ID: <365560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365559/commits/7483bbf900fba6233629e44a70a9179c5daab447
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365560
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://gitlab.com/liferooter/textpieces/-/compare/v4.1.0...v4.1.1-1
----
- pkgs/by-name/te/textpieces/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #365489.
 
-diff --git a/pkgs/by-name/te/textpieces/package.nix b/pkgs/by-name/te/textpieces/package.nix
-index 8d3dbc7746a2..830b8fc4d44a 100644
---- a/pkgs/by-name/te/textpieces/package.nix
-+++ b/pkgs/by-name/te/textpieces/package.nix
-@@ -19,18 +19,18 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "textpieces";
--  version = "4.1.0";
-+  version = "4.1.1-1";
- 
-   src = fetchFromGitLab {
-     owner = "liferooter";
-     repo = "textpieces";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-0bc2Q3k08ZItRH7teQCv7uQyj4Rig6LtZmO5Vu48vxo=";
-+    hash = "sha256-+CmlJrND61w1qXSUgIsacBoJcmmf9eLI2GSvDJbXv44=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) src;
--    hash = "sha256-xthkY09nrJxI68my6nytkBY2vn4pJWbXtLM56JVlH6g=";
-+    hash = "sha256-fpnXMzQFne/TnRgjWy47nVlcwXFZJG4S+VD+D6bz5iQ=";
-   };
- 
-   nativeBuildInputs = [
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/365560
+base-commit: 08c0c493b8976996b15fd7016c5a0e82cbcda78e

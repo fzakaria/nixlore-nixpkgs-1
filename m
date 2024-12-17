@@ -1,43 +1,15 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "khumba" <khumba@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] inv-sig-helper: 0-unstable-2024-12-10 -> 0-unstable-2024-12-16
-Date: Tue, 17 Dec 2024 06:58:36 +0000
-Message-ID: <365791.patch.743cca71e35f@nixpkgs.nixlore.dev>
-In-Reply-To: <365791@nixpkgs.nixlore.dev>
-References: <365791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.system76: 1.0.16 -> 1.0.17
+Date: Tue, 17 Dec 2024 06:59:57 +0000
+Message-ID: <365787.c2547647331@nixpkgs.nixlore.dev>
+In-Reply-To: <365787@nixpkgs.nixlore.dev>
+References: <365787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365791/commits/743cca71e35f1d1d7d124e015d30bc1479cb1470
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365787#issuecomment-2547647331
+X-GitHub-Login: khumba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/in/inv-sig-helper/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/by-name/in/inv-sig-helper/package.nix b/pkgs/by-name/in/inv-sig-helper/package.nix
-index 5895d3eed080..afb06aeffc88 100644
---- a/pkgs/by-name/in/inv-sig-helper/package.nix
-+++ b/pkgs/by-name/in/inv-sig-helper/package.nix
-@@ -15,16 +15,16 @@
- 
- rustPlatform.buildRustPackage {
-   pname = "inv-sig-helper";
--  version = "0-unstable-2024-12-10";
-+  version = "0-unstable-2024-12-16";
- 
-   src = fetchFromGitHub {
-     owner = "iv-org";
-     repo = "inv_sig_helper";
--    rev = "ac0269f1586df5a853c4321256866bcbea89802b";
--    hash = "sha256-w8ZvNCs6xz79RjAzIVhtYRJoLzC97RYm2U1ydao3Ons=";
-+    rev = "23932bfa05397e5dfa2844128f0bee7207aabb0a";
-+    hash = "sha256-BSOh+H3YKuW86wYeZuw18yMLc7yCTr/4NZk/86xKXoQ=";
-   };
- 
--  cargoHash = "sha256-Y9q64ltv2QRtRUy5t40JIfwFh8ryO1D0Gdg7xO1azws=";
-+  cargoHash = "sha256-/B12aXSFGoTtubrT4AqfGrjxZ2RHh7NUf8L0cYr28AQ=";
- 
-   nativeBuildInputs = [
-     pkg-config
+Also FYI, I am dropping maintainership of this package (#365789).  If anyone is interested in picking it up, please feel free to do so!

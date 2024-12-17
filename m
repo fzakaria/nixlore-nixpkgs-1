@@ -1,15 +1,18 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Microphone not working on NixOS 24.11
-Date: Tue, 17 Dec 2024 23:34:58 +0000
-Message-ID: <365577.c2549897685@nixpkgs.nixlore.dev>
-In-Reply-To: <365577@nixpkgs.nixlore.dev>
-References: <365577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python312Packages.markitdown: init at 0-unstable-2024-12-18
+Date: Tue, 17 Dec 2024 23:35:07 +0000
+Message-ID: <365681.c2549897900@nixpkgs.nixlore.dev>
+In-Reply-To: <365681@nixpkgs.nixlore.dev>
+References: <365681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365577#issuecomment-2549897685
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365681#issuecomment-2549897900
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you show the output of `wpctl status` on 6.6.66 while Google Meet/other problematic apps are open? Is the microphone not found only by these programs and other programs are fine or is your entire system not seeing the mic.
+```
+Checking runtime dependencies for markitdown-0.0.1a3-py3-none-any.whl
+  - openai not installed
+```

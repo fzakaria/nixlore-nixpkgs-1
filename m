@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pygsl: 2.4.1 -> 2.5.0
-Date: Tue, 17 Dec 2024 15:01:07 +0000
-Message-ID: <365669.merged.1734447667@nixpkgs.nixlore.dev>
-In-Reply-To: <365669@nixpkgs.nixlore.dev>
-References: <365669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jq-lsp: 0.1.9 -> 0.1.10
+Date: Tue, 17 Dec 2024 15:08:28 +0000
+Message-ID: <365659.r2509144087@nixpkgs.nixlore.dev>
+In-Reply-To: <365659@nixpkgs.nixlore.dev>
+References: <365659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365669
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365659#pullrequestreview-2509144087
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 503cafe8b111657e93b69e2b0981c046038c49c5.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

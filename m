@@ -1,50 +1,70 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "Gliczy" <129636582+Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] scx.full: 1.0.7 -> 1.0.8
-Date: Tue, 17 Dec 2024 12:02:11 +0000
-Message-ID: <365884@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] scx.full: 1.0.7 -> 1.0.8
+Date: Tue, 17 Dec 2024 12:02:12 +0000
+Message-ID: <365884.patch.3982d1a49beb@nixpkgs.nixlore.dev>
+In-Reply-To: <365884@nixpkgs.nixlore.dev>
+References: <365884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365884
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365884/commits/3982d1a49bebc87ebbfb4086f54884bf604ddbe5
 X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/sched-ext/scx/releases/tag/v1.0.8
-https://github.com/sched-ext/scx/compare/v1.0.7...v1.0.8
-
-Tested.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/scx/scx_cscheds.nix | 17 -----------------
+ pkgs/os-specific/linux/scx/version.json    |  6 +++---
+ 2 files changed, 3 insertions(+), 20 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/365884
-base-commit: 4989a246d7a390a859852baddb1013f825435cee
+diff --git a/pkgs/os-specific/linux/scx/scx_cscheds.nix b/pkgs/os-specific/linux/scx/scx_cscheds.nix
+index b6d984f8b000..a28b184f6d38 100644
+--- a/pkgs/os-specific/linux/scx/scx_cscheds.nix
++++ b/pkgs/os-specific/linux/scx/scx_cscheds.nix
+@@ -2,7 +2,6 @@
+   lib,
+   llvmPackages,
+   fetchFromGitHub,
+-  fetchpatch,
+   writeShellScript,
+   bash,
+   meson,
+@@ -29,22 +28,6 @@ llvmPackages.stdenv.mkDerivation (finalAttrs: {
+   pname = "scx_cscheds";
+   inherit (scx-common) version src;
+ 
+-  patches = [
+-    # TODO: remove at the next point release
+-    (fetchpatch {
+-      url = "https://github.com/sched-ext/scx/commit/22d45e6ddbea81efc17a91ca6d713a7e396cea52.patch?full_index=1";
+-      hash = "sha256-SLSQNqRpKNT1HuuuT1h+fR1o3nbbVpfRCB30cFieIeg=";
+-    })
+-    (fetchpatch {
+-      url = "https://github.com/sched-ext/scx/commit/a72c24e7e5670b4533c4508d6d6c980d8487cb50.patch?full_index=1";
+-      hash = "sha256-RUo7tl3V8iPN/fEm0oyj8UBwiWdna/ttZh+/OtcvflE=";
+-    })
+-    (fetchpatch {
+-      url = "https://github.com/sched-ext/scx/commit/21cf3ccd1d263cf7aac3afe337911f18ba329dca.patch?full_index=1";
+-      hash = "sha256-vOHM+1QvVxI89azqoIrOhjfSyYHTMGuIWAAupcGQ7Oc=";
+-    })
+-  ];
+-
+   # scx needs specific commits of bpftool and libbpf
+   # can be found in meson.build of scx src
+   # grep 'bpftool_commit =' ./meson.build
+diff --git a/pkgs/os-specific/linux/scx/version.json b/pkgs/os-specific/linux/scx/version.json
+index 32ca1fc4a0a5..f1c52f59fe75 100644
+--- a/pkgs/os-specific/linux/scx/version.json
++++ b/pkgs/os-specific/linux/scx/version.json
+@@ -1,8 +1,8 @@
+ {
+   "scx": {
+-    "version": "1.0.7",
+-    "hash": "sha256-qiXgRsbYP7aPGDM8R+Z6M5klKGwFXWBONvKVLoEkW3s=",
+-    "cargoHash": "sha256-0Wdr+hCkGianyuFBq9hh+cPCvqedNQq52zWtH4tEhrM="
++    "version": "1.0.8",
++    "hash": "sha256-eXui9fvi8C/HHp8wU7STrDC8b950YZzyhoLoGHXZ6S8=",
++    "cargoHash": "sha256-ymFO6w4Y/VIKrnf0uF0Sso4OSc1MY2CeEwaXsAL5cgo="
+   },
+   "bpftool": {
+     "rev": "183e7010387d1fc9f08051426e9a9fbd5f8d409e",

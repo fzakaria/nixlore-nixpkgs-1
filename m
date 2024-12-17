@@ -1,37 +1,25 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/17] hyprlandPlugins: use hyprlands stdenv
-Date: Tue, 17 Dec 2024 03:45:58 +0000
-Message-ID: <365776.patch.81ef793133bd@nixpkgs.nixlore.dev>
-In-Reply-To: <365776@nixpkgs.nixlore.dev>
-References: <365776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] viper4linux-gui,libviperfx,viper4linux,gst_all_1.gst-plugins-viperfx: drop
+Date: Tue, 17 Dec 2024 03:50:44 +0000
+Message-ID: <365561.rc1887857704@nixpkgs.nixlore.dev>
+In-Reply-To: <365561.patch.d7bed6ff2c45@nixpkgs.nixlore.dev>
+References: <365561@nixpkgs.nixlore.dev> <365561.patch.d7bed6ff2c45@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365776/commits/81ef793133bd6befe5646ac1d0e4ec53102c2d13
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365561#discussion_r1887857704
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../window-managers/hyprwm/hyprland-plugins/default.nix        | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/gstreamer/default.nix b/pkgs/development/libraries/gstreamer/default.nix
+> @@ -47,7 +47,7 @@
+>  
+>    gst-plugins-ugly = callPackage ./ugly { inherit CoreFoundation DiskArbitration IOKit; };
+>  
+> -  gst-plugins-viperfx = callPackage ./viperfx { };
+> +  gst-plugins-viperfx = throw "'gst_all_1.gst-plugins-viperfx' was removed as it is broken and not maintained upstream"; # Added 2024-12-16
 
-diff --git a/pkgs/applications/window-managers/hyprwm/hyprland-plugins/default.nix b/pkgs/applications/window-managers/hyprwm/hyprland-plugins/default.nix
-index 7610d64a4233..7aee0a3a17a4 100644
---- a/pkgs/applications/window-managers/hyprwm/hyprland-plugins/default.nix
-+++ b/pkgs/applications/window-managers/hyprwm/hyprland-plugins/default.nix
-@@ -2,13 +2,12 @@
-   lib,
-   callPackage,
-   pkg-config,
--  gcc14Stdenv,
- }:
- let
-   mkHyprlandPlugin =
-     hyprland:
-     args@{ pluginName, ... }:
--    gcc14Stdenv.mkDerivation (
-+    hyprland.stdenv.mkDerivation (
-       args
-       // {
-         pname = "${pluginName}";
+Should respect `config.allowAliases`， we can refer to gnome's approach:
+
+https://github.com/NixOS/nixpkgs/blob/948a31b4b765c01f485c05bdeb12b2197f440d5a/pkgs/desktops/gnome/default.nix#L24-L26

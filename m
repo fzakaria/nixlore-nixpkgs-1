@@ -1,17 +1,22 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/30] [24.11] Backport gnome updates/fixes
-Date: Tue, 17 Dec 2024 14:12:56 +0000
-Message-ID: <365374.rc1888591532@nixpkgs.nixlore.dev>
-In-Reply-To: <365374@nixpkgs.nixlore.dev>
-References: <365374@nixpkgs.nixlore.dev>
+Subject: Re: zed-editor CLI does not work on darwin
+Date: Tue, 17 Dec 2024 14:17:10 +0000
+Message-ID: <365465.c2548581158@nixpkgs.nixlore.dev>
+In-Reply-To: <365465@nixpkgs.nixlore.dev>
+References: <365465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365374#discussion_r1888591532
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365465#issuecomment-2548581158
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome/extensions/gsconnect/default.nix b/pkgs/desktops/gnome/extensions/gsconnect/default.nix
+Can't reproduce, the CLI works for me on both nixpkgs-24.11 (Zed 0.161.2) and nixpkgs-unstable (Zed 0.165.4).
 
-The GSconnect thing was already backported in https://github.com/NixOS/nixpkgs/pull/365753. Though will will also need https://github.com/NixOS/nixpkgs/pull/365869.
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 24.2.0, macOS 15.2`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.24.10`
+ - nixpkgs: `/nix/store/45bzbkwnyb6nikgc7jkrn7vjibhy4xhk-source`

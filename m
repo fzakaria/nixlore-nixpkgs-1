@@ -1,70 +1,47 @@
-From: "jasonkwh" <jasonkwh@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Microphone not working on NixOS 24.11
-Date: Tue, 17 Dec 2024 23:48:01 +0000
-Message-ID: <365577.c2549918908@nixpkgs.nixlore.dev>
-In-Reply-To: <365577@nixpkgs.nixlore.dev>
-References: <365577@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] home-assistant: 2024.12.3 -> 2024.12.4
+Date: Tue, 17 Dec 2024 23:49:01 +0000
+Message-ID: <366024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365577#issuecomment-2549918908
-X-GitHub-Login: jasonkwh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366024
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-6.6.63 output:
+https://github.com/home-assistant/core/releases/tag/2024.12.4
 
-```
- ~  wpctl status                                                                                                            ✔  00:47:04 
-PipeWire 'pipewire-0' [1.2.6, jasonkwh@nixos, cookie:770972048]
- └─ Clients:
-        34. .kwin_wayland-wrapped               [1.2.6, jasonkwh@nixos, pid:1345]
-        35. WirePlumber                         [1.2.6, jasonkwh@nixos, pid:1406]
-        43. WirePlumber [export]                [1.2.6, jasonkwh@nixos, pid:1406]
-        66. pipewire                            [1.2.6, jasonkwh@nixos, pid:1680]
-        67. libcanberra                         [1.2.6, jasonkwh@nixos, pid:1476]
-        68. .xdg-desktop-portal-wrapped         [1.2.6, jasonkwh@nixos, pid:1354]
-        69.                                     [1.2.6, jasonkwh@nixos, pid:1476]
-        72. .plasmashell-wrapped                [1.2.6, jasonkwh@nixos, pid:1566]
-        73. libcanberra                         [1.2.6, jasonkwh@nixos, pid:1566]
-        74.                                     [1.2.6, jasonkwh@nixos, pid:1566]
-        75. Brave input                         [1.2.6, jasonkwh@nixos, pid:2300]
-        77. KDE Power Management System         [1.2.6, jasonkwh@nixos, pid:1601]
-       105. wpctl                               [1.2.6, jasonkwh@nixos, pid:7785]
+## Things done
 
-Audio
- ├─ Devices:
- │      44. Rembrandt Radeon High Definition Audio Controller [alsa]
- │      45. Family 17h/19h HD Audio Controller  [alsa]
- │  
- ├─ Sinks:
- │  *   52. Family 17h/19h HD Audio Controller Speaker [vol: 0.50]
- │  
- ├─ Sources:
- │      53. Family 17h/19h HD Audio Controller Headphones Stereo Microphone [vol: 1.00]
- │  *   54. Family 17h/19h HD Audio Controller Digital Microphone [vol: 1.00]
- │  
- ├─ Filters:
- │  
- └─ Streams:
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Video
- ├─ Devices:
- │      55. USB2.0 HD UVC WebCam                [v4l2]
- │      56. USB2.0 HD UVC WebCam                [v4l2]
- │      57. USB2.0 HD UVC WebCam: USB2.0 HD     [libcamera]
- │  
- ├─ Sinks:
- │  
- ├─ Sources:
- │  *   70. USB2.0 HD UVC WebCam (V4L2)        
- │  
- ├─ Filters:
- │  
- └─ Streams:
+---
 
-Settings
- └─ Default Configured Devices:
-         0. Audio/Sink    alsa_output.pci-0000_03_00.6.analog-stereo
-         1. Audio/Source  alsa_input.pci-0000_03_00.6.HiFi__Mic1__source
-```
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/366024
+base-commit: 7ba9f505d817775bc057845eef5d1989096a6b62

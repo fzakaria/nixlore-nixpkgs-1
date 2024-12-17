@@ -1,15 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kittycad-kcl-lsp: 0.1.61 -> 0.1.65
-Date: Tue, 17 Dec 2024 14:19:25 +0000
-Message-ID: <365688.merged.1734445165@nixpkgs.nixlore.dev>
-In-Reply-To: <365688@nixpkgs.nixlore.dev>
-References: <365688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] bat: unvendor zlib; fix darwin
+Date: Tue, 17 Dec 2024 14:21:27 +0000
+Message-ID: <365729.r2509026922@nixpkgs.nixlore.dev>
+In-Reply-To: <365729@nixpkgs.nixlore.dev>
+References: <365729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365688
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365729#pullrequestreview-2509026922
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9e232f215c8a6e5b95ada0dbd8ebb981fe43995a.
+Can we set an env to force the system library?

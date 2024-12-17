@@ -1,47 +1,74 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "aucub" <78630225+aucub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] v2rayn: 7.3.2 -> 7.4.1
-Date: Tue, 17 Dec 2024 11:21:42 +0000
-Message-ID: <365879@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] v2rayn: 7.3.2 -> 7.4.1
+Date: Tue, 17 Dec 2024 11:21:43 +0000
+Message-ID: <365879.patch.fdc86d67de32@nixpkgs.nixlore.dev>
+In-Reply-To: <365879@nixpkgs.nixlore.dev>
+References: <365879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365879
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365879/commits/fdc86d67de321be06d9c96c5dced29369281bfd5
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/2dust/v2rayN/releases/tag/7.4.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/v2/v2rayn/package.nix | 21 +++++++++++++--------
+ 1 file changed, 13 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/365879
-base-commit: 06677d51061fe7b9d6f38328174fe5aeecb4f352
+diff --git a/pkgs/by-name/v2/v2rayn/package.nix b/pkgs/by-name/v2/v2rayn/package.nix
+index a5d5596a6746..e0a13d03aedd 100644
+--- a/pkgs/by-name/v2/v2rayn/package.nix
++++ b/pkgs/by-name/v2/v2rayn/package.nix
+@@ -15,16 +15,17 @@
+   makeDesktopItem,
+   copyDesktopItems,
+   bash,
++  xorg,
+ }:
+ buildDotnetModule rec {
+   pname = "v2rayn";
+-  version = "7.3.2";
++  version = "7.4.1";
+ 
+   src = fetchFromGitHub {
+     owner = "2dust";
+     repo = "v2rayN";
+     tag = version;
+-    hash = "sha256-mWfWpleUVbq6Z31oh6QoG0j9eT3d7yF6z7e4lRe6+cM=";
++    hash = "sha256-mtmuEwZy72LPYFf7hzE8TYiSh2kK6xe2CRdkOSbg2h4=";
+   };
+ 
+   projectFile = "v2rayN/v2rayN.Desktop/v2rayN.Desktop.csproj";
+@@ -32,14 +33,8 @@ buildDotnetModule rec {
+   nugetDeps = ./deps.json;
+ 
+   postPatch = ''
+-    substituteInPlace v2rayN/AmazTool/UpgradeApp.cs \
+-      --replace-fail "return AppDomain.CurrentDomain.BaseDirectory;" 'return Path.Combine(Environment.GetEnvironmentVariable("XDG_DATA_HOME") ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".local", "share"), "v2rayn");'
+-    substituteInPlace v2rayN/ServiceLib/Common/Utils.cs \
+-      --replace-fail "return AppDomain.CurrentDomain.BaseDirectory;" 'return Path.Combine(Environment.GetEnvironmentVariable("XDG_DATA_HOME") ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".local", "share"), "v2rayn");'
+     substituteInPlace v2rayN/ServiceLib/Common/Utils.cs \
+       --replace-fail "/bin/bash" "${bash}/bin/bash"
+-    substituteInPlace v2rayN/ServiceLib/ServiceLib.csproj \
+-      --replace-fail "0.16.20" "0.16.14"
+   '';
+ 
+   dotnetInstallFlags = [ "-p:PublishReadyToRun=false" ];
+@@ -66,6 +61,16 @@ buildDotnetModule rec {
+     (lib.getLib stdenv.cc.cc)
+   ];
+ 
++  runtimeDeps = [
++    xorg.libX11
++    xorg.libXrandr
++    xorg.libXi
++    xorg.libICE
++    xorg.libSM
++    xorg.libXcursor
++    xorg.libXext
++  ];
++
+   postBuild =
+     let
+       selectSystem =

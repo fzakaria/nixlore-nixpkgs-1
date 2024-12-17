@@ -1,27 +1,27 @@
-From: "lilioid" <lilioid@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/networkmanager: add options to supply secrets to connection profiles based on secret files
-Date: Tue, 17 Dec 2024 16:37:48 +0000
-Message-ID: <352960.rc1888854126@nixpkgs.nixlore.dev>
-In-Reply-To: <352960.rc1888632868@nixpkgs.nixlore.dev>
-References: <352960@nixpkgs.nixlore.dev> <352960.rc1888632868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] runInLinuxVM: add `hostPkgs`
+Date: Tue, 17 Dec 2024 20:03:27 +0000
+Message-ID: <352946.rc1889144221@nixpkgs.nixlore.dev>
+In-Reply-To: <352946.rc1888702191@nixpkgs.nixlore.dev>
+References: <352946@nixpkgs.nixlore.dev> <352946.rc1888702191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352960#discussion_r1888854126
-X-GitHub-Login: lilioid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352946#discussion_r1889144221
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/nm-file-secret-agent.nix b/nixos/modules/services/networking/nm-file-secret-agent.nix
-> @@ -0,0 +1,135 @@
+> diff --git a/pkgs/build-support/vm/default.nix b/pkgs/build-support/vm/default.nix
+> @@ -1,25 +1,72 @@
 > [...]
-> +  meta = {
-> +    maintainers = [ maintainers.lilioid ];
-> +  };
-> +
-> +  ####### interface
-> +  options = {
-> +    networking.networkmanager.ensureProfiles.secrets = {
-> +      enable = mkOption {
+> -    inherit kernel rootModules;
+> +    inherit kernel;
+> +    rootModules = if rootModules == null then
+> +      [ "virtio_pci" "virtio_mmio" "virtio_blk" "virtio_balloon" "virtio_rng" "ext4" "unix" "crc32c_generic" ]
+> +        ++ hostSpecifics.defaultFilesystemRootModules
+> +    else
+> +      rootModules;
+>      firmware = kernel;
 
-The original thought was so that a user could manually override it and enable the daemon while configuring it via another means. Now that you mention it, since there is no global configuration file which could be use for such a purpose, having the option to force enabelement does not make sense.
+@felixscheinost Would be cool if we could only add to the list, rather having to overwrite it, yes.

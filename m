@@ -1,29 +1,23 @@
-From: "szlend" <szlend@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] redocly: 1.25.11 -> 1.26.0
-Date: Tue, 17 Dec 2024 17:55:24 +0000
-Message-ID: <365672.c2549197429@nixpkgs.nixlore.dev>
-In-Reply-To: <365672@nixpkgs.nixlore.dev>
-References: <365672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotnet: Avoid double escaping of path
+Date: Tue, 17 Dec 2024 17:56:08 +0000
+Message-ID: <365941.rc1888974333@nixpkgs.nixlore.dev>
+In-Reply-To: <365941.patch.49dc2357b838@nixpkgs.nixlore.dev>
+References: <365941@nixpkgs.nixlore.dev> <365941.patch.49dc2357b838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365672#issuecomment-2549197429
-X-GitHub-Login: szlend
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365941#discussion_r1888974333
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1 package built:
-redocly
+> diff --git a/pkgs/build-support/dotnet/add-nuget-deps/default.nix b/pkgs/build-support/dotnet/add-nuget-deps/default.nix
+> @@ -90,7 +90,7 @@ attrs
+>  
+>            # this needs to be before TMPDIR is changed, so the output isn't deleted
+>            # if it uses mktemp
+> -          depsFile=$(realpath "''${1:-${lib.escapeShellArg defaultDepsFile}}")
+> +          depsFile=$(realpath ''${1:-${lib.escapeShellArg defaultDepsFile}})
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 365672`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- redocly
+I think this will break if $1 has spaces in it.

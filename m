@@ -1,29 +1,34 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.django-types: 0.19.1 -> 0.20.0
-Date: Tue, 17 Dec 2024 00:25:09 +0000
-Message-ID: <365263.c2547229948@nixpkgs.nixlore.dev>
-In-Reply-To: <365263@nixpkgs.nixlore.dev>
-References: <365263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] genemichaels: apply patch to only write files if changed
+Date: Tue, 17 Dec 2024 00:39:00 +0000
+Message-ID: <365303.rc1887747934@nixpkgs.nixlore.dev>
+In-Reply-To: <365303.patch.1fe3502e9590@nixpkgs.nixlore.dev>
+References: <365303@nixpkgs.nixlore.dev> <365303.patch.1fe3502e9590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365263#issuecomment-2547229948
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365303#discussion_r1887747934
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ge/genemichaels/package.nix b/pkgs/by-name/ge/genemichaels/package.nix
+> @@ -15,6 +15,14 @@ rustPlatform.buildRustPackage rec {
+> [...]
+>    };
+>  
+> +  patches = [
+> +    # TODO(@djacu): remove this if this patch is merged and the version is
+> +    # bumped to a release that has this change
+> +    # See: https://github.com/andrewbaxter/genemichaels/issues/95
+> +    # See: https://github.com/andrewbaxter/genemichaels/pull/96
+> +    ./genemichaels-only-write-if-changed.patch
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+It'd be better to fetch the patch from GitHub rather than vendoring it in-tree
 
-Command: `nixpkgs-review pr 365263`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python311Packages.django-types
-- python311Packages.django-types.dist
-- python312Packages.django-types
-- python312Packages.django-types.dist
+```suggestion
+    (fetchpatch {
+      url = "https://github.com/andrewbaxter/genemichaels/commit/3c58f090888053b5165dbb0292b5974293851e2a.patch";
+      hash = "sha256-vxtO9N6P6rcfGhIfagr2fT83o0lM6J1tOckxarMJkL8=";
+    })
+```

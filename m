@@ -1,15 +1,17 @@
-From: "dotboris" <dotboris@users.noreply.github.com>
+From: "kilyanni" <kilyanni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] coredns: allow specifying position for externalPlugins
-Date: Mon, 16 Dec 2024 23:01:26 +0000
-Message-ID: <360798.c2547060586@nixpkgs.nixlore.dev>
-In-Reply-To: <360798@nixpkgs.nixlore.dev>
-References: <360798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] adaptivecpp: init at 24.06.0
+Date: Tue, 17 Dec 2024 00:41:29 +0000
+Message-ID: <360893.c2547260271@nixpkgs.nixlore.dev>
+In-Reply-To: <360893@nixpkgs.nixlore.dev>
+References: <360893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360798#issuecomment-2547060586
-X-GitHub-Login: dotboris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360893#issuecomment-2547260271
+X-GitHub-Login: kilyanni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here's a friendly ping @rtreffer @rushmorem @DeltaEvo. I'd really appreciate getting an eye on this.
+Good catch, added python to the build deps.
+
+Now ofBorg fails on darwin, but works on linux. Just to finally get something for NVIDIA and OMP merged, I've just simply marked the tests package as broken on darwin for now.

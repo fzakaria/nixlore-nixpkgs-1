@@ -1,39 +1,17 @@
-From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] stats: 2.11.19 -> 2.11.21
-Date: Tue, 17 Dec 2024 11:39:32 +0000
-Message-ID: <365882.patch.4d1e2e0cf8a6@nixpkgs.nixlore.dev>
-In-Reply-To: <365882@nixpkgs.nixlore.dev>
-References: <365882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] subfinder: Disable version check on startup
+Date: Tue, 17 Dec 2024 11:39:57 +0000
+Message-ID: <365710.r2508638720@nixpkgs.nixlore.dev>
+In-Reply-To: <365710@nixpkgs.nixlore.dev>
+References: <365710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365882/commits/4d1e2e0cf8a6fffe1b35cbc0ec5222ed61e59aef
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365710#pullrequestreview-2508638720
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/exelban/stats/releases/tag/v2.11.21
-Diff: https://github.com/exelban/stats/compare/v2.11.19...v2.11.21
-(cherry picked from commit beaebc0e1f418c0a85341e341f20d389252f8926)
----
- pkgs/by-name/st/stats/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/st/stats/package.nix b/pkgs/by-name/st/stats/package.nix
-index 533e2a4922f4..01119fde15a4 100644
---- a/pkgs/by-name/st/stats/package.nix
-+++ b/pkgs/by-name/st/stats/package.nix
-@@ -8,11 +8,11 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "stats";
--  version = "2.11.19";
-+  version = "2.11.21";
- 
-   src = fetchurl {
-     url = "https://github.com/exelban/stats/releases/download/v${finalAttrs.version}/Stats.dmg";
--    hash = "sha256-aJ9b8/mWZmYPbS9Er6sMoMAIS7G0AoPT/7gnEx7SsGw=";
-+    hash = "sha256-EqgWHxiSpMpzxQkogfMX8wTlzIhlfcUIlTARlihjwgw=";
-   };
- 
-   sourceRoot = ".";
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>

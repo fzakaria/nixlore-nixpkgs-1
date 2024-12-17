@@ -1,31 +1,33 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zsh-autosuggestions-abbreviations-strategy: init at 1.1.1
-Date: Tue, 17 Dec 2024 21:52:30 +0000
-Message-ID: <365976.rc1889274350@nixpkgs.nixlore.dev>
-In-Reply-To: <365976.patch.0c40b33a4a5b@nixpkgs.nixlore.dev>
-References: <365976@nixpkgs.nixlore.dev> <365976.patch.0c40b33a4a5b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] switchaudio-osx: init at 1.2.2
+Date: Tue, 17 Dec 2024 21:53:21 +0000
+Message-ID: <365581.c2549718115@nixpkgs.nixlore.dev>
+In-Reply-To: <365581@nixpkgs.nixlore.dev>
+References: <365581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365976#discussion_r1889274350
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365581#issuecomment-2549718115
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/zs/zsh-autosuggestions-abbreviations-strategy/package.nix b/pkgs/by-name/zs/zsh-autosuggestions-abbreviations-strategy/package.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "zsh-autosuggestions-abbreviations-strategy";
-> +  version = "1.1.1";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "olets";
-> +    repo = pname;
+## `nixpkgs-review` result
 
-Do not use `pname` for this.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-```suggestion
-    repo = "zsh-autosuggestions-abbreviations-strategy";
-```
+Command: `nixpkgs-review pr 365581`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- switchaudio-osx
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- switchaudio-osx

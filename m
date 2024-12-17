@@ -1,12 +1,12 @@
 From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wemeet: init at 3.19.2.400
-Date: Tue, 17 Dec 2024 22:58:16 +0000
-Message-ID: <360662.rc1889347283@nixpkgs.nixlore.dev>
+Date: Tue, 17 Dec 2024 23:04:51 +0000
+Message-ID: <360662.rc1889352557@nixpkgs.nixlore.dev>
 In-Reply-To: <360662.rc1889318641@nixpkgs.nixlore.dev>
 References: <360662@nixpkgs.nixlore.dev> <360662.rc1889318641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360662#discussion_r1889347283
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360662#discussion_r1889352557
 X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      --set KDE_ICON_CACHE_FILE "''${XDG_CACHE_HOME:-$HOME/.cache}/icon-cache.kcache" \
 > +      --set WEMEET_APP_DIR "''${XDG_DATA_HOME:-$HOME/.local/share}/wemeetapp"
 
-I do understand that the program might have problems under Wayland (essentially nobody uses Wayland at Tencent unfortunately, so that is to be expected). But everything else is completely incoherent and superfluous to a laughable degree.
+See, it's your job to scrutinize this script and recognize what is actually necessary (e.g. needing to source an `x11-ext.sh` script for it to work on XWayland), and what's nonsense (e.g. setting the locale and timezone). One should not trust Tencent in making the best call for Linux users, and you should know that.

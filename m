@@ -1,51 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.blink-compat: init at 2024-12-03
-Date: Tue, 17 Dec 2024 06:46:25 +0000
-Message-ID: <365782.c2547630167@nixpkgs.nixlore.dev>
-In-Reply-To: <365782@nixpkgs.nixlore.dev>
-References: <365782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.deepdiff: 8.0.1 -> 8.1.1
+Date: Tue, 17 Dec 2024 06:46:34 +0000
+Message-ID: <365764.merged.1734417994@nixpkgs.nixlore.dev>
+In-Reply-To: <365764@nixpkgs.nixlore.dev>
+References: <365764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365782#issuecomment-2547630167
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365764
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 365782`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- vimPlugins.blink-compat
-- vimPluginsUpdater
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- vimPlugins.blink-compat
-- vimPluginsUpdater
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- vimPlugins.blink-compat
-- vimPluginsUpdater
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- vimPlugins.blink-compat
-- vimPluginsUpdater
+Merged into master as 47a1b400d55366816ed9361208d58f384c1a0275.

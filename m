@@ -1,47 +1,53 @@
-From: "Kira Bruneau" <kira.bruneau@pm.me>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] emacsPackages.lsp-bridge: 0-unstable-2024-12-09 -> 0-unstable-2024-12-16
-Date: Tue, 17 Dec 2024 04:04:10 +0000
-Message-ID: <365777.patch.2e18c42f96ce@nixpkgs.nixlore.dev>
-In-Reply-To: <365777@nixpkgs.nixlore.dev>
-References: <365777@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] incus: refactor tests and fix VM CSM support
+Date: Tue, 17 Dec 2024 04:06:05 +0000
+Message-ID: <365778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365777/commits/2e18c42f96ce89036d0b3ace6de9b0850f850490
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365778
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../elisp-packages/manual-packages/lsp-bridge/default.nix  | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+Replace the bulk of the incus test suite with a single modular test. This provides a much more reliable experience for running the entire suite, while still allowing other leaf packages to do smaller test runs. This also saves a non-trivial amount of time in the full suite case as there are far fewer evals and VM builds happening.
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/lsp-bridge/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/lsp-bridge/default.nix
-index c077089f7551..e3297babc152 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/lsp-bridge/default.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/lsp-bridge/default.nix
-@@ -19,6 +19,7 @@ let
-     ps: with ps; [
-       epc
-       orjson
-+      packaging
-       paramiko
-       rapidfuzz
-       setuptools
-@@ -30,13 +31,13 @@ let
- in
- melpaBuild {
-   pname = "lsp-bridge";
--  version = "0-unstable-2024-12-09";
-+  version = "0-unstable-2024-12-16";
- 
-   src = fetchFromGitHub {
-     owner = "manateelazycat";
-     repo = "lsp-bridge";
--    rev = "520d253a00d360d7aa47d85a9c4a99ea6702acde";
--    hash = "sha256-NQ7lkTC8JGfMAsDA//Zj8IGV03b2frOuHuvjRSVNGXE=";
-+    rev = "b73717e6bdd39366ec734c3018578c06f9bc69ad";
-+    hash = "sha256-FjcI60XyzKVvdhXzPj3wugkDMx6yKCKWk6yItzCuPy8=";
-   };
- 
-   patches = [
+Switched the leaf packages to tests against LTS instead of latest to ensure it gets the coverage, without doubling the testing cost on those packages. Incus latest is updated once a month so will get a regular run of the entire suite anyway.
+
+Tacked on a CSM fix now.
+
+Fixes #365696
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/365778
+base-commit: 751b02210f4e9818e7a763330c1e4efd48f62a9a

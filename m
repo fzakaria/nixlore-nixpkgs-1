@@ -1,24 +1,21 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "TimLohrer" <TimLohrer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zramSwap: by default disable zSwap and set sysctls
-Date: Tue, 17 Dec 2024 06:45:57 +0000
-Message-ID: <351002.rc1887981327@nixpkgs.nixlore.dev>
-In-Reply-To: <351002.rc1886819618@nixpkgs.nixlore.dev>
-References: <351002@nixpkgs.nixlore.dev> <351002.rc1886819618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] noriskclient-launcher: init at 0.5.16
+Date: Tue, 17 Dec 2024 09:14:15 +0000
+Message-ID: <350966.c2547894314@nixpkgs.nixlore.dev>
+In-Reply-To: <350966@nixpkgs.nixlore.dev>
+References: <350966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351002#discussion_r1887981327
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350966#issuecomment-2547894314
+X-GitHub-Login: TimLohrer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/zram.nix b/nixos/modules/config/zram.nix
-> @@ -92,6 +103,29 @@ in
->            as there's no gain from keeping them in RAM.
->          '';
->        };
-> +
-> +      recommendedTuningSettings = lib.mkOption {
-> +        default = true;
+> > Hey, official maintainer of https://github.com/NoRiskClient/noriskclient-launcher here. If you have more technical questions feel free to tag me here ^^
+> 
+> 
+> 
+> We've got it building, just need to find a way to patch in java so that it uses the nixpkgs one and joygnu said there's a few errors with glfw.
 
-Yes, but the documentation will currently say it is always enabled, because it does not have that context. We're not very consistent about this in nixpkgs, but it would be nice to improve.
+Hmm ok, I am not that deep into linux sadly.. :/

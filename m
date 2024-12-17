@@ -1,19 +1,17 @@
 From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] hanko: init at 0.5.2
-Date: Tue, 17 Dec 2024 21:52:04 +0000
-Message-ID: <366005.rc1889273960@nixpkgs.nixlore.dev>
-In-Reply-To: <366005.patch.792b24aafeae@nixpkgs.nixlore.dev>
-References: <366005@nixpkgs.nixlore.dev> <366005.patch.792b24aafeae@nixpkgs.nixlore.dev>
+Date: Tue, 17 Dec 2024 21:52:16 +0000
+Message-ID: <366005.r2510218233@nixpkgs.nixlore.dev>
+In-Reply-To: <366005@nixpkgs.nixlore.dev>
+References: <366005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366005#discussion_r1889273960
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366005#pullrequestreview-2510218233
 X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ha/hanko/package.nix b/pkgs/by-name/ha/hanko/package.nix
-> @@ -0,0 +1,33 @@
-> +{ lib, fetchFromGitHub, installShellFiles, rustPlatform }:
+Changes requested.
 
-Please reformat with `nixfmt-rfc-style`
+Welcome to Nixpkgs! Here's some suggestions:

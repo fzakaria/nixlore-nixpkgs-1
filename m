@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] plex-desktop: add libdrm to buildFHSEnv, update sqlite write permissions
-Date: Mon, 16 Dec 2024 18:31:00 +0000
-Message-ID: <357108.c2546352599@nixpkgs.nixlore.dev>
-In-Reply-To: <357108@nixpkgs.nixlore.dev>
-References: <357108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] decktape: init at 3.14.0
+Date: Tue, 17 Dec 2024 01:24:01 +0000
+Message-ID: <357118.r2507667489@nixpkgs.nixlore.dev>
+In-Reply-To: <357118@nixpkgs.nixlore.dev>
+References: <357118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357108#issuecomment-2546352599
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357118#pullrequestreview-2507667489
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4962
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

@@ -1,26 +1,27 @@
 From: "pizzapim" <pizzapim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] jellyseerr: 1.9.2 -> 2.1.0
-Date: Tue, 17 Dec 2024 17:42:43 +0000
-Message-ID: <360844.rc1888956214@nixpkgs.nixlore.dev>
-In-Reply-To: <360844.patch.4b21c0c436e5@nixpkgs.nixlore.dev>
-References: <360844@nixpkgs.nixlore.dev> <360844.patch.4b21c0c436e5@nixpkgs.nixlore.dev>
+Date: Tue, 17 Dec 2024 17:46:04 +0000
+Message-ID: <360844.rc1888960371@nixpkgs.nixlore.dev>
+In-Reply-To: <360844.patch.25569750ccc0@nixpkgs.nixlore.dev>
+References: <360844@nixpkgs.nixlore.dev> <360844.patch.25569750ccc0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360844#discussion_r1888956214
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360844#discussion_r1888960371
 X-GitHub-Login: pizzapim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/jellyseerr.nix b/nixos/modules/services/misc/jellyseerr.nix
-> @@ -31,10 +31,10 @@ in
->        serviceConfig = {
->          Type = "exec";
->          StateDirectory = "jellyseerr";
-> -        WorkingDirectory = "${cfg.package}/libexec/jellyseerr/deps/jellyseerr";
-> +        WorkingDirectory = "${cfg.package}/share/dist";
->          DynamicUser = true;
->          ExecStart = lib.getExe cfg.package;
-> -        BindPaths = [ "/var/lib/jellyseerr/:${cfg.package}/libexec/jellyseerr/deps/jellyseerr/config/" ];
+> diff --git a/pkgs/by-name/je/jellyseerr/package.nix b/pkgs/by-name/je/jellyseerr/package.nix
+> @@ -0,0 +1,81 @@
+> [...]
+> +    mkdir -p $out/share
+> +    cp -r -t $out/share .next node_modules dist config package.json
+> +    runHook postInstall
+> +  '';
+> +
+> +  postInstall = ''
+> +    mkdir -p $out/bin
+> +    makeWrapper '${nodejs}/bin/node' "$out/bin/jellyseerr" \
 
-We could use the `CONFIG_DIRECTORY` environmental variable to accomplish the same, so we don't have to make a bind mount. I'm doing that [here](https://github.com/nix-community/NixNG/pull/53/files#diff-1cf904d1b5b8445ae17d69d2ec5a6fd402a175aef8fe4aff264fbb5e603282fbR45) as well.
+Instead of setting `WorkingDirectory` on the Systemd service, we could set `--chdir` in [the wrapper script](https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/setup-hooks/make-wrapper.sh#L23). That would have the benefit that the executable can be ran easily on the command line as well.

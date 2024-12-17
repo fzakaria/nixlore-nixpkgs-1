@@ -1,15 +1,27 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Rill
-Date: Tue, 17 Dec 2024 13:55:49 +0000
-Message-ID: <365269.closed.1734443749@nixpkgs.nixlore.dev>
-In-Reply-To: <365269@nixpkgs.nixlore.dev>
-References: <365269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dns-over-https: init at 2.3.7
+Date: Tue, 17 Dec 2024 13:56:01 +0000
+Message-ID: <365313.rc1888562772@nixpkgs.nixlore.dev>
+In-Reply-To: <365313.rc1887637977@nixpkgs.nixlore.dev>
+References: <365313@nixpkgs.nixlore.dev> <365313.rc1887637977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365269
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365313#discussion_r1888562772
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+> diff --git a/pkgs/by-name/dn/dns-over-https/package.nix b/pkgs/by-name/dn/dns-over-https/package.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +}:
+> +buildGoModule rec {
+> +  pname = "dns-over-https";
+> +  version = "2.3.7";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "m13253";
+> +    repo = pname;
+
+Resolved

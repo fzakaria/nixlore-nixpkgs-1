@@ -1,15 +1,16 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grpc-gateway: 2.22.0 -> 2.24.0
-Date: Mon, 16 Dec 2024 05:30:03 +0000
-Message-ID: <353276.merged.1734327003@nixpkgs.nixlore.dev>
-In-Reply-To: <353276@nixpkgs.nixlore.dev>
-References: <353276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.xarray: 2024.09.0 -> 2024.10.0
+Date: Tue, 17 Dec 2024 07:36:06 +0000
+Message-ID: <353062.c2547700106@nixpkgs.nixlore.dev>
+In-Reply-To: <353062@nixpkgs.nixlore.dev>
+References: <353062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353276
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353062#issuecomment-2547700106
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6558b79ff1205e7bbf772c1809a1db6eb26c07b5.
+xarray started to fail some tests, on current `staging-next` branch:
+https://hydra.nixos.org/build/281978858/nixlog/1/tail

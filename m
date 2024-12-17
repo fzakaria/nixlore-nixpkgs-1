@@ -1,12 +1,12 @@
 From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wemeet: init at 3.19.2.400
-Date: Tue, 17 Dec 2024 23:47:18 +0000
-Message-ID: <360662.rc1889387435@nixpkgs.nixlore.dev>
+Date: Tue, 17 Dec 2024 23:53:57 +0000
+Message-ID: <360662.rc1889391810@nixpkgs.nixlore.dev>
 In-Reply-To: <360662.rc1889318641@nixpkgs.nixlore.dev>
 References: <360662@nixpkgs.nixlore.dev> <360662.rc1889318641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360662#discussion_r1889387435
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360662#discussion_r1889391810
 X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      --set KDE_ICON_CACHE_FILE "''${XDG_CACHE_HOME:-$HOME/.cache}/icon-cache.kcache" \
 > +      --set WEMEET_APP_DIR "''${XDG_DATA_HOME:-$HOME/.local/share}/wemeetapp"
 
-I think I might not be making myself sufficiently clear here. I don't need to see all these scripts — you do — and you have to plough through them to give the user sensible, minimal flags that make the package work. Stop trying to defend that waterfall of flags by citing upstream scripts and instead try to experiment with what these flags all do — once you do, you'll realize what is actually relevant or not.
+Yes, good. Now ask yourself — why were they necessary, and are they *still* necessary. Do some thinking instead of just reporting back on what they do (although that is appreciated)

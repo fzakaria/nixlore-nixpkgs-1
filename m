@@ -1,17 +1,17 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "scvalex" <scvalex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pds: init at 0.4.74, nixos/pds: init
-Date: Tue, 17 Dec 2024 15:28:58 +0000
-Message-ID: <350645.c2548761170@nixpkgs.nixlore.dev>
-In-Reply-To: <350645@nixpkgs.nixlore.dev>
-References: <350645@nixpkgs.nixlore.dev>
+Subject: Re: linux-firmware - rt8129 - error -ENODEV: unknown chip XID 688, contact r8169 maintainers (see MAINTAINERS file)
+Date: Tue, 17 Dec 2024 21:45:09 +0000
+Message-ID: <350679.c2549703785@nixpkgs.nixlore.dev>
+In-Reply-To: <350679@nixpkgs.nixlore.dev>
+References: <350679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350645#issuecomment-2548761170
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/350679#issuecomment-2549703785
+X-GitHub-Login: scvalex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems like there is a conflict
+For an update on this, [the fix](https://github.com/torvalds/linux/commit/f75d1fbe7809bc5ed134204b920fd9e2fc5db1df) is in the latest RC for 6.13.  Nixos-24.11 has 6.6, so the fix will probably be in nixos-25.05.
 
-https://github.com/lucasew/nixcfg/actions/runs/12376092699/job/34542404095
+In case somebody else finds this, a workaround is to use a 10€ USB ethernet dongle (I only realized this an hour into attempting to backport the patch to 6.6).

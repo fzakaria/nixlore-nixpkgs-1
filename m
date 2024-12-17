@@ -1,15 +1,15 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "eyJhb" <eyJhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: localstack: support host mode (missing optional dependencies)
-Date: Tue, 17 Dec 2024 09:10:51 +0000
-Message-ID: <357887.c2547885213@nixpkgs.nixlore.dev>
-In-Reply-To: <357887@nixpkgs.nixlore.dev>
-References: <357887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/users-groups: split isSystemUser/isNormalUser and uid check into two
+Date: Tue, 17 Dec 2024 19:59:32 +0000
+Message-ID: <357944.c2549488906@nixpkgs.nixlore.dev>
+In-Reply-To: <357944@nixpkgs.nixlore.dev>
+References: <357944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357887#issuecomment-2547885213
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357944#issuecomment-2549488906
+X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This would be great as we could write NixOS tests for AWS.
+@SuperSandro2000 no it did not, so I think you should be good to go, and it could be a separate PR.

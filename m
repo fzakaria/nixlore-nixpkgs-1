@@ -1,15 +1,27 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "gaelreyrol" <gaelreyrol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS 24.11 Plasma6 ISO is broken
-Date: Tue, 17 Dec 2024 06:45:00 +0000
-Message-ID: <363797.c2547626783@nixpkgs.nixlore.dev>
-In-Reply-To: <363797@nixpkgs.nixlore.dev>
-References: <363797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mago: init at 0.0.9
+Date: Tue, 17 Dec 2024 07:43:05 +0000
+Message-ID: <363602.rc1888036250@nixpkgs.nixlore.dev>
+In-Reply-To: <363602.rc1883180573@nixpkgs.nixlore.dev>
+References: <363602@nixpkgs.nixlore.dev> <363602.rc1883180573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/363797#issuecomment-2547626783
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363602#discussion_r1888036250
+X-GitHub-Login: gaelreyrol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can't reproduce here.
+> diff --git a/pkgs/by-name/ma/mago/package.nix b/pkgs/by-name/ma/mago/package.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +      command = "mago --version";
+> +      version = "mago-cli ${version}";
+> +    };
+> +  };
+> +
+> +  meta = {
+> +    changelog = "https://github.com/carthage-software/mago/releases/tag/${version}";
+> +    description = "Mago is a toolchain for PHP that aims to provide a set of tools to help developers write better code";
+
+done

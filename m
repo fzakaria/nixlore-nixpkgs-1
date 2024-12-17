@@ -1,15 +1,20 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] skim: 0.15.0 -> 0.15.5
-Date: Tue, 17 Dec 2024 14:27:58 +0000
-Message-ID: <365563.merged.1734445678@nixpkgs.nixlore.dev>
-In-Reply-To: <365563@nixpkgs.nixlore.dev>
-References: <365563@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.11] skim: 0.15.0 -> 0.15.5
+Date: Tue, 17 Dec 2024 14:28:30 +0000
+Message-ID: <365917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365563
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365917
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 698fd49a19aa17ff49a77e3de7b49d40e19b043d.
+Bot-based backport to `release-24.11`, triggered by a label in #365563.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/365917
+base-commit: e1ab0aacc3cde757c0de49a29100c707932f8fc9

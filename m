@@ -1,15 +1,15 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dbgate: 5.3.4 -> 6.0.0 and add support for aarch64-darwin
-Date: Tue, 17 Dec 2024 07:59:45 +0000
-Message-ID: <359649.c2547736236@nixpkgs.nixlore.dev>
-In-Reply-To: <359649@nixpkgs.nixlore.dev>
-References: <359649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.google-ai-generativelanguage: 0.6.12 -> 0.6.13
+Date: Tue, 17 Dec 2024 08:11:33 +0000
+Message-ID: <359975.closed.1734423093@nixpkgs.nixlore.dev>
+In-Reply-To: <359975@nixpkgs.nixlore.dev>
+References: <359975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359649#issuecomment-2547736236
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359975
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for merging this, @SuperSandro2000, much appreciated 👍
+Closed without merging.

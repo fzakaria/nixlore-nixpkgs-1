@@ -1,27 +1,30 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/doc: update the status of Intel Graphics
-Date: Tue, 17 Dec 2024 06:48:44 +0000
-Message-ID: <365448.rc1887984245@nixpkgs.nixlore.dev>
-In-Reply-To: <365448.rc1886905581@nixpkgs.nixlore.dev>
-References: <365448@nixpkgs.nixlore.dev> <365448.rc1886905581@nixpkgs.nixlore.dev>
+Subject: Re: Numba: no cuda support detected?
+Date: Tue, 17 Dec 2024 06:55:35 +0000
+Message-ID: <365262.c2547641956@nixpkgs.nixlore.dev>
+In-Reply-To: <365262@nixpkgs.nixlore.dev>
+References: <365262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365448#discussion_r1887984245
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365262#issuecomment-2547641956
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
-> @@ -1020,26 +1020,10 @@ self: super:
-> [...]
-> -    meta = attrs.meta // {
-> -      platforms = ["i686-linux" "x86_64-linux"];
-> -    };
-> -  });
-> +  xf86videointel = throw ''
-> +    xf86videointel has been removed as the package is unmaintained and the driver is no longer functional.
-> +    Please remove "intel" from `services.xserver.videoDrivers` and switch to the "modesetting" driver.
-> +  ''; # Added 2024-12-16;
+From the patch file we have vendored, it looks like Numba expects everything to exist in a single directory. If that's the case, that won't work with our packages which use splayed outputs.
 
-Should we also delete all the other DDXes while we're at it? I highly doubt anyone wants to use or maintain them.
+To work around that, I suggest using `symlinkJoin` to create a derivation with all of the relevant CUDA libraries in a single output. From what I can see from a quick look at the runtime failure, that would be something like
+
+```nix
+symlinkJoin {
+  name = "cudatoolkit";
+  paths = with cudaPackages; [ cuda_nvcc cuda_nvrtc cuda_cudart ];
+}
+```
+
+I may be forgetting a library :l
+
+Give that a try and let me know how that works.
+
+EDIT: Depending on how `symlinkJoin` is implemented, you may need to include the result of both `getDev` and `getLib` on each of those (and probably `getBin` on `cuda_nvcc` as well).

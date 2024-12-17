@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/keycloak: fix broken links in assertions
-Date: Tue, 17 Dec 2024 16:13:36 +0000
-Message-ID: <365642.r2509379723@nixpkgs.nixlore.dev>
-In-Reply-To: <365642@nixpkgs.nixlore.dev>
-References: <365642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] music-assistant: dependency fixes
+Date: Tue, 17 Dec 2024 16:15:22 +0000
+Message-ID: <365751.merged.1734452122@nixpkgs.nixlore.dev>
+In-Reply-To: <365751@nixpkgs.nixlore.dev>
+References: <365751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365642#pullrequestreview-2509379723
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365751
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We should use versioned link if possible. (This 25.0.6 version number comes from https://www.keycloak.org/archive/documentation-25.0.html, I'd expect it to be available around for a while)
+Merged into master as 90607ad94861504b733585153ebfb04a99dca43f.

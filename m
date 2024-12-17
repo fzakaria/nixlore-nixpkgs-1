@@ -1,53 +1,50 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] linuxManualConfig: forbid config errors on aarch64
-Date: Tue, 17 Dec 2024 21:40:08 +0000
-Message-ID: <366004@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] linux/common-config: add missing items for aarch64
+Date: Tue, 17 Dec 2024 21:40:09 +0000
+Message-ID: <366004.patch.1af3b58ddcc8@nixpkgs.nixlore.dev>
+In-Reply-To: <366004@nixpkgs.nixlore.dev>
+References: <366004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366004
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366004/commits/1af3b58ddcc86ccd37135e71e088d056074dd371
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's not a nice experience to wait for a kernel build, only to notice the options you set didn't actually do anything, because Nixpkgs' kernel configuration script just prints a warning if an option that should have been set isn't set in the final kernel config.
-
-Ideally, I think we'd never allow config errors, but we certainly don't have to torelate them for aarch64, when CI for kernel changes can ensure we don't accidentally break the build with x86-specific options.
-
-I've tested that configuration of all mainline kernels still works on aarch64.
-
-Further details of the required config cleanups in the commit messages.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+On x86, these get implictly defined, presumably through dependencies,
+defconfig, etc.  On aarch64, they did not, which generated warnings
+for the options now immediately following them in our config which
+depended on them.
 ---
+ pkgs/os-specific/linux/kernel/common-config.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/366004
-base-commit: 81932cf82a195a0933a9e9aa7fa70c2d35204d06
+diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+index 08b8456bf6e6..2f8077fbb434 100644
+--- a/pkgs/os-specific/linux/kernel/common-config.nix
++++ b/pkgs/os-specific/linux/kernel/common-config.nix
+@@ -106,6 +106,7 @@ let
+       {
+         CPU_FREQ_DEFAULT_GOV_SCHEDUTIL = yes;
+         CPU_FREQ_GOV_SCHEDUTIL = yes;
++        PM_DEBUG = yes;
+         PM_ADVANCED_DEBUG = yes;
+         PM_WAKELOCKS = yes;
+         POWERCAP = yes;
+@@ -282,6 +283,7 @@ let
+         CGROUP_BPF = option yes;
+         CGROUP_NET_PRIO = yes; # Required by systemd
+         IP_ROUTE_VERBOSE = yes;
++        IP_MROUTE = yes;
+         IP_MROUTE_MULTIPLE_TABLES = yes;
+         IP_MULTICAST = yes;
+         IP_MULTIPLE_TABLES = yes;
+@@ -1037,6 +1039,7 @@ let
+         DRAGONRISE_FF = yes;
+         GREENASIA_FF = yes;
+         HOLTEK_FF = yes;
++        INPUT_JOYSTICK = yes;
+         JOYSTICK_PSXPAD_SPI_FF = yes;
+         LOGIG940_FF = yes;
+         NINTENDO_FF = whenAtLeast "5.16" yes;

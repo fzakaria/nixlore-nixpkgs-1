@@ -1,17 +1,51 @@
-From: "Kamillaova" <Kamillaova@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_Nekoray_3.26_=E2=86=92_4.0.1?=
-Date: Tue, 17 Dec 2024 06:46:01 +0000
-Message-ID: <365716.c2547629041@nixpkgs.nixlore.dev>
-In-Reply-To: <365716@nixpkgs.nixlore.dev>
-References: <365716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.blink-compat: init at 2024-12-03
+Date: Tue, 17 Dec 2024 06:46:25 +0000
+Message-ID: <365782.c2547630167@nixpkgs.nixlore.dev>
+In-Reply-To: <365782@nixpkgs.nixlore.dev>
+References: <365782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365716#issuecomment-2547629041
-X-GitHub-Login: Kamillaova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365782#issuecomment-2547630167
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I personally disagree with this. 4.0 removed the xray backend, and the singbox backend is DOGSHIT (and the upstream (singbox) doesn't want to fix its problems)
+## `nixpkgs-review` result
 
-singbox backend is also broken on macos
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 365782`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- vimPlugins.blink-compat
+- vimPluginsUpdater
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- vimPlugins.blink-compat
+- vimPluginsUpdater
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- vimPlugins.blink-compat
+- vimPluginsUpdater
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- vimPlugins.blink-compat
+- vimPluginsUpdater

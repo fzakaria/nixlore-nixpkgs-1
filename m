@@ -1,16 +1,38 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arc-browser: 1.70.0-56062 -> 1.73.0-56815
+Subject: [PATCH 1/1] arc-browser: 1.70.0-56062 -> 1.73.0-56815
 Date: Tue, 17 Dec 2024 15:34:20 +0000
-Message-ID: <365818.c2548775351@nixpkgs.nixlore.dev>
-In-Reply-To: <365818@nixpkgs.nixlore.dev>
-References: <365818@nixpkgs.nixlore.dev>
+Message-ID: <365926.patch.331ca57ba5c0@nixpkgs.nixlore.dev>
+In-Reply-To: <365926@nixpkgs.nixlore.dev>
+References: <365926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365818#issuecomment-2548775351
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365926/commits/331ca57ba5c0672e8cb0d51ea4026ecb6c29acef
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #365926
+Changelog: https://arc.net/e/5358013E-071A-4C95-82C5-F6E4D1F725FA
+(cherry picked from commit 073958ff94811a00729a574fde50bf3bd893f8ee)
+---
+ pkgs/by-name/ar/arc-browser/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ar/arc-browser/package.nix b/pkgs/by-name/ar/arc-browser/package.nix
+index 0ed495eada6d..f1045b0cdb47 100644
+--- a/pkgs/by-name/ar/arc-browser/package.nix
++++ b/pkgs/by-name/ar/arc-browser/package.nix
+@@ -10,11 +10,11 @@
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "arc-browser";
+-  version = "1.70.0-56062";
++  version = "1.73.0-56815";
+ 
+   src = fetchurl {
+     url = "https://releases.arc.net/release/Arc-${finalAttrs.version}.dmg";
+-    hash = "sha256-x+QHlBsZGkmJm05VeZx43XFxpRJR1crLjEqNIQJwitQ=";
++    hash = "sha256-PbYX3p6QFnwDgah6ehHW83uSyC7itLfaE+ECC/mbYAU=";
+   };
+ 
+   nativeBuildInputs = [ undmg ];

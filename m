@@ -1,19 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnomeExtensions.gsconnect: patch also gsconnect-preferences executable script
-Date: Tue, 17 Dec 2024 15:31:53 +0000
-Message-ID: <365869.r2509215482@nixpkgs.nixlore.dev>
-In-Reply-To: <365869@nixpkgs.nixlore.dev>
-References: <365869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.google-cloud-trace: 1.14.1 -> 1.15.0
+Date: Tue, 17 Dec 2024 15:31:57 +0000
+Message-ID: <365833.r2509215640@nixpkgs.nixlore.dev>
+In-Reply-To: <365833@nixpkgs.nixlore.dev>
+References: <365833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365869#pullrequestreview-2509215482
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365833#pullrequestreview-2509215640
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Thanks. Confirmed in a VM that this makes `gnome-extensions prefs gsconnect@andyholmes.github.io` open the preferences dialogue.
-
-Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

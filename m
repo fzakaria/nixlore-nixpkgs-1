@@ -1,31 +1,41 @@
 From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/26] linuxPackages.systemtap: add version and pname
-Date: Tue, 17 Dec 2024 17:50:01 +0000
-Message-ID: <365953.patch.0016f79f876d@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/26] linuxPackages.ajantv2: add pname and version
+Date: Tue, 17 Dec 2024 17:50:02 +0000
+Message-ID: <365953.patch.929f520b7993@nixpkgs.nixlore.dev>
 In-Reply-To: <365953@nixpkgs.nixlore.dev>
 References: <365953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365953/commits/0016f79f876d7227be0cffa88e66d8df727037f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365953/commits/929f520b79932673b1b6d9114c10d58938b03818
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/profiling/systemtap/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/os-specific/linux/ajantv2/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/profiling/systemtap/default.nix b/pkgs/development/tools/profiling/systemtap/default.nix
-index 20a9d6d5d862..b768c92da1f8 100644
---- a/pkgs/development/tools/profiling/systemtap/default.nix
-+++ b/pkgs/development/tools/profiling/systemtap/default.nix
-@@ -30,7 +30,7 @@ runCommand "systemtap-${systemtap-unwrapped.version}"
-     stapBuild = systemtap-unwrapped;
-     nativeBuildInputs = [ makeWrapper ];
-     passthru.tests = { inherit (nixosTests.systemtap) linux_default linux_latest; };
--    inherit (systemtap-unwrapped) meta;
-+    inherit (systemtap-unwrapped) meta version pname;
-   }
-   (
-     ''
+diff --git a/pkgs/os-specific/linux/ajantv2/default.nix b/pkgs/os-specific/linux/ajantv2/default.nix
+index d9e664b1c3d0..ffaa13efbce5 100644
+--- a/pkgs/os-specific/linux/ajantv2/default.nix
++++ b/pkgs/os-specific/linux/ajantv2/default.nix
+@@ -4,8 +4,10 @@
+   kernelModuleMakeFlags,
+   libajantv2,
+ }:
+-stdenv.mkDerivation {
+-  name = "ajantv2-module-${libajantv2.version}-${kernel.version}";
++stdenv.mkDerivation (finalAttrs: {
++  name = "${finalAttrs.version}-${finalAttrs.version}-${kernel.version}";
++  pname = "ajantv2-module";
++  version = libajantv2.version;
+ 
+   inherit (libajantv2) src;
+   sourceRoot = "${libajantv2.src.name}/driver/linux";
+@@ -46,4 +48,4 @@ stdenv.mkDerivation {
+     # FTB for hardened 5.10/5.15 kernels
+     broken = kernel.kernelOlder "6" && kernel.isHardened;
+   };
+-}
++})

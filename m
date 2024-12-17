@@ -1,25 +1,31 @@
-From: "mergify" <mergify@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.blink-compat: init at 2024-12-03
-Date: Tue, 17 Dec 2024 08:46:10 +0000
-Message-ID: <365782.c2547829871@nixpkgs.nixlore.dev>
-In-Reply-To: <365782@nixpkgs.nixlore.dev>
-References: <365782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.bloodyad: 2.1.1 -> 2.1.2
+Date: Tue, 17 Dec 2024 08:46:35 +0000
+Message-ID: <365802.c2547830662@nixpkgs.nixlore.dev>
+In-Reply-To: <365802@nixpkgs.nixlore.dev>
+References: <365802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365782#issuecomment-2547829871
-X-GitHub-Login: mergify
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365802#issuecomment-2547830662
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> queue
+## `nixpkgs-review` result
 
-#### 🛑 The pull request has been removed from the queue `default`
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-The merge conditions cannot be satisfied due to failing checks.
+Command: `nixpkgs-review pr 365802`
 
-You can take a look at `Queue: Embarked in merge queue` check runs for more details.
+---
+### `x86_64-linux`
 
-In case of a failure due to a flaky test, you should first retrigger the CI.
-Then, re-embark the pull request into the merge queue by posting the comment
-`@mergifyio refresh` on the pull request.
+  :white_check_mark: 6 packages built:
+
+- autobloody
+- autobloody.dist
+- python311Packages.bloodyad
+- python311Packages.bloodyad.dist
+- python312Packages.bloodyad
+- python312Packages.bloodyad.dist

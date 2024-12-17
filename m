@@ -1,15 +1,17 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.nidaqmx: 0.5.7 -> 1.0.2
-Date: Mon, 16 Dec 2024 21:03:20 +0000
-Message-ID: <362292.merged.1734383000@nixpkgs.nixlore.dev>
-In-Reply-To: <362292@nixpkgs.nixlore.dev>
-References: <362292@nixpkgs.nixlore.dev>
+Subject: Re: beets: version from command is 2.1.0, while the source is obtained from a GitHub release titled 2.2.0
+Date: Tue, 17 Dec 2024 00:00:08 +0000
+Message-ID: <362527.c2547180299@nixpkgs.nixlore.dev>
+In-Reply-To: <362527@nixpkgs.nixlore.dev>
+References: <362527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362292
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/362527#issuecomment-2547180299
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 53b1fcfb0999a0370658faa7cbc41a71e94389ad.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/cannot-get-beets-package-to-update/57499/4

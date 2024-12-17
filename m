@@ -1,40 +1,19 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Update aider
-Date: Tue, 17 Dec 2024 08:06:06 +0000
-Message-ID: <363275.c2547747241@nixpkgs.nixlore.dev>
-In-Reply-To: <363275@nixpkgs.nixlore.dev>
-References: <363275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] qqsp: init at 1.9, qsp: init at 0-unstable-2024-11-27
+Date: Tue, 17 Dec 2024 10:52:01 +0000
+Message-ID: <363124.rc1888310444@nixpkgs.nixlore.dev>
+In-Reply-To: <363124.patch.3b19250bcc56@nixpkgs.nixlore.dev>
+References: <363124@nixpkgs.nixlore.dev> <363124.patch.3b19250bcc56@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363275#issuecomment-2547747241
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363124#discussion_r1888310444
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -960,11 +960,7 @@
+>      githubId = 16022854;
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 363275`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 15 packages built:
-
-- aider-chat
-- aider-chat.dist
-- open-interpreter (python312Packages.open-interpreter)
-- open-interpreter.dist (python312Packages.open-interpreter.dist)
-- python311Packages.litellm
-- python311Packages.litellm.dist
-- python311Packages.open-interpreter
-- python311Packages.open-interpreter.dist
-- python311Packages.txtai
-- python311Packages.txtai.dist
-- python312Packages.litellm
-- python312Packages.litellm.dist
-- python312Packages.txtai
-- python312Packages.txtai.dist
-- vimPlugins.aider-nvim
+Please revert all formatting changes in this file

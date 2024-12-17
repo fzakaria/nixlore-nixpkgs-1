@@ -1,90 +1,49 @@
-From: "aktaboot" <akhtaboot@protonmail.com>
+From: "lennart-rth" <lennart-rth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bolt: 0.9.7 -> 0.9.8
-Date: Tue, 17 Dec 2024 21:41:25 +0000
-Message-ID: <366006.patch.2ea22a2039af@nixpkgs.nixlore.dev>
-In-Reply-To: <366006@nixpkgs.nixlore.dev>
-References: <366006@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] foxglove-studio: init at 2.18.1
+Date: Tue, 17 Dec 2024 21:43:57 +0000
+Message-ID: <366007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366006/commits/2ea22a2039af8fdc87d859729edd18f2e90de4a5
-X-GitHub-Login: aktaboot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366007
+X-GitHub-Login: lennart-rth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bo/bolt/0001-skip-mkdir.patch | 12 ------------
- pkgs/by-name/bo/bolt/package.nix           | 14 ++++----------
- 2 files changed, 4 insertions(+), 22 deletions(-)
- delete mode 100644 pkgs/by-name/bo/bolt/0001-skip-mkdir.patch
+Adds the [foxglove-studio](https://app.foxglove.dev/) application.
+Its a platform enabling robotics teams to record, process, visualize, and collaborate on multimodal robot data for accelerated development and intelligent iteration.
+It is proprietary and only available as a binary so this is packaged and patched using `patchelf`.
 
-diff --git a/pkgs/by-name/bo/bolt/0001-skip-mkdir.patch b/pkgs/by-name/bo/bolt/0001-skip-mkdir.patch
-deleted file mode 100644
-index 0853bcea9167..000000000000
---- a/pkgs/by-name/bo/bolt/0001-skip-mkdir.patch
-+++ /dev/null
-@@ -1,12 +0,0 @@
--diff --git a/scripts/meson-install.sh b/scripts/meson-install.sh
--index 859ae81..05a1c58 100644
----- a/scripts/meson-install.sh
--+++ b/scripts/meson-install.sh
--@@ -7,5 +7,5 @@ fi
-- 
-- BOLT_DBDIR=$1
-- 
---echo "Creating database dir: ${BOLT_DBDIR}"
---mkdir -p "${DESTDIR}/${BOLT_DBDIR}"
--+# echo "Creating database dir: ${BOLT_DBDIR}"
--+# mkdir -p "${DESTDIR}/${BOLT_DBDIR}"
-diff --git a/pkgs/by-name/bo/bolt/package.nix b/pkgs/by-name/bo/bolt/package.nix
-index c63df50bf2f9..a88bcfb60702 100644
---- a/pkgs/by-name/bo/bolt/package.nix
-+++ b/pkgs/by-name/bo/bolt/package.nix
-@@ -22,26 +22,23 @@
- 
- stdenv.mkDerivation rec {
-   pname = "bolt";
--  version = "0.9.7";
-+  version = "0.9.8";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.freedesktop.org";
-     owner = "bolt";
-     repo = "bolt";
-     rev = version;
--    sha256 = "sha256-6m4Yrev9W5WV4/pptc8tJ4hc6QSC+eJ7BSt2mx33s9U=";
-+    hash = "sha256-sDPipSIT2MJMdsOjOQSB+uOe6KXzVnyAqcQxPPr2NsU=";
-   };
- 
-   patches = [
--    # meson install tries to create /var/lib/boltd
--    ./0001-skip-mkdir.patch
--
-     # Test does not work on ZFS with atime disabled.
-     # Upstream issue: https://gitlab.freedesktop.org/bolt/bolt/-/issues/167
-     (fetchpatch {
-       url = "https://gitlab.freedesktop.org/bolt/bolt/-/commit/c2f1d5c40ad71b20507e02faa11037b395fac2f8.diff";
-       revert = true;
--      sha256 = "6w7ll65W/CydrWAVi/qgzhrQeDv1PWWShulLxoglF+I=";
-+      hash = "sha256-6w7ll65W/CydrWAVi/qgzhrQeDv1PWWShulLxoglF+I=";
-     })
-   ];
- 
-@@ -59,16 +56,13 @@ stdenv.mkDerivation rec {
-     ninja
-     pkg-config
-     glib
--  ] ++ lib.optional (!doCheck) python3;
-+  ];
- 
-   buildInputs = [
-     polkit
-     systemd
-   ];
- 
--  # https://gitlab.freedesktop.org/bolt/bolt/-/issues/181
--  doCheck = false;
--
-   preCheck = ''
-     export LD_LIBRARY_PATH=${umockdev.out}/lib/
-   '';
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/366007
+base-commit: 7a93a619f3c8f7b72766c2e6fb6756de3d23347b

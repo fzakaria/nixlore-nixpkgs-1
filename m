@@ -1,49 +1,135 @@
-From: "lennart-rth" <lennart-rth@users.noreply.github.com>
+From: "Lennart-rth" <80266866+lennart-rth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] foxglove-studio: init at 2.18.1
-Date: Tue, 17 Dec 2024 21:43:57 +0000
-Message-ID: <366007@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] foxglove-studio: init at 2.18.1
+Date: Tue, 17 Dec 2024 21:43:58 +0000
+Message-ID: <366007.patch.1b9ee04dbaf7@nixpkgs.nixlore.dev>
+In-Reply-To: <366007@nixpkgs.nixlore.dev>
+References: <366007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366007/commits/1b9ee04dbaf7b102bf062746717a43fe16ee31e9
 X-GitHub-Login: lennart-rth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds the [foxglove-studio](https://app.foxglove.dev/) application.
-Its a platform enabling robotics teams to record, process, visualize, and collaborate on multimodal robot data for accelerated development and intelligent iteration.
-It is proprietary and only available as a binary so this is packaged and patched using `patchelf`.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/fo/foxglove-studio/package.nix | 110 ++++++++++++++++++++
+ 1 file changed, 110 insertions(+)
+ create mode 100644 pkgs/by-name/fo/foxglove-studio/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/366007
-base-commit: 7a93a619f3c8f7b72766c2e6fb6756de3d23347b
+diff --git a/pkgs/by-name/fo/foxglove-studio/package.nix b/pkgs/by-name/fo/foxglove-studio/package.nix
+new file mode 100644
+index 000000000000..51fff49a2394
+--- /dev/null
++++ b/pkgs/by-name/fo/foxglove-studio/package.nix
+@@ -0,0 +1,110 @@
++{
++  alsa-lib,
++  at-spi2-atk,
++  autoPatchelfHook,
++  cairo,
++  cups,
++  dbus,
++  dpkg,
++  eudev,
++  expat,
++  fetchurl,
++  glib,
++  glibc,
++  gtk3,
++  lib,
++  libdrm,
++  libgcc,
++  libxkbcommon,
++  makeWrapper,
++  mesa,
++  nspr,
++  nss,
++  pango,
++  stdenv,
++  systemd,
++  via,
++  xorg,
++}:
++stdenv.mkDerivation (finalAttrs: {
++  pname = "foxglove-studio";
++  version = "2.18.1";
++
++  src = fetchurl {
++    url = "https://get.foxglove.dev/desktop/v${finalAttrs.version}/foxglove-studio-${finalAttrs.version}-linux-amd64.deb";
++    sha256 = "sha256-vHloPOmrr8HR9Su5s84xohh8uCpbG4D9eEqbp+jPsDc=";
++  };
++
++  nativeBuildInputs = [
++    autoPatchelfHook
++    dpkg
++    makeWrapper
++  ];
++
++  buildInputs = [
++    alsa-lib
++    at-spi2-atk
++    cairo
++    cups
++    dbus
++    eudev
++    expat
++    glib
++    glibc
++    gtk3
++    libdrm
++    libgcc.libgcc
++    libxkbcommon
++    mesa
++    nspr
++    nss
++    pango
++    systemd
++    via
++    xorg.libX11
++    xorg.libXcomposite
++    xorg.libXdamage
++    xorg.libXext
++    xorg.libXfixes
++    xorg.libXrandr
++    xorg.libxcb
++  ];
++
++  preFixup = ''
++    addAutoPatchelfSearchPath "$out/opt/Foxglove Studio/"
++  '';
++
++  unpackPhase = ''
++    dpkg-deb -x $src .
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/bin
++    cp -R usr/share opt $out/
++
++    # fix the path in the desktop file
++    substituteInPlace \
++      $out/share/applications/foxglove-studio.desktop \
++      --replace-fail "/opt/Foxglove Studio/foxglove-studio" "foxglove-studio"
++    # symlink the binary to bin/
++    ln -s "$out/opt/Foxglove Studio/foxglove-studio" $out/bin/foxglove-studio
++
++    runHook postInstall
++  '';
++
++  meta = {
++    homepage = "https://foxglove.dev/";
++    description = "Platform enabling robotics teams to record, process, visualize, and collaborate on multimodal robot data";
++    license = lib.licenses.unfree;
++    downloadPage = "https://foxglove.dev/download";
++    changelog = "https://docs.foxglove.dev/changelog/foxglove/v${finalAttrs.version}";
++    platforms = [
++      "x86_64-linux"
++    ];
++    maintainers = with lib.maintainers; [ lennartrth ];
++    mainProgram = "foxglove-studio";
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++  };
++})

@@ -1,21 +1,27 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zsh-autosuggestions-abbreviations-strategy: init at 1.1.1
-Date: Tue, 17 Dec 2024 21:57:27 +0000
-Message-ID: <365976.rc1889280253@nixpkgs.nixlore.dev>
-In-Reply-To: <365976.patch.0c40b33a4a5b@nixpkgs.nixlore.dev>
-References: <365976@nixpkgs.nixlore.dev> <365976.patch.0c40b33a4a5b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] foxglove-studio: init at 2.18.1
+Date: Tue, 17 Dec 2024 21:58:09 +0000
+Message-ID: <366007.rc1889280893@nixpkgs.nixlore.dev>
+In-Reply-To: <366007.patch.1b9ee04dbaf7@nixpkgs.nixlore.dev>
+References: <366007@nixpkgs.nixlore.dev> <366007.patch.1b9ee04dbaf7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365976#discussion_r1889280253
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366007#discussion_r1889280893
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/zs/zsh-autosuggestions-abbreviations-strategy/package.nix b/pkgs/by-name/zs/zsh-autosuggestions-abbreviations-strategy/package.nix
-> @@ -0,0 +1,31 @@
-> +{
-> +  lib,
-> +  stdenv,
+> diff --git a/pkgs/by-name/fo/foxglove-studio/package.nix b/pkgs/by-name/fo/foxglove-studio/package.nix
+> @@ -0,0 +1,106 @@
+> [...]
+> +      xorg.libXrandr
+> +      xorg.libxcb
+> +    ];
+> +  in ''
+> +    patchelf \
+> +      --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
+> +      --set-rpath "${libPath}:$out/opt/Foxglove Studio/" \
+> +      "$out/opt/Foxglove Studio/foxglove-studio"
 
-This package doesn't need a compiler, use `stdenvNoCC`.
+You could also use `autoPatchelfHook` instead, to make your life a bit easier (add the dependencies to `buildInputs`)

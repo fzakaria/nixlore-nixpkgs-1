@@ -1,17 +1,25 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "charludo" <charludo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clojure-lsp: 2024.08.05-18.16.00 -> 2024.11.08-17.49.29
-Date: Tue, 17 Dec 2024 05:06:23 +0000
-Message-ID: <364549.c2547517414@nixpkgs.nixlore.dev>
-In-Reply-To: <364549@nixpkgs.nixlore.dev>
-References: <364549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pinchflat: init at 2025.3.17, nixos/pinchflat: init
+Date: Tue, 17 Dec 2024 07:20:32 +0000
+Message-ID: <364135.c2547677131@nixpkgs.nixlore.dev>
+In-Reply-To: <364135@nixpkgs.nixlore.dev>
+References: <364135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364549#issuecomment-2547517414
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364135#issuecomment-2547677131
+X-GitHub-Login: charludo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> However I was able to make this work by modifying `nixos/modules/services/misc/pinchflat.nix` line 131 from
+> 
+> ```nix
+> ] ++ lib.attrValues (lib.mapAttrs (name: value: name + "=" + lib.toString value) cfg.extraConfig); 
+> ```
+> to
+> ```nix
+> ] ++ lib.attrValues (lib.mapAttrs (name: value: name + "=" + builtins.toString value) cfg.extraConfig); 
+> ```
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4965
+Oops, yes, thank you for catching this!

@@ -1,48 +1,72 @@
-From: "mergify" <mergify@users.noreply.github.com>
+From: "Tobias Mayer" <tobim@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] merge queue: embarking master (b75e8d6) and #365805 together
-Date: Tue, 17 Dec 2024 09:16:51 +0000
-Message-ID: <365838@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] rabbitmq-c: remove unused inputs, split outputs
+Date: Tue, 17 Dec 2024 09:16:52 +0000
+Message-ID: <365838.patch.4bf5aed68fce@nixpkgs.nixlore.dev>
+In-Reply-To: <365838@nixpkgs.nixlore.dev>
+References: <365838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365838
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365838/commits/4bf5aed68fce791ebb3fa5191012429818bc76d1
 X-GitHub-Login: mergify
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**❌ This pull request has failed checks. [#365805](/NixOS/nixpkgs/pull/365805) will be removed from the queue. ❌**
-
-Branch **master** (b75e8d6) and [#365805](/NixOS/nixpkgs/pull/365805) are embarked together for merge.
-
-This pull request has been created by Mergify to speculatively check the mergeability of [#365805](/NixOS/nixpkgs/pull/365805).
-You don't need to do anything. Mergify will close this pull request automatically when it is complete.
-
-**Required conditions of queue** `default` **for merge:**
-
-- [ ] `check-success=Check`
-- [ ] `check-success=Outpaths (aarch64-darwin)`
-- [ ] `check-success=Outpaths (aarch64-linux)`
-- [ ] `check-success=Outpaths (x86_64-darwin)`
-- [ ] `check-success=Outpaths (x86_64-linux)`
-- [ ] `check-success=Process`
-- [ ] `check-success=Request`
-- [ ] `check-success=nixfmt-check`
-- [ ] `check-success=nixpkgs-vet`
-- [X] `check-success=Attributes`
-- [X] `check-success=editorconfig-check`
-- [X] `check-success=label-pr`
-- [X] `check-success=nix-files-parseable-check`
-
-**Required conditions to stay in the queue:** None
-```yaml
+* Move to finalAttrs pattern
+* Add pkgConfigModules
 ---
-previous_failed_batches: []
-pull_requests:
-  - number: 365805
-...
+ pkgs/by-name/ra/rabbitmq-c/package.nix | 25 +++++++++++++++----------
+ 1 file changed, 15 insertions(+), 10 deletions(-)
 
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/365838
-base-commit: b75e8d6a80b63fe13c526939f2e4d00a2d397147
+diff --git a/pkgs/by-name/ra/rabbitmq-c/package.nix b/pkgs/by-name/ra/rabbitmq-c/package.nix
+index c8db41ed2c1f..925653d66f82 100644
+--- a/pkgs/by-name/ra/rabbitmq-c/package.nix
++++ b/pkgs/by-name/ra/rabbitmq-c/package.nix
+@@ -4,32 +4,37 @@
+   fetchFromGitHub,
+   cmake,
+   openssl,
+-  popt,
+-  xmlto,
++  testers,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "rabbitmq-c";
+   version = "0.15.0";
+ 
++  outputs = [
++    "out"
++    "dev"
++  ];
++
+   src = fetchFromGitHub {
+     owner = "alanxz";
+     repo = "rabbitmq-c";
+-    rev = "v${version}";
++    rev = "v${finalAttrs.version}";
+     hash = "sha256-uOI+YV9aV/LGlSxr75sSii5jQ005smCVe14QAGNpKY8=";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
+-  buildInputs = [
+-    openssl
+-    popt
+-    xmlto
+-  ];
++  buildInputs = [ openssl ];
+ 
+   meta = with lib; {
+     description = "RabbitMQ C AMQP client library";
+     homepage = "https://github.com/alanxz/rabbitmq-c";
+     license = licenses.mit;
+     platforms = platforms.unix;
++    pkgConfigModules = [ "librabbitmq" ];
++  };
++
++  passthru = {
++    tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+   };
+-}
++})

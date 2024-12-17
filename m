@@ -1,39 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "commiterate" <commiterate@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.pyvex: 9.2.132 -> 9.2.133
-Date: Tue, 17 Dec 2024 18:21:41 +0000
-Message-ID: <365958.patch.9875127944bc@nixpkgs.nixlore.dev>
-In-Reply-To: <365958@nixpkgs.nixlore.dev>
-References: <365958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amazon-ec2-metadata-mock: init at 1.13.0
+Date: Tue, 17 Dec 2024 18:22:27 +0000
+Message-ID: <365690.rc1889018423@nixpkgs.nixlore.dev>
+In-Reply-To: <365690.rc1887603455@nixpkgs.nixlore.dev>
+References: <365690@nixpkgs.nixlore.dev> <365690.rc1887603455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365958/commits/9875127944bcef0fa50335db08873999174dc35a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365690#discussion_r1889018423
+X-GitHub-Login: commiterate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyvex/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/am/amazon-ec2-metadata-mock/package.nix b/pkgs/by-name/am/amazon-ec2-metadata-mock/package.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +
+> +  vendorHash = "sha256-jRJX4hvfRuhR5TlZe7LsXaOlUCwmQGem2QKlX3vuk8c=";
+> +
+> +  subPackages = [ "cmd/" ];
+> +
+> +  postBuild = ''
+> +    mv "$GOPATH/bin/cmd" "$GOPATH/bin/$mainProgram"
+> +  '';
 
-diff --git a/pkgs/development/python-modules/pyvex/default.nix b/pkgs/development/python-modules/pyvex/default.nix
-index f52655da16b7..cd719047b6a7 100644
---- a/pkgs/development/python-modules/pyvex/default.nix
-+++ b/pkgs/development/python-modules/pyvex/default.nix
-@@ -13,14 +13,14 @@
- 
- buildPythonPackage rec {
-   pname = "pyvex";
--  version = "9.2.132";
-+  version = "9.2.133";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.11";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-0/kiZLRkhWrMA74XILwrBtR45PMrypi3HqEt5UiVR/0=";
-+    hash = "sha256-uFoMI8byPyjwpQhruh8Hpk9MF8PZBkTvqbXemUHDWqs=";
-   };
- 
-   build-system = [ setuptools ];
+We can merge the current PR as is. I have no idea when upstream will pull the change so I'd rather not wait on it.
+
+We have an AWS person in the Matrix channel so we can ask them to ping people directly if needed.
+
+I'll mess with my PR a bit more to make sure the Nix builds work.

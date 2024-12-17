@@ -1,17 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] yt-dlp: 2024.12.6 -> 2024.12.13
-Date: Tue, 17 Dec 2024 16:38:25 +0000
-Message-ID: <365707.r2509452401@nixpkgs.nixlore.dev>
+Date: Tue, 17 Dec 2024 16:39:01 +0000
+Message-ID: <365707.c2548982473@nixpkgs.nixlore.dev>
 In-Reply-To: <365707@nixpkgs.nixlore.dev>
 References: <365707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365707#pullrequestreview-2509452401
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365707#issuecomment-2548982473
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+dupe of #364939

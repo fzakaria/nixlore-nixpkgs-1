@@ -1,15 +1,15 @@
-From: "uncenter" <uncenter@users.noreply.github.com>
+From: "rupurt" <rupurt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zed-editor CLI does not work on darwin
-Date: Tue, 17 Dec 2024 15:15:16 +0000
-Message-ID: <365465.closed.1734448516@nixpkgs.nixlore.dev>
-In-Reply-To: <365465@nixpkgs.nixlore.dev>
-References: <365465@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Rill
+Date: Tue, 17 Dec 2024 15:37:48 +0000
+Message-ID: <365269.c2548784445@nixpkgs.nixlore.dev>
+In-Reply-To: <365269@nixpkgs.nixlore.dev>
+References: <365269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365465
-X-GitHub-Login: uncenter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365269#issuecomment-2548784445
+X-GitHub-Login: rupurt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+My bad @pluiedev. Didn't check before :cry:

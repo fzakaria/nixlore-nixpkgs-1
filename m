@@ -1,31 +1,29 @@
-From: "jackyliu16" <jackyliu16@users.noreply.github.com>
+From: "Yarny0" <Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] twitch-hls-client: init at 1.3.13
-Date: Tue, 17 Dec 2024 16:05:19 +0000
-Message-ID: <365656.rc1888800628@nixpkgs.nixlore.dev>
-In-Reply-To: <365656.patch.ca27d0ff2802@nixpkgs.nixlore.dev>
-References: <365656@nixpkgs.nixlore.dev> <365656.patch.ca27d0ff2802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pv: 1.9.7 -> 1.9.15
+Date: Tue, 17 Dec 2024 16:05:32 +0000
+Message-ID: <365683.c2548885816@nixpkgs.nixlore.dev>
+In-Reply-To: <365683@nixpkgs.nixlore.dev>
+References: <365683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365656#discussion_r1888800628
-X-GitHub-Login: jackyliu16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365683#issuecomment-2548885816
+X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tw/twitch-hls-client/package.nix b/pkgs/by-name/tw/twitch-hls-client/package.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +    hash = "sha256-ja2pFmJNFfNMaNlkgvfxCFYyuVup6CgIEhnbzyk/kro=";
-> +  };
-> +
-> +  cargoHash = "sha256-XL/LSEhWZB7p9wgisKcGWDknEvNNFje5WLQazS1730o=";
-> +
-> +  buildInputs = lib.optionals stdenv.isDarwin [
-> +    darwin.apple_sdk.frameworks.Security
-> +  ];
+#### Review per https://github.com/NixOS/nixpkgs/tree/3566ab7246670a43abd2ffa913cc62dad9cdf7d5/pkgs#package-updates
 
-There is a issue that package maintainer's doesn't think this package should be support in Darwin. I'm not sure if this operation is correct.
+##### Reviewed points
 
-https://github.com/2bc4/twitch-hls-client/blob/4d1b6fe71d18f7c7dbceea04a99c98db16cd0d0b/nix/default.nix#L48
+- [x] package name fits guidelines
+- [x] package version fits guidelines
+- [x] package builds on x86-64
+- [x] executables tested on x86-64
+- [ ] all depending packages build
+- [ ] ~~patches have a comment describing either the upstream URL or a reason why the patch wasn't upstreamed~~
+- [ ] ~~patches that are remotely available are fetched rather than vendored~~
 
-And by the ways, consider that the package maintainer is already packing itself, should this still be contains in nixpkgs?  @wrvsrx
+##### Comments
+
+Tested `pv` -- after cherry-picking onto [a recent `nixos-unstable`](https://github.com/NixOS/nixpkgs/commit/3566ab7246670a43abd2ffa913cc62dad9cdf7d5) -- with default behaviour, and also two `pv`'s with `-cN`: Looks reasonable!  I approve, can be merged.

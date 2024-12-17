@@ -1,47 +1,25 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opengist: 1.8.3 -> 1.8.4
-Date: Tue, 17 Dec 2024 14:10:49 +0000
-Message-ID: <365507.c2548564807@nixpkgs.nixlore.dev>
-In-Reply-To: <365507@nixpkgs.nixlore.dev>
-References: <365507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/30] [24.11] Backport gnome updates/fixes
+Date: Tue, 17 Dec 2024 14:12:34 +0000
+Message-ID: <365374.rc1888590969@nixpkgs.nixlore.dev>
+In-Reply-To: <365374.patch.413ca19c62a2@nixpkgs.nixlore.dev>
+References: <365374@nixpkgs.nixlore.dev> <365374.patch.413ca19c62a2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365507#issuecomment-2548564807
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365374#discussion_r1888590969
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/gn/gnome-maps/package.nix b/pkgs/by-name/gn/gnome-maps/package.nix
+> @@ -68,6 +69,13 @@ stdenv.mkDerivation (finalAttrs: {
+>      libsoup_3
+>    ];
+>  
+> +  mesonFlags = [
+> +    "--cross-file=${writeText "crossfile.ini" ''
+> +      [binaries]
+> +      gjs = '${lib.getExe gjs}'
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 365507`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- opengist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- opengist
-
----
-### `x86_64-darwin`
-
-  :x: 1 package failed to build:
-
-- opengist
-
----
-### `aarch64-darwin`
-
-  :x: 1 package failed to build:
-
-- opengist
+The eval error is because of this depends on 240d44bc7475f.

@@ -1,17 +1,19 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python312Packages.markitdown: init at 0-unstable-2024-12-18
-Date: Tue, 17 Dec 2024 23:00:51 +0000
-Message-ID: <365681.c2549834249@nixpkgs.nixlore.dev>
-In-Reply-To: <365681@nixpkgs.nixlore.dev>
-References: <365681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] nixos-rebuild-ng: add --add-root in nix.remote_build
+Date: Tue, 17 Dec 2024 23:02:46 +0000
+Message-ID: <365592.c2549839007@nixpkgs.nixlore.dev>
+In-Reply-To: <365592@nixpkgs.nixlore.dev>
+References: <365592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365681#issuecomment-2549834249
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365592#issuecomment-2549839007
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff-wise LGTM
+> Are you searching for something else in particular? Let me know if I can help.
 
-Running final nixpkgs-review on https://github.com/lucasew/nixcfg/actions/runs/12382905002/job/34564584179
+No, just want to double check that everything worked as expected.
+
+Thanks, that was useful.

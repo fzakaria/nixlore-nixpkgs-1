@@ -1,59 +1,42 @@
 From: "WilliButz" <willibutz@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/repart-verity-store: set supportedFilesystems, drop fileSystems entry from test
-Date: Tue, 17 Dec 2024 16:24:17 +0000
-Message-ID: <365935.patch.840474435272@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/repart-verity-store: use mkDefault for partition types
+Date: Tue, 17 Dec 2024 16:24:18 +0000
+Message-ID: <365935.patch.685d9fe348f0@nixpkgs.nixlore.dev>
 In-Reply-To: <365935@nixpkgs.nixlore.dev>
 References: <365935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365935/commits/840474435272a8e2648371df3517d82ad2c789f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365935/commits/685d9fe348f00e71584a27cc841b8058e6cbee3f
 X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `/usr` entry in `fileSystems` is superfluous and currently
-interferes with the systemd generator. Dropping the `fileSystem` entry
-requires making the appropriate module explicitly available in initrd.
+This makes it a bit easier to switch between using the default usr
+veritysetup generator or the nix-store veritysetup generator.
 ---
- nixos/modules/image/repart-verity-store.nix         | 8 +++++++-
- nixos/tests/appliance-repart-image-verity-store.nix | 7 -------
- 2 files changed, 7 insertions(+), 8 deletions(-)
+ nixos/modules/image/repart-verity-store.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/nixos/modules/image/repart-verity-store.nix b/nixos/modules/image/repart-verity-store.nix
-index 953a5997c5fd..9e8a4b7f85ba 100644
+index 9e8a4b7f85ba..15d0ce88872f 100644
 --- a/nixos/modules/image/repart-verity-store.nix
 +++ b/nixos/modules/image/repart-verity-store.nix
-@@ -81,7 +81,13 @@ in
-   };
- 
-   config = lib.mkIf cfg.enable {
--    boot.initrd.systemd.dmVerity.enable = true;
-+    boot.initrd = {
-+      systemd.dmVerity.enable = true;
-+      supportedFilesystems = {
-+        ${config.image.repart.partitions.${cfg.partitionIds.store}.repartConfig.Format} =
-+          lib.mkDefault true;
-+      };
-+    };
- 
+@@ -92,7 +92,7 @@ in
      image.repart.partitions = {
        # dm-verity hash partition
-diff --git a/nixos/tests/appliance-repart-image-verity-store.nix b/nixos/tests/appliance-repart-image-verity-store.nix
-index 3834d0a468ab..ef0fda4f780d 100644
---- a/nixos/tests/appliance-repart-image-verity-store.nix
-+++ b/nixos/tests/appliance-repart-image-verity-store.nix
-@@ -29,13 +29,6 @@
-           options = [ "mode=0755" ];
-         };
- 
--        "/usr" = {
--          device = "/dev/mapper/usr";
--          # explicitly mount it read-only otherwise systemd-remount-fs will fail
--          options = [ "ro" ];
--          fsType = config.image.repart.partitions.${partitionIds.store}.repartConfig.Format;
--        };
--
-         # bind-mount the store
-         "/nix/store" = {
-           device = "/usr/nix/store";
+       ${cfg.partitionIds.store-verity}.repartConfig = {
+-        Type = partitionTypes.usr-verity;
++        Type = lib.mkDefault partitionTypes.usr-verity;
+         Verity = "hash";
+         VerityMatchKey = lib.mkDefault verityMatchKey;
+         Label = lib.mkDefault "store-verity";
+@@ -101,7 +101,7 @@ in
+       ${cfg.partitionIds.store} = {
+         storePaths = [ config.system.build.toplevel ];
+         repartConfig = {
+-          Type = partitionTypes.usr;
++          Type = lib.mkDefault partitionTypes.usr;
+           Verity = "data";
+           Format = lib.mkDefault "erofs";
+           VerityMatchKey = lib.mkDefault verityMatchKey;

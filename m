@@ -1,27 +1,18 @@
-From: "marvinvogt" <marvinvogt@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hanko: init at 0.5.2
-Date: Tue, 17 Dec 2024 22:10:37 +0000
-Message-ID: <366005.rc1889294317@nixpkgs.nixlore.dev>
-In-Reply-To: <366005.rc1889272811@nixpkgs.nixlore.dev>
-References: <366005@nixpkgs.nixlore.dev> <366005.rc1889272811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] immich: 1.122.3 -> 1.123.0
+Date: Tue, 17 Dec 2024 22:12:16 +0000
+Message-ID: <365957.c2549750524@nixpkgs.nixlore.dev>
+In-Reply-To: <365957@nixpkgs.nixlore.dev>
+References: <365957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366005#discussion_r1889294317
-X-GitHub-Login: marvinvogt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365957#issuecomment-2549750524
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ha/hanko/package.nix b/pkgs/by-name/ha/hanko/package.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +    installManPage assets/manpages/*.1
-> +
-> +    installShellCompletion assets/completions/hanko.bash
-> +    installShellCompletion assets/completions/_hanko
-> +    installShellCompletion assets/completions/hanko.fish
-> +  '';
-> +
-> +  meta = with lib; {
+> I think most of the recent PRs have not been backported to 24.11 yet.
 
-My bad, didn't realize I wasn't actually using it at all, thanks for the link.
+Feel free to apply to appropriate labels. I don't care much about 24.11.
+I'm also not even sure a backport is appropriate since these might be seen as breaking changes.

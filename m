@@ -1,17 +1,15 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] catppuccin-discord: init at 0-unstable-2024-12-08
-Date: Tue, 17 Dec 2024 08:40:42 +0000
-Message-ID: <365773.r2508190115@nixpkgs.nixlore.dev>
-In-Reply-To: <365773@nixpkgs.nixlore.dev>
-References: <365773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.blink-compat: init at 2024-12-03
+Date: Tue, 17 Dec 2024 08:41:15 +0000
+Message-ID: <365782.c2547819652@nixpkgs.nixlore.dev>
+In-Reply-To: <365782@nixpkgs.nixlore.dev>
+References: <365782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365773#pullrequestreview-2508190115
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365782#issuecomment-2547819652
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: fufexan <fufexan@users.noreply.github.com>
+@mergifyio refresh

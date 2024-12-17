@@ -1,29 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] postfixadmin: 3.3.13 -> 3.3.15
-Date: Tue, 17 Dec 2024 22:41:08 +0000
-Message-ID: <362517.rc1889325616@nixpkgs.nixlore.dev>
-In-Reply-To: <362517.patch.622033733c68@nixpkgs.nixlore.dev>
-References: <362517@nixpkgs.nixlore.dev> <362517.patch.622033733c68@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/acme: fix cert ownership assert message
+Date: Tue, 17 Dec 2024 23:19:03 +0000
+Message-ID: <362271.c2549864747@nixpkgs.nixlore.dev>
+In-Reply-To: <362271@nixpkgs.nixlore.dev>
+References: <362271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362517#discussion_r1889325616
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362271#issuecomment-2549864747
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/po/postfixadmin/package.nix b/pkgs/by-name/po/postfixadmin/package.nix
-> @@ -1,30 +1,48 @@
-> [...]
->    src = fetchFromGitHub {
-> -    owner = pname;
-> -    repo = pname;
-> -    rev = "${pname}-${version}";
-> -    sha256 = "sha256-46bc34goAcRvaiyW7z0AvIcd8n61TL6vgLQ+y7nNKBQ=";
-> +    owner = "postfixadmin";
-> +    repo = "postfixadmin";
-> +    rev = "refs/tags/postfixadmin-${finalAttrs.version}";
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-```suggestion
-    tags = "postfixadmin-${finalAttrs.version}";
-```
+https://discourse.nixos.org/t/recently-mk-cert-ownership-assertion-nix-added-assertions-triggering-build-failure-for-nginx-managed-certs/57368/2

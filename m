@@ -1,69 +1,51 @@
-From: "Colin" <colin@uninsane.org>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnome-user-share: fix cross compilation
-Date: Tue, 17 Dec 2024 08:06:25 +0000
-Message-ID: <365810.patch.7136bb1158df@nixpkgs.nixlore.dev>
-In-Reply-To: <365810@nixpkgs.nixlore.dev>
-References: <365810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.fastcore: 1.7.26 -> 1.7.27
+Date: Tue, 17 Dec 2024 08:10:51 +0000
+Message-ID: <365644.c2547756839@nixpkgs.nixlore.dev>
+In-Reply-To: <365644@nixpkgs.nixlore.dev>
+References: <365644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365810/commits/7136bb1158dfa46d3b02ba050ad31f6351c0826e
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365644#issuecomment-2547756839
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gn/gnome-user-share/package.nix | 19 ++++++++++++++-----
- 1 file changed, 14 insertions(+), 5 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gn/gnome-user-share/package.nix b/pkgs/by-name/gn/gnome-user-share/package.nix
-index 5a281dbe7828..013174691c91 100644
---- a/pkgs/by-name/gn/gnome-user-share/package.nix
-+++ b/pkgs/by-name/gn/gnome-user-share/package.nix
-@@ -1,6 +1,7 @@
- {
-   stdenv,
-   lib,
-+  buildPackages,
-   gettext,
-   meson,
-   ninja,
-@@ -28,11 +29,17 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-H6wbuIAN+kitnD4ZaQ9+EOZ6T5lNnLF8rh0b3/yRRLo=";
-   };
- 
--  preConfigure = ''
--    sed -e 's,^LoadModule dnssd_module.\+,LoadModule dnssd_module ${mod_dnssd}/modules/mod_dnssd.so,' \
--      -e 's,''${HTTP_MODULES_PATH},${apacheHttpd}/modules,' \
--      -i data/dav_user_2.4.conf
--  '';
-+  preConfigure =
-+    ''
-+      sed -e 's,^LoadModule dnssd_module.\+,LoadModule dnssd_module ${mod_dnssd}/modules/mod_dnssd.so,' \
-+        -e 's,''${HTTP_MODULES_PATH},${apacheHttpd}/modules,' \
-+        -i data/dav_user_2.4.conf
-+    ''
-+    + lib.optionalString (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-+      substituteInPlace meson.build --replace-fail \
-+        "run_command([httpd, '-v']" \
-+        "run_command(['${stdenv.hostPlatform.emulator buildPackages}', httpd, '-v']"
-+    '';
- 
-   mesonFlags = [
-     "-Dhttpd=${apacheHttpd.out}/bin/httpd"
-@@ -45,6 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
-     meson
-     ninja
-     gettext
-+    glib # for glib-compile-schemas
-     itstool
-     libxml2
-     wrapGAppsNoGuiHook
-@@ -56,6 +64,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   doCheck = true;
-+  strictDeps = true;
- 
-   passthru = {
-     updateScript = gnome.updateScript {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 365644`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 26 packages built:
+
+- ghdorker
+- ghdorker.dist
+- python311Packages.execnb
+- python311Packages.execnb.dist
+- python311Packages.fastai
+- python311Packages.fastai.dist
+- python311Packages.fastcore
+- python311Packages.fastcore.dist
+- python311Packages.fastdownload
+- python311Packages.fastdownload.dist
+- python311Packages.ghapi
+- python311Packages.ghapi.dist
+- python311Packages.nbdev
+- python311Packages.nbdev.dist
+- python312Packages.execnb
+- python312Packages.execnb.dist
+- python312Packages.fastai
+- python312Packages.fastai.dist
+- python312Packages.fastcore
+- python312Packages.fastcore.dist
+- python312Packages.fastdownload
+- python312Packages.fastdownload.dist
+- python312Packages.ghapi
+- python312Packages.ghapi.dist
+- python312Packages.nbdev
+- python312Packages.nbdev.dist

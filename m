@@ -1,29 +1,27 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lib.systems: introduce toolchain, cc, and bintools attributes
-Date: Tue, 17 Dec 2024 05:15:05 +0000
-Message-ID: <365057.c2547525620@nixpkgs.nixlore.dev>
-In-Reply-To: <365057@nixpkgs.nixlore.dev>
-References: <365057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/doc: update the status of Intel Graphics
+Date: Tue, 17 Dec 2024 06:48:44 +0000
+Message-ID: <365448.rc1887984245@nixpkgs.nixlore.dev>
+In-Reply-To: <365448.rc1886905581@nixpkgs.nixlore.dev>
+References: <365448@nixpkgs.nixlore.dev> <365448.rc1886905581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365057#issuecomment-2547525620
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365448#discussion_r1887984245
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It’s currently `cctools`, but I’m suggesting it ought to be `ld64` since that’s the actual linker being used.
+> diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
+> @@ -1020,26 +1020,10 @@ self: super:
+> [...]
+> -    meta = attrs.meta // {
+> -      platforms = ["i686-linux" "x86_64-linux"];
+> -    };
+> -  });
+> +  xf86videointel = throw ''
+> +    xf86videointel has been removed as the package is unmaintained and the driver is no longer functional.
+> +    Please remove "intel" from `services.xserver.videoDrivers` and switch to the "modesetting" driver.
+> +  ''; # Added 2024-12-16;
 
-Oh gotcha
-
-> Given that there are other linkers available for Darwin (such as `lld` and `emerald`), it would be nice if changing the linker also worked for Darwin
-
-Yeah, I can make that happen once I start making the linker attribute work separately from bintools in my follow up PR.
-
-> I assume changing `cc` to `gcc` is also expected to work?
-
-It should, I'm not sure whether it actually does work as intended.
-
-> Is that potentially an alternative to using `gccStdenv`?
-
-It can be, it applies through everything using `stdenv` rather than an explicit stdenv.
+Should we also delete all the other DDXes while we're at it? I highly doubt anyone wants to use or maintain them.

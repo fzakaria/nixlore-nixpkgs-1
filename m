@@ -1,48 +1,31 @@
-From: "mergify" <mergify@users.noreply.github.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] merge queue: embarking staging-next (4c90bb5) and #365762 together
-Date: Tue, 17 Dec 2024 09:10:15 +0000
-Message-ID: <365832@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vim.section.md: fix typo
+Date: Tue, 17 Dec 2024 09:10:16 +0000
+Message-ID: <365832.patch.678d7d43082e@nixpkgs.nixlore.dev>
+In-Reply-To: <365832@nixpkgs.nixlore.dev>
+References: <365832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365832
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365832/commits/678d7d43082e9830e83b4cac693371a536b935f3
 X-GitHub-Login: mergify
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**🎉 This pull request has been checked successfully and will be merged soon. 🎉**
-
-Branch **staging-next** (4c90bb5) and [#365762](/NixOS/nixpkgs/pull/365762) are embarked together for merge.
-
-This pull request has been created by Mergify to speculatively check the mergeability of [#365762](/NixOS/nixpkgs/pull/365762).
-You don't need to do anything. Mergify will close this pull request automatically when it is complete.
-
-**Required conditions of queue** `default` **for merge:**
-
-- [X] `check-success=Attributes`
-- [X] `check-success=Check`
-- [X] `check-success=Outpaths (aarch64-darwin)`
-- [X] `check-success=Outpaths (aarch64-linux)`
-- [X] `check-success=Outpaths (x86_64-darwin)`
-- [X] `check-success=Outpaths (x86_64-linux)`
-- [X] `check-success=Process`
-- [X] `check-success=Request`
-- [X] `check-success=editorconfig-check`
-- [X] `check-success=label-pr`
-- [X] `check-success=nix-files-parseable-check`
-- [X] `check-success=nixfmt-check`
-- [X] `check-success=nixpkgs-vet`
-
-**Required conditions to stay in the queue:** None
-```yaml
 ---
-previous_failed_batches: []
-pull_requests:
-  - number: 365762
-...
+ doc/languages-frameworks/vim.section.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/365832
-base-commit: 4c90bb551c13f308a9798f0f0d5f1fa2bbf6e2df
+diff --git a/doc/languages-frameworks/vim.section.md b/doc/languages-frameworks/vim.section.md
+index 7b3522af17c8..0b5c26ef44a0 100644
+--- a/doc/languages-frameworks/vim.section.md
++++ b/doc/languages-frameworks/vim.section.md
+@@ -241,7 +241,7 @@ It accepts a single string for a module, or a list of module strings to test.
+ - `nvimRequireCheck = MODULE;`
+ - `nvimRequireCheck = [ MODULE1 MODULE2 ];`
+ 
+-When `neovimRequireCheck` is not specified, we will search the plugin's directory for lua modules to attempt loading. This quick smoke test can catch obvious dependency errors that might be missed.
++When `nvimRequireCheck` is not specified, we will search the plugin's directory for lua modules to attempt loading. This quick smoke test can catch obvious dependency errors that might be missed.
+ The check hook will fail the build if any failures are detected to encourage inspecting the logs to identify potential issues.
+ 
+ If you would like to only check a specific module, this can be manually added through plugin definition overrides in the [overrides.nix](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/editors/vim/plugins/overrides.nix).

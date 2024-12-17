@@ -1,30 +1,36 @@
-From: "Ryan Hendrickson" <ryan.hendrickson@alum.mit.edu>
+From: "orvitpng" <orvitpng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tor-browser: fix desktop icon
-Date: Tue, 17 Dec 2024 04:23:24 +0000
-Message-ID: <365780.patch.1ea74e68c802@nixpkgs.nixlore.dev>
-In-Reply-To: <365780@nixpkgs.nixlore.dev>
-References: <365780@nixpkgs.nixlore.dev>
+Subject: Package request: polymc
+Date: Tue, 17 Dec 2024 04:23:25 +0000
+Message-ID: <365781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365780/commits/1ea74e68c8024ac8a316164e2991c0a1dd99cf5f
-X-GitHub-Login: rhendric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365781
+X-GitHub-Login: orvitpng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/to/tor-browser/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+## Project description
 
-diff --git a/pkgs/by-name/to/tor-browser/package.nix b/pkgs/by-name/to/tor-browser/package.nix
-index 8803c3a05704..fb77c43d3066 100644
---- a/pkgs/by-name/to/tor-browser/package.nix
-+++ b/pkgs/by-name/to/tor-browser/package.nix
-@@ -199,6 +199,7 @@ lib.warnIf (useHardenedMalloc != null)
-             "x-scheme-handler/http"
-             "x-scheme-handler/https"
-           ];
-+          startupWMClass = "Tor Browser";
-         })
-       ];
- 
+PolyMC is a Minecraft client launcher and fork of MultiMC that allows you to easily manage multiple installations of Minecraft at once.
+
+## Metadata
+
+* homepage URL: https://polymc.org/
+* source URL: https://github.com/PolyMC/PolyMC
+* license: GPL 3
+* platforms: linux, darwin
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/365781

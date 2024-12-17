@@ -1,51 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "mergify" <mergify@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.blink-cmp-copilot: init at 2024-12-16
-Date: Tue, 17 Dec 2024 06:47:10 +0000
-Message-ID: <365783.c2547631416@nixpkgs.nixlore.dev>
-In-Reply-To: <365783@nixpkgs.nixlore.dev>
-References: <365783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.blink-compat: init at 2024-12-03
+Date: Tue, 17 Dec 2024 06:47:12 +0000
+Message-ID: <365782.c2547631459@nixpkgs.nixlore.dev>
+In-Reply-To: <365782@nixpkgs.nixlore.dev>
+References: <365782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365783#issuecomment-2547631416
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365782#issuecomment-2547631459
+X-GitHub-Login: mergify
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> queue
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+#### ☑️ The pull request will automatically be requeued
 
-Command: `nixpkgs-review pr 365783`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- vimPlugins.blink-cmp-copilot
-- vimPluginsUpdater
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- vimPlugins.blink-cmp-copilot
-- vimPluginsUpdater
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- vimPlugins.blink-cmp-copilot
-- vimPluginsUpdater
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- vimPlugins.blink-cmp-copilot
-- vimPluginsUpdater
+Merge queue reset: an external action moved the base branch head to 2e08570f2d36e63bf9c7c3b3e374c92f707489a4

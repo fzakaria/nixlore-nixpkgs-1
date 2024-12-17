@@ -1,40 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jackyliu16" <jackyliu16@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] edencommon: 2026.07.27.00 -> 2026.12.07.00
-Date: Tue, 17 Dec 2024 16:02:27 +0000
-Message-ID: <365932.patch.a8dfa8907395@nixpkgs.nixlore.dev>
-In-Reply-To: <365932@nixpkgs.nixlore.dev>
-References: <365932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] twitch-hls-client: init at 1.3.13
+Date: Tue, 17 Dec 2024 16:05:19 +0000
+Message-ID: <365656.rc1888800628@nixpkgs.nixlore.dev>
+In-Reply-To: <365656.patch.ca27d0ff2802@nixpkgs.nixlore.dev>
+References: <365656@nixpkgs.nixlore.dev> <365656.patch.ca27d0ff2802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365932/commits/a8dfa89073959e5eda61e322aa25815b57505e42
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365656#discussion_r1888800628
+X-GitHub-Login: jackyliu16
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ed/edencommon/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/tw/twitch-hls-client/package.nix b/pkgs/by-name/tw/twitch-hls-client/package.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +    hash = "sha256-ja2pFmJNFfNMaNlkgvfxCFYyuVup6CgIEhnbzyk/kro=";
+> +  };
+> +
+> +  cargoHash = "sha256-XL/LSEhWZB7p9wgisKcGWDknEvNNFje5WLQazS1730o=";
+> +
+> +  buildInputs = lib.optionals stdenv.isDarwin [
+> +    darwin.apple_sdk.frameworks.Security
+> +  ];
 
-diff --git a/pkgs/by-name/ed/edencommon/package.nix b/pkgs/by-name/ed/edencommon/package.nix
-index 7fabc61feba9..5f4761042f04 100644
---- a/pkgs/by-name/ed/edencommon/package.nix
-+++ b/pkgs/by-name/ed/edencommon/package.nix
-@@ -20,7 +20,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "edencommon";
--  version = "2026.07.27.00";
-+  version = "2026.12.07.00";
- 
-   outputs = [
-     "out"
-@@ -31,7 +31,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "facebookexperimental";
-     repo = "edencommon";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-RcLdBurFB4Zk479EHeGZHdNKvSMO1M54HDbxHVEFa7Y=";
-+    hash = "sha256-jDaWy+O+bcPuMBIyrjgM7bbp/DzQxo6B8jzbh6qDEsY=";
-   };
- 
-   nativeBuildInputs = [
+There is a issue that package maintainer's doesn't think this package should be support in Darwin. I'm not sure if this operation is correct.
+
+https://github.com/2bc4/twitch-hls-client/blob/4d1b6fe71d18f7c7dbceea04a99c98db16cd0d0b/nix/default.nix#L48
+
+And by the ways, consider that the package maintainer is already packing itself, should this still be contains in nixpkgs?  @wrvsrx

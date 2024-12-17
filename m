@@ -1,17 +1,28 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] powershell-editor-services: init at 4.1.0
-Date: Tue, 17 Dec 2024 12:02:26 +0000
-Message-ID: <365312.c2548273513@nixpkgs.nixlore.dev>
-In-Reply-To: <365312@nixpkgs.nixlore.dev>
-References: <365312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opengist: 1.8.3 -> 1.8.4
+Date: Tue, 17 Dec 2024 12:11:09 +0000
+Message-ID: <365507.rc1888413130@nixpkgs.nixlore.dev>
+In-Reply-To: <365507.rc1888390502@nixpkgs.nixlore.dev>
+References: <365507@nixpkgs.nixlore.dev> <365507.rc1888390502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365312#issuecomment-2548273513
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365507#discussion_r1888413130
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/op/opengist/package.nix b/pkgs/by-name/op/opengist/package.nix
+> @@ -11,25 +11,17 @@
+> [...]
+>    # finalAttrs when 🥺 (buildGoModule does not support them)
+>    # https://github.com/NixOS/nixpkgs/issues/273815
+> -  version = "1.8.3";
+> +  version = "1.8.4";
+>    src = fetchFromGitHub {
+>      owner = "thomiceli";
+>      repo = "opengist";
+>      rev = "v${version}";
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4966
+changed it to use tag.
+changelog.md is fine, no? it is up to date.

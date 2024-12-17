@@ -1,28 +1,21 @@
-From: "pete-murphy" <pete-murphy@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] postgresql: improve fake pg_config in default output
-Date: Tue, 17 Dec 2024 18:53:32 +0000
-Message-ID: <341421.c2549335570@nixpkgs.nixlore.dev>
+Date: Tue, 17 Dec 2024 19:01:58 +0000
+Message-ID: <341421.c2549367605@nixpkgs.nixlore.dev>
 In-Reply-To: <341421@nixpkgs.nixlore.dev>
 References: <341421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341421#issuecomment-2549335570
-X-GitHub-Login: pete-murphy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341421#issuecomment-2549367605
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK I was able to get the real `pg_config` on my `PATH` by making this change
-```diff
-  environment.systemPackages = [
--   pkgs.postgresql_14
-+   pkgs.postgresql_14.dev
-  ];
-```
-in my (`nix-darwin`) `flake.nix`. 
+Hmm.. so the fake pg_config in the default output is needed to make the pg_config in the -dev output work.
 
-But if I try to add
-```
-services.postgresql.enable = true;
-```
-then `pg_config` again resolves to the fake `pg_config`. I'm not very adept at Nix so maybe the combination of `services.postgresql.enable = true;` and `systemPackages = [ pkgs.postgresql.dev ];` doesn't make sense. In any case, thanks for pointing me in the right direction, I'll try to troubleshoot in another forum.
+But it seems in this case it's an "installation" problem. I'm not exactly sure how `environment.systemPackages` (or services.postgresql) works, since I am only using nix, not NixOS, so far...
+
+... but can we avoid "installing" or avoid "making available" the pg_config from the default output? @Ma27
+
+It really makes no sense to be able to call the fake pg_config like that.

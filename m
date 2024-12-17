@@ -1,54 +1,32 @@
 From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/26] linuxPackages.ndiswrapper: add pname
-Date: Tue, 17 Dec 2024 17:50:13 +0000
-Message-ID: <365953.patch.ffe4a06d89cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/26] linuxPackages.nvidia_x11: add pname
+Date: Tue, 17 Dec 2024 17:50:14 +0000
+Message-ID: <365953.patch.7965a3cb0233@nixpkgs.nixlore.dev>
 In-Reply-To: <365953@nixpkgs.nixlore.dev>
 References: <365953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365953/commits/ffe4a06d89cf202de7594b41817962473d8711dd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365953/commits/7965a3cb0233cbf301e948902bf8e6e13baff0e3
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/ndiswrapper/default.nix | 13 ++++++-------
- 1 file changed, 6 insertions(+), 7 deletions(-)
+ pkgs/os-specific/linux/nvidia-x11/generic.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/linux/ndiswrapper/default.nix b/pkgs/os-specific/linux/ndiswrapper/default.nix
-index 270dfa993024..fd8438acf2c3 100644
---- a/pkgs/os-specific/linux/ndiswrapper/default.nix
-+++ b/pkgs/os-specific/linux/ndiswrapper/default.nix
-@@ -7,12 +7,11 @@
-   kmod,
-   elfutils,
- }:
--let
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  name = "${finalAttrs.pname}-${finalAttrs.version}-${kernel.version}";
-+  pname = "ndiswrapper";
-   version = "1.63";
--in
--stdenv.mkDerivation {
--  name = "ndiswrapper-${version}-${kernel.version}";
--  inherit version;
+diff --git a/pkgs/os-specific/linux/nvidia-x11/generic.nix b/pkgs/os-specific/linux/nvidia-x11/generic.nix
+index ecc245e5a81d..7c6469672a34 100644
+--- a/pkgs/os-specific/linux/nvidia-x11/generic.nix
++++ b/pkgs/os-specific/linux/nvidia-x11/generic.nix
+@@ -143,7 +143,8 @@ let
+ in
  
-   hardeningDisable = [ "pic" ];
+ stdenv.mkDerivation (finalAttrs: {
+-  name = "nvidia-${if useFabricmanager then "dc" else "x11"}-${version}${nameSuffix}";
++  name = "${finalAttrs.pname}-${finalAttrs.version}${nameSuffix}";
++  pname = "nvidia-${if useFabricmanager then "dc" else "x11"}";
  
-@@ -38,7 +37,7 @@ stdenv.mkDerivation {
-   '';
+   builder = ./builder.sh;
  
-   src = fetchurl {
--    url = "mirror://sourceforge/ndiswrapper/files/stable/ndiswrapper-${version}.tar.gz";
-+    url = "mirror://sourceforge/ndiswrapper/files/stable/ndiswrapper-${finalAttrs.version}.tar.gz";
-     sha256 = "1v6b66jhisl110jfl00hm43lmnrav32vs39d85gcbxrjqnmcx08g";
-   };
- 
-@@ -57,4 +56,4 @@ stdenv.mkDerivation {
-     ];
-     broken = lib.versionAtLeast kernel.version "5.8";
-   };
--}
-+})

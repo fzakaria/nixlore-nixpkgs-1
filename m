@@ -1,16 +1,17 @@
-From: "lilioid" <lilioid@users.noreply.github.com>
+From: "felixscheinost" <felixscheinost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/networkmanager: add options to supply secrets to connection profiles based on secret files
-Date: Tue, 17 Dec 2024 12:42:51 +0000
-Message-ID: <352960.c2548360968@nixpkgs.nixlore.dev>
-In-Reply-To: <352960@nixpkgs.nixlore.dev>
-References: <352960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] runInLinuxVM: add `hostPkgs`
+Date: Tue, 17 Dec 2024 13:14:11 +0000
+Message-ID: <352946.c2548430978@nixpkgs.nixlore.dev>
+In-Reply-To: <352946@nixpkgs.nixlore.dev>
+References: <352946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352960#issuecomment-2548360968
-X-GitHub-Login: lilioid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352946#issuecomment-2548430978
+X-GitHub-Login: felixscheinost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jtojnar If the PR checks succeed, this is ready for review again.
-If you could add the `backport 24.11` label too, that would be great :)
+I rebased and built the logic to go back to 9p for Darwin, @Mic92 what do you think?
+
+Would it make sense to add a test for e.g. evaluating and or building  `runInLinuxVM hello` on Darwin? Where could such a test be added?

@@ -1,57 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "zspher" <zspher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] hyprland: 0.45.2 -> 0.46.1; hyprland-plugins.*: version bumps and update script tweaks
-Date: Tue, 17 Dec 2024 16:35:30 +0000
-Message-ID: <365776.c2548973375@nixpkgs.nixlore.dev>
-In-Reply-To: <365776@nixpkgs.nixlore.dev>
-References: <365776@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Darkly
+Date: Tue, 17 Dec 2024 16:35:49 +0000
+Message-ID: <365739.c2548974162@nixpkgs.nixlore.dev>
+In-Reply-To: <365739@nixpkgs.nixlore.dev>
+References: <365739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365776#issuecomment-2548973375
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365739#issuecomment-2548974162
+X-GitHub-Login: zspher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 365776`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 1 package marked as broken and skipped:
-
-- hyprlandPlugins.hycov
-
-  :x: 3 packages failed to build:
-
-- hyprlandPlugins.hy3
-- hyprlandPlugins.hyprfocus
-- hyprlandPlugins.hyprsplit
-
-  :white_check_mark: 22 packages built:
-
-- grimblast
-- hdrop
-- hyprland
-- hyprland.dev
-- hyprland.man
-- hyprlandPlugins.borders-plus-plus
-- hyprlandPlugins.csgo-vulkan-fix
-- hyprlandPlugins.hypr-dynamic-cursors
-- hyprlandPlugins.hyprbars
-- hyprlandPlugins.hyprexpo
-- hyprlandPlugins.hyprgrass
-- hyprlandPlugins.hyprscroller
-- hyprlandPlugins.hyprspace
-- hyprlandPlugins.hyprtrails
-- hyprlandPlugins.hyprwinwrap
-- hyprshade
-- hyprshade.dist
-- hyprshot
-- nwg-panel
-- nwg-panel.dist
-- waybar
-- xdg-desktop-portal-hyprland
+yup. So an update request is fine?
+I made this a package request because there was already a fork `boehs-lightly` but even that is unmaintained.
+Is it fine for this fork to update the main pkg `lightly` or should it just be another pkg like `Bali10050-lightly`, given this is a maintained fork w/ qt5 & qt6 support?

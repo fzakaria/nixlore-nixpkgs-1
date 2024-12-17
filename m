@@ -1,57 +1,81 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] music-assistant: autoformat provider file
-Date: Tue, 17 Dec 2024 16:15:54 +0000
-Message-ID: <365934.patch.23c843971133@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] music-assistant: check dependency versions in provider updater
+Date: Tue, 17 Dec 2024 16:15:55 +0000
+Message-ID: <365934.patch.bfcb50f53f6e@nixpkgs.nixlore.dev>
 In-Reply-To: <365934@nixpkgs.nixlore.dev>
 References: <365934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365934/commits/23c84397113356e42ba7f3aadf8e8cc52dfa0bed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365934/commits/bfcb50f53f6e7f0f43ec5b38c5f59405413a88b2
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6fdae75a38e0b9161203a72f934efb1622dfc0f8)
+(cherry picked from commit a33a17e7134bdca85c6aa844a0697f48aa79476f)
 ---
- .../mu/music-assistant/update-providers.py        | 15 +++++++++------
- 1 file changed, 9 insertions(+), 6 deletions(-)
+ .../mu/music-assistant/update-providers.py    | 22 +++++++++++++++++--
+ 1 file changed, 20 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/mu/music-assistant/update-providers.py b/pkgs/by-name/mu/music-assistant/update-providers.py
-index cb2683120b14..e8da90ee3f9f 100755
+index e8da90ee3f9f..461360fb8054 100755
 --- a/pkgs/by-name/mu/music-assistant/update-providers.py
 +++ b/pkgs/by-name/mu/music-assistant/update-providers.py
-@@ -1,5 +1,5 @@
- #!/usr/bin/env nix-shell
--#!nix-shell -i python3 -p "python3.withPackages (ps: with ps; [ jinja2 mashumaro orjson aiofiles packaging ])" -p pyright ruff isort
-+#!nix-shell -i python3 -p "python3.withPackages (ps: with ps; [ jinja2 mashumaro orjson aiofiles packaging ])" -p pyright ruff isort nixfmt-rfc-style
- import asyncio
- import json
- import os.path
-@@ -196,18 +196,21 @@ def resolve_providers(manifests) -> Set:
+@@ -48,6 +48,7 @@ ROOT: Final = (
+     .strip()
+ )
+ 
++PACKAGE_SET = "music-assistant.python.pkgs"
+ PACKAGE_MAP = {
+     "git+https://github.com/MarvinSchenkel/pytube.git": "pytube",
+ }
+@@ -163,6 +164,11 @@ def resolve_package_attribute(package: str) -> str:
+     return matches.pop()
+ 
+ 
++async def get_package_version(package: str) -> str:
++    version = cast(str, await Nix.eval(f"{PACKAGE_SET}.{package}.version"))
++    return version
++
++
+ @dataclass
+ class Provider:
+     domain: str
+@@ -176,7 +182,8 @@ class Provider:
+         return hash(self.domain)
+ 
+ 
+-def resolve_providers(manifests) -> Set:
++async def resolve_providers(manifests) -> Set:
++    errors = []
+     providers = set()
+     for manifest in manifests:
+         provider = Provider(manifest.domain)
+@@ -184,15 +191,26 @@ def resolve_providers(manifests) -> Set:
+             # allow substituting requirement specifications that packaging cannot parse
+             if requirement in PACKAGE_MAP:
+                 requirement = PACKAGE_MAP[requirement]
++
+             requirement = Requirement(requirement)
+             try:
+-                provider.available.append(resolve_package_attribute(requirement.name))
++                attr = resolve_package_attribute(requirement.name)
++                provider.available.append(attr)
+             except TooManyMatches as ex:
+                 print(ex, file=sys.stderr)
+                 provider.missing.append(requirement.name)
++                continue
+             except NoMatch:
+                 provider.missing.append(requirement.name)
++                continue
++
++            version = await get_package_version(attr)
++            if version not in requirement.specifier:
++                errors.append(f"{requirement} not satisifed by version {version}")
+         providers.add(provider)
++    if errors:
++        print("\n - ", end="")
++        print("\n - ".join(errors))
      return providers
  
  
--def render(version: str, providers: Set):
--    path = os.path.join(ROOT, "pkgs/by-name/mu/music-assistant/providers.nix")
-+def render(outpath: str, version: str, providers: Set):
-     env = Environment()
-     template = env.from_string(TEMPLATE)
--    template.stream(version=version, providers=providers).dump(path)
-+    template.stream(version=version, providers=providers).dump(outpath)
- 
- 
- async def main():
-     version: str = cast(str, await Nix.eval("music-assistant.version"))
-     manifests = await get_provider_manifests(version)
--    providers = resolve_providers(manifests)
--    render(version, providers)
-+    providers = await resolve_providers(manifests)
-+
-+    outpath = os.path.join(ROOT, "pkgs/by-name/mu/music-assistant/providers.nix")
-+    render(outpath, version, providers)
-+
-+    run_sync(["nixfmt", outpath])
- 
- 
- if __name__ == "__main__":

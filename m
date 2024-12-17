@@ -1,31 +1,17 @@
-From: "jlamur" <jlamur@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] nixos-rebuild-ng: add --add-root in nix.remote_build
-Date: Tue, 17 Dec 2024 13:07:08 +0000
-Message-ID: <365592.c2548415500@nixpkgs.nixlore.dev>
-In-Reply-To: <365592@nixpkgs.nixlore.dev>
-References: <365592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ntpd-rs: 1.3.1 -> 1.4.0
+Date: Tue, 17 Dec 2024 13:07:27 +0000
+Message-ID: <365556.r2508837972@nixpkgs.nixlore.dev>
+In-Reply-To: <365556@nixpkgs.nixlore.dev>
+References: <365556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365592#issuecomment-2548415500
-X-GitHub-Login: jlamur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365556#pullrequestreview-2508837972
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry I am not in front of my PC at the moment. I will test and make a
-review before tomorrow.
+Approved.
 
-On Tue, Dec 17, 2024, 1:35 PM Thiago Kenji Okada ***@***.***>
-wrote:
-
-> CC @jlamur <https://github.com/jlamur> for testing.
->
-> —
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/365592#issuecomment-2548343226>,
-> or unsubscribe
-> <https://github.com/notifications/unsubscribe-auth/ABV2H3PMHLMGTQ3IN4INRFL2GAK7NAVCNFSM6AAAAABTWCUY6OVHI2DSMVQWIX3LMV43OSLTON2WKQ3PNVWWK3TUHMZDKNBYGM2DGMRSGY>
-> .
-> You are receiving this because you were mentioned.Message ID:
-> ***@***.***>
->
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>

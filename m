@@ -1,29 +1,31 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python312Packages.azure-mgmt-reservations: remove msrestazure dependency
-Date: Tue, 17 Dec 2024 08:01:24 +0000
-Message-ID: <362150.c2547738857@nixpkgs.nixlore.dev>
-In-Reply-To: <362150@nixpkgs.nixlore.dev>
-References: <362150@nixpkgs.nixlore.dev>
+Date: Tue, 17 Dec 2024 08:04:15 +0000
+Message-ID: <362150.rc1888058294@nixpkgs.nixlore.dev>
+In-Reply-To: <362150.patch.bf2b5c745b0c@nixpkgs.nixlore.dev>
+References: <362150@nixpkgs.nixlore.dev> <362150.patch.bf2b5c745b0c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362150#issuecomment-2547738857
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362150#discussion_r1888058294
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/azure-mgmt-reservations/default.nix b/pkgs/development/python-modules/azure-mgmt-reservations/default.nix
+> @@ -2,40 +2,40 @@
+> [...]
+> +
+> +  dependencies = [
+>      msrest
+> -    msrestazure
+>      azure-common
+>      azure-mgmt-core
+> +    typing-extensions
+>    ];
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+```suggestion
+  ] ++ lib.optionals (pythonOlder "3.8") [ typing-extensions ];
+```
 
-Command: `nixpkgs-review pr 362150`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python311Packages.azure-mgmt-reservations
-- python311Packages.azure-mgmt-reservations.dist
-- python312Packages.azure-mgmt-reservations
-- python312Packages.azure-mgmt-reservations.dist
+see https://github.com/Azure/azure-sdk-for-python/blob/azure-mgmt-reservations_2.3.0/sdk/reservations/azure-mgmt-reservations/setup.py#L76

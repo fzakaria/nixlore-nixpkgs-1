@@ -1,21 +1,41 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hieroglyphic: 1.1.0 -> 2.0.0
-Date: Tue, 17 Dec 2024 00:17:19 +0000
-Message-ID: <365554.c2547214861@nixpkgs.nixlore.dev>
-In-Reply-To: <365554@nixpkgs.nixlore.dev>
-References: <365554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pystache: 0.6.5 -> 0.6.6
+Date: Tue, 17 Dec 2024 00:21:03 +0000
+Message-ID: <365266.c2547222091@nixpkgs.nixlore.dev>
+In-Reply-To: <365266@nixpkgs.nixlore.dev>
+References: <365266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365554#issuecomment-2547214861
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365266#issuecomment-2547222091
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Have you seen the previous PR that tried to update to 2.0.0?
+## `nixpkgs-review` result
 
-Ah no, I had missed that
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-> There was an issue with the source hashes on darwin.
+Command: `nixpkgs-review pr 365266`
 
-I'm assuming that's from a `fetchCargoVendor` bug? Would it be better to fallback onto `importCargoLock` here?
+---
+### `x86_64-linux`
+
+  :white_check_mark: 16 packages built:
+
+- liblinphone
+- linphone
+- markdown-anki-decks
+- markdown-anki-decks.dist
+- python311Packages.cement
+- python311Packages.cement.dist
+- python311Packages.genanki
+- python311Packages.genanki.dist
+- python311Packages.pystache
+- python311Packages.pystache.dist
+- python312Packages.cement
+- python312Packages.cement.dist
+- python312Packages.genanki
+- python312Packages.genanki.dist
+- python312Packages.pystache
+- python312Packages.pystache.dist

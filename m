@@ -1,26 +1,17 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] akkoma: build with headless elixir
-Date: Tue, 17 Dec 2024 16:13:01 +0000
-Message-ID: <365901.c2548909731@nixpkgs.nixlore.dev>
-In-Reply-To: <365901@nixpkgs.nixlore.dev>
-References: <365901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] hyprland: 0.45.2 -> 0.46.1; hyprland-plugins.*: version bumps and update script tweaks
+Date: Tue, 17 Dec 2024 16:13:34 +0000
+Message-ID: <365776.c2548911118@nixpkgs.nixlore.dev>
+In-Reply-To: <365776@nixpkgs.nixlore.dev>
+References: <365776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365901#issuecomment-2548909731
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365776#issuecomment-2548911118
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Ah, my bad. Vaxry is still in the process of creating the release. And yes, I'd wait for it since 0.46.0 has some broken windowrule matching.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 365901`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- akkoma
+I've also pushed the v0.46.0 tag for hyprland-plugins.

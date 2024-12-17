@@ -1,15 +1,29 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zsh-autosuggestions-abbreviations-strategy: init at 1.1.1
-Date: Tue, 17 Dec 2024 21:57:03 +0000
-Message-ID: <365976.r2510213285@nixpkgs.nixlore.dev>
-In-Reply-To: <365976@nixpkgs.nixlore.dev>
-References: <365976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] foxglove-studio: init at 2.18.1
+Date: Tue, 17 Dec 2024 21:57:07 +0000
+Message-ID: <366007.rc1889279986@nixpkgs.nixlore.dev>
+In-Reply-To: <366007.patch.1b9ee04dbaf7@nixpkgs.nixlore.dev>
+References: <366007@nixpkgs.nixlore.dev> <366007.patch.1b9ee04dbaf7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365976#pullrequestreview-2510213285
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366007#discussion_r1889279986
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/fo/foxglove-studio/package.nix b/pkgs/by-name/fo/foxglove-studio/package.nix
+> @@ -0,0 +1,106 @@
+> [...]
+> +  nss,
+> +  pango,
+> +  stdenv,
+> +  systemd,
+> +  via,
+> +  xorg,
+> +}:
+> +stdenv.mkDerivation rec {
+
+```suggestion
+stdenv.mkDerivation (finalAttrs: {
+```

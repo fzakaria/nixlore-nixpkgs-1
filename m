@@ -1,32 +1,32 @@
 From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/26] linuxPackages.rtl8189fs: add pname
-Date: Tue, 17 Dec 2024 17:50:18 +0000
-Message-ID: <365953.patch.acd223ce2368@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/26] linuxPackages.sheep-net: add pname
+Date: Tue, 17 Dec 2024 17:50:19 +0000
+Message-ID: <365953.patch.41475715c1d0@nixpkgs.nixlore.dev>
 In-Reply-To: <365953@nixpkgs.nixlore.dev>
 References: <365953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365953/commits/acd223ce236824d501a2c574dbb8dbb17a042640
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365953/commits/41475715c1d01b3e22db45df0c71cec4461148ef
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/rtl8189fs/default.nix | 3 ++-
+ pkgs/os-specific/linux/sheep-net/default.nix | 3 ++-
  1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/linux/rtl8189fs/default.nix b/pkgs/os-specific/linux/rtl8189fs/default.nix
-index 8c36baaeca9c..76ab17ac0365 100644
---- a/pkgs/os-specific/linux/rtl8189fs/default.nix
-+++ b/pkgs/os-specific/linux/rtl8189fs/default.nix
-@@ -7,7 +7,8 @@
- 
- # rtl8189fs is a branch of the rtl8189es driver
- rtl8189es.overrideAttrs (drv: rec {
--  name = "rtl8189fs-${kernel.version}-${version}";
-+  name = "${pname}-${version}-${kernel.version}";
-+  pname = "rtl8189fs";
-   version = "2025-09-26";
- 
-   src = fetchFromGitHub {
+diff --git a/pkgs/os-specific/linux/sheep-net/default.nix b/pkgs/os-specific/linux/sheep-net/default.nix
+index 115e73b1eb35..61083960b102 100644
+--- a/pkgs/os-specific/linux/sheep-net/default.nix
++++ b/pkgs/os-specific/linux/sheep-net/default.nix
+@@ -6,7 +6,8 @@
+   lib,
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+-  name = "sheep_net";
++  name = "${finalAttrs.pname}-${finalAttrs.version}-${kernel.version}";
++  pname = "sheep_net";
+   version = basiliskii.version;
+   src = basiliskii.src;
+   sourceRoot = "${finalAttrs.src.name}/BasiliskII/src/Unix/Linux/NetDriver";

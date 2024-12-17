@@ -1,17 +1,20 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alt-tab-macos: 7.7.0 -> 7.12.0
-Date: Tue, 17 Dec 2024 15:34:07 +0000
-Message-ID: <365817.r2509221303@nixpkgs.nixlore.dev>
-In-Reply-To: <365817@nixpkgs.nixlore.dev>
-References: <365817@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] arc-browser: 1.70.0-56062 -> 1.73.0-56815
+Date: Tue, 17 Dec 2024 15:34:19 +0000
+Message-ID: <365926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365817#pullrequestreview-2509221303
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365926
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-24.05`, triggered by a label in #365818.
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/365926
+base-commit: 6903830d1075f13346be0ea9611ae6ef50a472d6

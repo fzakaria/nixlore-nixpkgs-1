@@ -1,15 +1,20 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnuradio: fix tests with an upstream patch for numpy_2
-Date: Tue, 17 Dec 2024 09:20:40 +0000
-Message-ID: <365839.c2547909075@nixpkgs.nixlore.dev>
-In-Reply-To: <365839@nixpkgs.nixlore.dev>
-References: <365839@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] eartag: 0.6.1 -> 0.6.3
+Date: Tue, 17 Dec 2024 09:22:09 +0000
+Message-ID: <365840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365839#issuecomment-2547909075
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365840
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build gnuradio
+Bot-based backport to `release-24.11`, triggered by a label in #365546.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/365840
+base-commit: 7026ad20ef04666191226a2598ee0dfe2fbe1586

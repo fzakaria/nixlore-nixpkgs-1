@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "genga898" <genga898@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] tone: 0.1.5 -> 0.2.3
-Date: Tue, 17 Dec 2024 18:25:12 +0000
-Message-ID: <364325.c2549273902@nixpkgs.nixlore.dev>
-In-Reply-To: <364325@nixpkgs.nixlore.dev>
-References: <364325@nixpkgs.nixlore.dev>
+Subject: Re: Package request: gauntlet
+Date: Tue, 17 Dec 2024 18:45:07 +0000
+Message-ID: <364534.c2549317931@nixpkgs.nixlore.dev>
+In-Reply-To: <364534@nixpkgs.nixlore.dev>
+References: <364534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364325#issuecomment-2549273902
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/364534#issuecomment-2549317931
+X-GitHub-Login: genga898
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #365959
+Seems like this is packaged but yet to be tested according to this pr https://github.com/project-gauntlet/gauntlet/pull/27

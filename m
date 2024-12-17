@@ -1,48 +1,54 @@
-From: "mergify" <mergify@users.noreply.github.com>
+From: "Heitor Augusto" <IAm.HeitorALN@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] merge queue: embarking master (d3c42f1) and #365782 together
-Date: Tue, 17 Dec 2024 08:46:55 +0000
-Message-ID: <365824@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vimPlugins.blink-compat: init at 2024-12-03
+Date: Tue, 17 Dec 2024 08:46:56 +0000
+Message-ID: <365824.patch.54c220ee4250@nixpkgs.nixlore.dev>
+In-Reply-To: <365824@nixpkgs.nixlore.dev>
+References: <365824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365824
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365824/commits/54c220ee4250cb2329f675c1dedea26b9aedeb83
 X-GitHub-Login: mergify
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**❌ This pull request has failed checks. [#365782](/NixOS/nixpkgs/pull/365782) will be removed from the queue. ❌**
-
-Branch **master** (d3c42f1) and [#365782](/NixOS/nixpkgs/pull/365782) are embarked together for merge.
-
-This pull request has been created by Mergify to speculatively check the mergeability of [#365782](/NixOS/nixpkgs/pull/365782).
-You don't need to do anything. Mergify will close this pull request automatically when it is complete.
-
-**Required conditions of queue** `default` **for merge:**
-
-- [ ] `check-success=Attributes`
-- [ ] `check-success=Check`
-- [ ] `check-success=Outpaths (aarch64-darwin)`
-- [ ] `check-success=Outpaths (aarch64-linux)`
-- [ ] `check-success=Outpaths (x86_64-darwin)`
-- [ ] `check-success=Outpaths (x86_64-linux)`
-- [ ] `check-success=Process`
-- [ ] `check-success=Request`
-- [ ] `check-success=editorconfig-check`
-- [ ] `check-success=nix-files-parseable-check`
-- [ ] `check-success=nixfmt-check`
-- [ ] `check-success=nixpkgs-vet`
-- [X] `check-success=label-pr`
-
-**Required conditions to stay in the queue:** None
-```yaml
 ---
-previous_failed_batches: []
-pull_requests:
-  - number: 365782
-...
+ pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
+ .../editors/vim/plugins/vim-plugin-names             |  1 +
+ 2 files changed, 13 insertions(+)
 
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/365824
-base-commit: d3c42f187194c26d9f0309a8ecc469d6c878ce33
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index c217e5e77906..4201ae9c839f 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -1254,6 +1254,18 @@ final: prev:
+     meta.homepage = "https://github.com/giuxtaposition/blink-cmp-copilot/";
+   };
+ 
++  blink-compat = buildVimPlugin {
++    pname = "blink.compat";
++    version = "2024-12-03";
++    src = fetchFromGitHub {
++      owner = "Saghen";
++      repo = "blink.compat";
++      rev = "73249d35c8737b614bed64c2f33277387035f8ec";
++      sha256 = "151lqk78g3zwbwr7d0yvlxc3zbwyh9776nl779r7fx7ap4dm0vj1";
++    };
++    meta.homepage = "https://github.com/Saghen/blink.compat/";
++  };
++
+   block-nvim = buildVimPlugin {
+     pname = "block.nvim";
+     version = "2023-10-10";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index c34678bb5be1..e87c429fb6d6 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -102,6 +102,7 @@ https://github.com/max397574/better-escape.nvim/,,
+ https://github.com/LunarVim/bigfile.nvim/,,
+ https://github.com/APZelos/blamer.nvim/,HEAD,
+ https://github.com/giuxtaposition/blink-cmp-copilot/,HEAD,
++https://github.com/Saghen/blink.compat/,HEAD,
+ https://github.com/HampusHauffman/block.nvim/,HEAD,
+ https://github.com/blueballs-theme/blueballs-neovim/,,
+ https://github.com/uloco/bluloco.nvim/,,

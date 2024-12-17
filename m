@@ -1,24 +1,29 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alt-tab-macos: 7.7.0 -> 7.12.0
-Date: Tue, 17 Dec 2024 15:38:25 +0000
-Message-ID: <365817.c2548786099@nixpkgs.nixlore.dev>
-In-Reply-To: <365817@nixpkgs.nixlore.dev>
-References: <365817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.google-cloud-asset: 3.27.1 -> 3.28.0
+Date: Tue, 17 Dec 2024 15:38:34 +0000
+Message-ID: <365868.c2548786632@nixpkgs.nixlore.dev>
+In-Reply-To: <365868@nixpkgs.nixlore.dev>
+References: <365868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365817#issuecomment-2548786099
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365868#issuecomment-2548786632
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+## `nixpkgs-review` result
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.11
-git worktree add -d .worktree/backport-365817-to-release-24.11 origin/release-24.11
-cd .worktree/backport-365817-to-release-24.11
-git switch --create backport-365817-to-release-24.11
-git cherry-pick -x 4f4251e6dd8e8da4d6a2d5913bfd58710e7b5a50
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 365868`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python311Packages.google-cloud-asset
+- python311Packages.google-cloud-asset.dist
+- python312Packages.google-cloud-asset
+- python312Packages.google-cloud-asset.dist

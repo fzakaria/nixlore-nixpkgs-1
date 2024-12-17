@@ -1,29 +1,15 @@
-From: "commiterate" <commiterate@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amazon-ec2-metadata-mock: init at 1.13.0
-Date: Tue, 17 Dec 2024 19:06:42 +0000
-Message-ID: <365690.rc1889076876@nixpkgs.nixlore.dev>
-In-Reply-To: <365690.rc1887603455@nixpkgs.nixlore.dev>
-References: <365690@nixpkgs.nixlore.dev> <365690.rc1887603455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] [Backport release-24.11] tone: 0.1.5 -> 0.2.3
+Date: Tue, 17 Dec 2024 19:07:08 +0000
+Message-ID: <365959.merged.1734462428@nixpkgs.nixlore.dev>
+In-Reply-To: <365959@nixpkgs.nixlore.dev>
+References: <365959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365690#discussion_r1889076876
-X-GitHub-Login: commiterate
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365959
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/am/amazon-ec2-metadata-mock/package.nix b/pkgs/by-name/am/amazon-ec2-metadata-mock/package.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +
-> +  vendorHash = "sha256-jRJX4hvfRuhR5TlZe7LsXaOlUCwmQGem2QKlX3vuk8c=";
-> +
-> +  subPackages = [ "cmd/" ];
-> +
-> +  postBuild = ''
-> +    mv "$GOPATH/bin/cmd" "$GOPATH/bin/$mainProgram"
-> +  '';
-
-Opened an issue upstream for removing the `mitchellh/go-homedir` dependency.
-
-https://github.com/aws/amazon-ec2-metadata-mock/issues/225
+Merged into release-24.11 as 08fa8a7c908a6189d2207fc28374346528bee7e9.

@@ -1,15 +1,15 @@
-From: "mergify" <mergify@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] merge queue: embarking master (6f65b38) and #365782 together
-Date: Tue, 17 Dec 2024 07:32:07 +0000
-Message-ID: <365797.closed.1734420727@nixpkgs.nixlore.dev>
-In-Reply-To: <365797@nixpkgs.nixlore.dev>
-References: <365797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.twilio: 9.3.8 -> 9.4.1
+Date: Tue, 17 Dec 2024 07:32:20 +0000
+Message-ID: <365653.merged.1734420740@nixpkgs.nixlore.dev>
+In-Reply-To: <365653@nixpkgs.nixlore.dev>
+References: <365653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365797
-X-GitHub-Login: mergify
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365653
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 0ac299d1a4b2a01ad20e3041efb20132b44c9d40.

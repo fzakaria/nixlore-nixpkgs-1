@@ -1,25 +1,48 @@
 From: "mergify" <mergify@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rabbitmq-c: remove unused inputs, split outputs
-Date: Tue, 17 Dec 2024 09:16:00 +0000
-Message-ID: <365805.c2547898758@nixpkgs.nixlore.dev>
-In-Reply-To: <365805@nixpkgs.nixlore.dev>
-References: <365805@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] merge queue: embarking master (b75e8d6) and #365805 together
+Date: Tue, 17 Dec 2024 09:16:51 +0000
+Message-ID: <365838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365805#issuecomment-2547898758
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365838
 X-GitHub-Login: mergify
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> queue
+**❌ This pull request has failed checks. [#365805](/NixOS/nixpkgs/pull/365805) will be removed from the queue. ❌**
 
-#### 🛑 The pull request has been removed from the queue `default`
+Branch **master** (b75e8d6) and [#365805](/NixOS/nixpkgs/pull/365805) are embarked together for merge.
 
-The merge conditions cannot be satisfied due to failing checks.
+This pull request has been created by Mergify to speculatively check the mergeability of [#365805](/NixOS/nixpkgs/pull/365805).
+You don't need to do anything. Mergify will close this pull request automatically when it is complete.
 
-You can take a look at `Queue: Embarked in merge queue` check runs for more details.
+**Required conditions of queue** `default` **for merge:**
 
-In case of a failure due to a flaky test, you should first retrigger the CI.
-Then, re-embark the pull request into the merge queue by posting the comment
-`@mergifyio refresh` on the pull request.
+- [ ] `check-success=Check`
+- [ ] `check-success=Outpaths (aarch64-darwin)`
+- [ ] `check-success=Outpaths (aarch64-linux)`
+- [ ] `check-success=Outpaths (x86_64-darwin)`
+- [ ] `check-success=Outpaths (x86_64-linux)`
+- [ ] `check-success=Process`
+- [ ] `check-success=Request`
+- [ ] `check-success=nixfmt-check`
+- [ ] `check-success=nixpkgs-vet`
+- [X] `check-success=Attributes`
+- [X] `check-success=editorconfig-check`
+- [X] `check-success=label-pr`
+- [X] `check-success=nix-files-parseable-check`
+
+**Required conditions to stay in the queue:** None
+```yaml
+---
+previous_failed_batches: []
+pull_requests:
+  - number: 365805
+...
+
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/365838
+base-commit: b75e8d6a80b63fe13c526939f2e4d00a2d397147

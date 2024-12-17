@@ -1,17 +1,19 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "Erethon" <Erethon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.blink-compat: init at 2024-12-03
-Date: Tue, 17 Dec 2024 08:45:18 +0000
-Message-ID: <365782.c2547828070@nixpkgs.nixlore.dev>
-In-Reply-To: <365782@nixpkgs.nixlore.dev>
-References: <365782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chirp: 0.4.0-unstable-2024-11-22 -> 0.4.0-unstable-2024-12-16
+Date: Tue, 17 Dec 2024 08:46:00 +0000
+Message-ID: <365743.r2508202542@nixpkgs.nixlore.dev>
+In-Reply-To: <365743@nixpkgs.nixlore.dev>
+References: <365743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365782#issuecomment-2547828070
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365743#pullrequestreview-2508202542
+X-GitHub-Login: Erethon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mergifyio queue
+Approved.
 
-Not sure what the refresh really does.
+LGTM, tested on NixOS and I was able to download a configuration from a connected radio.
+
+Reviewed-by: Erethon <Erethon@users.noreply.github.com>

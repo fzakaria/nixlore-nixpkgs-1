@@ -1,15 +1,20 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tuba: 0.8.4 -> 0.9.0
-Date: Tue, 17 Dec 2024 02:44:50 +0000
-Message-ID: <365567.merged.1734403490@nixpkgs.nixlore.dev>
-In-Reply-To: <365567@nixpkgs.nixlore.dev>
-References: <365567@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] tuba: 0.8.4 -> 0.9.0
+Date: Tue, 17 Dec 2024 02:45:22 +0000
+Message-ID: <365767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365567
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365767
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e6429a42375b9d3212405061488b7eac17223745.
+Bot-based backport to `release-24.11`, triggered by a label in #365567.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/365767
+base-commit: 03b200fa3d4c37475456bacce29e29ed698c247a

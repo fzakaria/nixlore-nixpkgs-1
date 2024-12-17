@@ -1,15 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "tricktron" <tricktron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.openai: 1.56.1 -> 1.57.4
-Date: Tue, 17 Dec 2024 04:50:14 +0000
-Message-ID: <364674.merged.1734411014@nixpkgs.nixlore.dev>
-In-Reply-To: <364674@nixpkgs.nixlore.dev>
-References: <364674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] manifest-tool: 2.1.8 -> 2.1.9
+Date: Tue, 17 Dec 2024 06:14:32 +0000
+Message-ID: <364768.r2507935331@nixpkgs.nixlore.dev>
+In-Reply-To: <364768@nixpkgs.nixlore.dev>
+References: <364768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364674
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364768#pullrequestreview-2507935331
+X-GitHub-Login: tricktron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3aaedf933304b7afd1df5a5c59db9aea1cb27565.
+Approved.
+
+Builds on aarch64-darwin as well
+
+Reviewed-by: tricktron <tricktron@users.noreply.github.com>

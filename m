@@ -1,40 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go-md2man: 2.0.5 -> 2.0.6
-Date: Tue, 17 Dec 2024 01:17:59 +0000
-Message-ID: <365749.patch.a2c18fd65030@nixpkgs.nixlore.dev>
-In-Reply-To: <365749@nixpkgs.nixlore.dev>
-References: <365749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python312Packages.markitdown: init at 0-unstable-2024-12-18
+Date: Tue, 17 Dec 2024 01:18:21 +0000
+Message-ID: <365681.c2547296690@nixpkgs.nixlore.dev>
+In-Reply-To: <365681@nixpkgs.nixlore.dev>
+References: <365681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365749/commits/a2c18fd65030fddfd84b9ba79d864bc977651049
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365681#issuecomment-2547296690
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/go-md2man/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/go/go-md2man/package.nix b/pkgs/by-name/go/go-md2man/package.nix
-index bd2c19f824d2..f06d54a10974 100644
---- a/pkgs/by-name/go/go-md2man/package.nix
-+++ b/pkgs/by-name/go/go-md2man/package.nix
-@@ -6,7 +6,7 @@
- 
- buildGoModule rec {
-   pname = "go-md2man";
--  version = "2.0.5";
-+  version = "2.0.6";
- 
-   vendorHash = "sha256-aMLL/tmRLyGze3RSB9dKnoTv5ZK1eRtgV8fkajWEbU0=";
- 
-@@ -14,7 +14,7 @@ buildGoModule rec {
-     rev = "v${version}";
-     owner = "cpuguy83";
-     repo = "go-md2man";
--    sha256 = "sha256-UX9FajFqZApVFED3MYcq167iPwztnIck25ehfcOeFD8=";
-+    sha256 = "sha256-wJnHgp+NPchXkR71ARLMjo4VryzgGkz2tYWPsC+3eFo=";
-   };
- 
-   meta = with lib; {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 365681`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 24 packages built:
+
+- markitdown (python312Packages.markitdown)
+- markitdown.dist (python312Packages.markitdown.dist)
+- python311Packages.cobble
+- python311Packages.cobble.dist
+- python311Packages.funk
+- python311Packages.funk.dist
+- python311Packages.mammoth
+- python311Packages.mammoth.dist
+- python311Packages.markitdown
+- python311Packages.markitdown.dist
+- python311Packages.precisely
+- python311Packages.precisely.dist
+- python311Packages.tempman
+- python311Packages.tempman.dist
+- python312Packages.cobble
+- python312Packages.cobble.dist
+- python312Packages.funk
+- python312Packages.funk.dist
+- python312Packages.mammoth
+- python312Packages.mammoth.dist
+- python312Packages.precisely
+- python312Packages.precisely.dist
+- python312Packages.tempman
+- python312Packages.tempman.dist

@@ -1,41 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.google-cloud-compute: 1.22.0 -> 1.23.0
-Date: Tue, 17 Dec 2024 10:20:56 +0000
-Message-ID: <365867.patch.edac816c5430@nixpkgs.nixlore.dev>
-In-Reply-To: <365867@nixpkgs.nixlore.dev>
-References: <365867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snapcraft: 8.5.0 -> 8.5.1
+Date: Tue, 17 Dec 2024 10:21:33 +0000
+Message-ID: <365862.c2548067036@nixpkgs.nixlore.dev>
+In-Reply-To: <365862@nixpkgs.nixlore.dev>
+References: <365862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365867/commits/edac816c543064068b5406af542ac3d366730db6
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365862#issuecomment-2548067036
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/googleapis/google-cloud-python/blob/google-cloud-compute-v1.23.0/packages/google-cloud-compute/CHANGELOG.md
----
- .../python-modules/google-cloud-compute/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/google-cloud-compute/default.nix b/pkgs/development/python-modules/google-cloud-compute/default.nix
-index 07df31429b67..a76c25b1933e 100644
---- a/pkgs/development/python-modules/google-cloud-compute/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-compute/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-compute";
--  version = "1.22.0";
-+  version = "1.23.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "google_cloud_compute";
-     inherit version;
--    hash = "sha256-U4ryl/WiFBMzao4yzLqGkNMV3kxvCaR2O6mKqYtw5hg=";
-+    hash = "sha256-LLAlY69Sj3Rg8sjJBSMJloc+KE//5pzP4uR4kPnlSQs=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 365862`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- snapcraft
+- snapcraft.dist

@@ -1,17 +1,27 @@
-From: "kaleocheng" <kaleocheng@users.noreply.github.com>
+From: "redxtech" <redxtech@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] teleport_15: 15.4.21 -> 15.4.22, teleport_16: 16.4.6 -> 16.4.8, teleport_17: init at 17.0.1
-Date: Mon, 16 Dec 2024 08:21:03 +0000
-Message-ID: <358048.c2544891981@nixpkgs.nixlore.dev>
-In-Reply-To: <358048@nixpkgs.nixlore.dev>
-References: <358048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vuetorrent: init at 2.18.0
+Date: Tue, 17 Dec 2024 00:26:11 +0000
+Message-ID: <358030.rc1887739862@nixpkgs.nixlore.dev>
+In-Reply-To: <358030.rc1885212530@nixpkgs.nixlore.dev>
+References: <358030@nixpkgs.nixlore.dev> <358030.rc1885212530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358048#issuecomment-2544891981
-X-GitHub-Login: kaleocheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358030#discussion_r1887739862
+X-GitHub-Login: redxtech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@techknowlogick seems this PR is kind of ready but just need minor change for the merge conflict. could you rebase it? 
+> diff --git a/pkgs/by-name/vu/vuetorrent/package.nix b/pkgs/by-name/vu/vuetorrent/package.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +buildNpmPackage rec {
+> +  pname = "vuetorrent";
+> +  version = "2.18.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "VueTorrent";
+> +    repo = "VueTorrent";
+> +    rev = "refs/tags/v${version}";
 
-Edit: I’d also suggest splitting this PR into multiple smaller PRs—one for the 15/16 changes and another for the 17 initialization maybe. so we can easily backport the 15/16 changes to 24.11.
+Rebased PR onto latest nixpkgs & updated to use the `tag` attr.

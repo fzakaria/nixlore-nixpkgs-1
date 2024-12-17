@@ -1,32 +1,27 @@
 From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] dotnet: migrate nuget lockfiles to JSON
-Date: Tue, 17 Dec 2024 16:18:09 +0000
-Message-ID: <362278.rc1888821165@nixpkgs.nixlore.dev>
-In-Reply-To: <362278.patch.c94c5087cc19@nixpkgs.nixlore.dev>
-References: <362278@nixpkgs.nixlore.dev> <362278.patch.c94c5087cc19@nixpkgs.nixlore.dev>
+Date: Tue, 17 Dec 2024 16:18:50 +0000
+Message-ID: <362278.rc1888822312@nixpkgs.nixlore.dev>
+In-Reply-To: <362278.patch.8ea76507abb9@nixpkgs.nixlore.dev>
+References: <362278@nixpkgs.nixlore.dev> <362278.patch.8ea76507abb9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362278#discussion_r1888821165
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362278#discussion_r1888822312
 X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/dotnet/add-nuget-deps/default.nix b/pkgs/build-support/dotnet/add-nuget-deps/default.nix
-> @@ -6,12 +6,39 @@
+> diff --git a/pkgs/build-support/dotnet/make-nuget-deps/default.nix b/pkgs/build-support/dotnet/make-nuget-deps/default.nix
+> @@ -1,23 +1,33 @@
 > [...]
-> +    ```nix
-> +    { fetchNuGet }:
-> +    [
-> +      (fetchNuGet { pname = "AsyncIO"; version = "0.1.69"; hash = "sha256-JQKq/U71NQTfPuUqj7z5bALe+d7G1o3GcI8kvVDxy6o="; })
-> +    ]
-> +    ```
-> +
-> +    or a JSON file with arguments to `fetchNupkg`:
+> +        loadDeps =
+> +          if nugetDeps != null then
+> +            nugetDeps
+> +          else if lib.hasSuffix ".nix" sourceFile then
+> +            assert (lib.isPath sourceFile);
+> +            import sourceFile
+> +          else
+> +            { fetchNuGet }: builtins.map fetchNuGet (lib.importJSON sourceFile);
 
-Maybe we drop documentation for the legacy pattern here?
-
-If not, it should
-1. mention JSON _before_ nix
-2. Replace _"Should be a list of calls to"_ with _"Should be a function that returns a list of derivations"_
-3. Mention that this pattern is deprecated
+Shouldn't the assert be in the `else` branch, not the `else if`? Or perhaps both branches?

@@ -1,15 +1,29 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "commiterate" <commiterate@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python312Packages.markitdown: init at 0-unstable-2024-12-18
-Date: Tue, 17 Dec 2024 19:05:52 +0000
-Message-ID: <365681.c2549377771@nixpkgs.nixlore.dev>
-In-Reply-To: <365681@nixpkgs.nixlore.dev>
-References: <365681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amazon-ec2-metadata-mock: init at 1.13.0
+Date: Tue, 17 Dec 2024 19:06:42 +0000
+Message-ID: <365690.rc1889076876@nixpkgs.nixlore.dev>
+In-Reply-To: <365690.rc1887603455@nixpkgs.nixlore.dev>
+References: <365690@nixpkgs.nixlore.dev> <365690.rc1887603455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365681#issuecomment-2549377771
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365690#discussion_r1889076876
+X-GitHub-Login: commiterate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Running nixpkgs-review here https://github.com/lucasew/nixcfg/actions/runs/12379680406/job/34554367173
+> diff --git a/pkgs/by-name/am/amazon-ec2-metadata-mock/package.nix b/pkgs/by-name/am/amazon-ec2-metadata-mock/package.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +
+> +  vendorHash = "sha256-jRJX4hvfRuhR5TlZe7LsXaOlUCwmQGem2QKlX3vuk8c=";
+> +
+> +  subPackages = [ "cmd/" ];
+> +
+> +  postBuild = ''
+> +    mv "$GOPATH/bin/cmd" "$GOPATH/bin/$mainProgram"
+> +  '';
+
+Opened an issue upstream for removing the `mitchellh/go-homedir` dependency.
+
+https://github.com/aws/amazon-ec2-metadata-mock/issues/225

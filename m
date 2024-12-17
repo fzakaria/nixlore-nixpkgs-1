@@ -1,13 +1,13 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skrooge: 2.31.0 -> 2.33.0
-Date: Tue, 17 Dec 2024 19:17:03 +0000
-Message-ID: <365685.c2549401046@nixpkgs.nixlore.dev>
-In-Reply-To: <365685@nixpkgs.nixlore.dev>
-References: <365685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python312Packages.markitdown: init at 0-unstable-2024-12-18
+Date: Tue, 17 Dec 2024 19:17:39 +0000
+Message-ID: <365681.c2549402285@nixpkgs.nixlore.dev>
+In-Reply-To: <365681@nixpkgs.nixlore.dev>
+References: <365681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365685#issuecomment-2549401046
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365681#issuecomment-2549402285
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,11 +16,34 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 365685`
+Command: `nixpkgs-review pr 365681`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 24 packages built:
 
-- skrooge
+- markitdown (python312Packages.markitdown)
+- markitdown.dist (python312Packages.markitdown.dist)
+- python311Packages.cobble
+- python311Packages.cobble.dist
+- python311Packages.funk
+- python311Packages.funk.dist
+- python311Packages.mammoth
+- python311Packages.mammoth.dist
+- python311Packages.markitdown
+- python311Packages.markitdown.dist
+- python311Packages.precisely
+- python311Packages.precisely.dist
+- python311Packages.tempman
+- python311Packages.tempman.dist
+- python312Packages.cobble
+- python312Packages.cobble.dist
+- python312Packages.funk
+- python312Packages.funk.dist
+- python312Packages.mammoth
+- python312Packages.mammoth.dist
+- python312Packages.precisely
+- python312Packages.precisely.dist
+- python312Packages.tempman
+- python312Packages.tempman.dist

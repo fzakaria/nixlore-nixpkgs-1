@@ -1,15 +1,15 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "djacu" <djacu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2024-12-15
-Date: Tue, 17 Dec 2024 18:21:22 +0000
-Message-ID: <365420.c2549261718@nixpkgs.nixlore.dev>
-In-Reply-To: <365420@nixpkgs.nixlore.dev>
-References: <365420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] genemichaels: apply patch to only write files if changed
+Date: Tue, 17 Dec 2024 18:39:38 +0000
+Message-ID: <365303.c2549303453@nixpkgs.nixlore.dev>
+In-Reply-To: <365303@nixpkgs.nixlore.dev>
+References: <365303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365420#issuecomment-2549261718
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365303#issuecomment-2549303453
+X-GitHub-Login: djacu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added backport tag since 6.11 is EOL.
+I didn't expect them to merge my PR so quickly. I'll make a new PR to bump the version and close this.

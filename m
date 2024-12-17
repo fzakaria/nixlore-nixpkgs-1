@@ -1,33 +1,24 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.google-cloud-os-config: 1.18.1 -> 1.19.0
-Date: Tue, 17 Dec 2024 09:40:33 +0000
-Message-ID: <365850.c2547955846@nixpkgs.nixlore.dev>
-In-Reply-To: <365850@nixpkgs.nixlore.dev>
-References: <365850@nixpkgs.nixlore.dev>
+Subject: Re: [staging-next] Build failure: gnuradio (due to Numpy 2)
+Date: Tue, 17 Dec 2024 09:43:04 +0000
+Message-ID: <365721.c2547962124@nixpkgs.nixlore.dev>
+In-Reply-To: <365721@nixpkgs.nixlore.dev>
+References: <365721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365850#issuecomment-2547955846
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365721#issuecomment-2547962124
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Thanks for opening the issue and thanks for working on the `staging-next` merge! PR is at:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- https://github.com/NixOS/nixpkgs/pull/365839
 
-Command: `nixpkgs-review pr 365850`
+I tested that patch on Nix's community builders and:
 
----
-### `x86_64-linux`
+- On `aarch64-darwin` I encountered a build error with `pycairo` - shouldn't 
+- On `x86_64-linux` it fixed the issue.
 
-  :white_check_mark: 8 packages built:
-
-- python311Packages.google-cloud-asset
-- python311Packages.google-cloud-asset.dist
-- python311Packages.google-cloud-os-config
-- python311Packages.google-cloud-os-config.dist
-- python312Packages.google-cloud-asset
-- python312Packages.google-cloud-asset.dist
-- python312Packages.google-cloud-os-config
-- python312Packages.google-cloud-os-config.dist
+Please merge it unless you want to fix also the Darwin issues.

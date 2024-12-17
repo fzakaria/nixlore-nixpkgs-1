@@ -1,20 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mergify" <mergify@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] elastic: 0.1.5 -> 0.1.6
-Date: Tue, 17 Dec 2024 10:18:05 +0000
-Message-ID: <365863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] merge queue: embarking master (3687326) and #364045 together
+Date: Tue, 17 Dec 2024 10:18:06 +0000
+Message-ID: <365860.c2548059631@nixpkgs.nixlore.dev>
+In-Reply-To: <365860@nixpkgs.nixlore.dev>
+References: <365860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365863
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365860#issuecomment-2548059631
+X-GitHub-Login: mergify
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #365545.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/365863
-base-commit: 7026ad20ef04666191226a2598ee0dfe2fbe1586
+Merge queue reset: an external action moved the base branch head to 7dd7251bcb56b4016bbe77219f0ea748bd8fc0a9

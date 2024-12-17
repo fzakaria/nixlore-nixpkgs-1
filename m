@@ -1,15 +1,16 @@
-From: "mergify" <mergify@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Merge of #365782
-Date: Tue, 17 Dec 2024 07:34:03 +0000
-Message-ID: <365799.patch.561e3354141d@nixpkgs.nixlore.dev>
-In-Reply-To: <365799@nixpkgs.nixlore.dev>
-References: <365799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Update unstructured
+Date: Tue, 17 Dec 2024 07:35:42 +0000
+Message-ID: <365635.c2547699514@nixpkgs.nixlore.dev>
+In-Reply-To: <365635@nixpkgs.nixlore.dev>
+References: <365635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365799/commits/561e3354141d9eb1c28e9c4caafd0acd82c1fa2c
-X-GitHub-Login: mergify
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365635#issuecomment-2547699514
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 561e3354141d9eb1c28e9c4caafd0acd82c1fa2c is a merge and has no patch of its own.]
+Ok on linux i get a torch failure and so lots of stuff fails.
+Since this is not related, i would be in favor of merging this.

@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] csharpier: 0.30.2 -> 0.30.3
-Date: Tue, 17 Dec 2024 14:59:35 +0000
-Message-ID: <365677.merged.1734447575@nixpkgs.nixlore.dev>
-In-Reply-To: <365677@nixpkgs.nixlore.dev>
-References: <365677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pygsl: 2.4.1 -> 2.5.0
+Date: Tue, 17 Dec 2024 15:00:58 +0000
+Message-ID: <365669.r2509122935@nixpkgs.nixlore.dev>
+In-Reply-To: <365669@nixpkgs.nixlore.dev>
+References: <365669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365677
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365669#pullrequestreview-2509122935
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4c0e591fd28a4727d5b35d1c697600f7c79e2e8d.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

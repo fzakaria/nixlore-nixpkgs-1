@@ -1,28 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.kubernetes-validate: init at 1.31.0
-Date: Mon, 16 Dec 2024 21:14:08 +0000
-Message-ID: <356174.rc1887593413@nixpkgs.nixlore.dev>
-In-Reply-To: <356174@nixpkgs.nixlore.dev>
-References: <356174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages: sed -i 's/--replace /--replace-fail /g'
+Date: Tue, 17 Dec 2024 03:37:29 +0000
+Message-ID: <356120.r2507778994@nixpkgs.nixlore.dev>
+In-Reply-To: <356120@nixpkgs.nixlore.dev>
+References: <356120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356174#discussion_r1887593413
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356120#pullrequestreview-2507778994
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/kubernetes-validate/default.nix b/pkgs/development/python-modules/kubernetes-validate/default.nix
-> @@ -0,0 +1,57 @@
-> [...]
-> +  importlib-resources,
-> +  packaging,
-> +  referencing,
-> +  flake8,
-> +  pytestCheckHook,
-> +  pep8-naming,
-> +  tox,
-> +  wheel,
+Approved.
 
-```suggestion
-```
+Reviewed-by: RossComputerGuy <RossComputerGuy@users.noreply.github.com>

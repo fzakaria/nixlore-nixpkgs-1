@@ -1,30 +1,27 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "marvinvogt" <marvinvogt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] foxglove-studio: init at 2.18.1
-Date: Tue, 17 Dec 2024 21:59:21 +0000
-Message-ID: <366007.rc1889282072@nixpkgs.nixlore.dev>
-In-Reply-To: <366007.patch.1b9ee04dbaf7@nixpkgs.nixlore.dev>
-References: <366007@nixpkgs.nixlore.dev> <366007.patch.1b9ee04dbaf7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hanko: init at 0.5.2
+Date: Tue, 17 Dec 2024 22:00:30 +0000
+Message-ID: <366005.rc1889283176@nixpkgs.nixlore.dev>
+In-Reply-To: <366005.rc1889272811@nixpkgs.nixlore.dev>
+References: <366005@nixpkgs.nixlore.dev> <366005.rc1889272811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366007#discussion_r1889282072
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366005#discussion_r1889283176
+X-GitHub-Login: marvinvogt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fo/foxglove-studio/package.nix b/pkgs/by-name/fo/foxglove-studio/package.nix
-> @@ -0,0 +1,106 @@
+> diff --git a/pkgs/by-name/ha/hanko/package.nix b/pkgs/by-name/ha/hanko/package.nix
+> @@ -0,0 +1,33 @@
 > [...]
-> +      --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
-> +      --set-rpath "${libPath}:$out/opt/Foxglove Studio/" \
-> +      "$out/opt/Foxglove Studio/foxglove-studio"
+> +    installManPage assets/manpages/*.1
+> +
+> +    installShellCompletion assets/completions/hanko.bash
+> +    installShellCompletion assets/completions/_hanko
+> +    installShellCompletion assets/completions/hanko.fish
 > +  '';
 > +
 > +  meta = with lib; {
-> +    homepage = "https://app.foxglove.dev/";
-> +    description = "A platform enabling robotics teams to record, process, visualize, and collaborate on multimodal robot data for accelerated development and intelligent iteration";
 
-Style: avoid leading articles and overlong sentences (see pkgs/README.md)
-```suggestion
-    description = "Platform enabling robotics teams to record, process, visualize, and collaborate on multimodal robot data";
-```
+I saw this commonly done in other package files, is there some sort of style guide that advocates against this?

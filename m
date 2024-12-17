@@ -1,15 +1,25 @@
-From: "FriedrichAltheide" <FriedrichAltheide@users.noreply.github.com>
+From: "lilioid" <lilioid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virtualbox/virtualboxGuestAdditions: update/fix license to gpl3Only
-Date: Tue, 17 Dec 2024 15:50:42 +0000
-Message-ID: <352640.c2548828464@nixpkgs.nixlore.dev>
-In-Reply-To: <352640@nixpkgs.nixlore.dev>
-References: <352640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/networkmanager: add options to supply secrets to connection profiles based on secret files
+Date: Tue, 17 Dec 2024 16:35:29 +0000
+Message-ID: <352960.rc1888850693@nixpkgs.nixlore.dev>
+In-Reply-To: <352960.rc1888625448@nixpkgs.nixlore.dev>
+References: <352960@nixpkgs.nixlore.dev> <352960.rc1888625448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352640#issuecomment-2548828464
-X-GitHub-Login: FriedrichAltheide
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352960#discussion_r1888850693
+X-GitHub-Login: lilioid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not quite sure how detailed this comment should be. One option would be just to point out that it is not a pure gplv3. Or you could include the entire preliminary notes.
+> diff --git a/nixos/modules/services/networking/nm-file-secret-agent.nix b/nixos/modules/services/networking/nm-file-secret-agent.nix
+> @@ -0,0 +1,135 @@
+> +{
+> +  config,
+> +  lib,
+> +  pkgs,
+> +  ...
+> +}:
+> +with lib;
+
+done so

@@ -1,32 +1,62 @@
-From: "jackyliu16" <jackyliu16@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] display3d: init at 0.2.1
-Date: Tue, 17 Dec 2024 15:51:05 +0000
-Message-ID: <365657.rc1888751310@nixpkgs.nixlore.dev>
-In-Reply-To: <365657.patch.c569f990dfab@nixpkgs.nixlore.dev>
-References: <365657@nixpkgs.nixlore.dev> <365657.patch.c569f990dfab@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome-user-share: fix cross compilation
+Date: Tue, 17 Dec 2024 15:51:38 +0000
+Message-ID: <365810.r2509277845@nixpkgs.nixlore.dev>
+In-Reply-To: <365810@nixpkgs.nixlore.dev>
+References: <365810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365657#discussion_r1888751310
-X-GitHub-Login: jackyliu16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365810#pullrequestreview-2509277845
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/di/display3d/package.nix b/pkgs/by-name/di/display3d/package.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +  src = fetchCrate {
-> +    inherit pname version;
-> +    hash = "sha256-H5mynKJ6LY1+Izl9JfQQnStdDr1Z2TlA2r7XAXNNgpA=";
-> +  };
-> +
-> +  cargoHash = "sha256-vqjNgQ4xYduI3BczPnpNqFxNWkQhdBsCdLLAUIjxHic=";
-> +
-> +  meta = {
+Approved.
 
-I'm not sure if it's correct(BC i havn't seem anyone use fromCrate)
-but I guess this should belong to fromSource
+## `nixpkgs-review` result
 
-try to add 
-`sourceProvenance = with lib.sourceTypes; [ fromSource ];`
-https://nixos.org/manual/nixpkgs/unstable/#lib.sourceTypes.fromSource
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 365810`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 33 packages built:
+
+- budgie-control-center
+- budgie-control-center.debug
+- cinnamon-gsettings-overrides
+- collision
+- dropbox-cli
+- dropbox-cli.nautilusExtension
+- eiciel
+- eiciel.nautilusExtension
+- file-roller
+- gnome-control-center
+- gnome-control-center.debug
+- gnome-terminal
+- gnome-user-share
+- gnomeExtensions.gtk4-desktop-icons-ng-ding
+- insync-nautilus
+- nautilus
+- nautilus-open-any-terminal
+- nautilus-open-any-terminal.dist
+- nautilus-open-in-blackbox
+- nautilus-python
+- nautilus-python.dev
+- nautilus-python.devdoc
+- nautilus-python.doc
+- nautilus.dev
+- nautilus.devdoc
+- nemo-fileroller
+- nemo-with-extensions
+- pantheon.file-roller-contract
+- papers
+- papers.dev
+- papers.devdoc
+- phosh
+- phosh-mobile-settings
+
+Reviewed-by: misuzu <misuzu@users.noreply.github.com>

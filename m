@@ -1,15 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovim: add 'autowrapRuntimeDeps' to append
-Date: Mon, 16 Dec 2024 23:24:13 +0000
-Message-ID: <358587.c2547109214@nixpkgs.nixlore.dev>
-In-Reply-To: <358587@nixpkgs.nixlore.dev>
-References: <358587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] caddy: add suport for compiling Caddy with plugins
+Date: Tue, 17 Dec 2024 02:11:11 +0000
+Message-ID: <358586.c2547350183@nixpkgs.nixlore.dev>
+In-Reply-To: <358586@nixpkgs.nixlore.dev>
+References: <358586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358587#issuecomment-2547109214
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358586#issuecomment-2547350183
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-let's add it to one or two plugins, if that works, we default to true and mention  it in doc + 25.04 changelog.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/2153

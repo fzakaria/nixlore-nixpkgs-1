@@ -1,15 +1,15 @@
-From: "Jegp" <Jegp@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] morgen: 3.5.9 -> 3.6.3
-Date: Tue, 17 Dec 2024 22:01:32 +0000
-Message-ID: <361802.c2549731030@nixpkgs.nixlore.dev>
-In-Reply-To: <361802@nixpkgs.nixlore.dev>
-References: <361802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] build-pecl: fix strictDeps
+Date: Tue, 17 Dec 2024 22:21:03 +0000
+Message-ID: <361855.merged.1734474063@nixpkgs.nixlore.dev>
+In-Reply-To: <361855@nixpkgs.nixlore.dev>
+References: <361855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361802#issuecomment-2549731030
-X-GitHub-Login: Jegp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361855
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm a little confused about the process here. I'm happy to help though.
+Merged into master as 86dd3715b283806e773b3cde008baf18dd8a5bf8.

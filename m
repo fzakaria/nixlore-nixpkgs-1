@@ -1,17 +1,24 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "iko-soy" <iko-soy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: framework-tool: /dev/cros_ec not found error for most commands
-Date: Tue, 17 Dec 2024 00:25:42 +0000
-Message-ID: <365709.c2547231162@nixpkgs.nixlore.dev>
-In-Reply-To: <365709@nixpkgs.nixlore.dev>
-References: <365709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] pgroll: 0.7.0 -> 0.8.0
+Date: Tue, 17 Dec 2024 00:25:55 +0000
+Message-ID: <365668.rc1887739685@nixpkgs.nixlore.dev>
+In-Reply-To: <365668.patch.d9c41db7e554@nixpkgs.nixlore.dev>
+References: <365668@nixpkgs.nixlore.dev> <365668.patch.d9c41db7e554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365709#issuecomment-2547231162
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365668#discussion_r1887739685
+X-GitHub-Login: iko-soy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Upstream bug report, which I note seems to have a disproportionate number of NixOS users reporting the same behaviour: [FrameworkComputer/framework-system#43](https://github.com/FrameworkComputer/framework-system/issues/43)
+> diff --git a/pkgs/by-name/sq/squawk/package.nix b/pkgs/by-name/sq/squawk/package.nix
+> @@ -9,19 +9,20 @@
+>    rustPlatform,
+>    stdenv,
+>  }:
+> -
+>  rustPlatform.buildRustPackage rec {
+>    pname = "squawk";
 
-Likely due to us using LTS kernel by default.
+Is _squawk_ a dependency of _pgroll_? I don't see it being referenced.

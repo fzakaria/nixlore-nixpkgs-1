@@ -1,19 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/26] Xfce 4.20
-Date: Mon, 16 Dec 2024 19:54:01 +0000
-Message-ID: <353048.r2507231749@nixpkgs.nixlore.dev>
+Date: Tue, 17 Dec 2024 00:36:53 +0000
+Message-ID: <353048.merged.1734395813@nixpkgs.nixlore.dev>
 In-Reply-To: <353048@nixpkgs.nixlore.dev>
 References: <353048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353048#pullrequestreview-2507231749
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353048
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Changes look good to me, and the system works well for me.
-
-Reviewed-by: romildo <romildo@users.noreply.github.com>
+Merged into master as d8890db1356c7c22769cbc86bdb02ef07f6bf53c.

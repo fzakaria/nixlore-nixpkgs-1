@@ -1,26 +1,17 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] open-vm-tools: Fix PAM
-Date: Tue, 17 Dec 2024 16:28:40 +0000
-Message-ID: <365854.rc1888839959@nixpkgs.nixlore.dev>
-In-Reply-To: <365854.rc1888809184@nixpkgs.nixlore.dev>
-References: <365854@nixpkgs.nixlore.dev> <365854.rc1888809184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] open-vm-tools: add missing license and cleanup
+Date: Tue, 17 Dec 2024 16:33:36 +0000
+Message-ID: <365675.r2509439488@nixpkgs.nixlore.dev>
+In-Reply-To: <365675@nixpkgs.nixlore.dev>
+References: <365675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365854#discussion_r1888839959
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365675#pullrequestreview-2509439488
+X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/open-vm-tools/package.nix b/pkgs/by-name/op/open-vm-tools/package.nix
-> @@ -136,6 +136,10 @@ stdenv.mkDerivation (finalAttrs: {
->    '';
->  
->    postInstall = ''
-> +    # Create symblink for libpam.so.0
-> +    mkdir -p $out/lib
-> +    ln -s ${pam}/lib/libpam.so.0 $out/lib/libpam.so.0
-> +
+Approved.
 
-That is where app is trying to find lib.
-All is documented in issue.
+Reviewed-by: blitz <blitz@users.noreply.github.com>

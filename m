@@ -1,15 +1,27 @@
-From: "justinas" <justinas@users.noreply.github.com>
+From: "evanrichter" <evanrichter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] agnos: init at 0.1.0, nixos/agnos: init
-Date: Tue, 17 Dec 2024 14:29:27 +0000
-Message-ID: <351678.c2548613253@nixpkgs.nixlore.dev>
-In-Reply-To: <351678@nixpkgs.nixlore.dev>
-References: <351678@nixpkgs.nixlore.dev>
+Date: Tue, 17 Dec 2024 17:10:28 +0000
+Message-ID: <351678.rc1888908763@nixpkgs.nixlore.dev>
+In-Reply-To: <351678.patch.7757648f8243@nixpkgs.nixlore.dev>
+References: <351678@nixpkgs.nixlore.dev> <351678.patch.7757648f8243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351678#issuecomment-2548613253
-X-GitHub-Login: justinas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351678#discussion_r1888908763
+X-GitHub-Login: evanrichter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Force-pushed](https://github.com/NixOS/nixpkgs/compare/8a29f4d08b59cfa728d03cc8da540dd9863ddee6..163f5b6a762a472fe4e9963f28b86a60e359f44e) with a single change: in the case where the nftables-based NixOS firewall is used, `temporarilyOpenFirewall` will use the existing `temp-ports` set instead of an additional rule for packets bound for agnos. Hopefully this is a better solution, although `temp-ports` seems to mostly be intended for use by `nixos-firewall-tool`.
+> diff --git a/nixos/modules/security/agnos.nix b/nixos/modules/security/agnos.nix
+> @@ -0,0 +1,306 @@
+> [...]
+> +          CapabilityBoundingSet = lib.mkIf (port < 1024) [ "CAP_NET_BIND_SERVICE" ];
+> +          AmbientCapabilities = lib.mkIf (port < 1024) [ "CAP_NET_BIND_SERVICE" ];
+> +        };
+> +
+> +        after = [
+> +          "firewall.target"
+> +          "network-online.target"
+> +          "nftables.service"
+
+if `!useNftables` will the service never start? or will systemd realize there is no nftables.service, and start agnos as if it wasn't specified in the service ordering?

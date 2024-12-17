@@ -1,29 +1,23 @@
-From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] dotnet: migrate nuget lockfiles to JSON
-Date: Tue, 17 Dec 2024 18:33:43 +0000
-Message-ID: <362278.c2549291970@nixpkgs.nixlore.dev>
+Date: Tue, 17 Dec 2024 18:38:11 +0000
+Message-ID: <362278.c2549300327@nixpkgs.nixlore.dev>
 In-Reply-To: <362278@nixpkgs.nixlore.dev>
 References: <362278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362278#issuecomment-2549291970
-X-GitHub-Login: GGG-KILLER
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362278#issuecomment-2549300327
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I guess it depends on if we consider it deprecated in 24.11 too?
+> > Documentation could be backported, but the deprecation notice staying in the 25.0s release notes seems reasonable to me.
 > 
-> Since that version is fairly fresh, I'm fine with that. But it feels unusual to deprecate things on an already released stable.
+> If the documentation is backported, I'd say we should move the release notes back as well, as they mention the support for JSON files.
 
-Yes, that would indeed be something to consider. Deprecating things on a release that is already out is a big no-no afaik.
-Although, considering it doesn't fail anything nor prevents anyone from doing anything, I think it *should* be fine as there's no "real harm" being done.
+I disagree, because the change happened _after_ 24.11 was released, so it doesn't make sense to me to be in its release notes.
 
-> My preference would be to backport the JSON compatibility, but not the warnings. Non-issue if the warning's already removed.
-
-Yeah, my worry is whether leaving the 24.11 and master branches different might not cause any issues with conflicts or something similar.
-I don't know exactly how things flow between them, if it's only master -> release-24.11 or if there's some merges from release-24.11 to master sometimes.
-
-> Documentation could be backported, but the deprecation notice staying in the 25.0s release notes seems reasonable to me.
-
-If the documentation is backported, I'd say we should move the release notes back as well, as they mention the support for JSON files.
+However if you did go down that route, you'd end up with two lots of release notes:
+1. 24.11: added support for JSON lockfiles
+2. 25.05: deprecated support for nix lockfiles; this will be removed in...

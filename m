@@ -1,74 +1,68 @@
 From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.types-jinja2: init at 2.11.9
-Date: Tue, 17 Dec 2024 20:44:27 +0000
-Message-ID: <365989.patch.3adb286e07d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.types-xxhash: init at 3.0.5.2
+Date: Tue, 17 Dec 2024 20:44:28 +0000
+Message-ID: <365989.patch.51878280bc27@nixpkgs.nixlore.dev>
 In-Reply-To: <365989@nixpkgs.nixlore.dev>
 References: <365989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365989/commits/3adb286e07d97bf23d19c6ce274b89f38f49d6ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365989/commits/51878280bc270f29f72d2a1e786cbb173d25b72d
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/types-jinja2/default.nix   | 35 +++++++++++++++++++
+ .../python-modules/types-xxhash/default.nix   | 29 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/development/python-modules/types-jinja2/default.nix
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/development/python-modules/types-xxhash/default.nix
 
-diff --git a/pkgs/development/python-modules/types-jinja2/default.nix b/pkgs/development/python-modules/types-jinja2/default.nix
+diff --git a/pkgs/development/python-modules/types-xxhash/default.nix b/pkgs/development/python-modules/types-xxhash/default.nix
 new file mode 100644
-index 000000000000..450f1bde82c8
+index 000000000000..43f658c497fd
 --- /dev/null
-+++ b/pkgs/development/python-modules/types-jinja2/default.nix
-@@ -0,0 +1,35 @@
++++ b/pkgs/development/python-modules/types-xxhash/default.nix
+@@ -0,0 +1,29 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchPypi,
 +  setuptools,
-+  types-markupsafe,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "types-jinja2";
-+  version = "2.11.9";
++  pname = "types-xxhash";
++  version = "3.0.5.2";
 +  pyproject = true;
 +
 +  src = fetchPypi {
-+    pname = "types-Jinja2";
-+    inherit version;
-+    hash = "sha256-29x0pAq6eu1SC35Niejw/kKGUYSUIIs1EjvPCE1LjIE=";
++    inherit pname version;
++    hash = "sha256-mfJ/CvFGvrovEIZ30reYCv6N33NZtEUYG/xxOdt2SC4=";
 +  };
 +
 +  build-system = [
 +    setuptools
 +  ];
 +
-+  dependencies = [
-+    types-markupsafe
-+  ];
-+
 +  meta = {
-+    description = "Typing stubs for Jinja2";
-+    homepage = "https://pypi.org/project/types-Jinja2/";
-+    changelog = "https://github.com/typeshed-internal/stub_uploader/blob/main/data/changelogs/MarkupSafe.md";
++    description = "Typing stubs for xxhash";
++    homepage = "https://pypi.org/project/types-xxhash";
++    changelog = "https://github.com/typeshed-internal/stub_uploader/blob/main/data/changelogs/xxhash.md";
 +    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ nim65s ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d168bb834222..18f810e5aa27 100644
+index 18f810e5aa27..0b82d933df10 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -17241,6 +17241,8 @@ self: super: with self; {
+@@ -17289,6 +17289,8 @@ self: super: with self; {
  
-   types-ipaddress = callPackage ../development/python-modules/types-ipaddress { };
+   types-urllib3 = callPackage ../development/python-modules/types-urllib3 { };
  
-+  types-jinja2 = callPackage ../development/python-modules/types-jinja2 { };
++  types-xxhash = callPackage ../development/python-modules/types-xxhash { };
 +
-   types-lxml = callPackage ../development/python-modules/types-lxml { };
+   typesentry = callPackage ../development/python-modules/typesentry { };
  
-   types-markdown = callPackage ../development/python-modules/types-markdown { };
+   typeshed-client = callPackage ../development/python-modules/typeshed-client { };

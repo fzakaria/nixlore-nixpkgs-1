@@ -1,31 +1,31 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hanko: init at 0.5.2
-Date: Tue, 17 Dec 2024 21:51:41 +0000
-Message-ID: <366005.rc1889273600@nixpkgs.nixlore.dev>
-In-Reply-To: <366005.patch.792b24aafeae@nixpkgs.nixlore.dev>
-References: <366005@nixpkgs.nixlore.dev> <366005.patch.792b24aafeae@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zsh-autosuggestions-abbreviations-strategy: init at 1.1.1
+Date: Tue, 17 Dec 2024 21:51:57 +0000
+Message-ID: <365976.rc1889273845@nixpkgs.nixlore.dev>
+In-Reply-To: <365976.patch.0c40b33a4a5b@nixpkgs.nixlore.dev>
+References: <365976@nixpkgs.nixlore.dev> <365976.patch.0c40b33a4a5b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366005#discussion_r1889273600
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365976#discussion_r1889273845
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ha/hanko/package.nix b/pkgs/by-name/ha/hanko/package.nix
-> @@ -0,0 +1,33 @@
+> diff --git a/pkgs/by-name/zs/zsh-autosuggestions-abbreviations-strategy/package.nix b/pkgs/by-name/zs/zsh-autosuggestions-abbreviations-strategy/package.nix
+> @@ -0,0 +1,31 @@
 > [...]
-> +
-> +    installShellCompletion assets/completions/hanko.bash
-> +    installShellCompletion assets/completions/_hanko
-> +    installShellCompletion assets/completions/hanko.fish
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "Keeps your Git allowed signers file up to date with signing keys configured on software development platforms like GitHub and GitLab";
+> +  meta = {
+> +    description = "Have zsh-autosuggestions suggest your zsh-abbr abbreviations";
+> +    homepage = "https://github.com/olets/zsh-autosuggestions-abbreviations-strategy";
+> +    license = lib.licenses.mit;
+> +    maintainers = with lib.maintainers; [ llakala ];
+> +    platforms = lib.platforms.all;
+> +  };
+> +}
 
-Descriptions should be short, concise phrases that fit into one sentence. More description text could always be put into `longDescription` instead.
+With the `finalAttrs` idiom
 
 ```suggestion
-    description = "Keeps your Git allowed signers file up to date";
+})
 ```

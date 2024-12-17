@@ -1,31 +1,47 @@
-From: "gmodena" <gmodena@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Running flatpak applications on NixOS crashes with segmentation fault
-Date: Tue, 17 Dec 2024 08:25:55 +0000
-Message-ID: <365726.c2547788959@nixpkgs.nixlore.dev>
-In-Reply-To: <365726@nixpkgs.nixlore.dev>
-References: <365726@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] raycast: 1.87.4 -> 1.88.3
+Date: Tue, 17 Dec 2024 08:26:29 +0000
+Message-ID: <365816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365726#issuecomment-2547788959
-X-GitHub-Login: gmodena
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365816
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've never encountered this issue on amd64_x86-linux and 24.05.  FWIW I tired running the apps you mention in a vm (NixOS 24.05, Gnome) and everything works.
+Changelog: https://www.raycast.com/changelog/1-88-0
 
-The output of `flatpak-coredumpctl` seems to indicate that `flatpak` itself is crashing, not a process inside its sandbox. I think what you want to do here is analyze `flatpak`'s (the binary) coredump with, for example:
-```
-gdb --args flatpak run io.freetubeapp.FreeTube
-```
-You might need to enable https://nixos.wiki/wiki/Debug_Symbols to get meaningful output.
+## Things done
 
-My first hunch, though, would be something broken in your runtime or user session.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-A couple of ideas to help troubleshoot:
+---
 
-1. When you start the apps via desktop UI,  dyou see anything in the system logs (`journalctl -xe | grep flatpak`)?
-2. Can you replicate the segfaults both with system (`flatpak install ...`) and user (`flatpak install --user ...`) installations?
-3. Could you share the runtimes you have installed? `flatpak list --runtime`
-4. Do you have a discrete GPU installed? What drivers are you using?
-5. Did you try installing the application with another user and/or desktop environment?
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/365816
+base-commit: 5a1d9ce990f2a787b7919929dc362897f442adad

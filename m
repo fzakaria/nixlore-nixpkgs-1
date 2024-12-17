@@ -1,55 +1,31 @@
-From: "fliiiix" <hi@l33t.name>
+From: "gmodena" <gmodena@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lib2geom: Disable tests on i686
-Date: Tue, 17 Dec 2024 08:25:05 +0000
-Message-ID: <365815.patch.a156555f535f@nixpkgs.nixlore.dev>
-In-Reply-To: <365815@nixpkgs.nixlore.dev>
-References: <365815@nixpkgs.nixlore.dev>
+Subject: Re: Running flatpak applications on NixOS crashes with segmentation fault
+Date: Tue, 17 Dec 2024 08:25:55 +0000
+Message-ID: <365726.c2547788959@nixpkgs.nixlore.dev>
+In-Reply-To: <365726@nixpkgs.nixlore.dev>
+References: <365726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365815/commits/a156555f535fda047ab73f7ec58fb6f54be1998d
-X-GitHub-Login: fliiiix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365726#issuecomment-2547788959
+X-GitHub-Login: gmodena
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/lib2geom/package.nix | 15 +++++++++------
- 1 file changed, 9 insertions(+), 6 deletions(-)
+I've never encountered this issue on amd64_x86-linux and 24.05.  FWIW I tired running the apps you mention in a vm (NixOS 24.05, Gnome) and everything works.
 
-diff --git a/pkgs/by-name/li/lib2geom/package.nix b/pkgs/by-name/li/lib2geom/package.nix
-index 13e9219537fa..1f3527c649d5 100644
---- a/pkgs/by-name/li/lib2geom/package.nix
-+++ b/pkgs/by-name/li/lib2geom/package.nix
-@@ -57,23 +57,26 @@ stdenv.mkDerivation rec {
-   checkPhase =
-     let
-       disabledTests =
--        lib.optionals stdenv.hostPlatform.isAarch64 [
--          # Broken on all platforms, test just accidentally passes on some.
--          # https://gitlab.com/inkscape/lib2geom/-/issues/63
--          "elliptical-arc-test"
--        ]
--        ++ lib.optionals stdenv.hostPlatform.isMusl [
-+        lib.optionals stdenv.hostPlatform.isMusl [
-           # Fails due to rounding differences
-           # https://gitlab.com/inkscape/lib2geom/-/issues/70
-           "circle-test"
-         ]
-         ++ lib.optionals (stdenv.hostPlatform.system != "x86_64-linux") [
-+          # Broken on all platforms, test just accidentally passes on some.
-+          # https://gitlab.com/inkscape/lib2geom/-/issues/63
-+          "elliptical-arc-test"
-+
-           # https://gitlab.com/inkscape/lib2geom/-/issues/69
-           "polynomial-test"
- 
-           # https://gitlab.com/inkscape/lib2geom/-/issues/75
-           "line-test"
- 
-+          # Failure observed on i686
-+          "angle-test"
-+          "self-intersections-test"
-+
-           # Failure observed on aarch64-darwin
-           "bezier-test"
-           "ellipse-test"
+The output of `flatpak-coredumpctl` seems to indicate that `flatpak` itself is crashing, not a process inside its sandbox. I think what you want to do here is analyze `flatpak`'s (the binary) coredump with, for example:
+```
+gdb --args flatpak run io.freetubeapp.FreeTube
+```
+You might need to enable https://nixos.wiki/wiki/Debug_Symbols to get meaningful output.
+
+My first hunch, though, would be something broken in your runtime or user session.
+
+A couple of ideas to help troubleshoot:
+
+1. When you start the apps via desktop UI,  dyou see anything in the system logs (`journalctl -xe | grep flatpak`)?
+2. Can you replicate the segfaults both with system (`flatpak install ...`) and user (`flatpak install --user ...`) installations?
+3. Could you share the runtimes you have installed? `flatpak list --runtime`
+4. Do you have a discrete GPU installed? What drivers are you using?
+5. Did you try installing the application with another user and/or desktop environment?

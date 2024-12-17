@@ -1,15 +1,20 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shoreline: init at 0-unstable-2021-08-21
-Date: Sun, 15 Dec 2024 22:02:53 +0000
-Message-ID: <316938.merged.1734300173@nixpkgs.nixlore.dev>
-In-Reply-To: <316938@nixpkgs.nixlore.dev>
-References: <316938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/networkmanager: split modemmanager into a separate module
+Date: Tue, 17 Dec 2024 16:03:06 +0000
+Message-ID: <316824.c2548874974@nixpkgs.nixlore.dev>
+In-Reply-To: <316824@nixpkgs.nixlore.dev>
+References: <316824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316938
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316824#issuecomment-2548874974
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9f1c5f18b8565d47a1ed794c9351bbdfd39e0b05.
+Sorry, forgot about this.
+
+- Separate ModemManager module sounds reasonable – the NM module should never have gotten so big in the first place.
+- The addition of Freedesktop maintainers are fine with me, though I will want to move the declarative NM config stuff out since I have no capacity to maintain that. But that can be done separately.
+- `package` options should be acceptable in this case to reduce rebuilds, though not as critical as in the past now that NM is no longer a mass rebuild trigger through libproxy/webkitgtk.
+- Still not sure about `enableDefaultPlugins` option design, might be better to split it into separate PR so that we can merge this one.

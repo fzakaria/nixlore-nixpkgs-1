@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Chili-Man" <Chili-Man@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] zigbee2mqtt: 1.41.0 -> 1.42.0
-Date: Tue, 17 Dec 2024 03:27:52 +0000
-Message-ID: <365708.merged.1734406072@nixpkgs.nixlore.dev>
-In-Reply-To: <365708@nixpkgs.nixlore.dev>
-References: <365708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes-helm: 3.16.3 -> 3.16.4
+Date: Tue, 17 Dec 2024 03:30:01 +0000
+Message-ID: <365748.r2507773059@nixpkgs.nixlore.dev>
+In-Reply-To: <365748@nixpkgs.nixlore.dev>
+References: <365748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365708
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365748#pullrequestreview-2507773059
+X-GitHub-Login: Chili-Man
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 22711bcaa4ef52e6d08d16801d7bde351136cb21.
+Approved.
+
+Reviewed-by: Chili-Man <Chili-Man@users.noreply.github.com>

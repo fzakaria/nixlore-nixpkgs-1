@@ -1,19 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] nixos-rebuild-ng: add --add-root in nix.remote_build
-Date: Tue, 17 Dec 2024 23:02:46 +0000
-Message-ID: <365592.c2549839007@nixpkgs.nixlore.dev>
-In-Reply-To: <365592@nixpkgs.nixlore.dev>
-References: <365592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-secret: 0.5.0 -> 0.5.0-unstable-09-12-2024
+Date: Tue, 17 Dec 2024 23:03:21 +0000
+Message-ID: <365629.merged.1734476601@nixpkgs.nixlore.dev>
+In-Reply-To: <365629@nixpkgs.nixlore.dev>
+References: <365629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365592#issuecomment-2549839007
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365629
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Are you searching for something else in particular? Let me know if I can help.
-
-No, just want to double check that everything worked as expected.
-
-Thanks, that was useful.
+Merged into master as 1303c15a50a3439e13b0dad8cde2ad25177f8dee.

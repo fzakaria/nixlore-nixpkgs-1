@@ -1,15 +1,15 @@
-From: "mergify" <mergify@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Merge of #365782
-Date: Tue, 17 Dec 2024 07:31:21 +0000
-Message-ID: <365797.patch.8daa3d59bf3c@nixpkgs.nixlore.dev>
-In-Reply-To: <365797@nixpkgs.nixlore.dev>
-References: <365797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.axis: 63 -> 64
+Date: Tue, 17 Dec 2024 07:31:55 +0000
+Message-ID: <365706.merged.1734420715@nixpkgs.nixlore.dev>
+In-Reply-To: <365706@nixpkgs.nixlore.dev>
+References: <365706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365797/commits/8daa3d59bf3cccb745fa44eb99f5aeee2e7c5345
-X-GitHub-Login: mergify
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365706
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 8daa3d59bf3cccb745fa44eb99f5aeee2e7c5345 is a merge and has no patch of its own.]
+Merged into master as 2e08570f2d36e63bf9c7c3b3e374c92f707489a4.

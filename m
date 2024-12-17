@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "flurie" <flurie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ci: add mergify rules for nixpkgs
-Date: Mon, 16 Dec 2024 21:02:28 +0000
-Message-ID: <360340.c2546760479@nixpkgs.nixlore.dev>
-In-Reply-To: <360340@nixpkgs.nixlore.dev>
-References: <360340@nixpkgs.nixlore.dev>
+Subject: Re: Canonical way to build a Python package that uses Bazel?
+Date: Tue, 17 Dec 2024 01:35:49 +0000
+Message-ID: <360331.c2547313108@nixpkgs.nixlore.dev>
+In-Reply-To: <360331@nixpkgs.nixlore.dev>
+References: <360331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360340#issuecomment-2546760479
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/360331#issuecomment-2547313108
+X-GitHub-Login: flurie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 Enabled now
+If the Bazel build outputs a wheel, that is probably the best way to do it without knowing more specific info about the package.

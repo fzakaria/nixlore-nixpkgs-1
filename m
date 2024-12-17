@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] abcmidi: 2024.12.06 -> 2024.12.16
-Date: Tue, 17 Dec 2024 19:52:36 +0000
-Message-ID: <365967.merged.1734465156@nixpkgs.nixlore.dev>
-In-Reply-To: <365967@nixpkgs.nixlore.dev>
-References: <365967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.11] ntpd-rs: 1.3.1 -> 1.4.0
+Date: Tue, 17 Dec 2024 19:56:00 +0000
+Message-ID: <365919.merged.1734465360@nixpkgs.nixlore.dev>
+In-Reply-To: <365919@nixpkgs.nixlore.dev>
+References: <365919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365967
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365919
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 10105cb4b4a078513088e55a6f36064090620472.
+Merged into release-24.11 as 1db0d0251fe67609b652bde24391a30214aa04f6.

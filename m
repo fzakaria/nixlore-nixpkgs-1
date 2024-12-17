@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mergify" <mergify@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.axis: 63 -> 64
-Date: Tue, 17 Dec 2024 07:31:55 +0000
-Message-ID: <365706.merged.1734420715@nixpkgs.nixlore.dev>
-In-Reply-To: <365706@nixpkgs.nixlore.dev>
-References: <365706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] merge queue: embarking master (6f65b38) and #365782 together
+Date: Tue, 17 Dec 2024 07:32:07 +0000
+Message-ID: <365797.closed.1734420727@nixpkgs.nixlore.dev>
+In-Reply-To: <365797@nixpkgs.nixlore.dev>
+References: <365797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365706
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365797
+X-GitHub-Login: mergify
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2e08570f2d36e63bf9c7c3b3e374c92f707489a4.
+Closed without merging.

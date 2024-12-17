@@ -1,13 +1,13 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] insomnia: 10.0.0 -> 10.2.0
-Date: Tue, 17 Dec 2024 20:28:57 +0000
-Message-ID: <365579.c2549553395@nixpkgs.nixlore.dev>
-In-Reply-To: <365579@nixpkgs.nixlore.dev>
-References: <365579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.nvidiaPackages.production: 550.135 -> 550.142
+Date: Tue, 17 Dec 2024 20:29:51 +0000
+Message-ID: <365981.c2549555981@nixpkgs.nixlore.dev>
+In-Reply-To: <365981@nixpkgs.nixlore.dev>
+References: <365981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365579#issuecomment-2549553395
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365981#issuecomment-2549555981
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,18 +16,111 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 365579`
+Command: `nixpkgs-review pr 365981 --checkout commit`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :fast_forward: 5 packages marked as broken and skipped:
 
-- insomnia
+- linuxKernel.packages.linux_5_4_hardened.nvidia_x11_production
+- linuxKernel.packages.linux_5_4_hardened.nvidia_x11_production.bin
+- linuxKernel.packages.linux_5_4_hardened.nvidia_x11_production.firmware
+- linuxKernel.packages.linux_5_4_hardened.nvidia_x11_production.lib32
+- linuxKernel.packages.linux_5_4_hardened.nvidia_x11_production_open
 
----
-### `x86_64-darwin`
+  :x: 5 packages failed to build:
 
-  :white_check_mark: 1 package built:
+- linuxKernel.packages.linux_lqx.nvidia_x11_production
+- linuxKernel.packages.linux_lqx.nvidia_x11_production.bin
+- linuxKernel.packages.linux_lqx.nvidia_x11_production.firmware
+- linuxKernel.packages.linux_lqx.nvidia_x11_production.lib32
+- linuxKernel.packages.linux_lqx.nvidia_x11_production_open
 
-- insomnia
+  :white_check_mark: 85 packages built:
+
+- linuxKernel.packages.linux_5_10.nvidia_x11_production
+- linuxKernel.packages.linux_5_10.nvidia_x11_production.bin
+- linuxKernel.packages.linux_5_10.nvidia_x11_production.firmware
+- linuxKernel.packages.linux_5_10.nvidia_x11_production.lib32
+- linuxKernel.packages.linux_5_10.nvidia_x11_production_open
+- linuxKernel.packages.linux_5_10_hardened.nvidia_x11_production
+- linuxKernel.packages.linux_5_10_hardened.nvidia_x11_production.bin
+- linuxKernel.packages.linux_5_10_hardened.nvidia_x11_production.firmware
+- linuxKernel.packages.linux_5_10_hardened.nvidia_x11_production.lib32
+- linuxKernel.packages.linux_5_10_hardened.nvidia_x11_production_open
+- linuxKernel.packages.linux_5_15.nvidia_x11_production
+- linuxKernel.packages.linux_5_15.nvidia_x11_production.bin
+- linuxKernel.packages.linux_5_15.nvidia_x11_production.firmware
+- linuxKernel.packages.linux_5_15.nvidia_x11_production.lib32
+- linuxKernel.packages.linux_5_15.nvidia_x11_production_open
+- linuxKernel.packages.linux_5_15_hardened.nvidia_x11_production
+- linuxKernel.packages.linux_5_15_hardened.nvidia_x11_production.bin
+- linuxKernel.packages.linux_5_15_hardened.nvidia_x11_production.firmware
+- linuxKernel.packages.linux_5_15_hardened.nvidia_x11_production.lib32
+- linuxKernel.packages.linux_5_15_hardened.nvidia_x11_production_open
+- linuxKernel.packages.linux_5_4.nvidia_x11_production
+- linuxKernel.packages.linux_5_4.nvidia_x11_production.bin
+- linuxKernel.packages.linux_5_4.nvidia_x11_production.firmware
+- linuxKernel.packages.linux_5_4.nvidia_x11_production.lib32
+- linuxKernel.packages.linux_5_4.nvidia_x11_production_open
+- linuxKernel.packages.linux_6_1.nvidia_x11_production
+- linuxKernel.packages.linux_6_1.nvidia_x11_production.bin
+- linuxKernel.packages.linux_6_1.nvidia_x11_production.firmware
+- linuxKernel.packages.linux_6_1.nvidia_x11_production.lib32
+- linuxKernel.packages.linux_6_1.nvidia_x11_production_open
+- linuxKernel.packages.linux_6_11.nvidia_x11_production
+- linuxKernel.packages.linux_6_11.nvidia_x11_production.bin
+- linuxKernel.packages.linux_6_11.nvidia_x11_production.firmware
+- linuxKernel.packages.linux_6_11.nvidia_x11_production.lib32
+- linuxKernel.packages.linux_6_11.nvidia_x11_production_open
+- linuxKernel.packages.linux_6_11_hardened.nvidia_x11_production
+- linuxKernel.packages.linux_6_11_hardened.nvidia_x11_production.bin
+- linuxKernel.packages.linux_6_11_hardened.nvidia_x11_production.firmware
+- linuxKernel.packages.linux_6_11_hardened.nvidia_x11_production.lib32
+- linuxKernel.packages.linux_6_11_hardened.nvidia_x11_production_open
+- linuxKernel.packages.linux_6_12.nvidia_x11_production
+- linuxKernel.packages.linux_6_12.nvidia_x11_production.bin
+- linuxKernel.packages.linux_6_12.nvidia_x11_production.firmware
+- linuxKernel.packages.linux_6_12.nvidia_x11_production.lib32
+- linuxKernel.packages.linux_6_12.nvidia_x11_production_open
+- linuxKernel.packages.linux_6_1_hardened.nvidia_x11_production
+- linuxKernel.packages.linux_6_1_hardened.nvidia_x11_production.bin
+- linuxKernel.packages.linux_6_1_hardened.nvidia_x11_production.firmware
+- linuxKernel.packages.linux_6_1_hardened.nvidia_x11_production.lib32
+- linuxKernel.packages.linux_6_1_hardened.nvidia_x11_production_open
+- linuxKernel.packages.linux_6_6.nvidia_x11_production
+- linuxKernel.packages.linux_6_6.nvidia_x11_production.bin
+- linuxKernel.packages.linux_6_6.nvidia_x11_production.firmware
+- linuxKernel.packages.linux_6_6.nvidia_x11_production.lib32
+- linuxKernel.packages.linux_6_6.nvidia_x11_production_open
+- linuxKernel.packages.linux_hardened.nvidia_x11_production (linuxKernel.packages.linux_6_6_hardened.nvidia_x11_production)
+- linuxKernel.packages.linux_hardened.nvidia_x11_production.bin (linuxKernel.packages.linux_6_6_hardened.nvidia_x11_production.bin)
+- linuxKernel.packages.linux_hardened.nvidia_x11_production.firmware (linuxKernel.packages.linux_6_6_hardened.nvidia_x11_production.firmware)
+- linuxKernel.packages.linux_hardened.nvidia_x11_production.lib32 (linuxKernel.packages.linux_6_6_hardened.nvidia_x11_production.lib32)
+- linuxKernel.packages.linux_hardened.nvidia_x11_production_open (linuxKernel.packages.linux_6_6_hardened.nvidia_x11_production_open)
+- linuxKernel.packages.linux_latest_libre.nvidia_x11_production
+- linuxKernel.packages.linux_latest_libre.nvidia_x11_production.bin
+- linuxKernel.packages.linux_latest_libre.nvidia_x11_production.firmware
+- linuxKernel.packages.linux_latest_libre.nvidia_x11_production.lib32
+- linuxKernel.packages.linux_latest_libre.nvidia_x11_production_open
+- linuxKernel.packages.linux_libre.nvidia_x11_production
+- linuxKernel.packages.linux_libre.nvidia_x11_production.bin
+- linuxKernel.packages.linux_libre.nvidia_x11_production.firmware
+- linuxKernel.packages.linux_libre.nvidia_x11_production.lib32
+- linuxKernel.packages.linux_libre.nvidia_x11_production_open
+- linuxKernel.packages.linux_xanmod.nvidia_x11_production
+- linuxKernel.packages.linux_xanmod.nvidia_x11_production.bin
+- linuxKernel.packages.linux_xanmod.nvidia_x11_production.firmware
+- linuxKernel.packages.linux_xanmod.nvidia_x11_production.lib32
+- linuxKernel.packages.linux_xanmod.nvidia_x11_production_open
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_production (linuxKernel.packages.linux_xanmod_stable.nvidia_x11_production)
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_production.bin (linuxKernel.packages.linux_xanmod_stable.nvidia_x11_production.bin)
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_production.firmware (linuxKernel.packages.linux_xanmod_stable.nvidia_x11_production.firmware)
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_production.lib32 (linuxKernel.packages.linux_xanmod_stable.nvidia_x11_production.lib32)
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_production_open (linuxKernel.packages.linux_xanmod_stable.nvidia_x11_production_open)
+- linuxKernel.packages.linux_zen.nvidia_x11_production
+- linuxKernel.packages.linux_zen.nvidia_x11_production.bin
+- linuxKernel.packages.linux_zen.nvidia_x11_production.firmware
+- linuxKernel.packages.linux_zen.nvidia_x11_production.lib32
+- linuxKernel.packages.linux_zen.nvidia_x11_production_open

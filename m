@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "httpdev" <httpdev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/hadoop: fix, hadoop: 3.4.0 -> 3.4.1
-Date: Tue, 17 Dec 2024 22:56:12 +0000
-Message-ID: <364992.merged.1734476172@nixpkgs.nixlore.dev>
-In-Reply-To: <364992@nixpkgs.nixlore.dev>
-References: <364992@nixpkgs.nixlore.dev>
+Subject: Re: Davinci-Resolve-Studio: Add udev rule for hardware dongle
+Date: Tue, 17 Dec 2024 23:15:41 +0000
+Message-ID: <364646.c2549859679@nixpkgs.nixlore.dev>
+In-Reply-To: <364646@nixpkgs.nixlore.dev>
+References: <364646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364992
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/364646#issuecomment-2549859679
+X-GitHub-Login: httpdev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 12c53e4e68a19c34bef564473fda749267dacbae.
+Thanks. To add a little more detail to the initial bug report the missing line in the udev rules for the dongle is
+```
+SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTRS{idVendor}=="096e", MODE="0666" 
+```
+according to the setup in [makeresolvedeb](https://www.danieltufvesson.com/makeresolvedeb). Still couldn't get the Micro Panel to work though, but that's another topic.

@@ -1,37 +1,27 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "commiterate" <commiterate@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotnet: Avoid double escaping of path
-Date: Tue, 17 Dec 2024 19:24:48 +0000
-Message-ID: <365941.rc1889098015@nixpkgs.nixlore.dev>
-In-Reply-To: <365941.rc1888974333@nixpkgs.nixlore.dev>
-References: <365941@nixpkgs.nixlore.dev> <365941.rc1888974333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amazon-ec2-metadata-mock: init at 1.13.0
+Date: Tue, 17 Dec 2024 19:25:42 +0000
+Message-ID: <365690.rc1889099061@nixpkgs.nixlore.dev>
+In-Reply-To: <365690.rc1887603455@nixpkgs.nixlore.dev>
+References: <365690@nixpkgs.nixlore.dev> <365690.rc1887603455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365941#discussion_r1889098015
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365690#discussion_r1889099061
+X-GitHub-Login: commiterate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/dotnet/add-nuget-deps/default.nix b/pkgs/build-support/dotnet/add-nuget-deps/default.nix
-> @@ -90,7 +90,7 @@ attrs
->  
->            # this needs to be before TMPDIR is changed, so the output isn't deleted
->            # if it uses mktemp
-> -          depsFile=$(realpath "''${1:-${lib.escapeShellArg defaultDepsFile}}")
-> +          depsFile=$(realpath ''${1:-${lib.escapeShellArg defaultDepsFile}})
+> diff --git a/pkgs/by-name/am/amazon-ec2-metadata-mock/package.nix b/pkgs/by-name/am/amazon-ec2-metadata-mock/package.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +
+> +  vendorHash = "sha256-jRJX4hvfRuhR5TlZe7LsXaOlUCwmQGem2QKlX3vuk8c=";
+> +
+> +  subPackages = [ "cmd/" ];
+> +
+> +  postBuild = ''
+> +    mv "$GOPATH/bin/cmd" "$GOPATH/bin/$mainProgram"
+> +  '';
 
-> Ah, you're right. Based on the error reported, I had assumed `escapeShellArg` may add its own quotes. But it does not:
->
-> ```
-> nix-repl> pkgs = import <nixpkgs> {}
-> 
-> nix-repl> pkgs.lib.escapeShellArg "foo"
-> "foo"
-> ```
-It does when the input argument has spaces:
-```
-nix-repl> pkgs = import <nixpkgs> {}
-nix-repl> pkgs.lib.escapeShellArg "foo bar"
-"'foo bar'"
-```
-Which is why the new code works with or without spaces.
+PR to upstream: https://github.com/aws/amazon-ec2-metadata-mock/pull/226

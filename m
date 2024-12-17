@@ -1,39 +1,20 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Update unstructured
-Date: Tue, 17 Dec 2024 03:32:46 +0000
-Message-ID: <365635.c2547433530@nixpkgs.nixlore.dev>
-In-Reply-To: <365635@nixpkgs.nixlore.dev>
-References: <365635@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] python312Packages.oddsprout: fix test on darwin
+Date: Tue, 17 Dec 2024 03:40:40 +0000
+Message-ID: <365775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365635#issuecomment-2547433530
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365775
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-24.11`, triggered by a label in #358547.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 365635`
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-darwin`
-
-  :fast_forward: 2 packages marked as broken and skipped:
-
-- open-webui
-- open-webui.dist
-
-  :white_check_mark: 9 packages built:
-
-- python311Packages.unstructured
-- python311Packages.unstructured-inference
-- python311Packages.unstructured-inference.dist
-- python311Packages.unstructured.dist
-- python312Packages.unstructured
-- python312Packages.unstructured-inference
-- python312Packages.unstructured-inference.dist
-- python312Packages.unstructured.dist
-- unstructured-api
+GitHub: https://github.com/NixOS/nixpkgs/pull/365775
+base-commit: 22711bcaa4ef52e6d08d16801d7bde351136cb21

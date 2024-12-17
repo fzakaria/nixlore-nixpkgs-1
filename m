@@ -1,15 +1,27 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "Shados" <Shados@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] easyroam-connect-desktop: init at 1.3.5
-Date: Sat, 14 Dec 2024 10:15:01 +0000
-Message-ID: <348785.merged.1734171301@nixpkgs.nixlore.dev>
-In-Reply-To: <348785@nixpkgs.nixlore.dev>
-References: <348785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dmenu: fix build on `staging-next`
+Date: Tue, 17 Dec 2024 07:51:18 +0000
+Message-ID: <348884.rc1888044733@nixpkgs.nixlore.dev>
+In-Reply-To: <348884.rc1802103386@nixpkgs.nixlore.dev>
+References: <348884@nixpkgs.nixlore.dev> <348884.rc1802103386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348785
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348884#discussion_r1888044733
+X-GitHub-Login: Shados
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e83dcc5347cce9ed0128a8e91b8dc0b8342a32b4.
+> diff --git a/pkgs/applications/misc/dmenu/default.nix b/pkgs/applications/misc/dmenu/default.nix
+> @@ -28,11 +29,15 @@ stdenv.mkDerivation rec {
+> [...]
+> +    makeFlagsArray+=(
+> +      PREFIX="$out"
+> +      CC="$CC"
+> +      # default config.mk hardcodes dependent libraries and include paths
+> +      INCS="`$PKG_CONFIG --cflags fontconfig x11 xft xinerama`"
+> +      LIBS="`$PKG_CONFIG --libs   fontconfig x11 xft xinerama`"
+> +    )
+>    '';
+
+This change also breaks dmenu patches that introduce additional dependent libraries, as they usually just patch the libs into the `config.mk` directly. A better approach might be to just pass `X11INC`, `X11LIB`, and `FREETYPEINC` as `buildFlags`, no modification of `config.mk` required.

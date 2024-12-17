@@ -1,25 +1,21 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] recon-ng: init at 5.1.2
-Date: Tue, 17 Dec 2024 03:11:25 +0000
-Message-ID: <365416.rc1887836956@nixpkgs.nixlore.dev>
-In-Reply-To: <365416.patch.e48f0a6eb584@nixpkgs.nixlore.dev>
-References: <365416@nixpkgs.nixlore.dev> <365416.patch.e48f0a6eb584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lib.systems: introduce toolchain, cc, and bintools attributes
+Date: Tue, 17 Dec 2024 03:32:24 +0000
+Message-ID: <365057.c2547433272@nixpkgs.nixlore.dev>
+In-Reply-To: <365057@nixpkgs.nixlore.dev>
+References: <365057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365416#discussion_r1887836956
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365057#issuecomment-2547433272
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/re/recon-ng/setup.py b/pkgs/by-name/re/recon-ng/setup.py
-> @@ -0,0 +1,27 @@
-> +from setuptools import setup
-> +
-> +setup(
-> +    name='@pname@',
-> +    version='@version@',
-> +    author='deter0',
-> +    description='@desc@',
+> How would Darwin be represented in this taxonomy? ``
 
-Can we just remove these?
+Darwin is an odd one
+
+> `toolchain` = `apple`, `cc` = `clang`, `bintools` = `llvm`, `linker` = `ld64`
+
+That is close, the linker defaults to cctools. I don't think we'd support changing these options much outside of Linux. It's just simpler enough to support as is outside of Linux.

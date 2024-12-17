@@ -1,15 +1,17 @@
-From: "crertel" <crertel@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lmstudio: 0.3.4 -> 0.3.5
-Date: Tue, 17 Dec 2024 05:10:30 +0000
-Message-ID: <365437.c2547521371@nixpkgs.nixlore.dev>
-In-Reply-To: <365437@nixpkgs.nixlore.dev>
-References: <365437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lib.systems: introduce toolchain, cc, and bintools attributes
+Date: Tue, 17 Dec 2024 05:11:53 +0000
+Message-ID: <365057.c2547522606@nixpkgs.nixlore.dev>
+In-Reply-To: <365057@nixpkgs.nixlore.dev>
+References: <365057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365437#issuecomment-2547521371
-X-GitHub-Login: crertel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365057#issuecomment-2547522606
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Gracias @eeedean !
+> That is close, the linker defaults to cctools. I don't think we'd support changing these options much outside of Linux. It's just simpler enough to support as is outside of Linux.
+
+It’s currently `cctools`, but I’m suggesting it ought to be `ld64` since that’s the actual linker being used. Given that there are other linkers available for Darwin (such as `lld` and `emerald`), it would be nice if changing the linker also worked for Darwin. (I assume changing `cc` to `gcc` is also expected to work? Is that potentially an alternative to using `gccStdenv`?)

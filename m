@@ -1,13 +1,13 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "jljox" <jljox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kcl: 0.10.9 -> 0.10.10
-Date: Tue, 17 Dec 2024 06:29:34 +0000
-Message-ID: <361641.rc1887964890@nixpkgs.nixlore.dev>
+Date: Tue, 17 Dec 2024 07:02:11 +0000
+Message-ID: <361641.rc1887995937@nixpkgs.nixlore.dev>
 In-Reply-To: <361641.rc1887196455@nixpkgs.nixlore.dev>
 References: <361641@nixpkgs.nixlore.dev> <361641.rc1887196455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361641#discussion_r1887964890
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361641#discussion_r1887995937
+X-GitHub-Login: jljox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,8 @@ Content-Transfer-Encoding: 8bit
 > -  '';
 > +  doCheck = !(with stdenv; isDarwin && isAarch64); # turning off tests in this case as ofBorg endlessly waits for a builder
 
-I'm saying that I would rather merge without waiting for ofBorg than disable tests for all aarch64-darwin since we might miss real failures then
+Oh great. I'll change it.
+
+I was confused as I don't think I can merge it.
+
+Do I have the access level so that I could merge?

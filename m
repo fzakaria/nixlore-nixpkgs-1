@@ -1,49 +1,47 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.webexpythonsdk: 2.0.1 -> 2.0.2
-Date: Tue, 17 Dec 2024 07:59:13 +0000
-Message-ID: <365808@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.webexpythonsdk: 2.0.1 -> 2.0.2
+Date: Tue, 17 Dec 2024 07:59:14 +0000
+Message-ID: <365808.patch.49e34c8925d8@nixpkgs.nixlore.dev>
+In-Reply-To: <365808@nixpkgs.nixlore.dev>
+References: <365808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365808
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365808/commits/49e34c8925d8e2173ce16b9fcdbcfa7dc3acd899
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/WebexCommunity/WebexPythonSDK/compare/None...v2.0.2
+Diff: WebexCommunity/WebexPythonSDK@None...v2.0.2
 
 Changelog: https://github.com/WebexCommunity/WebexPythonSDK/releases/tag/v2.0.2
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/webexpythonsdk/default.nix          | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/365808
-base-commit: cd0b463c97881ed2756e73e0a7e3ccc092ca71f5
+diff --git a/pkgs/development/python-modules/webexpythonsdk/default.nix b/pkgs/development/python-modules/webexpythonsdk/default.nix
+index fb14d7ab164c..7452b9d2b95d 100644
+--- a/pkgs/development/python-modules/webexpythonsdk/default.nix
++++ b/pkgs/development/python-modules/webexpythonsdk/default.nix
+@@ -12,16 +12,16 @@
+ 
+ buildPythonPackage rec {
+   pname = "webexpythonsdk";
+-  version = "2.0.1";
++  version = "2.0.2";
+   pyproject = true;
+ 
+-  disabled = pythonOlder "3.10";
++  disabled = pythonOlder "3.12";
+ 
+   src = fetchFromGitHub {
+-    owner = "CiscoDevNet";
++    owner = "WebexCommunity";
+     repo = "WebexPythonSDK";
+-    rev = "refs/tags/v${version}";
+-    hash = "sha256-ENAUUicVO/Br7k+RFHCGzQ7BIG0CP7jTYM3tzs5EAZQ=";
++    tag = "v${version}";
++    hash = "sha256-sqyfFnGZ4W2h/sHY3J+XH4TbbTkrlx9/x9NGKPzHhKo=";
+   };
+ 
+   build-system = [

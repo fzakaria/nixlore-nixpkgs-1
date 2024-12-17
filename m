@@ -1,42 +1,68 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] netclient: 0.26.0 -> 0.30.0
-Date: Tue, 17 Dec 2024 13:47:31 +0000
-Message-ID: <365908.patch.c028986acb83@nixpkgs.nixlore.dev>
-In-Reply-To: <365908@nixpkgs.nixlore.dev>
-References: <365908@nixpkgs.nixlore.dev>
+Subject: Build failure: tremor-rs
+Date: Tue, 17 Dec 2024 13:51:41 +0000
+Message-ID: <365909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365908/commits/c028986acb8330be821ecf6cf4b3fefb7953cf34
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365909
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/netclient/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Steps To Reproduce
 
-diff --git a/pkgs/by-name/ne/netclient/package.nix b/pkgs/by-name/ne/netclient/package.nix
-index d4a301d1b926..5138403f15a1 100644
---- a/pkgs/by-name/ne/netclient/package.nix
-+++ b/pkgs/by-name/ne/netclient/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule rec {
-   pname = "netclient";
--  version = "0.26.0";
-+  version = "0.30.0";
- 
-   src = fetchFromGitHub {
-     owner = "gravitl";
-     repo = "netclient";
-     rev = "v${version}";
--    hash = "sha256-vGiOVAulqngodUSOmpqMs5ZNHtUhx5TGhpihSaAo164=";
-+    hash = "sha256-F9hyTjRk2gqS9Jf+2/ZVYsvltr+lohK1loCAlJGyPEk=";
-   };
- 
--  vendorHash = "sha256-ENrBJ0XbCfLfzTVZEVtDBjGxupdiLI7USGVImkYWDdY=";
-+  vendorHash = "sha256-ccTN1/LmbriQBia/zi+66+Sd7TUs7Qdr4Cwvsp3Wv30=";
- 
-   buildInputs = lib.optional stdenv.hostPlatform.isLinux libX11;
- 
+1. build `tremor-rs` on staging-next (didn't try master)
+
+## Build log
+
+Build Log
+```
+error: elided lifetime has a name
+    --> tremor-script/src/lexer.rs:1347:36
+     |
+807  | impl<'input> Lexer<'input> {
+     |      ------ lifetime `'input` declared here
+...
+1347 |         F: Fn(Cow<'input, str>) -> Token,
+     |                                    ^^^^^ this elided lifetime gets resolved as `'input`
+     |
+note: the lint level is defined here
+    --> tremor-script/src/lib.rs:16:9
+     |
+16   | #![deny(warnings)]
+     |         ^^^^^^^^
+     = note: `#[deny(elided_named_lifetimes)]` implied by `#[deny(warnings)]`
+
+error: elided lifetime has a name
+    --> tremor-script/src/lexer.rs:1441:36
+     |
+807  | impl<'input> Lexer<'input> {
+     |      ------ lifetime `'input` declared here
+...
+1441 |         F: Fn(Cow<'input, str>) -> Token,
+     |                                    ^^^^^ this elided lifetime gets resolved as `'input`
+
+error: could not compile `tremor-script` (lib) due to 2 previous errors
+```
+## Additional context
+
+## Metadata
+
+## Notify maintainers
+
+@happysalada @akshatagarwl
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/365909

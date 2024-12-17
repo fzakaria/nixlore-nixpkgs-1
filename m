@@ -1,29 +1,19 @@
-From: "commiterate" <commiterate@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amazon-ec2-metadata-mock: init at 1.13.0
-Date: Tue, 17 Dec 2024 17:44:20 +0000
-Message-ID: <365690.rc1888958284@nixpkgs.nixlore.dev>
-In-Reply-To: <365690.rc1887603455@nixpkgs.nixlore.dev>
-References: <365690@nixpkgs.nixlore.dev> <365690.rc1887603455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python312Packages.markitdown: init at 0-unstable-2024-12-18
+Date: Tue, 17 Dec 2024 17:47:28 +0000
+Message-ID: <365681.c2549168974@nixpkgs.nixlore.dev>
+In-Reply-To: <365681@nixpkgs.nixlore.dev>
+References: <365681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365690#discussion_r1888958284
-X-GitHub-Login: commiterate
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365681#issuecomment-2549168974
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/am/amazon-ec2-metadata-mock/package.nix b/pkgs/by-name/am/amazon-ec2-metadata-mock/package.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +
-> +  vendorHash = "sha256-jRJX4hvfRuhR5TlZe7LsXaOlUCwmQGem2QKlX3vuk8c=";
-> +
-> +  subPackages = [ "cmd/" ];
-> +
-> +  postBuild = ''
-> +    mv "$GOPATH/bin/cmd" "$GOPATH/bin/$mainProgram"
-> +  '';
+> I'd suggest passing the additional test paths via pytest args
+> 
+> https://github.com/NixOS/nixpkgs/blob/a33ea1ad5c6cb97a3208be54ab68599c4f36e79d/pkgs/development/interpreters/python/hooks/pytest-check-hook.sh#L52
 
-Looks like it's only the legacy [`testVersion`](https://nixos.org/manual/nixpkgs/stable/#tester-testVersion) check that looks at `meta.mainProgram` then `pname` then `name`.
-
-[`versionCheckHook`](https://nixos.org/manual/nixpkgs/stable/#versioncheckhook) defaults to `${placeholder "out"}/bin/${pname}`. Added `versionCheckProgram = "${builtins.placeholder "out"}/bin/ec2-metadata-mock";` to the above.
+Thank you, this is what I did. I couldn't enable tests everywhere because they are relying on `nose` which is no more supported.

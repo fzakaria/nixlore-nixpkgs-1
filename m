@@ -1,22 +1,25 @@
-From: "jlamur" <jlamur@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] nixos-rebuild-ng: add --add-root in nix.remote_build
-Date: Tue, 17 Dec 2024 18:14:58 +0000
-Message-ID: <365592.r2509707312@nixpkgs.nixlore.dev>
-In-Reply-To: <365592@nixpkgs.nixlore.dev>
-References: <365592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotnet: Avoid double escaping of path
+Date: Tue, 17 Dec 2024 18:18:25 +0000
+Message-ID: <365941.rc1889006813@nixpkgs.nixlore.dev>
+In-Reply-To: <365941.rc1888974333@nixpkgs.nixlore.dev>
+References: <365941@nixpkgs.nixlore.dev> <365941.rc1888974333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365592#pullrequestreview-2509707312
-X-GitHub-Login: jlamur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365941#discussion_r1889006813
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/build-support/dotnet/add-nuget-deps/default.nix b/pkgs/build-support/dotnet/add-nuget-deps/default.nix
+> @@ -90,7 +90,7 @@ attrs
+>  
+>            # this needs to be before TMPDIR is changed, so the output isn't deleted
+>            # if it uses mktemp
+> -          depsFile=$(realpath "''${1:-${lib.escapeShellArg defaultDepsFile}}")
+> +          depsFile=$(realpath ''${1:-${lib.escapeShellArg defaultDepsFile}})
 
-I just tested with build-host/target-host and with only target-host: it works well!
-I reviewed the code quickly and it LGTM!
+> Defining all required vars at the top of the script using toShellVars would be my preference.
 
-Thank you again for your very appreciated work!
-
-Reviewed-by: jlamur <jlamur@users.noreply.github.com>
+yeah, I think that would be the cleanest option

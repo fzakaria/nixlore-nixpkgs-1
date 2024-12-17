@@ -1,25 +1,25 @@
-From: "kjeremy" <kjeremy@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] open-vm-tools: Fix PAM
-Date: Tue, 17 Dec 2024 16:11:27 +0000
-Message-ID: <365854.rc1888811118@nixpkgs.nixlore.dev>
-In-Reply-To: <365854.patch.821ccf64d568@nixpkgs.nixlore.dev>
-References: <365854@nixpkgs.nixlore.dev> <365854.patch.821ccf64d568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/keycloak: fix broken links in assertions
+Date: Tue, 17 Dec 2024 16:12:41 +0000
+Message-ID: <365642.rc1888812998@nixpkgs.nixlore.dev>
+In-Reply-To: <365642.patch.51d3af589afd@nixpkgs.nixlore.dev>
+References: <365642@nixpkgs.nixlore.dev> <365642.patch.51d3af589afd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365854#discussion_r1888811118
-X-GitHub-Login: kjeremy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365642#discussion_r1888812998
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/vmware-guest.nix b/nixos/modules/virtualisation/vmware-guest.nix
-> @@ -59,6 +59,26 @@ in
->  
->      environment.systemPackages = [ cfg.package ];
->  
-> +    security.pam.services.vmtoolsd = {
-> +      text = ''
-> +        # Account management.
-> +        account required ${pkgs.pam}/lib/security/pam_unix.so
+> diff --git a/nixos/modules/services/web-apps/keycloak.nix b/nixos/modules/services/web-apps/keycloak.nix
+> @@ -512,15 +512,15 @@ in
+>            message = ''
+>              The option `services.keycloak.settings.hostname-url' has been removed.
+>              Set `services.keycloak.settings.hostname' instead.
+> -            See [New Hostname options](https://www.keycloak.org/docs/25.0.0/upgrading/#new-hostname-options) for details.
+> +            See [New Hostname options](https://www.keycloak.org/docs/latest/upgrading/#new-hostname-options) for details.
 
-In looking at other usages of `security.pam.services` in the tree we shouldn't have to pass `pkgs.pam` around. I think we might be missing something but I'm not familiar with pam.
+```suggestion
+            See [New Hostname options](https://www.keycloak.org/docs/25.0.6/upgrading/#new-hostname-options) for details.
+```

@@ -1,43 +1,59 @@
-From: "WilliButz" <WilliButz@users.noreply.github.com>
+From: "WilliButz" <willibutz@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/repart-verity-store: small cleanup
-Date: Tue, 17 Dec 2024 16:24:16 +0000
-Message-ID: <365935@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/repart-verity-store: set supportedFilesystems, drop fileSystems entry from test
+Date: Tue, 17 Dec 2024 16:24:17 +0000
+Message-ID: <365935.patch.840474435272@nixpkgs.nixlore.dev>
+In-Reply-To: <365935@nixpkgs.nixlore.dev>
+References: <365935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365935
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365935/commits/840474435272a8e2648371df3517d82ad2c789f2
 X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- dropped unneeded `fileSystems` entry from test that caused an error message on startup but wasn't fatal
-- lowered priority for partition types for easier switch between veritysetup generators
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The `/usr` entry in `fileSystems` is superfluous and currently
+interferes with the systemd generator. Dropping the `fileSystem` entry
+requires making the appropriate module explicitly available in initrd.
 ---
+ nixos/modules/image/repart-verity-store.nix         | 8 +++++++-
+ nixos/tests/appliance-repart-image-verity-store.nix | 7 -------
+ 2 files changed, 7 insertions(+), 8 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/365935
-base-commit: 569e4dc9b9a8719ed6754551d7fa4b2a3e34e62e
+diff --git a/nixos/modules/image/repart-verity-store.nix b/nixos/modules/image/repart-verity-store.nix
+index 953a5997c5fd..9e8a4b7f85ba 100644
+--- a/nixos/modules/image/repart-verity-store.nix
++++ b/nixos/modules/image/repart-verity-store.nix
+@@ -81,7 +81,13 @@ in
+   };
+ 
+   config = lib.mkIf cfg.enable {
+-    boot.initrd.systemd.dmVerity.enable = true;
++    boot.initrd = {
++      systemd.dmVerity.enable = true;
++      supportedFilesystems = {
++        ${config.image.repart.partitions.${cfg.partitionIds.store}.repartConfig.Format} =
++          lib.mkDefault true;
++      };
++    };
+ 
+     image.repart.partitions = {
+       # dm-verity hash partition
+diff --git a/nixos/tests/appliance-repart-image-verity-store.nix b/nixos/tests/appliance-repart-image-verity-store.nix
+index 3834d0a468ab..ef0fda4f780d 100644
+--- a/nixos/tests/appliance-repart-image-verity-store.nix
++++ b/nixos/tests/appliance-repart-image-verity-store.nix
+@@ -29,13 +29,6 @@
+           options = [ "mode=0755" ];
+         };
+ 
+-        "/usr" = {
+-          device = "/dev/mapper/usr";
+-          # explicitly mount it read-only otherwise systemd-remount-fs will fail
+-          options = [ "ro" ];
+-          fsType = config.image.repart.partitions.${partitionIds.store}.repartConfig.Format;
+-        };
+-
+         # bind-mount the store
+         "/nix/store" = {
+           device = "/usr/nix/store";

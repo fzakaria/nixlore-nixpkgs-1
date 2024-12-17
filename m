@@ -1,15 +1,17 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] switch-to-configuration: Better handling of socket-activated units
-Date: Tue, 17 Dec 2024 16:12:14 +0000
-Message-ID: <359724.r2509369926@nixpkgs.nixlore.dev>
-In-Reply-To: <359724@nixpkgs.nixlore.dev>
-References: <359724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] buildGoModule: Use the `env` attribute to pass environment variables
+Date: Tue, 17 Dec 2024 16:13:46 +0000
+Message-ID: <359641.c2548911628@nixpkgs.nixlore.dev>
+In-Reply-To: <359641@nixpkgs.nixlore.dev>
+References: <359641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359724#pullrequestreview-2509369926
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359641#issuecomment-2548911628
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just a few little nitpicks but otherwise seems fine to me.
+I rebased and resolved the merge conflict (seemingly caused by the recent treewide formatting).
+
+This PR triggers no rebuild or cleanup except for the documentation-related packages, indicating that it works as intended. Do you think we should merge it now?

@@ -1,27 +1,15 @@
-From: "gaelreyrol" <gaelreyrol@users.noreply.github.com>
+From: "DarkReaperBoy" <DarkReaperBoy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mago: init at 0.0.9
-Date: Tue, 17 Dec 2024 07:43:05 +0000
-Message-ID: <363602.rc1888036250@nixpkgs.nixlore.dev>
-In-Reply-To: <363602.rc1883180573@nixpkgs.nixlore.dev>
-References: <363602@nixpkgs.nixlore.dev> <363602.rc1883180573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] v2rayn: init at 7.3.1
+Date: Tue, 17 Dec 2024 09:43:51 +0000
+Message-ID: <363969.c2547963832@nixpkgs.nixlore.dev>
+In-Reply-To: <363969@nixpkgs.nixlore.dev>
+References: <363969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363602#discussion_r1888036250
-X-GitHub-Login: gaelreyrol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363969#issuecomment-2547963832
+X-GitHub-Login: DarkReaperBoy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/mago/package.nix b/pkgs/by-name/ma/mago/package.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +      command = "mago --version";
-> +      version = "mago-cli ${version}";
-> +    };
-> +  };
-> +
-> +  meta = {
-> +    changelog = "https://github.com/carthage-software/mago/releases/tag/${version}";
-> +    description = "Mago is a toolchain for PHP that aims to provide a set of tools to help developers write better code";
-
-done
+@aucub hello, seems the package has issues with right clicking (i can't select a server), thabks.

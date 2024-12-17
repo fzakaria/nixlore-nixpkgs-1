@@ -1,42 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] twig-language-server: 0.6.0 -> 0.7.0
+Subject: =?utf-8?q?Update_request:_matrix-commander-rs_0.4.1_=E2=86=92_0.10.0?=
 Date: Tue, 17 Dec 2024 09:05:50 +0000
-Message-ID: <365829.patch.0ab43db68d60@nixpkgs.nixlore.dev>
-In-Reply-To: <365829@nixpkgs.nixlore.dev>
-References: <365829@nixpkgs.nixlore.dev>
+Message-ID: <365830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365829/commits/0ab43db68d602290822595050ca524ca4606ad2f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365830
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tw/twig-language-server/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Package Information
 
-diff --git a/pkgs/by-name/tw/twig-language-server/package.nix b/pkgs/by-name/tw/twig-language-server/package.nix
-index c45f53ec4e27..f86616bbc60b 100644
---- a/pkgs/by-name/tw/twig-language-server/package.nix
-+++ b/pkgs/by-name/tw/twig-language-server/package.nix
-@@ -7,16 +7,16 @@
- 
- buildNpmPackage rec {
-   pname = "twig-language-server";
--  version = "0.6.0";
-+  version = "0.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "kaermorchen";
-     repo = "twig-language-server";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-7czd7KZ/r+jGFxwPSxWkmb27wOkN4CNRVZjeVTMrk9g=";
-+    hash = "sha256-Jwi1+s2+TC656rXOukjLS4w1Y9VxwEdAe0y5Q3Iz0LA=";
-   };
- 
--  npmDepsHash = "sha256-Ci+F6k7hXYod+hDUy+XPqVQ7FnsxRG61VhDO86N44mY=";
-+  npmDepsHash = "sha256-8M0CouDu3rjD3xGx5bheTG9pyN7Qe+O9FeTFZPmr+Mo=";
- 
-   installPhase = ''
-     runHook preInstall
+- Package name: matrix-commander-rs
+- Latest released version: 0.10.0
+- Current version on the unstable channel: 0.4.1
+- Current version on the stable/release channel: 0.4.1
+
+## Checklist
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+## Notify maintainers
+
+@fabaff
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/365830

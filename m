@@ -1,23 +1,19 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] dotnet: migrate nuget lockfiles to JSON
-Date: Tue, 17 Dec 2024 18:38:11 +0000
-Message-ID: <362278.c2549300327@nixpkgs.nixlore.dev>
+Date: Tue, 17 Dec 2024 18:39:12 +0000
+Message-ID: <362278.c2549302713@nixpkgs.nixlore.dev>
 In-Reply-To: <362278@nixpkgs.nixlore.dev>
 References: <362278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362278#issuecomment-2549300327
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362278#issuecomment-2549302713
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Documentation could be backported, but the deprecation notice staying in the 25.0s release notes seems reasonable to me.
-> 
-> If the documentation is backported, I'd say we should move the release notes back as well, as they mention the support for JSON files.
+> Since that version is fairly fresh, I'm fine with that. But it feels unusual to deprecate things on an already released stable.
 
-I disagree, because the change happened _after_ 24.11 was released, so it doesn't make sense to me to be in its release notes.
+I don't think it does any harm to announce deprecation as early and as widely as possible.  It's not breaking or removing anything.  It's just a plan.
 
-However if you did go down that route, you'd end up with two lots of release notes:
-1. 24.11: added support for JSON lockfiles
-2. 25.05: deprecated support for nix lockfiles; this will be removed in...
+I think we should aim to have evaluation warnings for deprecation in 25.05, and then remove the functionality no earlier than 25.11.

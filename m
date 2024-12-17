@@ -1,13 +1,13 @@
-From: "evanrichter" <evanrichter@users.noreply.github.com>
+From: "justinas" <justinas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] agnos: init at 0.1.0, nixos/agnos: init
-Date: Tue, 17 Dec 2024 17:10:28 +0000
-Message-ID: <351678.rc1888908763@nixpkgs.nixlore.dev>
-In-Reply-To: <351678.patch.7757648f8243@nixpkgs.nixlore.dev>
-References: <351678@nixpkgs.nixlore.dev> <351678.patch.7757648f8243@nixpkgs.nixlore.dev>
+Date: Tue, 17 Dec 2024 20:21:30 +0000
+Message-ID: <351678.rc1889166422@nixpkgs.nixlore.dev>
+In-Reply-To: <351678.rc1888908763@nixpkgs.nixlore.dev>
+References: <351678@nixpkgs.nixlore.dev> <351678.rc1888908763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351678#discussion_r1888908763
-X-GitHub-Login: evanrichter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351678#discussion_r1889166422
+X-GitHub-Login: justinas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +          "network-online.target"
 > +          "nftables.service"
 
-if `!useNftables` will the service never start? or will systemd realize there is no nftables.service, and start agnos as if it wasn't specified in the service ordering?
+As far as I know, `After` does not imply `Wants` (that's why `After` is usually paired with `Wants`) nor `Requires`, only the latter of which would make the service fail to start if the referenced unit does not exist or fails to start.
+
+The `iptables` and `no-firewall` varieties of the integration test should also ensure this.

@@ -1,15 +1,25 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "kjeremy" <kjeremy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] hyprland: 0.45.2 -> 0.46.1; hyprland-plugins.*: version bumps and update script tweaks
-Date: Tue, 17 Dec 2024 16:09:07 +0000
-Message-ID: <365776.c2548898264@nixpkgs.nixlore.dev>
-In-Reply-To: <365776@nixpkgs.nixlore.dev>
-References: <365776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] open-vm-tools: Fix PAM
+Date: Tue, 17 Dec 2024 16:10:11 +0000
+Message-ID: <365854.rc1888809184@nixpkgs.nixlore.dev>
+In-Reply-To: <365854.patch.64dd5e5b5475@nixpkgs.nixlore.dev>
+References: <365854@nixpkgs.nixlore.dev> <365854.patch.64dd5e5b5475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365776#issuecomment-2548898264
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365854#discussion_r1888809184
+X-GitHub-Login: kjeremy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM. Also, 0.46.1 is out with some windowrules fixes.
+> diff --git a/pkgs/by-name/op/open-vm-tools/package.nix b/pkgs/by-name/op/open-vm-tools/package.nix
+> @@ -136,6 +136,10 @@ stdenv.mkDerivation (finalAttrs: {
+>    '';
+>  
+>    postInstall = ''
+> +    # Create symblink for libpam.so.0
+> +    mkdir -p $out/lib
+> +    ln -s ${pam}/lib/libpam.so.0 $out/lib/libpam.so.0
+> +
+
+This doesn't seem right to me. Can we add pam to the path of the service instead?

@@ -1,43 +1,76 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "NIMFER" <NIMFER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnomeExtensions.gsconnect: patch also gsconnect-preferences executable script
-Date: Tue, 17 Dec 2024 10:23:08 +0000
-Message-ID: <365869.patch.7ebf49648242@nixpkgs.nixlore.dev>
-In-Reply-To: <365869@nixpkgs.nixlore.dev>
-References: <365869@nixpkgs.nixlore.dev>
+Subject: Envision fails to build profile for WiVRn with missing dependencies message
+Date: Tue, 17 Dec 2024 10:27:19 +0000
+Message-ID: <365870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365869/commits/7ebf496482426477639d1cfea1447d3821363a83
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365870
+X-GitHub-Login: NIMFER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #363724
----
- .../gnome/extensions/gsconnect/fix-paths.patch      | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+## Describe the bug
 
-diff --git a/pkgs/desktops/gnome/extensions/gsconnect/fix-paths.patch b/pkgs/desktops/gnome/extensions/gsconnect/fix-paths.patch
-index 7fe5e33fa6ad..2ab8f86cf672 100644
---- a/pkgs/desktops/gnome/extensions/gsconnect/fix-paths.patch
-+++ b/pkgs/desktops/gnome/extensions/gsconnect/fix-paths.patch
-@@ -32,6 +32,19 @@ index 53ecd5fc..78782357 100644
-  import Gio from 'gi://Gio';
-  import GObject from 'gi://GObject';
-  
-+diff --git i/src/gsconnect-preferences w/src/gsconnect-preferences
-+index b16ddc7d..263dfb04 100755
-+--- a/src/gsconnect-preferences
-++++ b/src/gsconnect-preferences
-+@@ -6,6 +6,8 @@
-+ 
-+ // -*- mode: js; -*-
-+ 
-++import './__nix-prepend-search-paths.js';
-++
-+ import Gdk from 'gi://Gdk?version=3.0';
-+ import 'gi://GdkPixbuf?version=2.0';
-+ import Gio from 'gi://Gio?version=2.0';
- diff --git a/src/prefs.js b/src/prefs.js
- index dd20fd20..5f82c53a 100644
- --- a/src/prefs.js
+Building any profile fails with a missing dependencies error on NixOS 24.11, just like #358664 on NixOS 24.05.
+Monado, Envision and WiVRn are enabled in the nix configuration with these settings:
+```nix
+  services.monado = {
+    enable = true;
+    highPriority = true;
+  };
+  services.wivrn = {
+    enable = true;
+    openFirewall = true;
+    autoStart = true;
+  };
+  programs.envision = {
+    enable = true;
+    openFirewall = true;
+  };
+```
+## Steps To Reproduce
+
+Steps to reproduce the behavior:
+
+1. Install and enable envision module (as shown earlier)
+2. Launch `envision`
+3. Select any profile in drop down and click "Build Profile"
+
+## Expected behavior
+
+There shouldn't be any errors regarding missing dependencies, and profiles should build just fine.
+ 
+## Screenshots
+
+### Lighthouse Driver
+![Lighthouse Driver](https://github.com/user-attachments/assets/1ad8aeb7-78a2-4862-8ba5-95b0978aec64)
+### OpenHMD
+![OpenHMD](https://github.com/user-attachments/assets/69753f33-8b28-4468-9a62-3669e1d47fef)
+### Simulated Driver
+![Simulated Driver](https://github.com/user-attachments/assets/83a80502-a16d-4387-9444-8b822622fbfb)
+### Survive
+![Survive](https://github.com/user-attachments/assets/895c96a0-702e-4f8a-a38d-d005156e6401)
+### WMR
+![WMR](https://github.com/user-attachments/assets/5a700e48-9ec0-4d1a-b58c-aca4d1a2f447)
+### WiVRn
+![WiVRn](https://github.com/user-attachments/assets/94333b2c-2a07-47fb-a260-fd7988135475)
+
+## Metadata
+
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.63, NixOS, 24.11 (Vicuna), 24.11.20241210.a0f3e10`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.10`
+ - channels(root): `"nixos-24.11"`
+ - nixpkgs: `/nix/store/va0p2i72cm2ljwm084a0g6ji41s5qnyz-source`
+```
+
+## Notify maintainers
+
+@Pandapip1
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/365870

@@ -1,17 +1,15 @@
-From: "zspher" <zspher@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Darkly
-Date: Tue, 17 Dec 2024 16:35:49 +0000
-Message-ID: <365739.c2548974162@nixpkgs.nixlore.dev>
-In-Reply-To: <365739@nixpkgs.nixlore.dev>
-References: <365739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] inv-sig-helper: 0-unstable-2024-12-10 -> 0-unstable-2024-12-16
+Date: Tue, 17 Dec 2024 16:36:41 +0000
+Message-ID: <365915.merged.1734453401@nixpkgs.nixlore.dev>
+In-Reply-To: <365915@nixpkgs.nixlore.dev>
+References: <365915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365739#issuecomment-2548974162
-X-GitHub-Login: zspher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365915
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yup. So an update request is fine?
-I made this a package request because there was already a fork `boehs-lightly` but even that is unmaintained.
-Is it fine for this fork to update the main pkg `lightly` or should it just be another pkg like `Bali10050-lightly`, given this is a maintained fork w/ qt5 & qt6 support?
+Merged into release-24.11 as 583d3fcc02e682219a840dd777e40c3b60f10ba4.

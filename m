@@ -1,51 +1,21 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rabbitmq-c: remove unused inputs, split outputs
-Date: Tue, 17 Dec 2024 07:55:45 +0000
-Message-ID: <365805.c2547730003@nixpkgs.nixlore.dev>
-In-Reply-To: <365805@nixpkgs.nixlore.dev>
-References: <365805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chore(mergify): remove not relevant Tag check
+Date: Tue, 17 Dec 2024 07:57:54 +0000
+Message-ID: <365804.r2508093288@nixpkgs.nixlore.dev>
+In-Reply-To: <365804@nixpkgs.nixlore.dev>
+References: <365804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365805#issuecomment-2547730003
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365804#pullrequestreview-2508093288
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  3 packages failed to build:
+LGTM
 
-- quickgui
-- quickgui.debug
-- quickgui.pubcache
+As said in https://github.com/NixOS/nixpkgs/pull/365782#issuecomment-2547729952, creating another PR just to merge seems like a waste
 
-  27 packages built:
-
-- ceph
-- ceph-client
-- ceph-csi
-- ceph.dev
-- ceph.doc
-- libceph (ceph.lib ,libceph.dev ,libceph.doc ,libceph.lib ,libceph.man)
-- ceph.man
-- collectd
-- php81Extensions.amqp
-- php82Extensions.amqp
-- php83Extensions.amqp
-- php84Extensions.amqp
-- qemu_full
-- qemu_full.debug
-- qemu_full.doc
-- qemu_full.ga
-- quickemu
-- rabbitmq-c
-- rabbitmq-c.dev
-- rsyslog
-- samba4Full
-- samba4Full.dev
-- samba4Full.man
-- sbclPackages.cl-rabbit
-- sbclPackages.cl-rabbit-tests
-- syslogng
-- syslogng.man
+Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>

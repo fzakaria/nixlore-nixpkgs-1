@@ -1,39 +1,39 @@
 From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] stats: 2.11.16 -> 2.11.18
-Date: Tue, 17 Dec 2024 11:30:59 +0000
-Message-ID: <365880.patch.e44f1509ed02@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] stats: 2.11.18 -> 2.11.19
+Date: Tue, 17 Dec 2024 11:31:00 +0000
+Message-ID: <365880.patch.2bf80275448f@nixpkgs.nixlore.dev>
 In-Reply-To: <365880@nixpkgs.nixlore.dev>
 References: <365880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365880/commits/e44f1509ed0289cb3cbddcf7e849d94e242a99dd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365880/commits/2bf80275448f6f6687075a7464f3f08ba2cb8ec1
 X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/exelban/stats/compare/v2.11.16...v2.11.18
-Changelog: https://github.com/exelban/stats/releases/tag/v2.11.18
-(cherry picked from commit 3dd99354f172cda800fe50e9e53a327b351d62e3)
+Changelog: https://github.com/exelban/stats/releases/tag/v2.11.19
+Diff: https://github.com/exelban/stats/compare/v2.11.18...v2.11.19
+(cherry picked from commit bb0c302eaee043c5bf0968b85bd190fcd8ae12a9)
 ---
  pkgs/by-name/st/stats/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/st/stats/package.nix b/pkgs/by-name/st/stats/package.nix
-index c1d048866cbd..5c1a821795f9 100644
+index 5c1a821795f9..533e2a4922f4 100644
 --- a/pkgs/by-name/st/stats/package.nix
 +++ b/pkgs/by-name/st/stats/package.nix
 @@ -8,11 +8,11 @@
  
  stdenvNoCC.mkDerivation (finalAttrs: {
    pname = "stats";
--  version = "2.11.16";
-+  version = "2.11.18";
+-  version = "2.11.18";
++  version = "2.11.19";
  
    src = fetchurl {
      url = "https://github.com/exelban/stats/releases/download/v${finalAttrs.version}/Stats.dmg";
--    hash = "sha256-cv2fTb3Xykp5HnBhkGezUwWk2SkHQVMcRjJ8rXJlUrU=";
-+    hash = "sha256-xEU897PE8LniQJijp83oSbHllck3pyediMqz/bzgFyE=";
+-    hash = "sha256-xEU897PE8LniQJijp83oSbHllck3pyediMqz/bzgFyE=";
++    hash = "sha256-aJ9b8/mWZmYPbS9Er6sMoMAIS7G0AoPT/7gnEx7SsGw=";
    };
  
    sourceRoot = ".";

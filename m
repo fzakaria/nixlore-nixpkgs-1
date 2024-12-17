@@ -1,17 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "FriedrichAltheide" <FriedrichAltheide@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/networkmanager: add options to supply secrets to connection profiles based on secret files
-Date: Tue, 17 Dec 2024 15:45:03 +0000
-Message-ID: <352960.r2509059165@nixpkgs.nixlore.dev>
-In-Reply-To: <352960@nixpkgs.nixlore.dev>
-References: <352960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] virtualbox/virtualboxGuestAdditions: update/fix license to gpl3Only
+Date: Tue, 17 Dec 2024 15:50:42 +0000
+Message-ID: <352640.c2548828464@nixpkgs.nixlore.dev>
+In-Reply-To: <352640@nixpkgs.nixlore.dev>
+References: <352640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352960#pullrequestreview-2509059165
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352640#issuecomment-2548828464
+X-GitHub-Login: FriedrichAltheide
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, this looks okay except for few small details.
-
-Also skimmed the upstream code at [v1.0.0](https://github.com/lilioid/nm-file-secret-agent/commit/f4d3a6fc967f8fd8f9b6396918f64a1544c5b4e1), LGTM.
+I'm not quite sure how detailed this comment should be. One option would be just to point out that it is not a pure gplv3. Or you could include the entire preliminary notes.

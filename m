@@ -2,11 +2,11 @@ From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] alt-tab-macos: 7.7.0 -> 7.12.0
 Date: Tue, 17 Dec 2024 15:38:13 +0000
-Message-ID: <365817.c2548785576@nixpkgs.nixlore.dev>
+Message-ID: <365817.c2548785579@nixpkgs.nixlore.dev>
 In-Reply-To: <365817@nixpkgs.nixlore.dev>
 References: <365817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365817#issuecomment-2548785576
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365817#issuecomment-2548785579
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

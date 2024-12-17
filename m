@@ -1,15 +1,27 @@
-From: "hehongbo" <hehongbo@users.noreply.github.com>
+From: "pcboy" <pcboy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xen: patch `libxl` to search for `qemu-system-i386` properly
-Date: Tue, 17 Dec 2024 12:38:44 +0000
-Message-ID: <365890.c2548351634@nixpkgs.nixlore.dev>
-In-Reply-To: <365890@nixpkgs.nixlore.dev>
-References: <365890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] harlequin: Downgrade textual to 0.82 temporarily
+Date: Tue, 17 Dec 2024 12:46:14 +0000
+Message-ID: <365766.rc1888461867@nixpkgs.nixlore.dev>
+In-Reply-To: <365766.rc1888247792@nixpkgs.nixlore.dev>
+References: <365766@nixpkgs.nixlore.dev> <365766.rc1888247792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365890#issuecomment-2548351634
-X-GitHub-Login: hehongbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365766#discussion_r1888461867
+X-GitHub-Login: pcboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SigmaSquadron @CertainLach
+> diff --git a/pkgs/by-name/ha/harlequin/package.nix b/pkgs/by-name/ha/harlequin/package.nix
+> @@ -29,6 +27,21 @@ python3Packages.buildPythonApplication rec {
+> [...]
+> +            owner = "Textualize";
+> +            repo = "textual";
+> +            rev = "refs/tags/v${version}";
+> +            hash = "sha256-belpoXQ+CkTchK+FjI/Ur8v4cNgzX39xLdNfPCwaU6E=";
+> +          };
+> +        }
+> +      );
+> +    in
+
+I see. Just updated it. Thanks. :+1:

@@ -1,39 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mergify" <mergify@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.ansitable: 0.11.3 -> 0.11.4
-Date: Tue, 17 Dec 2024 10:00:54 +0000
-Message-ID: <365859.patch.ed5141d49728@nixpkgs.nixlore.dev>
-In-Reply-To: <365859@nixpkgs.nixlore.dev>
-References: <365859@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] merge queue: embarking master (3687326) and #364045 together
+Date: Tue, 17 Dec 2024 10:10:39 +0000
+Message-ID: <365860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365859/commits/ed5141d4972872bdc39509106173cd9a3e63b0d1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365860
+X-GitHub-Login: mergify
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ansitable/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**✨ Merge queue reset: an external action moved the base branch head to 7dd7251bcb56b4016bbe77219f0ea748bd8fc0a9. The pull request [#364045](/NixOS/nixpkgs/pull/364045) has been re-embarked. ✨**
 
-diff --git a/pkgs/development/python-modules/ansitable/default.nix b/pkgs/development/python-modules/ansitable/default.nix
-index e722d504d61f..0080974e646d 100644
---- a/pkgs/development/python-modules/ansitable/default.nix
-+++ b/pkgs/development/python-modules/ansitable/default.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage rec {
-   pname = "ansitable";
--  version = "0.11.3";
-+  version = "0.11.4";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-navayezkSSHgwOysC3fbgTQahRZjIV24JzIAQl+X5Jk=";
-+    hash = "sha256-XUjXVs9/ETlbbtvYz8YJqCsP1BFajqQKQfSM+Rvm4O0=";
-   };
- 
-   build-system = [ setuptools ];
+Branch **master** (3687326) and [#364045](/NixOS/nixpkgs/pull/364045) are embarked together for merge.
+
+This pull request has been created by Mergify to speculatively check the mergeability of [#364045](/NixOS/nixpkgs/pull/364045).
+You don't need to do anything. Mergify will close this pull request automatically when it is complete.
+
+**Required conditions of queue** `default` **for merge:**
+
+- [ ] `check-success=Check`
+- [ ] `check-success=Process`
+- [ ] `check-success=Request`
+- [ ] `check-success=nixfmt-check`
+- [ ] `check-success=nixpkgs-vet`
+- [X] `check-success=Attributes`
+- [X] `check-success=Outpaths (aarch64-darwin)`
+- [X] `check-success=Outpaths (aarch64-linux)`
+- [X] `check-success=Outpaths (x86_64-darwin)`
+- [X] `check-success=Outpaths (x86_64-linux)`
+- [X] `check-success=editorconfig-check`
+- [X] `check-success=label-pr`
+- [X] `check-success=nix-files-parseable-check`
+
+**Required conditions to stay in the queue:** None
+```yaml
+---
+previous_failed_batches: []
+pull_requests:
+  - number: 364045
+...
+
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/365860
+base-commit: 3687326766a5fd3509dc3bf68e1d436c8b7f6704

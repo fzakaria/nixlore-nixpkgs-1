@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "justinas" <justinas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] symcc: init at 1.0-unstable-2024-07-16
-Date: Mon, 16 Dec 2024 05:44:07 +0000
-Message-ID: <351654.merged.1734327847@nixpkgs.nixlore.dev>
-In-Reply-To: <351654@nixpkgs.nixlore.dev>
-References: <351654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] agnos: init at 0.1.0, nixos/agnos: init
+Date: Tue, 17 Dec 2024 14:29:27 +0000
+Message-ID: <351678.c2548613253@nixpkgs.nixlore.dev>
+In-Reply-To: <351678@nixpkgs.nixlore.dev>
+References: <351678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351654
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351678#issuecomment-2548613253
+X-GitHub-Login: justinas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fb250e43739a3bb4e8e1b78c887f0b95f5f46591.
+[Force-pushed](https://github.com/NixOS/nixpkgs/compare/8a29f4d08b59cfa728d03cc8da540dd9863ddee6..163f5b6a762a472fe4e9963f28b86a60e359f44e) with a single change: in the case where the nftables-based NixOS firewall is used, `temporarilyOpenFirewall` will use the existing `temp-ports` set instead of an additional rule for packets bound for agnos. Hopefully this is a better solution, although `temp-ports` seems to mostly be intended for use by `nixos-firewall-tool`.

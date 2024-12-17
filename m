@@ -1,38 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "zspher" <zspher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bio-gappa: 0.8.4 -> 0.8.5
-Date: Tue, 17 Dec 2024 00:42:37 +0000
-Message-ID: <365738.patch.6086df8d4d34@nixpkgs.nixlore.dev>
-In-Reply-To: <365738@nixpkgs.nixlore.dev>
-References: <365738@nixpkgs.nixlore.dev>
+Subject: Package request: Darkly
+Date: Tue, 17 Dec 2024 00:42:54 +0000
+Message-ID: <365739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365738/commits/6086df8d4d348f50eb6e47fa8a91fc8a57f6f6b1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365739
+X-GitHub-Login: zspher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bi/bio-gappa/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Project description
 
-diff --git a/pkgs/by-name/bi/bio-gappa/package.nix b/pkgs/by-name/bi/bio-gappa/package.nix
-index da1c70583844..fdb38563321e 100644
---- a/pkgs/by-name/bi/bio-gappa/package.nix
-+++ b/pkgs/by-name/bi/bio-gappa/package.nix
-@@ -12,13 +12,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "bio-gappa";
--  version = "0.8.4";
-+  version = "0.8.5";
- 
-   src = fetchFromGitHub {
-     owner = "lczech";
-     repo = "gappa";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-VAp9e5Cu3tTeWSOTZ8kPG1eOyocYZiJsy/s+MWbCMLI=";
-+    hash = "sha256-YuvJyLMfGUKXvJyMe/HadrCc6HRnn4bipepX2FOuGfM=";
-     fetchSubmodules = true;
-   };
- 
+A modern style for qt applications.
+
+## Metadata
+
+* homepage URL: https://github.com/Bali10050/Darkly
+* source URL: https://github.com/Bali10050/Darkly
+* license: gpl2+
+* platforms: linux
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/365739

@@ -1,20 +1,38 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] gnomeExtensions.gsconnect: fix typelibPath substitution
-Date: Tue, 17 Dec 2024 01:33:34 +0000
-Message-ID: <365753@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnomeExtensions.gsconnect: fix typelibPath substitution
+Date: Tue, 17 Dec 2024 01:33:35 +0000
+Message-ID: <365753.patch.2008731a6a23@nixpkgs.nixlore.dev>
+In-Reply-To: <365753@nixpkgs.nixlore.dev>
+References: <365753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365753
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365753/commits/2008731a6a2356fc7625b97bfd8e99efce7c6f01
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #363911.
+Fixup for #269668. Fixes #363724.
 
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 7e373d7a52617b8e353812e81afdc8f3d198bd9d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/365753
-base-commit: 03b200fa3d4c37475456bacce29e29ed698c247a
+ pkgs/desktops/gnome/extensions/gsconnect/default.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/desktops/gnome/extensions/gsconnect/default.nix b/pkgs/desktops/gnome/extensions/gsconnect/default.nix
+index eae7d0db0b7e..c4db5afa5771 100644
+--- a/pkgs/desktops/gnome/extensions/gsconnect/default.nix
++++ b/pkgs/desktops/gnome/extensions/gsconnect/default.nix
+@@ -78,10 +78,8 @@ stdenv.mkDerivation rec {
+ 
+     # TODO: do not include every typelib everywhere
+     # for example, we definitely do not need nautilus
+-    for file in src/extension.js src/prefs.js; do
+-      substituteInPlace "$file" \
+-        --subst-var-by typelibPath "$GI_TYPELIB_PATH"
+-    done
++    substituteInPlace src/__nix-prepend-search-paths.js \
++      --subst-var-by typelibPath "$GI_TYPELIB_PATH"
+ 
+     # slightly janky fix for gsettings_schemadir being removed
+     substituteInPlace data/config.js.in \

@@ -1,72 +1,17 @@
-From: "Tobias Mayer" <tobim@fastmail.fm>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rabbitmq-c: remove unused inputs, split outputs
-Date: Tue, 17 Dec 2024 07:55:24 +0000
-Message-ID: <365805.patch.4bf5aed68fce@nixpkgs.nixlore.dev>
-In-Reply-To: <365805@nixpkgs.nixlore.dev>
-References: <365805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.blink-compat: init at 2024-12-03
+Date: Tue, 17 Dec 2024 07:55:42 +0000
+Message-ID: <365782.c2547729952@nixpkgs.nixlore.dev>
+In-Reply-To: <365782@nixpkgs.nixlore.dev>
+References: <365782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365805/commits/4bf5aed68fce791ebb3fa5191012429818bc76d1
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365782#issuecomment-2547729952
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* Move to finalAttrs pattern
-* Add pkgConfigModules
----
- pkgs/by-name/ra/rabbitmq-c/package.nix | 25 +++++++++++++++----------
- 1 file changed, 15 insertions(+), 10 deletions(-)
+CC @Mic92 https://github.com/NixOS/nixpkgs/actions/runs/12368411718/job/34518556258 the job tag failed for https://github.com/NixOS/nixpkgs/pull/365799 (intended I believe)
 
-diff --git a/pkgs/by-name/ra/rabbitmq-c/package.nix b/pkgs/by-name/ra/rabbitmq-c/package.nix
-index c8db41ed2c1f..925653d66f82 100644
---- a/pkgs/by-name/ra/rabbitmq-c/package.nix
-+++ b/pkgs/by-name/ra/rabbitmq-c/package.nix
-@@ -4,32 +4,37 @@
-   fetchFromGitHub,
-   cmake,
-   openssl,
--  popt,
--  xmlto,
-+  testers,
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "rabbitmq-c";
-   version = "0.15.0";
- 
-+  outputs = [
-+    "out"
-+    "dev"
-+  ];
-+
-   src = fetchFromGitHub {
-     owner = "alanxz";
-     repo = "rabbitmq-c";
--    rev = "v${version}";
-+    rev = "v${finalAttrs.version}";
-     hash = "sha256-uOI+YV9aV/LGlSxr75sSii5jQ005smCVe14QAGNpKY8=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
--  buildInputs = [
--    openssl
--    popt
--    xmlto
--  ];
-+  buildInputs = [ openssl ];
- 
-   meta = with lib; {
-     description = "RabbitMQ C AMQP client library";
-     homepage = "https://github.com/alanxz/rabbitmq-c";
-     license = licenses.mit;
-     platforms = platforms.unix;
-+    pkgConfigModules = [ "librabbitmq" ];
-+  };
-+
-+  passthru = {
-+    tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-   };
--}
-+})
+Also why is it creating another PR just to merge?

@@ -1,15 +1,139 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-secret: 0.5.0 -> 0.5.0-unstable-09-12-2024
-Date: Tue, 17 Dec 2024 23:03:21 +0000
-Message-ID: <365629.merged.1734476601@nixpkgs.nixlore.dev>
-In-Reply-To: <365629@nixpkgs.nixlore.dev>
-References: <365629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python312Packages.markitdown: init at 0-unstable-2024-12-18
+Date: Tue, 17 Dec 2024 23:04:26 +0000
+Message-ID: <365681.c2549841292@nixpkgs.nixlore.dev>
+In-Reply-To: <365681@nixpkgs.nixlore.dev>
+References: <365681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365629
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365681#issuecomment-2549841292
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1303c15a50a3439e13b0dad8cde2ad25177f8dee.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 365681`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 24 packages built:
+
+- python311Packages.cobble
+- python311Packages.cobble.dist
+- python311Packages.funk
+- python311Packages.funk.dist
+- python311Packages.mammoth
+- python311Packages.mammoth.dist
+- python311Packages.markitdown
+- python311Packages.markitdown.dist
+- python311Packages.precisely
+- python311Packages.precisely.dist
+- python311Packages.tempman
+- python311Packages.tempman.dist
+- python312Packages.cobble
+- python312Packages.cobble.dist
+- python312Packages.funk
+- python312Packages.funk.dist
+- python312Packages.mammoth
+- python312Packages.mammoth.dist
+- python312Packages.markitdown
+- python312Packages.markitdown.dist
+- python312Packages.precisely
+- python312Packages.precisely.dist
+- python312Packages.tempman
+- python312Packages.tempman.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 24 packages built:
+
+- python311Packages.cobble
+- python311Packages.cobble.dist
+- python311Packages.funk
+- python311Packages.funk.dist
+- python311Packages.mammoth
+- python311Packages.mammoth.dist
+- python311Packages.markitdown
+- python311Packages.markitdown.dist
+- python311Packages.precisely
+- python311Packages.precisely.dist
+- python311Packages.tempman
+- python311Packages.tempman.dist
+- python312Packages.cobble
+- python312Packages.cobble.dist
+- python312Packages.funk
+- python312Packages.funk.dist
+- python312Packages.mammoth
+- python312Packages.mammoth.dist
+- python312Packages.markitdown
+- python312Packages.markitdown.dist
+- python312Packages.precisely
+- python312Packages.precisely.dist
+- python312Packages.tempman
+- python312Packages.tempman.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 24 packages built:
+
+- python311Packages.cobble
+- python311Packages.cobble.dist
+- python311Packages.funk
+- python311Packages.funk.dist
+- python311Packages.mammoth
+- python311Packages.mammoth.dist
+- python311Packages.markitdown
+- python311Packages.markitdown.dist
+- python311Packages.precisely
+- python311Packages.precisely.dist
+- python311Packages.tempman
+- python311Packages.tempman.dist
+- python312Packages.cobble
+- python312Packages.cobble.dist
+- python312Packages.funk
+- python312Packages.funk.dist
+- python312Packages.mammoth
+- python312Packages.mammoth.dist
+- python312Packages.markitdown
+- python312Packages.markitdown.dist
+- python312Packages.precisely
+- python312Packages.precisely.dist
+- python312Packages.tempman
+- python312Packages.tempman.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 24 packages built:
+
+- python311Packages.cobble
+- python311Packages.cobble.dist
+- python311Packages.funk
+- python311Packages.funk.dist
+- python311Packages.mammoth
+- python311Packages.mammoth.dist
+- python311Packages.markitdown
+- python311Packages.markitdown.dist
+- python311Packages.precisely
+- python311Packages.precisely.dist
+- python311Packages.tempman
+- python311Packages.tempman.dist
+- python312Packages.cobble
+- python312Packages.cobble.dist
+- python312Packages.funk
+- python312Packages.funk.dist
+- python312Packages.mammoth
+- python312Packages.mammoth.dist
+- python312Packages.markitdown
+- python312Packages.markitdown.dist
+- python312Packages.precisely
+- python312Packages.precisely.dist
+- python312Packages.tempman
+- python312Packages.tempman.dist

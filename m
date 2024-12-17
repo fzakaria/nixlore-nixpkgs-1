@@ -1,18 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zapret: 69.5 -> 69.8
-Date: Tue, 17 Dec 2024 22:59:49 +0000
-Message-ID: <366018.c2549830408@nixpkgs.nixlore.dev>
-In-Reply-To: <366018@nixpkgs.nixlore.dev>
-References: <366018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python312Packages.markitdown: init at 0-unstable-2024-12-18
+Date: Tue, 17 Dec 2024 23:00:51 +0000
+Message-ID: <365681.c2549834249@nixpkgs.nixlore.dev>
+In-Reply-To: <365681@nixpkgs.nixlore.dev>
+References: <365681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366018#issuecomment-2549830408
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365681#issuecomment-2549834249
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Nishimara merge failed:
-```
-405 Method Not Allowed: {"message":"Base branch was modified. Review and try the merge again.","documentation_url":"https://docs.github.com/rest/pulls/pulls#merge-a-pull-request","status":"405"}
-```
+Diff-wise LGTM
+
+Running final nixpkgs-review on https://github.com/lucasew/nixcfg/actions/runs/12382905002/job/34564584179

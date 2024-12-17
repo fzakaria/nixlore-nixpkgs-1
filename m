@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Noodlez1232" <Noodlez1232@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git-town: 16.7.0 -> 17.0.0
-Date: Tue, 17 Dec 2024 21:46:03 +0000
-Message-ID: <366010.patch.abf8f5448768@nixpkgs.nixlore.dev>
-In-Reply-To: <366010@nixpkgs.nixlore.dev>
-References: <366010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hanko: init at 0.5.2
+Date: Tue, 17 Dec 2024 21:47:22 +0000
+Message-ID: <366005.rc1889269146@nixpkgs.nixlore.dev>
+In-Reply-To: <366005.patch.792b24aafeae@nixpkgs.nixlore.dev>
+References: <366005@nixpkgs.nixlore.dev> <366005.patch.792b24aafeae@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366010/commits/abf8f544876883ae08795cd76f75b960075c50d6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366005#discussion_r1889269146
+X-GitHub-Login: Noodlez1232
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/git-town/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ha/hanko/package.nix b/pkgs/by-name/ha/hanko/package.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "Keeps your Git allowed signers file up to date with signing keys configured on software development platforms like GitHub and GitLab";
+> +    homepage = "https://github.com/SRv6d/hanko";
+> +    changelog = "https://github.com/SRv6d/hanko/blob/main/CHANGELOG.md";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ SRv6d ];
 
-diff --git a/pkgs/by-name/gi/git-town/package.nix b/pkgs/by-name/gi/git-town/package.nix
-index 95dfc0870422..abe1cef75350 100644
---- a/pkgs/by-name/gi/git-town/package.nix
-+++ b/pkgs/by-name/gi/git-town/package.nix
-@@ -11,13 +11,13 @@
- 
- buildGoModule rec {
-   pname = "git-town";
--  version = "16.7.0";
-+  version = "17.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "git-town";
-     repo = "git-town";
-     rev = "v${version}";
--    hash = "sha256-6gjBfEVALqXIs/LEr+dnHKRiG8QrIqs4gIFAnohm3hc=";
-+    hash = "sha256-fuA3LJBFROdClDzKntCz42lh4x9ZIStxav7FMLEvaM4=";
-   };
- 
-   vendorHash = null;
+The case used is wrong. It should be `[ srv6d ]` as written in the maintainers.nix file.

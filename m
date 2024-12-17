@@ -1,16 +1,21 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "duament" <duament@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Proposal for changes to NAT.
-Date: Tue, 17 Dec 2024 13:51:59 +0000
-Message-ID: <279629.c2548518670@nixpkgs.nixlore.dev>
+Date: Tue, 17 Dec 2024 17:59:56 +0000
+Message-ID: <279629.c2549207669@nixpkgs.nixlore.dev>
 In-Reply-To: <279629@nixpkgs.nixlore.dev>
 References: <279629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279629#issuecomment-2548518670
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279629#issuecomment-2549207669
+X-GitHub-Login: duament
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you please take a look at the NixOS test introduced in #277016, specifically this part: https://github.com/NixOS/nixpkgs/blob/956c52bd47c2bb48d310b5c6845ac4b99f333b5b/nixos/tests/nat.nix#L250-L251
-Does this explain why No 1. was only addressed for iptables? Is there a way to fix this? Feel free to also audit the rest of the test script and see if anything is missing.
+> Thankfully, #277016 appears to deny unrestricted forwarding, **but only when using iptables instead of nftables**.
+
+As far as I can see, #277016 did not address No. 1. It did add a new chain `nixos-filter-forward` to accept NATed traffic but didn't set FORWARD policy to DROP.
+
+To address No. 1, we could:
+- Add `networking.firewall.filterForward` support in firewall-iptables.nix
+- Enable filterForward by default when nat is enabled

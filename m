@@ -1,27 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python312Packages.markitdown: init at 0-unstable-2024-12-18
-Date: Tue, 17 Dec 2024 17:14:25 +0000
-Message-ID: <365681.rc1888916625@nixpkgs.nixlore.dev>
-In-Reply-To: <365681.rc1887622648@nixpkgs.nixlore.dev>
-References: <365681@nixpkgs.nixlore.dev> <365681.rc1887622648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotnet: Avoid double escaping of path
+Date: Tue, 17 Dec 2024 17:14:36 +0000
+Message-ID: <365941.r2509557983@nixpkgs.nixlore.dev>
+In-Reply-To: <365941@nixpkgs.nixlore.dev>
+References: <365941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365681#discussion_r1888916625
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365941#pullrequestreview-2509557983
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cobble/default.nix b/pkgs/development/python-modules/cobble/default.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +  };
-> +
-> +  build-system = [
-> +    setuptools
-> +    wheel
-> +  ];
-> +
-> +  pythonImportsCheck = [
+Approved.
 
-Had a chance to have a look?
+Reviewed-by: MattSturgeon <MattSturgeon@users.noreply.github.com>

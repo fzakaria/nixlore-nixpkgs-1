@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] open-vm-tools: add missing license and cleanup
-Date: Tue, 17 Dec 2024 16:43:17 +0000
-Message-ID: <365675.rc1888863200@nixpkgs.nixlore.dev>
-In-Reply-To: <365675.patch.fa24aa68b98c@nixpkgs.nixlore.dev>
-References: <365675@nixpkgs.nixlore.dev> <365675.patch.fa24aa68b98c@nixpkgs.nixlore.dev>
+Subject: Re: Package request: polymc
+Date: Tue, 17 Dec 2024 16:43:18 +0000
+Message-ID: <365781.c2548993044@nixpkgs.nixlore.dev>
+In-Reply-To: <365781@nixpkgs.nixlore.dev>
+References: <365781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365675#discussion_r1888863200
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365781#issuecomment-2548993044
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/open-vm-tools/package.nix b/pkgs/by-name/op/open-vm-tools/package.nix
-> @@ -39,6 +39,15 @@
-> [...]
-> +  inherit (lib)
-> +    licenses
-> +    maintainers
-> +    makeBinPath
-> +    optional
-> +    optionals
-> +    ;
-> +in
-
-IMO we don't want to maintain such lists. Prefixing the functions with lib. is easier especially when rebasing patches.
+Just want to append to this: the maintainers of PolyMC already have instructions for using PolyMC's nix derivation with and without flakes (https://github.com/PolyMC/PolyMC/blob/develop/nix/NIX.md). They also provide an AppImage and a Flathub port as well. If you really need PolyMC then you have many ways of getting it without needing to rely on nixpkgs.

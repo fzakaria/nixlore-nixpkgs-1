@@ -1,17 +1,28 @@
-From: "HannesGitH" <HannesGitH@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: darktable not getting picked up by gimp
-Date: Tue, 17 Dec 2024 10:57:49 +0000
-Message-ID: <333549.c2548145345@nixpkgs.nixlore.dev>
-In-Reply-To: <333549@nixpkgs.nixlore.dev>
-References: <333549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] nextcloud: add recognize app
+Date: Tue, 17 Dec 2024 16:58:21 +0000
+Message-ID: <333545.rc1888892037@nixpkgs.nixlore.dev>
+In-Reply-To: <333545.patch.7c9903f45348@nixpkgs.nixlore.dev>
+References: <333545@nixpkgs.nixlore.dev> <333545.patch.7c9903f45348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333549#issuecomment-2548145345
-X-GitHub-Login: HannesGitH
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333545#discussion_r1888892037
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @HannesGitH any luck ?
+> diff --git a/pkgs/servers/nextcloud/packages/apps/recognize.nix b/pkgs/servers/nextcloud/packages/apps/recognize.nix
+> @@ -0,0 +1,137 @@
+> [...]
+> +    # Make it clear we are not reading the node in settings
+> +    sed -i "/'node_binary'/s:'""':'Nix Controled':" recognize/lib/Service/SettingsService.php
+> +
+> +    # Replace all occurences of node (and check that we actually remved them all)
+> +    test "$(grep "get[a-zA-Z]*('node_binary'" recognize/lib/**/*.php | wc -l)" -gt 0
+> +    substituteInPlace recognize/lib/**/*.php \
+> +      --replace-quiet "\$this->settingsService->getSetting('node_binary')" "'${nodejs}/bin/node'" \
+> +      --replace-quiet "\$this->config->getAppValueString('node_binary', '""')" "'${nodejs}/bin/node'" \
 
-tbh I couldnt find the time to tackle that (after my unseccessful first attempts) theres a very small chance I will do it somewhere in the future but its unfortunately no longer on my prio list, sorry
+```suggestion
+      --replace-quiet "\$this->config->getAppValueString('node_binary', '""')" "'${lib.getExe nodejs}'" \

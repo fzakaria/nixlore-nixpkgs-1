@@ -1,20 +1,35 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Jordan Williams" <jordan@jwillikers.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] [Backport release-24.11] tone: 0.1.5 -> 0.2.3
-Date: Tue, 17 Dec 2024 18:25:11 +0000
-Message-ID: <365959@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] tone: format
+Date: Tue, 17 Dec 2024 18:25:12 +0000
+Message-ID: <365959.patch.512f7c377625@nixpkgs.nixlore.dev>
+In-Reply-To: <365959@nixpkgs.nixlore.dev>
+References: <365959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365959
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365959/commits/512f7c377625efa8c059d78c535a63009dd973f9
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #364325.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 4700e0ac5781db1f45b35af5334f1e98457014b4)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/365959
-base-commit: 583d3fcc02e682219a840dd777e40c3b60f10ba4
+ pkgs/by-name/to/tone/package.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/to/tone/package.nix b/pkgs/by-name/to/tone/package.nix
+index c6dc5daa0423..e7ae1c740f29 100644
+--- a/pkgs/by-name/to/tone/package.nix
++++ b/pkgs/by-name/to/tone/package.nix
+@@ -1,4 +1,10 @@
+-{ lib, fetchFromGitHub, buildDotnetModule, ffmpeg-full, dotnetCorePackages }:
++{
++  lib,
++  fetchFromGitHub,
++  buildDotnetModule,
++  ffmpeg-full,
++  dotnetCorePackages,
++}:
+ 
+ buildDotnetModule rec {
+   pname = "tone";

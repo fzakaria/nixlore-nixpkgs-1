@@ -1,47 +1,189 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "Leah Amelia Chen" <hi@pluie.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] freetube: build from source
-Date: Tue, 17 Dec 2024 21:15:16 +0000
-Message-ID: <365997@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] freetube: build from source
+Date: Tue, 17 Dec 2024 21:15:17 +0000
+Message-ID: <365997.patch.13faeaf22ecf@nixpkgs.nixlore.dev>
+In-Reply-To: <365997@nixpkgs.nixlore.dev>
+References: <365997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365997
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365997/commits/13faeaf22ecfe930c5f4c80c178fbf059bdd4da9
 X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Part of https://github.com/NixOS/nixpkgs/issues/296939
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/fr/freetube/package.nix          | 118 +++++++++++++-----
+ .../fr/freetube/patch-build-script.patch      |  13 ++
+ 2 files changed, 98 insertions(+), 33 deletions(-)
+ create mode 100644 pkgs/by-name/fr/freetube/patch-build-script.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/365997
-base-commit: 9b75a82c468a1614046957f605687c7358a54da5
+diff --git a/pkgs/by-name/fr/freetube/package.nix b/pkgs/by-name/fr/freetube/package.nix
+index e5d1edc62e97..bacfc19854ae 100644
+--- a/pkgs/by-name/fr/freetube/package.nix
++++ b/pkgs/by-name/fr/freetube/package.nix
+@@ -1,55 +1,107 @@
+ {
+-  stdenv,
+   lib,
+-  fetchurl,
+-  appimageTools,
+-  makeWrapper,
++  stdenvNoCC,
++  fetchFromGitHub,
++  fetchYarnDeps,
++  replaceVars,
++  makeDesktopItem,
++
++  nodejs,
++  yarnConfigHook,
++  yarnBuildHook,
++  makeShellWrapper,
++  copyDesktopItems,
+   electron,
++
+   nixosTests,
+ }:
+-
+-stdenv.mkDerivation rec {
++let
++  description = "Open Source YouTube app for privacy";
++in
++stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "freetube";
+   version = "0.22.1";
+ 
+-  src = fetchurl {
+-    url = "https://github.com/FreeTubeApp/FreeTube/releases/download/v${version}-beta/freetube_${version}_amd64.AppImage";
+-    hash = "sha256-HbU5yRSP5Gk473ZoQL3HD2Bph/U/sq1Dd0eFpxyKc9s=";
++  src = fetchFromGitHub {
++    owner = "FreeTubeApp";
++    repo = "FreeTube";
++    tag = "v${finalAttrs.version}-beta";
++    hash = "sha256-FND4jYnNeqsyCXkVB+DKr8hu720+XEjOZJ/iRZGI3y8=";
+   };
+ 
+-  passthru.tests = nixosTests.freetube;
++  # Darwin requires writable Electron dist
++  postUnpack =
++    if stdenvNoCC.hostPlatform.isDarwin then
++      ''
++        cp -r ${electron.dist} electron-dist
++        chmod -R u+w electron-dist
++      ''
++    else
++      ''
++        ln -s ${electron.dist} electron-dist
++      '';
+ 
+-  appimageContents = appimageTools.extractType2 { inherit pname version src; };
++  patches = [
++    (replaceVars ./patch-build-script.patch {
++      electron-version = electron.version;
++    })
++  ];
+ 
+-  dontUnpack = true;
+-  dontConfigure = true;
+-  dontBuild = true;
+-
+-  nativeBuildInputs = [ makeWrapper ];
++  yarnOfflineCache = fetchYarnDeps {
++    yarnLock = "${finalAttrs.src}/yarn.lock";
++    hash = "sha256-cvRnPxRy3oawZUu97qYu+IgbXLYej/kykrCDJ4qLvIg=";
++  };
+ 
+-  installPhase = ''
+-    runHook preInstall
++  nativeBuildInputs = [
++    nodejs
++    yarnConfigHook
++    yarnBuildHook
++    makeShellWrapper
++    copyDesktopItems
++  ];
+ 
+-    mkdir -p $out/bin $out/share/${pname} $out/share/applications $out/share/icons/hicolor/scalable/apps
++  installPhase =
++    ''
++      runHook preInstall
++    ''
++    + lib.optionalString stdenvNoCC.hostPlatform.isLinux ''
++      mkdir -p $out/share/freetube
++      cp -r build/*-unpacked/{locales,resources{,.pak}} -t $out/share/freetube
+ 
+-    cp -a ${appimageContents}/{locales,resources} $out/share/${pname}
+-    cp -a ${appimageContents}/freetube.desktop $out/share/applications/${pname}.desktop
+-    cp -a ${appimageContents}/usr/share/icons/hicolor/scalable/freetube.svg $out/share/icons/hicolor/scalable/apps
++      makeWrapper ${lib.getExe electron} $out/bin/freetube \
++        --add-flags "$out/share/freetube/resources/app.asar" \
++        --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}"
+ 
+-    substituteInPlace $out/share/applications/${pname}.desktop \
+-      --replace 'Exec=AppRun' 'Exec=${pname}'
++      install -D _icons/icon.svg $out/share/icons/hicolor/scalable/apps/freetube.svg
++    ''
++    + lib.optionalString stdenvNoCC.hostPlatform.isDarwin ''
++      mkdir -p $out/Applications
++      cp -r build/mac*/FreeTube.app $out/Applications
++      ln -s "$out/Applications/FreeTube.app/Contents/MacOS/FreeTube" $out/bin/freetube
++    ''
++    + ''
++      runHook postInstall
++    '';
+ 
+-    runHook postInstall
+-  '';
++  desktopItems = [
++    (makeDesktopItem {
++      name = "freetube";
++      desktopName = "FreeTube";
++      comment = description;
++      exec = "freetube %U";
++      terminal = false;
++      type = "Application";
++      icon = "freetube";
++      startupWMClass = "FreeTube";
++      mimeTypes = [ "x-scheme-handler/freetube" ];
++      categories = [ "Network" ];
++    })
++  ];
+ 
+-  postFixup = ''
+-    makeWrapper ${electron}/bin/electron $out/bin/${pname} \
+-      --add-flags $out/share/${pname}/resources/app.asar \
+-      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--enable-features=UseOzonePlatform --ozone-platform=wayland --enable-wayland-ime=true}}"
+-  '';
++  passthru.tests = nixosTests.freetube;
+ 
+   meta = {
+-    description = "Open Source YouTube app for privacy";
++    inherit description;
+     homepage = "https://freetubeapp.io/";
+     license = lib.licenses.agpl3Only;
+     maintainers = with lib.maintainers; [
+@@ -61,4 +113,4 @@ stdenv.mkDerivation rec {
+     inherit (electron.meta) platforms;
+     mainProgram = "freetube";
+   };
+-}
++})
+diff --git a/pkgs/by-name/fr/freetube/patch-build-script.patch b/pkgs/by-name/fr/freetube/patch-build-script.patch
+new file mode 100644
+index 000000000000..c543391605dd
+--- /dev/null
++++ b/pkgs/by-name/fr/freetube/patch-build-script.patch
+@@ -0,0 +1,13 @@
++diff --git a/_scripts/ebuilder.config.js b/_scripts/ebuilder.config.js
++index 5b79d961..9f5945d2 100644
++--- a/_scripts/ebuilder.config.js
+++++ b/_scripts/ebuilder.config.js
++@@ -1,6 +1,8 @@
++ const { name, productName } = require('../package.json')
++ 
++ const config = {
+++  electronVersion: "@electron-version@",
+++  electronDist: "electron-dist",
++   appId: `io.freetubeapp.${name}`,
++   copyright: 'Copyleft © 2020-2024 freetubeapp@protonmail.com',
++   // asar: false,

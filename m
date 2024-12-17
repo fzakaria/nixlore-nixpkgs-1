@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mendeley: 2.127.1 -> 2.128.0
-Date: Tue, 17 Dec 2024 11:04:19 +0000
-Message-ID: <365878.patch.69d25cd7746f@nixpkgs.nixlore.dev>
-In-Reply-To: <365878@nixpkgs.nixlore.dev>
-References: <365878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stats: 2.11.19 -> 2.11.21
+Date: Tue, 17 Dec 2024 11:10:10 +0000
+Message-ID: <365820.c2548172125@nixpkgs.nixlore.dev>
+In-Reply-To: <365820@nixpkgs.nixlore.dev>
+References: <365820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365878/commits/69d25cd7746fafc4c861aaabc853bd110c3609af
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365820#issuecomment-2548172125
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/mendeley/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
 
-diff --git a/pkgs/applications/office/mendeley/default.nix b/pkgs/applications/office/mendeley/default.nix
-index d00ea783405e..799fdb587ec3 100644
---- a/pkgs/applications/office/mendeley/default.nix
-+++ b/pkgs/applications/office/mendeley/default.nix
-@@ -8,13 +8,13 @@
- 
- let
-   pname = "mendeley";
--  version = "2.127.1";
-+  version = "2.128.0";
- 
-   executableName = "${pname}-reference-manager";
- 
-   src = fetchurl {
-     url = "https://static.mendeley.com/bin/desktop/mendeley-reference-manager-${version}-x86_64.AppImage";
--    hash = "sha256-VtGtv9orfOn/DLIrnUdV/fGZeP1ZpC6b5h/IG8RzaOg=";
-+    hash = "sha256-V0UF52EVvxqFtBWOshiLO923osiKd0KJPc4gDadkta0=";
-   };
- 
-   appimageContents = appimageTools.extractType2 {
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.05
+git worktree add -d .worktree/backport-365820-to-release-24.05 origin/release-24.05
+cd .worktree/backport-365820-to-release-24.05
+git switch --create backport-365820-to-release-24.05
+git cherry-pick -x beaebc0e1f418c0a85341e341f20d389252f8926
+```

@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpExtensions.swoole: 5.1.2 -> 6.0.0
-Date: Tue, 17 Dec 2024 17:59:22 +0000
-Message-ID: <365813.c2549206377@nixpkgs.nixlore.dev>
-In-Reply-To: <365813@nixpkgs.nixlore.dev>
-References: <365813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nexusmods-app: 0.7.0 -> 0.7.1
+Date: Tue, 17 Dec 2024 17:59:42 +0000
+Message-ID: <365942.r2509670135@nixpkgs.nixlore.dev>
+In-Reply-To: <365942@nixpkgs.nixlore.dev>
+References: <365942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365813#issuecomment-2549206377
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365942#pullrequestreview-2509670135
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build phpExtensions.swoole
+Approved.
+
+Reviewed-by: corngood <corngood@users.noreply.github.com>

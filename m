@@ -1,32 +1,32 @@
 From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/26] linuxPackages.sheep-net: add pname
-Date: Tue, 17 Dec 2024 17:50:19 +0000
-Message-ID: <365953.patch.41475715c1d0@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/26] linuxPackages.shufflecake: add pname
+Date: Tue, 17 Dec 2024 17:50:20 +0000
+Message-ID: <365953.patch.1642df1ce094@nixpkgs.nixlore.dev>
 In-Reply-To: <365953@nixpkgs.nixlore.dev>
 References: <365953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365953/commits/41475715c1d01b3e22db45df0c71cec4461148ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365953/commits/1642df1ce0947a4d8b87f94cacb7dbddf9b604d9
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/sheep-net/default.nix | 3 ++-
+ pkgs/os-specific/linux/shufflecake/default.nix | 3 ++-
  1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/linux/sheep-net/default.nix b/pkgs/os-specific/linux/sheep-net/default.nix
-index 115e73b1eb35..61083960b102 100644
---- a/pkgs/os-specific/linux/sheep-net/default.nix
-+++ b/pkgs/os-specific/linux/sheep-net/default.nix
-@@ -6,7 +6,8 @@
-   lib,
+diff --git a/pkgs/os-specific/linux/shufflecake/default.nix b/pkgs/os-specific/linux/shufflecake/default.nix
+index c087b0c55382..be3f42e09e5b 100644
+--- a/pkgs/os-specific/linux/shufflecake/default.nix
++++ b/pkgs/os-specific/linux/shufflecake/default.nix
+@@ -8,7 +8,8 @@
+   lvm2,
  }:
  stdenv.mkDerivation (finalAttrs: {
--  name = "sheep_net";
+-  name = "shufflecake";
 +  name = "${finalAttrs.pname}-${finalAttrs.version}-${kernel.version}";
-+  pname = "sheep_net";
-   version = basiliskii.version;
-   src = basiliskii.src;
-   sourceRoot = "${finalAttrs.src.name}/BasiliskII/src/Unix/Linux/NetDriver";
++  pname = "shufflecake";
+   version = "0.5.5";
+ 
+   src = fetchFromGitea {

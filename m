@@ -1,15 +1,24 @@
-From: "SamuelH98" <SamuelH98@users.noreply.github.com>
+From: "poperigby" <poperigby@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] qwhitesurgtkdecorations init at 0.1.0
-Date: Tue, 17 Dec 2024 19:21:13 +0000
-Message-ID: <365475.reopened.1734463273@nixpkgs.nixlore.dev>
-In-Reply-To: <365475@nixpkgs.nixlore.dev>
-References: <365475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/26] py7zr: init at 0.22.0
+Date: Tue, 17 Dec 2024 20:58:37 +0000
+Message-ID: <365111.rc1889211535@nixpkgs.nixlore.dev>
+In-Reply-To: <365111.rc1888508788@nixpkgs.nixlore.dev>
+References: <365111@nixpkgs.nixlore.dev> <365111.rc1888508788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365475
-X-GitHub-Login: SamuelH98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365111#discussion_r1889211535
+X-GitHub-Login: poperigby
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -10751,6 +10761,10 @@ self: super: with self; {
+>  
+>    pyzipper = callPackage ../development/python-modules/pyzipper { };
+>  
+> +  pyzstd = callPackage ../development/python-modules/pyzstd { };
+> +
+> +  pkutils = callPackage ../development/python-modules/pkutils { };
+
+Oops

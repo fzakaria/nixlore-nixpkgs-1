@@ -1,15 +1,19 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bindiff: init at 8
-Date: Mon, 16 Dec 2024 23:41:20 +0000
-Message-ID: <359126.c2547143229@nixpkgs.nixlore.dev>
-In-Reply-To: <359126@nixpkgs.nixlore.dev>
-References: <359126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlite, sqlite-analyzer: 3.47.0 -> 3.47.1
+Date: Tue, 17 Dec 2024 02:05:09 +0000
+Message-ID: <359343.r2507703230@nixpkgs.nixlore.dev>
+In-Reply-To: <359343@nixpkgs.nixlore.dev>
+References: <359343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359126#issuecomment-2547143229
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359343#pullrequestreview-2507703230
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm slightly confused by the whole ABI discussion. AFAICT, all the bindiff binary does to the UI jar is to launch it via Java, and that's it — the UI jar then calls bindiff the CLI tool in order to get its functionality. An approach where the UI jar is fetched from the binary release should be doable here
+Approved.
+
+I built `sqlite.tests` on this PR, rebased against current staging.
+
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>

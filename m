@@ -1,63 +1,47 @@
-From: "Greg Hellings" <greg.hellings@gmail.com>
+From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] vscodium: 1.95.3.24321 -> 1.96.0.24347
-Date: Tue, 17 Dec 2024 17:50:25 +0000
-Message-ID: <365954.patch.1c82171927b5@nixpkgs.nixlore.dev>
-In-Reply-To: <365954@nixpkgs.nixlore.dev>
-References: <365954@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/26] linuxPackages.virtio_vmmci: add pname
+Date: Tue, 17 Dec 2024 17:50:26 +0000
+Message-ID: <365953.patch.9f803160ebca@nixpkgs.nixlore.dev>
+In-Reply-To: <365953@nixpkgs.nixlore.dev>
+References: <365953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365954/commits/1c82171927b5150f1a77e6248e20c37bd09cfa43
-X-GitHub-Login: greg-hellings
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365953/commits/9f803160ebca08fde250d1f3fc2df1409f9cf579
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://github.com/VSCodium/vscodium/releases/tag/1.96.0.24347
 ---
- pkgs/applications/editors/vscode/update-vscodium.sh |  2 +-
- pkgs/applications/editors/vscode/vscodium.nix       | 12 ++++++------
- 2 files changed, 7 insertions(+), 7 deletions(-)
+ pkgs/os-specific/linux/virtio_vmmci/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/editors/vscode/update-vscodium.sh b/pkgs/applications/editors/vscode/update-vscodium.sh
-index d5f2c4bf641b..97df46d4807d 100755
---- a/pkgs/applications/editors/vscode/update-vscodium.sh
-+++ b/pkgs/applications/editors/vscode/update-vscodium.sh
-@@ -21,7 +21,7 @@ update_vscodium () {
-   ARCHIVE_FMT=$4
-   VSCODIUM_URL="https://github.com/VSCodium/vscodium/releases/download/${VSCODIUM_VER}/VSCodium-${ARCH}-${VSCODIUM_VER}.${ARCHIVE_FMT}"
-   VSCODIUM_SHA256=$(nix-prefetch-url ${VSCODIUM_URL})
--  sed -i "s/${ARCH_LONG} = \"[0-9a-fA-F]\{40,64\}\"/${ARCH_LONG} = \"${VSCODIUM_SHA256}\"/" "$ROOT/vscodium.nix"
-+  sed -i "s/${ARCH_LONG} = \"[0-9a-zA-Z]\{40,64\}\"/${ARCH_LONG} = \"${VSCODIUM_SHA256}\"/" "$ROOT/vscodium.nix"
- }
+diff --git a/pkgs/os-specific/linux/virtio_vmmci/default.nix b/pkgs/os-specific/linux/virtio_vmmci/default.nix
+index a14808e85403..5d635e95892f 100644
+--- a/pkgs/os-specific/linux/virtio_vmmci/default.nix
++++ b/pkgs/os-specific/linux/virtio_vmmci/default.nix
+@@ -6,14 +6,15 @@
+   kernelModuleMakeFlags,
+ }:
  
- # VSCodium
-diff --git a/pkgs/applications/editors/vscode/vscodium.nix b/pkgs/applications/editors/vscode/vscodium.nix
-index de083f67a7d9..6e9333c57731 100644
---- a/pkgs/applications/editors/vscode/vscodium.nix
-+++ b/pkgs/applications/editors/vscode/vscodium.nix
-@@ -26,11 +26,11 @@ let
+-stdenv.mkDerivation rec {
+-  name = "virtio_vmmci";
++stdenv.mkDerivation (finalAttrs: {
++  name = "${finalAttrs.pname}-${finalAttrs.version}-${kernel.version}";
++  pname = "virtio_vmmci";
+   version = "0.6.2";
  
-   sha256 =
-     {
--      x86_64-linux = "0948jbnhjra09bvf9acrl6b2dp1xar5ajahmzy0cwf6dbidfms5y";
--      x86_64-darwin = "1a8ga66526lfy2xrgshhizmidp8aaiwvpr38rvhsx0hqb4vmm0hy";
--      aarch64-linux = "08la7kbb6myf9iz23p60vd00mrmhnizw8dgh54gb0msh8wbasidq";
--      aarch64-darwin = "01z1dx77briqzhfx45c2f2np78r11b5xm92smi9idivbsia800i3";
--      armv7l-linux = "0h3f9sy7d4ylk0ay63adhnz9s7jlpwlf3x831v8pygzm2r7k9zgc";
-+      x86_64-linux = "18fnrl3f2il4igh9l5c8xahqj3gcirv0xf1g9ww0al8jvkhzaayf";
-+      x86_64-darwin = "1a02ax4manmc287gxi94jkkgqmbfb74akn4sgj0456sgpg1p8j04";
-+      aarch64-linux = "169635ncv1fmh1yxkg37kgr52qzcl2rna3clcjbk02v1kgvsb5w7";
-+      aarch64-darwin = "1zn740d0zav26mgq8kz4m90r0zhi42vmk60lhwbqwjbjjj0fwfvk";
-+      armv7l-linux = "0x80qcgava2m85305h2zc48ql6gsrds6f7yarw24r1ly81y3489a";
-     }
-     .${system} or throwSystem;
+   src = fetchFromGitHub {
+     owner = "voutilad";
+     repo = "virtio_vmmci";
+-    rev = version;
++    rev = finalAttrs.version;
+     hash = "sha256-h8yu4+vTgpAD+sKa1KnVD+qubiIlkYtG2nmQnXOi/sk=";
+   };
  
-@@ -41,7 +41,7 @@ callPackage ./generic.nix rec {
+@@ -43,4 +44,4 @@ stdenv.mkDerivation rec {
+   };
  
-   # Please backport all compatible updates to the stable release.
-   # This is important for the extension ecosystem.
--  version = "1.95.3.24321";
-+  version = "1.96.0.24347";
-   pname = "vscodium";
- 
-   executableName = "codium";
+   enableParallelBuilding = true;
+-}
++})

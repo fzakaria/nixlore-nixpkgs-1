@@ -1,27 +1,29 @@
-From: "artemist" <artemist@users.noreply.github.com>
+From: "commiterate" <commiterate@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ryujinx-mirror: init at 0-unstable-2024-10-23
-Date: Tue, 17 Dec 2024 17:42:43 +0000
-Message-ID: <365613.rc1888956209@nixpkgs.nixlore.dev>
-In-Reply-To: <365613.rc1888824789@nixpkgs.nixlore.dev>
-References: <365613@nixpkgs.nixlore.dev> <365613.rc1888824789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amazon-ec2-metadata-mock: init at 1.13.0
+Date: Tue, 17 Dec 2024 17:44:20 +0000
+Message-ID: <365690.rc1888958284@nixpkgs.nixlore.dev>
+In-Reply-To: <365690.rc1887603455@nixpkgs.nixlore.dev>
+References: <365690@nixpkgs.nixlore.dev> <365690.rc1887603455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365613#discussion_r1888956209
-X-GitHub-Login: artemist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365690#discussion_r1888958284
+X-GitHub-Login: commiterate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ry/ryujinx-mirror/package.nix b/pkgs/by-name/ry/ryujinx-mirror/package.nix
-> @@ -0,0 +1,136 @@
+> diff --git a/pkgs/by-name/am/amazon-ec2-metadata-mock/package.nix b/pkgs/by-name/am/amazon-ec2-metadata-mock/package.nix
+> @@ -0,0 +1,44 @@
 > [...]
-> +      downstream hard fork of the original Ryujinx project, focused on small
-> +      fixes and infrastructure reconstruction, staying more true to the original
-> +      Ryujinx project.
-> +    '';
-> +    license = licenses.mit;
-> +    maintainers = with maintainers; [
-> +      jk
-> +      artemist
+> +
+> +  vendorHash = "sha256-jRJX4hvfRuhR5TlZe7LsXaOlUCwmQGem2QKlX3vuk8c=";
+> +
+> +  subPackages = [ "cmd/" ];
+> +
+> +  postBuild = ''
+> +    mv "$GOPATH/bin/cmd" "$GOPATH/bin/$mainProgram"
+> +  '';
 
-Sorry I haven't been looking after these packages recently, I've been busy with some other projects. I'm willing to be listed and hopefully I'll be able to help with problems that come up later.
+Looks like it's only the legacy [`testVersion`](https://nixos.org/manual/nixpkgs/stable/#tester-testVersion) check that looks at `meta.mainProgram` then `pname` then `name`.
+
+[`versionCheckHook`](https://nixos.org/manual/nixpkgs/stable/#versioncheckhook) defaults to `${placeholder "out"}/bin/${pname}`. Added `versionCheckProgram = "${builtins.placeholder "out"}/bin/ec2-metadata-mock";` to the above.

@@ -1,15 +1,19 @@
-From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `nuget-to-nix` fails only via `fetch-deps` on certain .NET project
-Date: Tue, 17 Dec 2024 18:43:29 +0000
-Message-ID: <363497.c2549314442@nixpkgs.nixlore.dev>
-In-Reply-To: <363497@nixpkgs.nixlore.dev>
-References: <363497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nvidia: add nvidia_dc_565 drivers
+Date: Tue, 17 Dec 2024 20:22:15 +0000
+Message-ID: <363367.rc1889167342@nixpkgs.nixlore.dev>
+In-Reply-To: <363367.patch.843f154ff160@nixpkgs.nixlore.dev>
+References: <363367@nixpkgs.nixlore.dev> <363367.patch.843f154ff160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/363497#issuecomment-2549314442
-X-GitHub-Login: GGG-KILLER
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363367#discussion_r1889167342
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-True, I guess we could perhaps do some checking to see if there's a `<clear/>` in the nuget.config and if there isn't, append a nuget.org repo entry to the start of the file, that should solve most problems.
+> diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
+
+Definitely don't format this file; it isn't owned by just the nvidia driver.
+
+At best you can use it to ensure the added code is formatted correctly, but leave the other code unchanged,

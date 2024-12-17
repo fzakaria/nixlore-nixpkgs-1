@@ -1,51 +1,93 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pytest-regtest: init at 2.3.2
-Date: Tue, 17 Dec 2024 20:31:23 +0000
-Message-ID: <365985@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pytest-regtest: init at 2.3.2
+Date: Tue, 17 Dec 2024 20:31:24 +0000
+Message-ID: <365985.patch.3ec0c69f8b43@nixpkgs.nixlore.dev>
+In-Reply-To: <365985@nixpkgs.nixlore.dev>
+References: <365985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365985
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365985/commits/3ec0c69f8b438bdc1279cc3775bdb232778e2d6d
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi,
-
-This add https://gitlab.com/uweschmitt/pytest-regtest, a plugin for pytest to implement regression testing.
-
-WIP: 20 failed, 45 passed, 6 xfailed in 7.83s
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/pytest-regtest/default.nix | 54 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 56 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pytest-regtest/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/365985
-base-commit: 08de518f841de429103c5d63119cfdc26f86cee4
+diff --git a/pkgs/development/python-modules/pytest-regtest/default.nix b/pkgs/development/python-modules/pytest-regtest/default.nix
+new file mode 100644
+index 000000000000..c924e1281850
+--- /dev/null
++++ b/pkgs/development/python-modules/pytest-regtest/default.nix
+@@ -0,0 +1,54 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitLab,
++  hatchling,
++  numpy,
++  pandas,
++  polars,
++  pytest,
++  pytestCheckHook,
++}:
++
++buildPythonPackage rec {
++  pname = "pytest-regtest";
++  version = "2.3.2";
++  pyproject = true;
++
++  src = fetchFromGitLab {
++    owner = "uweschmitt";
++    repo = "pytest-regtest";
++    rev = version;
++    hash = "sha256-admWKQCds858Z6rL0iJTB8tWVEev7NfkLTgIis6KZi4=";
++  };
++
++  build-system = [
++    hatchling
++  ];
++
++  dependencies = [
++    pytest
++  ];
++
++  nativeBuildInputs = [
++    pytestCheckHook
++  ];
++
++  checkInputs = [
++    numpy
++    pandas
++    polars
++  ];
++
++  pythonImportsCheck = [
++    "pytest_regtest"
++  ];
++
++  meta = {
++    description = "pytest plugin to implement regression testing";
++    homepage = "https://gitlab.com/uweschmitt/pytest-regtest";
++    changelog = "https://gitlab.com/uweschmitt/pytest-regtest/-/blob/${src.rev}/CHANGELOG.md";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ nim65s ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 7066958e5e22..00335cc77276 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -10638,6 +10638,8 @@ self: super: with self; {
+ 
+   pytest-pudb = callPackage ../development/python-modules/pytest-pudb { };
+ 
++  pytest-regtest = callPackage ../development/python-modules/pytest-regtest { };
++
+   pytest-ruff = callPackage ../development/python-modules/pytest-ruff { };
+ 
+   pytlv = callPackage ../development/python-modules/pytlv { };

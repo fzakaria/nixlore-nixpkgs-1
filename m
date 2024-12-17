@@ -1,15 +1,19 @@
-From: "megheaiulian" <megheaiulian@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ludusavi: 0.25.0 -> 0.27.0
-Date: Tue, 17 Dec 2024 14:21:21 +0000
-Message-ID: <358080.c2548591483@nixpkgs.nixlore.dev>
-In-Reply-To: <358080@nixpkgs.nixlore.dev>
-References: <358080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gumbo: 0.12.1 -> 0.12.2
+Date: Tue, 17 Dec 2024 16:44:07 +0000
+Message-ID: <358338.r2509467740@nixpkgs.nixlore.dev>
+In-Reply-To: <358338@nixpkgs.nixlore.dev>
+References: <358338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358080#issuecomment-2548591483
-X-GitHub-Login: megheaiulian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358338#pullrequestreview-2509467740
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can we merge this? This version has a couple of interesting features and fixes compared to existing one ...
+Approved.
+
+I built a few packages and it all went OK.
+
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>

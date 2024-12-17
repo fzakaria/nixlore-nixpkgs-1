@@ -1,15 +1,17 @@
-From: "stephank" <stephank@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] rustls-libssl: init at 0.2.1
-Date: Tue, 17 Dec 2024 13:32:31 +0000
-Message-ID: <363932.c2548472993@nixpkgs.nixlore.dev>
+Date: Tue, 17 Dec 2024 13:45:26 +0000
+Message-ID: <363932.c2548503296@nixpkgs.nixlore.dev>
 In-Reply-To: <363932@nixpkgs.nixlore.dev>
 References: <363932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363932#issuecomment-2548472993
-X-GitHub-Login: stephank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363932#issuecomment-2548503296
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the review, I added all the suggestions.
+So I'm wondering, can this package simply be used like `somePackage.override { openssl = rustls-libssl; }` or is it more involved?
+
+Edit: just tried it for curl and nginx. curl complains about missing `SSL_get0_group_name` but nginx builds.

@@ -1,26 +1,32 @@
 From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] dotnet: migrate nuget lockfiles to JSON
-Date: Tue, 17 Dec 2024 16:15:12 +0000
-Message-ID: <362278.rc1888816656@nixpkgs.nixlore.dev>
-In-Reply-To: <362278.patch.bccae9e7c0f2@nixpkgs.nixlore.dev>
-References: <362278@nixpkgs.nixlore.dev> <362278.patch.bccae9e7c0f2@nixpkgs.nixlore.dev>
+Date: Tue, 17 Dec 2024 16:18:09 +0000
+Message-ID: <362278.rc1888821165@nixpkgs.nixlore.dev>
+In-Reply-To: <362278.patch.c94c5087cc19@nixpkgs.nixlore.dev>
+References: <362278@nixpkgs.nixlore.dev> <362278.patch.c94c5087cc19@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362278#discussion_r1888816656
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362278#discussion_r1888821165
 X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/dotnet.section.md b/doc/languages-frameworks/dotnet.section.md
-> @@ -99,9 +99,9 @@ The `dotnetCorePackages.sdk` contains both a runtime and the full sdk of a given
->  To package Dotnet applications, you can use `buildDotnetModule`. This has similar arguments to `stdenv.mkDerivation`, with the following additions:
->  
->  * `projectFile` is used for specifying the dotnet project file, relative to the source root. These have `.sln` (entire solution) or `.csproj` (single project) file extensions. This can be a list of multiple projects as well. When omitted, will attempt to find and build the solution (`.sln`). If running into problems, make sure to set it to a file (or a list of files) with the `.csproj` extension - building applications as entire solutions is not fully supported by the .NET CLI.
-> -* `nugetDeps` takes either a path to a `deps.nix` file, or a derivation. The `deps.nix` file can be generated using the script attached to `passthru.fetch-deps`. For compatibility, if the argument is a list of derivations, they will be added to `buildInputs`.
-> +* `nugetDeps` takes a file path (to a JSON file, or, for compatibility (albeit deprecated), a nix file), a derivation or a list of derivations. A `deps.json` file can be generated using the script attached to `passthru.fetch-deps`, which is the preferred method. All `nugetDeps` packages are added to `buildInputs`.
+> diff --git a/pkgs/build-support/dotnet/add-nuget-deps/default.nix b/pkgs/build-support/dotnet/add-nuget-deps/default.nix
+> @@ -6,12 +6,39 @@
+> [...]
+> +    ```nix
+> +    { fetchNuGet }:
+> +    [
+> +      (fetchNuGet { pname = "AsyncIO"; version = "0.1.69"; hash = "sha256-JQKq/U71NQTfPuUqj7z5bALe+d7G1o3GcI8kvVDxy6o="; })
+> +    ]
+> +    ```
+> +
+> +    or a JSON file with arguments to `fetchNupkg`:
 
-Perhaps the wording can be simplified? The full detail is in the release notes, so we don't need to be _too_ verbose here:
-```suggestion
-* `nugetDeps` should be a path to a JSON file, a path to a nix file (deprecated), a derivation, or a list of derivations. A `deps.json` file can be generated using the script attached to `passthru.fetch-deps`, which is the preferred method. All `nugetDeps` packages are added to `buildInputs`.
-```
+Maybe we drop documentation for the legacy pattern here?
+
+If not, it should
+1. mention JSON _before_ nix
+2. Replace _"Should be a list of calls to"_ with _"Should be a function that returns a list of derivations"_
+3. Mention that this pattern is deprecated

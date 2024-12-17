@@ -1,17 +1,15 @@
-From: "schradert" <schradert@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: gauntlet
-Date: Tue, 17 Dec 2024 22:28:38 +0000
-Message-ID: <364534.c2549781705@nixpkgs.nixlore.dev>
-In-Reply-To: <364534@nixpkgs.nixlore.dev>
-References: <364534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clojure-lsp: 2024.08.05-18.16.00 -> 2024.11.08-17.49.29
+Date: Tue, 17 Dec 2024 22:41:35 +0000
+Message-ID: <364549.merged.1734475295@nixpkgs.nixlore.dev>
+In-Reply-To: <364549@nixpkgs.nixlore.dev>
+References: <364549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/364534#issuecomment-2549781705
-X-GitHub-Login: schradert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364549
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@genga898 I'm the author of that PR in the Gauntlet repo. It is working for me on x86_64-linux, aarch64-darwin, and aarch64-linux. Would be great if you could test it out to confirm on your systems! Also open to moving this into nixpkgs, but I was considering contributing to Gauntlet in other ways.
-
-EDIT: Also, the caching from crane is quite nice
+Merged into master as 9e1c76b562eb7cd0da96a4071b5cfe850698631f.

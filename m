@@ -1,47 +1,74 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pigpio: init at 79
-Date: Tue, 17 Dec 2024 21:37:25 +0000
-Message-ID: <366003@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pigpio: init at 79
+Date: Tue, 17 Dec 2024 21:37:26 +0000
+Message-ID: <366003.patch.bcbe34f62862@nixpkgs.nixlore.dev>
+In-Reply-To: <366003@nixpkgs.nixlore.dev>
+References: <366003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366003
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366003/commits/bcbe34f628626af87eb7dd580478e1b24da78811
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds pigpio daemon, client and libraries.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/pi/pigpio/package.nix | 35 ++++++++++++++++++++++++++++++
+ pkgs/top-level/python-packages.nix |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/by-name/pi/pigpio/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/366003
-base-commit: 9b84330b71860b2134554d473a23e67950cd73dd
+diff --git a/pkgs/by-name/pi/pigpio/package.nix b/pkgs/by-name/pi/pigpio/package.nix
+new file mode 100644
+index 000000000000..8b444926c94c
+--- /dev/null
++++ b/pkgs/by-name/pi/pigpio/package.nix
+@@ -0,0 +1,35 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  cmake,
++  python3,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "pigpio";
++  version = "79";
++
++  src = fetchFromGitHub {
++    owner = "joan2937";
++    repo = "pigpio";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-Z+SwUlBbtWtnbjTe0IghR3gIKS43ZziN0amYtmXy7HE=";
++  };
++
++  nativeBuildInputs = [
++    cmake
++  ];
++
++  postInstall = ''
++    install -Dm444 "$cmakeDir"/pigpio.py "$out/${python3.sitePackages}"/pigpio.py
++  '';
++
++  meta = with lib; {
++    description = "C library for the Raspberry Pi which allows control of the General Purpose Input Outputs (GPIO)";
++    license = licenses.unlicense;
++    homepage = "http://abyz.me.uk/rpi/pigpio/index.html";
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ veprbl ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 7066958e5e22..83caba00b8ad 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -10145,6 +10145,8 @@ self: super: with self; {
+ 
+   pfzy = callPackage ../development/python-modules/pfzy { };
+ 
++  pigpio = toPythonModule (pkgs.pigpio.override { python3 = python; });
++
+   ping3 = callPackage ../development/python-modules/ping3 { };
+ 
+   pins = callPackage ../development/python-modules/pins { };

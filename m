@@ -1,150 +1,51 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.debugpy: 1.8.9 -> 1.8.11
-Date: Tue, 17 Dec 2024 03:41:05 +0000
-Message-ID: <365740.c2547440325@nixpkgs.nixlore.dev>
-In-Reply-To: <365740@nixpkgs.nixlore.dev>
-References: <365740@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/17] hyprland: 0.45.2 -> 0.46.1; hyprland-plugins.*: version bumps and update script tweaks
+Date: Tue, 17 Dec 2024 03:45:41 +0000
+Message-ID: <365776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365740#issuecomment-2547440325
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365776
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
+https://github.com/hyprwm/Hyprland/releases/tag/v0.46.0
+https://github.com/hyprwm/Hyprland/releases/tag/v0.46.1
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Added @fufexan to hyprgraphics maintainers.
 
-Command: `nixpkgs-review pr 365740`
+Bumped all the available plugins and migrated to use the nix-update-script. It is more stable, from what I've seen.
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 125 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- dvc (python312Packages.dvc)
-- dvc-with-remotes
-- dvc-with-remotes.dist
-- dvc.dist (python312Packages.dvc.dist)
-- home-assistant-component-tests.debugpy
-- paperless-ngx
-- pretalx
-- pretalx.dist
-- pretalx.static
-- pretix
-- pretix.dist
-- python311Packages.celery
-- python311Packages.celery-redbeat
-- python311Packages.celery-redbeat.dist
-- python311Packages.celery-singleton
-- python311Packages.celery-singleton.dist
-- python311Packages.celery.dist
-- python311Packages.debugpy
-- python311Packages.debugpy.dist
-- python311Packages.django-celery-beat
-- python311Packages.django-celery-beat.dist
-- python311Packages.django-celery-email
-- python311Packages.django-celery-email.dist
-- python311Packages.django-celery-results
-- python311Packages.django-celery-results.dist
-- python311Packages.django-filingcabinet
-- python311Packages.django-filingcabinet.dist
-- python311Packages.django-google-analytics-app
-- python311Packages.django-google-analytics-app.dist
-- python311Packages.django-health-check
-- python311Packages.django-health-check.dist
-- python311Packages.django-raster
-- python311Packages.django-raster.dist
-- python311Packages.djmail
-- python311Packages.djmail.dist
-- python311Packages.dvc
-- python311Packages.dvc-gdrive
-- python311Packages.dvc-gdrive.dist
-- python311Packages.dvc-hdfs
-- python311Packages.dvc-hdfs.dist
-- python311Packages.dvc-task
-- python311Packages.dvc-task.dist
-- python311Packages.dvc.dist
-- python311Packages.dvclive
-- python311Packages.dvclive.dist
-- python311Packages.flower
-- python311Packages.flower.dist
-- python311Packages.mmcv
-- python311Packages.mmcv.dist
-- python311Packages.mmengine
-- python311Packages.mmengine.dist
-- python311Packages.opentelemetry-instrumentation-celery
-- python311Packages.opentelemetry-instrumentation-celery.dist
-- python311Packages.pytest-celery
-- python311Packages.pytest-celery.dist
-- python311Packages.tenant-schemas-celery
-- python311Packages.tenant-schemas-celery.dist
-- python312Packages.celery
-- python312Packages.celery-redbeat
-- python312Packages.celery-redbeat.dist
-- python312Packages.celery-singleton
-- python312Packages.celery-singleton.dist
-- python312Packages.celery.dist
-- python312Packages.debugpy
-- python312Packages.debugpy.dist
-- python312Packages.django-celery-beat
-- python312Packages.django-celery-beat.dist
-- python312Packages.django-celery-email
-- python312Packages.django-celery-email.dist
-- python312Packages.django-celery-results
-- python312Packages.django-celery-results.dist
-- python312Packages.django-filingcabinet
-- python312Packages.django-filingcabinet.dist
-- python312Packages.django-google-analytics-app
-- python312Packages.django-google-analytics-app.dist
-- python312Packages.django-health-check
-- python312Packages.django-health-check.dist
-- python312Packages.django-raster
-- python312Packages.django-raster.dist
-- python312Packages.djmail
-- python312Packages.djmail.dist
-- python312Packages.dvc-gdrive
-- python312Packages.dvc-gdrive.dist
-- python312Packages.dvc-hdfs
-- python312Packages.dvc-hdfs.dist
-- python312Packages.dvc-task
-- python312Packages.dvc-task.dist
-- python312Packages.dvclive
-- python312Packages.dvclive.dist
-- python312Packages.flower
-- python312Packages.flower.dist
-- python312Packages.mmcv
-- python312Packages.mmcv.dist
-- python312Packages.mmengine
-- python312Packages.mmengine.dist
-- python312Packages.opentelemetry-instrumentation-celery
-- python312Packages.opentelemetry-instrumentation-celery.dist
-- python312Packages.pytest-celery
-- python312Packages.pytest-celery.dist
-- python312Packages.tenant-schemas-celery
-- python312Packages.tenant-schemas-celery.dist
-- sourcehut.buildsrht
-- sourcehut.buildsrht.dist
-- sourcehut.coresrht
-- sourcehut.coresrht.dist
-- sourcehut.gitsrht
-- sourcehut.gitsrht.dist
-- sourcehut.hgsrht
-- sourcehut.hgsrht.dist
-- sourcehut.hubsrht
-- sourcehut.hubsrht.dist
-- sourcehut.listssrht
-- sourcehut.listssrht.dist
-- sourcehut.mansrht
-- sourcehut.mansrht.dist
-- sourcehut.metasrht
-- sourcehut.metasrht.dist
-- sourcehut.pastesrht
-- sourcehut.pastesrht.dist
-- sourcehut.todosrht
-- sourcehut.todosrht.dist
-- vscode-extensions.ms-python.python
-- weblate
-- weblate.dist
-- weblate.static
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/365776
+base-commit: 7f870c05d0f4a9176e037c0bb8278ce2325da5a0

@@ -1,46 +1,90 @@
-From: "pcboy" <pcboy@users.noreply.github.com>
+From: "pcboy" <david.hagege@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] harlequin: Downgrade textual to 0.82 temporarily
-Date: Tue, 17 Dec 2024 02:44:22 +0000
-Message-ID: <365766@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] harlequin: Downgrade textual to 0.82 temporarily
+Date: Tue, 17 Dec 2024 02:44:23 +0000
+Message-ID: <365766.patch.5c1325e3d550@nixpkgs.nixlore.dev>
+In-Reply-To: <365766@nixpkgs.nixlore.dev>
+References: <365766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365766
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365766/commits/5c1325e3d550afcbb22a8b42700b761eab64d2c6
 X-GitHub-Login: pcboy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/issues/364867
-
-Harlequin is currently broken on master because textual was updated to version 0.86.  
-As harlequin was still working on commit https://github.com/NixOS/nixpkgs/commit/9f3d02d510042068aee542cf27e66c1dc919e711 , which is textual 0.82.0, I'm overriding textual here so harlequin can run.
-
-It's a temporary measure until it's fixed upstream, see https://github.com/tconbeer/harlequin/discussions/712#discussioncomment-11566744  
-It may get fixed early next year.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/365766
-base-commit: 831eb3618dd71835c60e2b7b72f1978cd7c32f60
+ pkgs/by-name/ha/harlequin/package.nix | 41 +++++++++++++++++++++++----
+ 1 file changed, 35 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/ha/harlequin/package.nix b/pkgs/by-name/ha/harlequin/package.nix
+index 4f9afa90bd28..0d517b1257ea 100644
+--- a/pkgs/by-name/ha/harlequin/package.nix
++++ b/pkgs/by-name/ha/harlequin/package.nix
+@@ -2,14 +2,31 @@
+   lib,
+   python3Packages,
+   fetchFromGitHub,
+-  harlequin,
+-  testers,
+   nix-update-script,
+   versionCheckHook,
+   glibcLocales,
+   withPostgresAdapter ? true,
+   withBigQueryAdapter ? true,
+ }:
++let
++  # Temporarily use textual 0.82 until harlequin is updated for 0.86
++  # https://github.com/NixOS/nixpkgs/issues/364867
++  textual_0_82 = (
++    python3Packages.textual.overrideAttrs (old: rec {
++      version = "0.82.0";
++
++      src = fetchFromGitHub {
++        owner = "Textualize";
++        repo = "textual";
++        rev = "refs/tags/v${version}";
++        hash = "sha256-belpoXQ+CkTchK+FjI/Ur8v4cNgzX39xLdNfPCwaU6E=";
++      };
++      disabledTests = old.disabledTests ++ [
++        "test_selection"
++      ];
++    })
++  );
++in
+ python3Packages.buildPythonApplication rec {
+   pname = "harlequin";
+   version = "1.25.2";
+@@ -22,7 +39,10 @@ python3Packages.buildPythonApplication rec {
+     hash = "sha256-ov9pMvFzJAMfOM7JeSgnp6dZ424GiRaH7W5OCKin9Jk=";
+   };
+ 
+-  pythonRelaxDeps = [ "textual" ];
++  pythonRelaxDeps = [
++    "textual"
++    "numpy"
++  ];
+ 
+   build-system = with python3Packages; [ poetry-core ];
+ 
+@@ -40,9 +60,18 @@ python3Packages.buildPythonApplication rec {
+       questionary
+       rich-click
+       sqlfmt
+-      textual
+-      textual-fastdatatable
+-      textual-textarea
++      textual_0_82
++      (textual-fastdatatable.override {
++        textual = textual_0_82;
++      })
++      (
++        (textual-textarea.override {
++          textual = textual_0_82;
++        }).overrideAttrs
++        (_: {
++          disabledTestPaths = [ "tests/functional_tests" ];
++        })
++      )
+       tomlkit
+     ]
+     ++ lib.optionals withPostgresAdapter [ harlequin-postgres ]

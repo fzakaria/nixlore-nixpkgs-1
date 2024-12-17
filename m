@@ -1,21 +1,19 @@
-From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] dotnet: migrate nuget lockfiles to JSON
-Date: Tue, 17 Dec 2024 18:23:00 +0000
-Message-ID: <362278.c2549267963@nixpkgs.nixlore.dev>
+Date: Tue, 17 Dec 2024 18:29:53 +0000
+Message-ID: <362278.c2549283288@nixpkgs.nixlore.dev>
 In-Reply-To: <362278@nixpkgs.nixlore.dev>
 References: <362278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362278#issuecomment-2549267963
-X-GitHub-Login: GGG-KILLER
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362278#issuecomment-2549283288
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think we'd better backport the documentation changes and the release-notes if the functionality is there.
+I was thinking of:
 
-Fair, I'll move the changes from the 25.05 changelog to the 24.11 one.
+> WARNING: nuget-to-nix has deprecated in favor of nuget-to-json.
 
-> There's a new warning here that people will see if they follow the old docs.
-
-I actually removed the warning because of `combine-deps.nix` in the SDK source build. I didn't want to open that can of worms in this PR as I'm way too out of my depth in it.
+Which is pretty self explanatory, and unlikely to alarm anyone.

@@ -1,15 +1,17 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "purcell" <purcell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.mdformat-mkdocs: 3.0.1 -> 3.1.1
-Date: Wed, 18 Dec 2024 17:43:31 +0000
-Message-ID: <362968.merged.1734543811@nixpkgs.nixlore.dev>
-In-Reply-To: <362968@nixpkgs.nixlore.dev>
-References: <362968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radarr: 5.14.0.9383 -> 5.16.3.9541
+Date: Wed, 18 Dec 2024 17:50:20 +0000
+Message-ID: <362816.r2512499220@nixpkgs.nixlore.dev>
+In-Reply-To: <362816@nixpkgs.nixlore.dev>
+References: <362816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362968
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362816#pullrequestreview-2512499220
+X-GitHub-Login: purcell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 01a842066eef5281c8164192c8ce3e2c68221484.
+Approved.
+
+Reviewed-by: purcell <purcell@users.noreply.github.com>

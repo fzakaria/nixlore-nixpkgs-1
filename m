@@ -1,49 +1,47 @@
-From: "Jordan Doyle" <jordan@doyle.la>
+From: "Noodlez1232" <Noodlez1232@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/soju: remove default db definition from generated config
-Date: Wed, 18 Dec 2024 02:40:19 +0000
-Message-ID: <366042.patch.2350c95fa5dc@nixpkgs.nixlore.dev>
-In-Reply-To: <366042@nixpkgs.nixlore.dev>
-References: <366042@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fedistar: init at 1.11.0
+Date: Wed, 18 Dec 2024 02:45:11 +0000
+Message-ID: <366043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366042/commits/2350c95fa5dc98c421d3bfcbabe051b5f42c5c4f
-X-GitHub-Login: w4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366043
+X-GitHub-Login: Noodlez1232
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In older versions of Soju, it was possible to override this value however
-setting `db` in `extraConfig` now results in an error during start:
+It's worth noting that if they ever decide to add tray icons to the program, it will most likely suffer the same fate as cinny-desktop, where it will not be supported (see #357482)
 
-```
-Dec 18 02:21:14 bnc soju[4107]: 2024/12/18 02:21:14 failed to load config file: line 10, directive "db": directive must not be specified more than once
-```
+## Things done
 
-The [soju documentation] states that opening an sqlite database in the
-working directory is the default functionality if `db` isn't specified
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-[soju documentation]: https://codeberg.org/emersion/soju/src/commit/a30cda74061414b7d829a41eff7b47ee2e5560c3/doc/soju.1.scd#L139
 ---
- nixos/modules/services/networking/soju.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/networking/soju.nix b/nixos/modules/services/networking/soju.nix
-index 808c708163b2..ec7e4828e225 100644
---- a/nixos/modules/services/networking/soju.nix
-+++ b/nixos/modules/services/networking/soju.nix
-@@ -18,7 +18,6 @@ let
-     ${listenCfg}
-     hostname ${cfg.hostName}
-     ${tlsCfg}
--    db sqlite3 ${stateDir}/soju.db
-     ${logCfg}
-     http-origin ${concatStringsSep " " cfg.httpOrigins}
-     accept-proxy-ip ${concatStringsSep " " cfg.acceptProxyIP}
-@@ -137,6 +136,7 @@ in
-         ExecStart = "${cfg.package}/bin/soju -config ${configFile}";
-         StateDirectory = "soju";
-         RuntimeDirectory = "soju";
-+        WorkingDirectory = stateDir;
-       };
-     };
-   };
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/366043
+base-commit: 0611e68f8e2c1e1f184526f56c9ac8ada66f7826

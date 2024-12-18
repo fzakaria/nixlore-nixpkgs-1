@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] harmony-music: init at 1.10.31
+Subject: Re: [PATCH 0/2] bloomeetunes: init at 2.10.9
 Date: Wed, 18 Dec 2024 11:29:45 +0000
-Message-ID: <360298.c2551076715@nixpkgs.nixlore.dev>
-In-Reply-To: <360298@nixpkgs.nixlore.dev>
-References: <360298@nixpkgs.nixlore.dev>
+Message-ID: <360306.c2551076745@nixpkgs.nixlore.dev>
+In-Reply-To: <360306@nixpkgs.nixlore.dev>
+References: <360306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360298#issuecomment-2551076715
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360306#issuecomment-2551076745
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

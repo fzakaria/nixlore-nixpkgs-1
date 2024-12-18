@@ -1,58 +1,176 @@
-From: "Rishik-Y" <Rishik-Y@users.noreply.github.com>
+From: "Rishik Yalamanchili" <73787402+Rishik-Y@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_Update_Bottles-unwrapped_(For_NixOS_23.11)_v51.09_?= =?utf-8?q?=E2=86=92_51.11?=
-Date: Wed, 18 Dec 2024 15:04:54 +0000
-Message-ID: <366193@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Update Bottles-unwrapped (For NixOS 23.11) v51.09 --> 51.11
+Date: Wed, 18 Dec 2024 15:04:55 +0000
+Message-ID: <366193.patch.19f28cdb0fc9@nixpkgs.nixlore.dev>
+In-Reply-To: <366193@nixpkgs.nixlore.dev>
+References: <366193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366193
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366193/commits/19f28cdb0fc911547832f15b0f20827b63a49b48
 X-GitHub-Login: Rishik-Y
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-# Adding support for 23.11
-
-**Tests**: Ran it multiple times and is already present in NisOS 24.05
-
-## Package Information
-
-- Package name: Bottles
-- Latest released version: 51.11 (for 23.11)
-- Current version on the unstable channel: 51.15
-- Current version on the stable/release channel: 51.09
-
-Changes: Minor changes so Latest version works in 23.11 stable
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [X] (Package updates) Added a release notes entry if the change is major or breaking
-  - [X] (Module updates) Added a release notes entry if the change is significant
-  - [X] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/bottles/default.nix | 125 +++++++++++----------
+ 1 file changed, 66 insertions(+), 59 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/366193
-base-commit: 205fd4226592cc83fd4c0885a3e4c9c400efabb5
+diff --git a/pkgs/applications/misc/bottles/default.nix b/pkgs/applications/misc/bottles/default.nix
+index eb0c6a841425..191a7974512c 100644
+--- a/pkgs/applications/misc/bottles/default.nix
++++ b/pkgs/applications/misc/bottles/default.nix
+@@ -1,40 +1,41 @@
+-{ lib
+-, fetchFromGitHub
+-, gitUpdater
+-, python3Packages
+-, blueprint-compiler
+-, meson
+-, ninja
+-, pkg-config
+-, wrapGAppsHook4
+-, appstream-glib
+-, desktop-file-utils
+-, librsvg
+-, gtk4
+-, gtksourceview5
+-, libadwaita
+-, cabextract
+-, p7zip
+-, xdpyinfo
+-, imagemagick
+-, lsb-release
+-, pciutils
+-, procps
+-, gamescope
+-, mangohud
+-, vkbasalt-cli
+-, vmtouch
++{
++  lib,
++  fetchFromGitHub,
++  gitUpdater,
++  python3Packages,
++  blueprint-compiler,
++  meson,
++  ninja,
++  pkg-config,
++  wrapGAppsHook4,
++  appstream-glib,
++  desktop-file-utils,
++  librsvg,
++  gtk4,
++  gtksourceview5,
++  libadwaita,
++  cabextract,
++  p7zip,
++  xdpyinfo,
++  imagemagick,
++  lsb-release,
++  pciutils,
++  procps,
++  gamescope,
++  mangohud,
++  vkbasalt-cli,
++  vmtouch,
+ }:
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "bottles-unwrapped";
+-  version = "51.9";
++  version = "51.11";
+ 
+   src = fetchFromGitHub {
+     owner = "bottlesdevs";
+     repo = "bottles";
+     rev = version;
+-    sha256 = "sha256-iZUszwVcbVn6Xsqou6crSp9gJBRmm5vEqxS87h/s3PQ=";
++    sha256 = "sha256-uS3xmTu+LrVFX93bYcJvYjl6179d3IjpxLKrOXn8Z8Y=";
+   };
+ 
+   patches = [
+@@ -60,38 +61,41 @@ python3Packages.buildPythonApplication rec {
+     libadwaita
+   ];
+ 
+-  propagatedBuildInputs = with python3Packages; [
+-    pathvalidate
+-    pycurl
+-    pyyaml
+-    requests
+-    pygobject3
+-    patool
+-    markdown
+-    fvs
+-    pefile
+-    urllib3
+-    chardet
+-    certifi
+-    idna
+-    orjson
+-    icoextract
+-  ] ++ [
+-    cabextract
+-    p7zip
+-    xdpyinfo
+-    imagemagick
+-    vkbasalt-cli
++  propagatedBuildInputs =
++    with python3Packages;
++    [
++      pathvalidate
++      pycurl
++      pyyaml
++      requests
++      pygobject3
++      patool
++      markdown
++      fvs
++      pefile
++      urllib3
++      chardet
++      certifi
++      idna
++      orjson
++      icoextract
++    ]
++    ++ [
++      cabextract
++      p7zip
++      xdpyinfo
++      imagemagick
++      vkbasalt-cli
+ 
+-    gamescope
+-    mangohud
+-    vmtouch
++      gamescope
++      mangohud
++      vmtouch
+ 
+-    # Undocumented (subprocess.Popen())
+-    lsb-release
+-    pciutils
+-    procps
+-  ];
++      # Undocumented (subprocess.Popen())
++      lsb-release
++      pciutils
++      procps
++    ];
+ 
+   format = "other";
+   dontWrapGApps = true; # prevent double wrapping
+@@ -107,7 +111,10 @@ python3Packages.buildPythonApplication rec {
+     homepage = "https://usebottles.com/";
+     downloadPage = "https://github.com/bottlesdevs/Bottles/releases";
+     license = licenses.gpl3Only;
+-    maintainers = with maintainers; [ psydvl shamilton ];
++    maintainers = with maintainers; [
++      psydvl
++      shamilton
++    ];
+     platforms = platforms.linux;
+     mainProgram = "bottles";
+   };

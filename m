@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "mevatron" <mevatron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.python-box: 7.2.0 -> 7.3.0
-Date: Wed, 18 Dec 2024 01:26:32 +0000
-Message-ID: <365431.merged.1734485192@nixpkgs.nixlore.dev>
-In-Reply-To: <365431@nixpkgs.nixlore.dev>
-References: <365431@nixpkgs.nixlore.dev>
+Subject: Re: Powerdevil Crashes with Segmentation Fault and Fails to Restart Due to Timeout on NixOS
+Date: Wed, 18 Dec 2024 01:49:12 +0000
+Message-ID: <365433.c2550106694@nixpkgs.nixlore.dev>
+In-Reply-To: <365433@nixpkgs.nixlore.dev>
+References: <365433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365431
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365433#issuecomment-2550106694
+X-GitHub-Login: mevatron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eb0630f4e24a85d7dfe56330ec23fa63d59a0754.
+Just a heads-up if anyone else is running into this crash. For me, it turned out that a few leftover `[DimDisplay]` entries (probably from 24.05?) in my `~/.config/powermanagementprofilesrc` file were causing powerdevil to crash. Once I removed those sections, everything started booting normally!

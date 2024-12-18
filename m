@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tryton: 7.4.0 -> 7.4.2
-Date: Wed, 18 Dec 2024 22:00:04 +0000
-Message-ID: <363451.merged.1734559204@nixpkgs.nixlore.dev>
-In-Reply-To: <363451@nixpkgs.nixlore.dev>
-References: <363451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] llvmPackages.libc: init at 20.0.0-unstable-2024-12-08
+Date: Wed, 18 Dec 2024 22:05:21 +0000
+Message-ID: <363449.c2552356238@nixpkgs.nixlore.dev>
+In-Reply-To: <363449@nixpkgs.nixlore.dev>
+References: <363449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363451
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363449#issuecomment-2552356238
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c8a3778c7489968e419eb4d0941c8996339bbdfb.
+If full is building, why would I want to test with overlay?

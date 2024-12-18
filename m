@@ -1,30 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] {alttpr-opentracker,am2rlauncher,avalonia-ilspy,clr-loader,dafny,formula,ilspycmd,inklecate,knossosnet}: update from .NET 6/7 to .NET 8
-Date: Wed, 18 Dec 2024 11:12:29 +0000
-Message-ID: <366067.rc1890059811@nixpkgs.nixlore.dev>
-In-Reply-To: <366067.patch.38a5cfb2fbec@nixpkgs.nixlore.dev>
-References: <366067@nixpkgs.nixlore.dev> <366067.patch.38a5cfb2fbec@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yams: disable auto update
+Date: Wed, 18 Dec 2024 11:18:11 +0000
+Message-ID: <366119.c2551053216@nixpkgs.nixlore.dev>
+In-Reply-To: <366119@nixpkgs.nixlore.dev>
+References: <366119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366067#discussion_r1890059811
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366119#issuecomment-2551053216
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/ilspycmd/default.nix b/pkgs/development/tools/ilspycmd/default.nix
-> @@ -1,52 +1,60 @@
-> [...]
-> -  nativeBuildInputs = [
-> -    powershell
-> -  ] ++ lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64) [ autoSignDarwinBinariesHook ];
-> +  nativeBuildInputs =
-> +    [
-> +      powershell
-> +    ]
-> +    ++ lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64) [
-
-```diff
--    ++ lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64) [
-+    ++ lib.optionals (stdenvNoCC.isDarwin && stdenvNoCC.isAarch64) [
-```
+https://github.com/NixOS/nixpkgs/pull/338038#issuecomment-2319475835

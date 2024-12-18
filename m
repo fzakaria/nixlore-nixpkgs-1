@@ -1,22 +1,19 @@
-From: "rhendric" <rhendric@users.noreply.github.com>
+From: "lanodan" <lanodan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] noita-entangled-worlds: init at 0.32.5
-Date: Wed, 18 Dec 2024 03:01:11 +0000
-Message-ID: <365769.rc1889541268@nixpkgs.nixlore.dev>
-In-Reply-To: <365769.patch.baeba6e0bd55@nixpkgs.nixlore.dev>
-References: <365769@nixpkgs.nixlore.dev> <365769.patch.baeba6e0bd55@nixpkgs.nixlore.dev>
+Subject: DevilutionX license changed to the Sustainable Use License
+Date: Wed, 18 Dec 2024 03:01:34 +0000
+Message-ID: <366048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365769#discussion_r1889541268
-X-GitHub-Login: rhendric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/366048
+X-GitHub-Login: lanodan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/no/noita-entangled-worlds/package.nix b/pkgs/by-name/no/noita-entangled-worlds/package.nix
-> @@ -0,0 +1,45 @@
-> +{ lib, pkgs }:
-> +
-> +pkgs.stdenv.mkDerivation rec {
+Since 1.5.0 DevilutionX changed to the non-libre Sustainable Use License:
+<https://github.com/diasurgical/devilutionX/commit/fdaabc40c22b61728f911025fd73f9b2862925a5>
 
-1. This should be `stdenvNoCC` if you aren't compiling anything.
-2. Currently, the preferred way to refer to `version` from another attribute is to use the `(finalAttrs: { ... })` pattern instead of `rec`. See #293452 for examples.
+Which isn't reflected in the package metadata.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/366048

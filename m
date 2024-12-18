@@ -1,56 +1,45 @@
-From: "Simonas Kazlauskas" <git@kazlauskas.me>
+From: "stv0g" <stv0g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uboot: add an attribute for the Radxa Rock Pi E board
-Date: Wed, 18 Dec 2024 00:25:56 +0000
-Message-ID: <366027.patch.982350688651@nixpkgs.nixlore.dev>
-In-Reply-To: <366027@nixpkgs.nixlore.dev>
-References: <366027@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/alice-lg: fix invalid test name
+Date: Wed, 18 Dec 2024 00:27:17 +0000
+Message-ID: <366028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366027/commits/98235068865154590cc2253934ee8687955ae8e3
-X-GitHub-Login: nagisa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366028
+X-GitHub-Login: stv0g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a pretty old board but it has a rare dual ethernet setup as well
-as some wireless which makes this board enticing for certain networking
-scenarios. It is also quite a bit more affordable compared to many
-RaspberryPi models.
+## Things done
 
-The manufacturer's documentation is here:
-https://wiki.radxa.com/RockpiE.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/misc/uboot/default.nix     | 7 +++++++
- pkgs/top-level/all-packages.nix | 1 +
- 2 files changed, 8 insertions(+)
 
-diff --git a/pkgs/misc/uboot/default.nix b/pkgs/misc/uboot/default.nix
-index 24d37b78c5fc..7de987053784 100644
---- a/pkgs/misc/uboot/default.nix
-+++ b/pkgs/misc/uboot/default.nix
-@@ -608,6 +608,13 @@ in {
-     filesToInstall = [ "u-boot.itb" "idbloader.img" "u-boot-rockchip.bin" ];
-   };
- 
-+  ubootRockPiE = buildUBoot {
-+    defconfig = "rock-pi-e-rk3328_defconfig";
-+    extraMeta.platforms = [ "aarch64-linux" ];
-+    BL31="${armTrustedFirmwareRK3328}/bl31.elf";
-+    filesToInstall = [ "u-boot.itb" "idbloader.img" "u-boot-rockchip.bin" ];
-+  };
-+
-   ubootRockPro64 = buildUBoot {
-     extraPatches = [
-       # https://patchwork.ozlabs.org/project/uboot/list/?series=237654&archive=both&state=*
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d203cce4a970..cfa0daea1f51 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12746,6 +12746,7 @@ with pkgs;
-     ubootRock5ModelB
-     ubootRock64
-     ubootRock64v2
-+    ubootRockPiE
-     ubootRockPi4
-     ubootRockPro64
-     ubootROCPCRK3399
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/366028
+base-commit: 3e8ad285ed054229aa23281c3504cb6df7995826

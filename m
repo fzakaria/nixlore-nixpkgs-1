@@ -1,17 +1,15 @@
-From: "hustlerone" <hustlerone@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: polymc
-Date: Wed, 18 Dec 2024 08:53:00 +0000
-Message-ID: <365781.c2550725091@nixpkgs.nixlore.dev>
-In-Reply-To: <365781@nixpkgs.nixlore.dev>
-References: <365781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.google-cloud-tasks: 2.17.1 -> 2.18.0
+Date: Wed, 18 Dec 2024 08:53:17 +0000
+Message-ID: <365844.merged.1734511997@nixpkgs.nixlore.dev>
+In-Reply-To: <365844@nixpkgs.nixlore.dev>
+References: <365844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365781#issuecomment-2550725091
-X-GitHub-Login: hustlerone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365844
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Just want to append to this: the maintainers of PolyMC already have instructions for using PolyMC's nix derivation with and without flakes (https://github.com/PolyMC/PolyMC/blob/develop/nix/NIX.md). They also provide an AppImage and a Flathub port as well. If you really need PolyMC then you have many ways of getting it without needing to rely on nixpkgs.
-
-Why have anything on nixpkgs?
+Merged into master as 0965d178b0c50f5c00ca24a3c0144d869a2c96e3.

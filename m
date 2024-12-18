@@ -1,15 +1,26 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] circt: 1.87.0 -> 1.98.0
-Date: Wed, 18 Dec 2024 13:08:54 +0000
-Message-ID: <365849.merged.1734527334@nixpkgs.nixlore.dev>
-In-Reply-To: <365849@nixpkgs.nixlore.dev>
-References: <365849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] genemichaels: 0.5.7 -> 0.5.13
+Date: Wed, 18 Dec 2024 13:30:20 +0000
+Message-ID: <365966.c2551331598@nixpkgs.nixlore.dev>
+In-Reply-To: <365966@nixpkgs.nixlore.dev>
+References: <365966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365849
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365966#issuecomment-2551331598
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3eaa574d800093b0e4cbdfc0ac9ed065935883ec.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 365966`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- genemichaels

@@ -1,48 +1,39 @@
 From: "Beardhatcode" <git@beardhatcode.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/16] nextcloud30Packages.apps.recognize: ensure node_binary is replaced
-Date: Wed, 18 Dec 2024 18:07:41 +0000
-Message-ID: <366241.patch.243907e8f3c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/16] nextcloud30Packages.apps.recognize: simplify tar extractions
+Date: Wed, 18 Dec 2024 18:07:42 +0000
+Message-ID: <366241.patch.77ef61daa2eb@nixpkgs.nixlore.dev>
 In-Reply-To: <366241@nixpkgs.nixlore.dev>
 References: <366241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366241/commits/243907e8f3c1b8abd901f71d497c84c749c9f9d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366241/commits/77ef61daa2ebd37185b263a155fcc39d919aeea0
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e035b7bc65fab96a0ca8e64b509d481e1ddfbede)
+(cherry picked from commit 20ddea255e64b64d4cba444f41eed48b10370a06)
 ---
- pkgs/servers/nextcloud/packages/apps/recognize.nix | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+ pkgs/servers/nextcloud/packages/apps/recognize.nix | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/servers/nextcloud/packages/apps/recognize.nix b/pkgs/servers/nextcloud/packages/apps/recognize.nix
-index 4231f8201da3..80a3293c3b86 100644
+index 80a3293c3b86..6ce6c994bf9b 100644
 --- a/pkgs/servers/nextcloud/packages/apps/recognize.nix
 +++ b/pkgs/servers/nextcloud/packages/apps/recognize.nix
-@@ -44,17 +44,18 @@ stdenv.mkDerivation rec {
+@@ -34,13 +34,10 @@ stdenv.mkDerivation rec {
+   unpackPhase = ''
+     # Merge the app and the models from github
+     tar -xzpf "${builtins.elemAt srcs 0}" recognize;
+-    tar -xzpf "${builtins.elemAt srcs 1}" recognize-${version}/models;
+-    mv recognize-${version}/models recognize
++    tar -xzpf "${builtins.elemAt srcs 1}" -C recognize --strip-components=1 recognize-${version}/models
+ 
+     # Place the tensorflow lib at the right place for building
+-    cd recognize/node_modules/@tensorflow/tfjs-node/deps
+-    tar -xzpf "${builtins.elemAt srcs 2}"
+-    cd -
++    tar -xzpf "${builtins.elemAt srcs 2}" -C recognize/node_modules/@tensorflow/tfjs-node/deps
    '';
  
    patchPhase = ''
--    #hardcode node
-+    # Make it clear we are not reading the node in settings
-     sed -i "/'node_binary'/s:'""':'Nix Controled':" recognize/lib/Service/SettingsService.php
- 
-+    # Replace all occurences of node (and check that we actually remved them all)
-+    test "$(grep "get[a-zA-Z]*('node_binary'" recognize/lib/**/*.php | wc -l)" -gt 0
-     substituteInPlace recognize/lib/**/*.php \
--      --replace-quiet "\$this->settingsService->getSetting('node_binary')" "'${nodejs}/bin/node'"
-+      --replace-quiet "\$this->settingsService->getSetting('node_binary')" "'${nodejs}/bin/node'" \
-+      --replace-quiet "\$this->config->getAppValueString('node_binary', '""')" "'${nodejs}/bin/node'" \
-+      --replace-quiet "\$this->config->getAppValueString('node_binary')" "'${nodejs}/bin/node'"
-+    test "$(grep "get[a-zA-Z]*('node_binary'" recognize/lib/**/*.php | wc -l)" -eq 0
- 
--    substituteInPlace recognize/lib/**/*.php \
--      --replace-quiet "\$this->config->getAppValueString('node_binary', '""')" "'${nodejs}/bin/node'"
- 
--    substituteInPlace recognize/lib/**/*.php \
--      --replace-quiet "\$this->config->getAppValueString('node_binary')" "'${nodejs}/bin/node'"
- 
-     # Skip trying to install it... (less warnings in the log)
-     sed  -i '/public function run/areturn ; //skip' recognize/lib/Migration/InstallDeps.php

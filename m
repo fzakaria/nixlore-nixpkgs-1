@@ -1,29 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.tencentcloud-sdk-python: 3.0.1282 -> 3.0.1283
-Date: Wed, 18 Dec 2024 22:15:43 +0000
-Message-ID: <366191.c2552372328@nixpkgs.nixlore.dev>
-In-Reply-To: <366191@nixpkgs.nixlore.dev>
-References: <366191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform: 1.10.2 -> 1.10.3
+Date: Wed, 18 Dec 2024 22:15:49 +0000
+Message-ID: <366346.merged.1734560149@nixpkgs.nixlore.dev>
+In-Reply-To: <366346@nixpkgs.nixlore.dev>
+References: <366346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366191#issuecomment-2552372328
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366346
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 366191`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python311Packages.tencentcloud-sdk-python
-- python311Packages.tencentcloud-sdk-python.dist
-- python312Packages.tencentcloud-sdk-python
-- python312Packages.tencentcloud-sdk-python.dist
+Merged into master as 4e158818ca6f4ce21d335e0d993c98e1d56113a4.

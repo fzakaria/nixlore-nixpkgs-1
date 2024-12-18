@@ -1,16 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] twig-language-server: 0.6.0 -> 0.7.0
-Date: Wed, 18 Dec 2024 08:45:25 +0000
-Message-ID: <365829.c2550707727@nixpkgs.nixlore.dev>
-In-Reply-To: <365829@nixpkgs.nixlore.dev>
-References: <365829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.google-cloud-vision: 3.8.1 -> 3.9.0
+Date: Wed, 18 Dec 2024 08:45:40 +0000
+Message-ID: <365825.merged.1734511540@nixpkgs.nixlore.dev>
+In-Reply-To: <365825@nixpkgs.nixlore.dev>
+References: <365825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365829#issuecomment-2550707727
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365825
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Scriptkiddi merge not permitted (#305350): 
-github id: 3598650 is not in maintainers, valid maintainers are: genga898
+Merged into master as 05ded0475121a563dc6c8ebc0ccad761ca3867f2.

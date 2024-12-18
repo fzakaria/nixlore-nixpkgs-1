@@ -1,41 +1,37 @@
-From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
+From: "sliedes" <sliedes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos-rebuild-ng: add --build-graph to man page
-Date: Wed, 18 Dec 2024 23:23:54 +0000
-Message-ID: <366364.patch.d2ab4fbd1ada@nixpkgs.nixlore.dev>
-In-Reply-To: <366364@nixpkgs.nixlore.dev>
-References: <366364@nixpkgs.nixlore.dev>
+Subject: Re: nvidia-container-toolkit: Some cuda libraries do not work without extra LD_LIBRARY_PATH
+Date: Wed, 18 Dec 2024 23:24:17 +0000
+Message-ID: <366109.c2552454330@nixpkgs.nixlore.dev>
+In-Reply-To: <366109@nixpkgs.nixlore.dev>
+References: <366109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366364/commits/d2ab4fbd1ada4eed4f8c0c27892a6ce70ae2904b
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/366109#issuecomment-2552454330
+X-GitHub-Login: sliedes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ni/nixos-rebuild-ng/nixos-rebuild.8.scd | 5 +++++
- 1 file changed, 5 insertions(+)
+Apologies, I should have specified that I did use (I think!) CDI. I'm a bit feeling in the dark here, not being that familiar with Docker. But this is what I have in my `docker-compose.yml`:
+```yaml
+  celery-gpu: &celery-gpu
+    <<: *app
+    environment:
+      - KRAKEN_TRAINING_DEVICE=cuda:0
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=all
+      - LD_LIBRARY_PATH=/usr/local/nvidia/lib64
+    command: "celery -A escriptorium worker -l INFO -E -Ofair --prefetch-multiplier 1 -Q gpu -c 1 --max-tasks-per-child=1"
+    shm_size: '3gb'
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: cdi
+              device_ids:
+                - nvidia.com/gpu=all
+              capabilities: [gpu]
+```
+The shell log above and the error about not being able to open `libcuda.so` is from this container; without that LD_LIBRARY_PATH, it fails to open `libcuda.so`.
 
-diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/nixos-rebuild.8.scd b/pkgs/by-name/ni/nixos-rebuild-ng/nixos-rebuild.8.scd
-index 25581f91c0f3..56777d567b58 100644
---- a/pkgs/by-name/ni/nixos-rebuild-ng/nixos-rebuild.8.scd
-+++ b/pkgs/by-name/ni/nixos-rebuild-ng/nixos-rebuild.8.scd
-@@ -23,6 +23,7 @@ _nixos-rebuild_ \[--verbose] [--max-jobs MAX_JOBS] [--cores CORES] [--log-format
- 	\[--no-build-output] [--use-substitutes] [--help] [--file FILE] [--attr ATTR] [--flake [FLAKE]] [--no-flake] [--install-bootloader] [--profile-name PROFILE_NAME]++
- 	\[--specialisation SPECIALISATION] [--rollback] [--upgrade] [--upgrade-all] [--json] [--ask-sudo-password] [--sudo] [--fast]++
- 	\[--build-host BUILD_HOST] [--target-host TARGET_HOST]++
-+	\[--build-graph {nix,nom}]
- 	\[{switch,boot,test,build,edit,repl,dry-build,dry-run,dry-activate,build-vm,build-vm-with-bootloader,list-generations}]
- 
- # DESCRIPTION
-@@ -278,6 +279,10 @@ It must be one of the following:
- 	option, it is possible to build non-flake NixOS configurations even if
- 	the current NixOS systems uses flakes.
- 
-+*--build-graph* _{nix,nom}_
-+	When set to _nom_, it will use _nix-output-monitor_ instead of _nix_
-+	to show the progress of the build process.
-+
- In addition, *nixos-rebuild* accepts following options from nix commands that
- the tool calls:
- 
+By the way, is this CDI approach NixOS independent? I.e. is the above docker-compose definition something one might reasonably try to upstream?

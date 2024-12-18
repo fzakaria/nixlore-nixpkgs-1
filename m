@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "ghthor" <ghthor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] src-cli: 5.5.0 -> 5.10.0
-Date: Wed, 18 Dec 2024 17:14:04 +0000
-Message-ID: <364759.merged.1734542044@nixpkgs.nixlore.dev>
-In-Reply-To: <364759@nixpkgs.nixlore.dev>
-References: <364759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] remmina: enable gvnc plugin
+Date: Wed, 18 Dec 2024 17:26:12 +0000
+Message-ID: <364609.c2551892096@nixpkgs.nixlore.dev>
+In-Reply-To: <364609@nixpkgs.nixlore.dev>
+References: <364609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364759
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364609#issuecomment-2551892096
+X-GitHub-Login: ghthor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as df1a09d3f8c051d3ddd0c068191061bbb7dc52fd.
+@ryantm @bbigras @melsigl Any opinions on this?

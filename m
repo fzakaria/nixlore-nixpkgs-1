@@ -1,15 +1,26 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] murex: 6.3.4225 -> 6.4.1005
-Date: Wed, 18 Dec 2024 12:51:11 +0000
-Message-ID: <364169.c2551246240@nixpkgs.nixlore.dev>
-In-Reply-To: <364169@nixpkgs.nixlore.dev>
-References: <364169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qbec: 0.16.2 -> 0.16.3
+Date: Wed, 18 Dec 2024 13:10:25 +0000
+Message-ID: <364517.c2551285386@nixpkgs.nixlore.dev>
+In-Reply-To: <364517@nixpkgs.nixlore.dev>
+References: <364517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364169#issuecomment-2551246240
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364517#issuecomment-2551285386
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 364517`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- qbec

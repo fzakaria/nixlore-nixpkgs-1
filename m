@@ -1,27 +1,24 @@
-From: "malte-v" <malte-v@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] whoogle-search: init at 0.9.0, add module
-Date: Wed, 18 Dec 2024 14:12:57 +0000
-Message-ID: <350730.rc1890308209@nixpkgs.nixlore.dev>
-In-Reply-To: <350730.rc1890306010@nixpkgs.nixlore.dev>
-References: <350730@nixpkgs.nixlore.dev> <350730.rc1890306010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zramSwap: by default disable zSwap and set sysctls
+Date: Wed, 18 Dec 2024 14:23:09 +0000
+Message-ID: <351002.rc1890324030@nixpkgs.nixlore.dev>
+In-Reply-To: <351002.rc1886819618@nixpkgs.nixlore.dev>
+References: <351002@nixpkgs.nixlore.dev> <351002.rc1886819618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350730#discussion_r1890308209
-X-GitHub-Login: malte-v
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351002#discussion_r1890324030
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/whoogle-search.nix b/nixos/tests/whoogle-search.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +    nodes.machine =
-> +      { pkgs, ... }:
-> +      {
-> +        services.whoogle-search = {
-> +          enable = true;
-> +          port = 5000;
-> +          listenAddress = "127.0.0.1";
-> +          httpsOnly = false;
+> diff --git a/nixos/modules/config/zram.nix b/nixos/modules/config/zram.nix
+> @@ -92,6 +103,29 @@ in
+>            as there's no gain from keeping them in RAM.
+>          '';
+>        };
+> +
+> +      recommendedTuningSettings = lib.mkOption {
+> +        default = true;
 
-whoops, thanks!
+You haven't changed this, is it intentional?

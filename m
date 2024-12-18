@@ -1,32 +1,49 @@
 From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/12] linux_testing: 6.13-rc2 -> 6.13-rc3
-Date: Wed, 18 Dec 2024 14:40:41 +0000
-Message-ID: <366179.patch.eefc9e46723e@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/12] linux-rt_5_10: 5.10.229-rt121 -> 5.10.231-rt123
+Date: Wed, 18 Dec 2024 14:40:42 +0000
+Message-ID: <366179.patch.1a756583ca8b@nixpkgs.nixlore.dev>
 In-Reply-To: <366179@nixpkgs.nixlore.dev>
 References: <366179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366179/commits/eefc9e46723e41e1412e9419ff82f2b4c49ca16c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366179/commits/1a756583ca8b2df2c2e216820a9194a7c3526c6b
 X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/kernel/linux-rt-5.10.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index fa689d1e9dd0..39c0790a9ee4 100644
---- a/pkgs/os-specific/linux/kernel/kernels-org.json
-+++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -1,7 +1,7 @@
- {
-     "testing": {
--        "version": "6.13-rc2",
--        "hash": "sha256:0ypnbp5k2xkfwk4xp5sfsgb3v29cjx278wwaa2csqpnki91hyhgp"
-+        "version": "6.13-rc3",
-+        "hash": "sha256:1jls6qnzzjmxr2svva3vky5a4p7jslxkjdgrh9v3ivhk3sb6n9kw"
-     },
-     "6.1": {
-         "version": "6.1.120",
+diff --git a/pkgs/os-specific/linux/kernel/linux-rt-5.10.nix b/pkgs/os-specific/linux/kernel/linux-rt-5.10.nix
+index b8d656b6c143..a56dcefd49a9 100644
+--- a/pkgs/os-specific/linux/kernel/linux-rt-5.10.nix
++++ b/pkgs/os-specific/linux/kernel/linux-rt-5.10.nix
+@@ -10,7 +10,7 @@
+ }@args:
+ 
+ let
+-  version = "5.10.229-rt121"; # updated by ./update-rt.sh
++  version = "5.10.231-rt123"; # updated by ./update-rt.sh
+   branch = lib.versions.majorMinor version;
+   kversion = builtins.elemAt (lib.splitString "-" version) 0;
+ in
+@@ -25,7 +25,7 @@ buildLinux (
+ 
+     src = fetchurl {
+       url = "mirror://kernel/linux/kernel/v5.x/linux-${kversion}.tar.xz";
+-      sha256 = "1q6di05rk4bsy91r03zw6vz14zzcpvv25dv7gw0yz1gzpgkbb9h8";
++      sha256 = "0xcnlz5ib4b368z5cyp4qwys3jsbm18wlvwn73rzj2j6rj1lhnjn";
+     };
+ 
+     kernelPatches =
+@@ -34,7 +34,7 @@ buildLinux (
+           name = "rt";
+           patch = fetchurl {
+             url = "mirror://kernel/linux/kernel/projects/rt/${branch}/older/patch-${version}.patch.xz";
+-            sha256 = "0bjmnk2nx50spyad2fq1l67jwp63yzxc7s39mx8sih6hm21d8y77";
++            sha256 = "01ibh8krzmwdh7229fc3ajbg1mlmd4sv969px6nh7z8fvpb60lfn";
+           };
+         };
+       in

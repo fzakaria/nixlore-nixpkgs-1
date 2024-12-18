@@ -1,19 +1,30 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] buildPythonPackage, buildPythonApplication: support `__structuredAttrs = true`
-Date: Wed, 18 Dec 2024 18:16:17 +0000
-Message-ID: <347194.rc1890654804@nixpkgs.nixlore.dev>
-In-Reply-To: <347194.rc1865435395@nixpkgs.nixlore.dev>
-References: <347194@nixpkgs.nixlore.dev> <347194.rc1865435395@nixpkgs.nixlore.dev>
+Date: Wed, 18 Dec 2024 18:18:43 +0000
+Message-ID: <347194.c2551986252@nixpkgs.nixlore.dev>
+In-Reply-To: <347194@nixpkgs.nixlore.dev>
+References: <347194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347194#discussion_r1890654804
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347194#issuecomment-2551986252
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/compat-helpers.sh b/pkgs/development/interpreters/python/compat-helpers.sh
+> your suggestions would be:
+> 
+>     1. Preserve the behaviour of `pytestFlagsArray` and `unittestFlagsArray` when `__structuredAttrs = false`.
+> 
+>     2. Add flags `pytestFlags` and `unittestFlags` as the new and conforming interfaces.
+> 
+>     3. Unify everything else and break backward compatibility as needed.
+> 
+> 
+> Is that right?
 
-With https://github.com/NixOS/nixpkgs/pull/347194#discussion_r1823311553 we don't need to break disabledTestPaths - it will still support globs, but via pytest.
+Correct!
 
-disabledTests doesn't use bash expansion - because it's not possible to use it sensible. Bash doesn't know about test names, so can't expand them anyway. We don't have any cases in nixpkgs that would break, IIRC.
+> I'll go ahead and proceed if such an amount of backward compatibility is acceptable.
+
+I think the breaking changes in 3. are technically breaking changes, but... are not going to break much in practice. The `xxxFlagsArray`s are much more so, but we work around breaking them for now. So all good.

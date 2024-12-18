@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] caddy: add suport for compiling Caddy with plugins
-Date: Tue, 17 Dec 2024 02:11:11 +0000
-Message-ID: <358586.c2547350183@nixpkgs.nixlore.dev>
-In-Reply-To: <358586@nixpkgs.nixlore.dev>
-References: <358586@nixpkgs.nixlore.dev>
+Subject: Re: Package request: darkradiant
+Date: Wed, 18 Dec 2024 21:04:45 +0000
+Message-ID: <358707.closed.1734555885@nixpkgs.nixlore.dev>
+In-Reply-To: <358707@nixpkgs.nixlore.dev>
+References: <358707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358586#issuecomment-2547350183
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/358707
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2153
+Closed.

@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tonelib-metal: 1.2.6 -> 1.3.0
-Date: Wed, 18 Dec 2024 00:20:32 +0000
-Message-ID: <360197.c2549971741@nixpkgs.nixlore.dev>
-In-Reply-To: <360197@nixpkgs.nixlore.dev>
-References: <360197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tonelib-noisereducer: 1.2.0 -> 2.0
+Date: Wed, 18 Dec 2024 00:20:33 +0000
+Message-ID: <360200.c2549971764@nixpkgs.nixlore.dev>
+In-Reply-To: <360200@nixpkgs.nixlore.dev>
+References: <360200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360197#issuecomment-2549971741
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360200#issuecomment-2549971764
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

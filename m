@@ -1,13 +1,13 @@
-From: "jackyliu16" <jackyliu16@users.noreply.github.com>
+From: "wrvsrx" <wrvsrx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] twitch-hls-client: init at 1.3.13
-Date: Wed, 18 Dec 2024 05:24:23 +0000
-Message-ID: <365656.rc1889634077@nixpkgs.nixlore.dev>
+Date: Wed, 18 Dec 2024 05:26:56 +0000
+Message-ID: <365656.rc1889636187@nixpkgs.nixlore.dev>
 In-Reply-To: <365656.rc1888800628@nixpkgs.nixlore.dev>
 References: <365656@nixpkgs.nixlore.dev> <365656.rc1888800628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365656#discussion_r1889634077
-X-GitHub-Login: jackyliu16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365656#discussion_r1889636187
+X-GitHub-Login: wrvsrx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    darwin.apple_sdk.frameworks.Security
 > +  ];
 
-sor, maybe there.is my mistake. 
-i agree with your opinion.
-And the above part of 
-（if software maintainer already pakcing there package,should it still contain in nixpkgs）just one of my question (i was younger.in packing), about which package should be contains in nixpkgs , not a comment on your package
+I'm not a maintainer of the package. Maybe you want to @ another person?

@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] stalwart-mail.webadmin: 0.1.19 -> 0.1.20
-Date: Wed, 18 Dec 2024 23:25:56 +0000
-Message-ID: <366363.merged.1734564356@nixpkgs.nixlore.dev>
-In-Reply-To: <366363@nixpkgs.nixlore.dev>
-References: <366363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teams-for-linux: 1.12.3 -> 1.12.5
+Date: Wed, 18 Dec 2024 23:29:41 +0000
+Message-ID: <366361.merged.1734564581@nixpkgs.nixlore.dev>
+In-Reply-To: <366361@nixpkgs.nixlore.dev>
+References: <366361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366363
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366361
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as ffd5f08b3ac7ad0377a3bd8bdc18c61d9b2f95f6.
+Merged into master as 8953f29a2d35bf7da4a748afe7f27cc226c363a1.

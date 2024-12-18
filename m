@@ -1,49 +1,63 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python314: 3.14.0a2 -> 3.14.0a4
-Date: Wed, 18 Dec 2024 12:10:38 +0000
-Message-ID: <366127@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python314: 3.14.0a2 -> 3.14.0a3
+Date: Wed, 18 Dec 2024 12:10:39 +0000
+Message-ID: <366127.patch.b734fd2cafe9@nixpkgs.nixlore.dev>
+In-Reply-To: <366127@nixpkgs.nixlore.dev>
+References: <366127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366127
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366127/commits/b734fd2cafe952e93608ec909ebba2723237fb25
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://docs.python.org/3.14/whatsnew/changelog.html#python-3-14-0-alpha-3
-
-currently brokeen, because something started referencing `openssl.dev`
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/interpreters/python/cpython/default.nix | 9 ++++++++-
+ pkgs/development/interpreters/python/default.nix         | 4 ++--
+ 2 files changed, 10 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/366127
-base-commit: 041c867bad68dfe34b78b2813028a2e2ea70a23c
+diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
+index c5bb4b556432..d0cb05268d43 100644
+--- a/pkgs/development/interpreters/python/cpython/default.nix
++++ b/pkgs/development/interpreters/python/cpython/default.nix
+@@ -294,7 +294,7 @@ in with passthru; stdenv.mkDerivation (finalAttrs: {
+   ] ++ optionals (pythonOlder "3.12") [
+     # https://github.com/python/cpython/issues/90656
+     ./loongarch-support.patch
+-  ] ++ optionals (pythonAtLeast "3.12") [
++  ] ++ optionals (pythonAtLeast "3.12" && pythonOlder "3.14") [
+     ./3.12/CVE-2024-12254.patch
+   ] ++ optionals (pythonAtLeast "3.11" && pythonOlder "3.13") [
+     # backport fix for https://github.com/python/cpython/issues/95855
+@@ -506,6 +506,13 @@ in with passthru; stdenv.mkDerivation (finalAttrs: {
+     # This allows build Python to import host Python's sysconfigdata
+     mkdir -p "$out/${sitePackages}"
+     ln -s "$out/lib/${libPrefix}/"_sysconfigdata*.py "$out/${sitePackages}/"
++    '' + optionalString (pythonAtLeast "3.14") ''
++    # Get rid of retained dependencies on -dev packages, and remove from _sysconfig_vars*.json introduced with Python3.14
++    for i in $out/lib/${libPrefix}/_sysconfig_vars*.json; do
++       sed -i $i -e "s|$TMPDIR|/no-such-path|g"
++    done
++    find $out/lib -name '_sysconfig_vars*.json*' -print -exec nuke-refs ${keep-references} '{}' +
++    ln -s "$out/lib/${libPrefix}/"_sysconfig_vars*.json "$out/${sitePackages}/"
+     '' + optionalString stripConfig ''
+     rm -R $out/bin/python*-config $out/lib/python*/config-*
+     '' + optionalString stripIdlelib ''
+diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
+index 9d0034091ffa..b9812e18ee00 100644
+--- a/pkgs/development/interpreters/python/default.nix
++++ b/pkgs/development/interpreters/python/default.nix
+@@ -100,9 +100,9 @@ in {
+       major = "3";
+       minor = "14";
+       patch = "0";
+-      suffix = "a2";
++      suffix = "a3";
+     };
+-    hash = "sha256-L/nhAUc0Kz79afXNnMBuxGJQ8qBGWHWZ0Y4srGnAWSA=";
++    hash = "sha256-lDSd8gdFaldaiGfCC0ykNPhw4ZINzcyP33l+GvSavpA=";
+     inherit passthruFun;
+   };
+   # Minimal versions of Python (built without optional dependencies)

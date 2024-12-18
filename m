@@ -1,39 +1,27 @@
-From: "suptimal" <suptimal@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_mesa_24.2.6_=E2=86=92_24.3.1?=
-Date: Wed, 18 Dec 2024 07:05:10 +0000
-Message-ID: <366088@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tremor-rs: fix errors caused by new warning
+Date: Wed, 18 Dec 2024 07:12:36 +0000
+Message-ID: <366089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/366088
-X-GitHub-Login: suptimal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366089
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Package Information
+Fixes #365909
 
-- Package name: mesa
-- Latest released version: 24.3.1
-- Current version on the unstable channel: 24.2.6
-- Current version on the stable/release channel: 24.2.6
+The previous replacement of `deny(warnings)` to `warn(warnings)` was a bit silly, so I decided to just remove the statement.
 
-## Checklist
+I checked the other uses of `deny(...)`, they are all harmless (as in, either clippy or a specific lint).
 
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+## Things done
 
-## Notify maintainers
-
-@K900 @primeos @vcunat
----
-
-Note for maintainers: Please tag this issue in your PR.
+- Built on platform(s)
+  - [x] x86_64-linux
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/366088
+GitHub: https://github.com/NixOS/nixpkgs/pull/366089
+base-commit: 43001f1cdf2f9fbb8c15a1d95d1392a3f581f276

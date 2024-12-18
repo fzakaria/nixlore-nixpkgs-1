@@ -1,12 +1,12 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librealsenseWithCuda: 2.56.2 -> 2.56.3
-Date: Wed, 18 Dec 2024 20:20:25 +0000
-Message-ID: <362356.closed.1734553225@nixpkgs.nixlore.dev>
-In-Reply-To: <362356@nixpkgs.nixlore.dev>
-References: <362356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librealsenseWithoutCuda: 2.56.2 -> 2.56.3
+Date: Wed, 18 Dec 2024 20:20:26 +0000
+Message-ID: <362357.closed.1734553226@nixpkgs.nixlore.dev>
+In-Reply-To: <362357@nixpkgs.nixlore.dev>
+References: <362357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362356
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362357
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

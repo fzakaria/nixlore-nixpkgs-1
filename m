@@ -1,17 +1,17 @@
-From: "theobori" <theobori@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thtk: init at 12-unstable-2025-05-06
-Date: Wed, 18 Dec 2024 00:05:22 +0000
-Message-ID: <360147.c2549945618@nixpkgs.nixlore.dev>
-In-Reply-To: <360147@nixpkgs.nixlore.dev>
-References: <360147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tonelib-metal: 1.2.6 -> 1.3.0
+Date: Wed, 18 Dec 2024 00:20:32 +0000
+Message-ID: <360197.c2549971741@nixpkgs.nixlore.dev>
+In-Reply-To: <360197@nixpkgs.nixlore.dev>
+References: <360197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360147#issuecomment-2549945618
-X-GitHub-Login: theobori
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360197#issuecomment-2549971741
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm not sure if I have permissions to trigger another ofborg eval, but the derivation seems to build fine on my local machine, so i'm not sure what is causing the failures
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Someone has missspelled a keyword https://github.com/NixOS/nixpkgs/commit/c4f05d1e2ba9a14b0c0531b2c5873b4905b9352b
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4969

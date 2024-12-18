@@ -1,15 +1,31 @@
-From: "mergify" <mergify@users.noreply.github.com>
+From: "panicgh" <panicgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] Merge of #366128
-Date: Wed, 18 Dec 2024 20:40:38 +0000
-Message-ID: <366320.patch.eb98215f8113@nixpkgs.nixlore.dev>
-In-Reply-To: <366320@nixpkgs.nixlore.dev>
-References: <366320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] fastcdr: 2.2.5 -> 2.2.6
+Date: Wed, 18 Dec 2024 20:41:40 +0000
+Message-ID: <366315.r2512822592@nixpkgs.nixlore.dev>
+In-Reply-To: <366315@nixpkgs.nixlore.dev>
+References: <366315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366320/commits/eb98215f81139b8cfa282f6c41e30a352f01e412
-X-GitHub-Login: mergify
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366315#pullrequestreview-2512822592
+X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit eb98215f81139b8cfa282f6c41e30a352f01e412 is a merge and has no patch of its own.]
+Approved.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 366315`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- fastcdr
+- fastcdr.doc
+
+Reviewed-by: panicgh <panicgh@users.noreply.github.com>

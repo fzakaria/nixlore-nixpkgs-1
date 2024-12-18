@@ -1,17 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] graalvm-oracle: init at 22
-Date: Wed, 18 Dec 2024 21:02:43 +0000
-Message-ID: <321026.c2552262360@nixpkgs.nixlore.dev>
-In-Reply-To: <321026@nixpkgs.nixlore.dev>
-References: <321026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libhwy: 1.0.7 -> 1.3.0, gcc15: backport aarch64 ICE on vreg split
+Date: Wed, 18 Dec 2024 23:01:06 +0000
+Message-ID: <320616.c2552429473@nixpkgs.nixlore.dev>
+In-Reply-To: <320616@nixpkgs.nixlore.dev>
+References: <320616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321026#issuecomment-2552262360
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320616#issuecomment-2552429473
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What a journey! Thanks. I don't know what's going  with ofborg, I haven't seen it be green anytime recently
-
-It is slower, but still running. It should take 1 or 2 days to eval your PR, but it should happen eventually.
+7ea13320bf8eedced05d0f5545f5b90169c7a100 landed in the interim. Maybe aarch64 works now?

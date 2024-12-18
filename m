@@ -1,54 +1,123 @@
-From: "Rishik-Y" <Rishik-Y@users.noreply.github.com>
+From: "Rishik Yalamanchili" <73787402+Rishik-Y@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Update ani-cli v4.6 -> v4.8 (For NixOS 23.05)
-Date: Wed, 18 Dec 2024 14:31:23 +0000
-Message-ID: <366175@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Update ani-cli v4.6 -> v4.8 (For NixOS 23.05)
+Date: Wed, 18 Dec 2024 14:31:24 +0000
+Message-ID: <366175.patch.1dadfaea45d6@nixpkgs.nixlore.dev>
+In-Reply-To: <366175@nixpkgs.nixlore.dev>
+References: <366175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366175
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366175/commits/1dadfaea45d69f5efc10dd8e37efa06cb586d10e
 X-GitHub-Login: Rishik-Y
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-# Adding support for 23.05
-
-**Tests**: Ran it multiple times and is already present in NisOS 24.05
-
-## Package Information
-
-- Package name: ani-cli
-- Latest released version: 4.8 (for 23.05)
-- Current version on the unstable channel: 4.9
-- Current version on the stable/release channel: 4.6
-
-Changes: Minor changes so Latest version works in 23.05 stable
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [X] (Package updates) Added a release notes entry if the change is major or breaking
-  - [X] (Module updates) Added a release notes entry if the change is significant
-  - [X] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-## Maintainer ping:
-@skykanin
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/366175
-base-commit: 9a333eaa80901efe01df07eade2c16d183761fa3
+ pkgs/applications/video/ani-cli/default.nix | 69 ++++++++++++---------
+ 1 file changed, 38 insertions(+), 31 deletions(-)
+
+diff --git a/pkgs/applications/video/ani-cli/default.nix b/pkgs/applications/video/ani-cli/default.nix
+index 21c04812f9f3..9bd53c37532f 100644
+--- a/pkgs/applications/video/ani-cli/default.nix
++++ b/pkgs/applications/video/ani-cli/default.nix
+@@ -1,62 +1,69 @@
+-{ fetchFromGitHub
+-, makeWrapper
+-, stdenvNoCC
+-, lib
+-, gnugrep
+-, gnused
+-, curl
+-, catt
+-, syncplay
+-, ffmpeg
+-, fzf
+-, aria2
+-, withMpv ? true, mpv
+-, withVlc ? false, vlc
+-, withIina ? false, iina
+-, chromecastSupport ? false
+-, syncSupport ? false
++{
++  fetchFromGitHub,
++  makeWrapper,
++  stdenvNoCC,
++  lib,
++  gnugrep,
++  gnused,
++  curl,
++  catt,
++  syncplay,
++  ffmpeg,
++  fzf,
++  aria2,
++  withMpv ? true,
++  mpv,
++  withVlc ? false,
++  vlc,
++  withIina ? false,
++  iina,
++  chromecastSupport ? false,
++  syncSupport ? false,
+ }:
+ 
+ assert withMpv || withVlc || withIina;
+ 
+ stdenvNoCC.mkDerivation rec {
+   pname = "ani-cli";
+-  version = "4.6";
++  version = "4.8";
+ 
+   src = fetchFromGitHub {
+     owner = "pystardust";
+     repo = "ani-cli";
+     rev = "v${version}";
+-    hash = "sha256-ahyCD4QsYyb3xtNK03HITeF0+hJFIHZ+PAjisuS/Kdo=";
++    hash = "sha256-vntCiWaONndjU622c1BoCoASQxQf/i7yO0x+70OxzPU=";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
+   runtimeDependencies =
+-    let player = []
+-        ++ lib.optional withMpv mpv
+-        ++ lib.optional withVlc vlc
+-        ++ lib.optional withIina iina;
+-    in [ gnugrep gnused curl fzf ffmpeg aria2 ]
+-      ++ player
+-      ++ lib.optional chromecastSupport catt
+-      ++ lib.optional syncSupport syncplay;
++    let
++      player = [ ] ++ lib.optional withMpv mpv ++ lib.optional withVlc vlc ++ lib.optional withIina iina;
++    in
++    [
++      gnugrep
++      gnused
++      curl
++      fzf
++      ffmpeg
++      aria2
++    ]
++    ++ player
++    ++ lib.optional chromecastSupport catt
++    ++ lib.optional syncSupport syncplay;
+ 
+   installPhase = ''
+     runHook preInstall
+-
+     install -Dm755 ani-cli $out/bin/ani-cli
+-
+     wrapProgram $out/bin/ani-cli \
+       --prefix PATH : ${lib.makeBinPath runtimeDependencies}
+-
+     runHook postInstall
+   '';
+-
+   meta = with lib; {
+     homepage = "https://github.com/pystardust/ani-cli";
+     description = "A cli tool to browse and play anime";
+     license = licenses.gpl3Plus;
+     maintainers = with maintainers; [ skykanin ];
+     platforms = platforms.unix;
++    mainProgram = "ani-cli";
+   };
+ }

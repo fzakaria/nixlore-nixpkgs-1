@@ -1,17 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "ein-shved" <ein-shved@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rtorrent: 0.10.0-unstable-2024-12-06 -> 0.10.0-unstable-2024-12-15
-Date: Wed, 18 Dec 2024 09:41:41 +0000
-Message-ID: <365972.r2511313989@nixpkgs.nixlore.dev>
-In-Reply-To: <365972@nixpkgs.nixlore.dev>
-References: <365972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yandex-music: 5.28.4 -> 5.39.0
+Date: Wed, 18 Dec 2024 09:42:12 +0000
+Message-ID: <366002.c2550848510@nixpkgs.nixlore.dev>
+In-Reply-To: <366002@nixpkgs.nixlore.dev>
+References: <366002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365972#pullrequestreview-2511313989
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366002#issuecomment-2550848510
+X-GitHub-Login: ein-shved
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
+I prefer not to merge this because of [this](https://github.com/cucumber-sp/yandex-music-linux/issues/140) issue.

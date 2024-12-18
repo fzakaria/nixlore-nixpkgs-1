@@ -1,15 +1,17 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] s2n-tls: 1.5.9 -> 1.5.10
-Date: Wed, 18 Dec 2024 18:21:32 +0000
-Message-ID: <365940.merged.1734546092@nixpkgs.nixlore.dev>
-In-Reply-To: <365940@nixpkgs.nixlore.dev>
-References: <365940@nixpkgs.nixlore.dev>
+Subject: Re: tmpfiles.d permissions not applied on activation
+Date: Wed, 18 Dec 2024 18:25:48 +0000
+Message-ID: <365584.c2551999028@nixpkgs.nixlore.dev>
+In-Reply-To: <365584@nixpkgs.nixlore.dev>
+References: <365584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365940
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365584#issuecomment-2551999028
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as afa10e04615ffa944ea9b303f79bda5579fdb4d1.
+are your rules conflicting with `StateDirectory` type declarations? not enough information available, please provide details required
+
+manually running `systemd-tmpfiles` with `SYSTEMD_LOG_LEVEL=debug` as an environment variable could be helpful as well

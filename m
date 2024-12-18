@@ -1,24 +1,19 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "mariuskimmina" <mariuskimmina@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] {alttpr-opentracker,am2rlauncher,avalonia-ilspy,clr-loader,dafny,formula,ilspycmd,inklecate,knossosnet}: update from .NET 6/7 to .NET 8
-Date: Wed, 18 Dec 2024 10:46:20 +0000
-Message-ID: <366067.rc1890023050@nixpkgs.nixlore.dev>
-In-Reply-To: <366067.patch.7bf295f2f844@nixpkgs.nixlore.dev>
-References: <366067@nixpkgs.nixlore.dev> <366067.patch.7bf295f2f844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cnspec: 11.34.0 -> 11.35.0
+Date: Wed, 18 Dec 2024 10:47:24 +0000
+Message-ID: <366058.r2511470198@nixpkgs.nixlore.dev>
+In-Reply-To: <366058@nixpkgs.nixlore.dev>
+References: <366058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366067#discussion_r1890023050
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366058#pullrequestreview-2511470198
+X-GitHub-Login: mariuskimmina
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fo/formula/package.nix b/pkgs/by-name/fo/formula/package.nix
-> @@ -7,7 +7,7 @@
->    unstableGitUpdater,
->  }:
->  
-> -buildDotnetModule rec {
-> +buildDotnetModule (finalAttrs: {
->    pname = "formula-dotnet";
+Approved.
 
-Shouldn't this be just `formula`?
+LGTM
+
+Reviewed-by: mariuskimmina <mariuskimmina@users.noreply.github.com>

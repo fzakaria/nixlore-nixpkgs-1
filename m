@@ -1,19 +1,38 @@
-From: "Megalomaniak" <Megalomaniak@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam System Report crashes
-Date: Sun, 15 Dec 2024 22:15:05 +0000
-Message-ID: <342113.c2544131813@nixpkgs.nixlore.dev>
-In-Reply-To: <342113@nixpkgs.nixlore.dev>
-References: <342113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] root: 6.32.08 -> 6.34.00
+Date: Wed, 18 Dec 2024 22:28:12 +0000
+Message-ID: <342062.rc1890910797@nixpkgs.nixlore.dev>
+In-Reply-To: <342062.patch.de24042fede2@nixpkgs.nixlore.dev>
+References: <342062@nixpkgs.nixlore.dev> <342062.patch.de24042fede2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342113#issuecomment-2544131813
-X-GitHub-Login: Megalomaniak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/342062#discussion_r1890910797
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm experiencing this on manjaro also. Except steam restarts automatically after the crash without any leftover processes.
+> diff --git a/pkgs/by-name/ro/root/package.nix b/pkgs/by-name/ro/root/package.nix
+> @@ -81,37 +81,37 @@ stdenv.mkDerivation rec {
+>      pkg-config
+>      git
+>    ];
+> -  propagatedBuildInputs = [ nlohmann_json ];
 
-AMD r5 1600 and RX 6600 XT with 24GB of system memory for whatever it's worth.
+I think this one is a regression:
+```
+CMake Error at /nix/store/pcbl527aznd07y7109mbhkv1za05bfhj-root-6.34.00/share/root/cmake/ROOTConfig-targets.cmake:763 (set_target_properties):
+  The link interface of target "ROOT::ROOTEve" contains:
 
-**This should probably be reported upstream to valve.**
+    nlohmann_json::nlohmann_json
+
+  but the target was not found.  Possible reasons include:
+
+    * There is a typo in the target name.
+    * A find_package call is missing for an IMPORTED target.
+    * An ALIAS target is missing.
+
+Call Stack (most recent call first):
+  /nix/store/pcbl527aznd07y7109mbhkv1za05bfhj-root-6.34.00/share/root/cmake/ROOTConfig.cmake:113 (include)
+  CMakeLists.txt:127 (find_package)
+```

@@ -1,19 +1,47 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] SDL2_image: 2.8.2 -> 2.8.3
-Date: Wed, 18 Dec 2024 23:02:28 +0000
-Message-ID: <366222.r2513020827@nixpkgs.nixlore.dev>
-In-Reply-To: <366222@nixpkgs.nixlore.dev>
-References: <366222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teams-for-linux: 1.12.3 -> 1.12.5
+Date: Wed, 18 Dec 2024 23:02:52 +0000
+Message-ID: <366361.c2552431418@nixpkgs.nixlore.dev>
+In-Reply-To: <366361@nixpkgs.nixlore.dev>
+References: <366361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366222#pullrequestreview-2513020827
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366361#issuecomment-2552431418
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Read the release notes, built the packages, build a few dependent games in the tree, LGTM. ✅
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
+Command: `nixpkgs-review pr 366361`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- teams-for-linux
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- teams-for-linux
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- teams-for-linux
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- teams-for-linux

@@ -1,15 +1,15 @@
-From: "suhr" <suhr@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Oterm 0.6.9: runtime error: No module named 'textualeffects'
-Date: Wed, 18 Dec 2024 16:44:28 +0000
-Message-ID: <366021.c2551807318@nixpkgs.nixlore.dev>
-In-Reply-To: <366021@nixpkgs.nixlore.dev>
-References: <366021@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: esphome
+Date: Wed, 18 Dec 2024 17:04:15 +0000
+Message-ID: <365717.c2551848940@nixpkgs.nixlore.dev>
+In-Reply-To: <365717@nixpkgs.nixlore.dev>
+References: <365717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/366021#issuecomment-2551807318
-X-GitHub-Login: suhr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365717#issuecomment-2551848940
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would like to pass the maintenance of this package to someone else.
+Cannot reproduce on 01b0f13c394038a267a4b54e4c63c0eaf07dc761, also nixos-24.11 has 2024.10.3, not 2024.11.3.

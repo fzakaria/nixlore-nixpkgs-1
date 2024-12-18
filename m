@@ -1,47 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] colima: 0.8.0 -> 0.8.1
+Subject: [PATCH 1/1] neocmakelsp: 0.8.12 -> 0.8.13
 Date: Wed, 18 Dec 2024 20:43:34 +0000
-Message-ID: <366322.patch.991b0672477f@nixpkgs.nixlore.dev>
-In-Reply-To: <366322@nixpkgs.nixlore.dev>
-References: <366322@nixpkgs.nixlore.dev>
+Message-ID: <366323.patch.5b76b6f4b7c7@nixpkgs.nixlore.dev>
+In-Reply-To: <366323@nixpkgs.nixlore.dev>
+References: <366323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366322/commits/991b0672477ff45b23c16cae97280b02df5182f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366323/commits/5b76b6f4b7c7b92ccffec52c8bd604334b14b284
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/colima/package.nix | 6 +++---
+ pkgs/by-name/ne/neocmakelsp/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/co/colima/package.nix b/pkgs/by-name/co/colima/package.nix
-index 06fedb9909da..faa7ddc50729 100644
---- a/pkgs/by-name/co/colima/package.nix
-+++ b/pkgs/by-name/co/colima/package.nix
-@@ -17,13 +17,13 @@
+diff --git a/pkgs/by-name/ne/neocmakelsp/package.nix b/pkgs/by-name/ne/neocmakelsp/package.nix
+index a253a22f2436..e474831133c1 100644
+--- a/pkgs/by-name/ne/neocmakelsp/package.nix
++++ b/pkgs/by-name/ne/neocmakelsp/package.nix
+@@ -6,16 +6,16 @@
  
- buildGoModule rec {
-   pname = "colima";
--  version = "0.8.0";
-+  version = "0.8.1";
+ rustPlatform.buildRustPackage rec {
+   pname = "neocmakelsp";
+-  version = "0.8.12";
++  version = "0.8.13";
  
    src = fetchFromGitHub {
-     owner = "abiosoft";
-     repo = pname;
+     owner = "Decodetalkers";
+     repo = "neocmakelsp";
      rev = "v${version}";
--    hash = "sha256-nWJnk2m0ETXYjiUIDSN1hK9FXopn3AZz7TJ8nzSLe1E=";
-+    hash = "sha256-RQnHqEabxyoAKr8BfmVhk8z+l5oy8pa5JPTWk/0FV5g=";
-     # We need the git revision
-     leaveDotGit = true;
-     postFetch = ''
-@@ -35,7 +35,7 @@ buildGoModule rec {
-   nativeBuildInputs = [ installShellFiles makeWrapper ]
-     ++ lib.optionals stdenv.hostPlatform.isDarwin [ darwin.DarwinTools ];
+-    hash = "sha256-5j1nNPdTZFPmda+2ZNYh9uM1qNCsK6gqUOXZwKJ6ckU=";
++    hash = "sha256-MRno86pi389p2lBTu86LCPx5yFN76CbM5AXAs4bsl7c=";
+   };
  
--  vendorHash = "sha256-caqQA+vDtC5s9qehMIMAcl8JD3Ls2wCSfOpUFPFQ9zY=";
-+  vendorHash = "sha256-rqCPpO/Va31U++sfELcN1X6oDtDiCXoGj0RHKZUM6rY=";
+-  cargoHash = "sha256-5ZI4heLlhPaNsNJlD9dYlvzTjoWNdHJGGmU6ugUZqds=";
++  cargoHash = "sha256-UVXJF8jvZUcEWbsL+UmrO2VSlvowkXNGRbxCEmB89OU=";
  
-   # disable flaky Test_extractZones
-   # https://hydra.nixos.org/build/212378003/log
+   meta = with lib; {
+     description = "CMake lsp based on tower-lsp and treesitter";

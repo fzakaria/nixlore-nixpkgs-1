@@ -1,15 +1,20 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] discord: bump all versions
-Date: Wed, 18 Dec 2024 21:59:34 +0000
-Message-ID: <366340.merged.1734559174@nixpkgs.nixlore.dev>
-In-Reply-To: <366340@nixpkgs.nixlore.dev>
-References: <366340@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] [Backport release-24.11] discord: bump all versions
+Date: Wed, 18 Dec 2024 22:00:18 +0000
+Message-ID: <366343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366340
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366343
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8b05f14f9e3ba34fed18f0ce8e44d032f0ad0a76.
+Bot-based backport to `release-24.11`, triggered by a label in #366340.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/366343
+base-commit: 2cb9c5cfbaa953f74a62daa78e168351c54de563

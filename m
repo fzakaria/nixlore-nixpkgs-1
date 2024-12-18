@@ -1,15 +1,17 @@
-From: "lostmsu" <lostmsu@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 24.11: jetbrains.plugins.addPlugins no longer finds github-copilot
-Date: Wed, 18 Dec 2024 04:06:40 +0000
-Message-ID: <356840.closed.1734494800@nixpkgs.nixlore.dev>
-In-Reply-To: <356840@nixpkgs.nixlore.dev>
-References: <356840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Systemd 257
+Date: Wed, 18 Dec 2024 04:20:26 +0000
+Message-ID: <356818.c2550299543@nixpkgs.nixlore.dev>
+In-Reply-To: <356818@nixpkgs.nixlore.dev>
+References: <356818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356840
-X-GitHub-Login: lostmsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356818#issuecomment-2550299543
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> musl patches are already available https://git.openembedded.org/openembedded-core/tree/meta/recipes-core/systemd/systemd?h=master-next
+
+Thanks @alyssais! Updated with latest patches

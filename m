@@ -1,47 +1,52 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xorg.libxshmfence: 1.3.2 -> 1.3.3
-Date: Wed, 18 Dec 2024 17:02:57 +0000
-Message-ID: <366230@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xorg.libxshmfence: 1.3.2 -> 1.3.3
+Date: Wed, 18 Dec 2024 17:02:58 +0000
+Message-ID: <366230.patch.6c47e128a380@nixpkgs.nixlore.dev>
+In-Reply-To: <366230@nixpkgs.nixlore.dev>
+References: <366230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366230
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366230/commits/6c47e128a38087a6ee2bdcc3223a5fc86e359949
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changes: https://lists.x.org/archives/xorg-announce/2024-December/003572.html
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/x11/xorg/default.nix   | 6 +++---
+ pkgs/servers/x11/xorg/tarballs.list | 2 +-
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/366230
-base-commit: fa509ecc7a2394dfeb37eddc8295394d88e0dbf9
+diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
+index 3cb95ad14bc2..e3c66ad580a4 100644
+--- a/pkgs/servers/x11/xorg/default.nix
++++ b/pkgs/servers/x11/xorg/default.nix
+@@ -1858,11 +1858,11 @@ self: with self; {
+   # THIS IS A GENERATED FILE.  DO NOT EDIT!
+   libxshmfence = callPackage ({ stdenv, pkg-config, fetchurl, xorgproto, testers }: stdenv.mkDerivation (finalAttrs: {
+     pname = "libxshmfence";
+-    version = "1.3.2";
++    version = "1.3.3";
+     builder = ./builder.sh;
+     src = fetchurl {
+-      url = "mirror://xorg/individual/lib/libxshmfence-1.3.2.tar.xz";
+-      sha256 = "0vv0c7rjf6nd1afbal4c4ralallarak1v3ss3gcjdca0pibz43c7";
++      url = "mirror://xorg/individual/lib/libxshmfence-1.3.3.tar.xz";
++      sha256 = "046y7zn8agp8kdr1lg11yyvpx90i9sjf77h25jhgx5msd84xz96l";
+     };
+     hardeningDisable = [ "bindnow" "relro" ];
+     strictDeps = true;
+diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
+index ee5e5282ea7e..29234d187ec1 100644
+--- a/pkgs/servers/x11/xorg/tarballs.list
++++ b/pkgs/servers/x11/xorg/tarballs.list
+@@ -198,7 +198,7 @@ mirror://xorg/individual/lib/libXrandr-1.5.4.tar.xz
+ mirror://xorg/individual/lib/libXrender-0.9.11.tar.xz
+ mirror://xorg/individual/lib/libXres-1.2.2.tar.xz
+ mirror://xorg/individual/lib/libXScrnSaver-1.2.4.tar.xz
+-mirror://xorg/individual/lib/libxshmfence-1.3.2.tar.xz
++mirror://xorg/individual/lib/libxshmfence-1.3.3.tar.xz
+ mirror://xorg/individual/lib/libXTrap-1.0.1.tar.bz2
+ mirror://xorg/individual/lib/libXt-1.3.0.tar.xz
+ mirror://xorg/individual/lib/libXtst-1.2.5.tar.xz

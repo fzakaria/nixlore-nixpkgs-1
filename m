@@ -1,27 +1,26 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wemeet: init at 3.19.2.400
-Date: Tue, 17 Dec 2024 23:53:57 +0000
-Message-ID: <360662.rc1889391810@nixpkgs.nixlore.dev>
-In-Reply-To: <360662.rc1889318641@nixpkgs.nixlore.dev>
-References: <360662@nixpkgs.nixlore.dev> <360662.rc1889318641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webdis: 0.1.22 -> 0.1.23
+Date: Wed, 18 Dec 2024 10:20:27 +0000
+Message-ID: <361012.c2550934415@nixpkgs.nixlore.dev>
+In-Reply-To: <361012@nixpkgs.nixlore.dev>
+References: <361012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360662#discussion_r1889391810
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361012#issuecomment-2550934415
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/we/wemeet/package.nix b/pkgs/by-name/we/wemeet/package.nix
-> @@ -0,0 +1,259 @@
-> [...]
-> +      --prefix LD_PRELOAD : "${libwemeetwrap}/lib/libwemeetwrap.so:${wemeet-wayland-screenshare}/lib/wemeet/libhook.so" \
-> +      --set USER_RUN_DIR "/run/user/$(id -u)" \
-> +      --set FONTCONFIG_DIR "$CONFIG_DIR/fontconfig" \
-> +      --set KDE_GLOBALS_FILE "$CONFIG_DIR/kdeglobals" \
-> +      --set LD_PRELOAD_WRAP "$LD_PRELOAD:${libwemeetwrap}/lib/libwemeetwrap.so" \
-> +      --set CONFIG_DIR "''${XDG_CONFIG_HOME:-$HOME/.config}" \
-> +      --set KDE_ICON_CACHE_FILE "''${XDG_CACHE_HOME:-$HOME/.cache}/icon-cache.kcache" \
-> +      --set WEMEET_APP_DIR "''${XDG_DATA_HOME:-$HOME/.local/share}/wemeetapp"
+## `nixpkgs-review` result
 
-Yes, good. Now ask yourself — why were they necessary, and are they *still* necessary. Do some thinking instead of just reporting back on what they do (although that is appreciated)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 361012`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- webdis

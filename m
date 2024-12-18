@@ -1,30 +1,15 @@
 From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] buildGoModule: Use the `env` attribute to pass environment variables
-Date: Wed, 18 Dec 2024 19:51:00 +0000
-Message-ID: <359641.c2552146874@nixpkgs.nixlore.dev>
+Date: Wed, 18 Dec 2024 19:51:41 +0000
+Message-ID: <359641.merged.1734551501@nixpkgs.nixlore.dev>
 In-Reply-To: <359641@nixpkgs.nixlore.dev>
 References: <359641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359641#issuecomment-2552146874
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359641
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 359641`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 1 package blacklisted:
-
-- nixos-install-tools
-
-  :white_check_mark: 1 package built:
-
-- nixpkgs-manual
+Merged into master as f75d1446d5f5f5edb11b33a29f66fdab631d5902.

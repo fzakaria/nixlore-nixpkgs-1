@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlboiler: 4.17.0 -> 4.17.1
-Date: Wed, 18 Dec 2024 11:39:08 +0000
-Message-ID: <363333.merged.1734521948@nixpkgs.nixlore.dev>
-In-Reply-To: <363333@nixpkgs.nixlore.dev>
-References: <363333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] llvmPackages.libc: init at 20.0.0-unstable-2024-12-08
+Date: Wed, 18 Dec 2024 12:12:32 +0000
+Message-ID: <363449.c2551164791@nixpkgs.nixlore.dev>
+In-Reply-To: <363449@nixpkgs.nixlore.dev>
+References: <363449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363333
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363449#issuecomment-2551164791
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 086a88a1afd460b87317664678b8ba678ddadf36.
+The non-full variant doesn't seem to be used?

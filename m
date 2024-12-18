@@ -1,15 +1,27 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "benbot" <benbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.coinmetrics-api-client: 2024.11.21.20 -> 2024.12.11.19
-Date: Wed, 18 Dec 2024 17:52:55 +0000
-Message-ID: <365467.merged.1734544375@nixpkgs.nixlore.dev>
-In-Reply-To: <365467@nixpkgs.nixlore.dev>
-References: <365467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] makes symlinks for wgpu-native library where odin expects
+Date: Wed, 18 Dec 2024 17:55:01 +0000
+Message-ID: <365445.rc1890631654@nixpkgs.nixlore.dev>
+In-Reply-To: <365445@nixpkgs.nixlore.dev>
+References: <365445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365467
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365445#discussion_r1890631654
+X-GitHub-Login: benbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4402376dbd5e60544dba1444e169bc2b6c3b1896.
+> diff --git a/pkgs/by-name/od/odin/package.nix b/pkgs/by-name/od/odin/package.nix
+> @@ -46,36 +56,61 @@ stdenv.mkDerivation {
+> [...]
+> +      cp odin $out/bin/odin
+> +
+> +      mkdir -p $out/share
+> +      cp -r {base,core,vendor,shared} $out/share
+> +
+> +      ${lib.optionalString useWgpu ''
+> +        mkdir $out/share/vendor/wgpu/lib/wgpu-${wgpuDirSysName}-release/
+> +        ln -s ${wgpu-native}/lib/libwgpu_native.so $out/share/vendor/wgpu/lib/wgpu-${wgpuDirSysName}-release/
+
+Oh shoot, looking at it again, I need to change this file for darwin and windows

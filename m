@@ -1,15 +1,58 @@
-From: "Zhaith-Izaliel" <Zhaith-Izaliel@users.noreply.github.com>
+From: "Rishik-Y" <Rishik-Y@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_obs-do_v0.1.1_=E2=86=92_v0.1.5?=
-Date: Wed, 18 Dec 2024 14:50:00 +0000
-Message-ID: <366164.c2551514809@nixpkgs.nixlore.dev>
-In-Reply-To: <366164@nixpkgs.nixlore.dev>
-References: <366164@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Update Bottles-unwrapped (For NixOS 24.05) v51.11 --> 51.13
+Date: Wed, 18 Dec 2024 14:52:33 +0000
+Message-ID: <366185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/366164#issuecomment-2551514809
-X-GitHub-Login: Zhaith-Izaliel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366185
+X-GitHub-Login: Rishik-Y
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-God that was fast, thank you for the work !
+# Adding support for 24.05
+
+**Tests**: Ran it multiple times and is already present in NisOS 24.11
+
+## Package Information
+
+- Package name: bottles
+- Latest released version: 51.13 (for 24.05)
+- Current version on the unstable channel: 51.15
+- Current version on the stable/release channel: 51.11
+
+Changes: Minor changes so Latest version works in 24.05 stable
+
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [X] (Package updates) Added a release notes entry if the change is major or breaking
+  - [X] (Module updates) Added a release notes entry if the change is significant
+  - [X] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/366185
+base-commit: 72d11d40b9878a67c38f003c240c2d2e1811e72a

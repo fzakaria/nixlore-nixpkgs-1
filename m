@@ -1,27 +1,17 @@
-From: "PedroHLC" <PedroHLC@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lkrg: 0.9.5 -> 0.9.9
-Date: Wed, 18 Dec 2024 19:10:49 +0000
-Message-ID: <361465.rc1890715790@nixpkgs.nixlore.dev>
-In-Reply-To: <361465.rc1890704384@nixpkgs.nixlore.dev>
-References: <361465@nixpkgs.nixlore.dev> <361465.rc1890704384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] etesync-dav: 0.32.1-unstable-2024-09-02 -> 0.33.4
+Date: Wed, 18 Dec 2024 20:22:57 +0000
+Message-ID: <361272.c2552199017@nixpkgs.nixlore.dev>
+In-Reply-To: <361272@nixpkgs.nixlore.dev>
+References: <361272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361465#discussion_r1890715790
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361272#issuecomment-2552199017
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/lkrg/default.nix b/pkgs/os-specific/linux/lkrg/default.nix
-> @@ -1,25 +1,25 @@
-> [...]
-> +  fetchFromGitHub,
-> +  kernel,
-> +}:
->  let
-> -  isKernelRT = (kernel.structuredExtraConfig ? PREEMPT_RT) && (kernel.structuredExtraConfig.PREEMPT_RT == lib.kernel.yes);
-> +  isKernelRT =
-> +    (kernel.structuredExtraConfig ? PREEMPT_RT)
-> +    && (kernel.structuredExtraConfig.PREEMPT_RT == lib.kernel.yes);
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-As in, `linuxManualConfig` doesn't even generate `structureExtraConfig`. There, this may live in `kernel.config.CONFIG_PREEMPT_RT`.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4975

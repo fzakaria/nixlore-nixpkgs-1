@@ -1,41 +1,41 @@
 From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] pkgsCross.x86_64-darwin.discord-ptb: 0.0.151 -> 0.0.153
-Date: Wed, 18 Dec 2024 22:00:46 +0000
-Message-ID: <366344.patch.7888eb910b22@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] pkgsCross.x86_64-darwin.discord-canary: 0.0.653 -> 0.0.661
+Date: Wed, 18 Dec 2024 22:00:47 +0000
+Message-ID: <366344.patch.ec19499c022a@nixpkgs.nixlore.dev>
 In-Reply-To: <366344@nixpkgs.nixlore.dev>
 References: <366344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366344/commits/7888eb910b220d0f36d43b0a1c2e58dbc0f89972
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366344/commits/ec19499c022a6a535f077132f4b60ac6eb9a548c
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f0da066eb15809e1e69d81e35be7390c6c22e6e6)
+(cherry picked from commit ccdd02bf6c05e502d4d24742cd793d5e39e61e58)
 ---
  .../networking/instant-messengers/discord/default.nix         | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
-index 6ce3875c4945..9026264936cd 100644
+index 9026264936cd..6e4fe73bc16c 100644
 --- a/pkgs/applications/networking/instant-messengers/discord/default.nix
 +++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
-@@ -17,7 +17,7 @@ let
-     else
+@@ -18,7 +18,7 @@ let
        {
          stable = "0.0.330";
--        ptb = "0.0.151";
-+        ptb = "0.0.153";
-         canary = "0.0.653";
+         ptb = "0.0.153";
+-        canary = "0.0.653";
++        canary = "0.0.661";
          development = "0.0.68";
        };
-@@ -48,7 +48,7 @@ let
-       };
-       ptb = fetchurl {
-         url = "https://ptb.dl2.discordapp.net/apps/osx/${version}/DiscordPTB.dmg";
--        hash = "sha256-R8R3r2i/+ru+82OBGBmF+Kn502RK/64VwtbdRVSwj0g=";
-+        hash = "sha256-EvIEMyqOotnyqBC8w4XbF+RuP+g2Bjt4hD4aEeEzZGU=";
+   version = versions.${branch};
+@@ -52,7 +52,7 @@ let
        };
        canary = fetchurl {
          url = "https://canary.dl2.discordapp.net/apps/osx/${version}/DiscordCanary.dmg";
+-        hash = "sha256-uBnVz+d5Mp3fjICQQ/SZgFmkXVQGprf7VvUxv0hy00o=";
++        hash = "sha256-dCeLnfgvaKngO8r/VIDgQLkMKgV7BDOOKcXUdo91Eeo=";
+       };
+       development = fetchurl {
+         url = "https://development.dl2.discordapp.net/apps/osx/${version}/DiscordDevelopment.dmg";

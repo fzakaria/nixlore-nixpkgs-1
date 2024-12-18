@@ -1,15 +1,17 @@
-From: "Steinhagen" <Steinhagen@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.zephyr-test-management: init at 0.2.1
-Date: Wed, 18 Dec 2024 20:16:16 +0000
-Message-ID: <363689.c2552187808@nixpkgs.nixlore.dev>
-In-Reply-To: <363689@nixpkgs.nixlore.dev>
-References: <363689@nixpkgs.nixlore.dev>
+Subject: Re: NixOS 24.11 Plasma6 ISO is broken
+Date: Wed, 18 Dec 2024 20:17:02 +0000
+Message-ID: <363797.c2552188991@nixpkgs.nixlore.dev>
+In-Reply-To: <363797@nixpkgs.nixlore.dev>
+References: <363797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363689#issuecomment-2552187808
-X-GitHub-Login: Steinhagen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/363797#issuecomment-2552188991
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ping @getchoo
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/brand-new-to-nixos-wont-boot-to-desktop-environment/56292/6

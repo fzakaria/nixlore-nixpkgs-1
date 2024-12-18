@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-mockery: 2.46.3 -> 2.50.0
-Date: Wed, 18 Dec 2024 12:57:46 +0000
-Message-ID: <363304.merged.1734526666@nixpkgs.nixlore.dev>
-In-Reply-To: <363304@nixpkgs.nixlore.dev>
-References: <363304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] revive: 1.4.0 -> 1.5.1
+Date: Wed, 18 Dec 2024 13:39:19 +0000
+Message-ID: <363235.merged.1734529159@nixpkgs.nixlore.dev>
+In-Reply-To: <363235@nixpkgs.nixlore.dev>
+References: <363235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363304
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363235
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a0f55b7cbc5e1cdbec6927689c6e609e0a58d352.
+Merged into master as 2048afba39e17ffb57fdca7356747b946b8fedbe.

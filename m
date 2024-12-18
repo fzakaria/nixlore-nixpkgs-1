@@ -1,21 +1,22 @@
-From: "999eagle" <999eagle@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nitrokey-app2: 2.3.2 -> 2.3.3
-Date: Wed, 18 Dec 2024 14:53:57 +0000
-Message-ID: <365211.r2512071564@nixpkgs.nixlore.dev>
-In-Reply-To: <365211@nixpkgs.nixlore.dev>
-References: <365211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opengist: 1.8.3 -> 1.8.4
+Date: Wed, 18 Dec 2024 15:27:46 +0000
+Message-ID: <365507.rc1890428697@nixpkgs.nixlore.dev>
+In-Reply-To: <365507.rc1890128091@nixpkgs.nixlore.dev>
+References: <365507@nixpkgs.nixlore.dev> <365507.rc1890128091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365211#pullrequestreview-2512071564
-X-GitHub-Login: 999eagle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365507#discussion_r1890428697
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/op/opengist/package.nix b/pkgs/by-name/op/opengist/package.nix
+> @@ -7,29 +7,22 @@
+>    moreutils,
+>    jq,
+>    git,
+> +  stdenv,
 
-tested and looks good, thanks!
-
-@khaneliman runtime errors will always happen when running in the environment provided by nixpkgs-review as it somehow messes with python. running the binaries built by it in a clean shell environment works fine
-
-Reviewed-by: 999eagle <999eagle@users.noreply.github.com>
+done

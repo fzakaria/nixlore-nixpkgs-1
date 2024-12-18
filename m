@@ -1,12 +1,12 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.types-jinja2: init at 2.11.9
-Date: Wed, 18 Dec 2024 16:24:44 +0000
-Message-ID: <365989.c2551762124@nixpkgs.nixlore.dev>
-In-Reply-To: <365989@nixpkgs.nixlore.dev>
-References: <365989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.flake8-quotes: init at 3.4.0
+Date: Wed, 18 Dec 2024 16:26:18 +0000
+Message-ID: <365983.c2551765532@nixpkgs.nixlore.dev>
+In-Reply-To: <365983@nixpkgs.nixlore.dev>
+References: <365983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365989#issuecomment-2551762124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365983#issuecomment-2551765532
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,22 +16,14 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 365989`
+Command: `nixpkgs-review pr 365983`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 12 packages built:
+  :white_check_mark: 4 packages built:
 
-- python311Packages.types-jinja2
-- python311Packages.types-jinja2.dist
-- python311Packages.types-markupsafe
-- python311Packages.types-markupsafe.dist
-- python311Packages.types-xxhash
-- python311Packages.types-xxhash.dist
-- python312Packages.types-jinja2
-- python312Packages.types-jinja2.dist
-- python312Packages.types-markupsafe
-- python312Packages.types-markupsafe.dist
-- python312Packages.types-xxhash
-- python312Packages.types-xxhash.dist
+- python311Packages.flake8-quotes
+- python311Packages.flake8-quotes.dist
+- python312Packages.flake8-quotes
+- python312Packages.flake8-quotes.dist

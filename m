@@ -1,15 +1,21 @@
-From: "xanderio" <xanderio@users.noreply.github.com>
+From: "999eagle" <999eagle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.falconpy: init at v1.4.6
-Date: Wed, 18 Dec 2024 14:37:00 +0000
-Message-ID: <365455.merged.1734532620@nixpkgs.nixlore.dev>
-In-Reply-To: <365455@nixpkgs.nixlore.dev>
-References: <365455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nitrokey-app2: 2.3.2 -> 2.3.3
+Date: Wed, 18 Dec 2024 14:53:57 +0000
+Message-ID: <365211.r2512071564@nixpkgs.nixlore.dev>
+In-Reply-To: <365211@nixpkgs.nixlore.dev>
+References: <365211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365455
-X-GitHub-Login: xanderio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365211#pullrequestreview-2512071564
+X-GitHub-Login: 999eagle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a3d4f17058e09d7608ba079b5715c3cd9b39f2f4.
+Approved.
+
+tested and looks good, thanks!
+
+@khaneliman runtime errors will always happen when running in the environment provided by nixpkgs-review as it somehow messes with python. running the binaries built by it in a clean shell environment works fine
+
+Reviewed-by: 999eagle <999eagle@users.noreply.github.com>

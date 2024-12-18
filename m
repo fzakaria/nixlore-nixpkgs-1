@@ -1,24 +1,20 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] {alttpr-opentracker,am2rlauncher,avalonia-ilspy,clr-loader,dafny,formula,ilspycmd,inklecate,knossosnet}: update from .NET 6/7 to .NET 8
-Date: Wed, 18 Dec 2024 10:30:26 +0000
-Message-ID: <366067.rc1890001948@nixpkgs.nixlore.dev>
-In-Reply-To: <366067.patch.0506ebefc193@nixpkgs.nixlore.dev>
-References: <366067@nixpkgs.nixlore.dev> <366067.patch.0506ebefc193@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] php84Extensions.swoole: remove broken
+Date: Wed, 18 Dec 2024 10:31:43 +0000
+Message-ID: <366115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366067#discussion_r1890001948
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366115
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/avalonia-ilspy/default.nix b/pkgs/applications/misc/avalonia-ilspy/default.nix
-> @@ -84,8 +86,7 @@ buildDotnetModule rec {
->        ln -s $out/bin/ILSpy $out/Applications/ILSpy.app/Contents/MacOS/ILSpy
->      '';
->  
-> -  dotnet-sdk = dotnetCorePackages.sdk_6_0;
-> -  dotnet-runtime = dotnetCorePackages.runtime_6_0;
-> +  dotnet-sdk = dotnetCorePackages.sdk_8_0;
+Bot-based backport to `release-24.11`, triggered by a label in #365973.
 
-Shouldn't we keep `dotnet-runtime`? (same for ilspycmd, inklecate and other packages)
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/366115
+base-commit: 90d2bcb31d632cf622628c8a16d3e625f9dfd163

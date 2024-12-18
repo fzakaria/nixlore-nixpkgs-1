@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/31] python312Packages.mypy-boto3-quicksight: 1.35.74 -> 1.35.84
-Date: Wed, 18 Dec 2024 22:20:07 +0000
-Message-ID: <366352.patch.1663a7bb9a85@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/31] python312Packages.mypy-boto3-rds: 1.35.72 -> 1.35.82
+Date: Wed, 18 Dec 2024 22:20:08 +0000
+Message-ID: <366352.patch.8af229f06365@nixpkgs.nixlore.dev>
 In-Reply-To: <366352@nixpkgs.nixlore.dev>
 References: <366352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366352/commits/1663a7bb9a8556d6619d489590637126f841fb05
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366352/commits/8af229f0636563a9c62f56bdf30751711c14eb94
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index 6a4bf41cecff..5f162fdddb17 100644
+index 5f162fdddb17..0fbdbe85979c 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -1074,8 +1074,8 @@ rec {
-       "sha256-mtpp+ro3b7tOrN4TrWr8BjLzaPo264ty8Sng6wtciMs=";
+@@ -1086,8 +1086,8 @@ rec {
+       "sha256-12AIEWhTwK3YdCUhImozJeO83Ye9G2D1VaKMeqbV/pE=";
  
-   mypy-boto3-quicksight =
--    buildMypyBoto3Package "quicksight" "1.35.74"
--      "sha256-FyADa4l2ZWrc/nADSQ2rPhVNklgJHXsaNpC1dIADSSs=";
-+    buildMypyBoto3Package "quicksight" "1.35.84"
-+      "sha256-tC2WL64QqIniBdEB+OiFmDHgmRvgAcaBUMz0Qb8yuG8=";
+   mypy-boto3-rds =
+-    buildMypyBoto3Package "rds" "1.35.72"
+-      "sha256-TDReYWp3Z5UyhKDVSrbbq9iwaP41OzQZS3k2S0cXa2E=";
++    buildMypyBoto3Package "rds" "1.35.82"
++      "sha256-P1yEz5IrOIwTjXFH0lD2WetEffFwCDoKfSWU2Qb6/08=";
  
-   mypy-boto3-ram =
-     buildMypyBoto3Package "ram" "1.35.0"
+   mypy-boto3-rds-data =
+     buildMypyBoto3Package "rds-data" "1.35.64"

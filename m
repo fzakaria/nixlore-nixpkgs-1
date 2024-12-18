@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nest-cli: 10.4.7 -> 10.4.8
-Date: Wed, 18 Dec 2024 16:03:32 +0000
-Message-ID: <363246.merged.1734537812@nixpkgs.nixlore.dev>
-In-Reply-To: <363246@nixpkgs.nixlore.dev>
-References: <363246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] llvmPackages.libc: init at 20.0.0-unstable-2024-12-08
+Date: Wed, 18 Dec 2024 16:15:30 +0000
+Message-ID: <363449.c2551741061@nixpkgs.nixlore.dev>
+In-Reply-To: <363449@nixpkgs.nixlore.dev>
+References: <363449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363246
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363449#issuecomment-2551741061
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 053ff9373d172e60f8c6d2dfe73c1df34d8152ef.
+For flexibility, wouldn't a single attribute with an option we could flip be better?  Otherwise, we'd have to change everything that referred to the attribute all at once if we wanted to go from full to overlay.

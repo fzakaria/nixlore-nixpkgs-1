@@ -1,30 +1,35 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] {alttpr-opentracker,am2rlauncher,avalonia-ilspy,clr-loader,dafny,formula,ilspycmd,inklecate,knossosnet}: update from .NET 6/7 to .NET 8
+Subject: [PATCH 1/1] fflogs: 8.14.49 -> 8.15.4
 Date: Wed, 18 Dec 2024 10:24:21 +0000
-Message-ID: <366067.rc1889992873@nixpkgs.nixlore.dev>
-In-Reply-To: <366067.patch.0506ebefc193@nixpkgs.nixlore.dev>
-References: <366067@nixpkgs.nixlore.dev> <366067.patch.0506ebefc193@nixpkgs.nixlore.dev>
+Message-ID: <366113.patch.b15bda29660c@nixpkgs.nixlore.dev>
+In-Reply-To: <366113@nixpkgs.nixlore.dev>
+References: <366113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366067#discussion_r1889992873
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366113/commits/b15bda29660c5e892c89f9f93d16f35c6fc677dc
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/avalonia-ilspy/default.nix b/pkgs/applications/misc/avalonia-ilspy/default.nix
-> @@ -21,20 +21,22 @@
-> [...]
->    version = "7.2-rc";
->  
->    src = fetchFromGitHub {
->      owner = "icsharpcode";
->      repo = "AvaloniaILSpy";
-> -    rev = "v${version}";
-> +    rev = "v${finalAttrs.version}";
->      sha256 = "cCQy5cSpJNiVZqgphURcnraEM0ZyXGhzJLb5AThNfPQ=";
+---
+ pkgs/by-name/ff/fflogs/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-```diff
--    sha256 = "cCQy5cSpJNiVZqgphURcnraEM0ZyXGhzJLb5AThNfPQ=";
-+    hash = "sha256-cCQy5cSpJNiVZqgphURcnraEM0ZyXGhzJLb5AThNfPQ=";
-```
+diff --git a/pkgs/by-name/ff/fflogs/package.nix b/pkgs/by-name/ff/fflogs/package.nix
+index 1fa42f43a3d9..ef6bb3d62e48 100644
+--- a/pkgs/by-name/ff/fflogs/package.nix
++++ b/pkgs/by-name/ff/fflogs/package.nix
+@@ -6,10 +6,10 @@
+ 
+ let
+   pname = "fflogs";
+-  version = "8.14.49";
++  version = "8.15.4";
+   src = fetchurl {
+     url = "https://github.com/RPGLogs/Uploaders-fflogs/releases/download/v${version}/fflogs-v${version}.AppImage";
+-    hash = "sha256-pgI6xiTz1Gm5OMUnJsXD/B2eBm3MkPKIYQ6DgyVdwYo=";
++    hash = "sha256-/lpt4pZT7etNCmT1lg5Vfx0IP9pbaqBUppJlu8HN47E=";
+   };
+   extracted = appimageTools.extractType2 { inherit pname version src; };
+ in

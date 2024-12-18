@@ -1,19 +1,17 @@
-From: "evanrichter" <evanrichter@users.noreply.github.com>
+From: "crabdancing" <crabdancing@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] agnos: init at 0.1.0, nixos/agnos: init
-Date: Tue, 17 Dec 2024 23:03:19 +0000
-Message-ID: <351678.r2510357887@nixpkgs.nixlore.dev>
-In-Reply-To: <351678@nixpkgs.nixlore.dev>
-References: <351678@nixpkgs.nixlore.dev>
+Subject: Re: Package request: planka
+Date: Wed, 18 Dec 2024 01:04:39 +0000
+Message-ID: <351566.c2550039989@nixpkgs.nixlore.dev>
+In-Reply-To: <351566@nixpkgs.nixlore.dev>
+References: <351566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351678#pullrequestreview-2510357887
-X-GitHub-Login: evanrichter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/351566#issuecomment-2550039989
+X-GitHub-Login: crabdancing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@Tanvir1337x 
 
-not sure if these approvals help, but I would like to see this merged sometime
-
-Reviewed-by: evanrichter <evanrichter@users.noreply.github.com>
+Heh, yeah. I currently have a docker image of it deployed on my server, but I'd honestly rather use a hacky unmaintained flake over a well-maintained docker image, any day. :P

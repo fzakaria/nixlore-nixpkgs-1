@@ -1,47 +1,35 @@
-From: "echozio" <echozio@users.noreply.github.com>
+From: "Chris" <chris@echoz.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.metaflow: init at 2.13.7
-Date: Wed, 18 Dec 2024 17:47:47 +0000
-Message-ID: <366237@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add Echoz
+Date: Wed, 18 Dec 2024 17:47:48 +0000
+Message-ID: <366237.patch.0aab3056a7df@nixpkgs.nixlore.dev>
+In-Reply-To: <366237@nixpkgs.nixlore.dev>
+References: <366237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366237
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366237/commits/0aab3056a7df6e4766f326c5343c75ad45e5a4e6
 X-GitHub-Login: echozio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Packages the [metaflow](https://metaflow.org/) python library and CLI
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/366237
-base-commit: 4dfc61e9cd0c26b3bc3e6d6fac3ba10d18959fc4
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index ddecf2a644bd..7cdbedf1c6f9 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -6458,6 +6458,12 @@
+     githubId = 7875;
+     name = "Rommel Martinez";
+   };
++  Echoz = {
++    name = "Echoz";
++    email = "nixpkgs@echoz.io";
++    github = "echozio";
++    githubId = 7262891;
++  };
+   ecklf = {
+     email = "ecklf@icloud.com";
+     github = "ecklf";

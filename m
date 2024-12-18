@@ -1,47 +1,57 @@
-From: "jmbaur" <jmbaur@users.noreply.github.com>
+From: "Jared Baur" <jaredbaur@fastmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pinentry-rofi: add rofi and coreutils to runtime PATH
-Date: Wed, 18 Dec 2024 18:03:33 +0000
-Message-ID: <366240@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pinentry-rofi: add rofi and coreutils to runtime PATH
+Date: Wed, 18 Dec 2024 18:03:34 +0000
+Message-ID: <366240.patch.17f32f37425f@nixpkgs.nixlore.dev>
+In-Reply-To: <366240@nixpkgs.nixlore.dev>
+References: <366240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366240
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366240/commits/17f32f37425f7bbe6719f3c8c36320c5483178fb
 X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-This program wants to call `env rofi`, however when pinentry-rofi is configured as the pinentry program for gpg-agent via a systemd service, these dependencies might not be available in the service's PATH.
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This program wants to call `env rofi`, however when pinentry-rofi is
+configured as the pinentry program for gpg-agent via a systemd service,
+these dependencies might not be available in the service's PATH.
 ---
+ pkgs/by-name/pi/pinentry-rofi/package.nix | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/366240
-base-commit: f84cd48f0b11599c705f0e6157c010f16cf2ed79
+diff --git a/pkgs/by-name/pi/pinentry-rofi/package.nix b/pkgs/by-name/pi/pinentry-rofi/package.nix
+index a67ab511a00c..b97c8548c129 100644
+--- a/pkgs/by-name/pi/pinentry-rofi/package.nix
++++ b/pkgs/by-name/pi/pinentry-rofi/package.nix
+@@ -7,7 +7,9 @@
+   autoconf-archive,
+   guile,
+   texinfo,
++  makeWrapper,
+   rofi,
++  coreutils,
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -26,11 +28,20 @@ stdenv.mkDerivation rec {
+     autoreconfHook
+     pkg-config
+     texinfo
++    makeWrapper
+   ];
+ 
+   buildInputs = [ guile ];
+ 
+-  propagatedBuildInputs = [ rofi ];
++  # pinentry-rofi wants to call `env rofi` (https://github.com/plattfot/pinentry-rofi/blob/fde8e32b8380512e2ba02961ccc99765575e2c89/pinentry-rofi.scm#L338)
++  postInstall = ''
++    wrapProgram $out/bin/pinentry-rofi --prefix PATH : ${
++      lib.makeBinPath [
++        rofi
++        coreutils
++      ]
++    }
++  '';
+ 
+   meta = with lib; {
+     description = "Rofi frontend to pinentry";

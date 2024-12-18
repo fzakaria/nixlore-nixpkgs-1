@@ -1,22 +1,20 @@
-From: "wesleyjrz" <wesleyjrz@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tym: 3.5.1 -> 3.5.2
-Date: Wed, 18 Dec 2024 01:00:40 +0000
-Message-ID: <365892.r2510513413@nixpkgs.nixlore.dev>
-In-Reply-To: <365892@nixpkgs.nixlore.dev>
-References: <365892@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] chromium: fix read out of range on aarch64 16k pages builds
+Date: Wed, 18 Dec 2024 01:00:43 +0000
+Message-ID: <366033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365892#pullrequestreview-2510513413
-X-GitHub-Login: wesleyjrz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366033
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-24.11`, triggered by a label in #365364.
 
-### `x86_64-linux`
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-✅ 1 package built:
-* tym
-
-Reviewed-by: wesleyjrz <wesleyjrz@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/366033
+base-commit: 7c5d525b987f5372820e72298444cd3e4b6a9351

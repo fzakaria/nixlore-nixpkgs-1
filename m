@@ -1,20 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] gitlab-timelogs: 0.4.0 -> 0.5.0
-Date: Wed, 18 Dec 2024 14:18:23 +0000
-Message-ID: <366170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obs-do: 0.1.1 -> 0.1.5
+Date: Wed, 18 Dec 2024 14:18:24 +0000
+Message-ID: <366165.merged.1734531504@nixpkgs.nixlore.dev>
+In-Reply-To: <366165@nixpkgs.nixlore.dev>
+References: <366165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366170
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366165
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #366047.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/366170
-base-commit: 1e18fed2cb663d325186dcc8ef7df7a5800c7994
+Merged into master as 6a484c252c2c58a510a313cc2fd846a626a7c6f5.

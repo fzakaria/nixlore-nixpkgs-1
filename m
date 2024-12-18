@@ -1,19 +1,46 @@
-From: "orvitpng" <orvitpng@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: polymc
-Date: Wed, 18 Dec 2024 00:16:42 +0000
-Message-ID: <365781.c2549964424@nixpkgs.nixlore.dev>
-In-Reply-To: <365781@nixpkgs.nixlore.dev>
-References: <365781@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] taskwarrior3: 3.2.0-unstable-2024-12-1{7-8}
+Date: Wed, 18 Dec 2024 00:24:45 +0000
+Message-ID: <366026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365781#issuecomment-2549964424
-X-GitHub-Login: orvitpng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366026
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm going to try to answer whatever questions y'all have. Regarding why I choose PolyMC over PrismLauncher, PolyMC simply feels more natural to me. I've encountered less jank, and it goes without some changes that I'm not necessarily a fan of. "Just us[ing] Prism Launcher" is not what I want to do. Both launchers are equally effective at their core jobs, but I favor PolyMC's direction. Does that automatically mean I side with any harmful ideologies? I don't think so.
+## Description of changes
 
-To expand on the argument that PolyMC is problematic because it's "built by bigots," should we also discard the contributions of anyone who has any level of controversial view (like ESR, who has contributed to the source of packages in this very repository)? I fully respect anyone's personal choice to avoid using or contributing to the package if they've been hurt by the maintainer's statements. However, I believe the software itself can still serve a valid purpose to real end users. The technical merit of the code itself remains unchanged regardless of its origin; good code is good code no matter who's mouth it came from.
 
-It's like a tariff on other software, except instead of paying money, I'm paying with my time to shoehorn it into my configuration. It is clear that there is some level of need to balance technical merits with ethical and community considerations, but this is quite frustrating for someone who does have a preference to which launcher.
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/366026
+base-commit: 3e8ad285ed054229aa23281c3504cb6df7995826

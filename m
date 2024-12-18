@@ -1,27 +1,17 @@
-From: "jasonkwh" <jasonkwh@users.noreply.github.com>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Microphone not working on NixOS 24.11
-Date: Wed, 18 Dec 2024 22:25:37 +0000
-Message-ID: <365577.c2552386081@nixpkgs.nixlore.dev>
-In-Reply-To: <365577@nixpkgs.nixlore.dev>
-References: <365577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chirpstack: smaller cleanups and harmonization
+Date: Wed, 18 Dec 2024 22:41:20 +0000
+Message-ID: <366031.r2512999487@nixpkgs.nixlore.dev>
+In-Reply-To: <366031@nixpkgs.nixlore.dev>
+References: <366031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365577#issuecomment-2552386081
-X-GitHub-Login: jasonkwh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366031#pullrequestreview-2512999487
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Family 17h/19h HD Audio Controller  [alsa]
-> 
-> It's good to know that your audio device is still recognized just not the source.
-> 
-> Here's the changelog for the 6.6.64 kernel: https://cdn.kernel.org/pub/linux/kernel/v6.x/ChangeLog-6.6.64 I couldn't find anything that directly relates to the Family audio controller, but you might be able to.
-> 
-> At this point we should triage whether this can be reproduced on other GNU/Linux systems. I'd recommend creating a bootable USB (recommend using ventoy for this task) with a live environment of a distribution that ships a graphical desktop with a recent kernel (Endeavor OS or Fedora Workstation come to mind). That way we can be sure it's a nixpkgs issue and not a wider hardware issue.
-> 
-> Also can you share your `configuration.nix` here. Even if you didn't change anything it would be helpful to have.
+Approved.
 
-I will give it a try later this week. Thanks for helping it.
-
-And here is my github repository for my personal nix files: https://github.com/jasonkwh/my-nixos-configurations
+Reviewed-by: rhendric <rhendric@users.noreply.github.com>

@@ -1,15 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] llvmPackages.libc: init at 20.0.0-unstable-2024-12-08
-Date: Wed, 18 Dec 2024 16:42:34 +0000
-Message-ID: <363449.c2551801230@nixpkgs.nixlore.dev>
-In-Reply-To: <363449@nixpkgs.nixlore.dev>
-References: <363449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] function-runner: 6.3.0 -> 6.4.0
+Date: Wed, 18 Dec 2024 16:47:18 +0000
+Message-ID: <363346.merged.1734540438@nixpkgs.nixlore.dev>
+In-Reply-To: <363346@nixpkgs.nixlore.dev>
+References: <363346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363449#issuecomment-2551801230
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363346
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My thinking was to probably have 3, two are the actual builds and one is an alias. I think other parts of LLVM does this already in nixpkgs.
+Merged into master as 212404d6ec114b1c8dfa16a6fc4ea8c4821f7fc9.

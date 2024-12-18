@@ -1,50 +1,78 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "Diogo Correia" <me@diogotc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] regripper: fix perl libs not in path; 0-unstable-2024-11-02 -> 0-unstable-2024-12-12
-Date: Wed, 18 Dec 2024 19:29:58 +0000
-Message-ID: <366270@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] regripper: fix perl libs not in path
+Date: Wed, 18 Dec 2024 19:29:59 +0000
+Message-ID: <366270.patch.802a0aca8d7f@nixpkgs.nixlore.dev>
+In-Reply-To: <366270@nixpkgs.nixlore.dev>
+References: <366270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366270
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366270/commits/802a0aca8d7fdec58710cf0cdc55d83ccc2707f6
 X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For perl libs to be loaded, they have to be in PERL5PATH, which this PR fixes.
-I've also done a small refactor to use `makeWrapper` instead of manually creating the shell script.
-
-Additionally, bumps the version.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This prevented the program from working at all.
+For perl libs to be loaded, they have to be in PERL5PATH.
 ---
+ pkgs/by-name/re/regripper/package.nix | 25 ++++++++++++++-----------
+ 1 file changed, 14 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/366270
-base-commit: 73d3b5a7cbb6cadff24042f095271c80a86db0fa
+diff --git a/pkgs/by-name/re/regripper/package.nix b/pkgs/by-name/re/regripper/package.nix
+index ac5405d72fda..4f0b9e429fac 100644
+--- a/pkgs/by-name/re/regripper/package.nix
++++ b/pkgs/by-name/re/regripper/package.nix
+@@ -2,12 +2,17 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
++  makeWrapper,
+   perl,
+   perlPackages,
+-  runtimeShell,
+ }:
+ 
+-stdenv.mkDerivation rec {
++let
++  perlDeps = [
++    perlPackages.ParseWin32Registry
++  ];
++in
++stdenv.mkDerivation {
+   pname = "regripper";
+   version = "0-unstable-2024-11-02";
+ 
+@@ -18,26 +23,24 @@ stdenv.mkDerivation rec {
+     hash = "sha256-dW3Gr4HQH484i47Bg+CEnBYoGQQRMBJr88+YeuU+iV4=";
+   };
+ 
++  nativeBuildInputs = [ makeWrapper ];
++
+   propagatedBuildInputs = [
+     perl
+-    perlPackages.ParseWin32Registry
+-  ];
++  ] ++ perlDeps;
+ 
+   installPhase = ''
+     runHook preInstall
+ 
+     mkdir -p $out/{bin,share}
+ 
+-    rm -r *.md *.exe *.bat *.dll
++    rm -r *.md *.exe *.bat *.dll *.zip
+ 
+     cp -aR . "$out/share/regripper/"
+ 
+-    cat > "$out/bin/regripper" << EOF
+-    #!${runtimeShell}
+-    exec ${perl}/bin/perl $out/share/regripper/rip.pl "\$@"
+-    EOF
+-
+-    chmod u+x  "$out/bin/regripper"
++    makeWrapper ${perl}/bin/perl $out/bin/regripper \
++      --add-flags "$out/share/regripper/rip.pl" \
++      --set PERL5LIB ${perlPackages.makeFullPerlPath perlDeps}
+ 
+     runHook postInstall
+   '';

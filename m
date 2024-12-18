@@ -1,15 +1,15 @@
-From: "BonusPlay" <BonusPlay@users.noreply.github.com>
+From: "nartsisss" <nartsisss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bindiff: init at 8
-Date: Wed, 18 Dec 2024 10:47:53 +0000
-Message-ID: <359126.closed.1734518873@nixpkgs.nixlore.dev>
-In-Reply-To: <359126@nixpkgs.nixlore.dev>
-References: <359126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] topiary: 0.3.0 -> 0.5.1
+Date: Wed, 18 Dec 2024 11:54:43 +0000
+Message-ID: <359145.c2551130547@nixpkgs.nixlore.dev>
+In-Reply-To: <359145@nixpkgs.nixlore.dev>
+References: <359145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359126
-X-GitHub-Login: BonusPlay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359145#issuecomment-2551130547
+X-GitHub-Login: nartsisss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@Niols aarch64, M3 Pro chip

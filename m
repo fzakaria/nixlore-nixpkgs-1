@@ -1,27 +1,17 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "kuruczgy" <kuruczgy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] (pkgs, nixos)/unl0kr - update to accomodate upstream changes
-Date: Wed, 18 Dec 2024 15:53:37 +0000
-Message-ID: <362825.rc1890470006@nixpkgs.nixlore.dev>
-In-Reply-To: <362825.rc1889565291@nixpkgs.nixlore.dev>
-References: <362825@nixpkgs.nixlore.dev> <362825.rc1889565291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages.libcxx: use hasSharedLibraries instead of isStatic
+Date: Wed, 18 Dec 2024 16:07:14 +0000
+Message-ID: <362848.c2551722378@nixpkgs.nixlore.dev>
+In-Reply-To: <362848@nixpkgs.nixlore.dev>
+References: <362848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362825#discussion_r1890470006
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362848#issuecomment-2551722378
+X-GitHub-Login: kuruczgy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/unl0kr.nix b/nixos/modules/system/boot/unl0kr.nix
-> @@ -84,60 +81,62 @@ in
-> [...]
-> +      ]) ++ ([
-> +        "${cfg.package}/libexec/unl0kr-agent"
-> +      ]);
->        services = {
-> -        unl0kr-ask-password = {
-> -          description = "Forward Password Requests to unl0kr";
-> +        unl0kr-agent = {
-> +          description = "Dispatch Password Requests to unl0kr";
+> Ah, I see! So really we should basically always be checking hasSharedLibraries instead of isStatic?
 
-There should be a way to get a shell in stage 1, then you can manually run commands to check whatever you want to do. Would that be helpful?
+Not sure in what other cases it needs to be checked, but yes, I believe hasSharedLibraries should often be more correct.

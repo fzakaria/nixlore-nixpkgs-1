@@ -1,15 +1,32 @@
-From: "mergify" <mergify@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] merge queue: embarking master (8ba5f70) and [#352960 + #366128] together
-Date: Wed, 18 Dec 2024 19:52:06 +0000
-Message-ID: <366283.c2552148913@nixpkgs.nixlore.dev>
-In-Reply-To: <366283@nixpkgs.nixlore.dev>
-References: <366283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] [Backport release-24.11] dotnet: migrate nuget lockfiles to JSON
+Date: Wed, 18 Dec 2024 19:52:07 +0000
+Message-ID: <366269.c2552148944@nixpkgs.nixlore.dev>
+In-Reply-To: <366269@nixpkgs.nixlore.dev>
+References: <366269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366283#issuecomment-2552148913
-X-GitHub-Login: mergify
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366269#issuecomment-2552148944
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge queue reset: an external action moved the base branch head to f75d1446d5f5f5edb11b33a29f66fdab631d5902
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 366269`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package blacklisted:
+
+- nixos-install-tools
+
+  :white_check_mark: 3 packages built:
+
+- nixpkgs-manual
+- nuget-to-json
+- nuget-to-nix

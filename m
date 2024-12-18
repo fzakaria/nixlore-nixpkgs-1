@@ -1,15 +1,19 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: xpadneo
-Date: Wed, 18 Dec 2024 16:11:29 +0000
-Message-ID: <366090.c2551732213@nixpkgs.nixlore.dev>
-In-Reply-To: <366090@nixpkgs.nixlore.dev>
-References: <366090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] llvmPackages_19: 19.1.5 -> 19.1.6
+Date: Wed, 18 Dec 2024 16:11:41 +0000
+Message-ID: <366057.r2512281579@nixpkgs.nixlore.dev>
+In-Reply-To: <366057@nixpkgs.nixlore.dev>
+References: <366057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/366090#issuecomment-2551732213
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366057#pullrequestreview-2512281579
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can pass "Wno-error=incompatible-pointer-types" in CFLAGS to fix the build. Though I am a bit confused as to why the error occurs, that warning only became an error in GCC 14.
+Approved.
+
+Build and usage to build many packages (mesa, etc) went well overnight. I would like to merge.
+
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>

@@ -1,32 +1,49 @@
-From: "Will Fancher" <elvishjerricco@gmail.com>
+From: "mergify" <mergify@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/tests/installer: Add chroot-realpath for systemd-stage-1
-Date: Wed, 18 Dec 2024 20:26:36 +0000
-Message-ID: <366311.patch.08780ef0aad2@nixpkgs.nixlore.dev>
-In-Reply-To: <366311@nixpkgs.nixlore.dev>
-References: <366311@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] merge queue: embarking master (fb9ff56) and [#352960 + #366128] together
+Date: Wed, 18 Dec 2024 20:26:48 +0000
+Message-ID: <366312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366311/commits/08780ef0aad210cde69b575756b2d9e8cdaca367
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366312
+X-GitHub-Login: mergify
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/installer.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+**✨ Merge queue reset: an external action moved the base branch head to 52434c8e8348b36bcf7de016bc3d24447d7f3314. The pull request [[#352960](/NixOS/nixpkgs/pull/352960) + [#366128](/NixOS/nixpkgs/pull/366128)] has been re-embarked. ✨**
 
-diff --git a/nixos/tests/installer.nix b/nixos/tests/installer.nix
-index ab2b5a61f12d..54224302e008 100644
---- a/nixos/tests/installer.nix
-+++ b/nixos/tests/installer.nix
-@@ -757,7 +757,8 @@ let
-                 pkgs.mypy
-                 pkgs.bootspec
-               ]
--              ++ optionals clevisTest [ pkgs.klibc ];
-+              ++ optionals clevisTest [ pkgs.klibc ]
-+              ++ optional systemdStage1 pkgs.chroot-realpath;
- 
-             nix.settings = {
-               substituters = mkForce [ ];
+Branch **master** (fb9ff56) and [[#352960](/NixOS/nixpkgs/pull/352960) + [#366128](/NixOS/nixpkgs/pull/366128)] are embarked together for merge.
+
+This pull request has been created by Mergify to speculatively check the mergeability of [[#352960](/NixOS/nixpkgs/pull/352960) + [#366128](/NixOS/nixpkgs/pull/366128)].
+You don't need to do anything. Mergify will close this pull request automatically when it is complete.
+
+**Required conditions of queue** `default` **for merge:**
+
+- [ ] `check-success=Attributes`
+- [ ] `check-success=Check`
+- [ ] `check-success=Outpaths (aarch64-darwin)`
+- [ ] `check-success=Outpaths (aarch64-linux)`
+- [ ] `check-success=Outpaths (x86_64-darwin)`
+- [ ] `check-success=Outpaths (x86_64-linux)`
+- [ ] `check-success=Process`
+- [ ] `check-success=Request`
+- [ ] `check-success=editorconfig-check`
+- [ ] `check-success=label-pr`
+- [ ] `check-success=nix-files-parseable-check`
+- [ ] `check-success=nixfmt-check`
+- [ ] `check-success=nixpkgs-vet`
+
+**Required conditions to stay in the queue:** None
+```yaml
+---
+previous_failed_batches: []
+pull_requests:
+  - number: 352960
+  - number: 366128
+...
+
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/366312
+base-commit: 52434c8e8348b36bcf7de016bc3d24447d7f3314

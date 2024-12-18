@@ -1,15 +1,49 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "mergify" <mergify@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tpnote: 1.24.10 -> 1.24.11
-Date: Wed, 18 Dec 2024 20:01:54 +0000
-Message-ID: <366284.c2552165376@nixpkgs.nixlore.dev>
-In-Reply-To: <366284@nixpkgs.nixlore.dev>
-References: <366284@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] merge queue: embarking master (2070ee7) and [#352960 + #366128] together
+Date: Wed, 18 Dec 2024 20:01:57 +0000
+Message-ID: <366297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366284#issuecomment-2552165376
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366297
+X-GitHub-Login: mergify
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+**✨ Merge queue reset: an external action moved the base branch head to 2a3b7f44417e29a9b0bafcb39d35dc25b01ab170. The pull request [[#352960](/NixOS/nixpkgs/pull/352960) + [#366128](/NixOS/nixpkgs/pull/366128)] has been re-embarked. ✨**
+
+Branch **master** (2070ee7) and [[#352960](/NixOS/nixpkgs/pull/352960) + [#366128](/NixOS/nixpkgs/pull/366128)] are embarked together for merge.
+
+This pull request has been created by Mergify to speculatively check the mergeability of [[#352960](/NixOS/nixpkgs/pull/352960) + [#366128](/NixOS/nixpkgs/pull/366128)].
+You don't need to do anything. Mergify will close this pull request automatically when it is complete.
+
+**Required conditions of queue** `default` **for merge:**
+
+- [ ] `check-success=Attributes`
+- [ ] `check-success=Check`
+- [ ] `check-success=Outpaths (aarch64-darwin)`
+- [ ] `check-success=Outpaths (aarch64-linux)`
+- [ ] `check-success=Outpaths (x86_64-darwin)`
+- [ ] `check-success=Outpaths (x86_64-linux)`
+- [ ] `check-success=Process`
+- [ ] `check-success=Request`
+- [ ] `check-success=editorconfig-check`
+- [ ] `check-success=label-pr`
+- [ ] `check-success=nix-files-parseable-check`
+- [ ] `check-success=nixfmt-check`
+- [ ] `check-success=nixpkgs-vet`
+
+**Required conditions to stay in the queue:** None
+```yaml
+---
+previous_failed_batches: []
+pull_requests:
+  - number: 352960
+  - number: 366128
+...
+
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/366297
+base-commit: 2a3b7f44417e29a9b0bafcb39d35dc25b01ab170

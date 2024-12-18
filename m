@@ -1,15 +1,17 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nik4: init at 1.8
-Date: Wed, 18 Dec 2024 15:09:58 +0000
-Message-ID: <366194.c2551574282@nixpkgs.nixlore.dev>
-In-Reply-To: <366194@nixpkgs.nixlore.dev>
-References: <366194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sublime4: 4180 -> 4186
+Date: Wed, 18 Dec 2024 15:13:32 +0000
+Message-ID: <366128.c2551583217@nixpkgs.nixlore.dev>
+In-Reply-To: <366128@nixpkgs.nixlore.dev>
+References: <366128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366194#issuecomment-2551574282
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366128#issuecomment-2551583217
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also see https://nixcademy.com/posts/nixos-openstreetmap/ and https://github.com/tfc/nixos-openstreetmap, which does something similar.
+Thanks. [Changelog](https://www.sublimetext.com/download) looks okay. Detected no issues during basic usage.
+
+Could you please also update `nix-shell maintainers/scripts/update.nix --argstr commit true --argstr path sublime4-dev` so that they are in sync?

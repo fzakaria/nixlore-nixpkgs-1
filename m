@@ -1,47 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mergify" <mergify@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] docker-compose: 2.31.0 -> 2.32.1
-Date: Wed, 18 Dec 2024 19:57:45 +0000
-Message-ID: <366292.patch.03942a424b51@nixpkgs.nixlore.dev>
-In-Reply-To: <366292@nixpkgs.nixlore.dev>
-References: <366292@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] merge queue: embarking master (d5b1c92) and [#352960 + #366128] together
+Date: Wed, 18 Dec 2024 19:57:56 +0000
+Message-ID: <366293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366292/commits/03942a424b511c044d1b0c51e7f0aca7ec7122b8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366293
+X-GitHub-Login: mergify
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/virtualization/docker/compose.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+**✨ Merge queue reset: an external action moved the base branch head to 934cc07427df2cc409385de1bdd2f602cf311248. The pull request [[#352960](/NixOS/nixpkgs/pull/352960) + [#366128](/NixOS/nixpkgs/pull/366128)] has been re-embarked. ✨**
 
-diff --git a/pkgs/applications/virtualization/docker/compose.nix b/pkgs/applications/virtualization/docker/compose.nix
-index 5ec0a653155d..ca48c99ea9f6 100644
---- a/pkgs/applications/virtualization/docker/compose.nix
-+++ b/pkgs/applications/virtualization/docker/compose.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "docker-compose";
--  version = "2.31.0";
-+  version = "2.32.1";
- 
-   src = fetchFromGitHub {
-     owner = "docker";
-     repo = "compose";
-     rev = "v${version}";
--    hash = "sha256-l+xSd7eIpEy6A1mtx3WrcPQl7071IdJkbHKXbe4uFdA=";
-+    hash = "sha256-b+HaFXi3Z2vOU2saEvg22uLHbJLdM4dGEZeI6lvI/dk=";
-   };
- 
-   postPatch = ''
-@@ -16,7 +16,7 @@ buildGoModule rec {
-     rm -rf e2e/
-   '';
- 
--  vendorHash = "sha256-nBexI2hr+lKPe4HCYiNVtmc0Rl5Hhj/+TwSftYWVdQw=";
-+  vendorHash = "sha256-AOLAyyg8ZFPjreK/PEY+TJy4puxqMCg5kjEyBfEfmPk=";
- 
-   ldflags = [ "-X github.com/docker/compose/v2/internal.Version=${version}" "-s" "-w" ];
- 
+Branch **master** (d5b1c92) and [[#352960](/NixOS/nixpkgs/pull/352960) + [#366128](/NixOS/nixpkgs/pull/366128)] are embarked together for merge.
+
+This pull request has been created by Mergify to speculatively check the mergeability of [[#352960](/NixOS/nixpkgs/pull/352960) + [#366128](/NixOS/nixpkgs/pull/366128)].
+You don't need to do anything. Mergify will close this pull request automatically when it is complete.
+
+**Required conditions of queue** `default` **for merge:**
+
+- [ ] `check-success=Attributes`
+- [ ] `check-success=Check`
+- [ ] `check-success=Outpaths (aarch64-darwin)`
+- [ ] `check-success=Outpaths (aarch64-linux)`
+- [ ] `check-success=Outpaths (x86_64-darwin)`
+- [ ] `check-success=Outpaths (x86_64-linux)`
+- [ ] `check-success=Process`
+- [ ] `check-success=Request`
+- [ ] `check-success=editorconfig-check`
+- [ ] `check-success=label-pr`
+- [ ] `check-success=nix-files-parseable-check`
+- [ ] `check-success=nixfmt-check`
+- [ ] `check-success=nixpkgs-vet`
+
+**Required conditions to stay in the queue:** None
+```yaml
+---
+previous_failed_batches: []
+pull_requests:
+  - number: 352960
+  - number: 366128
+...
+
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/366293
+base-commit: d5b1c924bbd20f0c1af075a676b5f228ff7bb912

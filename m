@@ -1,47 +1,77 @@
-From: "NetaliDev" <NetaliDev@users.noreply.github.com>
+From: "Jennifer Graul" <jgraul@relaix.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] librenms: 24.11.0 -> 24.12.0
-Date: Wed, 18 Dec 2024 11:55:35 +0000
-Message-ID: <366124@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] librenms: 24.11.0 -> 24.12.0
+Date: Wed, 18 Dec 2024 11:55:36 +0000
+Message-ID: <366124.patch.c7e87c141e96@nixpkgs.nixlore.dev>
+In-Reply-To: <366124@nixpkgs.nixlore.dev>
+References: <366124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366124/commits/c7e87c141e961631f63ed14ba42b58790ca8bea5
 X-GitHub-Login: NetaliDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates LibreNMS to 24.12.0. The broken binary paths patch needed to be updated, since it was moved to another file.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../li/librenms/broken-binary-paths.diff      | 22 +++++++++----------
+ pkgs/by-name/li/librenms/package.nix          |  6 ++---
+ 2 files changed, 14 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/366124
-base-commit: a98c720fb6ea7fab4c5741781a3d7e9d2318224e
+diff --git a/pkgs/by-name/li/librenms/broken-binary-paths.diff b/pkgs/by-name/li/librenms/broken-binary-paths.diff
+index 158ef779b10a..6d98165bf7e6 100644
+--- a/pkgs/by-name/li/librenms/broken-binary-paths.diff
++++ b/pkgs/by-name/li/librenms/broken-binary-paths.diff
+@@ -1,18 +1,18 @@
+-diff --git a/LibreNMS/Config.php b/LibreNMS/Config.php
+-index 5ed6b71..de7718a 100644
+---- a/LibreNMS/Config.php
+-+++ b/LibreNMS/Config.php
+-@@ -460,13 +460,6 @@ class Config
+-             self::persist('device_display_default', $display_value);
++diff --git a/app/ConfigRepository.php b/app/ConfigRepository.php
++index 2d73cce81..b0110540b 100644
++--- a/app/ConfigRepository.php
+++++ b/app/ConfigRepository.php
++@@ -444,13 +444,6 @@ class ConfigRepository
++             $this->persist('device_display_default', $display_value);
+          }
+- 
++
+ -        // make sure we have full path to binaries in case PATH isn't set
+ -        foreach (['fping', 'fping6', 'snmpgetnext', 'rrdtool', 'traceroute'] as $bin) {
+--            if (! is_executable(self::get($bin))) {
+--                self::persist($bin, self::locateBinary($bin));
++-            if (! is_executable($this->get($bin))) {
++-                $this->persist($bin, $this->locateBinary($bin));
+ -            }
+ -        }
+ -
+-         if (! self::has('rrdtool_version')) {
+-             self::persist('rrdtool_version', Rrd::version());
++         if (! $this->has('rrdtool_version')) {
++             $this->persist('rrdtool_version', (new Version($this))->rrdtool());
+          }
+diff --git a/pkgs/by-name/li/librenms/package.nix b/pkgs/by-name/li/librenms/package.nix
+index 2b0efaf6cf43..b96c4a2eb6f7 100644
+--- a/pkgs/by-name/li/librenms/package.nix
++++ b/pkgs/by-name/li/librenms/package.nix
+@@ -27,16 +27,16 @@ let
+ in
+ phpPackage.buildComposerProject rec {
+   pname = "librenms";
+-  version = "24.11.0";
++  version = "24.12.0";
+ 
+   src = fetchFromGitHub {
+     owner = "librenms";
+     repo = pname;
+     rev = "${version}";
+-    sha256 = "sha256-pcUkmcqD/NNedKlpNEBFf9Pmxkq6qXVdagRj/QTePzw=";
++    sha256 = "sha256-/0mc4wTx9WDxgDxqq+Kut8uX/Yr+bxqZ1BeJvmFDxG8=";
+   };
+ 
+-  vendorHash = "sha256-0ZMQYODlXLHOjwWYvbrY/VQ2Zm9D7r1NvXRyP0q346M=";
++  vendorHash = "sha256-DNiTSXt/1Qr67BdlTu3ccP4Whw5pyybeFJ045c/e8Dc=";
+ 
+   php = phpPackage;
+ 

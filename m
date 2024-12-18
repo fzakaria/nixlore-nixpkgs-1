@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openmoji-color: 15.0.0 -> 15.1.0
-Date: Wed, 18 Dec 2024 11:53:40 +0000
-Message-ID: <365918.c2551128565@nixpkgs.nixlore.dev>
-In-Reply-To: <365918@nixpkgs.nixlore.dev>
-References: <365918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] [Backport release-24.11] cplex: meta.mainProgram, desktop entry, fix oplide GUI, misc fixes
+Date: Wed, 18 Dec 2024 11:55:14 +0000
+Message-ID: <365641.merged.1734522914@nixpkgs.nixlore.dev>
+In-Reply-To: <365641@nixpkgs.nixlore.dev>
+References: <365641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365918#issuecomment-2551128565
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365641
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #366123
+Merged into release-24.11 as bf383789c497270e8e20ccc2261cf2c6e18dbda8.

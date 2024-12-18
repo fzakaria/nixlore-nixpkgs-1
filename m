@@ -1,15 +1,17 @@
-From: "raphamorim" <raphamorim@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rio: 0.1.17 -> 0.2.3
-Date: Wed, 18 Dec 2024 00:49:49 +0000
-Message-ID: <359621.c2550017405@nixpkgs.nixlore.dev>
-In-Reply-To: <359621@nixpkgs.nixlore.dev>
-References: <359621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] buildGoModule: Use the `env` attribute to pass environment variables
+Date: Wed, 18 Dec 2024 06:50:13 +0000
+Message-ID: <359641.r2510945997@nixpkgs.nixlore.dev>
+In-Reply-To: <359641@nixpkgs.nixlore.dev>
+References: <359641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359621#issuecomment-2550017405
-X-GitHub-Login: raphamorim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359641#pullrequestreview-2510945997
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I re-enabled the checks on Rio term, I will try to do a bisect of split PR that broke this pipeline.
+Approved.
+
+Reviewed-by: katexochen <katexochen@users.noreply.github.com>

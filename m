@@ -1,15 +1,23 @@
-From: "rhendric" <rhendric@users.noreply.github.com>
+From: "jalil-salame" <jalil-salame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Orphan most of my packages
-Date: Wed, 18 Dec 2024 08:19:58 +0000
-Message-ID: <365789.merged.1734509998@nixpkgs.nixlore.dev>
-In-Reply-To: <365789@nixpkgs.nixlore.dev>
-References: <365789@nixpkgs.nixlore.dev>
+Subject: Re: NetworkManager allow disabling default plugins
+Date: Wed, 18 Dec 2024 08:26:07 +0000
+Message-ID: <365713.c2550667442@nixpkgs.nixlore.dev>
+In-Reply-To: <365713@nixpkgs.nixlore.dev>
+References: <365713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365789
-X-GitHub-Login: rhendric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365713#issuecomment-2550667442
+X-GitHub-Login: jalil-salame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e966ecdc1c7fd400f208657b1a3ee0035b1743d8.
+Thanks!
+
+Tl;dr: if you want to disable NetworkManager's default plugins, do this:
+
+```nix
+{
+  networking.networkmanager.plugins = lib.mkForce [ ];
+}
+```

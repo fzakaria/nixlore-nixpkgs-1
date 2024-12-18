@@ -1,12 +1,12 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cppcheck: 2.16.0 -> 2.16.1
-Date: Wed, 18 Dec 2024 21:59:58 +0000
-Message-ID: <362867.c2552343969@nixpkgs.nixlore.dev>
-In-Reply-To: <362867@nixpkgs.nixlore.dev>
-References: <362867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libphonenumber: 8.13.48 -> 8.13.52
+Date: Wed, 18 Dec 2024 22:05:34 +0000
+Message-ID: <362803.c2552356932@nixpkgs.nixlore.dev>
+In-Reply-To: <362803@nixpkgs.nixlore.dev>
+References: <362803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362867#issuecomment-2552343969
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362803#issuecomment-2552356932
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,18 +16,27 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 362867`
+Command: `nixpkgs-review pr 362803`
 
 ---
 ### `aarch64-darwin`
 
-  :fast_forward: 2 packages marked as broken and skipped:
+  :fast_forward: 12 packages marked as broken and skipped:
 
-- libsForQt5.kdevelop
-- plasma5Packages.kdevelop
+- almanah
+- cinnamon-gsettings-overrides
+- evolutionWithPlugins
+- folks
+- folks.dev
+- folks.devdoc
+- gnome-calendar
+- gnome.nixos-gsettings-overrides
+- matrix-gtk-theme
+- mojave-gtk-theme
+- tokyonight-gtk-theme
+- vimix-gtk-themes
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 2 packages built:
 
-- cppcheck
-- cppcheck.man
-- libcangjie
+- libphonenumber
+- pn

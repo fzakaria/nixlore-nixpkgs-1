@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ad-miner: 1.7.0 -> 1.8.0
-Date: Wed, 18 Dec 2024 13:01:46 +0000
-Message-ID: <366032.merged.1734526906@nixpkgs.nixlore.dev>
-In-Reply-To: <366032@nixpkgs.nixlore.dev>
-References: <366032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] circt: 1.87.0 -> 1.98.0
+Date: Wed, 18 Dec 2024 13:08:46 +0000
+Message-ID: <365849.r2511781331@nixpkgs.nixlore.dev>
+In-Reply-To: <365849@nixpkgs.nixlore.dev>
+References: <365849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366032
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365849#pullrequestreview-2511781331
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 377141226a50ba669bd7b83afbfc7c16a32b8e43.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

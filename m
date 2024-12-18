@@ -1,17 +1,26 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS 24.11 Plasma6 ISO is broken
-Date: Wed, 18 Dec 2024 20:17:02 +0000
-Message-ID: <363797.c2552188991@nixpkgs.nixlore.dev>
-In-Reply-To: <363797@nixpkgs.nixlore.dev>
-References: <363797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes-helmPlugins.helm-unittest: 0.6.3 -> 0.7.0
+Date: Wed, 18 Dec 2024 20:20:11 +0000
+Message-ID: <363700.c2552194592@nixpkgs.nixlore.dev>
+In-Reply-To: <363700@nixpkgs.nixlore.dev>
+References: <363700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/363797#issuecomment-2552188991
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363700#issuecomment-2552194592
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+## `nixpkgs-review` result
 
-https://discourse.nixos.org/t/brand-new-to-nixos-wont-boot-to-desktop-environment/56292/6
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 363700`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- kubernetes-helmPlugins.helm-unittest

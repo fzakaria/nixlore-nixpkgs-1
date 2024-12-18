@@ -1,51 +1,57 @@
-From: "codgician" <codgician@users.noreply.github.com>
+From: "codgician" <15964984+codgician@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dendrite: 0.13.8 -> 0.14.0
-Date: Wed, 18 Dec 2024 12:18:09 +0000
-Message-ID: <366129@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dendrite: 0.13.8 -> 0.14.0
+Date: Wed, 18 Dec 2024 12:18:10 +0000
+Message-ID: <366129.patch.dbf1e4c95d8c@nixpkgs.nixlore.dev>
+In-Reply-To: <366129@nixpkgs.nixlore.dev>
+References: <366129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366129
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366129/commits/dbf1e4c95d8c36a58d0f3b57b60ab7a2c17bf59d
 X-GitHub-Login: codgician
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The original [matrix-org/dendrite](https://github.com/matrix-org/dendrite) has been deprecated and this project is now maintained by element-hq at [element-hq/dendrite](https://github.com/element-hq/dendrite). Official announcement: https://matrix.org/blog/2023/11/06/future-of-synapse-dendrite/
-
-This PR changes upstream URL and bumps to latest release version, and changes license to AGPL-3.0.
-
-Changelog: https://github.com/element-hq/dendrite/releases/tag/v0.14.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/de/dendrite/package.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/366129
-base-commit: 73b7d3bf3e697616a28366ddcc9e32ed017cfe81
+diff --git a/pkgs/by-name/de/dendrite/package.nix b/pkgs/by-name/de/dendrite/package.nix
+index c3c8784cc908..d3c8f4518680 100644
+--- a/pkgs/by-name/de/dendrite/package.nix
++++ b/pkgs/by-name/de/dendrite/package.nix
+@@ -11,16 +11,16 @@
+ 
+ buildGoModule rec {
+   pname = "matrix-dendrite";
+-  version = "0.13.8";
++  version = "0.14.0";
+ 
+   src = fetchFromGitHub {
+-    owner = "matrix-org";
++    owner = "element-hq";
+     repo = "dendrite";
+     rev = "v${version}";
+-    hash = "sha256-zUpZdG2cdZ95L70qLG2HaUlD+G66XTi4f1V4+ZZAh30=";
++    hash = "sha256-B8ODjhL2XuAkTjggqr7re3oJohDnq1mWgms5bZFV/AI=";
+   };
+ 
+-  vendorHash = "sha256-rGOB1ikY3BgChvD1YZUF66g8P6gE29b/k9kxvHR0+WQ=";
++  vendorHash = "sha256-vLdSOSxIvfiVZfM7nRnKNwiklxHBSG7KybC35k4GcaQ=";
+ 
+   subPackages = [
+     # The server
+@@ -66,10 +66,10 @@ buildGoModule rec {
+   };
+ 
+   meta = with lib; {
+-    homepage = "https://matrix-org.github.io/dendrite";
++    homepage = "https://element-hq.github.io/dendrite";
+     description = "Second-generation Matrix homeserver written in Go";
+-    changelog = "https://github.com/matrix-org/dendrite/releases/tag/v${version}";
+-    license = licenses.asl20;
++    changelog = "https://github.com/element-hq/dendrite/releases/tag/v${version}";
++    license = licenses.agpl3Plus;
+     maintainers = teams.matrix.members;
+     platforms = platforms.unix;
+   };

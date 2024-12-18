@@ -1,19 +1,17 @@
-From: "msanft" <msanft@users.noreply.github.com>
+From: "ZenithalHourlyRate" <ZenithalHourlyRate@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/repart-verity-store: small cleanup
-Date: Wed, 18 Dec 2024 15:24:00 +0000
-Message-ID: <365935.r2512155820@nixpkgs.nixlore.dev>
-In-Reply-To: <365935@nixpkgs.nixlore.dev>
-References: <365935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mill: 0.12.3 -> 0.12.4
+Date: Wed, 18 Dec 2024 15:40:28 +0000
+Message-ID: <366050.r2512199375@nixpkgs.nixlore.dev>
+In-Reply-To: <366050@nixpkgs.nixlore.dev>
+References: <366050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365935#pullrequestreview-2512155820
-X-GitHub-Login: msanft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366050#pullrequestreview-2512199375
+X-GitHub-Login: ZenithalHourlyRate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM!
-
-Reviewed-by: msanft <msanft@users.noreply.github.com>
+Reviewed-by: ZenithalHourlyRate <ZenithalHourlyRate@users.noreply.github.com>

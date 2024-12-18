@@ -1,132 +1,85 @@
-From: "Peter Waller" <p@pwaller.net>
+From: "ToyVo" <ToyVo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llvmPackages.tblgen: Fix 12/13/14 build
-Date: Wed, 18 Dec 2024 22:27:21 +0000
-Message-ID: <366355.patch.3fdf224de26f@nixpkgs.nixlore.dev>
-In-Reply-To: <366355@nixpkgs.nixlore.dev>
-References: <366355@nixpkgs.nixlore.dev>
+Subject: Build failure: Kanata (Debugging broken darwin build)
+Date: Wed, 18 Dec 2024 22:31:20 +0000
+Message-ID: <366356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366355/commits/3fdf224de26f559324cde0e0d38f0475fdb03359
-X-GitHub-Login: pwaller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/366356
+X-GitHub-Login: ToyVo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The original tblgen split landed before I was quite ready for it, so
-older versions of clang had not been tested.
+## Steps To Reproduce
 
-Reinstate them here.
+Steps to reproduce the behavior:
 
-* Apply patches from LLVM (aside for those from polly, because the
-  source tree is not present)
-* Apply the clang/gnu-install-dirs.patch patch to the clang tree.
-* Bracket the build targets with appropriate version checks so we don't
-  try to build non-existent things.
-* Bracket mlir-tblgen with >=16 to mirror the rest of mlir support.
+1. build kanata allowing broken packages
 
-Signed-off-by: Peter Waller <p@pwaller.net>
+## Build log
+
+Build Log
+```
+error: builder for '/nix/store/81gd4lr8a8698njby9cg2wh1akz269k7-kanata-1.7.0.drv' failed with exit code 101;
+       last 25 log lines:
+       >   HOST_CXX = Some("/nix/store/v39c0h6xv6hvki2k1bsyp5n090q8y2bp-clang-wrapper-16.0.6/bin/c++")
+       >   cargo:rerun-if-env-changed=CC_ENABLE_DEBUG_OUTPUT
+       >   cargo:rerun-if-env-changed=CRATE_CC_NO_DEFAULTS
+       >   CRATE_CC_NO_DEFAULTS = None
+       >   DEBUG = Some("false")
+       >   cargo:rerun-if-env-changed=CXXFLAGS_aarch64-apple-darwin
+       >   CXXFLAGS_aarch64-apple-darwin = None
+       >   cargo:rerun-if-env-changed=CXXFLAGS_aarch64_apple_darwin
+       >   CXXFLAGS_aarch64_apple_darwin = None
+       >   cargo:rerun-if-env-changed=HOST_CXXFLAGS
+       >   HOST_CXXFLAGS = None
+       >   cargo:rerun-if-env-changed=CXXFLAGS
+       >   CXXFLAGS = None
+       >   cargo:warning=In file included from c_src/driverkit.cpp:1:
+       >   cargo:warning=c_src/driverkit.hpp:28:14: fatal error: 'virtual_hid_device_driver.hpp' file not found
+       >   cargo:warning=    #include "virtual_hid_device_driver.hpp"
+       >   cargo:warning=             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+       >   cargo:warning=1 error generated.
+       >
+       >   --- stderr
+       >
+       >
+       >   error occurred: Command env -u IPHONEOS_DEPLOYMENT_TARGET "/nix/store/v39c0h6xv6hvki2k1bsyp5n090q8y2bp-clang-wrapper-16.0.6/bin/c++" "-Oz" "-ffunction-sections" "-fdata-sections" "-fPIC" "--target=arm64-apple-darwin" "-mmacosx-version-min=11.0" "-shared" "-std=c++2a" "-Wall" "-Wextra" "-w" "-fPIC" "-o" "/private/tmp/nix-build-kanata-1.7.0.drv-0/source/target/aarch64-apple-darwin/release/build/karabiner-driverkit-a5f6a7843c47c97b/out/5a8d0e5847def0b2-driverkit.o" "-c" "c_src/driverkit.cpp" with args "c++" did not execute successfully (status code exit status: 1).
+       >
+       >
+       For full logs, run 'nix log /nix/store/81gd4lr8a8698njby9cg2wh1akz269k7-kanata-1.7.0.drv'.
+```
+## Additional context
+
+The build failure is caused by a failure to compile [karabiner-driverkit](https://github.com/Psych3r/driverkit) [here](https://github.com/psych3r/driverkit/blob/main/c_src/driverkit.hpp#L28)
+[This is the source of the file that cannot be found](https://github.com/pqrs-org/Karabiner-DriverKit-VirtualHIDDevice/blob/main/include/pqrs/karabiner/driverkit/virtual_hid_device_driver.hpp)
+There are nix related issues [here](https://github.com/psych3r/driverkit/issues/3), and [here](https://github.com/jtroo/kanata/issues/1209)
+
+## Metadata
+
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 24.2.0, macOS 15.2`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.22.4`
+ - channels(CollinDie): `"darwin"`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/nix/store/d8db0cwn7dsnr7vd4xzj3jlw0s6sja8x-source`
+
+## Notify maintainers
+
+@bmanuel
+
 ---
- .../compilers/llvm/common/default.nix         | 12 +++++-
- .../compilers/llvm/common/tblgen.nix          | 42 ++++++++++++++-----
- 2 files changed, 43 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/compilers/llvm/common/default.nix b/pkgs/development/compilers/llvm/common/default.nix
-index 227f8db5f652..c56a8fee1476 100644
---- a/pkgs/development/compilers/llvm/common/default.nix
-+++ b/pkgs/development/compilers/llvm/common/default.nix
-@@ -515,7 +515,17 @@ let
-       # we need to reintroduce `outputSpecified` to get the expected behavior e.g. of lib.get*
-       llvm = tools.libllvm;
- 
--      tblgen = callPackage ./tblgen.nix { };
-+      tblgen = callPackage ./tblgen.nix {
-+        patches = builtins.filter
-+          # Crude method to drop polly patches if present, they're not needed for tblgen.
-+          (p: (!lib.hasInfix "-polly" p)) tools.libllvm.patches;
-+        clangPatches = [
-+          # Would take tools.libclang.patches, but this introduces a cycle due
-+          # to replacements depending on the llvm outpath (e.g. the LLVMgold patch).
-+          # So take the only patch known to be necessary.
-+          (metadata.getVersionFile "clang/gnu-install-dirs.patch")
-+        ];
-+      };
- 
-       libclang = callPackage ./clang {
-         patches =
-diff --git a/pkgs/development/compilers/llvm/common/tblgen.nix b/pkgs/development/compilers/llvm/common/tblgen.nix
-index fe213e00b847..49cbcb0af2ca 100644
---- a/pkgs/development/compilers/llvm/common/tblgen.nix
-+++ b/pkgs/development/compilers/llvm/common/tblgen.nix
-@@ -12,6 +12,7 @@
-   src ? null,
-   stdenv,
-   version,
-+  clangPatches,
- }:
- 
- let
-@@ -60,6 +61,17 @@ let
-     src = src';
-     sourceRoot = "${src.name}/llvm";
- 
-+    postPatch = ''
-+      (
-+        cd ../clang
-+        chmod u+rwX -R .
-+        for p in ${toString clangPatches}
-+        do
-+          patch -p1 < $p
-+        done
-+      )
-+    '';
-+
-     nativeBuildInputs = [
-       cmake
-       ninja
-@@ -69,12 +81,16 @@ let
-     cmakeFlags = [
-       # Projects with tablegen-like tools.
-       "-DLLVM_ENABLE_PROJECTS=${
--        lib.concatStringsSep ";" [
--          "llvm"
--          "clang"
--          "clang-tools-extra"
--          "mlir"
--        ]
-+        lib.concatStringsSep ";" (
-+          [
-+            "llvm"
-+            "clang"
-+            "clang-tools-extra"
-+          ]
-+          ++ lib.optionals (lib.versionAtLeast release_version "16") [
-+            "mlir"
-+          ]
-+        )
-       }"
-     ] ++ devExtraCmakeFlags;
- 
-@@ -82,13 +98,19 @@ let
-     ninjaFlags =
-       [
-         "clang-tblgen"
--        "clang-tidy-confusable-chars-gen"
-         "llvm-tblgen"
-+      ]
-+      ++ lib.optionals (lib.versionAtLeast release_version "15") [
-+        "clang-tidy-confusable-chars-gen"
-+      ]
-+      ++ lib.optionals (lib.versionAtLeast release_version "16") [
-         "mlir-tblgen"
-       ]
--      ++ lib.optionals (lib.versionOlder release_version "20") [
--        "clang-pseudo-gen" # Removed in LLVM 20 @ ed8f78827895050442f544edef2933a60d4a7935.
--      ];
-+      ++
-+        lib.optionals ((lib.versionAtLeast release_version "15") && (lib.versionOlder release_version "20"))
-+          [
-+            "clang-pseudo-gen" # Removed in LLVM 20 @ ed8f78827895050442f544edef2933a60d4a7935.
-+          ];
- 
-     installPhase = ''
-       mkdir -p $out
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/366356

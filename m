@@ -1,34 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libffcall: 2.4 -> 2.5
-Date: Wed, 18 Dec 2024 22:01:49 +0000
-Message-ID: <361990.c2552347948@nixpkgs.nixlore.dev>
-In-Reply-To: <361990@nixpkgs.nixlore.dev>
-References: <361990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs_22: 22.11.0 -> 22.12.0
+Date: Wed, 18 Dec 2024 22:24:32 +0000
+Message-ID: <361565.r2512980694@nixpkgs.nixlore.dev>
+In-Reply-To: <361565@nixpkgs.nixlore.dev>
+References: <361565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361990#issuecomment-2552347948
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361565#pullrequestreview-2512980694
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+nodejs_22 builds when rebased onto staging-next
 
-Command: `nixpkgs-review pr 361990`
-
----
-### `aarch64-darwin`
-
-  :fast_forward: 2 packages marked as broken and skipped:
-
-- liblapin
-- liblapin.dev
-
-  :white_check_mark: 4 packages built:
-
-- libffcall
-- libffcall.dev
-- libffcall.doc
-- libffcall.man
+Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>

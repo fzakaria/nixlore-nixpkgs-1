@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] groovy: 4.0.23 -> 4.0.24
-Date: Wed, 18 Dec 2024 02:58:45 +0000
-Message-ID: <362038.merged.1734490725@nixpkgs.nixlore.dev>
-In-Reply-To: <362038@nixpkgs.nixlore.dev>
-References: <362038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] magic-vlsi: 8.3.501 -> 8.3.505
+Date: Wed, 18 Dec 2024 03:09:15 +0000
+Message-ID: <362035.merged.1734491355@nixpkgs.nixlore.dev>
+In-Reply-To: <362035@nixpkgs.nixlore.dev>
+References: <362035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362038
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362035
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4a73451003144e389e7dd3543ce763eb19b06784.
+Merged into master as a35206781ed6242f1d676f19ec509c003a06cfcf.

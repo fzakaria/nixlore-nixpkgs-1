@@ -1,15 +1,19 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "fladenbrotic" <fladenbrotic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kotlin: 2.0.0 -> 2.1.0
-Date: Sat, 14 Dec 2024 17:37:57 +0000
-Message-ID: <332817.closed.1734197877@nixpkgs.nixlore.dev>
-In-Reply-To: <332817@nixpkgs.nixlore.dev>
-References: <332817@nixpkgs.nixlore.dev>
+Subject: Re: digiKam can't find exiftool
+Date: Wed, 18 Dec 2024 06:37:24 +0000
+Message-ID: <332561.c2550475619@nixpkgs.nixlore.dev>
+In-Reply-To: <332561@nixpkgs.nixlore.dev>
+References: <332561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332817
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332561#issuecomment-2550475619
+X-GitHub-Login: fladenbrotic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> I encountered the same problem in digikam 8.5.0. How can I solve it?
+
+In my case the exiftool was indeed not installed.
+in case of Debian you need to do 
+`sudo apt install libimage-exiftool-perl`

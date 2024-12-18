@@ -1,23 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Echo1429" <Echo1429@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] frr: 10.1 -> 10.2.1, libyang: 2.1.148 -> 3.4.2
-Date: Wed, 18 Dec 2024 18:36:08 +0000
-Message-ID: <365164.rc1890677009@nixpkgs.nixlore.dev>
-In-Reply-To: <365164.rc1885677437@nixpkgs.nixlore.dev>
-References: <365164@nixpkgs.nixlore.dev> <365164.rc1885677437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Add default.nix for nemodex-usb-flasher
+Date: Wed, 18 Dec 2024 18:40:34 +0000
+Message-ID: <365124.c2552025343@nixpkgs.nixlore.dev>
+In-Reply-To: <365124@nixpkgs.nixlore.dev>
+References: <365124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365164#discussion_r1890677009
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365124#issuecomment-2552025343
+X-GitHub-Login: Echo1429
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fr/frr/package.nix b/pkgs/by-name/fr/frr/package.nix
-> @@ -86,23 +85,15 @@ lib.warnIf (!(stdenv.buildPlatform.canExecute stdenv.hostPlatform))
->  
->  stdenv.mkDerivation (finalAttrs: {
->    pname = "frr";
-> -  version = "10.1";
-> +  version = "10.2";
-
-Done.
+@pyrox0 I need help resolving issues with this pull request so that it can be merged when appropriate. This is my first package submission and I am unsure what some of the fails mean, or how I should correct them. I was unsure how else to draw attention to this pull request, but I tagged you because you had commented on my last one. Do you think you could help, or do you know of anyone who could? Thanks!

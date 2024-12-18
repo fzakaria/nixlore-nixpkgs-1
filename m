@@ -1,42 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mergify" <mergify@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] argc: 1.21.1 -> 1.22.0
-Date: Wed, 18 Dec 2024 20:25:19 +0000
-Message-ID: <366309.patch.0bcf3d7e2f98@nixpkgs.nixlore.dev>
-In-Reply-To: <366309@nixpkgs.nixlore.dev>
-References: <366309@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] merge queue: embarking master (dd1a79b) and [#352960 + #366128] together
+Date: Wed, 18 Dec 2024 20:25:34 +0000
+Message-ID: <366310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366309/commits/0bcf3d7e2f98d5d08ad7af44cd49bff2d5f519f8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366310
+X-GitHub-Login: mergify
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ar/argc/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+**✨ Merge queue reset: an external action moved the base branch head to fb9ff5684ddeeb01dbb7d43fd854b9979a2fc44e. The pull request [[#352960](/NixOS/nixpkgs/pull/352960) + [#366128](/NixOS/nixpkgs/pull/366128)] has been re-embarked. ✨**
 
-diff --git a/pkgs/by-name/ar/argc/package.nix b/pkgs/by-name/ar/argc/package.nix
-index cbb39455c1c1..7b9f0cc589a1 100644
---- a/pkgs/by-name/ar/argc/package.nix
-+++ b/pkgs/by-name/ar/argc/package.nix
-@@ -14,16 +14,16 @@ let
- in
- rustPlatform.buildRustPackage rec {
-   pname = "argc";
--  version = "1.21.1";
-+  version = "1.22.0";
- 
-   src = fetchFromGitHub {
-     owner = "sigoden";
-     repo = "argc";
-     rev = "v${version}";
--    hash = "sha256-76QWVERWnA9tZoymEdQUlaHedLmo68rIlab1UFsVWtc=";
-+    hash = "sha256-sviGDwxbCBsNY5viV7Qim6B/COd1Uz0Wj/6n/Ge+A50=";
-   };
- 
--  cargoHash = "sha256-MzwIdsrSgKdHZ4AyLv4ofApxJN1DgXywyVAYLMPabwY=";
-+  cargoHash = "sha256-xGL2degbWauMi+BPGQgYvza6SiIRQxE4KZ0jMOMec7M=";
- 
-   nativeBuildInputs = [ installShellFiles ] ++ lib.optional (!canExecuteHost) buildPackages.argc;
- 
+Branch **master** (dd1a79b) and [[#352960](/NixOS/nixpkgs/pull/352960) + [#366128](/NixOS/nixpkgs/pull/366128)] are embarked together for merge.
+
+This pull request has been created by Mergify to speculatively check the mergeability of [[#352960](/NixOS/nixpkgs/pull/352960) + [#366128](/NixOS/nixpkgs/pull/366128)].
+You don't need to do anything. Mergify will close this pull request automatically when it is complete.
+
+**Required conditions of queue** `default` **for merge:**
+
+- [ ] `check-success=Attributes`
+- [ ] `check-success=Check`
+- [ ] `check-success=Outpaths (aarch64-darwin)`
+- [ ] `check-success=Outpaths (aarch64-linux)`
+- [ ] `check-success=Outpaths (x86_64-darwin)`
+- [ ] `check-success=Outpaths (x86_64-linux)`
+- [ ] `check-success=Process`
+- [ ] `check-success=Request`
+- [ ] `check-success=editorconfig-check`
+- [ ] `check-success=label-pr`
+- [ ] `check-success=nix-files-parseable-check`
+- [ ] `check-success=nixfmt-check`
+- [ ] `check-success=nixpkgs-vet`
+
+**Required conditions to stay in the queue:** None
+```yaml
+---
+previous_failed_batches: []
+pull_requests:
+  - number: 352960
+  - number: 366128
+...
+
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/366310
+base-commit: dd1a79b6a947809a86fd1abfc81b09d5e2f8d43e

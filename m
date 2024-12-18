@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "thornycrackers" <thornycrackers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] schemacrawler: 16.22.3 -> 16.23.2
-Date: Wed, 18 Dec 2024 20:33:17 +0000
-Message-ID: <363208.merged.1734553997@nixpkgs.nixlore.dev>
-In-Reply-To: <363208@nixpkgs.nixlore.dev>
-References: <363208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.sphinx-intl: 2.3.0 -> 2.3.1
+Date: Wed, 18 Dec 2024 21:12:55 +0000
+Message-ID: <363332.r2512872511@nixpkgs.nixlore.dev>
+In-Reply-To: <363332@nixpkgs.nixlore.dev>
+References: <363332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363208
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363332#pullrequestreview-2512872511
+X-GitHub-Login: thornycrackers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b3f70d42bc529cef99c32eea1aed52c023c65995.
+Approved.
+
+Built and ran fine locally
+
+Reviewed-by: thornycrackers <thornycrackers@users.noreply.github.com>

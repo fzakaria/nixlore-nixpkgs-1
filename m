@@ -1,45 +1,57 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] temporal-cli: 1.1.1 -> 1.1.2
-Date: Wed, 18 Dec 2024 13:13:05 +0000
-Message-ID: <366149@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] temporal-cli: 1.1.1 -> 1.1.2
+Date: Wed, 18 Dec 2024 13:13:06 +0000
+Message-ID: <366149.patch.f2d2d4eeba97@nixpkgs.nixlore.dev>
+In-Reply-To: <366149@nixpkgs.nixlore.dev>
+References: <366149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366149
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366149/commits/f2d2d4eeba973fb1a3a5b7ed650e929420afea5b
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/te/temporal-cli/package.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/366149
-base-commit: e2071b889029047c62d587c1b51689ea9a782e68
+diff --git a/pkgs/by-name/te/temporal-cli/package.nix b/pkgs/by-name/te/temporal-cli/package.nix
+index e1237e95ddce..d83ada41b6ae 100644
+--- a/pkgs/by-name/te/temporal-cli/package.nix
++++ b/pkgs/by-name/te/temporal-cli/package.nix
+@@ -8,11 +8,11 @@
+ }:
+ 
+ let
+-  metaCommon = with lib; {
++  metaCommon = {
+     description = "Command-line interface for running Temporal Server and interacting with Workflows, Activities, Namespaces, and other parts of Temporal";
+     homepage = "https://docs.temporal.io/cli";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ aaronjheng ];
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ aaronjheng ];
+   };
+ 
+   overrideModAttrs = old: {
+@@ -24,16 +24,16 @@ let
+ 
+   tctl-next = buildGoModule rec {
+     pname = "tctl-next";
+-    version = "1.1.1";
++    version = "1.1.2";
+ 
+     src = fetchFromGitHub {
+       owner = "temporalio";
+       repo = "cli";
+       rev = "v${version}";
+-      hash = "sha256-KDJtCqx9Yp/zhutSElFveWYAKwJCckiM9k3FOtYTlLo=";
++      hash = "sha256-7wURMdi357w5S4s909PTUZanRzFyWM588DMY7iYWP88=";
+     };
+ 
+-    vendorHash = "sha256-Vur3e6olkC0Ewz/RDZe2AIpcIs5GqeVgJa+KO9g8X7o=";
++    vendorHash = "sha256-umGwew8RwewlYJQD1psYSd9bu67cPEiHBJkQRJGjyGY=";
+ 
+     inherit overrideModAttrs;
+ 

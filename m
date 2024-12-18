@@ -1,27 +1,22 @@
-From: "wrvsrx" <wrvsrx@users.noreply.github.com>
+From: "DSeeLP" <DSeeLP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] twitch-hls-client: init at 1.3.13
-Date: Wed, 18 Dec 2024 05:26:56 +0000
-Message-ID: <365656.rc1889636187@nixpkgs.nixlore.dev>
-In-Reply-To: <365656.rc1888800628@nixpkgs.nixlore.dev>
-References: <365656@nixpkgs.nixlore.dev> <365656.rc1888800628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/podman: use nftables as firewall driver when enabled
+Date: Wed, 18 Dec 2024 05:27:37 +0000
+Message-ID: <365847.rc1889636647@nixpkgs.nixlore.dev>
+In-Reply-To: <365847.rc1889130801@nixpkgs.nixlore.dev>
+References: <365847@nixpkgs.nixlore.dev> <365847.rc1889130801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365656#discussion_r1889636187
-X-GitHub-Login: wrvsrx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365847#discussion_r1889636647
+X-GitHub-Login: DSeeLP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tw/twitch-hls-client/package.nix b/pkgs/by-name/tw/twitch-hls-client/package.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +    hash = "sha256-ja2pFmJNFfNMaNlkgvfxCFYyuVup6CgIEhnbzyk/kro=";
-> +  };
-> +
-> +  cargoHash = "sha256-XL/LSEhWZB7p9wgisKcGWDknEvNNFje5WLQazS1730o=";
-> +
-> +  buildInputs = lib.optionals stdenv.isDarwin [
-> +    darwin.apple_sdk.frameworks.Security
-> +  ];
+> diff --git a/pkgs/by-name/po/podman/package.nix b/pkgs/by-name/po/podman/package.nix
+> @@ -46,6 +47,7 @@ let
+>        util-linux
+>        iptables
+>        iproute2
+> +      nftables
 
-I'm not a maintainer of the package. Maybe you want to @ another person?
+I think it is appropriate here because iptables is also added here

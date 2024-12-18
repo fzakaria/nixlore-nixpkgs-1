@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: AHK_X11
-Date: Wed, 18 Dec 2024 21:03:50 +0000
-Message-ID: <279323.closed.1734555830@nixpkgs.nixlore.dev>
-In-Reply-To: <279323@nixpkgs.nixlore.dev>
-References: <279323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] retroshare: 0.6.6 -> 0.6.7.2, split into retroshare-service and retroshare-gui
+Date: Wed, 18 Dec 2024 23:52:17 +0000
+Message-ID: <279489.closed.1734565937@nixpkgs.nixlore.dev>
+In-Reply-To: <279489@nixpkgs.nixlore.dev>
+References: <279489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279323
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279489
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.

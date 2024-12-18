@@ -1,15 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tailwindcss: 3.4.16 -> 3.4.17
-Date: Wed, 18 Dec 2024 01:01:45 +0000
-Message-ID: <366022.merged.1734483705@nixpkgs.nixlore.dev>
-In-Reply-To: <366022@nixpkgs.nixlore.dev>
-References: <366022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pgbackrest: 2.54.0 -> 2.54.1
+Date: Wed, 18 Dec 2024 01:06:51 +0000
+Message-ID: <365759.merged.1734484011@nixpkgs.nixlore.dev>
+In-Reply-To: <365759@nixpkgs.nixlore.dev>
+References: <365759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366022
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365759
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 44533cbec72f1c082658cdb231371de95ca20794.
+Merged into master as 9fea9f4fb782ba0666170fa2d0d6b767a8ffe161.

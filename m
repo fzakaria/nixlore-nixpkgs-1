@@ -1,15 +1,26 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages.libcxx: use hasSharedLibraries instead of isStatic
-Date: Wed, 18 Dec 2024 15:31:03 +0000
-Message-ID: <362848.c2551625162@nixpkgs.nixlore.dev>
-In-Reply-To: <362848@nixpkgs.nixlore.dev>
-References: <362848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vitess: 21.0.0 -> 21.0.1
+Date: Wed, 18 Dec 2024 15:33:57 +0000
+Message-ID: <362944.c2551632359@nixpkgs.nixlore.dev>
+In-Reply-To: <362944@nixpkgs.nixlore.dev>
+References: <362944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362848#issuecomment-2551625162
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362944#issuecomment-2551632359
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, I see! So really we should basically always be checking hasSharedLibraries instead of isStatic?
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 362944`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vitess

@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab-timelogs: 0.4.0 -> 0.5.0
-Date: Wed, 18 Dec 2024 14:18:24 +0000
-Message-ID: <366047.c2551439964@nixpkgs.nixlore.dev>
-In-Reply-To: <366047@nixpkgs.nixlore.dev>
-References: <366047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vault-unseal: 0.6.0 -> 0.7.0
+Date: Wed, 18 Dec 2024 14:20:04 +0000
+Message-ID: <366044.r2511980798@nixpkgs.nixlore.dev>
+In-Reply-To: <366044@nixpkgs.nixlore.dev>
+References: <366044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366047#issuecomment-2551439964
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366044#pullrequestreview-2511980798
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-24.11 with exitcode 1
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

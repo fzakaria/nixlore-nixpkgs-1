@@ -1,15 +1,19 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "coonce" <coonce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] seatd: 0.8.0 -> 0.9.1
-Date: Wed, 18 Dec 2024 16:56:36 +0000
-Message-ID: <361026.c2551832703@nixpkgs.nixlore.dev>
-In-Reply-To: <361026@nixpkgs.nixlore.dev>
-References: <361026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] jellyseerr: 1.9.2 -> 2.1.0
+Date: Wed, 18 Dec 2024 17:26:06 +0000
+Message-ID: <360844.c2551891902@nixpkgs.nixlore.dev>
+In-Reply-To: <360844@nixpkgs.nixlore.dev>
+References: <360844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361026#issuecomment-2551832703
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360844#issuecomment-2551891902
+X-GitHub-Login: coonce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This has [broken](https://hydra.nixos.org/build/281310951/nixlog/20) the phosh NixOS test.  cc @masipcat @zhaofengli
+Sorry about all the force-pushes. I've not done many PRs, so bear with me! :) I think rebasing on nixpkgs/master caused the non-fast-forward...
+
+Anyway, the suggestions sound great - it would be nice to be able to run via command line as well. 
+
+I added `configDir` and `dataDir` to match Jellyfin, but maybe Jellyseerr doesn't need both?

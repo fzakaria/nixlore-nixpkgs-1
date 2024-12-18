@@ -1,15 +1,29 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpg123: 1.32.9 -> 1.32.10
-Date: Wed, 18 Dec 2024 18:09:50 +0000
-Message-ID: <365304.merged.1734545390@nixpkgs.nixlore.dev>
-In-Reply-To: <365304@nixpkgs.nixlore.dev>
-References: <365304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] frr: 10.1 -> 10.2.1, libyang: 2.1.148 -> 3.4.2
+Date: Wed, 18 Dec 2024 18:33:54 +0000
+Message-ID: <365164.rc1890674619@nixpkgs.nixlore.dev>
+In-Reply-To: <365164.rc1885677208@nixpkgs.nixlore.dev>
+References: <365164@nixpkgs.nixlore.dev> <365164.rc1885677208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365304
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365164#discussion_r1890674619
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 9989ed9501ab8d729e1814982b2fb5e135115333.
+> diff --git a/pkgs/by-name/fr/frr/package.nix b/pkgs/by-name/fr/frr/package.nix
+> @@ -86,23 +85,15 @@ lib.warnIf (!(stdenv.buildPlatform.canExecute stdenv.hostPlatform))
+> [...]
+>      rev = "${finalAttrs.pname}-${finalAttrs.version}";
+> -    hash = "sha256-pmFdxL8QpyXvpX2YiSOZ+KIoNaj1OOH6/qnVAWZLE9s=";
+> +    hash = "sha256-X0pyV7pvFcSyrBM2c3wQyBfGoZBtTBB31zIJoyBKEsY=";
+>    };
+>  
+> -  patches = [
+> -    (fetchpatch {
+> -      name = "CVE-2024-44070.patch";
+
+10.2 has the patch https://github.com/FRRouting/frr/commit/3d56a1b4387c759b2c943e41d312ae0e6a7160b9
+
+This specific commit is not present because it was backported to older versions.

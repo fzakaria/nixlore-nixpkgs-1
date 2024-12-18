@@ -1,27 +1,27 @@
 From: "JohnMolotov" <JohnMolotov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] qqsp: init at 1.9, qsp: init at 0-unstable-2024-11-27
-Date: Tue, 17 Dec 2024 23:58:45 +0000
-Message-ID: <363124.rc1889395307@nixpkgs.nixlore.dev>
-In-Reply-To: <363124.rc1888314919@nixpkgs.nixlore.dev>
-References: <363124@nixpkgs.nixlore.dev> <363124.rc1888314919@nixpkgs.nixlore.dev>
+Date: Wed, 18 Dec 2024 00:00:10 +0000
+Message-ID: <363124.rc1889396099@nixpkgs.nixlore.dev>
+In-Reply-To: <363124.rc1888316765@nixpkgs.nixlore.dev>
+References: <363124@nixpkgs.nixlore.dev> <363124.rc1888316765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363124#discussion_r1889395307
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363124#discussion_r1889396099
 X-GitHub-Login: JohnMolotov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/qq/qqsp/package.nix b/pkgs/by-name/qq/qqsp/package.nix
-> @@ -0,0 +1,54 @@
+> diff --git a/pkgs/by-name/qs/qsp/package.nix b/pkgs/by-name/qs/qsp/package.nix
+> @@ -0,0 +1,32 @@
 > [...]
-> +    for i in 16 24 32 48 64 96 128 256 512; do
-> +      mkdir -p $out/share/icons/''${i}x$i/apps
-> +      rsvg-convert -w $i -h $i -f png $src/icons/qsp-logo-vector.svg -o $out/share/icons/''${i}x$i/apps/qsp.png
-> +    done
-> +  '';
+> +    pkg-config
+> +  ];
+> +  cmakeFlags = [
+> +    "-DCMAKE_BUILD_TYPE=Release"
+> +    "-DUSE_INSTALLED_ONIGURUMA=ON"
+> +  ];
 > +  meta = {
-> +    description = "Qt Quest Soft Player";
-> +    license = lib.licenses.mit;
+> +    description = "QuestSoft game engine";
 
-Is the git good enough for homepage? It doesn't have an official website as far as I know, just the git and some unofficial posts on external forums/wikis.
+Added homepage and platforms. It doesn't have a main program as it's a library.

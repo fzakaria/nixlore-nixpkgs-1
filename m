@@ -1,15 +1,19 @@
-From: "codgician" <codgician@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dendrite: 0.13.8 -> 0.14.0
-Date: Wed, 18 Dec 2024 12:26:09 +0000
-Message-ID: <366129.c2551191810@nixpkgs.nixlore.dev>
-In-Reply-To: <366129@nixpkgs.nixlore.dev>
-References: <366129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trufflehog: 3.85.0 -> 3.87.0
+Date: Wed, 18 Dec 2024 12:26:33 +0000
+Message-ID: <366111.r2511684727@nixpkgs.nixlore.dev>
+In-Reply-To: <366111@nixpkgs.nixlore.dev>
+References: <366111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366129#issuecomment-2551191810
-X-GitHub-Login: codgician
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366111#pullrequestreview-2511684727
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build dendrite
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

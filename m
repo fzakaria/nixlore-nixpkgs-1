@@ -1,47 +1,182 @@
-From: "xokdvium" <xokdvium@users.noreply.github.com>
+From: "Sergei Zimmerman" <145775305+xokdvium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] manaplus: fix build, disable internalsdlgfx, move to by-name
-Date: Wed, 18 Dec 2024 22:17:10 +0000
-Message-ID: <366351@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] manaplus: fix build
+Date: Wed, 18 Dec 2024 22:17:11 +0000
+Message-ID: <366351.patch.2e7d7a72a158@nixpkgs.nixlore.dev>
+In-Reply-To: <366351@nixpkgs.nixlore.dev>
+References: <366351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366351
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366351/commits/2e7d7a72a15863499c979d06db0fa9e1b4bace74
 X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes https://github.com/NixOS/nixpkgs/issues/354289
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ ...ibxml2-const-ptr-and-missing-include.patch | 25 ++++++++++++
+ .../manaplus/0002-missing-ctime-include.patch | 30 ++++++++++++++
+ pkgs/games/manaplus/default.nix               | 39 ++++++++++++-------
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 4 files changed, 82 insertions(+), 14 deletions(-)
+ create mode 100644 pkgs/games/manaplus/0001-libxml2-const-ptr-and-missing-include.patch
+ create mode 100644 pkgs/games/manaplus/0002-missing-ctime-include.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/366351
-base-commit: 4168283a5b23ead5fe0e823195a42e66f1f25392
+diff --git a/pkgs/games/manaplus/0001-libxml2-const-ptr-and-missing-include.patch b/pkgs/games/manaplus/0001-libxml2-const-ptr-and-missing-include.patch
+new file mode 100644
+index 000000000000..2d31c730dddc
+--- /dev/null
++++ b/pkgs/games/manaplus/0001-libxml2-const-ptr-and-missing-include.patch
+@@ -0,0 +1,25 @@
++diff --git a/src/utils/dumplibs.cpp b/src/utils/dumplibs.cpp
++index 4215d6183..2d410f150 100644
++--- a/src/utils/dumplibs.cpp
+++++ b/src/utils/dumplibs.cpp
++@@ -140,7 +140,7 @@ void dumpLibs()
++     LIBXML_TEST_VERSION
++ #endif  // LIBXML_TEST_VERSION
++ #ifdef ENABLE_LIBXML
++-    const char **xmlVersion = __xmlParserVersion();
+++    const char * const *xmlVersion = __xmlParserVersion();
++     if (xmlVersion != nullptr)
++         logger->log(" libxml2: %s", *xmlVersion);
++ #endif  // ENABLE_LIBXML
++diff --git a/src/utils/xml/libxml.inc b/src/utils/xml/libxml.inc
++index c60abd095..cf4c845a9 100644
++--- a/src/utils/xml/libxml.inc
+++++ b/src/utils/xml/libxml.inc
++@@ -24,6 +24,7 @@
++ 
++ #ifdef ENABLE_LIBXML
++ 
+++#include <libxml/parser.h>
++ #include <libxml/xmlwriter.h>
++ 
++ __XML_XMLWRITER_H__
+diff --git a/pkgs/games/manaplus/0002-missing-ctime-include.patch b/pkgs/games/manaplus/0002-missing-ctime-include.patch
+new file mode 100644
+index 000000000000..1b3b0d385758
+--- /dev/null
++++ b/pkgs/games/manaplus/0002-missing-ctime-include.patch
+@@ -0,0 +1,30 @@
++diff --git a/src/progs/dyecmd/client.cpp b/src/progs/dyecmd/client.cpp
++index 6321da0d2..bb655519b 100644
++--- a/src/progs/dyecmd/client.cpp
+++++ b/src/progs/dyecmd/client.cpp
++@@ -86,9 +86,7 @@ PRAGMA48(GCC diagnostic pop)
++ #include <sys/time.h>
++ #include "fs/specialfolder.h"
++ #undef ERROR
++-#endif  // WIN32
++-
++-#ifdef __clang__
+++#else
++ #include <ctime>
++ #endif  // __clang__
++ 
++diff --git a/src/resources/wallpaper.cpp b/src/resources/wallpaper.cpp
++index 2df412b7d..1658e3d4a 100644
++--- a/src/resources/wallpaper.cpp
+++++ b/src/resources/wallpaper.cpp
++@@ -37,9 +37,7 @@
++ 
++ #ifdef WIN32
++ #include <sys/time.h>
++-#endif  // WIN32
++-
++-#ifdef __clang__
+++#else
++ #include <ctime>
++ #endif  // __clang__
++ 
+diff --git a/pkgs/games/manaplus/default.nix b/pkgs/games/manaplus/default.nix
+index 865a027503e9..6696826436c4 100644
+--- a/pkgs/games/manaplus/default.nix
++++ b/pkgs/games/manaplus/default.nix
+@@ -1,7 +1,7 @@
+ {
+   stdenv,
+   lib,
+-  fetchurl,
++  fetchFromGitLab,
+   SDL2,
+   SDL2_image,
+   SDL2_ttf,
+@@ -17,35 +17,48 @@
+   libGL,
+   autoreconfHook,
+ }:
+-stdenv.mkDerivation rec {
++
++stdenv.mkDerivation (finalAttrs: {
+   pname = "manaplus";
+-  version = "2.1.3.17";
++  version = "2.1.3.17-unstable-2024-08-15";
+ 
+-  src = fetchurl {
+-    url = "https://download.evolonline.org/manaplus/download/${version}/manaplus-${version}.tar.xz";
+-    sha256 = "sha256-6NFqxUjEAp7aiIScyTOFh2tT7PfuTCKH1vTgPpTm+j0=";
++  src = fetchFromGitLab {
++    owner = "manaplus";
++    repo = "manaplus";
++    rev = "40ebe02e81b34f5b02ea682d2d470a20e7e63cfc";
++    sha256 = "sha256-OVmCqK8undrBKgY5bB2spezmYwWXnmrPlSpV5euortc=";
+   };
+ 
++  patches = [
++    # https://gitlab.com/manaplus/manaplus/-/issues/33
++    ./0001-libxml2-const-ptr-and-missing-include.patch
++    # https://gitlab.com/manaplus/manaplus/-/issues/32
++    ./0002-missing-ctime-include.patch
++  ];
++
+   nativeBuildInputs = [
++    SDL2
+     autoreconfHook
+     pkg-config
+   ];
+ 
+   buildInputs = [
+     SDL2
++    SDL2_gfx
+     SDL2_image
+-    SDL2_ttf
+     SDL2_mixer
+     SDL2_net
+-    SDL2_gfx
+-    zlib
+-    physfs
++    SDL2_ttf
+     curl
+-    libxml2
+-    libpng
+     libGL
++    libpng
++    libxml2
++    physfs
++    zlib
+   ];
+ 
++  strictDeps = true;
++
+   configureFlags = [
+     "--with-sdl2"
+     "--without-dyecmd"
+@@ -60,4 +73,4 @@ stdenv.mkDerivation rec {
+     license = lib.licenses.gpl2Plus;
+     broken = stdenv.hostPlatform.isDarwin;
+   };
+-}
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d06a95254e4d..d6154119914d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16772,7 +16772,7 @@ with pkgs;
+     openjfx = openjfx21;
+   };
+ 
+-  manaplus = callPackage ../games/manaplus { stdenv = gcc11Stdenv; };
++  manaplus = callPackage ../games/manaplus { };
+ 
+   mindustry-wayland = callPackage ../by-name/mi/mindustry/package.nix {
+     enableWayland = true;

@@ -1,40 +1,15 @@
-From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] discord-development: 0.0.54 -> 0.0.56
-Date: Wed, 18 Dec 2024 21:36:22 +0000
-Message-ID: <366340.patch.74f4f2797eab@nixpkgs.nixlore.dev>
-In-Reply-To: <366340@nixpkgs.nixlore.dev>
-References: <366340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eza: 0.20.12 -> 0.20.13
+Date: Wed, 18 Dec 2024 21:37:39 +0000
+Message-ID: <366243.merged.1734557859@nixpkgs.nixlore.dev>
+In-Reply-To: <366243@nixpkgs.nixlore.dev>
+References: <366243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366340/commits/74f4f2797eab407e46adefbe80d881f7cdcc0340
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366243
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/discord/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
-index 8eb160d18938..11f0059d6ae5 100644
---- a/pkgs/applications/networking/instant-messengers/discord/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
-@@ -12,7 +12,7 @@ let
-         stable = "0.0.78";
-         ptb = "0.0.124";
-         canary = "0.0.549";
--        development = "0.0.54";
-+        development = "0.0.56";
-       }
-     else
-       {
-@@ -38,7 +38,7 @@ let
-       };
-       development = fetchurl {
-         url = "https://development.dl2.discordapp.net/apps/linux/${version}/discord-development-${version}.tar.gz";
--        hash = "sha256-3Qhysb7QFE7W4nqAHffgz9hbud6n6PGcGN6xGBmD6ow=";
-+        hash = "sha256-pxoFT1P/F/0Mhy5sECZlzIxrHK+/Y8Sy5BvgvNYRfM4=";
-       };
-     };
-     x86_64-darwin = {
+Merged into master as 1af8300a2de7019bcd46767d13b9616a737c58ec.

@@ -1,15 +1,20 @@
-From: "mergify" <mergify@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] merge queue: embarking master (4c40a63) and [#352960 + #366128] together
-Date: Wed, 18 Dec 2024 19:23:53 +0000
-Message-ID: <366265.c2552101329@nixpkgs.nixlore.dev>
-In-Reply-To: <366265@nixpkgs.nixlore.dev>
-References: <366265@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] mmctl: 9.11.5 -> 9.11.6
+Date: Wed, 18 Dec 2024 19:24:05 +0000
+Message-ID: <366267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366265#issuecomment-2552101329
-X-GitHub-Login: mergify
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366267
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge queue reset: an external action moved the base branch head to 73d3b5a7cbb6cadff24042f095271c80a86db0fa
+Bot-based backport to `release-24.11`, triggered by a label in #364002.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/366267
+base-commit: 2b50b618cbaca65bd38a85ce53b31c0e1de5f3f0

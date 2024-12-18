@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/31] python312Packages.mypy-boto3-rds: 1.35.72 -> 1.35.82
-Date: Wed, 18 Dec 2024 22:20:08 +0000
-Message-ID: <366352.patch.8af229f06365@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/31] python312Packages.mypy-boto3-resiliencehub: 1.35.67 -> 1.35.84
+Date: Wed, 18 Dec 2024 22:20:09 +0000
+Message-ID: <366352.patch.a7789ab8d6d9@nixpkgs.nixlore.dev>
 In-Reply-To: <366352@nixpkgs.nixlore.dev>
 References: <366352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366352/commits/8af229f0636563a9c62f56bdf30751711c14eb94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366352/commits/a7789ab8d6d9351569ed70d9b79901d29e60247d
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index 5f162fdddb17..0fbdbe85979c 100644
+index 0fbdbe85979c..a567bf121540 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -1086,8 +1086,8 @@ rec {
-       "sha256-12AIEWhTwK3YdCUhImozJeO83Ye9G2D1VaKMeqbV/pE=";
+@@ -1110,8 +1110,8 @@ rec {
+       "sha256-mG3TeywuB5+87Z3nhqjFwf0y2WO49oETPMz+oL0LbOA=";
  
-   mypy-boto3-rds =
--    buildMypyBoto3Package "rds" "1.35.72"
--      "sha256-TDReYWp3Z5UyhKDVSrbbq9iwaP41OzQZS3k2S0cXa2E=";
-+    buildMypyBoto3Package "rds" "1.35.82"
-+      "sha256-P1yEz5IrOIwTjXFH0lD2WetEffFwCDoKfSWU2Qb6/08=";
+   mypy-boto3-resiliencehub =
+-    buildMypyBoto3Package "resiliencehub" "1.35.67"
+-      "sha256-K5GgeoXGfy/RfZFRStEcbRhsbkfPQCXX/R5NFVXP4JU=";
++    buildMypyBoto3Package "resiliencehub" "1.35.84"
++      "sha256-leon3B/f0Z6DT39JFTEsxXm2lztigNTzgkAr742XVjo=";
  
-   mypy-boto3-rds-data =
-     buildMypyBoto3Package "rds-data" "1.35.64"
+   mypy-boto3-resource-explorer-2 =
+     buildMypyBoto3Package "resource-explorer-2" "1.35.56"

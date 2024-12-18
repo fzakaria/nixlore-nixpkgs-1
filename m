@@ -1,17 +1,17 @@
-From: "rhendric" <rhendric@users.noreply.github.com>
+From: "DarkReaperBoy" <DarkReaperBoy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.11] linux_xanmod, linux_xanmod_latest: 2024-12-15
-Date: Wed, 18 Dec 2024 03:27:26 +0000
-Message-ID: <366055.r2510702298@nixpkgs.nixlore.dev>
-In-Reply-To: <366055@nixpkgs.nixlore.dev>
-References: <366055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] v2rayn: 7.3.2 -> 7.4.1
+Date: Wed, 18 Dec 2024 03:37:12 +0000
+Message-ID: <365879.c2550245238@nixpkgs.nixlore.dev>
+In-Reply-To: <365879@nixpkgs.nixlore.dev>
+References: <365879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366055#pullrequestreview-2510702298
-X-GitHub-Login: rhendric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365879#issuecomment-2550245238
+X-GitHub-Login: DarkReaperBoy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> @DarkReaperBoy please test it
 
-Reviewed-by: rhendric <rhendric@users.noreply.github.com>
+it works perfectly, thank you. :heart:

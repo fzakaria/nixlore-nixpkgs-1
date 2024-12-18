@@ -1,40 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.weaviate-client: 4.9.6 -> 4.10.2
-Date: Wed, 18 Dec 2024 05:53:42 +0000
-Message-ID: <366075.patch.d8feda3bc1d5@nixpkgs.nixlore.dev>
-In-Reply-To: <366075@nixpkgs.nixlore.dev>
-References: <366075@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] devilutionx: fix incorrect license
+Date: Wed, 18 Dec 2024 06:02:32 +0000
+Message-ID: <366076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366075/commits/d8feda3bc1d5477f6c2d3730d14647d383684707
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366076
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/weaviate-client/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Resolves #366048
 
-diff --git a/pkgs/development/python-modules/weaviate-client/default.nix b/pkgs/development/python-modules/weaviate-client/default.nix
-index fccbb289976e..a8b18ad3bf55 100644
---- a/pkgs/development/python-modules/weaviate-client/default.nix
-+++ b/pkgs/development/python-modules/weaviate-client/default.nix
-@@ -26,7 +26,7 @@
- 
- buildPythonPackage rec {
-   pname = "weaviate-client";
--  version = "4.9.6";
-+  version = "4.10.2";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.12";
-@@ -35,7 +35,7 @@ buildPythonPackage rec {
-     owner = "weaviate";
-     repo = "weaviate-python-client";
-     tag = "v${version}";
--    hash = "sha256-zg7kHKGYKJH1KzyLIwyrmjKnEVOXEiF7PZfi347BHWc=";
-+    hash = "sha256-c2ZO5n/sMrq8f1V+MSwv+pYSzPa9cTBHU8INXHcB8gk=";
-   };
- 
-   pythonRelaxDeps = [
+## Things done
+
+- [x] No rebuilds.
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/366076
+base-commit: cd4b019b3ff121db19ccad7b5c6eda6bceeef339

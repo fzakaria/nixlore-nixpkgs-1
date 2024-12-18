@@ -1,61 +1,47 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "ahoneybun" <ahoneybun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mold: 2.35.0 -> 2.35.1
-Date: Wed, 18 Dec 2024 17:39:43 +0000
-Message-ID: <366223.c2551917314@nixpkgs.nixlore.dev>
-In-Reply-To: <366223@nixpkgs.nixlore.dev>
-References: <366223@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] system76{,-acpi}: add maintainer ahoneybun
+Date: Wed, 18 Dec 2024 17:41:59 +0000
+Message-ID: <366236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366223#issuecomment-2551917314
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366236
+X-GitHub-Login: ahoneybun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+With https://github.com/NixOS/nixpkgs/pull/365789 merged I added myself as the maintainer for these packages.
 
-Command: `nixpkgs-review pr 366223`
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `x86_64-linux`
 
-  :fast_forward: 1 package marked as broken and skipped:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- hyprlandPlugins.hycov
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-  :x: 2 packages failed to build:
-
-- hyprlandPlugins.hy3
-- hyprlandPlugins.hyprfocus
-
-  :white_check_mark: 27 packages built:
-
-- grimblast
-- hdrop
-- hyperspeedcube
-- hyprland
-- hyprland.dev
-- hyprland.man
-- hyprlandPlugins.borders-plus-plus
-- hyprlandPlugins.csgo-vulkan-fix
-- hyprlandPlugins.hypr-dynamic-cursors
-- hyprlandPlugins.hyprbars
-- hyprlandPlugins.hyprexpo
-- hyprlandPlugins.hyprgrass
-- hyprlandPlugins.hyprscroller
-- hyprlandPlugins.hyprspace
-- hyprlandPlugins.hyprsplit
-- hyprlandPlugins.hyprtrails
-- hyprlandPlugins.hyprwinwrap
-- hyprshade
-- hyprshade.dist
-- hyprshot
-- mold
-- mold-wrapped
-- nwg-panel
-- nwg-panel.dist
-- universal-android-debloater
-- waybar
-- xdg-desktop-portal-hyprland
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/366236
+base-commit: 34883cda19a4b91a5cc2cbf32d7ca6f4372776f6

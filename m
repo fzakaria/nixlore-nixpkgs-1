@@ -1,18 +1,27 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] bottles: 51.15 -> 51.17
-Date: Wed, 18 Dec 2024 00:03:56 +0000
-Message-ID: <365397.c2549943254@nixpkgs.nixlore.dev>
-In-Reply-To: <365397@nixpkgs.nixlore.dev>
-References: <365397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] heroic: patch Desktop Entry `StartupWMClass`
+Date: Wed, 18 Dec 2024 00:13:41 +0000
+Message-ID: <365460.c2549960206@nixpkgs.nixlore.dev>
+In-Reply-To: <365460@nixpkgs.nixlore.dev>
+References: <365460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365397#issuecomment-2549943254
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365460#issuecomment-2549960206
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've rebuilt `bottles` with `nix build` and `nixpkgs-review` to double check. I also use this PR's version of `bottles` with my flake for a few days.
-I got no `orjson` error showing up and `bottles` launch properly.
+## `nixpkgs-review` result
 
-I'm a bit confused.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 365460`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- heroic
+- heroic-unwrapped

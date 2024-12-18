@@ -1,15 +1,19 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] victoriametrics: 1.107.0 -> 1.108.0
-Date: Wed, 18 Dec 2024 11:25:38 +0000
-Message-ID: <366116.merged.1734521138@nixpkgs.nixlore.dev>
-In-Reply-To: <366116@nixpkgs.nixlore.dev>
-References: <366116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] {alttpr-opentracker,am2rlauncher,avalonia-ilspy,clr-loader,dafny,formula,ilspycmd,inklecate,knossosnet}: update from .NET 6/7 to .NET 8
+Date: Wed, 18 Dec 2024 11:28:44 +0000
+Message-ID: <366067.r2511366638@nixpkgs.nixlore.dev>
+In-Reply-To: <366067@nixpkgs.nixlore.dev>
+References: <366067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366116
-X-GitHub-Login: yorickvP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366067#pullrequestreview-2511366638
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 1375f3c36c965dd3957053b2392d305b1b1a1d66.
+Changes requested.
+
+Thanks a lot for migrating most of the remaining packages using an EOL .NET and reporting these to upstreams!
+
+Most of the main dotnet related changes look good, and since you did some refactors like moving to `finalAttrs`, removing `with lib;`, etc., I left some nits some about general refactor changes. Feel free to ignore if it's too out of scope.

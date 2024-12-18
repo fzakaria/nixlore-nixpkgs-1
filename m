@@ -1,45 +1,59 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] build-support: add `tmpdirAsHomeHook` and `addBinToPathHook` hooks
-Date: Wed, 18 Dec 2024 17:05:59 +0000
-Message-ID: <366231@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] build-support: add `addBinToPathHook` hook
+Date: Wed, 18 Dec 2024 17:06:00 +0000
+Message-ID: <366231.patch.c567ce1c7e36@nixpkgs.nixlore.dev>
+In-Reply-To: <366231@nixpkgs.nixlore.dev>
+References: <366231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366231
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366231/commits/c567ce1c7e3679b30e6b832ca655f27733685572
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/build-support/setup-hooks/add-bin-to-path.sh | 15 +++++++++++++++
+ pkgs/top-level/all-packages.nix                   |  7 +++++++
+ 2 files changed, 22 insertions(+)
+ create mode 100644 pkgs/build-support/setup-hooks/add-bin-to-path.sh
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/366231
-base-commit: 6e043a7be1b1d02ef63d0c88daf4c83eb09e00dc
+diff --git a/pkgs/build-support/setup-hooks/add-bin-to-path.sh b/pkgs/build-support/setup-hooks/add-bin-to-path.sh
+new file mode 100644
+index 000000000000..308c2706fd05
+--- /dev/null
++++ b/pkgs/build-support/setup-hooks/add-bin-to-path.sh
+@@ -0,0 +1,15 @@
++# shellcheck shell=bash
++# This setup hook add $out/bin to the PATH environment variable.
++
++export PATH
++
++addBinToPath () {
++    # shellcheck disable=SC2154
++    if [ -d "$out/bin" ]; then
++        PATH="$out/bin:$PATH"
++        export PATH
++    fi
++}
++
++# shellcheck disable=SC2154
++addEnvHooks "$targetOffset" addBinToPath
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 86c329e9a1b4..65f7d8f0fed5 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -163,6 +163,13 @@ with pkgs;
+ 
+   __flattenIncludeHackHook = callPackage ../build-support/setup-hooks/flatten-include-hack { };
+ 
++  addBinToPathHook = callPackage (
++    { makeSetupHook }:
++    makeSetupHook {
++      name = "add-bin-to-path-hook";
++    } ../build-support/setup-hooks/add-bin-to-path.sh
++  ) { };
++
+   autoreconfHook = callPackage (
+     { makeSetupHook, autoconf, automake, gettext, libtool }:
+     makeSetupHook {

@@ -1,46 +1,73 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] taskwarrior3: 3.2.0-unstable-2024-12-1{7-8}
-Date: Wed, 18 Dec 2024 00:24:45 +0000
-Message-ID: <366026@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] taskwarrior3: simplify tests patchShebangs
+Date: Wed, 18 Dec 2024 00:24:46 +0000
+Message-ID: <366026.patch.645d0d8c8261@nixpkgs.nixlore.dev>
+In-Reply-To: <366026@nixpkgs.nixlore.dev>
+References: <366026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366026
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366026/commits/645d0d8c82619e892e67224c8d6475f195baaa05
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ta/taskwarrior3/package.nix | 32 +++++++++++++-----------
+ 1 file changed, 17 insertions(+), 15 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/366026
-base-commit: 3e8ad285ed054229aa23281c3504cb6df7995826
+diff --git a/pkgs/by-name/ta/taskwarrior3/package.nix b/pkgs/by-name/ta/taskwarrior3/package.nix
+index 078c4542052d..659ba0c98060 100644
+--- a/pkgs/by-name/ta/taskwarrior3/package.nix
++++ b/pkgs/by-name/ta/taskwarrior3/package.nix
+@@ -48,20 +48,24 @@ stdenv.mkDerivation (finalAttrs: {
+   postUnpack = ''
+     export CARGO_HOME=$PWD/.cargo
+   '';
+-  # Test failures, see:
+-  # https://github.com/GothenburgBitFactory/taskwarrior/issues/3727
+   failingTests = [
++    # It would be very hard to make this test succeed, as the bash completion
++    # needs to be installed and the builder's `bash` should be aware of it.
++    # Doesn't worth the effort. See also:
++    # https://github.com/GothenburgBitFactory/taskwarrior/issues/3727
+     "bash_completion.test.py"
+-    "hooks.env.test.py"
+-    "hooks.on-add.test.py"
+-    "hooks.on-launch.test.py"
+-    "hooks.on-modify.test.py"
+-    "hooks.on-exit.test.py"
+   ];
+-  preConfigure = ''
+-    substituteInPlace test/CMakeLists.txt \
+-      ${lib.concatMapStringsSep "\\\n  " (t: "--replace-fail ${t} '' ") finalAttrs.failingTests}
+-  '';
++  # Contains Bash and Python scripts used while testing.
++  preConfigure =
++    ''
++      # https://github.com/GothenburgBitFactory/taskwarrior/pull/3728
++      chmod -R +x test/test_hooks
++      patchShebangs test
++    ''
++    + lib.optionalString (builtins.length finalAttrs.failingTests > 0) ''
++      substituteInPlace test/CMakeLists.txt \
++        ${lib.concatMapStringsSep "\\\n  " (t: "--replace-fail ${t} '' ") finalAttrs.failingTests}
++    '';
+ 
+   strictDeps = true;
+   nativeBuildInputs = [
+@@ -79,12 +83,10 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   doCheck = true;
++  # See:
++  # https://github.com/GothenburgBitFactory/taskwarrior/blob/v3.2.0/doc/devel/contrib/development.md#run-the-test-suite
+   preCheck = ''
+-    # See:
+-    # https://github.com/GothenburgBitFactory/taskwarrior/blob/v3.2.0/doc/devel/contrib/development.md#run-the-test-suite
+     make test_runner
+-    # Otherwise all '/usr/bin/env python' shebangs are not found by ctest
+-    patchShebangs test/*.py test/*/*.py
+   '';
+   nativeCheckInputs = [
+     python3

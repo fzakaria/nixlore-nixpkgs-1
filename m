@@ -1,19 +1,17 @@
-From: "ZenithalHourlyRate" <ZenithalHourlyRate@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mill: 0.12.3 -> 0.12.4
-Date: Wed, 18 Dec 2024 07:21:11 +0000
-Message-ID: <366050.r2510997881@nixpkgs.nixlore.dev>
-In-Reply-To: <366050@nixpkgs.nixlore.dev>
-References: <366050@nixpkgs.nixlore.dev>
+Subject: Re: Package request: polymc
+Date: Wed, 18 Dec 2024 07:22:42 +0000
+Message-ID: <365781.c2550546877@nixpkgs.nixlore.dev>
+In-Reply-To: <365781@nixpkgs.nixlore.dev>
+References: <365781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366050#pullrequestreview-2510997881
-X-GitHub-Login: ZenithalHourlyRate
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365781#issuecomment-2550546877
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> @NixOS/steering What do you all think?
 
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: ZenithalHourlyRate <ZenithalHourlyRate@users.noreply.github.com>
+We've added this issue to our agenda. We will discuss throughout the week and during our meeting on Sunday, after which you will have an answer.

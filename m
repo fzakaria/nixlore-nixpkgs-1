@@ -1,20 +1,27 @@
-From: "saygo-png" <saygo-png@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: firefox: discord tab crashes, but not in firefox-bin
-Date: Mon, 16 Dec 2024 06:57:48 +0000
-Message-ID: <332540.c2544751088@nixpkgs.nixlore.dev>
-In-Reply-To: <332540@nixpkgs.nixlore.dev>
-References: <332540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/borgbackup: fix extraArgs shell expansion
+Date: Wed, 18 Dec 2024 19:49:11 +0000
+Message-ID: <332319.rc1890760003@nixpkgs.nixlore.dev>
+In-Reply-To: <332319.patch.8592569c8064@nixpkgs.nixlore.dev>
+References: <332319@nixpkgs.nixlore.dev> <332319.patch.8592569c8064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332540#issuecomment-2544751088
-X-GitHub-Login: saygo-png
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332319#discussion_r1890760003
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is not nixos exclusive:
-https://github.com/zen-browser/desktop/issues/1800
-https://github.com/zen-browser/desktop/issues/394
-https://www.reddit.com/r/firefox/comments/1hd6dwr/discord_voice_call_crashes_my_tab/
+> diff --git a/nixos/modules/services/backup/borgbackup.nix b/nixos/modules/services/backup/borgbackup.nix
+> @@ -20,8 +20,19 @@ let
+> [...]
+> +        ${name}=(${values})
+> +      '')
+> +  { inherit (cfg) extraArgs extraInitArgs extraCreateArgs extraPruneArgs extraCompactArgs; });
+> +
+>    mkBackupScript = name: cfg: pkgs.writeShellScript "${name}-script" (''
+>      set -e
+> +
+> +    ${mkExtraArgs cfg}
 
-I made a bugzilla report: https://bugzilla.mozilla.org/show_bug.cgi?id=1937456
+would it be possible to use structuredAttrs instead?

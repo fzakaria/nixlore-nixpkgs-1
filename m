@@ -1,36 +1,27 @@
-From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] workflows/eval: Catch empty conclusion
-Date: Wed, 18 Dec 2024 03:02:24 +0000
-Message-ID: <366049.patch.79dca9a64619@nixpkgs.nixlore.dev>
-In-Reply-To: <366049@nixpkgs.nixlore.dev>
-References: <366049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] noita-entangled-worlds: init at 0.32.5
+Date: Wed, 18 Dec 2024 03:06:00 +0000
+Message-ID: <365769.rc1889544452@nixpkgs.nixlore.dev>
+In-Reply-To: <365769.patch.baeba6e0bd55@nixpkgs.nixlore.dev>
+References: <365769@nixpkgs.nixlore.dev> <365769.patch.baeba6e0bd55@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366049/commits/79dca9a646194f2413a572f11224fcdf201eed17
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365769#discussion_r1889544452
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sometimes the conclusion is empty when it's still
-running/pending or so, which needs to be caught, otherwise it can exit
-preemptively: https://github.com/NixOS/nixpkgs/pull/364308#issuecomment-2550179941
+> diff --git a/pkgs/by-name/no/noita-entangled-worlds/package.nix b/pkgs/by-name/no/noita-entangled-worlds/package.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +    sha256 = "sha256-Qx25tvmq/0NDvDnnqw+8HoQP5uzoMXKsK2PsiVntW+4=";
+> +  };
+> +
+> +  # Include unzip and makeWrapper in the build environment
+> +  nativeBuildInputs = [
+> +    pkgs.unzip
+> +    pkgs.makeWrapper
+> +    pkgs.steam-run
 
-Co-Authored-By: Reno Dakota <paparodeo@proton.me>
----
- .github/workflows/eval.yml | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
-index bac9394500ac..97130b8be323 100644
---- a/.github/workflows/eval.yml
-+++ b/.github/workflows/eval.yml
-@@ -165,7 +165,7 @@ jobs:
-           runId=$(jq .id <<< "$run")
-           conclusion=$(jq -r .conclusion <<< "$run")
- 
--          while [[ "$conclusion" == null ]]; do
-+          while [[ "$conclusion" == null || "$conclusion" == "" ]]; do
-             echo "Workflow not done, waiting 10 seconds before checking again"
-             sleep 10
-             conclusion=$(gh api /repos/"$REPOSITORY"/actions/runs/"$runId" --jq '.conclusion')
+`steam-run` should be a `buildInput` because you aren't invoking it during the build. It needs to match the architecture of the package host, not the build machine.

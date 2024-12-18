@@ -1,31 +1,17 @@
-From: "panicgh" <panicgh@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] fastcdr: 2.2.5 -> 2.2.6
-Date: Wed, 18 Dec 2024 20:41:40 +0000
-Message-ID: <366315.r2512822592@nixpkgs.nixlore.dev>
-In-Reply-To: <366315@nixpkgs.nixlore.dev>
-References: <366315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/installer: Add chroot-realpath for systemd-stage-1
+Date: Wed, 18 Dec 2024 20:42:04 +0000
+Message-ID: <366311.r2512823165@nixpkgs.nixlore.dev>
+In-Reply-To: <366311@nixpkgs.nixlore.dev>
+References: <366311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366315#pullrequestreview-2512822592
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366311#pullrequestreview-2512823165
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 366315`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- fastcdr
-- fastcdr.doc
-
-Reviewed-by: panicgh <panicgh@users.noreply.github.com>
+Reviewed-by: arianvp <arianvp@users.noreply.github.com>

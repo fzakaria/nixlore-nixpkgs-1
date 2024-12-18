@@ -1,12 +1,12 @@
 From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] tomcat9: 9.0.97 -> 9.0.98
-Date: Wed, 18 Dec 2024 18:51:18 +0000
-Message-ID: <366253.patch.998dfeb467bb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] tomcat10: 10.1.33 -> 10.1.34
+Date: Wed, 18 Dec 2024 18:51:19 +0000
+Message-ID: <366253.patch.a15441672e69@nixpkgs.nixlore.dev>
 In-Reply-To: <366253@nixpkgs.nixlore.dev>
 References: <366253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366253/commits/998dfeb467bbc4b985dac54963c38655e9af5e5e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366253/commits/a15441672e691c5e523259859dba06533d877d76
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,23 +15,23 @@ Content-Transfer-Encoding: 8bit
 Fixes CVE-2024-50379.
 
 Changelog:
-https://tomcat.apache.org/tomcat-9.0-doc/changelog.html#Tomcat_9.0.98_(remm)
+https://tomcat.apache.org/tomcat-10.1-doc/changelog.html#Tomcat_10.1.34_(schultz)
 ---
  pkgs/servers/http/tomcat/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/servers/http/tomcat/default.nix b/pkgs/servers/http/tomcat/default.nix
-index a0fff7037f6a..85ab4ea68ef4 100644
+index 85ab4ea68ef4..d70ace863d8b 100644
 --- a/pkgs/servers/http/tomcat/default.nix
 +++ b/pkgs/servers/http/tomcat/default.nix
-@@ -60,8 +60,8 @@ let
- in
- {
-   tomcat9 = common {
--    version = "9.0.97";
--    hash = "sha256-tV3K9poCQ38ORtlgxaQT6P7SaRUswgrWV2XTGiM6Dec=";
-+    version = "9.0.98";
-+    hash = "sha256-HZoRBMLiNaW6/26cqOKL49hkgD+vxHj1wTwq5qXtPW8=";
+@@ -65,8 +65,8 @@ in
    };
  
    tomcat10 = common {
+-    version = "10.1.33";
+-    hash = "sha256-Oysh1hzVh7X4ONoYQ3Y/6qXoZP4Fl1oQHa3gki3lCJU=";
++    version = "10.1.34";
++    hash = "sha256-95lUE4C//ytnTO/YbFN20tfVZrOi58RXnStJHejsbDY=";
+   };
+ 
+   tomcat11 = common {

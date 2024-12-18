@@ -1,15 +1,24 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: "lattwood" <lattwood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] uiua{,-unstable}: use lib.fix to reference self, rename unstable flag to uiua_versionType
-Date: Wed, 18 Dec 2024 04:47:57 +0000
-Message-ID: <365712.merged.1734497277@nixpkgs.nixlore.dev>
-In-Reply-To: <365712@nixpkgs.nixlore.dev>
-References: <365712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/networkd: expose RapidCommit in DHCPv4 network unit section
+Date: Wed, 18 Dec 2024 05:04:23 +0000
+Message-ID: <366038.rc1889620865@nixpkgs.nixlore.dev>
+In-Reply-To: <366038.rc1889603363@nixpkgs.nixlore.dev>
+References: <366038@nixpkgs.nixlore.dev> <366038.rc1889603363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365712
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366038#discussion_r1889620865
+X-GitHub-Login: lattwood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 493a01fd1e2a44dce94de5feb430807e8d576d9e.
+> diff --git a/nixos/modules/system/boot/networkd.nix b/nixos/modules/system/boot/networkd.nix
+> @@ -876,7 +876,9 @@ let
+>            "DUIDRawData"
+>            "IAID"
+>            "RequestBroadcast"
+> +          "RapidCommit"
+>            "RouteMetric"
+> +          "RapidCommit"
+
+Amended original commit with removal.

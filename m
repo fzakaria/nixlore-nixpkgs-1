@@ -1,47 +1,62 @@
-From: "stv0g" <stv0g@users.noreply.github.com>
+From: "Steffen Vogel" <post@steffenvogel.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chirpstack-gateway-mesh: init at 4.0.1
-Date: Wed, 18 Dec 2024 00:49:40 +0000
-Message-ID: <366030@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chirpstack-gateway-mesh: init at 4.0.1
+Date: Wed, 18 Dec 2024 00:49:41 +0000
+Message-ID: <366030.patch.33a7777925cd@nixpkgs.nixlore.dev>
+In-Reply-To: <366030@nixpkgs.nixlore.dev>
+References: <366030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366030
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366030/commits/33a7777925cd38433b90239fce532261db20206c
 X-GitHub-Login: stv0g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChirpStack Gateway Mesh is a software component that can turn a LoRa® gateway into a relay. This makes it possible to extend the LoRa coverage, without the need to connect each LoRa gateway to the internet.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../ch/chirpstack-gateway-mesh/package.nix    | 37 +++++++++++++++++++
+ 1 file changed, 37 insertions(+)
+ create mode 100644 pkgs/by-name/ch/chirpstack-gateway-mesh/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/366030
-base-commit: dc7a968f7d28877821c5670fda3e3311259fa588
+diff --git a/pkgs/by-name/ch/chirpstack-gateway-mesh/package.nix b/pkgs/by-name/ch/chirpstack-gateway-mesh/package.nix
+new file mode 100644
+index 000000000000..88904fd3a7bd
+--- /dev/null
++++ b/pkgs/by-name/ch/chirpstack-gateway-mesh/package.nix
+@@ -0,0 +1,37 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  nix-update-script,
++  versionCheckHook,
++  protobuf,
++}:
++rustPlatform.buildRustPackage rec {
++  pname = "chirpstack-gateway-mesh";
++  version = "4.0.1";
++
++  src = fetchFromGitHub {
++    owner = "chirpstack";
++    repo = "chirpstack-gateway-mesh";
++    tag = "v${version}";
++    hash = "sha256-AmIKAEAUO33FIipy478JIjjqGfy/2GA1UymE9BZ86VQ=";
++  };
++
++  cargoHash = "sha256-IHft2/zjZoWkOeJpA7YKaSfyqPsd/3h7NZlW0irxPXA=";
++
++  nativeBuildInputs = [ protobuf ];
++
++  nativeInstallCheckInputs = [ versionCheckHook ];
++
++  doInstallCheck = true;
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Turn LoRa gateways into a relays for extending the range of LoRa networks";
++    homepage = "https://www.chirpstack.io/";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.stv0g ];
++    mainProgram = "chirpstack-gateway-mesh";
++  };
++}

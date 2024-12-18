@@ -1,15 +1,15 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "nickgerace" <nickgerace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: polymc
-Date: Wed, 18 Dec 2024 17:12:07 +0000
-Message-ID: <365781.c2551864653@nixpkgs.nixlore.dev>
-In-Reply-To: <365781@nixpkgs.nixlore.dev>
-References: <365781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.system76: 1.0.16 -> 1.0.17
+Date: Wed, 18 Dec 2024 17:22:00 +0000
+Message-ID: <365787.c2551884136@nixpkgs.nixlore.dev>
+In-Reply-To: <365787@nixpkgs.nixlore.dev>
+References: <365787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365781#issuecomment-2551864653
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365787#issuecomment-2551884136
+X-GitHub-Login: nickgerace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please don't spam this issue with irrelevant comments.
+Thanks for the PR! Waiting to see how @ahoneybun's discovery shakes out, then I'd be happy to try it out too.

@@ -1,19 +1,26 @@
-From: "thornycrackers" <thornycrackers@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.sphinx-intl: 2.3.0 -> 2.3.1
-Date: Wed, 18 Dec 2024 21:12:55 +0000
-Message-ID: <363332.r2512872511@nixpkgs.nixlore.dev>
-In-Reply-To: <363332@nixpkgs.nixlore.dev>
-References: <363332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotenvx: 1.22.0 -> 1.28.0
+Date: Wed, 18 Dec 2024 21:27:54 +0000
+Message-ID: <363299.c2552299461@nixpkgs.nixlore.dev>
+In-Reply-To: <363299@nixpkgs.nixlore.dev>
+References: <363299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363332#pullrequestreview-2512872511
-X-GitHub-Login: thornycrackers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363299#issuecomment-2552299461
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Built and ran fine locally
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: thornycrackers <thornycrackers@users.noreply.github.com>
+Command: `nixpkgs-review pr 363299`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- dotenvx

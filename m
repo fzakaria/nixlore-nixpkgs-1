@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] onetun: 0.3.7 -> 0.3.10
-Date: Wed, 18 Dec 2024 19:58:05 +0000
-Message-ID: <360935.merged.1734551885@nixpkgs.nixlore.dev>
-In-Reply-To: <360935@nixpkgs.nixlore.dev>
-References: <360935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] simple-live-app: init at 1.7.5
+Date: Wed, 18 Dec 2024 20:22:56 +0000
+Message-ID: <360620.c2552198981@nixpkgs.nixlore.dev>
+In-Reply-To: <360620@nixpkgs.nixlore.dev>
+References: <360620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360935
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360620#issuecomment-2552198981
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e3302302ca0693a415d1faa2ea49427f0d9e9a36.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4975

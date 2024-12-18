@@ -1,38 +1,67 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] crun: 1.19 -> 1.19.1
-Date: Wed, 18 Dec 2024 04:45:17 +0000
-Message-ID: <366066.patch.02415d0c9e55@nixpkgs.nixlore.dev>
-In-Reply-To: <366066@nixpkgs.nixlore.dev>
-References: <366066@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/14] {alttpr-opentracker,am2rlauncher,avalonia-ilspy,clr-loader,dafny,formula,ilspycmd,inklecate,knossosnet}: update from .NET 6/7 to .NET 8
+Date: Wed, 18 Dec 2024 04:49:30 +0000
+Message-ID: <366067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366066/commits/02415d0c9e555fb166fc56dcd265d067946ba8ac
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366067
+X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cr/crun/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Patches the following packages to point to .NET 8.0:
+- `am2rlauncher` (issue upstream: https://github.com/AM2R-Community-Developers/AM2RLauncher/issues/93)
+- `avalonia-ilspy`: (issue upstream: https://github.com/icsharpcode/AvaloniaILSpy/issues/151)
+- `clr-loader` (no issue upstream because they're just sample projects and not actually built)
+- `dafny` (issue upstream: https://github.com/dafny-lang/dafny/issues/4948)
+- `formula` (issue upstream: https://github.com/VUISIS/formula-dotnet/issues/42)
+- `inklecate` (issue upstream: https://github.com/inkle/ink/issues/922)
+- `knossosnet` (issue upstream: https://github.com/KnossosNET/Knossos.NET/issues/259)
 
-diff --git a/pkgs/by-name/cr/crun/package.nix b/pkgs/by-name/cr/crun/package.nix
-index 6d44c8172caa..080b6b049496 100644
---- a/pkgs/by-name/cr/crun/package.nix
-+++ b/pkgs/by-name/cr/crun/package.nix
-@@ -39,13 +39,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "crun";
--  version = "1.19";
-+  version = "1.19.1";
- 
-   src = fetchFromGitHub {
-     owner = "containers";
-     repo = pname;
-     rev = version;
--    hash = "sha256-vAM68vyR5I1PyF9jJgBtY0pROyOhhCmqb0I+5RIrgb4=";
-+    hash = "sha256-st8zap9WiM5+aX3spga19Ty4a4297rR3SjAY9Hrv4qg=";
-     fetchSubmodules = true;
-   };
- 
+The following have been upgraded to a new version that has support for a newer .NET:
+- `ilspycmd` (upgrade to preview version was needed because it's the only one that has .NET 8 support):
+  - https://github.com/icsharpcode/ILSpy/releases/tag/v8.1
+  - https://github.com/icsharpcode/ILSpy/releases/tag/v8.1.1
+  - https://github.com/icsharpcode/ILSpy/releases/tag/v8.2
+  - https://github.com/icsharpcode/ILSpy/releases/tag/v9.0-preview1
+  - https://github.com/icsharpcode/ILSpy/releases/tag/v9.0-preview2
+  - https://github.com/icsharpcode/ILSpy/releases/tag/v9.0-preview3
+- `alttpr-opentracker`:
+  - https://github.com/trippsc2/OpenTracker/releases/tag/1.8.6
+
+Part of #326335.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/366067
+base-commit: ef0c84cc6e43508cf8196c4f70bff87ffef19531

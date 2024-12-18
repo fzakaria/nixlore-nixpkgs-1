@@ -1,15 +1,26 @@
-From: "s1syph0s" <s1syph0s@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libtool: 2.4.7 -> 2.5.4
-Date: Wed, 18 Dec 2024 11:55:47 +0000
-Message-ID: <363684.c2551132595@nixpkgs.nixlore.dev>
-In-Reply-To: <363684@nixpkgs.nixlore.dev>
-References: <363684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dolt: 1.43.15 -> 1.44.0
+Date: Wed, 18 Dec 2024 13:07:18 +0000
+Message-ID: <363598.c2551278286@nixpkgs.nixlore.dev>
+In-Reply-To: <363598@nixpkgs.nixlore.dev>
+References: <363598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363684#issuecomment-2551132595
-X-GitHub-Login: s1syph0s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363598#issuecomment-2551278286
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@getchoo Is there an update regarding this PR? The CI failed for several reasons. The `nixpkgs-lib-tests` failed because it could find the `release.nix`, and the other jobs failed because the operation was cancelled (in nixpkgs-manual-build I found the cancelled entry in the log, and I couldn't download the log from nixos-manual-build).
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 363598`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- dolt

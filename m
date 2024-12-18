@@ -1,10 +1,12 @@
-From: "pwaller" <pwaller@users.noreply.github.com>
+From: "Peter Waller" <p@pwaller.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] llvmPackages.tblgen: Fix 12/13/14 build
-Date: Wed, 18 Dec 2024 22:27:20 +0000
-Message-ID: <366355@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] llvmPackages.tblgen: Fix 12/13/14 build
+Date: Wed, 18 Dec 2024 22:27:21 +0000
+Message-ID: <366355.patch.3fdf224de26f@nixpkgs.nixlore.dev>
+In-Reply-To: <366355@nixpkgs.nixlore.dev>
+References: <366355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366355
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366355/commits/3fdf224de26f559324cde0e0d38f0475fdb03359
 X-GitHub-Login: pwaller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,37 +25,108 @@ Reinstate them here.
 * Bracket mlir-tblgen with >=16 to mirror the rest of mlir support.
 
 Signed-off-by: Peter Waller <p@pwaller.net>
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../compilers/llvm/common/default.nix         | 12 +++++-
+ .../compilers/llvm/common/tblgen.nix          | 42 ++++++++++++++-----
+ 2 files changed, 43 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/366355
-base-commit: 06c775fc68b3e489537c671780a33c2f891601ac
+diff --git a/pkgs/development/compilers/llvm/common/default.nix b/pkgs/development/compilers/llvm/common/default.nix
+index 227f8db5f652..c56a8fee1476 100644
+--- a/pkgs/development/compilers/llvm/common/default.nix
++++ b/pkgs/development/compilers/llvm/common/default.nix
+@@ -515,7 +515,17 @@ let
+       # we need to reintroduce `outputSpecified` to get the expected behavior e.g. of lib.get*
+       llvm = tools.libllvm;
+ 
+-      tblgen = callPackage ./tblgen.nix { };
++      tblgen = callPackage ./tblgen.nix {
++        patches = builtins.filter
++          # Crude method to drop polly patches if present, they're not needed for tblgen.
++          (p: (!lib.hasInfix "-polly" p)) tools.libllvm.patches;
++        clangPatches = [
++          # Would take tools.libclang.patches, but this introduces a cycle due
++          # to replacements depending on the llvm outpath (e.g. the LLVMgold patch).
++          # So take the only patch known to be necessary.
++          (metadata.getVersionFile "clang/gnu-install-dirs.patch")
++        ];
++      };
+ 
+       libclang = callPackage ./clang {
+         patches =
+diff --git a/pkgs/development/compilers/llvm/common/tblgen.nix b/pkgs/development/compilers/llvm/common/tblgen.nix
+index fe213e00b847..49cbcb0af2ca 100644
+--- a/pkgs/development/compilers/llvm/common/tblgen.nix
++++ b/pkgs/development/compilers/llvm/common/tblgen.nix
+@@ -12,6 +12,7 @@
+   src ? null,
+   stdenv,
+   version,
++  clangPatches,
+ }:
+ 
+ let
+@@ -60,6 +61,17 @@ let
+     src = src';
+     sourceRoot = "${src.name}/llvm";
+ 
++    postPatch = ''
++      (
++        cd ../clang
++        chmod u+rwX -R .
++        for p in ${toString clangPatches}
++        do
++          patch -p1 < $p
++        done
++      )
++    '';
++
+     nativeBuildInputs = [
+       cmake
+       ninja
+@@ -69,12 +81,16 @@ let
+     cmakeFlags = [
+       # Projects with tablegen-like tools.
+       "-DLLVM_ENABLE_PROJECTS=${
+-        lib.concatStringsSep ";" [
+-          "llvm"
+-          "clang"
+-          "clang-tools-extra"
+-          "mlir"
+-        ]
++        lib.concatStringsSep ";" (
++          [
++            "llvm"
++            "clang"
++            "clang-tools-extra"
++          ]
++          ++ lib.optionals (lib.versionAtLeast release_version "16") [
++            "mlir"
++          ]
++        )
+       }"
+     ] ++ devExtraCmakeFlags;
+ 
+@@ -82,13 +98,19 @@ let
+     ninjaFlags =
+       [
+         "clang-tblgen"
+-        "clang-tidy-confusable-chars-gen"
+         "llvm-tblgen"
++      ]
++      ++ lib.optionals (lib.versionAtLeast release_version "15") [
++        "clang-tidy-confusable-chars-gen"
++      ]
++      ++ lib.optionals (lib.versionAtLeast release_version "16") [
+         "mlir-tblgen"
+       ]
+-      ++ lib.optionals (lib.versionOlder release_version "20") [
+-        "clang-pseudo-gen" # Removed in LLVM 20 @ ed8f78827895050442f544edef2933a60d4a7935.
+-      ];
++      ++
++        lib.optionals ((lib.versionAtLeast release_version "15") && (lib.versionOlder release_version "20"))
++          [
++            "clang-pseudo-gen" # Removed in LLVM 20 @ ed8f78827895050442f544edef2933a60d4a7935.
++          ];
+ 
+     installPhase = ''
+       mkdir -p $out

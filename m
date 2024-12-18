@@ -1,48 +1,50 @@
-From: "Cathal Mullan" <contact@cathal.dev>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dioxus-cli: 0.6.0 -> 0.6.1
+Subject: [PATCH 00/12] Linux Kernel Updates for 2024-12-18
 Date: Wed, 18 Dec 2024 14:40:40 +0000
-Message-ID: <366178.patch.e74269434651@nixpkgs.nixlore.dev>
-In-Reply-To: <366178@nixpkgs.nixlore.dev>
-References: <366178@nixpkgs.nixlore.dev>
+Message-ID: <366179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366178/commits/e74269434651930e4067d7aaf815bec2c2eef9cd
-X-GitHub-Login: CathalMullan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366179
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/di/dioxus-cli/package.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+Updated with `COMMIT=1 ./update.sh` on `pkgs/os-specific/linux/kernel`
 
-diff --git a/pkgs/by-name/di/dioxus-cli/package.nix b/pkgs/by-name/di/dioxus-cli/package.nix
-index 3d90245ae7f0..377ae5f1a4e8 100644
---- a/pkgs/by-name/di/dioxus-cli/package.nix
-+++ b/pkgs/by-name/di/dioxus-cli/package.nix
-@@ -14,14 +14,14 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "dioxus-cli";
--  version = "0.6.0";
-+  version = "0.6.1";
- 
-   src = fetchCrate {
-     inherit pname version;
--    hash = "sha256-0Kg2/+S8EuMYZQaK4Ao+mbS7K48VhVWjPL+LnoVJMSw=";
-+    hash = "sha256-mQnSduf8SHYyUs6gHfI+JAvpRxYQA1DiMlvNofImElU=";
-   };
- 
--  cargoHash = "sha256-RMo6q/GSAV1bCMWtR+wu9xGKCgz/Ie6t/8oirBly/LQ=";
-+  cargoHash = "sha256-UDV9odeXVGxC27+2LN+amrDoxzTR4tkKfX92U62J5BI=";
-   buildFeatures = [ "optimizations" ];
- 
-   nativeBuildInputs = [
-@@ -38,6 +38,7 @@ rustPlatform.buildRustPackage rec {
-   checkFlags = [
-     # requires network access
-     "--skip=serve::proxy::test"
-+    "--skip=wasm_bindgen::test"
-   ];
- 
-   passthru = {
+Previous general updates: https://github.com/NixOS/nixpkgs/pull/365310
+Previous hardened updates: https://github.com/NixOS/nixpkgs/pull/365214
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/366179
+base-commit: a3d4f17058e09d7608ba079b5715c3cd9b39f2f4

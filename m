@@ -1,19 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] {alttpr-opentracker,am2rlauncher,avalonia-ilspy,clr-loader,dafny,formula,ilspycmd,inklecate,knossosnet}: update from .NET 6/7 to .NET 8
-Date: Wed, 18 Dec 2024 11:28:44 +0000
-Message-ID: <366067.r2511366638@nixpkgs.nixlore.dev>
-In-Reply-To: <366067@nixpkgs.nixlore.dev>
-References: <366067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] php84Extensions.swoole: remove broken
+Date: Wed, 18 Dec 2024 11:29:59 +0000
+Message-ID: <366115.merged.1734521399@nixpkgs.nixlore.dev>
+In-Reply-To: <366115@nixpkgs.nixlore.dev>
+References: <366115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366067#pullrequestreview-2511366638
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366115
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Thanks a lot for migrating most of the remaining packages using an EOL .NET and reporting these to upstreams!
-
-Most of the main dotnet related changes look good, and since you did some refactors like moving to `finalAttrs`, removing `with lib;`, etc., I left some nits some about general refactor changes. Feel free to ignore if it's too out of scope.
+Merged into release-24.11 as 441abd24f497b715d9bcb2751b85cb27064d2374.

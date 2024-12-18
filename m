@@ -1,35 +1,20 @@
-From: "aucub" <78630225+aucub@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] sublime4-dev: 4178 -> 4187
+Subject: [PATCH 0/1] [Backport release-24.11] nitrokey-app2: 2.3.2 -> 2.3.3
 Date: Wed, 18 Dec 2024 19:47:54 +0000
-Message-ID: <366280.patch.7ee5eee1e00a@nixpkgs.nixlore.dev>
-In-Reply-To: <366280@nixpkgs.nixlore.dev>
-References: <366280@nixpkgs.nixlore.dev>
+Message-ID: <366281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366280/commits/7ee5eee1e00a1769fd909d35e5c65e5d0191108e
-X-GitHub-Login: mergify
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366281
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/sublime/4/packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #365211.
 
-diff --git a/pkgs/applications/editors/sublime/4/packages.nix b/pkgs/applications/editors/sublime/4/packages.nix
-index 1d9e5c5c4a22..cbda2ce4ede6 100644
---- a/pkgs/applications/editors/sublime/4/packages.nix
-+++ b/pkgs/applications/editors/sublime/4/packages.nix
-@@ -11,9 +11,9 @@ in
-   } { };
- 
-   sublime4-dev = common {
--    buildVersion = "4178";
-+    buildVersion = "4187";
-     dev = true;
--    x64sha256 = "2eTdb5MzXK3QbAEzl1yxURj4m/PqGHPVnHZV2WzD6Jc=";
--    aarch64sha256 = "NLLOB4WnujMx3+wf6Evi+yBWM6463EZoNL2wEdJA8BA=";
-+    x64sha256 = "4Xcpnvplj3ik3kWtwJ6ZT//nRgMCw/ceN7bVuEDApDA=";
-+    aarch64sha256 = "EreN+SjVnm1Kt+Oz72AQ86AKdgm9n72lv/JQvefb8YU=";
-   } { };
- }
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/366281
+base-commit: 2b50b618cbaca65bd38a85ce53b31c0e1de5f3f0

@@ -1,45 +1,55 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python: create `HOME` env. var, add `$out/bin` path to `PATH` env. variable
-Date: Wed, 18 Dec 2024 11:46:03 +0000
-Message-ID: <366122@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python: create `HOME`, add `$out/bin` path to PATH env. variable
+Date: Wed, 18 Dec 2024 11:46:04 +0000
+Message-ID: <366122.patch.1ef22ad18905@nixpkgs.nixlore.dev>
+In-Reply-To: <366122@nixpkgs.nixlore.dev>
+References: <366122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366122
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366122/commits/1ef22ad18905da4b51b350f093cd50d51df0cf3b
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../interpreters/python/hooks/pytest-check-hook.sh         | 7 +++++++
+ .../interpreters/python/hooks/unittest-check-hook.sh       | 7 +++++++
+ 2 files changed, 14 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/366122
-base-commit: 69dd998de1bf49d766ee7669f5b18beb5510bfe8
+diff --git a/pkgs/development/interpreters/python/hooks/pytest-check-hook.sh b/pkgs/development/interpreters/python/hooks/pytest-check-hook.sh
+index b542398a92b0..e4a13f63c926 100644
+--- a/pkgs/development/interpreters/python/hooks/pytest-check-hook.sh
++++ b/pkgs/development/interpreters/python/hooks/pytest-check-hook.sh
+@@ -8,6 +8,13 @@ function pytestCheckPhase() {
+     echo "Executing pytestCheckPhase"
+     runHook preCheck
+ 
++    export HOME=$(mktemp -d)
++
++    # If the path $out/bin exists, add it to the PATH environment variable
++    if [ -d "$out/bin" ]; then
++        export PATH="$out/bin${PATH:+:}$PATH"
++    fi
++
+     # Compose arguments
+     args=" -m pytest"
+     if [ -n "$disabledTests" ]; then
+diff --git a/pkgs/development/interpreters/python/hooks/unittest-check-hook.sh b/pkgs/development/interpreters/python/hooks/unittest-check-hook.sh
+index 64ecb13cbc71..e3573be2c9db 100644
+--- a/pkgs/development/interpreters/python/hooks/unittest-check-hook.sh
++++ b/pkgs/development/interpreters/python/hooks/unittest-check-hook.sh
+@@ -5,6 +5,13 @@ unittestCheckPhase() {
+     echo "Executing unittestCheckPhase"
+     runHook preCheck
+ 
++    export HOME=$(mktemp -d)
++
++    # If the path $out/bin exists, add it to the PATH environment variable
++    if [ -d "$out/bin" ]; then
++        export PATH="$out/bin${PATH:+:}$PATH"
++    fi
++
+     eval "@pythonCheckInterpreter@ -m unittest discover $unittestFlagsArray"
+ 
+     runHook postCheck

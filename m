@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Kernald" <Kernald@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] bat: unvendor zlib; fix darwin
-Date: Wed, 18 Dec 2024 21:33:30 +0000
-Message-ID: <365729.r2512906698@nixpkgs.nixlore.dev>
-In-Reply-To: <365729@nixpkgs.nixlore.dev>
-References: <365729@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: esphome
+Date: Wed, 18 Dec 2024 21:36:10 +0000
+Message-ID: <365717.c2552311346@nixpkgs.nixlore.dev>
+In-Reply-To: <365717@nixpkgs.nixlore.dev>
+References: <365717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365729#pullrequestreview-2512906698
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365717#issuecomment-2552311346
+X-GitHub-Login: Kernald
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Sorry, I forgot I had an override for esphome to track `nixpkgs-unstable` instead. It seems to be fixed now though.

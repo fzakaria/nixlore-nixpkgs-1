@@ -1,146 +1,21 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "hehongbo" <hehongbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] linuxManualConfig: forbid config errors on aarch64
-Date: Wed, 18 Dec 2024 10:00:35 +0000
-Message-ID: <366004.c2550890390@nixpkgs.nixlore.dev>
-In-Reply-To: <366004@nixpkgs.nixlore.dev>
-References: <366004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xen: patch `libxl` to search for `qemu-system-i386` properly
+Date: Wed, 18 Dec 2024 10:02:50 +0000
+Message-ID: <365890.c2550896910@nixpkgs.nixlore.dev>
+In-Reply-To: <365890@nixpkgs.nixlore.dev>
+References: <365890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366004#issuecomment-2550890390
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365890#issuecomment-2550896910
+X-GitHub-Login: hehongbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Verified that despite the rebuilds, there's no config change for either linux_testing on linux_5_4 for x86_64.
+> Hmm, are you certain that modifying `dm` won't introduce issues in other functions in `libxl_{create,dm}.c`?
 
-Here's the aarch64-linux diff for linux_testing:
+I don't know if you're referring to the `dm` at `libxl__domain_build_info_setdefault()` or at `libxl__domain_device_model()` but I think it should fine in both cases.
 
-```diff
-diff --git 1/nix/store/jss4zq5lywz7hm91vzix9n6brk6g506g-linux-config-6.13-rc2 2/nix/store/3gm4nj2xnggm40rra7cc7sc85vs4j6py-linux-config-6.13-rc2
-index 39fa2d14a988..aa154fa51d05 100644
---- 1/nix/store/jss4zq5lywz7hm91vzix9n6brk6g506g-linux-config-6.13-rc2
-+++ 2/nix/store/3gm4nj2xnggm40rra7cc7sc85vs4j6py-linux-config-6.13-rc2
-@@ -635,7 +635,11 @@ CONFIG_PM_WAKELOCKS=y
- CONFIG_PM_WAKELOCKS_LIMIT=100
- CONFIG_PM_WAKELOCKS_GC=y
- CONFIG_PM=y
--# CONFIG_PM_DEBUG is not set
-+CONFIG_PM_DEBUG=y
-+CONFIG_PM_ADVANCED_DEBUG=y
-+# CONFIG_PM_TEST_SUSPEND is not set
-+CONFIG_PM_SLEEP_DEBUG=y
-+# CONFIG_DPM_WATCHDOG is not set
- CONFIG_PM_CLK=y
- CONFIG_PM_GENERIC_DOMAINS=y
- CONFIG_WQ_POWER_EFFICIENT_DEFAULT=y
-@@ -1318,7 +1322,10 @@ CONFIG_NET_IP_TUNNEL=m
- CONFIG_NET_IPGRE=m
- # CONFIG_NET_IPGRE_BROADCAST is not set
- CONFIG_IP_MROUTE_COMMON=y
--# CONFIG_IP_MROUTE is not set
-+CONFIG_IP_MROUTE=y
-+CONFIG_IP_MROUTE_MULTIPLE_TABLES=y
-+# CONFIG_IP_PIMSM_V1 is not set
-+# CONFIG_IP_PIMSM_V2 is not set
- CONFIG_SYN_COOKIES=y
- CONFIG_NET_IPVTI=m
- CONFIG_NET_UDP_TUNNEL=m
-@@ -4705,7 +4712,45 @@ CONFIG_MOUSE_VSXXXAA=m
- CONFIG_MOUSE_GPIO=m
- CONFIG_MOUSE_SYNAPTICS_I2C=m
- CONFIG_MOUSE_SYNAPTICS_USB=m
--# CONFIG_INPUT_JOYSTICK is not set
-+CONFIG_INPUT_JOYSTICK=y
-+CONFIG_JOYSTICK_ANALOG=m
-+CONFIG_JOYSTICK_A3D=m
-+CONFIG_JOYSTICK_ADC=m
-+CONFIG_JOYSTICK_ADI=m
-+CONFIG_JOYSTICK_COBRA=m
-+CONFIG_JOYSTICK_GF2K=m
-+CONFIG_JOYSTICK_GRIP=m
-+CONFIG_JOYSTICK_GRIP_MP=m
-+CONFIG_JOYSTICK_GUILLEMOT=m
-+CONFIG_JOYSTICK_INTERACT=m
-+CONFIG_JOYSTICK_SIDEWINDER=m
-+CONFIG_JOYSTICK_TMDC=m
-+CONFIG_JOYSTICK_IFORCE=m
-+CONFIG_JOYSTICK_IFORCE_USB=m
-+CONFIG_JOYSTICK_IFORCE_232=m
-+CONFIG_JOYSTICK_WARRIOR=m
-+CONFIG_JOYSTICK_MAGELLAN=m
-+CONFIG_JOYSTICK_SPACEORB=m
-+CONFIG_JOYSTICK_SPACEBALL=m
-+CONFIG_JOYSTICK_STINGER=m
-+CONFIG_JOYSTICK_TWIDJOY=m
-+CONFIG_JOYSTICK_ZHENHUA=m
-+CONFIG_JOYSTICK_DB9=m
-+CONFIG_JOYSTICK_GAMECON=m
-+CONFIG_JOYSTICK_TURBOGRAFX=m
-+CONFIG_JOYSTICK_AS5011=m
-+CONFIG_JOYSTICK_JOYDUMP=m
-+CONFIG_JOYSTICK_XPAD=m
-+CONFIG_JOYSTICK_XPAD_FF=y
-+CONFIG_JOYSTICK_XPAD_LEDS=y
-+CONFIG_JOYSTICK_WALKERA0701=m
-+CONFIG_JOYSTICK_PSXPAD_SPI=m
-+CONFIG_JOYSTICK_PSXPAD_SPI_FF=y
-+CONFIG_JOYSTICK_PXRC=m
-+CONFIG_JOYSTICK_QWIIC=m
-+CONFIG_JOYSTICK_FSIA6B=m
-+CONFIG_JOYSTICK_SENSEHAT=m
-+CONFIG_JOYSTICK_SEESAW=m
- # CONFIG_INPUT_TABLET is not set
- CONFIG_INPUT_TOUCHSCREEN=y
- CONFIG_TOUCHSCREEN_ADS7846=m
-@@ -13524,17 +13569,17 @@ CONFIG_EROFS_FS_ZIP=y
- # CONFIG_EROFS_FS_ONDEMAND is not set
- # CONFIG_EROFS_FS_PCPU_KTHREAD is not set
- CONFIG_NETWORK_FILESYSTEMS=y
--CONFIG_NFS_FS=y
-+CONFIG_NFS_FS=m
- CONFIG_NFS_V2=m
--CONFIG_NFS_V3=y
-+CONFIG_NFS_V3=m
- CONFIG_NFS_V3_ACL=y
--CONFIG_NFS_V4=y
-+CONFIG_NFS_V4=m
- CONFIG_NFS_SWAP=y
- CONFIG_NFS_V4_1=y
- CONFIG_NFS_V4_2=y
--CONFIG_PNFS_FILE_LAYOUT=y
-+CONFIG_PNFS_FILE_LAYOUT=m
- CONFIG_PNFS_BLOCK=m
--CONFIG_PNFS_FLEXFILE_LAYOUT=y
-+CONFIG_PNFS_FLEXFILE_LAYOUT=m
- CONFIG_NFS_V4_1_IMPLEMENTATION_ID_DOMAIN="kernel.org"
- # CONFIG_NFS_V4_1_MIGRATION is not set
- CONFIG_NFS_V4_SECURITY_LABEL=y
-@@ -13554,19 +13599,19 @@ CONFIG_NFSD_V4=y
- # CONFIG_NFSD_V4_2_INTER_SSC is not set
- CONFIG_NFSD_V4_SECURITY_LABEL=y
- CONFIG_NFSD_LEGACY_CLIENT_TRACKING=y
--CONFIG_GRACE_PERIOD=y
--CONFIG_LOCKD=y
-+CONFIG_GRACE_PERIOD=m
-+CONFIG_LOCKD=m
- CONFIG_LOCKD_V4=y
--CONFIG_NFS_ACL_SUPPORT=y
-+CONFIG_NFS_ACL_SUPPORT=m
- CONFIG_NFS_COMMON=y
--CONFIG_NFS_COMMON_LOCALIO_SUPPORT=y
-+CONFIG_NFS_COMMON_LOCALIO_SUPPORT=m
- CONFIG_NFS_LOCALIO=y
- CONFIG_NFS_V4_2_SSC_HELPER=y
--CONFIG_SUNRPC=y
--CONFIG_SUNRPC_GSS=y
-+CONFIG_SUNRPC=m
-+CONFIG_SUNRPC_GSS=m
- CONFIG_SUNRPC_BACKCHANNEL=y
- CONFIG_SUNRPC_SWAP=y
--CONFIG_RPCSEC_GSS_KRB5=y
-+CONFIG_RPCSEC_GSS_KRB5=m
- CONFIG_RPCSEC_GSS_KRB5_ENCTYPES_AES_SHA1=y
- # CONFIG_RPCSEC_GSS_KRB5_ENCTYPES_CAMELLIA is not set
- # CONFIG_RPCSEC_GSS_KRB5_ENCTYPES_AES_SHA2 is not set
-```
+In `libxl__domain_device_model()` it just declared `dm` at start as `char*`, and grab the value from `qemu_xen_path` (thus `QEMU_XEN_PATH`), so I guess everything happen within `libxl__domain_device_model()` are just informative and nothing get changed. Same thing for the `dm` at `libxl__domain_build_info_setdefault()`.
+
+However I'm not certain what will happen if we alter data via `b_info->`, so I prefer just change the `libxl__domain_device_model()` and it resolving to a proper `qemu-system-i386` for the caller to check.

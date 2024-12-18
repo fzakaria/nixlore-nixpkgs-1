@@ -1,32 +1,27 @@
-From: "wrmilling" <wrmilling@users.noreply.github.com>
+From: "rorosen" <rorosen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k3s_1_31: 1.31.2+k3s1 -> 1.31.4+k3s1
-Date: Wed, 18 Dec 2024 20:39:39 +0000
-Message-ID: <365873.r2512819489@nixpkgs.nixlore.dev>
-In-Reply-To: <365873@nixpkgs.nixlore.dev>
-References: <365873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k3s: allow overriding go derivations
+Date: Wed, 18 Dec 2024 20:42:02 +0000
+Message-ID: <365896.rc1890811837@nixpkgs.nixlore.dev>
+In-Reply-To: <365896.rc1890094786@nixpkgs.nixlore.dev>
+References: <365896@nixpkgs.nixlore.dev> <365896.rc1890094786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365873#pullrequestreview-2512819489
-X-GitHub-Login: wrmilling
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365896#discussion_r1890811837
+X-GitHub-Login: rorosen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/networking/cluster/k3s/builder.nix b/pkgs/applications/networking/cluster/k3s/builder.nix
+> @@ -261,67 +266,71 @@ let
+> [...]
+> -      popd
+> -    '';
+> -
+> -    meta = baseMeta // {
+> -      description = "Various binaries that get packaged into the final k3s binary";
+> -    };
+> -  };
+> +  k3sBin =
 
-LGTM
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 365873`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- k3s (k3s_1_31)
-
-Reviewed-by: wrmilling <wrmilling@users.noreply.github.com>
+That's fine for me

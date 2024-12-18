@@ -1,22 +1,17 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] opengist: 1.8.3 -> 1.8.4
-Date: Wed, 18 Dec 2024 15:27:46 +0000
-Message-ID: <365507.rc1890428697@nixpkgs.nixlore.dev>
-In-Reply-To: <365507.rc1890128091@nixpkgs.nixlore.dev>
-References: <365507@nixpkgs.nixlore.dev> <365507.rc1890128091@nixpkgs.nixlore.dev>
+Date: Wed, 18 Dec 2024 16:26:07 +0000
+Message-ID: <365507.r2512317985@nixpkgs.nixlore.dev>
+In-Reply-To: <365507@nixpkgs.nixlore.dev>
+References: <365507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365507#discussion_r1890428697
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365507#pullrequestreview-2512317985
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/opengist/package.nix b/pkgs/by-name/op/opengist/package.nix
-> @@ -7,29 +7,22 @@
->    moreutils,
->    jq,
->    git,
-> +  stdenv,
+Approved.
 
-done
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

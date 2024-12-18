@@ -1,13 +1,13 @@
-From: "tamara-schmitz" <tamara-schmitz@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zramSwap: by default disable zSwap and set sysctls
-Date: Wed, 18 Dec 2024 20:18:44 +0000
-Message-ID: <351002.rc1890789240@nixpkgs.nixlore.dev>
+Date: Wed, 18 Dec 2024 20:20:04 +0000
+Message-ID: <351002.rc1890790649@nixpkgs.nixlore.dev>
 In-Reply-To: <351002.rc1876526400@nixpkgs.nixlore.dev>
 References: <351002@nixpkgs.nixlore.dev> <351002.rc1876526400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351002#discussion_r1890789240
-X-GitHub-Login: tamara-schmitz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351002#discussion_r1890790649
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +          Defaults to `true`.
 
-Would you be okay with "When zramSwap is enabled, this defaults to `true`." ?
+This is the `disableZswap` option, which should be removed entirely.

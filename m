@@ -1,15 +1,32 @@
 From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] rstudio: clean up and refactor
-Date: Wed, 18 Dec 2024 22:16:30 +0000
-Message-ID: <357034.c2552373489@nixpkgs.nixlore.dev>
-In-Reply-To: <357034@nixpkgs.nixlore.dev>
-References: <357034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] falkor: init at 0.0.92
+Date: Wed, 18 Dec 2024 22:20:44 +0000
+Message-ID: <357021.rc1890904897@nixpkgs.nixlore.dev>
+In-Reply-To: <357021.patch.b5518622b6a4@nixpkgs.nixlore.dev>
+References: <357021@nixpkgs.nixlore.dev> <357021.patch.b5518622b6a4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357034#issuecomment-2552373489
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357021#discussion_r1890904897
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see that the rstudio server test is failing. I'm assuming it's not supposed to. Will check it out.
+> diff --git a/pkgs/by-name/fa/falkor/package.nix b/pkgs/by-name/fa/falkor/package.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +    hash = "sha256-yDpYu2ehrRQuD29jcyTQla2R2IT1zfBDeWDDRnmqc8Y=";
+> +  };
+> +
+> +  unpackPhase = ''
+> +    runHook preUnpack
+> +    dpkg -x $src ./
+> +    runHook postUnpack
+> +  '';
+
+```suggestion
+```
+
+Just having `dpkg` present in `nativeBuildInputs` will unpack the `src`, so no need to do this.
+
+It can be a bit surprising.

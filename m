@@ -1,48 +1,35 @@
-From: "mergify" <mergify@users.noreply.github.com>
+From: "aucub" <78630225+aucub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] merge queue: embarking master (785c70e) and #366128 together
-Date: Wed, 18 Dec 2024 21:04:32 +0000
-Message-ID: <366333@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] sublime4: 4180 -> 4186
+Date: Wed, 18 Dec 2024 21:04:33 +0000
+Message-ID: <366333.patch.d01921a0108e@nixpkgs.nixlore.dev>
+In-Reply-To: <366333@nixpkgs.nixlore.dev>
+References: <366333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366333
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366333/commits/d01921a0108e6416b1af925bed7300781878ec60
 X-GitHub-Login: mergify
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**✨ Pull request #366128 which was ahead in the queue has been dequeued. ✨**
-
-Branch **master** (785c70e) and [#366128](/NixOS/nixpkgs/pull/366128) are embarked together for merge.
-
-This pull request has been created by Mergify to speculatively check the mergeability of [#366128](/NixOS/nixpkgs/pull/366128).
-You don't need to do anything. Mergify will close this pull request automatically when it is complete.
-
-**Required conditions of queue** `default` **for merge:**
-
-- [ ] `check-success=Attributes`
-- [ ] `check-success=Check`
-- [ ] `check-success=Outpaths (aarch64-darwin)`
-- [ ] `check-success=Outpaths (aarch64-linux)`
-- [ ] `check-success=Outpaths (x86_64-darwin)`
-- [ ] `check-success=Outpaths (x86_64-linux)`
-- [ ] `check-success=Process`
-- [ ] `check-success=Request`
-- [ ] `check-success=editorconfig-check`
-- [ ] `check-success=label-pr`
-- [ ] `check-success=nix-files-parseable-check`
-- [ ] `check-success=nixfmt-check`
-- [ ] `check-success=nixpkgs-vet`
-
-**Required conditions to stay in the queue:** None
-```yaml
 ---
-previous_failed_batches: []
-pull_requests:
-  - number: 366128
-...
+ pkgs/applications/editors/sublime/4/packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/366333
-base-commit: 785c70e4b4fa1be352f1991228460b5ea28a9ada
+diff --git a/pkgs/applications/editors/sublime/4/packages.nix b/pkgs/applications/editors/sublime/4/packages.nix
+index 50588587f599..1d9e5c5c4a22 100644
+--- a/pkgs/applications/editors/sublime/4/packages.nix
++++ b/pkgs/applications/editors/sublime/4/packages.nix
+@@ -5,9 +5,9 @@ let
+ in
+ {
+   sublime4 = common {
+-    buildVersion = "4180";
+-    x64sha256 = "pl42AR4zWF3vx3wPSZkfIP7Oksune5nsbmciyJUv8D4=";
+-    aarch64sha256 = "zRg2jfhi+g6iLrMF1TGAYT+QQKSNI1W4Yv1bz9oEXHg=";
++    buildVersion = "4186";
++    x64sha256 = "Rw/N2uSsMb6uMvMt9lEzBFSAvAePFTwfX09ARDX1mSs=";
++    aarch64sha256 = "6RKaSIDj0zOqjYAGb77q3+sKqmp+VFqcgODyU06ajrc=";
+   } { };
+ 
+   sublime4-dev = common {

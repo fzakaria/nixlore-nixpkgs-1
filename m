@@ -1,16 +1,16 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruff: Build as a standalone without Python
-Date: Wed, 18 Dec 2024 07:44:59 +0000
-Message-ID: <358029.c2550584150@nixpkgs.nixlore.dev>
-In-Reply-To: <358029@nixpkgs.nixlore.dev>
-References: <358029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nncp: recursively merge configurations
+Date: Wed, 18 Dec 2024 14:47:18 +0000
+Message-ID: <357884.c2551508470@nixpkgs.nixlore.dev>
+In-Reply-To: <357884@nixpkgs.nixlore.dev>
+References: <357884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358029#issuecomment-2550584150
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357884#issuecomment-2551508470
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@adisbladis are you willing to finish this ?
-It would be nice to be on the same page as `uv`.
+Successfully created backport PR for `release-24.11`:
+- #366183

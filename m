@@ -1,15 +1,15 @@
-From: "genga898" <genga898@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] twig-language-server: 0.6.0 -> 0.7.0
+Subject: Re: [PATCH 0/1] python311Packages.google-cloud-os-config: 1.18.1 -> 1.19.0
 Date: Wed, 18 Dec 2024 08:51:16 +0000
-Message-ID: <365829.c2550721143@nixpkgs.nixlore.dev>
-In-Reply-To: <365829@nixpkgs.nixlore.dev>
-References: <365829@nixpkgs.nixlore.dev>
+Message-ID: <365850.merged.1734511876@nixpkgs.nixlore.dev>
+In-Reply-To: <365850@nixpkgs.nixlore.dev>
+References: <365850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365829#issuecomment-2550721143
-X-GitHub-Login: genga898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365850
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as cae68da9eb6338402008e8ddb4c07741611515db.

@@ -1,26 +1,42 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "istudyatuni" <istudyatuni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] orbiton: 2.68.4 -> 2.68.5
-Date: Wed, 18 Dec 2024 08:19:42 +0000
-Message-ID: <366059.c2550653120@nixpkgs.nixlore.dev>
-In-Reply-To: <366059@nixpkgs.nixlore.dev>
-References: <366059@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_sublime4_4180_=E2=86=92_4186?=
+Date: Wed, 18 Dec 2024 08:23:21 +0000
+Message-ID: <366097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366059#issuecomment-2550653120
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/366097
+X-GitHub-Login: istudyatuni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Package Information
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Package name: sublime4
+- Latest released version: 4186
+- Current version on the unstable channel: 4180
+- Current version on the stable/release channel: 4180
 
-Command: `nixpkgs-review pr 366059`
+## Checklist
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+## Notify maintainers
+@jtojnar
+@wmertens
+@demin-dmitriy
+@zimbatm
 
 ---
-### `x86_64-darwin`
 
-  :white_check_mark: 1 package built:
+Note for maintainers: Please tag this issue in your PR.
 
-- orbiton
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/366097

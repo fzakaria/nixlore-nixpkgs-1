@@ -1,19 +1,15 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs_22: 22.11.0 -> 22.12.0
-Date: Wed, 18 Dec 2024 22:24:32 +0000
-Message-ID: <361565.r2512980694@nixpkgs.nixlore.dev>
-In-Reply-To: <361565@nixpkgs.nixlore.dev>
-References: <361565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libffcall: 2.4 -> 2.5
+Date: Wed, 18 Dec 2024 23:54:46 +0000
+Message-ID: <361990.merged.1734566086@nixpkgs.nixlore.dev>
+In-Reply-To: <361990@nixpkgs.nixlore.dev>
+References: <361990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361565#pullrequestreview-2512980694
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361990
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-nodejs_22 builds when rebased onto staging-next
-
-Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>
+Merged into master as ced5e669c5cccd560a9e773fa935cf87fc1dd472.

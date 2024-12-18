@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.nvidiaPackages.production.persistenced: fix hash
-Date: Wed, 18 Dec 2024 22:42:38 +0000
-Message-ID: <366360.merged.1734561758@nixpkgs.nixlore.dev>
-In-Reply-To: <366360@nixpkgs.nixlore.dev>
-References: <366360@nixpkgs.nixlore.dev>
+Subject: Re: Cannot use linuxPackages.nvidiaPackages.production due to misspelling "ssha256"
+Date: Wed, 18 Dec 2024 22:42:39 +0000
+Message-ID: <366350.closed.1734561759@nixpkgs.nixlore.dev>
+In-Reply-To: <366350@nixpkgs.nixlore.dev>
+References: <366350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366360
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/366350
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 710876224bdd269846e73b3e040e81551d7abfc1.
+Closed.

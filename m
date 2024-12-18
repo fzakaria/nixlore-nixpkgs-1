@@ -1,17 +1,23 @@
-From: "rhendric" <rhendric@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ipset: 7.22 -> 7.23
+Subject: Re: [PATCH 0/1] workflows/eval: Catch empty conclusion
 Date: Wed, 18 Dec 2024 03:14:45 +0000
-Message-ID: <365746.r2510687649@nixpkgs.nixlore.dev>
-In-Reply-To: <365746@nixpkgs.nixlore.dev>
-References: <365746@nixpkgs.nixlore.dev>
+Message-ID: <366049.rc1889550599@nixpkgs.nixlore.dev>
+In-Reply-To: <366049.rc1889548925@nixpkgs.nixlore.dev>
+References: <366049@nixpkgs.nixlore.dev> <366049.rc1889548925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365746#pullrequestreview-2510687649
-X-GitHub-Login: rhendric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366049#discussion_r1889550599
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
+> @@ -165,7 +165,7 @@ jobs:
+>            runId=$(jq .id <<< "$run")
+>            conclusion=$(jq -r .conclusion <<< "$run")
+> 
+> -          while [[ "$conclusion" == null ]]; do
+> +          while [[ "$conclusion" == null && "$conclusion" != "" ]]; do
 
-Reviewed-by: rhendric <rhendric@users.noreply.github.com>
+Oh damn you're right! Embarassing haha

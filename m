@@ -1,33 +1,21 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] graalvm-oracle: init at 22
-Date: Wed, 18 Dec 2024 20:33:19 +0000
-Message-ID: <321026.c2552217602@nixpkgs.nixlore.dev>
+Date: Wed, 18 Dec 2024 20:40:29 +0000
+Message-ID: <321026.r2512820798@nixpkgs.nixlore.dev>
 In-Reply-To: <321026@nixpkgs.nixlore.dev>
 References: <321026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321026#issuecomment-2552217602
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321026#pullrequestreview-2512820798
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Code-wise, LGTM.
 
-Command: `nixpkgs-review pr 321026`
+Will run `nixpkgs-review` for `aarch64-darwin` and `x86_64-darwin`, and also wait until the eval checks pass to merge.
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- graalvmPackages.graaljs
-- graalvmPackages.graalnodejs
-- graalvmPackages.graalpy
-- graalvmPackages.graalvm-ce
-- graalvmPackages.graalvm-ce-musl
-- graalvmPackages.graalvm-oracle
-- graalvmPackages.graalvm-oracle_17
-- graalvmPackages.truffleruby
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>

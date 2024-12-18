@@ -1,25 +1,28 @@
-From: "SirKnubble" <SirKnubble@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] noriskclient-launcher: init at 0.5.16
-Date: Wed, 18 Dec 2024 13:33:54 +0000
-Message-ID: <350966.c2551341363@nixpkgs.nixlore.dev>
-In-Reply-To: <350966@nixpkgs.nixlore.dev>
-References: <350966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] whoogle-search: init at 0.9.0, add module
+Date: Wed, 18 Dec 2024 14:11:32 +0000
+Message-ID: <350730.rc1890306010@nixpkgs.nixlore.dev>
+In-Reply-To: <350730.patch.1cf796812aaa@nixpkgs.nixlore.dev>
+References: <350730@nixpkgs.nixlore.dev> <350730.patch.1cf796812aaa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350966#issuecomment-2551341363
-X-GitHub-Login: SirKnubble
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350730#discussion_r1890306010
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > > Hey, official maintainer of https://github.com/NoRiskClient/noriskclient-launcher here. If you have more technical questions feel free to tag me here ^^
-> > 
-> > 
-> > 
-> > We've got it building, just need to find a way to patch in java so that it uses the nixpkgs one and joygnu said there's a few errors with glfw.
-> 
-> Hmm ok, I am not that deep into linux sadly.. :/
+> diff --git a/nixos/tests/whoogle-search.nix b/nixos/tests/whoogle-search.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +    nodes.machine =
+> +      { pkgs, ... }:
+> +      {
+> +        services.whoogle-search = {
+> +          enable = true;
+> +          port = 5000;
+> +          listenAddress = "127.0.0.1";
+> +          httpsOnly = false;
 
-Only supporting Linux in our issues repository :)
-
-Migliori Saluti
+```suggestion
+```

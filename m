@@ -1,22 +1,19 @@
-From: "traxys" <traxys@users.noreply.github.com>
+From: "jcdickinson" <jcdickinson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stalwart-mail.webadmin: 0.1.19 -> 0.1.20
-Date: Wed, 18 Dec 2024 22:20:20 +0000
-Message-ID: <366347.c2552378817@nixpkgs.nixlore.dev>
-In-Reply-To: <366347@nixpkgs.nixlore.dev>
-References: <366347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blender: 4.3.1 -> 4.3.2
+Date: Wed, 18 Dec 2024 22:24:20 +0000
+Message-ID: <366295.r2512980426@nixpkgs.nixlore.dev>
+In-Reply-To: <366295@nixpkgs.nixlore.dev>
+References: <366295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366347#issuecomment-2552378817
-X-GitHub-Login: traxys
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366295#pullrequestreview-2512980426
+X-GitHub-Login: jcdickinson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Tested on NixOS, both blender and blender-hip. Rendered latest demo scene.
 
-Command: `nixpkgs-review pr 366347`
-
----
-### `x86_64-linux`
+Reviewed-by: jcdickinson <jcdickinson@users.noreply.github.com>

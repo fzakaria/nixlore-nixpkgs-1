@@ -1,38 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mergify" <mergify@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openvas-scanner: 23.13.1 -> 23.14.0
-Date: Wed, 18 Dec 2024 19:52:36 +0000
-Message-ID: <366286.patch.a36ae47a1b6b@nixpkgs.nixlore.dev>
-In-Reply-To: <366286@nixpkgs.nixlore.dev>
-References: <366286@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] merge queue: embarking master (f75d144) and [#352960 + #366128] together
+Date: Wed, 18 Dec 2024 19:52:46 +0000
+Message-ID: <366287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366286/commits/a36ae47a1b6b41dac9971a011ce25d96fb89ff9a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366287
+X-GitHub-Login: mergify
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/openvas-scanner/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**✨ Merge queue reset: an external action moved the base branch head to e4248ffb0a5dc6c978693256924dd8f019d881c9. The pull request [[#352960](/NixOS/nixpkgs/pull/352960) + [#366128](/NixOS/nixpkgs/pull/366128)] has been re-embarked. ✨**
 
-diff --git a/pkgs/by-name/op/openvas-scanner/package.nix b/pkgs/by-name/op/openvas-scanner/package.nix
-index 3df339ec6105..d00a3575ef00 100644
---- a/pkgs/by-name/op/openvas-scanner/package.nix
-+++ b/pkgs/by-name/op/openvas-scanner/package.nix
-@@ -31,13 +31,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "openvas-scanner";
--  version = "23.13.1";
-+  version = "23.14.0";
- 
-   src = fetchFromGitHub {
-     owner = "greenbone";
-     repo = "openvas-scanner";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-MT5AtuJQeSUjN+jbqJ957+oy24wVAZ89bkZ4bMxIFNc=";
-+    hash = "sha256-1IesoAK5Aq/JlM83WT0dodwmUvWv6RDqTyUg6LURle4=";
-   };
- 
-   nativeBuildInputs = [
+Branch **master** (f75d144) and [[#352960](/NixOS/nixpkgs/pull/352960) + [#366128](/NixOS/nixpkgs/pull/366128)] are embarked together for merge.
+
+This pull request has been created by Mergify to speculatively check the mergeability of [[#352960](/NixOS/nixpkgs/pull/352960) + [#366128](/NixOS/nixpkgs/pull/366128)].
+You don't need to do anything. Mergify will close this pull request automatically when it is complete.
+
+**Required conditions of queue** `default` **for merge:**
+
+- [ ] `check-success=Attributes`
+- [ ] `check-success=Check`
+- [ ] `check-success=Outpaths (aarch64-darwin)`
+- [ ] `check-success=Outpaths (aarch64-linux)`
+- [ ] `check-success=Outpaths (x86_64-darwin)`
+- [ ] `check-success=Outpaths (x86_64-linux)`
+- [ ] `check-success=Process`
+- [ ] `check-success=Request`
+- [ ] `check-success=editorconfig-check`
+- [ ] `check-success=label-pr`
+- [ ] `check-success=nix-files-parseable-check`
+- [ ] `check-success=nixfmt-check`
+- [ ] `check-success=nixpkgs-vet`
+
+**Required conditions to stay in the queue:** None
+```yaml
+---
+previous_failed_batches: []
+pull_requests:
+  - number: 352960
+  - number: 366128
+...
+
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/366287
+base-commit: f75d1446d5f5f5edb11b33a29f66fdab631d5902

@@ -1,15 +1,17 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cdxgen: 10.10.4 -> 11.0.3
-Date: Wed, 18 Dec 2024 19:58:32 +0000
-Message-ID: <360060.merged.1734551912@nixpkgs.nixlore.dev>
-In-Reply-To: <360060@nixpkgs.nixlore.dev>
-References: <360060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ci: add mergify rules for nixpkgs
+Date: Wed, 18 Dec 2024 21:09:03 +0000
+Message-ID: <360340.c2552271682@nixpkgs.nixlore.dev>
+In-Reply-To: <360340@nixpkgs.nixlore.dev>
+References: <360340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360060
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360340#issuecomment-2552271682
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 934cc07427df2cc409385de1bdd2f602cf311248.
+I just had @Lassulus disable this as it was opening a Pull request **per minute**
+
+https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+is%3Aclosed+author%3Amergify%5Bbot%5D

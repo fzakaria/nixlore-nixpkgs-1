@@ -1,45 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xcp: 0.22.0 -> 0.23.0
-Date: Wed, 18 Dec 2024 15:45:31 +0000
-Message-ID: <366203.patch.dcda45f9b467@nixpkgs.nixlore.dev>
-In-Reply-To: <366203@nixpkgs.nixlore.dev>
-References: <366203@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] llvmPackages_git: 20.0.0-git-2024-10-07 -> 20.0.0-git-2024-11-25
+Date: Wed, 18 Dec 2024 15:45:37 +0000
+Message-ID: <366204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366203/commits/dcda45f9b467e65aa81aba5966baa1f52ce067b5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366204
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xc/xcp/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #359192.
 
-diff --git a/pkgs/by-name/xc/xcp/package.nix b/pkgs/by-name/xc/xcp/package.nix
-index 347ecef141c1..c4f611090193 100644
---- a/pkgs/by-name/xc/xcp/package.nix
-+++ b/pkgs/by-name/xc/xcp/package.nix
-@@ -6,19 +6,19 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "xcp";
--  version = "0.22.0";
-+  version = "0.23.0";
- 
-   src = fetchFromGitHub {
-     owner = "tarka";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-3Y8/zRdWD6GSkhp1UabGyDrU62h1ZADYd4D1saED1ug=";
-+    hash = "sha256-W9gSVZcL171ibcBBblQo1+baux78q+ZuGAOC7nAyQ20=";
-   };
- 
-   # no such file or directory errors
-   doCheck = false;
- 
--  cargoHash = "sha256-08Yw0HOaV8XKwzrODaBcHato6TfKBeVBa55MWzINAE0=";
-+  cargoHash = "sha256-P6A1tO+XlZobvptwfJ4KH6iE/p/T1Md1sOSKZ/H/xt4=";
- 
-   meta = with lib; {
-     description = "Extended cp(1)";
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/366204
+base-commit: 6043d805595021a3e88ad732d59825d9ac46640b

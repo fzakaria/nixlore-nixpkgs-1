@@ -1,13 +1,13 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] fontforge: fix error: Core python package 'pkg_resources' not found: Cannot discover plugins
-Date: Wed, 18 Dec 2024 17:24:08 +0000
-Message-ID: <355789.rc1890597107@nixpkgs.nixlore.dev>
+Date: Wed, 18 Dec 2024 17:25:45 +0000
+Message-ID: <355789.rc1890599082@nixpkgs.nixlore.dev>
 In-Reply-To: <355789.rc1890543274@nixpkgs.nixlore.dev>
 References: <355789@nixpkgs.nixlore.dev> <355789.rc1890543274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355789#discussion_r1890597107
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355789#discussion_r1890599082
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      wrapProgram $out/bin/fontforge --suffix PYTHONPATH : "${py}/${py.sitePackages}"
 > +    ''
 
-I would like to first know what `$out/share/fontforge/python` does. Do you know that?
+No, I haven't jumped into the fontforge deep end yet. 🙂

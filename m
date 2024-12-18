@@ -1,27 +1,27 @@
-From: "JohnMolotov" <JohnMolotov@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] qqsp: init at 1.9, qsp: init at 0-unstable-2024-11-27
-Date: Wed, 18 Dec 2024 00:45:01 +0000
-Message-ID: <363124.rc1889429475@nixpkgs.nixlore.dev>
-In-Reply-To: <363124.rc1888314919@nixpkgs.nixlore.dev>
-References: <363124@nixpkgs.nixlore.dev> <363124.rc1888314919@nixpkgs.nixlore.dev>
+Date: Wed, 18 Dec 2024 00:46:42 +0000
+Message-ID: <363124.rc1889430425@nixpkgs.nixlore.dev>
+In-Reply-To: <363124.patch.408495b6ab9a@nixpkgs.nixlore.dev>
+References: <363124@nixpkgs.nixlore.dev> <363124.patch.408495b6ab9a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363124#discussion_r1889429475
-X-GitHub-Login: JohnMolotov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363124#discussion_r1889430425
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/qq/qqsp/package.nix b/pkgs/by-name/qq/qqsp/package.nix
-> @@ -0,0 +1,54 @@
+> @@ -0,0 +1,56 @@
 > [...]
-> +    for i in 16 24 32 48 64 96 128 256 512; do
-> +      mkdir -p $out/share/icons/''${i}x$i/apps
-> +      rsvg-convert -w $i -h $i -f png $src/icons/qsp-logo-vector.svg -o $out/share/icons/''${i}x$i/apps/qsp.png
-> +    done
-> +  '';
-> +  meta = {
-> +    description = "Qt Quest Soft Player";
-> +    license = lib.licenses.mit;
+> +    adwaita-qt
+> +    libadwaita
+> +    adw-gtk3
+> +    gnome-themes-extra
+> +    gst_all_1.gst-plugins-good
+> +    gst_all_1.gst-plugins-ugly
+> +    qt5.qtmultimedia
+> +    qt5.qtwebengine
 
-Great, I think that should be everything resolved then
+Just curious: no qt5.qtbase?

@@ -1,29 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] {alttpr-opentracker,am2rlauncher,avalonia-ilspy,clr-loader,dafny,formula,ilspycmd,inklecate,knossosnet}: update from .NET 6/7 to .NET 8
-Date: Wed, 18 Dec 2024 10:51:39 +0000
-Message-ID: <366067.rc1890031313@nixpkgs.nixlore.dev>
-In-Reply-To: <366067.patch.7bf295f2f844@nixpkgs.nixlore.dev>
-References: <366067@nixpkgs.nixlore.dev> <366067.patch.7bf295f2f844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-show-asm: 0.2.42 -> 0.2.43
+Date: Wed, 18 Dec 2024 10:52:34 +0000
+Message-ID: <366071.merged.1734519154@nixpkgs.nixlore.dev>
+In-Reply-To: <366071@nixpkgs.nixlore.dev>
+References: <366071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366067#discussion_r1890031313
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366071
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fo/formula/package.nix b/pkgs/by-name/fo/formula/package.nix
-> @@ -18,7 +18,9 @@ buildDotnetModule rec {
->      sha256 = "sha256-2ulv//YV3OqrfFltgUCeDe4rOPC0qqJ+80/D2lIoih8=";
->    };
->  
-> -  dotnet-sdk = dotnetCorePackages.sdk_6_0;
-> +  patches = [ ./dotnet-8-upgrade.patch ];
-> +
-> +  dotnet-sdk = dotnetCorePackages.sdk_8_0;
->    nugetDeps = ./nuget.nix;
-
-```diff
--  nugetDeps = ./nuget.nix;
-+  nugetDeps = ./deps.nix;
-```
+Merged into master as 6d8f343f8de0e9f83472c71ab4260e2b5f6e1c0d.

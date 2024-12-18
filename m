@@ -1,15 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] workflows/eval: Request reviews from changed package maintainers
-Date: Wed, 18 Dec 2024 21:26:20 +0000
-Message-ID: <366046.c2552297235@nixpkgs.nixlore.dev>
-In-Reply-To: <366046@nixpkgs.nixlore.dev>
-References: <366046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] bat: unvendor zlib; fix darwin
+Date: Wed, 18 Dec 2024 21:33:30 +0000
+Message-ID: <365729.r2512906698@nixpkgs.nixlore.dev>
+In-Reply-To: <365729@nixpkgs.nixlore.dev>
+References: <365729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366046#issuecomment-2552297235
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365729#pullrequestreview-2512906698
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Feedback addressed, still works: https://github.com/Infinisil-s-Test-Organization/nixpkgs/pull/37#event-15709044331
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

@@ -1,26 +1,40 @@
-From: "tarantoj" <tarantoj@users.noreply.github.com>
+From: "Zhaith-Izaliel" <Zhaith-Izaliel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bigquery-emulator: init at 0.6.6
-Date: Wed, 18 Dec 2024 13:49:03 +0000
-Message-ID: <366144.c2551373517@nixpkgs.nixlore.dev>
-In-Reply-To: <366144@nixpkgs.nixlore.dev>
-References: <366144@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_obs-do_v0.1.1_=E2=86=92_v0.1.5?=
+Date: Wed, 18 Dec 2024 13:51:42 +0000
+Message-ID: <366164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366144#issuecomment-2551373517
-X-GitHub-Login: tarantoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/366164
+X-GitHub-Login: Zhaith-Izaliel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Package Information
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Package name: obs-do
+- Latest released version: 0.1.5
+- Current version on the unstable channel: 0.1.1
+- Current version on the stable/release channel: 0.1.1
 
-Command: `nixpkgs-review pr 366144`
+## Checklist
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+## Notify maintainers
+
+@GaetanLepage
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+Note for maintainers: Please tag this issue in your PR.
 
-- bigquery-emulator
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/366164

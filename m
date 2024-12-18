@@ -1,15 +1,15 @@
-From: "ahoneybun" <ahoneybun@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.system76: 1.0.16 -> 1.0.17
-Date: Wed, 18 Dec 2024 17:27:41 +0000
-Message-ID: <365787.c2551894870@nixpkgs.nixlore.dev>
-In-Reply-To: <365787@nixpkgs.nixlore.dev>
-References: <365787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] nixos/gancio: add gancio to nginx extraGroups only if nginx enabled
+Date: Wed, 18 Dec 2024 17:34:45 +0000
+Message-ID: <365982.merged.1734543285@nixpkgs.nixlore.dev>
+In-Reply-To: <365982@nixpkgs.nixlore.dev>
+References: <365982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365787#issuecomment-2551894870
-X-GitHub-Login: ahoneybun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365982
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nickgerace it looks like the same messages before the PR in system76-dkms was merged so I think I'm not testing this correctly. Do you have any tips?
+Merged into release-24.11 as 7f3b168813b823794b83e32b52fdafa66bbd14b0.

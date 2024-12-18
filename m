@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bloomeetunes: init at 2.10.9
-Date: Wed, 18 Dec 2024 11:29:45 +0000
-Message-ID: <360306.c2551076745@nixpkgs.nixlore.dev>
-In-Reply-To: <360306@nixpkgs.nixlore.dev>
-References: <360306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosModules.MooseFS: Improve
+Date: Wed, 18 Dec 2024 14:14:34 +0000
+Message-ID: <360140.c2551431074@nixpkgs.nixlore.dev>
+In-Reply-To: <360140@nixpkgs.nixlore.dev>
+References: <360140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360306#issuecomment-2551076745
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360140#issuecomment-2551431074
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4972
+@GrahamcOfBorg test moosefs

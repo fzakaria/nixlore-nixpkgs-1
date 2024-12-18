@@ -1,15 +1,19 @@
-From: "pwaller" <pwaller@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages.tblgen: Fix 12/13/14 build
-Date: Wed, 18 Dec 2024 22:37:04 +0000
-Message-ID: <366355.c2552401516@nixpkgs.nixlore.dev>
-In-Reply-To: <366355@nixpkgs.nixlore.dev>
-References: <366355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stalwart-mail.webadmin: 0.1.19 -> 0.1.20
+Date: Wed, 18 Dec 2024 22:38:52 +0000
+Message-ID: <366347.c2552403876@nixpkgs.nixlore.dev>
+In-Reply-To: <366347@nixpkgs.nixlore.dev>
+References: <366347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366355#issuecomment-2552401516
-X-GitHub-Login: pwaller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366347#issuecomment-2552403876
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This one could do with a bit of build testing for the different packages before it lands. I have focussed on testing the older versions (12, etc), so might have broken the newer builds.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 366347`

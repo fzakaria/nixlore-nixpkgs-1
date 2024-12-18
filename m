@@ -1,24 +1,20 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] {alttpr-opentracker,am2rlauncher,avalonia-ilspy,clr-loader,dafny,formula,ilspycmd,inklecate,knossosnet}: update from .NET 6/7 to .NET 8
-Date: Wed, 18 Dec 2024 10:12:21 +0000
-Message-ID: <366067.rc1889974539@nixpkgs.nixlore.dev>
-In-Reply-To: <366067.patch.ea961ad641d1@nixpkgs.nixlore.dev>
-References: <366067@nixpkgs.nixlore.dev> <366067.patch.ea961ad641d1@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] victoriametrics: 1.105.0 -> 1.107.0
+Date: Wed, 18 Dec 2024 10:12:23 +0000
+Message-ID: <366112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366067#discussion_r1889974539
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366112
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/al/alttpr-opentracker/package.nix b/pkgs/by-name/al/alttpr-opentracker/package.nix
-> @@ -15,25 +15,30 @@
->    xinput,
->    xorg,
->  }:
-> -buildDotnetModule rec {
-> +buildDotnetModule (finalAttrs: {
->    pname = "opentracker";
+Bot-based backport to `release-24.11`, triggered by a label in #362767.
 
-Shouldn't this be `alttpr-opentracker`?
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/366112
+base-commit: 90d2bcb31d632cf622628c8a16d3e625f9dfd163

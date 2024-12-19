@@ -1,31 +1,18 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] earbuds: 0.1.9-unstable-2024-06-28 -> 0.1.9
-Date: Thu, 19 Dec 2024 06:51:28 +0000
-Message-ID: <366439.patch.73245b0b6731@nixpkgs.nixlore.dev>
-In-Reply-To: <366439@nixpkgs.nixlore.dev>
-References: <366439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "nodejs_22: use shared SQLite"
+Date: Thu, 19 Dec 2024 06:55:39 +0000
+Message-ID: <366362.c2552922790@nixpkgs.nixlore.dev>
+In-Reply-To: <366362@nixpkgs.nixlore.dev>
+References: <366362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366439/commits/73245b0b6731f416c5a16a672e1ba110ca7cbbb2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366362#issuecomment-2552922790
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ea/earbuds/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Because of what?  `nodejs_22` seems to build now on `staging-next`:
+https://hydra.nixos.org/eval/1810541?filter=nodejs_22&compare=trunk
 
-diff --git a/pkgs/by-name/ea/earbuds/package.nix b/pkgs/by-name/ea/earbuds/package.nix
-index bbb2ff1cff11..285136571080 100644
---- a/pkgs/by-name/ea/earbuds/package.nix
-+++ b/pkgs/by-name/ea/earbuds/package.nix
-@@ -12,7 +12,7 @@
- }:
- rustPlatform.buildRustPackage {
-   pname = "earbuds";
--  version = "0.1.9-unstable-2024-06-28";
-+  version = "0.1.9";
- 
-   src = fetchFromGitHub {
-     owner = "JojiiOfficial";
+(and this PR is marked as quite a big rebuild)

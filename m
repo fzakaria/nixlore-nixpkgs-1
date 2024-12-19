@@ -1,24 +1,32 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "Rishik-Y" <Rishik-Y@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] {alttpr-opentracker,am2rlauncher,avalonia-ilspy,clr-loader,dafny,formula,ilspycmd,inklecate,knossosnet}: update from .NET 6/7 to .NET 8
-Date: Thu, 19 Dec 2024 08:47:17 +0000
-Message-ID: <366067.rc1891372876@nixpkgs.nixlore.dev>
-In-Reply-To: <366067.rc1890001948@nixpkgs.nixlore.dev>
-References: <366067@nixpkgs.nixlore.dev> <366067.rc1890001948@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_wluma:_4.4.0_=E2=86=92_4.5.1?=
+Date: Thu, 19 Dec 2024 08:47:24 +0000
+Message-ID: <366110.c2553100111@nixpkgs.nixlore.dev>
+In-Reply-To: <366110@nixpkgs.nixlore.dev>
+References: <366110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366067#discussion_r1891372876
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366110#issuecomment-2553100111
+X-GitHub-Login: Rishik-Y
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/avalonia-ilspy/default.nix b/pkgs/applications/misc/avalonia-ilspy/default.nix
-> @@ -84,8 +86,7 @@ buildDotnetModule rec {
->        ln -s $out/bin/ILSpy $out/Applications/ILSpy.app/Contents/MacOS/ILSpy
->      '';
->  
-> -  dotnet-sdk = dotnetCorePackages.sdk_6_0;
-> -  dotnet-runtime = dotnetCorePackages.runtime_6_0;
-> +  dotnet-sdk = dotnetCorePackages.sdk_8_0;
+Hi @Atemu,
+Yes it fixes Major bugs,
+As in wluma by default will crash on Hyprland or other some wlroots based compositor, 
+but the version change fixes that issue by changing the default config..
+Some memory leaks..
+and many other minor fixes!
 
-@GGG-KILLER When is it it needed? I thought it's a good practice as an example package from the docs sets `dotnet-runtime` and I got similar reviews from you and maybe other people. Sorry for the noise, just want to understand dotnet with nix better :)
+Here is the changelog if you would like
+https://github.com/maximbaz/wluma/compare/4.4.1...4.5.0
+
+Thx to let me know about naming convention,
+I just learnt about updating packages (Just to fix this issue)
+But changed my commit message..
+
+> Please ideally also just cherry-pick the commit that bumped wluma in unstable using -X. It simplest to just add (or request) a backport label on the original PR which makes a bot create a backport PR automatically.
+
+Sorry about this as well,
+Will learn it and do this, moving forward..

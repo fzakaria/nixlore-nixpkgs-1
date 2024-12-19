@@ -1,15 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rustls-libssl: init at 0.2.1
-Date: Thu, 19 Dec 2024 05:26:06 +0000
-Message-ID: <363932.merged.1734585966@nixpkgs.nixlore.dev>
-In-Reply-To: <363932@nixpkgs.nixlore.dev>
-References: <363932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] optifine: 1.21.1_HD_U_J1 -> 1.21.3_HD_U_J2
+Date: Thu, 19 Dec 2024 11:40:41 +0000
+Message-ID: <363862.c2553497023@nixpkgs.nixlore.dev>
+In-Reply-To: <363862@nixpkgs.nixlore.dev>
+References: <363862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363932
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363862#issuecomment-2553497023
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 881f1806d5ec8eb26528a36461eb1bc75448e026.
+> I don't think so: `optifine` is an alias for `optifinePackages.optifine-latest`, which is not a top-level package.
+
+I mean create a alias that likes back to optifine in by-packages. There is many examples of this like modrinth. or introduce an alias then Throw at 25.05 or something.

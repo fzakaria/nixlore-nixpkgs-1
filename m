@@ -1,43 +1,27 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] taskwarrior3: 3.2.0-unstable-2024-12-18 -> 3.3.0
-Date: Thu, 19 Dec 2024 18:00:18 +0000
-Message-ID: <366602.patch.af008b3fa5d9@nixpkgs.nixlore.dev>
-In-Reply-To: <366602@nixpkgs.nixlore.dev>
-References: <366602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] osu-lazer{,-bin}: 2024.1208.0 -> 2024.1219.2
+Date: Thu, 19 Dec 2024 18:01:51 +0000
+Message-ID: <366600.c2555451138@nixpkgs.nixlore.dev>
+In-Reply-To: <366600@nixpkgs.nixlore.dev>
+References: <366600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366602/commits/af008b3fa5d95eb0065672a9225c42451de36f61
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366600#issuecomment-2555451138
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/GothenburgBitFactory/taskwarrior/compare/dcbe916286792e6f5d2d3af3baab79918ebc5f71...v3.3.0
+## `nixpkgs-review` result
 
-Changelog: https://github.com/GothenburgBitFactory/taskwarrior/blob/dcbe916286792e6f5d2d3af3baab79918ebc5f71/ChangeLog
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 366600`
+
 ---
- pkgs/by-name/ta/taskwarrior3/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/ta/taskwarrior3/package.nix b/pkgs/by-name/ta/taskwarrior3/package.nix
-index be73d71ba212..e9b1c4959185 100644
---- a/pkgs/by-name/ta/taskwarrior3/package.nix
-+++ b/pkgs/by-name/ta/taskwarrior3/package.nix
-@@ -22,7 +22,7 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "taskwarrior";
--  version = "3.2.0-unstable-2024-12-18";
-+  version = "3.3.0";
-   src = fetchFromGitHub {
-     owner = "GothenburgBitFactory";
-     repo = "taskwarrior";
-@@ -33,7 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
-   cargoDeps = rustPlatform.fetchCargoTarball {
-     name = "${finalAttrs.pname}-${finalAttrs.version}-cargo-deps";
-     inherit (finalAttrs) src;
--    hash = "sha256-yaIjtwZuYqyiXHxq4NDuZC9aE+mYpovXygxWENf6v1o=";
-+    hash = "sha256-mzmrbsUuIjUVuNEa33EgtOTl9r+0xYj2WkKqFjxX1oU=";
-   };
- 
-   postPatch = ''
+  :white_check_mark: 2 packages built:
+
+- osu-lazer
+- osu-lazer-bin

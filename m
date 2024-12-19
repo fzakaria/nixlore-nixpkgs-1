@@ -1,53 +1,45 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.faster-whisper: unstable-2024-07-26 -> 1.1.0
-Date: Thu, 19 Dec 2024 07:16:11 +0000
-Message-ID: <366443.patch.d6891a3d6cbb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] whisper-ctranslate2: 0.4.6 -> 0.5.1
+Date: Thu, 19 Dec 2024 07:16:12 +0000
+Message-ID: <366443.patch.d31d1a9b315f@nixpkgs.nixlore.dev>
 In-Reply-To: <366443@nixpkgs.nixlore.dev>
 References: <366443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366443/commits/d6891a3d6cbb59daefa5fe6000828cf801eaecf6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366443/commits/d31d1a9b315f4591804cfd9f0cd4299dc38fb547
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/SYSTRAN/faster-whisper/compare/d57c5b40b06e59ec44240d93485a95799548af50...v1.1.0
+Diff: https://github.com/Softcatala/whisper-ctranslate2/compare/refs/tags/0.4.6...0.5.1
 
-Changelog: https://github.com/SYSTRAN/faster-whisper/releases/tag/v1.1.0
+Changelog: https://github.com/Softcatala/whisper-ctranslate2/releases/tag/0.5.1
 ---
- .../python-modules/faster-whisper/default.nix            | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+ pkgs/by-name/wh/whisper-ctranslate2/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/faster-whisper/default.nix b/pkgs/development/python-modules/faster-whisper/default.nix
-index 42ae02fea649..6a8fcbc3df24 100644
---- a/pkgs/development/python-modules/faster-whisper/default.nix
-+++ b/pkgs/development/python-modules/faster-whisper/default.nix
-@@ -19,15 +19,14 @@
- 
- buildPythonPackage rec {
-   pname = "faster-whisper";
--  version = "unstable-2024-07-26";
-+  version = "1.1.0";
-   pyproject = true;
- 
+diff --git a/pkgs/by-name/wh/whisper-ctranslate2/package.nix b/pkgs/by-name/wh/whisper-ctranslate2/package.nix
+index 389d6f0daf0d..ade3f8c86cb8 100644
+--- a/pkgs/by-name/wh/whisper-ctranslate2/package.nix
++++ b/pkgs/by-name/wh/whisper-ctranslate2/package.nix
+@@ -7,7 +7,7 @@
+ }:
+ let
+   pname = "whisper-ctranslate2";
+-  version = "0.4.6";
++  version = "0.5.1";
+ in
+ python3Packages.buildPythonApplication {
+   inherit pname version;
+@@ -16,8 +16,8 @@ python3Packages.buildPythonApplication {
    src = fetchFromGitHub {
-     owner = "SYSTRAN";
-     repo = "faster-whisper";
--    # rev = "refs/tags/v${version}";
--    rev = "d57c5b40b06e59ec44240d93485a95799548af50";
--    hash = "sha256-C/O+wt3dykQJmH+VsVkpQwEAdyW8goMUMKR0Z3Y7jdo=";
-+    tag = "v${version}";
-+    hash = "sha256-oJBCEwTfon80XQ9XIgnRw0SLvpwX0L5jnezwG0jv3Eg=";
+     owner = "Softcatala";
+     repo = "whisper-ctranslate2";
+-    rev = "refs/tags/${version}";
+-    hash = "sha256-sIkZIzSGqPbjg9BMkcciGFr024Pd8ohXl/NdbsxhjH0=";
++    tag = version;
++    hash = "sha256-y1xCycWUxrLwmnk6tlyag0uN0oo6DRQFeIIBw555VjY=";
    };
  
-   build-system = [
-@@ -59,7 +58,7 @@ buildPythonPackage rec {
-   '';
- 
-   meta = with lib; {
--    changelog = "https://github.com/SYSTRAN/faster-whisper/releases/tag/v${version}";
-+    changelog = "https://github.com/SYSTRAN/faster-whisper/releases/tag/${src.tag}";
-     description = "Faster Whisper transcription with CTranslate2";
-     homepage = "https://github.com/SYSTRAN/faster-whisper";
-     license = licenses.mit;
+   build-system = [ python3Packages.setuptools ];

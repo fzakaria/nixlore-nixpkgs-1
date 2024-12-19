@@ -1,51 +1,203 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tests.overriding: format with nixfmt-rfc-style and categorize
-Date: Thu, 19 Dec 2024 15:49:32 +0000
-Message-ID: <366583@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tests.overriding: format with nixfmt-rfc-style
+Date: Thu, 19 Dec 2024 15:49:33 +0000
+Message-ID: <366583.patch.662cf493f0bb@nixpkgs.nixlore.dev>
+In-Reply-To: <366583@nixpkgs.nixlore.dev>
+References: <366583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366583
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366583/commits/662cf493f0bbb6ceaaf32b96fea3636064e8d850
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR formats the Nix expression of `tests.overriding` according to NixOS/rfcs#166 and categorises the test cases according to the build helpers they are testing against.
-
-This chore PR should cause no rebuild (aside from `nixos-install-tool`, which depends on the whole Nixpkgs codebase). It would be easier to review each commit separately.
-
-I want to backport this PR to make adding test cases for subsequent PRs that fix package overriding easier.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/test/overriding.nix | 132 +++++++++++++++++++++++++--------------
+ 1 file changed, 84 insertions(+), 48 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/366583
-base-commit: ccb7e355798ab9966771c5815fb690f5fb1bf177
+diff --git a/pkgs/test/overriding.nix b/pkgs/test/overriding.nix
+index 8fc7274c27c2..90b2519b121b 100644
+--- a/pkgs/test/overriding.nix
++++ b/pkgs/test/overriding.nix
+@@ -1,9 +1,15 @@
+-{ lib, pkgs, stdenvNoCC }:
++{
++  lib,
++  pkgs,
++  stdenvNoCC,
++}:
+ 
+ let
+   tests =
+     let
+-      p = pkgs.python3Packages.xpybutil.overridePythonAttrs (_: { dontWrapPythonPrograms = true; });
++      p = pkgs.python3Packages.xpybutil.overridePythonAttrs (_: {
++        dontWrapPythonPrograms = true;
++      });
+     in
+     {
+       overridePythonAttrs = {
+@@ -24,31 +30,45 @@ let
+       };
+       overriding-using-only-attrset-no-final-attrs = {
+         name = "overriding-using-only-attrset-no-final-attrs";
+-        expr = ((stdenvNoCC.mkDerivation { pname = "hello-no-final-attrs"; }).overrideAttrs { pname = "hello-no-final-attrs-overridden"; }).pname == "hello-no-final-attrs-overridden";
++        expr =
++          ((stdenvNoCC.mkDerivation { pname = "hello-no-final-attrs"; }).overrideAttrs {
++            pname = "hello-no-final-attrs-overridden";
++          }).pname == "hello-no-final-attrs-overridden";
+         expected = true;
+       };
+       buildGoModule-overrideAttrs = {
+-        expr = lib.all (
+-          attrPath:
+-          let
+-            attrPathPretty = lib.concatStringsSep "." attrPath;
+-            valueNative = lib.getAttrFromPath attrPath pet_0_4_0;
+-            valueOverridden = lib.getAttrFromPath attrPath pet_0_4_0-overridden;
+-          in
+-          lib.warnIfNot
+-            (valueNative == valueOverridden)
+-            "pet_0_4_0.${attrPathPretty} (${valueNative}) does not equal pet_0_4_0-overridden.${attrPathPretty} (${valueOverridden})"
+-            true
+-        ) [
+-          [ "drvPath" ]
+-          [ "name" ]
+-          [ "pname" ]
+-          [ "version" ]
+-          [ "vendorHash" ]
+-          [ "goModules" "drvPath" ]
+-          [ "goModules" "name" ]
+-          [ "goModules" "outputHash" ]
+-        ];
++        expr =
++          lib.all
++            (
++              attrPath:
++              let
++                attrPathPretty = lib.concatStringsSep "." attrPath;
++                valueNative = lib.getAttrFromPath attrPath pet_0_4_0;
++                valueOverridden = lib.getAttrFromPath attrPath pet_0_4_0-overridden;
++              in
++              lib.warnIfNot (valueNative == valueOverridden)
++                "pet_0_4_0.${attrPathPretty} (${valueNative}) does not equal pet_0_4_0-overridden.${attrPathPretty} (${valueOverridden})"
++                true
++            )
++            [
++              [ "drvPath" ]
++              [ "name" ]
++              [ "pname" ]
++              [ "version" ]
++              [ "vendorHash" ]
++              [
++                "goModules"
++                "drvPath"
++              ]
++              [
++                "goModules"
++                "name"
++              ]
++              [
++                "goModules"
++                "outputHash"
++              ]
++            ];
+         expected = true;
+       };
+       buildGoModule-goModules-overrideAttrs = {
+@@ -61,28 +81,37 @@ let
+       };
+     };
+ 
+-  addEntangled = origOverrideAttrs: f:
++  addEntangled =
++    origOverrideAttrs: f:
+     origOverrideAttrs (
+-      lib.composeExtensions f (self: super: {
++      lib.composeExtensions f (
++        self: super: {
++          passthru = super.passthru // {
++            entangled = super.passthru.entangled.overrideAttrs f;
++            overrideAttrs = addEntangled self.overrideAttrs;
++          };
++        }
++      )
++    );
++
++  entangle =
++    pkg1: pkg2:
++    pkg1.overrideAttrs (
++      self: super: {
+         passthru = super.passthru // {
+-          entangled = super.passthru.entangled.overrideAttrs f;
++          entangled = pkg2;
+           overrideAttrs = addEntangled self.overrideAttrs;
+         };
+-      })
++      }
+     );
+ 
+-  entangle = pkg1: pkg2: pkg1.overrideAttrs (self: super: {
+-    passthru = super.passthru // {
+-      entangled = pkg2;
+-      overrideAttrs = addEntangled self.overrideAttrs;
+-    };
+-  });
+-
+   example = entangle pkgs.hello pkgs.figlet;
+ 
+   overrides1 = example.overrideAttrs (_: super: { pname = "a-better-${super.pname}"; });
+ 
+-  repeatedOverrides = overrides1.overrideAttrs (_: super: { pname = "${super.pname}-with-blackjack"; });
++  repeatedOverrides = overrides1.overrideAttrs (
++    _: super: { pname = "${super.pname}-with-blackjack"; }
++  );
+ 
+   pet_0_3_4 = pkgs.buildGoModule rec {
+     pname = "pet";
+@@ -126,17 +155,19 @@ let
+     };
+   };
+ 
+-  pet_0_4_0-overridden = pet_0_3_4.overrideAttrs (finalAttrs: previousAttrs: {
+-  version = "0.4.0";
++  pet_0_4_0-overridden = pet_0_3_4.overrideAttrs (
++    finalAttrs: previousAttrs: {
++      version = "0.4.0";
+ 
+-  src = pkgs.fetchFromGitHub {
+-    inherit (previousAttrs.src) owner repo;
+-    rev = "v${finalAttrs.version}";
+-    hash = "sha256-gVTpzmXekQxGMucDKskGi+e+34nJwwsXwvQTjRO6Gdg=";
+-  };
++      src = pkgs.fetchFromGitHub {
++        inherit (previousAttrs.src) owner repo;
++        rev = "v${finalAttrs.version}";
++        hash = "sha256-gVTpzmXekQxGMucDKskGi+e+34nJwwsXwvQTjRO6Gdg=";
++      };
+ 
+-  vendorHash = "sha256-dUvp7FEW09V0xMuhewPGw3TuAic/sD7xyXEYviZ2Ivs=";
+-  });
++      vendorHash = "sha256-dUvp7FEW09V0xMuhewPGw3TuAic/sD7xyXEYviZ2Ivs=";
++    }
++  );
+ 
+   pet-foo = pet_0_3_4.overrideAttrs (
+     finalAttrs: previousAttrs: {
+@@ -156,7 +187,12 @@ in
+ stdenvNoCC.mkDerivation {
+   name = "test-overriding";
+   passthru = { inherit tests; };
+-  buildCommand = ''
+-    touch $out
+-  '' + lib.concatMapAttrsStringSep "\n" (name: t: "([[ ${lib.boolToString t.expr} == ${lib.boolToString t.expected} ]] && echo '${name} success') || (echo '${name} fail' && exit 1)") tests;
++  buildCommand =
++    ''
++      touch $out
++    ''
++    + lib.concatMapAttrsStringSep "\n" (
++      name: t:
++      "([[ ${lib.boolToString t.expr} == ${lib.boolToString t.expected} ]] && echo '${name} success') || (echo '${name} fail' && exit 1)"
++    ) tests;
+ }

@@ -1,27 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] whisper-ctranslate2: 0.4.6 -> 0.5.1
-Date: Thu, 19 Dec 2024 14:08:56 +0000
-Message-ID: <366443.rc1892225411@nixpkgs.nixlore.dev>
-In-Reply-To: <366443.rc1892041737@nixpkgs.nixlore.dev>
-References: <366443@nixpkgs.nixlore.dev> <366443.rc1892041737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.sentry: 0.14.1 -> 0.14.2
+Date: Thu, 19 Dec 2024 14:09:15 +0000
+Message-ID: <366172.r2514858459@nixpkgs.nixlore.dev>
+In-Reply-To: <366172@nixpkgs.nixlore.dev>
+References: <366172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366443#discussion_r1892225411
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366172#pullrequestreview-2514858459
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wh/whisper-ctranslate2/package.nix b/pkgs/by-name/wh/whisper-ctranslate2/package.nix
-> @@ -5,19 +5,16 @@
-> [...]
->    nix-update-script,
->  }:
-> -let
-> +python3Packages.buildPythonApplication rec {
->    pname = "whisper-ctranslate2";
-> -  version = "0.4.6";
-> -in
-> -python3Packages.buildPythonApplication {
+Approved.
 
-Doesn't that prevent overriding ?
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

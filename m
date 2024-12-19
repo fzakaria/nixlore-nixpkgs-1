@@ -1,15 +1,27 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "presto8" <presto8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/sd-card: explicitly set core_freq for Raspberry Pi 3
-Date: Fri, 13 Dec 2024 09:35:35 +0000
-Message-ID: <306724.merged.1734082535@nixpkgs.nixlore.dev>
-In-Reply-To: <306724@nixpkgs.nixlore.dev>
-References: <306724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/initrd-network: run DHCP in the background to increase its resiliency
+Date: Thu, 19 Dec 2024 21:54:49 +0000
+Message-ID: <307035.rc1893190626@nixpkgs.nixlore.dev>
+In-Reply-To: <307035.patch.fc54f3f7dc3d@nixpkgs.nixlore.dev>
+References: <307035@nixpkgs.nixlore.dev> <307035.patch.fc54f3f7dc3d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306724
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307035#discussion_r1893190626
+X-GitHub-Login: presto8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 206675f0e36f2af806f1623c96b169812fc2438b.
+> diff --git a/nixos/modules/system/boot/initrd-network.nix b/nixos/modules/system/boot/initrd-network.nix
+> @@ -144,13 +144,15 @@ in
+> [...]
+> +          udhcpc --quit -i $iface -O staticroutes --script ${udhcpcScript} ${udhcpcArgs} &
+>          done
+>        ''
+>  
+>        + cfg.postCommands));
+>  
+>      boot.initrd.postMountCommands = mkIf (cfg.flushBeforeStage2 && !config.boot.initrd.systemd.enable) ''
+> +      pkill udhcpc
+
+I don't think this pkill is even needed. The interfaces will all be taken down before initrd ends. If udhcpc is still running, it will exit when the underlying interface goes away.

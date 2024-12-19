@@ -1,15 +1,34 @@
-From: "autra" <autra@users.noreply.github.com>
+From: "alexrosette" <alexrosette@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgis: add sfcgal support
-Date: Thu, 19 Dec 2024 22:42:49 +0000
-Message-ID: <366650.c2555900004@nixpkgs.nixlore.dev>
-In-Reply-To: <366650@nixpkgs.nixlore.dev>
-References: <366650@nixpkgs.nixlore.dev>
+Subject: Package request: HackMatrix
+Date: Thu, 19 Dec 2024 22:45:50 +0000
+Message-ID: <366651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366650#issuecomment-2555900004
-X-GitHub-Login: autra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/366651
+X-GitHub-Login: alexrosette
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Depends on #366648
+## Project description
+
+## Metadata
+
+* homepage URL:https://github.com/collinalexbell/HackMatrix
+* source URL:https://github.com/collinalexbell/HackMatrix
+* license: mit
+* platforms: unix, linux, darwin, ...
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/366651

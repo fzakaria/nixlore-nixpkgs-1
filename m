@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: apparmor-d
-Date: Tue, 10 Dec 2024 10:45:05 +0000
-Message-ID: <331645.c2531199832@nixpkgs.nixlore.dev>
-In-Reply-To: <331645@nixpkgs.nixlore.dev>
-References: <331645@nixpkgs.nixlore.dev>
+Subject: Re: nixos-rebuild: logs confusing errors in chrooted environment
+Date: Thu, 19 Dec 2024 09:44:13 +0000
+Message-ID: <331729.c2553222949@nixpkgs.nixlore.dev>
+In-Reply-To: <331729@nixpkgs.nixlore.dev>
+References: <331729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331645#issuecomment-2531199832
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331729#issuecomment-2553222949
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/apparmor-on-nixos-roadmap/57217/1
+Related (duplicate?): https://github.com/NixOS/nixpkgs/issues/356432

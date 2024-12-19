@@ -1,27 +1,17 @@
 From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] buildPythonPackage, buildPythonApplication: support `__structuredAttrs = true`
-Date: Wed, 18 Dec 2024 23:58:45 +0000
-Message-ID: <347194.rc1890968669@nixpkgs.nixlore.dev>
-In-Reply-To: <347194.rc1821541435@nixpkgs.nixlore.dev>
-References: <347194@nixpkgs.nixlore.dev> <347194.rc1821541435@nixpkgs.nixlore.dev>
+Date: Thu, 19 Dec 2024 17:13:26 +0000
+Message-ID: <347194.c2555189201@nixpkgs.nixlore.dev>
+In-Reply-To: <347194@nixpkgs.nixlore.dev>
+References: <347194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347194#discussion_r1890968669
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347194#issuecomment-2555189201
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/hooks/setuptools-build-hook.sh b/pkgs/development/interpreters/python/hooks/setuptools-build-hook.sh
-> @@ -1,25 +1,30 @@
-> [...]
-> +    local -a flagsArray=()
-> +    if [ -n "${setupPyGlobalFlags[*]-}" ]; then
-> +        expandStringAndConcatTo flagsArray setupPyGlobalFlags
->      fi
->      if [ -n "$enableParallelBuilding" ]; then
->          if [ -n "$setuptools_has_parallel" ]; then
-> -            setupPyBuildFlags+=" --parallel $NIX_BUILD_CORES"
-> +            appendToVar setupPyBuildFlags --parallel "$NIX_BUILD_CORES"
+I scanned through all the packages built with `buildPython*` that the CI would evaluate by raising warnings when the no-longer-Bash-expanded attributes contain quotations (`""`, `''`), dollar signs (`$`), or globs (`*`, `disabledTests` and `disabledTestPaths` are excluded from the globbing check). After fixing `python3Packages.mysql-connector` and  `python3Packages.vowpalwabbit`, I found no remaining Python packages that would break when we stop Bash-expanding the flags. (Thank you @wolfgangwalther for #352976!)
 
-But `build_ext` and `setupPyBuildFlags` would only be appended if `setupPyBuildFlags` are not empty. Adding to `flagsArray` directly would complicate the logic.
+Considering that it's legal for command-line arguments to contain those symbols after this change, I don't know if having those warnings turned on by default is proper or how it could be integrated into Nixpkgs, so I don't include them in this PR.

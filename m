@@ -1,71 +1,106 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] prometheus-rasdaemon-exporter: init at unstable-2023-03-15
-Date: Thu, 19 Dec 2024 14:26:28 +0000
-Message-ID: <366557.patch.954251549e1c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/prometheux-exporters/rasdaemon: init
+Date: Thu, 19 Dec 2024 14:26:29 +0000
+Message-ID: <366557.patch.afb7fc8f3ec5@nixpkgs.nixlore.dev>
 In-Reply-To: <366557@nixpkgs.nixlore.dev>
 References: <366557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366557/commits/954251549e1cd30c549d7e8df564a611023a5391
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366557/commits/afb7fc8f3ec53621c19937d5c3afcb7c8963e613
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rasdaemon exporter for Prometheus
-
-(cherry picked from commit 1351f1f58740ac77c350a6d704b35272ce29da65)
+(cherry picked from commit f6f1febc43645b48659111015e0fb322ddfb0ed5)
 ---
- .../prometheus-rasdaemon-exporter/package.nix | 43 +++++++++++++++++++
- 1 file changed, 43 insertions(+)
- create mode 100644 pkgs/by-name/pr/prometheus-rasdaemon-exporter/package.nix
+ .../monitoring/prometheus/exporters.nix       |  1 +
+ .../prometheus/exporters/rasdaemon.nix        | 67 +++++++++++++++++++
+ 2 files changed, 68 insertions(+)
+ create mode 100644 nixos/modules/services/monitoring/prometheus/exporters/rasdaemon.nix
 
-diff --git a/pkgs/by-name/pr/prometheus-rasdaemon-exporter/package.nix b/pkgs/by-name/pr/prometheus-rasdaemon-exporter/package.nix
+diff --git a/nixos/modules/services/monitoring/prometheus/exporters.nix b/nixos/modules/services/monitoring/prometheus/exporters.nix
+index 20f0183b752e..818852e22d87 100644
+--- a/nixos/modules/services/monitoring/prometheus/exporters.nix
++++ b/nixos/modules/services/monitoring/prometheus/exporters.nix
+@@ -73,6 +73,7 @@ let
+     "process"
+     "pve"
+     "py-air-control"
++    "rasdaemon"
+     "redis"
+     "restic"
+     "rspamd"
+diff --git a/nixos/modules/services/monitoring/prometheus/exporters/rasdaemon.nix b/nixos/modules/services/monitoring/prometheus/exporters/rasdaemon.nix
 new file mode 100644
-index 000000000000..97349f5a1086
+index 000000000000..9d76ea250824
 --- /dev/null
-+++ b/pkgs/by-name/pr/prometheus-rasdaemon-exporter/package.nix
-@@ -0,0 +1,43 @@
++++ b/nixos/modules/services/monitoring/prometheus/exporters/rasdaemon.nix
+@@ -0,0 +1,67 @@
 +{
++  config,
 +  lib,
-+  python3Packages,
-+  fetchFromGitHub,
++  pkgs,
++  utils,
++  ...
 +}:
 +
-+python3Packages.buildPythonApplication {
-+  pname = "prometheus-rasdaemon-exporter";
-+  version = "unstable-2023-03-15";
-+  pyproject = true;
++let
++  inherit (lib)
++    getExe
++    mkOption
++    types
++    ;
 +
-+  src = fetchFromGitHub {
-+    owner = "sanecz";
-+    repo = "prometheus-rasdaemon-exporter";
-+    rev = "e37084edeb4d397dd360298cb22f18f83a35ff46";
-+    hash = "sha256-O0Zzog+5jDixFRGbqmjPYi6JDpHbxpU4hKfsqTnexS8=";
++  inherit (utils) escapeSystemdExecArgs;
++
++  cfg = config.services.prometheus.exporters.rasdaemon;
++in
++{
++  port = 10029;
++  extraOpts = with types; {
++    databasePath = mkOption {
++      type = path;
++      default = "/var/lib/rasdaemon/ras-mc_event.db";
++      description = ''
++        Path to the RAS daemon machine check event database.
++      '';
++    };
++
++    enabledCollectors = mkOption {
++      type = listOf (enum [
++        "aer"
++        "mce"
++        "mc"
++        "extlog"
++        "devlink"
++        "disk"
++      ]);
++      default = [
++        "aer"
++        "mce"
++        "mc"
++      ];
++      description = ''
++        List of error types to collect from the event database.
++      '';
++    };
 +  };
-+
-+  build-system = with python3Packages; [
-+    setuptools
-+    setuptools-scm
-+  ];
-+
-+  env.SETUPTOOLS_SCM_PRETEND_VERSION = "0.1.dev9+ge37084e";
-+
-+  dependencies = with python3Packages; [
-+    prometheus-client
-+  ];
-+
-+  pythonImportsCheck = [
-+    "prometheus_rasdaemon_exporter"
-+  ];
-+
-+  doCheck = false; # no tests
-+
-+  meta = {
-+    description = "Rasdaemon exporter for Prometheus";
-+    homepage = "https://github.com/sanecz/prometheus-rasdaemon-exporter";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ hexa ];
-+    mainProgram = "prometheus-rasdaemon-exporter";
++  serviceOpts = {
++    serviceConfig = {
++      ExecStart = escapeSystemdExecArgs (
++        [
++          (getExe pkgs.prometheus-rasdaemon-exporter)
++          "--address"
++          cfg.listenAddress
++          "--port"
++          (toString cfg.port)
++          "--db"
++          cfg.databasePath
++        ]
++        ++ map (collector: "--collector-${collector}") cfg.enabledCollectors
++        ++ cfg.extraFlags
++      );
++    };
 +  };
 +}

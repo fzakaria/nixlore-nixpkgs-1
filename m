@@ -1,17 +1,24 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker-buildx: 0.18.0 -> 0.19.3
-Date: Thu, 19 Dec 2024 20:11:19 +0000
-Message-ID: <363027.r2516078509@nixpkgs.nixlore.dev>
-In-Reply-To: <363027@nixpkgs.nixlore.dev>
-References: <363027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] color-scheme-generator: init at 0.9.2.1
+Date: Thu, 19 Dec 2024 23:45:48 +0000
+Message-ID: <362977.r2516427582@nixpkgs.nixlore.dev>
+In-Reply-To: <362977@nixpkgs.nixlore.dev>
+References: <362977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363027#pullrequestreview-2516078509
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362977#pullrequestreview-2516427582
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Hi @nikolaizombie1, the package itself LGTM right now, but it seems there are some issues with the git history. Could you squash this down to the maintainer list commit and the addition of the package? There are also some extra changes to maintainer's list that I'm not sure need to be there
 
-Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>
+I would recommend rebasing onto the latest `master` branch before squashing, like so
+
+```console
+$ git fetch origin master
+$ git rebase -i origin/master
+```
+
+And feel free to reach out if you have any trouble with this :)

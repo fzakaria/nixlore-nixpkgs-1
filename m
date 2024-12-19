@@ -1,39 +1,64 @@
-From: "Abin Simon" <mail@meain.io>
+From: "dustyhorizon" <dustyhorizon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oapi-codegen: match version string with upstream
-Date: Thu, 19 Dec 2024 07:04:37 +0000
-Message-ID: <366440.patch.fc690bcfc993@nixpkgs.nixlore.dev>
-In-Reply-To: <366440@nixpkgs.nixlore.dev>
-References: <366440@nixpkgs.nixlore.dev>
+Subject: Build failure: python3Packages.numpy
+Date: Thu, 19 Dec 2024 07:05:36 +0000
+Message-ID: <366441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366440/commits/fc690bcfc993e28a4a16e2e1aa4ec258d0e6e676
-X-GitHub-Login: meain
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/366441
+X-GitHub-Login: dustyhorizon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream version strings have a `v` prefix and if we avoid it in the
-nix build we might run into mismatch if the CI is using a non nix
-version of oapi-codegen.
+## Steps To Reproduce
 
-This is a problems as folks might have CI checks which would check for
-diffs in the generated files to ensure that the code was regenerated.
+Steps to reproduce the behavior:
 
-Ref: https://github.com/oapi-codegen/oapi-codegen/blob/9feb3033b6127185b7d89e240bcf5471bf8328f4/examples/no-vcs-version-override/README.md?plain=1#L13
+0. Start colima with rosetta
+1. `docker run -it --rm --platform linux/amd64 nixos/nix:2.24.11`
+2. `echo "filter-syscalls = false" >> /etc/nix/nix.conf`
+3. `nix --extra-experimental-features "nix-command flakes" build --rebuild 'nixpkgs#python3Packages.numpy' -L`
+
+## Build log
+
+Build Log
+```
+log exceeds maxchar
+
+full log at https://gist.github.com/dustyhorizon/fc5bf465e70974ae7c21bfba2a0c19c9
+```
+## Additional context
+
+Running within Rosetta enabled colima on M3 Pro, specific specs:
+- 2023 MBP 16", M3 Pro, 36GB
+- Colima v0.8.0, vmType=vz, arch=aarch64, cpus=8, memory=24GB, rosetta=true
+
+Interim solution is to disable affected tests and patch `/bin/true` to `${coreutils}/bin/true`
+
+## Metadata
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.8.0-51-generic`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.24.11`
+ - channels(root): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+```
+## Notify maintainers
+
+@mweinelt
+
 ---
- pkgs/by-name/oa/oapi-codegen/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/oa/oapi-codegen/package.nix b/pkgs/by-name/oa/oapi-codegen/package.nix
-index 42acac59aef8..9bc65d7c55ec 100644
---- a/pkgs/by-name/oa/oapi-codegen/package.nix
-+++ b/pkgs/by-name/oa/oapi-codegen/package.nix
-@@ -22,7 +22,7 @@ buildGoModule rec {
- 
-   subPackages = [ "cmd/oapi-codegen" ];
- 
--  ldflags = [ "-X main.noVCSVersionOverride=${version}" ];
-+  ldflags = [ "-X main.noVCSVersionOverride=v${version}" ];
- 
-   meta = with lib; {
-     description = "Go client and server OpenAPI 3 generator";
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/366441

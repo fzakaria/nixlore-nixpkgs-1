@@ -1,42 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] mani: 0.25.0 -> 0.30.0
-Date: Thu, 19 Dec 2024 12:47:30 +0000
-Message-ID: <366521.patch.ee6835bf5995@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] nixos/hydra: fix hydra-compress-logs choking up on quoting when using zstd
+Date: Thu, 19 Dec 2024 12:47:31 +0000
+Message-ID: <366521.patch.eb46f107af50@nixpkgs.nixlore.dev>
 In-Reply-To: <366521@nixpkgs.nixlore.dev>
 References: <366521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366521/commits/ee6835bf5995e7f23a3f7370dcbd3cb4aa617282
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366521/commits/eb46f107af50a54d18a9dcc6c8f9327e05507941
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ma/mani/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../services/continuous-integration/hydra/default.nix     | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/ma/mani/package.nix b/pkgs/by-name/ma/mani/package.nix
-index 44be4bc8c34f..395328e94834 100644
---- a/pkgs/by-name/ma/mani/package.nix
-+++ b/pkgs/by-name/ma/mani/package.nix
-@@ -9,16 +9,16 @@
- 
- buildGoModule rec {
-   pname = "mani";
--  version = "0.25.0";
-+  version = "0.30.0";
- 
-   src = fetchFromGitHub {
-     owner = "alajmo";
-     repo = "mani";
-     rev = "v${version}";
--    sha256 = "sha256-TqxoU2g4ZegJGHrnNO+ivPu209NDFcLnxpHGj8pOA4E=";
-+    sha256 = "sha256-LxW9LPK4cXIXhBWPhOYWLeV5PIf+o710SWX8JVpZhPI=";
-   };
- 
--  vendorHash = "sha256-mFan09oJ+BPVJHAxoROj282WJ+4e7TD0ZqeQH1kDabQ=";
-+  vendorHash = "sha256-8ckflry+KsEu+QgqjocXg6yyfS9R7fCfCMXwUqUSlhE=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+diff --git a/nixos/modules/services/continuous-integration/hydra/default.nix b/nixos/modules/services/continuous-integration/hydra/default.nix
+index 45d6b2428a46..456bd136d1d9 100644
+--- a/nixos/modules/services/continuous-integration/hydra/default.nix
++++ b/nixos/modules/services/continuous-integration/hydra/default.nix
+@@ -515,12 +515,12 @@ in
+           ''
+             set -eou pipefail
+             compression=$(sed -nr 's/compress_build_logs_compression = ()/\1/p' ${baseDir}/hydra.conf)
+-            if [[ $compression == "" ]]; then
+-              compression="bzip2"
++            if [[ $compression == "" || $compression == bzip2 ]]; then
++              compressionCmd=(bzip2)
+             elif [[ $compression == zstd ]]; then
+-              compression="zstd --rm"
++              compressionCmd=(zstd --rm)
+             fi
+-            find ${baseDir}/build-logs -type f -name "*.drv" -mtime +3 -size +0c -print0 | xargs -0 -r "$compression" --force --quiet
++            find ${baseDir}/build-logs -type f -name "*.drv" -mtime +3 -size +0c -print0 | xargs -0 -r "''${compressionCmd[@]}" --force --quiet
+           '';
+         startAt = "Sun 01:45";
+         serviceConfig.Slice = "system-hydra.slice";

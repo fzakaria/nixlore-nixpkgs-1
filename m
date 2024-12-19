@@ -1,42 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "asumbek" <asumbek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] osv-scanner: 1.9.1 -> 1.9.2
-Date: Thu, 19 Dec 2024 12:52:35 +0000
-Message-ID: <366522.patch.cee4fb1d82b3@nixpkgs.nixlore.dev>
-In-Reply-To: <366522@nixpkgs.nixlore.dev>
-References: <366522@nixpkgs.nixlore.dev>
+Subject: Package request: apelink
+Date: Thu, 19 Dec 2024 12:52:49 +0000
+Message-ID: <366523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366522/commits/cee4fb1d82b382b7f62edf07dae5879e104047fc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/366523
+X-GitHub-Login: asumbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/os/osv-scanner/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Project description
 
-diff --git a/pkgs/by-name/os/osv-scanner/package.nix b/pkgs/by-name/os/osv-scanner/package.nix
-index 10803f166fda..bc2bf475698e 100644
---- a/pkgs/by-name/os/osv-scanner/package.nix
-+++ b/pkgs/by-name/os/osv-scanner/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule rec {
-   pname = "osv-scanner";
--  version = "1.9.1";
-+  version = "1.9.2";
- 
-   src = fetchFromGitHub {
-     owner = "google";
-     repo = "osv-scanner";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-s288EHtF/YRkPVwe7b1+q/1ky8tQdHvzb8GaOPpRqTw=";
-+    hash = "sha256-Db5AgFvyrUOlW+1rcw8jPUzTBwQcFelLk5Rqk9HsbCo=";
-   };
- 
--  vendorHash = "sha256-DNUkUmxzej/NDwJ3lgPek/6C3/ytjlHmFIb1IvKvAQs=";
-+  vendorHash = "sha256-4e+aEOo/hu2lC0c1sT8XJXdjrlcsqmPjpgvvdakHnmc=";
- 
-   subPackages = [
-     "cmd/osv-scanner"
+actually portable executable (APE) is a format to run an executable in many platforms with support to many architectures all in a single standalone executable. apelink is a tool to combine several executable into a single executable that runs on any platform.
+
+## Metadata
+
+* homepage URL: https://justine.lol/ape.html
+* source URL: https://github.com/jart/cosmopolitan/blob/master/tool/build/apelink.c
+* license: ISC
+* platforms: Unixes (Linux, Darwin, and derivatives)
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/366523

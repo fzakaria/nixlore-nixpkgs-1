@@ -1,17 +1,15 @@
-From: "bzizou" <bzizou@users.noreply.github.com>
+From: "hadilq" <hadilq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bio-gappa: 0.8.4 -> 0.8.5
-Date: Thu, 19 Dec 2024 17:57:13 +0000
-Message-ID: <365738.r2515817662@nixpkgs.nixlore.dev>
-In-Reply-To: <365738@nixpkgs.nixlore.dev>
-References: <365738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.system76: 1.0.16 -> 1.0.17
+Date: Thu, 19 Dec 2024 17:59:00 +0000
+Message-ID: <365787.c2555436781@nixpkgs.nixlore.dev>
+In-Reply-To: <365787@nixpkgs.nixlore.dev>
+References: <365787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365738#pullrequestreview-2515817662
-X-GitHub-Login: bzizou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365787#issuecomment-2555436781
+X-GitHub-Login: hadilq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: bzizou <bzizou@users.noreply.github.com>
+I also built it successfully too. My config is [here](https://github.com/hadilq/nixos-configuration/blob/24286c92c481205e6f8c0e53cf5ded04dbcb2a78/flake.nix#L6). Can we have it in nixos-24.11 branch?

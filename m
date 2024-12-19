@@ -1,19 +1,15 @@
-From: "Samasaur1" <Samasaur1@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] standardnotes: 3.181.23 -> 3.195.13
-Date: Thu, 19 Dec 2024 06:10:47 +0000
-Message-ID: <365265.r2513439181@nixpkgs.nixlore.dev>
-In-Reply-To: <365265@nixpkgs.nixlore.dev>
-References: <365265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] python312Packages.inkex: fix build
+Date: Thu, 19 Dec 2024 06:56:59 +0000
+Message-ID: <365140.merged.1734591419@nixpkgs.nixlore.dev>
+In-Reply-To: <365140@nixpkgs.nixlore.dev>
+References: <365140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365265#pullrequestreview-2513439181
-X-GitHub-Login: Samasaur1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365140
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-don't know anything about this package but it builds fine for me on x86_64-linux
-
-Reviewed-by: Samasaur1 <Samasaur1@users.noreply.github.com>
+Merged into staging-next as 880ce64860235b645eaed12c0ebbc8f13b7eea5a.

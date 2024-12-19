@@ -1,15 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib: move the list of supportedSystems from `pkgs/top-level/release.nix` to `lib/systems/doubles.nix`
-Date: Mon, 09 Dec 2024 18:44:13 +0000
-Message-ID: <295083.closed.1733769853@nixpkgs.nixlore.dev>
-In-Reply-To: <295083@nixpkgs.nixlore.dev>
-References: <295083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] realcugan-ncnn-vulkan: init at 20220728
+Date: Thu, 19 Dec 2024 13:04:41 +0000
+Message-ID: <295212.merged.1734613481@nixpkgs.nixlore.dev>
+In-Reply-To: <295212@nixpkgs.nixlore.dev>
+References: <295212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295083
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/295212
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as c00d15e9108bce36169787732ba7ba6df1192da7.

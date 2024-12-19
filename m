@@ -1,39 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] python312Packages.bandit: 1.7.10 -> 1.8.0
-Date: Thu, 19 Dec 2024 12:46:46 +0000
-Message-ID: <366521.patch.a288bb9c3e60@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] python312Packages.linode-api: 5.22.0 -> 5.25.0
+Date: Thu, 19 Dec 2024 12:46:47 +0000
+Message-ID: <366521.patch.304aca53888f@nixpkgs.nixlore.dev>
 In-Reply-To: <366521@nixpkgs.nixlore.dev>
 References: <366521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366521/commits/a288bb9c3e60c1d9cdaae530fd52fd826b414fe7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366521/commits/304aca53888f4d5a22de1c304f8210892657e929
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/bandit/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/linode-api/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/bandit/default.nix b/pkgs/development/python-modules/bandit/default.nix
-index bb91d65287bf..686fb846b297 100644
---- a/pkgs/development/python-modules/bandit/default.nix
-+++ b/pkgs/development/python-modules/bandit/default.nix
-@@ -12,14 +12,14 @@
+diff --git a/pkgs/development/python-modules/linode-api/default.nix b/pkgs/development/python-modules/linode-api/default.nix
+index e98a78f9bc1d..86114e43b097 100644
+--- a/pkgs/development/python-modules/linode-api/default.nix
++++ b/pkgs/development/python-modules/linode-api/default.nix
+@@ -14,7 +14,7 @@
  
  buildPythonPackage rec {
-   pname = "bandit";
--  version = "1.7.10";
-+  version = "1.8.0";
+   pname = "linode-api";
+-  version = "5.22.0";
++  version = "5.25.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-We1cr12Stq2kv2W8ZDf+6kqdoQkzhERf7U1HKsxs/3s=";
-+    hash = "sha256-tb/lWglavZ/iAJkXinxsBg+ES/1P5MdtKONeTFK50x4=";
+   disabled = pythonOlder "3.6";
+@@ -23,8 +23,8 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "linode";
+     repo = "python-linode-api";
+-    rev = "refs/tags/v${version}";
+-    hash = "sha256-f9v9xhlOfSCKEWHmzi/tpoMIXccGwA6isoAAIZOf3r4=";
++    tag = "v${version}";
++    hash = "sha256-rEBMZft4o7R2e0N7x1ZEaCisRmhKggMbZWdtDvraoD0=";
    };
  
-   nativeBuildInputs = [ pbr ];
+   nativeBuildInputs = [ setuptools ];

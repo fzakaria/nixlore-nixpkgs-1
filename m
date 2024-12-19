@@ -1,17 +1,17 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ci: add mergify rules for nixpkgs
-Date: Wed, 18 Dec 2024 21:09:03 +0000
-Message-ID: <360340.c2552271682@nixpkgs.nixlore.dev>
-In-Reply-To: <360340@nixpkgs.nixlore.dev>
-References: <360340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bloomeetunes: init at 2.10.9
+Date: Thu, 19 Dec 2024 10:00:47 +0000
+Message-ID: <360306.r2513945540@nixpkgs.nixlore.dev>
+In-Reply-To: <360306@nixpkgs.nixlore.dev>
+References: <360306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360340#issuecomment-2552271682
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360306#pullrequestreview-2513945540
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just had @Lassulus disable this as it was opening a Pull request **per minute**
+Approved.
 
-https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+is%3Aclosed+author%3Amergify%5Bbot%5D
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>

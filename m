@@ -1,17 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qemu: 9.1.2 -> 9.2.0
-Date: Thu, 19 Dec 2024 10:33:46 +0000
-Message-ID: <366483.c2553369396@nixpkgs.nixlore.dev>
-In-Reply-To: <366483@nixpkgs.nixlore.dev>
-References: <366483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vencord: 1.10.8 -> 1.10.9
+Date: Thu, 19 Dec 2024 10:34:18 +0000
+Message-ID: <366257.r2514021858@nixpkgs.nixlore.dev>
+In-Reply-To: <366257@nixpkgs.nixlore.dev>
+References: <366257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366483#issuecomment-2553369396
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366257#pullrequestreview-2514021858
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@OfBorg test cage cagebreak cloud-init-hostname cloud-init mtp os-prober sway systemd-initrd-luks-fido2 tinywl virtualbox
+Approved.
 
-(Usually I'd also test phosh but it's [currently broken](https://github.com/nixos/nixpkgs/pull/361026#issuecomment-2551832703).)
+Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>

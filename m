@@ -1,47 +1,54 @@
-From: "kiike" <kiike@users.noreply.github.com>
+From: "Enric Morales" <me@enric.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] basedpyright: 1.22.1 -> 1.23.1
-Date: Thu, 19 Dec 2024 12:34:57 +0000
-Message-ID: <366517@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] basedpyright: 1.22.1 -> 1.23.1
+Date: Thu, 19 Dec 2024 12:34:58 +0000
+Message-ID: <366517.patch.fad76b102a8c@nixpkgs.nixlore.dev>
+In-Reply-To: <366517@nixpkgs.nixlore.dev>
+References: <366517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366517
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366517/commits/fad76b102a8c842b57c5b7e5bc927b99abb7ce06
 X-GitHub-Login: kiike
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/detachhead/basedpyright/releases/tag/v1.23.1
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Changelog:
+https://github.com/detachhead/basedpyright/releases/tag/v1.23.1
 ---
-cc: @GaetanLepage
-Add a :+1: [reaction] to [pull requests you find important].
+ pkgs/by-name/ba/basedpyright/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/366517
-base-commit: 63caf94a50e5692217f95c055675780150c14c5c
+diff --git a/pkgs/by-name/ba/basedpyright/package.nix b/pkgs/by-name/ba/basedpyright/package.nix
+index 5b7d5b27848f..14a33ba23daf 100644
+--- a/pkgs/by-name/ba/basedpyright/package.nix
++++ b/pkgs/by-name/ba/basedpyright/package.nix
+@@ -16,16 +16,16 @@
+ 
+ buildNpmPackage rec {
+   pname = "basedpyright";
+-  version = "1.22.1";
++  version = "1.23.1";
+ 
+   src = fetchFromGitHub {
+     owner = "detachhead";
+     repo = "basedpyright";
+-    rev = "refs/tags/v${version}";
+-    hash = "sha256-vf4N0JwjFJKqpYT5pUBiTdvVmWhLqZJ7lE4ryyjEOW8=";
++    tag = "v${version}";
++    hash = "sha256-w3QcvAHwEM1kdRY/780yr2kQQ2tCEvNeLHBm9bgAjMI=";
+   };
+ 
+-  npmDepsHash = "sha256-dkDAdLqp2OqUPaOujgZSZtVZPD/PTOazGcTZ4X7lWvI=";
++  npmDepsHash = "sha256-cEpBeEjOdArnLekS5uUk9OrsACZrvY63i8pYYvDSnbI=";
+   npmWorkspace = "packages/pyright";
+ 
+   preBuild = ''
+@@ -94,7 +94,7 @@ buildNpmPackage rec {
+   };
+ 
+   meta = {
+-    changelog = "https://github.com/detachhead/basedpyright/releases/tag/${version}";
++    changelog = "https://github.com/detachhead/basedpyright/releases/tag/${src.tag}";
+     description = "Type checker for the Python language";
+     homepage = "https://github.com/detachhead/basedpyright";
+     license = lib.licenses.mit;

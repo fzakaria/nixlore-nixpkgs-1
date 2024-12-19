@@ -1,38 +1,15 @@
-From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
+From: "jcdickinson" <jcdickinson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] {alttpr-opentracker,am2rlauncher,avalonia-ilspy,clr-loader,dafny,formula,ilspycmd,inklecate,knossosnet}: update from .NET 6/7 to .NET 8
-Date: Thu, 19 Dec 2024 18:11:59 +0000
-Message-ID: <366067.c2555483513@nixpkgs.nixlore.dev>
-In-Reply-To: <366067@nixpkgs.nixlore.dev>
-References: <366067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rio: 0.1.17 -> 0.2.2
+Date: Thu, 19 Dec 2024 18:36:30 +0000
+Message-ID: <366328.closed.1734633390@nixpkgs.nixlore.dev>
+In-Reply-To: <366328@nixpkgs.nixlore.dev>
+References: <366328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366067#issuecomment-2555483513
-X-GitHub-Login: GGG-KILLER
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366328
+X-GitHub-Login: jcdickinson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 366067`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 13 packages built:
-
-- alttpr-opentracker
-- am2rlauncher
-- avalonia-ilspy
-- dafny
-- formula
-- gh-gei
-- ilspycmd
-- inklecate
-- knossosnet
-- python311Packages.clr-loader
-- python311Packages.clr-loader.dist
-- python312Packages.clr-loader
-- python312Packages.clr-loader.dist
+Closed without merging.

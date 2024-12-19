@@ -1,17 +1,15 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] ani-cli: 4.8 -> 4.9
-Date: Thu, 19 Dec 2024 14:12:32 +0000
-Message-ID: <366140.c2554218099@nixpkgs.nixlore.dev>
-In-Reply-To: <366140@nixpkgs.nixlore.dev>
-References: <366140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ytdl-sub: 2024.12.4 -> 2024.12.14
+Date: Thu, 19 Dec 2024 14:12:35 +0000
+Message-ID: <366158.merged.1734617555@nixpkgs.nixlore.dev>
+In-Reply-To: <366158@nixpkgs.nixlore.dev>
+References: <366158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366140#issuecomment-2554218099
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366158
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can see the deprecated label on https://search.nixos.org/ and https://status.nixos.org/
-
-For contributing to nixpkgs, it's ideal to target the `master` branch and use backport labels as appropriate.
+Merged into master as 5740050c0ccb6691e84033d7207a7d9a417045c1.

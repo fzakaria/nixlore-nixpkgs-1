@@ -1,12 +1,12 @@
 From: "thelissimus" <thelissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] cubical-mini: init at nightly-20241214
-Date: Thu, 19 Dec 2024 17:42:21 +0000
-Message-ID: <365340.rc1892870649@nixpkgs.nixlore.dev>
+Date: Thu, 19 Dec 2024 17:58:08 +0000
+Message-ID: <365340.rc1892919167@nixpkgs.nixlore.dev>
 In-Reply-To: <365340.rc1885920989@nixpkgs.nixlore.dev>
 References: <365340@nixpkgs.nixlore.dev> <365340.rc1885920989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365340#discussion_r1892870649
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365340#discussion_r1892919167
 X-GitHub-Login: thelissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  buildPhase = ''
 > +    export HOME=$TMP
 
-Sorry I didn't see your second comment the first time, because I didn't refresh the GitHub page. One moment.
+Added the comment too.

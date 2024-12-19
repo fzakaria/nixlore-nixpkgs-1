@@ -1,15 +1,19 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "AveryanAlex" <AveryanAlex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wrapQemuBinfmtP: don't use pkgsStatic
-Date: Thu, 19 Dec 2024 09:26:41 +0000
-Message-ID: <341779.merged.1734600401@nixpkgs.nixlore.dev>
-In-Reply-To: <341779@nixpkgs.nixlore.dev>
-References: <341779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/{wg-quick,wireguard}: add AmneziaWG support
+Date: Thu, 19 Dec 2024 20:35:12 +0000
+Message-ID: <341663.c2555726381@nixpkgs.nixlore.dev>
+In-Reply-To: <341663@nixpkgs.nixlore.dev>
+References: <341663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341779
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341663#issuecomment-2555726381
+X-GitHub-Login: AveryanAlex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8cb4f5b7020d69b07729f74bcf97a2875e777d98.
+> > Good work! Can I integrate your changes in my PR crediting you by Co-authored-by?
+> 
+> Sure, go ahead.
+
+Unfortunately, due to my studies, I didn't have time to finish my work, ~~and it's worth closing this PR and working on https://github.com/NixOS/nixpkgs/pull/360866 instead. I will try to review it soon and give comments.~~

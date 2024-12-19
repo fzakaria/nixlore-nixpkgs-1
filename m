@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ahk_x11: init at 1.0.4
-Date: Wed, 18 Dec 2024 21:03:48 +0000
-Message-ID: <298173.merged.1734555828@nixpkgs.nixlore.dev>
-In-Reply-To: <298173@nixpkgs.nixlore.dev>
-References: <298173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocmPackages.rocm-runtime: 6.0.2 -> 6.0.0
+Date: Thu, 19 Dec 2024 00:17:18 +0000
+Message-ID: <298550.closed.1734567438@nixpkgs.nixlore.dev>
+In-Reply-To: <298550@nixpkgs.nixlore.dev>
+References: <298550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298173
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298550
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 785c70e4b4fa1be352f1991228460b5ea28a9ada.
+Closed without merging.

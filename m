@@ -1,15 +1,15 @@
-From: "justinas" <justinas@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [24.11] home-assistant-custom-components.philips_airpurifier_coap: init at 0.28.0, python3Packages.aioairctrl: init at 0.2.5
-Date: Thu, 19 Dec 2024 16:01:15 +0000
-Message-ID: <366238.reopened.1734624075@nixpkgs.nixlore.dev>
-In-Reply-To: <366238@nixpkgs.nixlore.dev>
-References: <366238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprlock: 0.5.0 -> 0.6.0
+Date: Thu, 19 Dec 2024 16:02:09 +0000
+Message-ID: <366379.merged.1734624129@nixpkgs.nixlore.dev>
+In-Reply-To: <366379@nixpkgs.nixlore.dev>
+References: <366379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366238
-X-GitHub-Login: justinas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366379
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into master as e416c02138af1171ca8f9971e239c2fec81d4b4f.

@@ -1,27 +1,19 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Erethon" <Erethon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] osu-lazer{,-bin}: 2024.1208.0 -> 2024.1219.2
-Date: Thu, 19 Dec 2024 20:05:40 +0000
-Message-ID: <366600.c2555680555@nixpkgs.nixlore.dev>
-In-Reply-To: <366600@nixpkgs.nixlore.dev>
-References: <366600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] taskwarrior3: 3.2.0-unstable-2024-12-18 -> 3.3.0
+Date: Thu, 19 Dec 2024 20:06:37 +0000
+Message-ID: <366602.r2516071405@nixpkgs.nixlore.dev>
+In-Reply-To: <366602@nixpkgs.nixlore.dev>
+References: <366602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366600#issuecomment-2555680555
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366602#pullrequestreview-2516071405
+X-GitHub-Login: Erethon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Tested on NixOS and works, lgtm.
 
-Command: `nixpkgs-review pr 366600`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- osu-lazer
-- osu-lazer-bin
+Reviewed-by: Erethon <Erethon@users.noreply.github.com>

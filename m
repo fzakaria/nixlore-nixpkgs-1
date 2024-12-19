@@ -1,26 +1,17 @@
 From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] osu-lazer{,-bin}: 2024.1208.0 -> 2024.1219.2
-Date: Thu, 19 Dec 2024 18:08:43 +0000
-Message-ID: <366600.c2555478011@nixpkgs.nixlore.dev>
+Date: Thu, 19 Dec 2024 18:09:56 +0000
+Message-ID: <366600.r2515862133@nixpkgs.nixlore.dev>
 In-Reply-To: <366600@nixpkgs.nixlore.dev>
 References: <366600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366600#issuecomment-2555478011
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366600#pullrequestreview-2515862133
 X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 366600`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- osu-lazer-bin
+Reviewed-by: stepbrobd <stepbrobd@users.noreply.github.com>

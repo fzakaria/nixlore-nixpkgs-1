@@ -1,18 +1,20 @@
-From: "guitargeek" <guitargeek@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] root: propagate nlohmann_json
-Date: Thu, 19 Dec 2024 02:10:56 +0000
-Message-ID: <366357.c2552627020@nixpkgs.nixlore.dev>
-In-Reply-To: <366357@nixpkgs.nixlore.dev>
-References: <366357@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.11] ttaenc: init at 3.4.1
+Date: Thu, 19 Dec 2024 02:11:21 +0000
+Message-ID: <366402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366357#issuecomment-2552627020
-X-GitHub-Login: guitargeek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366402
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @veprbl! I have no strong opinion on this, but please consider my comment here:
-https://github.com/NixOS/nixpkgs/pull/342062#discussion_r1891042750
+Bot-based backport to `release-24.11`, triggered by a label in #238757.
 
-Also, if you're already having a PR open for ROOT, maybe update to 6.34.02 as well? :slightly_smiling_face:
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/366402
+base-commit: ffd5f08b3ac7ad0377a3bd8bdc18c61d9b2f95f6

@@ -1,20 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Natsu Kagami" <nki@nkagami.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-24.11] ttaenc: init at 3.4.1
-Date: Thu, 19 Dec 2024 02:11:21 +0000
-Message-ID: <366402@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: update natsukagami
+Date: Thu, 19 Dec 2024 02:11:22 +0000
+Message-ID: <366402.patch.d1b58d0d9264@nixpkgs.nixlore.dev>
+In-Reply-To: <366402@nixpkgs.nixlore.dev>
+References: <366402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366402
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366402/commits/d1b58d0d9264d6de88e3c09857229c924af5e3b4
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #238757.
+With email matching GPG key, and other info
 
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 11b62e658f142fa4ef15696226e01d2feb02095c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/366402
-base-commit: ffd5f08b3ac7ad0377a3bd8bdc18c61d9b2f95f6
+ maintainers/maintainer-list.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 959c4570f13b..68ca8efa98fd 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -15355,10 +15355,11 @@
+     name = "Nathan Yong";
+   };
+   natsukagami = {
+-    email = "natsukagami@gmail.com";
++    name = "Natsu Kagami";
++    email = "nki@nkagami.me";
++    matrix = "@nki:m.nkagami.me";
+     github = "natsukagami";
+     githubId = 9061737;
+-    name = "Natsu Kagami";
+     keys = [ { fingerprint = "5581 26DC 886F E14D 501D  B0F2 D6AD 7B57 A992 460C"; } ];
+   };
+   natsukium = {

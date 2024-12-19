@@ -1,47 +1,89 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "Colin" <colin@uninsane.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] evolution-data-server: enable cross compilation
-Date: Thu, 19 Dec 2024 10:34:42 +0000
-Message-ID: <366487@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] evolution-data-server: enable cross compilation
+Date: Thu, 19 Dec 2024 10:34:43 +0000
+Message-ID: <366487.patch.51feeeaf4147@nixpkgs.nixlore.dev>
+In-Reply-To: <366487@nixpkgs.nixlore.dev>
+References: <366487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366487
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366487/commits/51feeeaf41472737623c8832338d7d658ac41a0b
 X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- `nix-build -A pkgsCross.aarch64-multiplatform.evolution-data-server`
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../ev/evolution-data-server/package.nix      | 52 ++++++++++++-------
+ 1 file changed, 34 insertions(+), 18 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/366487
-base-commit: de842fb7f0dcf0e360c5af4776674896378cc858
+diff --git a/pkgs/by-name/ev/evolution-data-server/package.nix b/pkgs/by-name/ev/evolution-data-server/package.nix
+index d596e3f0ddb6..d2cfda341cd8 100644
+--- a/pkgs/by-name/ev/evolution-data-server/package.nix
++++ b/pkgs/by-name/ev/evolution-data-server/package.nix
+@@ -1,6 +1,7 @@
+ {
+   stdenv,
+   lib,
++  buildPackages,
+   fetchurl,
+   pkg-config,
+   gnome,
+@@ -133,25 +134,40 @@ stdenv.mkDerivation rec {
+     json-glib
+   ];
+ 
+-  cmakeFlags = [
+-    "-DENABLE_VALA_BINDINGS=ON"
+-    "-DENABLE_INTROSPECTION=ON"
+-    "-DINCLUDE_INSTALL_DIR=${placeholder "dev"}/include"
+-    "-DWITH_PHONENUMBER=ON"
+-    "-DENABLE_GTK=${lib.boolToString withGtk3}"
+-    "-DENABLE_EXAMPLES=${lib.boolToString withGtk3}"
+-    "-DENABLE_CANBERRA=${lib.boolToString withGtk3}"
+-    "-DENABLE_GTK4=${lib.boolToString withGtk4}"
+-    "-DENABLE_OAUTH2_WEBKITGTK=${lib.boolToString (withGtk3 && enableOAuth2)}"
+-    "-DENABLE_OAUTH2_WEBKITGTK4=${lib.boolToString (withGtk4 && enableOAuth2)}"
+-  ];
++  cmakeFlags =
++    [
++      "-DENABLE_VALA_BINDINGS=ON"
++      "-DENABLE_INTROSPECTION=ON"
++      "-DINCLUDE_INSTALL_DIR=${placeholder "dev"}/include"
++      "-DWITH_PHONENUMBER=ON"
++      "-DENABLE_GTK=${lib.boolToString withGtk3}"
++      "-DENABLE_EXAMPLES=${lib.boolToString withGtk3}"
++      "-DENABLE_CANBERRA=${lib.boolToString withGtk3}"
++      "-DENABLE_GTK4=${lib.boolToString withGtk4}"
++      "-DENABLE_OAUTH2_WEBKITGTK=${lib.boolToString (withGtk3 && enableOAuth2)}"
++      "-DENABLE_OAUTH2_WEBKITGTK4=${lib.boolToString (withGtk4 && enableOAuth2)}"
++    ]
++    ++ lib.optionals (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
++      (lib.cmakeFeature "CMAKE_CROSSCOMPILING_EMULATOR" (stdenv.hostPlatform.emulator buildPackages))
++    ];
+ 
+-  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
+-    substituteInPlace cmake/modules/SetupBuildFlags.cmake \
+-      --replace "-Wl,--no-undefined" ""
+-    substituteInPlace src/services/evolution-alarm-notify/e-alarm-notify.c \
+-      --replace "G_OS_WIN32" "__APPLE__"
+-  '';
++  strictDeps = true;
++
++  postPatch =
++    lib.optionalString stdenv.hostPlatform.isDarwin ''
++      substituteInPlace cmake/modules/SetupBuildFlags.cmake \
++        --replace "-Wl,--no-undefined" ""
++      substituteInPlace src/services/evolution-alarm-notify/e-alarm-notify.c \
++        --replace "G_OS_WIN32" "__APPLE__"
++    ''
++    + lib.optionalString (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
++      substituteInPlace src/addressbook/libebook-contacts/CMakeLists.txt --replace-fail \
++        'COMMAND ''${CMAKE_CURRENT_BINARY_DIR}/gen-western-table' \
++        'COMMAND ${stdenv.hostPlatform.emulator buildPackages} ''${CMAKE_CURRENT_BINARY_DIR}/gen-western-table'
++      substituteInPlace src/camel/CMakeLists.txt --replace-fail \
++        'COMMAND ''${CMAKE_CURRENT_BINARY_DIR}/camel-gen-tables' \
++        'COMMAND ${stdenv.hostPlatform.emulator buildPackages} ''${CMAKE_CURRENT_BINARY_DIR}/camel-gen-tables'
++    '';
+ 
+   postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
+     ln -s $out/lib/evolution-data-server/*.dylib $out/lib/

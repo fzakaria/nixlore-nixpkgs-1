@@ -1,19 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "nickgerace" <nickgerace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] element-desktop: 1.11.87 -> 1.11.89, element-{web,desktop}: move to pkgs/by-name, format
-Date: Thu, 19 Dec 2024 16:41:18 +0000
-Message-ID: <365951.r2515524484@nixpkgs.nixlore.dev>
-In-Reply-To: <365951@nixpkgs.nixlore.dev>
-References: <365951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.system76: 1.0.16 -> 1.0.17
+Date: Thu, 19 Dec 2024 16:51:46 +0000
+Message-ID: <365787.c2555064984@nixpkgs.nixlore.dev>
+In-Reply-To: <365787@nixpkgs.nixlore.dev>
+References: <365787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365951#pullrequestreview-2515524484
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365787#issuecomment-2555064984
+X-GitHub-Login: nickgerace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> @nickgerace this install is not using flakes, how have you been adding or testing PRs like this? [src](https://github.com/NixOS/nixpkgs/pull/365787#issuecomment-2554479416)
 
-Thanks for cleaning that up! Appreciate it.
-
-Reviewed-by: khaneliman <khaneliman@users.noreply.github.com>
+@ahoneybun I use a [flake](https://github.com/nickgerace/dotfiles/blob/1006308b13db3d18a2009b431722b682f5e2c41c/flake.nix#L9-L20) to drive my NixOS configuration and for the packages installed.

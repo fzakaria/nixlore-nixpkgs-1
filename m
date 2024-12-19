@@ -1,47 +1,53 @@
-From: "savyajha" <savyajha@users.noreply.github.com>
+From: "Savyasachee Jha" <genghizkhan91@hawkradius.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] firefly-iii: 6.1.24 -> 6.1.25, nixos/firefly-iii: Improved cache clearing
-Date: Thu, 19 Dec 2024 14:47:31 +0000
-Message-ID: <366564@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] firefly-iii: 6.1.24 -> 6.1.25
+Date: Thu, 19 Dec 2024 14:47:32 +0000
+Message-ID: <366564.patch.5c3b9ec008a7@nixpkgs.nixlore.dev>
+In-Reply-To: <366564@nixpkgs.nixlore.dev>
+References: <366564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366564
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366564/commits/5c3b9ec008a751f1ea2a2b27a35362f9a03d94f4
 X-GitHub-Login: savyajha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/firefly-iii/firefly-iii/compare/v6.1.24...v6.1.25
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/fi/firefly-iii/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/366564
-base-commit: da674c6fe0ecc32035e1b7efdc0ec179c9f9c4ac
+diff --git a/pkgs/by-name/fi/firefly-iii/package.nix b/pkgs/by-name/fi/firefly-iii/package.nix
+index 70b8da259218..22b3b9447dde 100644
+--- a/pkgs/by-name/fi/firefly-iii/package.nix
++++ b/pkgs/by-name/fi/firefly-iii/package.nix
+@@ -13,13 +13,13 @@
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "firefly-iii";
+-  version = "6.1.24";
++  version = "6.1.25";
+ 
+   src = fetchFromGitHub {
+     owner = "firefly-iii";
+     repo = "firefly-iii";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-ZB0yaGHL1AI67i2ixUzuWyiBjXJNlDV4APBahDuNObI=";
++    hash = "sha256-6DZwTk67bKvgB+Zf7aPakrWWYCAjkYggrRiaFKgsMkk=";
+   };
+ 
+   buildInputs = [ php83 ];
+@@ -38,12 +38,12 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+   composerStrictValidation = true;
+   strictDeps = true;
+ 
+-  vendorHash = "sha256-6sOmW+CFuNEBVHpZwh/wjrIINPdcPJUvosmdLaCvZlw=";
++  vendorHash = "sha256-5uUjb5EPcoEBuFbWGb1EIC/U/VaSUsRp09S9COIx25E=";
+ 
+   npmDeps = fetchNpmDeps {
+     inherit (finalAttrs) src;
+     name = "${finalAttrs.pname}-npm-deps";
+-    hash = "sha256-W3lV0LbmOPfIwStNf4IwBVorSFHIlpyuIk+17/V/Y2Y=";
++    hash = "sha256-j49iltvW7xGOCV+FIB4f+ECfQo50U+wTugyaK9JGN3A=";
+   };
+ 
+   composerRepository = php83.mkComposerRepository {

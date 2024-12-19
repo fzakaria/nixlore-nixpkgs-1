@@ -1,39 +1,39 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] nixos/hydra: fix hydra-compress-logs choking up on quoting when using zstd
-Date: Thu, 19 Dec 2024 12:47:31 +0000
-Message-ID: <366521.patch.eb46f107af50@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] python312Packages.limnoria: 2024.8.26 -> 2024.12.20
+Date: Thu, 19 Dec 2024 12:47:32 +0000
+Message-ID: <366521.patch.29c3471b7c63@nixpkgs.nixlore.dev>
 In-Reply-To: <366521@nixpkgs.nixlore.dev>
 References: <366521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366521/commits/eb46f107af50a54d18a9dcc6c8f9327e05507941
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366521/commits/29c3471b7c632a06f540dcebbc4bd1a25a39aabd
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../services/continuous-integration/hydra/default.nix     | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/limnoria/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/continuous-integration/hydra/default.nix b/nixos/modules/services/continuous-integration/hydra/default.nix
-index 45d6b2428a46..456bd136d1d9 100644
---- a/nixos/modules/services/continuous-integration/hydra/default.nix
-+++ b/nixos/modules/services/continuous-integration/hydra/default.nix
-@@ -515,12 +515,12 @@ in
-           ''
-             set -eou pipefail
-             compression=$(sed -nr 's/compress_build_logs_compression = ()/\1/p' ${baseDir}/hydra.conf)
--            if [[ $compression == "" ]]; then
--              compression="bzip2"
-+            if [[ $compression == "" || $compression == bzip2 ]]; then
-+              compressionCmd=(bzip2)
-             elif [[ $compression == zstd ]]; then
--              compression="zstd --rm"
-+              compressionCmd=(zstd --rm)
-             fi
--            find ${baseDir}/build-logs -type f -name "*.drv" -mtime +3 -size +0c -print0 | xargs -0 -r "$compression" --force --quiet
-+            find ${baseDir}/build-logs -type f -name "*.drv" -mtime +3 -size +0c -print0 | xargs -0 -r "''${compressionCmd[@]}" --force --quiet
-           '';
-         startAt = "Sun 01:45";
-         serviceConfig.Slice = "system-hydra.slice";
+diff --git a/pkgs/development/python-modules/limnoria/default.nix b/pkgs/development/python-modules/limnoria/default.nix
+index 3e53e25e0b1d..74ddf2035eb7 100644
+--- a/pkgs/development/python-modules/limnoria/default.nix
++++ b/pkgs/development/python-modules/limnoria/default.nix
+@@ -17,14 +17,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "limnoria";
+-  version = "2024.8.26";
++  version = "2024.12.20";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-X1Nvm7bccwHn9KIKQuRb+mLzUwEdeiLNkzyxKa2Jk8Y=";
++    hash = "sha256-e8YvB29tggssX8aMRSoLvprsSBWeKVKfhDrSZeA2rCQ=";
+   };
+ 
+   build-system = [ setuptools ];

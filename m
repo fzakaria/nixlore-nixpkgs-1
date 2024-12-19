@@ -1,16 +1,23 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "kiike" <kiike@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] prometheus-rasdaemon-exporter: init at unstable-2023-03-15
-Date: Thu, 19 Dec 2024 14:27:13 +0000
-Message-ID: <366417.c2554295646@nixpkgs.nixlore.dev>
-In-Reply-To: <366417@nixpkgs.nixlore.dev>
-References: <366417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] basedpyright: 1.22.1 -> 1.23.1
+Date: Thu, 19 Dec 2024 14:27:20 +0000
+Message-ID: <366517.c2554296245@nixpkgs.nixlore.dev>
+In-Reply-To: <366517@nixpkgs.nixlore.dev>
+References: <366517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366417#issuecomment-2554295646
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366517#issuecomment-2554296245
+X-GitHub-Login: kiike
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #366558
+> If you wish, you can use the brand new `tag` argument of `fetchFromGitHub`:
+> 
+> ```nix
+> tag = "v${version}";
+> ```
+> 
+> Than, you can use it in the changelog: `changelog = "https://github.com/detachhead/basedpyright/releases/tag/${src.tag}";`
+
+Thanks for the tip! I didn't know about this new argument. Amended the commit!

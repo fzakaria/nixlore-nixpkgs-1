@@ -1,122 +1,45 @@
-From: "lelgenio" <lelgenio@disroot.org>
+From: "RCasatta" <RCasatta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] material-maker: init at 1.3
-Date: Thu, 19 Dec 2024 07:54:51 +0000
-Message-ID: <366453.patch.a6c748fb7c81@nixpkgs.nixlore.dev>
-In-Reply-To: <366453@nixpkgs.nixlore.dev>
-References: <366453@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] clightning: 24.11 -> 24.11.1
+Date: Thu, 19 Dec 2024 07:57:16 +0000
+Message-ID: <366454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366453/commits/a6c748fb7c8182e029b6b6175ea866c7480d6ebb
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366454
+X-GitHub-Login: RCasatta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a9763f63694d530ac7dbde20f0eca5d3318800ec)
----
- pkgs/by-name/ma/material-maker/package.nix | 96 ++++++++++++++++++++++
- 1 file changed, 96 insertions(+)
- create mode 100644 pkgs/by-name/ma/material-maker/package.nix
+## Things done
 
-diff --git a/pkgs/by-name/ma/material-maker/package.nix b/pkgs/by-name/ma/material-maker/package.nix
-new file mode 100644
-index 000000000000..5861ca8f471c
---- /dev/null
-+++ b/pkgs/by-name/ma/material-maker/package.nix
-@@ -0,0 +1,96 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  godot3-headless,
-+  libglvnd,
-+  libX11,
-+  libXcursor,
-+  libXext,
-+  libXfixes,
-+  libXi,
-+  libXinerama,
-+  libXrandr,
-+  libXrender,
-+  nix-update-script,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "material-maker";
-+  version = "1.3";
-+
-+  src = fetchFromGitHub {
-+    owner = "RodZill4";
-+    repo = "material-maker";
-+    rev = finalAttrs.version;
-+    hash = "sha256-vyagu7xL4ITt+xyoYyCcF8qq6L9sR6Ltdl6NwfrbZdA=";
-+  };
-+
-+  nativeBuildInputs = [ godot3-headless ];
-+
-+  buildInputs = [
-+    libglvnd
-+
-+    libXinerama
-+    libXcursor
-+    libXext
-+    libXrandr
-+    libXrender
-+    libX11
-+    libXi
-+    libXfixes
-+  ];
-+
-+  buildPhase = ''
-+    runHook preBuild
-+
-+    export HOME=$TMPDIR
-+
-+    mkdir -vp build
-+    godot3-headless -v --export 'Linux/X11' build/material-maker
-+
-+    runHook postBuild
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -vp $out/share/material-maker
-+    cp -vr \
-+      ./build/* \
-+      ./addons/material_maker/nodes  \
-+      ./material_maker/environments  \
-+      ./material_maker/examples  \
-+      ./material_maker/library  \
-+      ./material_maker/meshes  \
-+      ./material_maker/misc/export \
-+      $out/share/material-maker
-+
-+    mkdir -vp $out/bin
-+    ln -vs $out/share/material-maker/material-maker $out/bin/material-maker
-+
-+    runHook postInstall
-+  '';
-+
-+  fixupPhase = ''
-+    runHook preFixup
-+
-+    patchelf \
-+      --set-interpreter '${stdenv.cc.bintools.dynamicLinker}' \
-+      --set-rpath ${lib.makeLibraryPath finalAttrs.buildInputs} \
-+      $out/share/material-maker/material-maker
-+
-+    runHook postFixup
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Procedural materials authoring tool";
-+    mainProgram = "material-maker";
-+    homepage = "https://www.materialmaker.org";
-+    license = lib.licenses.mit;
-+    platforms = [ "x86_64-linux" ];
-+    maintainers = with lib.maintainers; [ lelgenio ];
-+  };
-+})
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/366454
+base-commit: aa0bca57243d9d21950ca98323b2f9ce5491784c

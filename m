@@ -1,26 +1,28 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qtractor: 1.4.0 -> 1.5.0
-Date: Thu, 19 Dec 2024 22:05:33 +0000
-Message-ID: <366246.c2555853532@nixpkgs.nixlore.dev>
-In-Reply-To: <366246@nixpkgs.nixlore.dev>
-References: <366246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] {yoda,lhapdf,fastnlo-toolkit}: fix and enable strictDeps
+Date: Thu, 19 Dec 2024 22:05:37 +0000
+Message-ID: <366449.rc1893199306@nixpkgs.nixlore.dev>
+In-Reply-To: <366449.rc1893168542@nixpkgs.nixlore.dev>
+References: <366449@nixpkgs.nixlore.dev> <366449.rc1893168542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366246#issuecomment-2555853532
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366449#discussion_r1893199306
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/fa/fastnlo-toolkit/package.nix b/pkgs/by-name/fa/fastnlo-toolkit/package.nix
+> @@ -35,6 +35,11 @@ stdenv.mkDerivation rec {
+>      ./yoda2_support.patch
+>    ];
+>  
+> +  nativeBuildInputs = [
+> +    lhapdf # lhapdf-config
+> +    yoda # yoda-config
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Simple, it seemingly never used gfortran:
 
-Command: `nixpkgs-review pr 366246`
+> No Fortran extension requested. Continue without fortranext.
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- qtractor
+I can remove the gfortran bits or try to enable the extension, whichever you prefer.

@@ -1,106 +1,55 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Rishik-Y" <Rishik-Y@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/prometheux-exporters/rasdaemon: init
-Date: Thu, 19 Dec 2024 14:27:14 +0000
-Message-ID: <366558.patch.263aec753994@nixpkgs.nixlore.dev>
-In-Reply-To: <366558@nixpkgs.nixlore.dev>
-References: <366558@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kitty: 0.37.0 -> 0.38.0
+Date: Thu, 19 Dec 2024 14:36:48 +0000
+Message-ID: <366559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366558/commits/263aec753994a54ac1d6afb062313ca78e59c219
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366559
+X-GitHub-Login: Rishik-Y
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f6f1febc43645b48659111015e0fb322ddfb0ed5)
----
- .../monitoring/prometheus/exporters.nix       |  1 +
- .../prometheus/exporters/rasdaemon.nix        | 67 +++++++++++++++++++
- 2 files changed, 68 insertions(+)
- create mode 100644 nixos/modules/services/monitoring/prometheus/exporters/rasdaemon.nix
+## Package Information
 
-diff --git a/nixos/modules/services/monitoring/prometheus/exporters.nix b/nixos/modules/services/monitoring/prometheus/exporters.nix
-index 20f0183b752e..818852e22d87 100644
---- a/nixos/modules/services/monitoring/prometheus/exporters.nix
-+++ b/nixos/modules/services/monitoring/prometheus/exporters.nix
-@@ -73,6 +73,7 @@ let
-     "process"
-     "pve"
-     "py-air-control"
-+    "rasdaemon"
-     "redis"
-     "restic"
-     "rspamd"
-diff --git a/nixos/modules/services/monitoring/prometheus/exporters/rasdaemon.nix b/nixos/modules/services/monitoring/prometheus/exporters/rasdaemon.nix
-new file mode 100644
-index 000000000000..9d76ea250824
---- /dev/null
-+++ b/nixos/modules/services/monitoring/prometheus/exporters/rasdaemon.nix
-@@ -0,0 +1,67 @@
-+{
-+  config,
-+  lib,
-+  pkgs,
-+  utils,
-+  ...
-+}:
-+
-+let
-+  inherit (lib)
-+    getExe
-+    mkOption
-+    types
-+    ;
-+
-+  inherit (utils) escapeSystemdExecArgs;
-+
-+  cfg = config.services.prometheus.exporters.rasdaemon;
-+in
-+{
-+  port = 10029;
-+  extraOpts = with types; {
-+    databasePath = mkOption {
-+      type = path;
-+      default = "/var/lib/rasdaemon/ras-mc_event.db";
-+      description = ''
-+        Path to the RAS daemon machine check event database.
-+      '';
-+    };
-+
-+    enabledCollectors = mkOption {
-+      type = listOf (enum [
-+        "aer"
-+        "mce"
-+        "mc"
-+        "extlog"
-+        "devlink"
-+        "disk"
-+      ]);
-+      default = [
-+        "aer"
-+        "mce"
-+        "mc"
-+      ];
-+      description = ''
-+        List of error types to collect from the event database.
-+      '';
-+    };
-+  };
-+  serviceOpts = {
-+    serviceConfig = {
-+      ExecStart = escapeSystemdExecArgs (
-+        [
-+          (getExe pkgs.prometheus-rasdaemon-exporter)
-+          "--address"
-+          cfg.listenAddress
-+          "--port"
-+          (toString cfg.port)
-+          "--db"
-+          cfg.databasePath
-+        ]
-+        ++ map (collector: "--collector-${collector}") cfg.enabledCollectors
-+        ++ cfg.extraFlags
-+      );
-+    };
-+  };
-+}
+- Package name: kitty
+- Latest released version: 0.38
+- Current version on the unstable channel: 0.37
+- Current version on the stable/release channel: 0.37
+
+Maintainer Ping:
+@tex @rvolosatovs @Luflosi @kashw2
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/366559
+base-commit: d3c42f187194c26d9f0309a8ecc469d6c878ce33

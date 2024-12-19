@@ -1,15 +1,15 @@
-From: "jcdickinson" <jcdickinson@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rio: 0.1.17 -> 0.2.2
-Date: Thu, 19 Dec 2024 18:36:30 +0000
-Message-ID: <366328.closed.1734633390@nixpkgs.nixlore.dev>
-In-Reply-To: <366328@nixpkgs.nixlore.dev>
-References: <366328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yggdrasil: 0.5.11 -> 0.5.12
+Date: Thu, 19 Dec 2024 18:37:48 +0000
+Message-ID: <366423.merged.1734633468@nixpkgs.nixlore.dev>
+In-Reply-To: <366423@nixpkgs.nixlore.dev>
+References: <366423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366328
-X-GitHub-Login: jcdickinson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366423
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 003b59904e48a17cf817310caf26b977928919e4.

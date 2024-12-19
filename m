@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] okms-cli: init at 0.1.2
-Date: Thu, 19 Dec 2024 07:56:18 +0000
-Message-ID: <355475.merged.1734594978@nixpkgs.nixlore.dev>
-In-Reply-To: <355475@nixpkgs.nixlore.dev>
-References: <355475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cc-wrapper: add backward compat dir for libstdcxxClang
+Date: Thu, 19 Dec 2024 09:30:43 +0000
+Message-ID: <355276.c2553187597@nixpkgs.nixlore.dev>
+In-Reply-To: <355276@nixpkgs.nixlore.dev>
+References: <355276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355475
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355276#issuecomment-2553187597
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aa0bca57243d9d21950ca98323b2f9ce5491784c.
+Looks good. Could you please rebase to try to fix the manual CI?

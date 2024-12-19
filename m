@@ -1,59 +1,135 @@
-From: "Rishik-Y" <Rishik-Y@users.noreply.github.com>
+From: "Rishik Yalamanchili" <73787402+Rishik-Y@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_clamav:_v1.0.3_(Outdated)_=E2=86=92_v1.4.1?=
-Date: Thu, 19 Dec 2024 10:08:12 +0000
-Message-ID: <366480@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_clamav:_v1.2.3_(Outdated)_=E2=86=92_v1.4.1?=
+Date: Thu, 19 Dec 2024 10:08:13 +0000
+Message-ID: <366480.patch.c923e063e746@nixpkgs.nixlore.dev>
+In-Reply-To: <366480@nixpkgs.nixlore.dev>
+References: <366480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366480
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366480/commits/c923e063e746fa3ab4dd3a70d53a5649b9e35850
 X-GitHub-Login: Rishik-Y
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Tests**: Ran it multiple times and is already present in NisOS 24.11
-
-## Package Information
-
-- Package name: clamav
-- Latest released version: 1.4.1
-- Current version on the unstable channel: 1.4.1
-- Current version on the stable/release channel: 1.0.3 (For NixOS 23.05)
-
-Changes: Minor changes so Latest version works in 23.05 release
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-### Maintainer Ping
-@robberer @qknight @globin
-
 ---
+ pkgs/tools/security/clamav/default.nix | 85 +++++++++++++++++++++-----
+ 1 file changed, 69 insertions(+), 16 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/366480
-base-commit: 9a333eaa80901efe01df07eade2c16d183761fa3
+diff --git a/pkgs/tools/security/clamav/default.nix b/pkgs/tools/security/clamav/default.nix
+index d2de1571cb01..eb4188a1ba7b 100644
+--- a/pkgs/tools/security/clamav/default.nix
++++ b/pkgs/tools/security/clamav/default.nix
+@@ -1,16 +1,37 @@
+-{ lib, stdenv, fetchurl, pkg-config, cmake
+-, zlib, bzip2, libiconv, libxml2, openssl, ncurses, curl, libmilter, pcre2
+-, libmspack, systemd, Foundation, json_c, check
+-, rustc, rust-bindgen, rustfmt, cargo, python3
++{
++  lib,
++  stdenv,
++  fetchurl,
++  pkg-config,
++  cmake,
++  zlib,
++  bzip2,
++  libiconv,
++  libxml2,
++  openssl,
++  ncurses,
++  curl,
++  libmilter,
++  pcre2,
++  libmspack,
++  systemd,
++  Foundation,
++  json_c,
++  check,
++  rustc,
++  rust-bindgen,
++  rustfmt,
++  cargo,
++  python3,
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "clamav";
+-  version = "1.0.3";
++  version = "1.4.1";
+ 
+   src = fetchurl {
+     url = "https://www.clamav.net/downloads/production/${pname}-${version}.tar.gz";
+-    hash = "sha256-h3lFjcMf3uEjLriYbwktJVaLOfXTN8DLzZwau13CiGs=";
++    hash = "sha256-oxjngKw5prPWxGlxOC+W7d6Xzki442HrgOY0Fe1Batg=";
+   };
+ 
+   patches = [
+@@ -18,26 +39,58 @@ stdenv.mkDerivation rec {
+     ./remove-freshclam-test.patch
+     ./sample-cofiguration-file-install-location.patch
+   ];
+-
+   enableParallelBuilding = true;
+-  nativeBuildInputs = [ cmake pkg-config rustc rust-bindgen rustfmt cargo python3 ];
+-  buildInputs = [
+-    zlib bzip2 libxml2 openssl ncurses curl libiconv libmilter pcre2 libmspack json_c check
+-  ] ++ lib.optional stdenv.isLinux systemd
+-    ++ lib.optional stdenv.isDarwin Foundation;
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++    rustc
++    rust-bindgen
++    rustfmt
++    cargo
++    python3
++  ];
++  buildInputs =
++    [
++      zlib
++      bzip2
++      libxml2
++
++
++
++
++
+ 
++
++          Expand Down
++
++
++
++      openssl
++      ncurses
++      curl
++      libiconv
++      libmilter
++      pcre2
++      libmspack
++      json_c
++      check
++    ]
++    ++ lib.optional stdenv.isLinux systemd
++    ++ lib.optional stdenv.isDarwin Foundation;
+   cmakeFlags = [
+     "-DSYSTEMD_UNIT_DIR=${placeholder "out"}/lib/systemd"
+     "-DAPP_CONFIG_DIRECTORY=/etc/clamav"
+   ];
+-
+   doCheck = true;
+-
+   meta = with lib; {
+     homepage = "https://www.clamav.net";
+     description = "Antivirus engine designed for detecting Trojans, viruses, malware and other malicious threats";
+-    license = licenses.gpl2;
+-    maintainers = with maintainers; [ robberer qknight globin ];
++    license = licenses.gpl2Only;
++    maintainers = with maintainers; [
++      robberer
++      qknight
++      globin
++    ];
+     platforms = platforms.unix;
+   };
+ }

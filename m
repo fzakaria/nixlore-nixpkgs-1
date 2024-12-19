@@ -1,47 +1,110 @@
-From: "bzizou" <bzizou@users.noreply.github.com>
+From: "Bruno Bzeznik" <Bruno.Bzeznik@imag.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] grenedalf: init at 0.6.2
-Date: Thu, 19 Dec 2024 19:48:30 +0000
-Message-ID: <366618@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] grenedalf: init at 0.6.2
+Date: Thu, 19 Dec 2024 19:48:31 +0000
+Message-ID: <366618.patch.261feca650f1@nixpkgs.nixlore.dev>
+In-Reply-To: <366618@nixpkgs.nixlore.dev>
+References: <366618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366618/commits/261feca650f1cd65d1a12f395e0e16fb740688f1
 X-GitHub-Login: bzizou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Grenedalf is used in our HPC center
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [X] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/gr/grenedalf/package.nix | 85 +++++++++++++++++++++++++++
+ 1 file changed, 85 insertions(+)
+ create mode 100644 pkgs/by-name/gr/grenedalf/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/366618
-base-commit: 6aa24e498de2ac0d0d77bf7a305531e6e9c6d15a
+diff --git a/pkgs/by-name/gr/grenedalf/package.nix b/pkgs/by-name/gr/grenedalf/package.nix
+new file mode 100644
+index 000000000000..5d2e8a85a8a9
+--- /dev/null
++++ b/pkgs/by-name/gr/grenedalf/package.nix
+@@ -0,0 +1,85 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  cmake,
++  autoconf,
++  pkg-config,
++  libz,
++  bzip2,
++  xz,
++  libdeflate,
++  htslib,
++  fetchurl,
++}:
++
++let
++  # Grenedalf is binded to htslib 1.16 and does not link with libcurl
++  htslib_gr = htslib.overrideDerivation (oldAttrs: rec {
++    version = "1.16";
++    name = "${oldAttrs.pname}-nocurl-${version}";
++    src = fetchurl {
++      url = "https://github.com/samtools/htslib/releases/download/${version}/htslib-${version}.tar.bz2";
++      sha256 = "sha256-YGt8ev9zc0zwM+zRVvQFKfpXkvVFJJUqKJOMoIkNeSQ=";
++    };
++    configureFlags = [
++      "--disable-libcurl"
++      "--disable-plugins"
++    ];
++  });
++in
++stdenv.mkDerivation (finalAttrs: {
++  pname = "grenedalf";
++  version = "0.6.2";
++
++  src = fetchFromGitHub {
++    owner = "lczech";
++    repo = "grenedalf";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-DJ7nZjOvYFQlN/L+S2QcMVvH/M9Dhla4VXl2nxc22m4=";
++    fetchSubmodules = true;
++  };
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++    autoconf
++  ];
++
++  buildInputs = [
++    libz
++    bzip2
++    xz
++    libdeflate
++    htslib_gr
++  ];
++
++  cmakeFlags = [
++    "-DHTSLIB_DIR=${htslib_gr}"
++  ];
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/bin
++    cp ../bin/grenedalf $out/bin
++
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    homepage = "https://github.com/lczech/grenedalf";
++    description = "Collection of commands for working with population genetic data";
++    longDescription = ''
++      grenedalf is a collection of commands for working with population genetic
++      data, in particular from pool sequencing. Its main focus are statistical
++      analyses such as Tajima's D and Fst. The statistics follow the approaches
++      of PoPoolation and PoPoolation2, as well as poolfstat and npstat. However,
++      compared to those, grenedalf is significantly more scalable, more user
++      friendly, and offers more settings and input file formats.
++    '';
++    platforms = platforms.all;
++    license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ bzizou ];
++  };
++})

@@ -1,74 +1,49 @@
-From: "srounce" <srounce@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: super-slicer: segfault on startup
-Date: Thu, 19 Dec 2024 23:15:48 +0000
-Message-ID: <366667@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/0] python312Packages.plugwise: 1.6.3 -> 1.6.4
+Date: Thu, 19 Dec 2024 23:15:54 +0000
+Message-ID: <366668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/366667
-X-GitHub-Login: srounce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366668
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Describe the bug
+Diff: https://github.com/plugwise/python-plugwise/compare/refs/tags/v1.6.3...v1.6.4
 
-`super-slicer` segfaults on startup. `super-slicer-latest` and `super-slicer-beta` both seem to be working correctly.
+Changelog: https://github.com/plugwise/python-plugwise/releases/tag/v1.6.4
 
-```
-22:54:58: Debug: Adding duplicate image handler for 'JPEG file'
-[2024-12-19 22:54:58.537073] [0x00007f4674be76c0] [error]   Unable to open connection to spacenavd
-22:54:58: Debug: Unrecognized accel key 'Dèl', accel string ignored.
-22:54:58: Debug: "Shift+Tab" is not supported as a keyboard accelerator with GTK
-22:54:58: Debug: window wxTreeCtrl(0x55a24354d790) lost focus even though it didn't have it
-22:54:58: Debug: window wxTreeCtrl(0x55a24354d790) lost focus even though it didn't have it
-zsh: segmentation fault (core dumped)  ./result/bin/superslicer
-```
+## Things done
 
-## Steps To Reproduce
-
-Steps to reproduce the behavior:
-
-1. build `super-slicer`
-2. run it
-3. watch it segfault
-
-## Expected behavior
-
-It starts and works.
-
-## Screenshots
-
-N/A
-
-## Additional context
-
-N/A
-
-## Metadata
-
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.66, NixOS, 25.05 (Warbler), 25.05.20241217.d3c42f1`
- - multi-user?: `yes`
- - sandbox: `relaxed`
- - version: `nix-env (Nix) 2.24.11`
- - nixpkgs: `/nix/store/6zgbbqlr7nnfxpzkyj7fsl4fpg89jbw0-source`
-```
-
-## Notify maintainers
-
-@cab404  @hesiod
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/366667
+GitHub: https://github.com/NixOS/nixpkgs/pull/366668
+base-commit: 9192ee9f6044d3dfb7192ba3cf8d967946c9ba4a

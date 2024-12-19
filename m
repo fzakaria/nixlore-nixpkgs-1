@@ -1,50 +1,69 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] magic-enum: 0.9.6 -> 0.9.7
-Date: Thu, 19 Dec 2024 06:49:42 +0000
-Message-ID: <366438@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] magic-enum: 0.9.6 -> 0.9.7
+Date: Thu, 19 Dec 2024 06:49:43 +0000
+Message-ID: <366438.patch.3adc16211c77@nixpkgs.nixlore.dev>
+In-Reply-To: <366438@nixpkgs.nixlore.dev>
+References: <366438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366438
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366438/commits/3adc16211c77a4a53d65ef1170dcfeda6e0c408a
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
 Diff: https://github.com/Neargye/magic_enum/compare/refs/tags/v0.9.6...v0.9.7
+
 Changelog: https://github.com/Neargye/magic_enum/releases/tag/v0.9.7
-
-cc @Alper-Celik
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ma/magic-enum/package.nix | 17 ++++++++---------
+ 1 file changed, 8 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/366438
-base-commit: 58f37a38f2061b567b37a5ed98048e4667ac68df
+diff --git a/pkgs/by-name/ma/magic-enum/package.nix b/pkgs/by-name/ma/magic-enum/package.nix
+index 0b9ffcd9dae5..c4bae5ef975f 100644
+--- a/pkgs/by-name/ma/magic-enum/package.nix
++++ b/pkgs/by-name/ma/magic-enum/package.nix
+@@ -4,17 +4,16 @@
+   stdenv,
+   cmake,
+   nix-update-script,
+-  testers,
+ }:
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "magic-enum";
+-  version = "0.9.6";
++  version = "0.9.7";
+ 
+   src = fetchFromGitHub {
+     owner = "Neargye";
+     repo = "magic_enum";
+-    tag = "v${version}";
+-    hash = "sha256-1pO9FWd0InXqg8+lwRF3YNFTAeVLjqoI9v15LjWxnZY=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-P6fl/dcGOSE1lTJwZlimbvsTPelHwdQdZr18H4Zji20=";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
+@@ -23,8 +22,8 @@ stdenv.mkDerivation rec {
+     # the cmake package does not handle absolute CMAKE_INSTALL_INCLUDEDIR correctly
+     # (setting it to an absolute path causes include files to go to $out/$out/include,
+     #  because the absolute path is interpreted with root at $out).
+-    "-DCMAKE_INSTALL_INCLUDEDIR=include"
+-    "-DCMAKE_INSTALL_LIBDIR=lib"
++    (lib.cmakeFeature "CMAKE_INSTALL_INCLUDEDIR" "include")
++    (lib.cmakeFeature "CMAKE_INSTALL_LIBDIR" "lib")
+   ];
+ 
+   passthru = {
+@@ -34,8 +33,8 @@ stdenv.mkDerivation rec {
+   meta = {
+     description = "Static reflection for enums (to string, from string, iteration) for modern C++";
+     homepage = "https://github.com/Neargye/magic_enum";
+-    changelog = "https://github.com/Neargye/magic_enum/releases/tag/v${version}";
++    changelog = "https://github.com/Neargye/magic_enum/releases/tag/v${finalAttrs.version}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ Alper-Celik ];
+   };
+-}
++})

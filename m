@@ -1,15 +1,26 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "netpbm: 11.8.1 -> 11.8.2"
-Date: Thu, 19 Dec 2024 23:07:31 +0000
-Message-ID: <366656.c2555928249@nixpkgs.nixlore.dev>
-In-Reply-To: <366656@nixpkgs.nixlore.dev>
-References: <366656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] burpsuite: 2024.11.1 -> 2024.11.2
+Date: Thu, 19 Dec 2024 23:09:29 +0000
+Message-ID: <366658.c2555930398@nixpkgs.nixlore.dev>
+In-Reply-To: <366658@nixpkgs.nixlore.dev>
+References: <366658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366656#issuecomment-2555928249
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366658#issuecomment-2555930398
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @trofi -- I'm game to do the commit to staging once I understand how the periodic merge works with reverts.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 366658`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- burpsuite

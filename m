@@ -1,37 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kwinz" <kwinz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] polypane: 22.0.0 -> 22.1.0
-Date: Thu, 19 Dec 2024 14:04:00 +0000
-Message-ID: <366548.patch.30bd8a9a4546@nixpkgs.nixlore.dev>
-In-Reply-To: <366548@nixpkgs.nixlore.dev>
-References: <366548@nixpkgs.nixlore.dev>
+Subject: rustdesk-server: Can not set ENV variables
+Date: Thu, 19 Dec 2024 14:04:42 +0000
+Message-ID: <366549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366548/commits/30bd8a9a45465a8b591894005f93c6abb46b2d20
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/366549
+X-GitHub-Login: kwinz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/po/polypane/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Describe the bug
 
-diff --git a/pkgs/by-name/po/polypane/package.nix b/pkgs/by-name/po/polypane/package.nix
-index e14675f70057..7777b7e1ad66 100644
---- a/pkgs/by-name/po/polypane/package.nix
-+++ b/pkgs/by-name/po/polypane/package.nix
-@@ -6,12 +6,12 @@
- 
- let
-   pname = "polypane";
--  version = "22.0.0";
-+  version = "22.1.0";
- 
-   src = fetchurl {
-     url = "https://github.com/firstversionist/${pname}/releases/download/v${version}/${pname}-${version}.AppImage";
-     name = "${pname}-${version}.AppImage";
--    sha256 = "sha256-m1alnK5p5RVn/m4tFB2BG/sFNOGBjtJPrE/pJhLa5N0=";
-+    sha256 = "sha256-FxrL25NCYP0S0Ge/UegZzqzWMuU93+mROM9AVm3SD9o=";
-   };
- 
-   appimageContents = appimageTools.extractType2 {
+Using the [`rustdesk-server` ](https://search.nixos.org/packages?channel=unstable&show=rustdesk-server&from=0&size=50&sort=relevance&type=packages&query=rustdesk-server) package it is possible to set additional command line arguments for the signal and relay server:
+E.g. with with the `relay.extraArgs` or the deprected `extraRelayArgs`.
+
+However some options, such as `RUST_LOG`, which I want to use to debug a problem with my installation, can only be set by ENV variables and not by command line arguments.
+
+The Rustdesk documentation shows those ENV variables: https://github.com/rustdesk/rustdesk-server?tab=readme-ov-file#env-variables
+
+Please expose a way to set the ENV variables that the Rustdesk signal and relay server are started with! 
+
+## Expected behavior
+
+I can set env variables such as `RUST_LOG` for both servers,
+`DB_URL` for hbbs, `DOWNGRADE_START_CHECK` for hbbr, etc. - as well as any other future ENV variables that Rustdesk may expose in the future. Preferably a list of key-value pairs where I can set my own ENV variables.
+
+## Notify maintainers
+
+@tjni @gaelreyrol Much appreciated!
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/366549

@@ -1,29 +1,29 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python312Packages.questo: init at 0.4.1
-Date: Thu, 19 Dec 2024 09:06:01 +0000
-Message-ID: <366468.patch.b16e822a4046@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python312Packages.beaupy: init at 3.10.1
+Date: Thu, 19 Dec 2024 09:06:02 +0000
+Message-ID: <366468.patch.5082194b9969@nixpkgs.nixlore.dev>
 In-Reply-To: <366468@nixpkgs.nixlore.dev>
 References: <366468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366468/commits/b16e822a4046cabbba4970d96776f95275406dce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366468/commits/5082194b99693b91b6544677c132838f4f1e33a7
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/questo/default.nix         | 52 +++++++++++++++++++
+ .../python-modules/beaupy/default.nix         | 56 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 54 insertions(+)
- create mode 100644 pkgs/development/python-modules/questo/default.nix
+ 2 files changed, 58 insertions(+)
+ create mode 100644 pkgs/development/python-modules/beaupy/default.nix
 
-diff --git a/pkgs/development/python-modules/questo/default.nix b/pkgs/development/python-modules/questo/default.nix
+diff --git a/pkgs/development/python-modules/beaupy/default.nix b/pkgs/development/python-modules/beaupy/default.nix
 new file mode 100644
-index 000000000000..c1f8ad3b4b8f
+index 000000000000..33e5a8e5eeca
 --- /dev/null
-+++ b/pkgs/development/python-modules/questo/default.nix
-@@ -0,0 +1,52 @@
++++ b/pkgs/development/python-modules/beaupy/default.nix
+@@ -0,0 +1,56 @@
 +{
 +  lib,
 +  buildPythonPackage,
@@ -33,7 +33,9 @@ index 000000000000..c1f8ad3b4b8f
 +  poetry-core,
 +
 +  # dependencies
++  emoji,
 +  python-yakh,
++  questo,
 +  rich,
 +
 +  # nativeCheckInputs
@@ -41,15 +43,15 @@ index 000000000000..c1f8ad3b4b8f
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "questo";
-+  version = "0.4.1";
++  pname = "beaupy";
++  version = "3.10.1";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "petereon";
-+    repo = "questo";
++    repo = "beaupy";
 +    rev = "v${version}";
-+    hash = "sha256-XCxSH2TSU4YdfyqfLpVSEeDeU1S24C+NezP1IL5qj/4=";
++    hash = "sha256-tN78OV0Ks1MIdqVh8yisTgK4dOaKqYlZxvIoCa44eAI=";
 +  };
 +
 +  build-system = [
@@ -57,12 +59,14 @@ index 000000000000..c1f8ad3b4b8f
 +  ];
 +
 +  dependencies = [
++    emoji
 +    python-yakh
++    questo
 +    rich
 +  ];
 +
 +  pythonImportsCheck = [
-+    "questo"
++    "beaupy"
 +  ];
 +
 +  nativeCheckInputs = [
@@ -70,22 +74,22 @@ index 000000000000..c1f8ad3b4b8f
 +  ];
 +
 +  meta = {
-+    description = "A library of extensible and modular CLI prompt elements";
-+    homepage = "https://github.com/petereon/questo";
++    description = "A Python library of interactive CLI elements you have been looking for";
++    homepage = "https://github.com/petereon/beaupy";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ doronbehar ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e22d86593482..f48e7ed099e8 100644
+index f48e7ed099e8..e5dd681a2d8c 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -13749,6 +13749,8 @@ self: super: with self; {
+@@ -1591,6 +1591,8 @@ self: super: with self; {
  
-   querystring-parser = callPackage ../development/python-modules/querystring-parser { };
+   beartype = callPackage ../development/python-modules/beartype { };
  
-+  questo = callPackage ../development/python-modules/questo { };
++  beaupy = callPackage ../development/python-modules/beaupy { };
 +
-   questionary = callPackage ../development/python-modules/questionary { };
+   beautiful-date = callPackage ../development/python-modules/beautiful-date { };
  
-   queuelib = callPackage ../development/python-modules/queuelib { };
+   beautifulsoup4 = callPackage ../development/python-modules/beautifulsoup4 { };

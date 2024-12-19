@@ -1,16 +1,26 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnomeExtensions.gsconnect: patch also gsconnect-preferences executable script
-Date: Thu, 19 Dec 2024 14:43:41 +0000
-Message-ID: <365869.c2554382569@nixpkgs.nixlore.dev>
-In-Reply-To: <365869@nixpkgs.nixlore.dev>
-References: <365869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] element-desktop: 1.11.87 -> 1.11.89, element-{web,desktop}: move to pkgs/by-name, format
+Date: Thu, 19 Dec 2024 14:43:56 +0000
+Message-ID: <365951.rc1892352179@nixpkgs.nixlore.dev>
+In-Reply-To: <365951.patch.1d5dcb8bed58@nixpkgs.nixlore.dev>
+References: <365951@nixpkgs.nixlore.dev> <365951.patch.1d5dcb8bed58@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365869#issuecomment-2554382569
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365951#discussion_r1892352179
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #366563
+> diff --git a/pkgs/by-name/el/element-desktop/package.nix b/pkgs/by-name/el/element-desktop/package.nix
+> @@ -13,21 +13,19 @@
+>    element-web,
+>    sqlcipher,
+>    callPackage,
+> -  Security,
+> -  AppKit,
+> -  CoreServices,
+> +  darwin,
+
+```suggestion
+```

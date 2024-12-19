@@ -1,27 +1,15 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "vaibhavsagar" <vaibhavsagar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wemeet: init at 3.19.2.400
-Date: Thu, 19 Dec 2024 12:19:18 +0000
-Message-ID: <360662.rc1891815670@nixpkgs.nixlore.dev>
-In-Reply-To: <360662.rc1889318641@nixpkgs.nixlore.dev>
-References: <360662@nixpkgs.nixlore.dev> <360662.rc1889318641@nixpkgs.nixlore.dev>
+Subject: Re: KDE Plasma freezes after entering password on NixOS 24.11
+Date: Thu, 19 Dec 2024 13:11:02 +0000
+Message-ID: <360678.c2553882407@nixpkgs.nixlore.dev>
+In-Reply-To: <360678@nixpkgs.nixlore.dev>
+References: <360678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360662#discussion_r1891815670
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/360678#issuecomment-2553882407
+X-GitHub-Login: vaibhavsagar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/we/wemeet/package.nix b/pkgs/by-name/we/wemeet/package.nix
-> @@ -0,0 +1,259 @@
-> [...]
-> +      --prefix LD_PRELOAD : "${libwemeetwrap}/lib/libwemeetwrap.so:${wemeet-wayland-screenshare}/lib/wemeet/libhook.so" \
-> +      --set USER_RUN_DIR "/run/user/$(id -u)" \
-> +      --set FONTCONFIG_DIR "$CONFIG_DIR/fontconfig" \
-> +      --set KDE_GLOBALS_FILE "$CONFIG_DIR/kdeglobals" \
-> +      --set LD_PRELOAD_WRAP "$LD_PRELOAD:${libwemeetwrap}/lib/libwemeetwrap.so" \
-> +      --set CONFIG_DIR "''${XDG_CONFIG_HOME:-$HOME/.config}" \
-> +      --set KDE_ICON_CACHE_FILE "''${XDG_CACHE_HOME:-$HOME/.cache}/icon-cache.kcache" \
-> +      --set WEMEET_APP_DIR "''${XDG_DATA_HOME:-$HOME/.local/share}/wemeetapp"
-
-Great! Now document them
+I tried using an empty password in the hope that it might resolve this issue for me, but I'm still getting the freezing after trying to log in, which indicates that this is probably not related to KDE Wallet after all.

@@ -1,15 +1,16 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.opentelekomcloud: 1.36.26 -> 1.36.27
-Date: Thu, 19 Dec 2024 14:26:19 +0000
-Message-ID: <366209.merged.1734618379@nixpkgs.nixlore.dev>
-In-Reply-To: <366209@nixpkgs.nixlore.dev>
-References: <366209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prometheus-rasdaemon-exporter: init at unstable-2023-03-15
+Date: Thu, 19 Dec 2024 14:26:29 +0000
+Message-ID: <366417.c2554291441@nixpkgs.nixlore.dev>
+In-Reply-To: <366417@nixpkgs.nixlore.dev>
+References: <366417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366209
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366417#issuecomment-2554291441
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6689dc140bdde140fd13540e9e445ce208f40337.
+Successfully created backport PR for `staging-24.11`:
+- #366557

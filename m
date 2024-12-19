@@ -1,12 +1,12 @@
 From: "7c6f434c" <7c6f434c@mail.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] mplayer: 1.5-unstable-2024-07-03 -> 1.5-unstable-2024-12-21
-Date: Thu, 19 Dec 2024 12:47:51 +0000
-Message-ID: <366521.patch.b24078ce1d0a@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] mplayer: 1.5-unstable-2024-07-03 -> 1.5-unstable-2024-12-21
+Date: Thu, 19 Dec 2024 12:47:52 +0000
+Message-ID: <366521.patch.675ae46d5d0b@nixpkgs.nixlore.dev>
 In-Reply-To: <366521@nixpkgs.nixlore.dev>
 References: <366521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366521/commits/b24078ce1d0a8cef251bfe1d23f92f1ba9aa0372
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366521/commits/675ae46d5d0b2ecf9416b46ba7bc5477edcb0ff3
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

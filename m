@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "js6pak" <js6pak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_clockify_2.1.17.1354_=E2=86=92_2.2.9?=
-Date: Thu, 19 Dec 2024 21:44:29 +0000
-Message-ID: <366096.closed.1734644669@nixpkgs.nixlore.dev>
-In-Reply-To: <366096@nixpkgs.nixlore.dev>
-References: <366096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] msbuild-structured-log-viewer: 2.2.383 -> 2.2.392
+Date: Thu, 19 Dec 2024 21:52:26 +0000
+Message-ID: <366519.c2555836193@nixpkgs.nixlore.dev>
+In-Reply-To: <366519@nixpkgs.nixlore.dev>
+References: <366519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/366096
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366519#issuecomment-2555836193
+X-GitHub-Login: js6pak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@NixOS/nixpkgs-merge-bot merge

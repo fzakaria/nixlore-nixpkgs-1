@@ -1,47 +1,60 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "Colin" <colin@uninsane.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] geary: fix cross compilation
-Date: Thu, 19 Dec 2024 21:19:02 +0000
-Message-ID: <366636@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] geary: fix cross compilation
+Date: Thu, 19 Dec 2024 21:19:03 +0000
+Message-ID: <366636.patch.c5aa34f7ae28@nixpkgs.nixlore.dev>
+In-Reply-To: <366636@nixpkgs.nixlore.dev>
+References: <366636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366636
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366636/commits/c5aa34f7ae28b5409b90d0d03891f042682f204a
 X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- `nix-build -A pkgsCross.aarch64-multiplatform.geary`
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ge/geary/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/366636
-base-commit: 40a5876ff7a06a176b65dcb7fcc50d807a89e769
+diff --git a/pkgs/by-name/ge/geary/package.nix b/pkgs/by-name/ge/geary/package.nix
+index 824105f773ca..1ebfe224a606 100644
+--- a/pkgs/by-name/ge/geary/package.nix
++++ b/pkgs/by-name/ge/geary/package.nix
+@@ -56,12 +56,10 @@ stdenv.mkDerivation rec {
+   };
+ 
+   nativeBuildInputs = [
+-    appstream-glib
+     desktop-file-utils
+     gettext
+     gobject-introspection
+     itstool
+-    libxml2
+     meson
+     ninja
+     pkg-config
+@@ -72,6 +70,7 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [
+     adwaita-icon-theme
++    appstream-glib
+     enchant2
+     folks
+     gcr
+@@ -91,6 +90,7 @@ stdenv.mkDerivation rec {
+     libsecret
+     libunwind
+     libstemmer
++    libxml2
+     libytnef
+     sqlite
+     webkitgtk_4_1
+@@ -109,6 +109,8 @@ stdenv.mkDerivation rec {
+     "-Dcontractor=enabled" # install the contractor file (Pantheon specific)
+   ];
+ 
++  strictDeps = true;
++
+   # NOTE: Remove `build-auxyaml_to_json.py` when no longer needed, see:
+   # https://gitlab.gnome.org/GNOME/geary/commit/f7f72143e0f00ca5e0e6a798691805c53976ae31#0cc1139e3347f573ae1feee5b73dbc8a8a21fcfa
+   postPatch = ''

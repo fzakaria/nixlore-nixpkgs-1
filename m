@@ -1,25 +1,21 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] replaceVars is not needed on setup.sh since 15103e5e5
-Date: Thu, 19 Dec 2024 19:38:11 +0000
-Message-ID: <366611.rc1893042031@nixpkgs.nixlore.dev>
-In-Reply-To: <366611.rc1893033914@nixpkgs.nixlore.dev>
-References: <366611@nixpkgs.nixlore.dev> <366611.rc1893033914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] addNugetDeps.fetch-deps: remove `set -u`
+Date: Thu, 19 Dec 2024 19:40:50 +0000
+Message-ID: <366556.c2555639196@nixpkgs.nixlore.dev>
+In-Reply-To: <366556@nixpkgs.nixlore.dev>
+References: <366556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366611#discussion_r1893042031
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366556#issuecomment-2555639196
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/my-env/default.nix b/pkgs/misc/my-env/default.nix
-> @@ -80,9 +80,7 @@ mkDerivation {
->      "buildPhase"
->      "fixupPhase"
->    ];
-> -  setupNew = replaceVars ../../stdenv/generic/setup.sh {
-> -    inherit gcc;
-> -  };
-> +  setupNew = ../../stdenv/generic/setup.sh;
+> Considering what's in the default builder, I don't think it actually has any `set` calls:
 
-Thanks for fixing this!
+It doesn't, but I believe this part of the derivation:
+
+`p6k7xp1lsfmbdd731mlglrdj2d66mr82-bash-5.2p37/bin/bash",["-e","/nix/store/v6x3cs394jgqfbi0a42pam708flxaphh-default -builder.sh"].` 
+
+results in a call like `bash -e default-builder.sh`

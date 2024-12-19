@@ -1,15 +1,27 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blender: 4.3.1 -> 4.3.2
-Date: Thu, 19 Dec 2024 18:55:28 +0000
-Message-ID: <366295.merged.1734634528@nixpkgs.nixlore.dev>
-In-Reply-To: <366295@nixpkgs.nixlore.dev>
-References: <366295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-rebuild-ng: re-exec in the current version if re-exec to a new one fails
+Date: Thu, 19 Dec 2024 18:58:37 +0000
+Message-ID: <366271.c2555565458@nixpkgs.nixlore.dev>
+In-Reply-To: <366271@nixpkgs.nixlore.dev>
+References: <366271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366295
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366271#issuecomment-2555565458
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cc46eef84e17b5bc6b189a9c61a7d3e45993f025.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 366271`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- nixos-rebuild-ng
+- nixos-rebuild-ng.dist

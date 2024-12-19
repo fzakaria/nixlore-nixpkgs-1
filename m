@@ -1,39 +1,62 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "7c6f434c" <7c6f434c@mail.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] bodyclose: 0-unstable-2024-10-17 -> 0-unstable-2024-12-22
-Date: Thu, 19 Dec 2024 12:47:54 +0000
-Message-ID: <366521.patch.fe268b5b30b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] tftp-hpa: 5.2 -> 5.2-untagged-2024-06-10
+Date: Thu, 19 Dec 2024 12:47:55 +0000
+Message-ID: <366521.patch.88bf350b1d3d@nixpkgs.nixlore.dev>
 In-Reply-To: <366521@nixpkgs.nixlore.dev>
 References: <366521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366521/commits/fe268b5b30b0ad27c6cd32afcec9e812bc30d1a9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366521/commits/88bf350b1d3de0f3d674b699b372f4366b95dcbf
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/bo/bodyclose/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/tf/tftp-hpa/package.nix | 22 +++++++++++++++++-----
+ 1 file changed, 17 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/bo/bodyclose/package.nix b/pkgs/by-name/bo/bodyclose/package.nix
-index ed791e7546c6..a563e6d4782c 100644
---- a/pkgs/by-name/bo/bodyclose/package.nix
-+++ b/pkgs/by-name/bo/bodyclose/package.nix
-@@ -7,13 +7,13 @@
+diff --git a/pkgs/by-name/tf/tftp-hpa/package.nix b/pkgs/by-name/tf/tftp-hpa/package.nix
+index f9946be7423a..8a41255c8398 100644
+--- a/pkgs/by-name/tf/tftp-hpa/package.nix
++++ b/pkgs/by-name/tf/tftp-hpa/package.nix
+@@ -1,15 +1,18 @@
+ {
+   lib,
+   stdenv,
+-  fetchurl,
++  fetchgit,
++  autoconf,
++  automake,
+ }:
  
- buildGoModule {
-   pname = "bodyclose";
--  version = "0-unstable-2024-10-17";
-+  version = "0-unstable-2024-12-22";
- 
-   src = fetchFromGitHub {
-     owner = "timakin";
-     repo = "bodyclose";
--    rev = "adbc21e6bf369ca6d936dbb140733f34867639bd";
--    hash = "sha256-GNZNzXEZnIxep5BS1sBZsMl876FwwIkOBwHAMk/73fo=";
-+    rev = "1db5c5ca4d6719fe28430df1ae8d337ee2ac09c7";
-+    hash = "sha256-s5bWvpV6gHGEsuiNXJl2ZuyDaffD82/rCbusov3zsyw=";
+ stdenv.mkDerivation rec {
+   pname = "tftp-hpa";
+-  version = "5.2";
+-  src = fetchurl {
+-    url = "mirror://kernel/software/network/tftp/tftp-hpa/${pname}-${version}.tar.xz";
+-    sha256 = "12vidchglhyc20znq5wdsbhi9mqg90jnl7qr9qs8hbvaz4fkdvmg";
++  version = "5.2-untagged-2024-06-10";
++  src = fetchgit {
++    url = "git://git.kernel.org/pub/scm/network/tftp/tftp-hpa.git";
++    hash = "sha256-lTMldYO/cZdLj0UjOPPBHfYf2GBG0O+5lhP9ikqn3tY=";
++    rev = "2c86ff58dcc003107b47f2d35aa0fdc4a3fd95e1";
    };
  
-   vendorHash = "sha256-8grdJuV8aSETsJr2VazC/3ctfnGh3UgjOWD4/xf3uC8=";
+   # Workaround build failure on -fno-common toolchains like upstream
+@@ -18,6 +21,15 @@ stdenv.mkDerivation rec {
+   #     `toplevel'; tftp.o:/build/tftp-hpa-5.2/tftp/tftp.c:51: first defined here
+   env.NIX_CFLAGS_COMPILE = "-fcommon";
+ 
++  preConfigure = ''
++    ./autogen.sh
++  '';
++
++  nativeBuildInputs = [
++    autoconf
++    automake
++  ];
++
+   meta = with lib; {
+     description = "TFTP tools - a lot of fixes on top of BSD TFTP";
+     maintainers = with maintainers; [ raskin ];

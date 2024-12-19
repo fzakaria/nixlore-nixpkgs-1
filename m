@@ -1,22 +1,29 @@
-From: "Zebradil" <Zebradil@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: inetutils ping concurrent usage gives DUP! errors
-Date: Tue, 17 Dec 2024 16:17:00 +0000
-Message-ID: <331182.c2548919396@nixpkgs.nixlore.dev>
-In-Reply-To: <331182@nixpkgs.nixlore.dev>
-References: <331182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.certbot-dns-linode: init at 2.11.0
+Date: Thu, 19 Dec 2024 14:01:51 +0000
+Message-ID: <331147.rc1892198415@nixpkgs.nixlore.dev>
+In-Reply-To: <331147.patch.4c0822f195bf@nixpkgs.nixlore.dev>
+References: <331147@nixpkgs.nixlore.dev> <331147.patch.4c0822f195bf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331182#issuecomment-2548919396
-X-GitHub-Login: Zebradil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331147#discussion_r1892198415
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have the same issue.
+> diff --git a/pkgs/development/python-modules/certbot-dns-linode/default.nix b/pkgs/development/python-modules/certbot-dns-linode/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +  disabled = pythonOlder "3.6";
+> +
+> +  sourceRoot = "${src.name}/certbot-dns-linode";
+> +
+> +  pyproject = true;
+> +  build-system = [ setuptools ];
+> +
+> +  propagatedBuildInputs = [
 
- - system: `"aarch64-darwin"`
- - host os: `Darwin 24.1.0, macOS 15.1.1`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.25.3`
- - nixpkgs: `/nix/store/djws0nzaa2g7xz9iv90ja8yxqddm37yy-source`
+```suggestion
+  dependencies = [
+```

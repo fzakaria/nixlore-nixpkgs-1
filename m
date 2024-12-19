@@ -1,15 +1,18 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] gnomeExtensions.gsconnect: patch also gsconnect-preferences executable script
-Date: Thu, 19 Dec 2024 15:00:29 +0000
-Message-ID: <366563.c2554472268@nixpkgs.nixlore.dev>
-In-Reply-To: <366563@nixpkgs.nixlore.dev>
-References: <366563@nixpkgs.nixlore.dev>
+Subject: Update request: elixir 1.17.3 -> 1.18
+Date: Thu, 19 Dec 2024 15:00:51 +0000
+Message-ID: <366568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366563#issuecomment-2554472268
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/366568
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, I think my way of running it isn't supposed to be working. See https://github.com/NixOS/nixpkgs/pull/365869#pullrequestreview-2509215482 where the change is successfully tested in a VM.
+## Project description
+
+Update the Elixir package from [1.17.3](https://search.nixos.org/packages?channel=24.11&show=elixir&from=0&size=50&sort=relevance&type=packages&query=elixir) to [1.18](https://github.com/elixir-lang/elixir/releases/tag/v1.18-latest).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/366568

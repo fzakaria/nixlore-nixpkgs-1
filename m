@@ -1,42 +1,36 @@
-From: "Gliczy" <129636582+Gliczy@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] simple64-netplay-server: 2024.10.1 -> 2024.12.2
-Date: Thu, 19 Dec 2024 12:47:38 +0000
-Message-ID: <366521.patch.0ca77fdadf35@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] quarkus: 3.17.3 -> 3.17.5
+Date: Thu, 19 Dec 2024 12:47:39 +0000
+Message-ID: <366521.patch.0382b1ef9fba@nixpkgs.nixlore.dev>
 In-Reply-To: <366521@nixpkgs.nixlore.dev>
 References: <366521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366521/commits/0ca77fdadf357739b53f4ccba52a80057a7cca52
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366521/commits/0382b1ef9fba16f4006d6035d26adf43e0ca66df
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/si/simple64-netplay-server/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/qu/quarkus/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/si/simple64-netplay-server/package.nix b/pkgs/by-name/si/simple64-netplay-server/package.nix
-index 079997fca19b..2e11c69e54a7 100644
---- a/pkgs/by-name/si/simple64-netplay-server/package.nix
-+++ b/pkgs/by-name/si/simple64-netplay-server/package.nix
-@@ -6,16 +6,16 @@
+diff --git a/pkgs/by-name/qu/quarkus/package.nix b/pkgs/by-name/qu/quarkus/package.nix
+index da50bae84d08..fff7e8a56536 100644
+--- a/pkgs/by-name/qu/quarkus/package.nix
++++ b/pkgs/by-name/qu/quarkus/package.nix
+@@ -8,11 +8,11 @@
  
- buildGoModule rec {
-   pname = "simple64-netplay-server";
--  version = "2024.10.1";
-+  version = "2024.12.2";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "quarkus-cli";
+-  version = "3.17.3";
++  version = "3.17.5";
  
-   src = fetchFromGitHub {
-     owner = "simple64";
-     repo = "simple64-netplay-server";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-p9hHVf1LD95w280ScUkxHKmBJLJ9eiH3WEYV+kaALgQ=";
-+    hash = "sha256-B0elTjklyXGpBAoqPN1HHeC9FIXsggKNKiDVvl8xgeU=";
+   src = fetchurl {
+     url = "https://github.com/quarkusio/quarkus/releases/download/${finalAttrs.version}/quarkus-cli-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-Nm0tu4YYjD1NH4n0qV1YZl7ZXfN5jccFV6EPn5mPu+8=";
++    hash = "sha256-EFSL1FDbpZ7uue+MHeeKp+2+Hp4Hi7lCOIBww4/k9yE=";
    };
  
--  vendorHash = "sha256-HeYA/nR0NuP/fPMJXGGuN2eP6vB4yj1yWFfFDyp34QE=";
-+  vendorHash = "sha256-1gySXbp1N0lnWToVQU3N9zQxl9Z0e9ICCeAIKwSoxaY=";
- 
-   meta = {
-     description = "Dedicated server for simple64 netplay";
+   nativeBuildInputs = [ makeWrapper ];

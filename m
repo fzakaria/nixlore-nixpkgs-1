@@ -1,23 +1,29 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "sanzoghenzo" <sanzoghenzo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages: sed -i 's/--replace /--replace-fail /g'
-Date: Wed, 18 Dec 2024 04:58:02 +0000
-Message-ID: <356120.c2550339972@nixpkgs.nixlore.dev>
-In-Reply-To: <356120@nixpkgs.nixlore.dev>
-References: <356120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] silverbullet: 0.9.4 -> 0.10.4
+Date: Thu, 19 Dec 2024 20:18:27 +0000
+Message-ID: <356163.c2555700411@nixpkgs.nixlore.dev>
+In-Reply-To: <356163@nixpkgs.nixlore.dev>
+References: <356163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356120#issuecomment-2550339972
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356163#issuecomment-2555700411
+X-GitHub-Login: sanzoghenzo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> also has an issue building at least llvm-19 on darwin
+> If someone wants to upgrade to this version overriding the package, it will need the cache-dir:
 > 
 > ```
-> llvm> substituteStream() in derivation llvm-19.1.6: ERROR: pattern set\(_install_rpath\ \"@loader_path/../\$\{CMAKE_INSTALL_LIBDIR\}\$\{LLVM_LIBDIR_SUFFIX\}\"\ \$\{extra_libdir\}\) doesn't match anything in f
-> ile 'cmake/modules/AddLLVM.cmake'
+>     systemd.services.silverbullet.serviceConfig = {
+>       Environment = "DENO_DIR=/var/cache/silverbullet/deno";
+>       CacheDirectory = "silverbullet";
+>     };
 > ```
 
-doesn't match with llvm-19 or llvm-12
-https://github.com/llvm/llvm-project/blob/release/12.x/llvm/cmake/modules/AddLLVM.cmake
+Thanks for the info!
+I also had to set the path for the KV database to avoid read-only errors (by default, it uses the working directory)
+
+```
+SB_KV_DB=/var/lib/silverbullet/silverbullet.db
+```

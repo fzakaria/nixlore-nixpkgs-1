@@ -1,40 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] python312Packages.pyspellchecker: 0.8.1 -> 0.8.2
-Date: Thu, 19 Dec 2024 12:47:29 +0000
-Message-ID: <366521.patch.f1d389fc1d51@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] mani: 0.25.0 -> 0.30.0
+Date: Thu, 19 Dec 2024 12:47:30 +0000
+Message-ID: <366521.patch.ee6835bf5995@nixpkgs.nixlore.dev>
 In-Reply-To: <366521@nixpkgs.nixlore.dev>
 References: <366521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366521/commits/f1d389fc1d51787e9bde68d0f141d295217cdea9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366521/commits/ee6835bf5995e7f23a3f7370dcbd3cb4aa617282
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyspellchecker/default.nix | 6 +++---
+ pkgs/by-name/ma/mani/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyspellchecker/default.nix b/pkgs/development/python-modules/pyspellchecker/default.nix
-index e1696d0382a1..693863346bb7 100644
---- a/pkgs/development/python-modules/pyspellchecker/default.nix
-+++ b/pkgs/development/python-modules/pyspellchecker/default.nix
-@@ -8,14 +8,14 @@
+diff --git a/pkgs/by-name/ma/mani/package.nix b/pkgs/by-name/ma/mani/package.nix
+index 44be4bc8c34f..395328e94834 100644
+--- a/pkgs/by-name/ma/mani/package.nix
++++ b/pkgs/by-name/ma/mani/package.nix
+@@ -9,16 +9,16 @@
  
- buildPythonPackage rec {
-   pname = "pyspellchecker";
--  version = "0.8.1";
-+  version = "0.8.2";
-   format = "pyproject";
+ buildGoModule rec {
+   pname = "mani";
+-  version = "0.25.0";
++  version = "0.30.0";
  
    src = fetchFromGitHub {
-     owner = "barrust";
-     repo = "pyspellchecker";
--    rev = "refs/tags/v${version}";
--    hash = "sha256-8IwTMj/RqMc9UqhzyvmrirPGuMEwj3iMr+FmF+8312U=";
-+    tag = "v${version}";
-+    hash = "sha256-sQNYtm+EK/F4S/Kfy87MwqDjCfV33/v8bYi48UBz+qc=";
+     owner = "alajmo";
+     repo = "mani";
+     rev = "v${version}";
+-    sha256 = "sha256-TqxoU2g4ZegJGHrnNO+ivPu209NDFcLnxpHGj8pOA4E=";
++    sha256 = "sha256-LxW9LPK4cXIXhBWPhOYWLeV5PIf+o710SWX8JVpZhPI=";
    };
  
-   nativeBuildInputs = [ setuptools ];
+-  vendorHash = "sha256-mFan09oJ+BPVJHAxoROj282WJ+4e7TD0ZqeQH1kDabQ=";
++  vendorHash = "sha256-8ckflry+KsEu+QgqjocXg6yyfS9R7fCfCMXwUqUSlhE=";
+ 
+   nativeBuildInputs = [
+     installShellFiles

@@ -1,15 +1,27 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "Rishik-Y" <Rishik-Y@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] timewall: 1.2.0 -> 1.3.0
-Date: Thu, 19 Dec 2024 11:23:52 +0000
-Message-ID: <366272.merged.1734607432@nixpkgs.nixlore.dev>
-In-Reply-To: <366272@nixpkgs.nixlore.dev>
-References: <366272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] ani-cli: 4.8 -> 4.9
+Date: Thu, 19 Dec 2024 11:24:14 +0000
+Message-ID: <366140.rc1891654763@nixpkgs.nixlore.dev>
+In-Reply-To: <366140.rc1891562466@nixpkgs.nixlore.dev>
+References: <366140@nixpkgs.nixlore.dev> <366140.rc1891562466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366272
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366140#discussion_r1891654763
+X-GitHub-Login: Rishik-Y
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 92d4651044360a374485d0a1e001e9b913fba362.
+> diff --git a/pkgs/applications/video/ani-cli/default.nix b/pkgs/applications/video/ani-cli/default.nix
+> @@ -1,55 +1,45 @@
+> [...]
+> +    let player = []
+> +        ++ lib.optional withMpv mpv
+> +        ++ lib.optional withVlc vlc
+> +        ++ lib.optional withIina iina;
+> +    in [ gnugrep gnused curl fzf ffmpeg aria2 ]
+> +      ++ player
+> +      ++ lib.optional chromecastSupport catt
+> +      ++ lib.optional syncSupport syncplay;
+
+Okay will do that in future! 👍️

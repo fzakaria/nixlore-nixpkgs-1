@@ -1,45 +1,47 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "savyajha" <savyajha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnomeExtensions.gsconnect: patch also gsconnect-preferences executable script
-Date: Thu, 19 Dec 2024 14:43:41 +0000
-Message-ID: <366563.patch.bd838fbc703a@nixpkgs.nixlore.dev>
-In-Reply-To: <366563@nixpkgs.nixlore.dev>
-References: <366563@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] firefly-iii: 6.1.24 -> 6.1.25, nixos/firefly-iii: Improved cache clearing
+Date: Thu, 19 Dec 2024 14:47:31 +0000
+Message-ID: <366564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366563/commits/bd838fbc703a5fd28cd8988ad88b5d89f3fee418
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366564
+X-GitHub-Login: savyajha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #363724
+Changelog: https://github.com/firefly-iii/firefly-iii/compare/v6.1.24...v6.1.25
 
-(cherry picked from commit 7ebf496482426477639d1cfea1447d3821363a83)
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../gnome/extensions/gsconnect/fix-paths.patch      | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
 
-diff --git a/pkgs/desktops/gnome/extensions/gsconnect/fix-paths.patch b/pkgs/desktops/gnome/extensions/gsconnect/fix-paths.patch
-index 7fe5e33fa6ad..2ab8f86cf672 100644
---- a/pkgs/desktops/gnome/extensions/gsconnect/fix-paths.patch
-+++ b/pkgs/desktops/gnome/extensions/gsconnect/fix-paths.patch
-@@ -32,6 +32,19 @@ index 53ecd5fc..78782357 100644
-  import Gio from 'gi://Gio';
-  import GObject from 'gi://GObject';
-  
-+diff --git i/src/gsconnect-preferences w/src/gsconnect-preferences
-+index b16ddc7d..263dfb04 100755
-+--- a/src/gsconnect-preferences
-++++ b/src/gsconnect-preferences
-+@@ -6,6 +6,8 @@
-+ 
-+ // -*- mode: js; -*-
-+ 
-++import './__nix-prepend-search-paths.js';
-++
-+ import Gdk from 'gi://Gdk?version=3.0';
-+ import 'gi://GdkPixbuf?version=2.0';
-+ import Gio from 'gi://Gio?version=2.0';
- diff --git a/src/prefs.js b/src/prefs.js
- index dd20fd20..5f82c53a 100644
- --- a/src/prefs.js
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/366564
+base-commit: da674c6fe0ecc32035e1b7efdc0ec179c9f9c4ac

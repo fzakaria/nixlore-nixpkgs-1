@@ -1,42 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] terraform-ls: 0.36.2 -> 0.36.3
-Date: Thu, 19 Dec 2024 12:47:10 +0000
-Message-ID: <366521.patch.67bfb7226407@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] prometheus-mongodb-exporter: 0.43.0 -> 0.43.1
+Date: Thu, 19 Dec 2024 12:47:11 +0000
+Message-ID: <366521.patch.a9db27f07c8e@nixpkgs.nixlore.dev>
 In-Reply-To: <366521@nixpkgs.nixlore.dev>
 References: <366521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366521/commits/67bfb72264075930841bfe7c7060659a81bf5daa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366521/commits/a9db27f07c8e6c2222009aacbe047a18dc5d4b09
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/te/terraform-ls/package.nix | 6 +++---
+ pkgs/servers/monitoring/prometheus/mongodb-exporter.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/te/terraform-ls/package.nix b/pkgs/by-name/te/terraform-ls/package.nix
-index 4a1995df9445..ca0531e334f1 100644
---- a/pkgs/by-name/te/terraform-ls/package.nix
-+++ b/pkgs/by-name/te/terraform-ls/package.nix
+diff --git a/pkgs/servers/monitoring/prometheus/mongodb-exporter.nix b/pkgs/servers/monitoring/prometheus/mongodb-exporter.nix
+index 0b481422db39..c22a8e8dcda4 100644
+--- a/pkgs/servers/monitoring/prometheus/mongodb-exporter.nix
++++ b/pkgs/servers/monitoring/prometheus/mongodb-exporter.nix
 @@ -6,16 +6,16 @@
  
  buildGoModule rec {
-   pname = "terraform-ls";
--  version = "0.36.2";
-+  version = "0.36.3";
+   pname = "mongodb_exporter";
+-  version = "0.43.0";
++  version = "0.43.1";
  
    src = fetchFromGitHub {
-     owner = "hashicorp";
-     repo = pname;
+     owner = "percona";
+     repo = "mongodb_exporter";
      rev = "v${version}";
--    hash = "sha256-XihFvQZQ+cJrFd9ly9mDVcXUDBXwndd796bterxaaAQ=";
-+    hash = "sha256-bn4eDAR3fYioT2kB7Hp0zP1190FMFAJ1L5lYFUUwhWk=";
+-    hash = "sha256-MmevWy5RJaSC1ocuuxqFYpagyjIaHBbd5PQ8HfCF0R0=";
++    hash = "sha256-lf5sh9ADz1L5thNsjj1EdGJGuNmlcFOMUxwOUZUf8Xo=";
    };
  
--  vendorHash = "sha256-/ZlWx8/6eJfoiCl6yOtotoju2LVPP6YHqjk+5WE7jzQ=";
-+  vendorHash = "sha256-Qx18IisnEt0xr6Mb0nxjRp+ORu5xbmSJKrRCgRJFlbc=";
+-  vendorHash = "sha256-VHQdmEOCHTwszUUOF5JTbBWacgLM6MyuxAC6FNFD5PI=";
++  vendorHash = "sha256-c5PET4xGR2RzgOW9gUxo2JB/P1XO1JgWr2hQ/vGfk6E=";
  
    ldflags = [
      "-s"

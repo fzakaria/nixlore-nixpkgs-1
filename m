@@ -1,15 +1,19 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terramate: 0.10.8 -> 0.11.4
-Date: Thu, 19 Dec 2024 10:11:56 +0000
-Message-ID: <366216.merged.1734603116@nixpkgs.nixlore.dev>
-In-Reply-To: <366216@nixpkgs.nixlore.dev>
-References: <366216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] freeoffice: 2021.1054 -> 2024.1220; softmaker-office: 2021.1032 -> 2024.1222
+Date: Thu, 19 Dec 2024 10:12:40 +0000
+Message-ID: <366478.r2513973401@nixpkgs.nixlore.dev>
+In-Reply-To: <366478@nixpkgs.nixlore.dev>
+References: <366478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366216
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366478#pullrequestreview-2513973401
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9f2653059124f0731abbb9b2938af645ec6142e3.
+Approved.
+
+Diff LGTM
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>

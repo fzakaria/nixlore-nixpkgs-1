@@ -1,41 +1,17 @@
-From: "MisileLab" <MisileLab@users.noreply.github.com>
+From: "vs49688" <vs49688@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_docker_27.4.0_=E2=86=92_27.4.1?=
-Date: Thu, 19 Dec 2024 12:24:48 +0000
-Message-ID: <366516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rpcs3: 0.0.33-17070-8b8396b94 -> 0.0.34-17206-9d4ff13c2
+Date: Thu, 19 Dec 2024 12:27:21 +0000
+Message-ID: <366266.r2514391755@nixpkgs.nixlore.dev>
+In-Reply-To: <366266@nixpkgs.nixlore.dev>
+References: <366266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/366516
-X-GitHub-Login: MisileLab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366266#pullrequestreview-2514391755
+X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Package Information
+Approved.
 
-- Package name: docker
-- Latest released version: 27.4.1
-- Current version on the unstable channel: 27.3.1
-- Current version on the stable/release channel: 27.3.1
-https://docs.docker.com/engine/release-notes/27/#2741
-
-## Checklist
-
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-## Notify maintainers
-
-@offlinehacker @vdemeester @periklis @teutat3s
-
----
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/366516
+Reviewed-by: vs49688 <vs49688@users.noreply.github.com>

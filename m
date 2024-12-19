@@ -1,15 +1,26 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-leptos: 0.2.22 -> 0.2.24
-Date: Thu, 19 Dec 2024 15:43:37 +0000
-Message-ID: <366444.merged.1734623017@nixpkgs.nixlore.dev>
-In-Reply-To: <366444@nixpkgs.nixlore.dev>
-References: <366444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] softmaker-office-nx: init at 1222
+Date: Thu, 19 Dec 2024 15:43:40 +0000
+Message-ID: <366490.c2554705959@nixpkgs.nixlore.dev>
+In-Reply-To: <366490@nixpkgs.nixlore.dev>
+References: <366490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366444
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366490#issuecomment-2554705959
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 400713b6b575f151c71d330a14d2d4fe91cbc543.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 366490`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- softmaker-office-nx

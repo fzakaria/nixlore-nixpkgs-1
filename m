@@ -1,18 +1,18 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] python312Packages.plugwise: 1.6.3 -> 1.6.4
-Date: Thu, 19 Dec 2024 23:15:54 +0000
-Message-ID: <366668@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.pypalazzetti: 0.1.14 -> 0.1.15
+Date: Thu, 19 Dec 2024 23:16:01 +0000
+Message-ID: <366669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366668
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366669
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/plugwise/python-plugwise/compare/refs/tags/v1.6.3...v1.6.4
+Diff: https://github.com/dotvav/py-palazzetti-api/compare/refs/tags/v0.1.14...v0.1.15
 
-Changelog: https://github.com/plugwise/python-plugwise/releases/tag/v1.6.4
+Changelog: https://github.com/dotvav/py-palazzetti-api/blob/refs/tags/v0.1.15/CHANGELOG.md
 
 ## Things done
 
@@ -45,5 +45,5 @@ Add a :+1: [reaction] to [pull requests you find important].
 [pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/366668
-base-commit: 9192ee9f6044d3dfb7192ba3cf8d967946c9ba4a
+GitHub: https://github.com/NixOS/nixpkgs/pull/366669
+base-commit: d70bd19e0a38ad4790d3913bf08fcbfc9eeca507

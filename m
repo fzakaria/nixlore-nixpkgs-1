@@ -1,15 +1,26 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] inkscape-extensions.inkstitch: init at 3.1.0
-Date: Thu, 19 Dec 2024 07:24:06 +0000
-Message-ID: <358993.c2552959285@nixpkgs.nixlore.dev>
-In-Reply-To: <358993@nixpkgs.nixlore.dev>
-References: <358993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fido2-manage: 0-unstable-2024-09-24 -> 0-unstable-2024-11-22
+Date: Thu, 19 Dec 2024 10:22:08 +0000
+Message-ID: <358980.c2553341119@nixpkgs.nixlore.dev>
+In-Reply-To: <358980@nixpkgs.nixlore.dev>
+References: <358980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358993#issuecomment-2552959285
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358980#issuecomment-2553341119
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK so I took a look at tropf's repo and... I don't really know how many of them are applicable, but I'm going to try them out either way. What is certain is that Ink/Stitch isn't showing up with `inkscape-with-extensions`, which is a problem...
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 358980`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- fido2-manage

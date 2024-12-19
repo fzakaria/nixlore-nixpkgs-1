@@ -1,15 +1,27 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] element-web: enable element call
-Date: Thu, 19 Dec 2024 16:16:13 +0000
-Message-ID: <357511.closed.1734624973@nixpkgs.nixlore.dev>
-In-Reply-To: <357511@nixpkgs.nixlore.dev>
-References: <357511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.outlines: 0.0.46 -> 0.1.4
+Date: Thu, 19 Dec 2024 23:36:05 +0000
+Message-ID: <357313.rc1893263545@nixpkgs.nixlore.dev>
+In-Reply-To: <357313.rc1889344160@nixpkgs.nixlore.dev>
+References: <357313@nixpkgs.nixlore.dev> <357313.rc1889344160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357511
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357313#discussion_r1893263545
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/development/python-modules/outlines-core/default.nix b/pkgs/development/python-modules/outlines-core/default.nix
+> @@ -0,0 +1,84 @@
+> [...]
+> +  src = fetchPypi {
+> +    inherit version;
+> +    pname = "outlines_core";
+> +    hash = "sha256-CSWhKrHogYxvGJb+79tNTYySLmRhUVBi0b0+YEWbAoE=";
+> +  };
+> +
+> +  cargoDeps = rustPlatform.importCargoLock {
+> +    lockFile = ./Cargo.lock;
+
+Upstream doesn't provide one. Could try making an issue, but this might not be avoidable

@@ -1,70 +1,40 @@
-From: "Colin" <colin@uninsane.org>
+From: "jennydaman" <jennydaman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] calls: fix cross compilation
-Date: Thu, 19 Dec 2024 21:32:32 +0000
-Message-ID: <366638.patch.45bb312310a6@nixpkgs.nixlore.dev>
-In-Reply-To: <366638@nixpkgs.nixlore.dev>
-References: <366638@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_pixi_0.38.0_=E2=86=92_0.39.3?=
+Date: Thu, 19 Dec 2024 21:32:50 +0000
+Message-ID: <366639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366638/commits/45bb312310a6df0217a0f6e4e944eb14c658f1cb
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/366639
+X-GitHub-Login: jennydaman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-gtkdoc invokes the host `calls` binary to build documentation.
-that's fixed here by providing an emulator; the no-emulator alternative
-is `-Dgtk_doc=false` in `mesonFlags`.
----
- pkgs/by-name/ca/calls/package.nix | 31 ++++++++++++++++++-------------
- 1 file changed, 18 insertions(+), 13 deletions(-)
+## Package Information
 
-diff --git a/pkgs/by-name/ca/calls/package.nix b/pkgs/by-name/ca/calls/package.nix
-index fbb00089be87..42b96b70058e 100644
---- a/pkgs/by-name/ca/calls/package.nix
-+++ b/pkgs/by-name/ca/calls/package.nix
-@@ -3,6 +3,7 @@
-   stdenv,
-   fetchFromGitLab,
-   meson,
-+  mesonEmulatorHook,
-   ninja,
-   pkg-config,
-   libadwaita,
-@@ -51,19 +52,23 @@ stdenv.mkDerivation (finalAttrs: {
-     "devdoc"
-   ];
- 
--  nativeBuildInputs = [
--    meson
--    ninja
--    pkg-config
--    desktop-file-utils
--    appstream-glib
--    vala
--    wrapGAppsHook4
--    gtk-doc
--    docbook-xsl-nons
--    docbook_xml_dtd_43
--    docutils
--  ];
-+  nativeBuildInputs =
-+    [
-+      meson
-+      ninja
-+      pkg-config
-+      desktop-file-utils
-+      appstream-glib
-+      vala
-+      wrapGAppsHook4
-+      gtk-doc
-+      docbook-xsl-nons
-+      docbook_xml_dtd_43
-+      docutils
-+    ]
-+    ++ lib.optionals (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
-+      mesonEmulatorHook
-+    ];
- 
-   buildInputs = [
-     modemmanager
+- Package name: pixi
+- Latest released version: 0.39.3
+- Current version on the unstable channel: 0.38.0
+- Current version on the stable/release channel: 0.34.0
+
+## Checklist
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+## Notify maintainers
+
+@aaronjheng @edmundmiller
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/366639

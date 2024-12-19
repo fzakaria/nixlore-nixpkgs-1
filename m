@@ -1,21 +1,23 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] softmaker-office-nx: init at 1222
-Date: Thu, 19 Dec 2024 10:51:21 +0000
-Message-ID: <366490.c2553405359@nixpkgs.nixlore.dev>
-In-Reply-To: <366490@nixpkgs.nixlore.dev>
-References: <366490@nixpkgs.nixlore.dev>
+Date: Thu, 19 Dec 2024 10:52:12 +0000
+Message-ID: <366490.rc1891610564@nixpkgs.nixlore.dev>
+In-Reply-To: <366490.rc1891602112@nixpkgs.nixlore.dev>
+References: <366490@nixpkgs.nixlore.dev> <366490.rc1891602112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366490#issuecomment-2553405359
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366490#discussion_r1891610564
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi,
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -14958,7 +14958,9 @@ with pkgs;
+>  
+>    smtube = libsForQt5.callPackage ../applications/video/smtube { };
+>  
+> -  softmaker-office = callPackage ../applications/office/softmaker/softmaker_office.nix { };
+> +  softmaker-office-nx = callPackage ../applications/office/softmaker/softmaker-office-nx.nix { };
 
-If this PR is merge i think this PR can be close : 
-https://github.com/NixOS/nixpkgs/pull/366476
-One use generic.nix other not.
-
-Best Regards.
+there is a workaround that is something like `inherit ( import genetic.nix ) foo1 foo2 `

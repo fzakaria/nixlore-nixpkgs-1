@@ -1,16 +1,27 @@
-From: "malte-v" <malte-v@users.noreply.github.com>
+From: "Orbsa" <Orbsa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/soju: remove default db definition from generated config
-Date: Thu, 19 Dec 2024 01:32:16 +0000
-Message-ID: <366042.c2552589065@nixpkgs.nixlore.dev>
-In-Reply-To: <366042@nixpkgs.nixlore.dev>
-References: <366042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] noita-entangled-worlds: init at 0.32.5
+Date: Thu, 19 Dec 2024 01:41:51 +0000
+Message-ID: <365769.rc1891027535@nixpkgs.nixlore.dev>
+In-Reply-To: <365769.rc1890995447@nixpkgs.nixlore.dev>
+References: <365769@nixpkgs.nixlore.dev> <365769.rc1890995447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366042#issuecomment-2552589065
-X-GitHub-Login: malte-v
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365769#discussion_r1891027535
+X-GitHub-Login: Orbsa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The soju documentation states that if no "db" option is specified, soju opens an sqlite database in `./soju.db`: https://codeberg.org/emersion/soju/src/commit/a30cda74061414b7d829a41eff7b47ee2e5560c3/doc/soju.1.scd#L139
-I think we might be better off not generating the database config at all, then the config switch is also not needed. The only change we might need is to set `WorkingDirectory` to `${stateDir}` in the systemd service config. What do you think?
+> diff --git a/pkgs/by-name/no/noita-entangled-worlds/package.nix b/pkgs/by-name/no/noita-entangled-worlds/package.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +  ];
+> +  buildInputs = [
+> +    steam-run
+> +  ];
+> +  unpackPhase = ''
+> +    mkdir source
+> +    unzip $src -d source
+> +  '';
+
+That worked like a charm. Very cool. Thanks!

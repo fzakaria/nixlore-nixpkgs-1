@@ -1,17 +1,15 @@
-From: "rawkode" <rawkode@users.noreply.github.com>
+From: "justDeeevin" <justDeeevin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_runme:_3.8.3_=E2=86=92_3.10.2?=
-Date: Thu, 19 Dec 2024 12:10:35 +0000
-Message-ID: <366511.c2553619018@nixpkgs.nixlore.dev>
-In-Reply-To: <366511@nixpkgs.nixlore.dev>
-References: <366511@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: hyprlandPlugins.hypr-dynamic-cursors
+Date: Thu, 19 Dec 2024 12:12:02 +0000
+Message-ID: <366182.c2553626210@nixpkgs.nixlore.dev>
+In-Reply-To: <366182@nixpkgs.nixlore.dev>
+References: <366182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366511#issuecomment-2553619018
-X-GitHub-Login: rawkode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/366182#issuecomment-2553626210
+X-GitHub-Login: justDeeevin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kirillrdy fixed
-
-The project has no changelog, so I've used a git comparison.
+This is why we test building dependent packages before we merge....

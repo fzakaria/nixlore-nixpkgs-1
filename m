@@ -1,33 +1,30 @@
 From: "John Wiegley" <johnw@newartisans.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] replaceVars is not needed on setup.sh since 15103e5e5
-Date: Thu, 19 Dec 2024 18:53:52 +0000
-Message-ID: <366611.patch.ddf4e2e381c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Also remove gcc as a parameter to my-env/default.nix
+Date: Thu, 19 Dec 2024 18:53:53 +0000
+Message-ID: <366611.patch.16b2a2fdca4b@nixpkgs.nixlore.dev>
 In-Reply-To: <366611@nixpkgs.nixlore.dev>
 References: <366611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366611/commits/ddf4e2e381c2dcd192b12d2e608a21a4095a3ef8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366611/commits/16b2a2fdca4b9dad5830192a3d1b2918687b3516
 X-GitHub-Login: jwiegley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/my-env/default.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ pkgs/misc/my-env/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
 diff --git a/pkgs/misc/my-env/default.nix b/pkgs/misc/my-env/default.nix
-index 1e48a93b16b2..232ad8b1dab9 100644
+index 232ad8b1dab9..1f0e1decad87 100644
 --- a/pkgs/misc/my-env/default.nix
 +++ b/pkgs/misc/my-env/default.nix
-@@ -80,9 +80,7 @@ mkDerivation {
-     "buildPhase"
-     "fixupPhase"
-   ];
--  setupNew = replaceVars ../../stdenv/generic/setup.sh {
--    inherit gcc;
--  };
-+  setupNew = ../../stdenv/generic/setup.sh;
- 
-   buildPhase =
-     let
+@@ -66,7 +66,6 @@
+   name,
+   buildInputs ? [ ],
+   propagatedBuildInputs ? [ ],
+-  gcc ? stdenv.cc,
+   extraCmds ? "",
+   cleanupCmds ? "",
+   shell ? "${pkgs.bashInteractive}/bin/bash --norc",

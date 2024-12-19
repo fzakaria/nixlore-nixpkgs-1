@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] enzyme: init at 0.0.165
-Date: Sat, 14 Dec 2024 14:10:48 +0000
-Message-ID: <319163.merged.1734185448@nixpkgs.nixlore.dev>
-In-Reply-To: <319163@nixpkgs.nixlore.dev>
-References: <319163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitcoin-unlimited: 1.10.0.0 -> 2.1.0.0
+Date: Thu, 19 Dec 2024 09:49:12 +0000
+Message-ID: <319414.closed.1734601752@nixpkgs.nixlore.dev>
+In-Reply-To: <319414@nixpkgs.nixlore.dev>
+References: <319414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319163
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319414
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 15ea0e9d231597f7430f0509744b54c3e30c5466.
+Closed without merging.

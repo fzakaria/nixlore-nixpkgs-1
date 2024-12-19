@@ -1,15 +1,15 @@
-From: "implr" <implr@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.cython_0: 0.29.36 -> 0.29.37
-Date: Mon, 16 Dec 2024 21:54:13 +0000
-Message-ID: <341644.closed.1734386053@nixpkgs.nixlore.dev>
-In-Reply-To: <341644@nixpkgs.nixlore.dev>
-References: <341644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wrapQemuBinfmtP: don't use pkgsStatic
+Date: Thu, 19 Dec 2024 09:26:41 +0000
+Message-ID: <341779.merged.1734600401@nixpkgs.nixlore.dev>
+In-Reply-To: <341779@nixpkgs.nixlore.dev>
+References: <341779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341644
-X-GitHub-Login: implr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341779
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 8cb4f5b7020d69b07729f74bcf97a2875e777d98.

@@ -1,47 +1,44 @@
-From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
+From: "Patrick" <patrick@failmail.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] your_spotify: 1.11.0 -> 1.12.0
-Date: Thu, 19 Dec 2024 13:15:49 +0000
-Message-ID: <366529@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] your_spotify: 1.11.0 -> 1.12.0
+Date: Thu, 19 Dec 2024 13:15:50 +0000
+Message-ID: <366529.patch.a8a8e12f9234@nixpkgs.nixlore.dev>
+In-Reply-To: <366529@nixpkgs.nixlore.dev>
+References: <366529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366529
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366529/commits/a8a8e12f92342dc2b0378aa60522a0d9d13645c7
 X-GitHub-Login: PatrickDaG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Yooooomi/your_spotify/releases/tag/1.12.0
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/yo/your_spotify/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/366529
-base-commit: 2d99c7f729083f488efb1228e2129443f6fa6ebc
+diff --git a/pkgs/by-name/yo/your_spotify/package.nix b/pkgs/by-name/yo/your_spotify/package.nix
+index df08fa497883..9ab6e61af77b 100644
+--- a/pkgs/by-name/yo/your_spotify/package.nix
++++ b/pkgs/by-name/yo/your_spotify/package.nix
+@@ -14,18 +14,18 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "your_spotify_server";
+-  version = "1.11.0";
++  version = "1.12.0";
+ 
+   src = fetchFromGitHub {
+     owner = "Yooooomi";
+     repo = "your_spotify";
+     tag = finalAttrs.version;
+-    hash = "sha256-BytHkvm0gfMnsKe2gDTARWYIHBpfAfIisf2p4bmrpMA=";
++    hash = "sha256-QmDjBZEKI5wQ2fcbfVLI6aD9+73ROeKnXWYUz2eSimc=";
+   };
+ 
+   offlineCache = fetchYarnDeps {
+     yarnLock = finalAttrs.src + "/yarn.lock";
+-    hash = "sha256-D7rL3hxidLaChCwn5umQAnWr4cTVQ1iwDs5+gIDgBGI=";
++    hash = "sha256-LlSYrDIUkvIlcR4emvLBNtaqzEVISirekv9G+AX6XbM=";
+   };
+ 
+   nativeBuildInputs = [

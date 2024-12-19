@@ -1,15 +1,26 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_clamav:_v1.2.3_(Outdated)_=E2=86=92_v1.4.1?=
-Date: Thu, 19 Dec 2024 10:25:34 +0000
-Message-ID: <366460.closed.1734603934@nixpkgs.nixlore.dev>
-In-Reply-To: <366460@nixpkgs.nixlore.dev>
-References: <366460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bigquery-emulator: init at 0.6.6
+Date: Thu, 19 Dec 2024 10:25:35 +0000
+Message-ID: <366144.c2553351366@nixpkgs.nixlore.dev>
+In-Reply-To: <366144@nixpkgs.nixlore.dev>
+References: <366144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366460
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366144#issuecomment-2553351366
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 366144`
+
+---
+### `x86_64-darwin`
+
+  :x: 1 package failed to build:
+
+- bigquery-emulator

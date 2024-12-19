@@ -1,29 +1,27 @@
 From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] cygwin: add as a cross-compilation target, and get bash.exe to compile
-Date: Thu, 19 Dec 2024 09:39:49 +0000
-Message-ID: <354137.rc1891452202@nixpkgs.nixlore.dev>
-In-Reply-To: <354137.patch.573c420de7c4@nixpkgs.nixlore.dev>
-References: <354137@nixpkgs.nixlore.dev> <354137.patch.573c420de7c4@nixpkgs.nixlore.dev>
+Date: Thu, 19 Dec 2024 09:41:14 +0000
+Message-ID: <354137.rc1891454325@nixpkgs.nixlore.dev>
+In-Reply-To: <354137.patch.85dd4c2a0385@nixpkgs.nixlore.dev>
+References: <354137@nixpkgs.nixlore.dev> <354137.patch.85dd4c2a0385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354137#discussion_r1891452202
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354137#discussion_r1891454325
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/windows/mingw-w64/default.nix b/pkgs/os-specific/windows/mingw-w64/default.nix
-> @@ -33,6 +33,22 @@ stdenv.mkDerivation {
+> diff --git a/pkgs/os-specific/windows/cygwin/default.nix b/pkgs/os-specific/windows/cygwin/default.nix
+> @@ -10,56 +10,77 @@
 > [...]
-> +    ln -fs w32api/libgdi32.a .
-> +    ln -fs w32api/libcomdlg32.a .
-> +    ln -fs w32api/libntdll.a .
-> +    ln -fs w32api/libnetapi32.a .
-> +    ln -fs w32api/libpsapi.a .
-> +    ln -fs w32api/libuserenv.a .
-> +    ln -fs w32api/libnetapi32.a .
-> +    ln -fs w32api/libdbghelp.a .
+> +      "--enable-static"
+> +      "--disable-dumper"
+> +      "--with-cross-bootstrap"
+> +      "ac_cv_prog_CC=gcc"
+> +    ];
+> +  };
+> +in
+> +# TODO: Is there something like nix-support which would achieve this better?
 
-Would w32api/*.a be wrong?
-
-Changing directory without changing back at the end also makes me worry about fixupPhase not working.
+Could you just link the appropriate paths in postInstall in the main derivation?

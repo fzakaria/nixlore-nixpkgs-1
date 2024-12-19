@@ -1,19 +1,38 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qemu: 9.1.2 -> 9.2.0
-Date: Thu, 19 Dec 2024 17:54:47 +0000
-Message-ID: <366483.r2515807672@nixpkgs.nixlore.dev>
-In-Reply-To: <366483@nixpkgs.nixlore.dev>
-References: <366483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] {alttpr-opentracker,am2rlauncher,avalonia-ilspy,clr-loader,dafny,formula,ilspycmd,inklecate,knossosnet}: update from .NET 6/7 to .NET 8
+Date: Thu, 19 Dec 2024 18:11:59 +0000
+Message-ID: <366067.c2555483513@nixpkgs.nixlore.dev>
+In-Reply-To: <366067@nixpkgs.nixlore.dev>
+References: <366067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366483#pullrequestreview-2515807672
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366067#issuecomment-2555483513
+X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Read the release notes, built the package on x86_64-linux, and ran the tests that @alyssais asked ofBorg to run. ✅.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
+Command: `nixpkgs-review pr 366067`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 13 packages built:
+
+- alttpr-opentracker
+- am2rlauncher
+- avalonia-ilspy
+- dafny
+- formula
+- gh-gei
+- ilspycmd
+- inklecate
+- knossosnet
+- python311Packages.clr-loader
+- python311Packages.clr-loader.dist
+- python312Packages.clr-loader
+- python312Packages.clr-loader.dist

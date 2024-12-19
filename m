@@ -1,44 +1,20 @@
-From: "confusedalex" <alex@confusedalex.dev>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wails: 2.9.1 -> 2.9.2
-Date: Thu, 19 Dec 2024 18:33:26 +0000
-Message-ID: <366608.patch.9a8a90602df8@nixpkgs.nixlore.dev>
-In-Reply-To: <366608@nixpkgs.nixlore.dev>
-References: <366608@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] yggdrasil: 0.5.11 -> 0.5.12
+Date: Thu, 19 Dec 2024 18:38:28 +0000
+Message-ID: <366609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366608/commits/9a8a90602df8d9cc6c19f38edbbbf1e0ca454a57
-X-GitHub-Login: RaghavSood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366609
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/wails/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #366423.
 
-diff --git a/pkgs/development/tools/wails/default.nix b/pkgs/development/tools/wails/default.nix
-index 700cb90046a3..acbf96a08583 100644
---- a/pkgs/development/tools/wails/default.nix
-+++ b/pkgs/development/tools/wails/default.nix
-@@ -15,18 +15,18 @@
- 
- buildGoModule rec {
-   pname = "wails";
--  version = "2.9.1";
-+  version = "2.9.2";
- 
-   src =
-     fetchFromGitHub {
-       owner = "wailsapp";
-       repo = pname;
-       rev = "v${version}";
--      hash = "sha256-dtfFeNK7ZfqriK4S0/+Wor1hUJv5kgnRWURVqt+RrNU=";
-+      hash = "sha256-Ta7PLxy6ElJwR0yz7oMbmwYyPwduYfoSFWhvsPAJTYs=";
-     }
-     + "/v2";
- 
--  vendorHash = "sha256-15Vo4AKmd9qOF0ea1klTlrXJOUs+IHvsNT2rw4R7ZiU=";
-+  vendorHash = "sha256-nnc9+iGVJDcRstEEL9O5UU07NcG9yEQ6kMECDTS9LO8=";
- 
-   proxyVendor = true;
- 
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/366609
+base-commit: fac643b357f5f203cc1fe07f3f070b7534d61334

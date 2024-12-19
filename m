@@ -1,35 +1,50 @@
-From: "Reno Dakota" <paparodeo@proton.me>
+From: "ahdinosaur" <ahdinosaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xorg.xorgserver: fix darwin build
-Date: Thu, 19 Dec 2024 11:21:57 +0000
-Message-ID: <366504.patch.85ddc5dc0b46@nixpkgs.nixlore.dev>
-In-Reply-To: <366504@nixpkgs.nixlore.dev>
-References: <366504@nixpkgs.nixlore.dev>
+Subject: Build failure: cross-compile groff on x86_64 for aarch64
+Date: Thu, 19 Dec 2024 11:22:06 +0000
+Message-ID: <366505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366504/commits/85ddc5dc0b46aa12045382c9d48fa763311c8a1a
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/366505
+X-GitHub-Login: ahdinosaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-disable libunwind detection as the configure step will detect the
-libunwind pkg-config stub but then the code will uses the unimplemented
-function unw_strerror.
+Hi thanks for nixpkgs! :purple_heart:
 
-the pkg-config stub was added in ec40b0453730d7555bccccbd94c8dab9e36f3dd6
+I'm new to Nix and trying to cross-compile NixOS for a Raspberry Pi.
+
+I seem to have encountered a failure with the `groff` package. I've made a [minimal flake config](https://github.com/ahdinosaur/nix-example-pi/blob/main/flake.nix) to demonstrate the issue.
+
+## Steps To Reproduce
+
+Steps to reproduce the behavior:
+
+1. Use x86_64-linux machine
+2. git clone [`ahdinosaur/nix-example-pi`](https://github.com/ahdinosaur/nix-example-pi)
+2. `nix build --impure .#vm.test`
+
+## Build log
+
+[log.txt](https://github.com/user-attachments/files/18196947/log.txt)
+
+## Additional context
+
+It's possible my issue is related to a misconfiguration of Nix / NixOS. I've done my best to follow the latest recommendations, but I'm new so it's very possible I missed something or made a mistake.
+
+## Metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.5.0-0.deb12.4-amd64, Debian GNU/Linux, 12 (bookworm), nobuild`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(dinosaur): `"nixpkgs"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/dinosaur/channels/nixpkgs`
+
 ---
- pkgs/servers/x11/xorg/overrides.nix | 1 +
- 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
-index 69f8f2ac8801..268c3fbc72f1 100644
---- a/pkgs/servers/x11/xorg/overrides.nix
-+++ b/pkgs/servers/x11/xorg/overrides.nix
-@@ -890,6 +890,7 @@ self: super:
-         configureFlags = [
-           # note: --enable-xquartz is auto
-           "CPPFLAGS=-I${./darwin/dri}"
-+          "--disable-libunwind" # libunwind on darwin is missing unw_strerror
-           "--disable-glamor"
-           "--with-default-font-path="
-           "--with-apple-application-name=XQuartz"
+Thank you!
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/366505

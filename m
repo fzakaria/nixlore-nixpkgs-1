@@ -1,15 +1,23 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pscale: 0.216.0 -> 0.218.0
-Date: Thu, 19 Dec 2024 15:30:49 +0000
-Message-ID: <366413.merged.1734622249@nixpkgs.nixlore.dev>
-In-Reply-To: <366413@nixpkgs.nixlore.dev>
-References: <366413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] softmaker-office-nx: init at 1222
+Date: Thu, 19 Dec 2024 15:30:50 +0000
+Message-ID: <366490.rc1892499715@nixpkgs.nixlore.dev>
+In-Reply-To: <366490.rc1891602112@nixpkgs.nixlore.dev>
+References: <366490@nixpkgs.nixlore.dev> <366490.rc1891602112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366413
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366490#discussion_r1892499715
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0ab2e68d25b3c082acd8b60ec51d2cc76a7fab90.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -14958,7 +14958,9 @@ with pkgs;
+>  
+>    smtube = libsForQt5.callPackage ../applications/video/smtube { };
+>  
+> -  softmaker-office = callPackage ../applications/office/softmaker/softmaker_office.nix { };
+> +  softmaker-office-nx = callPackage ../applications/office/softmaker/softmaker-office-nx.nix { };
+
+Looks like it works indeed, thanks for your help @infinisil and @kirillrdy !

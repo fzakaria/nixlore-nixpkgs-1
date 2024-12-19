@@ -1,13 +1,13 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] linuxManualConfig: forbid config errors on aarch64
-Date: Thu, 19 Dec 2024 09:44:39 +0000
-Message-ID: <366004.rc1891478504@nixpkgs.nixlore.dev>
-In-Reply-To: <366004.patch.b44d3eaad884@nixpkgs.nixlore.dev>
-References: <366004@nixpkgs.nixlore.dev> <366004.patch.b44d3eaad884@nixpkgs.nixlore.dev>
+Date: Thu, 19 Dec 2024 09:59:21 +0000
+Message-ID: <366004.rc1891532231@nixpkgs.nixlore.dev>
+In-Reply-To: <366004.rc1891478504@nixpkgs.nixlore.dev>
+References: <366004@nixpkgs.nixlore.dev> <366004.rc1891478504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366004#discussion_r1891478504
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366004#discussion_r1891532231
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +, ignoreConfigErrors ?
 > +  !lib.elem stdenv.hostPlatform.linux-kernel.name [ "aarch64-multiplatform" "pc" ]
 
-Can we make this a normal platform check or something? It took me a bit to figure out why `pc` is here.
+I would like that in the end, but I want to be gradual about it — people using platforms other than the defaults are more likely to have weird configs that'll break, so I think we should start with this, make sure it doesn't break too much, and then further expand the ignoreConfigErrors default.

@@ -1,27 +1,27 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome-pomodoro-watcher: init at 0-unstable-2023-12-20
-Date: Thu, 19 Dec 2024 07:50:01 +0000
-Message-ID: <356954.rc1891295152@nixpkgs.nixlore.dev>
-In-Reply-To: <356954.rc1891210421@nixpkgs.nixlore.dev>
-References: <356954@nixpkgs.nixlore.dev> <356954.rc1891210421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] upbound: 0.34.0 -> 0.35.3
+Date: Thu, 19 Dec 2024 11:12:21 +0000
+Message-ID: <356864.rc1891638502@nixpkgs.nixlore.dev>
+In-Reply-To: <356864.patch.3505d1484aab@nixpkgs.nixlore.dev>
+References: <356864@nixpkgs.nixlore.dev> <356864.patch.3505d1484aab@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356954#discussion_r1891295152
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356864#discussion_r1891638502
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gn/gnome-pomodoro-watcher/package.nix b/pkgs/by-name/gn/gnome-pomodoro-watcher/package.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +  lib,
-> +  rustPlatform,
-> +  fetchFromGitHub,
+> diff --git a/pkgs/by-name/up/upbound-main/package.nix b/pkgs/by-name/up/upbound-main/package.nix
+> @@ -0,0 +1,6 @@
+> +{
+> +  pkgs,
 > +}:
-> +
-> +rustPlatform.buildRustPackage {
-> +  pname = "gnome-pomodoro-watcher";
-> +  version = "unstable-2023-12-20";
+> +pkgs.upbound.override {
 
-Make sure to update cargoHash afterwards too.
+```suggestion
+{
+  upbound,
+}:
+upbound.override {
+```

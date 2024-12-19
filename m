@@ -1,15 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zap-chip-gui: actually provide a gui
-Date: Wed, 18 Dec 2024 20:34:46 +0000
-Message-ID: <355263.merged.1734554086@nixpkgs.nixlore.dev>
-In-Reply-To: <355263@nixpkgs.nixlore.dev>
-References: <355263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] okms-cli: init at 0.1.2
+Date: Thu, 19 Dec 2024 07:56:18 +0000
+Message-ID: <355475.merged.1734594978@nixpkgs.nixlore.dev>
+In-Reply-To: <355475@nixpkgs.nixlore.dev>
+References: <355475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355263
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355475
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 51c976d5e4a138b60d43b7993fb3ff7f7e625a35.
+Merged into master as aa0bca57243d9d21950ca98323b2f9ce5491784c.

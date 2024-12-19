@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Virtualbox: 7.0.22 -> 7.1.4 (Qt6 support)
-Date: Wed, 18 Dec 2024 21:30:03 +0000
-Message-ID: <353857.merged.1734557403@nixpkgs.nixlore.dev>
-In-Reply-To: <353857@nixpkgs.nixlore.dev>
-References: <353857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.linuxpy: init at 0.20.0
+Date: Thu, 19 Dec 2024 07:55:11 +0000
+Message-ID: <353823.merged.1734594911@nixpkgs.nixlore.dev>
+In-Reply-To: <353823@nixpkgs.nixlore.dev>
+References: <353823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353857
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353823
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d9c37ce2019439645f758e181a69f2bc7f2fe9cc.
+Merged into master as f6013ee891a052facde976cfa657a0a83da5186a.

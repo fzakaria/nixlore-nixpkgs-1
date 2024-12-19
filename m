@@ -1,15 +1,23 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "callahad" <callahad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] element-desktop: 1.11.87 -> 1.11.89, element-{web,desktop}: move to pkgs/by-name, format
-Date: Thu, 19 Dec 2024 14:45:14 +0000
-Message-ID: <365951.r2515030982@nixpkgs.nixlore.dev>
-In-Reply-To: <365951@nixpkgs.nixlore.dev>
-References: <365951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bolt: 0.9.7 -> 0.9.8
+Date: Thu, 19 Dec 2024 14:49:47 +0000
+Message-ID: <366006.r2515058401@nixpkgs.nixlore.dev>
+In-Reply-To: <366006@nixpkgs.nixlore.dev>
+References: <366006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365951#pullrequestreview-2515030982
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366006#pullrequestreview-2515058401
+X-GitHub-Login: callahad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Don't need to include darwin frameworks anymore, they are in stdenv.
+Approved.
+
+Looks good to me; thanks for the PR!
+
+I don't have commit access to nixpkgs, so we'll need someone else to merge.
+
+Caveat: I haven't personally tested this; I'm away from my Thunderbolt hardware but this is a pretty straightforward version bump.
+
+Reviewed-by: callahad <callahad@users.noreply.github.com>

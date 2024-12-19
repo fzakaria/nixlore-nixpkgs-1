@@ -1,39 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] zoekt: 3.7.2-2-unstable-2024-12-09 -> 3.7.2-2-unstable-2024-12-18
-Date: Thu, 19 Dec 2024 12:46:57 +0000
-Message-ID: <366521.patch.cf37a496573b@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] weaviate: 1.28.0 -> 1.28.2
+Date: Thu, 19 Dec 2024 12:46:58 +0000
+Message-ID: <366521.patch.39a3cf0bab47@nixpkgs.nixlore.dev>
 In-Reply-To: <366521@nixpkgs.nixlore.dev>
 References: <366521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366521/commits/cf37a496573ba6590f580702580e8d17b7531c43
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366521/commits/39a3cf0bab47848e7d70dbf7ae68e36c97a86f22
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/zo/zoekt/package.nix | 6 +++---
+ pkgs/by-name/we/weaviate/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/zo/zoekt/package.nix b/pkgs/by-name/zo/zoekt/package.nix
-index fd7bcbc06d78..eb5430d3742d 100644
---- a/pkgs/by-name/zo/zoekt/package.nix
-+++ b/pkgs/by-name/zo/zoekt/package.nix
-@@ -7,13 +7,13 @@
+diff --git a/pkgs/by-name/we/weaviate/package.nix b/pkgs/by-name/we/weaviate/package.nix
+index f3d72dd53b6e..2eee886bc729 100644
+--- a/pkgs/by-name/we/weaviate/package.nix
++++ b/pkgs/by-name/we/weaviate/package.nix
+@@ -6,16 +6,16 @@
  
- buildGoModule {
-   pname = "zoekt";
--  version = "3.7.2-2-unstable-2024-12-09";
-+  version = "3.7.2-2-unstable-2024-12-18";
+ buildGoModule rec {
+   pname = "weaviate";
+-  version = "1.28.0";
++  version = "1.28.2";
  
    src = fetchFromGitHub {
-     owner = "sourcegraph";
-     repo = "zoekt";
--    rev = "37c4df87f75cb0de7b71181301e0f6df6aa9ade6";
--    hash = "sha256-pH21Kz/qMs7Cy1nKoaWOzUt6W9jBYtmgIiF6GIcdwsg=";
-+    rev = "dc1b23bb0da9a0fa91056ad6d5fcf9b8e641f67d";
-+    hash = "sha256-sMYGFA6zazY64IGELbp4H1xNfKeH72pJ7bJ0Vy9YYFk=";
+     owner = "weaviate";
+     repo = "weaviate";
+     rev = "v${version}";
+-    hash = "sha256-HSBgsnjkkWie1hjo3WlZmh3InLnUz+8f7FhRMfRFpeU=";
++    hash = "sha256-yIa8AHyoT1z/M/tyPtlNtSMgOhU3XyWtw9OsqrDjO7A=";
    };
  
-   vendorHash = "sha256-Dvs8XMOxZEE9moA8aCxuxg947+x/6C8cKtgdcByL4Eo=";
+-  vendorHash = "sha256-A6Ikxy+zrAgy617ldtj4BkIFN/KiiEgjMb0ZNG6mVrs=";
++  vendorHash = "sha256-u1pfPsc1NuzONyuXPVNO5UcA6vekChnBkLT3MHa2xcc=";
+ 
+   subPackages = [ "cmd/weaviate-server" ];
+ 

@@ -1,44 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "7c6f434c" <7c6f434c@mail.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 079/100] intentrace: 0.4.1 -> 0.4.2
-Date: Thu, 19 Dec 2024 12:47:50 +0000
-Message-ID: <366521.patch.5ed1ffa763c5@nixpkgs.nixlore.dev>
+Subject: [PATCH 080/100] mplayer: 1.5-unstable-2024-07-03 -> 1.5-unstable-2024-12-21
+Date: Thu, 19 Dec 2024 12:47:51 +0000
+Message-ID: <366521.patch.b24078ce1d0a@nixpkgs.nixlore.dev>
 In-Reply-To: <366521@nixpkgs.nixlore.dev>
 References: <366521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366521/commits/5ed1ffa763c554bc48ec1625d2a56c70749ef04a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366521/commits/b24078ce1d0a8cef251bfe1d23f92f1ba9aa0372
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/in/intentrace/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/video/mplayer/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/in/intentrace/package.nix b/pkgs/by-name/in/intentrace/package.nix
-index 8297f930b66a..1a8b19a2dccc 100644
---- a/pkgs/by-name/in/intentrace/package.nix
-+++ b/pkgs/by-name/in/intentrace/package.nix
-@@ -5,7 +5,7 @@
- }:
+diff --git a/pkgs/applications/video/mplayer/default.nix b/pkgs/applications/video/mplayer/default.nix
+index f84c8e5c18ef..bf94c7c1d9f1 100644
+--- a/pkgs/applications/video/mplayer/default.nix
++++ b/pkgs/applications/video/mplayer/default.nix
+@@ -120,12 +120,12 @@ in
  
- let
--  version = "0.4.1";
-+  version = "0.4.2";
- in
- rustPlatform.buildRustPackage {
-   inherit version;
-@@ -15,10 +15,10 @@ rustPlatform.buildRustPackage {
-     owner = "sectordistrict";
-     repo = "intentrace";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-9BlCDtWnBDJuo6ovDi347jAQSOG8LizJAyQ/xN+HJ0w=";
-+    hash = "sha256-ZcGZK4GX78ls3nHb7SBKszmZXMAbCxS4osW3MLqgnHQ=";
+ stdenv.mkDerivation rec {
+   pname = "mplayer";
+-  version = "1.5-unstable-2024-07-03";
++  version = "1.5-unstable-2024-12-21";
+ 
+   src = fetchsvn {
+     url = "svn://svn.mplayerhq.hu/mplayer/trunk";
+-    rev = "38637";
+-    hash = "sha256-9KQOB6QIs1VZhazJqW8dY4ASiMgoxV6davfpKgLPbmE=";
++    rev = "38668";
++    hash = "sha256-ezWYBkhiSBgf/SeTrO6sKGbL/IrX+82KXCIlqYMEtgY=";
    };
  
--  cargoHash = "sha256-eJlAQpkI+RgfpDJGP9evWH28nU891PF4jeRpf2Os4Ts=";
-+  cargoHash = "sha256-LkLSPFCfQxBb5DJZ67I7xPxzIYqTzKccyLW0S65/MLU=";
- 
-   meta = {
-     description = "Prettified Linux syscall tracing tool (like strace)";
+   prePatch = ''
+@@ -276,7 +276,8 @@ stdenv.mkDerivation rec {
+     description = "Movie player that supports many video formats";
+     homepage = "http://mplayerhq.hu";
+     license = licenses.gpl2Only;
+-    maintainers = [ ];
++    # Picking it up: no idea about the origin of some choices (but seems fine)
++    maintainers = [ maintainers.raskin ];
+     platforms = [
+       "i686-linux"
+       "x86_64-linux"

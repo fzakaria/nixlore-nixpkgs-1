@@ -1,26 +1,15 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] element-desktop: 1.11.87 -> 1.11.89, element-{web,desktop}: move to pkgs/by-name, format
-Date: Thu, 19 Dec 2024 16:29:14 +0000
-Message-ID: <365951.rc1892667520@nixpkgs.nixlore.dev>
-In-Reply-To: <365951.rc1892664279@nixpkgs.nixlore.dev>
-References: <365951@nixpkgs.nixlore.dev> <365951.rc1892664279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] chromium: fix read out of range on aarch64 16k pages builds
+Date: Thu, 19 Dec 2024 16:31:29 +0000
+Message-ID: <366033.c2554957285@nixpkgs.nixlore.dev>
+In-Reply-To: <366033@nixpkgs.nixlore.dev>
+References: <366033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365951#discussion_r1892667520
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366033#issuecomment-2554957285
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/el/element-desktop/keytar/default.nix b/pkgs/by-name/el/element-desktop/keytar/default.nix
-> @@ -39,8 +37,8 @@ stdenv.mkDerivation rec {
->    buildInputs =
->      lib.optionals (!stdenv.hostPlatform.isDarwin) [ libsecret ]
->      ++ lib.optionals stdenv.hostPlatform.isDarwin [
-> -      Security
-> -      AppKit
-> +      stdenv.Security
-> +      stdenv.AppKit
->      ];
-
-Aaah, thanks.
+I intend to merge this together with the backport of #366589

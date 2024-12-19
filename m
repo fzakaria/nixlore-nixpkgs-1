@@ -1,42 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] clusterctl: 1.9.0 -> 1.9.2
-Date: Thu, 19 Dec 2024 12:46:59 +0000
-Message-ID: <366521.patch.6314893899de@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] bookstack: 24.10.3 -> 24.12
+Date: Thu, 19 Dec 2024 12:47:00 +0000
+Message-ID: <366521.patch.b7c1e20c24f2@nixpkgs.nixlore.dev>
 In-Reply-To: <366521@nixpkgs.nixlore.dev>
 References: <366521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366521/commits/6314893899dea79c294fe312c94867ed265a1170
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366521/commits/b7c1e20c24f27e228cf283c92460285cfd6276cd
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/cl/clusterctl/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/servers/web-apps/bookstack/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/cl/clusterctl/package.nix b/pkgs/by-name/cl/clusterctl/package.nix
-index 0e51c630ad7c..9b6604c8c52c 100644
---- a/pkgs/by-name/cl/clusterctl/package.nix
-+++ b/pkgs/by-name/cl/clusterctl/package.nix
-@@ -9,16 +9,16 @@
- 
- buildGoModule rec {
-   pname = "clusterctl";
--  version = "1.9.0";
-+  version = "1.9.2";
+diff --git a/pkgs/servers/web-apps/bookstack/default.nix b/pkgs/servers/web-apps/bookstack/default.nix
+index 65807d3f0ac6..a5eaa9dbc521 100644
+--- a/pkgs/servers/web-apps/bookstack/default.nix
++++ b/pkgs/servers/web-apps/bookstack/default.nix
+@@ -27,13 +27,13 @@ let
+ in
+ package.override rec {
+   pname = "bookstack";
+-  version = "24.10.3";
++  version = "24.12";
  
    src = fetchFromGitHub {
-     owner = "kubernetes-sigs";
-     repo = "cluster-api";
+     owner = "bookstackapp";
+     repo = pname;
      rev = "v${version}";
--    hash = "sha256-ENbNgstu+YsNESJ2RsJri3B4zO8UI3Dt60/8AFgsxn8=";
-+    hash = "sha256-H86EkdGmzvQDGC/a+J6ISB0aYkJabBjE2P6Ab5FRlv4=";
+-    sha256 = "11gbzx5qb79vknrs2ci5g21jxz7sxm3b69m0xhqpkbpdfnrgp4pl";
++    sha256 = "sha256-7ZC4C84XNGAR8efwQsupbAQbRGA8LUixuDoirCHPkiQ=";
    };
  
--  vendorHash = "sha256-rjo8fwUAnVDM7XvY31I5z6RMRSrNSur6wH7NfGTIdcc=";
-+  vendorHash = "sha256-JSWk6FgjWnDcVmp/9+M0x7QsiX08QtIOn5RRifjs2mI=";
- 
-   subPackages = [ "cmd/clusterctl" ];
- 
+   meta = with lib; {

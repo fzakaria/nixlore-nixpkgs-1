@@ -1,47 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] nsc: 2.10.1 -> 2.10.2
-Date: Thu, 19 Dec 2024 12:47:22 +0000
-Message-ID: <366521.patch.83c72c7305c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] grml-zsh-config: 0.19.8 -> 0.19.11
+Date: Thu, 19 Dec 2024 12:47:23 +0000
+Message-ID: <366521.patch.247d47909ab1@nixpkgs.nixlore.dev>
 In-Reply-To: <366521@nixpkgs.nixlore.dev>
 References: <366521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366521/commits/83c72c7305c29d6ea6d023568484e8a51d77ecdf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366521/commits/247d47909ab1e7790a613a66712a654d0cc55aaf
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ns/nsc/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/gr/grml-zsh-config/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ns/nsc/package.nix b/pkgs/by-name/ns/nsc/package.nix
-index a9fd24309c11..c699118ca75e 100644
---- a/pkgs/by-name/ns/nsc/package.nix
-+++ b/pkgs/by-name/ns/nsc/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule rec {
-   pname = "nsc";
--  version = "2.10.1";
-+  version = "2.10.2";
+diff --git a/pkgs/by-name/gr/grml-zsh-config/package.nix b/pkgs/by-name/gr/grml-zsh-config/package.nix
+index a8ec04dfc939..fb15cd901012 100644
+--- a/pkgs/by-name/gr/grml-zsh-config/package.nix
++++ b/pkgs/by-name/gr/grml-zsh-config/package.nix
+@@ -1,13 +1,13 @@
+ { stdenv, fetchFromGitHub, lib, zsh, coreutils, inetutils, procps, txt2tags }:
+ stdenv.mkDerivation rec {
+   pname = "grml-zsh-config";
+-  version = "0.19.8";
++  version = "0.19.11";
  
    src = fetchFromGitHub {
-     owner = "nats-io";
-     repo = pname;
+     owner = "grml";
+     repo = "grml-etc-core";
      rev = "v${version}";
--    hash = "sha256-8HFlWrkDgekW/0IV9LQdn68vygFq0QtR6p4xyJZwAw4=";
-+    hash = "sha256-F/9yAF1vXG4eWMmS6l/qWqlEV8YkS7nihHN2vK3JFbE=";
+-    sha256 = "sha256-Tx9u0mH3hFYmyKGAmI5lLxrau/tmE9/BaU43gSr7iFw=";
++    sha256 = "sha256-plVyzuVFw7wxFlhfCCjZe2QqkytTgUvsxrIdB7nv66g=";
    };
  
-   ldflags = [
-@@ -47,7 +47,7 @@ buildGoModule rec {
-   # the test strips table formatting from the command output in a naive way
-   # that removes all the table characters, including '-'.
-   # The nix build directory looks something like:
--  # /private/tmp/nix-build-nsc-2.10.1.drv-0/nsc_test2000598938/keys
-+  # /private/tmp/nix-build-nsc-2.10.2.drv-0/nsc_test2000598938/keys
-   # Then the `-` are removed from the path unintentionally and the test fails.
-   # This should be fixed upstream to avoid mangling the path when
-   # removing the table decorations from the command output.
+   strictDeps = true;

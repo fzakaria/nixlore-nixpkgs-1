@@ -1,19 +1,51 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] basedpyright: 1.22.1 -> 1.23.1
-Date: Thu, 19 Dec 2024 14:26:40 +0000
-Message-ID: <366517.r2514950560@nixpkgs.nixlore.dev>
+Date: Thu, 19 Dec 2024 14:26:41 +0000
+Message-ID: <366517.c2554292776@nixpkgs.nixlore.dev>
 In-Reply-To: <366517@nixpkgs.nixlore.dev>
 References: <366517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366517#pullrequestreview-2514950560
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366517#issuecomment-2554292776
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-LGTM thanks !
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Command: `nixpkgs-review pr 366517`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- basedpyright
+- emacsPackages.lsp-bridge
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- basedpyright
+- emacsPackages.lsp-bridge
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- basedpyright
+- emacsPackages.lsp-bridge
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- basedpyright
+- emacsPackages.lsp-bridge

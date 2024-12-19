@@ -1,15 +1,63 @@
-From: "JonnieCache" <JonnieCache@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: hyprlandPlugins.hypr-dynamic-cursors
-Date: Thu, 19 Dec 2024 12:09:25 +0000
-Message-ID: <366182.c2553612536@nixpkgs.nixlore.dev>
-In-Reply-To: <366182@nixpkgs.nixlore.dev>
-References: <366182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rerun: 0.20.2 -> 0.21.0
+Date: Thu, 19 Dec 2024 12:10:15 +0000
+Message-ID: <366515.c2553616784@nixpkgs.nixlore.dev>
+In-Reply-To: <366515@nixpkgs.nixlore.dev>
+References: <366515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/366182#issuecomment-2553612536
-X-GitHub-Login: JonnieCache
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366515#issuecomment-2553616784
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Indeed, hyprland 0.46 was just released, although it has not actually hit nixpkgs unstable yet. Hyprlang has however been updated. Presumably this will all come out in the wash.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 366515`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- python311Packages.rerun-sdk
+- python311Packages.rerun-sdk.dist
+- python312Packages.rerun-sdk
+- python312Packages.rerun-sdk.dist
+- rerun
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- python311Packages.rerun-sdk
+- python311Packages.rerun-sdk.dist
+- python312Packages.rerun-sdk
+- python312Packages.rerun-sdk.dist
+- rerun
+
+---
+### `x86_64-darwin`
+
+  :x: 5 packages failed to build:
+
+- python311Packages.rerun-sdk
+- python311Packages.rerun-sdk.dist
+- python312Packages.rerun-sdk
+- python312Packages.rerun-sdk.dist
+- rerun
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 5 packages built:
+
+- python311Packages.rerun-sdk
+- python311Packages.rerun-sdk.dist
+- python312Packages.rerun-sdk
+- python312Packages.rerun-sdk.dist
+- rerun

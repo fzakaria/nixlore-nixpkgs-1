@@ -1,17 +1,17 @@
-From: "jljox" <jljox@users.noreply.github.com>
+From: "GhOsT-keeper" <GhOsT-keeper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] upbound: 0.34.0 -> 0.35.3
-Date: Thu, 19 Dec 2024 02:01:46 +0000
-Message-ID: <356864.rc1891038684@nixpkgs.nixlore.dev>
-In-Reply-To: <356864.rc1890244792@nixpkgs.nixlore.dev>
-References: <356864@nixpkgs.nixlore.dev> <356864.rc1890244792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.python-whois: 0.9.4 -> 0.9.5
+Date: Thu, 19 Dec 2024 06:12:56 +0000
+Message-ID: <356801.r2513441909@nixpkgs.nixlore.dev>
+In-Reply-To: <356801@nixpkgs.nixlore.dev>
+References: <356801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356864#discussion_r1891038684
-X-GitHub-Login: jljox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356801#pullrequestreview-2513441909
+X-GitHub-Login: GhOsT-keeper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/up/upbound/sources-stable.nix b/pkgs/by-name/up/upbound/sources-stable.nix
+Approved.
 
-Could I do this in a subsequent PR? Once this one is merged, I'll look into it 😀
+Reviewed-by: GhOsT-keeper <GhOsT-keeper@users.noreply.github.com>

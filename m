@@ -1,17 +1,15 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "oddlama" <oddlama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/bonsaid: init
-Date: Thu, 19 Dec 2024 09:22:48 +0000
-Message-ID: <347818.c2553170253@nixpkgs.nixlore.dev>
-In-Reply-To: <347818@nixpkgs.nixlore.dev>
-References: <347818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/actual: init at 24.10.1
+Date: Thu, 19 Dec 2024 12:35:30 +0000
+Message-ID: <347825.c2553718240@nixpkgs.nixlore.dev>
+In-Reply-To: <347825@nixpkgs.nixlore.dev>
+References: <347825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347818#issuecomment-2553170253
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347825#issuecomment-2553718240
+X-GitHub-Login: oddlama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> feedback addressed
-
-Looks perfect! I'll test the module later today...
+- Fixed documentation link

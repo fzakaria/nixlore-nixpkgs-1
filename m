@@ -1,121 +1,43 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treedome: 0.5.1 -> 0.5.4
-Date: Thu, 19 Dec 2024 23:32:34 +0000
-Message-ID: <360651.r2516415454@nixpkgs.nixlore.dev>
-In-Reply-To: <360651@nixpkgs.nixlore.dev>
-References: <360651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] libsoup_2_4: Rename from libsoup
+Date: Thu, 19 Dec 2024 23:40:20 +0000
+Message-ID: <360908.c2555961773@nixpkgs.nixlore.dev>
+In-Reply-To: <360908@nixpkgs.nixlore.dev>
+References: <360908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360651#pullrequestreview-2516415454
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360908#issuecomment-2555961773
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Something like this should work. We can also drop the in-tree Cargo.lock by using `fetchCargoVendor`
-
-```diff
-diff --git a/pkgs/by-name/tr/treedome/package.nix b/pkgs/by-name/tr/treedome/package.nix
-index 6464520379d5..3b1268fafba4 100644
---- a/pkgs/by-name/tr/treedome/package.nix
-+++ b/pkgs/by-name/tr/treedome/package.nix
-@@ -6,9 +6,7 @@
-   fetchYarnDeps,
-   freetype,
-   gsettings-desktop-schemas,
--  stdenv,
-   yarnConfigHook,
--  yarnBuildHook,
-   nodejs,
-   openssl,
-   pkg-config,
-@@ -19,7 +17,7 @@
-   sqlite,
- }:
-
--let
-+rustPlatform.buildRustPackage rec {
-   pname = "treedome";
-   version = "0.5.3";
-
-@@ -30,62 +28,25 @@ let
-     fetchLFS = true;
-   };
-
--  frontend-build = stdenv.mkDerivation (finalAttrs: {
--    pname = "treedome-ui";
--    inherit version src;
-+  useFetchCargoVendor = true;
-+  cargoHash = "sha256-Jz0XgyFz+l0bfbgDmDSYNvepwWRowNgpefSGHi2IgbE=";
-
--    offlineCache = fetchYarnDeps {
--      yarnLock = "${src}/yarn.lock";
--      hash = "sha256-in1A1XcfZK5F/EV5CYgfqig+8vKsxd6XhzfSv7Z0nNQ=";
--    };
--
--    nativeBuildInputs = [
--      yarnConfigHook
--      yarnBuildHook
--      nodejs
--    ];
--
--    installPhase = ''
--      runHook preInstall
--
--      mkdir -p $out/dist
--      cp -r dist/** $out/dist
--
--      runHook postInstall
--    '';
--  });
--in
--rustPlatform.buildRustPackage {
--  inherit version pname src;
--  sourceRoot = "${src.name}/src-tauri";
--
--  cargoLock = {
--    lockFile = ./Cargo.lock;
--    outputHashes = {
--      "fix-path-env-0.0.0" = "sha256-ewE3CwqLC8dvi94UrQsWbp0mjmrzEJIGPDYtdmQ/sGs=";
--    };
-+  offlineCache = fetchYarnDeps {
-+    yarnLock = "${src}/yarn.lock";
-+    hash = "sha256-in1A1XcfZK5F/EV5CYgfqig+8vKsxd6XhzfSv7Z0nNQ=";
-   };
-
--  preConfigure = ''
--    mkdir -p dist
--    cp -R ${frontend-build}/dist/** dist
--  '';
--
--  # copy the frontend static resources to final build directory
--  # Also modify tauri.conf.json so that it expects the resources at the new location
-   postPatch = ''
--    substituteInPlace ./tauri.conf.json \
--      --replace-fail '"frontendDist": "../dist",' '"frontendDist": "dist",' \
--      --replace-fail '"beforeBuildCommand": "yarn run build",' '"beforeBuildCommand": "",'
--
-     substituteInPlace $cargoDepsCopy/libappindicator-sys-*/src/lib.rs \
-       --replace-fail "libayatana-appindicator3.so.1" "${libayatana-appindicator}/lib/libayatana-appindicator3.so.1"
-   '';
-
-   nativeBuildInputs = [
-     cargo-tauri.hook
-+    nodejs
-     pkg-config
-     wrapGAppsHook3
-+    yarnConfigHook
-   ];
-
-   buildInputs = [
-@@ -98,6 +59,9 @@ rustPlatform.buildRustPackage {
-     sqlite
-   ];
-
-+  cargoRoot = "src-tauri";
-+  buildAndTestSubdir = cargoRoot;
-+
-   env = {
-     VERGEN_GIT_DESCRIBE = version;
-   };
+The `libsoup` -> `libsoup_2_4` rename breaks the `updateScript` which then breaks the `updateScript` fetcher for the `nixpkgs-update` bot.
 ```
+$ nix-shell maintainers/scripts/update.nix --argstr path libsoup_2_4
+error:
+       … while calling the 'derivationStrict' builtin
+         at <nix/derivation-internal.nix>:34:12:
+           33|
+           34|   strict = derivationStrict drvAttrs;
+             |            ^
+           35|
+
+       … while evaluating derivation 'nixpkgs-update-script'
+         whose name attribute is located at /home/zowoq/nixpkgs/pkgs/stdenv/generic/make-derivation.nix:336:7
+
+       … while evaluating attribute 'shellHook' of derivation 'nixpkgs-update-script'
+         at /home/zowoq/nixpkgs/maintainers/scripts/update.nix:261:3:
+          260|   '';
+          261|   shellHook = ''
+             |   ^
+          262|     unset shellHook # do not contaminate nested shells
+
+       (stack trace truncated; use '--show-trace' to show the full, detailed trace)
+
+       error: Cannot find attribute ‘libsoup’.
+
+```
+> The 2.4 ABI branch has not been supported by upstream for a while now
+
+Can we remove the `updateScript` from `libsoup_2_4`?

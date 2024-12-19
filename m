@@ -1,17 +1,29 @@
-From: "ngasull" <ngasull@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xournalpp - pdf annotation tool can't export pdf (cairo error)
-Date: Thu, 19 Dec 2024 10:29:55 +0000
-Message-ID: <365575.c2553359879@nixpkgs.nixlore.dev>
-In-Reply-To: <365575@nixpkgs.nixlore.dev>
-References: <365575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] noita-entangled-worlds: init at 0.32.5
+Date: Thu, 19 Dec 2024 10:32:23 +0000
+Message-ID: <365769.rc1891578697@nixpkgs.nixlore.dev>
+In-Reply-To: <365769.patch.baeba6e0bd55@nixpkgs.nixlore.dev>
+References: <365769@nixpkgs.nixlore.dev> <365769.patch.baeba6e0bd55@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365575#issuecomment-2553359879
-X-GitHub-Login: ngasull
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365769#discussion_r1891578697
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-According to related issues, error happens when exporting a pdf annotated with png files.
+> diff --git a/pkgs/by-name/no/noita-entangled-worlds/package.nix b/pkgs/by-name/no/noita-entangled-worlds/package.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +
+> +stdenvNoCC.mkDerivation (finalAttrs: {
+> +  pname = "noita_entangled_worlds";
+> +  version = "0.32.5";
+> +
+> +  src = fetchzip {
+> +    url = "https://github.com/IntQuant/noita_entangled_worlds/releases/download/v${finalAttrs.version}/noita-proxy-linux.zip";
+> +    sha256 = "sha256-qvcSf82RqPoRVwVVWqMcQNEa03b/asLgBwD5hsbyBoE=";
 
-xournalpp maintainer [also replied](https://github.com/NixOS/nixpkgs/issues/365575#issuecomment-2545620258) that we might want to update/[patch cairo](https://gitlab.freedesktop.org/cairo/cairo/-/merge_requests/595).
+```suggestion
+    hash = "sha256-qvcSf82RqPoRVwVVWqMcQNEa03b/asLgBwD5hsbyBoE=";
+```

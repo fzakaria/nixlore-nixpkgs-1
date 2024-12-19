@@ -1,17 +1,26 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.ome-zarr: 0.9.0 -> 0.10.2
-Date: Thu, 19 Dec 2024 23:35:27 +0000
-Message-ID: <366142.r2516417741@nixpkgs.nixlore.dev>
-In-Reply-To: <366142@nixpkgs.nixlore.dev>
-References: <366142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kine: 0.13.6 -> 0.13.7
+Date: Thu, 19 Dec 2024 23:50:19 +0000
+Message-ID: <366473.c2555970896@nixpkgs.nixlore.dev>
+In-Reply-To: <366473@nixpkgs.nixlore.dev>
+References: <366473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366142#pullrequestreview-2516417741
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366473#issuecomment-2555970896
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 366473`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- kine

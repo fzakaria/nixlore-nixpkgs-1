@@ -1,135 +1,20 @@
-From: "Rishik Yalamanchili" <73787402+Rishik-Y@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_Updated_clamav_v1.2.3_=E2=86=92_v1.4.1?=
-Date: Thu, 19 Dec 2024 08:28:35 +0000
-Message-ID: <366460.patch.e548d18465fa@nixpkgs.nixlore.dev>
-In-Reply-To: <366460@nixpkgs.nixlore.dev>
-References: <366460@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.11] mmg: init at 5.7.3-unstable-2024-05-31; parmmg: init at 1.4.0-unstable-2024-04-22
+Date: Thu, 19 Dec 2024 08:28:54 +0000
+Message-ID: <366461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366460/commits/e548d18465fa4558f808f3a77b9f9ac2f0fc24f3
-X-GitHub-Login: Rishik-Y
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366461
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/clamav/default.nix | 85 +++++++++++++++++++++-----
- 1 file changed, 69 insertions(+), 16 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #326074.
 
-diff --git a/pkgs/tools/security/clamav/default.nix b/pkgs/tools/security/clamav/default.nix
-index 3a3dcd285598..028777e10222 100644
---- a/pkgs/tools/security/clamav/default.nix
-+++ b/pkgs/tools/security/clamav/default.nix
-@@ -1,16 +1,37 @@
--{ lib, stdenv, fetchurl, pkg-config, cmake
--, zlib, bzip2, libiconv, libxml2, openssl, ncurses, curl, libmilter, pcre2
--, libmspack, systemd, Foundation, json_c, check
--, rustc, rust-bindgen, rustfmt, cargo, python3
-+{
-+  lib,
-+  stdenv,
-+  fetchurl,
-+  pkg-config,
-+  cmake,
-+  zlib,
-+  bzip2,
-+  libiconv,
-+  libxml2,
-+  openssl,
-+  ncurses,
-+  curl,
-+  libmilter,
-+  pcre2,
-+  libmspack,
-+  systemd,
-+  Foundation,
-+  json_c,
-+  check,
-+  rustc,
-+  rust-bindgen,
-+  rustfmt,
-+  cargo,
-+  python3,
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "clamav";
--  version = "1.2.3";
-+  version = "1.4.1";
- 
-   src = fetchurl {
-     url = "https://www.clamav.net/downloads/production/${pname}-${version}.tar.gz";
--    hash = "sha256-nPcjBDn1JowskHe8hySVtv5SxlJ09VmkXQzZF9fNGWA=";
-+    hash = "sha256-oxjngKw5prPWxGlxOC+W7d6Xzki442HrgOY0Fe1Batg=";
-   };
- 
-   patches = [
-@@ -18,26 +39,58 @@ stdenv.mkDerivation rec {
-     ./remove-freshclam-test.patch
-     ./sample-cofiguration-file-install-location.patch
-   ];
--
-   enableParallelBuilding = true;
--  nativeBuildInputs = [ cmake pkg-config rustc rust-bindgen rustfmt cargo python3 ];
--  buildInputs = [
--    zlib bzip2 libxml2 openssl ncurses curl libiconv libmilter pcre2 libmspack json_c check
--  ] ++ lib.optional stdenv.isLinux systemd
--    ++ lib.optional stdenv.isDarwin Foundation;
-+  nativeBuildInputs = [
-+    cmake
-+    pkg-config
-+    rustc
-+    rust-bindgen
-+    rustfmt
-+    cargo
-+    python3
-+  ];
-+  buildInputs =
-+    [
-+      zlib
-+      bzip2
-+      libxml2
-+
-+    
-+          
-+            
-+    
- 
-+          
-+          Expand Down
-+    
-+    
-+  
-+      openssl
-+      ncurses
-+      curl
-+      libiconv
-+      libmilter
-+      pcre2
-+      libmspack
-+      json_c
-+      check
-+    ]
-+    ++ lib.optional stdenv.isLinux systemd
-+    ++ lib.optional stdenv.isDarwin Foundation;
-   cmakeFlags = [
-     "-DSYSTEMD_UNIT_DIR=${placeholder "out"}/lib/systemd"
-     "-DAPP_CONFIG_DIRECTORY=/etc/clamav"
-   ];
--
-   doCheck = true;
--
-   meta = with lib; {
-     homepage = "https://www.clamav.net";
-     description = "Antivirus engine designed for detecting Trojans, viruses, malware and other malicious threats";
--    license = licenses.gpl2;
--    maintainers = with maintainers; [ robberer qknight globin ];
-+    license = licenses.gpl2Only;
-+    maintainers = with maintainers; [
-+      robberer
-+      qknight
-+      globin
-+    ];
-     platforms = platforms.unix;
-   };
- }
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/366461
+base-commit: a53cfe5e6e9fb28b1442b2b6a9fd577d8d64c6d6

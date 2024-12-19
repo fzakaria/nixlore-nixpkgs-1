@@ -1,17 +1,32 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] calculix-ccx: 2.19 -> 2.22
-Date: Thu, 19 Dec 2024 20:44:55 +0000
-Message-ID: <366221.c2555740602@nixpkgs.nixlore.dev>
-In-Reply-To: <366221@nixpkgs.nixlore.dev>
-References: <366221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] [Backport release-24.11] dotnet: migrate nuget lockfiles to JSON
+Date: Thu, 19 Dec 2024 20:50:52 +0000
+Message-ID: <366269.c2555750235@nixpkgs.nixlore.dev>
+In-Reply-To: <366269@nixpkgs.nixlore.dev>
+References: <366269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366221#issuecomment-2555740602
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366269#issuecomment-2555750235
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+## `nixpkgs-review` result
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4981
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 366269`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package blacklisted:
+
+- nixos-install-tools
+
+  :white_check_mark: 3 packages built:
+
+- nixpkgs-manual
+- nuget-to-json
+- nuget-to-nix

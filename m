@@ -1,56 +1,46 @@
-From: "Devin Droddy" <devin.droddy@gmail.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ashell: 0.3.1 -> 0.4.0
-Date: Thu, 19 Dec 2024 17:57:51 +0000
-Message-ID: <366601.patch.c6f2f8b736c3@nixpkgs.nixlore.dev>
-In-Reply-To: <366601@nixpkgs.nixlore.dev>
-References: <366601@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] taskwarrior3: 3.2.0-unstable-2024-12-18 -> 3.3.0
+Date: Thu, 19 Dec 2024 18:00:17 +0000
+Message-ID: <366602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366601/commits/c6f2f8b736c32514ea8f0665a9b3555ea35a9045
-X-GitHub-Login: justDeeevin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366602
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/as/ashell/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/by-name/as/ashell/package.nix b/pkgs/by-name/as/ashell/package.nix
-index 938cec3f7612..f89bd96f66c4 100644
---- a/pkgs/by-name/as/ashell/package.nix
-+++ b/pkgs/by-name/as/ashell/package.nix
-@@ -12,21 +12,22 @@
- }:
- rustPlatform.buildRustPackage rec {
-   pname = "ashell";
--  version = "0.3.1";
-+  version = "0.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "MalpenZibo";
-     repo = "ashell";
-     tag = version;
--    hash = "sha256-QZe67kjyHzJkZFoAOQhntYsHvvuM6L1y2wtGYTwizd4=";
-+    hash = "sha256-a0yvmAq/4TDe+W1FLeLPSLppX81G6fdAOhzDmDJg3II=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-iFg+xcdb0cMrrxmGr6VvbuD00eVknIlZeB7B7A1l4EI=";
-+  cargoHash = "sha256-Vh/+4iApi+03ZmMIDSXc9Mn408v3wC+WlNJsXNcva+Q=";
- 
-   nativeBuildInputs = [
-     pkg-config
-     autoPatchelfHook
-+    rustPlatform.bindgenHook
-   ];
- 
-   runtimeDependencies = [
-@@ -36,7 +37,6 @@ rustPlatform.buildRustPackage rec {
- 
-   buildInputs = [
-     libpulseaudio
--    rustPlatform.bindgenHook
-     libxkbcommon
-     pipewire
-   ] ++ runtimeDependencies;
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/366602
+base-commit: df2de39f1d55aa3b7a0ab1cb14487aa7f06d6a07

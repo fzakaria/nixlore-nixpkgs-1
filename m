@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "PRESFIL" <PRESFIL@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: paperless-ngx
-Date: Thu, 19 Dec 2024 14:36:10 +0000
-Message-ID: <361006.c2554342333@nixpkgs.nixlore.dev>
-In-Reply-To: <361006@nixpkgs.nixlore.dev>
-References: <361006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/wg-quick,nixos/wireguard: add AmneziaWG support
+Date: Thu, 19 Dec 2024 20:14:13 +0000
+Message-ID: <360866.c2555693785@nixpkgs.nixlore.dev>
+In-Reply-To: <360866@nixpkgs.nixlore.dev>
+References: <360866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/361006#issuecomment-2554342333
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360866#issuecomment-2555693785
+X-GitHub-Login: PRESFIL
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Anyone has any idea how to fix this? If not I have literally no idea what to do here and would blame a general flakiness problem in upstreams tests.
+Any updates, @azahi ? There is only formatting problem.

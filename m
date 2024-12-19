@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "lelgenio" <lelgenio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] msbuild-structured-log-viewer: 2.2.383 -> 2.2.392
-Date: Thu, 19 Dec 2024 21:52:36 +0000
-Message-ID: <366519.c2555836406@nixpkgs.nixlore.dev>
-In-Reply-To: <366519@nixpkgs.nixlore.dev>
-References: <366519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] material-maker: init at 1.3
+Date: Thu, 19 Dec 2024 22:02:57 +0000
+Message-ID: <366452.c2555850279@nixpkgs.nixlore.dev>
+In-Reply-To: <366452@nixpkgs.nixlore.dev>
+References: <366452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366519#issuecomment-2555836406
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366452#issuecomment-2555850279
+X-GitHub-Login: lelgenio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+I don't think it makes sense to backport this to 25.05 anymore

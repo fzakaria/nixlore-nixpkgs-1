@@ -1,20 +1,35 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "emilylange" <git@emilylange.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-24.05] chromium,chromedriver: 131.0.6778.139 -> 131.0.6778.204, fix cross-"building" of recompressed FODs
-Date: Thu, 19 Dec 2024 20:25:51 +0000
-Message-ID: <366622@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] chromium: fix cross-"building" of recompressed FODs
+Date: Thu, 19 Dec 2024 20:25:52 +0000
+Message-ID: <366622.patch.72170a83c01d@nixpkgs.nixlore.dev>
+In-Reply-To: <366622@nixpkgs.nixlore.dev>
+References: <366622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366622
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366622/commits/72170a83c01dbd78fbcd84a0ff47d6174fcc4662
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.05`, triggered by a label in #366589.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 6a711c3e8f0c69a3abb7100ba8a52760ea7751cb)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/366622
-base-commit: 72d11d40b9878a67c38f003c240c2d2e1811e72a
+ pkgs/applications/networking/browsers/chromium/common.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
+index fe6ee29713ec..a29352b8555f 100644
+--- a/pkgs/applications/networking/browsers/chromium/common.nix
++++ b/pkgs/applications/networking/browsers/chromium/common.nix
+@@ -223,9 +223,10 @@ let
+         name = "source.tar.zstd";
+         downloadToTemp = false;
+         passthru.unpack = true;
++        nativeBuildInputs = [ zstd ];
+         postFetch = ''
+           tar \
+-            --use-compress-program="${lib.getExe zstd} -T$NIX_BUILD_CORES" \
++            --use-compress-program="zstd -T$NIX_BUILD_CORES" \
+             --sort=name \
+             --mtime="1970-01-01" \
+             --owner=root --group=root \

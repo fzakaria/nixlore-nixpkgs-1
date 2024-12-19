@@ -1,46 +1,66 @@
-From: "thefossguy" <thefossguy@users.noreply.github.com>
+From: "Pratham Patel" <prathampatel@thefossguy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linux/common-config: remove duplicate conditional for ChromeOS support
-Date: Thu, 19 Dec 2024 09:29:15 +0000
-Message-ID: <366474@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux/common-config: remove duplicate conditional for ChromeOS support
+Date: Thu, 19 Dec 2024 09:29:16 +0000
+Message-ID: <366474.patch.02b6bf874d29@nixpkgs.nixlore.dev>
+In-Reply-To: <366474@nixpkgs.nixlore.dev>
+References: <366474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366474
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366474/commits/02b6bf874d29600437c003a61a54ad64a5d41f9b
 X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-cc: @K900 @Ma27
 ---
+ .../linux/kernel/common-config.nix            | 30 +++++++------------
+ 1 file changed, 11 insertions(+), 19 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/366474
-base-commit: 8cb4f5b7020d69b07729f74bcf97a2875e777d98
+diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+index e6528bd2583b..08b8456bf6e6 100644
+--- a/pkgs/os-specific/linux/kernel/common-config.nix
++++ b/pkgs/os-specific/linux/kernel/common-config.nix
+@@ -1328,6 +1328,17 @@ let
+ 
+             # Enable LEDS to display link-state status of PHY devices (i.e. eth lan/wan interfaces)
+             LED_TRIGGER_PHY = yes;
++
++            # Required for various hardware features on Chrome OS devices
++            CHROME_PLATFORMS = yes;
++            CHROMEOS_TBMC = module;
++            CROS_EC = module;
++            CROS_EC_I2C = module;
++            CROS_EC_SPI = module;
++            CROS_EC_LPC = module;
++            CROS_EC_ISHTP = module;
++            CROS_KBD_LED_BACKLIGHT = module;
++            TCG_TIS_SPI_CR50 = whenAtLeast "5.5" yes;
+           }
+       //
+         lib.optionalAttrs
+@@ -1381,25 +1392,6 @@ let
+             # aarch64-linux builder, for example
+             CP15_BARRIER_EMULATION = lib.mkIf (stdenv.hostPlatform.system == "aarch64-linux") yes;
+           }
+-      //
+-        lib.optionalAttrs
+-          (stdenv.hostPlatform.system == "x86_64-linux" || stdenv.hostPlatform.system == "aarch64-linux")
+-          {
+-            # Required for various hardware features on Chrome OS devices
+-            CHROME_PLATFORMS = yes;
+-            CHROMEOS_TBMC = module;
+-
+-            CROS_EC = module;
+-
+-            CROS_EC_I2C = module;
+-            CROS_EC_SPI = module;
+-            CROS_EC_LPC = module;
+-            CROS_EC_ISHTP = module;
+-
+-            CROS_KBD_LED_BACKLIGHT = module;
+-
+-            TCG_TIS_SPI_CR50 = whenAtLeast "5.5" yes;
+-          }
+       // lib.optionalAttrs (stdenv.hostPlatform.system == "x86_64-linux") {
+         CHROMEOS_LAPTOP = module;
+         CHROMEOS_PSTORE = module;

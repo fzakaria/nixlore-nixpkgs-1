@@ -1,47 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] trunk: 0.21.4 -> 0.21.5
-Date: Thu, 19 Dec 2024 12:47:09 +0000
-Message-ID: <366521.patch.c1eba5edbbc7@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] terraform-ls: 0.36.2 -> 0.36.3
+Date: Thu, 19 Dec 2024 12:47:10 +0000
+Message-ID: <366521.patch.67bfb7226407@nixpkgs.nixlore.dev>
 In-Reply-To: <366521@nixpkgs.nixlore.dev>
 References: <366521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366521/commits/c1eba5edbbc7d4044b04b6090efa85b76d58453e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366521/commits/67bfb72264075930841bfe7c7060659a81bf5daa
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/tr/trunk/package.nix | 6 +++---
+ pkgs/by-name/te/terraform-ls/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/tr/trunk/package.nix b/pkgs/by-name/tr/trunk/package.nix
-index 47a2e63112e1..abda881970ae 100644
---- a/pkgs/by-name/tr/trunk/package.nix
-+++ b/pkgs/by-name/tr/trunk/package.nix
-@@ -8,13 +8,13 @@
+diff --git a/pkgs/by-name/te/terraform-ls/package.nix b/pkgs/by-name/te/terraform-ls/package.nix
+index 4a1995df9445..ca0531e334f1 100644
+--- a/pkgs/by-name/te/terraform-ls/package.nix
++++ b/pkgs/by-name/te/terraform-ls/package.nix
+@@ -6,16 +6,16 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "trunk";
--  version = "0.21.4";
-+  version = "0.21.5";
+ buildGoModule rec {
+   pname = "terraform-ls";
+-  version = "0.36.2";
++  version = "0.36.3";
  
    src = fetchFromGitHub {
-     owner = "trunk-rs";
-     repo = "trunk";
+     owner = "hashicorp";
+     repo = pname;
      rev = "v${version}";
--    hash = "sha256-tU0Xob0dS1+rrfRVitwOe0K1AG05LHlGPHhFL0yOjxM=";
-+    hash = "sha256-AHW686xPGCMLISrOLLfDR5g+2XpMJ+zfmWGn3fMfKbA=";
+-    hash = "sha256-XihFvQZQ+cJrFd9ly9mDVcXUDBXwndd796bterxaaAQ=";
++    hash = "sha256-bn4eDAR3fYioT2kB7Hp0zP1190FMFAJ1L5lYFUUwhWk=";
    };
  
-   nativeBuildInputs = [ pkg-config ];
-@@ -22,7 +22,7 @@ rustPlatform.buildRustPackage rec {
-   # requires network
-   checkFlags = [ "--skip=tools::tests::download_and_install_binaries" ];
+-  vendorHash = "sha256-/ZlWx8/6eJfoiCl6yOtotoju2LVPP6YHqjk+5WE7jzQ=";
++  vendorHash = "sha256-Qx18IisnEt0xr6Mb0nxjRp+ORu5xbmSJKrRCgRJFlbc=";
  
--  cargoHash = "sha256-iuxACtr91qWzojKWaieAd6kk/q9j5JSD1Fa50oCKogA=";
-+  cargoHash = "sha256-m09ZV0Z4bNyAfO6XNiDKyqMeqv2/tx4vpQnWlesCW2A=";
- 
-   meta = with lib; {
-     homepage = "https://github.com/trunk-rs/trunk";
+   ldflags = [
+     "-s"

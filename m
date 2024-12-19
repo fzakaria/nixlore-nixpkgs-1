@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go_1_24: init at 1.24rc1
-Date: Thu, 19 Dec 2024 22:46:22 +0000
-Message-ID: <365046.merged.1734648382@nixpkgs.nixlore.dev>
-In-Reply-To: <365046@nixpkgs.nixlore.dev>
-References: <365046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencolorio: 2.4.0 -> 2.4.1
+Date: Thu, 19 Dec 2024 23:10:33 +0000
+Message-ID: <364779.c2555931523@nixpkgs.nixlore.dev>
+In-Reply-To: <364779@nixpkgs.nixlore.dev>
+References: <364779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365046
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364779#issuecomment-2555931523
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 78bfef8ddaa9befda2253153d18219a5e1b1fad5.
+@ofborg build krita

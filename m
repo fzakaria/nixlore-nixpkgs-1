@@ -1,15 +1,17 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "wentasah" <wentasah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprlock: 0.5.0 -> 0.6.0
-Date: Thu, 19 Dec 2024 16:02:09 +0000
-Message-ID: <366379.merged.1734624129@nixpkgs.nixlore.dev>
-In-Reply-To: <366379@nixpkgs.nixlore.dev>
-References: <366379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastddsgen: 4.0.2 -> 4.0.3
+Date: Thu, 19 Dec 2024 16:09:58 +0000
+Message-ID: <366391.r2515409831@nixpkgs.nixlore.dev>
+In-Reply-To: <366391@nixpkgs.nixlore.dev>
+References: <366391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366379
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366391#pullrequestreview-2515409831
+X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e416c02138af1171ca8f9971e239c2fec81d4b4f.
+Approved.
+
+Reviewed-by: wentasah <wentasah@users.noreply.github.com>

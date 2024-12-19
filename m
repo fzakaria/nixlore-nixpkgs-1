@@ -1,18 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "edwtjo" <edwtjo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python312Packages.{jax,jaxlib}: 0.4.28 -> 0.4.38; use jaxlib-bin by default
-Date: Thu, 19 Dec 2024 14:37:38 +0000
-Message-ID: <363130.c2554350140@nixpkgs.nixlore.dev>
-In-Reply-To: <363130@nixpkgs.nixlore.dev>
-References: <363130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nvidia: add nvidia_dc_565 drivers
+Date: Thu, 19 Dec 2024 16:53:02 +0000
+Message-ID: <363367.c2555071920@nixpkgs.nixlore.dev>
+In-Reply-To: <363367@nixpkgs.nixlore.dev>
+References: <363367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363130#issuecomment-2554350140
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363367#issuecomment-2555071920
+X-GitHub-Login: edwtjo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I had been away from home for a while on business, and I was sick in bed.
-> Let's clean up the task.
-
-Oh sorry to hear that. I hope that you will feel better soon :)
+All checks have been passed, both maintainers approve on the changes, bundled services tested in datacenter.

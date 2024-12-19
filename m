@@ -1,42 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] python312Packages.linode-api: 5.22.0 -> 5.25.0
-Date: Thu, 19 Dec 2024 12:46:47 +0000
-Message-ID: <366521.patch.304aca53888f@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] apk-tools: 2.14.5 -> 2.14.7
+Date: Thu, 19 Dec 2024 12:46:48 +0000
+Message-ID: <366521.patch.0bcffe70b7d7@nixpkgs.nixlore.dev>
 In-Reply-To: <366521@nixpkgs.nixlore.dev>
 References: <366521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366521/commits/304aca53888f4d5a22de1c304f8210892657e929
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366521/commits/0bcffe70b7d7b5662f8e8b748cfcafd054c2758f
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/linode-api/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/package-management/apk-tools/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/linode-api/default.nix b/pkgs/development/python-modules/linode-api/default.nix
-index e98a78f9bc1d..86114e43b097 100644
---- a/pkgs/development/python-modules/linode-api/default.nix
-+++ b/pkgs/development/python-modules/linode-api/default.nix
-@@ -14,7 +14,7 @@
+diff --git a/pkgs/tools/package-management/apk-tools/default.nix b/pkgs/tools/package-management/apk-tools/default.nix
+index f289ff36f7a0..1384f1ed9ace 100644
+--- a/pkgs/tools/package-management/apk-tools/default.nix
++++ b/pkgs/tools/package-management/apk-tools/default.nix
+@@ -4,14 +4,14 @@
  
- buildPythonPackage rec {
-   pname = "linode-api";
--  version = "5.22.0";
-+  version = "5.25.0";
-   pyproject = true;
+ stdenv.mkDerivation rec {
+   pname = "apk-tools";
+-  version = "2.14.5";
++  version = "2.14.7";
  
-   disabled = pythonOlder "3.6";
-@@ -23,8 +23,8 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "linode";
-     repo = "python-linode-api";
--    rev = "refs/tags/v${version}";
--    hash = "sha256-f9v9xhlOfSCKEWHmzi/tpoMIXccGwA6isoAAIZOf3r4=";
-+    tag = "v${version}";
-+    hash = "sha256-rEBMZft4o7R2e0N7x1ZEaCisRmhKggMbZWdtDvraoD0=";
+   src = fetchFromGitLab {
+     domain = "gitlab.alpinelinux.org";
+     owner = "alpine";
+     repo = "apk-tools";
+     rev = "v${version}";
+-    sha256 = "sha256-GtWwLQoN0106uErEDjPrwlz8pmOKdV3OrtfisFhGqoY=";
++    sha256 = "sha256-4MA+wP8G1Qbv8mbzx1R0eFG7gbwUAfSAFJZ6ulrBHUY=";
    };
  
-   nativeBuildInputs = [ setuptools ];
+   nativeBuildInputs = [ pkg-config scdoc ]

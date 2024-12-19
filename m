@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.tesla-fleet-api: 0.8.5 -> 0.9.0
-Date: Thu, 19 Dec 2024 08:06:23 +0000
-Message-ID: <365618.closed.1734595583@nixpkgs.nixlore.dev>
-In-Reply-To: <365618@nixpkgs.nixlore.dev>
-References: <365618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cosmic-launcher: 1.0.0-alpha.1 -> 1.0.0-alpha.4
+Date: Thu, 19 Dec 2024 08:55:40 +0000
+Message-ID: <365877.merged.1734598540@nixpkgs.nixlore.dev>
+In-Reply-To: <365877@nixpkgs.nixlore.dev>
+References: <365877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365618
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365877
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 9f33fab93e379adc8b3388792a4ace2f8b0a9fa7.

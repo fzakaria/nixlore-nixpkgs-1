@@ -1,15 +1,15 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos: Replace custom cfg format handling with `pkgs.formats`
-Date: Thu, 12 Dec 2024 18:41:52 +0000
-Message-ID: <314933.c2539757538@nixpkgs.nixlore.dev>
-In-Reply-To: <314933@nixpkgs.nixlore.dev>
-References: <314933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openlp: init at 3.1.2
+Date: Thu, 19 Dec 2024 03:17:28 +0000
+Message-ID: <314882.closed.1734578248@nixpkgs.nixlore.dev>
+In-Reply-To: <314882@nixpkgs.nixlore.dev>
+References: <314882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314933#issuecomment-2539757538
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314882
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test influxdb
+Closed without merging.

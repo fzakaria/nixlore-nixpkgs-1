@@ -1,12 +1,12 @@
 From: "jljox" <jljox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] upbound: 0.34.0 -> 0.35.3
-Date: Thu, 19 Dec 2024 01:58:07 +0000
-Message-ID: <356864.rc1891036516@nixpkgs.nixlore.dev>
-In-Reply-To: <356864.rc1890217586@nixpkgs.nixlore.dev>
-References: <356864@nixpkgs.nixlore.dev> <356864.rc1890217586@nixpkgs.nixlore.dev>
+Date: Thu, 19 Dec 2024 01:58:44 +0000
+Message-ID: <356864.rc1891036858@nixpkgs.nixlore.dev>
+In-Reply-To: <356864.rc1890218160@nixpkgs.nixlore.dev>
+References: <356864@nixpkgs.nixlore.dev> <356864.rc1890218160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356864#discussion_r1891036516
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356864#discussion_r1891036858
 X-GitHub-Login: jljox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,7 +14,14 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/up/upbound/package-common.nix b/pkgs/by-name/up/upbound/package-common.nix
 > @@ -0,0 +1,81 @@
-> +{
-> +  system ? builtins.currentSystem,
+> [...]
+> +
+> +  versionCheckProgramArg = "version";
+> +
+> +  nativeInstallCheckInputs = [
+> +    versionCheckHook
+> +  ];
+> +
+> +  doCheck = !(with stdenvNoCC; isDarwin && isAarch64); # turning off tests in this case as ofBorg does not ternimate waiting for a builder
 
-Agreed, done. :)
+OK 👍 cheers

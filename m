@@ -1,57 +1,29 @@
-From: "kwinz" <kwinz@users.noreply.github.com>
+From: "newAM" <newAM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rustdesk-server: Maintainer emails not working
-Date: Thu, 19 Dec 2024 20:03:50 +0000
-Message-ID: <366542.c2555677182@nixpkgs.nixlore.dev>
-In-Reply-To: <366542@nixpkgs.nixlore.dev>
-References: <366542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.flake8-bugbear: 24.10.31 -> 24.12.12
+Date: Thu, 19 Dec 2024 20:17:10 +0000
+Message-ID: <366406.c2555698382@nixpkgs.nixlore.dev>
+In-Reply-To: <366406@nixpkgs.nixlore.dev>
+References: <366406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/366542#issuecomment-2555677182
-X-GitHub-Login: kwinz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366406#issuecomment-2555698382
+X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So what is the proper way to report issues with this derivation's metadata, such as when the supposed maintainer email address' inbox simply doesn't exist?
+## `nixpkgs-review` result
 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-From the public nix-env record:
+Command: `nixpkgs-review pr 366406`
 
-```
- nix-env -qaP rustdesk-server --meta --json
-{
-  "nixos.rustdesk-server": {
-[...]
-      "maintainers": [
-        {
-          "email": "me@gaelreyrol.dev",
-          "github": "gaelreyrol",
-          "githubId": 498465,
-          "keys": [
-            {
-              "fingerprint": "3492 D8FA ACFF 4C5F A56E  50B7 DFB9 B69A 2C42 7F61"
-            }
-          ],
-          "matrix": "@Zevran:matrix.org",
-          "name": "Gaël Reyrol"
-        },
-        {
-          "email": "43ngvg@masqt.com",
-          "github": "tjni",
-          "githubId": 3806110,
-          "keys": [
-            {
-              "fingerprint": "4384 B8E1 299F C028 1641  7B8F EC30 EFBE FA7E 84A4"
-            }
-          ],
-          "matrix": "@tni:matrix.org",
-          "name": "Theodore Ni"
-        }
-      ],
-[...]
-}
-```
+---
+### `x86_64-linux`
 
-There is no 43ngvg@masqt.com : `DNS Error: DNS type 'mx' lookup of masqt.com responded with code SERVFAIL`
+  :white_check_mark: 4 packages built:
 
-Sorry for taking your time, I tried to resolve this over Matrix chat before but didn't receive any replies.
+- python311Packages.flake8-bugbear
+- python311Packages.flake8-bugbear.dist
+- python312Packages.flake8-bugbear
+- python312Packages.flake8-bugbear.dist

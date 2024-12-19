@@ -1,41 +1,47 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.rasterio: 1.4.2 -> 1.4.3
-Date: Thu, 19 Dec 2024 13:00:43 +0000
-Message-ID: <362893.c2553835388@nixpkgs.nixlore.dev>
-In-Reply-To: <362893@nixpkgs.nixlore.dev>
-References: <362893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker-buildx: 0.18.0 -> 0.19.3
+Date: Thu, 19 Dec 2024 19:41:54 +0000
+Message-ID: <363027.c2555640860@nixpkgs.nixlore.dev>
+In-Reply-To: <363027@nixpkgs.nixlore.dev>
+References: <363027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362893#issuecomment-2553835388
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363027#issuecomment-2555640860
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 362893` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+## `nixpkgs-review` result
 
-  4 packages marked as broken and skipped:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-- python311Packages.rio-tiler
-- python311Packages.rio-tiler.dist
-- python312Packages.rio-tiler
-- python312Packages.rio-tiler.dist
+Command: `nixpkgs-review pr 363027`
 
-  16 packages built:
+---
+### `aarch64-darwin`
 
-- python311Packages.morecantile
-- python311Packages.morecantile.dist
-- python311Packages.osmnx
-- python311Packages.osmnx.dist
-- python311Packages.rasterio
-- python311Packages.rasterio.dist
-- python311Packages.rioxarray
-- python311Packages.rioxarray.dist
-- python312Packages.morecantile
-- python312Packages.morecantile.dist
-- python312Packages.osmnx
-- python312Packages.osmnx.dist
-- python312Packages.rasterio
-- python312Packages.rasterio.dist
-- python312Packages.rioxarray
-- python312Packages.rioxarray.dist
+  :fast_forward: 1 package marked as broken and skipped:
+
+- docker_24
+
+  :x: 1 package failed to build:
+
+- tests.devShellTools.nixos
+
+  :white_check_mark: 14 packages built:
+
+- airlift
+- airlift.dist
+- devcontainer
+- docker (docker-client ,docker_27)
+- docker-buildx
+- docker-gc
+- docker-sbom
+- docker_25
+- docker_26
+- fn-cli
+- python311Packages.jupyter-repo2docker
+- python311Packages.jupyter-repo2docker.dist
+- python312Packages.jupyter-repo2docker
+- python312Packages.jupyter-repo2docker.dist

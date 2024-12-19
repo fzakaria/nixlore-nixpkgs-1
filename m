@@ -1,17 +1,17 @@
-From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nuget-to-json: fix tools not being added to the lockfile
-Date: Thu, 19 Dec 2024 15:30:24 +0000
-Message-ID: <366574.c2554634405@nixpkgs.nixlore.dev>
-In-Reply-To: <366574@nixpkgs.nixlore.dev>
-References: <366574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tfproviderdocs: init at 0.12.1
+Date: Thu, 19 Dec 2024 15:31:56 +0000
+Message-ID: <366576.c2554642449@nixpkgs.nixlore.dev>
+In-Reply-To: <366576@nixpkgs.nixlore.dev>
+References: <366576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366574#issuecomment-2554634405
-X-GitHub-Login: GGG-KILLER
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366576#issuecomment-2554642449
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `maintainers/scripts/update-dotnet-lockfiles.nix` to look for other problems like this
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-It's what I'm doing currently. There doesn't seem to be any other problems left.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4979

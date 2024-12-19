@@ -1,46 +1,77 @@
-From: "justDeeevin" <justDeeevin@users.noreply.github.com>
+From: "Devin Droddy" <devin.droddy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ashell: init at 0.3.1
-Date: Thu, 19 Dec 2024 17:57:49 +0000
-Message-ID: <366601@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ashell: init at 0.3.1
+Date: Thu, 19 Dec 2024 17:57:50 +0000
+Message-ID: <366601.patch.66cd5f891b85@nixpkgs.nixlore.dev>
+In-Reply-To: <366601@nixpkgs.nixlore.dev>
+References: <366601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366601
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366601/commits/66cd5f891b8519385f6c7feac3343e3f9beeacf0
 X-GitHub-Login: justDeeevin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds ashell, a batteries-included status bar for Hyprland.
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/as/ashell/package.nix | 52 ++++++++++++++++++++++++++++++
+ 1 file changed, 52 insertions(+)
+ create mode 100644 pkgs/by-name/as/ashell/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/366601
-base-commit: bf053849ddd1a86e64b60159ec42a9a137d4b709
+diff --git a/pkgs/by-name/as/ashell/package.nix b/pkgs/by-name/as/ashell/package.nix
+new file mode 100644
+index 000000000000..938cec3f7612
+--- /dev/null
++++ b/pkgs/by-name/as/ashell/package.nix
+@@ -0,0 +1,52 @@
++{
++  fetchFromGitHub,
++  lib,
++  rustPlatform,
++  autoPatchelfHook,
++  pkg-config,
++  libxkbcommon,
++  libGL,
++  pipewire,
++  libpulseaudio,
++  wayland,
++}:
++rustPlatform.buildRustPackage rec {
++  pname = "ashell";
++  version = "0.3.1";
++
++  src = fetchFromGitHub {
++    owner = "MalpenZibo";
++    repo = "ashell";
++    tag = version;
++    hash = "sha256-QZe67kjyHzJkZFoAOQhntYsHvvuM6L1y2wtGYTwizd4=";
++  };
++
++  useFetchCargoVendor = true;
++  cargoHash = "sha256-iFg+xcdb0cMrrxmGr6VvbuD00eVknIlZeB7B7A1l4EI=";
++
++  nativeBuildInputs = [
++    pkg-config
++    autoPatchelfHook
++  ];
++
++  runtimeDependencies = [
++    wayland
++    libGL
++  ];
++
++  buildInputs = [
++    libpulseaudio
++    rustPlatform.bindgenHook
++    libxkbcommon
++    pipewire
++  ] ++ runtimeDependencies;
++
++  meta = {
++    description = "Ready to go Wayland status bar for Hyprland";
++    homepage = "https://github.com/MalpenZibo/ashell";
++    license = lib.licenses.mit;
++    mainProgram = "ashell";
++    maintainers = with lib.maintainers; [ justdeeevin ];
++    platforms = lib.platforms.linux;
++  };
++}

@@ -1,42 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] weaviate: 1.28.0 -> 1.28.2
-Date: Thu, 19 Dec 2024 12:46:58 +0000
-Message-ID: <366521.patch.39a3cf0bab47@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] clusterctl: 1.9.0 -> 1.9.2
+Date: Thu, 19 Dec 2024 12:46:59 +0000
+Message-ID: <366521.patch.6314893899de@nixpkgs.nixlore.dev>
 In-Reply-To: <366521@nixpkgs.nixlore.dev>
 References: <366521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366521/commits/39a3cf0bab47848e7d70dbf7ae68e36c97a86f22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366521/commits/6314893899dea79c294fe312c94867ed265a1170
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/we/weaviate/package.nix | 6 +++---
+ pkgs/by-name/cl/clusterctl/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/we/weaviate/package.nix b/pkgs/by-name/we/weaviate/package.nix
-index f3d72dd53b6e..2eee886bc729 100644
---- a/pkgs/by-name/we/weaviate/package.nix
-+++ b/pkgs/by-name/we/weaviate/package.nix
-@@ -6,16 +6,16 @@
+diff --git a/pkgs/by-name/cl/clusterctl/package.nix b/pkgs/by-name/cl/clusterctl/package.nix
+index 0e51c630ad7c..9b6604c8c52c 100644
+--- a/pkgs/by-name/cl/clusterctl/package.nix
++++ b/pkgs/by-name/cl/clusterctl/package.nix
+@@ -9,16 +9,16 @@
  
  buildGoModule rec {
-   pname = "weaviate";
--  version = "1.28.0";
-+  version = "1.28.2";
+   pname = "clusterctl";
+-  version = "1.9.0";
++  version = "1.9.2";
  
    src = fetchFromGitHub {
-     owner = "weaviate";
-     repo = "weaviate";
+     owner = "kubernetes-sigs";
+     repo = "cluster-api";
      rev = "v${version}";
--    hash = "sha256-HSBgsnjkkWie1hjo3WlZmh3InLnUz+8f7FhRMfRFpeU=";
-+    hash = "sha256-yIa8AHyoT1z/M/tyPtlNtSMgOhU3XyWtw9OsqrDjO7A=";
+-    hash = "sha256-ENbNgstu+YsNESJ2RsJri3B4zO8UI3Dt60/8AFgsxn8=";
++    hash = "sha256-H86EkdGmzvQDGC/a+J6ISB0aYkJabBjE2P6Ab5FRlv4=";
    };
  
--  vendorHash = "sha256-A6Ikxy+zrAgy617ldtj4BkIFN/KiiEgjMb0ZNG6mVrs=";
-+  vendorHash = "sha256-u1pfPsc1NuzONyuXPVNO5UcA6vekChnBkLT3MHa2xcc=";
+-  vendorHash = "sha256-rjo8fwUAnVDM7XvY31I5z6RMRSrNSur6wH7NfGTIdcc=";
++  vendorHash = "sha256-JSWk6FgjWnDcVmp/9+M0x7QsiX08QtIOn5RRifjs2mI=";
  
-   subPackages = [ "cmd/weaviate-server" ];
+   subPackages = [ "cmd/clusterctl" ];
  

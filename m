@@ -1,39 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sheeeng" <sheeeng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] unit: 1.33.0 -> 1.34.0
-Date: Thu, 19 Dec 2024 15:38:09 +0000
-Message-ID: <366580.patch.c7de47ed5675@nixpkgs.nixlore.dev>
-In-Reply-To: <366580@nixpkgs.nixlore.dev>
-References: <366580@nixpkgs.nixlore.dev>
+Subject: firefox on darwin pulls in pipewire, causes eval error
+Date: Thu, 19 Dec 2024 15:40:15 +0000
+Message-ID: <366581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366580/commits/c7de47ed56754dbf995d1389066326a962647bc2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/366581
+X-GitHub-Login: sheeeng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/un/unit/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Describe the bug
+```text
+ error: Package ‘pipewire-1.2.6’ in /nix/store/6zgbbqlr7nnfxpzkyj7fsl4fpg89jbw0-source/pkgs/development/libraries/pipewire/default.nix:223 is not available on the requested hostPlatform:
+hostPlatform.config = "aarch64-apple-darwin"
+```
+## Steps To Reproduce
+```nix
+{ pkgs, ... }:
+{
+  config = {
+    programs.firefox = {
+      enable = true; # https://nix-community.github.io/home-manager/options.xhtml#opt-programs.firefox.enable
+    };
+  };
+}
+```
+## Expected behavior
 
-diff --git a/pkgs/by-name/un/unit/package.nix b/pkgs/by-name/un/unit/package.nix
-index 94247dc399bb..77bd7158fa0f 100644
---- a/pkgs/by-name/un/unit/package.nix
-+++ b/pkgs/by-name/un/unit/package.nix
-@@ -40,14 +40,14 @@ let
-   inherit (lib) optional optionals optionalString;
- in
- stdenv.mkDerivation rec {
--  version = "1.33.0";
-+  version = "1.34.0";
-   pname = "unit";
- 
-   src = fetchFromGitHub {
-     owner = "nginx";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-Q3RXhWI9+G7oUnHYtVK6WZ9s7eIkQ+yPmdqbjWyatTE=";
-+    sha256 = "sha256-M1Fe/jS+u2cXMjIyCbvrBX37LM6Q3xPib9Uywxp7QCI=";
-   };
- 
-   nativeBuildInputs = [ which ];
+The code should enable Firefox.
+
+## Screenshots
+
+## Additional context
+
+## Metadata
+```console
+$ nix-shell --packages nix-info --run "nix-info --markdown"
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 24.1.0, macOS 15.1.1`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.24.10`
+ - nixpkgs: `/nix/store/9bdl6wa2qck3q0f7l892plk5lwy3pvx1-source`
+```
+## Notify maintainers
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/366581

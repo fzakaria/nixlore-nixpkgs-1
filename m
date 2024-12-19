@@ -1,70 +1,53 @@
-From: "greg-hellings" <greg-hellings@users.noreply.github.com>
+From: "avanderbergh" <avanderbergh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: pkgsCross.ucrtAarch64.zlib
-Date: Thu, 19 Dec 2024 04:58:59 +0000
-Message-ID: <366427@nixpkgs.nixlore.dev>
+Subject: expressvpn service not starting
+Date: Thu, 19 Dec 2024 05:17:00 +0000
+Message-ID: <366428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/366427
-X-GitHub-Login: greg-hellings
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/366428
+X-GitHub-Login: avanderbergh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+
+## Describe the bug
+
+The expressvpn service fails to start.
 
 ## Steps To Reproduce
 
 Steps to reproduce the behavior:
 
-1. `nix build "nixpkgs#pkgsCross.ucrtAarch64.zlib"
+1. Enable `services.expressvpn.enable`
 
-## Build log
+## Expected behavior
 
-Build Log
-```
-       last 25 log lines:
-       > Running phase: unpackPhase
-       > unpacking source archive /nix/store/n22iqgfwr3jr08f9hl4140y3sqmrzf2z-zlib-1.3.1.tar.gz
-       > source root is zlib-1.3.1
-       > setting SOURCE_DATE_EPOCH to timestamp 1705948357 of file zlib-1.3.1/zutil.h
-       > Running phase: patchPhase
-       > Running phase: updateAutotoolsGnuConfigScriptsPhase
-       > Running phase: updateAutotoolsGnuConfigScriptsPhase
-       > Running phase: buildPhase
-       > build flags: -j32 SHELL=/nix/store/p6k7xp1lsfmbdd731mlglrdj2d66mr82-bash-5.2p37/bin/bash PREFIX=aarch64-w64-mingw32- -f win32/Makefile.gcc SHARED_MODE=1
-       > aarch64-w64-mingw32-gcc  -O3 -Wall -c -o adler32.o adler32.c
-       > aarch64-w64-mingw32-gcc  -O3 -Wall -c -o compress.o compress.c
-       > aarch64-w64-mingw32-gcc  -O3 -Wall -c -o crc32.o crc32.c
-       > aarch64-w64-mingw32-gcc  -O3 -Wall -c -o deflate.o deflate.c
-       > /nix/store/p6k7xp1lsfmbdd731mlglrdj2d66mr82-bash-5.2p37/bin/bash: line 1: aarch64-w64-mingw32-gcc: command not found
-       > aarch64-w64-mingw32-gcc  -O3 -Wall -c -o gzclose.o gzclose.c
-       > /nix/store/p6k7xp1lsfmbdd731mlglrdj2d66mr82-bash-5.2p37/bin/bash: line 1: aarch64-w64-mingw32-gcc: command not found
-       > make: *** [win32/Makefile.gcc:80: adler32.o] Error 127
-       > make: *** Waiting for unfinished jobs....
-       > make: *** [win32/Makefile.gcc:80: compress.o] Error 127
-       > /nix/store/p6k7xp1lsfmbdd731mlglrdj2d66mr82-bash-5.2p37/bin/bash: line 1: aarch64-w64-mingw32-gcc: command not found
-       > /nix/store/p6k7xp1lsfmbdd731mlglrdj2d66mr82-bash-5.2p37/bin/bash: line 1: aarch64-w64-mingw32-gcc: command not found
-       > make: *** [win32/Makefile.gcc:80: crc32.o] Error 127
-       > make: *** [win32/Makefile.gcc:80: deflate.o] Error 127
-       > /nix/store/p6k7xp1lsfmbdd731mlglrdj2d66mr82-bash-5.2p37/bin/bash: line 1: aarch64-w64-mingw32-gcc: command not found
-       > make: *** [win32/Makefile.gcc:80: gzclose.o] Error 127
-       For full logs, run 'nix log /nix/store/py1n91rixi20vgzrx89ykp47b3a3pzdy-zlib-aarch64-w64-mingw32-1.3.1.drv'.
-```
+The service starts
+
+## Screenshots
+
 ## Additional context
 
-The cause of the problem is relatively straightforward and obvious. Zlib currently only supports building on Window with Borland, GCC, and MSVC. The zlib build has the following conditional in it:
+Here's the output:
 ```
-    ++ lib.optionals stdenv.hostPlatform.isMinGW [
-      "-f"
-      "win32/Makefile.gcc"
-    ]
+cp: cannot stat '/host/etc/resolv.conf': No such file or directory
+/etc/ OPEN ld.so.cache
+cp: cannot create regular file '/host/etc/resolv.conf': No such file or directory
+/etc/ CLOSE_NOWRITE,CLOSE ld.so.cache
+cp: cannot create regular file '/host/etc/resolv.conf': No such file or directory
 ```
-which calls the zlib build file for Windows. This has hard-coded into it that it leverages `CC = $(PREFIX)gcc`.
-
 ## Metadata
 
-Tested at commit 1b5f3af7041f
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.66, NixOS, 25.05 (Warbler), 25.05.20241217.d3c42f1`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.11`
+ - nixpkgs: `/nix/store/6zgbbqlr7nnfxpzkyj7fsl4fpg89jbw0-source`
 
 ## Notify maintainers
 
+@Yureien
 ---
 
 Note for maintainers: Please tag this issue in your PR.
@@ -77,4 +60,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/366427
+GitHub: https://github.com/NixOS/nixpkgs/issues/366428

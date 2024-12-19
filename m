@@ -1,51 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.django-pgactivity: 1.7.0 -> 1.7.1
-Date: Thu, 19 Dec 2024 07:25:41 +0000
-Message-ID: <366447.patch.514b5ddc4e82@nixpkgs.nixlore.dev>
-In-Reply-To: <366447@nixpkgs.nixlore.dev>
-References: <366447@nixpkgs.nixlore.dev>
+Subject: Re: nvidia-container-toolkit: Some cuda libraries do not work without extra LD_LIBRARY_PATH
+Date: Thu, 19 Dec 2024 07:27:23 +0000
+Message-ID: <366109.c2552963539@nixpkgs.nixlore.dev>
+In-Reply-To: <366109@nixpkgs.nixlore.dev>
+References: <366109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366447/commits/514b5ddc4e8237c102942ffd43bc5c3182df07a1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/366109#issuecomment-2552963539
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/django-pgactivity/default.nix       | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+> Apologies, I should have specified that I did use (I think!) CDI
 
-diff --git a/pkgs/development/python-modules/django-pgactivity/default.nix b/pkgs/development/python-modules/django-pgactivity/default.nix
-index 7438dd381025..db2044f9b565 100644
---- a/pkgs/development/python-modules/django-pgactivity/default.nix
-+++ b/pkgs/development/python-modules/django-pgactivity/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "django-pgactivity";
--  version = "1.7.0";
-+  version = "1.7.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
--    owner = "Opus10";
-+    owner = "AmbitionEng";
-     repo = "django-pgactivity";
-     tag = version;
--    hash = "sha256-XJDnNMhkoaRQBVsAdDqnFjOobUHi/RaMQZJnI61MuVI=";
-+    hash = "sha256-PDJJf0PI5aqFn1HODv6wRSgTCr9ajfpPSDCB8twrFcQ=";
-   };
- 
-   build-system = [ poetry-core ];
-@@ -30,8 +30,8 @@ buildPythonPackage rec {
- 
-   meta = {
-     description = "View, filter, and kill Postgres queries";
--    homepage = "https://github.com/Opus10/django-pgactivity";
--    changelog = "https://github.com/Opus10/django-pgactivity/blob/${version}/CHANGELOG.md";
-+    homepage = "https://github.com/AmbitionEng/django-pgactivity";
-+    changelog = "https://github.com/AmbitionEng/django-pgactivity/blob/${version}/CHANGELOG.md";
-     license = lib.licenses.bsd3;
-     maintainers = with lib.maintainers; [ jopejoe1 ];
-   };
+Can you share your NixOS configuration? If you have `/var/run/cdi/nvidia-container-toolkit.json` in your system and it contains a valid JSON, it means the CDI specs are being generated correctly.
+
+If you have [virtualisation.docker.enableNvidia](https://search.nixos.org/options?channel=24.11&from=0&size=50&sort=relevance&type=packages&query=enableNvidia) enabled in your configuration, disable it, so that you get rid of the runtime wrappers. You can also clean up your docker compose removing the environment variables that apply to them:
+```yaml
+  celery-gpu: &celery-gpu
+    <<: *app
+    environment:
+      - KRAKEN_TRAINING_DEVICE=cuda:0
+    command: "celery -A escriptorium worker -l INFO -E -Ofair --prefetch-multiplier 1 -Q gpu -c 1 --max-tasks-per-child=1"
+    shm_size: '3gb'
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: cdi
+              device_ids:
+                - nvidia.com/gpu=all
+```
+> By the way, is this CDI approach NixOS independent? I.e. is the above docker-compose definition something one might reasonably try to upstream?
+
+CDI is a spec being pushed by some vendors and some like Nvidia implement it, it's certainly NixOS independent. However, we need to tweak some things here and there because of how NixOS works.
+
+I'd say it would be fine to try to upstream it, specifically the device IDs in your case is a very common one generated always by the Nvidia tooling `nvidia.com/gpu=all`, so that should not be a problem in that sense from my POV, but up to the project documentation team.

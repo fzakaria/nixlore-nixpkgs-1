@@ -1,60 +1,45 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/ntpd: permission denied error
-Date: Thu, 19 Dec 2024 09:50:35 +0000
-Message-ID: <366475@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] softmaker-office-nx: init at 1218
+Date: Thu, 19 Dec 2024 09:56:26 +0000
+Message-ID: <366476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/366475
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366476
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Describe the bug
+## Things done
 
-My `journalctl` reports every couple of hours:
-```
-ntpd[1158]: frequency file /var/lib/ntp/ntp.drift.TEMP: Permission denied
-```
-It doesn't give the error immediately when starting up but at integer intervals of an hour some time after that.
-
-The `/var/lib/ntp` directory exists, but is owned by `root:root` and does not have write permissions for anyone but the `root` user.
-The `ntpd` process is run by user `ntp`.
-
-Note, my root partition gets reset after every reboot, so `/var/lib` and anything below it is freshly created.
-
-## Steps To Reproduce
-
-Have `services.ntp.enable = true;` with `nixpkgs` at https://github.com/NixOS/nixpkgs/commits/d3c42f187194c26d9f0309a8ecc469d6c878ce33, although I only noticed this just now and looking back through the logs it starts happening from October 28 onwards.
-
-## Expected behavior
-
-`ntpd` can create its required files.
-
-## Metadata
-```
- - system: `"aarch64-linux"`
- - host os: `Linux 6.6.51, NixOS, 25.05 (Warbler), 25.05.20241217.d3c42f1`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.24.11`
- - channels(root): `""`
- - nixpkgs: `/etc/nixpkgs`
-```
-## Notify maintainers
-
-@pyrox0, given the timing and the symptoms, I suspect https://github.com/NixOS/nixpkgs/pull/349633 might be related?
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/366475
+GitHub: https://github.com/NixOS/nixpkgs/pull/366476
+base-commit: 5e0d4f31a0c819e3f760761f629ebe61e6186df7

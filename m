@@ -1,62 +1,54 @@
-From: "William G Underwood" <42812654+WGUNDERWOOD@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] tex-fmt: 0.4.7 -> 0.5.1
-Date: Thu, 19 Dec 2024 12:47:35 +0000
-Message-ID: <366521.patch.1a056e8bfe1d@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] babashka-unwrapped: 1.12.195 -> 1.12.196
+Date: Thu, 19 Dec 2024 12:47:36 +0000
+Message-ID: <366521.patch.091abbd4c2fa@nixpkgs.nixlore.dev>
 In-Reply-To: <366521@nixpkgs.nixlore.dev>
 References: <366521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366521/commits/1a056e8bfe1db4d3045414dc6e732a96f6579d58
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366521/commits/091abbd4c2fabcd78e1e511036b7a54be21797fe
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/te/tex-fmt/package.nix | 18 +++++++++++++++---
- 1 file changed, 15 insertions(+), 3 deletions(-)
+ pkgs/development/interpreters/babashka/clojure-tools.nix | 4 ++--
+ pkgs/development/interpreters/babashka/default.nix       | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/te/tex-fmt/package.nix b/pkgs/by-name/te/tex-fmt/package.nix
-index f1a44bfda5fc..8a48ffb6f6f3 100644
---- a/pkgs/by-name/te/tex-fmt/package.nix
-+++ b/pkgs/by-name/te/tex-fmt/package.nix
-@@ -2,24 +2,36 @@
-   lib,
-   fetchFromGitHub,
-   rustPlatform,
-+  installShellFiles,
+diff --git a/pkgs/development/interpreters/babashka/clojure-tools.nix b/pkgs/development/interpreters/babashka/clojure-tools.nix
+index 916748365ce5..adfdd5ffdfff 100644
+--- a/pkgs/development/interpreters/babashka/clojure-tools.nix
++++ b/pkgs/development/interpreters/babashka/clojure-tools.nix
+@@ -7,10 +7,10 @@
  }:
+ clojure.overrideAttrs (previousAttrs: {
+   pname = "babashka-clojure-tools";
+-  version = "1.12.0.1479";
++  version = "1.12.0.1488";
  
- rustPlatform.buildRustPackage rec {
-   pname = "tex-fmt";
--  version = "0.4.7";
-+  version = "0.5.1";
- 
-   src = fetchFromGitHub {
-     owner = "WGUNDERWOOD";
-     repo = "tex-fmt";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-jVrd3yZ07+ppsdt+8sNKX1rdmU+UiRCyx80EMXdoK54=";
-+    hash = "sha256-LeoV500tnvnvl869NXi4b4LpBvX1FclYJzYAcC0QVRo=";
+   src = fetchurl {
+     url = previousAttrs.src.url;
+-    hash = "sha256-KlFcRXVd8e3zeP36+zgCUcdzbeLbFffb5V7XKV8NKWw=";
++    hash = "sha256-vBm+ABC+8EIcJv077HvDvKCMGSgo1ZoVGEVCLcRCB0I=";
    };
+ })
+diff --git a/pkgs/development/interpreters/babashka/default.nix b/pkgs/development/interpreters/babashka/default.nix
+index 6b4bf1d04eb2..77cc9975ec10 100644
+--- a/pkgs/development/interpreters/babashka/default.nix
++++ b/pkgs/development/interpreters/babashka/default.nix
+@@ -9,11 +9,11 @@
+ let
+   babashka-unwrapped = buildGraalvmNativeImage rec {
+     pname = "babashka-unwrapped";
+-    version = "1.12.195";
++    version = "1.12.196";
  
--  cargoHash = "sha256-XQ1oEF+axp8pC6OkLlab1qI7RJeAyeSb58oChgaaS1s=";
-+  cargoHash = "sha256-jjBPGrdCJ3zk/kuIImEXkZTI5+492yekt5+iNyYhHGM=";
-+
-+  nativeBuildInputs = [ installShellFiles ];
-+
-+  postInstall = ''
-+    installManPage man/tex-fmt.1
-+    installShellCompletion \
-+      --bash completion/tex-fmt.bash \
-+      --fish completion/tex-fmt.fish \
-+      --zsh completion/_tex-fmt
-+  '';
+     src = fetchurl {
+       url = "https://github.com/babashka/babashka/releases/download/v${version}/babashka-${version}-standalone.jar";
+-      sha256 = "sha256-1bZaWg1AtStF1uuoY8Z0V4s0fMSchSTR/pTSWdEzcuw=";
++      sha256 = "sha256-11HrLQi/BYX+LqqUAN3mZx13775dzXCDFxpJP33bKQY=";
+     };
  
-   meta = {
-     description = "LaTeX formatter written in Rust";
-     homepage = "https://github.com/WGUNDERWOOD/tex-fmt";
-+    changelog = "https://github.com/WGUNDERWOOD/tex-fmt/releases/tag/v${version}";
-     license = lib.licenses.mit;
-     mainProgram = "tex-fmt";
-     maintainers = with lib.maintainers; [ wgunderwood ];
+     graalvmDrv = graalvmPackages.graalvm-ce;

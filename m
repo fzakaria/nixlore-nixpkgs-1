@@ -1,47 +1,117 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] luarocks-packages-updater: errors don't crash script
-Date: Thu, 19 Dec 2024 20:53:14 +0000
-Message-ID: <366629@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] luarocks-packages-updater: handle errors better
+Date: Thu, 19 Dec 2024 20:53:15 +0000
+Message-ID: <366629.patch.213f4d95bf5f@nixpkgs.nixlore.dev>
+In-Reply-To: <366629@nixpkgs.nixlore.dev>
+References: <366629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366629
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366629/commits/213f4d95bf5f5f23ed21c1c708c91f94c8ac2039
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Just skipping over errors when we are running updates so that we don't prevent all packages from updating when we have issues with troublesome packages.
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../lu/luarocks-packages-updater/updater.py   | 66 +++++++++++--------
+ 1 file changed, 39 insertions(+), 27 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/366629
-base-commit: dad11d4c3e8bf644d2c949350f8e8a61317b9a3b
+diff --git a/pkgs/by-name/lu/luarocks-packages-updater/updater.py b/pkgs/by-name/lu/luarocks-packages-updater/updater.py
+index e60fb0484fa1..05824c9e07d5 100755
+--- a/pkgs/by-name/lu/luarocks-packages-updater/updater.py
++++ b/pkgs/by-name/lu/luarocks-packages-updater/updater.py
+@@ -127,7 +127,7 @@ class LuaEditor(pluginupdate.Editor):
+         config: FetchConfig,
+         # TODO: implement support for adding/updating individual plugins
+         to_update: list[str] | None,
+-    ):
++        ):
+         if to_update is not None:
+             raise NotImplementedError("For now, lua updater doesn't support updating individual packages.")
+         _prefetch = generate_pkg_nix
+@@ -142,7 +142,15 @@ class LuaEditor(pluginupdate.Editor):
+             finally:
+                 pass
+ 
+-            self.generate_nix(results, output_file)
++            successful_results = [(plug, nix_expr) for plug, nix_expr, error in results if nix_expr is not None]
++            errors = [(plug, error) for plug, nix_expr, error in results if error is not None]
++
++            self.generate_nix(successful_results, output_file)
++
++            if errors:
++                log.error("The following plugins failed to update:")
++                for plug, error in errors:
++                    log.error("%s: %s", plug.name, error)
+ 
+             redirects = {}
+             return redirects
+@@ -171,39 +179,43 @@ def generate_pkg_nix(plug: LuaPlugin):
+     """
+     log.debug("Generating nix expression for %s", plug.name)
+ 
+-    cmd = ["luarocks", "nix"]
++    try:
++        cmd = ["luarocks", "nix"]
+ 
+-    if plug.maintainers:
+-        cmd.append(f"--maintainers={plug.maintainers}")
++        if plug.maintainers:
++            cmd.append(f"--maintainers={plug.maintainers}")
+ 
+-    if plug.rockspec != "":
+-        if plug.ref or plug.version:
+-            msg = "'version' and 'ref' will be ignored as the rockspec is hardcoded for package %s" % plug.name
+-            log.warning(msg)
++        if plug.rockspec != "":
++            if plug.ref or plug.version:
++                msg = "'version' and 'ref' will be ignored as the rockspec is hardcoded for package %s" % plug.name
++                log.warning(msg)
+ 
+-        log.debug("Updating from rockspec %s", plug.rockspec)
+-        cmd.append(plug.rockspec)
++            log.debug("Updating from rockspec %s", plug.rockspec)
++            cmd.append(plug.rockspec)
+ 
+-    # update the plugin from luarocks
+-    else:
+-        cmd.append(plug.name)
+-        if plug.version and plug.version != "src":
+-            cmd.append(plug.version)
++        # update the plugin from luarocks
++        else:
++            cmd.append(plug.name)
++            if plug.version and plug.version != "src":
++                cmd.append(plug.version)
+ 
+-    if plug.server != "src" and plug.server:
+-        cmd.append(f"--only-server={plug.server}")
++        if plug.server != "src" and plug.server:
++            cmd.append(f"--only-server={plug.server}")
+ 
+-    if plug.luaversion:
+-        cmd.append(f"--lua-version={plug.luaversion}")
+-        luaver = plug.luaversion.replace(".", "")
+-        if luaver := os.getenv(f"LUA_{luaver}"):
+-            cmd.append(f"--lua-dir={luaver}")
++        if plug.luaversion:
++            cmd.append(f"--lua-version={plug.luaversion}")
++            luaver = plug.luaversion.replace(".", "")
++            if luaver := os.getenv(f"LUA_{luaver}"):
++                cmd.append(f"--lua-dir={luaver}")
+ 
+-    log.debug("running %s", " ".join(cmd))
++        log.debug("running %s", " ".join(cmd))
+ 
+-    output = subprocess.check_output(cmd, text=True)
+-    output = "callPackage(" + output.strip() + ") {};\n\n"
+-    return (plug, output)
++        output = subprocess.check_output(cmd, text=True)
++        output = "callPackage(" + output.strip() + ") {};\n\n"
++        return (plug, output, None)
++    except subprocess.CalledProcessError as e:
++        log.error("Failed to generate nix expression for %s: %s", plug.name, e)
++        return (plug, None, str(e))
+ 
+ 
+ def main():

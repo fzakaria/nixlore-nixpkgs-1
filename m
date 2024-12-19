@@ -1,17 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] clang-tools: Improve wrapper script, add tests
-Date: Wed, 18 Dec 2024 14:33:41 +0000
-Message-ID: <354755.r2512014000@nixpkgs.nixlore.dev>
-In-Reply-To: <354755@nixpkgs.nixlore.dev>
-References: <354755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nosql-booster: init at 8.1.9
+Date: Thu, 19 Dec 2024 08:02:55 +0000
+Message-ID: <354798.merged.1734595375@nixpkgs.nixlore.dev>
+In-Reply-To: <354798@nixpkgs.nixlore.dev>
+References: <354798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354755#pullrequestreview-2512014000
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354798
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Can you please squash the commits and update the commit message for the new approach?  Otherwise this is quite hard to review.
+Merged into master as 3c0f3b211d875cfbe999d9e34325033fa0815ead.

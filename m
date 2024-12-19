@@ -1,35 +1,63 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "Marcus Ramberg" <marcus@means.no>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] softmaker-office: 2021.1032 -> 2024.1222
+Subject: [PATCH 1/1] clazy: fix darwin builds
 Date: Thu, 19 Dec 2024 10:04:09 +0000
-Message-ID: <366478.patch.53953bbde55d@nixpkgs.nixlore.dev>
-In-Reply-To: <366478@nixpkgs.nixlore.dev>
-References: <366478@nixpkgs.nixlore.dev>
+Message-ID: <366479.patch.62492d508971@nixpkgs.nixlore.dev>
+In-Reply-To: <366479@nixpkgs.nixlore.dev>
+References: <366479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366478/commits/53953bbde55d5b8c4a495cf3a6d2de8332024768
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366479/commits/62492d5089710443c15022c77d6a9e6579df59f1
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/office/softmaker/softmaker_office.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../tools/analysis/clazy/default.nix          | 19 +++++++++++++------
+ 1 file changed, 13 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/applications/office/softmaker/softmaker_office.nix b/pkgs/applications/office/softmaker/softmaker_office.nix
-index 85d17341f67e..8cc4bfada5c9 100644
---- a/pkgs/applications/office/softmaker/softmaker_office.nix
-+++ b/pkgs/applications/office/softmaker/softmaker_office.nix
-@@ -7,9 +7,9 @@
-   # Softmaker Office or when the upstream archive was replaced and
-   # nixpkgs is not in sync yet.
-   officeVersion ? {
--    version = "1032";
--    edition = "2021";
--    hash = "sha256-LchSqLVBdkmWJQ8hCEvtwRPgIUSDE0URKPzCkEexGbc=";
-+    version = "1222";
-+    edition = "2024";
-+    hash = "sha256-eyYBK5ZxPcBakOvXUQZIU2aftyH6PXh/rtqC/1BJhg4=";
-   },
+diff --git a/pkgs/development/tools/analysis/clazy/default.nix b/pkgs/development/tools/analysis/clazy/default.nix
+index ceaa4a8ea65a..1952ac00146c 100644
+--- a/pkgs/development/tools/analysis/clazy/default.nix
++++ b/pkgs/development/tools/analysis/clazy/default.nix
+@@ -4,6 +4,8 @@
+   fetchFromGitHub,
+   llvmPackages,
+   cmake,
++  coreutils,
++  gawk,
+   makeWrapper,
+   versionCheckHook,
+   gitUpdater,
+@@ -30,13 +32,18 @@ stdenv.mkDerivation (finalAttrs: {
+     makeWrapper
+   ];
  
-   ...
++  postPatch = ''
++    # clazy expects brew readlink on macOS, but we have the GNU version
++    substituteInPlace CMakeLists.txt --replace-fail greadlink ${coreutils}/bin/readlink
++  '';
++
+   postInstall = ''
+     wrapProgram $out/bin/clazy \
+-      --suffix PATH               : "${llvmPackages.clang}/bin/"                            \
+-      --suffix CPATH              : "$(<${llvmPackages.clang}/nix-support/libc-cflags)"     \
+-      --suffix CPATH              : "${llvmPackages.clang}/resource-root/include"           \
+-      --suffix CPLUS_INCLUDE_PATH : "$(<${llvmPackages.clang}/nix-support/libcxx-cxxflags)" \
+-      --suffix CPLUS_INCLUDE_PATH : "$(<${llvmPackages.clang}/nix-support/libc-cflags)"     \
++      --suffix PATH               : "${llvmPackages.clang}/bin/:${coreutils}/bin/:${gawk}/bin/" \
++      --suffix CPATH              : "$(<${llvmPackages.clang}/nix-support/libc-cflags)"      \
++      --suffix CPATH              : "${llvmPackages.clang}/resource-root/include"            \
++      --suffix CPLUS_INCLUDE_PATH : "$(<${llvmPackages.clang}/nix-support/libcxx-cxxflags)"  \
++      --suffix CPLUS_INCLUDE_PATH : "$(<${llvmPackages.clang}/nix-support/libc-cflags)"      \
+       --suffix CPLUS_INCLUDE_PATH : "${llvmPackages.clang}/resource-root/include"
+ 
+     wrapProgram $out/bin/clazy-standalone \
+@@ -63,6 +70,6 @@ stdenv.mkDerivation (finalAttrs: {
+     changelog = "https://github.com/KDE/clazy/blob/${finalAttrs.version}/Changelog";
+     license = lib.licenses.lgpl2Plus;
+     maintainers = [ lib.maintainers.cadkin ];
+-    platforms = lib.platforms.linux;
++    platforms = lib.platforms.unix;
+   };
+ })

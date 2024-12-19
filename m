@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] udpt: 3.1.1 -> 3.1.2
-Date: Thu, 19 Dec 2024 06:17:38 +0000
-Message-ID: <351982.merged.1734589058@nixpkgs.nixlore.dev>
-In-Reply-To: <351982@nixpkgs.nixlore.dev>
-References: <351982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] python312Packages.vllm: 0.5.3.post1 -> 0.6.3.post1; add aarch64-linux support
+Date: Thu, 19 Dec 2024 17:20:04 +0000
+Message-ID: <351805.closed.1734628804@nixpkgs.nixlore.dev>
+In-Reply-To: <351805@nixpkgs.nixlore.dev>
+References: <351805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351982
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351805
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6cfe2c38ad58f4d96e228c61845ec375626cbae6.
+Closed without merging.

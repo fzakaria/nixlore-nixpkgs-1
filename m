@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qemu: 9.1.2 -> 9.2.0
-Date: Thu, 19 Dec 2024 11:28:02 +0000
-Message-ID: <366483.c2553473665@nixpkgs.nixlore.dev>
-In-Reply-To: <366483@nixpkgs.nixlore.dev>
-References: <366483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] venera: 1.1.1 -> 1.1.2
+Date: Thu, 19 Dec 2024 11:28:35 +0000
+Message-ID: <366133.merged.1734607715@nixpkgs.nixlore.dev>
+In-Reply-To: <366133@nixpkgs.nixlore.dev>
+References: <366133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366483#issuecomment-2553473665
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366133
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't know — usually I just test every NixOS test that uses custom QEMU options, and that will change over time. (Although sometimes I'm lazy and just copy the list from the last time.)
+Merged into master as 19f71c6b389cfb9835e4a8adadf026d987088565.

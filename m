@@ -1,45 +1,282 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "liberodark" <liberodark@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] softmaker-office-nx: init at 1218
-Date: Thu, 19 Dec 2024 09:56:26 +0000
-Message-ID: <366476@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] softmaker-office-nx: init at 1218
+Date: Thu, 19 Dec 2024 09:56:27 +0000
+Message-ID: <366476.patch.fd14dd1cce6c@nixpkgs.nixlore.dev>
+In-Reply-To: <366476@nixpkgs.nixlore.dev>
+References: <366476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366476
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366476/commits/fd14dd1cce6c06c88a15d0176c4d41bd019f6d3d
 X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../so/softmaker-office-nx/package.nix        | 257 ++++++++++++++++++
+ 1 file changed, 257 insertions(+)
+ create mode 100644 pkgs/by-name/so/softmaker-office-nx/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/366476
-base-commit: 5e0d4f31a0c819e3f760761f629ebe61e6186df7
+diff --git a/pkgs/by-name/so/softmaker-office-nx/package.nix b/pkgs/by-name/so/softmaker-office-nx/package.nix
+new file mode 100644
+index 000000000000..8b50c62aebec
+--- /dev/null
++++ b/pkgs/by-name/so/softmaker-office-nx/package.nix
+@@ -0,0 +1,257 @@
++{
++  lib,
++  stdenv,
++  autoPatchelfHook,
++  makeDesktopItem,
++  makeWrapper,
++  copyDesktopItems,
++  fetchurl,
++  # System libraries
++  curl,
++  libGL,
++  libX11,
++  libXext,
++  libXmu,
++  libXrandr,
++  libXrender,
++  # Runtime utilities
++  coreutils,
++  libredirect,
++  gnugrep,
++  util-linux,
++  which,
++  # Multimedia support
++  glib,
++  gst_all_1,
++}:
++
++let
++  version = "1218";
++
++  # Common MIME types
++  mimeTypes = {
++    spreadsheet = [
++      "application/x-pmd"
++      "application/x-pmdx"
++      "application/x-pmv"
++      "application/excel"
++      "application/x-excel"
++      "application/x-ms-excel"
++      "application/x-msexcel"
++      "application/x-sylk"
++      "application/x-xls"
++      "application/xls"
++      "application/vnd.ms-excel"
++      "application/vnd.stardivision.calc"
++      "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
++      "application/vnd.openxmlformats-officedocument.spreadsheetml.template"
++      "application/vnd.ms-excel.sheet.macroenabled.12"
++      "application/vnd.ms-excel.template.macroEnabled.12"
++      "application/x-dif"
++      "text/spreadsheet"
++      "text/csv"
++      "application/x-prn"
++      "application/vnd.ms-excel.sheet.binary.macroenabled.12"
++    ];
++
++    presentation = [
++      "application/x-prdx"
++      "application/x-prvx"
++      "application/x-prsx"
++      "application/x-prd"
++      "application/x-prv"
++      "application/x-prs"
++      "application/ppt"
++      "application/mspowerpoint"
++      "application/vnd.ms-powerpoint"
++      "application/vnd.openxmlformats-officedocument.presentationml.presentation"
++      "application/vnd.ms-powerpoint.presentation.macroenabled.12"
++      "application/vnd.openxmlformats-officedocument.presentationml.template"
++      "application/vnd.ms-powerpoint.template.macroEnabled.12"
++      "application/vnd.ms-powerpoint.slideshow.macroenabled.12"
++      "application/vnd.openxmlformats-officedocument.presentationml.slideshow"
++    ];
++
++    document = [
++      "application/x-tmdx"
++      "application/x-tmvx"
++      "application/x-tmd"
++      "application/x-tmv"
++      "application/msword"
++      "application/vnd.ms-word"
++      "application/x-doc"
++      "text/rtf"
++      "application/rtf"
++      "application/vnd.oasis.opendocument.text"
++      "application/vnd.oasis.opendocument.text-template"
++      "application/vnd.stardivision.writer"
++      "application/vnd.sun.xml.writer"
++      "application/vnd.sun.xml.writer.template"
++      "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
++      "application/vnd.ms-word.document.macroenabled.12"
++      "application/vnd.openxmlformats-officedocument.wordprocessingml.template"
++      "application/vnd.ms-word.template.macroenabled.12"
++      "application/x-pocket-word"
++      "application/x-dbf"
++      "application/msword-template"
++    ];
++  };
++
++  # Helper function for creating desktop items
++  makeOfficeDesktopItem =
++    {
++      name,
++      desktopName,
++      icon,
++      mimeTypeList,
++      startupWMClass,
++    }:
++    makeDesktopItem {
++      name = "softmaker-office-nx-${name}";
++      desktopName = "SoftMaker Office NX ${desktopName}";
++      icon = "softmaker-office-nx-${icon}";
++      categories = [ "Office" ];
++      exec = "softmaker-office-nx-${name} %F";
++      tryExec = "softmaker-office-nx-${name}";
++      mimeTypes = mimeTypeList;
++      inherit startupWMClass;
++    };
++
++  # Desktop items configuration
++  appDesktopItems = {
++    planmaker = makeOfficeDesktopItem {
++      name = "planmaker";
++      desktopName = "PlanMaker";
++      icon = "pml";
++      mimeTypeList = mimeTypes.spreadsheet;
++      startupWMClass = "pm";
++    };
++
++    presentations = makeOfficeDesktopItem {
++      name = "presentations";
++      desktopName = "Presentations";
++      icon = "prl";
++      mimeTypeList = mimeTypes.presentation;
++      startupWMClass = "pr";
++    };
++
++    textmaker = makeOfficeDesktopItem {
++      name = "textmaker";
++      desktopName = "TextMaker";
++      icon = "tml";
++      mimeTypeList = mimeTypes.document;
++      startupWMClass = "tm";
++    };
++  };
++
++  runtimePath = lib.makeBinPath [
++    coreutils
++    gnugrep
++    util-linux
++    which
++  ];
++
++in
++stdenv.mkDerivation rec {
++  pname = "softmaker-office-nx";
++  inherit version;
++
++  src = fetchurl {
++    url = "https://www.softmaker.net/down/softmaker-office-nx-${version}-amd64.tgz";
++    hash = "sha256-gsQQvO/hXl79jGhROaUdH2Xyu84rgmZto+WTmW2RjEM=";
++  };
++
++  nativeBuildInputs = [
++    autoPatchelfHook
++    copyDesktopItems
++    makeWrapper
++  ];
++
++  buildInputs = [
++    # System libraries
++    curl
++    libGL
++    libX11
++    libXext
++    libXmu
++    libXrandr
++    libXrender
++    (lib.getLib stdenv.cc.cc)
++    # Multimedia support
++    glib
++    gst_all_1.gstreamer
++    gst_all_1.gst-plugins-base
++  ];
++
++  dontBuild = true;
++  dontConfigure = true;
++
++  unpackPhase = ''
++    runHook preUnpack
++    mkdir installer
++    tar -C installer -xf $src
++    mkdir ${pname}
++    tar -C ${pname} -xf installer/officenx.tar.lzma
++    runHook postUnpack
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/share
++    cp -r ${pname} $out/share/${pname}
++
++    # Create wrapped binaries
++    mkdir -p $out/bin
++    for app in planmaker presentations textmaker; do
++      makeWrapper $out/share/${pname}/$app $out/bin/${pname}-$app \
++        --set LD_PRELOAD "${libredirect}/lib/libredirect.so" \
++        --set NIX_REDIRECTS "/bin/ls=${coreutils}/bin/ls" \
++        --prefix PATH : "${runtimePath}"
++    done
++
++    # Install icons
++    for size in 16 32 48 64 96 128 256 512 1024; do
++      mkdir -p "$out/share/icons/hicolor/''${size}x''${size}/apps"
++      mkdir -p "$out/share/icons/hicolor/''${size}x''${size}/mimetypes"
++
++      # Application icons
++      for app in pml prl tml; do
++        ln -s "$out/share/${pname}/icons/''${app}_$size.png" \
++          "$out/share/icons/hicolor/''${size}x''${size}/apps/${pname}-$app.png"
++      done
++
++      # Mimetype icons
++      for mimetype in pmd prd tmd; do
++        ln -s "$out/share/${pname}/icons/''${mimetype}_$size.png" \
++          "$out/share/icons/hicolor/''${size}x''${size}/mimetypes/application-x-$mimetype.png"
++      done
++    done
++
++    # Remove broken symbolic links
++    find $out -xtype l -ls -exec rm {} \;
++
++    # Install mime types
++    install -D -t $out/share/mime/packages ${pname}/mime/softmaker-office*.xml
++
++    runHook postInstall
++  '';
++
++  desktopItems = builtins.attrValues appDesktopItems;
++
++  meta = {
++    description = "Subscription-based office suite with a word processor, spreadsheet and presentation program";
++    longDescription = ''
++      SoftMaker Office NX is the subscription version of SoftMaker Office that includes:
++      - TextMaker NX for word processing
++      - PlanMaker NX for spreadsheets
++      - Presentations NX for presentations
++      This version always provides the latest features and updates through the subscription model.
++    '';
++    homepage = "https://www.softmaker.com/";
++    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
++    license = lib.licenses.unfree;
++    platforms = lib.platforms.unix;
++    maintainers = [ lib.maintainers.liberodark ];
++  };
++}

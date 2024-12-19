@@ -1,15 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_qtractor_1.4.0_=E2=86=92_1.5.0?=
-Date: Thu, 19 Dec 2024 22:08:44 +0000
-Message-ID: <365765.closed.1734646124@nixpkgs.nixlore.dev>
-In-Reply-To: <365765@nixpkgs.nixlore.dev>
-References: <365765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.kestra: init at 0.20.0
+Date: Thu, 19 Dec 2024 23:10:13 +0000
+Message-ID: <365630.r2516396923@nixpkgs.nixlore.dev>
+In-Reply-To: <365630@nixpkgs.nixlore.dev>
+References: <365630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365765
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365630#pullrequestreview-2516396923
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: ghost <ghost@users.noreply.github.com>

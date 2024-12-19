@@ -1,42 +1,463 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lychee: 0.17.0 -> 0.18.0
-Date: Thu, 19 Dec 2024 02:02:14 +0000
-Message-ID: <366399.patch.ee5b8b3edb1f@nixpkgs.nixlore.dev>
-In-Reply-To: <366399@nixpkgs.nixlore.dev>
-References: <366399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] SDL2_image: 2.8.2 -> 2.8.3
+Date: Thu, 19 Dec 2024 02:03:06 +0000
+Message-ID: <366222.c2552618256@nixpkgs.nixlore.dev>
+In-Reply-To: <366222@nixpkgs.nixlore.dev>
+References: <366222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366399/commits/ee5b8b3edb1fb4b733c78921f8d0d6e928a336fd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366222#issuecomment-2552618256
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/lychee/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/tools/networking/lychee/default.nix b/pkgs/tools/networking/lychee/default.nix
-index 3dcab6908724..a54e814c417b 100644
---- a/pkgs/tools/networking/lychee/default.nix
-+++ b/pkgs/tools/networking/lychee/default.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "lychee";
--  version = "0.17.0";
-+  version = "0.18.0";
- 
-   src = fetchFromGitHub {
-     owner = "lycheeverse";
-     repo = pname;
-     rev = "lychee-v${version}";
--    hash = "sha256-flfKo7rN2//ho6q7Iv8tDK8d+5kjpAYELZZHwwZaV/E=";
-+    hash = "sha256-DRGby8Ov7Mosz4FVz/w2ECkvyuBktL9PTnUYds+mCI8=";
-   };
- 
--  cargoHash = "sha256-K0B1o27vXCoQPt1FoX1AXLeYUHiNVzYStU/dkpw6+xQ=";
-+  cargoHash = "sha256-pD8UQEdZwZNAeON4zKYa6nUaz87vx7n/Op8H5NtXRZo=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 366222`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- python312Packages.pettingzoo
+- python312Packages.pettingzoo.dist
+- python312Packages.shimmy
+- python312Packages.shimmy.dist
+
+  :fast_forward: 1 package blacklisted:
+
+- appimage-run-tests
+
+  :x: 18 packages failed to build:
+
+- alephone-apotheosis-x
+- cider-2
+- d1x-rebirth-full
+- d2x-rebirth-full
+- koboredux
+- manaplus
+- python311Packages.stable-baselines3
+- python311Packages.stable-baselines3.dist
+- python312Packages.stable-baselines3
+- python312Packages.stable-baselines3.dist
+- quickgui
+- quickgui.debug
+- quickgui.pubcache
+- rocksndiamonds
+- sbclPackages.easing-demo
+- sbclPackages.sketch
+- sbclPackages.sketch-examples
+- toppler
+
+  :white_check_mark: 406 packages built:
+
+- OVMFFull
+- OVMFFull.fd
+- SDL2_image
+- SDL2_image_2_0
+- SDL2_image_2_6
+- _20kly
+- abbaye-des-morts
+- alephone
+- alephone-durandal
+- alephone-eternal
+- alephone-evil
+- alephone-infinity
+- alephone-marathon
+- alephone-pathways-into-darkness
+- alephone-pheonix
+- alephone-red
+- alephone-rubicon-x
+- alephone-yuge
+- alephone.icons
+- altair
+- amiberry
+- anbox
+- ankama-launcher
+- anki-bin
+- anytype
+- appimage-run
+- archipelago
+- archipelago-minecraft
+- arduino-ide
+- assaultcube
+- badlion-client
+- bazecor
+- beekeeper-studio
+- beeper
+- betterdiscord-installer
+- bitcomet
+- blobby
+- blobwars
+- blockattack
+- blockattack.man
+- bloomrpc
+- bootstrap-studio
+- brogue-ce
+- brutalmaze
+- brutalmaze.dist
+- budgie-control-center
+- budgie-control-center.debug
+- buttercup-desktop
+- cables
+- caido
+- caprine-bin
+- cataclysm-dda
+- cataclysm-dda-git
+- cdogs-sdl
+- chatzone-desktop
+- chickenPackages_5.chickenEggs.sdl2-image
+- chromium-bsu
+- chrysalis
+- cider
+- clash-nyanpasu
+- clickup
+- clockify
+- code-cursor
+- codux
+- colima
+- colobot
+- commandergenius
+- cot (python312Packages.cot)
+- cot.dist (python312Packages.cot.dist)
+- cozy-drive
+- crawlTiles
+- crypto-org-wallet
+- davinci-resolve
+- davinci-resolve-studio
+- dbgate
+- decker
+- deskreen
+- devdocs-desktop
+- devilutionx
+- diffoscope
+- diffoscope.dist
+- diffoscope.man
+- doomretro
+- dopamine
+- dosbox-staging
+- dosbox-staging.man
+- dreamchess
+- dsda-doom
+- dwarf-fortress
+- dwarf-fortress-packages.dwarf-fortress-full
+- dwarf-fortress-packages.dwarf-fortress-original
+- dwarf-fortress-packages.dwarf-fortress_50_10
+- dwarf-fortress-packages.dwarf-fortress_50_11
+- dwarf-fortress-packages.dwarf-fortress_50_12
+- dwarf-fortress-packages.dwarf-therapist
+- dxx-rebirth
+- electron-mail
+- electronplayer
+- endgame-singularity
+- endgame-singularity.dist
+- enigma
+- everdo
+- fflogs
+- fheroes2
+- firefly-desktop
+- flare
+- flexoptix-app
+- fluent-reader
+- framesh
+- freeciv
+- freeciv_qt
+- freeciv_sdl2
+- freenukum
+- freerdp3
+- frescobaldi
+- frescobaldi.dist
+- frogatto
+- garble
+- gearlever
+- gnome-connections
+- gnome-control-center
+- gnome-control-center.debug
+- gnome-remote-desktop
+- golden-cheetah-bin
+- gource
+- gtk-frdp
+- guestfs-tools
+- guile-chickadee
+- guile-sdl2
+- hamrs
+- hamsket
+- handheld-daemon-ui
+- hedgewars
+- heptabase
+- hifile
+- hikounomizu
+- hoppscotch
+- httpie-desktop
+- immersed
+- infra-arcana
+- insomnia
+- instead
+- irccloud
+- jan
+- jbrowse
+- jet-pilot
+- jetbrains-toolbox
+- joplin-desktop
+- kata-runtime
+- katawa-shoujo-re-engineered
+- kchat
+- keeperrl
+- keet
+- klystrack
+- kmeet
+- koboredux-free
+- lbreakouthd
+- lbry
+- ldtk
+- ledger-live-desktop
+- lens
+- libguestfs
+- libguestfs-with-appliance
+- libguestfs-with-appliance.guestfsd
+- libguestfs.guestfsd
+- libresprite
+- librewolf-bin
+- libwtk-sdl2
+- libwtk-sdl2.dev
+- libwtk-sdl2.lib
+- lima
+- lima-bin
+- lincity_ng
+- linthesia
+- liquidsoap
+- listen1
+- lmstudio
+- logstalgia
+- losslesscut-bin
+- lpairs2
+- lunar-client
+- lunatask
+- lxd-lts
+- mathpix-snipping-tool
+- mendeley
+- mepo
+- methane
+- minari (python312Packages.minari)
+- minari.dist (python312Packages.minari.dist)
+- miru
+- mobilecoin-wallet
+- mockoon
+- molotov
+- motrix
+- mpd-touch-screen-gui
+- mqttx
+- muffon
+- multipass
+- museeks
+- mycrypto
+- naev
+- narsil
+- navicat-premium
+- nemu
+- neo4j-desktop
+- nosql-workbench
+- notable
+- notesnook
+- notion-app-enhanced
+- nsz (python312Packages.nsz)
+- nsz.dist (python312Packages.nsz.dist)
+- nuclear
+- ocamlPackages.tsdl-image
+- open-watcom-bin
+- open-watcom-bin-unwrapped
+- opendune
+- openmsx
+- openspades
+- osu-lazer-bin
+- out-of-tree
+- p3x-onenote
+- paperlib
+- parsify
+- phosh
+- phosh-mobile-settings
+- picoloop
+- pingus
+- pinokio
+- pioneer
+- plexamp
+- polypane
+- poptracker
+- prboom-plus
+- principia
+- protonup-qt
+- pureref
+- pysolfc
+- pysolfc.dist
+- python311Packages.ale-py
+- python311Packages.ale-py.dist
+- python311Packages.cot
+- python311Packages.cot.dist
+- python311Packages.guestfs
+- python311Packages.guestfs.dist
+- python311Packages.gymnasium
+- python311Packages.gymnasium.dist
+- python311Packages.kivy
+- python311Packages.kivy.dist
+- python311Packages.minari
+- python311Packages.minari.dist
+- python311Packages.nsz
+- python311Packages.nsz.dist
+- python311Packages.pettingzoo
+- python311Packages.pettingzoo.dist
+- python311Packages.pyautogui
+- python311Packages.pyautogui.dist
+- python311Packages.pygame
+- python311Packages.pygame-ce
+- python311Packages.pygame-ce.dist
+- python311Packages.pygame-gui
+- python311Packages.pygame-gui.dist
+- python311Packages.pygame-sdl2
+- python311Packages.pygame-sdl2.dist
+- python311Packages.pygame.dist
+- python311Packages.pygetwindow
+- python311Packages.pygetwindow.dist
+- python311Packages.pyrect
+- python311Packages.pyrect.dist
+- python311Packages.pysdl2
+- python311Packages.pysdl2.dist
+- python311Packages.pytmx
+- python311Packages.pytmx.dist
+- python311Packages.shimmy
+- python311Packages.shimmy.dist
+- python311Packages.skrl
+- python311Packages.skrl.dist
+- python311Packages.torchrl
+- python311Packages.torchrl.dist
+- python311Packages.vulkan
+- python311Packages.vulkan.dist
+- python312Packages.ale-py
+- python312Packages.ale-py.dist
+- python312Packages.guestfs
+- python312Packages.guestfs.dist
+- python312Packages.gymnasium
+- python312Packages.gymnasium.dist
+- python312Packages.kivy
+- python312Packages.kivy.dist
+- python312Packages.pyautogui
+- python312Packages.pyautogui.dist
+- python312Packages.pygame
+- python312Packages.pygame-ce
+- python312Packages.pygame-ce.dist
+- python312Packages.pygame-gui
+- python312Packages.pygame-gui.dist
+- python312Packages.pygame-sdl2
+- python312Packages.pygame-sdl2.dist
+- python312Packages.pygame.dist
+- python312Packages.pygetwindow
+- python312Packages.pygetwindow.dist
+- python312Packages.pyrect
+- python312Packages.pyrect.dist
+- python312Packages.pysdl2
+- python312Packages.pysdl2.dist
+- python312Packages.pytmx
+- python312Packages.pytmx.dist
+- python312Packages.skrl
+- python312Packages.skrl.dist
+- python312Packages.torchrl
+- python312Packages.torchrl.dist
+- python312Packages.vulkan
+- python312Packages.vulkan.dist
+- qemu
+- qemu.debug
+- qemu.doc
+- qemu.ga
+- qemu_full
+- qemu_full.debug
+- qemu_full.doc
+- qemu_full.ga
+- qemu_kvm
+- qemu_kvm.debug
+- qemu_kvm.doc
+- qemu_kvm.ga
+- qemu_xen
+- qemu_xen.debug
+- qemu_xen.doc
+- qemu_xen.ga
+- qidi-slicer-bin
+- qtemu
+- quba
+- quickemu
+- quiet
+- railway-wallet
+- rambox
+- raven-reader
+- redact
+- redeclipse
+- remmina
+- remnote
+- renpy
+- requestly
+- responsively-app
+- retrofe
+- rquickshare
+- saleae-logic-2
+- sauerbraten
+- sbclPackages.calm
+- sbclPackages.cepl_dot_sdl2-image
+- sbclPackages.sdl2-image
+- sdlpop
+- session-desktop
+- simplex-chat-desktop
+- sleek-todo
+- snipaste
+- solarus
+- solarus-quest-editor
+- solarus.dev
+- solarus.lib
+- sonixd
+- sozi
+- ssb-patchwork
+- station
+- status-im
+- steam-rom-manager
+- steamos-devkit
+- steamos-devkit.dist
+- superTux
+- supermariowar
+- sylk
+- tamatool
+- tauon
+- the-legend-of-edgar
+- theforceengine
+- timeular
+- todoist-electron
+- tome4
+- trackballs
+- trezor-suite
+- trigger
+- tusk
+- tutanota-desktop
+- tuxpaint
+- ultrastardx
+- upscaler
+- upscayl
+- vagrant
+- vcmi
+- vdrift
+- vdrift-bin
+- via
+- vial
+- video2midi
+- virt-v2v
+- vmctl
+- wargus
+- wesnoth
+- widelands
+- wootility
+- wowup-cf
+- xemu
+- xemu.debug
+- xlights
+- yafc-ce
+- zecwallet-lite
+- zettlr

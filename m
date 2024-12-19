@@ -1,15 +1,27 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruff: 0.8.3 -> 0.8.4
-Date: Thu, 19 Dec 2024 14:20:52 +0000
-Message-ID: <366555.c2554262335@nixpkgs.nixlore.dev>
-In-Reply-To: <366555@nixpkgs.nixlore.dev>
-References: <366555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] whisper-ctranslate2: 0.4.6 -> 0.5.1
+Date: Thu, 19 Dec 2024 14:21:18 +0000
+Message-ID: <366443.rc1892271912@nixpkgs.nixlore.dev>
+In-Reply-To: <366443.rc1892041737@nixpkgs.nixlore.dev>
+References: <366443@nixpkgs.nixlore.dev> <366443.rc1892041737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366555#issuecomment-2554262335
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366443#discussion_r1892271912
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build ruff ruff.tests
+> diff --git a/pkgs/by-name/wh/whisper-ctranslate2/package.nix b/pkgs/by-name/wh/whisper-ctranslate2/package.nix
+> @@ -5,19 +5,16 @@
+> [...]
+>    nix-update-script,
+>  }:
+> -let
+> +python3Packages.buildPythonApplication rec {
+>    pname = "whisper-ctranslate2";
+> -  version = "0.4.6";
+> -in
+> -python3Packages.buildPythonApplication {
+
+I can revert if you prefer.

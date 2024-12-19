@@ -1,36 +1,36 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] spring-boot-cli: 3.4.0 -> 3.4.1
-Date: Thu, 19 Dec 2024 12:47:05 +0000
-Message-ID: <366521.patch.09332bf97c98@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] ltex-ls-plus: 18.3.0 -> 18.4.0
+Date: Thu, 19 Dec 2024 12:47:06 +0000
+Message-ID: <366521.patch.3517b02dcef6@nixpkgs.nixlore.dev>
 In-Reply-To: <366521@nixpkgs.nixlore.dev>
 References: <366521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366521/commits/09332bf97c98e1da7f9e1313b8739257934df701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366521/commits/3517b02dcef6a2c6912b3f10948759740d28dfaf
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sp/spring-boot-cli/package.nix | 4 ++--
+ pkgs/by-name/lt/ltex-ls-plus/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/sp/spring-boot-cli/package.nix b/pkgs/by-name/sp/spring-boot-cli/package.nix
-index dd6708bdee9c..b741dab8889a 100644
---- a/pkgs/by-name/sp/spring-boot-cli/package.nix
-+++ b/pkgs/by-name/sp/spring-boot-cli/package.nix
-@@ -12,11 +12,11 @@
+diff --git a/pkgs/by-name/lt/ltex-ls-plus/package.nix b/pkgs/by-name/lt/ltex-ls-plus/package.nix
+index e48bd3d4b136..08b74fc4b9da 100644
+--- a/pkgs/by-name/lt/ltex-ls-plus/package.nix
++++ b/pkgs/by-name/lt/ltex-ls-plus/package.nix
+@@ -8,11 +8,11 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "spring-boot-cli";
--  version = "3.4.0";
-+  version = "3.4.1";
+ stdenvNoCC.mkDerivation rec {
+   pname = "ltex-ls-plus";
+-  version = "18.3.0";
++  version = "18.4.0";
  
-   src = fetchzip {
-     url = "mirror://maven/org/springframework/boot/spring-boot-cli/${finalAttrs.version}/spring-boot-cli-${finalAttrs.version}-bin.zip";
--    hash = "sha256-jmqmWlp40DE/CWzPEMfApb3OTDDb0upcePCHj1+yTs4=";
-+    hash = "sha256-XJGopVQclKVfVXNlHj9LXu8Kt3hcfsajH5p63k6nQ94=";
+   src = fetchurl {
+     url = "https://github.com/ltex-plus/ltex-ls-plus/releases/download/${version}/ltex-ls-plus-${version}.tar.gz";
+-    sha256 = "sha256-TV8z8nYz2lFsL86yxpIWDh3hDEZn/7P0kax498oicls=";
++    sha256 = "sha256-BkVPLtyF62keDDEnET8zF7g0FqDz6UkDWI6BM8W2qMQ=";
    };
  
-   nativeBuildInputs = [
+   nativeBuildInputs = [ makeBinaryWrapper ];

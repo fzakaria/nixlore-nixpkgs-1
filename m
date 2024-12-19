@@ -1,15 +1,16 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "malte-v" <malte-v@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] workflows/eval: Request reviews from changed package maintainers
-Date: Thu, 19 Dec 2024 00:46:12 +0000
-Message-ID: <366046.c2552543187@nixpkgs.nixlore.dev>
-In-Reply-To: <366046@nixpkgs.nixlore.dev>
-References: <366046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/soju: remove default db definition from generated config
+Date: Thu, 19 Dec 2024 01:32:16 +0000
+Message-ID: <366042.c2552589065@nixpkgs.nixlore.dev>
+In-Reply-To: <366042@nixpkgs.nixlore.dev>
+References: <366042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366046#issuecomment-2552543187
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366042#issuecomment-2552589065
+X-GitHub-Login: malte-v
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@JohnRTitor A bit unfortunate but unfixable here, because the workflow for this PR itself uses the version from the base branch, but fetches the code from the PR, which now takes an extra argument not passed in the workflow
+The soju documentation states that if no "db" option is specified, soju opens an sqlite database in `./soju.db`: https://codeberg.org/emersion/soju/src/commit/a30cda74061414b7d829a41eff7b47ee2e5560c3/doc/soju.1.scd#L139
+I think we might be better off not generating the database config at all, then the config switch is also not needed. The only change we might need is to set `WorkingDirectory` to `${stateDir}` in the systemd service config. What do you think?

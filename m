@@ -1,31 +1,27 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "DataHearth" <DataHearth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] noita-entangled-worlds: init at 0.32.5
-Date: Thu, 19 Dec 2024 11:04:10 +0000
-Message-ID: <365769.rc1891626750@nixpkgs.nixlore.dev>
-In-Reply-To: <365769.patch.baeba6e0bd55@nixpkgs.nixlore.dev>
-References: <365769@nixpkgs.nixlore.dev> <365769.patch.baeba6e0bd55@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.kestra: init at 0.20.0
+Date: Thu, 19 Dec 2024 12:25:19 +0000
+Message-ID: <365630.rc1891842355@nixpkgs.nixlore.dev>
+In-Reply-To: <365630.patch.5b5048daf4be@nixpkgs.nixlore.dev>
+References: <365630@nixpkgs.nixlore.dev> <365630.patch.5b5048daf4be@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365769#discussion_r1891626750
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365630#discussion_r1891842355
+X-GitHub-Login: DataHearth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/no/noita-entangled-worlds/package.nix b/pkgs/by-name/no/noita-entangled-worlds/package.nix
-> @@ -0,0 +1,47 @@
+> diff --git a/pkgs/development/python-modules/kestra/default.nix b/pkgs/development/python-modules/kestra/default.nix
+> @@ -0,0 +1,36 @@
 > [...]
-> +    runHook postInstall
-> +  '';
+> +  ];
 > +
-> +  meta = with lib; {
-> +    changelog = "https://github.com/IntQuant/noita_entangled_worlds/releases/tag/v${finalAttrs.version}";
-> +    description = "Noita Entangled Worlds - Prebuilt binary for Linux";
-> +    homepage = "https://github.com/IntQuant/noita_entangled_worlds";
-> +    license = licenses.mit;
+> +  pythonImportsCheck = [
+> +    "kestra"
+> +  ];
+> +
+> +  meta = {
+> +    description = "Kestra is an infinitely scalable orchestration and scheduling platform, creating, running, scheduling, and monitoring millions of complex pipelines.";
 
-```suggestion
-    license = with lib.licenses; [ asl20 mit ];
-```
-https://github.com/IntQuant/noita_entangled_worlds/blob/master/LICENSE-APACHE
-https://github.com/IntQuant/noita_entangled_worlds/commit/13dcb9da6fce94709a5cf95928a13eeb9265452a
+Done :+1:

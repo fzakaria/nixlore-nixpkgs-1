@@ -1,15 +1,15 @@
-From: "PRESFIL" <PRESFIL@users.noreply.github.com>
+From: "pizzapim" <pizzapim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/wg-quick,nixos/wireguard: add AmneziaWG support
-Date: Thu, 19 Dec 2024 20:14:13 +0000
-Message-ID: <360866.c2555693785@nixpkgs.nixlore.dev>
-In-Reply-To: <360866@nixpkgs.nixlore.dev>
-References: <360866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] jellyseerr: 1.9.2 -> 2.1.0
+Date: Thu, 19 Dec 2024 20:31:08 +0000
+Message-ID: <360844.c2555720402@nixpkgs.nixlore.dev>
+In-Reply-To: <360844@nixpkgs.nixlore.dev>
+References: <360844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360866#issuecomment-2555693785
-X-GitHub-Login: PRESFIL
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360844#issuecomment-2555720402
+X-GitHub-Login: pizzapim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any updates, @azahi ? There is only formatting problem.
+I would say adding `dataDir` does not make much sense because in the case of Jellyseerr, the config is equal to the data. I can confirm the package is working well, also with the `--chdir`!

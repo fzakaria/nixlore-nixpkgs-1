@@ -1,23 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] softmaker-office-nx: init at 1222
-Date: Thu, 19 Dec 2024 15:30:50 +0000
-Message-ID: <366490.rc1892499715@nixpkgs.nixlore.dev>
-In-Reply-To: <366490.rc1891602112@nixpkgs.nixlore.dev>
-References: <366490@nixpkgs.nixlore.dev> <366490.rc1891602112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazelisk: 1.24.1 -> 1.25.0
+Date: Thu, 19 Dec 2024 15:31:09 +0000
+Message-ID: <366414.r2515245185@nixpkgs.nixlore.dev>
+In-Reply-To: <366414@nixpkgs.nixlore.dev>
+References: <366414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366490#discussion_r1892499715
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366414#pullrequestreview-2515245185
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -14958,7 +14958,9 @@ with pkgs;
->  
->    smtube = libsForQt5.callPackage ../applications/video/smtube { };
->  
-> -  softmaker-office = callPackage ../applications/office/softmaker/softmaker_office.nix { };
-> +  softmaker-office-nx = callPackage ../applications/office/softmaker/softmaker-office-nx.nix { };
+Approved.
 
-Looks like it works indeed, thanks for your help @infinisil and @kirillrdy !
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

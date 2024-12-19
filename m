@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] plex-desktop: add libdrm to buildFHSEnv, update sqlite write permissions
-Date: Wed, 18 Dec 2024 21:36:10 +0000
-Message-ID: <357108.merged.1734557770@nixpkgs.nixlore.dev>
-In-Reply-To: <357108@nixpkgs.nixlore.dev>
-References: <357108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.dnspython: disable network
+Date: Thu, 19 Dec 2024 10:01:42 +0000
+Message-ID: <357254.r2513947574@nixpkgs.nixlore.dev>
+In-Reply-To: <357254@nixpkgs.nixlore.dev>
+References: <357254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357108
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357254#pullrequestreview-2513947574
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 532a90f16174f711e3e728e18d24159a09312fe4.
+Approved.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>

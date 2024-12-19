@@ -1,27 +1,29 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goat-cli: init at 1.1.0
-Date: Thu, 19 Dec 2024 05:39:56 +0000
-Message-ID: <275801.rc1891182793@nixpkgs.nixlore.dev>
-In-Reply-To: <275801.rc1891182331@nixpkgs.nixlore.dev>
-References: <275801@nixpkgs.nixlore.dev> <275801.rc1891182331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] restman: init at 0.3
+Date: Thu, 19 Dec 2024 05:56:16 +0000
+Message-ID: <275812.rc1891195497@nixpkgs.nixlore.dev>
+In-Reply-To: <275812.patch.67d1c98c12dd@nixpkgs.nixlore.dev>
+References: <275812@nixpkgs.nixlore.dev> <275812.patch.67d1c98c12dd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275801#discussion_r1891182793
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275812#discussion_r1891195497
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/go/goat-cli/package.nix b/pkgs/by-name/go/goat-cli/package.nix
-> @@ -0,0 +1,43 @@
+> diff --git a/pkgs/by-name/re/restman/package.nix b/pkgs/by-name/re/restman/package.nix
+> @@ -0,0 +1,45 @@
 > [...]
-> +    ./mock-fix.patch
-> +  ];
-> +
-> +  # Checks currently fail because of an issue with github.com/studio-b12/goat/mocks
-> +  doCheck = false;
+> +      package = restman;
+> +      version = "restman version ${version}";
+> +      command = "restman --version";
+> +    };
+> +  };
 > +
 > +  meta = {
-> +    description = "An integration testing tool for HTTP APIs uisng a simple script language.";
+> +    description = "CLI for streamlined RESTful API testing and management.";
 
-Also please make sure the commit message matches the PR title. Then I can merge.
+```suggestion
+    description = "CLI for streamlined RESTful API testing and management";
+```

@@ -1,169 +1,51 @@
-From: "lucasew" <lucas59356@gmail.com>
+From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] flexget: minor tweaks, enable tests on linux
-Date: Thu, 19 Dec 2024 12:47:58 +0000
-Message-ID: <366521.patch.cbdee318dac4@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] nixos/xfce: fix after #369419 removed with lib
+Date: Thu, 19 Dec 2024 12:47:59 +0000
+Message-ID: <366521.patch.bef289e3d0bf@nixpkgs.nixlore.dev>
 In-Reply-To: <366521@nixpkgs.nixlore.dev>
 References: <366521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366521/commits/cbdee318dac44cee1262de92951dcd977576558d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366521/commits/bef289e3d0bf103d7ebd21ce3f8f5c45ebd346c8
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: lucasew <lucas59356@gmail.com>
 ---
- pkgs/by-name/fl/flexget/package.nix           | 76 ++++++++++++++++---
- .../python-modules/flask-restx/default.nix    |  3 +
- 2 files changed, 70 insertions(+), 9 deletions(-)
+ nixos/modules/services/x11/desktop-managers/xfce.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/fl/flexget/package.nix b/pkgs/by-name/fl/flexget/package.nix
-index 58d027701ec9..7ca46e9e1cdb 100644
---- a/pkgs/by-name/fl/flexget/package.nix
-+++ b/pkgs/by-name/fl/flexget/package.nix
-@@ -1,10 +1,11 @@
- {
-   lib,
--  python3,
-+  python3Packages,
-   fetchFromGitHub,
-+  stdenv,
- }:
+diff --git a/nixos/modules/services/x11/desktop-managers/xfce.nix b/nixos/modules/services/x11/desktop-managers/xfce.nix
+index e5d23ab2259b..32c41449a248 100644
+--- a/nixos/modules/services/x11/desktop-managers/xfce.nix
++++ b/nixos/modules/services/x11/desktop-managers/xfce.nix
+@@ -127,22 +127,22 @@ in
+       xfce.xfce4-taskmanager
+       xfce.xfce4-terminal
+     ] # TODO: NetworkManager doesn't belong here
+-      ++ optional config.networking.networkmanager.enable networkmanagerapplet
+-      ++ optional config.powerManagement.enable xfce.xfce4-power-manager
+-      ++ optionals (config.services.pulseaudio.enable || config.services.pipewire.pulse.enable) [
++      ++ lib.optional config.networking.networkmanager.enable networkmanagerapplet
++      ++ lib.optional config.powerManagement.enable xfce.xfce4-power-manager
++      ++ lib.optionals (config.services.pulseaudio.enable || config.services.pipewire.pulse.enable) [
+         pavucontrol
+         # volume up/down keys support:
+         # xfce4-pulseaudio-plugin includes all the functionalities of xfce4-volumed-pulse
+         # but can only be used with xfce4-panel, so for no-desktop usage we still include
+         # xfce4-volumed-pulse
+         (if cfg.noDesktop then xfce.xfce4-volumed-pulse else xfce.xfce4-pulseaudio-plugin)
+-      ] ++ optionals cfg.enableXfwm [
++      ] ++ lib.optionals cfg.enableXfwm [
+         xfce.xfwm4
+         xfce.xfwm4-themes
+-      ] ++ optionals (!cfg.noDesktop) [
++      ] ++ lib.optionals (!cfg.noDesktop) [
+         xfce.xfce4-panel
+         xfce.xfdesktop
+-      ] ++ optional cfg.enableScreensaver xfce.xfce4-screensaver) excludePackages;
++      ] ++ lib.optional cfg.enableScreensaver xfce.xfce4-screensaver) excludePackages;
  
--python3.pkgs.buildPythonApplication rec {
-+python3Packages.buildPythonApplication rec {
-   pname = "flexget";
-   version = "3.13.5";
-   pyproject = true;
-@@ -20,9 +21,9 @@ python3.pkgs.buildPythonApplication rec {
-   # relax dep constrains, keep environment constraints
-   pythonRelaxDeps = true;
- 
--  build-system = with python3.pkgs; [ setuptools ];
-+  build-system = with python3Packages; [ setuptools ];
- 
--  dependencies = with python3.pkgs; [
-+  dependencies = with python3Packages; [
-     # See https://github.com/Flexget/Flexget/blob/master/pyproject.toml
-     # and https://github.com/Flexget/Flexget/blob/develop/requirements.txt
-     apscheduler
-@@ -40,6 +41,7 @@ python3.pkgs.buildPythonApplication rec {
-     pyrss2gen
-     python-dateutil
-     pyyaml
-+    rarfile
-     rebulk
-     requests
-     rich
-@@ -66,6 +68,7 @@ python3.pkgs.buildPythonApplication rec {
-     deluge-client
-     cloudscraper
-     python-telegram-bot
-+    boto3
-   ];
- 
-   pythonImportsCheck = [
-@@ -93,14 +96,69 @@ python3.pkgs.buildPythonApplication rec {
-     "flexget.plugins.services.pogcal_acquired"
-   ];
- 
--  # ~400 failures
--  doCheck = false;
-+  nativeCheckInputs = [
-+    python3Packages.pytestCheckHook
-+    python3Packages.pytest-vcr
-+    python3Packages.paramiko
-+  ];
-+
-+  doCheck = !stdenv.isDarwin;
-+
-+  disabledTests = [
-+    # reach the Internet
-+    "TestExistsMovie"
-+    "TestImdb"
-+    "TestImdbLookup"
-+    "TestImdbParser"
-+    "TestInputHtml"
-+    "TestInputSites"
-+    "TestNfoLookupWithMovies"
-+    "TestNpoWatchlistInfo"
-+    "TestNpoWatchlistLanguageTheTVDBLookup"
-+    "TestNpoWatchlistPremium"
-+    "TestPlex"
-+    "TestRadarrListActions"
-+    "TestRssOnline"
-+    "TestSeriesRootAPI"
-+    "TestSftpDownload"
-+    "TestSftpList"
-+    "TestSonarrListActions"
-+    "TestSubtitleList"
-+    "TestTMDBMovieLookupAPI"
-+    "TestTVDBEpisodeABSLookupAPI"
-+    "TestTVDBEpisodeAirDateLookupAPI"
-+    "TestTVDBEpisodeLookupAPI"
-+    "TestTVDBExpire"
-+    "TestTVDBFavorites"
-+    "TestTVDBLanguages"
-+    "TestTVDBList"
-+    "TestTVDBLookup"
-+    "TestTVDBLookup"
-+    "TestTVDBSeriesActorsLookupAPI"
-+    "TestTVDBSeriesLookupAPI"
-+    "TestTVDSearchIMDBLookupAPI"
-+    "TestTVDSearchNameLookupAPI"
-+    "TestTVDSearchZAP2ITLookupAPI"
-+    "TestTVMAzeSeriesLookupAPI"
-+    "TestTVMazeSeasonLookup"
-+    "TestTVMazeShowLookup"
-+    "TestTVMazeUnicodeLookup"
-+    "TestTaskParsing::test_selected_parser_cleared"
-+    "TestTheTVDBLanguages"
-+    "TestTheTVDBList"
-+    "TestTmdbLookup"
-+    "TestURLRewriters"
-+    "TestURLRewriters::test_ettv"
-+    # others
-+    "TestRegexp"
-+    "TestYamlLists"
-+  ];
- 
--  meta = with lib; {
-+  meta = {
-     homepage = "https://flexget.com/";
-     changelog = "https://github.com/Flexget/Flexget/releases/tag/v${version}";
-     description = "Multipurpose automation tool for all of your media";
--    license = licenses.mit;
--    maintainers = with maintainers; [ pbsds ];
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ pbsds ];
-   };
- }
-diff --git a/pkgs/development/python-modules/flask-restx/default.nix b/pkgs/development/python-modules/flask-restx/default.nix
-index a817e75cb91b..2a40ee42ea4c 100644
---- a/pkgs/development/python-modules/flask-restx/default.nix
-+++ b/pkgs/development/python-modules/flask-restx/default.nix
-@@ -17,6 +17,7 @@
-   pytest-flask,
-   pytest-mock,
-   pytest-benchmark,
-+  pytest-vcr,
-   pytestCheckHook,
-   setuptools,
- }:
-@@ -55,6 +56,7 @@ buildPythonPackage rec {
-     pytest-benchmark
-     pytest-flask
-     pytest-mock
-+    pytest-vcr
-     pytestCheckHook
-   ];
- 
-@@ -70,6 +72,7 @@ buildPythonPackage rec {
-     ];
- 
-   disabledTests = [
-+    "test_specs_endpoint_host_and_subdomain"
-     # broken in werkzeug 2.3 upgrade
-     "test_media_types_method"
-     "test_media_types_q"
+     programs.gnupg.agent.pinentryPackage = lib.mkDefault pkgs.pinentry-gtk2;
+     programs.xfconf.enable = true;

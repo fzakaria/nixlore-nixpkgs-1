@@ -1,39 +1,82 @@
-From: "ereslibre" <ereslibre@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nvidia-container-toolkit: Some cuda libraries do not work without extra LD_LIBRARY_PATH
-Date: Thu, 19 Dec 2024 07:27:23 +0000
-Message-ID: <366109.c2552963539@nixpkgs.nixlore.dev>
-In-Reply-To: <366109@nixpkgs.nixlore.dev>
-References: <366109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] whisper-ctranslate2: 0.4.6 -> 0.5.1
+Date: Thu, 19 Dec 2024 07:29:52 +0000
+Message-ID: <366443.c2552967068@nixpkgs.nixlore.dev>
+In-Reply-To: <366443@nixpkgs.nixlore.dev>
+References: <366443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/366109#issuecomment-2552963539
-X-GitHub-Login: ereslibre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366443#issuecomment-2552967068
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Apologies, I should have specified that I did use (I think!) CDI
+## `nixpkgs-review` result
 
-Can you share your NixOS configuration? If you have `/var/run/cdi/nvidia-container-toolkit.json` in your system and it contains a valid JSON, it means the CDI specs are being generated correctly.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-If you have [virtualisation.docker.enableNvidia](https://search.nixos.org/options?channel=24.11&from=0&size=50&sort=relevance&type=packages&query=enableNvidia) enabled in your configuration, disable it, so that you get rid of the runtime wrappers. You can also clean up your docker compose removing the environment variables that apply to them:
-```yaml
-  celery-gpu: &celery-gpu
-    <<: *app
-    environment:
-      - KRAKEN_TRAINING_DEVICE=cuda:0
-    command: "celery -A escriptorium worker -l INFO -E -Ofair --prefetch-multiplier 1 -Q gpu -c 1 --max-tasks-per-child=1"
-    shm_size: '3gb'
-    deploy:
-      resources:
-        reservations:
-          devices:
-            - driver: cdi
-              device_ids:
-                - nvidia.com/gpu=all
-```
-> By the way, is this CDI approach NixOS independent? I.e. is the above docker-compose definition something one might reasonably try to upstream?
+Command: `nixpkgs-review pr 366443`
 
-CDI is a spec being pushed by some vendors and some like Nvidia implement it, it's certainly NixOS independent. However, we need to tweak some things here and there because of how NixOS works.
+---
+### `x86_64-linux`
 
-I'd say it would be fine to try to upstream it, specifically the device IDs in your case is a very common one generated always by the Nvidia tooling `nvidia.com/gpu=all`, so that should not be a problem in that sense from my POV, but up to the project documentation team.
+  :white_check_mark: 10 packages built:
+
+- open-webui
+- open-webui.dist
+- python311Packages.faster-whisper
+- python311Packages.faster-whisper.dist
+- python312Packages.faster-whisper
+- python312Packages.faster-whisper.dist
+- whisper-ctranslate2
+- whisper-ctranslate2.dist
+- wyoming-faster-whisper
+- wyoming-faster-whisper.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python311Packages.faster-whisper
+- python311Packages.faster-whisper.dist
+- python312Packages.faster-whisper
+- python312Packages.faster-whisper.dist
+- whisper-ctranslate2
+- whisper-ctranslate2.dist
+- wyoming-faster-whisper
+- wyoming-faster-whisper.dist
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- open-webui
+- open-webui.dist
+
+  :white_check_mark: 6 packages built:
+
+- python311Packages.faster-whisper
+- python311Packages.faster-whisper.dist
+- python312Packages.faster-whisper
+- python312Packages.faster-whisper.dist
+- wyoming-faster-whisper
+- wyoming-faster-whisper.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 10 packages built:
+
+- open-webui
+- open-webui.dist
+- python311Packages.faster-whisper
+- python311Packages.faster-whisper.dist
+- python312Packages.faster-whisper
+- python312Packages.faster-whisper.dist
+- whisper-ctranslate2
+- whisper-ctranslate2.dist
+- wyoming-faster-whisper
+- wyoming-faster-whisper.dist

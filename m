@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] optifine: 1.21.1_HD_U_J1 -> 1.21.3_HD_U_J2
-Date: Thu, 19 Dec 2024 12:35:59 +0000
-Message-ID: <363862.c2553720009@nixpkgs.nixlore.dev>
-In-Reply-To: <363862@nixpkgs.nixlore.dev>
-References: <363862@nixpkgs.nixlore.dev>
+Subject: Re: NixOS 24.11 Plasma6 ISO is broken
+Date: Thu, 19 Dec 2024 14:27:10 +0000
+Message-ID: <363797.c2554295242@nixpkgs.nixlore.dev>
+In-Reply-To: <363797@nixpkgs.nixlore.dev>
+References: <363797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363862#issuecomment-2553720009
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/363797#issuecomment-2554295242
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unlike `modrinth`, there are not one, but [39 versions](https://search.nixos.org/packages?channel=unstable&from=0&size=50&sort=relevance&type=packages&query=optifine) of optifine coexisting under the `optifinePackages` unbrella. I don't think it's a wise choice, although it's certainly doable, to put 39 files in `pkgs/by-name/op` instead of the current `versions.json`.
+Do you have configured some video memory for the VM?

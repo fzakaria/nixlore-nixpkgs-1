@@ -1,266 +1,145 @@
 From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] libosmo-sigtran: init at 2.0.1
-Date: Fri, 20 Dec 2024 22:25:11 +0000
-Message-ID: <366945.patch.613cfb8beefa@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] omso-*: remove dead code
+Date: Fri, 20 Dec 2024 22:25:12 +0000
+Message-ID: <366945.patch.1a7f2a633b1e@nixpkgs.nixlore.dev>
 In-Reply-To: <366945@nixpkgs.nixlore.dev>
 References: <366945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366945/commits/613cfb8beefaa7c0f709476159febb4edbc76c78
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366945/commits/1a7f2a633b1ea07eb024030ed262c91df43f5e33
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-libosmo-sigtran replaced libosomo-sccp
 ---
- pkgs/by-name/li/libosmo-sccp/package.nix    | 52 ---------------------
- pkgs/by-name/li/libosmo-sigtran/package.nix | 52 +++++++++++++++++++++
- pkgs/by-name/os/osmo-bsc/package.nix        |  4 +-
- pkgs/by-name/os/osmo-hnbgw/package.nix      |  4 +-
- pkgs/by-name/os/osmo-hnodeb/package.nix     |  4 +-
- pkgs/by-name/os/osmo-iuh/package.nix        |  4 +-
- pkgs/by-name/os/osmo-msc/package.nix        |  4 +-
- pkgs/top-level/aliases.nix                  |  1 +
- 8 files changed, 63 insertions(+), 62 deletions(-)
- delete mode 100644 pkgs/by-name/li/libosmo-sccp/package.nix
- create mode 100644 pkgs/by-name/li/libosmo-sigtran/package.nix
+ pkgs/by-name/os/osmo-bsc/package.nix           | 4 ----
+ pkgs/by-name/os/osmo-ggsn/package.nix          | 4 ----
+ pkgs/by-name/os/osmo-hlr/package.nix           | 4 ----
+ pkgs/by-name/os/osmo-mgw/package.nix           | 4 ----
+ pkgs/by-name/os/osmo-msc/package.nix           | 4 ----
+ pkgs/by-name/os/osmo-pcu/package.nix           | 4 ----
+ pkgs/by-name/os/osmo-sgsn/package.nix          | 4 ----
+ pkgs/by-name/os/osmo-sip-connector/package.nix | 4 ----
+ 8 files changed, 32 deletions(-)
 
-diff --git a/pkgs/by-name/li/libosmo-sccp/package.nix b/pkgs/by-name/li/libosmo-sccp/package.nix
-deleted file mode 100644
-index 1d11203f6652..000000000000
---- a/pkgs/by-name/li/libosmo-sccp/package.nix
-+++ /dev/null
-@@ -1,52 +0,0 @@
--{
--  lib,
--  stdenv,
--  autoreconfHook,
--  fetchFromGitHub,
--  lksctp-tools,
--  pkg-config,
--  libosmocore,
--  libosmo-netif,
--}:
--
--stdenv.mkDerivation rec {
--  pname = "libosmo-sccp";
--  version = "1.9.0";
--
--  src = fetchFromGitHub {
--    owner = "osmocom";
--    repo = "libosmo-sccp";
--    rev = version;
--    hash = "sha256-XEpkLLOjq28ipAbAyR1uBpo3i77xRZyD9NJ35HlRWXU=";
--  };
--
--  configureFlags = [ "--with-systemdsystemunitdir=$out" ];
--
--  postPatch = ''
--    echo "${version}" > .tarball-version
--  '';
--
--  nativeBuildInputs = [
--    autoreconfHook
--    pkg-config
--  ];
--
--  buildInputs = [
--    lksctp-tools
--    libosmocore
--    libosmo-netif
--  ];
--
--  enableParallelBuilding = true;
--
--  meta = with lib; {
--    description = "SCCP + SIGTRAN (SUA/M3UA) libraries as well as OsmoSTP";
--    mainProgram = "osmo-stp";
--    homepage = "https://osmocom.org/projects/libosmo-sccp";
--    license = licenses.gpl2Plus;
--    platforms = platforms.linux;
--    maintainers = with maintainers; [
--      markuskowa
--    ];
--  };
--}
-diff --git a/pkgs/by-name/li/libosmo-sigtran/package.nix b/pkgs/by-name/li/libosmo-sigtran/package.nix
-new file mode 100644
-index 000000000000..491ba6344c1b
---- /dev/null
-+++ b/pkgs/by-name/li/libosmo-sigtran/package.nix
-@@ -0,0 +1,52 @@
-+{
-+  lib,
-+  stdenv,
-+  autoreconfHook,
-+  fetchgit,
-+  lksctp-tools,
-+  pkg-config,
-+  libosmocore,
-+  libosmo-netif,
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "libosmo-sigtran";
-+  version = "2.0.1";
-+
-+  # fetchFromGitea hangs
-+  src = fetchgit {
-+    url = "https://gitea.osmocom.org/osmocom/libosmo-sigtran.git";
-+    rev = version;
-+    hash = "sha256-tNSe5FFietdjl80hhQntsdgG90CP7z7RWyTpGhsApt0=";
-+  };
-+
-+  configureFlags = [ "--with-systemdsystemunitdir=$out" ];
-+
-+  postPatch = ''
-+    echo "${version}" > .tarball-version
-+  '';
-+
-+  nativeBuildInputs = [
-+    autoreconfHook
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    lksctp-tools
-+    libosmocore
-+    libosmo-netif
-+  ];
-+
-+  enableParallelBuilding = true;
-+
-+  meta = with lib; {
-+    description = "SCCP + SIGTRAN (SUA/M3UA) libraries as well as OsmoSTP";
-+    mainProgram = "osmo-stp";
-+    homepage = "https://osmocom.org/projects/libosmo-sccp";
-+    license = licenses.gpl2Plus;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [
-+      markuskowa
-+    ];
-+  };
-+}
 diff --git a/pkgs/by-name/os/osmo-bsc/package.nix b/pkgs/by-name/os/osmo-bsc/package.nix
-index 6c6328fe44eb..108753250f11 100644
+index 108753250f11..d4a8f0cfaf73 100644
 --- a/pkgs/by-name/os/osmo-bsc/package.nix
 +++ b/pkgs/by-name/os/osmo-bsc/package.nix
-@@ -7,7 +7,7 @@
-   libosmocore,
-   libosmoabis,
-   libosmo-netif,
--  libosmo-sccp,
-+  libosmo-sigtran,
+@@ -11,10 +11,6 @@
    osmo-mgw,
  }:
  
-@@ -39,7 +39,7 @@ stdenv.mkDerivation rec {
-     libosmocore
-     libosmoabis
-     libosmo-netif
--    libosmo-sccp
-+    libosmo-sigtran
-     osmo-mgw
-   ];
- 
-diff --git a/pkgs/by-name/os/osmo-hnbgw/package.nix b/pkgs/by-name/os/osmo-hnbgw/package.nix
-index 63640d549506..2713c05d0a06 100644
---- a/pkgs/by-name/os/osmo-hnbgw/package.nix
-+++ b/pkgs/by-name/os/osmo-hnbgw/package.nix
-@@ -8,7 +8,7 @@
-   lksctp-tools,
-   libosmo-netif,
-   libasn1c,
--  libosmo-sccp,
-+  libosmo-sigtran,
-   osmo-iuh,
-   osmo-mgw,
- }:
-@@ -42,7 +42,7 @@ stdenv.mkDerivation rec {
-     lksctp-tools
-     libosmo-netif
-     libasn1c
--    libosmo-sccp
-+    libosmo-sigtran
-     osmo-iuh
-     osmo-mgw
-   ];
-diff --git a/pkgs/by-name/os/osmo-hnodeb/package.nix b/pkgs/by-name/os/osmo-hnodeb/package.nix
-index 035cd37c2482..751077fb85b4 100644
---- a/pkgs/by-name/os/osmo-hnodeb/package.nix
-+++ b/pkgs/by-name/os/osmo-hnodeb/package.nix
-@@ -9,7 +9,7 @@
-   libasn1c,
-   libosmoabis,
-   libosmo-netif,
--  libosmo-sccp,
-+  libosmo-sigtran,
-   osmo-iuh,
- }:
- 
-@@ -43,7 +43,7 @@ stdenv.mkDerivation rec {
-     libasn1c
-     libosmoabis
-     libosmo-netif
--    libosmo-sccp
-+    libosmo-sigtran
-     osmo-iuh
-   ];
- 
-diff --git a/pkgs/by-name/os/osmo-iuh/package.nix b/pkgs/by-name/os/osmo-iuh/package.nix
-index 8b23f5c20b21..367d294feb09 100644
---- a/pkgs/by-name/os/osmo-iuh/package.nix
-+++ b/pkgs/by-name/os/osmo-iuh/package.nix
-@@ -7,7 +7,7 @@
+-let
+-  inherit (stdenv.hostPlatform) isLinux;
+-in
+-
+ stdenv.mkDerivation rec {
+   pname = "osmo-bsc";
+   version = "1.12.4";
+diff --git a/pkgs/by-name/os/osmo-ggsn/package.nix b/pkgs/by-name/os/osmo-ggsn/package.nix
+index 67322e9751a8..c7eb0c66551a 100644
+--- a/pkgs/by-name/os/osmo-ggsn/package.nix
++++ b/pkgs/by-name/os/osmo-ggsn/package.nix
+@@ -7,10 +7,6 @@
    libosmocore,
-   lksctp-tools,
-   libosmo-netif,
--  libosmo-sccp,
-+  libosmo-sigtran,
-   libasn1c,
-   python3,
  }:
-@@ -46,7 +46,7 @@ stdenv.mkDerivation rec {
-     libosmocore
-     lksctp-tools
-     libosmo-netif
--    libosmo-sccp
-+    libosmo-sigtran
-     libasn1c
-   ];
  
+-let
+-  inherit (stdenv.hostPlatform) isLinux;
+-in
+-
+ stdenv.mkDerivation rec {
+   pname = "osmo-ggsn";
+   version = "1.12.0";
+diff --git a/pkgs/by-name/os/osmo-hlr/package.nix b/pkgs/by-name/os/osmo-hlr/package.nix
+index 2e58ebb6d2d9..c13c315d8fce 100644
+--- a/pkgs/by-name/os/osmo-hlr/package.nix
++++ b/pkgs/by-name/os/osmo-hlr/package.nix
+@@ -9,10 +9,6 @@
+   sqlite,
+ }:
+ 
+-let
+-  inherit (stdenv.hostPlatform) isLinux;
+-in
+-
+ stdenv.mkDerivation rec {
+   pname = "osmo-hlr";
+   version = "1.8.0";
+diff --git a/pkgs/by-name/os/osmo-mgw/package.nix b/pkgs/by-name/os/osmo-mgw/package.nix
+index e1c6e296b5eb..acdd2c8e5ff6 100644
+--- a/pkgs/by-name/os/osmo-mgw/package.nix
++++ b/pkgs/by-name/os/osmo-mgw/package.nix
+@@ -9,10 +9,6 @@
+   libosmoabis,
+ }:
+ 
+-let
+-  inherit (stdenv.hostPlatform) isLinux;
+-in
+-
+ stdenv.mkDerivation rec {
+   pname = "osmo-mgw";
+   version = "1.13.1";
 diff --git a/pkgs/by-name/os/osmo-msc/package.nix b/pkgs/by-name/os/osmo-msc/package.nix
-index ab396cfae304..2444f1e5f462 100644
+index 2444f1e5f462..fe7010c1bf18 100644
 --- a/pkgs/by-name/os/osmo-msc/package.nix
 +++ b/pkgs/by-name/os/osmo-msc/package.nix
-@@ -8,7 +8,7 @@
-   sqlite,
-   libosmoabis,
-   libosmo-netif,
--  libosmo-sccp,
-+  libosmo-sigtran,
-   osmo-mgw,
-   osmo-hlr,
+@@ -14,10 +14,6 @@
    lksctp-tools,
-@@ -43,7 +43,7 @@ stdenv.mkDerivation rec {
-     sqlite
-     libosmoabis
-     libosmo-netif
--    libosmo-sccp
-+    libosmo-sigtran
-     osmo-mgw
-     osmo-hlr
-     lksctp-tools
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 6107678de675..5a57a02449b2 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -651,6 +651,7 @@ mapAliases {
-   liblastfm = throw "'liblastfm' has been renamed to/replaced by 'libsForQt5.liblastfm'"; # Converted to throw 2024-10-17
-   libmx = throw "'libmx' has been removed due to lack of maintenance upstream."; # Added 2024-12-04
-   liboop = throw "liboop has been removed as it is unmaintained upstream."; # Added 2024-08-14
-+  libosmo-sccp = libosmo-sigtran; # Added 2024-12-20
-   libpqxx_6 = throw "libpqxx_6 has been removed, please use libpqxx"; # Added 2024-10-02
-   libpulseaudio-vanilla = libpulseaudio; # Added 2022-04-20
-   libquotient = libsForQt5.libquotient; # Added 2023-11-11
+ }:
+ 
+-let
+-  inherit (stdenv.hostPlatform) isLinux;
+-in
+-
+ stdenv.mkDerivation rec {
+   pname = "osmo-msc";
+   version = "1.12.2";
+diff --git a/pkgs/by-name/os/osmo-pcu/package.nix b/pkgs/by-name/os/osmo-pcu/package.nix
+index 02f0fc4a6f71..c5a3b7cc8cdc 100644
+--- a/pkgs/by-name/os/osmo-pcu/package.nix
++++ b/pkgs/by-name/os/osmo-pcu/package.nix
+@@ -7,10 +7,6 @@
+   libosmocore,
+ }:
+ 
+-let
+-  inherit (stdenv.hostPlatform) isLinux;
+-in
+-
+ stdenv.mkDerivation rec {
+   pname = "osmo-pcu";
+   version = "1.5.0";
+diff --git a/pkgs/by-name/os/osmo-sgsn/package.nix b/pkgs/by-name/os/osmo-sgsn/package.nix
+index f4c245b49934..4ab4578e0d1e 100644
+--- a/pkgs/by-name/os/osmo-sgsn/package.nix
++++ b/pkgs/by-name/os/osmo-sgsn/package.nix
+@@ -12,10 +12,6 @@
+   c-ares,
+ }:
+ 
+-let
+-  inherit (stdenv.hostPlatform) isLinux;
+-in
+-
+ stdenv.mkDerivation rec {
+   pname = "osmo-sgsn";
+   version = "1.12.1";
+diff --git a/pkgs/by-name/os/osmo-sip-connector/package.nix b/pkgs/by-name/os/osmo-sip-connector/package.nix
+index 990967bd564a..d65fea2630c4 100644
+--- a/pkgs/by-name/os/osmo-sip-connector/package.nix
++++ b/pkgs/by-name/os/osmo-sip-connector/package.nix
+@@ -9,10 +9,6 @@
+   glib,
+ }:
+ 
+-let
+-  inherit (stdenv.hostPlatform) isLinux;
+-in
+-
+ stdenv.mkDerivation rec {
+   pname = "osmo-sip-connector";
+   version = "1.7.0";

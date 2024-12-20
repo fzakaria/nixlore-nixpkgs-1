@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] esbuild: 0.24.0 -> 0.24.2
-Date: Fri, 20 Dec 2024 13:26:08 +0000
-Message-ID: <366819.patch.5580564c40aa@nixpkgs.nixlore.dev>
-In-Reply-To: <366819@nixpkgs.nixlore.dev>
-References: <366819@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] dotnet: Avoid double escaping of path
+Date: Fri, 20 Dec 2024 13:27:20 +0000
+Message-ID: <366820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366819/commits/5580564c40aadd497b84cb9c6ea7985b60e11cc1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366820
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/esbuild/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #365941.
 
-diff --git a/pkgs/development/tools/esbuild/default.nix b/pkgs/development/tools/esbuild/default.nix
-index c5921c694473..b9b169790688 100644
---- a/pkgs/development/tools/esbuild/default.nix
-+++ b/pkgs/development/tools/esbuild/default.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule rec {
-   pname = "esbuild";
--  version = "0.24.0";
-+  version = "0.24.2";
- 
-   src = fetchFromGitHub {
-     owner = "evanw";
-     repo = "esbuild";
-     rev = "v${version}";
--    hash = "sha256-czQJqLz6rRgyh9usuhDTmgwMC6oL5UzpwNFQ3PKpKck=";
-+    hash = "sha256-XVZNHPMl03hpGHgoaViWWj8eMDZBKDb7BfOrPGlVqEM=";
-   };
- 
-   vendorHash = "sha256-+BfxCyg0KkDQpHt/wycy/8CTG6YBA/VJvJFhhzUnSiQ=";
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/366820
+base-commit: 5342228a63d10d1621361cc3160762a9c06096fe

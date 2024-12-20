@@ -1,17 +1,17 @@
-From: "mfenniak" <mfenniak@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] calibre-web: fix ebook conversion missing config_binariesdir setting
-Date: Fri, 20 Dec 2024 17:15:50 +0000
-Message-ID: <366642.c2557412667@nixpkgs.nixlore.dev>
-In-Reply-To: <366642@nixpkgs.nixlore.dev>
-References: <366642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] arrow-cpp: fix build with clang-19
+Date: Fri, 20 Dec 2024 17:16:52 +0000
+Message-ID: <366718.r2517994461@nixpkgs.nixlore.dev>
+In-Reply-To: <366718@nixpkgs.nixlore.dev>
+References: <366718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366642#issuecomment-2557412667
-X-GitHub-Login: mfenniak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366718#pullrequestreview-2517994461
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is `config_converterpath` still necessary?
+Approved.
 
-Good question!  From a code analysis, yes.  If `config_binariesdir` was changed through the admin web UI, it would automatically detects the presence of the ebook-convert binary and populate `config_converterpath` -- but because this module is doing the configuration straight in the SQLite database this codepath won't be invoked.
+Reviewed-by: tobim <tobim@users.noreply.github.com>

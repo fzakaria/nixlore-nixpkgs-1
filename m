@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tomcat: 11.0.0 -> 11.0.2
-Date: Fri, 20 Dec 2024 19:30:42 +0000
-Message-ID: <366176.c2557605331@nixpkgs.nixlore.dev>
-In-Reply-To: <366176@nixpkgs.nixlore.dev>
-References: <366176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tomcat9: 9.0.97 -> 9.0.98, tomcat10: 10.1.33 -> 10.1.34
+Date: Fri, 20 Dec 2024 19:37:06 +0000
+Message-ID: <366253.r2518230057@nixpkgs.nixlore.dev>
+In-Reply-To: <366253@nixpkgs.nixlore.dev>
+References: <366253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366176#issuecomment-2557605331
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366253#pullrequestreview-2518230057
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #366908
+Approved.
+
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>

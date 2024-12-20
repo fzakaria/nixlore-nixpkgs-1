@@ -1,17 +1,17 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mangojuice: fix GTK4 paths
-Date: Fri, 20 Dec 2024 17:11:07 +0000
-Message-ID: <366578.r2517985533@nixpkgs.nixlore.dev>
-In-Reply-To: <366578@nixpkgs.nixlore.dev>
-References: <366578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.codesnap-nvim: move out of vim generated
+Date: Fri, 20 Dec 2024 17:11:09 +0000
+Message-ID: <366716.r2517985566@nixpkgs.nixlore.dev>
+In-Reply-To: <366716@nixpkgs.nixlore.dev>
+References: <366716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366578#pullrequestreview-2517985533
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366716#pullrequestreview-2517985566
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: getchoo <getchoo@users.noreply.github.com>
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

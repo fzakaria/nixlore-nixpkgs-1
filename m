@@ -1,49 +1,68 @@
-From: "Adda0" <Adda0@users.noreply.github.com>
+From: =?utf-8?q?David_Chocholat=C3=BD?= <chocholaty.david@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] anytype: 0.43.8 -> 0.44.0
-Date: Fri, 20 Dec 2024 11:31:33 +0000
-Message-ID: <366778@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] anytype: 0.43.8 -> 0.44.0
+Date: Fri, 20 Dec 2024 11:31:34 +0000
+Message-ID: <366778.patch.23e8a8f66320@nixpkgs.nixlore.dev>
+In-Reply-To: <366778@nixpkgs.nixlore.dev>
+References: <366778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366778
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366778/commits/23e8a8f66320367a86d5fd22416c111127a23375
 X-GitHub-Login: Adda0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR updates Anytype to 0.44.0, the next major release introducing new features as well as a plethora of fixes. [Change log](https://github.com/anyproto/anytype-ts/compare/v0.43.8...v0.44.0).
-
-I now also added an update script which will update to full releases of Anytype, ignoring all Electron-produced alpha and beta releases as full GitHub releases.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/an/anytype/package.nix | 27 +++++++++++++++++++++++----
+ 1 file changed, 23 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/366778
-base-commit: e78a020befcfd9f64233d1cfe0bdfe9ab75ec3c1
+diff --git a/pkgs/by-name/an/anytype/package.nix b/pkgs/by-name/an/anytype/package.nix
+index 5a6135a4f3f9..58195f1454b9 100644
+--- a/pkgs/by-name/an/anytype/package.nix
++++ b/pkgs/by-name/an/anytype/package.nix
+@@ -1,15 +1,23 @@
+-{ lib, fetchurl, appimageTools, makeWrapper, commandLineArgs ? "" }:
++{
++  lib,
++  fetchurl,
++  appimageTools,
++  makeWrapper,
++  nix-update-script,
++  commandLineArgs ? "",
++}:
+ 
+ let
+   pname = "anytype";
+-  version = "0.43.8";
++  version = "0.44.0";
+   name = "Anytype-${version}";
+   src = fetchurl {
+     url = "https://github.com/anyproto/anytype-ts/releases/download/v${version}/${name}.AppImage";
+-    hash = "sha256-inqJvx5K/k97X50E0FYlzJDKqrVjAU6ZKIVdCWHr8NI=";
++    hash = "sha256-+Ae0xH6ipNZgIVrrAmgeG8bibm/I3NLiDMzS+fwf9RQ=";
+   };
+   appimageContents = appimageTools.extractType2 { inherit pname version src; };
+-in appimageTools.wrapType2 {
++in
++appimageTools.wrapType2 {
+   inherit pname version src;
+ 
+   nativeBuildInputs = [ makeWrapper ];
+@@ -29,6 +37,17 @@ in appimageTools.wrapType2 {
+     done
+   '';
+ 
++  passthru.updateScript = nix-update-script {
++    # Prevent updating to versions with '-' in them.
++    # Necessary since Anytype uses Electron-based 'MAJOR.MINOR.PATCH(-{alpha,beta})?' versioning scheme where each
++    #  {alpha,beta} version increases the PATCH version, releasing a new full release version in GitHub instead of a
++    #  pre-release version.
++    extraArgs = [
++      "--version-regex"
++      "[^-]*"
++    ];
++  };
++
+   meta = with lib; {
+     description = "P2P note-taking tool";
+     homepage = "https://anytype.io/";

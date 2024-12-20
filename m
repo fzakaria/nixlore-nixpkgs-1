@@ -1,45 +1,158 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "Ulysses Zhan" <UlyssesZhan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bms-to-osu: init at 2.5-unstable-2025-01-14
-Date: Fri, 20 Dec 2024 23:30:05 +0000
-Message-ID: <366957@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bms-to-osu: init at 2.5-unstable-2025-01-14
+Date: Fri, 20 Dec 2024 23:30:06 +0000
+Message-ID: <366957.patch.6d0fcc327556@nixpkgs.nixlore.dev>
+In-Reply-To: <366957@nixpkgs.nixlore.dev>
+References: <366957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366957/commits/6d0fcc32755631b23973bfcb7d1ed5f2a3242dea
 X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/bm/bms-to-osu/deps.json   | 82 ++++++++++++++++++++++++++
+ pkgs/by-name/bm/bms-to-osu/package.nix | 43 ++++++++++++++
+ 2 files changed, 125 insertions(+)
+ create mode 100644 pkgs/by-name/bm/bms-to-osu/deps.json
+ create mode 100644 pkgs/by-name/bm/bms-to-osu/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/366957
-base-commit: 4293e3544250567dcc48eef3bf5c99d85affb98f
+diff --git a/pkgs/by-name/bm/bms-to-osu/deps.json b/pkgs/by-name/bm/bms-to-osu/deps.json
+new file mode 100644
+index 000000000000..567b37a938f6
+--- /dev/null
++++ b/pkgs/by-name/bm/bms-to-osu/deps.json
+@@ -0,0 +1,82 @@
++[
++  {
++    "pname": "CommandLineParser",
++    "version": "2.9.1",
++    "hash": "sha256-ApU9y1yX60daSjPk3KYDBeJ7XZByKW8hse9NRZGcjeo="
++  },
++  {
++    "pname": "Microsoft.Extensions.Configuration.Abstractions",
++    "version": "6.0.0",
++    "hash": "sha256-Evg+Ynj2QUa6Gz+zqF+bUyfGD0HI5A2fHmxZEXbn3HA="
++  },
++  {
++    "pname": "Microsoft.Extensions.DependencyInjection",
++    "version": "6.0.0",
++    "hash": "sha256-gZuMaunMJVyvvepuzNodGPRc6eqKH//bks3957dYkPI="
++  },
++  {
++    "pname": "Microsoft.Extensions.DependencyInjection.Abstractions",
++    "version": "6.0.0",
++    "hash": "sha256-SZke0jNKIqJvvukdta+MgIlGsrP2EdPkkS8lfLg7Ju4="
++  },
++  {
++    "pname": "Microsoft.Extensions.Logging",
++    "version": "6.0.0",
++    "hash": "sha256-8WsZKRGfXW5MsXkMmNVf6slrkw+cR005czkOP2KUqTk="
++  },
++  {
++    "pname": "Microsoft.Extensions.Logging.Abstractions",
++    "version": "6.0.0",
++    "hash": "sha256-QNqcQ3x+MOK7lXbWkCzSOWa/2QyYNbdM/OEEbWN15Sw="
++  },
++  {
++    "pname": "Microsoft.Extensions.Options",
++    "version": "6.0.0",
++    "hash": "sha256-DxnEgGiCXpkrxFkxXtOXqwaiAtoIjA8VSSWCcsW0FwE="
++  },
++  {
++    "pname": "Microsoft.Extensions.Primitives",
++    "version": "6.0.0",
++    "hash": "sha256-AgvysszpQ11AiTBJFkvSy8JnwIWTj15Pfek7T7ThUc4="
++  },
++  {
++    "pname": "NLog",
++    "version": "5.2.5",
++    "hash": "sha256-QCYHzZ45Gf30NzJaVmGR8kKhIkfrVVjl+J+dliJe3gk="
++  },
++  {
++    "pname": "NLog.Extensions.Logging",
++    "version": "5.3.5",
++    "hash": "sha256-UjmnTnE3XwMRvyHUywwaOwWeRLWMICNF63sXKoLC7ks="
++  },
++  {
++    "pname": "NStack.Core",
++    "version": "0.17.1",
++    "hash": "sha256-sVuArQwL2dzytCei2fhCNg1Bcm4vntPb+PpXStk3rqM="
++  },
++  {
++    "pname": "System.Diagnostics.DiagnosticSource",
++    "version": "6.0.0",
++    "hash": "sha256-RY9uWSPdK2fgSwlj1OHBGBVo3ZvGQgBJNzAsS5OGMWc="
++  },
++  {
++    "pname": "System.Runtime.CompilerServices.Unsafe",
++    "version": "6.0.0",
++    "hash": "sha256-bEG1PnDp7uKYz/OgLOWs3RWwQSVYm+AnPwVmAmcgp2I="
++  },
++  {
++    "pname": "System.Text.Encoding.CodePages",
++    "version": "6.0.0",
++    "hash": "sha256-nGc2A6XYnwqGcq8rfgTRjGr+voISxNe/76k2K36coj4="
++  },
++  {
++    "pname": "System.ValueTuple",
++    "version": "4.5.0",
++    "hash": "sha256-niH6l2fU52vAzuBlwdQMw0OEoRS/7E1w5smBFoqSaAI="
++  },
++  {
++    "pname": "Terminal.Gui",
++    "version": "1.7.2",
++    "hash": "sha256-qt42B0L8Na3kRCKkzmPru8IoLcjyn6nosEJL7nb67aA="
++  }
++]
+diff --git a/pkgs/by-name/bm/bms-to-osu/package.nix b/pkgs/by-name/bm/bms-to-osu/package.nix
+new file mode 100644
+index 000000000000..adfa44349422
+--- /dev/null
++++ b/pkgs/by-name/bm/bms-to-osu/package.nix
+@@ -0,0 +1,43 @@
++{
++  lib,
++  fetchFromGitHub,
++  buildDotnetModule,
++  ncurses,
++  ffmpeg,
++}:
++
++let
++  pname = "bms-to-osu";
++  version = "2.5-unstable-2025-01-14"; # 2.5 crashes at runtime due to missing kernel32.dll
++in
++buildDotnetModule {
++  inherit pname version;
++
++  src = fetchFromGitHub {
++    owner = "QingQiz";
++    repo = "BmsToOsu";
++    rev = "e6b9dbf44ccdda7db15bf28e32d1fc1e5431319f"; # tag = "v${version}";
++    hash = "sha256-JaehaKjV2fGyH6hAKwoo0t2B+hRWOjpQoIJpZq8J8C8=";
++  };
++
++  makeWrapperArgs = [
++    "--suffix"
++    "PATH"
++    ":"
++    "${ffmpeg}/bin"
++  ];
++
++  nugetDeps = ./deps.json;
++  projectFile = "BmsToOsu.sln";
++  executables = [ "BmsToOsu" ];
++  runtimeDeps = [ ncurses ];
++
++  meta = {
++    description = "Convert BMS files to osu! beatmap files";
++    license = lib.licenses.agpl3Only;
++    maintainers = with lib.maintainers; [ ulysseszhan ];
++    homepage = "https://github.com/QingQiz/BmsToOsu";
++    platforms = lib.platforms.unix;
++    mainProgram = "BmsToOsu";
++  };
++}

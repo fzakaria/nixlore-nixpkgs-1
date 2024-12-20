@@ -1,26 +1,29 @@
-From: "Niols" <Niols@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] topiary: 0.3.0 -> 0.5.1
-Date: Fri, 20 Dec 2024 17:56:12 +0000
-Message-ID: <359145.c2557469810@nixpkgs.nixlore.dev>
-In-Reply-To: <359145@nixpkgs.nixlore.dev>
-References: <359145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.hcs-utils: fix build
+Date: Fri, 20 Dec 2024 20:06:10 +0000
+Message-ID: <359237.c2557649561@nixpkgs.nixlore.dev>
+In-Reply-To: <359237@nixpkgs.nixlore.dev>
+References: <359237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359145#issuecomment-2557469810
-X-GitHub-Login: Niols
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359237#issuecomment-2557649561
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Amazing! Topiary v0.5.1 in nixpkgs in 2024 maybe?!
+## `nixpkgs-review` result
 
-20 Dec 2024 14:31:21 Daniil Nartsissov ***@***.***>:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-> 
-> CI passed. Thanks, @Niols[https://github.com/Niols] @YorikSar[https://github.com/YorikSar]
-> 
-> —
-> Reply to this email directly, view it on GitHub[https://github.com/NixOS/nixpkgs/pull/359145#issuecomment-2557024436], or unsubscribe[https://github.com/notifications/unsubscribe-auth/ABNFOWSPN6MX3RRYXHE2FS32GQL2RAVCNFSM6AAAAABSPCBFK6VHI2DSMVQWIX3LMV43OSLTON2WKQ3PNVWWK3TUHMZDKNJXGAZDINBTGY].
-> You are receiving this because you were mentioned.
-> [Tracking image][https://github.com/notifications/beacon/ABNFOWTCI2IA447SRCDWLIL2GQL2RA5CNFSM6AAAAABSPCBFK6WGG33NNVSW45C7OR4XAZNMJFZXG5LFINXW23LFNZ2KUY3PNVWWK3TUL5UWJTUYNEMLI.gif]
->
+Command: `nixpkgs-review pr 359237`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python311Packages.hcs-utils
+- python311Packages.hcs-utils.dist
+- python312Packages.hcs-utils
+- python312Packages.hcs-utils.dist

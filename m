@@ -1,20 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "lilly" <li@lly.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-24.11] nixos/networkmanager: add options to supply secrets to connection profiles based on secret files
-Date: Fri, 20 Dec 2024 14:35:53 +0000
-Message-ID: <366838@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: add lilioid
+Date: Fri, 20 Dec 2024 14:35:54 +0000
+Message-ID: <366838.patch.ab91773122dd@nixpkgs.nixlore.dev>
+In-Reply-To: <366838@nixpkgs.nixlore.dev>
+References: <366838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366838
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366838/commits/ab91773122ddc8a83e9ba6e35f06be45e65e2ed3
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #352960.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 194aa78bd74ef2c37ac004a469a414a0cb299046)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/366838
-base-commit: b7e5dc2da005f134e0bc11f1d8741d7410acb91d
+ maintainers/maintainer-list.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 959c4570f13b..4a98f2bcd4fa 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -12558,6 +12558,13 @@
+     githubId = 101508537;
+     name = "Yuchen He";
+   };
++  lilioid = {
++    name = "Lilly";
++    email = "li@lly.sh";
++    matrix = "@17sell:mafiasi.de";
++    github = "lilioid";
++    githubId = 12398140;
++  };
+   LilleAila = {
+     name = "Olai";
+     email = "olai@olai.dev";

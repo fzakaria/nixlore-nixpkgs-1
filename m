@@ -1,15 +1,15 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] local-ai: 2.22.1 -> 2.23.0
-Date: Thu, 19 Dec 2024 20:55:58 +0000
-Message-ID: <356452.merged.1734641758@nixpkgs.nixlore.dev>
-In-Reply-To: <356452@nixpkgs.nixlore.dev>
-References: <356452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] esp-generate: init at 0.1.0
+Date: Fri, 20 Dec 2024 10:08:50 +0000
+Message-ID: <356173.merged.1734689330@nixpkgs.nixlore.dev>
+In-Reply-To: <356173@nixpkgs.nixlore.dev>
+References: <356173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356452
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356173
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7214ce1a1cc7758e989565fcd98c09028d4b3cf5.
+Merged into master as 44ae9bf8c3d964c03aa322de31076f6085bc0cc3.

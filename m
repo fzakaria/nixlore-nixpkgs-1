@@ -1,17 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/56] treewide/nixos: remove `with lib;` part 6
-Date: Tue, 10 Dec 2024 19:57:12 +0000
-Message-ID: <337780.c2532738063@nixpkgs.nixlore.dev>
-In-Reply-To: <337780@nixpkgs.nixlore.dev>
-References: <337780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mqttx-cli: init at 1.11.0
+Date: Fri, 20 Dec 2024 11:50:22 +0000
+Message-ID: <337730.merged.1734695422@nixpkgs.nixlore.dev>
+In-Reply-To: <337730@nixpkgs.nixlore.dev>
+References: <337730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337780#issuecomment-2532738063
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337730
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In fact, the script just needs to run from scratch considering the set of merge conflicts. I'm assuming this is due to a tree-wide format happening.
-
-150 commits is too much for me to review. Let's drop it to 50.
+Merged into master as db0a6c2ccc0b4ade5566c70f092212148d635dfc.

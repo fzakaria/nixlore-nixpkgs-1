@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] taproot-assets: 0.4.1 -> 0.5.0
-Date: Fri, 20 Dec 2024 15:19:28 +0000
-Message-ID: <366848.patch.2c640658308e@nixpkgs.nixlore.dev>
-In-Reply-To: <366848@nixpkgs.nixlore.dev>
-References: <366848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins.moveline-nvim: move to separate folder
+Date: Fri, 20 Dec 2024 15:20:51 +0000
+Message-ID: <366713.rc1894065961@nixpkgs.nixlore.dev>
+In-Reply-To: <366713.rc1893636380@nixpkgs.nixlore.dev>
+References: <366713@nixpkgs.nixlore.dev> <366713.rc1893636380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366848/commits/2c640658308eda0bf18a9cfebb0b79ba58d4cbe8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366713#discussion_r1894065961
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ta/taproot-assets/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/applications/editors/vim/plugins/moveline-nvim/default.nix b/pkgs/applications/editors/vim/plugins/moveline-nvim/default.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +    repo = "moveline.nvim";
+> +    rev = "9f67f4b9e752a87eea8205f0279f261a16c733d8";
+> +    sha256 = "sha256-B4t5+Q4Urx5bGm8glNpYkHhpp/rAhz+lDd2EpWFUYoY=";
+> +  };
+> +  moveline-lib = rustPlatform.buildRustPackage {
+> +    inherit src version;
+> +    pname = "moveline-lib";
+> +    cargoHash = "sha256-e9QB4Rfm+tFNrLAHN/nYUQ5PiTET8knQQIQkMH3UFkU=";
 
-diff --git a/pkgs/by-name/ta/taproot-assets/package.nix b/pkgs/by-name/ta/taproot-assets/package.nix
-index 04618d79b098..a91bf5c2aa7b 100644
---- a/pkgs/by-name/ta/taproot-assets/package.nix
-+++ b/pkgs/by-name/ta/taproot-assets/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "taproot-assets";
--  version = "0.4.1";
-+  version = "0.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "lightninglabs";
-     repo = "taproot-assets";
-     rev = "v${version}";
--    hash = "sha256-aQYVPSDudLK4ZBcBN/wNjVoF/9inOaJRbcyTP6VMdA0=";
-+    hash = "sha256-XOEbrz0kFJKoYG91VUeSAuMVJRfGRNTQ8jucMtnvxJo=";
-   };
- 
--  vendorHash = "sha256-IFzYW5vAtBoUC2ebFYnxS/TojQR4kXxQACNbyn2ZkCs=";
-+  vendorHash = "sha256-hDmRyWSf4jokomfJQBLlIbm9I3v2/sg/xD52BW3Wvy4=";
- 
-   subPackages = [
-     "cmd/tapcli"
+Ugh... who doesn't check in a Cargo.lock...

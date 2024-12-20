@@ -1,26 +1,27 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] famistudio: 4.2.1 -> 4.3.0
-Date: Fri, 20 Dec 2024 17:43:25 +0000
-Message-ID: <366804.c2557452148@nixpkgs.nixlore.dev>
-In-Reply-To: <366804@nixpkgs.nixlore.dev>
-References: <366804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] opentabletdriver: 0.6.4.0-unstable-2024-11-25 -> 0.6.5.0
+Date: Fri, 20 Dec 2024 17:43:40 +0000
+Message-ID: <366791.rc1894218121@nixpkgs.nixlore.dev>
+In-Reply-To: <366791.patch.a040d1d12255@nixpkgs.nixlore.dev>
+References: <366791@nixpkgs.nixlore.dev> <366791.patch.a040d1d12255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366804#issuecomment-2557452148
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366791#discussion_r1894218121
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/op/opentabletdriver/update.sh b/pkgs/by-name/op/opentabletdriver/update.sh
+> @@ -1,23 +1,8 @@
+> [...]
+> -eval "$(nix-build -A opentabletdriver.fetch-deps --no-out-link)"
+> -
+> -cd "$(dirname "${BASH_SOURCE[0]}")"
+> -nixfmt deps.nix
+> +prev_version=$(nix eval --raw -f. opentabletdriver.version)
+> +nix-update opentabletdriver
+> +[[ $(nix eval --raw -f. opentabletdriver.version) == "$prev_version" ]] ||
+> +  "$(nix-build . -A opentabletdriver.fetch-deps --no-out-link)"
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 366804`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- famistudio
+Can we just replace this script with `nix-update-script`? Or `gitUpdater`?

@@ -1,15 +1,27 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] odafileconverter: 21.11.0.0 -> 25.11.0.0
-Date: Fri, 20 Dec 2024 14:10:05 +0000
-Message-ID: <366159.merged.1734703805@nixpkgs.nixlore.dev>
-In-Reply-To: <366159@nixpkgs.nixlore.dev>
-References: <366159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] delve: 1.23.1 -> 1.24.0
+Date: Fri, 20 Dec 2024 14:11:05 +0000
+Message-ID: <366388.c2557091470@nixpkgs.nixlore.dev>
+In-Reply-To: <366388@nixpkgs.nixlore.dev>
+References: <366388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366159
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366388#issuecomment-2557091470
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 50b4f0c7666fe8b5aa363edeb1711c18e15c10ec.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 366388`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- delve
+- vimPlugins.vim-go

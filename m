@@ -1,51 +1,26 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] zed-editor: 0.165.4 -> 0.166.1
-Date: Fri, 20 Dec 2024 10:24:03 +0000
-Message-ID: <356757.c2556707961@nixpkgs.nixlore.dev>
+Date: Fri, 20 Dec 2024 10:25:38 +0000
+Message-ID: <356757.c2556710519@nixpkgs.nixlore.dev>
 In-Reply-To: <356757@nixpkgs.nixlore.dev>
 References: <356757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356757#issuecomment-2556707961
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356757#issuecomment-2556710519
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> ### `aarch64-linux`
+> ❌ 2 packages failed to build:
+> 
+>     * livekit-libwebrtc
+> 
+>     * zed-editor
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Oh interesting, I'll try to figure out what's going wrong there.
 
-Command: `nixpkgs-review pr 356757`
+Edit: `aarch64-linux-gnu-gcc: not found` sounds like WebRTC is expecting some kind of cross compiler when targeting aarch64 instead of just using `gcc`
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- livekit-libwebrtc
-- zed-editor
-
----
-### `aarch64-linux`
-
-  :x: 2 packages failed to build:
-
-- livekit-libwebrtc
-- zed-editor
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- livekit-libwebrtc
-- zed-editor
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- livekit-libwebrtc
-- zed-editor
+Edit 2:  Fortunately that appears to be a problem that was solved in the Chromium package already, where they have this patch: https://github.com/NixOS/nixpkgs/blob/d3c42f187194c26d9f0309a8ecc469d6c878ce33/pkgs/applications/networking/browsers/chromium/common.nix#L638-L642

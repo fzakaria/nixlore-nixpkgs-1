@@ -1,47 +1,52 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] opentabletdriver: 0.6.4.0-unstable-2024-11-25 -> 0.6.5.0
-Date: Fri, 20 Dec 2024 12:23:59 +0000
-Message-ID: <366791@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] opentabletdriver: simpler update script
+Date: Fri, 20 Dec 2024 12:24:00 +0000
+Message-ID: <366791.patch.a040d1d12255@nixpkgs.nixlore.dev>
+In-Reply-To: <366791@nixpkgs.nixlore.dev>
+References: <366791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366791
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366791/commits/a040d1d1225582314214a48c2828290adebb37c2
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release: https://github.com/OpenTabletDriver/OpenTabletDriver/releases/tag/v0.6.5.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/op/opentabletdriver/update.sh | 27 +++++-----------------
+ 1 file changed, 6 insertions(+), 21 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/366791
-base-commit: e62425e1e33b567bf5c4fe02043e690700fa8814
+diff --git a/pkgs/by-name/op/opentabletdriver/update.sh b/pkgs/by-name/op/opentabletdriver/update.sh
+index 24f6ec1ffbc4..61eac4b8b5da 100755
+--- a/pkgs/by-name/op/opentabletdriver/update.sh
++++ b/pkgs/by-name/op/opentabletdriver/update.sh
+@@ -1,23 +1,8 @@
+ #!/usr/bin/env nix-shell
+-#!nix-shell -I nixpkgs=./. -i bash -p curl gnused jq common-updater-scripts nixfmt-rfc-style
+-set -eo pipefail
++#!nix-shell --pure -i bash -p bash nix nix-update git cacert
++set -euo pipefail
+ 
+-verlte() {
+-    printf '%s\n' "$1" "$2" | sort -C -V
+-}
+-
+-new_version="$(curl ${GITHUB_TOKEN:+" -u \":$GITHUB_TOKEN\""} -s "https://api.github.com/repos/OpenTabletDriver/OpenTabletDriver/releases" |
+-    jq -r  'map(select(.prerelease == false)) | .[0].tag_name' |
+-    cut -c2-)"
+-old_version="$(nix --extra-experimental-features 'nix-command' eval --file default.nix opentabletdriver.version --raw)"
+-
+-if verlte "$new_version" "$old_version"; then
+-  echo "Already up to date!"
+-  [[ "${1}" != "--force" ]] && exit 0
+-fi
+-
+-update-source-version opentabletdriver "$new_version"
+-eval "$(nix-build -A opentabletdriver.fetch-deps --no-out-link)"
+-
+-cd "$(dirname "${BASH_SOURCE[0]}")"
+-nixfmt deps.nix
++prev_version=$(nix eval --raw -f. opentabletdriver.version)
++nix-update opentabletdriver
++[[ $(nix eval --raw -f. opentabletdriver.version) == "$prev_version" ]] ||
++  "$(nix-build . -A opentabletdriver.fetch-deps --no-out-link)"

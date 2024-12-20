@@ -1,116 +1,155 @@
 From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/11] qtorganizer-mkcal: init at 0-unstable-2025-02-14
-Date: Fri, 20 Dec 2024 22:52:04 +0000
-Message-ID: <366949.patch.2a07a335f349@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/11] buteo-syncfw: init at 0.11.8
+Date: Fri, 20 Dec 2024 22:52:05 +0000
+Message-ID: <366949.patch.b0ff1bd0e428@nixpkgs.nixlore.dev>
 In-Reply-To: <366949@nixpkgs.nixlore.dev>
 References: <366949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366949/commits/2a07a335f349d1ead6758e1f05b5d5cab1b13a1b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366949/commits/b0ff1bd0e428cdfd923420e2abb43f5f1c0530d2
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/qt/qtorganizer-mkcal/package.nix | 91 +++++++++++++++++++
- 1 file changed, 91 insertions(+)
- create mode 100644 pkgs/by-name/qt/qtorganizer-mkcal/package.nix
+ pkgs/by-name/bu/buteo-syncfw/package.nix | 130 +++++++++++++++++++++++
+ 1 file changed, 130 insertions(+)
+ create mode 100644 pkgs/by-name/bu/buteo-syncfw/package.nix
 
-diff --git a/pkgs/by-name/qt/qtorganizer-mkcal/package.nix b/pkgs/by-name/qt/qtorganizer-mkcal/package.nix
+diff --git a/pkgs/by-name/bu/buteo-syncfw/package.nix b/pkgs/by-name/bu/buteo-syncfw/package.nix
 new file mode 100644
-index 000000000000..2b7497545794
+index 000000000000..fe6b23747b57
 --- /dev/null
-+++ b/pkgs/by-name/qt/qtorganizer-mkcal/package.nix
-@@ -0,0 +1,91 @@
++++ b/pkgs/by-name/bu/buteo-syncfw/package.nix
+@@ -0,0 +1,130 @@
 +{
 +  stdenv,
 +  lib,
 +  fetchFromGitHub,
-+  unstableGitUpdater,
-+  cmake,
-+  extra-cmake-modules,
++  gitUpdater,
++  testers,
++  dbus,
++  doxygen,
++  glib,
 +  libsForQt5,
-+  mkcal,
 +  pkg-config,
-+  tzdata,
++  wrapGAppsHook3,
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "qtorganizer-mkcal";
-+  version = "0-unstable-2025-02-14";
++  pname = "buteo-syncfw";
++  version = "0.11.8";
++
++  outputs = [
++    "out"
++    "dev"
++    "doc"
++  ];
 +
 +  src = fetchFromGitHub {
-+    owner = "dcaliste";
-+    repo = "qtorganizer-mkcal";
-+    rev = "3090565d70ecdfaad2cba57d5a895fa69afd024a";
-+    hash = "sha256-ZNAcqjkVf9efP+WWTDr2YFZT+eZdIJAfX45Gm0+Y81A=";
++    owner = "sailfishos";
++    repo = "buteo-syncfw";
++    tag = finalAttrs.version;
++    hash = "sha256-QQ2NG+zeKZbmZRdJgEQpx3Y/C+3j91ltC+5CRaf6qBY=";
 +  };
 +
 +  postPatch = ''
-+    substituteInPlace src/CMakeLists.txt \
-+      --replace-fail 'DESTINATION ''${CMAKE_INSTALL_LIBDIR}/qt5/plugins' 'DESTINATION ''${CMAKE_INSTALL_PREFIX}/${libsForQt5.qtbase.qtPluginPrefix}'
++    # Wildcard breaks file installation (tries to run ~ "install source/* target/*")
++    substituteInPlace doc/doc.pri \
++      --replace-fail 'htmldocs.files = $${PWD}/html/*' 'htmldocs.files = $${PWD}/html' \
++      --replace-fail '/usr/share/doc' "$doc/share/doc"
++
++    substituteInPlace declarative/declarative.pro \
++      --replace-fail '$$[QT_INSTALL_QML]' "$out/${libsForQt5.qtbase.qtQmlPrefix}"
++
++    substituteInPlace libbuteosyncfw/libbuteosyncfw.pro \
++      --replace-fail '$$[QT_INSTALL_LIBS]' "$out/lib" \
++      --replace-fail '/usr/include' "$dev/include"
++
++    substituteInPlace msyncd/msyncd-app.pro \
++      --replace-fail '/usr/bin' "$out/bin" \
++      --replace-fail '/usr/lib/systemd' "$out/lib/systemd" \
++      --replace-fail '/etc' "$out/etc" \
++      --replace-fail '/usr/share' "$out/share"
++
++    substituteInPlace oopp-runner/oopp-runner.pro \
++      --replace-fail '/usr/libexec' "$out/libexec"
++
++    # We don't have invoked (mapplauncherd)
++    substituteInPlace msyncd/bin/msyncd.service \
++      --replace-fail 'ExecStart=/usr/bin/invoker -G -o -s --type=qt5 /usr/bin/msyncd' "ExecStart=$out/bin/msyncd"
++
++    substituteInPlace msyncd/com.meego.msyncd.service \
++      --replace-fail 'Exec=/usr/bin/msyncd' "Exec=$out/bin/msyncd"
++
++    # Tests expect to get installed, require excessive patching
++    substituteInPlace buteo-sync.pro \
++      --replace-fail 'unittests \' '\' \
++      --replace-fail 'unittests.depends' '# unittests.depends'
 +  '';
 +
-+  strictDeps = true;
++  # QMake doesn't handle strictDeps well
++  strictDeps = false;
 +
-+  nativeBuildInputs = [
-+    cmake
-+    pkg-config
-+  ];
++  nativeBuildInputs =
++    [
++      doxygen
++      glib
++      pkg-config
++      wrapGAppsHook3
++    ]
++    ++ (with libsForQt5; [
++      qmake
++      wrapQtAppsHook
++    ]);
 +
 +  buildInputs =
 +    [
-+      extra-cmake-modules
-+      mkcal
++      dbus
 +    ]
 +    ++ (with libsForQt5; [
-+      kcalendarcore
-+      qtbase
-+      qtpim
++      accounts-qt
++      qtdeclarative
++      signond
 +    ]);
 +
-+  nativeCheckInputs = [
-+    tzdata
-+  ];
++  dontWrapGApps = true;
 +
-+  dontWrapQtApps = true;
++  # Do all configuring now, not during build
++  postConfigure = ''
++    make qmake_all
++  '';
 +
-+  cmakeFlags = [
-+    (lib.cmakeBool "INSTALL_TESTS" false)
-+  ];
++  # Tests expect to get installed, require excessive patching & managing
++  doCheck = false;
 +
-+  doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
++  postInstall = ''
++    glib-compile-schemas $out/share/glib-2.0/schemas
++  '';
 +
-+  preCheck =
-+    let
-+      listToQtVar = suffix: lib.makeSearchPathOutput "bin" suffix;
-+    in
-+    ''
-+      export QT_QPA_PLATFORM=minimal
-+      export QT_PLUGIN_PATH=${
-+        listToQtVar libsForQt5.qtbase.qtPluginPrefix (
-+          with libsForQt5;
-+          [
-+            qtbase
-+            qtpim
-+          ]
-+        )
-+      }
++  preFixup = ''
++    qtWrapperArgs+=("''${gappsWrapperArgs[@]}")
++  '';
 +
-+      # Wants to load the just-built plugin, doesn't try to set up the build dir / environment for that
-+      mkdir -p $TMP/fake-install/organizer
-+      cp ./src/libqtorganizer_mkcal.so $TMP/fake-install/organizer
-+      export QT_PLUGIN_PATH=$TMP/fake-install:$QT_PLUGIN_PATH
-+    '';
-+
-+  passthru.updateScript = unstableGitUpdater { };
++  passthru = {
++    updateScript = gitUpdater { };
++    tests.pkg-config = testers.hasPkgConfigModules {
++      package = finalAttrs.finalPackage;
++      # Version is hardcoded to 1.0.0
++    };
++  };
 +
 +  meta = {
-+    description = "QtOrganizer plugin using sqlite via mKCal";
-+    homepage = "https://github.com/dcaliste/qtorganizer-mkcal";
-+    license = lib.licenses.bsd3;
++    description = "Buteo Synchronization Framework";
++    homepage = "https://github.com/sailfishos/buteo-syncfw";
++    changelog = "https://github.com/sailfishos/buteo-syncfw/releases/tag/${finalAttrs.version}";
++    license = lib.licenses.lgpl21Only;
++    mainProgram = "msyncd";
 +    maintainers = lib.teams.lomiri.members;
 +    platforms = lib.platforms.linux;
++    pkgConfigModules = [
++      "buteosyncfw5"
++    ];
 +  };
 +})

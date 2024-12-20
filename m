@@ -1,55 +1,52 @@
 From: "Moritz Sanft" <58110325+msanft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] nvidia-modprobe: init at 550.54.14
-Date: Fri, 20 Dec 2024 15:49:55 +0000
-Message-ID: <366855.patch.275c9944f177@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] libnvidia-container: don't vendor nvidia-modprobe
+Date: Fri, 20 Dec 2024 15:49:56 +0000
+Message-ID: <366855.patch.487998d73a0e@nixpkgs.nixlore.dev>
 In-Reply-To: <366855@nixpkgs.nixlore.dev>
 References: <366855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366855/commits/275c9944f177062a0f2f135e129c2a9140948bea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366855/commits/487998d73a0e7bb6f290ba248d2b9686ca223df0
 X-GitHub-Login: msanft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/nv/nvidia-modprobe/package.nix | 30 +++++++++++++++++++++
- 1 file changed, 30 insertions(+)
- create mode 100644 pkgs/by-name/nv/nvidia-modprobe/package.nix
+ pkgs/by-name/li/libnvidia-container/package.nix | 13 ++++++-------
+ 1 file changed, 6 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/nv/nvidia-modprobe/package.nix b/pkgs/by-name/nv/nvidia-modprobe/package.nix
-new file mode 100644
-index 000000000000..effb0577338b
---- /dev/null
-+++ b/pkgs/by-name/nv/nvidia-modprobe/package.nix
-@@ -0,0 +1,30 @@
-+{
-+  stdenv,
-+  lib,
-+  fetchFromGitHub,
-+  gnum4,
-+}:
-+stdenv.mkDerivation rec {
-+  pname = "nvidia-modprobe";
-+  version = "550.54.14";
-+
-+  src = fetchFromGitHub {
-+    owner = "NVIDIA";
-+    repo = "nvidia-modprobe";
-+    rev = version;
-+    hash = "sha256-iBRMkvOXacs/llTtvc/ZC5i/q9gc8lMuUHxMbu8A+Kg=";
-+  };
-+
-+  nativeBuildInputs = [ gnum4 ];
-+
-+  postPatch = ''
-+    substituteInPlace utils.mk --replace-fail "/usr/local" "$out"
-+  '';
-+
-+  meta = {
-+    description = "Load the NVIDIA kernel module and create NVIDIA character device files ";
-+    homepage = "https://github.com/NVIDIA/nvidia-modprobe";
-+    license = lib.licenses.gpl2;
-+    platforms = lib.platforms.linux;
-+  };
-+}
+diff --git a/pkgs/by-name/li/libnvidia-container/package.nix b/pkgs/by-name/li/libnvidia-container/package.nix
+index 6e691e14bc8f..7f8e75e6ac9a 100644
+--- a/pkgs/by-name/li/libnvidia-container/package.nix
++++ b/pkgs/by-name/li/libnvidia-container/package.nix
+@@ -14,15 +14,14 @@
+   replaceVars,
+   go,
+   applyPatches,
++  nvidia-modprobe,
+ }:
+ let
+   modprobeVersion = "550.54.14";
+-  nvidia-modprobe = applyPatches {
+-    src = fetchFromGitHub {
+-      owner = "NVIDIA";
+-      repo = "nvidia-modprobe";
+-      rev = modprobeVersion;
+-      sha256 = "sha256-iBRMkvOXacs/llTtvc/ZC5i/q9gc8lMuUHxMbu8A+Kg=";
++  patchedModprobe = applyPatches {
++    src = nvidia-modprobe.src.override {
++      version = modprobeVersion;
++      hash = "sha256-iBRMkvOXacs/llTtvc/ZC5i/q9gc8lMuUHxMbu8A+Kg=";
+     };
+     patches = [
+       (replaceVars ./modprobe.patch {
+@@ -71,7 +70,7 @@ stdenv.mkDerivation rec {
+       versions.mk
+ 
+     mkdir -p deps/src/nvidia-modprobe-${modprobeVersion}
+-    cp -r ${nvidia-modprobe}/* deps/src/nvidia-modprobe-${modprobeVersion}
++    cp -r ${patchedModprobe}/* deps/src/nvidia-modprobe-${modprobeVersion}
+     chmod -R u+w deps/src
+     pushd deps/src
+ 

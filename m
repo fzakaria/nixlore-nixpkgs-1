@@ -1,49 +1,47 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: "FredeHoey" <FredeHoey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] dev86: reformat
-Date: Fri, 20 Dec 2024 22:57:30 +0000
-Message-ID: <366951.patch.33ca23f6f5ad@nixpkgs.nixlore.dev>
-In-Reply-To: <366951@nixpkgs.nixlore.dev>
-References: <366951@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] tlm: init at unstable
+Date: Fri, 20 Dec 2024 23:00:06 +0000
+Message-ID: <366952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366951/commits/33ca23f6f5ad343e21bf4f3f6538f9507a1feb45
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366952
+X-GitHub-Login: FredeHoey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/de/dev86/package.nix | 15 +++++++++------
- 1 file changed, 9 insertions(+), 6 deletions(-)
+Adds the tlm package from https://github.com/yusufcanb/tlm
 
-diff --git a/pkgs/by-name/de/dev86/package.nix b/pkgs/by-name/de/dev86/package.nix
-index de9a258469cb..bed0d6c26456 100644
---- a/pkgs/by-name/de/dev86/package.nix
-+++ b/pkgs/by-name/de/dev86/package.nix
-@@ -1,6 +1,7 @@
--{ lib
--, stdenv
--, fetchFromGitea
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitea,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -19,10 +20,12 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   meta = {
-     homepage = "https://codeberg.org/jbruchon/dev86";
--    description =
--      "C compiler, assembler and linker environment for the production of 8086 executables";
-+    description = "C compiler, assembler and linker environment for the production of 8086 executables";
-     license = lib.licenses.gpl2Plus;
--    maintainers = with lib.maintainers; [ AndersonTorres sigmasquadron ];
-+    maintainers = with lib.maintainers; [
-+      AndersonTorres
-+      sigmasquadron
-+    ];
-     platforms = lib.platforms.linux;
-   };
- })
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/366952
+base-commit: 0364fe3fc6fec4a2104423c6a2f0f46e80b0421a

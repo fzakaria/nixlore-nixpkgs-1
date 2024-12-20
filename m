@@ -1,15 +1,25 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] delta: add missing zlib dependency on Darwin
-Date: Fri, 20 Dec 2024 09:41:13 +0000
-Message-ID: <366745.merged.1734687673@nixpkgs.nixlore.dev>
-In-Reply-To: <366745@nixpkgs.nixlore.dev>
-References: <366745@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] R: fix and enable strictDeps
+Date: Fri, 20 Dec 2024 09:44:35 +0000
+Message-ID: <366755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366745
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366755
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 59ce48c98b4794da1a7bc3971563b82af70f3afd.
+Unfortunately R still doesn't cross-compile due to texlive not cross-compiling.
+
+ref. #178468
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/366755
+base-commit: 460a5213f146055d13448e939283f741f59f7800

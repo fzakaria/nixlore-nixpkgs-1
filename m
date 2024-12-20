@@ -1,27 +1,54 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] vimPlugins: update on 2024-12-20
-Date: Fri, 20 Dec 2024 14:54:36 +0000
-Message-ID: <366698.rc1894037243@nixpkgs.nixlore.dev>
-In-Reply-To: <366698.rc1893624462@nixpkgs.nixlore.dev>
-References: <366698@nixpkgs.nixlore.dev> <366698.rc1893624462@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/networkmanager: add an `enableDefaultPlugins` option
+Date: Fri, 20 Dec 2024 14:55:08 +0000
+Message-ID: <366842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366698#discussion_r1894037243
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366842
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/sg-nvim/default.nix b/pkgs/applications/editors/vim/plugins/sg-nvim/default.nix
-> @@ -0,0 +1,69 @@
-> [...]
-> +}:
-> +let
-> +  version = "1.1.0-unstable-2024-12-15";
-> +  src = fetchFromGitHub {
-> +    owner = "sourcegraph";
-> +    repo = "sg.nvim";
-> +    rev = "7c423ebeb028b3534eb20fe54972825384dbe7d6";
-> +    sha256 = "1d9ag1q9yxiai5hfm0x4am710gqzx3liw4qg10glskjczmgiic00";
+I don't use any of the network manager plugins and they just waste disk space and bandwidth. Currently I have this hack in my desktop config:
+`networking.networkmanager.plugins = lib.mkForce [ ];`
 
-Thanks for catching that.
+Taken from https://github.com/NixOS/nixpkgs/pull/316824#issuecomment-2555946574
+
+> Many of these plugins are expensive to build (e.g. they embed webkitgtk for captive portals) or don't even build for some platform (`pkgsCross...`), so it's nice to give an easy way to disable them.
+
+cc @uninsane
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/366842
+base-commit: b34038394e39f0c60cc73dadba5e2bf76fc4baef

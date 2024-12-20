@@ -1,15 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/influxdb2: wait until service is ready
-Date: Fri, 20 Dec 2024 06:27:34 +0000
-Message-ID: <344246.c2556372481@nixpkgs.nixlore.dev>
-In-Reply-To: <344246@nixpkgs.nixlore.dev>
-References: <344246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] inputplumber: init at 0.39.2
+Date: Fri, 20 Dec 2024 10:05:45 +0000
+Message-ID: <344346.r2517205591@nixpkgs.nixlore.dev>
+In-Reply-To: <344346@nixpkgs.nixlore.dev>
+References: <344346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344246#issuecomment-2556372481
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344346#pullrequestreview-2517205591
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And what if you change "localhost" to any of those valid domains?
+Approved.
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

@@ -1,40 +1,20 @@
-From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] koboldcpp: 1.80 -> 1.80.1
-Date: Fri, 20 Dec 2024 14:35:21 +0000
-Message-ID: <366837.patch.e57e423549cc@nixpkgs.nixlore.dev>
-In-Reply-To: <366837@nixpkgs.nixlore.dev>
-References: <366837@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-24.11] nixos/networkmanager: add options to supply secrets to connection profiles based on secret files
+Date: Fri, 20 Dec 2024 14:35:53 +0000
+Message-ID: <366838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366837/commits/e57e423549cc53355e9f72449bc47501e7f367eb
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366838
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/LostRuins/koboldcpp/releases/tag/v1.80.1
-Diff: https://github.com/LostRuins/koboldcpp/compare/v1.80...v1.80.1
----
- pkgs/by-name/ko/koboldcpp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #352960.
 
-diff --git a/pkgs/by-name/ko/koboldcpp/package.nix b/pkgs/by-name/ko/koboldcpp/package.nix
-index 68dfe8237d70..1c5b60219bde 100644
---- a/pkgs/by-name/ko/koboldcpp/package.nix
-+++ b/pkgs/by-name/ko/koboldcpp/package.nix
-@@ -41,13 +41,13 @@ let
- in
- effectiveStdenv.mkDerivation (finalAttrs: {
-   pname = "koboldcpp";
--  version = "1.80";
-+  version = "1.80.1";
- 
-   src = fetchFromGitHub {
-     owner = "LostRuins";
-     repo = "koboldcpp";
-     rev = "refs/tags/v${finalAttrs.version}";
--    hash = "sha256-X91sBw4YmozKwDe9Hzvk4CP3DLvw2Q6XPTBR3TaEwqg=";
-+    hash = "sha256-CgJzYF8FnHk0zKdysGJWLnNo/MND24AbQdjRbDtv0II=";
-   };
- 
-   enableParallelBuilding = true;
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/366838
+base-commit: b7e5dc2da005f134e0bc11f1d8741d7410acb91d

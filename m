@@ -1,39 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.simsimd: 6.2.1 -> 6.2.2
-Date: Fri, 20 Dec 2024 20:00:02 +0000
-Message-ID: <366921.patch.8308e4fa982e@nixpkgs.nixlore.dev>
-In-Reply-To: <366921@nixpkgs.nixlore.dev>
-References: <366921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jcli: 0.0.42 -> 0.0.44
+Date: Fri, 20 Dec 2024 20:00:52 +0000
+Message-ID: <366801.c2557642843@nixpkgs.nixlore.dev>
+In-Reply-To: <366801@nixpkgs.nixlore.dev>
+References: <366801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366921/commits/8308e4fa982e9744df3c61528969f1400937b5bb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366801#issuecomment-2557642843
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/simsimd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/simsimd/default.nix b/pkgs/development/python-modules/simsimd/default.nix
-index 8b7f250620ca..3d0da59b1850 100644
---- a/pkgs/development/python-modules/simsimd/default.nix
-+++ b/pkgs/development/python-modules/simsimd/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage rec {
-   pname = "simsimd";
--  version = "6.2.1";
-+  version = "6.2.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "ashvardanian";
-     repo = "simsimd";
-     tag = "v${version}";
--    hash = "sha256-Poe0NtDPhQ08V8/bMsZrTFDEIKTi5wTII7UBnJn0msw=";
-+    hash = "sha256-hQEOZRLvNZ3dYfNgG7iXZ7qm/uEgFxk5c9ArCmGlXRg=";
-   };
- 
-   build-system = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 366801`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- jcli

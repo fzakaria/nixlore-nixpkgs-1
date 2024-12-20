@@ -1,27 +1,35 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Guanran928" <Guanran928@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins.moveline-nvim: move to separate folder
-Date: Fri, 20 Dec 2024 15:45:46 +0000
-Message-ID: <366713.rc1894093537@nixpkgs.nixlore.dev>
-In-Reply-To: <366713.rc1893636380@nixpkgs.nixlore.dev>
-References: <366713@nixpkgs.nixlore.dev> <366713.rc1893636380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sing-box 1.10.3 -> 1.10.5
+Date: Fri, 20 Dec 2024 15:45:56 +0000
+Message-ID: <366817.rc1894093687@nixpkgs.nixlore.dev>
+In-Reply-To: <366817.patch.541f47ca64d8@nixpkgs.nixlore.dev>
+References: <366817@nixpkgs.nixlore.dev> <366817.patch.541f47ca64d8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366713#discussion_r1894093537
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366817#discussion_r1894093687
+X-GitHub-Login: Guanran928
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/moveline-nvim/default.nix b/pkgs/applications/editors/vim/plugins/moveline-nvim/default.nix
-> @@ -0,0 +1,53 @@
+> diff --git a/pkgs/by-name/si/sing-box/package.nix b/pkgs/by-name/si/sing-box/package.nix
+> @@ -12,16 +12,16 @@
 > [...]
-> +    repo = "moveline.nvim";
-> +    rev = "9f67f4b9e752a87eea8205f0279f261a16c733d8";
-> +    sha256 = "sha256-B4t5+Q4Urx5bGm8glNpYkHhpp/rAhz+lDd2EpWFUYoY=";
-> +  };
-> +  moveline-lib = rustPlatform.buildRustPackage {
-> +    inherit src version;
-> +    pname = "moveline-lib";
-> +    cargoHash = "sha256-e9QB4Rfm+tFNrLAHN/nYUQ5PiTET8knQQIQkMH3UFkU=";
+> +  version = "1.10.4";
+>  
+>    src = fetchFromGitHub {
+>      owner = "SagerNet";
+>      repo = pname;
+>      rev = "v${version}";
+> -    hash = "sha256-Xornyh9FT4ZqR0QjYMlgPhWEDFGb1DEPCngGpuix4A0=";
+> +    hash = "sha256-Ly3qmj+zpEqnBewaa2VhhtwMh6kGgrDp+5hKTwnp/0w=";
 
-Just ripping out the update script and fixing the derivation.
+```suggestion
+    hash = "sha256-UnWkvE9vUkKSgfqQYm0a3w6Hbmc21DvNqYoxjqKrrt8=";
+```
+
+```
+error: hash mismatch in fixed-output derivation '/nix/store/as9i63v6kgwwrxhgl6mgw568r5c6kcwp-source.drv':
+         specified: sha256-Ly3qmj+zpEqnBewaa2VhhtwMh6kGgrDp+5hKTwnp/0w=
+            got:    sha256-UnWkvE9vUkKSgfqQYm0a3w6Hbmc21DvNqYoxjqKrrt8=
+```

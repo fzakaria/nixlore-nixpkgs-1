@@ -1,27 +1,33 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "Mansindam" <Mansindam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gallery-dl: 1.28.1 -> 1.28.2
-Date: Fri, 20 Dec 2024 20:27:10 +0000
-Message-ID: <366920.c2557674811@nixpkgs.nixlore.dev>
-In-Reply-To: <366920@nixpkgs.nixlore.dev>
-References: <366920@nixpkgs.nixlore.dev>
+Subject: SDL2 ttf build environment
+Date: Fri, 20 Dec 2024 20:29:29 +0000
+Message-ID: <366927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366920#issuecomment-2557674811
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/366927
+X-GitHub-Login: Mansindam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+SDL2 sub libraries seem to all be broken
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+nix-shell -p SDL2 SDL2_ttf
+```
+#include <SDL2/SDL.h>
+// Main sdl headers fine
 
-Command: `nixpkgs-review pr 366920`
+#include <SDL2/SDL_ttf.h>
+// ttf header broken
+```
+gcc test.c
+
+Failure:
+```
+/nix/store/lvjkwpp7x536cd9y53syxbg0lvzanz99-SDL2_ttf-2.0.15/include/SDL2/SDL_ttf.h:34:10: fatal error: SDL.h: No such file or directory
+   34 | #include "SDL.h"
+```
+In english: The ttf header can't find the main SDL headers from it's isolated location, same result with SDL_audio etc..
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- gallery-dl
-- gallery-dl.dist
+GitHub: https://github.com/NixOS/nixpkgs/issues/366927

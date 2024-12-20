@@ -1,15 +1,17 @@
-From: "Niols" <Niols@users.noreply.github.com>
+From: "CHN-beta" <CHN-beta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] topiary: 0.3.0 -> 0.5.1
-Date: Thu, 19 Dec 2024 19:34:57 +0000
-Message-ID: <359145.c2555629218@nixpkgs.nixlore.dev>
-In-Reply-To: <359145@nixpkgs.nixlore.dev>
-References: <359145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ovito: 3.11.0 -> 3.11.1
+Date: Fri, 20 Dec 2024 08:47:38 +0000
+Message-ID: <359535.c2556542175@nixpkgs.nixlore.dev>
+In-Reply-To: <359535@nixpkgs.nixlore.dev>
+References: <359535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359145#issuecomment-2555629218
-X-GitHub-Login: Niols
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359535#issuecomment-2556542175
+X-GitHub-Login: CHN-beta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Makes sense. Actually, we could also enforce big-endian everywhere considering that's what seems to be the default in the Git repo in question; it chose little-endian because it's closer to our architectures, but it really doesn't matter at all.
+> is it normal that ovito contains a `ssh_askpass` binary?
+
+Yes, ovito use it to read file from remote over ssh. But I did not test if it works.

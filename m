@@ -1,21 +1,49 @@
-From: "mjrusso" <mjrusso@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] elixir_1_18: init at 1.18.0
-Date: Fri, 20 Dec 2024 14:51:34 +0000
-Message-ID: <366645.c2557158564@nixpkgs.nixlore.dev>
-In-Reply-To: <366645@nixpkgs.nixlore.dev>
-References: <366645@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python312Packages.pytorch-lightning: 2.4.0 -> 2.5.0
+Date: Fri, 20 Dec 2024 14:53:04 +0000
+Message-ID: <366841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366645#issuecomment-2557158564
-X-GitHub-Login: mjrusso
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366841
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm not sure if there was ever a full plan to describe when we should be bumping the default OTP or Elixir versions. I have been somewhat away from nixpkgs for a little while.
-> 
-> I think OTP 27 has been around long enough that it is worth bumping. Though, we may want to bump to 26 for a while, then to 27. I can see about putting up a PR to bump the default OTP version a little later today, or if someone else wants to do it sooner, please do and link to this ticket so everyone has an easy time finding it.
-> 
-> As for Elixir, it is probably worth having a discussion with the current beam maintainers in order to figure this type of thing out. I will see about a way to discuss this with as many people in the beam maintainers list as I can to see if we can come up with some kind of agreement we can follow going forward.
+## Things done
 
-My apologies if this debate has already been hashed out, but is there any reason why the policy can't be to bump to the latest stable Erlang/OTP release with each Elixir package update? This release, for example, has features that use new functionality added to Erlang/OTP 27.
+Changelog: https://github.com/Lightning-AI/pytorch-lightning/releases/tag/2.5.0
+
+cc @tbenst
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/366841
+base-commit: f751123598664502f980f932748884dd5bccbc36

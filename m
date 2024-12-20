@@ -1,17 +1,33 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.mlx: init at 0.9
-Date: Fri, 20 Dec 2024 21:07:32 +0000
-Message-ID: <366892.c2557717773@nixpkgs.nixlore.dev>
-In-Reply-To: <366892@nixpkgs.nixlore.dev>
-References: <366892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] koboldcpp: update `cudaArches` example, remove `gitUpdater`, drop `openblas`, 1.79.1 -> 1.80.1
+Date: Fri, 20 Dec 2024 21:08:14 +0000
+Message-ID: <366837.c2557718487@nixpkgs.nixlore.dev>
+In-Reply-To: <366837@nixpkgs.nixlore.dev>
+References: <366837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366892#issuecomment-2557717773
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366837#issuecomment-2557718487
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please split into two commits, one for adding you as maintainer and the other for the package.
+## `nixpkgs-review` result
 
-I don't remember what the first commit should be named but the package commit should be `ocamlPackages.mlx: init at 0.9`
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 366837`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- koboldcpp
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- koboldcpp

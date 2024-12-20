@@ -1,15 +1,15 @@
-From: "savyajha" <savyajha@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: modules/firefly-iii: dormant cache prevents updating
-Date: Thu, 19 Dec 2024 18:54:09 +0000
-Message-ID: <346864.c2555558459@nixpkgs.nixlore.dev>
-In-Reply-To: <346864@nixpkgs.nixlore.dev>
-References: <346864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coroot-node-agent: init at 1.22.2
+Date: Fri, 20 Dec 2024 12:10:27 +0000
+Message-ID: <346845.merged.1734696627@nixpkgs.nixlore.dev>
+In-Reply-To: <346845@nixpkgs.nixlore.dev>
+References: <346845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/346864#issuecomment-2555558459
-X-GitHub-Login: savyajha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346845
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@xaiyadev If possible, with the dataDir you used to have, could you show me the contents of `/etc/tmpfiles.d/10-firefly-iii.conf` within the container? When I run the firefly-iii tests with the same dataDir as in your config the test runs perfectly and the directory is also created properly.
+Merged into master as a064ed01ffddef11902b101a44deacf4ebb4841e.

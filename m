@@ -1,34 +1,19 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libdeltachat: fix cross compilation
-Date: Fri, 20 Dec 2024 02:08:57 +0000
-Message-ID: <366694.patch.0315d183b8e2@nixpkgs.nixlore.dev>
-In-Reply-To: <366694@nixpkgs.nixlore.dev>
-References: <366694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] testdisk: fix gcc-14 build
+Date: Fri, 20 Dec 2024 02:11:29 +0000
+Message-ID: <366687.r2516585093@nixpkgs.nixlore.dev>
+In-Reply-To: <366687@nixpkgs.nixlore.dev>
+References: <366687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366694/commits/0315d183b8e21607cedfe62515fa746268cb32f7
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366687#pullrequestreview-2516585093
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libdeltachat/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+Approved.
 
-diff --git a/pkgs/by-name/li/libdeltachat/package.nix b/pkgs/by-name/li/libdeltachat/package.nix
-index 296ca86cd9e3..35570145956f 100644
---- a/pkgs/by-name/li/libdeltachat/package.nix
-+++ b/pkgs/by-name/li/libdeltachat/package.nix
-@@ -72,6 +72,11 @@ stdenv.mkDerivation rec {
-       --replace __FILE__ '"${placeholder "out"}/include/deltachat.h"'
-   '';
- 
-+  env = {
-+    CARGO_BUILD_TARGET = stdenv.hostPlatform.rust.rustcTarget;
-+    CARGO_BUILD_RUSTFLAGS = "-C linker=${stdenv.cc.targetPrefix}cc";
-+  };
-+
-   passthru = {
-     tests = {
-       inherit deltachat-desktop deltachat-repl deltachat-rpc-server;
+Patch looks good to me.
+
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>

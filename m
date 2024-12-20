@@ -1,15 +1,17 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.zephyr-test-management: init at 0.2.1
-Date: Thu, 19 Dec 2024 23:41:01 +0000
-Message-ID: <363689.merged.1734651661@nixpkgs.nixlore.dev>
-In-Reply-To: <363689@nixpkgs.nixlore.dev>
-References: <363689@nixpkgs.nixlore.dev>
+Subject: Re: NixOS 24.11 Plasma6 ISO is broken
+Date: Fri, 20 Dec 2024 00:12:03 +0000
+Message-ID: <363797.c2555993499@nixpkgs.nixlore.dev>
+In-Reply-To: <363797@nixpkgs.nixlore.dev>
+References: <363797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363689
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/363797#issuecomment-2555993499
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 990cf2730cab8f4a011db1422a767943606de3be.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/runing-a-qemu-nix-guest-in-a-fedora-host/57644/2

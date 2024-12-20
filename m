@@ -1,15 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "jidhub" <jidhub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tcptrace: init at 6.6.7
-Date: Mon, 16 Dec 2024 07:00:06 +0000
-Message-ID: <285606.merged.1734332406@nixpkgs.nixlore.dev>
-In-Reply-To: <285606@nixpkgs.nixlore.dev>
-References: <285606@nixpkgs.nixlore.dev>
+Subject: Re: package: chkrootkit
+Date: Fri, 20 Dec 2024 18:42:16 +0000
+Message-ID: <285643.c2557535188@nixpkgs.nixlore.dev>
+In-Reply-To: <285643@nixpkgs.nixlore.dev>
+References: <285643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285606
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/285643#issuecomment-2557535188
+X-GitHub-Login: jidhub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 13e9de0674b56e49c5c4b604b0c31ed2e80c6c07.
+The chkrootkit source is not hosted on https://github.com/Magentron/chkrootkit, see the email addresses at [this page](https://www.chkrootkit.org/#authors):
+
+    Contacting the Authors: Please send comments, new rootkits, questions and bug reports to

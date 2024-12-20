@@ -1,42 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "benj2468" <benj2468@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.strawberry-graphql: 0.253.1 -> 0.254.0
-Date: Fri, 20 Dec 2024 11:55:54 +0000
-Message-ID: <366786.patch.7c9c25edc1aa@nixpkgs.nixlore.dev>
-In-Reply-To: <366786@nixpkgs.nixlore.dev>
-References: <366786@nixpkgs.nixlore.dev>
+Subject: Module request: Prometheus Kube Exporter
+Date: Fri, 20 Dec 2024 11:56:15 +0000
+Message-ID: <366787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366786/commits/7c9c25edc1aaa9481a5f0e47f82ff6c8c51b6baf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/366787
+X-GitHub-Login: benj2468
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/strawberry-graphql/default.nix           | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Description
 
-diff --git a/pkgs/development/python-modules/strawberry-graphql/default.nix b/pkgs/development/python-modules/strawberry-graphql/default.nix
-index 28e192318adc..986b87ef7273 100644
---- a/pkgs/development/python-modules/strawberry-graphql/default.nix
-+++ b/pkgs/development/python-modules/strawberry-graphql/default.nix
-@@ -44,7 +44,7 @@
- 
- buildPythonPackage rec {
-   pname = "strawberry-graphql";
--  version = "0.253.1";
-+  version = "0.254.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.10";
-@@ -52,8 +52,8 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "strawberry-graphql";
-     repo = "strawberry";
--    rev = "refs/tags/${version}";
--    hash = "sha256-lerQynV/c0fLX+Du1j9bX0i2kvuWKmtH7RIBZxuDkK8=";
-+    tag = version;
-+    hash = "sha256-lD5TQvBxv4+1fuDHoX45kkTFRHrURRL2jLH/rPfCzzA=";
-   };
- 
-   postPatch = ''
+The Module would be a simple addition to the existing prometheus exported set supported by nixos, as described by the manual in [this](https://nixos.org/manual/nixos/stable/#module-services-prometheus-exporters-new-exporter) section.
+
+Ref for the package: https://github.com/prometheus-operator/kube-prometheus
+
+Wondering if this is something the maintainers would be open to me adding.
+
+## Notify maintainers
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/366787

@@ -1,38 +1,15 @@
-From: "Steffen Vogel" <post@steffenvogel.de>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] ppp: add PAM support
-Date: Fri, 20 Dec 2024 21:55:29 +0000
-Message-ID: <366940.patch.cb5e5e3ca3ab@nixpkgs.nixlore.dev>
-In-Reply-To: <366940@nixpkgs.nixlore.dev>
-References: <366940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "netpbm: 11.8.1 -> 11.8.2"
+Date: Fri, 20 Dec 2024 21:59:22 +0000
+Message-ID: <366656.c2557769855@nixpkgs.nixlore.dev>
+In-Reply-To: <366656@nixpkgs.nixlore.dev>
+References: <366656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366940/commits/cb5e5e3ca3abbe31fca50b4aca6855acd1b93b3f
-X-GitHub-Login: stv0g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366656#issuecomment-2557769855
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pp/ppp/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/by-name/pp/ppp/package.nix b/pkgs/by-name/pp/ppp/package.nix
-index cb2452bff04c..2316092ccfbc 100644
---- a/pkgs/by-name/pp/ppp/package.nix
-+++ b/pkgs/by-name/pp/ppp/package.nix
-@@ -5,6 +5,7 @@
-   lib,
-   libpcap,
-   libxcrypt,
-+  linux-pam,
-   nixosTests,
-   openssl,
-   pkg-config,
-@@ -39,6 +40,7 @@ stdenv.mkDerivation rec {
-     bash
-     libpcap
-     libxcrypt
-+    linux-pam
-     openssl
-     systemdMinimal
-   ];
+How do I find out next time if my next `master` PR rebuilds too many tests? Would `maintainers/scripts/rebuild-amount.sh` tell me? Or it's as problematic as `rebuild-linux` label?

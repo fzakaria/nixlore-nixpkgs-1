@@ -1,47 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opener: init at 0.1.5
-Date: Fri, 20 Dec 2024 18:30:52 +0000
-Message-ID: <364141.c2557520775@nixpkgs.nixlore.dev>
-In-Reply-To: <364141@nixpkgs.nixlore.dev>
-References: <364141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moodle: 4.4.4 -> 4.4.5
+Date: Fri, 20 Dec 2024 19:31:33 +0000
+Message-ID: <364144.r2518213127@nixpkgs.nixlore.dev>
+In-Reply-To: <364144@nixpkgs.nixlore.dev>
+References: <364144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364141#issuecomment-2557520775
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364144#pullrequestreview-2518213127
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 364141`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- opener
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- opener
-
----
-### `x86_64-darwin`
-
-  :x: 1 package failed to build:
-
-- opener
-
----
-### `aarch64-darwin`
-
-  :x: 1 package failed to build:
-
-- opener
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>

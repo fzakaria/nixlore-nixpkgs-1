@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] simplotask: 1.16.1 -> 1.16.2
-Date: Fri, 20 Dec 2024 06:39:13 +0000
-Message-ID: <366730.patch.1dd3a4966dda@nixpkgs.nixlore.dev>
-In-Reply-To: <366730@nixpkgs.nixlore.dev>
-References: <366730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.tencentcloud-sdk-python: 3.0.1284 -> 3.0.1285
+Date: Fri, 20 Dec 2024 06:45:34 +0000
+Message-ID: <366670.c2556390206@nixpkgs.nixlore.dev>
+In-Reply-To: <366670@nixpkgs.nixlore.dev>
+References: <366670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366730/commits/1dd3a4966ddaa02d1e76a91100d3831ceccb0d48
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366670#issuecomment-2556390206
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/si/simplotask/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/si/simplotask/package.nix b/pkgs/by-name/si/simplotask/package.nix
-index ac0c46cc9361..18a5919a5020 100644
---- a/pkgs/by-name/si/simplotask/package.nix
-+++ b/pkgs/by-name/si/simplotask/package.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule rec {
-   pname = "simplotask";
--  version = "1.16.1";
-+  version = "1.16.2";
- 
-   src = fetchFromGitHub {
-     owner = "umputun";
-     repo = "spot";
-     rev = "v${version}";
--    hash = "sha256-SfHemtGomn1zxK4oQMYXfzAftmMd5yroY+mFaxtq6HE=";
-+    hash = "sha256-D5XQeY8y9Bof5AWAR5Wt6anOT6RFG887H5lwxvx02E8=";
-   };
- 
-   vendorHash = null;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 366670`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python311Packages.tencentcloud-sdk-python
+- python311Packages.tencentcloud-sdk-python.dist
+- python312Packages.tencentcloud-sdk-python
+- python312Packages.tencentcloud-sdk-python.dist

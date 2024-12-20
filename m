@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotnet: Avoid double escaping of path
-Date: Fri, 20 Dec 2024 13:27:21 +0000
-Message-ID: <365941.c2557017960@nixpkgs.nixlore.dev>
-In-Reply-To: <365941@nixpkgs.nixlore.dev>
-References: <365941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k3s: allow overriding go derivations
+Date: Fri, 20 Dec 2024 13:30:15 +0000
+Message-ID: <365896.r2517559268@nixpkgs.nixlore.dev>
+In-Reply-To: <365896@nixpkgs.nixlore.dev>
+References: <365896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365941#issuecomment-2557017960
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365896#pullrequestreview-2517559268
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #366820
+Approved.
+
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>

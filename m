@@ -1,47 +1,43 @@
-From: "MisileLab" <MisileLab@users.noreply.github.com>
+From: "misilelab" <misileminecord@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gitleaks: 8.21.2 -> 8.21.3
-Date: Fri, 20 Dec 2024 15:11:51 +0000
-Message-ID: <366846@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gitleaks: 8.21.2 -> 8.21.3
+Date: Fri, 20 Dec 2024 15:11:52 +0000
+Message-ID: <366846.patch.1505b8e2da15@nixpkgs.nixlore.dev>
+In-Reply-To: <366846@nixpkgs.nixlore.dev>
+References: <366846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366846
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366846/commits/1505b8e2da1535240124a5398e0d313812b510a0
 X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/gitleaks/gitleaks/releases/tag/v8.21.3
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: misilelab <misileminecord@gmail.com>
 ---
+ pkgs/by-name/gi/gitleaks/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/366846
-base-commit: 2cdc73f21b5bb9989452e72f98a202adeae7401b
+diff --git a/pkgs/by-name/gi/gitleaks/package.nix b/pkgs/by-name/gi/gitleaks/package.nix
+index fa17828c303c..72729e86b1a5 100644
+--- a/pkgs/by-name/gi/gitleaks/package.nix
++++ b/pkgs/by-name/gi/gitleaks/package.nix
+@@ -11,16 +11,16 @@
+ 
+ buildGoModule rec {
+   pname = "gitleaks";
+-  version = "8.21.2";
++  version = "8.21.3";
+ 
+   src = fetchFromGitHub {
+     owner = "zricethezav";
+     repo = "gitleaks";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-1MCSGFpjYD4XdES+kJTz/NTN/B00TWMQ1Rmk/nsKf2Q=";
++    hash = "sha256-ZsCZOyfAxrp2mlWVhaK6nL5qlLWFljW1/91CHsSXfPU=";
+   };
+ 
+-  vendorHash = "sha256-iIgS0fXdiVMYKr3FZTYlCSEqqaH9sxZh1MFry9pGET8=";
++  vendorHash = "sha256-bGdBMgcF7ApbeEFE5ZX5fpzl9vjcMOMesB/GiNQjsfY=";
+ 
+   ldflags = [
+     "-s"

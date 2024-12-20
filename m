@@ -1,27 +1,17 @@
 From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] zed-editor: 0.165.4 -> 0.166.1
-Date: Fri, 20 Dec 2024 15:06:12 +0000
-Message-ID: <356757.rc1894049971@nixpkgs.nixlore.dev>
-In-Reply-To: <356757.rc1893936164@nixpkgs.nixlore.dev>
-References: <356757@nixpkgs.nixlore.dev> <356757.rc1893936164@nixpkgs.nixlore.dev>
+Date: Fri, 20 Dec 2024 15:12:44 +0000
+Message-ID: <356757.c2557193851@nixpkgs.nixlore.dev>
+In-Reply-To: <356757@nixpkgs.nixlore.dev>
+References: <356757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356757#discussion_r1894049971
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356757#issuecomment-2557193851
 X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/livekit-libwebrtc/package.nix b/pkgs/by-name/li/livekit-libwebrtc/package.nix
-> @@ -0,0 +1,298 @@
-> [...]
-> +    homepage = "https://github.com/livekit/rust-sdks/";
-> +    license = licenses.bsd3;
-> +    maintainers = with lib.maintainers; [
-> +      WeetHet
-> +      niklaskorz
-> +    ];
-> +    platforms = platforms.linux ++ platforms.darwin;
-> +  };
+Overall I think this is ready. There are some more improvements that could be done to the updateScript of livekit-webrtc (currently it works directly on the branch name while it should fetch the latest commit rev of the m114 branch instead and pass that to gclient2nix), and I'm also not entirely sure about the `version = "m114";` (should it be `version = "114-unstable-2024-06-05";` instead? WebRTC does not have tagged versions).
 
-Done, thx
+I also again want to emphasize the amount of work @WeetHet contributed, without who this would not have been possible. :)

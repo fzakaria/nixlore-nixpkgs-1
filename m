@@ -1,15 +1,29 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-hookshot: 5.4.1 -> 6.0.1
-Date: Fri, 20 Dec 2024 14:15:28 +0000
-Message-ID: <366121.merged.1734704128@nixpkgs.nixlore.dev>
-In-Reply-To: <366121@nixpkgs.nixlore.dev>
-References: <366121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.flake8-bugbear: 24.10.31 -> 24.12.12
+Date: Fri, 20 Dec 2024 14:17:01 +0000
+Message-ID: <366406.c2557101553@nixpkgs.nixlore.dev>
+In-Reply-To: <366406@nixpkgs.nixlore.dev>
+References: <366406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366121
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366406#issuecomment-2557101553
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f5eaa3e58b40700059ddae264388f062c5d58074.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 366406`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python311Packages.flake8-bugbear
+- python311Packages.flake8-bugbear.dist
+- python312Packages.flake8-bugbear
+- python312Packages.flake8-bugbear.dist

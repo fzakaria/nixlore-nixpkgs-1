@@ -1,47 +1,56 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] python312Packages.fjaraskupan: 2.3.0 -> 2.3.2
-Date: Fri, 20 Dec 2024 13:00:05 +0000
-Message-ID: <366805.patch.820e5a800bf0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] python312Packages.freebox-api: 1.1.0 -> 1.2.1
+Date: Fri, 20 Dec 2024 13:00:06 +0000
+Message-ID: <366805.patch.5db09b6f6c18@nixpkgs.nixlore.dev>
 In-Reply-To: <366805@nixpkgs.nixlore.dev>
 References: <366805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366805/commits/820e5a800bf06392acbe8e8dc41734ad641ff991
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366805/commits/5db09b6f6c1860ba208beeee92e46164dd5a1def
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/elupus/fjaraskupan/releases/tag/2.3.2
+https://github.com/hacf-fr/freebox-api/releases/tag/v1.2.1
 ---
- pkgs/development/python-modules/fjaraskupan/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../python-modules/freebox-api/default.nix         | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/fjaraskupan/default.nix b/pkgs/development/python-modules/fjaraskupan/default.nix
-index 0763fa17b1f5..37220b695fb7 100644
---- a/pkgs/development/python-modules/fjaraskupan/default.nix
-+++ b/pkgs/development/python-modules/fjaraskupan/default.nix
-@@ -11,7 +11,7 @@
+diff --git a/pkgs/development/python-modules/freebox-api/default.nix b/pkgs/development/python-modules/freebox-api/default.nix
+index ec5df3641737..9aeb01139bed 100644
+--- a/pkgs/development/python-modules/freebox-api/default.nix
++++ b/pkgs/development/python-modules/freebox-api/default.nix
+@@ -11,25 +11,25 @@
  
  buildPythonPackage rec {
-   pname = "fjaraskupan";
--  version = "2.3.0";
-+  version = "2.3.2";
-   pyproject = true;
+   pname = "freebox-api";
+-  version = "1.1.0";
+-  format = "pyproject";
++  version = "1.2.1";
++  pyproject = true;
  
    disabled = pythonOlder "3.8";
-@@ -19,11 +19,11 @@ buildPythonPackage rec {
+ 
    src = fetchFromGitHub {
-     owner = "elupus";
-     repo = "fjaraskupan";
--    rev = "refs/tags/${version}";
--    hash = "sha256-3jw42lsCwNkFptMNpnhtbrPIkZP/8lUCcMigzq8Hbc4=";
-+    tag = version;
-+    hash = "sha256-IKi2kaypwHdK9w+FZlWrreUXBgBgg4y3D8bSJhKHSYo=";
+     owner = "hacf-fr";
+-    repo = pname;
+-    rev = "refs/tags/v${version}";
+-    hash = "sha256-3i9I2RRRxLgyfzegnqjO4g+ad1v4phx6xa8HpWP1cck=";
++    repo = "freebox-api";
++    tag = "v${version}";
++    hash = "sha256-a4d7fjSPBcVlCkY8y7dTLPW949YUg9wD62kQxJRxp0I=";
    };
  
--  nativeBuildInputs = [ setuptools ];
-+  build-system = [ setuptools ];
+-  nativeBuildInputs = [
++  build-system = [
+     poetry-core
+   ];
  
-   dependencies = [ bleak ];
+   pythonRelaxDeps = [ "urllib3" ];
  
+-  propagatedBuildInputs = [
++  dependencies = [
+     aiohttp
+     urllib3
+   ];

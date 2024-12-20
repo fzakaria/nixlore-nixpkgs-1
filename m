@@ -1,47 +1,96 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/incus: seabios is x86_64 only
-Date: Fri, 20 Dec 2024 19:20:15 +0000
-Message-ID: <366906@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/incus: seabios is x86_64 only
+Date: Fri, 20 Dec 2024 19:20:16 +0000
+Message-ID: <366906.patch.cbe221c56ab9@nixpkgs.nixlore.dev>
+In-Reply-To: <366906@nixpkgs.nixlore.dev>
+References: <366906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366906
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366906/commits/cbe221c56ab969e3bb21858fd9a3c96de91e96c3
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-seabios is only available on x86. This should fix aarch64-linux.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/virtualisation/incus.nix | 66 ++++++++++++++------------
+ 1 file changed, 35 insertions(+), 31 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/366906
-base-commit: a79a0be7a8d020ffcceb7b2490d36c557a776fff
+diff --git a/nixos/modules/virtualisation/incus.nix b/nixos/modules/virtualisation/incus.nix
+index 4292662a9152..1a29e6ee104e 100644
+--- a/nixos/modules/virtualisation/incus.nix
++++ b/nixos/modules/virtualisation/incus.nix
+@@ -81,38 +81,42 @@ let
+     fdSize2MB = true;
+   };
+   ovmf-prefix = if pkgs.stdenv.hostPlatform.isAarch64 then "AAVMF" else "OVMF";
+-  ovmf = pkgs.linkFarm "incus-ovmf" [
+-    # 2MB must remain the default or existing VMs will fail to boot. New VMs will prefer 4MB
+-    {
+-      name = "OVMF_CODE.fd";
+-      path = "${OVMF2MB.fd}/FV/${ovmf-prefix}_CODE.fd";
+-    }
+-    {
+-      name = "OVMF_VARS.fd";
+-      path = "${OVMF2MB.fd}/FV/${ovmf-prefix}_VARS.fd";
+-    }
+-    {
+-      name = "OVMF_VARS.ms.fd";
+-      path = "${OVMF2MB.fd}/FV/${ovmf-prefix}_VARS.fd";
+-    }
++  ovmf = pkgs.linkFarm "incus-ovmf" (
++    [
++      # 2MB must remain the default or existing VMs will fail to boot. New VMs will prefer 4MB
++      {
++        name = "OVMF_CODE.fd";
++        path = "${OVMF2MB.fd}/FV/${ovmf-prefix}_CODE.fd";
++      }
++      {
++        name = "OVMF_VARS.fd";
++        path = "${OVMF2MB.fd}/FV/${ovmf-prefix}_VARS.fd";
++      }
++      {
++        name = "OVMF_VARS.ms.fd";
++        path = "${OVMF2MB.fd}/FV/${ovmf-prefix}_VARS.fd";
++      }
+ 
+-    {
+-      name = "OVMF_CODE.4MB.fd";
+-      path = "${pkgs.OVMFFull.fd}/FV/${ovmf-prefix}_CODE.fd";
+-    }
+-    {
+-      name = "OVMF_VARS.4MB.fd";
+-      path = "${pkgs.OVMFFull.fd}/FV/${ovmf-prefix}_VARS.fd";
+-    }
+-    {
+-      name = "OVMF_VARS.4MB.ms.fd";
+-      path = "${pkgs.OVMFFull.fd}/FV/${ovmf-prefix}_VARS.fd";
+-    }
+-    {
+-      name = "seabios.bin";
+-      path = "${pkgs.seabios-qemu}/share/seabios/bios.bin";
+-    }
+-  ];
++      {
++        name = "OVMF_CODE.4MB.fd";
++        path = "${pkgs.OVMFFull.fd}/FV/${ovmf-prefix}_CODE.fd";
++      }
++      {
++        name = "OVMF_VARS.4MB.fd";
++        path = "${pkgs.OVMFFull.fd}/FV/${ovmf-prefix}_VARS.fd";
++      }
++      {
++        name = "OVMF_VARS.4MB.ms.fd";
++        path = "${pkgs.OVMFFull.fd}/FV/${ovmf-prefix}_VARS.fd";
++      }
++    ]
++    ++ lib.optionals pkgs.stdenv.hostPlatform.isx86_64 [
++      {
++        name = "seabios.bin";
++        path = "${pkgs.seabios-qemu}/share/seabios/bios.bin";
++      }
++    ]
++  );
+ 
+   environment = lib.mkMerge [
+     {

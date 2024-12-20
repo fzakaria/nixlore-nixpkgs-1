@@ -1,53 +1,66 @@
-From: "Peter Waller" <p@pwaller.net>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] cc-wrapper: Move cc-wrapper-hook above NIX_DEBUG
-Date: Fri, 20 Dec 2024 23:55:49 +0000
-Message-ID: <366960.patch.b5e504cc4069@nixpkgs.nixlore.dev>
-In-Reply-To: <366960@nixpkgs.nixlore.dev>
-References: <366960@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python313Packages.pytest-benchmark: allow local networking on darwin
+Date: Fri, 20 Dec 2024 23:56:19 +0000
+Message-ID: <366961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366960/commits/b5e504cc4069cd75c2200fc09cd0ace33c5ead61
-X-GitHub-Login: pwaller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366961
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I observe that the old position meant that if the wrapper were to
-interfere with the arguments going into the compiler, it would not be
-reflected in the debug output.
 
-Signed-off-by: Peter Waller <p@pwaller.net>
+```
+ERROR    traitlets:manager.py:95 [Errno 1] Operation not permitted
+Traceback (most recent call last):
+  File "/nix/store/1bzazy9rkqr9s3fxh9nqyahpy689pik6-python3.13-jupyter-client-8.6.3/lib/python3.13/site-packages/jupyter_client/manager.py", line 87, in wrapper
+    out = await method(self, *args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/1bzazy9rkqr9s3fxh9nqyahpy689pik6-python3.13-jupyter-client-8.6.3/lib/python3.13/site-packages/jupyter_client/manager.py", line 435, in _async_start_kernel
+    kernel_cmd, kw = await self._async_pre_start_kernel(**kw)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/1bzazy9rkqr9s3fxh9nqyahpy689pik6-python3.13-jupyter-client-8.6.3/lib/python3.13/site-packages/jupyter_client/manager.py", line 400, in _async_pre_start_kernel
+    kw = await self.provisioner.pre_launch(**kw)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/1bzazy9rkqr9s3fxh9nqyahpy689pik6-python3.13-jupyter-client-8.6.3/lib/python3.13/site-packages/jupyter_client/provisioning/local_provisioner.py", line 185, in pre_launch
+    km.shell_port = lpc.find_available_port(km.ip)
+                    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/nix/store/1bzazy9rkqr9s3fxh9nqyahpy689pik6-python3.13-jupyter-client-8.6.3/lib/python3.13/site-packages/jupyter_client/connect.py", line 704, in find_available_port
+    tmp_sock.bind((ip, 0))
+    ~~~~~~~~~~~~~^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+```
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/build-support/cc-wrapper/cc-wrapper.sh | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/build-support/cc-wrapper/cc-wrapper.sh b/pkgs/build-support/cc-wrapper/cc-wrapper.sh
-index da1a709684da..db1016ec99be 100644
---- a/pkgs/build-support/cc-wrapper/cc-wrapper.sh
-+++ b/pkgs/build-support/cc-wrapper/cc-wrapper.sh
-@@ -232,6 +232,12 @@ if [[ "${#positionalArgs[@]}" -gt 0 ]]; then
-     extraAfter+=(-- "${positionalArgs[@]}")
- fi
- 
-+# if a cc-wrapper-hook exists, run it.
-+if [[ -e @out@/nix-support/cc-wrapper-hook ]]; then
-+    compiler=@prog@
-+    source @out@/nix-support/cc-wrapper-hook
-+fi
-+
- # Optionally print debug info.
- if (( "${NIX_DEBUG:-0}" >= 1 )); then
-     # Old bash workaround, see ld-wrapper for explanation.
-@@ -246,12 +252,6 @@ fi
- PATH="$path_backup"
- # Old bash workaround, see above.
- 
--# if a cc-wrapper-hook exists, run it.
--if [[ -e @out@/nix-support/cc-wrapper-hook ]]; then
--    compiler=@prog@
--    source @out@/nix-support/cc-wrapper-hook
--fi
--
- if (( "${NIX_CC_USE_RESPONSE_FILE:-@use_response_file_by_default@}" >= 1 )); then
-     responseFile=$(@mktemp@ "${TMPDIR:-/tmp}/cc-params.XXXXXX")
-     trap '@rm@ -f -- "$responseFile"' EXIT
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/366961
+base-commit: 93280b98d1028f7a8cee413889b2228721a0cacb

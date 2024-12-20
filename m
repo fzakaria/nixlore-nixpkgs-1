@@ -1,49 +1,73 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] dolibarr: 20.0.0 -> 20.0.2
-Date: Fri, 20 Dec 2024 20:26:59 +0000
-Message-ID: <366926@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] dolibarr: 20.0.0 -> 20.0.2
+Date: Fri, 20 Dec 2024 20:27:00 +0000
+Message-ID: <366926.patch.33286b8dca4b@nixpkgs.nixlore.dev>
+In-Reply-To: <366926@nixpkgs.nixlore.dev>
+References: <366926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366926
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366926/commits/33286b8dca4b924701d7baf98fd64cacc1c9e476
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+Diff: https://github.com/Dolibarr/dolibarr/compare/20.0.0...20.0.2
 
-- **dolibarr: 20.0.0 -> 20.0.2**
-  Changelog: https://github.com/Dolibarr/dolibarr/releases/tag/20.0.2
-- **dolibarr: add GaetanLepage as maintainer**
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Changelog: https://github.com/Dolibarr/dolibarr/releases/tag/20.0.2
 ---
+ pkgs/by-name/do/dolibarr/package.nix | 19 ++++++++++---------
+ 1 file changed, 10 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/366926
-base-commit: 78398b00bffc301f9cdc38eb13bb0c8335189c56
+diff --git a/pkgs/by-name/do/dolibarr/package.nix b/pkgs/by-name/do/dolibarr/package.nix
+index 81660a85cf2f..0f29c24d99cb 100644
+--- a/pkgs/by-name/do/dolibarr/package.nix
++++ b/pkgs/by-name/do/dolibarr/package.nix
+@@ -8,13 +8,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "dolibarr";
+-  version = "20.0.0";
++  version = "20.0.2";
+ 
+   src = fetchFromGitHub {
+     owner = "Dolibarr";
+     repo = "dolibarr";
+-    rev = version;
+-    hash = "sha256-nxytzUEpEo1qeIlpbPQ4mETl5DAAP+d1bqUcYxEW26E=";
++    tag = version;
++    hash = "sha256-5OEZpBxTYXhO27ea/GBmJI9uDLRDgMNc9ehQ7mvvSrY=";
+   };
+ 
+   dontBuild = true;
+@@ -23,12 +23,12 @@ stdenv.mkDerivation rec {
+     find . -type f -name "*.php" -print0 | xargs -0 sed -i 's|/etc/dolibarr|${stateDir}|g'
+ 
+     substituteInPlace htdocs/filefunc.inc.php \
+-      --replace '//$conffile = ' '$conffile = ' \
+-      --replace '//$conffiletoshow = ' '$conffiletoshow = '
++      --replace-fail '//$conffile = ' '$conffile = ' \
++      --replace-fail '//$conffiletoshow = ' '$conffiletoshow = '
+ 
+     substituteInPlace htdocs/install/inc.php \
+-      --replace '//$conffile = ' '$conffile = ' \
+-      --replace '//$conffiletoshow = ' '$conffiletoshow = '
++      --replace-fail '//$conffile = ' '$conffile = ' \
++      --replace-fail '//$conffiletoshow = ' '$conffiletoshow = '
+   '';
+ 
+   installPhase = ''
+@@ -38,10 +38,11 @@ stdenv.mkDerivation rec {
+ 
+   passthru.tests = { inherit (nixosTests) dolibarr; };
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Enterprise resource planning (ERP) and customer relationship manager (CRM) server";
++    changelog = "https://github.com/Dolibarr/dolibarr/releases/tag/${src.tag}";
+     homepage = "https://dolibarr.org/";
+-    license = licenses.gpl3Plus;
++    license = lib.licenses.gpl3Plus;
+     maintainers = [ ];
+   };
+ }

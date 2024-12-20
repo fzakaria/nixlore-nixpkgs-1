@@ -1,12 +1,12 @@
 From: "Jean-Baptiste Giraudeau" <jb@giraudeau.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] python312Packages.coqpit: 0.0.17 -> 0.1.2 and switch to idiap fork
-Date: Fri, 20 Dec 2024 09:46:13 +0000
-Message-ID: <366756.patch.68e6b9411ebc@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] python312Packages.trainer: 0.0.36 -> 0.2.0 and switch to idiap fork
+Date: Fri, 20 Dec 2024 09:46:14 +0000
+Message-ID: <366756.patch.4cab5e034c88@nixpkgs.nixlore.dev>
 In-Reply-To: <366756@nixpkgs.nixlore.dev>
 References: <366756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366756/commits/68e6b9411ebcc865621afd41ff87ccb03e97c096
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366756/commits/4cab5e034c88c14b658292e0c42425f54222c559
 X-GitHub-Login: jbgi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,58 +15,70 @@ Content-Transfer-Encoding: 8bit
  to unbreak build: original coqui-ai repo is not maintained anymore.
  https://www.idiap.ch/en/
 ---
- .../python-modules/coqpit/default.nix         | 24 +++++++++++++------
- 1 file changed, 17 insertions(+), 7 deletions(-)
+ .../python-modules/trainer/default.nix        | 28 ++++++++-----------
+ 1 file changed, 11 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/development/python-modules/coqpit/default.nix b/pkgs/development/python-modules/coqpit/default.nix
-index 52487176f269..ed0b5d99bdb7 100644
---- a/pkgs/development/python-modules/coqpit/default.nix
-+++ b/pkgs/development/python-modules/coqpit/default.nix
-@@ -4,22 +4,32 @@
+diff --git a/pkgs/development/python-modules/trainer/default.nix b/pkgs/development/python-modules/trainer/default.nix
+index 117e954e7f30..1f5662feba3f 100644
+--- a/pkgs/development/python-modules/trainer/default.nix
++++ b/pkgs/development/python-modules/trainer/default.nix
+@@ -4,6 +4,8 @@
    fetchFromGitHub,
-   pythonAtLeast,
-   pytestCheckHook,
+   fetchpatch,
+ 
 +  hatchling,
-+  typing-extensions,
++
+   coqpit,
+   fsspec,
+   torch,
+@@ -17,32 +19,24 @@
  }:
  
- buildPythonPackage rec {
--  pname = "coqpit";
--  version = "0.0.17";
--  format = "setuptools";
-+  pname = "coqpit-config";
-+  version = "0.1.2";
-+  format = "pyproject";
+ let
+-  pname = "trainer";
+-  version = "0.0.36";
++  pname = "coqui-tts-trainer";
++  version = "0.2.0";
+ in
+ buildPythonPackage {
+   inherit pname version;
+   format = "pyproject";
  
    src = fetchFromGitHub {
 -    owner = "coqui-ai";
--    repo = pname;
+-    repo = "Trainer";
 +    owner = "idiap";
-+    repo = "coqui-ai-coqpit";
++    repo = "coqui-ai-Trainer";
      rev = "refs/tags/v${version}";
--    hash = "sha256-FY3PYd8dY5HFKkhD6kBzPt0k1eFugdqsO3yIN4oDk3E=";
-+    hash = "sha256-3LZxoj2aFTpezakBymogkNPCaEBBaaUmyIa742cSMgU=";
+-    hash = "sha256-z6TOzWqE3NytkdG3nUzh9GpFVGQEXFyzSQ8gvdB4wiw=";
++    hash = "sha256-zm8BTfXvfwuWpmHFcSxuu+/V4bKanSBU2dniQboVdLY=";
    };
  
-   nativeCheckInputs = [ pytestCheckHook ];
- 
+-  patches = [
+-    (fetchpatch {
+-      name = "add-support-for-python312.patch";
+-      hash = "sha256-V5RPn/2pGKzQrf/SIRU3imo6nBhpBEJpI7HsFYbVZj4=";
+-      url = "https://github.com/coqui-ai/Trainer/commit/0278012c7e6f5972b656d11757add4ab89f6d272.patch";
+-    })
 +  nativeBuildInputs = [
 +    hatchling
-+  ];
-+
-+  propagatedBuildInputs = [
-+    typing-extensions
-+  ];
-+
-   pythonImportsCheck = [
-     "coqpit"
-     "coqpit.coqpit"
-@@ -35,7 +45,7 @@ buildPythonPackage rec {
-     longDescription = ''
-       Simple, light-weight and no dependency config handling through python data classes with to/from JSON serialization/deserialization.
-     '';
--    homepage = "https://github.com/coqui-ai/coqpit";
-+    homepage = "https://github.com/idiap/coqui-ai-coqpit";
-     license = licenses.mit;
+   ];
+ 
+-  postPatch = ''
+-    sed -i 's/^protobuf.*/protobuf/' requirements.txt
+-  '';
+-
+   propagatedBuildInputs = [
+     coqpit
+     fsspec
+@@ -65,8 +59,8 @@ buildPythonPackage {
+ 
+   meta = with lib; {
+     description = "General purpose model trainer, as flexible as it gets";
+-    homepage = "https://github.com/coqui-ai/Trainer";
+-    changelog = "https://github.com/coqui-ai/Trainer/releases/tag/v${version}";
++    homepage = "https://github.com/idiap/coqui-ai-Trainer";
++    changelog = "https://github.com/idiap/coqui-ai-Trainer/releases/tag/v${version}";
+     license = licenses.asl20;
      maintainers = teams.tts.members;
    };

@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "TeofilC" <TeofilC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grpc-gateway: 2.24.0 -> 2.25.1
-Date: Fri, 20 Dec 2024 13:51:17 +0000
-Message-ID: <366829.patch.f66310e0a1c0@nixpkgs.nixlore.dev>
-In-Reply-To: <366829@nixpkgs.nixlore.dev>
-References: <366829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] haskell.compiler.ghc912: init at 9.12.1
+Date: Fri, 20 Dec 2024 13:51:18 +0000
+Message-ID: <366815.rc1893965223@nixpkgs.nixlore.dev>
+In-Reply-To: <366815.patch.cc02d83d42e6@nixpkgs.nixlore.dev>
+References: <366815@nixpkgs.nixlore.dev> <366815.patch.cc02d83d42e6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366829/commits/f66310e0a1c0c946957817f916c53d9371bf47da
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366815#discussion_r1893965223
+X-GitHub-Login: TeofilC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gr/grpc-gateway/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/tools/haskell/hadrian/make-hadrian.nix b/pkgs/development/tools/haskell/hadrian/make-hadrian.nix
+> @@ -37,21 +34,28 @@
+> [...]
+> +        final: prev: {
+> +          # See https://gitlab.haskell.org/ghc/ghc/-/commit/7890f2d8526dd90584eaa181ab10bd30d90e6743
+> +          directory = final.directory_1_3_9_0;
+> +          # Depends on directory
+> +          process = final.process_1_6_25_0;
+> +          # Disable checks to avoid infinite recursion
+> +          file-io = prev.file-io.override (
+> +            args: args // { mkDerivation = drv: args.mkDerivation (drv // { doCheck = false; }); }
 
-diff --git a/pkgs/by-name/gr/grpc-gateway/package.nix b/pkgs/by-name/gr/grpc-gateway/package.nix
-index 836782985fb5..76fc41ba4dfb 100644
---- a/pkgs/by-name/gr/grpc-gateway/package.nix
-+++ b/pkgs/by-name/gr/grpc-gateway/package.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "grpc-gateway";
--  version = "2.24.0";
-+  version = "2.25.1";
- 
-   src = fetchFromGitHub {
-     owner = "grpc-ecosystem";
-     repo = "grpc-gateway";
-     tag = "v${version}";
--    sha256 = "sha256-lUEoqXJF1k4/il9bdDTinkUV5L869njZNYqObG/mHyA=";
-+    sha256 = "sha256-1bNYTzfBSwEEi5tjDjUI9i+0Xh+T0SQNE+8GgDwexx0=";
-   };
- 
--  vendorHash = "sha256-Ttt7bPKU+TMKRg5550BS6fsPwYp0QJqcZ7NLrhttSdw=";
-+  vendorHash = "sha256-zWWJxvwOZTAk5f6AMrhCBo3n5/Np6hucx6AM+Ucq6ec=";
- 
-   ldflags = [
-     "-X=main.version=${version}"
+I have done this manually to avoid threading haskellLib down here, but I'm unsure about it

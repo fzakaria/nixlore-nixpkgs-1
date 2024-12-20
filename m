@@ -1,49 +1,40 @@
 From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] koboldcpp: drop `openblas`
-Date: Fri, 20 Dec 2024 14:35:17 +0000
-Message-ID: <366837.patch.415fe80741e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] koboldcpp: 1.79.1 -> 1.80
+Date: Fri, 20 Dec 2024 14:35:18 +0000
+Message-ID: <366837.patch.0dae157805a9@nixpkgs.nixlore.dev>
 In-Reply-To: <366837@nixpkgs.nixlore.dev>
 References: <366837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366837/commits/415fe80741e2b2b65c4a4d5f9416d34b20cc9c69
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366837/commits/0dae157805a942c99900cc40aa5e907b7c5920dc
 X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream dropped `openblass` since v1.75
+Changelog: https://github.com/LostRuins/koboldcpp/releases/tag/v1.80
+Diff: https://github.com/LostRuins/koboldcpp/compare/v1.79.1...v1.80
 ---
- pkgs/by-name/ko/koboldcpp/package.nix | 5 -----
- 1 file changed, 5 deletions(-)
+ pkgs/by-name/ko/koboldcpp/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/ko/koboldcpp/package.nix b/pkgs/by-name/ko/koboldcpp/package.nix
-index 4ad4ad01a82d..3841ec6755c5 100644
+index 3841ec6755c5..82f586c958f2 100644
 --- a/pkgs/by-name/ko/koboldcpp/package.nix
 +++ b/pkgs/by-name/ko/koboldcpp/package.nix
-@@ -14,9 +14,6 @@
-   config,
-   cudaPackages ? { },
+@@ -40,13 +40,13 @@ let
+ in
+ effectiveStdenv.mkDerivation (finalAttrs: {
+   pname = "koboldcpp";
+-  version = "1.79.1";
++  version = "1.80";
  
--  openblasSupport ? !stdenv.hostPlatform.isDarwin,
--  openblas,
--
-   cublasSupport ? config.cudaSupport,
-   # You can find a full list here: https://arnon.dk/matching-sm-architectures-arch-and-gencode-for-various-nvidia-cards/
-   # For example if you're on an RTX 3060 that means you're using "Ampere" and you need to pass "sm_86"
-@@ -65,7 +62,6 @@ effectiveStdenv.mkDerivation (finalAttrs: {
-     [ tk ]
-     ++ finalAttrs.pythonInputs
-     ++ lib.optionals stdenv.hostPlatform.isDarwin [ apple-sdk_12 ]
--    ++ lib.optionals openblasSupport [ openblas ]
-     ++ lib.optionals cublasSupport [
-       cudaPackages.libcublas
-       cudaPackages.cuda_nvcc
-@@ -81,7 +77,6 @@ effectiveStdenv.mkDerivation (finalAttrs: {
-   pythonPath = finalAttrs.pythonInputs;
+   src = fetchFromGitHub {
+     owner = "LostRuins";
+     repo = "koboldcpp";
+     rev = "refs/tags/v${finalAttrs.version}";
+-    hash = "sha256-RHeEI6mJklGF7BQXxLwxSr1xD6GsI9+fio888UxKru0=";
++    hash = "sha256-X91sBw4YmozKwDe9Hzvk4CP3DLvw2Q6XPTBR3TaEwqg=";
+   };
  
-   makeFlags = [
--    (makeBool "LLAMA_OPENBLAS" openblasSupport)
-     (makeBool "LLAMA_CUBLAS" cublasSupport)
-     (makeBool "LLAMA_CLBLAST" clblastSupport)
-     (makeBool "LLAMA_VULKAN" vulkanSupport)
+   enableParallelBuilding = true;

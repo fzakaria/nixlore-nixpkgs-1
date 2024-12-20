@@ -1,15 +1,30 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prettierd: remove mkYarnPackage usage
-Date: Fri, 20 Dec 2024 17:39:05 +0000
-Message-ID: <341902.merged.1734716345@nixpkgs.nixlore.dev>
-In-Reply-To: <341902@nixpkgs.nixlore.dev>
-References: <341902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/{wg-quick,wireguard}: add AmneziaWG support
+Date: Fri, 20 Dec 2024 17:41:33 +0000
+Message-ID: <341663.rc1894216005@nixpkgs.nixlore.dev>
+In-Reply-To: <341663.patch.1ce7180d6017@nixpkgs.nixlore.dev>
+References: <341663@nixpkgs.nixlore.dev> <341663.patch.1ce7180d6017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341902
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341663#discussion_r1894216005
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 629b1a17291fb238f3b3bc6558f98086ac1f5e5b.
+> diff --git a/nixos/modules/services/networking/wg-quick.nix b/nixos/modules/services/networking/wg-quick.nix
+> @@ -11,6 +11,16 @@ let
+> [...]
+>  
+> +      type = mkOption {
+> +        example = "amneziawg";
+> +        default = "wireguard";
+> +        type = types.enum ["wireguard" "amneziawg"];
+> +        description = ''
+> +          The type of the interface. AmneziaWG is a censor-resistant fork of WireGuard.
+> +          You should reboot system to make amneziawg kernel module load if you use it.
+
+```suggestion
+          The type of the interface. Currently only "wireguard" and "amneziawg" are 
+          supported.
+```

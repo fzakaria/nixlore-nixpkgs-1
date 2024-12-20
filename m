@@ -1,50 +1,78 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Atin Bainada" <atin4@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] openboard: 1.7.1 -> 1.7.3
-Date: Fri, 20 Dec 2024 17:40:56 +0000
-Message-ID: <366878@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] openboard: 1.7.1 -> 1.7.3
+Date: Fri, 20 Dec 2024 17:40:57 +0000
+Message-ID: <366878.patch.d02e0f5e4b8c@nixpkgs.nixlore.dev>
+In-Reply-To: <366878@nixpkgs.nixlore.dev>
+References: <366878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366878
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366878/commits/d02e0f5e4b8cb30302126171d529430abaa3a6d9
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Changes
-- upgrade version to `1.7.3`
-- remove `ffmpeg` patches as they are merged in `1.7.3`
-- add homepage
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../graphics/openboard/default.nix            | 27 +++++--------------
+ 1 file changed, 7 insertions(+), 20 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/366878
-base-commit: c67e17d41123d5c0accc5da139acc3d1599ab57e
+diff --git a/pkgs/applications/graphics/openboard/default.nix b/pkgs/applications/graphics/openboard/default.nix
+index f8ffdc12ec67..b07a13beb2b4 100644
+--- a/pkgs/applications/graphics/openboard/default.nix
++++ b/pkgs/applications/graphics/openboard/default.nix
+@@ -2,7 +2,6 @@
+   stdenv,
+   lib,
+   fetchFromGitHub,
+-  fetchpatch2,
+   copyDesktopItems,
+   makeDesktopItem,
+   qmake,
+@@ -56,31 +55,15 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "openboard";
+-  version = "1.7.1";
++  version = "1.7.3";
+ 
+   src = fetchFromGitHub {
+     owner = "OpenBoard-org";
+     repo = "OpenBoard";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-gXxxlAEuzMCvFu5oSQayNW191XAC/YKvldItYEFxvNM=";
++    hash = "sha256-Igp5WSVQ9FrzS2AhDDPwVBo76SaFw9xP6lqgW7S/KIE=";
+   };
+ 
+-  patches = [
+-    # fix: Support FFmpeg 7.0
+-    # https://github.com/OpenBoard-org/OpenBoard/pull/1017
+-    (fetchpatch2 {
+-      url = "https://github.com/OpenBoard-org/OpenBoard/commit/4f45b6c4016972cf5835f9188bda6197b1b4ed2f.patch?full_index=1";
+-      hash = "sha256-MUJbHfOCMlRO4pg5scm+DrBsngZwB7UPuDJZss5x9Zs=";
+-    })
+-
+-    # fix: Resolve FFmpeg 7.0 warnings
+-    # https://github.com/OpenBoard-org/OpenBoard/pull/1017
+-    (fetchpatch2 {
+-      url = "https://github.com/OpenBoard-org/OpenBoard/commit/315bcac782e10cc6ceef1fc8b78fff40541ea38f.patch?full_index=1";
+-      hash = "sha256-736eX+uXuZwHJxOXAgxs2/vjjD1JY9mMyj3rR45/7xk=";
+-    })
+-  ];
+-
+   postPatch = ''
+     substituteInPlace OpenBoard.pro \
+       --replace-fail '/usr/include/quazip5' '${lib.getDev quazip}/include/QuaZip-Qt5-${quazip.version}/quazip' \
+@@ -167,8 +150,12 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   meta = with lib; {
+     description = "Interactive whiteboard application";
++    homepage = "https://openboard.ch/";
+     license = licenses.gpl3Plus;
+-    maintainers = with maintainers; [ fufexan ];
++    maintainers = with maintainers; [
++      atinba
++      fufexan
++    ];
+     platforms = platforms.linux;
+     mainProgram = "OpenBoard";
+   };

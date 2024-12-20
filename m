@@ -1,31 +1,15 @@
-From: "kiike" <kiike@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib25519: 20240321 -> 20241004, add update script, add version test script
-Date: Thu, 19 Dec 2024 14:31:00 +0000
-Message-ID: <350211.rc1892307488@nixpkgs.nixlore.dev>
-In-Reply-To: <350211.rc1882737884@nixpkgs.nixlore.dev>
-References: <350211@nixpkgs.nixlore.dev> <350211.rc1882737884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.torch: enable vulkan support
+Date: Fri, 20 Dec 2024 17:36:42 +0000
+Message-ID: <350091.merged.1734716202@nixpkgs.nixlore.dev>
+In-Reply-To: <350091@nixpkgs.nixlore.dev>
+References: <350091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350211#discussion_r1892307488
-X-GitHub-Login: kiike
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/350091
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/lib25519/package.nix b/pkgs/by-name/li/lib25519/package.nix
-> @@ -31,7 +37,10 @@ stdenv.mkDerivation (finalAttrs: {
->      runHook postConfigure
->    '';
->  
-> -  nativeBuildInputs = [ python3 ];
-> +  nativeBuildInputs = [
-> +    python3
-> +    valgrind
-
-It's a build dependency for the testing component of the project.
-```
-       > In file included from lib25519-test.c:19:
-       > include-build/crypto_declassify.h:4:10: fatal error: valgrind/memcheck.h: No such file or directory
-       >     4 | #include <valgrind/memcheck.h>
-       >       |          ^~~~~~~~~~~~~~~~~~~~~
-```
+Merged into master as 3d04b77064d7bc1571287e8cdb11276b799791d9.

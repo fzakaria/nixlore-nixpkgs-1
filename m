@@ -1,38 +1,58 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Phillip Seeber" <phillip.seeber@uni-jena.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] dftd4: 3.6.0 -> 3.7.0
-Date: Fri, 20 Dec 2024 13:49:38 +0000
-Message-ID: <366827.patch.793f4348fa04@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.tblite: add setuptools for python 3.11
+Date: Fri, 20 Dec 2024 13:49:39 +0000
+Message-ID: <366827.patch.0f78970f8005@nixpkgs.nixlore.dev>
 In-Reply-To: <366827@nixpkgs.nixlore.dev>
 References: <366827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366827/commits/793f4348fa04e0b029371254b31d342892578a69
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366827/commits/0f78970f80057f807aaf14d1a6e713f3a9da9143
 X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/df/dftd4/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../science/chemistry/tblite/python.nix       | 22 ++++++++-----------
+ 1 file changed, 9 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/by-name/df/dftd4/package.nix b/pkgs/by-name/df/dftd4/package.nix
-index 57fa3723d3a6..ecfbda766454 100644
---- a/pkgs/by-name/df/dftd4/package.nix
-+++ b/pkgs/by-name/df/dftd4/package.nix
-@@ -18,13 +18,13 @@ assert !blas.isILP64 && !lapack.isILP64;
+diff --git a/pkgs/development/libraries/science/chemistry/tblite/python.nix b/pkgs/development/libraries/science/chemistry/tblite/python.nix
+index b0cd26e4c1a7..09f921cc4ae7 100644
+--- a/pkgs/development/libraries/science/chemistry/tblite/python.nix
++++ b/pkgs/development/libraries/science/chemistry/tblite/python.nix
+@@ -1,7 +1,6 @@
+ {
+   lib,
+   buildPythonPackage,
+-  pythonAtLeast,
+   meson,
+   ninja,
+   pkg-config,
+@@ -28,18 +27,15 @@ buildPythonPackage {
+     meta
+     ;
  
- stdenv.mkDerivation rec {
-   pname = "dftd4";
--  version = "3.6.0";
-+  version = "3.7.0";
+-  nativeBuildInputs =
+-    [
+-      tblite
+-      meson
+-      ninja
+-      pkg-config
+-      gfortran
+-      mctc-lib
+-    ]
+-    ++ lib.optionals (pythonAtLeast "3.12") [
+-      setuptools
+-    ];
++  nativeBuildInputs = [
++    tblite
++    meson
++    ninja
++    pkg-config
++    gfortran
++    mctc-lib
++    setuptools
++  ];
  
-   src = fetchFromGitHub {
-     owner = "dftd4";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-VIV9953hx0MZupOARdH+P1h7JtZeJmTlqtO8si+lwdU=";
-+    hash = "sha256-dixPCLH5dWkE2/7ghGEXJmX2/g1DN30dB4jX2d7fmio=";
-   };
- 
-   patches = [
+   buildInputs = [
+     tblite

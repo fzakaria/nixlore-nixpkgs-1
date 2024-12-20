@@ -1,46 +1,162 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vimPlugins.cord-nvim: move to separate folder; vimPlugins.cord-nvim: 0-unstable-2024-09-26 -> 0-unstable-2024-12-17
-Date: Fri, 20 Dec 2024 05:03:36 +0000
-Message-ID: <366715@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vimPlugins.cord-nvim: move to separate folder
+Date: Fri, 20 Dec 2024 05:03:37 +0000
+Message-ID: <366715.patch.bf85431c4826@nixpkgs.nixlore.dev>
+In-Reply-To: <366715@nixpkgs.nixlore.dev>
+References: <366715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366715
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366715/commits/bf85431c4826ed9eb84ee56f8dd9e585aade9940
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-Split off https://github.com/NixOS/nixpkgs/pull/366698
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Already wasn't in generated or plugin list, had to be manually updated.
+Moving to callPackage in overrides with update script support.
 ---
+ .../editors/vim/plugins/cord-nvim/default.nix | 74 +++++++++++++++++++
+ .../editors/vim/plugins/overrides.nix         | 49 +-----------
+ 2 files changed, 75 insertions(+), 48 deletions(-)
+ create mode 100644 pkgs/applications/editors/vim/plugins/cord-nvim/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/366715
-base-commit: 2cdc73f21b5bb9989452e72f98a202adeae7401b
+diff --git a/pkgs/applications/editors/vim/plugins/cord-nvim/default.nix b/pkgs/applications/editors/vim/plugins/cord-nvim/default.nix
+new file mode 100644
+index 000000000000..1346697f0c09
+--- /dev/null
++++ b/pkgs/applications/editors/vim/plugins/cord-nvim/default.nix
+@@ -0,0 +1,74 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  nix-update-script,
++  rustPlatform,
++  vimUtils,
++}:
++let
++  version = "0-unstable-2024-09-26";
++  src = fetchFromGitHub {
++    owner = "vyfor";
++    repo = "cord.nvim";
++    rev = "a26b00d58c42174aadf975917b49cec67650545f";
++    hash = "sha256-jUxBvWnj0+axuw2SZ2zLzlhZS0tu+Bk8+wHtXENofkw=";
++  };
++  extension = if stdenv.hostPlatform.isDarwin then "dylib" else "so";
++  cord-nvim-rust = rustPlatform.buildRustPackage {
++    pname = "cord.nvim-rust";
++    inherit version src;
++
++    cargoHash = "sha256-M5mTdBACTaUVZhPpMOf1KQ3BcQpEoD2isAKRn+iAWjc=";
++
++    installPhase =
++      let
++        cargoTarget = stdenv.hostPlatform.rust.cargoShortTarget;
++      in
++      ''
++        install -D target/${cargoTarget}/release/libcord.${extension} $out/lib/cord.${extension}
++      '';
++  };
++in
++vimUtils.buildVimPlugin {
++  pname = "cord.nvim";
++  inherit version src;
++
++  nativeBuildInputs = [
++    cord-nvim-rust
++  ];
++
++  buildPhase = ''
++    runHook preBuild
++
++    install -D ${cord-nvim-rust}/lib/cord.${extension} cord.${extension}
++
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    install -D cord $out/lua/cord.${extension}
++
++    runHook postInstall
++  '';
++
++  doInstallCheck = true;
++  nvimRequireCheck = "cord";
++
++  passthru = {
++    updateScript = nix-update-script {
++      extraArgs = [ "--version=branch" ];
++      attrPath = "vimPlugins.cord-nvim.cord-nvim-rust";
++    };
++
++    # needed for the update script
++    inherit cord-nvim-rust;
++  };
++
++  meta = {
++    homepage = "https://github.com/vyfor/cord.nvim";
++    license = lib.licenses.asl20;
++  };
++}
+diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+index 1530e2f009c3..38bf716cfd09 100644
+--- a/pkgs/applications/editors/vim/plugins/overrides.nix
++++ b/pkgs/applications/editors/vim/plugins/overrides.nix
+@@ -843,54 +843,7 @@ in
+     nvimRequireCheck = "coq";
+   };
+ 
+-  cord-nvim =
+-    let
+-      version = "0-unstable-2024-09-26";
+-      src = fetchFromGitHub {
+-        owner = "vyfor";
+-        repo = "cord.nvim";
+-        rev = "a26b00d58c42174aadf975917b49cec67650545f";
+-        hash = "sha256-jUxBvWnj0+axuw2SZ2zLzlhZS0tu+Bk8+wHtXENofkw=";
+-      };
+-      extension = if stdenv.hostPlatform.isDarwin then "dylib" else "so";
+-      rustPackage = rustPlatform.buildRustPackage {
+-        pname = "cord.nvim-rust";
+-        inherit version src;
+-
+-        cargoHash = "sha256-M5mTdBACTaUVZhPpMOf1KQ3BcQpEoD2isAKRn+iAWjc=";
+-
+-        installPhase =
+-          let
+-            cargoTarget = stdenv.hostPlatform.rust.cargoShortTarget;
+-          in
+-          ''
+-            install -D target/${cargoTarget}/release/libcord.${extension} $out/lib/cord.${extension}
+-          '';
+-      };
+-    in
+-    buildVimPlugin {
+-      pname = "cord.nvim";
+-      inherit version src;
+-
+-      nativeBuildInputs = [
+-        rustPackage
+-      ];
+-
+-      buildPhase = ''
+-        install -D ${rustPackage}/lib/cord.${extension} cord.${extension}
+-      '';
+-
+-      installPhase = ''
+-        install -D cord $out/lua/cord.${extension}
+-      '';
+-
+-      doInstallCheck = true;
+-      nvimRequireCheck = "cord";
+-
+-      meta = {
+-        homepage = "https://github.com/vyfor/cord.nvim";
+-      };
+-    };
++  cord-nvim = callPackage ./cord-nvim { };
+ 
+   cornelis = super.cornelis.overrideAttrs {
+     dependencies = [ self.vim-textobj-user ];

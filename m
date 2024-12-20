@@ -1,15 +1,17 @@
-From: "devusb" <devusb@users.noreply.github.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] sunshine: resolve tray icon issues
-Date: Fri, 20 Dec 2024 01:57:02 +0000
-Message-ID: <364438.c2556107428@nixpkgs.nixlore.dev>
+Date: Fri, 20 Dec 2024 02:12:41 +0000
+Message-ID: <364438.c2556122645@nixpkgs.nixlore.dev>
 In-Reply-To: <364438@nixpkgs.nixlore.dev>
 References: <364438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364438#issuecomment-2556107428
-X-GitHub-Login: devusb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364438#issuecomment-2556122645
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yeah fair — we may need to consider switching to an unstable version in the meantime.
+> yeah fair — we may need to consider switching to an unstable version in the meantime.
+
+I ported the patch hand have it building on staging-next. will post PR

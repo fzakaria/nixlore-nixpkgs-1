@@ -1,19 +1,15 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-rebuild-ng: re-exec in the current version if re-exec to a new one fails
-Date: Fri, 20 Dec 2024 08:16:35 +0000
-Message-ID: <366271.r2517003845@nixpkgs.nixlore.dev>
-In-Reply-To: <366271@nixpkgs.nixlore.dev>
-References: <366271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruff: 0.8.3 -> 0.8.4
+Date: Fri, 20 Dec 2024 08:47:14 +0000
+Message-ID: <366555.c2556541597@nixpkgs.nixlore.dev>
+In-Reply-To: <366555@nixpkgs.nixlore.dev>
+References: <366555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366271#pullrequestreview-2517003845
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366555#issuecomment-2556541597
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Diff LGTM!
-
-Reviewed-by: r-vdp <r-vdp@users.noreply.github.com>
+@ofborg eval

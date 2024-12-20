@@ -1,15 +1,17 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nomad_1_9: 1.9.3 -> 1.9.4
-Date: Fri, 20 Dec 2024 14:58:04 +0000
-Message-ID: <366349.merged.1734706684@nixpkgs.nixlore.dev>
-In-Reply-To: <366349@nixpkgs.nixlore.dev>
-References: <366349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oxide-rs: init at 0.9.0+20241204.0.0
+Date: Fri, 20 Dec 2024 14:58:17 +0000
+Message-ID: <366077.r2517733515@nixpkgs.nixlore.dev>
+In-Reply-To: <366077@nixpkgs.nixlore.dev>
+References: <366077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366349
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366077#pullrequestreview-2517733515
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 81c7a8a85da3c41b1891a03f2e6678dd58199e3e.
+Approved.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>

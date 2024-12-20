@@ -1,15 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] testdisk: fix gcc-14 build
-Date: Fri, 20 Dec 2024 02:18:13 +0000
-Message-ID: <366687.merged.1734661093@nixpkgs.nixlore.dev>
-In-Reply-To: <366687@nixpkgs.nixlore.dev>
-References: <366687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] pydantic-core: fix cross compilation
+Date: Fri, 20 Dec 2024 02:18:32 +0000
+Message-ID: <366695.c2556129509@nixpkgs.nixlore.dev>
+In-Reply-To: <366695@nixpkgs.nixlore.dev>
+References: <366695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366687
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366695#issuecomment-2556129509
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 135e26f4e4d60851da037c5ce4481f97af5d894f.
+@ofborg build pkgsCross.aarch64-multiplatform.python3.pkgs.pydantic-core

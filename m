@@ -1,32 +1,32 @@
 From: "piegames" <git@piegames.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/14] teams: Fix invalid string escape
-Date: Fri, 20 Dec 2024 19:55:37 +0000
-Message-ID: <366919.patch.672a41f64a89@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/14] uuu: Fix invalid string escape
+Date: Fri, 20 Dec 2024 19:55:38 +0000
+Message-ID: <366919.patch.82ca9a767936@nixpkgs.nixlore.dev>
 In-Reply-To: <366919@nixpkgs.nixlore.dev>
 References: <366919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366919/commits/672a41f64a89c90f3b538d99d24b5a6f52e066c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366919/commits/82ca9a7679367e892a216d1c5e96633649de838a
 X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f9698477df7760f90f40d62a8185abf9da6e58f2)
+(cherry picked from commit 70e7ca4c3dd999edc78ab0ac0785f0eac2b54da3)
 ---
- pkgs/by-name/te/teams/package.nix | 2 +-
+ pkgs/by-name/uu/uuu/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/te/teams/package.nix b/pkgs/by-name/te/teams/package.nix
-index b1f8771a431d..6e52f351c704 100644
---- a/pkgs/by-name/te/teams/package.nix
-+++ b/pkgs/by-name/te/teams/package.nix
-@@ -51,7 +51,7 @@ stdenv.mkDerivation {
-     zcat < Teams_osx_app.pkg/Payload | cpio -i
-   '';
+diff --git a/pkgs/by-name/uu/uuu/package.nix b/pkgs/by-name/uu/uuu/package.nix
+index 2a6e5e745242..11ca0e198967 100644
+--- a/pkgs/by-name/uu/uuu/package.nix
++++ b/pkgs/by-name/uu/uuu/package.nix
+@@ -30,7 +30,7 @@ stdenv.mkDerivation (finalAttrs: {
+   passthru.updateScript = nix-update-script {
+     extraArgs = [
+       "--version-regex"
+-      "uuu_\([0-9.]+\)"
++      "uuu_\\([0-9.]+\\)"
+     ];
+   };
  
--  sourceRoot = "Microsoft\ Teams.app";
-+  sourceRoot = "Microsoft\\ Teams.app";
-   dontPatch = true;
-   dontConfigure = true;
-   dontBuild = true;

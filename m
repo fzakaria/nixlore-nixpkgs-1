@@ -1,17 +1,15 @@
-From: "jottr" <jottr@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: code-cursor for linux-arm64
-Date: Fri, 20 Dec 2024 23:16:51 +0000
-Message-ID: <366777.c2557870602@nixpkgs.nixlore.dev>
-In-Reply-To: <366777@nixpkgs.nixlore.dev>
-References: <366777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buf: 1.47.2 -> 1.48.0
+Date: Fri, 20 Dec 2024 23:17:15 +0000
+Message-ID: <366743.c2557870848@nixpkgs.nixlore.dev>
+In-Reply-To: <366743@nixpkgs.nixlore.dev>
+References: <366743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/366777#issuecomment-2557870602
-X-GitHub-Login: jottr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366743#issuecomment-2557870848
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good that I read your post again and caught your edit. I am literally writing a post on the forum as we speak. I will hold off on it for now then. 
-
-This [script](https://github.com/ivstiv/cursor-version-manager/tree/main) might be interesting. They are getting the older builds from a [binary archive](https://cursor-archive.ivstiv.dev/) managed by volunteers.
+@NixOS/nixpkgs-merge-bot merge

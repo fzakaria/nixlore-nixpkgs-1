@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minixml: 3.3.1 -> 4.0.3
-Date: Sun, 08 Dec 2024 12:44:35 +0000
-Message-ID: <298852.closed.1733661875@nixpkgs.nixlore.dev>
-In-Reply-To: <298852@nixpkgs.nixlore.dev>
-References: <298852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/luksroot: Exit if EOF detected in `cryptsetup-askpass`
+Date: Fri, 20 Dec 2024 18:15:59 +0000
+Message-ID: <298592.merged.1734718559@nixpkgs.nixlore.dev>
+In-Reply-To: <298592@nixpkgs.nixlore.dev>
+References: <298592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298852
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298592
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as e4e994e3fc1aa06fd6a7bbaa2fef7cf31940fea7.

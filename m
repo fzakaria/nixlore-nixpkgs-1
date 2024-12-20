@@ -1,49 +1,19 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.codesnap-nvim: move out of vim generated
-Date: Fri, 20 Dec 2024 07:31:34 +0000
-Message-ID: <366716.c2556440722@nixpkgs.nixlore.dev>
-In-Reply-To: <366716@nixpkgs.nixlore.dev>
-References: <366716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins.cord-nvim: move to separate folder; vimPlugins.cord-nvim: 0-unstable-2024-09-26 -> 0-unstable-2024-12-17
+Date: Fri, 20 Dec 2024 07:32:26 +0000
+Message-ID: <366715.r2516939224@nixpkgs.nixlore.dev>
+In-Reply-To: <366715@nixpkgs.nixlore.dev>
+References: <366715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366716#issuecomment-2556440722
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366715#pullrequestreview-2516939224
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Maybe this could use `unstableGitUpdater` ?
 
-Command: `nixpkgs-review pr 366716`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- vimPluginsUpdater
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- vimPluginsUpdater
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- vimPlugins.codesnap-nvim
-- vimPluginsUpdater
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- vimPlugins.codesnap-nvim
-- vimPluginsUpdater
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

@@ -1,15 +1,17 @@
-From: "kuruczgy" <kuruczgy@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] apitrace: add enableGui option
-Date: Fri, 20 Dec 2024 09:25:36 +0000
-Message-ID: <366643.c2556603822@nixpkgs.nixlore.dev>
-In-Reply-To: <366643@nixpkgs.nixlore.dev>
-References: <366643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calls: fix cross compilation
+Date: Fri, 20 Dec 2024 09:26:11 +0000
+Message-ID: <366638.r2517123839@nixpkgs.nixlore.dev>
+In-Reply-To: <366638@nixpkgs.nixlore.dev>
+References: <366638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366643#issuecomment-2556603822
-X-GitHub-Login: kuruczgy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366638#pullrequestreview-2517123839
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm no maintainers on the package... @K900 maybe I will ping you if you don't mind, you are the last one who touched the package.
+Approved.
+
+Reviewed-by: misuzu <misuzu@users.noreply.github.com>

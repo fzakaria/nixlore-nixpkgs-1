@@ -1,36 +1,15 @@
-From: "Freed-Wu" <Freed-Wu@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: lake
-Date: Fri, 20 Dec 2024 06:24:14 +0000
-Message-ID: <366729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] burpsuite: 2024.11.1 -> 2024.11.2
+Date: Fri, 20 Dec 2024 06:38:05 +0000
+Message-ID: <366658.merged.1734676685@nixpkgs.nixlore.dev>
+In-Reply-To: <366658@nixpkgs.nixlore.dev>
+References: <366658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/366729
-X-GitHub-Login: Freed-Wu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366658
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Project description
-
-a Lua-based Build Engine
-
-## Metadata
-
-* homepage URL: https://stevedonovan.github.io/lake/topics/index.md.html
-* source URL: https://github.com/stevedonovan/Lake
-* license: mit
-* platforms: unix, linux, darwin, ...
-
----
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/366729
+Merged into master as 69ec68030b6a6231a8a784928fd48831539881c4.

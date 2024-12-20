@@ -1,12 +1,12 @@
 From: "Jean-Baptiste Giraudeau" <jb@giraudeau.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] python312Packages.trainer: 0.0.36 -> 0.2.0 and switch to idiap fork
-Date: Fri, 20 Dec 2024 09:46:14 +0000
-Message-ID: <366756.patch.4cab5e034c88@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] tts: 0.20.2 -> 0.25.1 and switch to idiap fork
+Date: Fri, 20 Dec 2024 09:46:15 +0000
+Message-ID: <366756.patch.4cc13ba7c87d@nixpkgs.nixlore.dev>
 In-Reply-To: <366756@nixpkgs.nixlore.dev>
 References: <366756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366756/commits/4cab5e034c88c14b658292e0c42425f54222c559
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366756/commits/4cc13ba7c87dc8eb646f9cbf71a06c9a61b082ef
 X-GitHub-Login: jbgi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,70 +15,120 @@ Content-Transfer-Encoding: 8bit
  to unbreak build: original coqui-ai repo is not maintained anymore.
  https://www.idiap.ch/en/
 ---
- .../python-modules/trainer/default.nix        | 28 ++++++++-----------
- 1 file changed, 11 insertions(+), 17 deletions(-)
+ pkgs/by-name/tt/tts/package.nix | 50 ++++++++++++++-------------------
+ 1 file changed, 21 insertions(+), 29 deletions(-)
 
-diff --git a/pkgs/development/python-modules/trainer/default.nix b/pkgs/development/python-modules/trainer/default.nix
-index 117e954e7f30..1f5662feba3f 100644
---- a/pkgs/development/python-modules/trainer/default.nix
-+++ b/pkgs/development/python-modules/trainer/default.nix
-@@ -4,6 +4,8 @@
-   fetchFromGitHub,
-   fetchpatch,
- 
-+  hatchling,
-+
-   coqpit,
-   fsspec,
-   torch,
-@@ -17,32 +19,24 @@
- }:
- 
- let
--  pname = "trainer";
--  version = "0.0.36";
-+  pname = "coqui-tts-trainer";
-+  version = "0.2.0";
+diff --git a/pkgs/by-name/tt/tts/package.nix b/pkgs/by-name/tt/tts/package.nix
+index cbaf8aa21f0c..308561f0ab68 100644
+--- a/pkgs/by-name/tt/tts/package.nix
++++ b/pkgs/by-name/tt/tts/package.nix
+@@ -17,15 +17,15 @@ let
+   };
  in
- buildPythonPackage {
-   inherit pname version;
-   format = "pyproject";
+ python.pkgs.buildPythonApplication rec {
+-  pname = "tts";
+-  version = "0.20.2";
++  pname = "coqui-tts";
++  version = "0.25.1";
+   pyproject = true;
  
    src = fetchFromGitHub {
 -    owner = "coqui-ai";
--    repo = "Trainer";
+-    repo = "TTS";
 +    owner = "idiap";
-+    repo = "coqui-ai-Trainer";
++    repo = "coqui-ai-TTS";
      rev = "refs/tags/v${version}";
--    hash = "sha256-z6TOzWqE3NytkdG3nUzh9GpFVGQEXFyzSQ8gvdB4wiw=";
-+    hash = "sha256-zm8BTfXvfwuWpmHFcSxuu+/V4bKanSBU2dniQboVdLY=";
+-    hash = "sha256-1nlSf15IEX1qKfDtR6+jQqskjxIuzaIWatkj9Z1fh8Y=";
++    hash = "sha256-5w1Y9wdoJ+EV/WBwK3nqyY60NEsMjQsfE4g+sJB7VwQ=";
    };
  
--  patches = [
--    (fetchpatch {
--      name = "add-support-for-python312.patch";
--      hash = "sha256-V5RPn/2pGKzQrf/SIRU3imo6nBhpBEJpI7HsFYbVZj4=";
--      url = "https://github.com/coqui-ai/Trainer/commit/0278012c7e6f5972b656d11757add4ab89f6d272.patch";
--    })
-+  nativeBuildInputs = [
+   postPatch =
+@@ -41,22 +41,16 @@ python.pkgs.buildPythonApplication rec {
+         "numpy"
+         "unidic-lite"
+         "trainer"
++        "spacy\\[ja\\]"
++        "transformers"
+       ];
+     in
+     ''
+-      sed -r -i \
+-        ${lib.concatStringsSep "\n" (
+-          map (package: ''-e 's/${package}\s*[<>=]+.+/${package}/g' \'') relaxedConstraints
+-        )}
+-      requirements.txt
+-
+       sed -r -i \
+         ${lib.concatStringsSep "\n" (
+           map (package: ''-e 's/${package}\s*[<>=]+[^"]+/${package}/g' \'') relaxedConstraints
+         )}
+       pyproject.toml
+-      # only used for notebooks and visualization
+-      sed -r -i -e '/umap-learn/d' requirements.txt
+     '';
+ 
+   nativeBuildInputs = with python.pkgs; [
+@@ -64,6 +58,7 @@ python.pkgs.buildPythonApplication rec {
+     numpy
+     packaging
+     setuptools
 +    hatchling
    ];
  
--  postPatch = ''
--    sed -i 's/^protobuf.*/protobuf/' requirements.txt
--  '';
--
-   propagatedBuildInputs = [
-     coqpit
-     fsspec
-@@ -65,8 +59,8 @@ buildPythonPackage {
+   propagatedBuildInputs = with python.pkgs; [
+@@ -102,15 +97,12 @@ python.pkgs.buildPythonApplication rec {
+     transformers
+     unidic-lite
+     webrtcvad
++    spacy
++    monotonic-alignment-search
+   ];
+ 
+   postInstall = ''
+     cp -r TTS/server/templates/ $out/${python.sitePackages}/TTS/server
+-    # cython modules are not installed for some reasons
+-    (
+-      cd TTS/tts/utils/monotonic_align
+-      ${python.pythonOnBuildForHost.interpreter} setup.py install --prefix=$out
+-    )
+   '';
+ 
+   # tests get stuck when run in nixpkgs-review, tested in passthru
+@@ -161,14 +153,14 @@ python.pkgs.buildPythonApplication rec {
+     "tests/text_tests/test_phonemizer.py"
+     # no training, it takes too long
+     "tests/aux_tests/test_speaker_encoder_train.py"
+-    "tests/tts_tests/test_align_tts_train.py"
+-    "tests/tts_tests/test_fast_pitch_speaker_emb_train.py"
+-    "tests/tts_tests/test_fast_pitch_train.py"
+-    "tests/tts_tests/test_fastspeech_2_speaker_emb_train.py"
+-    "tests/tts_tests/test_fastspeech_2_train.py"
+-    "tests/tts_tests/test_glow_tts_d-vectors_train.py"
+-    "tests/tts_tests/test_glow_tts_speaker_emb_train.py"
+-    "tests/tts_tests/test_glow_tts_train.py"
++    "tests/tts_tests2/test_align_tts_train.py"
++    "tests/tts_tests2/test_fast_pitch_speaker_emb_train.py"
++    "tests/tts_tests2/test_fast_pitch_train.py"
++    "tests/tts_tests2/test_fastspeech_2_speaker_emb_train.py"
++    "tests/tts_tests2/test_fastspeech_2_train.py"
++    "tests/tts_tests2/test_glow_tts_d-vectors_train.py"
++    "tests/tts_tests2/test_glow_tts_speaker_emb_train.py"
++    "tests/tts_tests2/test_glow_tts_train.py"
+     "tests/tts_tests/test_neuralhmm_tts_train.py"
+     "tests/tts_tests/test_overflow_train.py"
+     "tests/tts_tests/test_speedy_speech_train.py"
+@@ -197,11 +189,11 @@ python.pkgs.buildPythonApplication rec {
+   };
  
    meta = with lib; {
-     description = "General purpose model trainer, as flexible as it gets";
--    homepage = "https://github.com/coqui-ai/Trainer";
--    changelog = "https://github.com/coqui-ai/Trainer/releases/tag/v${version}";
-+    homepage = "https://github.com/idiap/coqui-ai-Trainer";
-+    changelog = "https://github.com/idiap/coqui-ai-Trainer/releases/tag/v${version}";
-     license = licenses.asl20;
+-    homepage = "https://github.com/coqui-ai/TTS";
+-    changelog = "https://github.com/coqui-ai/TTS/releases/tag/v${version}";
++    homepage = "https://github.com/idiap/coqui-ai-TTS";
++    changelog = "https://github.com/idiap/coqui-ai-TTS/releases/tag/v${version}";
+     description = "Deep learning toolkit for Text-to-Speech, battle-tested in research and production";
+     license = licenses.mpl20;
      maintainers = teams.tts.members;
+-    broken = true; # added 2024-04-08
++    broken = false;
    };
+ }

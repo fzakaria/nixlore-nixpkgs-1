@@ -1,71 +1,23 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] GNOME updates 2024-12-19
-Date: Fri, 20 Dec 2024 17:50:03 +0000
-Message-ID: <366551.c2557461913@nixpkgs.nixlore.dev>
-In-Reply-To: <366551@nixpkgs.nixlore.dev>
-References: <366551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anydesk: add missing dependencies
+Date: Fri, 20 Dec 2024 18:37:10 +0000
+Message-ID: <366250.c2557528916@nixpkgs.nixlore.dev>
+In-Reply-To: <366250@nixpkgs.nixlore.dev>
+References: <366250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366551#issuecomment-2557461913
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366250#issuecomment-2557528916
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Thanks for making the package run again!
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+For me the color of the text and background is inverted at some places using this version (I only censored personal information with blue):
 
-Command: `nixpkgs-review pr 366551`
+![6 4 0](https://github.com/user-attachments/assets/c91fc922-28c1-4345-869b-97f39ba7ee9e)
 
----
-### `x86_64-linux`
+In the previous 6.3.3 version it looks good:
 
-  :white_check_mark: 46 packages built:
-
-- aisleriot
-- bluefish
-- cinnamon-gsettings-overrides
-- collision
-- dropbox-cli
-- dropbox-cli.nautilusExtension
-- eiciel
-- eiciel.nautilusExtension
-- file-roller
-- gnome-applets
-- gnome-calculator
-- gnome-contacts
-- gnome-control-center
-- gnome-control-center.debug
-- gnome-photos
-- gnome-photos.installedTests
-- gnome-terminal
-- gnomeExtensions.gtk4-desktop-icons-ng-ding
-- gucharmap
-- gucharmap.dev
-- gucharmap.devdoc
-- gucharmap.lib
-- insync-nautilus
-- localsearch
-- mate.mate-applets
-- mate.mate-panel-with-applets
-- mate.mate-tweak
-- mate.mate-tweak.dist
-- nautilus
-- nautilus-open-any-terminal
-- nautilus-open-any-terminal.dist
-- nautilus-open-in-blackbox
-- nautilus-python
-- nautilus-python.dev
-- nautilus-python.devdoc
-- nautilus-python.doc
-- nautilus.dev
-- nautilus.devdoc
-- nemo-fileroller
-- nemo-with-extensions
-- pantheon.file-roller-contract
-- papers
-- papers.dev
-- papers.devdoc
-- phosh
-- phosh-mobile-settings
+![6 3 3](https://github.com/user-attachments/assets/4a2463f7-d121-4685-ab56-dc8f439b84a2)

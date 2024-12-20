@@ -1,46 +1,32 @@
 From: "piegames" <git@piegames.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/14] klee: Fix invalid string escape
-Date: Fri, 20 Dec 2024 19:55:31 +0000
-Message-ID: <366919.patch.3555ffec143a@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/14] renode-unstable: Fix invalid string escape
+Date: Fri, 20 Dec 2024 19:55:32 +0000
+Message-ID: <366919.patch.09f708dccc78@nixpkgs.nixlore.dev>
 In-Reply-To: <366919@nixpkgs.nixlore.dev>
 References: <366919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366919/commits/3555ffec143a24373af5c9cc4c44fd4a4f9cb458
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366919/commits/09f708dccc78aee336f000e869cdd40c7db75bbf
 X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 772ad025ecec551be8d09a26514092f5d7b9e740)
+(cherry picked from commit 69f9bc37c77029490c81c8813da8c343ed917a9f)
 ---
- pkgs/applications/science/logic/klee/default.nix     | 2 +-
- pkgs/applications/science/logic/klee/klee-uclibc.nix | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/re/renode-unstable/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/science/logic/klee/default.nix b/pkgs/applications/science/logic/klee/default.nix
-index 54c9cdc30c80..fd618fec2026 100644
---- a/pkgs/applications/science/logic/klee/default.nix
-+++ b/pkgs/applications/science/logic/klee/default.nix
-@@ -133,7 +133,7 @@ llvmPackages.stdenv.mkDerivation rec {
-     updateScript = nix-update-script {
-       extraArgs = [
-         "--version-regex"
--        "v(\d\.\d)"
-+        "v(\\d\\.\\d)"
-       ];
-     };
-     # Let the user access the chosen uClibc outside the derivation.
-diff --git a/pkgs/applications/science/logic/klee/klee-uclibc.nix b/pkgs/applications/science/logic/klee/klee-uclibc.nix
-index 61cb5892edd5..695ff369d96c 100644
---- a/pkgs/applications/science/logic/klee/klee-uclibc.nix
-+++ b/pkgs/applications/science/logic/klee/klee-uclibc.nix
-@@ -99,7 +99,7 @@ llvmPackages.stdenv.mkDerivation rec {
-   passthru.updateScript = nix-update-script {
-     extraArgs = [
-       "--version-regex"
--      "v(\d\.\d)"
-+      "v(\\d\\.\\d)"
-     ];
-   };
+diff --git a/pkgs/by-name/re/renode-unstable/package.nix b/pkgs/by-name/re/renode-unstable/package.nix
+index 071188f7be21..f9e1b4259040 100644
+--- a/pkgs/by-name/re/renode-unstable/package.nix
++++ b/pkgs/by-name/re/renode-unstable/package.nix
+@@ -16,7 +16,7 @@ renode.overrideAttrs (
  
+     passthru.updateScript =
+       let
+-        versionRegex = "[0-9\.\+]+[^\+]*.";
++        versionRegex = "[0-9\\.\\+]+[^\\+]*.";
+       in
+       writeScript "${finalAttrs.pname}-updater" ''
+         #!/usr/bin/env nix-shell

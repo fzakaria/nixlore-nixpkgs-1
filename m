@@ -1,50 +1,93 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] angie: 1.7.0 -> 1.8.0
-Date: Fri, 20 Dec 2024 11:40:59 +0000
-Message-ID: <366780@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] angie: 1.7.0 -> 1.8.0
+Date: Fri, 20 Dec 2024 11:41:00 +0000
+Message-ID: <366780.patch.1bea45e13536@nixpkgs.nixlore.dev>
+In-Reply-To: <366780@nixpkgs.nixlore.dev>
+References: <366780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366780
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366780/commits/1bea45e135368a00890a7c77a7748d8a650e3d83
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update Angie package to version 1.8.0.
-
-Changelog:
-https://en.angie.software/angie/docs/oss_changes/#angie-1-8-0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/http/angie/default.nix |  4 ++--
+ pkgs/servers/http/nginx/generic.nix | 23 +++++++++++++++--------
+ pkgs/top-level/all-packages.nix     |  2 ++
+ 3 files changed, 19 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/366780
-base-commit: 66dec8cb1edfd046f5b359fbc71a898f3bbc97d2
+diff --git a/pkgs/servers/http/angie/default.nix b/pkgs/servers/http/angie/default.nix
+index bc93c5f9c2e0..5da1105e90db 100644
+--- a/pkgs/servers/http/angie/default.nix
++++ b/pkgs/servers/http/angie/default.nix
+@@ -9,12 +9,12 @@
+ }@args:
+ 
+ callPackage ../nginx/generic.nix args rec {
+-  version = "1.7.0";
++  version = "1.8.0";
+   pname = if withQuic then "angieQuic" else "angie";
+ 
+   src = fetchurl {
+     url = "https://download.angie.software/files/angie-${version}.tar.gz";
+-    hash = "sha256-B5fm4BgV/bMLvJ9wOAA4fJyLLGARManDlQmjPXPyHAE=";
++    hash = "sha256-UbAylZB0ukki5AZ7XUgSLIQHekT3h8IqLyy/c/mBGwE=";
+   };
+ 
+   configureFlags =
+diff --git a/pkgs/servers/http/nginx/generic.nix b/pkgs/servers/http/nginx/generic.nix
+index b4d630c6f693..3f4933500f7b 100644
+--- a/pkgs/servers/http/nginx/generic.nix
++++ b/pkgs/servers/http/nginx/generic.nix
+@@ -222,14 +222,21 @@ stdenv.mkDerivation {
+         })
+         ./nix-skip-check-logs-path.patch
+       ]
+-      ++ lib.optionals (pname != "openresty") [
+-        # https://github.com/NixOS/nixpkgs/issues/357522
+-        # https://github.com/zlib-ng/patches/blob/5a036c0a00120c75ee573b27f4f44ade80d82ff2/nginx/README.md
+-        (fetchpatch {
+-          url = "https://raw.githubusercontent.com/zlib-ng/patches/38756e6325a5d2cc32709b8e9549984c63a78815/nginx/1.26.2-zlib-ng.patch";
+-          hash = "sha256-LX5kP6jFiqgt4ApKw5eqOAFJNkc5QI6kX8ZRvBYTi9k=";
+-        })
+-      ]
++      ++
++        lib.optionals
++          (lib.elem pname [
++            "nginx"
++            "nginxQuic"
++            "tengine"
++          ])
++          [
++            # https://github.com/NixOS/nixpkgs/issues/357522
++            # https://github.com/zlib-ng/patches/blob/5a036c0a00120c75ee573b27f4f44ade80d82ff2/nginx/README.md
++            (fetchpatch {
++              url = "https://raw.githubusercontent.com/zlib-ng/patches/38756e6325a5d2cc32709b8e9549984c63a78815/nginx/1.26.2-zlib-ng.patch";
++              hash = "sha256-LX5kP6jFiqgt4ApKw5eqOAFJNkc5QI6kX8ZRvBYTi9k=";
++            })
++          ]
+       ++ lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
+         (fetchpatch {
+           url = "https://raw.githubusercontent.com/openwrt/packages/c057dfb09c7027287c7862afab965a4cd95293a3/net/nginx/patches/102-sizeof_test_fix.patch";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7b267d0432be..046b07bd32f4 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1614,6 +1614,7 @@ with pkgs;
+   android-tools = lowPrio (darwin.apple_sdk_11_0.callPackage ../tools/misc/android-tools { });
+ 
+   angie = callPackage ../servers/http/angie {
++    zlib-ng = zlib-ng.override { withZlibCompat = true; };
+     withPerl = false;
+     # We don't use `with` statement here on purpose!
+     # See https://github.com/NixOS/nixpkgs/pull/10474#discussion_r42369334
+@@ -1621,6 +1622,7 @@ with pkgs;
+   };
+ 
+   angieQuic = callPackage ../servers/http/angie {
++    zlib-ng = zlib-ng.override { withZlibCompat = true; };
+     withPerl = false;
+     withQuic = true;
+     # We don't use `with` statement here on purpose!

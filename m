@@ -1,15 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "RealTirex" <RealTirex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] inputplumber: init at 0.39.2
-Date: Fri, 20 Dec 2024 10:06:01 +0000
-Message-ID: <344346.merged.1734689161@nixpkgs.nixlore.dev>
-In-Reply-To: <344346@nixpkgs.nixlore.dev>
-References: <344346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/influxdb2: wait until service is ready
+Date: Fri, 20 Dec 2024 15:23:55 +0000
+Message-ID: <344246.c2557214059@nixpkgs.nixlore.dev>
+In-Reply-To: <344246@nixpkgs.nixlore.dev>
+References: <344246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344346
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344246#issuecomment-2557214059
+X-GitHub-Login: RealTirex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4cd5165675f97606c2237e604df6912ca18181cb.
+> And what if you change "localhost" to any of those valid domains?
+
+It's working. Return correct status, but if you using valid domain you trying to connect (usually) with server public IP. Unfortunately, it may not be possible to get a connection in some cases.

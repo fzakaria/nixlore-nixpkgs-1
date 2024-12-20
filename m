@@ -1,58 +1,72 @@
 From: "Jean-Baptiste Giraudeau" <jb@giraudeau.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] python312Packages.triton-bin: fix build
-Date: Fri, 20 Dec 2024 09:46:12 +0000
-Message-ID: <366756.patch.f34762ee91af@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] python312Packages.coqpit: 0.0.17 -> 0.1.2 and switch to idiap fork
+Date: Fri, 20 Dec 2024 09:46:13 +0000
+Message-ID: <366756.patch.68e6b9411ebc@nixpkgs.nixlore.dev>
 In-Reply-To: <366756@nixpkgs.nixlore.dev>
 References: <366756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366756/commits/f34762ee91af3c55b3c1992e918bea716ba60c02
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366756/commits/68e6b9411ebcc865621afd41ff87ccb03e97c096
 X-GitHub-Login: jbgi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+ to unbreak build: original coqui-ai repo is not maintained anymore.
+ https://www.idiap.ch/en/
 ---
- .../development/python-modules/triton/bin.nix | 29 +++----------------
- 1 file changed, 4 insertions(+), 25 deletions(-)
+ .../python-modules/coqpit/default.nix         | 24 +++++++++++++------
+ 1 file changed, 17 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/triton/bin.nix b/pkgs/development/python-modules/triton/bin.nix
-index 98c8da68a4d1..0b3e8c6c629b 100644
---- a/pkgs/development/python-modules/triton/bin.nix
-+++ b/pkgs/development/python-modules/triton/bin.nix
-@@ -49,31 +49,10 @@ buildPythonPackage rec {
-   dontStrip = true;
+diff --git a/pkgs/development/python-modules/coqpit/default.nix b/pkgs/development/python-modules/coqpit/default.nix
+index 52487176f269..ed0b5d99bdb7 100644
+--- a/pkgs/development/python-modules/coqpit/default.nix
++++ b/pkgs/development/python-modules/coqpit/default.nix
+@@ -4,22 +4,32 @@
+   fetchFromGitHub,
+   pythonAtLeast,
+   pytestCheckHook,
++  hatchling,
++  typing-extensions,
+ }:
  
-   # If this breaks, consider replacing with "${cuda_nvcc}/bin/ptxas"
--  postFixup =
--    ''
--      chmod +x "$out/${python.sitePackages}/triton/third_party/cuda/bin/ptxas"
--    ''
--    + (
--      let
--        # Bash was getting weird without linting,
--        # but basically upstream contains [cc, ..., "-lcuda", ...]
--        # and we replace it with [..., "-lcuda", "-L/run/opengl-driver/lib", "-L$stubs", ...]
--        old = [ "-lcuda" ];
--        new = [
--          "-lcuda"
--          "-L${addDriverRunpath.driverLink}"
--          "-L${cudaPackages.cuda_cudart}/lib/stubs/"
--        ];
--
--        quote = x: ''"${x}"'';
--        oldStr = lib.concatMapStringsSep ", " quote old;
--        newStr = lib.concatMapStringsSep ", " quote new;
--      in
--      ''
--        substituteInPlace $out/${python.sitePackages}/triton/common/build.py \
--          --replace '${oldStr}' '${newStr}'
--      ''
--    );
-+  postFixup = ''
-+    mkdir -p $out/${python.sitePackages}/triton/third_party/cuda/bin/
-+    ln -s ${cudaPackages.cuda_nvcc}/bin/ptxas $out/${python.sitePackages}/triton/third_party/cuda/bin/
-+  '';
+ buildPythonPackage rec {
+-  pname = "coqpit";
+-  version = "0.0.17";
+-  format = "setuptools";
++  pname = "coqpit-config";
++  version = "0.1.2";
++  format = "pyproject";
  
-   meta = with lib; {
-     description = "Language and compiler for custom Deep Learning operations";
+   src = fetchFromGitHub {
+-    owner = "coqui-ai";
+-    repo = pname;
++    owner = "idiap";
++    repo = "coqui-ai-coqpit";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-FY3PYd8dY5HFKkhD6kBzPt0k1eFugdqsO3yIN4oDk3E=";
++    hash = "sha256-3LZxoj2aFTpezakBymogkNPCaEBBaaUmyIa742cSMgU=";
+   };
+ 
+   nativeCheckInputs = [ pytestCheckHook ];
+ 
++  nativeBuildInputs = [
++    hatchling
++  ];
++
++  propagatedBuildInputs = [
++    typing-extensions
++  ];
++
+   pythonImportsCheck = [
+     "coqpit"
+     "coqpit.coqpit"
+@@ -35,7 +45,7 @@ buildPythonPackage rec {
+     longDescription = ''
+       Simple, light-weight and no dependency config handling through python data classes with to/from JSON serialization/deserialization.
+     '';
+-    homepage = "https://github.com/coqui-ai/coqpit";
++    homepage = "https://github.com/idiap/coqui-ai-coqpit";
+     license = licenses.mit;
+     maintainers = teams.tts.members;
+   };

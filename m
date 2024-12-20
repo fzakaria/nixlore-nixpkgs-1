@@ -1,33 +1,20 @@
-From: "Adam Dinwoodie" <adam@dinwoodie.org>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/nix-remote-build: correct comment
-Date: Fri, 20 Dec 2024 10:58:19 +0000
-Message-ID: <366772.patch.3275a6b3613c@nixpkgs.nixlore.dev>
-In-Reply-To: <366772@nixpkgs.nixlore.dev>
-References: <366772@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] [Backport release-24.05] Update TT-RSS, add simple test and updater flag customization
+Date: Fri, 20 Dec 2024 10:59:30 +0000
+Message-ID: <366773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366772/commits/3275a6b3613c387d99cf2978a4a68a8af69bed11
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366773
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This module potentially generates `/etc/nix/machines`. Correct an
-existing comment to refer to that path rather than `/etc/machines`.
----
- nixos/modules/config/nix-remote-build.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-24.05`, triggered by a label in #356592.
 
-diff --git a/nixos/modules/config/nix-remote-build.nix b/nixos/modules/config/nix-remote-build.nix
-index 11fcec30ff64..4786fef31d06 100644
---- a/nixos/modules/config/nix-remote-build.nix
-+++ b/nixos/modules/config/nix-remote-build.nix
-@@ -225,7 +225,7 @@ in
-     };
-   };
- 
--  # distributedBuilds does *not* inhibit /etc/machines generation; caller may
-+  # distributedBuilds does *not* inhibit /etc/nix/machines generation; caller may
-   # override that nix option.
-   config = mkIf cfg.enable {
-     assertions =
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/366773
+base-commit: 72d11d40b9878a67c38f003c240c2d2e1811e72a

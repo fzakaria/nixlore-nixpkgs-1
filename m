@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rocmPackages.hipfort: 6.0.2 -> 6.3.2
-Date: Tue, 10 Dec 2024 04:33:23 +0000
-Message-ID: <305149.c2530337399@nixpkgs.nixlore.dev>
+Date: Fri, 20 Dec 2024 20:34:53 +0000
+Message-ID: <305149.c2557683345@nixpkgs.nixlore.dev>
 In-Reply-To: <305149@nixpkgs.nixlore.dev>
 References: <305149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305149#issuecomment-2530337399
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305149#issuecomment-2557683345
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,7 +24,7 @@ meta.homepage for rocmPackages.hipfort is: https://github.com/ROCm/hipfort
 
 ###### To inspect upstream changes
 
-- [Compare changes on GitHub](https://github.com/ROCm/hipfort/compare/rocm-6.0.2...rocm-6.3.0)
+- [Compare changes on GitHub](https://github.com/ROCm/hipfort/compare/rocm-6.0.2...rocm-6.3.1)
 
 ###### Impact
 
@@ -34,7 +34,7 @@ meta.homepage for rocmPackages.hipfort is: https://github.com/ROCm/hipfort
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 6.3.0 in filename of file in /nix/store/l96rjn743bwlfw48njpv92q0s7rgbnax-hipfort-6.3.0
+- found 6.3.1 in filename of file in /nix/store/j3slx0fd8p1m2mz2hbk1pnm2h7xlm0k5-hipfort-6.3.1
 
 ---
 
@@ -52,30 +52,30 @@ rocmPackages_6.hipfort
 **Instructions to test this update** (click to expand)
 ---
 
-Either **download from Cachix**:
+Either **download from the cache**:
 ```
-nix-store -r /nix/store/l96rjn743bwlfw48njpv92q0s7rgbnax-hipfort-6.3.0 \
-  --option binary-caches 'https://cache.nixos.org/ https://nix-community.cachix.org/' \
+nix-store -r /nix/store/j3slx0fd8p1m2mz2hbk1pnm2h7xlm0k5-hipfort-6.3.1 \
+  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
   --option trusted-public-keys '
-  nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs=
+  nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
   cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
   '
 ```
-(The Cachix cache is only trusted for this store-path realization.)
-For the Cachix download to work, your user must be in the `trusted-users` list or you can use `sudo` since root is effectively trusted.
+(The nixpkgs-update cache is only trusted for this store-path realization.)
+For the cached download to work, your user must be in the `trusted-users` list or you can use `sudo` since root is effectively trusted.
 
 Or, **build yourself**:
 ```
-nix-build -A rocmPackages.hipfort https://github.com/r-ryantm/nixpkgs/archive/f75bd56b0c73e8b3d039aadef77cd65c84616c21.tar.gz
+nix-build -A rocmPackages.hipfort https://github.com/r-ryantm/nixpkgs/archive/7b0c85711cca0815b85d0948b6e0eadf532187c9.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/f75bd56b0c73e8b3d039aadef77cd65c84616c21#rocmPackages.hipfort
+nix build github:r-ryantm/nixpkgs/7b0c85711cca0815b85d0948b6e0eadf532187c9#rocmPackages.hipfort
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/l96rjn743bwlfw48njpv92q0s7rgbnax-hipfort-6.3.0
-ls -la /nix/store/l96rjn743bwlfw48njpv92q0s7rgbnax-hipfort-6.3.0/bin
+ls -la /nix/store/j3slx0fd8p1m2mz2hbk1pnm2h7xlm0k5-hipfort-6.3.1
+ls -la /nix/store/j3slx0fd8p1m2mz2hbk1pnm2h7xlm0k5-hipfort-6.3.1/bin
 ```
 ---
 

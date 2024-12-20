@@ -1,15 +1,15 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] chromium: fix read out of range on aarch64 16k pages builds
-Date: Fri, 20 Dec 2024 12:13:37 +0000
-Message-ID: <366033.merged.1734696817@nixpkgs.nixlore.dev>
-In-Reply-To: <366033@nixpkgs.nixlore.dev>
-References: <366033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.amaranth: 0.5.3 -> 0.5.4
+Date: Fri, 20 Dec 2024 12:41:08 +0000
+Message-ID: <365945.merged.1734698468@nixpkgs.nixlore.dev>
+In-Reply-To: <365945@nixpkgs.nixlore.dev>
+References: <365945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366033
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365945
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 13cd6bfe7d44ca1f7dfb2dcc5111327d9b6a220e.
+Merged into master as 9e60f6457de5f9bbf388869dfefed3c1df8fcec9.

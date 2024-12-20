@@ -1,56 +1,22 @@
-From: "Dmitry Voronin" <hi@voronind.com>
+From: "nix-owners" <nix-owners@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] win-max-2-fan-control: init at 0-unstable-2023-02-16
-Date: Fri, 20 Dec 2024 03:24:18 +0000
-Message-ID: <366704.patch.5f3e996f66d0@nixpkgs.nixlore.dev>
-In-Reply-To: <366704@nixpkgs.nixlore.dev>
-References: <366704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] pydantic-core: fix cross compilation
+Date: Fri, 20 Dec 2024 03:28:03 +0000
+Message-ID: <366695.c2556215014@nixpkgs.nixlore.dev>
+In-Reply-To: <366695@nixpkgs.nixlore.dev>
+References: <366695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366704/commits/5f3e996f66d00108a8c53de23c315ab5bbde4b18
-X-GitHub-Login: voronind-com
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366695#issuecomment-2556215014
+X-GitHub-Login: nix-owners
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../misc/win-max-2-fan-control/default.nix    | 31 +++++++++++++++++++
- 1 file changed, 31 insertions(+)
- create mode 100644 pkgs/tools/misc/win-max-2-fan-control/default.nix
-
-diff --git a/pkgs/tools/misc/win-max-2-fan-control/default.nix b/pkgs/tools/misc/win-max-2-fan-control/default.nix
-new file mode 100644
-index 000000000000..1da858e20cb2
---- /dev/null
-+++ b/pkgs/tools/misc/win-max-2-fan-control/default.nix
-@@ -0,0 +1,31 @@
-+{
-+  fetchFromGitHub,
-+  lib,
-+  stdenv,
-+}:
-+stdenv.mkDerivation {
-+  pname = "win-max-2-fan-control";
-+  version = "0-unstable-2023-02-16";
-+
-+  src = fetchFromGitHub {
-+    owner = "matega";
-+    repo = "win-max-2-fan-control";
-+    rev = "a9e65011e0b45d0a76fc5307ad2b7b585410dece";
-+    hash = "sha256-rU0n+4glTWHWjbvbc7Se0O53g1mVDwBP5SkH4ftwNWk=";
-+  };
-+
-+  installPhase = ''
-+    runHook preInstall
-+    install -Dm755 dist/Debug/GNU-Linux/winmax2fancontrol $out/bin/winmax2fancontrol
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "Fan control for GPD Win Max 2 under Linux";
-+    homepage = "https://github.com/matega/win-max-2-fan-control";
-+    license = lib.licenses.gpl3;
-+    mainProgram = "winmax2fancontrol";
-+    maintainers = with lib.maintainers; [ voronind ];
-+    platforms = lib.platforms.linux;
-+  };
-+}
+The PR's base branch is set to staging, but 9 commits from the master branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the master branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to master
+- If the changes should go to the staging branch, rebase your PR onto the merge base with the staging branch:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/staging HEAD) $(git merge-base upstream/master HEAD)
+  git rebase --onto 9657a49d5d5610ce04de06a05487d098f62bab20 6b521a4afe4cf8cfbece0c6e7592fd80b2990550
+  git push --force-with-lease
+  ```

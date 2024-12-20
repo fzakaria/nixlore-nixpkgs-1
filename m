@@ -1,27 +1,27 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "xokdvium" <xokdvium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins.moveline-nvim: move to separate folder
-Date: Fri, 20 Dec 2024 15:20:51 +0000
-Message-ID: <366713.rc1894065961@nixpkgs.nixlore.dev>
-In-Reply-To: <366713.rc1893636380@nixpkgs.nixlore.dev>
-References: <366713@nixpkgs.nixlore.dev> <366713.rc1893636380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quantum-espresso: 7.2 -> 7.4
+Date: Fri, 20 Dec 2024 15:22:59 +0000
+Message-ID: <366821.rc1894068145@nixpkgs.nixlore.dev>
+In-Reply-To: <366821.patch.baf9539e1722@nixpkgs.nixlore.dev>
+References: <366821@nixpkgs.nixlore.dev> <366821.patch.baf9539e1722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366713#discussion_r1894065961
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366821#discussion_r1894068145
+X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/moveline-nvim/default.nix b/pkgs/applications/editors/vim/plugins/moveline-nvim/default.nix
-> @@ -0,0 +1,53 @@
+> diff --git a/pkgs/applications/science/chemistry/quantum-espresso/default.nix b/pkgs/applications/science/chemistry/quantum-espresso/default.nix
+> @@ -42,18 +42,22 @@ let
 > [...]
-> +    repo = "moveline.nvim";
-> +    rev = "9f67f4b9e752a87eea8205f0279f261a16c733d8";
-> +    sha256 = "sha256-B4t5+Q4Urx5bGm8glNpYkHhpp/rAhz+lDd2EpWFUYoY=";
-> +  };
-> +  moveline-lib = rustPlatform.buildRustPackage {
-> +    inherit src version;
-> +    pname = "moveline-lib";
-> +    cargoHash = "sha256-e9QB4Rfm+tFNrLAHN/nYUQ5PiTET8knQQIQkMH3UFkU=";
+>    };
+>  
+>    # add git submodules manually and fix pkg-config file
+>    prePatch = ''
+> +
+> +    #substituteInPlace cmake/FindLibxc.cmake \
+> +    #  --replace libxc.a "libxc"
+> +
 
-Ugh... who doesn't check in a Cargo.lock...
+Is this supposed to be commented out?

@@ -1,30 +1,26 @@
-From: "FlafyDev" <flafyarazi@gmail.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/networkd: add RequestAddress to network sectionDHCPv4
-Date: Fri, 20 Dec 2024 16:26:06 +0000
-Message-ID: <366864.patch.40086fb0ea36@nixpkgs.nixlore.dev>
-In-Reply-To: <366864@nixpkgs.nixlore.dev>
-References: <366864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] koboldcpp: update `cudaArches` example, remove `gitUpdater`, drop `openblas`, 1.79.1 -> 1.80.1
+Date: Fri, 20 Dec 2024 16:27:55 +0000
+Message-ID: <366837.c2557320842@nixpkgs.nixlore.dev>
+In-Reply-To: <366837@nixpkgs.nixlore.dev>
+References: <366837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366864/commits/40086fb0ea36cb4917cf3fbf0449bd8896ad6aa3
-X-GitHub-Login: FlafyDev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366837#issuecomment-2557320842
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/system/boot/networkd.nix | 1 +
- 1 file changed, 1 insertion(+)
+## `nixpkgs-review` result
 
-diff --git a/nixos/modules/system/boot/networkd.nix b/nixos/modules/system/boot/networkd.nix
-index 130d6098b1e2..859f43b2d50a 100644
---- a/nixos/modules/system/boot/networkd.nix
-+++ b/nixos/modules/system/boot/networkd.nix
-@@ -869,6 +869,7 @@ let
-           "DUIDType"
-           "DUIDRawData"
-           "IAID"
-+          "RequestAddress"
-           "RequestBroadcast"
-           "RouteMetric"
-           "RouteTable"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 366837 --extra-nixpkgs-config '{ allowAliases = false; allowBroken = false; allowUnfree = true; checkMeta = true; cudaSupport = true; cudaCapabilities = [ "7.5" ]; }'`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- koboldcpp

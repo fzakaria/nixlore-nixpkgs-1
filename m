@@ -1,54 +1,47 @@
-From: "FliegendeWurst" <arne.keller@posteo.de>
+From: "jbgi" <jbgi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] R: fix and enable strictDeps
-Date: Fri, 20 Dec 2024 09:44:36 +0000
-Message-ID: <366755.patch.28988d08f431@nixpkgs.nixlore.dev>
-In-Reply-To: <366755@nixpkgs.nixlore.dev>
-References: <366755@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] Unbreak tts
+Date: Fri, 20 Dec 2024 09:46:10 +0000
+Message-ID: <366756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366755/commits/28988d08f4312c0b43ed901d2403c0168a62e0ca
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366756
+X-GitHub-Login: jbgi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/math/R/default.nix | 15 ++++++++++++---
- 1 file changed, 12 insertions(+), 3 deletions(-)
+By mostly switching to a maintained fork.
 
-diff --git a/pkgs/applications/science/math/R/default.nix b/pkgs/applications/science/math/R/default.nix
-index 33ea13322db6..e472313d23de 100644
---- a/pkgs/applications/science/math/R/default.nix
-+++ b/pkgs/applications/science/math/R/default.nix
-@@ -28,12 +28,20 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   dontUseImakeConfigure = true;
- 
--  nativeBuildInputs = [ pkg-config ];
-+  nativeBuildInputs = [
-+    bison
-+    imake
-+    perl
-+    pkg-config
-+    tzdata
-+    which
-+  ];
-   buildInputs = [
-     bzip2 gfortran libX11 libXmu libXt libXt libjpeg libpng libtiff ncurses
--    pango pcre2 perl readline (texliveSmall.withPackages (ps: with ps; [ inconsolata helvetic ps.texinfo fancyvrb cm-super rsfs ])) xz zlib less texinfo graphviz icu
--    bison imake which blas lapack curl tcl tk jdk tzdata
-+    pango pcre2 readline (texliveSmall.withPackages (ps: with ps; [ inconsolata helvetic ps.texinfo fancyvrb cm-super rsfs ])) xz zlib less texinfo graphviz icu
-+    which blas lapack curl tcl tk jdk
-   ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ Cocoa Foundation libobjc libcxx ];
-+  strictDeps = true;
- 
-   patches = [
-     ./no-usr-local-search-paths.patch
-@@ -75,6 +83,7 @@ stdenv.mkDerivation (finalAttrs: {
-       FC="${gfortran}/bin/gfortran" F77="${gfortran}/bin/gfortran"
-       JAVA_HOME="${jdk}"
-       RANLIB=$(type -p ranlib)
-+      CURL_CONFIG="${lib.getExe' (lib.getDev curl) "curl-config"}"
-       r_cv_have_curl728=yes
-       R_SHELL="${stdenv.shell}"
-   '' + lib.optionalString stdenv.hostPlatform.isDarwin ''
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/366756
+base-commit: b1e0f3ed8998affbdac2f01f8b26cec023954dac

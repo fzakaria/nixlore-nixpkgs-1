@@ -1,15 +1,15 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_supabase-cli_1.210.1=E2=86=92_2.1.1?=
-Date: Fri, 20 Dec 2024 00:19:36 +0000
-Message-ID: <365889.closed.1734653976@nixpkgs.nixlore.dev>
-In-Reply-To: <365889@nixpkgs.nixlore.dev>
-References: <365889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] incus: refactor tests and fix VM CSM support
+Date: Fri, 20 Dec 2024 00:55:15 +0000
+Message-ID: <365778.merged.1734656115@nixpkgs.nixlore.dev>
+In-Reply-To: <365778@nixpkgs.nixlore.dev>
+References: <365778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365889
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365778
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as d441bda39240dedaf2fe07fe3f7dce38c4f35364.

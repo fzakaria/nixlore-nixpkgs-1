@@ -1,47 +1,39 @@
 From: "gileri" <e+pgp9225@linuxw.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] tt-rss: Add updateScript
-Date: Fri, 20 Dec 2024 10:59:32 +0000
-Message-ID: <366773.patch.17444048183a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] tt-rss: unstable-2023-04-13 -> 0-unstable-2024-11-04
+Date: Fri, 20 Dec 2024 10:59:33 +0000
+Message-ID: <366773.patch.2d6441cd8ca2@nixpkgs.nixlore.dev>
 In-Reply-To: <366773@nixpkgs.nixlore.dev>
 References: <366773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366773/commits/17444048183ac33f60d0dbd543fc894ee97ef399
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366773/commits/2d6441cd8ca2c9ee37cfc0d2b821af7b7b2b213a
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 33e2e0a61185ae9eb932e43432031d45ea002f92)
+(cherry picked from commit ebf5be79b71b619b5e9f896165a2fa6043e2c605)
 ---
- pkgs/servers/tt-rss/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/servers/tt-rss/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/servers/tt-rss/default.nix b/pkgs/servers/tt-rss/default.nix
-index 1eb46a3a4b99..f939a641652c 100644
+index f939a641652c..2534e483dae3 100644
 --- a/pkgs/servers/tt-rss/default.nix
 +++ b/pkgs/servers/tt-rss/default.nix
-@@ -3,6 +3,7 @@
-   stdenv,
-   fetchgit,
-   nixosTests,
-+  unstableGitUpdater,
- }:
+@@ -8,12 +8,12 @@
  
  stdenv.mkDerivation rec {
-@@ -23,13 +24,14 @@ stdenv.mkDerivation rec {
+   pname = "tt-rss";
+-  version = "unstable-2023-04-13";
++  version = "0-unstable-2024-11-04";
  
-     # see the code of Config::get_version(). you can check that the version in
-     # the footer of the preferences pages is not UNKNOWN
--    echo "23.04" > $out/version_static.txt
-+    echo "${version}" > $out/version_static.txt
- 
-     runHook postInstall
-   '';
- 
-   passthru = {
-     inherit (nixosTests) tt-rss;
-+    updateScript = unstableGitUpdater { hardcodeZeroVersion = true; };
+   src = fetchgit {
+     url = "https://git.tt-rss.org/fox/tt-rss.git";
+-    rev = "0578bf802571781a0a7e3debbbec66437a7d28b4";
+-    hash = "sha256-j6R1QoH8SzUtyI3rGE6rHriboAfApAo/Guw8WbJ7LqU=";
++    rev = "42ebdb027ec249fb8e693c41d7ee80ecdc68d6ec";
++    hash = "sha256-QN7CwUufQSFlFde0NebO/kOYtEZCyL0ut+CNEpJMIMA=";
    };
  
-   meta = with lib; {
+   installPhase = ''

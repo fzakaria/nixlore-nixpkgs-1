@@ -1,19 +1,26 @@
-From: "cdombroski" <cdombroski@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] {alttpr-opentracker,am2rlauncher,avalonia-ilspy,clr-loader,dafny,formula,ilspycmd,inklecate,knossosnet}: update from .NET 6/7 to .NET 8
-Date: Fri, 20 Dec 2024 14:42:58 +0000
-Message-ID: <366067.r2517704267@nixpkgs.nixlore.dev>
-In-Reply-To: <366067@nixpkgs.nixlore.dev>
-References: <366067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nomad_1_9: 1.9.3 -> 1.9.4
+Date: Fri, 20 Dec 2024 14:46:01 +0000
+Message-ID: <366349.c2557149266@nixpkgs.nixlore.dev>
+In-Reply-To: <366349@nixpkgs.nixlore.dev>
+References: <366349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366067#pullrequestreview-2517704267
-X-GitHub-Login: cdombroski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366349#issuecomment-2557149266
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Tested out knossosnet; appears to be functional
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: cdombroski <cdombroski@users.noreply.github.com>
+Command: `nixpkgs-review pr 366349`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- nomad_1_9

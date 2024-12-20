@@ -1,138 +1,45 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "r17x" <r17x@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/11] nixosTests.lomiri-calendar-app: init
-Date: Fri, 20 Dec 2024 22:52:08 +0000
-Message-ID: <366949.patch.883665e98775@nixpkgs.nixlore.dev>
-In-Reply-To: <366949@nixpkgs.nixlore.dev>
-References: <366949@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.httpun-ws-lwt: init at 0.2.0
+Date: Fri, 20 Dec 2024 22:53:00 +0000
+Message-ID: <366950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366949/commits/883665e9877538f557023b8e9c6cb511cf15ce60
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366950
+X-GitHub-Login: r17x
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/all-tests.nix                     |  1 +
- nixos/tests/lomiri-calendar-app.nix           | 79 +++++++++++++++++++
- .../lomiri-calendar-app/default.nix           |  2 +
- 3 files changed, 82 insertions(+)
- create mode 100644 nixos/tests/lomiri-calendar-app.nix
+## Things done
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 24d6e0725f2a..41b63ad36024 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -564,6 +564,7 @@ in {
-   #logstash = handleTest ./logstash.nix {};
-   lomiri = discoverTests (import ./lomiri.nix);
-   lomiri-calculator-app = runTest ./lomiri-calculator-app.nix;
-+  lomiri-calendar-app = runTest ./lomiri-calendar-app.nix;
-   lomiri-camera-app = runTest ./lomiri-camera-app.nix;
-   lomiri-clock-app = runTest ./lomiri-clock-app.nix;
-   lomiri-docviewer-app = runTest ./lomiri-docviewer-app.nix;
-diff --git a/nixos/tests/lomiri-calendar-app.nix b/nixos/tests/lomiri-calendar-app.nix
-new file mode 100644
-index 000000000000..5530e9e36075
---- /dev/null
-+++ b/nixos/tests/lomiri-calendar-app.nix
-@@ -0,0 +1,79 @@
-+{ pkgs, lib, ... }:
-+{
-+  name = "lomiri-calendar-app-standalone";
-+  meta = {
-+    maintainers = lib.teams.lomiri.members;
-+    # This needs a Linux VM
-+    platforms = lib.platforms.linux;
-+  };
-+
-+  nodes.machine =
-+    { config, pkgs, ... }:
-+    {
-+      imports = [ ./common/x11.nix ];
-+
-+      services.xserver.enable = true;
-+
-+      environment = {
-+        systemPackages =
-+          with pkgs;
-+          [
-+            xdotool # mouse movement
-+          ]
-+          ++ (with pkgs.lomiri; [
-+            suru-icon-theme
-+            lomiri-calendar-app
-+          ]);
-+        variables = {
-+          UITK_ICON_THEME = "suru";
-+        };
-+      };
-+
-+      i18n.supportedLocales = [ "all" ];
-+
-+      fonts.packages = with pkgs; [
-+        # Intended font & helps with OCR
-+        ubuntu-classic
-+      ];
-+    };
-+
-+  enableOCR = true;
-+
-+  testScript = ''
-+    machine.wait_for_x()
-+
-+    with subtest("lomiri calendar launches"):
-+        machine.succeed("lomiri-calendar-app >&2 &")
-+        machine.wait_for_text(r"(January|February|March|April|May|June|July|August|September|October|November|December)")
-+        machine.screenshot("lomiri-calendar")
-+
-+    with subtest("lomiri calendar works"):
-+        # Switch to Agenda tab, less busy
-+        machine.succeed("xdotool mousemove 300 50 click 1")
-+
-+        # Still on main page
-+        machine.succeed("xdotool mousemove 500 650 click 1")
-+        machine.wait_for_text(r"(Date|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|All day|Name|Details|More)")
-+        machine.screenshot("lomiri-calendar_newevent")
-+
-+        # On New Event page
-+        machine.succeed("xdotool mousemove 500 230 click 1")
-+        machine.send_chars("foobar")
-+        machine.sleep(2) # make sure they're actually in there
-+        machine.succeed("xdotool mousemove 780 40 click 1")
-+        machine.wait_for_text("Agenda")
-+        machine.screenshot("lomiri-calendar_eventadded")
-+
-+        # Back on main page
-+        # Event was created, does it have the correct name?
-+        machine.wait_for_text("foobar")
-+        machine.screenshot("lomiri-calendar_works")
-+
-+    machine.succeed("pkill -f lomiri-calendar-app")
-+
-+    with subtest("lomiri calendar localisation works"):
-+        machine.succeed("env LANG=de_DE.UTF-8 lomiri-calendar-app >&2 &")
-+        machine.wait_for_text(r"(Montag|Dienstag|Mittwoch|Donnerstag|Freitag|Samstag|Sonntag)")
-+        machine.screenshot("lomiri-calendar_localised")
-+  '';
-+}
-diff --git a/pkgs/desktops/lomiri/applications/lomiri-calendar-app/default.nix b/pkgs/desktops/lomiri/applications/lomiri-calendar-app/default.nix
-index 80dc99584595..8058a4372207 100644
---- a/pkgs/desktops/lomiri/applications/lomiri-calendar-app/default.nix
-+++ b/pkgs/desktops/lomiri/applications/lomiri-calendar-app/default.nix
-@@ -4,6 +4,7 @@
-   fetchFromGitLab,
-   fetchpatch,
-   gitUpdater,
-+  nixosTests,
-   accounts-qml-module,
-   buteo-syncfw,
-   cmake,
-@@ -141,6 +142,7 @@ stdenv.mkDerivation (finalAttrs: {
-     '';
- 
-   passthru = {
-+    tests.vm = nixosTests.lomiri-calendar-app;
-     updateScript = gitUpdater { rev-prefix = "v"; };
-   };
- 
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/366950
+base-commit: 73204a5db52e118c834087e883fee9299490f8f4

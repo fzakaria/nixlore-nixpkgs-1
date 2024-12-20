@@ -1,18 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] zed-editor: 0.165.4 -> 0.166.1
-Date: Fri, 20 Dec 2024 13:50:13 +0000
-Message-ID: <356757.c2557055789@nixpkgs.nixlore.dev>
-In-Reply-To: <356757@nixpkgs.nixlore.dev>
-References: <356757@nixpkgs.nixlore.dev>
+Date: Fri, 20 Dec 2024 15:06:12 +0000
+Message-ID: <356757.rc1894049971@nixpkgs.nixlore.dev>
+In-Reply-To: <356757.rc1893936164@nixpkgs.nixlore.dev>
+References: <356757@nixpkgs.nixlore.dev> <356757.rc1893936164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356757#issuecomment-2557055789
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356757#discussion_r1894049971
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-![image](https://github.com/user-attachments/assets/3ff7826f-9bd4-4fcc-8612-cd6da5f46153)
+> diff --git a/pkgs/by-name/li/livekit-libwebrtc/package.nix b/pkgs/by-name/li/livekit-libwebrtc/package.nix
+> @@ -0,0 +1,298 @@
+> [...]
+> +    homepage = "https://github.com/livekit/rust-sdks/";
+> +    license = licenses.bsd3;
+> +    maintainers = with lib.maintainers; [
+> +      WeetHet
+> +      niklaskorz
+> +    ];
+> +    platforms = platforms.linux ++ platforms.darwin;
+> +  };
 
-
-Looks good !
+Done, thx

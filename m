@@ -1,49 +1,73 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins: remove unnecessary dependency
-Date: Fri, 20 Dec 2024 05:28:37 +0000
-Message-ID: <366722@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins: remove unnecessary dependency
+Date: Fri, 20 Dec 2024 05:28:38 +0000
+Message-ID: <366722.patch.3642cf2b1cbb@nixpkgs.nixlore.dev>
+In-Reply-To: <366722@nixpkgs.nixlore.dev>
+References: <366722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366722
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366722/commits/3642cf2b1cbb3377023f26c940222758e3b9f67f
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 We don't need to include darwin frameworks explicitly anymore.
-
-Depends on https://github.com/NixOS/nixpkgs/pull/366714 to remove the need for 2 of them.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/vim/plugins/default.nix   | 2 --
+ pkgs/applications/editors/vim/plugins/overrides.nix | 8 --------
+ 2 files changed, 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/366722
-base-commit: 30b024f726241d827738bb7361c9fe4a43092dff
+diff --git a/pkgs/applications/editors/vim/plugins/default.nix b/pkgs/applications/editors/vim/plugins/default.nix
+index 4ee82593a198..3a4296b34d0c 100644
+--- a/pkgs/applications/editors/vim/plugins/default.nix
++++ b/pkgs/applications/editors/vim/plugins/default.nix
+@@ -5,7 +5,6 @@
+   lib,
+   vimUtils,
+   vim,
+-  darwin,
+   llvmPackages,
+   neovim-unwrapped,
+   neovimUtils,
+@@ -33,7 +32,6 @@ let
+   # If additional modifications to the build process are required,
+   # add to ./overrides.nix.
+   overrides = callPackage ./overrides.nix {
+-    inherit (darwin.apple_sdk.frameworks) Cocoa CoreFoundation CoreServices;
+     inherit buildVimPlugin;
+     inherit llvmPackages;
+   };
+diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+index 4ef06ebcf43c..d1fc482c02ff 100644
+--- a/pkgs/applications/editors/vim/plugins/overrides.nix
++++ b/pkgs/applications/editors/vim/plugins/overrides.nix
+@@ -17,7 +17,6 @@
+   rustPlatform,
+   # Misc dependencies
+   arrow-cpp,
+-  Cocoa,
+   coc-clangd,
+   coc-css,
+   coc-diagnostic,
+@@ -79,9 +78,6 @@
+   cmake,
+   icu,
+   ncurses,
+-  # LanguageClient-neovim dependencies
+-  CoreFoundation,
+-  CoreServices,
+   # nvim-treesitter dependencies
+   callPackage,
+   # Preview-nvim dependencies
+@@ -3137,10 +3133,6 @@ in
+     dependencies = [ self.tlib_vim ];
+   };
+ 
+-  vim-addon-manager = super.vim-addon-manager.overrideAttrs {
+-    buildInputs = lib.optional stdenv.hostPlatform.isDarwin Cocoa;
+-  };
+-
+   vim-addon-mru = super.vim-addon-mru.overrideAttrs {
+     dependencies = with self; [
+       vim-addon-other

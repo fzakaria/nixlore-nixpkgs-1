@@ -1,27 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] opentabletdriver: 0.6.4.0-unstable-2024-11-25 -> 0.6.5.0
-Date: Fri, 20 Dec 2024 17:43:40 +0000
-Message-ID: <366791.rc1894218121@nixpkgs.nixlore.dev>
-In-Reply-To: <366791.patch.a040d1d12255@nixpkgs.nixlore.dev>
-References: <366791@nixpkgs.nixlore.dev> <366791.patch.a040d1d12255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fedimint: 0.4.4 -> 0.5.0
+Date: Fri, 20 Dec 2024 17:44:23 +0000
+Message-ID: <366699.merged.1734716663@nixpkgs.nixlore.dev>
+In-Reply-To: <366699@nixpkgs.nixlore.dev>
+References: <366699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366791#discussion_r1894218121
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366699
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/opentabletdriver/update.sh b/pkgs/by-name/op/opentabletdriver/update.sh
-> @@ -1,23 +1,8 @@
-> [...]
-> -eval "$(nix-build -A opentabletdriver.fetch-deps --no-out-link)"
-> -
-> -cd "$(dirname "${BASH_SOURCE[0]}")"
-> -nixfmt deps.nix
-> +prev_version=$(nix eval --raw -f. opentabletdriver.version)
-> +nix-update opentabletdriver
-> +[[ $(nix eval --raw -f. opentabletdriver.version) == "$prev_version" ]] ||
-> +  "$(nix-build . -A opentabletdriver.fetch-deps --no-out-link)"
-
-Can we just replace this script with `nix-update-script`? Or `gitUpdater`?
+Merged into master as acf7823aea9f302a6bdeb4b63a02ee65f4514a6f.

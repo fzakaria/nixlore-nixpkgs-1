@@ -1,15 +1,15 @@
-From: "taha-yassine" <taha-yassine@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] posting: init at 2.3.0
-Date: Thu, 19 Dec 2024 14:55:43 +0000
-Message-ID: <353386.c2554446934@nixpkgs.nixlore.dev>
-In-Reply-To: <353386@nixpkgs.nixlore.dev>
-References: <353386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swig: fix cross-compilation
+Date: Fri, 20 Dec 2024 12:06:48 +0000
+Message-ID: <353232.merged.1734696408@nixpkgs.nixlore.dev>
+In-Reply-To: <353232@nixpkgs.nixlore.dev>
+References: <353232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353386#issuecomment-2554446934
-X-GitHub-Login: taha-yassine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353232
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any updates on this?
+Merged into staging as fb59636ac4f8a76001607e99a34aa5a588680c13.

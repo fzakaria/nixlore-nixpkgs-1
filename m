@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kine: 0.13.6 -> 0.13.7
-Date: Thu, 19 Dec 2024 23:50:52 +0000
-Message-ID: <366473.c2555971427@nixpkgs.nixlore.dev>
-In-Reply-To: <366473@nixpkgs.nixlore.dev>
-References: <366473@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_supabase-cli:_2.0.6_=E2=86=92_2.1.2?=
+Date: Fri, 20 Dec 2024 00:19:35 +0000
+Message-ID: <366335.merged.1734653975@nixpkgs.nixlore.dev>
+In-Reply-To: <366335@nixpkgs.nixlore.dev>
+References: <366335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366473#issuecomment-2555971427
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366335
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Merged into master as dcc663abb858568045b6304f674486e8fcfe06da.

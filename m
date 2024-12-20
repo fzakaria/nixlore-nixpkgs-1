@@ -1,56 +1,43 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] python312Packages.freebox-api: 1.1.0 -> 1.2.1
-Date: Fri, 20 Dec 2024 13:00:06 +0000
-Message-ID: <366805.patch.5db09b6f6c18@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] python312Packages.gardena-bluetooth: 1.4.4 -> 1.5.0
+Date: Fri, 20 Dec 2024 13:00:07 +0000
+Message-ID: <366805.patch.05f7ed5a2e6b@nixpkgs.nixlore.dev>
 In-Reply-To: <366805@nixpkgs.nixlore.dev>
 References: <366805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366805/commits/5db09b6f6c1860ba208beeee92e46164dd5a1def
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366805/commits/05f7ed5a2e6bda1fc7352d5dd985df9de997098d
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/hacf-fr/freebox-api/releases/tag/v1.2.1
+https://github.com/elupus/gardena-bluetooth/releases/tag/1.5.0
 ---
- .../python-modules/freebox-api/default.nix         | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ .../python-modules/gardena-bluetooth/default.nix            | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/freebox-api/default.nix b/pkgs/development/python-modules/freebox-api/default.nix
-index ec5df3641737..9aeb01139bed 100644
---- a/pkgs/development/python-modules/freebox-api/default.nix
-+++ b/pkgs/development/python-modules/freebox-api/default.nix
-@@ -11,25 +11,25 @@
+diff --git a/pkgs/development/python-modules/gardena-bluetooth/default.nix b/pkgs/development/python-modules/gardena-bluetooth/default.nix
+index b80c83d774c7..20da572ce8b0 100644
+--- a/pkgs/development/python-modules/gardena-bluetooth/default.nix
++++ b/pkgs/development/python-modules/gardena-bluetooth/default.nix
+@@ -14,7 +14,7 @@
  
  buildPythonPackage rec {
-   pname = "freebox-api";
--  version = "1.1.0";
--  format = "pyproject";
-+  version = "1.2.1";
-+  pyproject = true;
+   pname = "gardena-bluetooth";
+-  version = "1.4.4";
++  version = "1.5.0";
+   pyproject = true;
  
-   disabled = pythonOlder "3.8";
- 
+   disabled = pythonOlder "3.10";
+@@ -22,8 +22,8 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
-     owner = "hacf-fr";
--    repo = pname;
--    rev = "refs/tags/v${version}";
--    hash = "sha256-3i9I2RRRxLgyfzegnqjO4g+ad1v4phx6xa8HpWP1cck=";
-+    repo = "freebox-api";
-+    tag = "v${version}";
-+    hash = "sha256-a4d7fjSPBcVlCkY8y7dTLPW949YUg9wD62kQxJRxp0I=";
+     owner = "elupus";
+     repo = "gardena-bluetooth";
+-    rev = "refs/tags/${version}";
+-    hash = "sha256-BV4chGkVp9H7gJQGKQZ0e4IiizMjCbDAU5MMf7hS9mE=";
++    tag = version;
++    hash = "sha256-U/Spy9Jc86BJ4AokqdWFRlZ4nOHIFTQ8aphK/xhofWg=";
    };
  
--  nativeBuildInputs = [
-+  build-system = [
-     poetry-core
-   ];
- 
-   pythonRelaxDeps = [ "urllib3" ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     aiohttp
-     urllib3
-   ];
+   build-system = [ poetry-core ];

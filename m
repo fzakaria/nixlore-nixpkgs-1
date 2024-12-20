@@ -1,46 +1,54 @@
-From: "jmbaur" <jmbaur@users.noreply.github.com>
+From: "Jared Baur" <jaredbaur@fastmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] grow-partition test fixes
-Date: Fri, 20 Dec 2024 21:01:10 +0000
-Message-ID: <366933@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/make-disk-image: fix hybrid and legacy+gpt image generation
+Date: Fri, 20 Dec 2024 21:01:11 +0000
+Message-ID: <366933.patch.bae7a7ac6798@nixpkgs.nixlore.dev>
+In-Reply-To: <366933@nixpkgs.nixlore.dev>
+References: <366933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366933
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366933/commits/bae7a7ac67989104a71b865e3290ded20fb01499
 X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Handle fallout from https://github.com/NixOS/nixpkgs/pull/356818
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Prevent GNU parted from complaining about misaligned partitions for
+partitions that aren't supposed to be aligned.
 ---
+ nixos/lib/make-disk-image.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/366933
-base-commit: 81932cf82a195a0933a9e9aa7fa70c2d35204d06
+diff --git a/nixos/lib/make-disk-image.nix b/nixos/lib/make-disk-image.nix
+index c711779c2337..ad190c7ade3b 100644
+--- a/nixos/lib/make-disk-image.nix
++++ b/nixos/lib/make-disk-image.nix
+@@ -279,10 +279,9 @@ let
+       "legacy+gpt" = ''
+         parted --script $diskImage -- \
+           mklabel gpt \
+-          mkpart no-fs 1MB 2MB \
++          mkpart no-fs 1MiB 2MiB \
+           set 1 bios_grub on \
+-          align-check optimal 1 \
+-          mkpart primary ext4 2MB 100% \
++          mkpart primary ext4 2MiB 100% \
+           align-check optimal 2 \
+           print
+         ${lib.optionalString deterministic ''
+@@ -340,7 +339,6 @@ let
+           align-check optimal 1 \
+           mkpart no-fs 0 1024KiB \
+           set 2 bios_grub on \
+-          align-check optimal 2 \
+           mkpart primary ext4 $bootSizeMiB 100% \
+           align-check optimal 3 \
+           print
+@@ -535,7 +533,7 @@ let
+               ''
+                 # Add the GPT at the end
+                 gptSpace=$(( 512 * 34 * 1 ))
+-                # And include the bios_grub partition; the ext4 partition starts at 2MB exactly.
++                # And include the bios_grub partition; the ext4 partition starts at 2MiB exactly.
+                 reservedSpace=$(( gptSpace + 2 * mebibyte ))
+               ''
+             else if partitionTableType == "legacy" then

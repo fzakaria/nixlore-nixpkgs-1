@@ -1,37 +1,29 @@
 From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] vimPlugins: update on 2024-12-20
-Date: Fri, 20 Dec 2024 08:27:32 +0000
-Message-ID: <366698.rc1893624462@nixpkgs.nixlore.dev>
-In-Reply-To: <366698.patch.48d7517fc95d@nixpkgs.nixlore.dev>
-References: <366698@nixpkgs.nixlore.dev> <366698.patch.48d7517fc95d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.vim-markdown-composer: move out of vim generated
+Date: Fri, 20 Dec 2024 08:29:45 +0000
+Message-ID: <366721.rc1893626572@nixpkgs.nixlore.dev>
+In-Reply-To: <366721.rc1893584312@nixpkgs.nixlore.dev>
+References: <366721@nixpkgs.nixlore.dev> <366721.rc1893584312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366698#discussion_r1893624462
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366721#discussion_r1893626572
 X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/sg-nvim/default.nix b/pkgs/applications/editors/vim/plugins/sg-nvim/default.nix
-> @@ -0,0 +1,69 @@
+> diff --git a/pkgs/applications/editors/vim/plugins/vim-markdown-composer/default.nix b/pkgs/applications/editors/vim/plugins/vim-markdown-composer/default.nix
+> @@ -0,0 +1,48 @@
 > [...]
 > +}:
 > +let
-> +  version = "1.1.0-unstable-2024-12-15";
+> +  version = "0-unstable-2022-06-14";
 > +  src = fetchFromGitHub {
-> +    owner = "sourcegraph";
-> +    repo = "sg.nvim";
-> +    rev = "7c423ebeb028b3534eb20fe54972825384dbe7d6";
-> +    sha256 = "1d9ag1q9yxiai5hfm0x4am710gqzx3liw4qg10glskjczmgiic00";
+> +    owner = "euclio";
+> +    repo = "vim-markdown-composer";
+> +    rev = "e6f99bc20cfcb277c63041b1f766e6d5940bcc76";
+> +    sha256 = "0ljv8cvca8nk91g67mnzip81say04b1wbj9bzcgzy8m6qkz1r2h3";
 
 ```suggestion
-    hash = "sha256-ALAYX/1MTk0fCA8THunoHz8QTlWkg+pgiSp2n3B4KrU=";
+    hash = "sha256-A4oc/sSmIv8f+yvJxcMiwCsd0I3f1mNeSNMixTZDW1I=";
 ```
-
-`nix-update` doesn't know how to properly handle `sha256 = ...` and updates it to
-
-```nix
-sha256 = "sha256-ALAYX/1MTk0fCA8THunoHz8QTlWkg+pgiSp2n3B4KrU=";
-```
-
-Though this works fine

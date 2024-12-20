@@ -1,31 +1,20 @@
-From: "gileri" <e+pgp9225@linuxw.info>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] tt-rss: Add gileri as maintainer
-Date: Fri, 20 Dec 2024 10:59:35 +0000
-Message-ID: <366773.patch.da14addf2e1d@nixpkgs.nixlore.dev>
-In-Reply-To: <366773@nixpkgs.nixlore.dev>
-References: <366773@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] [Backport release-24.11] Update TT-RSS, add simple test and updater flag customization
+Date: Fri, 20 Dec 2024 10:59:46 +0000
+Message-ID: <366774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366773/commits/da14addf2e1dc78cceb5078b35838a0dbedc61ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366774
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7baea176a1a51aff0b3635850784fa4f7263e814)
----
- pkgs/servers/tt-rss/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Bot-based backport to `release-24.11`, triggered by a label in #356592.
 
-diff --git a/pkgs/servers/tt-rss/default.nix b/pkgs/servers/tt-rss/default.nix
-index 2534e483dae3..b1b0c1d68527 100644
---- a/pkgs/servers/tt-rss/default.nix
-+++ b/pkgs/servers/tt-rss/default.nix
-@@ -39,6 +39,7 @@ stdenv.mkDerivation rec {
-     license = licenses.gpl2Plus;
-     homepage = "https://tt-rss.org";
-     maintainers = with maintainers; [
-+      gileri
-       globin
-       zohl
-     ];
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/366774
+base-commit: c83a336a546e60d979317990025edc15f231ac23

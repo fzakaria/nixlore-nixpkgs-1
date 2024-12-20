@@ -1,15 +1,27 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "magneticflux-" <magneticflux-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] graalvm-oracle: init at 22
-Date: Thu, 19 Dec 2024 08:13:06 +0000
-Message-ID: <321026.merged.1734595986@nixpkgs.nixlore.dev>
-In-Reply-To: <321026@nixpkgs.nixlore.dev>
-References: <321026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] textidote: init at 0.8.3
+Date: Fri, 20 Dec 2024 23:05:04 +0000
+Message-ID: <321054.rc1894486822@nixpkgs.nixlore.dev>
+In-Reply-To: <321054.rc1836631795@nixpkgs.nixlore.dev>
+References: <321054@nixpkgs.nixlore.dev> <321054.rc1836631795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321026
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321054#discussion_r1894486822
+X-GitHub-Login: magneticflux-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3a33ce7bce7deee69e719c379fd459a076a9fbf7.
+> diff --git a/pkgs/by-name/te/textidote/package.nix b/pkgs/by-name/te/textidote/package.nix
+> @@ -0,0 +1,121 @@
+> [...]
+> +  src = populated-src;
+> +
+> +  nativeBuildInputs = [
+> +    ant
+> +    jdk
+> +    makeWrapper
+> +    stripJavaArchivesHook
+> +  ];
+
+Sorry for the delay, I think this should be good!

@@ -1,44 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dolt: 1.44.0 -> 1.45.1
-Date: Fri, 20 Dec 2024 07:45:09 +0000
-Message-ID: <366740.patch.3a69b9fa0dbc@nixpkgs.nixlore.dev>
-In-Reply-To: <366740@nixpkgs.nixlore.dev>
-References: <366740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.vim-markdown-composer: move out of vim generated
+Date: Fri, 20 Dec 2024 07:45:24 +0000
+Message-ID: <366721.rc1893584312@nixpkgs.nixlore.dev>
+In-Reply-To: <366721.patch.1a6af999371b@nixpkgs.nixlore.dev>
+References: <366721@nixpkgs.nixlore.dev> <366721.patch.1a6af999371b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366740/commits/3a69b9fa0dbc0254f6e342957bc02f02b8c8a1a6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366721#discussion_r1893584312
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/do/dolt/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/applications/editors/vim/plugins/vim-markdown-composer/default.nix b/pkgs/applications/editors/vim/plugins/vim-markdown-composer/default.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +}:
+> +let
+> +  version = "0-unstable-2022-06-14";
+> +  src = fetchFromGitHub {
+> +    owner = "euclio";
+> +    repo = "vim-markdown-composer";
+> +    rev = "e6f99bc20cfcb277c63041b1f766e6d5940bcc76";
+> +    sha256 = "0ljv8cvca8nk91g67mnzip81say04b1wbj9bzcgzy8m6qkz1r2h3";
 
-diff --git a/pkgs/by-name/do/dolt/package.nix b/pkgs/by-name/do/dolt/package.nix
-index da061e9bd60d..0c68cc60bb73 100644
---- a/pkgs/by-name/do/dolt/package.nix
-+++ b/pkgs/by-name/do/dolt/package.nix
-@@ -2,18 +2,18 @@
- 
- buildGoModule rec {
-   pname = "dolt";
--  version = "1.44.0";
-+  version = "1.45.1";
- 
-   src = fetchFromGitHub {
-     owner = "dolthub";
-     repo = "dolt";
-     rev = "v${version}";
--    sha256 = "sha256-sumd663G9Tztkuo21w7AE7ylzH2GnwNIL+/cGQz1SX8=";
-+    sha256 = "sha256-O5y3AdFOtxNwpt8uGkTC7XHY1M/6Cv3vTyeHyVlTRGw=";
-   };
- 
-   modRoot = "./go";
-   subPackages = [ "cmd/dolt" ];
--  vendorHash = "sha256-bHLudlThXd4ttgmDyVwGD+SI9KJxIMo2iZARREZUSxk=";
-+  vendorHash = "sha256-h9HE90mOaDid2/uZcDBKZdbi6K1P2o27LZDnLAm+XSE=";
-   proxyVendor = true;
-   doCheck = false;
- 
+```suggestion
+    hash = "0ljv8cvca8nk91g67mnzip81say04b1wbj9bzcgzy8m6qkz1r2h3";
+```

@@ -1,26 +1,27 @@
-From: "Guanran928" <Guanran928@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sing-box 1.10.3 -> 1.10.5
-Date: Fri, 20 Dec 2024 15:45:12 +0000
-Message-ID: <366817.c2557250683@nixpkgs.nixlore.dev>
-In-Reply-To: <366817@nixpkgs.nixlore.dev>
-References: <366817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins.moveline-nvim: move to separate folder
+Date: Fri, 20 Dec 2024 15:45:46 +0000
+Message-ID: <366713.rc1894093537@nixpkgs.nixlore.dev>
+In-Reply-To: <366713.rc1893636380@nixpkgs.nixlore.dev>
+References: <366713@nixpkgs.nixlore.dev> <366713.rc1893636380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366817#issuecomment-2557250683
-X-GitHub-Login: Guanran928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366713#discussion_r1894093537
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/applications/editors/vim/plugins/moveline-nvim/default.nix b/pkgs/applications/editors/vim/plugins/moveline-nvim/default.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +    repo = "moveline.nvim";
+> +    rev = "9f67f4b9e752a87eea8205f0279f261a16c733d8";
+> +    sha256 = "sha256-B4t5+Q4Urx5bGm8glNpYkHhpp/rAhz+lDd2EpWFUYoY=";
+> +  };
+> +  moveline-lib = rustPlatform.buildRustPackage {
+> +    inherit src version;
+> +    pname = "moveline-lib";
+> +    cargoHash = "sha256-e9QB4Rfm+tFNrLAHN/nYUQ5PiTET8knQQIQkMH3UFkU=";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 366817`
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- sing-box
+Just ripping out the update script and fixing the derivation.

@@ -1,15 +1,42 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tdb: 1.4.11 -> 1.4.12
-Date: Fri, 20 Dec 2024 14:14:38 +0000
-Message-ID: <362254.merged.1734704078@nixpkgs.nixlore.dev>
-In-Reply-To: <362254@nixpkgs.nixlore.dev>
-References: <362254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bmake: 20240921 -> 20241124
+Date: Fri, 20 Dec 2024 14:21:35 +0000
+Message-ID: <362339.c2557108792@nixpkgs.nixlore.dev>
+In-Reply-To: <362339@nixpkgs.nixlore.dev>
+References: <362339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362254
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362339#issuecomment-2557108792
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4ac17f51fa26e26daefb5de3fb730080909a8fbe.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 362339`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- darwin.locale
+
+  :x: 1 package failed to build:
+
+- bozohttpd
+
+  :white_check_mark: 9 packages built:
+
+- bmake
+- bmake.man
+- bozohttpd-minimal
+- kgt
+- kgt.bin
+- kgt.doc
+- libfsm
+- libfsm.dev
+- libfsm.lib

@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] zed-editor: 0.165.4 -> 0.166.1
-Date: Fri, 20 Dec 2024 13:23:34 +0000
-Message-ID: <356757.rc1893936164@nixpkgs.nixlore.dev>
-In-Reply-To: <356757.patch.50631d89b97c@nixpkgs.nixlore.dev>
-References: <356757@nixpkgs.nixlore.dev> <356757.patch.50631d89b97c@nixpkgs.nixlore.dev>
+Date: Fri, 20 Dec 2024 13:29:32 +0000
+Message-ID: <356757.rc1893942370@nixpkgs.nixlore.dev>
+In-Reply-To: <356757.rc1893936164@nixpkgs.nixlore.dev>
+References: <356757@nixpkgs.nixlore.dev> <356757.rc1893936164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356757#discussion_r1893936164
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356757#discussion_r1893942370
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,16 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    platforms = platforms.linux ++ platforms.darwin;
 > +  };
 
-```suggestion
-  meta = {
-    description = "WebRTC library used by livekit";
-    homepage = "https://github.com/livekit/rust-sdks";
-    license = lib.licenses.bsd3;
-    maintainers = with lib.maintainers; [
-      WeetHet
-      niklaskorz
-    ];
-    platforms = lib.platforms.linux ++ lib.platforms.darwin;
-  };
-```
-nit.
+isn't the point of the `with lib;` to not need those?

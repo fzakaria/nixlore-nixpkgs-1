@@ -1,15 +1,15 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.mim_solvers: fix build
-Date: Fri, 20 Dec 2024 11:11:22 +0000
-Message-ID: <365910.c2556791482@nixpkgs.nixlore.dev>
-In-Reply-To: <365910@nixpkgs.nixlore.dev>
-References: <365910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] chromium: fix read out of range on aarch64 16k pages builds
+Date: Fri, 20 Dec 2024 12:13:37 +0000
+Message-ID: <366033.merged.1734696817@nixpkgs.nixlore.dev>
+In-Reply-To: <366033@nixpkgs.nixlore.dev>
+References: <366033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365910#issuecomment-2556791482
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366033
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nim65s It's a test that print ddp1.qp_iters and ddp1.qp_iters. They are the same. That's not a flaky test. This is based on the hydra's commit.
+Merged into release-24.11 as 13cd6bfe7d44ca1f7dfb2dcc5111327d9b6a220e.

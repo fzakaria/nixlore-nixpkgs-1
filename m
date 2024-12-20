@@ -1,40 +1,15 @@
-From: =?utf-8?q?Andr=C3=A9_Kugland?= <kugland@gmail.com>
+From: "matthewdargan" <matthewdargan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] subtitlecomposer: ffmpeg_6 as dependency
-Date: Fri, 20 Dec 2024 17:57:12 +0000
-Message-ID: <366880.patch.a7b23c8dc4ef@nixpkgs.nixlore.dev>
-In-Reply-To: <366880@nixpkgs.nixlore.dev>
-References: <366880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rain-bittorrent: 1.13.0 -> 2.0.0
+Date: Fri, 20 Dec 2024 17:58:20 +0000
+Message-ID: <366845.c2557472475@nixpkgs.nixlore.dev>
+In-Reply-To: <366845@nixpkgs.nixlore.dev>
+References: <366845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366880/commits/a7b23c8dc4efae88aba9cd972aa30ee21fc5f62a
-X-GitHub-Login: kugland
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366845#issuecomment-2557472475
+X-GitHub-Login: matthewdargan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/su/subtitlecomposer/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/su/subtitlecomposer/package.nix b/pkgs/by-name/su/subtitlecomposer/package.nix
-index b7ceb21b7ab5..09a9ff32d277 100644
---- a/pkgs/by-name/su/subtitlecomposer/package.nix
-+++ b/pkgs/by-name/su/subtitlecomposer/package.nix
-@@ -3,7 +3,7 @@
-   fetchFromGitLab,
-   cmake,
-   extra-cmake-modules,
--  ffmpeg,
-+  ffmpeg_6,
-   openal,
-   stdenv,
-   libsForQt5,
-@@ -28,7 +28,7 @@ stdenv.mkDerivation rec {
-   ];
-   buildInputs =
-     [
--      ffmpeg
-+      ffmpeg_6
-       openal
-     ]
-     ++ (with libsForQt5; [
+@NixOS/nixpkgs-merge-bot merge

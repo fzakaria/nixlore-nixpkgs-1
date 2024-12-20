@@ -1,17 +1,15 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vaults: 0.7.1 -> 0.8.0
-Date: Fri, 20 Dec 2024 14:12:34 +0000
-Message-ID: <366273.r2517643474@nixpkgs.nixlore.dev>
+Date: Fri, 20 Dec 2024 14:12:40 +0000
+Message-ID: <366273.merged.1734703960@nixpkgs.nixlore.dev>
 In-Reply-To: <366273@nixpkgs.nixlore.dev>
 References: <366273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366273#pullrequestreview-2517643474
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366273
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
+Merged into master as efa956110abb354eb6422927a9cba3aaeca124e0.

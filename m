@@ -1,35 +1,102 @@
 From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/11] qt5.qtpim: Add patch for Q*Collection::extendedMetaData() implementation
-Date: Fri, 20 Dec 2024 22:51:58 +0000
-Message-ID: <366949.patch.b4bca3908250@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/11] sailfish-access-control: init at 0.0.12
+Date: Fri, 20 Dec 2024 22:51:59 +0000
+Message-ID: <366949.patch.591778edf6af@nixpkgs.nixlore.dev>
 In-Reply-To: <366949@nixpkgs.nixlore.dev>
 References: <366949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366949/commits/b4bca390825032c947df76d00b20aad464d7011c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366949/commits/591778edf6af722ab4da96b5dcf22c7e326bfa4f
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-qtorganizer-mkcal uses it
 ---
- pkgs/development/libraries/qt-5/5.15/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ .../sa/sailfish-access-control/package.nix    | 77 +++++++++++++++++++
+ 1 file changed, 77 insertions(+)
+ create mode 100644 pkgs/by-name/sa/sailfish-access-control/package.nix
 
-diff --git a/pkgs/development/libraries/qt-5/5.15/default.nix b/pkgs/development/libraries/qt-5/5.15/default.nix
-index 022e2d970a86..f0896ae775b9 100644
---- a/pkgs/development/libraries/qt-5/5.15/default.nix
-+++ b/pkgs/development/libraries/qt-5/5.15/default.nix
-@@ -125,6 +125,11 @@ let
-         url = "https://github.com/qt/qtpim/commit/114615812dcf9398c957b0833e860befe15f840f.patch";
-         hash = "sha256-yZ1qs8y5DSq8FDXRPyuSPRIzjEUTWAhpVide/b+xaLQ=";
-       })
-+      # Provide interface for accessing all extended metadata from collections
-+      (fetchpatch {
-+        url = "https://github.com/qt/qtpim/commit/5bdfb9127b3f6c9863def0578c7a8734a5156ea9.patch";
-+        hash = "sha256-asJNa8tcdtovVE579FjZg1CHeCmvRJ8otQeSrEdrXdQ=";
-+      })
-       # Accessors should be const
-       (fetchpatch {
-         url = "https://github.com/qt/qtpim/commit/a2bf7cdf05c264b5dd2560f799760b5508f154e4.patch";
+diff --git a/pkgs/by-name/sa/sailfish-access-control/package.nix b/pkgs/by-name/sa/sailfish-access-control/package.nix
+new file mode 100644
+index 000000000000..064739584669
+--- /dev/null
++++ b/pkgs/by-name/sa/sailfish-access-control/package.nix
+@@ -0,0 +1,77 @@
++{
++  stdenv,
++  lib,
++  fetchFromGitHub,
++  gitUpdater,
++  testers,
++  glib,
++  pkg-config,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "sailfish-access-control";
++  version = "0.0.12";
++
++  outputs = [
++    "out"
++    "dev"
++  ];
++
++  src = fetchFromGitHub {
++    owner = "sailfishos";
++    repo = "sailfish-access-control";
++    tag = finalAttrs.version;
++    hash = "sha256-3gZUz6MZ/dZ1ntPmU89vEoLJ3zPE6Tax/YHw7/MwNCI=";
++  };
++
++  # sourceRoot breaks patches
++  preConfigure = ''
++    cd glib
++  '';
++
++  strictDeps = true;
++
++  nativeBuildInputs = [
++    pkg-config
++  ];
++
++  buildInputs = [
++    glib
++  ];
++
++  makeFlags = [
++    "VERSION=${finalAttrs.version}"
++  ];
++
++  installFlags = [
++    "ROOT="
++    "PREFIX=${placeholder "out"}"
++    "INCDIR=${placeholder "dev"}/include/sailfishaccesscontrol"
++  ];
++
++  passthru = {
++    updateScript = gitUpdater { };
++    tests.pkg-config = testers.hasPkgConfigModules {
++      package = finalAttrs.finalPackage;
++      versionCheck = true;
++    };
++  };
++
++  meta = {
++    description = "Thin wrapper on top of pwd.h and grp.h of glibc";
++    longDescription = ''
++      This package provides a thin wrapper library on top of the getuid, getpwuid, getgrouplist, and friends.
++      Checking whether a user belongs to a group should be done via this Sailfish Access Control library.
++
++      This will make it easier to fix for instance rerentrancy issues.
++    '';
++    homepage = "https://github.com/sailfishos/sailfish-access-control";
++    changelog = "https://github.com/sailfishos/sailfish-access-control/releases/tag/${finalAttrs.version}";
++    license = lib.licenses.lgpl2Plus;
++    maintainers = lib.teams.lomiri.members;
++    platforms = lib.platforms.linux;
++    pkgConfigModules = [
++      "sailfishaccesscontrol"
++    ];
++  };
++})

@@ -1,47 +1,49 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: =?utf-8?q?Joshua_Kobsch=C3=A4tzki?= <kobschaetzki@zib.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] netbox: 4.1.3 -> 4.1.9
-Date: Fri, 20 Dec 2024 10:15:54 +0000
-Message-ID: <366765@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] netbox: 4.1.3 -> 4.1.9
+Date: Fri, 20 Dec 2024 10:15:55 +0000
+Message-ID: <366765.patch.b5399be7110f@nixpkgs.nixlore.dev>
+In-Reply-To: <366765@nixpkgs.nixlore.dev>
+References: <366765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366765
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366765/commits/b5399be7110f73f5f01e4b618222d6f455de049e
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Updated netbox from 4.1.3 to 4.1.9. PR was based on https://github.com/NixOS/nixpkgs/pull/359270 but has been updated to account for the two new releases.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking (this is a patch release, no Changelog was adjustment made)
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Based on https://github.com/NixOS/nixpkgs/pull/359270
 ---
+ pkgs/by-name/ne/netbox_4_1/package.nix | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/366765
-base-commit: 26f169d321c0e8518ecbdc6b6a1715c7617aee0d
+diff --git a/pkgs/by-name/ne/netbox_4_1/package.nix b/pkgs/by-name/ne/netbox_4_1/package.nix
+index 1f36b12dc24d..83a893528c3f 100644
+--- a/pkgs/by-name/ne/netbox_4_1/package.nix
++++ b/pkgs/by-name/ne/netbox_4_1/package.nix
+@@ -15,7 +15,7 @@ let
+ in
+ py.pkgs.buildPythonApplication rec {
+   pname = "netbox";
+-  version = "4.1.3";
++  version = "4.1.9";
+ 
+   format = "other";
+ 
+@@ -23,15 +23,11 @@ py.pkgs.buildPythonApplication rec {
+     owner = "netbox-community";
+     repo = "netbox";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-SRzkmRkniVDu6vYGa9Kd9exob/LHpGBPd+lRA/pbCFo=";
++    hash = "sha256-eq8bG3xKo1d+TU09JySfLqEnCbuR4P3W7PhJ6jJRLJ4=";
+   };
+ 
+   patches = [
+     ./custom-static-root.patch
+-    (fetchpatch {
+-      url = "https://github.com/netbox-community/netbox/pull/17620.patch";
+-      hash = "sha256-zN2zke4qlNJUbxI8mSV+zGmEv0Qtd0zSCbCXWyE1L2k=";
+-    })
+   ];
+ 
+   propagatedBuildInputs =

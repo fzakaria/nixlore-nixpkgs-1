@@ -1,101 +1,120 @@
 From: "Bruno Bzeznik" <Bruno.Bzeznik@univ-grenoble-alpes.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python312Packages.xinterp: init at 0.1.2
-Date: Fri, 20 Dec 2024 11:54:03 +0000
-Message-ID: <366785.patch.304ba1a6aca7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python312Packages.seisbench: init at 0.8.2
+Date: Fri, 20 Dec 2024 11:54:04 +0000
+Message-ID: <366785.patch.b408b3f71185@nixpkgs.nixlore.dev>
 In-Reply-To: <366785@nixpkgs.nixlore.dev>
 References: <366785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366785/commits/304ba1a6aca7222afa8e8c85ee8bedb714646785
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366785/commits/b408b3f71185cec10702ec29f20f62d67b3bab08
 X-GitHub-Login: bzizou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/xinterp/default.nix        | 62 +++++++++++++++++++
+ .../python-modules/seisbench/default.nix      | 81 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 64 insertions(+)
- create mode 100644 pkgs/development/python-modules/xinterp/default.nix
+ 2 files changed, 83 insertions(+)
+ create mode 100644 pkgs/development/python-modules/seisbench/default.nix
 
-diff --git a/pkgs/development/python-modules/xinterp/default.nix b/pkgs/development/python-modules/xinterp/default.nix
+diff --git a/pkgs/development/python-modules/seisbench/default.nix b/pkgs/development/python-modules/seisbench/default.nix
 new file mode 100644
-index 000000000000..a7e295d619bd
+index 000000000000..a7b448b9d1a9
 --- /dev/null
-+++ b/pkgs/development/python-modules/xinterp/default.nix
-@@ -0,0 +1,62 @@
++++ b/pkgs/development/python-modules/seisbench/default.nix
+@@ -0,0 +1,81 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchPypi,
-+  cargo,
-+  rustPlatform,
-+  rustc,
++  setuptools,
++  setuptools-scm,
++  wheel,
++  bottleneck,
++  h5py,
++  nest-asyncio,
 +  numpy,
++  obspy,
++  pandas,
++  scipy,
++  torch,
++  tqdm,
 +  black,
++  flake8,
 +  isort,
++  pre-commit,
 +  pytest,
-+  pythonAtLeast,
++  pytest-asyncio,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "xinterp";
-+  version = "0.1.2";
++  pname = "seisbench";
++  version = "0.8.2";
 +  pyproject = true;
-+
-+  disabled = pythonAtLeast "3.13";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    hash = "sha256-ZtX2NDVaoXg9p3h7g1bgMmuQlfetML/SUicIXDk4NAw=";
-+  };
-+
-+  cargoDeps = rustPlatform.fetchCargoTarball {
-+    inherit src;
-+    name = "${pname}-${version}";
-+    hash = "sha256-kUPmHvEQ8hyt/04k7GBrYEB5M//PlgE0iFhDCCgmwQo=";
++    hash = "sha256-Q22w1eshAz9FtUE3OWuXQUWIcqLVSyyIFa998Ib1UWM=";
 +  };
 +
 +  build-system = [
-+    cargo
-+    rustPlatform.cargoSetupHook
-+    rustPlatform.maturinBuildHook
-+    rustc
++    setuptools
++    setuptools-scm
++    wheel
 +  ];
 +
 +  dependencies = [
++    bottleneck
++    h5py
++    nest-asyncio
 +    numpy
++    obspy
++    pandas
++    scipy
++    torch
++    tqdm
 +  ];
 +
 +  optional-dependencies = {
-+    dev = [
++    development = [
 +      black
++      flake8
 +      isort
++      pre-commit
++    ];
++    tests = [
 +      pytest
++      pytest-asyncio
 +    ];
 +  };
 +
-+  pythonImportsCheck = [
-+    "xinterp"
-+  ];
++  # Disabled because it tries to create a directory '/homeless-shelter/.seisbench'
++  #pythonImportsCheck = [
++  #  "seisbench"
++  #];
++
++  # Disable deps checking as we get a weird error with obspy:
++  #    obspy>=1.3.1 not satisfied by version 0.0.0+archive
++  dontCheckRuntimeDeps = true;
 +
 +  meta = {
-+    description = "Index to value mapping both in a forward and backward way";
-+    homepage = "https://pypi.org/project/xinterp";
++    description = "The seismological machine learning benchmark collection";
++    homepage = "https://pypi.org/project/seisbench/";
 +    license = lib.licenses.gpl3Only;
 +    maintainers = with lib.maintainers; [ bzizou ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 481a660c4f47..b01d02c31370 100644
+index b01d02c31370..c48b28a7148a 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -18185,6 +18185,8 @@ self: super: with self; {
+@@ -14565,6 +14565,8 @@ self: super: with self; {
+     inherit (pkgs) cmake ninja;
+   };
  
-   xiaomi-ble = callPackage ../development/python-modules/xiaomi-ble { };
- 
-+  xinterp = callPackage ../development/python-modules/xinterp { };
++  seisbench = callPackage ../development/python-modules/seisbench { };
 +
-   xkbcommon = callPackage ../development/python-modules/xkbcommon { };
+   selenium = callPackage ../development/python-modules/selenium { };
  
-   xkcdpass = callPackage ../development/python-modules/xkcdpass { };
+   selenium-wire = callPackage ../development/python-modules/selenium-wire { };

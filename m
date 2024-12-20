@@ -1,16 +1,21 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glpi-agent: init at 1.11
-Date: Fri, 20 Dec 2024 13:10:22 +0000
-Message-ID: <361746.c2556975581@nixpkgs.nixlore.dev>
-In-Reply-To: <361746@nixpkgs.nixlore.dev>
-References: <361746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs_22: 22.11.0 -> 22.12.0
+Date: Fri, 20 Dec 2024 14:27:06 +0000
+Message-ID: <361565.r2517671643@nixpkgs.nixlore.dev>
+In-Reply-To: <361565@nixpkgs.nixlore.dev>
+References: <361565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361746#issuecomment-2556975581
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361565#pullrequestreview-2517671643
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #366812
+Approved.
+
+nodejs_22 and all its tests build on x86_64-linux.
+
+I rebased HEAD^ on staging-next
+
+Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>

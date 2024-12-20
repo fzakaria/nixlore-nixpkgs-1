@@ -1,38 +1,374 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "xokdvium" <xokdvium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nanovna-qt: 20200403 -> 20200507
-Date: Fri, 20 Dec 2024 13:44:00 +0000
-Message-ID: <366826.patch.966d6bed00ed@nixpkgs.nixlore.dev>
-In-Reply-To: <366826@nixpkgs.nixlore.dev>
-References: <366826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] timidity: fix cross
+Date: Fri, 20 Dec 2024 13:44:03 +0000
+Message-ID: <366626.c2557045571@nixpkgs.nixlore.dev>
+In-Reply-To: <366626@nixpkgs.nixlore.dev>
+References: <366626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366826/commits/966d6bed00ed6aa5833715d59231ed52556e219a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366626#issuecomment-2557045571
+X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/na/nanovna-qt/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/na/nanovna-qt/package.nix b/pkgs/by-name/na/nanovna-qt/package.nix
-index a507cab49a20..664575494f35 100644
---- a/pkgs/by-name/na/nanovna-qt/package.nix
-+++ b/pkgs/by-name/na/nanovna-qt/package.nix
-@@ -12,13 +12,13 @@
- stdenv.mkDerivation rec {
-   pname = "nanovna-qt";
-   # 20200507 dropped support for NanoVNA V2.2
--  version = "20200403";
-+  version = "20200507";
- 
-   src = fetchFromGitHub {
-     owner = "nanovna-v2";
-     repo = "NanoVNA-QT";
-     rev = version;
--    hash = "sha256-0nRpjLglCog9e4bSkaNSwjrwmLwut3Ykr3AaYZCaMEs=";
-+    hash = "sha256-yaintP56yn1FdAoXAkgi+tV/jLzKKEyDdqnGDe+bBKc=";
-   };
- 
-   patches = [ ./fix-build.patch ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 366626`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 5 packages marked as broken and skipped:
+
+- fspy
+- python312Packages.pettingzoo
+- python312Packages.pettingzoo.dist
+- python312Packages.shimmy
+- python312Packages.shimmy.dist
+
+  :fast_forward: 1 package blacklisted:
+
+- appimage-run-tests
+
+  :x: 4 packages failed to build:
+
+- cider-2
+- jetbrains-toolbox
+- manaplus
+- worldofgoo
+
+  :white_check_mark: 330 packages built:
+
+- MMA
+- SDL2_mixer
+- SDL2_mixer.dev
+- SDL2_mixer_2_0
+- SDL2_mixer_2_0.dev
+- SDL2_sound
+- _1oom
+- _1oom.doc
+- _20kly
+- abbaye-des-morts
+- abuse
+- altair
+- ankama-launcher
+- anki-bin
+- anytype
+- appimage-run
+- archipelago
+- archipelago-minecraft
+- arduino-ide
+- augustus
+- badlion-client
+- bazecor
+- beekeeper-studio
+- beeper
+- betterdiscord-installer
+- bitcomet
+- blobwars
+- blockattack
+- blockattack.man
+- bloomrpc
+- bootstrap-studio
+- brutalmaze
+- brutalmaze.dist
+- buckets
+- buttercup-desktop
+- cables
+- caido
+- caprine-bin
+- cataclysm-dda
+- cataclysm-dda-git
+- cdogs-sdl
+- chatzone-desktop
+- chocolate-doom
+- chocolate-doom.man
+- chromium-bsu
+- chrysalis
+- cider
+- clash-nyanpasu
+- clickup
+- clockify
+- code-cursor
+- codux
+- commandergenius
+- corsix-th
+- cozy-drive
+- craftos-pc
+- crawlTiles
+- crispy-doom
+- crypto-org-wallet
+- davinci-resolve
+- davinci-resolve-studio
+- dbgate
+- deskreen
+- devdocs-desktop
+- doomretro
+- dopamine
+- dreamchess
+- dsda-doom
+- dwarf-fortress (dwarf-fortress-packages.dwarf-fortress ,dwarf-fortress-packages.dwarf-fortress_50_13)
+- dwarf-fortress-packages.dwarf-fortress-full
+- dwarf-fortress-packages.dwarf-fortress-original
+- dwarf-fortress-packages.dwarf-fortress_50_10
+- dwarf-fortress-packages.dwarf-fortress_50_11
+- dwarf-fortress-packages.dwarf-fortress_50_12
+- dwarf-therapist (dwarf-fortress-packages.dwarf-therapist)
+- dxx-rebirth
+- ecwolf
+- eduke32
+- electron-mail
+- electronplayer
+- endgame-singularity
+- endgame-singularity.dist
+- enigma
+- eternity
+- everdo
+- fflogs
+- fheroes2
+- firefly-desktop
+- flare
+- flexoptix-app
+- fluent-reader
+- framesh
+- freeciv (freeciv_gtk)
+- freeciv_qt
+- freeciv_sdl2
+- frescobaldi
+- frescobaldi.dist
+- frogatto
+- fteqw
+- gearlever
+- gemrb
+- golden-cheetah-bin
+- guile-chickadee
+- guile-sdl2
+- hamrs
+- hamsket
+- handheld-daemon-ui
+- hedgewars
+- heptabase
+- hifile
+- hoppscotch
+- httpie-desktop
+- immersed
+- infra-arcana
+- insomnia
+- instead
+- irccloud
+- ivan
+- jan
+- jbrowse
+- jet-pilot
+- joplin-desktop
+- julius
+- jumpnbump
+- katawa-shoujo-re-engineered
+- kchat
+- keet
+- kmeet
+- lbreakouthd
+- lbry
+- ldtk
+- ledger-live-desktop
+- lens
+- liberal-crime-squad
+- librewolf-bin
+- soundkonverter (libsForQt5.soundkonverter)
+- lincity_ng
+- linux-wallpaperengine
+- listen1
+- lmstudio
+- losslesscut-bin
+- lpairs2
+- lunar-client
+- lunatask
+- lzwolf
+- mar1d
+- mathpix-snipping-tool
+- mendeley
+- methane
+- midisheetmusic
+- minari (python312Packages.minari)
+- minari.dist (python312Packages.minari.dist)
+- miru
+- mobilecoin-wallet
+- moc
+- mockoon
+- molotov
+- motrix
+- mqttx
+- muffon
+- museeks
+- mycrypto
+- narsil
+- navicat-premium
+- neo4j-desktop
+- nosql-booster
+- nosql-workbench
+- notable
+- notesnook
+- notion-app-enhanced
+- np2kai
+- nsz (python312Packages.nsz)
+- nsz.dist (python312Packages.nsz.dist)
+- nuclear
+- nxengine-evo
+- opendune
+- opensupaplex
+- osu-lazer-bin
+- p3x-onenote
+- paperlib
+- parsify
+- pingus
+- pinokio
+- plexamp
+- polypane
+- prboom-plus
+- principia
+- protonup-qt
+- pureref
+- pysolfc
+- pysolfc.dist
+- python311Packages.ale-py
+- python311Packages.ale-py.dist
+- python311Packages.gymnasium
+- python311Packages.gymnasium.dist
+- python311Packages.kivy
+- python311Packages.kivy.dist
+- python311Packages.minari
+- python311Packages.minari.dist
+- python311Packages.nsz
+- python311Packages.nsz.dist
+- python311Packages.pettingzoo
+- python311Packages.pettingzoo.dist
+- python311Packages.pyautogui
+- python311Packages.pyautogui.dist
+- python311Packages.pygame
+- python311Packages.pygame-ce
+- python311Packages.pygame-ce.dist
+- python311Packages.pygame-gui
+- python311Packages.pygame-gui.dist
+- python311Packages.pygame-sdl2
+- python311Packages.pygame-sdl2.dist
+- python311Packages.pygame.dist
+- python311Packages.pygetwindow
+- python311Packages.pygetwindow.dist
+- python311Packages.pyrect
+- python311Packages.pyrect.dist
+- python311Packages.pysdl2
+- python311Packages.pysdl2.dist
+- python311Packages.pytmx
+- python311Packages.pytmx.dist
+- python311Packages.shimmy
+- python311Packages.shimmy.dist
+- python311Packages.skrl
+- python311Packages.skrl.dist
+- python311Packages.stable-baselines3
+- python311Packages.stable-baselines3.dist
+- python311Packages.torchrl
+- python311Packages.torchrl.dist
+- python311Packages.vulkan
+- python311Packages.vulkan.dist
+- python312Packages.ale-py
+- python312Packages.ale-py.dist
+- python312Packages.gymnasium
+- python312Packages.gymnasium.dist
+- python312Packages.kivy
+- python312Packages.kivy.dist
+- python312Packages.pyautogui
+- python312Packages.pyautogui.dist
+- python312Packages.pygame
+- python312Packages.pygame-ce
+- python312Packages.pygame-ce.dist
+- python312Packages.pygame-gui
+- python312Packages.pygame-gui.dist
+- python312Packages.pygame-sdl2
+- python312Packages.pygame-sdl2.dist
+- python312Packages.pygame.dist
+- python312Packages.pygetwindow
+- python312Packages.pygetwindow.dist
+- python312Packages.pyrect
+- python312Packages.pyrect.dist
+- python312Packages.pysdl2
+- python312Packages.pysdl2.dist
+- python312Packages.pytmx
+- python312Packages.pytmx.dist
+- python312Packages.skrl
+- python312Packages.skrl.dist
+- python312Packages.stable-baselines3
+- python312Packages.stable-baselines3.dist
+- python312Packages.torchrl
+- python312Packages.torchrl.dist
+- python312Packages.vulkan
+- python312Packages.vulkan.dist
+- qidi-slicer-bin
+- quba
+- quiet
+- railway-wallet
+- rambox
+- raven-reader
+- redact
+- remnote
+- renpy
+- requestly
+- responsively-app
+- retrofe
+- rigel-engine
+- ringracers
+- rocksndiamonds
+- rquickshare
+- ryujinx
+- ryujinx-greemdev
+- saleae-logic-2
+- session-desktop
+- sfrotz
+- simplex-chat-desktop
+- sleek-todo
+- snipaste
+- solfege
+- sonixd
+- sozi
+- space-cadet-pinball
+- srb2
+- srb2kart
+- ssb-patchwork
+- station
+- status-im
+- steam-rom-manager
+- steamos-devkit
+- steamos-devkit.dist
+- supermariowar
+- sylk
+- taisei
+- tauon
+- the-legend-of-edgar
+- timeular
+- timidity
+- todoist-electron
+- toppler
+- trackballs
+- trezor-suite
+- tusk
+- tutanota-desktop
+- tuxpaint
+- ultrastardx
+- upscaler
+- upscayl
+- vcmi
+- vengi-tools
+- via
+- vial
+- video2midi
+- vscode-extensions.jackmacwindows.craftos-pc
+- wargus
+- wesnoth (wesnoth-dev)
+- wootility
+- wowup-cf
+- xlights
+- xmoto
+- zecwallet-lite
+- zettlr

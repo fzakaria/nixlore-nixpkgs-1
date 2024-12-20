@@ -1,17 +1,33 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] luarocks-packages-updater: errors don't crash script
-Date: Fri, 20 Dec 2024 09:02:34 +0000
-Message-ID: <366629.r2517080462@nixpkgs.nixlore.dev>
-In-Reply-To: <366629@nixpkgs.nixlore.dev>
-References: <366629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lua-language-server: 3.13.4 -> 3.13.5
+Date: Fri, 20 Dec 2024 09:06:14 +0000
+Message-ID: <366747.c2556571484@nixpkgs.nixlore.dev>
+In-Reply-To: <366747@nixpkgs.nixlore.dev>
+References: <366747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366629#pullrequestreview-2517080462
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366747#issuecomment-2556571484
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: mrcjkb <mrcjkb@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 366747`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- lua-language-server
+- lua51Packages.llscheck
+- lua52Packages.llscheck
+- lua53Packages.llscheck
+- lua54Packages.llscheck
+- luajitPackages.llscheck
+- lunarvim
+- vscode-extensions.sumneko.lua

@@ -1,15 +1,33 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/incus: seabios is x86_64 only
-Date: Fri, 20 Dec 2024 19:47:23 +0000
-Message-ID: <366906.merged.1734724043@nixpkgs.nixlore.dev>
-In-Reply-To: <366906@nixpkgs.nixlore.dev>
-References: <366906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] koboldcpp: update `cudaArches` example, remove `gitUpdater`, drop `openblas`, 1.79.1 -> 1.80.1
+Date: Fri, 20 Dec 2024 19:50:03 +0000
+Message-ID: <366837.c2557629849@nixpkgs.nixlore.dev>
+In-Reply-To: <366837@nixpkgs.nixlore.dev>
+References: <366837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366906
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366837#issuecomment-2557629849
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ce615a8d8c1d95f3e24247b39d1368d611a85fca.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 366837`
+
+---
+### `x86_64-darwin`
+
+  :x: 1 package failed to build:
+
+- koboldcpp
+
+---
+### `aarch64-darwin`
+
+  :x: 1 package failed to build:
+
+- koboldcpp

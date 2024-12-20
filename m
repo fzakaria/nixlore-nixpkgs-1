@@ -1,27 +1,17 @@
-From: "clebs" <clebs@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] autoenv: init at 0-unstable-2024-10-16
-Date: Thu, 19 Dec 2024 09:07:52 +0000
-Message-ID: <349058.rc1891400129@nixpkgs.nixlore.dev>
-In-Reply-To: <349058.rc1890561074@nixpkgs.nixlore.dev>
-References: <349058@nixpkgs.nixlore.dev> <349058.rc1890561074@nixpkgs.nixlore.dev>
+Date: Fri, 20 Dec 2024 10:35:07 +0000
+Message-ID: <349058.r2517257063@nixpkgs.nixlore.dev>
+In-Reply-To: <349058@nixpkgs.nixlore.dev>
+References: <349058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349058#discussion_r1891400129
-X-GitHub-Login: clebs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349058#pullrequestreview-2517257063
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/au/autoenv/package.nix b/pkgs/by-name/au/autoenv/package.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +    runHook postInstall
-> +  '';
-> +
-> +  meta = {
-> +    description = "Per-directory shell environments sourced from .env file";
-> +    homepage = "https://github.com/hyperupcall/autoenv";
-> +    license = lib.licenses.mit;
-> +    mainProgram = "autoenv";
+Approved.
 
-Applied all suggestions and squashed the commits.
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

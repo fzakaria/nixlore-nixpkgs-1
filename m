@@ -1,374 +1,47 @@
-From: "xokdvium" <xokdvium@users.noreply.github.com>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] timidity: fix cross
-Date: Fri, 20 Dec 2024 13:44:03 +0000
-Message-ID: <366626.c2557045571@nixpkgs.nixlore.dev>
-In-Reply-To: <366626@nixpkgs.nixlore.dev>
-References: <366626@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] dftd4: 3.6.0 -> 3.7.0
+Date: Fri, 20 Dec 2024 13:49:37 +0000
+Message-ID: <366827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366626#issuecomment-2557045571
-X-GitHub-Login: xokdvium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366827
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Follow up to the autoupdate #366585, which also fixes tblite. DFTD4 changelog: https://github.com/dftd4/dftd4/releases/tag/v3.7.0
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 366626`
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `x86_64-linux`
 
-  :fast_forward: 5 packages marked as broken and skipped:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- fspy
-- python312Packages.pettingzoo
-- python312Packages.pettingzoo.dist
-- python312Packages.shimmy
-- python312Packages.shimmy.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-  :fast_forward: 1 package blacklisted:
-
-- appimage-run-tests
-
-  :x: 4 packages failed to build:
-
-- cider-2
-- jetbrains-toolbox
-- manaplus
-- worldofgoo
-
-  :white_check_mark: 330 packages built:
-
-- MMA
-- SDL2_mixer
-- SDL2_mixer.dev
-- SDL2_mixer_2_0
-- SDL2_mixer_2_0.dev
-- SDL2_sound
-- _1oom
-- _1oom.doc
-- _20kly
-- abbaye-des-morts
-- abuse
-- altair
-- ankama-launcher
-- anki-bin
-- anytype
-- appimage-run
-- archipelago
-- archipelago-minecraft
-- arduino-ide
-- augustus
-- badlion-client
-- bazecor
-- beekeeper-studio
-- beeper
-- betterdiscord-installer
-- bitcomet
-- blobwars
-- blockattack
-- blockattack.man
-- bloomrpc
-- bootstrap-studio
-- brutalmaze
-- brutalmaze.dist
-- buckets
-- buttercup-desktop
-- cables
-- caido
-- caprine-bin
-- cataclysm-dda
-- cataclysm-dda-git
-- cdogs-sdl
-- chatzone-desktop
-- chocolate-doom
-- chocolate-doom.man
-- chromium-bsu
-- chrysalis
-- cider
-- clash-nyanpasu
-- clickup
-- clockify
-- code-cursor
-- codux
-- commandergenius
-- corsix-th
-- cozy-drive
-- craftos-pc
-- crawlTiles
-- crispy-doom
-- crypto-org-wallet
-- davinci-resolve
-- davinci-resolve-studio
-- dbgate
-- deskreen
-- devdocs-desktop
-- doomretro
-- dopamine
-- dreamchess
-- dsda-doom
-- dwarf-fortress (dwarf-fortress-packages.dwarf-fortress ,dwarf-fortress-packages.dwarf-fortress_50_13)
-- dwarf-fortress-packages.dwarf-fortress-full
-- dwarf-fortress-packages.dwarf-fortress-original
-- dwarf-fortress-packages.dwarf-fortress_50_10
-- dwarf-fortress-packages.dwarf-fortress_50_11
-- dwarf-fortress-packages.dwarf-fortress_50_12
-- dwarf-therapist (dwarf-fortress-packages.dwarf-therapist)
-- dxx-rebirth
-- ecwolf
-- eduke32
-- electron-mail
-- electronplayer
-- endgame-singularity
-- endgame-singularity.dist
-- enigma
-- eternity
-- everdo
-- fflogs
-- fheroes2
-- firefly-desktop
-- flare
-- flexoptix-app
-- fluent-reader
-- framesh
-- freeciv (freeciv_gtk)
-- freeciv_qt
-- freeciv_sdl2
-- frescobaldi
-- frescobaldi.dist
-- frogatto
-- fteqw
-- gearlever
-- gemrb
-- golden-cheetah-bin
-- guile-chickadee
-- guile-sdl2
-- hamrs
-- hamsket
-- handheld-daemon-ui
-- hedgewars
-- heptabase
-- hifile
-- hoppscotch
-- httpie-desktop
-- immersed
-- infra-arcana
-- insomnia
-- instead
-- irccloud
-- ivan
-- jan
-- jbrowse
-- jet-pilot
-- joplin-desktop
-- julius
-- jumpnbump
-- katawa-shoujo-re-engineered
-- kchat
-- keet
-- kmeet
-- lbreakouthd
-- lbry
-- ldtk
-- ledger-live-desktop
-- lens
-- liberal-crime-squad
-- librewolf-bin
-- soundkonverter (libsForQt5.soundkonverter)
-- lincity_ng
-- linux-wallpaperengine
-- listen1
-- lmstudio
-- losslesscut-bin
-- lpairs2
-- lunar-client
-- lunatask
-- lzwolf
-- mar1d
-- mathpix-snipping-tool
-- mendeley
-- methane
-- midisheetmusic
-- minari (python312Packages.minari)
-- minari.dist (python312Packages.minari.dist)
-- miru
-- mobilecoin-wallet
-- moc
-- mockoon
-- molotov
-- motrix
-- mqttx
-- muffon
-- museeks
-- mycrypto
-- narsil
-- navicat-premium
-- neo4j-desktop
-- nosql-booster
-- nosql-workbench
-- notable
-- notesnook
-- notion-app-enhanced
-- np2kai
-- nsz (python312Packages.nsz)
-- nsz.dist (python312Packages.nsz.dist)
-- nuclear
-- nxengine-evo
-- opendune
-- opensupaplex
-- osu-lazer-bin
-- p3x-onenote
-- paperlib
-- parsify
-- pingus
-- pinokio
-- plexamp
-- polypane
-- prboom-plus
-- principia
-- protonup-qt
-- pureref
-- pysolfc
-- pysolfc.dist
-- python311Packages.ale-py
-- python311Packages.ale-py.dist
-- python311Packages.gymnasium
-- python311Packages.gymnasium.dist
-- python311Packages.kivy
-- python311Packages.kivy.dist
-- python311Packages.minari
-- python311Packages.minari.dist
-- python311Packages.nsz
-- python311Packages.nsz.dist
-- python311Packages.pettingzoo
-- python311Packages.pettingzoo.dist
-- python311Packages.pyautogui
-- python311Packages.pyautogui.dist
-- python311Packages.pygame
-- python311Packages.pygame-ce
-- python311Packages.pygame-ce.dist
-- python311Packages.pygame-gui
-- python311Packages.pygame-gui.dist
-- python311Packages.pygame-sdl2
-- python311Packages.pygame-sdl2.dist
-- python311Packages.pygame.dist
-- python311Packages.pygetwindow
-- python311Packages.pygetwindow.dist
-- python311Packages.pyrect
-- python311Packages.pyrect.dist
-- python311Packages.pysdl2
-- python311Packages.pysdl2.dist
-- python311Packages.pytmx
-- python311Packages.pytmx.dist
-- python311Packages.shimmy
-- python311Packages.shimmy.dist
-- python311Packages.skrl
-- python311Packages.skrl.dist
-- python311Packages.stable-baselines3
-- python311Packages.stable-baselines3.dist
-- python311Packages.torchrl
-- python311Packages.torchrl.dist
-- python311Packages.vulkan
-- python311Packages.vulkan.dist
-- python312Packages.ale-py
-- python312Packages.ale-py.dist
-- python312Packages.gymnasium
-- python312Packages.gymnasium.dist
-- python312Packages.kivy
-- python312Packages.kivy.dist
-- python312Packages.pyautogui
-- python312Packages.pyautogui.dist
-- python312Packages.pygame
-- python312Packages.pygame-ce
-- python312Packages.pygame-ce.dist
-- python312Packages.pygame-gui
-- python312Packages.pygame-gui.dist
-- python312Packages.pygame-sdl2
-- python312Packages.pygame-sdl2.dist
-- python312Packages.pygame.dist
-- python312Packages.pygetwindow
-- python312Packages.pygetwindow.dist
-- python312Packages.pyrect
-- python312Packages.pyrect.dist
-- python312Packages.pysdl2
-- python312Packages.pysdl2.dist
-- python312Packages.pytmx
-- python312Packages.pytmx.dist
-- python312Packages.skrl
-- python312Packages.skrl.dist
-- python312Packages.stable-baselines3
-- python312Packages.stable-baselines3.dist
-- python312Packages.torchrl
-- python312Packages.torchrl.dist
-- python312Packages.vulkan
-- python312Packages.vulkan.dist
-- qidi-slicer-bin
-- quba
-- quiet
-- railway-wallet
-- rambox
-- raven-reader
-- redact
-- remnote
-- renpy
-- requestly
-- responsively-app
-- retrofe
-- rigel-engine
-- ringracers
-- rocksndiamonds
-- rquickshare
-- ryujinx
-- ryujinx-greemdev
-- saleae-logic-2
-- session-desktop
-- sfrotz
-- simplex-chat-desktop
-- sleek-todo
-- snipaste
-- solfege
-- sonixd
-- sozi
-- space-cadet-pinball
-- srb2
-- srb2kart
-- ssb-patchwork
-- station
-- status-im
-- steam-rom-manager
-- steamos-devkit
-- steamos-devkit.dist
-- supermariowar
-- sylk
-- taisei
-- tauon
-- the-legend-of-edgar
-- timeular
-- timidity
-- todoist-electron
-- toppler
-- trackballs
-- trezor-suite
-- tusk
-- tutanota-desktop
-- tuxpaint
-- ultrastardx
-- upscaler
-- upscayl
-- vcmi
-- vengi-tools
-- via
-- vial
-- video2midi
-- vscode-extensions.jackmacwindows.craftos-pc
-- wargus
-- wesnoth (wesnoth-dev)
-- wootility
-- wowup-cf
-- xlights
-- xmoto
-- zecwallet-lite
-- zettlr
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/366827
+base-commit: 2cdc73f21b5bb9989452e72f98a202adeae7401b

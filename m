@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pymodbus: 3.8.0 -> 3.8.1
-Date: Fri, 20 Dec 2024 14:18:32 +0000
-Message-ID: <366664.merged.1734704312@nixpkgs.nixlore.dev>
-In-Reply-To: <366664@nixpkgs.nixlore.dev>
-References: <366664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.ovh: 1.1.0 -> 1.2.0
+Date: Fri, 20 Dec 2024 14:19:04 +0000
+Message-ID: <366646.r2517656318@nixpkgs.nixlore.dev>
+In-Reply-To: <366646@nixpkgs.nixlore.dev>
+References: <366646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366664
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366646#pullrequestreview-2517656318
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 287648750692037983108c1d8a1c1f0ddd1b0891.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

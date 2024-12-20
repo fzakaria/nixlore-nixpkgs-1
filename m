@@ -1,47 +1,50 @@
-From: "sehqlr" <sehqlr@users.noreply.github.com>
+From: "sehqlr" <hey@samhatfield.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/monica: fix email configuration bug
-Date: Fri, 20 Dec 2024 22:27:48 +0000
-Message-ID: <366946@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Fixed the Monica email configuration bug
+Date: Fri, 20 Dec 2024 22:27:49 +0000
+Message-ID: <366946.patch.15eafd036bae@nixpkgs.nixlore.dev>
+In-Reply-To: <366946@nixpkgs.nixlore.dev>
+References: <366946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366946
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366946/commits/15eafd036bae7c7fa19f322bd55a014f8c06e586
 X-GitHub-Login: sehqlr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a one-line change to make Monica's email configuration work, and will close https://github.com/NixOS/nixpkgs/issues/345193. This is my first time contributing to nixpkgsI have not done a lot of testing since I'm not 100% on how to do all of it. I'm more than happy to go through a more rigorous process if need be.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix            | 7 +++++++
+ nixos/modules/services/web-apps/monica.nix | 2 +-
+ 2 files changed, 8 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/366946
-base-commit: d3fd500848750e9b51e1b62385d43292396dc5de
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 38aa90b275d6..a28e93cfe8c8 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -20347,6 +20347,13 @@
+     githubId = 71049646;
+     keys = [ { fingerprint = "8BDF DFB5 6842 2393 82A0  441B 9238 BC70 9E05 516A"; } ];
+   };
++  sehqlr = {
++    name = "Sam Hatfield";
++    email = "hey@samhatfield.me";
++    matrix = "@sehqlr:matrix.org";
++    github = "sehqlr";
++    githubId = 2746852;
++  };
+   sei40kr = {
+     name = "Seong Yong-ju";
+     email = "sei40kr@gmail.com";
+diff --git a/nixos/modules/services/web-apps/monica.nix b/nixos/modules/services/web-apps/monica.nix
+index 6774e2c9bb46..16151f3be9dc 100644
+--- a/nixos/modules/services/web-apps/monica.nix
++++ b/nixos/modules/services/web-apps/monica.nix
+@@ -296,7 +296,7 @@ in {
+       DB_USERNAME = db.user;
+       MAIL_DRIVER = mail.driver;
+       MAIL_FROM_NAME = mail.fromName;
+-      MAIL_FROM = mail.from;
++      MAIL_FROM_ADDRESS = mail.from;
+       MAIL_HOST = mail.host;
+       MAIL_PORT = mail.port;
+       MAIL_USERNAME = mail.user;

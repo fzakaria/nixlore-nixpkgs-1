@@ -1,33 +1,45 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] koboldcpp: update `cudaArches` example, remove `gitUpdater`, drop `openblas`, 1.79.1 -> 1.80.1
-Date: Fri, 20 Dec 2024 19:50:03 +0000
-Message-ID: <366837.c2557629849@nixpkgs.nixlore.dev>
-In-Reply-To: <366837@nixpkgs.nixlore.dev>
-References: <366837@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] code-cursor: 0.43.6 -> 0.44.5
+Date: Fri, 20 Dec 2024 19:50:30 +0000
+Message-ID: <366914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366837#issuecomment-2557629849
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366914
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## [Agent Improvements, Yolo Mode, Cursor Tab UpdateRolling](https://www.cursor.com/changelog/agent-improvements-yolo-mode-cursor-tab-update)
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+* Agent sees terminal exit codes, can run commands in the background, and commands are now editable
+* Agent reads linter errors to automatically fix issues
+* With Yolo Mode, the agent can auto-run terminal commands
+* @docs, @git, @web, and @folder are now available in the agent
+* Agent auto-saves changes to disk
+* Agent can decide to edit multiple locations in parallel
+* Agent can reapply edits with a smarter apply model
+* Composer changes and checkpoints are now persisted across reloads
+* Cursor Tab can make larger edits at a time
+* Better UX to review changes in Composer
+* 4o Support for Agent
+* Cheaper and faster Bug Finding Model
 
-Command: `nixpkgs-review pr 366837`
+### Bug Fixes:
+
+* Fixed edge case where Cursor Tab crashed
+* Fixed stuck on generating bug in chat/composer
+* Composer no longer looks at files that were deleted
+* Fixed code selection edge-case for chat/apply
+* Cursor starts up faster
+
+_Generated with maintainers/scripts/update.nix_
+
+## Checks performed
+[x] Built on linux-x86_64
+[x] Ran binary and confirmed version
+[x] Passes `nixpkgs-review` (only package affected)
 
 ---
-### `x86_64-darwin`
-
-  :x: 1 package failed to build:
-
-- koboldcpp
-
----
-### `aarch64-darwin`
-
-  :x: 1 package failed to build:
-
-- koboldcpp
+GitHub: https://github.com/NixOS/nixpkgs/pull/366914
+base-commit: dbbaf900fa3ce9a92cc0d59a592bcb898364c5bb

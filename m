@@ -1,17 +1,23 @@
-From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
+From: "ankhers" <ankhers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php82: 8.2.26 -> 8.2.27
-Date: Fri, 20 Dec 2024 12:45:58 +0000
-Message-ID: <366717.r2517485010@nixpkgs.nixlore.dev>
-In-Reply-To: <366717@nixpkgs.nixlore.dev>
-References: <366717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] elixir_1_18: init at 1.18.0
+Date: Fri, 20 Dec 2024 12:46:52 +0000
+Message-ID: <366645.rc1893900349@nixpkgs.nixlore.dev>
+In-Reply-To: <366645.rc1893618822@nixpkgs.nixlore.dev>
+References: <366645@nixpkgs.nixlore.dev> <366645.rc1893618822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366717#pullrequestreview-2517485010
-X-GitHub-Login: piotrkwiecinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366645#discussion_r1893900349
+X-GitHub-Login: ankhers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/interpreters/elixir/1.18.nix b/pkgs/development/interpreters/elixir/1.18.nix
+> @@ -0,0 +1,8 @@
+> +{ mkDerivation }:
+> +mkDerivation {
+> +  version = "1.18.0";
+> +  sha256 = "sha256-fT3J8h2uuJ+dSR58kwlUkN023yFlmTwq2/O12KbjJc4=";
+> +  # https://hexdocs.pm/elixir/1.17.3/compatibility-and-deprecations.html#compatibility-between-elixir-and-erlang-otp
 
-Reviewed-by: piotrkwiecinski <piotrkwiecinski@users.noreply.github.com>
+Good catch, thank you!

@@ -1,17 +1,27 @@
-From: "rorosen" <rorosen@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k3s_1_31: 1.31.2+k3s1 -> 1.31.4+k3s1
-Date: Fri, 20 Dec 2024 15:55:24 +0000
-Message-ID: <365873.c2557267419@nixpkgs.nixlore.dev>
-In-Reply-To: <365873@nixpkgs.nixlore.dev>
-References: <365873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] workflows/eval: Request reviews from changed package maintainers
+Date: Fri, 20 Dec 2024 16:01:28 +0000
+Message-ID: <366046.rc1894110803@nixpkgs.nixlore.dev>
+In-Reply-To: <366046.rc1893976075@nixpkgs.nixlore.dev>
+References: <366046@nixpkgs.nixlore.dev> <366046.rc1893976075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365873#issuecomment-2557267419
-X-GitHub-Login: rorosen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366046#discussion_r1894110803
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> v1.31.4 is out.
+> diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
+> @@ -251,6 +266,20 @@ jobs:
+> [...]
+>            done < <(comm -13 before after)
+> +
+> +          # maintainers.json contains GitHub IDs. Look up handles to request reviews from.
+> +          # There appears to be no API to request reviews based on GitHub IDs
+> +          jq -r 'keys[]' comparison/maintainers.json \
+> +            | while read -r id; do gh api /user/"$id"; done \
+> +            | jq -s '{ reviewers: map(.login) }' \
+> +            > reviewers.json
 
-They release faster than we can update :D
+Sounds like a good idea. Should be the list sorted, so it's always the same 15 reviewers?

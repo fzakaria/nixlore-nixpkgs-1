@@ -1,12 +1,12 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] delve: 1.23.1 -> 1.24.0
-Date: Fri, 20 Dec 2024 14:39:28 +0000
-Message-ID: <366388.c2557138665@nixpkgs.nixlore.dev>
-In-Reply-To: <366388@nixpkgs.nixlore.dev>
-References: <366388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oxide-rs: init at 0.9.0+20241204.0.0
+Date: Fri, 20 Dec 2024 14:41:13 +0000
+Message-ID: <366077.c2557141422@nixpkgs.nixlore.dev>
+In-Reply-To: <366077@nixpkgs.nixlore.dev>
+References: <366077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366388#issuecomment-2557138665
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366077#issuecomment-2557141422
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 366388`
+Command: `nixpkgs-review pr 366077`
 
 ---
 ### `x86_64-darwin`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- delve
-- vimPlugins.vim-go
+- oxide-rs

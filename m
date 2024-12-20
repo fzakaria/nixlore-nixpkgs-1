@@ -1,40 +1,45 @@
 From: "aucub" <78630225+aucub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.pysam: remove with lib
-Date: Fri, 20 Dec 2024 19:35:10 +0000
-Message-ID: <366911.patch.004985c7d9a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.pysam: 0.22.1 -> 0.22.1-unstable-2024-10-30
+Date: Fri, 20 Dec 2024 19:35:11 +0000
+Message-ID: <366911.patch.24a09c620f3d@nixpkgs.nixlore.dev>
 In-Reply-To: <366911@nixpkgs.nixlore.dev>
 References: <366911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366911/commits/004985c7d9a238eb2abb0b763f1786cbe5b019cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366911/commits/24a09c620f3dd5743ab48eb43ed8f45061917e4e
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pysam/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/pysam/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pysam/default.nix b/pkgs/development/python-modules/pysam/default.nix
-index b13d9746dd38..5b8279650ea7 100644
+index 5b8279650ea7..cdabdace5294 100644
 --- a/pkgs/development/python-modules/pysam/default.nix
 +++ b/pkgs/development/python-modules/pysam/default.nix
-@@ -75,12 +75,12 @@ buildPythonPackage rec {
-     "pysam.libcvcf"
-   ];
+@@ -15,9 +15,9 @@
+   zlib,
+ }:
  
--  meta = with lib; {
-+  meta = {
-     description = "Python module for reading, manipulating and writing genome data sets";
-     downloadPage = "https://github.com/pysam-developers/pysam";
--    homepage = "https://pysam.readthedocs.io/";
--    maintainers = with maintainers; [ unode ];
--    license = licenses.mit;
--    platforms = platforms.unix;
-+    homepage = "https://pysam.readthedocs.io";
-+    maintainers = with lib.maintainers; [ unode ];
-+    license = lib.licenses.mit;
-+    platforms = lib.platforms.unix;
+-buildPythonPackage rec {
++buildPythonPackage {
+   pname = "pysam";
+-  version = "0.22.1";
++  version = "0.22.1-unstable-2024-10-30";
+   pyproject = true;
+ 
+   # Fetching from GitHub instead of PyPi cause the 0.13 src release on PyPi is
+@@ -26,8 +26,8 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "pysam-developers";
+     repo = "pysam";
+-    tag = "v${version}";
+-    hash = "sha256-1sivEf8xN4SJPtJiAcBZG1bbgy66yWXzQis1mPeU+sA=";
++    rev = "0eae5be21ac3ab3ac7aa770a3931e2977e37b909";
++    hash = "sha256-i8glYSpuCRNhNtK4i6eUrerz8daiMfY/YgDwgSuELbc=";
    };
- }
+ 
+   nativeBuildInputs = [

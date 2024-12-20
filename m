@@ -1,96 +1,17 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/incus: seabios is x86_64 only
-Date: Fri, 20 Dec 2024 19:20:16 +0000
-Message-ID: <366906.patch.cbe221c56ab9@nixpkgs.nixlore.dev>
-In-Reply-To: <366906@nixpkgs.nixlore.dev>
-References: <366906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-24.05] percona: several package updates
+Date: Fri, 20 Dec 2024 19:25:03 +0000
+Message-ID: <366896.r2518203038@nixpkgs.nixlore.dev>
+In-Reply-To: <366896@nixpkgs.nixlore.dev>
+References: <366896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366906/commits/cbe221c56ab969e3bb21858fd9a3c96de91e96c3
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366896#pullrequestreview-2518203038
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/virtualisation/incus.nix | 66 ++++++++++++++------------
- 1 file changed, 35 insertions(+), 31 deletions(-)
+Approved.
 
-diff --git a/nixos/modules/virtualisation/incus.nix b/nixos/modules/virtualisation/incus.nix
-index 4292662a9152..1a29e6ee104e 100644
---- a/nixos/modules/virtualisation/incus.nix
-+++ b/nixos/modules/virtualisation/incus.nix
-@@ -81,38 +81,42 @@ let
-     fdSize2MB = true;
-   };
-   ovmf-prefix = if pkgs.stdenv.hostPlatform.isAarch64 then "AAVMF" else "OVMF";
--  ovmf = pkgs.linkFarm "incus-ovmf" [
--    # 2MB must remain the default or existing VMs will fail to boot. New VMs will prefer 4MB
--    {
--      name = "OVMF_CODE.fd";
--      path = "${OVMF2MB.fd}/FV/${ovmf-prefix}_CODE.fd";
--    }
--    {
--      name = "OVMF_VARS.fd";
--      path = "${OVMF2MB.fd}/FV/${ovmf-prefix}_VARS.fd";
--    }
--    {
--      name = "OVMF_VARS.ms.fd";
--      path = "${OVMF2MB.fd}/FV/${ovmf-prefix}_VARS.fd";
--    }
-+  ovmf = pkgs.linkFarm "incus-ovmf" (
-+    [
-+      # 2MB must remain the default or existing VMs will fail to boot. New VMs will prefer 4MB
-+      {
-+        name = "OVMF_CODE.fd";
-+        path = "${OVMF2MB.fd}/FV/${ovmf-prefix}_CODE.fd";
-+      }
-+      {
-+        name = "OVMF_VARS.fd";
-+        path = "${OVMF2MB.fd}/FV/${ovmf-prefix}_VARS.fd";
-+      }
-+      {
-+        name = "OVMF_VARS.ms.fd";
-+        path = "${OVMF2MB.fd}/FV/${ovmf-prefix}_VARS.fd";
-+      }
- 
--    {
--      name = "OVMF_CODE.4MB.fd";
--      path = "${pkgs.OVMFFull.fd}/FV/${ovmf-prefix}_CODE.fd";
--    }
--    {
--      name = "OVMF_VARS.4MB.fd";
--      path = "${pkgs.OVMFFull.fd}/FV/${ovmf-prefix}_VARS.fd";
--    }
--    {
--      name = "OVMF_VARS.4MB.ms.fd";
--      path = "${pkgs.OVMFFull.fd}/FV/${ovmf-prefix}_VARS.fd";
--    }
--    {
--      name = "seabios.bin";
--      path = "${pkgs.seabios-qemu}/share/seabios/bios.bin";
--    }
--  ];
-+      {
-+        name = "OVMF_CODE.4MB.fd";
-+        path = "${pkgs.OVMFFull.fd}/FV/${ovmf-prefix}_CODE.fd";
-+      }
-+      {
-+        name = "OVMF_VARS.4MB.fd";
-+        path = "${pkgs.OVMFFull.fd}/FV/${ovmf-prefix}_VARS.fd";
-+      }
-+      {
-+        name = "OVMF_VARS.4MB.ms.fd";
-+        path = "${pkgs.OVMFFull.fd}/FV/${ovmf-prefix}_VARS.fd";
-+      }
-+    ]
-+    ++ lib.optionals pkgs.stdenv.hostPlatform.isx86_64 [
-+      {
-+        name = "seabios.bin";
-+        path = "${pkgs.seabios-qemu}/share/seabios/bios.bin";
-+      }
-+    ]
-+  );
- 
-   environment = lib.mkMerge [
-     {
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>

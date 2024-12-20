@@ -1,142 +1,141 @@
 From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/11] {libsForQt5,qt6Packages}.sailfish-access-control-plugin: init at 0.0.11
-Date: Fri, 20 Dec 2024 22:52:00 +0000
-Message-ID: <366949.patch.6c7b4c7972b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/11] {libsForQt5,qt6Packages}.libiodata: init at 0.19.14
+Date: Fri, 20 Dec 2024 22:52:01 +0000
+Message-ID: <366949.patch.30b29a8ae266@nixpkgs.nixlore.dev>
 In-Reply-To: <366949@nixpkgs.nixlore.dev>
 References: <366949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366949/commits/6c7b4c7972b936ffde0dfd946b82698cfc40f415
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366949/commits/30b29a8ae266a028e9b8023e8efa721f1b2c2856
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../sa/sailfish-access-control/package.nix    | 12 +++-
- .../default.nix                               | 57 +++++++++++++++++++
+ .../libraries/libiodata/default.nix           | 87 +++++++++++++++++++
  pkgs/top-level/qt5-packages.nix               |  2 +
- pkgs/top-level/qt6-packages.nix               |  2 +
- 4 files changed, 70 insertions(+), 3 deletions(-)
- create mode 100644 pkgs/development/libraries/sailfish-access-control-plugin/default.nix
+ pkgs/top-level/qt6-packages.nix               |  3 +
+ 3 files changed, 92 insertions(+)
+ create mode 100644 pkgs/development/libraries/libiodata/default.nix
 
-diff --git a/pkgs/by-name/sa/sailfish-access-control/package.nix b/pkgs/by-name/sa/sailfish-access-control/package.nix
-index 064739584669..305dc0bbd96b 100644
---- a/pkgs/by-name/sa/sailfish-access-control/package.nix
-+++ b/pkgs/by-name/sa/sailfish-access-control/package.nix
-@@ -5,7 +5,9 @@
-   gitUpdater,
-   testers,
-   glib,
-+  libsForQt5,
-   pkg-config,
-+  qt6Packages,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -51,9 +53,13 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   passthru = {
-     updateScript = gitUpdater { };
--    tests.pkg-config = testers.hasPkgConfigModules {
--      package = finalAttrs.finalPackage;
--      versionCheck = true;
-+    tests = {
-+      pkg-config = testers.hasPkgConfigModules {
-+        package = finalAttrs.finalPackage;
-+        versionCheck = true;
-+      };
-+      qt5 = libsForQt5.sailfish-access-control-plugin;
-+      qt6 = qt6Packages.sailfish-access-control-plugin;
-     };
-   };
- 
-diff --git a/pkgs/development/libraries/sailfish-access-control-plugin/default.nix b/pkgs/development/libraries/sailfish-access-control-plugin/default.nix
+diff --git a/pkgs/development/libraries/libiodata/default.nix b/pkgs/development/libraries/libiodata/default.nix
 new file mode 100644
-index 000000000000..b53b46474f89
+index 000000000000..5a855f61f462
 --- /dev/null
-+++ b/pkgs/development/libraries/sailfish-access-control-plugin/default.nix
-@@ -0,0 +1,57 @@
++++ b/pkgs/development/libraries/libiodata/default.nix
+@@ -0,0 +1,87 @@
 +{
 +  stdenv,
 +  lib,
-+  pkg-config,
++  fetchFromGitHub,
++  fetchpatch,
++  gitUpdater,
++  bison,
++  flex,
 +  qmake,
-+  qtbase,
-+  qtdeclarative,
-+  sailfish-access-control,
++  pkg-config,
++  libxcrypt,
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "sailfish-access-control-plugin";
-+  inherit (sailfish-access-control) version src patches;
++  pname = "libiodata";
++  version = "0.19.14";
++
++  outputs = [
++    "out"
++    "dev"
++  ];
++
++  src = fetchFromGitHub {
++    owner = "sailfishos";
++    repo = "libiodata";
++    tag = finalAttrs.version;
++    hash = "sha256-hhcPKZtg9PEE6rrEfRJ/e4E5xMyButH0Rm0eM3iHPh8=";
++  };
++
++  patches = [
++    # Remove when version > 0.19.14
++    (fetchpatch {
++      name = "0001-libiodata-Fix-dependencies-between-sub-projects.patch";
++      url = "https://github.com/sailfishos/libiodata/commit/85517a9f2103e461cbb69dc195335df73b7a8b7e.patch";
++      hash = "sha256-qrRZ1Af5uBJvEoRHifgUSeVHFC5RATDsL3374CmoUDc=";
++    })
++  ];
 +
 +  postPatch = ''
-+    substituteInPlace qt/qt.pro \
-+      --replace-fail '$$[QT_INSTALL_QML]' '${placeholder "out"}/${qtbase.qtQmlPrefix}'
++    substituteInPlace root.pro \
++      --replace-fail '$$[QT_HOST_DATA]' "$dev"
++
++    substituteInPlace src/src.pro \
++      --replace-fail '$$[QT_INSTALL_LIBS]' "$out/lib" \
++      --replace-fail '/usr/include' "$dev/include"
++
++    substituteInPlace tests/tests.pro \
++      --replace-fail '/usr/bin' "$dev/bin" \
++      --replace-fail '/usr/share' "$dev/share"
++
++    substituteInPlace type-to-cxx/type-to-cxx.pro \
++      --replace-fail '/usr/bin' "$dev/bin"
 +  '';
 +
 +  # QMake doesn't handle strictDeps well
 +  strictDeps = false;
 +
 +  nativeBuildInputs = [
++    bison
++    flex
 +    pkg-config
 +    qmake
-+    qtdeclarative # qmlplugindump
 +  ];
 +
 +  buildInputs = [
-+    qtdeclarative
-+    sailfish-access-control
++    libxcrypt
 +  ];
 +
-+  # Qt plugin
 +  dontWrapQtApps = true;
 +
-+  # sourceRoot breaks patches
-+  preConfigure = ''
-+    cd qt
-+  '';
-+
-+  # Do all configuring now, not during build
 +  postConfigure = ''
 +    make qmake_all
 +  '';
 +
++  env.IODATA_VERSION = "${finalAttrs.version}";
++
++  passthru.updateScript = gitUpdater { };
++
 +  meta = {
-+    description = "QML interface for sailfish-access-control";
-+    inherit (sailfish-access-control.meta)
-+      homepage
-+      changelog
-+      license
-+      maintainers
-+      platforms
-+      ;
++    description = "Library for reading and writing simple structured data";
++    homepage = "https://github.com/sailfishos/libiodata";
++    changelog = "https://github.com/sailfishos/libiodata/releases/tag/${finalAttrs.version}";
++    license = lib.licenses.lgpl21Only;
++    maintainers = lib.teams.lomiri.members;
++    platforms = lib.platforms.linux;
 +  };
 +})
 diff --git a/pkgs/top-level/qt5-packages.nix b/pkgs/top-level/qt5-packages.nix
-index 0c80734993fb..34d68aa4ae50 100644
+index 34d68aa4ae50..12051ad9e164 100644
 --- a/pkgs/top-level/qt5-packages.nix
 +++ b/pkgs/top-level/qt5-packages.nix
-@@ -271,6 +271,8 @@ in (noExtraAttrs (kdeFrameworks // plasmaMobileGear // plasma5 // plasma5.thirdP
+@@ -151,6 +151,8 @@ in (noExtraAttrs (kdeFrameworks // plasmaMobileGear // plasma5 // plasma5.thirdP
  
-   rlottie-qml = callPackage ../development/libraries/rlottie-qml { };
+   libdbusmenu = callPackage ../development/libraries/libdbusmenu-qt/qt-5.5.nix { };
  
-+  sailfish-access-control-plugin = callPackage ../development/libraries/sailfish-access-control-plugin { };
++  libiodata = callPackage ../development/libraries/libiodata { };
 +
-   sierra-breeze-enhanced = callPackage ../data/themes/kwin-decorations/sierra-breeze-enhanced { useQt5 = true; };
+   liblastfm = callPackage ../development/libraries/liblastfm { };
  
-   soqt = callPackage ../development/libraries/soqt { };
+   libopenshot = callPackage ../development/libraries/libopenshot {
 diff --git a/pkgs/top-level/qt6-packages.nix b/pkgs/top-level/qt6-packages.nix
-index 237a4757afb3..002bf6fc59ac 100644
+index 002bf6fc59ac..a7377c30ff51 100644
 --- a/pkgs/top-level/qt6-packages.nix
 +++ b/pkgs/top-level/qt6-packages.nix
-@@ -111,6 +111,8 @@ makeScopeWithSplicing' {
-     suffix = "qt6";
-   };
+@@ -54,6 +54,9 @@ makeScopeWithSplicing' {
  
-+  sailfish-access-control-plugin = callPackage ../development/libraries/sailfish-access-control-plugin { };
+   futuresql = callPackage ../development/libraries/futuresql { };
+   kquickimageedit = callPackage ../development/libraries/kquickimageedit { };
 +
-   # Not a library, but we do want it to be built for every qt version there
-   # is, to allow users to choose the right build if needed.
-   sddm = kdePackages.callPackage ../applications/display-managers/sddm {};
++  libiodata = callPackage ../development/libraries/libiodata { };
++
+   libqaccessibilityclient = callPackage ../development/libraries/libqaccessibilityclient { };
+ 
+   libqtpas = callPackage ../development/compilers/fpc/libqtpas.nix { };

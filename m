@@ -1,43 +1,19 @@
-From: "Vlad Petrov" <oss@ejiek.id>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vaultwarden: 1.32.6 -> 1.32.7
-Date: Fri, 20 Dec 2024 11:36:42 +0000
-Message-ID: <366779.patch.253a78627102@nixpkgs.nixlore.dev>
-In-Reply-To: <366779@nixpkgs.nixlore.dev>
-References: <366779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.MailDKIM: add missing CryptX dependency
+Date: Fri, 20 Dec 2024 11:37:44 +0000
+Message-ID: <366744.r2517371515@nixpkgs.nixlore.dev>
+In-Reply-To: <366744@nixpkgs.nixlore.dev>
+References: <366744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366779/commits/253a78627102ae2a284e7ca6911cf86f080d4ea7
-X-GitHub-Login: ejiektpobehuk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366744#pullrequestreview-2517371515
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/vaultwarden/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/tools/security/vaultwarden/default.nix b/pkgs/tools/security/vaultwarden/default.nix
-index f3a27b5ca4c5..a7fe7db23777 100644
---- a/pkgs/tools/security/vaultwarden/default.nix
-+++ b/pkgs/tools/security/vaultwarden/default.nix
-@@ -22,17 +22,17 @@ in
- 
- rustPlatform.buildRustPackage rec {
-   pname = "vaultwarden";
--  version = "1.32.6";
-+  version = "1.32.7";
- 
-   src = fetchFromGitHub {
-     owner = "dani-garcia";
-     repo = "vaultwarden";
-     rev = version;
--    hash = "sha256-amb2wzCVZPDlR9UbH5jh3IAg0XbJmyQNTSJdZiktWCU=";
-+    hash = "sha256-mxZQ1San8zlyvZoBRF9Eb7/mbs374MOgC4baOCFyPoc=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-hKnm14OlXDVJcxGKHkvOZWOqAwi1lWBa1IZ0MR+0nso=";
-+  cargoHash = "sha256-OKfu+G+bS72HJDDLhRp9PMji/baBsh7JaYEZgQYdjTw=";
- 
-   # used for "Server Installed" version in admin panel
-   env.VW_VERSION = version;
+LGTM, thanks
+
+Reviewed-by: stigtsp <stigtsp@users.noreply.github.com>

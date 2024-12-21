@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.gambatte: 0-unstable-2024-11-29 -> 0-unstable-2024-12-20
-Date: Sat, 21 Dec 2024 22:58:31 +0000
-Message-ID: <367234.patch.496a25492e5f@nixpkgs.nixlore.dev>
-In-Reply-To: <367234@nixpkgs.nixlore.dev>
-References: <367234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-24.11] git: 2.47.0 -> 2.47.1
+Date: Sat, 21 Dec 2024 22:59:40 +0000
+Message-ID: <367232.merged.1734821980@nixpkgs.nixlore.dev>
+In-Reply-To: <367232@nixpkgs.nixlore.dev>
+References: <367232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367234/commits/496a25492e5f924fcb7117b32622ee6031c3f6f5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367232
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/libretro/cores/gambatte.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/emulators/libretro/cores/gambatte.nix b/pkgs/applications/emulators/libretro/cores/gambatte.nix
-index aef239ed264e..81c3eee90483 100644
---- a/pkgs/applications/emulators/libretro/cores/gambatte.nix
-+++ b/pkgs/applications/emulators/libretro/cores/gambatte.nix
-@@ -5,13 +5,13 @@
- }:
- mkLibretroCore {
-   core = "gambatte";
--  version = "0-unstable-2024-11-29";
-+  version = "0-unstable-2024-12-20";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "gambatte-libretro";
--    rev = "9d92381643a6aad186054fa6019a47b710f73d2c";
--    hash = "sha256-gbjUIETbGb8i9bQuKRlpPOLnZorA/ho5DqT9AXkojUY=";
-+    rev = "a870b6dcde66fba00cd7aab5ae4bb699e458a91b";
-+    hash = "sha256-yarpWSRmfqufj3sXwO1SHZ7VnPSITK/WG8u6mHil/OE=";
-   };
- 
-   meta = {
+Merged into staging-24.11 as 8e8a6d7a259884258ff330295b0a8d8261372262.

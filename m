@@ -1,10 +1,12 @@
-From: "pwaller" <pwaller@users.noreply.github.com>
+From: "Peter Waller" <p@pwaller.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] llvmPackages.clang: Drop failing substituteInPlace for CompletionModel.cmake
-Date: Sat, 21 Dec 2024 10:08:28 +0000
-Message-ID: <367056@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] llvmPackages.clang: Drop failing substituteInPlace for CompletionModel.cmake
+Date: Sat, 21 Dec 2024 10:08:29 +0000
+Message-ID: <367056.patch.664df159bd67@nixpkgs.nixlore.dev>
+In-Reply-To: <367056@nixpkgs.nixlore.dev>
+References: <367056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367056
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367056/commits/664df159bd678711e494a804d579a9e1eaefa0a4
 X-GitHub-Login: pwaller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,37 +18,21 @@ between llvm 12.0.0 and 12.0.1.
 Ref: https://github.com/NixOS/nixpkgs/pull/348568#discussion_r1894533619
 Ref: https://github.com/llvm/llvm-project/commit/3be5dbbc32dd348dddcec9e3baec96b7dcef8a35
 Signed-off-by: Peter Waller <p@pwaller.net>
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/llvm/common/clang/default.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/367056
-base-commit: a02745cd79040633dd79f10ed45ee73afe334856
+diff --git a/pkgs/development/compilers/llvm/common/clang/default.nix b/pkgs/development/compilers/llvm/common/clang/default.nix
+index 289bd2df5de7..88a26e2059b0 100644
+--- a/pkgs/development/compilers/llvm/common/clang/default.nix
++++ b/pkgs/development/compilers/llvm/common/clang/default.nix
+@@ -79,9 +79,6 @@ let
+       substituteInPlace lib/Driver/ToolChains/Darwin.cpp \
+         --replace-fail 'StringRef P = llvm::sys::path::parent_path(D.Dir);' 'StringRef P = "${lib.getLib libllvm}";'
+       (cd tools && ln -s ../../clang-tools-extra extra)
+-    '' + lib.optionalString (lib.versionOlder release_version "13") ''
+-      substituteInPlace tools/extra/clangd/quality/CompletionModel.cmake \
+-        --replace-fail ' ''${CMAKE_SOURCE_DIR}/../clang-tools-extra' ' ''${CMAKE_SOURCE_DIR}/tools/extra'
+     ''
+     + lib.optionalString stdenv.hostPlatform.isMusl ''
+       sed -i -e 's/lgcc_s/lgcc_eh/' lib/Driver/ToolChains/*.cpp

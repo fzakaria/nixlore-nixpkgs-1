@@ -1,10 +1,12 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xfce.xfce4-screensaver: 4.18.3 -> 4.18.4
-Date: Sat, 21 Dec 2024 09:16:39 +0000
-Message-ID: <367048@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xfce.xfce4-screensaver: 4.18.3 -> 4.18.4
+Date: Sat, 21 Dec 2024 09:16:40 +0000
+Message-ID: <367048.patch.4debaffa6b06@nixpkgs.nixlore.dev>
+In-Reply-To: <367048@nixpkgs.nixlore.dev>
+References: <367048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367048
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367048/commits/4debaffa6b0611b25e7b36745d50802869dee6fd
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,30 +16,57 @@ https://gitlab.xfce.org/apps/xfce4-screensaver/-/compare/xfce4-screensaver-4.18.
 
 * This now exits early on Wayland sessions.
 * xfdesktop no longer does `xfce_workspace_migrate_backdrop_image` so we need to take care missing last-image.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/367048
-base-commit: d54502b8825765d0ce1d2eb72ca60f45292da526
+ nixos/tests/xfce-wayland.nix                           |  2 --
+ .../xfce/applications/xfce4-screensaver/default.nix    | 10 ++++++++--
+ 2 files changed, 8 insertions(+), 4 deletions(-)
+
+diff --git a/nixos/tests/xfce-wayland.nix b/nixos/tests/xfce-wayland.nix
+index 5f835528c851..f81ec563e7a6 100644
+--- a/nixos/tests/xfce-wayland.nix
++++ b/nixos/tests/xfce-wayland.nix
+@@ -23,8 +23,6 @@ import ./make-test-python.nix (
+ 
+         services.xserver.desktopManager.xfce.enable = true;
+         services.xserver.desktopManager.xfce.enableWaylandSession = true;
+-        # https://gitlab.xfce.org/apps/xfce4-screensaver/-/merge_requests/28
+-        services.xserver.desktopManager.xfce.enableScreensaver = false;
+         environment.systemPackages = [ pkgs.wlrctl ];
+       };
+ 
+diff --git a/pkgs/desktops/xfce/applications/xfce4-screensaver/default.nix b/pkgs/desktops/xfce/applications/xfce4-screensaver/default.nix
+index 6d956e14b29a..a69f97b6e45f 100644
+--- a/pkgs/desktops/xfce/applications/xfce4-screensaver/default.nix
++++ b/pkgs/desktops/xfce/applications/xfce4-screensaver/default.nix
+@@ -16,6 +16,7 @@
+   python3,
+   systemd,
+   xfconf,
++  xfdesktop,
+   lib,
+ }:
+ 
+@@ -26,9 +27,9 @@ in
+ mkXfceDerivation {
+   category = "apps";
+   pname = "xfce4-screensaver";
+-  version = "4.18.3";
++  version = "4.18.4";
+ 
+-  sha256 = "sha256-hOhWJoiKoeRgkhXaR8rnDpcJpStMD4BBdll4nwSA+EQ=";
++  sha256 = "sha256-vkxkryi7JQg1L/JdWnO9qmW6Zx6xP5Urq4kXMe7Iiyc=";
+ 
+   nativeBuildInputs = [
+     gobject-introspection
+@@ -56,6 +57,11 @@ mkXfceDerivation {
+ 
+   makeFlags = [ "DBUS_SESSION_SERVICE_DIR=$(out)/etc" ];
+ 
++  preFixup = ''
++    # For default wallpaper.
++    gappsWrapperArgs+=(--prefix XDG_DATA_DIRS : "${xfdesktop}/share")
++  '';
++
+   meta = with lib; {
+     description = "Screensaver for Xfce";
+     maintainers = with maintainers; [ symphorien ] ++ teams.xfce.members;

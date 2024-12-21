@@ -1,43 +1,17 @@
-From: "xanderio" <xanderio@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] elixir_1_18: init at 1.18.0
-Date: Sat, 21 Dec 2024 13:46:22 +0000
-Message-ID: <366645.c2558127156@nixpkgs.nixlore.dev>
-In-Reply-To: <366645@nixpkgs.nixlore.dev>
-References: <366645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] singularity: 4.2.1 -> 4.2.2
+Date: Sat, 21 Dec 2024 13:46:34 +0000
+Message-ID: <366871.c2558127221@nixpkgs.nixlore.dev>
+In-Reply-To: <366871@nixpkgs.nixlore.dev>
+References: <366871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366645#issuecomment-2558127156
-X-GitHub-Login: xanderio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366871#issuecomment-2558127221
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> The updated `singularity` executable fails to run the image it builds, but the one on release-24.11 does run the new image.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 366645`
-
----
-### `aarch64-darwin`
-
-  :x: 12 packages failed to build:
-
-- elixir (elixir_1_18)
-- elixir-ls
-- erlang_27
-- ex_doc
-- gleam
-- lexical
-- mix2nix
-- next-ls
-- protoc-gen-elixir
-- rabbitmq-server
-- rabbitmq-server.doc
-- rabbitmq-server.man
-
----
-
-## Log of elixir derivation:
-
-https://gist.github.com/xanderio/eeb60725baff0673d01b72131f764121
+Weird... Why do the tests succeed then ?

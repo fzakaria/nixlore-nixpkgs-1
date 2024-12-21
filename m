@@ -1,42 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.sumo: 2.3.9 -> 2.3.10
-Date: Sat, 21 Dec 2024 17:39:32 +0000
-Message-ID: <367167.patch.b431444b9c3d@nixpkgs.nixlore.dev>
-In-Reply-To: <367167@nixpkgs.nixlore.dev>
-References: <367167@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] kanidm: 1.4.4 -> 1.4.5
+Date: Sat, 21 Dec 2024 17:39:49 +0000
+Message-ID: <367168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367167/commits/b431444b9c3dd754fd88783dc4ab0977657f624c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367168
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/sumo/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #367111.
 
-diff --git a/pkgs/development/python-modules/sumo/default.nix b/pkgs/development/python-modules/sumo/default.nix
-index ca71f426fa11..3cf6e4150683 100644
---- a/pkgs/development/python-modules/sumo/default.nix
-+++ b/pkgs/development/python-modules/sumo/default.nix
-@@ -19,7 +19,7 @@
- 
- buildPythonPackage rec {
-   pname = "sumo";
--  version = "2.3.9";
-+  version = "2.3.10";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.8";
-@@ -27,8 +27,8 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "SMTG-UCL";
-     repo = "sumo";
--    rev = "refs/tags/v${version}";
--    hash = "sha256-e+nkTRopI0QeGq52e3Eqx2RJg82A7mvIaIuZ+yN18+o=";
-+    tag = "v${version}";
-+    hash = "sha256-WoOW+JPo5x9V6LN+e8Vf3Q3ohHhQVK81s0Qk7oPn1Tk=";
-   };
- 
-   nativeBuildInputs = [ cython ];
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/367168
+base-commit: 68dbfe0083c7e4657c525406ab245794e50951e1

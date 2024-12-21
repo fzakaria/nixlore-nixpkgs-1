@@ -1,29 +1,38 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] topiary: 0.3.0 -> 0.5.1
-Date: Sat, 21 Dec 2024 13:52:31 +0000
-Message-ID: <359145.rc1894633072@nixpkgs.nixlore.dev>
-In-Reply-To: <359145.patch.e2f871cc5b3b@nixpkgs.nixlore.dev>
-References: <359145@nixpkgs.nixlore.dev> <359145.patch.e2f871cc5b3b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libmamba: 1.5.8 -> 2.0.4; python312Packages.libmambapy: fix build; python312Packages.conda-libmamba-solver
+Date: Sat, 21 Dec 2024 13:55:17 +0000
+Message-ID: <359244.c2558129116@nixpkgs.nixlore.dev>
+In-Reply-To: <359244@nixpkgs.nixlore.dev>
+References: <359244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359145#discussion_r1894633072
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359244#issuecomment-2558129116
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/to/topiary/package.nix b/pkgs/by-name/to/topiary/package.nix
-> @@ -1,53 +1,86 @@
-> [...]
-> +  meta = {
->      description = "Uniform formatter for simple languages, as part of the Tree-sitter ecosystem";
->      mainProgram = "topiary";
->      homepage = "https://github.com/tweag/topiary";
-> -    changelog = "https://github.com/tweag/topiary/blob/${src.rev}/CHANGELOG.md";
-> -    license = licenses.mit;
-> -    maintainers = with maintainers; [ figsoda ];
-> +    changelog = "https://github.com/tweag/topiary/releases/tag/v${version}";
+## `nixpkgs-review` result
 
-```suggestion
-    changelog = "https://github.com/tweag/topiary/releases/tag/${src.tag}";
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 359244`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 13 packages built:
+
+- libmamba
+- python311Packages.conda
+- python311Packages.conda-libmamba-solver
+- python311Packages.conda-libmamba-solver.dist
+- python311Packages.conda.dist
+- python311Packages.libmambapy
+- python311Packages.libmambapy.dist
+- python312Packages.conda
+- python312Packages.conda-libmamba-solver
+- python312Packages.conda-libmamba-solver.dist
+- python312Packages.conda.dist
+- python312Packages.libmambapy
+- python312Packages.libmambapy.dist

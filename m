@@ -1,12 +1,12 @@
 From: "Fernando Rodrigues" <alpha@sigmasquadron.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] mullvad-vpn: 2024.6 -> 2024.8
-Date: Sat, 21 Dec 2024 11:16:39 +0000
-Message-ID: <367073.patch.77c7739a8116@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] mullvad: 2024.7 -> 2024.8
+Date: Sat, 21 Dec 2024 11:16:40 +0000
+Message-ID: <367073.patch.ed27df72c517@nixpkgs.nixlore.dev>
 In-Reply-To: <367073@nixpkgs.nixlore.dev>
 References: <367073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367073/commits/77c7739a8116f9af6474a54a224ec4b55b41de76
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367073/commits/ed27df72c517332971a49d702da6a3168ff470b3
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,30 +14,27 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Fernando Rodrigues <alpha@sigmasquadron.net>
 ---
- pkgs/applications/networking/mullvad-vpn/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/networking/mullvad/mullvad.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/mullvad-vpn/default.nix b/pkgs/applications/networking/mullvad-vpn/default.nix
-index 883fc026c2c7..e24369b46a95 100644
---- a/pkgs/applications/networking/mullvad-vpn/default.nix
-+++ b/pkgs/applications/networking/mullvad-vpn/default.nix
-@@ -65,7 +65,7 @@ let
-     systemd
-   ];
- 
--  version = "2024.6";
+diff --git a/pkgs/applications/networking/mullvad/mullvad.nix b/pkgs/applications/networking/mullvad/mullvad.nix
+index 478c66282133..b56cf38ba8bc 100644
+--- a/pkgs/applications/networking/mullvad/mullvad.nix
++++ b/pkgs/applications/networking/mullvad/mullvad.nix
+@@ -27,14 +27,14 @@ let
+ in
+ rustPlatform.buildRustPackage rec {
+   pname = "mullvad";
+-  version = "2024.7";
 +  version = "2024.8";
  
-   selectSystem =
-     attrs:
-@@ -77,8 +77,8 @@ let
+   src = fetchFromGitHub {
+     owner = "mullvad";
+     repo = "mullvadvpn-app";
+     rev = version;
+     fetchSubmodules = true;
+-    hash = "sha256-me0e8Cb1dRrnAeiCmsXiclcDMruVLV3t0eGAM3RU1es=";
++    hash = "sha256-mDQRIlu1wslgLhYlH87i9yntfPwTd7UQK2c6IoHuIqU=";
    };
  
-   hash = selectSystem {
--    x86_64-linux = "sha256-paP9W23AbA9O4MiTdF5r7N50GgT4xu2vb9ktfBdPqDM=";
--    aarch64-linux = "sha256-5FRPjiLyWDe7RNlhkiF4NUaCxVkfXZbxeoQxNAAls/I=";
-+    x86_64-linux = "sha256-3PZMgYTPh6cqOG93k9SynFlm9ySH2+4Wivp1j8qnyGE=";
-+    aarch64-linux = "sha256-s0L05dexelJjEzL6dbOqLOHhHPVDpZKb81Zvw5JkTug=";
-   };
- in
- 
+   cargoLock = {

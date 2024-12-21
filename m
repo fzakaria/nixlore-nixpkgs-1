@@ -1,12 +1,12 @@
 From: "rawkode" <rawkode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/1]_runme:_3.8.3_=E2=86=92_3.10.2?=
-Date: Sat, 21 Dec 2024 10:01:03 +0000
-Message-ID: <366511.rc1894595246@nixpkgs.nixlore.dev>
+Date: Sat, 21 Dec 2024 10:02:12 +0000
+Message-ID: <366511.rc1894595415@nixpkgs.nixlore.dev>
 In-Reply-To: <366511.rc1894517698@nixpkgs.nixlore.dev>
 References: <366511@nixpkgs.nixlore.dev> <366511.rc1894517698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366511#discussion_r1894595246
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366511#discussion_r1894595415
 X-GitHub-Login: rawkode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >  
 >    vendorHash = "sha256-qOM66jiSjAU5e6eGrM8kgJxWJzxwgHpLadx5pTjNFOs=";
 
-Wouldn't it have failed with my local build?
+And CI seems fine. How do you know this needs to change? I'd like to understand

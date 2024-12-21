@@ -1,24 +1,25 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wl-restart: 0.2.0 -> 0.3.0
-Date: Sat, 21 Dec 2024 06:02:59 +0000
-Message-ID: <355822.c2558014416@nixpkgs.nixlore.dev>
-In-Reply-To: <355822@nixpkgs.nixlore.dev>
-References: <355822@nixpkgs.nixlore.dev>
+Subject: Re: Replacing ofBorg with GitHub Actions
+Date: Sat, 21 Dec 2024 14:35:39 +0000
+Message-ID: <355847.c2558139110@nixpkgs.nixlore.dev>
+In-Reply-To: <355847@nixpkgs.nixlore.dev>
+References: <355847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355822#issuecomment-2558014416
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355847#issuecomment-2558139110
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+> How reproducible is this? We could also try to increase swap if it happens rarely. But also I haven't seen this in a while. Is your pr maybe massively increasing regressing on memory usage?
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.11
-git worktree add -d .worktree/backport-355822-to-release-24.11 origin/release-24.11
-cd .worktree/backport-355822-to-release-24.11
-git switch --create backport-355822-to-release-24.11
-git cherry-pick -x c8fa2bffecde23e4e3b1a26427ed0f04c06cb4f4
+Yes, it is my PR's fault, see: https://github.com/NixOS/nixpkgs/pull/303849#issuecomment-2558137231
+
+Looking at the "master" column in the table in that comment, and taking into account that we run 4 chunks in parallel in CI.. we could end up with a worst-case of ~ 18.5 GB of memory used, if we're unlucky to have chunks 2 and 4 be finished before any of 0, 1 and 3 are. We currently have pretty much exactly 18.5 GB available:
+
 ```
+Available memory: 14405 MiB, free swap: 4095 MiB
+```
+
+So without major regressions like my PR, this should only be a problem **very** rarely. Of course, the memory usage can shift between chunks over time, so it could still become one.

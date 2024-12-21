@@ -1,42 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] gitleaks: 8.21.2 -> 8.22.0
-Date: Sat, 21 Dec 2024 10:28:56 +0000
-Message-ID: <367066.patch.34fb736d7522@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gitleaks: migrate to versionCheckHook
+Date: Sat, 21 Dec 2024 10:28:57 +0000
+Message-ID: <367066.patch.080f38599bd7@nixpkgs.nixlore.dev>
 In-Reply-To: <367066@nixpkgs.nixlore.dev>
 References: <367066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367066/commits/34fb736d75221c881897cac4d7c102189b8c1886
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367066/commits/080f38599bd7472151df6e1d811efde8a15f69a7
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gi/gitleaks/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/gi/gitleaks/package.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/by-name/gi/gitleaks/package.nix b/pkgs/by-name/gi/gitleaks/package.nix
-index fa17828c303c..adfdf7a7eccc 100644
+index adfdf7a7eccc..063e64e2b333 100644
 --- a/pkgs/by-name/gi/gitleaks/package.nix
 +++ b/pkgs/by-name/gi/gitleaks/package.nix
-@@ -11,16 +11,16 @@
+@@ -5,8 +5,8 @@
+   fetchFromGitHub,
+   gitleaks,
+   installShellFiles,
+-  testers,
+   nix-update-script,
++  versionCheckHook,
+ }:
  
  buildGoModule rec {
-   pname = "gitleaks";
--  version = "8.21.2";
-+  version = "8.22.0";
+@@ -28,7 +28,10 @@ buildGoModule rec {
+     "-X=github.com/zricethezav/gitleaks/v${lib.versions.major version}/cmd.Version=${version}"
+   ];
  
-   src = fetchFromGitHub {
-     owner = "zricethezav";
-     repo = "gitleaks";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-1MCSGFpjYD4XdES+kJTz/NTN/B00TWMQ1Rmk/nsKf2Q=";
-+    hash = "sha256-f3dSKYRkXt/YT5PgFS7pclRcKvfGl2sFopqfJkEwnhw=";
-   };
+-  nativeBuildInputs = [ installShellFiles ];
++  nativeBuildInputs = [
++    installShellFiles
++    versionCheckHook
++  ];
  
--  vendorHash = "sha256-iIgS0fXdiVMYKr3FZTYlCSEqqaH9sxZh1MFry9pGET8=";
-+  vendorHash = "sha256-qjchUWWnG2CYXTM4aGkh+UgaJuPQ6yEpetXJ5ORqNuE=";
+   # With v8 the config tests are blocking
+   doCheck = false;
+@@ -40,10 +43,7 @@ buildGoModule rec {
+       --zsh <($out/bin/${pname} completion zsh)
+   '';
  
-   ldflags = [
-     "-s"
+-  passthru.tests.version = testers.testVersion {
+-    package = gitleaks;
+-    command = "${pname} version";
+-  };
++  doInstallCheck = true;
+ 
+   passthru.updateScript = nix-update-script { };
+ 

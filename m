@@ -1,45 +1,15 @@
-From: "Luke Granger-Brown" <git@lukegb.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libcef: install more of the prebuilt binaries into the output
-Date: Sat, 21 Dec 2024 15:34:25 +0000
-Message-ID: <367131.patch.b97bd9db788a@nixpkgs.nixlore.dev>
-In-Reply-To: <367131@nixpkgs.nixlore.dev>
-References: <367131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] php82: 8.2.26 -> 8.2.27
+Date: Sat, 21 Dec 2024 15:34:43 +0000
+Message-ID: <367124.merged.1734795283@nixpkgs.nixlore.dev>
+In-Reply-To: <367124@nixpkgs.nixlore.dev>
+References: <367124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367131/commits/b97bd9db788a669e061be18492f23eadc198bd6f
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367124
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libcef/default.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/libcef/default.nix b/pkgs/development/libraries/libcef/default.nix
-index 9595efc1c1b9..e33072ef5fbe 100644
---- a/pkgs/development/libraries/libcef/default.nix
-+++ b/pkgs/development/libraries/libcef/default.nix
-@@ -93,15 +93,20 @@ stdenv.mkDerivation rec {
-   dontPatchELF = true;
- 
-   installPhase = ''
--    mkdir -p $out/lib/ $out/share/cef/
-+    mkdir -p $out/lib/ $out/share/cef/ $out/libexec/cef/
-     cp libcef_dll_wrapper/libcef_dll_wrapper.a $out/lib/
-     cp ../Release/libcef.so $out/lib/
-     cp ../Release/libEGL.so $out/lib/
-     cp ../Release/libGLESv2.so $out/lib/
-+    cp ../Release/libvk_swiftshader.so $out/lib/
-+    cp ../Release/libvulkan.so.1 $out/lib/
-+    cp ../Release/chrome-sandbox $out/libexec/cef/
-     patchelf --set-rpath "${rpath}" $out/lib/libcef.so
-     patchelf --set-rpath "${gl_rpath}" $out/lib/libEGL.so
-     patchelf --set-rpath "${gl_rpath}" $out/lib/libGLESv2.so
--    cp ../Release/*.bin $out/share/cef/
-+    patchelf --set-rpath "${gl_rpath}" $out/lib/libvk_swiftshader.so
-+    patchelf --set-rpath "${gl_rpath}" $out/lib/libvulkan.so.1
-+    cp ../Release/*.bin ../Release/*.json $out/share/cef/
-     cp -r ../Resources/* $out/share/cef/
-     cp -r ../include $out/
-   '';
+Merged into release-24.05 as a36ccdd4efbbba6b3d26d824b59d9be815f79e82.

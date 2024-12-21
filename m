@@ -1,15 +1,17 @@
-From: "felbinger" <felbinger@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] morgen: 3.5.9 -> 3.6.3
-Date: Sat, 21 Dec 2024 20:20:33 +0000
-Message-ID: <361802.c2558229573@nixpkgs.nixlore.dev>
-In-Reply-To: <361802@nixpkgs.nixlore.dev>
-References: <361802@nixpkgs.nixlore.dev>
+Subject: Re: saned network daemon non-functional with USB scanner
+Date: Sat, 21 Dec 2024 20:29:04 +0000
+Message-ID: <361981.c2558232042@nixpkgs.nixlore.dev>
+In-Reply-To: <361981@nixpkgs.nixlore.dev>
+References: <361981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361802#issuecomment-2558229573
-X-GitHub-Login: felbinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/361981#issuecomment-2558232042
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You could have just amended your commit and force push it...
+Please test https://github.com/NixOS/nixpkgs/pull/367198
+
+Thank you again for you detailed bug report.

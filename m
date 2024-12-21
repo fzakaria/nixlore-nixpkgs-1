@@ -1,29 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "lucc" <lucc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.picos: fix build
-Date: Sat, 21 Dec 2024 12:56:16 +0000
-Message-ID: <365343.c2558114914@nixpkgs.nixlore.dev>
-In-Reply-To: <365343@nixpkgs.nixlore.dev>
-References: <365343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.standard-mailcap: init at 3.13.0
+Date: Sat, 21 Dec 2024 13:15:09 +0000
+Message-ID: <365443.c2558119788@nixpkgs.nixlore.dev>
+In-Reply-To: <365443@nixpkgs.nixlore.dev>
+References: <365443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365343#issuecomment-2558114914
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365443#issuecomment-2558119788
+X-GitHub-Login: lucc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 365343`
-
----
-### `aarch64-darwin`
-
-  :x: 4 packages failed to build:
-
-- python311Packages.picos
-- python311Packages.picos.dist
-- python312Packages.picos
-- python312Packages.picos.dist
+@dotlambda I tried to address your comments. Do you mind having another look?

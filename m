@@ -1,23 +1,71 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pkgs/top-level/release.nix: enable pkgsLLVM
-Date: Sat, 21 Dec 2024 19:52:13 +0000
-Message-ID: <330567.rc1894679127@nixpkgs.nixlore.dev>
-In-Reply-To: <330567.rc1861307355@nixpkgs.nixlore.dev>
-References: <330567@nixpkgs.nixlore.dev> <330567.rc1861307355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] zig: commonify & bootstrap
+Date: Sat, 21 Dec 2024 21:43:41 +0000
+Message-ID: <331011.c2558248083@nixpkgs.nixlore.dev>
+In-Reply-To: <331011@nixpkgs.nixlore.dev>
+References: <331011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330567#discussion_r1894679127
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331011#issuecomment-2558248083
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/release.nix b/pkgs/top-level/release.nix
-> @@ -339,7 +342,7 @@ let
->        idrisPackages = packagePlatforms pkgs.idrisPackages;
->        agdaPackages = packagePlatforms pkgs.agdaPackages;
->  
-> -      pkgsLLVM.stdenv = [ "x86_64-linux" "aarch64-linux" ];
-> +      pkgsLLVM = packagePlatformsExclude [ "aarch64-darwin" "x86_64-darwin" ] pkgs.pkgsLLVM;
+## `nixpkgs-review` result
 
-Oh lol, I could do `allowBuildingSubpackages` and add that in. If it's off then it masks all `pkgs*` to have Hydra platforms to be empty.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 331011`
+
+---
+### `x86_64-linux`
+
+  :x: 15 packages failed to build:
+
+- backlight-auto
+- blackshades
+- colorstorm
+- cyber
+- dt
+- findup
+- linuxwave
+- pkgsZig.stdenv
+- zig_0_10
+- zig_0_10.doc
+- zig_0_11
+- zig_0_11.doc
+- zig_0_9
+- zig_0_9.doc
+- zon2nix
+
+  :white_check_mark: 28 packages built:
+
+- arocc (aroccPackages.latest)
+- aroccPackages.latest-unwrapped
+- aroccStdenv
+- cargo-lambda
+- cargo-zigbuild
+- clipbuzz
+- emacsPackages.zig-mode
+- glsl_analyzer
+- ly
+- mepo
+- minizign
+- ncdu
+- pkgsArocc.stdenv
+- poop
+- river
+- river.man
+- rivercarro
+- superhtml
+- waylock
+- wayprompt
+- zf
+- zig (zig_0_13)
+- zig.doc (zig_0_13.doc)
+- zigStdenv
+- zig_0_12
+- zig_0_12.doc
+- zls
+- ztags

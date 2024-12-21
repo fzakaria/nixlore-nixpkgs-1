@@ -1,45 +1,64 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "wxt" <3264117476@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rotonda: 0.1.0 -> 0.2.1
-Date: Sat, 21 Dec 2024 05:30:11 +0000
-Message-ID: <367010@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rotonda: 0.1.0 -> 0.2.1
+Date: Sat, 21 Dec 2024 05:30:12 +0000
+Message-ID: <367010.patch.e88c19c65ac4@nixpkgs.nixlore.dev>
+In-Reply-To: <367010@nixpkgs.nixlore.dev>
+References: <367010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367010
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367010/commits/e88c19c65ac4c6112e8075dff55d5c5d05fea9a5
 X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ro/rotonda/package.nix | 22 ++++++++++++++--------
+ 1 file changed, 14 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/367010
-base-commit: dba9da8beb30d2dc8be6549275257616431d4363
+diff --git a/pkgs/by-name/ro/rotonda/package.nix b/pkgs/by-name/ro/rotonda/package.nix
+index 9c3bc5805c98..b5b6af2b74a6 100644
+--- a/pkgs/by-name/ro/rotonda/package.nix
++++ b/pkgs/by-name/ro/rotonda/package.nix
+@@ -2,27 +2,33 @@
+   lib,
+   rustPlatform,
+   fetchFromGitHub,
++  nix-update-script,
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "rotonda";
+-  version = "0.1.0";
++  version = "0.2.1";
+ 
+   src = fetchFromGitHub {
+     owner = "NLnetLabs";
+     repo = "rotonda";
+-    rev = "v${version}";
+-    hash = "sha256-bhuVzoEgDrfj4z2rfD+2agkXKNLZXN/MA+AxmEaeuLk=";
++    tag = "v${version}";
++    hash = "sha256-V/vHWscrajdjOtnfNs3tvGKC1WDNnUQlzHCEDGnjAuc=";
+   };
+ 
+-  cargoHash = "sha256-0i1dFMPNUAMgTdZ+f9fg0DvvhkpCmlPOjYoyFvHT4v4=";
++  doCheck = false;
++  # Test can't be compiled
+ 
+-  meta = with lib; {
++  passthru.updateScript = nix-update-script { };
++
++  cargoHash = "sha256-/9ge2FcCc1t2MP32juMa7yHyeOqhk9e5b5LEgjKryYc=";
++
++  meta = {
+     description = "Rotonda - composable, programmable BGP Engine";
+     homepage = "https://github.com/NLnetLabs/rotonda";
+-    changelog = "https://github.com/NLnetLabs/rotonda/blob/${src.rev}/Changelog.md";
+-    license = licenses.mpl20;
+-    maintainers = with maintainers; [ _0x4A6F ];
++    changelog = "https://github.com/NLnetLabs/rotonda/blob/refs/tags/${src.tag}/Changelog.md";
++    license = lib.licenses.mpl20;
++    maintainers = with lib.maintainers; [ _0x4A6F ];
+     mainProgram = "rotonda";
+   };
+ }

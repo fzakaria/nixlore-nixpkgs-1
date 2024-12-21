@@ -1,17 +1,15 @@
-From: "DavSanchez" <DavSanchez@users.noreply.github.com>
+From: "oluceps" <oluceps@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opentelemetry-collector-builder: 0.115.0 -> 0.116.0
-Date: Sat, 21 Dec 2024 04:08:17 +0000
-Message-ID: <366086.r2518570989@nixpkgs.nixlore.dev>
-In-Reply-To: <366086@nixpkgs.nixlore.dev>
-References: <366086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mieru: 3.7.0 -> 3.9.0
+Date: Sat, 21 Dec 2024 04:42:49 +0000
+Message-ID: <366532.c2557994659@nixpkgs.nixlore.dev>
+In-Reply-To: <366532@nixpkgs.nixlore.dev>
+References: <366532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366086#pullrequestreview-2518570989
-X-GitHub-Login: DavSanchez
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366532#issuecomment-2557994659
+X-GitHub-Login: oluceps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: DavSanchez <DavSanchez@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge

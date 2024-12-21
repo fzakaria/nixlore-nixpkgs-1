@@ -1,15 +1,26 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "lafrenierejm" <lafrenierejm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mieru: 3.7.0 -> 3.9.0
-Date: Sat, 21 Dec 2024 04:43:01 +0000
-Message-ID: <366532.c2557994705@nixpkgs.nixlore.dev>
-In-Reply-To: <366532@nixpkgs.nixlore.dev>
-References: <366532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gh-gei: 1.9.0 -> 1.11.0
+Date: Sat, 21 Dec 2024 05:02:33 +0000
+Message-ID: <366482.c2557999211@nixpkgs.nixlore.dev>
+In-Reply-To: <366482@nixpkgs.nixlore.dev>
+References: <366482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366532#issuecomment-2557994705
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366482#issuecomment-2557999211
+X-GitHub-Login: lafrenierejm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 366482`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gh-gei

@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gh-gei: 1.9.0 -> 1.11.0
-Date: Sat, 21 Dec 2024 09:59:40 +0000
-Message-ID: <366482.c2558070297@nixpkgs.nixlore.dev>
+Date: Sat, 21 Dec 2024 09:59:48 +0000
+Message-ID: <366482.c2558070340@nixpkgs.nixlore.dev>
 In-Reply-To: <366482@nixpkgs.nixlore.dev>
 References: <366482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366482#issuecomment-2558070297
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366482#issuecomment-2558070340
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

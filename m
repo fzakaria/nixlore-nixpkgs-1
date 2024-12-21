@@ -1,24 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "rawkode" <rawkode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gh-gei: 1.9.0 -> 1.11.0
-Date: Sat, 21 Dec 2024 09:59:48 +0000
-Message-ID: <366482.c2558070340@nixpkgs.nixlore.dev>
-In-Reply-To: <366482@nixpkgs.nixlore.dev>
-References: <366482@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_runme:_3.8.3_=E2=86=92_3.10.2?=
+Date: Sat, 21 Dec 2024 10:01:03 +0000
+Message-ID: <366511.rc1894595246@nixpkgs.nixlore.dev>
+In-Reply-To: <366511.rc1894517698@nixpkgs.nixlore.dev>
+References: <366511@nixpkgs.nixlore.dev> <366511.rc1894517698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366482#issuecomment-2558070340
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366511#discussion_r1894595246
+X-GitHub-Login: rawkode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/by-name/ru/runme/package.nix b/pkgs/by-name/ru/runme/package.nix
+> @@ -13,13 +13,13 @@
+> [...]
+>      owner = "stateful";
+>      repo = "runme";
+>      rev = "v${version}";
+> -    hash = "sha256-AnGh1Kg3CV4UkEwZ81QMeIf9whdeCglmCbfp8DC6N30=";
+> +    hash = "sha256-KOEifQZVogw/3jPhm167YIM8PSGIwRhebDua5wRm0ZY=";
+>    };
+>  
+>    vendorHash = "sha256-qOM66jiSjAU5e6eGrM8kgJxWJzxwgHpLadx5pTjNFOs=";
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.11
-git worktree add -d .worktree/backport-366482-to-release-24.11 origin/release-24.11
-cd .worktree/backport-366482-to-release-24.11
-git switch --create backport-366482-to-release-24.11
-git cherry-pick -x d1b63e603c1b2aa288770c3a9085d1fe9df726bb
-```
+Wouldn't it have failed with my local build?

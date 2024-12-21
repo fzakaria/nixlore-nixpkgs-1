@@ -1,51 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] avante-nvim: 0.0.13 -> 0.0.14
-Date: Sat, 21 Dec 2024 21:56:12 +0000
-Message-ID: <367211.c2558250494@nixpkgs.nixlore.dev>
-In-Reply-To: <367211@nixpkgs.nixlore.dev>
-References: <367211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] skypeforlinux: 8.133.0.202 -> 8.134.0.202
+Date: Sat, 21 Dec 2024 21:56:13 +0000
+Message-ID: <367071.c2558250502@nixpkgs.nixlore.dev>
+In-Reply-To: <367071@nixpkgs.nixlore.dev>
+References: <367071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367211#issuecomment-2558250494
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367071#issuecomment-2558250502
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 367211`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- vimPlugins.avante-nvim
-- vimPluginsUpdater
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- vimPlugins.avante-nvim
-- vimPluginsUpdater
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- vimPlugins.avante-nvim
-- vimPluginsUpdater
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- vimPlugins.avante-nvim
-- vimPluginsUpdater
+Merge completed (#306934)

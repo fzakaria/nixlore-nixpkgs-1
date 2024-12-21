@@ -1,40 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pur: 7.3.2 -> 7.3.3
-Date: Sat, 21 Dec 2024 05:58:29 +0000
-Message-ID: <367014.patch.57c0e8a65c3c@nixpkgs.nixlore.dev>
-In-Reply-To: <367014@nixpkgs.nixlore.dev>
-References: <367014@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] python312Packages.nimfa: fix build
+Date: Sat, 21 Dec 2024 06:00:24 +0000
+Message-ID: <367015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367014/commits/57c0e8a65c3c22ad79e477362eb9d5798b1c78b8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367015
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pu/pur/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #363065.
 
-diff --git a/pkgs/by-name/pu/pur/package.nix b/pkgs/by-name/pu/pur/package.nix
-index d482cf0bc7a6..bd14c61b7df8 100644
---- a/pkgs/by-name/pu/pur/package.nix
-+++ b/pkgs/by-name/pu/pur/package.nix
-@@ -6,14 +6,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "pur";
--  version = "7.3.2";
-+  version = "7.3.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "alanhamlett";
-     repo = "pip-update-requirements";
--    rev = "refs/tags/${version}";
--    hash = "sha256-XLI9U9ej3+tS0zzmCDGwZ0pAb3mKnrqBtm90f5N6rMw=";
-+    tag = version;
-+    hash = "sha256-zSEzYYpDmu3fennTZNvQjAoMekzxoMDUEqvSjN6hNUk=";
-   };
- 
-   build-system = with python3.pkgs; [
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/367015
+base-commit: 1c6e20d41d6a9c1d737945962160e8571df55daa

@@ -1,15 +1,27 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] haskell.compiler.ghc912: init at 9.12.1
-Date: Sat, 21 Dec 2024 19:50:42 +0000
-Message-ID: <366815.closed.1734810642@nixpkgs.nixlore.dev>
-In-Reply-To: <366815@nixpkgs.nixlore.dev>
-References: <366815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] supergee: init at 0-unstable-2023-11-21
+Date: Sat, 21 Dec 2024 19:55:31 +0000
+Message-ID: <367050.rc1894679552@nixpkgs.nixlore.dev>
+In-Reply-To: <367050.patch.a8fe4730e372@nixpkgs.nixlore.dev>
+References: <367050@nixpkgs.nixlore.dev> <367050.patch.a8fe4730e372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366815
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367050#discussion_r1894679552
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/su/supergee/package.nix b/pkgs/by-name/su/supergee/package.nix
+> @@ -0,0 +1,80 @@
+> [...]
+> +
+> +  postPatch = ''
+> +    substituteInPlace BeetService.vala \
+> +      --replace-fail '"beet"' '"${lib.getExe beets}"'
+> +  '';
+> +
+> +  preConfigure = ''
+> +    runHook preBuild
+
+this runHook should only be used in buildPhase

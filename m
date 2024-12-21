@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpufetch: init at 0.25
-Date: Sat, 21 Dec 2024 06:55:58 +0000
-Message-ID: <366983.c2558026934@nixpkgs.nixlore.dev>
-In-Reply-To: <366983@nixpkgs.nixlore.dev>
-References: <366983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] peakperf: init at 1.17-unstable-2024-10-07
+Date: Sat, 21 Dec 2024 06:55:59 +0000
+Message-ID: <366989.c2558026938@nixpkgs.nixlore.dev>
+In-Reply-To: <366989@nixpkgs.nixlore.dev>
+References: <366989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366983#issuecomment-2558026934
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366989#issuecomment-2558026938
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

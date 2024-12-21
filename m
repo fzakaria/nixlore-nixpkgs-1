@@ -1,28 +1,27 @@
-From: "bramd" <bramd@users.noreply.github.com>
+From: "pwnwriter" <pwnwriter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brltty: 6.6 -> 6.7
-Date: Sat, 21 Dec 2024 22:04:28 +0000
-Message-ID: <366967.c2558252097@nixpkgs.nixlore.dev>
-In-Reply-To: <366967@nixpkgs.nixlore.dev>
-References: <366967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] rwalk: init at 0.9.0
+Date: Sat, 21 Dec 2024 22:04:52 +0000
+Message-ID: <366586.rc1894694486@nixpkgs.nixlore.dev>
+In-Reply-To: <366586.rc1893248551@nixpkgs.nixlore.dev>
+References: <366586@nixpkgs.nixlore.dev> <366586.rc1893248551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366967#issuecomment-2558252097
-X-GitHub-Login: bramd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366586#discussion_r1894694486
+X-GitHub-Login: pwnwriter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/rw/rwalk/package.nix b/pkgs/by-name/rw/rwalk/package.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "rwalk";
+> +  version = "0.8.7";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "cestef";
+> +    repo = "rwalk";
+> +    rev = "v${version}";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 366967`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- brltty
-- orca
-- pantheon.elementary-session-settings
+Awesome 🎉

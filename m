@@ -1,40 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "stv0g" <stv0g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.pyvicare: 2.38.0 -> 2.39.1
-Date: Sat, 21 Dec 2024 09:57:08 +0000
-Message-ID: <367054.patch.71f46a72c95f@nixpkgs.nixlore.dev>
-In-Reply-To: <367054@nixpkgs.nixlore.dev>
-References: <367054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ppp: adopt, cleanups, add systemd sd-notify & PAM support
+Date: Sat, 21 Dec 2024 10:02:15 +0000
+Message-ID: <366940.c2558070975@nixpkgs.nixlore.dev>
+In-Reply-To: <366940@nixpkgs.nixlore.dev>
+References: <366940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367054/commits/71f46a72c95fbebb747310a2f68d4da0cad0d752
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366940#issuecomment-2558070975
+X-GitHub-Login: stv0g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyvicare/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> Looks like module adoption is using `pkgs` outside of the scope called with this parameter?
 
-diff --git a/pkgs/development/python-modules/pyvicare/default.nix b/pkgs/development/python-modules/pyvicare/default.nix
-index c292d4f03ae8..bf4e1b4e99ff 100644
---- a/pkgs/development/python-modules/pyvicare/default.nix
-+++ b/pkgs/development/python-modules/pyvicare/default.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage rec {
-   pname = "pyvicare";
--  version = "2.38.0";
-+  version = "2.39.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "openviess";
-     repo = "PyViCare";
--    rev = "refs/tags/${version}";
--    hash = "sha256-LxQaqT4NwJxyyZ3XB14DPM8ASqem3Yb7J7HLswZ8bE4=";
-+    tag = version;
-+    hash = "sha256-gD6eLhng8oUmXPHOwYZoyLRpMQBgH0xbopaVJ6qJQsg=";
-   };
- 
-   postPatch = ''
+Sorry, I should have tested the NixOS test locally. It now passed on `aarch64-linux`.

@@ -1,29 +1,15 @@
-From: "IncredibleLaser" <IncredibleLaser@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] managarr: init at v0.4.2
-Date: Sat, 21 Dec 2024 14:46:48 +0000
-Message-ID: <367042.rc1894640996@nixpkgs.nixlore.dev>
-In-Reply-To: <367042.rc1894603917@nixpkgs.nixlore.dev>
-References: <367042@nixpkgs.nixlore.dev> <367042.rc1894603917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-repo: 2.49.3 -> 2.50.1
+Date: Sat, 21 Dec 2024 14:46:56 +0000
+Message-ID: <366925.merged.1734792416@nixpkgs.nixlore.dev>
+In-Reply-To: <366925@nixpkgs.nixlore.dev>
+References: <366925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367042#discussion_r1894640996
-X-GitHub-Login: IncredibleLaser
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366925
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/managarr/package.nix b/pkgs/by-name/ma/managarr/package.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +  version = "0.4.2";
-> +in
-> +
-> +rustPlatform.buildRustPackage {
-> +  inherit pname version;
-> +  src = fetchFromGitHub {
-> +    owner = "Dark-Alex-17";
-> +    repo = pname;
-
-Thanks for the explanation. I have changed it to the fixed string.
-
-I have also included the update script and squashed all commits into one. Not sure setting the script explicitly is necessary, the information is a bit sparse.
+Merged into master as 109023baa3288c24fdeae1952c0e6245c8dde6d0.

@@ -1,41 +1,21 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] elixir_1_18: init at 1.18.0
-Date: Sat, 21 Dec 2024 12:09:46 +0000
-Message-ID: <366645.c2558098533@nixpkgs.nixlore.dev>
-In-Reply-To: <366645@nixpkgs.nixlore.dev>
-References: <366645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsite: 0-unstable-2024-12-09 -> 0-unstable-2024-12-16
+Date: Sat, 21 Dec 2024 12:29:05 +0000
+Message-ID: <366894.r2518644534@nixpkgs.nixlore.dev>
+In-Reply-To: <366894@nixpkgs.nixlore.dev>
+References: <366894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366645#issuecomment-2558098533
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366894#pullrequestreview-2518644534
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+tested locally
 
-Command: `nixpkgs-review pr 366645`
+@NixOS/nixpkgs-merge-bot merge
 
----
-### `x86_64-linux`
-
-  :x: 6 packages failed to build:
-
-- erlang_27
-- gleam
-- next-ls
-- rabbitmq-server
-- rabbitmq-server.doc
-- rabbitmq-server.man
-
-  :white_check_mark: 7 packages built:
-
-- elixir (elixir_1_18)
-- elixir-ls
-- ex_doc
-- lexical
-- mix2nix
-- protoc-gen-elixir
-- sonic-pi
+Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>

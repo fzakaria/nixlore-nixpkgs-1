@@ -1,24 +1,29 @@
-From: "Gabriella439" <Gabriella439@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python312Packages.mlx: upgrade and fix build
-Date: Sat, 21 Dec 2024 20:23:10 +0000
-Message-ID: <367011.rc1894682805@nixpkgs.nixlore.dev>
-In-Reply-To: <367011.rc1894673101@nixpkgs.nixlore.dev>
-References: <367011@nixpkgs.nixlore.dev> <367011.rc1894673101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tlm: init at unstable
+Date: Sat, 21 Dec 2024 20:23:29 +0000
+Message-ID: <366952.rc1894682854@nixpkgs.nixlore.dev>
+In-Reply-To: <366952.patch.67146764bb1d@nixpkgs.nixlore.dev>
+References: <366952@nixpkgs.nixlore.dev> <366952.patch.67146764bb1d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367011#discussion_r1894682805
-X-GitHub-Login: Gabriella439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366952#discussion_r1894682854
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/openmpi/package.nix b/pkgs/by-name/op/openmpi/package.nix
-> @@ -26,6 +26,7 @@
->    cudaPackages,
->    # Enable the Sun Grid Engine bindings
->    enableSGE ? false,
-> +  enablePRRTE ? true,
+> diff --git a/pkgs/by-name/tl/tlm/package.nix b/pkgs/by-name/tl/tlm/package.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +  lib,
+> +  fetchFromGitHub,
+> +  buildGoModule,
+> +  ollamaVariant ? pkgs.ollama,
+> +}:
+> +
+> +buildGoModule {
+> +  name = "tlm";
 
-Also, to clarify: `mlx` does depend on `prrte` being enabled in order to make of use `openmpi`
+Missing version
 
-Without this configure flag enabled, `openmpi` doesn't build and install the `mpirun` executable, which causes the downstream `mlx` build to fail to configure MPI because it can't find the `mpirun` executable.
+You can use a rev of a slightly older version, make it build then run that script in `maintainers/scripts/update.nix` to update this package

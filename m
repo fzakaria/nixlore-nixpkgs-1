@@ -1,46 +1,33 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] lib2geom: Switch to finalAttrs
-Date: Sat, 21 Dec 2024 17:47:40 +0000
-Message-ID: <367171.patch.87251ce42c6e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] lib2geom: Explicitly disable `doCheck` when cross-compiling
+Date: Sat, 21 Dec 2024 17:47:41 +0000
+Message-ID: <367171.patch.18a46ed9ec43@nixpkgs.nixlore.dev>
 In-Reply-To: <367171@nixpkgs.nixlore.dev>
 References: <367171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367171/commits/87251ce42c6e4bc7f09ad799c499f2ebf8daecd3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367171/commits/18a46ed9ec43b8ca10c86f43217218fc001d3b3a
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Avoid `doCheck = true` since `makeDerivation` will force-disable it when cross-compiling
+(d834ba6654fc5fa79c6cc8b0d5cdaa5d8f85fd0e) in a way that is not reflected in `finalAttrs`.
 ---
- pkgs/by-name/li/lib2geom/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/li/lib2geom/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/li/lib2geom/package.nix b/pkgs/by-name/li/lib2geom/package.nix
-index 8e86b6e87f2a..25275f714958 100644
+index 25275f714958..58d8863cb30b 100644
 --- a/pkgs/by-name/li/lib2geom/package.nix
 +++ b/pkgs/by-name/li/lib2geom/package.nix
-@@ -13,7 +13,7 @@
-   lib,
- }:
+@@ -48,7 +48,7 @@ stdenv.mkDerivation (finalAttrs: {
+     "-D2GEOM_BUILD_SHARED=ON"
+   ];
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "lib2geom";
-   version = "1.4";
+-  doCheck = true;
++  doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
  
-@@ -25,7 +25,7 @@ stdenv.mkDerivation rec {
-   src = fetchFromGitLab {
-     owner = "inkscape";
-     repo = "lib2geom";
--    rev = "refs/tags/${version}";
-+    rev = "refs/tags/${finalAttrs.version}";
-     hash = "sha256-kbcnefzNhUj/ZKZaB9r19bpI68vxUKOLVAwUXSr/zz0=";
-   };
- 
-@@ -92,4 +92,4 @@ stdenv.mkDerivation rec {
-     maintainers = with maintainers; [ jtojnar ];
-     platforms = platforms.unix;
-   };
--}
-+})
+   # TODO: Update cmake hook to make it simpler to selectively disable cmake tests: #113829
+   checkPhase =

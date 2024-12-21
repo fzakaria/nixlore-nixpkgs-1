@@ -1,24 +1,47 @@
-From: "genga898" <genga898@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: gauntlet
-Date: Sat, 21 Dec 2024 06:41:54 +0000
-Message-ID: <364534.c2558023838@nixpkgs.nixlore.dev>
-In-Reply-To: <364534@nixpkgs.nixlore.dev>
-References: <364534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opener: init at 0.1.5
+Date: Sat, 21 Dec 2024 08:08:45 +0000
+Message-ID: <364141.c2558044279@nixpkgs.nixlore.dev>
+In-Reply-To: <364141@nixpkgs.nixlore.dev>
+References: <364141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/364534#issuecomment-2558023838
-X-GitHub-Login: genga898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364141#issuecomment-2558044279
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@schradert I get this error continously when trying to add it through flakes 
-```nix
-warning: Git tree '/home/genga/nix_config' is dirty
-building the system configuration...
-warning: Git tree '/home/genga/nix_config' is dirty
-error (ignored): error: opening directory '"/tmp/nix-build-gauntlet-v11-npm-deps.drv-1"': Too many open files
-error (ignored): error: opening directory '"/nix/store/dhxc4j1nmc6hm4yqv65hlxw4lq7kddnw-gauntlet-v11-npm-deps.drv.chroot"': Too many open files
-error: opening directory '"/nix/store/dw0hnr2gsxgaasaf1pd3m81njvkz3wfb-ttf-parser-0.25.1"': Too many open files
-```
-Don't really know what the issue is.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 364141`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- opener
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- opener
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- opener
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- opener

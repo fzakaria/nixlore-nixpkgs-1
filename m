@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] s7: 11.2-unstable-2024-12-10 -> 11.2-unstable-2024-12-19
-Date: Sat, 21 Dec 2024 11:11:41 +0000
-Message-ID: <367037.c2558086026@nixpkgs.nixlore.dev>
-In-Reply-To: <367037@nixpkgs.nixlore.dev>
-References: <367037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitleaks: 8.21.2 -> 8.21.3
+Date: Sat, 21 Dec 2024 11:14:07 +0000
+Message-ID: <366846.c2558086535@nixpkgs.nixlore.dev>
+In-Reply-To: <366846@nixpkgs.nixlore.dev>
+References: <366846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367037#issuecomment-2558086026
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366846#issuecomment-2558086535
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+surpressed by https://github.com/NixOS/nixpkgs/pull/367066

@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.autologging: remove
-Date: Wed, 18 Dec 2024 15:17:51 +0000
-Message-ID: <334234.closed.1734535071@nixpkgs.nixlore.dev>
-In-Reply-To: <334234@nixpkgs.nixlore.dev>
-References: <334234@nixpkgs.nixlore.dev>
+Subject: Re: Package request: opener
+Date: Sat, 21 Dec 2024 08:54:13 +0000
+Message-ID: <334106.closed.1734771253@nixpkgs.nixlore.dev>
+In-Reply-To: <334106@nixpkgs.nixlore.dev>
+References: <334106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334234
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334106
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.

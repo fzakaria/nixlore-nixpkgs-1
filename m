@@ -1,15 +1,24 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] php83: 8.3.14 -> 8.3.15
-Date: Sat, 21 Dec 2024 17:31:35 +0000
-Message-ID: <367151.merged.1734802295@nixpkgs.nixlore.dev>
+Date: Sat, 21 Dec 2024 17:32:09 +0000
+Message-ID: <367151.c2558181922@nixpkgs.nixlore.dev>
 In-Reply-To: <367151@nixpkgs.nixlore.dev>
 References: <367151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367151
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367151#issuecomment-2558181922
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a412b23486c7e595455ed4b583f48299d0f50e46.
+Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.05
+git worktree add -d .worktree/backport-367151-to-release-24.05 origin/release-24.05
+cd .worktree/backport-367151-to-release-24.05
+git switch --create backport-367151-to-release-24.05
+git cherry-pick -x 1f57576570725394c1f22eec4ec863338b426202
+```

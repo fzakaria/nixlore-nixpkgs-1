@@ -1,569 +1,191 @@
 From: "r-vdp" <ramses@well-founded.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/13] fish: use finalAttrs.finalPackage
-Date: Sat, 21 Dec 2024 22:39:04 +0000
-Message-ID: <367229.patch.98ca712b8aca@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/13] fish: add patch to fix kitty build
+Date: Sat, 21 Dec 2024 22:39:05 +0000
+Message-ID: <367229.patch.248b27a56bd2@nixpkgs.nixlore.dev>
 In-Reply-To: <367229@nixpkgs.nixlore.dev>
 References: <367229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367229/commits/98ca712b8aca3d7673bf18b0e5b643f8ae80a1ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367229/commits/248b27a56bd2f96ffe32bb830a983c974add2e2a
 X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fi/fish/package.nix | 526 +++++++++++++++----------------
- 1 file changed, 262 insertions(+), 264 deletions(-)
+ pkgs/by-name/fi/fish/osc_133.patch       | 58 +++++++++++++++++
+ pkgs/by-name/fi/fish/package.nix         |  6 ++
+ pkgs/by-name/fi/fish/reduce_writes.patch | 82 ++++++++++++++++++++++++
+ 3 files changed, 146 insertions(+)
+ create mode 100644 pkgs/by-name/fi/fish/osc_133.patch
+ create mode 100644 pkgs/by-name/fi/fish/reduce_writes.patch
 
+diff --git a/pkgs/by-name/fi/fish/osc_133.patch b/pkgs/by-name/fi/fish/osc_133.patch
+new file mode 100644
+index 000000000000..2a79e45cdde9
+--- /dev/null
++++ b/pkgs/by-name/fi/fish/osc_133.patch
+@@ -0,0 +1,58 @@
++commit 1a219776a9a9487828a6cb3f2b9581afb308d4fb
++Author: Johannes Altmanninger <aclopte@gmail.com>
++Date:   Mon Mar 3 10:37:49 2025 +0100
++
++    Add the commandline to the OSC 133 command start
++    
++    Given
++    
++            $ cat ~/.config/kitty/kitty.conf
++            notify_on_cmd_finish unfocused 0.1 command notify-send "job finished with status: %s" %c
++    
++    kitty will send a notification whenever a long-running (>.1s) foreground
++    command finishes while kitty is not focused.
++    
++    The %c placeholder will be replaced by the commandline.
++    
++    This is passed via the OSC 133 command start marker, kitty's fish shell
++    integration.
++    
++    That integration has been disabled for fish 4.0.0 because it's no longer
++    necessary since fish already prints OSC 133. But we missed the parameter for
++    the command string. Fix it.  (It's debatable whether the shell or the terminal
++    should provide this feature but I think we should fix this regression?)
++    
++    Closes #11203
++    
++    See https://github.com/kovidgoyal/kitty/issues/8385#issuecomment-2692659161
++    
++    (cherry picked from commit 4378e73fc746b539c851c22800b42fdfeb1a1964)
++
++diff --git a/src/reader.rs b/src/reader.rs
++index 46f68d8c4..5f68ac57d 100644
++--- a/src/reader.rs
+++++ b/src/reader.rs
++@@ -88,6 +88,7 @@ use crate::libc::MB_CUR_MAX;
++ use crate::nix::isatty;
++ use crate::operation_context::{get_bg_context, OperationContext};
++ use crate::output::parse_color;
+++use crate::output::BufferedOuputter;
++ use crate::output::Outputter;
++ use crate::pager::{PageRendering, Pager, SelectionMotion};
++ use crate::panic::AT_EXIT;
++@@ -650,8 +651,13 @@ fn read_i(parser: &Parser) -> i32 {
++         data.command_line.clear();
++         data.update_buff_pos(EditableLineTag::Commandline, None);
++         data.command_line_changed(EditableLineTag::Commandline);
++-        // OSC 133 End of command
++-        data.screen.write_bytes(b"\x1b]133;C\x07");
+++        // OSC 133 "Command start"
+++        write!(
+++            BufferedOuputter::new(&mut Outputter::stdoutput().borrow_mut()),
+++            "\x1b]133;C;cmdline_url={}\x07",
+++            escape_string(&command, EscapeStringStyle::Url),
+++        )
+++        .unwrap();
++         event::fire_generic(parser, L!("fish_preexec").to_owned(), vec![command.clone()]);
++         let eval_res = reader_run_command(parser, &command);
++         signal_clear_cancel();
 diff --git a/pkgs/by-name/fi/fish/package.nix b/pkgs/by-name/fi/fish/package.nix
-index 894c1745046e..0ae9963d571a 100644
+index 0ae9963d571a..f2fd420e87f0 100644
 --- a/pkgs/by-name/fi/fish/package.nix
 +++ b/pkgs/by-name/fi/fish/package.nix
-@@ -148,284 +148,282 @@ let
-       test $fenv_status -eq 0
-     end # fenv
-   '';
-+in
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "fish";
-+  version = "4.0.0";
+@@ -187,6 +187,12 @@ stdenv.mkDerivation (finalAttrs: {
+     # * <https://github.com/LnL7/nix-darwin/issues/122>
+     # * <https://github.com/fish-shell/fish-shell/issues/7142>
+     ./nix-darwin-path.patch
 +
-+  src = fetchFromGitHub {
-+    owner = "fish-shell";
-+    repo = "fish-shell";
-+    tag = finalAttrs.version;
-+    hash = "sha256-BLbL5Tj3FQQCOeX5TWXMaxCpvdzZtKe5dDQi66uU/BM=";
-+  };
-+
-+  env = {
-+    FISH_BUILD_VERSION = finalAttrs.version;
-+    # Skip tests that are known to be flaky in CI
-+    CI = 1;
-+  };
-+
-+  cargoDeps = rustPlatform.fetchCargoVendor {
-+    inherit (finalAttrs) src;
-+    hash = "sha256-j1HCj1iZ5ZV8nfMmJq5ggPD4s+5V8IretDdoz+G3wWU=";
-+  };
-+
-+  patches = [
-+    # This test fails if the nix sandbox gets created on a filesystem that's
-+    # mounted with the nosuid option.
-+    ./disable_suid_test.patch
-+
-+    # We don’t want to run `/usr/libexec/path_helper` on nix-darwin,
-+    # as it pulls in paths not tracked in the system configuration
-+    # and messes up the order of `$PATH`. Upstream are unfortunately
-+    # unwilling to accept a change for this and have recommended that
-+    # it should be a distro‐specific patch instead.
-+    #
-+    # See:
-+    #
-+    # * <https://github.com/LnL7/nix-darwin/issues/122>
-+    # * <https://github.com/fish-shell/fish-shell/issues/7142>
-+    ./nix-darwin-path.patch
-+  ];
-+
-+  # Fix FHS paths in tests
-+  postPatch =
-+    ''
-+      substituteInPlace src/builtins/tests/test_tests.rs \
-+        --replace-fail '"/bin/ls"' '"${lib.getExe' coreutils "ls"}"'
-+
-+      substituteInPlace src/tests/highlight.rs \
-+        --replace-fail '"/bin/echo"' '"${lib.getExe' coreutils "echo"}"' \
-+        --replace-fail '"/bin/c"' '"${lib.getExe' coreutils "c"}"' \
-+        --replace-fail '"/bin/ca"' '"${lib.getExe' coreutils "ca"}"' \
-+        --replace-fail '/usr' '/'
-+
-+      substituteInPlace tests/checks/cd.fish \
-+        --replace-fail '/bin/pwd' '${lib.getExe' coreutils "pwd"}'
-+
-+      substituteInPlace tests/checks/redirect.fish \
-+        --replace-fail '/bin/echo' '${lib.getExe' coreutils "echo"}'
-+
-+      substituteInPlace tests/checks/vars_as_commands.fish \
-+        --replace-fail '/usr/bin' '${coreutils}/bin'
-+
-+      substituteInPlace tests/checks/jobs.fish \
-+        --replace-fail 'ps -o' '${lib.getExe' procps "ps"} -o' \
-+        --replace-fail '/bin/echo' '${lib.getExe' coreutils "echo"}'
-+
-+      substituteInPlace tests/checks/job-control-noninteractive.fish \
-+        --replace-fail '/bin/echo' '${lib.getExe' coreutils "echo"}'
-+
-+      substituteInPlace tests/checks/complete.fish \
-+        --replace-fail '/bin/ls' '${lib.getExe' coreutils "ls"}'
-+
-+      # Several pexpect tests are flaky
-+      # See https://github.com/fish-shell/fish-shell/issues/8789
-+      rm tests/pexpects/exit_handlers.py
-+      rm tests/pexpects/private_mode.py
-+      rm tests/pexpects/history.py
-+    ''
-+    + lib.optionalString stdenv.hostPlatform.isDarwin ''
-+      # Tests use pkill/pgrep which are currently not built on Darwin
-+      # See https://github.com/NixOS/nixpkgs/pull/103180
-+      # and https://github.com/NixOS/nixpkgs/issues/141157
-+      rm tests/pexpects/exit.py
-+      rm tests/pexpects/job_summary.py
-+      rm tests/pexpects/signals.py
-+      rm tests/pexpects/fg.py
-+    ''
-+    + lib.optionalString stdenv.hostPlatform.isAarch64 ''
-+      # This test seems to consistently fail on aarch64
-+      rm tests/checks/cd.fish
-+    '';
++    # Fixes a build issue in kitty, see https://github.com/fish-shell/fish-shell/commit/97f0809b62a1fa77df1b9fcbbfe623b6187b5013
++    # The first patch is needed since it introduces the BufferedOutputter type that's
++    # used by the second one.
++    ./reduce_writes.patch
++    ./osc_133.patch
+   ];
  
--  fish = stdenv.mkDerivation (finalAttrs: {
--    pname = "fish";
--    version = "4.0.0";
--
--    src = fetchFromGitHub {
--      owner = "fish-shell";
--      repo = "fish-shell";
--      tag = finalAttrs.version;
--      hash = "sha256-BLbL5Tj3FQQCOeX5TWXMaxCpvdzZtKe5dDQi66uU/BM=";
--    };
--
--    env = {
--      FISH_BUILD_VERSION = finalAttrs.version;
--      # Skip tests that are known to be flaky in CI
--      CI = 1;
--    };
--
--    cargoDeps = rustPlatform.fetchCargoVendor {
--      inherit (finalAttrs) src;
--      hash = "sha256-j1HCj1iZ5ZV8nfMmJq5ggPD4s+5V8IretDdoz+G3wWU=";
--    };
-+  outputs = [
-+    "out"
-+    "doc"
-+  ];
+   # Fix FHS paths in tests
+diff --git a/pkgs/by-name/fi/fish/reduce_writes.patch b/pkgs/by-name/fi/fish/reduce_writes.patch
+new file mode 100644
+index 000000000000..4dca95af9d9a
+--- /dev/null
++++ b/pkgs/by-name/fi/fish/reduce_writes.patch
+@@ -0,0 +1,82 @@
++commit 780541aa2509e6020ffbb6359e412c66eeca03dd
++Author: Johannes Altmanninger <aclopte@gmail.com>
++Date:   Mon Mar 3 10:37:49 2025 +0100
 +
-+  strictDeps = true;
++    Try to reduce write(3) calls for OSC 133 prompt markers
++    
++    Something like
++    
++            write!(f, "foo{}bar", ...)
++    
++    seems to call f.write_str() thrice.
++    
++    Splitting a single OSC 133 command into three calls to write(3) might result in
++    odd situations if one of them fails. Let's try to do it in one in most cases.
++    
++    Add a new buffered output type that can be used with write!(). This is
++    somewhat redundant given that we have scoped_buffer().  While at it, remove
++    the confused error handling.  This doesn't fail unless we are OOM (and this
++    new type makes that more obvious).
++    
++    (cherry picked from commit e5e932e97082ce9079a8d6e665839c5bfd875049)
 +
-+  nativeBuildInputs = [
-+    cargo
-+    cmake
-+    gettext
-+    ninja
-+    pkg-config
-+    rustc
-+    rustPlatform.cargoSetupHook
-+    # Avoid warnings when building the manpages about HOME not being writable
-+    writableTmpDirAsHomeHook
-+  ];
-+
-+  buildInputs = [
-+    libiconv
-+    pcre2
-+  ];
-+
-+  cmakeFlags =
-+    [
-+      "-DCMAKE_INSTALL_DOCDIR=${placeholder "doc"}/share/doc/fish"
-+    ]
-+    ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+      "-DMAC_CODESIGN_ID=OFF"
-+    ];
- 
--    patches = [
--      # This test fails if the nix sandbox gets created on a filesystem that's
--      # mounted with the nosuid option.
--      ./disable_suid_test.patch
-+  # Fish’s test suite needs to be able to look up process information and send signals.
-+  sandboxProfile = lib.optionalString stdenv.hostPlatform.isDarwin ''
-+    (allow mach-lookup mach-task-name)
-+    (allow signal (target children))
-+  '';
- 
--      # We don’t want to run `/usr/libexec/path_helper` on nix-darwin,
--      # as it pulls in paths not tracked in the system configuration
--      # and messes up the order of `$PATH`. Upstream are unfortunately
--      # unwilling to accept a change for this and have recommended that
--      # it should be a distro‐specific patch instead.
--      #
--      # See:
--      #
--      # * <https://github.com/LnL7/nix-darwin/issues/122>
--      # * <https://github.com/fish-shell/fish-shell/issues/7142>
--      ./nix-darwin-path.patch
--    ];
-+  # The optional string is kind of an inelegant way to get fish to cross compile.
-+  # Fish needs coreutils as a runtime dependency, and it gets put into
-+  # CMAKE_PREFIX_PATH, which cmake uses to look up build time programs, so it
-+  # was clobbering the PATH. It probably needs to be fixed at a lower level.
-+  preConfigure =
-+    ''
-+      patchShebangs ./build_tools/git_version_gen.sh
-+      patchShebangs ./tests/test_driver.py
-+    ''
-+    + lib.optionalString (stdenv.hostPlatform != stdenv.buildPlatform) ''
-+      export CMAKE_PREFIX_PATH=
-+    '';
- 
--    # Fix FHS paths in tests
--    postPatch =
--      ''
--        substituteInPlace src/builtins/tests/test_tests.rs \
--          --replace-fail '"/bin/ls"' '"${lib.getExe' coreutils "ls"}"'
--
--        substituteInPlace src/tests/highlight.rs \
--          --replace-fail '"/bin/echo"' '"${lib.getExe' coreutils "echo"}"' \
--          --replace-fail '"/bin/c"' '"${lib.getExe' coreutils "c"}"' \
--          --replace-fail '"/bin/ca"' '"${lib.getExe' coreutils "ca"}"' \
--          --replace-fail '/usr' '/'
--
--        substituteInPlace tests/checks/cd.fish \
--          --replace-fail '/bin/pwd' '${lib.getExe' coreutils "pwd"}'
--
--        substituteInPlace tests/checks/redirect.fish \
--          --replace-fail '/bin/echo' '${lib.getExe' coreutils "echo"}'
--
--        substituteInPlace tests/checks/vars_as_commands.fish \
--          --replace-fail '/usr/bin' '${coreutils}/bin'
--
--        substituteInPlace tests/checks/jobs.fish \
--          --replace-fail 'ps -o' '${lib.getExe' procps "ps"} -o' \
--          --replace-fail '/bin/echo' '${lib.getExe' coreutils "echo"}'
--
--        substituteInPlace tests/checks/job-control-noninteractive.fish \
--          --replace-fail '/bin/echo' '${lib.getExe' coreutils "echo"}'
--
--        substituteInPlace tests/checks/complete.fish \
--          --replace-fail '/bin/ls' '${lib.getExe' coreutils "ls"}'
--
--        # Several pexpect tests are flaky
--        # See https://github.com/fish-shell/fish-shell/issues/8789
--        rm tests/pexpects/exit_handlers.py
--        rm tests/pexpects/private_mode.py
--        rm tests/pexpects/history.py
--      ''
--      + lib.optionalString stdenv.hostPlatform.isDarwin ''
--        # Tests use pkill/pgrep which are currently not built on Darwin
--        # See https://github.com/NixOS/nixpkgs/pull/103180
--        # and https://github.com/NixOS/nixpkgs/issues/141157
--        rm tests/pexpects/exit.py
--        rm tests/pexpects/job_summary.py
--        rm tests/pexpects/signals.py
--        rm tests/pexpects/fg.py
--      ''
--      + lib.optionalString stdenv.hostPlatform.isAarch64 ''
--        # This test seems to consistently fail on aarch64
--        rm tests/checks/cd.fish
--      '';
--
--    outputs = [
--      "out"
--      "doc"
--    ];
-+  # Required binaries during execution
-+  propagatedBuildInputs = [
-+    coreutils
-+    gnugrep
-+    gnused
-+    groff
-+    gettext
-+  ] ++ lib.optional (!stdenv.hostPlatform.isDarwin) man-db;
- 
--    strictDeps = true;
--
--    nativeBuildInputs = [
--      cargo
--      cmake
--      gettext
--      ninja
--      pkg-config
--      rustc
--      rustPlatform.cargoSetupHook
--      # Avoid warnings when building the manpages about HOME not being writable
--      writableTmpDirAsHomeHook
--    ];
-+  doCheck = true;
- 
--    buildInputs = [
--      libiconv
--      pcre2
-+  nativeCheckInputs =
-+    [
-+      coreutils
-+      glibcLocales
-+      (python3.withPackages (ps: [ ps.pexpect ]))
-+      procps
-+      sphinx
-+    ]
-+    ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+      # For the getconf command, used in default-setup-path.fish
-+      darwin.system_cmds
-     ];
- 
--    cmakeFlags =
--      [
--        "-DCMAKE_INSTALL_DOCDIR=${placeholder "doc"}/share/doc/fish"
--      ]
--      ++ lib.optionals stdenv.hostPlatform.isDarwin [
--        "-DMAC_CODESIGN_ID=OFF"
--      ];
--
--    # Fish’s test suite needs to be able to look up process information and send signals.
--    sandboxProfile = lib.optionalString stdenv.hostPlatform.isDarwin ''
--      (allow mach-lookup mach-task-name)
--      (allow signal (target children))
--    '';
-+  checkTarget = "fish_run_tests";
-+  preCheck = ''
-+    export TERMINFO="${ncurses}/share/terminfo"
-+  '';
- 
--    # The optional string is kind of an inelegant way to get fish to cross compile.
--    # Fish needs coreutils as a runtime dependency, and it gets put into
--    # CMAKE_PREFIX_PATH, which cmake uses to look up build time programs, so it
--    # was clobbering the PATH. It probably needs to be fixed at a lower level.
--    preConfigure =
--      ''
--        patchShebangs ./build_tools/git_version_gen.sh
--        patchShebangs ./tests/test_driver.py
--      ''
--      + lib.optionalString (stdenv.hostPlatform != stdenv.buildPlatform) ''
--        export CMAKE_PREFIX_PATH=
--      '';
--
--    # Required binaries during execution
--    propagatedBuildInputs = [
--      coreutils
--      gnugrep
--      gnused
--      groff
--      gettext
--    ] ++ lib.optional (!stdenv.hostPlatform.isDarwin) man-db;
--
--    doCheck = true;
--
--    nativeCheckInputs =
--      [
--        coreutils
--        glibcLocales
--        (python3.withPackages (ps: [ ps.pexpect ]))
--        procps
--        sphinx
--      ]
--      ++ lib.optionals stdenv.hostPlatform.isDarwin [
--        # For the getconf command, used in default-setup-path.fish
--        darwin.system_cmds
--      ];
--
--    checkTarget = "fish_run_tests";
--    preCheck = ''
--      export TERMINFO="${ncurses}/share/terminfo"
--    '';
-+  nativeInstallCheckInputs = [
-+    versionCheckHook
-+  ];
-+  versionCheckProgramArg = [ "--version" ];
-+  doInstallCheck = true;
- 
--    nativeInstallCheckInputs = [
--      versionCheckHook
--    ];
--    versionCheckProgramArg = [ "--version" ];
--    doInstallCheck = true;
-+  # Ensure that we don't vendor libpcre2, but instead link against the one from nixpkgs
-+  installCheckPhase = lib.optionalString (stdenv.hostPlatform.libc == "glibc") ''
-+    runHook preInstallCheck
- 
--    # Ensure that we don't vendor libpcre2, but instead link against the one from nixpkgs
--    installCheckPhase = lib.optionalString (stdenv.hostPlatform.libc == "glibc") ''
--      runHook preInstallCheck
-+    echo "Checking that we don't vendor pcre2"
-+    ldd "$out/bin/fish" | grep ${lib.getLib pcre2}
- 
--      echo "Checking that we don't vendor pcre2"
--      ldd "$out/bin/fish" | grep ${lib.getLib pcre2}
-+    runHook postInstallCheck
-+  '';
- 
--      runHook postInstallCheck
-+  postInstall =
-+    ''
-+      substituteInPlace "$out/share/fish/functions/grep.fish" \
-+        --replace-fail "command grep" "command ${lib.getExe gnugrep}"
-+
-+      substituteInPlace "$out/share/fish/functions/__fish_print_help.fish" \
-+        --replace-fail "nroff" "${lib.getExe' groff "nroff"}"
-+
-+      substituteInPlace $out/share/fish/completions/{sudo.fish,doas.fish} \
-+        --replace-fail "/usr/local/sbin /sbin /usr/sbin" ""
-+    ''
-+    + lib.optionalString usePython ''
-+      cat > $out/share/fish/functions/__fish_anypython.fish <<EOF
-+      function __fish_anypython
-+          echo ${python3.interpreter}
-+          return 0
-+      end
-+      EOF
-+    ''
-+    + lib.optionalString stdenv.hostPlatform.isLinux ''
-+      for cur in $out/share/fish/functions/*.fish; do
-+        substituteInPlace "$cur" \
-+          --replace-quiet '/usr/bin/getent' '${lib.getExe getent}' \
-+          --replace-quiet 'awk' '${lib.getExe' gawk "awk"}'
-+      done
-+      for cur in $out/share/fish/completions/*.fish; do
-+        substituteInPlace "$cur" \
-+          --replace-quiet 'awk' '${lib.getExe' gawk "awk"}'
-+      done
-+    ''
-+    + lib.optionalString useOperatingSystemEtc ''
-+      tee -a $out/etc/fish/config.fish < ${etcConfigAppendix}
-+    ''
-+    + ''
-+      tee -a $out/share/fish/__fish_build_paths.fish < ${fishPreInitHooks}
-     '';
- 
--    postInstall =
--      ''
--        substituteInPlace "$out/share/fish/functions/grep.fish" \
--          --replace-fail "command grep" "command ${lib.getExe gnugrep}"
--
--        substituteInPlace "$out/share/fish/functions/__fish_print_help.fish" \
--          --replace-fail "nroff" "${lib.getExe' groff "nroff"}"
--
--        substituteInPlace $out/share/fish/completions/{sudo.fish,doas.fish} \
--          --replace-fail "/usr/local/sbin /sbin /usr/sbin" ""
--      ''
--      + lib.optionalString usePython ''
--        cat > $out/share/fish/functions/__fish_anypython.fish <<EOF
--        function __fish_anypython
--            echo ${python3.interpreter}
--            return 0
--        end
--        EOF
--      ''
--      + lib.optionalString stdenv.hostPlatform.isLinux ''
--        for cur in $out/share/fish/functions/*.fish; do
--          substituteInPlace "$cur" \
--            --replace-quiet '/usr/bin/getent' '${lib.getExe getent}' \
--            --replace-quiet 'awk' '${lib.getExe' gawk "awk"}'
--        done
--        for cur in $out/share/fish/completions/*.fish; do
--          substituteInPlace "$cur" \
--            --replace-quiet 'awk' '${lib.getExe' gawk "awk"}'
--        done
--      ''
--      + lib.optionalString useOperatingSystemEtc ''
--        tee -a $out/etc/fish/config.fish < ${etcConfigAppendix}
--      ''
--      + ''
--        tee -a $out/share/fish/__fish_build_paths.fish < ${fishPreInitHooks}
--      '';
--
--    meta = with lib; {
--      description = "Smart and user-friendly command line shell";
--      homepage = "https://fishshell.com/";
--      changelog = "https://github.com/fish-shell/fish-shell/releases/tag/${version}";
--      license = licenses.gpl2Only;
--      platforms = platforms.unix;
--      maintainers = with maintainers; [
--        adamcstephens
--        cole-h
--        winter
--        sigmasquadron
--      ];
--      mainProgram = "fish";
--    };
--
--    passthru = {
--      shellPath = "/bin/fish";
--      tests = {
--        nixos = lib.optionalAttrs stdenv.hostPlatform.isLinux nixosTests.fish;
--
--        # Test the fish_config tool by checking the generated splash page.
--        # Since the webserver requires a port to run, it is not started.
--        fishConfig =
--          let
--            fishScript = writeText "test.fish" ''
--              set -x __fish_bin_dir ${fish}/bin
--              echo $__fish_bin_dir
--              cp -r ${fish}/share/fish/tools/web_config/* .
--              chmod -R +w *
--
--              # if we don't set `delete=False`, the file will get cleaned up
--              # automatically (leading the test to fail because there's no
--              # tempfile to check)
--              ${lib.getExe gnused} -e 's@delete=True,@delete=False,@' -i webconfig.py
--
--              # we delete everything after the fileurl is assigned
--              ${lib.getExe gnused} -e '/fileurl =/q' -i webconfig.py
--              echo "print(fileurl)" >> webconfig.py
--
--              # and check whether the message appears on the page
--              # cannot test the http server because it needs a localhost port
--              cat (${python3}/bin/python ./webconfig.py \
--                | tail -n1 | ${lib.getExe gnused} -e 's|file://||' \
--              ) | ${lib.getExe gnugrep} -q 'a href="http://localhost.*Start the Fish Web config'
--            '';
--          in
--          runCommand "test-web-config" { } ''
--            HOME=$(mktemp -d)
--            ${fish}/bin/fish ${fishScript} && touch $out
-+  meta = with lib; {
-+    description = "Smart and user-friendly command line shell";
-+    homepage = "https://fishshell.com/";
-+    changelog = "https://github.com/fish-shell/fish-shell/releases/tag/${version}";
-+    license = licenses.gpl2Only;
-+    platforms = platforms.unix;
-+    maintainers = with maintainers; [
-+      adamcstephens
-+      cole-h
-+      winter
-+      sigmasquadron
-+    ];
-+    mainProgram = "fish";
-+  };
-+
-+  passthru = {
-+    shellPath = "/bin/fish";
-+    tests = {
-+      nixos = lib.optionalAttrs stdenv.hostPlatform.isLinux nixosTests.fish;
-+
-+      # Test the fish_config tool by checking the generated splash page.
-+      # Since the webserver requires a port to run, it is not started.
-+      fishConfig =
-+        let
-+          fishScript = writeText "test.fish" ''
-+            set -x __fish_bin_dir ${finalAttrs.finalPackage}/bin
-+            echo $__fish_bin_dir
-+            cp -r ${finalAttrs.finalPackage}/share/fish/tools/web_config/* .
-+            chmod -R +w *
-+
-+            # if we don't set `delete=False`, the file will get cleaned up
-+            # automatically (leading the test to fail because there's no
-+            # tempfile to check)
-+            ${lib.getExe gnused} -e 's@delete=True,@delete=False,@' -i webconfig.py
-+
-+            # we delete everything after the fileurl is assigned
-+            ${lib.getExe gnused} -e '/fileurl =/q' -i webconfig.py
-+            echo "print(fileurl)" >> webconfig.py
-+
-+            # and check whether the message appears on the page
-+            # cannot test the http server because it needs a localhost port
-+            cat (${python3}/bin/python ./webconfig.py \
-+              | tail -n1 | ${lib.getExe gnused} -e 's|file://||' \
-+            ) | ${lib.getExe gnugrep} -q 'a href="http://localhost.*Start the Fish Web config'
-           '';
--      };
--      updateScript = nix-update-script { };
-+        in
-+        runCommand "test-web-config" { } ''
-+          HOME=$(mktemp -d)
-+          ${finalAttrs.finalPackage}/bin/fish ${fishScript} && touch $out
-+        '';
-     };
--  });
--in
--fish
-+    updateScript = nix-update-script { };
-+  };
-+})
++diff --git a/src/output.rs b/src/output.rs
++index 8833df4a0..eeb3be0a7 100644
++--- a/src/output.rs
+++++ b/src/output.rs
++@@ -456,6 +456,35 @@ impl Outputter {
++     }
++ }
++ 
+++pub struct BufferedOuputter<'a>(&'a mut Outputter);
+++
+++impl<'a> BufferedOuputter<'a> {
+++    pub fn new(outputter: &'a mut Outputter) -> Self {
+++        outputter.begin_buffering();
+++        Self(outputter)
+++    }
+++}
+++
+++impl<'a> Drop for BufferedOuputter<'a> {
+++    fn drop(&mut self) {
+++        self.0.end_buffering();
+++    }
+++}
+++
+++impl<'a> Write for BufferedOuputter<'a> {
+++    fn write(&mut self, buf: &[u8]) -> Result<usize> {
+++        self.0
+++            .write(buf)
+++            .expect("Writing to in-memory buffer should never fail");
+++        Ok(buf.len())
+++    }
+++
+++    fn flush(&mut self) -> Result<()> {
+++        self.0.flush().unwrap();
+++        Ok(())
+++    }
+++}
+++
++ /// Given a list of RgbColor, pick the "best" one, as determined by the color support. Returns
++ /// RgbColor::NONE if empty.
++ pub fn best_color(candidates: &[RgbColor], support: ColorSupport) -> RgbColor {
++diff --git a/src/reader.rs b/src/reader.rs
++index ea8e4356c..46f68d8c4 100644
++--- a/src/reader.rs
+++++ b/src/reader.rs
++@@ -664,11 +664,12 @@ fn read_i(parser: &Parser) -> i32 {
++         parser.libdata_mut().exit_current_script = false;
++ 
++         // OSC 133 "Command finished"
++-        let _ = write!(
++-            Outputter::stdoutput().borrow_mut(),
+++        write!(
+++            BufferedOuputter::new(&mut Outputter::stdoutput().borrow_mut()),
++             "\x1b]133;D;{}\x07",
++             parser.get_last_status()
++-        );
+++        )
+++        .unwrap();
++         event::fire_generic(parser, L!("fish_postexec").to_owned(), vec![command]);
++         // Allow any pending history items to be returned in the history array.
++         data.history.resolve_pending();

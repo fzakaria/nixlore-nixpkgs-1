@@ -1,15 +1,17 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] faas-cli: 0.16.37 -> 0.16.38
-Date: Sat, 21 Dec 2024 14:50:22 +0000
-Message-ID: <366972.merged.1734792622@nixpkgs.nixlore.dev>
-In-Reply-To: <366972@nixpkgs.nixlore.dev>
-References: <366972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gepetto-viewer: 5.2.0 -> 6.0.0
+Date: Sat, 21 Dec 2024 14:50:34 +0000
+Message-ID: <366976.r2518673615@nixpkgs.nixlore.dev>
+In-Reply-To: <366976@nixpkgs.nixlore.dev>
+References: <366976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366972
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366976#pullrequestreview-2518673615
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7bd671dba5027a42623cac7020cb7cd1b1a7bb6a.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

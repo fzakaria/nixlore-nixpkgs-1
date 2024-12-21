@@ -1,17 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-lighthouse: init at 12.3.0
-Date: Sat, 21 Dec 2024 01:07:01 +0000
-Message-ID: <361024.r2518541684@nixpkgs.nixlore.dev>
-In-Reply-To: <361024@nixpkgs.nixlore.dev>
-References: <361024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beszel: 0.6.2 -> 0.9.0
+Date: Sat, 21 Dec 2024 06:55:51 +0000
+Message-ID: <360715.c2558026903@nixpkgs.nixlore.dev>
+In-Reply-To: <360715@nixpkgs.nixlore.dev>
+References: <360715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361024#pullrequestreview-2518541684
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360715#issuecomment-2558026903
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: ghost <ghost@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4986

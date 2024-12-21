@@ -1,32 +1,24 @@
-From: "aucub" <78630225+aucub@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] linux-wallpaperengine: refactor
-Date: Sat, 21 Dec 2024 16:25:24 +0000
-Message-ID: <367149.patch.e6a0f46cbee7@nixpkgs.nixlore.dev>
-In-Reply-To: <367149@nixpkgs.nixlore.dev>
-References: <367149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] python313Packages.dnspython: don't run tests that connect to internet
+Date: Sat, 21 Dec 2024 16:25:55 +0000
+Message-ID: <367142.rc1894653710@nixpkgs.nixlore.dev>
+In-Reply-To: <367142.patch.4bd2716b3a6e@nixpkgs.nixlore.dev>
+References: <367142@nixpkgs.nixlore.dev> <367142.patch.4bd2716b3a6e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367149/commits/e6a0f46cbee7523b7c215707beed80c09edb3965
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367142#discussion_r1894653710
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/linux-wallpaperengine/package.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/dnspython/default.nix b/pkgs/development/python-modules/dnspython/default.nix
+> @@ -55,6 +56,11 @@ buildPythonPackage rec {
+>  
+>    checkInputs = [ cacert ] ++ optional-dependencies.DNSSEC;
+>  
+> +  # don't run live tests
+> +  env = lib.optionalAttrs stdenv.hostPlatform.isDarwin {
+> +    NO_INTERNET = 1;
 
-diff --git a/pkgs/by-name/li/linux-wallpaperengine/package.nix b/pkgs/by-name/li/linux-wallpaperengine/package.nix
-index 770448dabf9d..1ff757cc26e0 100644
---- a/pkgs/by-name/li/linux-wallpaperengine/package.nix
-+++ b/pkgs/by-name/li/linux-wallpaperengine/package.nix
-@@ -111,8 +111,7 @@ let
-     installPhase = ''
-       runHook preInstall
- 
--      cp -r . $out
--      chmod -R +w $out
-+      cp --recursive --no-preserve=mode . $out
-       patchelf $out/${buildType}/libcef.so --set-rpath "${rpath}" --add-needed libudev.so
-       patchelf $out/${buildType}/libGLESv2.so --set-rpath "${rpath}" --add-needed libGL.so.1
-       patchelf $out/${buildType}/chrome-sandbox --set-interpreter $(cat $NIX_BINTOOLS/nix-support/dynamic-linker)
+Just do it on all of them?

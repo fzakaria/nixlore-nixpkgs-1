@@ -1,47 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] topiary: 0.3.0 -> 0.5.1
-Date: Sat, 21 Dec 2024 14:11:54 +0000
-Message-ID: <359145.c2558133243@nixpkgs.nixlore.dev>
-In-Reply-To: <359145@nixpkgs.nixlore.dev>
-References: <359145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pulumi-bin: 3.138.0 -> 3.142.0
+Date: Sat, 21 Dec 2024 15:46:58 +0000
+Message-ID: <359551.merged.1734796018@nixpkgs.nixlore.dev>
+In-Reply-To: <359551@nixpkgs.nixlore.dev>
+References: <359551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359145#issuecomment-2558133243
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359551
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 359145`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- topiary
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- topiary
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- topiary
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- topiary
+Merged into master as a6c874af132230a0d7610e231b75d9f126d62cde.

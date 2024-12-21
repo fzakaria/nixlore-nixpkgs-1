@@ -1,24 +1,20 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php83: 8.3.14 -> 8.3.15
-Date: Sat, 21 Dec 2024 17:32:09 +0000
-Message-ID: <367151.c2558181922@nixpkgs.nixlore.dev>
-In-Reply-To: <367151@nixpkgs.nixlore.dev>
-References: <367151@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] php83: 8.3.14 -> 8.3.15
+Date: Sat, 21 Dec 2024 17:32:22 +0000
+Message-ID: <367166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367151#issuecomment-2558181922
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367166
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
+Bot-based backport to `release-24.11`, triggered by a label in #367151.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.05
-git worktree add -d .worktree/backport-367151-to-release-24.05 origin/release-24.05
-cd .worktree/backport-367151-to-release-24.05
-git switch --create backport-367151-to-release-24.05
-git cherry-pick -x 1f57576570725394c1f22eec4ec863338b426202
-```
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/367166
+base-commit: 70eda6ca270ec552349ecbebd1bc6781756942cc

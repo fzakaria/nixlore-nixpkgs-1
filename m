@@ -1,15 +1,17 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.11] librewolf-bin: 131.0.2-1 -> 133.0.3-1
-Date: Sat, 21 Dec 2024 15:43:44 +0000
-Message-ID: <367133.merged.1734795824@nixpkgs.nixlore.dev>
-In-Reply-To: <367133@nixpkgs.nixlore.dev>
-References: <367133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] v8: drop
+Date: Sat, 21 Dec 2024 15:46:20 +0000
+Message-ID: <367104.r2518680769@nixpkgs.nixlore.dev>
+In-Reply-To: <367104@nixpkgs.nixlore.dev>
+References: <367104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367133
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367104#pullrequestreview-2518680769
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 468d04c7137af1be1b16f9b2dae36fffce54ed0b.
+Approved.
+
+Reviewed-by: lucasew <lucasew@users.noreply.github.com>

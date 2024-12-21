@@ -1,13 +1,13 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "IncredibleLaser" <IncredibleLaser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] managarr: init at v0.4.2
-Date: Sat, 21 Dec 2024 10:54:21 +0000
-Message-ID: <367042.rc1894602048@nixpkgs.nixlore.dev>
+Date: Sat, 21 Dec 2024 11:01:55 +0000
+Message-ID: <367042.rc1894603004@nixpkgs.nixlore.dev>
 In-Reply-To: <367042.rc1894596949@nixpkgs.nixlore.dev>
 References: <367042@nixpkgs.nixlore.dev> <367042.rc1894596949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367042#discussion_r1894602048
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367042#discussion_r1894603004
+X-GitHub-Login: IncredibleLaser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  passthru.updateScript = gitUpdater { rev-prefix = "v"; };
 
-Nix-update supports updating cargoHash
+Thinking about it, I'm not sure there is an easy way to quickly calculate a cargoHash or I'm just not reading correctly. `nix-update` mentions it, but I couldn't make it work locally, it would just update the version number.
+
+Quickly glancing through some Rust packages, I don't see any making use of updateScript, so I have removed it.
+
+Regarding the commit history, is it fine to keep it like this or should commits be squashed? I don't know if there's a consensus in nixpkgs.

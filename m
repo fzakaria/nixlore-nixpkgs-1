@@ -1,49 +1,319 @@
-From: "DimitarNestorov" <DimitarNestorov@users.noreply.github.com>
+From: "Dimitar Nestorov" <8790386+dimitarnestorov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xcodegen: init at 2.42.0
-Date: Sat, 21 Dec 2024 13:14:41 +0000
-Message-ID: <367102@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xcodegen: init at 2.42.0
+Date: Sat, 21 Dec 2024 13:14:42 +0000
+Message-ID: <367102.patch.f7e70ba2b5f4@nixpkgs.nixlore.dev>
+In-Reply-To: <367102@nixpkgs.nixlore.dev>
+References: <367102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367102
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367102/commits/f7e70ba2b5f4a170578582b2cf303c194be959ed
 X-GitHub-Login: DimitarNestorov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-XcodeGen is a command line tool for generating your Xcode project
-
-https://github.com/yonaskolb/XcodeGen
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../xc/xcodegen/0001-TestHelpers.patch        |  13 ++
+ .../by-name/xc/xcodegen/generated/default.nix |  16 ++
+ .../xcodegen/generated/workspace-state.json   | 178 ++++++++++++++++++
+ pkgs/by-name/xc/xcodegen/package.nix          |  63 +++++++
+ 4 files changed, 270 insertions(+)
+ create mode 100644 pkgs/by-name/xc/xcodegen/0001-TestHelpers.patch
+ create mode 100644 pkgs/by-name/xc/xcodegen/generated/default.nix
+ create mode 100644 pkgs/by-name/xc/xcodegen/generated/workspace-state.json
+ create mode 100644 pkgs/by-name/xc/xcodegen/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/367102
-base-commit: d29066d0f3d557b3e21304cd803c3cab27c54c85
+diff --git a/pkgs/by-name/xc/xcodegen/0001-TestHelpers.patch b/pkgs/by-name/xc/xcodegen/0001-TestHelpers.patch
+new file mode 100644
+index 000000000000..9b8433df888b
+--- /dev/null
++++ b/pkgs/by-name/xc/xcodegen/0001-TestHelpers.patch
+@@ -0,0 +1,13 @@
++diff --git a/Sources/TestSupport/TestHelpers.swift b/Sources/TestSupport/TestHelpers.swift
++index 757856df..18e5e1d1 100644
++--- a/Sources/TestSupport/TestHelpers.swift
+++++ b/Sources/TestSupport/TestHelpers.swift
++@@ -111,7 +111,7 @@ extension XCScheme: Named {}
++ 
++ extension XCTestCase {
++ 
++-    public func describe(_ name: StaticString = #function, _ test: (ContextType) -> Void) {
+++    public func describe(_ name: String = #function, _ test: (ContextType) -> Void) {
++ 
++         var name = String(describing: name)
++         if name.hasPrefix("test") {
+diff --git a/pkgs/by-name/xc/xcodegen/generated/default.nix b/pkgs/by-name/xc/xcodegen/generated/default.nix
+new file mode 100644
+index 000000000000..e9d58741591f
+--- /dev/null
++++ b/pkgs/by-name/xc/xcodegen/generated/default.nix
+@@ -0,0 +1,16 @@
++# This file was generated by swiftpm2nix.
++{
++  workspaceStateFile = ./workspace-state.json;
++  hashes = {
++    "AEXML" = "sha256-bQcXq1aS76sOjW8yYCOlGVZ2tStDvzRQSyj9VrAj6nI=";
++    "ArtifactBundleGen" = "sha256-mSXJiRGFIm2RtzBG8l6s4RJ2BzSbPZKUZIqWM4vDIhc=";
++    "JSONUtilities" = "sha256-jl8XfgoB5IX0qwwDtzcWgK0u3SNG2HfrPoEb2a6/mlA=";
++    "PathKit" = "sha256-ewxTC1kpu6PXhwamCxYfI50ooYO1SIU0+IXH2tc/uv4=";
++    "Rainbow" = "sha256-zmd/wGFX0AYRvwecqQerlxDETMuBqQM+Whuf3JezAGM=";
++    "Spectre" = "sha256-fipGRIgw+jV7Wrxa+xivRk7YMyxDhGFB6SHIHscrmV8=";
++    "SwiftCLI" = "sha256-PmjzLss0D12iy6YKsudFa8i63NQAssyCBqqq8VjRiH4=";
++    "Version" = "sha256-4IwQlexWtIH9M0sSai1a+ITTAKkD2zJtbYoV4Cg+Snw=";
++    "XcodeProj" = "sha256-ycHDzay37YtT/3QqUpG6XPjRh32P5iU/I5GpfjrXs/I=";
++    "Yams" = "sha256-5qxuCkmopm3uFcoYJKQA8ofW98f53H1gZaPiOh2DS4U=";
++  };
++}
+diff --git a/pkgs/by-name/xc/xcodegen/generated/workspace-state.json b/pkgs/by-name/xc/xcodegen/generated/workspace-state.json
+new file mode 100644
+index 000000000000..0f95461da6e0
+--- /dev/null
++++ b/pkgs/by-name/xc/xcodegen/generated/workspace-state.json
+@@ -0,0 +1,178 @@
++{
++  "object": {
++    "artifacts": [],
++    "dependencies": [
++      {
++        "basedOn": null,
++        "packageRef": {
++          "identity": "aexml",
++          "kind": "remoteSourceControl",
++          "location": "https://github.com/tadija/AEXML.git",
++          "name": "AEXML"
++        },
++        "state": {
++          "checkoutState": {
++            "revision": "38f7d00b23ecd891e1ee656fa6aeebd6ba04ecc3",
++            "version": "4.6.1"
++          },
++          "name": "sourceControlCheckout"
++        },
++        "subpath": "AEXML"
++      },
++      {
++        "basedOn": null,
++        "packageRef": {
++          "identity": "artifactbundlegen",
++          "kind": "remoteSourceControl",
++          "location": "https://github.com/freddi-kit/ArtifactBundleGen",
++          "name": "ArtifactBundleGen"
++        },
++        "state": {
++          "checkoutState": {
++            "revision": "707e4ccc4b1c7e48e881cd5ea91e493a95df24bf",
++            "version": "0.0.6"
++          },
++          "name": "sourceControlCheckout"
++        },
++        "subpath": "ArtifactBundleGen"
++      },
++      {
++        "basedOn": null,
++        "packageRef": {
++          "identity": "jsonutilities",
++          "kind": "remoteSourceControl",
++          "location": "https://github.com/yonaskolb/JSONUtilities.git",
++          "name": "JSONUtilities"
++        },
++        "state": {
++          "checkoutState": {
++            "revision": "128d2ffc22467f69569ef8ff971683e2393191a0",
++            "version": "4.2.0"
++          },
++          "name": "sourceControlCheckout"
++        },
++        "subpath": "JSONUtilities"
++      },
++      {
++        "basedOn": null,
++        "packageRef": {
++          "identity": "pathkit",
++          "kind": "remoteSourceControl",
++          "location": "https://github.com/kylef/PathKit.git",
++          "name": "PathKit"
++        },
++        "state": {
++          "checkoutState": {
++            "revision": "3bfd2737b700b9a36565a8c94f4ad2b050a5e574",
++            "version": "1.0.1"
++          },
++          "name": "sourceControlCheckout"
++        },
++        "subpath": "PathKit"
++      },
++      {
++        "basedOn": null,
++        "packageRef": {
++          "identity": "rainbow",
++          "kind": "remoteSourceControl",
++          "location": "https://github.com/onevcat/Rainbow.git",
++          "name": "Rainbow"
++        },
++        "state": {
++          "checkoutState": {
++            "revision": "e0dada9cd44e3fa7ec3b867e49a8ddbf543e3df3",
++            "version": "4.0.1"
++          },
++          "name": "sourceControlCheckout"
++        },
++        "subpath": "Rainbow"
++      },
++      {
++        "basedOn": null,
++        "packageRef": {
++          "identity": "spectre",
++          "kind": "remoteSourceControl",
++          "location": "https://github.com/kylef/Spectre.git",
++          "name": "Spectre"
++        },
++        "state": {
++          "checkoutState": {
++            "revision": "26cc5e9ae0947092c7139ef7ba612e34646086c7",
++            "version": "0.10.1"
++          },
++          "name": "sourceControlCheckout"
++        },
++        "subpath": "Spectre"
++      },
++      {
++        "basedOn": null,
++        "packageRef": {
++          "identity": "swiftcli",
++          "kind": "remoteSourceControl",
++          "location": "https://github.com/jakeheis/SwiftCLI.git",
++          "name": "SwiftCLI"
++        },
++        "state": {
++          "checkoutState": {
++            "revision": "2e949055d9797c1a6bddcda0e58dada16cc8e970",
++            "version": "6.0.3"
++          },
++          "name": "sourceControlCheckout"
++        },
++        "subpath": "SwiftCLI"
++      },
++      {
++        "basedOn": null,
++        "packageRef": {
++          "identity": "version",
++          "kind": "remoteSourceControl",
++          "location": "https://github.com/mxcl/Version",
++          "name": "Version"
++        },
++        "state": {
++          "checkoutState": {
++            "revision": "a94b48f36763c05629fc102837398505032dead9",
++            "version": "2.0.0"
++          },
++          "name": "sourceControlCheckout"
++        },
++        "subpath": "Version"
++      },
++      {
++        "basedOn": null,
++        "packageRef": {
++          "identity": "xcodeproj",
++          "kind": "remoteSourceControl",
++          "location": "https://github.com/tuist/XcodeProj.git",
++          "name": "XcodeProj"
++        },
++        "state": {
++          "checkoutState": {
++            "revision": "447c159b0c5fb047a024fd8d942d4a76cf47dde0",
++            "version": "8.16.0"
++          },
++          "name": "sourceControlCheckout"
++        },
++        "subpath": "XcodeProj"
++      },
++      {
++        "basedOn": null,
++        "packageRef": {
++          "identity": "yams",
++          "kind": "remoteSourceControl",
++          "location": "https://github.com/jpsim/Yams.git",
++          "name": "Yams"
++        },
++        "state": {
++          "checkoutState": {
++            "revision": "01835dc202670b5bb90d07f3eae41867e9ed29f6",
++            "version": "5.0.1"
++          },
++          "name": "sourceControlCheckout"
++        },
++        "subpath": "Yams"
++      }
++    ]
++  },
++  "version": 6
++}
+diff --git a/pkgs/by-name/xc/xcodegen/package.nix b/pkgs/by-name/xc/xcodegen/package.nix
+new file mode 100644
+index 000000000000..9c92aee065a1
+--- /dev/null
++++ b/pkgs/by-name/xc/xcodegen/package.nix
+@@ -0,0 +1,63 @@
++{
++  lib,
++  fetchFromGitHub,
++  jq,
++  swift,
++  swiftPackages,
++  swiftpm,
++  swiftpm2nix,
++  testers,
++  callPackage,
++  xcodegen,
++}:
++let
++  generated = swiftpm2nix.helpers ./generated;
++in
++swift.stdenv.mkDerivation rec {
++  pname = "xcodegen";
++  version = "2.42.0";
++
++  src = fetchFromGitHub {
++    owner = "yonaskolb";
++    repo = "XcodeGen";
++    rev = "${version}";
++    sha256 = "sha256-wcjmADG+XnS2kR8BHe6ijApomucS9Tx7ZRjWZmTCUiI=";
++  };
++
++  patches = [
++    ./0001-TestHelpers.patch
++  ];
++
++  configurePhase =
++    generated.configure
++    + ''
++      swiftpmMakeMutable Spectre
++      rm .build/checkouts/Spectre/Sources/Spectre/XCTest.swift
++    '';
++
++  nativeBuildInputs = [
++    swift
++    swiftpm
++  ];
++
++  buildInputs = [
++    swiftPackages.XCTest
++    jq
++  ];
++
++  installPhase = ''
++    binPath="$(swiftpmBinPath)"
++    mkdir -p $out/bin
++    cp -r $binPath/xcodegen $out/bin
++  '';
++
++  passthru.tests.version = testers.testVersion { package = xcodegen; };
++
++  meta = with lib; {
++    description = "A Swift command line tool for generating your Xcode project";
++    homepage = "https://github.com/yonaskolb/XcodeGen";
++    license = licenses.mit;
++    platforms = lib.platforms.darwin;
++    maintainers = with maintainers; [ DimitarNestorov ];
++  };
++}

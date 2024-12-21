@@ -1,27 +1,32 @@
-From: "FredeHoey" <FredeHoey@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tlm: init at unstable
-Date: Sat, 21 Dec 2024 22:21:03 +0000
-Message-ID: <366952.rc1894696012@nixpkgs.nixlore.dev>
-In-Reply-To: <366952.rc1894682854@nixpkgs.nixlore.dev>
-References: <366952@nixpkgs.nixlore.dev> <366952.rc1894682854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geary: fix cross compilation
+Date: Sat, 21 Dec 2024 22:33:19 +0000
+Message-ID: <366636.rc1894697276@nixpkgs.nixlore.dev>
+In-Reply-To: <366636.patch.c5aa34f7ae28@nixpkgs.nixlore.dev>
+References: <366636@nixpkgs.nixlore.dev> <366636.patch.c5aa34f7ae28@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366952#discussion_r1894696012
-X-GitHub-Login: FredeHoey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366636#discussion_r1894697276
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tl/tlm/package.nix b/pkgs/by-name/tl/tlm/package.nix
-> @@ -0,0 +1,27 @@
+> diff --git a/pkgs/by-name/ge/geary/package.nix b/pkgs/by-name/ge/geary/package.nix
+> @@ -56,12 +56,10 @@ stdenv.mkDerivation rec {
 > [...]
-> +  lib,
-> +  fetchFromGitHub,
-> +  buildGoModule,
-> +  ollamaVariant ? pkgs.ollama,
-> +}:
-> +
-> +buildGoModule {
-> +  name = "tlm";
+>  
+>    nativeBuildInputs = [
+> -    appstream-glib
+>      desktop-file-utils
+>      gettext
+>      gobject-introspection
+>      itstool
+> -    libxml2
 
-Is this something that I would do myself, or something that happens somewhere in CI?
+This was here for glib tools stop complaining at build time:
+
+```
+[6/708] Generating ui/org.gnome.Geary_h with a custom command
+xml-stripblanks preprocessing requested, but XMLLINT is not set, and xmllint is not in PATH
+```

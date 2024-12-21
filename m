@@ -1,47 +1,52 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xorg.libSM: 1.2.4 -> 1.2.5
-Date: Sat, 21 Dec 2024 06:36:58 +0000
-Message-ID: <367028@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xorg.libSM: 1.2.4 -> 1.2.5
+Date: Sat, 21 Dec 2024 06:36:59 +0000
+Message-ID: <367028.patch.4343c9859955@nixpkgs.nixlore.dev>
+In-Reply-To: <367028@nixpkgs.nixlore.dev>
+References: <367028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367028
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367028/commits/4343c98599559b3b3e7a5beade8ca4a5b374ba21
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changes: https://lists.x.org/archives/xorg-announce/2024-December/003569.html
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/x11/xorg/default.nix   | 6 +++---
+ pkgs/servers/x11/xorg/tarballs.list | 2 +-
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/367028
-base-commit: 6fc545e5f588e043101a3d619905d9a83f41a479
+diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
+index 3cb95ad14bc2..d83c205e1e56 100644
+--- a/pkgs/servers/x11/xorg/default.nix
++++ b/pkgs/servers/x11/xorg/default.nix
+@@ -1078,11 +1078,11 @@ self: with self; {
+   # THIS IS A GENERATED FILE.  DO NOT EDIT!
+   libSM = callPackage ({ stdenv, pkg-config, fetchurl, libICE, libuuid, xorgproto, xtrans, testers }: stdenv.mkDerivation (finalAttrs: {
+     pname = "libSM";
+-    version = "1.2.4";
++    version = "1.2.5";
+     builder = ./builder.sh;
+     src = fetchurl {
+-      url = "mirror://xorg/individual/lib/libSM-1.2.4.tar.xz";
+-      sha256 = "113vx53k6pyxf84v5kqb7qhcldx1fi78lym77lcb2xhj9lgfbjzx";
++      url = "mirror://xorg/individual/lib/libSM-1.2.5.tar.xz";
++      sha256 = "1g10pn1zhcyc1ys8skp6p46gn6qgkif8kqdwlz1hsrzgllny3y9a";
+     };
+     hardeningDisable = [ "bindnow" "relro" ];
+     strictDeps = true;
+diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
+index ee5e5282ea7e..344ef0c94423 100644
+--- a/pkgs/servers/x11/xorg/tarballs.list
++++ b/pkgs/servers/x11/xorg/tarballs.list
+@@ -171,7 +171,7 @@ mirror://xorg/individual/lib/libfontenc-1.1.8.tar.xz
+ mirror://xorg/individual/lib/libFS-1.0.10.tar.xz
+ mirror://xorg/individual/lib/libICE-1.1.1.tar.xz
+ mirror://xorg/individual/lib/libpciaccess-0.18.1.tar.xz
+-mirror://xorg/individual/lib/libSM-1.2.4.tar.xz
++mirror://xorg/individual/lib/libSM-1.2.5.tar.xz
+ mirror://xorg/individual/lib/libWindowsWM-1.0.1.tar.bz2
+ mirror://xorg/individual/lib/libX11-1.8.10.tar.xz
+ mirror://xorg/individual/lib/libXau-1.0.11.tar.xz

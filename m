@@ -1,15 +1,17 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zoom-us: 6.2.11.5069 -> 6.3.0.5527
-Date: Sat, 21 Dec 2024 14:48:11 +0000
-Message-ID: <366947.merged.1734792491@nixpkgs.nixlore.dev>
-In-Reply-To: <366947@nixpkgs.nixlore.dev>
-References: <366947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.simsimd: 6.2.1 -> 6.2.2
+Date: Sat, 21 Dec 2024 14:48:40 +0000
+Message-ID: <366921.r2518673425@nixpkgs.nixlore.dev>
+In-Reply-To: <366921@nixpkgs.nixlore.dev>
+References: <366921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366947
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366921#pullrequestreview-2518673425
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 469684e2eb19fbe28791c92a091ec73a174e0a9a.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

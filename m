@@ -1,47 +1,59 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kdePackages.drkonqi: fix overzealous replacement
-Date: Sat, 21 Dec 2024 07:24:33 +0000
-Message-ID: <367035@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kdePackages.drkonqi: fix overzealous replacement
+Date: Sat, 21 Dec 2024 07:24:34 +0000
+Message-ID: <367035.patch.6a590ecb44a5@nixpkgs.nixlore.dev>
+In-Reply-To: <367035@nixpkgs.nixlore.dev>
+References: <367035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367035
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367035/commits/6a590ecb44a59ffc2e3f807ba90876f7c2720ce4
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 I went full find and replace. Never go full find and replace.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/kde/plasma/drkonqi/gdb-path.patch | 18 +++++-------------
+ 1 file changed, 5 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/367035
-base-commit: fed5dc774e6c12d8163744454c3f86db96bdaaef
+diff --git a/pkgs/kde/plasma/drkonqi/gdb-path.patch b/pkgs/kde/plasma/drkonqi/gdb-path.patch
+index c4bf303e7ee7..620a0c9ce9d1 100644
+--- a/pkgs/kde/plasma/drkonqi/gdb-path.patch
++++ b/pkgs/kde/plasma/drkonqi/gdb-path.patch
+@@ -1,8 +1,8 @@
+ diff --git a/src/debugger.cpp b/src/debugger.cpp
+-index 946bdd12..afb69e35 100644
++index 946bdd12..5c24b371 100644
+ --- a/src/debugger.cpp
+ +++ b/src/debugger.cpp
+-@@ -36,15 +36,15 @@ QList<Debugger> Debugger::availableInternalDebuggers(const QString &backend)
++@@ -36,12 +36,12 @@ QList<Debugger> Debugger::availableInternalDebuggers(const QString &backend)
+          result.push_back(std::make_shared<Data>(
+              Data{.displayName = i18nc("@label the debugger called GDB", "GDB"),
+                   .codeName = u"gdb"_s,
+@@ -17,12 +17,8 @@ index 946bdd12..afb69e35 100644
+ +                                     u"@gdb@ -nw -n -batch --init-eval-command='set debuginfod enabled on' -x %preamblefile -x %tempfile -p %pid %execpath"_s,
+                                   .backtraceBatchCommands = u"thread\nthread apply all bt"_s,
+                                   .preambleCommands = expandCommand(
+--                                     u"gdb"_s,
+-+                                     u"@gdb@"_s,
+-                                      u"set width 200\nset backtrace limit 128\nsource %drkonqi_datadir/python/gdb_preamble/preamble.py\npy print_preamble()"_s),
+-                                  .execInputFile = {}}}));
+- 
+-@@ -63,15 +63,15 @@ QList<Debugger> Debugger::availableInternalDebuggers(const QString &backend)
++                                      u"gdb"_s,
++@@ -63,12 +63,12 @@ QList<Debugger> Debugger::availableInternalDebuggers(const QString &backend)
+              Data{
+                  .displayName = i18nc("@label the debugger called GDB", "GDB"),
+                  .codeName = u"gdb"_s,
+@@ -37,8 +33,4 @@ index 946bdd12..afb69e35 100644
+ +                        u"@gdb@ --nw --nx --batch --init-eval-command='set debuginfod enabled on' --command=%preamblefile --command=%tempfile --core=%corefile %execpath"_s,
+                      .backtraceBatchCommands = u"thread\nthread apply all bt"_s,
+                      .preambleCommands = expandCommand(
+--                        u"gdb"_s,
+-+                        u"@gdb@"_s,
+-                         u"set width 200\nset backtrace limit 128\nsource %drkonqi_datadir/python/gdb_preamble/preamble.py\npy print_preamble()"_s),
+-                     .execInputFile = {}}}));
+-     }
++                         u"gdb"_s,

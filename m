@@ -1,47 +1,17 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] topiary: 0.3.0 -> 0.5.1
-Date: Sat, 21 Dec 2024 23:16:31 +0000
-Message-ID: <359145.c2558265143@nixpkgs.nixlore.dev>
+Date: Sat, 21 Dec 2024 23:19:46 +0000
+Message-ID: <359145.r2519332847@nixpkgs.nixlore.dev>
 In-Reply-To: <359145@nixpkgs.nixlore.dev>
 References: <359145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359145#issuecomment-2558265143
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359145#pullrequestreview-2519332847
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 359145`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- topiary
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- topiary
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- topiary
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- topiary
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

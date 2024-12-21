@@ -1,42 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] skypeforlinux: 8.133.0.202 -> 8.134.0.202
-Date: Sat, 21 Dec 2024 10:57:30 +0000
-Message-ID: <367071.patch.38da424991d2@nixpkgs.nixlore.dev>
-In-Reply-To: <367071@nixpkgs.nixlore.dev>
-References: <367071@nixpkgs.nixlore.dev>
+Subject: texlivePackages: doc containers still not appearing in binary cache
+Date: Sat, 21 Dec 2024 11:01:21 +0000
+Message-ID: <367072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367071/commits/38da424991d2bb6a825d7d0ed0ad79463be21608
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367072
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sk/skypeforlinux/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Describe the bug
+The texdoc containers are not available in the binary cache, despite having created `texlivePackages` for that purpose.
 
-diff --git a/pkgs/by-name/sk/skypeforlinux/package.nix b/pkgs/by-name/sk/skypeforlinux/package.nix
-index 7c8d184924d7..f9553fdc6f98 100644
---- a/pkgs/by-name/sk/skypeforlinux/package.nix
-+++ b/pkgs/by-name/sk/skypeforlinux/package.nix
-@@ -42,8 +42,8 @@ let
- 
-   # Please keep the version x.y.0.z and do not update to x.y.76.z because the
-   # source of the latter disappears much faster.
--  version = "8.133.0.202";
--  revision = "375";
-+  version = "8.134.0.202";
-+  revision = "378";
- 
-   rpath =
-     lib.makeLibraryPath [
-@@ -103,7 +103,7 @@ let
-       fetchurl {
-         name = "skypeforlinux-${version}-${revision}.snap";
-         url = "https://api.snapcraft.io/api/v1/snaps/download/QRDEfjn4WJYnm0FzDKwqqRZZI77awQEV_${revision}.snap";
--        hash = "sha512-xTkVc/0IWMzVOogWXsphX1YIRWqm7GYgKMeGBxi1lP19eVXjOCghUGIQEd431QkTc2WMdmkWtuYD2toFMtkfWA==";
-+        hash = "sha512-AJ2kPitiDcnpJwJtRO0Yc8ypFdrVEFACwCt2hJM163oKKsQEqdyhUdEBigT43HrFPW74T8kRcoTbRuPLOGw0FQ==";
-       }
-     else
-       throw "Skype for linux is not supported on ${stdenv.hostPlatform.system}";
+## Steps To Reproduce
+
+Build `texlivePackages.amsmath.texdoc`: it will be downloaded from Norbert Preining's personal server.
+
+## Expected behavior
+
+All packages in `texlivePackages` should be built and cached.
+
+## Additional context
+
+Is https://github.com/NixOS/nixpkgs/pull/351919 related to this?
+https://github.com/NixOS/nixpkgs/blob/9f36206578abde5ab43e512916a2099b290df88a/pkgs/tools/typesetting/tex/texlive/build-texlive-package.nix#L70-L73
+
+## Notify maintainers
+
+@veprbl, cc @emilazy
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/367072

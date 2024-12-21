@@ -1,15 +1,17 @@
-From: "Redhawk18" <Redhawk18@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plexamp: 4.11.2 -> 4.11.5
-Date: Sat, 21 Dec 2024 14:28:43 +0000
-Message-ID: <367022.c2558137241@nixpkgs.nixlore.dev>
-In-Reply-To: <367022@nixpkgs.nixlore.dev>
-References: <367022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gatus: 5.13.1 -> 5.14.0
+Date: Sat, 21 Dec 2024 14:29:23 +0000
+Message-ID: <366828.r2518669657@nixpkgs.nixlore.dev>
+In-Reply-To: <366828@nixpkgs.nixlore.dev>
+References: <366828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367022#issuecomment-2558137241
-X-GitHub-Login: Redhawk18
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366828#pullrequestreview-2518669657
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Notes are off by a few versions, this should be run more if possible.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

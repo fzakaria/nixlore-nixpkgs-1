@@ -1,27 +1,20 @@
-From: "kraanzu" <kraanzu@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dooit-extras: init at 0.2.0
-Date: Sat, 21 Dec 2024 15:21:42 +0000
-Message-ID: <367067.rc1894645527@nixpkgs.nixlore.dev>
-In-Reply-To: <367067.rc1894642857@nixpkgs.nixlore.dev>
-References: <367067@nixpkgs.nixlore.dev> <367067.rc1894642857@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] php82: 8.2.26 -> 8.2.27
+Date: Sat, 21 Dec 2024 15:26:01 +0000
+Message-ID: <367124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367067#discussion_r1894645527
-X-GitHub-Login: kraanzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367124
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/do/dooit-extras/package.nix b/pkgs/by-name/do/dooit-extras/package.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +  passthru.updateScript = nix-update-script {
-> +    attrPath = "dooit-extras";
-> +  };
-> +
-> +  meta = with lib; {
-> +    description = "Extra Utilities for Dooit";
-> +    homepage = "https://github.com/dooit-org/dooit-extras";
-> +    changelog = "https://github.com/dooit-org/dooit-extras/blob/v${version}/CHANGELOG.md";
+Bot-based backport to `release-24.05`, triggered by a label in #366717.
 
-This also needs to be reverted back because of the [ver paramater](https://github.com/NixOS/nixpkgs/pull/367067#discussion_r1894645406)
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/367124
+base-commit: 4b78a7b7b5195183f1a9867c720c4fa1ff2d1e14

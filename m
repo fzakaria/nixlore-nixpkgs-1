@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beszel: 0.6.2 -> 0.9.0
-Date: Sat, 21 Dec 2024 06:55:51 +0000
-Message-ID: <360715.c2558026903@nixpkgs.nixlore.dev>
-In-Reply-To: <360715@nixpkgs.nixlore.dev>
-References: <360715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glab: use nix-update-script
+Date: Sat, 21 Dec 2024 09:45:13 +0000
+Message-ID: <360977.c2558067359@nixpkgs.nixlore.dev>
+In-Reply-To: <360977@nixpkgs.nixlore.dev>
+References: <360977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360715#issuecomment-2558026903
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360977#issuecomment-2558067359
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4986
+Since you recently reviewed and approved #366874, @luftmensch-luftmensch, what are your thoughts in this PR?

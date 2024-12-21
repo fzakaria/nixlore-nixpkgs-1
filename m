@@ -1,15 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocis: init at 5.0.9
-Date: Fri, 20 Dec 2024 11:45:03 +0000
-Message-ID: <340706.merged.1734695103@nixpkgs.nixlore.dev>
-In-Reply-To: <340706@nixpkgs.nixlore.dev>
-References: <340706@nixpkgs.nixlore.dev>
+Subject: Re: typo : pythonImportCheck instead of pythonImportsCheck
+Date: Sat, 21 Dec 2024 15:04:16 +0000
+Message-ID: <340809.c2558145966@nixpkgs.nixlore.dev>
+In-Reply-To: <340809@nixpkgs.nixlore.dev>
+References: <340809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340706
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/340809#issuecomment-2558145966
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 241e468fe6534ecea7e5acdaff906162d0834a23.
+> I do wish we used `lib.strings.levenshteinAtMost` or such to warn about typos in derivation attrs
+
+Or at least had a CI check for things like this

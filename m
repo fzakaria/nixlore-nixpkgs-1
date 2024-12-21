@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "gileri" <gileri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.yfinance: 0.2.50 -> 0.2.51
-Date: Sat, 21 Dec 2024 10:06:57 +0000
-Message-ID: <367055.patch.303123ab22c1@nixpkgs.nixlore.dev>
-In-Reply-To: <367055@nixpkgs.nixlore.dev>
-References: <367055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tt-rss: 0-unstable-2024-11-04 -> 0-unstable-2024-12-20
+Date: Sat, 21 Dec 2024 10:13:01 +0000
+Message-ID: <366795.r2518622699@nixpkgs.nixlore.dev>
+In-Reply-To: <366795@nixpkgs.nixlore.dev>
+References: <366795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367055/commits/303123ab22c12398faafd27ae91b048a4cd42a98
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366795#pullrequestreview-2518622699
+X-GitHub-Login: gileri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/yfinance/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/yfinance/default.nix b/pkgs/development/python-modules/yfinance/default.nix
-index 4f3fa14e8559..227f46ab1d26 100644
---- a/pkgs/development/python-modules/yfinance/default.nix
-+++ b/pkgs/development/python-modules/yfinance/default.nix
-@@ -23,7 +23,7 @@
- 
- buildPythonPackage rec {
-   pname = "yfinance";
--  version = "0.2.50";
-+  version = "0.2.51";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -31,8 +31,8 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "ranaroussi";
-     repo = "yfinance";
--    rev = "refs/tags/${version}";
--    hash = "sha256-qB9VbdiInbLEAy698BzU35k8ckwmaEXv8lByRsp/GfA=";
-+    tag = version;
-+    hash = "sha256-H4DrbatteETvxtDjz2kYGTMvGFbmmgbb5wMKWSUkOGc=";
-   };
- 
-   build-system = [ setuptools ];
+Reviewed-by: gileri <gileri@users.noreply.github.com>

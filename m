@@ -1,27 +1,18 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.compiler.ghc9121: init at 9.12.1
-Date: Sat, 21 Dec 2024 20:16:16 +0000
-Message-ID: <367194.rc1894681825@nixpkgs.nixlore.dev>
-In-Reply-To: <367194.rc1894681235@nixpkgs.nixlore.dev>
-References: <367194@nixpkgs.nixlore.dev> <367194.rc1894681235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.netbox-floorplan-plugin: init at 0.6.0
+Date: Sat, 21 Dec 2024 20:23:06 +0000
+Message-ID: <367107.c2558230340@nixpkgs.nixlore.dev>
+In-Reply-To: <367107@nixpkgs.nixlore.dev>
+References: <367107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367194#discussion_r1894681825
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367107#issuecomment-2558230340
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
-> @@ -462,6 +462,20 @@ in
-> [...]
-> +          bb.packages.ghc9101;
-> +        inherit (buildPackages.python3Packages) sphinx;
-> +        # Need to use apple's patched xattr until
-> +        # https://github.com/xattr/xattr/issues/44 and
-> +        # https://github.com/xattr/xattr/issues/55 are solved.
-> +        inherit (buildPackages.darwin) xattr autoSignDarwinBinariesHook;
-> +        # 2023-01-15: Support range >= 11 && < 16
-> +        buildTargetLlvmPackages = pkgsBuildTarget.llvmPackages_18;
+> I will likely add PRs for more official plugins in the next few weeks.
 
-Thanks, updated.
+Nice :star_struck: 
+If you need assistance mention me. Tried to package some of them myself, but haven't touched it for some time: https://github.com/secshellnet/nixos/tree/main/modules/netbox-plugins

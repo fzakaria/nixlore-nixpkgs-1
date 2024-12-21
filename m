@@ -1,29 +1,102 @@
-From: "sliedes" <sliedes@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nvidia-container-toolkit: Some cuda libraries do not work without extra LD_LIBRARY_PATH
-Date: Sat, 21 Dec 2024 22:40:28 +0000
-Message-ID: <366109.c2558258817@nixpkgs.nixlore.dev>
-In-Reply-To: <366109@nixpkgs.nixlore.dev>
-References: <366109@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Grayjay Desktop
+Date: Sat, 21 Dec 2024 22:48:10 +0000
+Message-ID: <366543.c2558260332@nixpkgs.nixlore.dev>
+In-Reply-To: <366543@nixpkgs.nixlore.dev>
+References: <366543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/366109#issuecomment-2558258817
-X-GitHub-Login: sliedes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/366543#issuecomment-2558260332
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think escriptorium only uses GPU when training either a segmentation or recognition (OCR) model. I think for that, create a document with some annotations, select the page(s) in the document view, and click train. It's not the most intuitive piece of software, and I've only looked into it for a few days, too. Presumably would also be somehow possible from the command line...
+@mraxilus
 
-I could dig a bit further given the error message:
+> In the meantime, does anyone have instructions on how to get something like this running without an existing package being made available? I assume their will be many updates to Grayjay as the Desktop version is quite nascent.
 
-`Could not load library libcudnn_cnn_infer.so.8. Error: libcuda.so: cannot open shared object file: No such file or directory`
+I hacked together a Nix `buildFHSEnv` derivation that integrates Grayjay as much as possible. You can take the `(pkgs.buildFHSEnv)` part and place it directly in `home.packages` if you're using home-manager. This requires downloading the pre-compiled grayjay from [their website](https://updater.grayjay.app/Apps/Grayjay.Desktop/Grayjay.Desktop-linux-x64.zip) and unpacking its contents which should be located in `installDir` as an absolute path.
 
-I'm not in front of a keyboard now so I can't check, but it sounds like maybe `libcudnn_cnn_infer.so.8` just has a `DT_NEEDED` (i.e. is linked against) `libcuda.so`? This would be a clear indication that nothing that uses it can work. Generally I'd be surprised if any software that uses libcudnn_cnn_infer.so doesn't fail in the same way.
+I've tested this on NixOS 24.11-x86_64 with GNOME and it works with the caveat that exiting the application will require you to wait until it fully quits out in the background. It also has the side-effect of creating a `Grayjay` directory in the user's homedir, so I just set that as the `installDir` and moved the zip's contents to it.
 
-OTOH libcuda.so is present in `/usr/local/nvidia/lib` since the entire nvidia-x11 gets mounted there.
+**EDIT**: You can also use `nix profile install -f grayjay.nix` which is what I'm doing currently. Or you can use grayjay as a proper package variable with `grayjay = pkgs.callPackage grayjay.nix {};`
+```nix
+{
+  pkgs ? import <nixpkgs> { },
+}:
+(pkgs.buildFHSEnv rec {
+  pname = "grayjay";
+  version = "2";
+  # Absolute path to where the contents of Grayjay.Desktop-linux-x64-v{x} is located
+  installDir = "/home/user/Grayjay";
 
-Is there some clear purpose for having both `/nix/store/...-nvidia-x11*/` and `/usr/local/nvidia/lib`, and only the first of those in ld.so.conf.d? In this case, having the other path in ld.so path would solve the problem, but I don't know what problems it would cause.
+  # grayjay script wrapper that sets cwd to `installdir'
+  start-grayjay = pkgs.writeShellScriptBin "start-grayjay" ''cd ${installDir} && ./Grayjay'';
 
-I can see from the CDI file that it picks specific files to be put in /nix/store and the whole directory in /usr/local/nvidia/lib.
+  # grayjay desktop file.
+  grayjay-desktop-file = pkgs.makeDesktopItem {
+    name = "Grayjay";
+    type = "Application";
+    desktopName = "Grayjay";
+    genericName = "Desktop Client for Grayjay";
+    comment = "A desktop client for Grayjay to stream and download video content";
+    icon = "${installDir}/grayjay.png";
+    exec = pname;
+    path = installDir;
+    terminal = false;
+    categories = [ "Network" ];
+    keywords = [
+      "YouTube"
+      "Player"
+    ];
+    startupNotify = true;
+    startupWMClass = "Grayjay";
+    prefersNonDefaultGPU = false;
+  };
 
-Sorry for not being able to give an easier reproducer now :(
+  targetPkgs =
+    _: with pkgs; [
+      start-grayjay
+      grayjay-desktop-file
+      libz
+      icu
+      openssl # For updater
+
+      xorg.libX11
+      xorg.libXcomposite
+      xorg.libXdamage
+      xorg.libXext
+      xorg.libXfixes
+      xorg.libXrandr
+      xorg.libxcb
+
+      gtk3
+      glib
+      nss
+      nspr
+      dbus
+      atk
+      cups
+      libdrm
+      expat
+      libxkbcommon
+      pango
+      cairo
+      udev
+      alsa-lib
+      mesa
+      libGL
+      libsecret
+
+    ];
+  runScript = "start-grayjay";
+  extraInstallCommands = ''
+    mkdir -p $out/share/applications/
+    cp ${grayjay-desktop-file}/share/applications/Grayjay.desktop $out/share/applications/
+  '';
+})
+```
+Upstream should also be notified of needing to package a desktop file so we don't have to create our own downstream.
+
+But honestly? I think we should wait for stable Grayjay to be released before considering to package it in nixpkgs proper. It's integration with the desktop is basically non-existent. Grayjay desktop presents itself as alpha level software anyway so we should wait for issues upstream to be resolved first.

@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-repo: 2.49.3 -> 2.50.1
-Date: Sat, 21 Dec 2024 14:46:56 +0000
-Message-ID: <366925.merged.1734792416@nixpkgs.nixlore.dev>
-In-Reply-To: <366925@nixpkgs.nixlore.dev>
-References: <366925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fscan: 1.8.4 -> 2.0.0-build1
+Date: Sat, 21 Dec 2024 14:47:16 +0000
+Message-ID: <366686.merged.1734792436@nixpkgs.nixlore.dev>
+In-Reply-To: <366686@nixpkgs.nixlore.dev>
+References: <366686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366925
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366686
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 109023baa3288c24fdeae1952c0e6245c8dde6d0.
+Merged into master as 2ee37efe20d8e93b6897d42c41aa72796fbc26f9.

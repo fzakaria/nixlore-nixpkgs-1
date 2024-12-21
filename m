@@ -1,15 +1,29 @@
-From: "hustlerone" <hustlerone@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] (pkgs, nixos)/unl0kr - update to accomodate upstream changes
-Date: Sat, 21 Dec 2024 09:00:01 +0000
-Message-ID: <362825.c2558055602@nixpkgs.nixlore.dev>
-In-Reply-To: <362825@nixpkgs.nixlore.dev>
-References: <362825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pallets-sphinx-themes: 2.1.3 -> 2.3.0
+Date: Sat, 21 Dec 2024 12:45:11 +0000
+Message-ID: <362785.c2558110895@nixpkgs.nixlore.dev>
+In-Reply-To: <362785@nixpkgs.nixlore.dev>
+References: <362785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362825#issuecomment-2558055602
-X-GitHub-Login: hustlerone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362785#issuecomment-2558110895
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There we go, looks like ofborg needs some more cpu
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 362785`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python311Packages.pallets-sphinx-themes
+- python311Packages.pallets-sphinx-themes.dist
+- python312Packages.pallets-sphinx-themes
+- python312Packages.pallets-sphinx-themes.dist

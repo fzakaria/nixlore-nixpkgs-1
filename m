@@ -1,17 +1,18 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "aktaboot" <aktaboot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.picos: fix build
-Date: Sat, 21 Dec 2024 06:55:55 +0000
-Message-ID: <365343.c2558026926@nixpkgs.nixlore.dev>
-In-Reply-To: <365343@nixpkgs.nixlore.dev>
-References: <365343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mullvad: 2024.6 -> 2024.8 and mullvad-vpn: 2024.7 -> 2024.8
+Date: Sat, 21 Dec 2024 09:46:32 +0000
+Message-ID: <365361.rc1894593506@nixpkgs.nixlore.dev>
+In-Reply-To: <365361.patch.300016acc686@nixpkgs.nixlore.dev>
+References: <365361@nixpkgs.nixlore.dev> <365361.patch.300016acc686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365343#issuecomment-2558026926
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365361#discussion_r1894593506
+X-GitHub-Login: aktaboot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/applications/networking/mullvad/mullvad.nix b/pkgs/applications/networking/mullvad/mullvad.nix
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4986
+Split the 2 package updates into 2 different commits, 
+commit messages should follow the guidelines

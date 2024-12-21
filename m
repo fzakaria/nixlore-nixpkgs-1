@@ -1,15 +1,15 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tlm: init at unstable
-Date: Sat, 21 Dec 2024 20:27:37 +0000
-Message-ID: <366952.r2519015022@nixpkgs.nixlore.dev>
-In-Reply-To: <366952@nixpkgs.nixlore.dev>
-References: <366952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] woodpecker-server: 2.8.0 -> 2.8.2
+Date: Sat, 21 Dec 2024 20:28:17 +0000
+Message-ID: <367027.merged.1734812897@nixpkgs.nixlore.dev>
+In-Reply-To: <367027@nixpkgs.nixlore.dev>
+References: <367027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366952#pullrequestreview-2519015022
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367027
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into master as e045b61efa9f37835250f576974e329804d1b968.

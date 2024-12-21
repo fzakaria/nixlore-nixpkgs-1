@@ -1,25 +1,29 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] workflows/eval: Request reviews from changed package maintainers
-Date: Sat, 21 Dec 2024 12:35:06 +0000
-Message-ID: <366046.rc1894617410@nixpkgs.nixlore.dev>
-In-Reply-To: <366046.rc1894611331@nixpkgs.nixlore.dev>
-References: <366046@nixpkgs.nixlore.dev> <366046.rc1894611331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.debianbts: fix build
+Date: Sat, 21 Dec 2024 12:44:48 +0000
+Message-ID: <365905.c2558110808@nixpkgs.nixlore.dev>
+In-Reply-To: <365905@nixpkgs.nixlore.dev>
+References: <365905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366046#discussion_r1894617410
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365905#issuecomment-2558110808
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
-> @@ -217,6 +224,14 @@ jobs:
->        pull-requests: write
->        statuses: write
->      steps:
-> +      # See ./codeowners-v2.yml, reuse the same App because we need the same permissions
-> +      # Can't use the token received from permissions above, because it can't get enough permissions
+## `nixpkgs-review` result
 
-> The limit only applies per run, but I'm not sure. And codeowners is another actions run.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-In #361878 the github-actions bot requested review from more than 15 reviewers across multiple runs - that seems to support what you say.
+Command: `nixpkgs-review pr 365905`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python311Packages.debianbts
+- python311Packages.debianbts.dist
+- python312Packages.debianbts
+- python312Packages.debianbts.dist

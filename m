@@ -1,27 +1,15 @@
-From: "IncredibleLaser" <IncredibleLaser@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] managarr: init at v0.4.2
-Date: Sat, 21 Dec 2024 08:53:56 +0000
-Message-ID: <367042.rc1894587434@nixpkgs.nixlore.dev>
-In-Reply-To: <367042.rc1894584947@nixpkgs.nixlore.dev>
-References: <367042@nixpkgs.nixlore.dev> <367042.rc1894584947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typstyle: 0.12.12 -> 0.12.13
+Date: Sat, 21 Dec 2024 08:54:47 +0000
+Message-ID: <367039.merged.1734771287@nixpkgs.nixlore.dev>
+In-Reply-To: <367039@nixpkgs.nixlore.dev>
+References: <367039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367042#discussion_r1894587434
-X-GitHub-Login: IncredibleLaser
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367039
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/managarr/package.nix b/pkgs/by-name/ma/managarr/package.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +
-> +  passthru.updateScript = gitUpdater { rev-prefix = "v"; };
-> +
-> +  meta = {
-> +    description = "A TUI and CLI to manage your Servarrs";
-> +    homepage = "https://github.com/Dark-Alex-17/managarr";
-> +    license = lib.licenses.mit;
-> +    maintainers = [ maintainers.IncredibleLaser];
-
-Thanks for spotting it, fixed
+Merged into master as d54502b8825765d0ce1d2eb72ca60f45292da526.

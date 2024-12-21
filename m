@@ -1,17 +1,29 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mullvad: 2024.6 -> 2024.8 and mullvad-vpn: 2024.7 -> 2024.8
-Date: Sat, 21 Dec 2024 11:00:18 +0000
-Message-ID: <365361.c2558083640@nixpkgs.nixlore.dev>
-In-Reply-To: <365361@nixpkgs.nixlore.dev>
-References: <365361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pycatch22: fix build
+Date: Sat, 21 Dec 2024 12:40:59 +0000
+Message-ID: <365332.c2558109910@nixpkgs.nixlore.dev>
+In-Reply-To: <365332@nixpkgs.nixlore.dev>
+References: <365332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365361#issuecomment-2558083640
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365332#issuecomment-2558109910
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(2024.8 includes [security fixes](https://mullvad.net/en/blog/the-report-for-the-2024-security-audit-of-the-app-is-now-available). Some marked as `high`, but they're all very hard to exploit in practice.)
+## `nixpkgs-review` result
 
-This will need a manual backport: #367073
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 365332`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python311Packages.pycatch22
+- python311Packages.pycatch22.dist
+- python312Packages.pycatch22
+- python312Packages.pycatch22.dist

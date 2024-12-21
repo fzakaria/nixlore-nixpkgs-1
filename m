@@ -1,15 +1,20 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] firecracker: 1.9.0 -> 1.9.1, build from source
-Date: Sat, 21 Dec 2024 15:26:33 +0000
-Message-ID: <367062.merged.1734794793@nixpkgs.nixlore.dev>
-In-Reply-To: <367062@nixpkgs.nixlore.dev>
-References: <367062@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] gh-gei: 1.9.0 -> 1.11.0
+Date: Sat, 21 Dec 2024 15:26:47 +0000
+Message-ID: <367127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367062
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367127
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 82dccb3cf67956c720d74b5c4a1b4a2decd9fb56.
+Bot-based backport to `release-24.11`, triggered by a label in #366482.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/367127
+base-commit: 82dccb3cf67956c720d74b5c4a1b4a2decd9fb56

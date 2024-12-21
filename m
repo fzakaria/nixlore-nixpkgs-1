@@ -1,26 +1,53 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: code-cursor for linux-arm64
-Date: Sat, 21 Dec 2024 02:00:21 +0000
-Message-ID: <366777.c2557950056@nixpkgs.nixlore.dev>
-In-Reply-To: <366777@nixpkgs.nixlore.dev>
-References: <366777@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gpufetch: init at 0.25
+Date: Sat, 21 Dec 2024 02:00:44 +0000
+Message-ID: <366983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/366777#issuecomment-2557950056
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366983
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Go ahead and post. Here's what I've tried so far:
+With cuda enabled:
+![image](https://github.com/user-attachments/assets/17bda5f8-7c9a-4201-8ade-27705967e4b3)
 
-1. `curl` from `todesktop.com`. Works, as long as we have the API key for, e.g. x86_64-linux. But has the "disappearing builds" problem when a new release comes out and thus breaks regularly when people update their systems. (It also feels kludgy as anything.)
-2. `curl` from `https://downloader.cursor.sh/linux/appImage/x64` (for example). Pros: Gives me a package with the version number and everything. Cons: the same URL's output can change over time which breaks nixpkgs builds.
-3. `curl` from `https://api2.cursor.sh/updates/download-latest\?os\=linux` to get an explicit download URL. Great! Now I have a URL that will give me consistent results, unless `download-latest` returns a missing URL. Also, not great -- I have to unpack it and root around in the files to get the version number. Will break if the updates change format (unlike an AppImage).
+Without cuda:
+![image](https://github.com/user-attachments/assets/7bba1f38-fd8b-41b4-b415-89ad3513ca53)
 
-An ideal setup would be:
+Fix https://github.com/NixOS/nixpkgs/issues/366020
 
-1. `GET https://downloader.cursor.sh/linux/appImage/x64?url=1` (for example) returns a path for a direct download (that includes the version in its name). It's OK if that triggers a redirect (curl can intercept that and give me the URL). It's OK if that 404s for superseded builds, at least it's telling me up front it's no longer valid. (As opposed to downloading and discovering you've been handed something you didn't expect.)
-2. Or, better, `GET https://downloader.cursor.sh/linux/appImage/x64/releases.json` (or make it a URL parameter) returns a list of releases and their URLs. 
+## Things done
 
-Having consistent, versioned downloads is table stakes for a lot of businesses.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/366983
+base-commit: 1ea28a753710e4152efe9cf375910ef0b1d34bf2

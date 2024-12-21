@@ -1,16 +1,47 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git: 2.47.0 -> 2.47.1
-Date: Sat, 21 Dec 2024 22:46:29 +0000
-Message-ID: <359506.c2558260019@nixpkgs.nixlore.dev>
-In-Reply-To: <359506@nixpkgs.nixlore.dev>
-References: <359506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] topiary: 0.3.0 -> 0.5.1
+Date: Sat, 21 Dec 2024 23:16:31 +0000
+Message-ID: <359145.c2558265143@nixpkgs.nixlore.dev>
+In-Reply-To: <359145@nixpkgs.nixlore.dev>
+References: <359145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359506#issuecomment-2558260019
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359145#issuecomment-2558265143
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-24.11`:
-- #367232
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 359145`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- topiary
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- topiary
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- topiary
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- topiary

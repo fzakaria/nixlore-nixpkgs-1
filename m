@@ -1,19 +1,22 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nixos-unstable: Nerd fonts characters are blank in pkgs.nerd-fonts.jetbrains-mono
-Date: Sat, 21 Dec 2024 20:30:09 +0000
-Message-ID: <366979.c2558232315@nixpkgs.nixlore.dev>
-In-Reply-To: <366979@nixpkgs.nixlore.dev>
-References: <366979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ddnet: 18.7 -> 18.8.2
+Date: Sat, 21 Dec 2024 20:30:10 +0000
+Message-ID: <367045.c2558232317@nixpkgs.nixlore.dev>
+In-Reply-To: <367045@nixpkgs.nixlore.dev>
+References: <367045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/366979#issuecomment-2558232315
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367045#issuecomment-2558232317
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://wiki.nixos.org/wiki/Fonts
+Last log line of the darwin builds:
+```
+error: install_name_tool: can't open file: /nix/store/x11xd2ip2jsiq2g58jx1cxqymx5jjpvy-ddnet-18.8.2/bin/DDNet (No such file or directory)
+```
 
-> add pkgs.nerd-fonts.jetbrains-mono to your environment.
+It seems that's because of darwin binaries are in a different location. IDK, I just maintain the workflow :v 
 
-Simply adding font packages to `environment.systemPackages` isn't enough for them to show up in applications and they should be put in the `font.packages` option instead in the NixOS configuration.
+BTW full logs are in the artifacts section of the workflow.

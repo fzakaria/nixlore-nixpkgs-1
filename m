@@ -1,45 +1,64 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "wxt" <3264117476@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] quast: 5.0.2 -> 5.3.0
-Date: Sat, 21 Dec 2024 05:19:50 +0000
-Message-ID: <367008@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] quast: 5.0.2 -> 5.3.0
+Date: Sat, 21 Dec 2024 05:19:51 +0000
+Message-ID: <367008.patch.3714bac22fd3@nixpkgs.nixlore.dev>
+In-Reply-To: <367008@nixpkgs.nixlore.dev>
+References: <367008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367008
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367008/commits/3714bac22fd3a7f4ccaf28045bdfd6b233acc1c9
 X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/qu/quast/package.nix | 15 ++++++++-------
+ 1 file changed, 8 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/367008
-base-commit: dba9da8beb30d2dc8be6549275257616431d4363
+diff --git a/pkgs/by-name/qu/quast/package.nix b/pkgs/by-name/qu/quast/package.nix
+index 97ec9186e265..773753d8fd22 100644
+--- a/pkgs/by-name/qu/quast/package.nix
++++ b/pkgs/by-name/qu/quast/package.nix
+@@ -14,17 +14,18 @@ in
+ 
+ pythonPackages.buildPythonApplication rec {
+   pname = "quast";
+-  version = "5.0.2";
++  version = "5.3.0";
+ 
+   src = fetchurl {
+     url = "https://github.com/ablab/quast/releases/download/${pname}_${version}/${pname}-${version}.tar.gz";
+-    sha256 = "13ml8qywbb4cc7wf2x7z5mz1rjqg51ab8wkizwcg4f6c40zgif6d";
++    hash = "sha256-rJ26A++dClHXqeLFaCYQTnjzQPYmOjrTk2SEQt68dOw=";
+   };
+ 
+   pythonPath = with pythonPackages; [
+     simplejson
+     joblib
+     setuptools
++    distutils
+     matplotlib
+   ];
+ 
+@@ -58,15 +59,15 @@ pythonPackages.buildPythonApplication rec {
+   # Tests need to download data files, so manual run after packaging is needed
+   doCheck = false;
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Evaluates genome assemblies by computing various metrics";
+     homepage = "https://github.com/ablab/quast";
+-    sourceProvenance = with sourceTypes; [
++    sourceProvenance = with lib.sourceTypes; [
+       fromSource
+       binaryNativeCode # source bundles binary dependencies
+     ];
+-    license = licenses.gpl2;
+-    maintainers = [ maintainers.bzizou ];
+-    platforms = platforms.all;
++    license = lib.licenses.gpl2;
++    maintainers = [ lib.maintainers.bzizou ];
++    platforms = lib.platforms.all;
+   };
+ }

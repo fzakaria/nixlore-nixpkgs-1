@@ -1,17 +1,38 @@
-From: "codgician" <codgician@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] nixos/azure: move image-specific configs from azure-common to azure-image, fix console output
-Date: Sat, 21 Dec 2024 10:24:24 +0000
-Message-ID: <359365.c2558076028@nixpkgs.nixlore.dev>
-In-Reply-To: <359365@nixpkgs.nixlore.dev>
-References: <359365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libmamba: 1.5.8 -> 2.0.4; python312Packages.libmambapy: fix build; python312Packages.conda-libmamba-solver
+Date: Sat, 21 Dec 2024 13:03:38 +0000
+Message-ID: <359244.c2558116789@nixpkgs.nixlore.dev>
+In-Reply-To: <359244@nixpkgs.nixlore.dev>
+References: <359244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359365#issuecomment-2558076028
-X-GitHub-Login: codgician
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359244#issuecomment-2558116789
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did some further testing and found that this is not related to OOM. Removed the option added for testing purpose. Considering this issue only happen when building aarch64 with QEMU emulation under x86_64, I tend to think this issue is not caused by this PR.
+## `nixpkgs-review` result
 
-I added a `nixConfig` block to the test flake with Garnix public binary cache in case you want to try out aarch64 image.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 359244`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 13 packages built:
+
+- libmamba
+- python311Packages.conda
+- python311Packages.conda-libmamba-solver
+- python311Packages.conda-libmamba-solver.dist
+- python311Packages.conda.dist
+- python311Packages.libmambapy
+- python311Packages.libmambapy.dist
+- python312Packages.conda
+- python312Packages.conda-libmamba-solver
+- python312Packages.conda-libmamba-solver.dist
+- python312Packages.conda.dist
+- python312Packages.libmambapy
+- python312Packages.libmambapy.dist

@@ -1,29 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "rc-zb" <rc-zb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] managarr: init at v0.4.2
-Date: Sat, 21 Dec 2024 11:10:24 +0000
-Message-ID: <367042.rc1894603917@nixpkgs.nixlore.dev>
-In-Reply-To: <367042.patch.7567d65ca9df@nixpkgs.nixlore.dev>
-References: <367042@nixpkgs.nixlore.dev> <367042.patch.7567d65ca9df@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] s7: 11.2-unstable-2024-12-10 -> 11.2-unstable-2024-12-19
+Date: Sat, 21 Dec 2024 11:11:33 +0000
+Message-ID: <367037.c2558085993@nixpkgs.nixlore.dev>
+In-Reply-To: <367037@nixpkgs.nixlore.dev>
+References: <367037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367042#discussion_r1894603917
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367037#issuecomment-2558085993
+X-GitHub-Login: rc-zb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/managarr/package.nix b/pkgs/by-name/ma/managarr/package.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +  version = "0.4.2";
-> +in
-> +
-> +rustPlatform.buildRustPackage {
-> +  inherit pname version;
-> +  src = fetchFromGitHub {
-> +    owner = "Dark-Alex-17";
-> +    repo = pname;
-
-```suggestion
-    repo = "managarr";
-```
+@NixOS/nixpkgs-merge-bot merge

@@ -1,104 +1,79 @@
 From: "Luke Granger-Brown" <git@lukegb.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] linuxPackages.ajantv2: init at 17.1.0
-Date: Sat, 21 Dec 2024 15:40:32 +0000
-Message-ID: <367135.patch.5f1d21054605@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] gst_all_1.gst-plugins-bad: fix aja support
+Date: Sat, 21 Dec 2024 15:40:33 +0000
+Message-ID: <367135.patch.270a843127de@nixpkgs.nixlore.dev>
 In-Reply-To: <367135@nixpkgs.nixlore.dev>
 References: <367135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367135/commits/5f1d21054605cfedc93d5a573fc61ad1b8a8a694
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367135/commits/270a843127de7e0ff09049cf617b9acd16ce52e6
 X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The dependency on libajantv2 was already there, but it didn't do
+anything, because the actual plugin is disabled.
 ---
- pkgs/by-name/li/libajantv2/package.nix     |  5 +++
- pkgs/os-specific/linux/ajantv2/default.nix | 41 ++++++++++++++++++++++
- pkgs/top-level/linux-kernels.nix           |  2 ++
- 3 files changed, 48 insertions(+)
- create mode 100644 pkgs/os-specific/linux/ajantv2/default.nix
+ .../development/libraries/gstreamer/bad/default.nix | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/li/libajantv2/package.nix b/pkgs/by-name/li/libajantv2/package.nix
-index 6f80e1275e5d..781166e6002f 100644
---- a/pkgs/by-name/li/libajantv2/package.nix
-+++ b/pkgs/by-name/li/libajantv2/package.nix
-@@ -7,6 +7,7 @@
-   pkg-config,
-   mbedtls,
-   udev,
-+  linuxPackages,
- }:
+diff --git a/pkgs/development/libraries/gstreamer/bad/default.nix b/pkgs/development/libraries/gstreamer/bad/default.nix
+index 7d8df7c8a42d..4788f90fd0b9 100644
+--- a/pkgs/development/libraries/gstreamer/bad/default.nix
++++ b/pkgs/development/libraries/gstreamer/bad/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , stdenv
+ , fetchurl
++, fetchpatch
+ , substituteAll
+ , meson
+ , ninja
+@@ -46,6 +47,7 @@
+ , flite
+ , gsm
+ , json-glib
++, ajaSupport ? lib.meta.availableOn stdenv.hostPlatform libajantv2
+ , libajantv2
+ , libaom
+ , libdc1394
+@@ -129,6 +131,12 @@ stdenv.mkDerivation rec {
+       src = ./fix-paths.patch;
+       inherit (addDriverRunpath) driverLink;
+     })
++    # Add support for newer AJA SDK from next GStreamer release
++    (fetchpatch {
++      url = "https://github.com/GStreamer/gstreamer/commit/d68ac0db571f44cae42b57c876436b3b09df616b.patch";
++      hash = "sha256-ZXwlHzuPT8kUKt5+HkqFH5tzL9l5NusDXImabj4fBbI=";
++      relative = "subprojects/${pname}";
++    })
+   ];
  
- stdenv.mkDerivation rec {
-@@ -58,6 +59,10 @@ stdenv.mkDerivation rec {
-     EOF
-   '';
+   nativeBuildInputs = [
+@@ -214,6 +222,8 @@ stdenv.mkDerivation rec {
+     libmicrodns
+   ] ++ lib.optionals openh264Support [
+     openh264
++  ] ++ lib.optionals ajaSupport [
++    libajantv2
+   ] ++ lib.optionals (gst-plugins-base.waylandEnabled && stdenv.hostPlatform.isLinux) [
+     libva # vaapi requires libva -> libdrm -> libpciaccess, which is Linux-only in nixpkgs
+     wayland
+@@ -224,7 +234,6 @@ stdenv.mkDerivation rec {
  
-+  passthru.tests = {
-+    inherit (linuxPackages) ajantv2;
-+  };
-+
-   meta = with lib; {
-     description = "AJA NTV2 Open Source Static Libs and Headers for building applications that only wish to statically link against";
-     homepage = "https://github.com/aja-video/libajantv2";
-diff --git a/pkgs/os-specific/linux/ajantv2/default.nix b/pkgs/os-specific/linux/ajantv2/default.nix
-new file mode 100644
-index 000000000000..b3c38b7da971
---- /dev/null
-+++ b/pkgs/os-specific/linux/ajantv2/default.nix
-@@ -0,0 +1,41 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  kernel,
-+  libajantv2,
-+}:
-+stdenv.mkDerivation {
-+  name = "ajantv2-module-${libajantv2.version}-${kernel.version}";
-+
-+  inherit (libajantv2) src;
-+  sourceRoot = "source/driver/linux";
-+
-+  hardeningDisable = [ "pic" ];
-+
-+  nativeBuildInputs = kernel.moduleBuildDependencies;
-+
-+  preBuild = ''
-+    chmod -R +w ../../
-+  '';
-+
-+  enableParallelBuilding = true;
-+
-+  buildFlags = [
-+    "KDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
-+  ];
-+
-+  installPhase = ''
-+    install -D ajantv2.ko $out/lib/modules/${kernel.modDirVersion}/misc/ajantv2.ko
-+    install -D ajardma.ko $out/lib/modules/${kernel.modDirVersion}/misc/ajardma.ko
-+  '';
-+
-+  meta = {
-+    inherit (libajantv2.meta) license homepage maintainers;
-+    platforms = [
-+      "x86_64-linux"
-+      "aarch64-linux"
-+    ];
-+    description = "AJA video driver";
-+  };
-+}
-diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
-index 25459aef3509..7a97bdb80677 100644
---- a/pkgs/top-level/linux-kernels.nix
-+++ b/pkgs/top-level/linux-kernels.nix
-@@ -322,6 +322,8 @@ in {
- 
-     acpi_call = callPackage ../os-specific/linux/acpi-call {};
- 
-+    ajantv2 = callPackage ../os-specific/linux/ajantv2 { };
-+
-     akvcam = callPackage ../os-specific/linux/akvcam { };
- 
-     amneziawg = callPackage ../os-specific/linux/amneziawg { };
+     chromaprint
+     flite
+-    libajantv2
+     libdrm
+     libgudev
+     sbc
+@@ -300,7 +309,7 @@ stdenv.mkDerivation rec {
+     "-Donnx=disabled" # depends on `libonnxruntime` not packaged in nixpkgs as of writing
+     "-Dopenaptx=enabled" # since gstreamer-1.20.1 `libfreeaptx` is supported for circumventing the dubious license conflict with `libopenaptx`
+     "-Dopencv=${if opencvSupport then "enabled" else "disabled"}" # Reduces rebuild size when `config.cudaSupport = true`
+-    "-Daja=disabled" # should pass libajantv2 via aja-sdk-dir instead
++    "-Daja=${if ajaSupport then "enabled" else "disabled"}"
+     "-Dmicrodns=${if microdnsSupport then "enabled" else "disabled"}"
+     "-Dbluez=${if bluezSupport then "enabled" else "disabled"}"
+     (lib.mesonEnable "openh264" openh264Support)

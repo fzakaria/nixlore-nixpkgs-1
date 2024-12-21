@@ -1,47 +1,48 @@
-From: "hzeller" <hzeller@users.noreply.github.com>
+From: "Henner Zeller" <h.zeller@acm.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openscad-unstable: 2024-12-06 -> 2024-12-21
-Date: Sat, 21 Dec 2024 20:41:55 +0000
-Message-ID: <367202@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openscad-unstable: 2024-12-06 -> 2024-12-21
+Date: Sat, 21 Dec 2024 20:41:56 +0000
+Message-ID: <367202.patch.e7c9afc3471d@nixpkgs.nixlore.dev>
+In-Reply-To: <367202@nixpkgs.nixlore.dev>
+References: <367202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367202
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367202/commits/e7c9afc3471dd8b2b36595f64d4e29823e2fe8ac
 X-GitHub-Login: hzeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update to head, explicitly making sure to get clipper2 from nix not submodule.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/op/openscad-unstable/package.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/367202
-base-commit: 81629effd3f7e0cea0c1cf983efb87fee31bb103
+diff --git a/pkgs/by-name/op/openscad-unstable/package.nix b/pkgs/by-name/op/openscad-unstable/package.nix
+index a10774a5ad9d..498198473291 100644
+--- a/pkgs/by-name/op/openscad-unstable/package.nix
++++ b/pkgs/by-name/op/openscad-unstable/package.nix
+@@ -44,12 +44,14 @@
+ # clang consume much less RAM than GCC
+ clangStdenv.mkDerivation rec {
+   pname = "openscad-unstable";
+-  version = "2024-12-06";
++  version = "2024-12-21";
+   src = fetchFromGitHub {
+     owner = "openscad";
+     repo = "openscad";
+-    rev = "fd3f465aa01b06f96c78ad525654390a83272d5e";
+-    hash = "sha256-B03fEKY9dkB+zFcTsuGzZYe7V5eR5h8vp+EceNk4ZtY=";
++    rev = "30cbdf6c7214be7cc00b4cca2cef8396e1d69498";
++    hash = "sha256-wpw4JStAWNcHU6PoHGcIKAeVjtlTJsS4ZFMkTpj6xRk=";
++    # Unfortunately, we can't selectively fetch submodules. It would be good
++    # to see that we don't accidentally depend on it.
+     fetchSubmodules = true; # Only really need sanitizers-cmake and MCAD
+   };
+ 
+@@ -116,6 +118,7 @@ clangStdenv.mkDerivation rec {
+     "-DSNAPSHOT=ON" # nightly icons
+     "-DUSE_BUILTIN_OPENCSG=OFF"
+     "-DUSE_BUILTIN_MANIFOLD=OFF"
++    "-DUSE_BUILTIN_CLIPPER2=OFF"
+     "-DOPENSCAD_VERSION=\"${builtins.replaceStrings [ "-" ] [ "." ] version}\""
+     "-DCMAKE_UNITY_BUILD=OFF" # broken compile with unity
+     # IPO

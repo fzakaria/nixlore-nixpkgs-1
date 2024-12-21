@@ -1,32 +1,31 @@
-From: "szlend" <szlend@users.noreply.github.com>
+From: "IncredibleLaser" <IncredibleLaser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pingvin-share: 1.6.1 -> 1.7.0
-Date: Sat, 21 Dec 2024 10:16:57 +0000
-Message-ID: <366607.r2518623134@nixpkgs.nixlore.dev>
-In-Reply-To: <366607@nixpkgs.nixlore.dev>
-References: <366607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] managarr: init at v0.4.2
+Date: Sat, 21 Dec 2024 10:22:22 +0000
+Message-ID: <367042.rc1894598004@nixpkgs.nixlore.dev>
+In-Reply-To: <367042.rc1894596949@nixpkgs.nixlore.dev>
+References: <367042@nixpkgs.nixlore.dev> <367042.rc1894596949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366607#pullrequestreview-2518623134
-X-GitHub-Login: szlend
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367042#discussion_r1894598004
+X-GitHub-Login: IncredibleLaser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ma/managarr/package.nix b/pkgs/by-name/ma/managarr/package.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +    hash = "sha256-sZDkvIVFCilXNRhoeGudoPE+/62yIMElFoOx+XESWOA=";
+> +  };
+> +
+> +  cargoHash = "sha256-owXHTMf7aI/QHUCls0udzpPXTCqB5urMPvrMBtQFCXM=";
+> +
+> +  nativeBuildInputs = [ perl ];
+> +
+> +  passthru.updateScript = gitUpdater { rev-prefix = "v"; };
 
-2 packages built:
-pingvin-share.backend pingvin-share.frontend
+It's a question I have asked myself as well, but looking at generic-updater.nix, probably no.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I'll look into nix-update and commit again when I've looked into it and can confirm it's working.
 
-Command: `nixpkgs-review pr 366607`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- pingvin-share.backend
-- pingvin-share.frontend
-
-Reviewed-by: szlend <szlend@users.noreply.github.com>
+Thanks for the time and effort

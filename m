@@ -1,47 +1,94 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "Leona Maroni" <dev@leona.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mrkd: drop
-Date: Sat, 21 Dec 2024 12:58:26 +0000
-Message-ID: <367096@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mrkd: drop
+Date: Sat, 21 Dec 2024 12:58:27 +0000
+Message-ID: <367096.patch.1af1272d05ff@nixpkgs.nixlore.dev>
+In-Reply-To: <367096@nixpkgs.nixlore.dev>
+References: <367096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367096
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367096/commits/1af1272d05ff10f9222545e144e453ee9faf0ad9
 X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 mrkd is unmainated since 2021 and depends on a vulnerable dependency.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/mr/mrkd/package.nix | 55 --------------------------------
+ pkgs/top-level/aliases.nix       |  1 +
+ 2 files changed, 1 insertion(+), 55 deletions(-)
+ delete mode 100644 pkgs/by-name/mr/mrkd/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/367096
-base-commit: 6d63b94c57c7aafa82984699da3ff7b913babd86
+diff --git a/pkgs/by-name/mr/mrkd/package.nix b/pkgs/by-name/mr/mrkd/package.nix
+deleted file mode 100644
+index 8193766f02f1..000000000000
+--- a/pkgs/by-name/mr/mrkd/package.nix
++++ /dev/null
+@@ -1,55 +0,0 @@
+-{
+-  lib,
+-  python3,
+-  fetchPypi,
+-}:
+-
+-let
+-  python = python3.override {
+-    self = python;
+-    packageOverrides = self: super: {
+-      # https://github.com/refi64/mrkd/pull/6
+-      mistune = super.mistune.overridePythonAttrs (old: rec {
+-        version = "0.8.4";
+-        src = fetchPypi {
+-          inherit (old) pname;
+-          inherit version;
+-          hash = "sha256-WaNCnbU8ULXGvMigf4hIywDX3IvbQxpKtBkg0gHUdW4=";
+-        };
+-        meta = old.meta // {
+-          knownVulnerabilities = [
+-            "CVE-2022-34749"
+-          ];
+-        };
+-      });
+-    };
+-  };
+-in
+-python.pkgs.buildPythonApplication rec {
+-  pname = "mrkd";
+-  version = "0.2.0";
+-
+-  format = "setuptools";
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "456f8c1be99da268554b29c6b5383532e58119def5a65d85270bc6a0ecc26aaf";
+-  };
+-
+-  propagatedBuildInputs = with python.pkgs; [
+-    jinja2
+-    mistune
+-    pygments
+-    setuptools
+-  ];
+-
+-  pythonImportsCheck = [ "mrkd" ];
+-
+-  meta = with lib; {
+-    description = "Write man pages using Markdown, and convert them to Roff or HTML";
+-    homepage = "https://github.com/refi64/mrkd";
+-    license = licenses.bsd2;
+-    mainProgram = "mrkd";
+-    maintainers = with maintainers; [ prusnak ];
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 4671edcddff1..ba070c77b424 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -843,6 +843,7 @@ mapAliases {
+   mpd_clientlib = throw "'mpd_clientlib' has been renamed to/replaced by 'libmpdclient'"; # Converted to throw 2024-10-17
+   mpdevil = plattenalbum; # Added 2024-05-22
+   mpg321 = throw "'mpg321' has been removed due to it being unmaintained by upstream. Consider using mpg123 instead."; # Added 2024-05-10
++  mrkd = throw "'mrkd' has been removed as it is unmaintained since 2021"; # Added 2024-12-21
+   msp430NewlibCross = msp430Newlib; # Added 2024-09-06
+   mupdf_1_17 = throw "'mupdf_1_17' has been removed due to being outdated and insecure. Consider using 'mupdf' instead."; # Added 2024-08-22
+   mustache-tcl = tclPackages.mustache-tcl; # Added 2024-10-02

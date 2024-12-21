@@ -1,12 +1,12 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] libmamba: 1.5.8 -> 2.0.4; python312Packages.libmambapy: fix build; python312Packages.conda-libmamba-solver
-Date: Sat, 21 Dec 2024 13:14:17 +0000
-Message-ID: <359244.c2558119552@nixpkgs.nixlore.dev>
+Date: Sat, 21 Dec 2024 13:17:07 +0000
+Message-ID: <359244.c2558120312@nixpkgs.nixlore.dev>
 In-Reply-To: <359244@nixpkgs.nixlore.dev>
 References: <359244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359244#issuecomment-2558119552
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359244#issuecomment-2558120312
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,7 +19,7 @@ Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 Command: `nixpkgs-review pr 359244`
 
 ---
-### `aarch64-darwin`
+### `x86_64-darwin`
 
   :white_check_mark: 13 packages built:
 

@@ -1,17 +1,16 @@
-From: "devusb" <devusb@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chiaki-ng: 1.9.2 -> 1.9.3
-Date: Sat, 21 Dec 2024 15:21:35 +0000
-Message-ID: <366425.r2518677692@nixpkgs.nixlore.dev>
-In-Reply-To: <366425@nixpkgs.nixlore.dev>
-References: <366425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gh-gei: 1.9.0 -> 1.11.0
+Date: Sat, 21 Dec 2024 15:26:48 +0000
+Message-ID: <366482.c2558151549@nixpkgs.nixlore.dev>
+In-Reply-To: <366482@nixpkgs.nixlore.dev>
+References: <366482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366425#pullrequestreview-2518677692
-X-GitHub-Login: devusb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366482#issuecomment-2558151549
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: devusb <devusb@users.noreply.github.com>
+Successfully created backport PR for `release-24.11`:
+- #367127

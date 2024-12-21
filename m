@@ -1,17 +1,21 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "ofalvai" <ofalvai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gepetto-viewer-corba: 5.8.1 -> 6.0.0
-Date: Sat, 21 Dec 2024 08:51:38 +0000
-Message-ID: <366978.r2518613611@nixpkgs.nixlore.dev>
-In-Reply-To: <366978@nixpkgs.nixlore.dev>
-References: <366978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wezterm: make it build with clang 19
+Date: Sat, 21 Dec 2024 08:51:59 +0000
+Message-ID: <366840.c2558053926@nixpkgs.nixlore.dev>
+In-Reply-To: <366840@nixpkgs.nixlore.dev>
+References: <366840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366978#pullrequestreview-2518613611
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366840#issuecomment-2558053926
+X-GitHub-Login: ofalvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@SuperSandro2000 those are warnings only, the real failure is the last line of the ofBorg log:
 
-Reviewed-by: nim65s <nim65s@users.noreply.github.com>
+```
+error: building of '/nix/store/6y2kr2qcrjmknk7hz0sy2gmaplmgvhjk-wezterm-20240203-110809-5046fc22.drv^out' from .drv file timed out after 3600 seconds
+```
+
+Let me run a nixpkgs-review on all platforms as proof

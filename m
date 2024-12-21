@@ -1,50 +1,100 @@
-From: "DimitarNestorov" <DimitarNestorov@users.noreply.github.com>
+From: "Dimitar Nestorov" <8790386+dimitarnestorov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] swiftformat: 0.47.10 -> 0.55.4
-Date: Sat, 21 Dec 2024 11:38:45 +0000
-Message-ID: <367077@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] swiftformat: 0.47.10 -> 0.55.4
+Date: Sat, 21 Dec 2024 11:38:46 +0000
+Message-ID: <367077.patch.4bb7bc77c98e@nixpkgs.nixlore.dev>
+In-Reply-To: <367077@nixpkgs.nixlore.dev>
+References: <367077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367077/commits/4bb7bc77c98e4ddd355785b4875e4ac484383e62
 X-GitHub-Login: DimitarNestorov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Updated SwiftFormat to 0.55.4
-
-Closes #338533
-Closes #249379
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/sw/swiftformat/package.nix | 55 +++++++++++++------------
+ 1 file changed, 29 insertions(+), 26 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/367077
-base-commit: 00b60f55aa1d9552e1519a872bbf8407987804a9
+diff --git a/pkgs/by-name/sw/swiftformat/package.nix b/pkgs/by-name/sw/swiftformat/package.nix
+index 3ff1ce98ffc8..fa4c303ae66a 100644
+--- a/pkgs/by-name/sw/swiftformat/package.nix
++++ b/pkgs/by-name/sw/swiftformat/package.nix
+@@ -2,48 +2,51 @@
+   stdenv,
+   lib,
+   fetchFromGitHub,
++  swift,
++  swiftformat,
++  swiftpm,
++  testers,
++  versionCheckHook,
++  nix-update-script,
+ }:
+ 
+-# This derivation is impure: it relies on an Xcode toolchain being installed
+-# and available in the expected place. The values of sandboxProfile and
+-# hydraPlatforms are copied pretty directly from the MacVim derivation, which
+-# is also impure.
+-
+-stdenv.mkDerivation rec {
++swift.stdenv.mkDerivation rec {
+   pname = "swiftformat";
+-  version = "0.47.10";
++  version = "0.55.4";
+ 
+   src = fetchFromGitHub {
+     owner = "nicklockwood";
+     repo = "SwiftFormat";
+     rev = version;
+-    sha256 = "1gqxpymbhpmap0i2blg9akarlql4mkzv45l4i212gsxcs991b939";
++    sha256 = "sha256-0Dk2SgfPozgbdhyQa74NZkd/kA6JleSfpHDn4NuQdEo=";
+   };
+ 
+-  preConfigure = "LD=$CC";
+-
+-  buildPhase = ''
+-    /usr/bin/xcodebuild -project SwiftFormat.xcodeproj \
+-      -scheme "SwiftFormat (Command Line Tool)" \
+-      CODE_SIGN_IDENTITY= SYMROOT=build OBJROOT=build
+-  '';
++  nativeBuildInputs = [
++    swift
++    swiftpm
++  ];
+ 
+   installPhase = ''
+-    install -D -m 0555 build/Release/swiftformat $out/bin/swiftformat
++    install -D "$(swiftpmBinPath)/swiftformat" $out/bin/swiftformat
+   '';
+ 
+-  sandboxProfile = ''
+-    (allow file-read* file-write* process-exec mach-lookup)
+-    ; block homebrew dependencies
+-    (deny file-read* file-write* process-exec mach-lookup (subpath "/usr/local") (with no-log))
+-  '';
++  nativeInstallCheckInputs = [
++    versionCheckHook
++  ];
++  doInstallCheck = true;
++
++  passthru = {
++    updateScript = nix-update-script { };
++  };
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Code formatting and linting tool for Swift";
+     homepage = "https://github.com/nicklockwood/SwiftFormat";
+-    license = licenses.mit;
+-    maintainers = [ maintainers.bdesham ];
+-    platforms = platforms.darwin;
+-    hydraPlatforms = [ ];
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [
++      bdesham
++      DimitarNestorov
++    ];
++    platforms = lib.platforms.linux ++ lib.platforms.darwin;
+   };
+ }

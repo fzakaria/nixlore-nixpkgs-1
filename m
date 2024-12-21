@@ -1,44 +1,27 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] pkgs/top-level: make package sets composable
-Date: Sat, 21 Dec 2024 14:28:40 +0000
-Message-ID: <303849.c2558137231@nixpkgs.nixlore.dev>
+Date: Sat, 21 Dec 2024 15:56:24 +0000
+Message-ID: <303849.c2558158697@nixpkgs.nixlore.dev>
 In-Reply-To: <303849@nixpkgs.nixlore.dev>
 References: <303849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303849#issuecomment-2558137231
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303849#issuecomment-2558158697
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Eval worked locally before, but now has an infinite recursion.
+> So yes, the tests add some more in chunk 8. But almost every chunk has much more already without tests.
 
-This only happens on darwin and seems to be related to pkgsLLVM.
+I fixed the big regression across every chunk. It was caused by making pkgsi686Linux a cross compilation more often than necessary. After going back to the original behavior in that regard, the memory usage dropped considerably.
 
-bisecting leads me to f28cc72d5d3d2d82f0fcd343910dfd852d203093. Pretty sure this only surfaced the problem, by evaluating more things for darwin than before, but didn't introduce the infinite recursion itself.
+We can still see an additional 12 GB used in chunk 8, which is related to the new top-level tests. This is the number I had locally, CI seems to only take ~15 GB instead of 18 GB for this chunk - and with a bit of luck the eval of both linux systems succeeded, since this chunk was run last. But we ended up with:
 
-Needs more investigation.
+```
+Available memory: 253 MiB, free swap: 1 MiB
+```
 
-> What is the evaluation memory increase of this pull request?
+So this is not really sustainable.
 
-| chunk | master | no test     | with test   | after fix |
-|-------|--------|-------------|-------------|-------------|
-| 0     | 5.5 GB | **15.2 GB** | 15.2 GB     | 5.5 GB |
-| 1     | 4.0 GB | **14.4 GB** | 14.6 GB     | 4.0 GB |
-| 2     | 1.3 GB | 1.3 GB      | 1.3 GB      | 1.3 GB |
-| 3     | 4.0 GB | **13.2 GB** | 13.2 GB     | 4.0 GB |
-| 4     | 2.8 GB | **12.1 GB** | 12.1 GB     | 2.8 GB |
-| 5     | 5.0 GB | **15.7 GB** | 15.7 GB     | 5.1 GB |
-| 6     | 2.8 GB | 2.8 GB      | 2.8 GB      | 2.8 GB |
-| 7     | 3.6 GB | **12.7 GB** | 12.7 GB     | 3.6 GB |
-| 8     | 6.8 GB | **16.4 GB** | **28.9 GB** | **18.9 GB** |
-| 9     | 3.4 GB | **13.4 GB** | 13.4 GB     | 3.4 GB |
-
-(Edit: Added "after fix" after force push below)
-
-Quite a bit :D
-
-So yes, the tests add some more in chunk 8. But almost every chunk has much more already without tests.
-
-Clearly, that's not OK. Will investigate where that comes from.
+My only idea here is to make this an optional test-suite to be run manually. The code itself should avoid most regressions in that area, when modifying package sets, so that should be fine.

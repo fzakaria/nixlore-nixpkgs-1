@@ -1,17 +1,27 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.blink-cmp: 0.7.6 -> 0.8.0
-Date: Sat, 21 Dec 2024 14:56:04 +0000
-Message-ID: <366987.c2558143809@nixpkgs.nixlore.dev>
-In-Reply-To: <366987@nixpkgs.nixlore.dev>
-References: <366987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.python-youtube: 0.9.6 -> 0.9.7
+Date: Sat, 21 Dec 2024 14:56:38 +0000
+Message-ID: <367003.rc1894642401@nixpkgs.nixlore.dev>
+In-Reply-To: <367003.patch.c35d8bd40a5f@nixpkgs.nixlore.dev>
+References: <367003@nixpkgs.nixlore.dev> <367003.patch.c35d8bd40a5f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366987#issuecomment-2558143809
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367003#discussion_r1894642401
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> You can also use `--override-input nixpkgs ~/path/to/nixpkgs` for one-time testing, it is much easier and reliable than overlays
+> diff --git a/pkgs/development/python-modules/python-youtube/default.nix b/pkgs/development/python-modules/python-youtube/default.nix
+> @@ -10,27 +10,32 @@
+> [...]
+> +    "requests-oauthlib"
+> +  ];
+> +
+>    postPatch = ''
+>      substituteInPlace pytest.ini \
+>        --replace "--cov=pyyoutube" "" \
+>        --replace "--cov-report xml" ""
+>    '';
 
-True, I just like creating overlays when I dont want to wait for a branch/channel update.
+We can use `pytest-cov-stub`

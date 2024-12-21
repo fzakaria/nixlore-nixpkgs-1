@@ -1,17 +1,24 @@
-From: "DanielIndictor" <DanielIndictor@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_`nixos-rebuild_=E2=80=93use-remote-sudo`_prompts_me_for_a_p?= =?utf-8?q?assword_3_times?=
-Date: Sat, 21 Dec 2024 01:26:15 +0000
-Message-ID: <355746.c2557937565@nixpkgs.nixlore.dev>
-In-Reply-To: <355746@nixpkgs.nixlore.dev>
-References: <355746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wl-restart: 0.2.0 -> 0.3.0
+Date: Sat, 21 Dec 2024 06:02:59 +0000
+Message-ID: <355822.c2558014416@nixpkgs.nixlore.dev>
+In-Reply-To: <355822@nixpkgs.nixlore.dev>
+References: <355822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355746#issuecomment-2557937565
-X-GitHub-Login: DanielIndictor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355822#issuecomment-2558014416
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Or is there a community project that focuses on remote deployments?
+Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
 
-https://github.com/serokell/deploy-rs
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.11
+git worktree add -d .worktree/backport-355822-to-release-24.11 origin/release-24.11
+cd .worktree/backport-355822-to-release-24.11
+git switch --create backport-355822-to-release-24.11
+git cherry-pick -x c8fa2bffecde23e4e3b1a26427ed0f04c06cb4f4
+```

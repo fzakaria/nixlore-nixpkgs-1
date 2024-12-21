@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mautrix-whatsapp: 0.11.1 -> 0.11.2
-Date: Sat, 21 Dec 2024 17:30:33 +0000
-Message-ID: <366524.c2558181523@nixpkgs.nixlore.dev>
-In-Reply-To: <366524@nixpkgs.nixlore.dev>
-References: <366524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] maintainers: add atinba
+Date: Sat, 21 Dec 2024 18:00:07 +0000
+Message-ID: <366251.closed.1734804007@nixpkgs.nixlore.dev>
+In-Reply-To: <366251@nixpkgs.nixlore.dev>
+References: <366251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366524#issuecomment-2558181523
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366251
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #367164
+Closed without merging.

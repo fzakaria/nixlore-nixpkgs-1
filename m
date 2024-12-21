@@ -1,22 +1,28 @@
-From: "pwaller" <pwaller@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages.llvm: Relax replace-fail in tests
-Date: Sat, 21 Dec 2024 23:04:28 +0000
-Message-ID: <366358.rc1894700260@nixpkgs.nixlore.dev>
-In-Reply-To: <366358.rc1894696263@nixpkgs.nixlore.dev>
-References: <366358@nixpkgs.nixlore.dev> <366358.rc1894696263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages.tblgen: Fix 12/13/14 build
+Date: Sat, 21 Dec 2024 23:10:26 +0000
+Message-ID: <366355.rc1894700766@nixpkgs.nixlore.dev>
+In-Reply-To: <366355.rc1894696003@nixpkgs.nixlore.dev>
+References: <366355@nixpkgs.nixlore.dev> <366355.rc1894696003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366358#discussion_r1894700260
-X-GitHub-Login: pwaller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366355#discussion_r1894700766
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/common/llvm/default.nix b/pkgs/development/compilers/llvm/common/llvm/default.nix
-> @@ -307,8 +307,8 @@ stdenv.mkDerivation (finalAttrs: {
->        ; do
->        echo "PATCH: $f"
->        substituteInPlace $f \
-> -        --replace-fail 'Starting llvm::' 'Starting {{.*}}' \
+> diff --git a/pkgs/development/compilers/llvm/common/tblgen.nix b/pkgs/development/compilers/llvm/common/tblgen.nix
+> @@ -60,6 +61,17 @@ let
+>      src = src';
+>      sourceRoot = "${src.name}/llvm";
+>  
+> +    postPatch = ''
+> +      (
+> +        cd ../clang
+> +        chmod u+rwX -R .
+> +        for p in ${toString clangPatches}
 
-Oh, I had missed that this was only for 12. I'm easy either way with keeping this as (after "-quiet") is or discarding it. Given that it is legacy and no more harmful than it was before the switchover to replace-fail, I'm inclined to not expend too much more effort in this area other than to make it work. I'd appreciate if you're doing a build anyway to see what is going on if you can fix this PR up or make your own as you find easier.
+I think it's definitely safe with respect to spaces, assuming everything in the list is a Nix store path. What I dislike about `toString` is how it behaves with other Nix datatypes, and how it doesn't express the constraints of taking a list of things and rendering it in bash so that it could be iterated over.
+
+My ideal replacement -- which doesn't exist, as far as I'm aware -- would assert things about the incoming Nix values, and only then land them into the string.

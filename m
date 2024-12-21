@@ -1,17 +1,15 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "nikolaizombie1" <nikolaizombie1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] (pkgs, nixos)/unl0kr - update to accomodate upstream changes
-Date: Sat, 21 Dec 2024 16:27:31 +0000
-Message-ID: <362825.c2558166652@nixpkgs.nixlore.dev>
-In-Reply-To: <362825@nixpkgs.nixlore.dev>
-References: <362825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] color-scheme-generator: init at 0.9.2.1
+Date: Sat, 21 Dec 2024 23:17:54 +0000
+Message-ID: <362977.closed.1734823074@nixpkgs.nixlore.dev>
+In-Reply-To: <362977@nixpkgs.nixlore.dev>
+References: <362977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362825#issuecomment-2558166652
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362977
+X-GitHub-Login: nikolaizombie1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `(finished: waiting for password to appear on screen, in 827.69 seconds)`
-
-uh, it "finished" on ofborg because it takes 13mins to recognize the unl0kr prompt. That's why I thought it was locking up. It definitely doesn't take so long for the prompt to appear, so I would not call this test working.
+Closed without merging.

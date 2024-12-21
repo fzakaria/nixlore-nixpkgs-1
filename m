@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fmtoy: 0-unstable-2024-11-13 -> 0-unstable-2024-12-15
-Date: Sat, 21 Dec 2024 14:41:52 +0000
-Message-ID: <366948.merged.1734792112@nixpkgs.nixlore.dev>
-In-Reply-To: <366948@nixpkgs.nixlore.dev>
-References: <366948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] vaultwarden: 1.32.6 -> 1.32.7
+Date: Sat, 21 Dec 2024 14:44:53 +0000
+Message-ID: <366917.r2518672901@nixpkgs.nixlore.dev>
+In-Reply-To: <366917@nixpkgs.nixlore.dev>
+References: <366917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366948
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366917#pullrequestreview-2518672901
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 30e9043e58403206eb6b59be0553a6605405d81b.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

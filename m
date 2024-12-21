@@ -1,40 +1,26 @@
-From: "poperigby" <poperigby@users.noreply.github.com>
+From: "Guanran928" <Guanran928@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_limo_1.0.9_=E2=86=92_1.0.10?=
-Date: Sat, 21 Dec 2024 04:56:06 +0000
-Message-ID: <367005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sing-box 1.10.3 -> 1.10.5
+Date: Sat, 21 Dec 2024 05:00:03 +0000
+Message-ID: <366817.c2557998394@nixpkgs.nixlore.dev>
+In-Reply-To: <366817@nixpkgs.nixlore.dev>
+References: <366817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367005
-X-GitHub-Login: poperigby
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366817#issuecomment-2557998394
+X-GitHub-Login: Guanran928
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Package Information
+## `nixpkgs-review` result
 
-- Package name: limo
-- Latest released version: 1.0.10
-- Current version on the unstable channel: 1.0.9
-- Current version on the stable/release channel: N/A
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-## Checklist
-
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-## Notify maintainers
-
-@TomaSajt @MattSturgeon
+Command: `nixpkgs-review pr 366817`
 
 ---
+### `x86_64-linux`
 
-Note for maintainers: Please tag this issue in your PR.
+  :white_check_mark: 1 package built:
 
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/367005
+- sing-box

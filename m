@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: python3Packages.whey
-Date: Thu, 19 Dec 2024 09:56:42 +0000
-Message-ID: <299872.closed.1734602202@nixpkgs.nixlore.dev>
-In-Reply-To: <299872@nixpkgs.nixlore.dev>
-References: <299872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Improve dafny packaging
+Date: Sat, 21 Dec 2024 15:52:03 +0000
+Message-ID: <300009.merged.1734796323@nixpkgs.nixlore.dev>
+In-Reply-To: <300009@nixpkgs.nixlore.dev>
+References: <300009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299872
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300009
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as d5556349d86bd0e22be4abf1092233c84ed8326b.

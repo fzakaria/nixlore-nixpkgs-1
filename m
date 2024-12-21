@@ -1,12 +1,12 @@
 From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] redmine: 5.1.4 -> 5.1.5
-Date: Sat, 21 Dec 2024 05:16:18 +0000
-Message-ID: <365684.c2558002742@nixpkgs.nixlore.dev>
+Date: Sat, 21 Dec 2024 05:42:42 +0000
+Message-ID: <365684.c2558009884@nixpkgs.nixlore.dev>
 In-Reply-To: <365684@nixpkgs.nixlore.dev>
 References: <365684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365684#issuecomment-2558002742
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365684#issuecomment-2558009884
 X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

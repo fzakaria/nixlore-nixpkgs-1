@@ -1,15 +1,28 @@
-From: "lucc" <lucc@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clerk: fix reference to wrapped binary in wrapper
-Date: Sat, 21 Dec 2024 14:57:43 +0000
-Message-ID: <367117.c2558144162@nixpkgs.nixlore.dev>
-In-Reply-To: <367117@nixpkgs.nixlore.dev>
-References: <367117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dooit-extras: init at 0.2.0
+Date: Sat, 21 Dec 2024 15:00:25 +0000
+Message-ID: <367067.rc1894642774@nixpkgs.nixlore.dev>
+In-Reply-To: <367067.patch.302f9d9b6f07@nixpkgs.nixlore.dev>
+References: <367067@nixpkgs.nixlore.dev> <367067.patch.302f9d9b6f07@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367117#issuecomment-2558144162
-X-GitHub-Login: lucc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367067#discussion_r1894642774
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess this was introduced in b1b1176946e8ea915b3c4d1b469b52d92e48b7bb.  Did it work for anybody since then? Or did the behaviour of wrapProgram change?
+> diff --git a/pkgs/by-name/do/dooit-extras/package.nix b/pkgs/by-name/do/dooit-extras/package.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +  build-system = with python3.pkgs; [ poetry-core ];
+> +  buildInputs = [ dooit ];
+> +
+> +  # No tests available
+> +  doCheck = false;
+> +
+> +  passthru.updateScript = nix-update-script {
+> +    attrPath = "dooit-extras";
+
+```suggestion
+```

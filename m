@@ -1,57 +1,26 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libmamba: 1.5.8 -> 2.0.4; python312Packages.libmambapy: fix build; python312Packages.conda-libmamba-solver
-Date: Fri, 20 Dec 2024 22:30:38 +0000
-Message-ID: <359244.c2557832489@nixpkgs.nixlore.dev>
-In-Reply-To: <359244@nixpkgs.nixlore.dev>
-References: <359244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] nixos/azure: move image-specific configs from azure-common to azure-image, fix console output
+Date: Sat, 21 Dec 2024 04:18:27 +0000
+Message-ID: <359365.c2557988810@nixpkgs.nixlore.dev>
+In-Reply-To: <359365@nixpkgs.nixlore.dev>
+References: <359365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359244#issuecomment-2557832489
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359365#issuecomment-2557988810
+X-GitHub-Login: AkechiShiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+In order to crossCompile, I've added the following to my local configuration 
+> boot.binfmt.emulatedSystems = [ "aarch64-linux" ];
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+This uses qemu to emulate arm in order to crossCompile the flake I believe, I was thus able to build the flake for `aarch64`, however after uploading it on Azure (the built VHD), it states that 
 
-Command: `nixpkgs-review pr 359244`
+> the VM Image is not supported for Arm64
+![image](https://github.com/user-attachments/assets/0335505c-21b4-4b96-9aa9-2e3959c47f74)
 
----
-### `x86_64-linux`
+I wasn't able to test `aarch64`, trying to still boot the image as `x64`, it cannot find the OS : 
+![image](https://github.com/user-attachments/assets/a08deba0-d283-4a5a-9a98-948b860cc92e)
 
-  :white_check_mark: 13 packages built:
-
-- libmamba
-- python311Packages.conda
-- python311Packages.conda-libmamba-solver
-- python311Packages.conda-libmamba-solver.dist
-- python311Packages.conda.dist
-- python311Packages.libmambapy
-- python311Packages.libmambapy.dist
-- python312Packages.conda
-- python312Packages.conda-libmamba-solver
-- python312Packages.conda-libmamba-solver.dist
-- python312Packages.conda.dist
-- python312Packages.libmambapy
-- python312Packages.libmambapy.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 13 packages built:
-
-- libmamba
-- python311Packages.conda
-- python311Packages.conda-libmamba-solver
-- python311Packages.conda-libmamba-solver.dist
-- python311Packages.conda.dist
-- python311Packages.libmambapy
-- python311Packages.libmambapy.dist
-- python312Packages.conda
-- python312Packages.conda-libmamba-solver
-- python312Packages.conda-libmamba-solver.dist
-- python312Packages.conda.dist
-- python312Packages.libmambapy
-- python312Packages.libmambapy.dist
+Were you able to test `arm64` on Azure @codgician ?

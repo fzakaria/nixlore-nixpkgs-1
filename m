@@ -1,13 +1,13 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "pwaller" <pwaller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] llvmPackages_12: build from monorepo source
-Date: Sat, 21 Dec 2024 01:57:43 +0000
-Message-ID: <348568.rc1894533619@nixpkgs.nixlore.dev>
+Date: Sat, 21 Dec 2024 10:08:46 +0000
+Message-ID: <348568.rc1894596169@nixpkgs.nixlore.dev>
 In-Reply-To: <348568.rc1893893720@nixpkgs.nixlore.dev>
 References: <348568@nixpkgs.nixlore.dev> <348568.rc1893893720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348568#discussion_r1894533619
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348568#discussion_r1894596169
+X-GitHub-Login: pwaller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      substituteInPlace tools/extra/clangd/quality/CompletionModel.cmake \
 > +        --replace ' ''${CMAKE_SOURCE_DIR}/../clang-tools-extra' ' ''${CMAKE_SOURCE_DIR}/tools/extra'
 
-Can't comment much more, I've just tried to preserve all the parts of the phases in the original LLVM 12 expressions. They may have been unnecessarily copied from earlier versions, yes.
+Fix for llvm 12: https://github.com/NixOS/nixpkgs/pull/367056
